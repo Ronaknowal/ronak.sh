@@ -711,7 +711,7 @@ function Content(){return <div className="lesson-flow cv-lesson"><Prose opening=
 
 <H3>{"Hyperband runs several allocation tradeoffs"}</H3>
 
-<Prose>{"A single halving tournament commits to one initial population and resource. Hyperband starts several brackets, trading breadth against initial depth. "}</Prose>
+<Prose>{"A single halving tournament commits to one initial population and resource. Hyperband starts several brackets, trading breadth against initial depth. Population-based training, explained in "}<a href={"/learn/topic/self-play-population-based-training#9-a-population-that-tunes-itself"}>{"Self-Play & Population-Based Training"}</a>{", changes the settings during training: weak learners copy good ones."}</Prose>
 
 <Mechanism id="D40" />
 

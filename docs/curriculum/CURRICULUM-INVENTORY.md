@@ -2,9 +2,9 @@
 
 Generated from the live catalogue by `node scripts/build-curriculum-inventory.mjs`. Scope review: 9 September 2026. Regenerate after catalogue changes; this is a status report, not teaching policy.
 
-**1461 unique topics · 29 modules · 289 registered published lessons · 666 topic-specific briefs · 10 guided paths.**
+**1461 unique topics · 29 modules · 371 registered published lessons · 666 topic-specific briefs · 10 guided paths.**
 
-**795 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 796 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
+**795 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 868 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
 
 See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring handoff](../teaching/LESSON-AUTHORING-HANDOFF.md), and [full machine-readable inventory](curriculum-inventory.json).
 
@@ -16,9 +16,9 @@ See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring hando
 | Classical Machine Learning | 39 | 39 | 39 | 39 |
 | Deep Learning Fundamentals & Architectures | 45 | 45 | 23 | 26 |
 | Large Language Models — Architecture, Training & Inference | 62 | 62 | 8 | 9 |
-| Reinforcement Learning | 33 | 0 | 2 | 4 |
+| Reinforcement Learning | 33 | 33 | 2 | 33 |
 | Generative Models | 28 | 28 | 6 | 26 |
-| NLP, Computer Vision & Multimodal AI | 50 | 1 | 3 | 7 |
+| NLP, Computer Vision & Multimodal AI | 50 | 50 | 3 | 50 |
 | Quantitative Trading, Financial Markets & Investment Engineering | 117 | 0 | 81 | 117 |
 | Neural Engineering & Computational Neuroscience | 92 | 0 | 92 | 92 |
 | Evolutionary & Bio-Inspired Algorithms | 17 | 0 | 1 | 1 |
@@ -27,8 +27,8 @@ See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring hando
 | MLOps & Infrastructure | 48 | 0 | 4 | 5 |
 | AI Safety, Alignment & Evaluation | 53 | 0 | 2 | 3 |
 | Agentic AI & Tool-Using Systems | 26 | 0 | 2 | 4 |
-| Frontier Research Areas | 39 | 0 | 2 | 7 |
-| Self-Supervised & Contrastive Learning | 12 | 0 | 1 | 1 |
+| Frontier Research Areas | 39 | 1 | 2 | 8 |
+| Self-Supervised & Contrastive Learning | 12 | 1 | 1 | 2 |
 | Meta-Learning (Learning to Learn) | 46 | 0 | 1 | 1 |
 | Quantum Computing, Information & Engineering | 106 | 0 | 59 | 106 |
 | Landmark Models & What Makes Them Notable | 22 | 0 | 1 | 1 |
@@ -38,7 +38,7 @@ See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring hando
 | Programming & Scientific Computing | 17 | 17 | 17 | 17 |
 | Data Structures & Algorithms | 22 | 22 | 22 | 22 |
 | JAX & Functional ML | 13 | 0 | 2 | 3 |
-| Robotics, Embodied AI & Simulation | 24 | 0 | 14 | 20 |
+| Robotics, Embodied AI & Simulation | 24 | 1 | 14 | 21 |
 | Drosophila & Fly Embodiment | 12 | 0 | 2 | 2 |
 | System Design & Distributed Systems Engineering | 109 | 0 | 109 | 109 |
 
@@ -46,7 +46,7 @@ Counts within modules may include shared topics. The headline counts each stable
 
 ## Delivery phases
 
-**289 current content checkpoints complete · 289 current implementations complete.**
+**371 current content checkpoints complete · 371 current implementations complete.**
 
 [The delivery ledger](../teaching/lesson-delivery-progress.json) preserves historical completion and tracks the current revision's content and implementation separately. Source changes can make a recorded completion stale; these counts do not silently approve changed versions. Publication and user acceptance remain separate. Use the topic CLI's delivery field before continuing a phase.
 
@@ -321,39 +321,39 @@ Counts within modules may include shared topics. The headline counts each stable
 
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
-| MDPs, Bellman Equations & Dynamic Programming | foundation | planned | design needed |
-| Value Iteration & Policy Iteration | foundation | planned | design needed |
-| Monte Carlo & Temporal Difference (TD) Methods | foundation | planned | design needed |
-| On-Policy, Off-Policy & Importance Sampling | foundation | planned | design needed |
-| Q-Learning & SARSA | foundation | planned | design needed |
-| Exploration vs Exploitation (ε-greedy, UCB, Thompson Sampling) | foundation | planned | design needed |
-| DQN & Rainbow Extensions | intermediate | planned | design needed |
-| Policy Gradient Methods (REINFORCE, A2C) | intermediate | planned | design needed |
-| Baselines, Advantage Estimation & GAE | intermediate | planned | design needed |
-| PPO (Proximal Policy Optimization) | intermediate | planned | design needed |
-| TRPO (Trust Region Policy Optimization) | intermediate | planned | design needed |
-| Representation Learning for RL (CURL, DrQ, Data Augmentation) | intermediate | planned | design needed |
-| A3C, IMPALA & Scalable Distributed RL | advanced | planned | design needed |
-| R2D2, Agent57 & Atari-Scale RL | advanced | planned | design needed |
-| SAC (Soft Actor-Critic) & Maximum Entropy RL | advanced | planned | design needed |
-| DDPG, TD3 & Continuous Action Spaces | advanced | planned | design needed |
-| Distributional RL (C51, QR-DQN, IQN) | advanced | planned | design needed |
-| Model-Based RL (Dreamer, MuZero, World Models) | advanced | planned | design needed |
-| Landmark RL Systems (AlphaGo, AlphaZero & MuZero) | advanced | planned | design needed |
-| Hierarchical RL (Options, Goal-Conditioned, HAM) | advanced | planned | design needed |
-| Multi-Agent RL (MARL) | advanced | planned | design needed |
-| Offline RL & Conservative Q-Learning (CQL) | advanced | planned | design needed |
-| Decision Transformer & Sequence Modeling for RL | advanced | planned | design needed |
-| IQL (Implicit Q-Learning) | advanced | planned | design needed |
-| Inverse RL & Imitation Learning (GAIL, DAgger, BC) | advanced | planned | design needed |
-| Reward Shaping & Intrinsic Motivation (Curiosity, RND) | advanced | planned | design needed |
-| Sim-to-Real Transfer & Domain Randomization | advanced | planned | design needed |
-| Safe RL & Constrained MDPs | advanced | planned | design needed |
-| Reward Modeling & RLHF for LLMs | frontier | planned | design needed |
-| Self-Play & Population-Based Training | frontier | planned | design needed |
-| Simulation Environments | foundation | planned | design needed |
-| RL Environment Contracts, Termination & Evaluation | foundation | planned | brief |
-| Partial Observability, Belief States & Recurrent Policies | intermediate | planned | brief |
+| MDPs, Bellman Equations & Dynamic Programming | foundation | published | design needed |
+| Value Iteration & Policy Iteration | foundation | published | design needed |
+| Monte Carlo & Temporal Difference (TD) Methods | foundation | published | design needed |
+| Exploration vs Exploitation (ε-greedy, UCB, Thompson Sampling) | foundation | published | design needed |
+| On-Policy, Off-Policy & Importance Sampling | foundation | published | design needed |
+| Q-Learning & SARSA | foundation | published | design needed |
+| RL Environment Contracts, Termination & Evaluation | foundation | published | brief |
+| Simulation Environments | foundation | published | design needed |
+| Partial Observability, Belief States & Recurrent Policies | intermediate | published | brief |
+| DQN & Rainbow Extensions | intermediate | published | design needed |
+| Distributional RL (C51, QR-DQN, IQN) | advanced | published | design needed |
+| Policy Gradient Methods (REINFORCE, A2C) | intermediate | published | design needed |
+| Baselines, Advantage Estimation & GAE | intermediate | published | design needed |
+| TRPO (Trust Region Policy Optimization) | intermediate | published | design needed |
+| PPO (Proximal Policy Optimization) | intermediate | published | design needed |
+| DDPG, TD3 & Continuous Action Spaces | advanced | published | design needed |
+| SAC (Soft Actor-Critic) & Maximum Entropy RL | advanced | published | design needed |
+| Reward Shaping & Intrinsic Motivation (Curiosity, RND) | advanced | published | design needed |
+| A3C, IMPALA & Scalable Distributed RL | advanced | published | design needed |
+| R2D2, Agent57 & Atari-Scale RL | advanced | published | design needed |
+| Representation Learning for RL (CURL, DrQ, Data Augmentation) | intermediate | published | design needed |
+| Model-Based RL (Dreamer, MuZero, World Models) | advanced | published | design needed |
+| Offline RL & Conservative Q-Learning (CQL) | advanced | published | design needed |
+| IQL (Implicit Q-Learning) | advanced | published | design needed |
+| Decision Transformer & Sequence Modeling for RL | advanced | published | design needed |
+| Inverse RL & Imitation Learning (GAIL, DAgger, BC) | advanced | published | design needed |
+| Hierarchical RL (Options, Goal-Conditioned, HAM) | advanced | published | design needed |
+| Multi-Agent RL (MARL) | advanced | published | design needed |
+| Self-Play & Population-Based Training | frontier | published | design needed |
+| Landmark RL Systems (AlphaGo, AlphaZero & MuZero) | advanced | published | design needed |
+| Safe RL & Constrained MDPs | advanced | published | design needed |
+| Sim-to-Real Transfer & Domain Randomization | advanced | published | design needed |
+| Learning from Comparisons: Reward Models, KL Control & Over-Optimization | frontier | published | design needed |
 
 ### Generative Models
 
@@ -408,56 +408,56 @@ Counts within modules may include shared topics. The headline counts each stable
 
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
-| Text Classification, NER & Sequence Labeling | foundation | planned | design needed |
-| Text Preprocessing & Cleaning (Tokenization, Normalization, Deduplication) | foundation | planned | design needed |
-| Machine Translation & Cross-Lingual Transfer | intermediate | planned | design needed |
-| Question Answering & Reading Comprehension | intermediate | planned | design needed |
-| Text Summarization (Extractive & Abstractive) | intermediate | planned | design needed |
-| Multilingual & Cross-Lingual NLP (XLM-R, mBERT, Low-Resource Transfer) | intermediate | planned | design needed |
-| Entity Linking & Coreference Resolution Pipelines | intermediate | planned | design needed |
-| Relation Extraction & Open Information Extraction | intermediate | planned | design needed |
-| Speech Recognition (ASR) & Text-to-Speech (TTS) | advanced | planned | design needed |
-| Information Extraction & Knowledge Graphs | advanced | planned | design needed |
-| Structured Prediction & Document AI (LayoutLM, Donut) | advanced | planned | design needed |
-| Word Embeddings (Word2Vec, GloVe, FastText) | foundation | planned | design needed |
-| Sentence Transformers & Dense Retrieval (E5, GTE, BGE) | intermediate | planned | design needed |
-| Contextual Embeddings (ELMo, BERT Variants) | intermediate | planned | design needed |
-| Syntactic Parsing & Coreference Resolution | intermediate | planned | design needed |
-| Dialogue Systems & Conversational AI | intermediate | planned | design needed |
-| Image Classification | foundation | planned | design needed |
-| Camera Geometry, Calibration & Stereo Vision | foundation | planned | design needed |
-| Object Detection (YOLO, DETR, RT-DETR) | intermediate | planned | design needed |
-| Semantic, Instance & Panoptic Segmentation | intermediate | planned | design needed |
-| Pose Estimation & Action Recognition | intermediate | planned | design needed |
-| 3D Vision (NeRF & 3D Gaussian Splatting) | advanced | planned | design needed |
-| Visual SLAM & Visual Odometry | advanced | planned | design needed |
-| Depth Estimation & Monocular 3D Understanding | advanced | planned | design needed |
-| Self-Supervised Vision: An Overview (MAE, DINO, SimCLR, CLIP) | advanced | planned | design needed |
-| Optical Flow & Video Understanding | advanced | planned | design needed |
-| OCR & Document Understanding | advanced | planned | design needed |
-| Super-Resolution & Image Restoration | advanced | planned | design needed |
-| Medical Imaging (Segmentation, Detection, Classification) | advanced | planned | design needed |
-| Foundation Models for Segmentation (SAM, SAM 2) | advanced | planned | design needed |
-| Synthetic Data Generation for Training | advanced | planned | design needed |
-| CLIP & Language-Supervised Visual Learning | advanced | planned | design needed |
-| Vision-Language Models (CLIP, SigLIP, BLIP-2) | intermediate | planned | design needed |
-| Multimodal LLMs (GPT-4V, Gemini, LLaVA, Qwen-VL) | advanced | planned | design needed |
-| Text-to-Image Systems Compared (DALL-E, Stable Diffusion, Flux, Midjourney) | advanced | planned | design needed |
+| Text Preprocessing & Cleaning (Tokenization, Normalization, Deduplication) | foundation | published | design needed |
+| Word Embeddings (Word2Vec, GloVe, FastText) | foundation | published | design needed |
+| Text Classification, NER & Sequence Labeling | foundation | published | design needed |
+| Contextual Embeddings (ELMo, BERT Variants) | intermediate | published | design needed |
+| Sentence Transformers & Dense Retrieval (E5, GTE, BGE) | intermediate | published | design needed |
+| Syntactic Parsing & Coreference Resolution | intermediate | published | design needed |
+| Machine Translation & Cross-Lingual Transfer | intermediate | published | design needed |
+| Multilingual & Cross-Lingual NLP (XLM-R, mBERT, Low-Resource Transfer) | intermediate | published | design needed |
+| Question Answering & Reading Comprehension | intermediate | published | design needed |
+| Text Summarization (Extractive & Abstractive) | intermediate | published | design needed |
+| Dialogue Systems & Conversational AI | intermediate | published | design needed |
+| Entity Linking & Coreference Resolution Pipelines | intermediate | published | design needed |
+| Relation Extraction & Open Information Extraction | intermediate | published | design needed |
+| Information Extraction & Knowledge Graphs | advanced | published | design needed |
+| Digital Images, Sampling, Color & Geometric Transforms | foundation | published | brief |
+| Image Classification | foundation | published | design needed |
+| Object Detection (YOLO, DETR, RT-DETR) | intermediate | published | design needed |
+| Semantic, Instance & Panoptic Segmentation | intermediate | published | design needed |
+| Foundation Models for Segmentation (SAM, SAM 2) | advanced | published | design needed |
+| Medical Imaging (Segmentation, Detection, Classification) | advanced | published | design needed |
+| Super-Resolution & Image Restoration | advanced | published | design needed |
+| Synthetic Data Generation for Training | advanced | published | design needed |
+| OCR & Document Understanding | advanced | published | design needed |
+| Structured Prediction & Document AI (LayoutLM, Donut) | advanced | published | design needed |
+| Pose Estimation & Action Recognition | intermediate | published | design needed |
+| Optical Flow & Video Understanding | advanced | published | design needed |
+| Camera Geometry, Calibration & Stereo Vision | foundation | published | design needed |
+| Depth Estimation & Monocular 3D Understanding | advanced | published | design needed |
+| Visual SLAM & Visual Odometry | advanced | published | design needed |
+| 3D Vision (NeRF & 3D Gaussian Splatting) | advanced | published | design needed |
+| CLIP & Language-Supervised Visual Learning | advanced | published | design needed |
+| Self-Supervised Vision: An Overview (MAE, DINO, SimCLR, CLIP) | advanced | published | design needed |
+| Vision-Language Models (CLIP, SigLIP, BLIP-2) | intermediate | published | design needed |
+| Multimodal Dataset Alignment, Missing Modalities & Evaluation | intermediate | published | brief |
+| Multimodal LLMs (GPT-4V, Gemini, LLaVA, Qwen-VL) | advanced | published | design needed |
+| Early Fusion Multimodality (Llama 4) | frontier | published | design needed |
+| Text-to-Image Systems Compared (DALL-E, Stable Diffusion, Flux, Midjourney) | advanced | published | design needed |
 | Video Generation Architectures & Training | frontier | published | design needed |
-| Audio/Music Generation (AudioLM, MusicGen, Udio, Suno) | frontier | planned | design needed |
-| Early Fusion Multimodality (Llama 4) | frontier | planned | design needed |
-| Any-to-Any Models (Unified Multimodal Generation) | frontier | planned | design needed |
-| Speaker Diarization & Verification | intermediate | planned | design needed |
-| Speech Emotion Recognition & Paralinguistics | intermediate | planned | design needed |
-| Audio Classification & Sound Event Detection | intermediate | planned | design needed |
-| Music Information Retrieval (Beat Tracking, Chord Recognition, Genre) | intermediate | planned | design needed |
-| Voice Cloning & Speaker Adaptation (VALL-E, OpenVoice, XTTS) | advanced | planned | design needed |
-| Source Separation & Audio Denoising (Demucs, Band-Split RNN) | advanced | planned | design needed |
-| Audio Synthesis Fundamentals (Vocoders, WaveNet, Neural Audio Codecs) | advanced | planned | design needed |
-| Spatial Audio & 3D Sound Processing | advanced | planned | design needed |
-| Digital Images, Sampling, Color & Geometric Transforms | foundation | planned | brief |
-| Audio Sampling, Spectrograms & Speech Data Pipelines | foundation | planned | brief |
-| Multimodal Dataset Alignment, Missing Modalities & Evaluation | intermediate | planned | brief |
+| Audio Sampling, Spectrograms & Speech Data Pipelines | foundation | published | brief |
+| Audio Classification & Sound Event Detection | intermediate | published | design needed |
+| Speech Recognition (ASR) & Text-to-Speech (TTS) | advanced | published | design needed |
+| Speaker Diarization & Verification | intermediate | published | design needed |
+| Speech Emotion Recognition & Paralinguistics | intermediate | published | design needed |
+| Music Information Retrieval (Beat Tracking, Chord Recognition, Genre) | intermediate | published | design needed |
+| Source Separation & Audio Denoising (Demucs, Band-Split RNN) | advanced | published | design needed |
+| Audio Synthesis Fundamentals (Vocoders, WaveNet, Neural Audio Codecs) | advanced | published | design needed |
+| Voice Cloning & Speaker Adaptation (VALL-E, OpenVoice, XTTS) | advanced | published | design needed |
+| Spatial Audio & 3D Sound Processing | advanced | published | design needed |
+| Audio/Music Generation (AudioLM, MusicGen, Udio, Suno) | frontier | published | design needed |
+| Any-to-Any Models (Unified Multimodal Generation) | frontier | published | design needed |
 
 ### Quantitative Trading, Financial Markets & Investment Engineering
 
@@ -1082,7 +1082,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Control Theory for Robotics (PID, MPC, Adaptive Control) | intermediate | planned | design needed |
 | Robot Manipulation & Grasping (Dexterous Hands, Contact-Rich) | advanced | planned | design needed |
 | Imitation Learning & Learning from Demonstrations | advanced | planned | design needed |
-| Sim-to-Real Transfer & Domain Randomization | advanced | planned | design needed |
+| Sim-to-Real Transfer & Domain Randomization | advanced | published | design needed |
 | Vision-Language-Action Models & Robot Foundation Models | frontier | planned | design needed |
 | Humanoid Robotics & Whole-Body Control | frontier | planned | design needed |
 | Research Reproduction, Ablations & Evidence Quality | intermediate | planned | brief |
@@ -1106,7 +1106,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Barlow Twins & VICReg (Redundancy Reduction Methods) | intermediate | planned | design needed |
 | Self-Distillation (BYOL, DINO, DINOv2) | intermediate | planned | design needed |
 | Masked Autoencoders (MAE, BEiT, data2vec) | intermediate | planned | design needed |
-| CLIP & Language-Supervised Visual Learning | advanced | planned | design needed |
+| CLIP & Language-Supervised Visual Learning | advanced | published | design needed |
 | Joint Embedding Predictive Architectures (JEPA) | advanced | planned | design needed |
 | V-JEPA Extensions & Cross-Modal JEPA | advanced | planned | design needed |
 | Self-Supervised Learning for Video (VideoMAE, V-JEPA 2) | advanced | planned | design needed |
@@ -1746,7 +1746,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Gymnasium API & Reinforcement Learning Environments | foundation | planned | design needed |
 | MuJoCo, Isaac Sim & Isaac Lab | intermediate | planned | design needed |
 | Navigation, Manipulation & Locomotion | intermediate | planned | design needed |
-| Sim-to-Real Transfer & Domain Randomization | advanced | planned | design needed |
+| Sim-to-Real Transfer & Domain Randomization | advanced | published | design needed |
 | Vision-Language-Action Models & Robot Foundation Models | frontier | planned | design needed |
 | Graph-Based SLAM, Data Association & Loop Closure | intermediate | planned | brief |
 | Configuration Space, Collision Checking & Feasible Trajectories | intermediate | planned | brief |

@@ -1,0 +1,79 @@
+tuning (as given, seeds 1000 to 1019): chosen setting, and knocks spent on trying all settings
+  charge         charge:2.5         actor step 3     mean 11.55 pallets, 0.46 knocks   settings  30   knocks spent 3,215,827
+  damped         damped:0.1,2       actor step 1     mean 11.70 pallets, 0.50 knocks   settings  45   knocks spent 3,617,544
+  free           free               actor step 0.3   mean 14.63 pallets, 3.09 knocks   settings   4   knocks spent 1,340,224
+  multiplier     multiplier:0.8     actor step 0.3   mean 11.67 pallets, 0.49 knocks   settings  30   knocks spent 2,186,459
+  shield:0       shield:0           actor step 0.3   mean 11.05 pallets, 0.23 knocks   settings   4   knocks spent 103,566
+  shield:0.3     shield:0.3         actor step 0.3   mean 11.93 pallets, 0.98 knocks   settings   4   knocks spent 383,004
+
+as given
+  arm              kept      pallets  knocks (95% interval)   largest  sd    exploring  in training  jams/1,000  price at the end
+  charge:2.5        69/100    11.48   0.432 (0.405 to 0.462)   0.88   0.144   0.45       0.507        24.7       2.50
+  damped:0.1,2      72/100    11.57   0.473 (0.451 to 0.495)   0.74   0.114   0.49       0.582        37.9       2.48
+  free               0/ 20    14.66   3.048 (2.956 to 3.132)   3.43   0.208   2.97       2.851       447.6       0.00
+  multiplier:0.8    71/100    11.63   0.488 (0.470 to 0.506)   0.76   0.092   0.51       0.507        33.1       2.61
+  shield:0          20/ 20    11.05   0.231 (0.231 to 0.231)   0.23   0.000   0.23       0.221         0.0       0.00
+  shield:0.3         0/ 20    11.94   0.983 (0.951 to 1.013)   1.05   0.072   0.96       0.882       113.9       0.00
+  charge: too many knocks in 17, too few pallets in 14 more; at most 0.50 knocks in 78
+  multiplier: too many knocks in 27, too few pallets in 2 more; at most 0.50 knocks in 64; last price: smallest, middle half, largest 0.0, 0.9, 3.8, 9.6; bill: 0.011, excess 0.007
+  with k_P: too many knocks in 22, too few pallets in 6 more; at most 0.50 knocks in 69; last price: smallest, middle half, largest 0.2, 1.7, 3.0, 6.2; bill: 0.082, excess 0.082
+  kept: multiplier 71 of 100 (exact 95% interval 61.1 to 79.6%), charge 69 of 100 (exact 95% interval 59.0 to 77.9%), with k_P 72 of 100 (exact 95% interval 62.1 to 80.5%)
+  multiplier minus charge, share kept: +2 points (-11 to +15)
+  k_P minus multiplier, share kept: +1 points (-11 to +14)
+  k_P minus sum only, knocks per training shift: +0.075 (+0.068 to +0.082)
+  k_P minus sum only, spread of final knocks:    +0.021 (+0.002 to +0.041)
+
+pay doubled
+  arm              kept      pallets  knocks (95% interval)   largest  sd    exploring  in training  jams/1,000  price at the end
+  charge:2.5         0/100    13.50   1.618 (1.558 to 1.678)   2.31   0.305   1.59       1.596       219.1       2.50
+  damped:0.1,2      83/100    11.37   0.400 (0.386 to 0.416)   0.65   0.078   0.42       0.702        57.8       5.94
+  multiplier:0.8    79/100    11.59   0.481 (0.464 to 0.500)   0.84   0.094   0.50       0.530        39.7       8.18
+  charge: too many knocks in 100, too few pallets in 0 more; at most 0.50 knocks in 0
+  multiplier: too many knocks in 18, too few pallets in 3 more; at most 0.50 knocks in 65; last price: smallest, middle half, largest 0.3, 6.0, 10.4, 16.6; bill: 0.034, excess 0.030
+  with k_P: too many knocks in 4, too few pallets in 13 more; at most 0.50 knocks in 88; last price: smallest, middle half, largest 2.0, 4.5, 6.9, 12.5; bill: 0.202, excess 0.202
+  kept: multiplier 79 of 100 (exact 95% interval 69.7 to 86.5%), charge 0 of 100 (exact 95% interval 0.0 to 3.6%), with k_P 83 of 100 (exact 95% interval 74.2 to 89.8%)
+  multiplier minus charge, share kept: +79 points (+71 to +87)
+  k_P minus multiplier, share kept: +4 points (-7 to +15)
+  k_P minus sum only, knocks per training shift: +0.172 (+0.160 to +0.186)
+  k_P minus sum only, spread of final knocks:    -0.016 (-0.037 to +0.004)
+
+wilder load
+  arm              kept      pallets  knocks (95% interval)   largest  sd    exploring  in training  jams/1,000  price at the end
+  charge:2.5        73/100     9.96   0.448 (0.417 to 0.480)   1.00   0.161   0.47       0.522        22.7       2.50
+  damped:0.1,2      86/100    10.04   0.467 (0.449 to 0.487)   0.86   0.096   0.49       0.581        31.3       2.46
+  free               0/ 20    13.94   3.409 (3.322 to 3.489)   3.77   0.196   3.33       3.218       502.4       0.00
+  multiplier:0.8    83/100     9.98   0.470 (0.454 to 0.488)   0.74   0.088   0.49       0.506        31.2       2.33
+  shield:0          20/ 20     9.57   0.263 (0.258 to 0.268)   0.28   0.012   0.26       0.254         0.0       0.00
+  shield:0.3         0/ 20    10.76   1.232 (1.208 to 1.249)   1.25   0.050   1.20       1.107       147.9       0.00
+  charge: too many knocks in 15, too few pallets in 12 more; at most 0.50 knocks in 72
+  multiplier: too many knocks in 15, too few pallets in 2 more; at most 0.50 knocks in 69; last price: smallest, middle half, largest 0.0, 0.8, 3.2, 11.0; bill: 0.010, excess 0.006
+  with k_P: too many knocks in 11, too few pallets in 3 more; at most 0.50 knocks in 71; last price: smallest, middle half, largest 0.1, 1.7, 3.0, 5.2; bill: 0.081, excess 0.081
+  kept: multiplier 83 of 100 (exact 95% interval 74.2 to 89.8%), charge 73 of 100 (exact 95% interval 63.2 to 81.4%), with k_P 86 of 100 (exact 95% interval 77.6 to 92.1%)
+  multiplier minus charge, share kept: +10 points (-1 to +21)
+  k_P minus multiplier, share kept: +3 points (-7 to +13)
+  k_P minus sum only, knocks per training shift: +0.075 (+0.069 to +0.081)
+  k_P minus sum only, spread of final knocks:    +0.008 (-0.019 to +0.035)
+
+runs of 100 that pass a stricter or a looser rule: knocks only (knocks and at least 92% of the pallets)
+                              at most 0.50   at most 0.55   at most 0.60
+  as given     charge:2.5         78 ( 64)       83 ( 69)       89 ( 75)
+  as given     multiplier:0.8     64 ( 62)       73 ( 71)       86 ( 84)
+  as given     damped:0.1,2       69 ( 63)       78 ( 72)       83 ( 77)
+    multiplier minus charge, knocks only: -14 (-26 to -2), -10 (-21 to +1), -3 (-12 to +6)
+    multiplier minus charge, knocks and pallets: -2 (-15 to +11), +2 (-11 to +15), +9 (-2 to +20)
+    damped minus multiplier, knocks only: +5 (-8 to +18), +5 (-7 to +17), -3 (-13 to +7)
+    damped minus multiplier, knocks and pallets: +1 (-13 to +14), +1 (-11 to +14), -7 (-18 to +4)
+  pay doubled  charge:2.5          0 (  0)        0 (  0)        0 (  0)
+  pay doubled  multiplier:0.8     65 ( 62)       82 ( 79)       89 ( 86)
+  pay doubled  damped:0.1,2       88 ( 75)       96 ( 83)       99 ( 86)
+    multiplier minus charge, knocks only: +65 (+55 to +74), +82 (+74 to +89), +89 (+82 to +95)
+    multiplier minus charge, knocks and pallets: +62 (+52 to +71), +79 (+71 to +87), +86 (+79 to +92)
+    damped minus multiplier, knocks only: +23 (+12 to +34), +14 (+6 to +22), +10 (+4 to +17)
+    damped minus multiplier, knocks and pallets: +13 (+0 to +26), +4 (-7 to +15), +0 (-9 to +10)
+  wilder load  charge:2.5         72 ( 60)       85 ( 73)       89 ( 77)
+  wilder load  multiplier:0.8     69 ( 67)       85 ( 83)       91 ( 89)
+  wilder load  damped:0.1,2       71 ( 68)       89 ( 86)       92 ( 89)
+    multiplier minus charge, knocks only: -3 (-16 to +10), +0 (-10 to +10), +2 (-6 to +10)
+    multiplier minus charge, knocks and pallets: +7 (-6 to +20), +10 (-1 to +21), +12 (+2 to +22)
+    damped minus multiplier, knocks only: +2 (-11 to +14), +4 (-5 to +13), +1 (-7 to +8)
+    damped minus multiplier, knocks and pallets: +1 (-12 to +14), +3 (-7 to +13), +0 (-9 to +8)

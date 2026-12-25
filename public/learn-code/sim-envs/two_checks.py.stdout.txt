@@ -1,0 +1,13 @@
+1. One fixed policy, 100 starts: mean reward (standard deviation over starts)
+control    exact         soft contact, soft contact, 0.5 ms steps,
+interval   contact       2.5 ms steps  0.5 ms steps  old action held
+ 12.5 ms   0.985 (0.01)  0.456 (0.11)  0.403 (0.14)  0.957 (0.01)
+   25 ms   0.985 (0.01)  0.638 (0.09)  0.702 (0.14)  0.965 (0.01)
+   50 ms   0.983 (0.01)  0.772 (0.08)  0.894 (0.09)  0.959 (0.01)
+  100 ms   0.981 (0.01)  0.847 (0.06)  0.833 (0.08)  0.963 (0.01)
+  200 ms   0.976 (0.01)  0.887 (0.05)  0.911 (0.06)  0.945 (0.03)
+  400 ms   0.969 (0.01)  0.939 (0.01)  0.975 (0.01)  0.975 (0.01)
+
+2. The 1,500 random settings of tuning seeds 100 to 104
+   in 'spring, move first, 5 ms': best 0.033, mean 0.027
+   in the exact world: mean 0.419

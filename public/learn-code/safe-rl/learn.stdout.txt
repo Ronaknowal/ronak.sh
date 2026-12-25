@@ -1,0 +1,6 @@
+free            pallets  14.53  knocks: final 3.38, in training 3.06  jams in training 2991  nu 0.00
+charge:2.5      pallets  11.47  knocks: final 0.37, in training 0.51  jams in training  222  nu 2.50
+multiplier:0.4  pallets  11.59  knocks: final 0.45, in training 0.52  jams in training  242  nu 2.50
+damped:0.4,1    pallets  11.63  knocks: final 0.45, in training 0.52  jams in training  236  nu 2.81
+shield:0        pallets  11.05  knocks: final 0.23, in training 0.22  jams in training    0  nu 0.00
+shield:0.3      pallets  11.95  knocks: final 0.95, in training 0.88  jams in training  687  nu 0.00

@@ -323,8 +323,15 @@ const rlhf = {
         This exact finite optimum teaches the objective; it is not our token-PPO implementation. An
         autoregressive model shares parameters across an enormous set of strings, and we do not
         enumerate or independently choose every response probability. We will estimate an update
-        from actual generated sequences. The exact normalization also sets up the next lesson's DPO
-        derivation, where comparisons can eliminate a prompt-dependent normalization term.
+        from actual generated sequences. The exact normalization also sets up the{' '}
+        <a href="/learn/path/full-curriculum/dpo-direct-preference-optimization?module=large-language-models">
+          DPO
+        </a>{' '}
+        derivation, where comparisons can eliminate a prompt-dependent normalization term.{' '}
+        <a href="/learn/path/full-curriculum/learning-from-comparisons-reward-models-kl-control-over-optimization?module=reinforcement-learning#4-earn-but-stay-near">
+          Learning from Comparisons
+        </a>{' '}
+        works the same optimum out word by word.
       </Prose>
 
       <H2>5. Turn sampled reward into a gradient</H2>
@@ -341,7 +348,11 @@ const rlhf = {
         the probabilities are [.25,<wbr />.75], drawing A gives the score vector [.75,<wbr />−.75]; drawing B
         gives [−.25,<wbr />.25]. With rewards [2,<wbr />0], the two gradient estimates are [1.5,<wbr />−1.5] and [0,<wbr />0].
         Their probability-weighted mean is [.375,<wbr />−.375]. One draw is not that mean, but many
-        independent draws average toward it.
+        independent draws average toward it.{' '}
+        <a href="/learn/path/full-curriculum/policy-gradient-methods-reinforce-a2c?module=reinforcement-learning#2-try-score-push">
+          Policy Gradient Methods (REINFORCE, A2C)
+        </a>{' '}
+        derives this estimate for agents in general.
       </Prose>
       <MathBlock>{String.raw`\begin{aligned}&\nabla_\theta\,\mathbb E_{y\sim\pi_\theta}[r(y)]\\ &=\mathbb E_{y\sim\pi_\theta}\big[r(y)\,\nabla_\theta\log\pi_\theta(y)\big]\end{aligned}`}</MathBlock>
       <Prose>
@@ -476,7 +487,15 @@ const rlhf = {
         return from the prefix before action t. A temporal-difference residual asks how surprising
         this step's reward plus the discounted next prediction was relative to the current
         prediction. Generalized advantage estimation, or GAE, carries these residuals backward
-        through the trajectory; λ controls how much later surprises propagate.
+        through the trajectory; λ controls how much later surprises propagate.{' '}
+        <a href="/learn/path/full-curriculum/monte-carlo-temporal-difference-td-methods?module=reinforcement-learning#3-learn-from-the-next-guess">
+          Monte Carlo &amp; Temporal Difference (TD) Methods
+        </a>{' '}
+        explains the residual, and{' '}
+        <a href="/learn/path/full-curriculum/baselines-advantage-estimation-gae?module=reinforcement-learning#6-mix-every-look-gae">
+          Baselines, Advantage Estimation &amp; GAE
+        </a>{' '}
+        the mixture.
       </Prose>
       <AdvantageTrace />
       <Prose>
@@ -578,7 +597,16 @@ const rlhf = {
         1.343156. The analytic and autograd calculations in the program agree on this example. It explains why
         clipping is not a guarantee that every ratio stays within the interval, nor a proof that a
         full policy's KL is bounded by ε. Learning rate, number of epochs, gradient norms and direct
-        drift diagnostics still matter. Step the two clocks below to see which arrays change when.
+        drift diagnostics still matter.{' '}
+        <a href="/learn/path/full-curriculum/ppo-proximal-policy-optimization?module=reinforcement-learning#4-what-clipping-does-not-promise">
+          PPO (Proximal Policy Optimization)
+        </a>{' '}
+        shows more ways past the interval, and{' '}
+        <a href="/learn/path/full-curriculum/trpo-trust-region-policy-optimization?module=reinforcement-learning#7-check-before-you-keep-it">
+          TRPO (Trust Region Policy Optimization)
+        </a>{' '}
+        checks the KL before it keeps a step. Step the two clocks below to see which arrays change
+        when.
       </Prose>
       <RolloutTimeline />
       <Prose>
@@ -863,7 +891,11 @@ const rlhf = {
         observed example of imperfect extrapolation. In larger studies,{' '}
         <a href="https://arxiv.org/abs/2210.10760">reward-model overoptimization research</a>{' '}
         measures the gap using separately defined evaluation signals; our tiny example does not
-        reproduce those scaling results.
+        reproduce those scaling results.{' '}
+        <a href="/learn/path/full-curriculum/learning-from-comparisons-reward-models-kl-control-over-optimization?module=reinforcement-learning#5-let-the-leash-out">
+          Learning from Comparisons
+        </a>{' '}
+        follows the rise and the fall in a world where every answer can be listed.
       </Prose>
 
       <Anchor id="7-decision-matrix" />

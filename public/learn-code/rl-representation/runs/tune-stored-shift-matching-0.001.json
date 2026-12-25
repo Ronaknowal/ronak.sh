@@ -1,0 +1,236 @@
+{
+ "set": "stored",
+ "arm": "shift + matching 0.001",
+ "phase": "tune",
+ "processor_seconds": 84.9,
+ "runs": [
+  {
+   "seed": 0,
+   "step_size": 0.001,
+   "checks": [
+    0.0788,
+    0.1217,
+    0.1764,
+    0.4077,
+    0.5417,
+    0.5036
+   ],
+   "right_unseen": 0.6626,
+   "guess_unseen": 0.4149,
+   "unseen": 326.0,
+   "silent_units": 12.0,
+   "moved_camera": 0.3526,
+   "value_error": 0.1602,
+   "rewards": 15.0
+  },
+  {
+   "seed": 1,
+   "step_size": 0.001,
+   "checks": [
+    0.117,
+    0.1483,
+    0.1579,
+    0.1741,
+    0.3522,
+    0.4468
+   ],
+   "right_unseen": 0.7416,
+   "guess_unseen": 0.4122,
+   "unseen": 356.0,
+   "silent_units": 9.0,
+   "moved_camera": 0.3237,
+   "value_error": 0.2229,
+   "rewards": 16.0
+  },
+  {
+   "seed": 2,
+   "step_size": 0.001,
+   "checks": [
+    0.1003,
+    0.1974,
+    0.3489,
+    0.6289,
+    0.6387,
+    0.7654
+   ],
+   "right_unseen": 0.9226,
+   "guess_unseen": 0.4125,
+   "unseen": 323.0,
+   "silent_units": 15.0,
+   "moved_camera": 0.5926,
+   "value_error": 0.1087,
+   "rewards": 14.0
+  },
+  {
+   "seed": 3,
+   "step_size": 0.001,
+   "checks": [
+    0.083,
+    0.1519,
+    0.2191,
+    0.2325,
+    0.3187,
+    0.2974
+   ],
+   "right_unseen": 0.6147,
+   "guess_unseen": 0.4162,
+   "unseen": 340.0,
+   "silent_units": 19.0,
+   "moved_camera": 0.2589,
+   "value_error": 0.2216,
+   "rewards": 17.0
+  },
+  {
+   "seed": 0,
+   "step_size": 0.003,
+   "checks": [
+    0.0788,
+    0.2051,
+    0.1934,
+    0.2303,
+    0.2328,
+    0.2554
+   ],
+   "right_unseen": 0.5184,
+   "guess_unseen": 0.4149,
+   "unseen": 326.0,
+   "silent_units": 49.0,
+   "moved_camera": 0.2286,
+   "value_error": 0.1895,
+   "rewards": 15.0
+  },
+  {
+   "seed": 1,
+   "step_size": 0.003,
+   "checks": [
+    0.1355,
+    0.2301,
+    0.1533,
+    0.187,
+    0.3247,
+    0.316
+   ],
+   "right_unseen": 0.8539,
+   "guess_unseen": 0.4122,
+   "unseen": 356.0,
+   "silent_units": 28.0,
+   "moved_camera": 0.2605,
+   "value_error": 0.1788,
+   "rewards": 16.0
+  },
+  {
+   "seed": 2,
+   "step_size": 0.003,
+   "checks": [
+    0.1329,
+    0.1933,
+    0.2143,
+    0.2952,
+    0.3864,
+    0.5391
+   ],
+   "right_unseen": 0.8297,
+   "guess_unseen": 0.4125,
+   "unseen": 323.0,
+   "silent_units": 40.0,
+   "moved_camera": 0.3966,
+   "value_error": 0.1764,
+   "rewards": 14.0
+  },
+  {
+   "seed": 3,
+   "step_size": 0.003,
+   "checks": [
+    0.1043,
+    0.1878,
+    0.2464,
+    0.2198,
+    0.3035,
+    0.3219
+   ],
+   "right_unseen": 0.5471,
+   "guess_unseen": 0.4162,
+   "unseen": 340.0,
+   "silent_units": 43.0,
+   "moved_camera": 0.2542,
+   "value_error": 0.1623,
+   "rewards": 17.0
+  },
+  {
+   "seed": 0,
+   "step_size": 0.01,
+   "checks": [
+    0.0891,
+    0.1202,
+    0.18,
+    0.1446,
+    0.1167,
+    0.0891
+   ],
+   "right_unseen": 0.4294,
+   "guess_unseen": 0.4149,
+   "unseen": 326.0,
+   "silent_units": 63.0,
+   "moved_camera": 0.0886,
+   "value_error": 0.303,
+   "rewards": 15.0
+  },
+  {
+   "seed": 1,
+   "step_size": 0.01,
+   "checks": [
+    0.064,
+    0.1772,
+    0.1457,
+    0.1749,
+    0.1318,
+    0.2348
+   ],
+   "right_unseen": 0.6011,
+   "guess_unseen": 0.4122,
+   "unseen": 356.0,
+   "silent_units": 54.0,
+   "moved_camera": 0.2028,
+   "value_error": 0.1861,
+   "rewards": 16.0
+  },
+  {
+   "seed": 2,
+   "step_size": 0.01,
+   "checks": [
+    0.0891,
+    0.0891,
+    0.0891,
+    0.0891,
+    0.0891,
+    0.0891
+   ],
+   "right_unseen": 0.4025,
+   "guess_unseen": 0.4125,
+   "unseen": 323.0,
+   "silent_units": 64.0,
+   "moved_camera": 0.0891,
+   "value_error": 0.5032,
+   "rewards": 14.0
+  },
+  {
+   "seed": 3,
+   "step_size": 0.01,
+   "checks": [
+    0.0975,
+    0.0891,
+    0.0891,
+    0.0891,
+    0.0891,
+    0.0891
+   ],
+   "right_unseen": 0.4206,
+   "guess_unseen": 0.4162,
+   "unseen": 340.0,
+   "silent_units": 65.0,
+   "moved_camera": 0.0891,
+   "value_error": 0.4262,
+   "rewards": 17.0
+  }
+ ]
+}

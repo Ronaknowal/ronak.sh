@@ -1,0 +1,39 @@
+a log of five episodes
+  good:service good:run worn:service      G =    2  W = 1.920  W * G = 3.840
+  good:service good:service good:run      G =    2  W = 0.256  W * G = 0.512
+  good:run good:service good:service      G =    2  W = 0.256  W * G = 0.512
+  good:service good:service good:service  G =   -3  W = 0.064  W * G = -0.192
+  good:run good:run good:service          G =    7  W = 1.024  W * G = 7.168
+  plain average 2.000, ordinary 2.368, weighted 3.364, per-decision 4.240, effective sample size 2.54
+
+value of pi: 6.41.  The rough guess alone says 9.0
+
+20000 logs of 5 episodes        mean     spread   typical error
+  plain average of the log       3.888     1.605       2.990
+  ordinary                       6.403     6.007       6.007
+  weighted                       5.655     2.189       2.316
+  per-decision                   6.418     3.683       3.683
+  weighted per-decision          6.071     2.041       2.069
+  doubly robust, rough guess     6.431     3.401       3.401
+  doubly robust, exact values    6.419     1.076       1.076
+  mean ratio 0.998, effective sample size 2.7 of 5
+
+20000 logs of 20 episodes        mean     spread   typical error
+  plain average of the log       3.889     0.808       2.647
+  ordinary                       6.435     3.045       3.045
+  weighted                       6.227     1.203       1.217
+  per-decision                   6.442     1.861       1.861
+  weighted per-decision          6.362     1.159       1.160
+  doubly robust, rough guess     6.405     1.712       1.712
+  doubly robust, exact values    6.418     0.534       0.534
+  mean ratio 1.002, effective sample size 6.8 of 20
+
+4000 logs of 100 episodes        mean     spread   typical error
+  plain average of the log       3.889     0.365       2.547
+  ordinary                       6.435     1.373       1.373
+  weighted                       6.388     0.504       0.505
+  per-decision                   6.442     0.838       0.839
+  weighted per-decision          6.418     0.531       0.531
+  doubly robust, rough guess     6.405     0.764       0.764
+  doubly robust, exact values    6.418     0.240       0.240
+  mean ratio 1.002, effective sample size 27.0 of 100

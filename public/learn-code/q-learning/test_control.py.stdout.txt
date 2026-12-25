@@ -1,0 +1,11 @@
+passed: a fall does not end the episode
+passed: the goal ends it and a limit only cuts it
+passed: the next value is dropped only after a real ending
+passed: the average of sarsas targets is expected sarsas
+passed: without exploration the three targets agree
+passed: q eps is q star of the changed world
+passed: no exploring policy beats q eps
+passed: both loops learn the same
+passed: in double q learning one table names and the other values
+passed: the parallel double loop agrees with the single one
+passed: the courier grid is the shared one

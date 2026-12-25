@@ -1,0 +1,42 @@
+{
+  "topicId": "mdps-bellman-equations-dynamic-programming",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/mdps-bellman-equations-dynamic-programming/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T16:52:08.137811+00:00",
+      "manuscript": "src/learn/data/topics/mdp.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/mdp-reading-flow/MdpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/mdp.jsx": "06e7bc0c9de4c116880d54a9af030fe8c666f0f708c1fabb607862ca80d98424",
+        "src/learn/components/lesson-labs/mdp-reading-flow/MdpShared.jsx": "2aea41fe744dd54f99d968f5f614ab7f2501f99859e90be2a853ef37e23c7e11",
+        "src/learn/components/lesson-labs/mdp-reading-flow/MdpFigures.jsx": "a3681ba8e7f12c5567f691bbf244908a8def6e2f32fc5096089166d63e1c897e",
+        "src/learn/components/lesson-labs/mdp-reading-flow/MdpLabs.jsx": "43500bb995b912ab8c102da510466003edda6c240b7577f347282fb6ed4cf02d",
+        "src/learn/components/lesson-labs/mdp-reading-flow/mdp-reader.css": "e4e4dbb68f64bf84238b02cce60ad90600ec96534b09dd14b9c22d69dab7f1b9",
+        "src/learn/data/mdp-models.js": "62c5f4ed54cc742f380c436778f068fcd2ab41e1e247ee4e862166f91364b2fc",
+        "public/learn-code/mdp/README.md": "43ad9d63b1ded5b4d6e7f1cb67d35a5a7658bdcf5b98d56ac9bf8abf3dbf3082",
+        "public/learn-code/mdp/best_policy.py": "bb10067a8450a38dbdcb83ca20d1abc57a8c7232f3183a93c0418ae1d3547c80",
+        "public/learn-code/mdp/best_policy.py.stdout.txt": "34e54080404f372e18a666550b00c84ee38a63c5a07284506026b5bd1468054d",
+        "public/learn-code/mdp/bicycle.py": "76060a29f1efa610692bb6770bf27fa3c8c0eb25769916720feadfb887bf6503",
+        "public/learn-code/mdp/bicycle.py.stdout.txt": "df36b1cff05e427a8de6612035f7545d5594ab2f637bb70ee7d5a80e4304566c",
+        "public/learn-code/mdp/blank_light.py": "d8908c9e83780dae7d301667cb4fa9e59ebfe5824ba021b9c0261939a77813c3",
+        "public/learn-code/mdp/blank_light.py.stdout.txt": "e4782b0003776db5ceb1d55882b41102968fbd4c521723b18a667d08b5a6af27",
+        "public/learn-code/mdp/courier_grid.py": "544412e2c40297f76484f0268199dc57e857477f7a28fd8791abb3ca2c88e76b",
+        "public/learn-code/mdp/courier_grid.py.stdout.txt": "2e2f81600212dd79c37a4efb60da369de8babef379c3ace246884981b60b3972",
+        "public/learn-code/mdp/data-provenance.md": "f3ba87c73508297ae5f8d9119211e0d254915b6f7f573a2fce7472fa2fe4f164",
+        "public/learn-code/mdp/hours_left.py": "98cebb9986a965e07e67ad41382799cf63382dbd2f692b118e4556cb42b407a2",
+        "public/learn-code/mdp/hours_left.py.stdout.txt": "0ea583051cb2e329f9c561485328a5220ee541a753ab2d36534ddbdafb731642",
+        "public/learn-code/mdp/two_hours.py": "cd0e96425d787a1deca70c3a153aab1f7a27c982cb3bb2998facdb0b47b1cf61",
+        "public/learn-code/mdp/two_hours.py.stdout.txt": "4af65f284c6ad32656fca7d92c078260c07fa9b0c6bb83e69cfb56f1b12709db",
+        "public/learn-code/mdp/value_of_a_policy.py": "50fa8bf3f55dae66b9cf3435c52b001179939247def7b6d9e4998d06271276f4",
+        "public/learn-code/mdp/value_of_a_policy.py.stdout.txt": "95bb616113617820b71897528a4a72ceefd7418f6580a841d90483646a5d3504"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

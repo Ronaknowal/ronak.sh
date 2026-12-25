@@ -1,0 +1,14 @@
+own act against the shared reward, correlation: {1: 1.0, 2: 0.71, 5: 0.45, 10: 0.32, 50: 0.14}
+counterfactual credit, Joss at the wagon, even habits: backdrop -22.33, wagon 14.67, stool 7.67
+
+both even                                  mean push on (backdrop, wagon, stool)   total variance
+own value                                    -0.963   -0.741    1.704                   12.3
+own value minus its average                  -0.963   -0.741    1.704                    4.4
+joint value                                  -0.963   -0.741    1.704                  146.1
+joint value minus counterfactual average     -0.963   -0.741    1.704                  121.1
+
+both 0.9 at the wagon                      mean push on (backdrop, wagon, stool)   total variance
+own value                                    -1.486    1.638   -0.152                   55.4
+own value minus its average                  -1.487    1.638   -0.151                   71.7
+joint value                                  -1.487    1.638   -0.152                   66.4
+joint value minus counterfactual average     -1.486    1.638   -0.152                   99.5

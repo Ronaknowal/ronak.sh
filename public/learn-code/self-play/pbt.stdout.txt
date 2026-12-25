@@ -1,0 +1,90 @@
+Bowl A: curvatures [1, 0.1], noise 1. Loss at the end, 400 repeats: median (quartiles)
+  one fixed step, copying True: medians on the tuning seed {0.003: 0.13231, 0.01: 0.01403, 0.02: 0.00044, 0.03: 0.00041, 0.05: 0.0009, 0.1: 0.0026, 0.2: 0.00681, 0.3: 0.01207}
+  one fixed step, copying False: medians on the tuning seed {0.003: 0.17135, 0.01: 0.02686, 0.02: 0.00937, 0.03: 0.00395, 0.05: 0.00273, 0.1: 0.00434, 0.2: 0.00926, 0.3: 0.01444}
+  random search, one step size each          0.00928 (0.00473, 0.01923)
+  random search, falling schedules           0.00637 (0.00273, 0.01468)
+  population-based training                  0.00109 (0.00040, 0.00272)
+  copy weights, one step for all (0.03)      0.00044 (0.00018, 0.00089)
+  copy weights, own fixed steps              0.00135 (0.00052, 0.00363)
+  copy weights and steps, no change          0.00194 (0.00054, 0.00506)
+  no copying, one step for all (0.05)        0.00276 (0.00118, 0.00546)
+  found schedule, one fresh run              0.02374 (0.00999, 0.04653)
+  found schedule, best of 8 fresh runs       0.00342 (0.00126, 0.00624)
+  winner of random search, run again         0.03092 (0.01454, 0.05656)
+  median of population-based training minus median of copying with one step: +0.00065, 95% interval +0.00051 to +0.00080
+  medians, copying with own fixed steps minus population-based training: +0.00026, 95% interval +0.00000 to +0.00057
+  medians, random search minus population-based training: +0.00819, 95% interval +0.00727 to +0.00983
+  medians, random search minus best of 8 runs of the found schedule: +0.00586, 95% interval +0.00488 to +0.00751
+  medians, copying weights and steps without change minus population-based training: +0.00085, 95% interval +0.00041 to +0.00129
+  medians, no copying, one chosen step minus population-based training: +0.00167, 95% interval +0.00135 to +0.00204
+  medians, falling schedules minus population-based training: +0.00528, 95% interval +0.00436 to +0.00657
+  median step size of the winner at steps 1, 50, 100, 150, 200: [0.08, 0.072, 0.061, 0.049, 0.043]
+Bowl B: curvatures [1, 1], noise 1. Loss at the end, 400 repeats: median (quartiles)
+  one fixed step, copying True: medians on the tuning seed {0.003: 0.21227, 0.01: 0.00021, 0.02: 0.0005, 0.03: 0.0009, 0.05: 0.00157, 0.1: 0.00433, 0.2: 0.01001, 0.3: 0.01622}
+  one fixed step, copying False: medians on the tuning seed {0.003: 0.26752, 0.01: 0.00596, 0.02: 0.00087, 0.03: 0.00121, 0.05: 0.00228, 0.1: 0.00406, 0.2: 0.00994, 0.3: 0.0161}
+  random search, one step size each          0.00386 (0.00171, 0.00910)
+  random search, falling schedules           0.00179 (0.00084, 0.00392)
+  population-based training                  0.00121 (0.00035, 0.00294)
+  copy weights, one step for all (0.01)      0.00022 (0.00009, 0.00043)
+  copy weights, own fixed steps              0.00110 (0.00043, 0.00259)
+  copy weights and steps, no change          0.00238 (0.00089, 0.00513)
+  no copying, one step for all (0.02)        0.00093 (0.00040, 0.00193)
+  found schedule, one fresh run              0.01302 (0.00538, 0.02805)
+  found schedule, best of 8 fresh runs       0.00161 (0.00062, 0.00360)
+  winner of random search, run again         0.01362 (0.00490, 0.03413)
+  median of population-based training minus median of copying with one step: +0.00099, 95% interval +0.00071 to +0.00120
+  medians, copying with own fixed steps minus population-based training: -0.00011, 95% interval -0.00039 to +0.00023
+  medians, random search minus population-based training: +0.00265, 95% interval +0.00219 to +0.00317
+  medians, random search minus best of 8 runs of the found schedule: +0.00225, 95% interval +0.00164 to +0.00274
+  medians, copying weights and steps without change minus population-based training: +0.00117, 95% interval +0.00066 to +0.00166
+  medians, no copying, one chosen step minus population-based training: -0.00028, 95% interval -0.00052 to +0.00004
+  medians, falling schedules minus population-based training: +0.00058, 95% interval +0.00030 to +0.00097
+  median step size of the winner at steps 1, 50, 100, 150, 200: [0.065, 0.057, 0.047, 0.039, 0.036]
+Bowl C: curvatures [1, 0.02], noise 0.3. Loss at the end, 400 repeats: median (quartiles)
+  one fixed step, copying True: medians on the tuning seed {0.003: 0.14027, 0.01: 0.0108, 0.02: 0.00554, 0.03: 0.00325, 0.05: 0.00089, 0.1: 0.00017, 0.2: 0.00038, 0.3: 0.00073}
+  one fixed step, copying False: medians on the tuning seed {0.003: 0.15281, 0.01: 0.01455, 0.02: 0.00698, 0.03: 0.00563, 0.05: 0.00396, 0.1: 0.00134, 0.2: 0.001, 0.3: 0.00129}
+  random search, one step size each          0.00357 (0.00146, 0.00581)
+  random search, falling schedules           0.00314 (0.00129, 0.00586)
+  population-based training                  0.00030 (0.00011, 0.00074)
+  copy weights, one step for all (0.1)       0.00016 (0.00006, 0.00032)
+  copy weights, own fixed steps              0.00027 (0.00010, 0.00066)
+  copy weights and steps, no change          0.00042 (0.00017, 0.00104)
+  no copying, one step for all (0.2)         0.00088 (0.00042, 0.00197)
+  found schedule, one fresh run              0.00685 (0.00363, 0.01219)
+  found schedule, best of 8 fresh runs       0.00124 (0.00051, 0.00228)
+  winner of random search, run again         0.00799 (0.00429, 0.01205)
+  median of population-based training minus median of copying with one step: +0.00014, 95% interval +0.00008 to +0.00020
+  medians, copying with own fixed steps minus population-based training: -0.00003, 95% interval -0.00011 to +0.00005
+  medians, random search minus population-based training: +0.00327, 95% interval +0.00277 to +0.00364
+  medians, random search minus best of 8 runs of the found schedule: +0.00233, 95% interval +0.00179 to +0.00275
+  medians, copying weights and steps without change minus population-based training: +0.00012, 95% interval +0.00005 to +0.00023
+  medians, no copying, one chosen step minus population-based training: +0.00059, 95% interval +0.00048 to +0.00078
+  medians, falling schedules minus population-based training: +0.00284, 95% interval +0.00238 to +0.00330
+  median step size of the winner at steps 1, 50, 100, 150, 200: [0.184, 0.171, 0.148, 0.128, 0.117]
+Bowl D: curvatures [1, 1], noise 0.1. Loss at the end, 400 repeats: median (quartiles)
+  one fixed step, copying True: medians on the tuning seed {0.003: 0.29108, 0.01: 0.01363, 0.02: 1e-05, 0.03: 1e-05, 0.05: 2e-05, 0.1: 4e-05, 0.2: 0.0001, 0.3: 0.00016}
+  one fixed step, copying False: medians on the tuning seed {0.003: 0.2972, 0.01: 0.01618, 0.02: 0.0001, 0.03: 1e-05, 0.05: 2e-05, 0.1: 4e-05, 0.2: 0.0001, 0.3: 0.00016}
+  random search, one step size each          0.00007 (0.00003, 0.00016)
+  random search, falling schedules           0.00003 (0.00001, 0.00006)
+  population-based training                  0.00003 (0.00001, 0.00008)
+  copy weights, one step for all (0.02)      0.00001 (0.00000, 0.00002)
+  copy weights, own fixed steps              0.00001 (0.00000, 0.00002)
+  copy weights and steps, no change          0.00007 (0.00003, 0.00016)
+  no copying, one step for all (0.03)        0.00001 (0.00001, 0.00003)
+  found schedule, one fresh run              0.00029 (0.00012, 0.00067)
+  found schedule, best of 8 fresh runs       0.00004 (0.00001, 0.00009)
+  winner of random search, run again         0.00023 (0.00009, 0.00052)
+  median of population-based training minus median of copying with one step: +0.00002, 95% interval +0.00002 to +0.00003
+  medians, copying with own fixed steps minus population-based training: -0.00002, 95% interval -0.00003 to -0.00002
+  medians, random search minus population-based training: +0.00003, 95% interval +0.00002 to +0.00005
+  medians, random search minus best of 8 runs of the found schedule: +0.00003, 95% interval +0.00002 to +0.00005
+  medians, copying weights and steps without change minus population-based training: +0.00003, 95% interval +0.00002 to +0.00005
+  medians, no copying, one chosen step minus population-based training: -0.00002, 95% interval -0.00002 to -0.00001
+  medians, falling schedules minus population-based training: -0.00001, 95% interval -0.00001 to -0.00000
+  median step size of the winner at steps 1, 50, 100, 150, 200: [0.155, 0.138, 0.113, 0.096, 0.086]
+The paper's toy, best of two workers after 200 steps, 200 repeats: median (lowest, highest)
+  no copying                  0.390 (0.390, 0.390)
+  copy weights                1.200 (1.200, 1.200)
+  copy weights and settings   0.390 (0.390, 0.390)
+  change only                 1.190 (0.812, 1.200)
+  copy both and change        1.200 (1.199, 1.200)

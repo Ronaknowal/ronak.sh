@@ -1,0 +1,39 @@
+best possible 36.57; the even starting plan 7.15
+
+mean score of 100 tuning runs by step size (* = chosen)
+lag  correction     0.2     0.4     0.8     1.6     3.2     6.4
+  0  none        35.28   35.86   36.17   36.31*  36.15   30.58 
+  4  none        35.07   35.67   36.05   36.25*  35.04   29.22 
+  4  policy      35.08   35.68   36.03   36.23   36.28*  27.54 
+  4  vtrace      35.11   35.71   36.07   36.26   36.34*  29.34 
+ 16  none        34.71   35.48   35.91   36.11*  36.03   22.49 
+ 16  policy      34.69   35.39   35.82   36.04   36.04*  18.84 
+ 16  vtrace      34.79   35.51   35.96   36.24   36.36*  28.49 
+ 64  none        34.11   35.03   35.42   35.46*  35.13   13.70 
+ 64  policy      33.85   34.70   35.11   35.22*  35.06   11.70 
+ 64  vtrace      34.36   35.32   35.91   36.23   36.37*  29.73 
+
+200 fresh runs
+lag  correction  alpha   score    lowest run   runs that end within 5% of the best
+  0  none         1.6    36.32      35.63        200 of 200
+  4  none         1.6    36.23      35.74        200 of 200
+  4  policy       3.2    36.20      33.36        200 of 200
+  4  vtrace       3.2    36.26      29.05        200 of 200
+ 16  none         1.6    36.08      35.17        200 of 200
+ 16  policy       3.2    36.01      33.91        200 of 200
+ 16  vtrace       3.2    36.34      34.84        200 of 200
+ 64  none         1.6    35.40      30.94        200 of 200
+ 64  policy       1.6    35.19      33.95        200 of 200
+ 64  vtrace       3.2    36.36      35.82        200 of 200
+
+differences of the mean score, with 95% intervals over runs
+lag  4  vtrace minus none    +0.03 [-0.07, +0.10]
+lag  4  policy minus none    -0.03 [-0.09, +0.02]
+lag  4  vtrace minus policy  +0.05 [-0.04, +0.14]
+lag 16  vtrace minus none    +0.26 [+0.23, +0.29]
+lag 16  policy minus none    -0.07 [-0.13, -0.02]
+lag 16  vtrace minus policy  +0.33 [+0.29, +0.38]
+lag 64  vtrace minus none    +0.96 [+0.87, +1.06]
+lag 64  policy minus none    -0.20 [-0.27, -0.13]
+lag 64  vtrace minus policy  +1.16 [+1.09, +1.23]
+lag 64  vtrace minus learning without lag +0.04 [+0.02, +0.05]

@@ -1,0 +1,3 @@
+random torque mean return  -1242.8   lowest  -1879.7   highest  -624.7
+no torque     mean return  -1225.2   lowest  -1951.0   highest  -377.1
+hand rule     mean return   -151.8   lowest   -372.3   highest    -0.0

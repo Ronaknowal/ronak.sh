@@ -1,0 +1,8 @@
+lab models agree with Python in 527 states
+324 states; 6 to look at
+["last lift never swings",0.3,1,0]
+["last lift never swings",0.3,2,0]
+["last lift never swings",0.5,1,0]
+["last lift never swings",0.5,2,0]
+["last lift never swings",0.7,1,0]
+["last lift never swings",0.7,2,0]

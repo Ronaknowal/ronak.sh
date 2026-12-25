@@ -1,0 +1,66 @@
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """One lift by hand, then six lifts: whi
+   scrolls: PRE. """The best plan under a limit as a line
+   scrolls: PRE. target      = reward + gamma * (1 - term
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 208, to the text 183, top of drawing to last control 515; window 844
+  lab 1: control to drawing at most 118, to the text 112, top of drawing to last control 452; window 844
+  lab 2: control to drawing at most 250, to the text 150, top of drawing to last control 439; window 844
+  lab 3: control to drawing at most 135, to the text 125, top of drawing to last control 416; window 844
+  figures 13 lab states 329 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. target      = reward + gamma * (1 - term
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 508, to the text 458, top of drawing to last control 863; window 844
+  lab 1: control to drawing at most 514, to the text 502, top of drawing to last control 896; window 844
+  lab 2: control to drawing at most 500, to the text 299, top of drawing to last control 729; window 844
+  lab 3: control to drawing at most 226, to the text 158, top of drawing to last control 549; window 844
+  figures 13 lab states 329 page errors 0 []
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """One lift by hand, then six lifts: whi
+   scrolls: PRE. """The best plan under a limit as a line
+   scrolls: PRE. """Why the multiplier swings: one lift, 
+   scrolls: PRE. target      = reward + gamma * (1 - term
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 208, to the text 183, top of drawing to last control 515; window 1024
+  lab 1: control to drawing at most 118, to the text 112, top of drawing to last control 452; window 1024
+  lab 2: control to drawing at most 250, to the text 150, top of drawing to last control 439; window 1024
+  lab 3: control to drawing at most 89, to the text 79, top of drawing to last control 370; window 1024
+  figures 13 lab states 329 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. """One lift by hand, then six lifts: whi
+   scrolls: PRE. target      = reward + gamma * (1 - term
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 415, to the text 366, top of drawing to last control 1031; window 1024
+  lab 1: control to drawing at most 236, to the text 224, top of drawing to last control 904; window 1024
+  lab 2: control to drawing at most 500, to the text 299, top of drawing to last control 877; window 1024
+  lab 3: control to drawing at most 270, to the text 250, top of drawing to last control 832; window 1024
+  figures 13 lab states 329 page errors 0 []
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """One lift by hand, then six lifts: whi
+   scrolls: PRE. """The best plan under a limit as a line
+   scrolls: PRE. """Why the multiplier swings: one lift, 
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 137, to the text 112, top of drawing to last control 445; window 900
+  lab 1: control to drawing at most 118, to the text 112, top of drawing to last control 452; window 900
+  lab 2: control to drawing at most 108, to the text 79, top of drawing to last control 297; window 900
+  lab 3: control to drawing at most 89, to the text 79, top of drawing to last control 370; window 900
+  figures 13 lab states 329 page errors 0 []
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. """One lift by hand, then six lifts: whi
+   scrolls: PRE. target      = reward + gamma * (1 - term
+   scrolls: PRE. import numpy as np
+from scipy.optimize i
+  lab 0: control to drawing at most 415, to the text 366, top of drawing to last control 1031; window 900
+  lab 1: control to drawing at most 236, to the text 224, top of drawing to last control 904; window 900
+  lab 2: control to drawing at most 500, to the text 299, top of drawing to last control 877; window 900
+  lab 3: control to drawing at most 270, to the text 250, top of drawing to last control 832; window 900
+  figures 13 lab states 329 page errors 0 []
+390 cards 0, cards 0, cards 0, cards 0, cards 0, cards 0, cards 0, cards 0, cards 0, cards 0
+1280 table 0, table 0, table 0, table 0, table 0, table 0, table 0, table 0, table 0, table 0
+ok

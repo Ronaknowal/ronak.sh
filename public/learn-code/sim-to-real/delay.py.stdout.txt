@@ -1,0 +1,22 @@
+largest stable step share on a machine of strength 1
+delay in steps         0      1      2      3      4
+lag time 0.00 s     2.000  1.000  0.618  0.445  0.347
+lag time 0.02 s     3.304  0.964  0.591  0.428  0.336
+lag time 0.05 s     2.911  0.880  0.550  0.403  0.320
+lag time 0.20 s     2.181  0.746  0.467  0.345  0.276
+formula, no lag     2.000  1.000  0.618  0.445  0.347
+
+fastest step share without lag time, and the share of a swing left per step
+  0 steps late: 1.000, 0.00
+  1 steps late: 0.250, 0.50
+  2 steps late: 0.149, 0.67
+  3 steps late: 0.106, 0.75
+
+step share 0.8, one step late: a swing keeps 0.970 per step with lag time 0.05 s, 0.894 without
+strength 2.5, three steps late: largest step share 0.178 without lag, 0.138 with lag time 0.2 s
+
+By hand: no lag time, step share 0.8, full push 4 cm
+  0 late, distance: 20.00 16.00 12.00 8.00 4.00 0.80 0.16 0.03 0.01 0.00 0.00 0.00 0.00
+          pushes:   1.00 1.00 1.00 1.00 0.80 0.16 0.03 0.01 0.00 0.00 0.00 0.00
+  1 late, distance: 20.00 20.00 16.00 12.00 8.00 4.00 0.00 -3.20 -3.20 -0.64 1.92 2.43 0.90
+          pushes:   1.00 1.00 1.00 1.00 1.00 0.80 0.00 -0.64 -0.64 -0.13 0.38 0.49

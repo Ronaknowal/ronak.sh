@@ -1,0 +1,31 @@
+{
+ "notebook": "steady-whole",
+ "seed": 200,
+ "seconds": 14.484375,
+ "rows": [
+  {
+   "arm": "best-trips clone",
+   "lr": 0.03,
+   "updates": 300,
+   "loss": 0.5674905776977539
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.03,
+   "updates": 600,
+   "loss": 0.552648663520813
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.03,
+   "updates": 1200,
+   "loss": 0.5663015246391296
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.03,
+   "updates": 2400,
+   "loss": 0.5740113854408264
+  }
+ ]
+}

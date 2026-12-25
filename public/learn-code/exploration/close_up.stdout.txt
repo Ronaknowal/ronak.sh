@@ -1,0 +1,6 @@
+one run, 300 mornings: pulls [ 13 144 143], Reg_t 17.0, realised 8.0, lowest realised -1.5
+UCB1 after 1,000 mornings: Hill 116 pulls, 0.500 + 0.345; Canal 152 pulls, 0.546 + 0.301; Market 732 pulls, 0.713 + 0.137
+picture 151: a 4; best guess 4, LinUCB names 4
+greedy            mean Reg_t at 1,000 / 2,000 / 5,000: 54.8 108.2 266.8
+constant 0.1      mean Reg_t at 1,000 / 2,000 / 5,000: 25.9 37.9 68.9
+decaying, c = 10  mean Reg_t at 1,000 / 2,000 / 5,000: 19.8 24.2 31.7

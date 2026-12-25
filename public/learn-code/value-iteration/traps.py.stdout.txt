@@ -1,0 +1,21 @@
+COURIER GRID WITHOUT DISCOUNT
+  from 'always up': 5 evaluations, start worth 3.09
+  from 'always down': from some cells it never ends, no finite value
+  from 'always left': from some cells it never ends, no finite value
+  from 'always right': 4 evaluations, start worth 3.09
+  same arrows as with gamma 0.9: True
+
+STAY (pays 0) OR LEAVE (pays 1 and ends)
+  gamma 1.0: value iteration settles at 1; stay looks like 1, leave like 1
+  gamma 1.0: value iteration settles at 5; stay looks like 5, leave like 1
+  gamma 0.9: value iteration settles at 1; stay looks like 0.9, leave like 1
+  gamma 0.9: value iteration settles at 1; stay looks like 0.9, leave like 1
+
+THREE SHOPS, gamma 0.9: two policies are equally good
+  round 1: policy [0 0 0], shop B: stay 10.000000000000002, go to A 9.100000000000001
+  round 2: policy [1 0 1], shop B: stay 10.0, go to A 10.000000000000002
+  round 3: policy [1 1 1], shop B: stay 10.000000000000002, go to A 10.000000000000002
+  round 4: policy [1 0 1], shop B: stay 10.0, go to A 10.000000000000002
+  round 5: policy [1 1 1], shop B: stay 10.000000000000002, go to A 10.000000000000002
+  naive stop within 10,000 rounds: None
+  with a margin of 1e-9: stops after 2 evaluations

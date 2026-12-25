@@ -1,0 +1,139 @@
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """The value of a choice that takes a ra
+   scrolls: PRE. """Planning with moves and whistles: the
+   scrolls: PRE. """Looking inside an option never change
+   scrolls: PRE. """How long a dog that chooses at random
+   scrolls: PRE. """Q-learning in the four fields: better
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (14) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (10) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (9) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (13) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (14) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (9) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 178, to the text 150, top of drawing to last control 407; window 844
+  lab 1: control to drawing at most 187, to the text 177, top of drawing to last control 517; window 844
+  lab 2: control to drawing at most 159, to the text 153, top of drawing to last control 493; window 844
+  lab 3: control to drawing at most 156, to the text 131, top of drawing to last control 400; window 844
+  figures 8 lab states 272 page errors 0 []
+
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """The value of a choice that takes a ra
+   scrolls: PRE. """Planning with moves and whistles: the
+   scrolls: PRE. """Looking inside an option never change
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (14) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (10) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (9) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (13) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (14) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (9) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 178, to the text 150, top of drawing to last control 407; window 1024
+  lab 1: control to drawing at most 187, to the text 177, top of drawing to last control 517; window 1024
+  lab 2: control to drawing at most 112, to the text 106, top of drawing to last control 446; window 1024
+  lab 3: control to drawing at most 156, to the text 131, top of drawing to last control 400; window 1024
+  figures 8 lab states 272 page errors 0 []
+
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """The value of a choice that takes a ra
+   scrolls: PRE. """Planning with moves and whistles: the
+   scrolls: PRE. """Looking inside an option never change
+   scrolls: PRE. """How long a dog that chooses at random
+   scrolls: PRE. """Q-learning in the four fields: better
+   scrolls: PRE. """The tables of the lesson, from the sa
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (14) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (10) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (9) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (13) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (14) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (9) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 37, to the text 8, top of drawing to last control 266; window 900
+  lab 1: control to drawing at most 141, to the text 131, top of drawing to last control 471; window 900
+  lab 2: control to drawing at most 66, to the text 60, top of drawing to last control 400; window 900
+  lab 3: control to drawing at most 85, to the text 60, top of drawing to last control 329; window 900
+  figures 8 lab states 272 page errors 0 []
+
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (14) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (10) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (10) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (13) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (14) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (10) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 357, to the text 299, top of drawing to last control 627; window 844
+  lab 1: control to drawing at most 467, to the text 447, top of drawing to last control 841; window 844
+  lab 2: control to drawing at most 402, to the text 390, top of drawing to last control 784; window 844
+  lab 3: control to drawing at most 396, to the text 310, top of drawing to last control 686; window 844
+  figures 8 lab states 272 page errors 0 []
+
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. """The value of a choice that takes a ra
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (27) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (21) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (21) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (28) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (27) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (22) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 357, to the text 299, top of drawing to last control 815; window 1024
+  lab 1: control to drawing at most 374, to the text 354, top of drawing to last control 1034; window 1024
+  lab 2: control to drawing at most 318, to the text 306, top of drawing to last control 986; window 1024
+  lab 3: control to drawing at most 311, to the text 262, top of drawing to last control 800; window 1024
+  figures 8 lab states 272 page errors 0 []
+
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. """The value of a choice that takes a ra
+   scrolls: PRE. """Planning with moves and whistles: the
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+   scrolls: PRE. GAMMA = 0.95
+
+
+def target(row, Q, goal):
+  FIG stroke through "w" (27) in The fields with a way of 15 steps from r
+  FIG stroke through "s" (21) in The fields with a way of 15 steps from r
+  FIG stroke through "n" (21) in The fields with a way of 17 steps from r
+  FIG stroke through "e" (28) in The fields with a way of 17 steps from r
+  FIG stroke through "w" (27) in The fields with a way of 19 steps from r
+  FIG stroke through "s" (22) in The fields with a way of 19 steps from r
+  lab 0: control to drawing at most 357, to the text 299, top of drawing to last control 815; window 900
+  lab 1: control to drawing at most 374, to the text 354, top of drawing to last control 1034; window 900
+  lab 2: control to drawing at most 225, to the text 213, top of drawing to last control 893; window 900
+  lab 3: control to drawing at most 311, to the text 262, top of drawing to last control 800; window 900
+  figures 8 lab states 272 page errors 0 []
+

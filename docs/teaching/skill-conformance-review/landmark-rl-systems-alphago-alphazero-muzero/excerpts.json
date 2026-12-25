@@ -1,0 +1,7 @@
+["trace", "look_ahead.stdout.txt", "Position P", "Hunch: before"]
+["future", "future_numbers.stdout.txt", "4707 boards", "Three boards"]
+["wrong", "future_numbers.stdout.txt", "Search with wrong", null]
+["oneRun", "one_run.stdout.txt", "A seed", null]
+["compare", "compare_runs.stdout.txt", "Network alone", "What the runs met"]
+["ten", "practice_ten.stdout.txt", "8093", null]
+["ties", "ties.stdout.txt", "share_best /", "only the chances"]

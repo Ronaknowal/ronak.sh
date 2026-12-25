@@ -1,0 +1,56 @@
+{
+  "topicId": "rl-environment-contracts-termination-evaluation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/rl-environment-contracts-termination-evaluation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T20:15:18.407713+00:00",
+      "manuscript": "src/learn/data/topics/rl-contracts.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/rl-contracts-reading-flow/RlcFigures.jsx",
+      "files": {
+        "src/learn/data/topics/rl-contracts.jsx": "c411ec006f9a076ab3414273a221bf62a9bac8504bd1bba27722b24bc058447a",
+        "src/learn/components/lesson-labs/rl-contracts-reading-flow/RlcShared.jsx": "29f7c25bb7f4619703cbefa3e4c8f55adce08a3cfa1c15f6856ea97bb48f1b14",
+        "src/learn/components/lesson-labs/rl-contracts-reading-flow/RlcFigures.jsx": "0821a6b35253441a2d2bbac015c52e6b893e0c53d558450a3c46981f3aaa77b7",
+        "src/learn/components/lesson-labs/rl-contracts-reading-flow/RlcLabs.jsx": "a443fcac627ea4c5829d63c5e514f3d6c406adb3a0d67eeb12ab910473fdef89",
+        "src/learn/components/lesson-labs/rl-contracts-reading-flow/rl-contracts-reader.css": "6ab40c49ce4d589f9ffd1b7be3b6f661432c49ff26bed04be63492f1aa6ba6e6",
+        "src/learn/data/rl-contracts-models.js": "d5bfd40f3a5e22351786af61731d8042b54a0436110f35c37f997f225a83486a",
+        "public/learn-code/rl-contracts/README.md": "2613ac9c64da4693ad4913f39267e947ce4860c36f23c17ad71fd322c7ac3c92",
+        "public/learn-code/rl-contracts/autoreset.py": "f8b1647e62157e05d4c0dda0dffee6f02363f2a2031ea3ba7da99ed1b0930fa5",
+        "public/learn-code/rl-contracts/autoreset.py.stdout.txt": "e1dccaca62205d856a886845dbfae2cf58170d785aa8f81432bf8454b47590c7",
+        "public/learn-code/rl-contracts/cartpole.py": "03c24c3dbbd6dcadfbeefdaa03eb30aa5f76533f669841d2aa2de5db663fc4e9",
+        "public/learn-code/rl-contracts/cartpole.py.stdout.txt": "7bde9a2471c9c564d7e86a0a5ba3b2cd454a95afa66690950dba47173ef01f87",
+        "public/learn-code/rl-contracts/clock.py": "9966ef7dd4a4202bfbc3943891e3dd44031419d4a01f1e4425967f495345b36e",
+        "public/learn-code/rl-contracts/clock.py.stdout.txt": "e0d9ca55ce2c21fdc026d299535d5811fb1db03005d12b4f997494e05d6b2ea3",
+        "public/learn-code/rl-contracts/compare.py": "e7dacbbe9cbf82f846c7facf24c1e7177f8e5be754d4b89b511ba334ba8efb73",
+        "public/learn-code/rl-contracts/courier_grid.py": "544412e2c40297f76484f0268199dc57e857477f7a28fd8791abb3ca2c88e76b",
+        "public/learn-code/rl-contracts/data-provenance.md": "9a92e8da1014e1f2cf11f65de83df0509a8a5070e8317ea13fb979e7f88a4126",
+        "public/learn-code/rl-contracts/dock.py": "6b574e207346f4004fd82eb4bb8df6e3628b4b50e7fe6486183ba987baf8c187",
+        "public/learn-code/rl-contracts/dock.py.stdout.txt": "6f5163a94d2e767a8f4d4c1683437bcae7715c391fa8afe48ea50148f1dca9fd",
+        "public/learn-code/rl-contracts/mask.py": "a76eed511959a77db32c30cd0e0d00ee4080b847f5006eba3733a7ba43c61b98",
+        "public/learn-code/rl-contracts/mask.py.stdout.txt": "7d72dfabaf1b433a938f003784995632a1bca251686f47a4c46983e8265462b5",
+        "public/learn-code/rl-contracts/paired-scores.json": "1a1d70358b46f0e20072abc96b0a391f54f29598273f8027c0aa58c06689241d",
+        "public/learn-code/rl-contracts/paired.py": "8f004aeefb8f35aad7d54f2f8d6580bddcb22530bd1afbc091805beb3bac95c5",
+        "public/learn-code/rl-contracts/paired.py.stdout.txt": "408021f6f4622cf5bb80237165ba1da80e6813ec5a3b7020f07326f348c13374",
+        "public/learn-code/rl-contracts/pendulum.py": "8acc81a1bec25b786cfa6b637ea0b826c4f726c305e0afc9f70d63f5a514523c",
+        "public/learn-code/rl-contracts/pendulum.py.stdout.txt": "5f49ca96c0ebb5cbb74950d43066e4121f6a06e20c5fee866a346100e5e53fcc",
+        "public/learn-code/rl-contracts/report.py": "85d85ec909ef96709328e75f9c58d11914c73df499b3a3aa679914239d63bd70",
+        "public/learn-code/rl-contracts/report.py.stdout.txt": "6bfd475a75134f1ae6b3f3d9908f8f365843ca6dbb787e639034a42714013297",
+        "public/learn-code/rl-contracts/scores.json": "7681fc7e98068e7c014e1692addb15df3dd6da40a818cedd0528a288e3364a81",
+        "public/learn-code/rl-contracts/seeds.py": "57c1c4dfbb6818c213b7465740f21f3daa20e4a4b85e3ac0b6575823317c38af",
+        "public/learn-code/rl-contracts/seeds.py.stdout.txt": "98cf45f1f88c6b79a0e2ed013c8c95bc41836c02106fc2baeb69ac024105b24d",
+        "public/learn-code/rl-contracts/tasks.py": "8e09d9979ff59f2027a938975ae59b3c019c7294a81a8a98f0e25cabe547380b",
+        "public/learn-code/rl-contracts/tasks.py.stdout.txt": "5ddf4a9cfc038a958a63c7273574379e7075a4416b8242ec75445ea9367f72d6",
+        "public/learn-code/rl-contracts/test_cartpole.py": "14995d89d5bf618d02ce4b07066bc8f4f96e249ee555e570a6cd9dfadfc4f0a7",
+        "public/learn-code/rl-contracts/test_dock.py": "0e634385f711c0649d07d60052caca6ebe1976318ebf757363722270a8b46357",
+        "public/learn-code/rl-contracts/test_pendulum.py": "24ccf4d7cf18cbc18057b8b70327a6be3e283df53b669335f7762de29ec09706",
+        "public/learn-code/rl-contracts/test_report.py": "5686ee38076d5f63214b9fafdc91025543301c74a08b057066ee521ccb7913f6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

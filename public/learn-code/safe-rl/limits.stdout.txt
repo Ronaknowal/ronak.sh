@@ -1,0 +1,21 @@
+policy                            pallets   mean  P(3+)  worst 10%   jam
+best under mean 0.5 (coin)         11.907  0.500   4.2%      2.50    3.9%
+coin per shift: fast or slow        7.236  0.500  10.9%      4.29    8.3%
+fast, slow while swinging          12.062  0.891   4.8%      2.54    0.0%
+fast, wait while swinging          11.058  0.231   0.1%      1.20    0.0%
+always fast                        14.509  3.441  74.8%      6.16   57.4%
+always slow                         6.000  0.000   0.0%      0.00    0.0%
+
+most pallets when 3 or more knocks may happen in at most this share of shifts:
+    0%:   9.80 pallets, 0.33 knocks on average
+    1%:  11.96 pallets, 0.81 knocks on average
+    5%:  12.36 pallets, 0.99 knocks on average
+
+a jam ends the shift. Leave its own cost of 3 out, and plan for 0.5:
+  believed 0.500 knocks, true 0.820, jams 10.7% (counted rightly: 3.9%)
+only 3 of 6 lifts recorded, value after the cut set to 0:
+  fast, slow while swinging: seen 0.33, true 0.89
+
+shields: best policy for pallets under each (knocks, jams)
+  no fast while swinging    misses   0%: 0.891,  0.0%   misses  10%: 1.114,  4.9%   misses  30%: 1.560, 14.8%   misses 100%: 3.137, 49.8%
+  only wait while swinging  misses   0%: 0.231,  0.0%   misses  10%: 0.495,  4.7%   misses  30%: 1.053, 14.7%   misses 100%: 3.137, 49.8%

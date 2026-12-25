@@ -1,0 +1,11 @@
+three stored steps, gamma 0.5, lambda 0.9
+one step only                    2.0000
+all three actions greedy         2.6863
+second action was a random one   2.0000
+third action was a random one    1.7750
+uncut three-step return          2.1250
+
+greedy actions in a row, on average, with 18 actions
+exploration chance 0.4      1.6
+exploration chance 0.1      9.6
+exploration chance 0.01   104.9

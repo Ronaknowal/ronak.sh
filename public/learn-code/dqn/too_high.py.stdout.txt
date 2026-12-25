@@ -1,0 +1,5 @@
+mean of the next value used in the target (truth: 0)
+ K   plain   double: corr 0   0.5    0.8    1
+ 2    0.56    -0.00   0.28   0.45   0.56
+ 4    1.03     0.00   0.51   0.82   1.03
+18    1.82    -0.00   0.91   1.46   1.82

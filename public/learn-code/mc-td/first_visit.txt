@@ -1,0 +1,15 @@
+walk, 19 states: a state that is visited is visited 7.5 times in the episode
+  full return   step  median  middle half      minus every visit  minus TD(0)
+  every visit  0.023   0.477  0.443 to 0.519   +0.000 to +0.000   +0.119 to +0.136
+  first visit  0.285   0.372  0.327 to 0.428   -0.109 to -0.095   +0.016 to +0.035
+  TD(0)        0.658   0.356  0.349 to 0.367   -0.136 to -0.119   +0.000 to +0.000
+walk, 5 states: a state that is visited is visited 2.4 times in the episode
+  full return   step  median  middle half      minus every visit  minus TD(0)
+  every visit  0.053   0.400  0.362 to 0.441   +0.000 to +0.000   +0.168 to +0.182
+  first visit  0.187   0.341  0.289 to 0.389   -0.062 to -0.049   +0.113 to +0.125
+  TD(0)        0.285   0.218  0.195 to 0.254   -0.182 to -0.168   +0.000 to +0.000
+courier grid: a state that is visited is visited 1.5 times in the episode
+  full return   step  median  middle half      minus every visit  minus TD(0)
+  every visit  0.123   1.661  1.536 to 1.914   +0.000 to +0.000   -0.028 to +0.050
+  first visit  0.123   1.689  1.561 to 1.849   -0.043 to +0.011   -0.033 to +0.024
+  TD(0)        0.285   1.663  1.521 to 1.887   -0.050 to +0.028   +0.000 to +0.000

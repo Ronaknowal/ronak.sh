@@ -1,0 +1,69 @@
+Middle-half mean over ten runs with a 95% interval over runs. Share of the best return.
+
+1,000 stored steps, 3,000 updates
+arm                    step size  last update            mean of the checks     camera moved           silent units of 82
+true state             0.001      0.649 [0.607, 0.717]   0.605 [0.566, 0.653]   -                          -
+untrained              0.001      0.186 [0.162, 0.205]   0.192 [0.176, 0.205]   0.092 [0.076, 0.102]       2
+plain                  0.003      0.304 [0.257, 0.374]   0.261 [0.231, 0.317]   0.136 [0.119, 0.160]      20
+shift                  0.001      0.633 [0.513, 0.757]   0.339 [0.268, 0.416]   0.518 [0.407, 0.625]      16
+shift, batch 64        0.003      0.787 [0.691, 0.911]   0.544 [0.480, 0.630]   0.704 [0.623, 0.818]      31
+DrQ                    0.001      0.689 [0.565, 0.812]   0.442 [0.370, 0.502]   0.550 [0.447, 0.654]       8
+shift + matching 0.1   0.003      0.261 [0.197, 0.325]   0.239 [0.184, 0.301]   0.244 [0.181, 0.307]       6
+mirror                 0.001      0.256 [0.209, 0.290]   0.222 [0.186, 0.260]   0.101 [0.092, 0.120]       8
+mirror and exchange    0.001      0.501 [0.454, 0.580]   0.410 [0.374, 0.488]   0.141 [0.117, 0.164]       7
+
+pictures that the run never met (mirror arms: nor their mirror image): share of right buttons
+arm                    right                  right minus guessing
+true state             0.870 [0.835, 0.901]   +0.459 [+0.423, +0.490]   sees
+untrained              0.430 [0.392, 0.487]   +0.019 [-0.019, +0.075]   not settled
+plain                  0.535 [0.488, 0.612]   +0.123 [+0.075, +0.201]   sees
+shift                  0.844 [0.760, 0.905]   +0.431 [+0.348, +0.491]   sees
+shift, batch 64        0.917 [0.855, 0.970]   +0.505 [+0.444, +0.555]   sees
+DrQ                    0.854 [0.794, 0.911]   +0.442 [+0.382, +0.500]   sees
+shift + matching 0.1   0.650 [0.517, 0.758]   +0.240 [+0.103, +0.347]   sees
+mirror                 0.422 [0.375, 0.486]   +0.017 [-0.035, +0.084]   not settled
+mirror and exchange    0.571 [0.491, 0.650]   +0.162 [+0.077, +0.246]   sees
+guessing: 0.412; unmet pictures per run: 284 to 349 of 600
+mirror arms: guessing 0.407; unmet 149 to 243
+
+paired differences, last update
+shift                  minus plain            +0.326 [+0.225, +0.408]    helps
+mirror and exchange    minus mirror           +0.263 [+0.205, +0.318]    helps
+mirror and exchange    minus plain            +0.194 [+0.160, +0.242]    helps
+mirror                 minus plain            -0.062 [-0.110, -0.024]    hurts
+DrQ                    minus shift            +0.051 [-0.022, +0.163]    not settled
+DrQ                    minus shift, batch 64  -0.118 [-0.208, +0.012]    not settled
+shift, batch 64        minus shift            +0.134 [+0.057, +0.289]    helps
+shift + matching 0.1   minus shift            -0.347 [-0.482, -0.242]    hurts
+untrained              minus plain            -0.116 [-0.183, -0.079]    hurts
+looked at afterwards: shift, batch 64 minus true state +0.110 [+0.023, +0.233] helps
+looked at afterwards: shift, camera moved minus still -0.113 [-0.146, -0.073] hurts
+
+run after the review, seeds 4000 to 4009: the weight that did best of all on the tuning seeds
+shift + matching 0.003, step size 0.003: 0.625 [0.503, 0.739]   shift: 0.576 [0.491, 0.671]
+difference -0.012 [-0.095, +0.183] not settled
+
+encoder swap: encoder kept, new head, same stored steps, no changed pictures
+untrained              0.186 [0.162, 0.205]   minus plain -0.073 [-0.150, -0.004]    hurts
+plain                  0.277 [0.201, 0.329]   
+shift                  0.461 [0.335, 0.587]   minus plain +0.215 [+0.124, +0.292]    helps
+mirror and exchange    0.354 [0.316, 0.414]   minus plain +0.087 [+0.042, +0.156]    helps
+
+amount of data, settings chosen at 1,000 steps
+  500 steps: plain 0.178 [0.161, 0.205]   shift 0.428 [0.362, 0.477]   difference +0.238 [+0.182, +0.289] helps
+ 1000 steps: plain 0.304 [0.257, 0.374]   shift 0.633 [0.513, 0.757]   difference +0.326 [+0.225, +0.408] helps
+ 3000 steps: plain 0.651 [0.616, 0.709]   shift 0.644 [0.444, 0.818]   difference -0.010 [-0.268, +0.179] not settled
+shift with 500 minus plain with 1000: +0.109 [+0.040, +0.184] helps
+shift with 1000 minus plain with 3000: -0.033 [-0.168, +0.091] not settled
+
+while playing, 6,000 steps
+arm                    step size  last update            mean of the checks     camera moved
+true state             0.003      1.000 [0.998, 1.000]   0.862 [0.811, 0.893]   -
+plain                  0.001      0.883 [0.809, 0.925]   0.588 [0.548, 0.623]   0.164 [0.138, 0.202]
+shift                  0.003      0.935 [0.785, 0.990]   0.493 [0.410, 0.550]   0.803 [0.621, 0.908]
+true state  after 1,000 to 6,000 steps: 0.726  0.656  0.851  0.994  1.000  1.000
+plain       after 1,000 to 6,000 steps: 0.222  0.395  0.537  0.694  0.792  0.883
+shift       after 1,000 to 6,000 steps: 0.134  0.218  0.280  0.573  0.837  0.935
+shift minus plain, last update         +0.066 [-0.087, +0.120]    not settled
+shift minus plain, mean of the checks  -0.089 [-0.163, -0.040]    hurts
+shift minus plain, camera moved        +0.625 [+0.466, +0.704]    helps

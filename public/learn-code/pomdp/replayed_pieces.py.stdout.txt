@@ -1,0 +1,24 @@
+beliefs: mean gap after a zero start, true belief 0.944 (three flashes north before the piece)
+readings or steps replayed       0     1     2     3     4     5     6     7     8
+at the lamp                  0.444 0.340 0.264 0.206 0.161 0.126 0.099 0.078 0.061
+on the road                  0.444 0.400 0.360 0.324 0.291 0.262 0.236 0.212 0.191
+on the road, no swaps        0.444 0.444 0.444 0.444 0.444 0.444 0.444 0.444 0.444
+
+networks: exact return if the memory is replaced where the road begins (ten runs)
+start of the piece        IQM      lowest   highest
+whole episode           8.482      7.866     8.498
+zero                   -6.366     -6.415    -4.079
+lead-in 1               8.235      7.676     8.299
+lead-in 2               8.347      7.705     8.370
+lead-in 3               8.405      7.010     8.419
+lead-in 4               8.440      6.953     8.455
+lead-in 5               8.459      7.158     8.473
+lead-in 6               8.470      7.399     8.487
+lead-in 7               8.473      7.616     8.481
+stored, step 0         -2.771     -6.415     8.417
+stored, step 50         8.137      2.836     8.470
+stored, step 100        8.374      5.593     8.492
+stored, step 150        8.379      5.650     8.498
+stored, step 250        8.479      7.866     8.498
+stored, step 350        8.482      7.866     8.498
+stored, step 400        8.482      7.866     8.498

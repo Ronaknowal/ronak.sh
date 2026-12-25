@@ -1,0 +1,16 @@
+chance that the porter stands still
+  no warning    walked before 0.009   stood before 0.346
+  warning seen  walked before 0.230   stood before 0.944
+copy looks at      agrees, porter's walks   agrees, own walk   walks into stones   needless stops   (200 steps)
+  the stones                    0.850                 0.850                4.9             25.1
+  its last move                 0.917                 0.836               32.8              0.0
+  both                          0.933                 0.836               32.8              0.0
+half the notes steer +1, half -1: least squares steers 0
+a porter who is right with chance 0.7 reaches the hut with chance 0.873
+copies of this porter, mean of 100 sets   commonest move   move drawn as noted
+    200 labels                        0.906                0.823
+   1000 labels                        0.989                0.871
+   5000 labels                        0.993                0.871
+right move 0.4, three others 0.2: is the commonest label right?
+   3 labels: 0.45
+  30 labels: 0.84

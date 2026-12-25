@@ -1,0 +1,10 @@
+1353 lines; cut into a month that no line leaves: none
+updates   V(0)   likeliest logged action, months 0 to 7 (S sells, > stores, F goes to a fair)
+      0   1.76   FFFFFFFF
+    500   1.21   SS>>>>SS
+   1000   1.54   >>>>>>>S
+   1500   1.83   >>>>>>>S
+   2000   1.83   >>>>>>>S
+   2500   1.91   >>>>>>>S
+   3000   1.85   >>>>>>>S
+V(0) of the table on the same notebook: 1.85

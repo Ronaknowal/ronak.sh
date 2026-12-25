@@ -1,0 +1,4 @@
+chance that a new place has the larger error; mean error new / known
+raw             median 0.50, runs 0.49 to 0.53; ratio 0.99
+divided by 255  median 0.50, runs 0.49 to 0.53; ratio 0.99
+whitened        median 0.99, runs 0.97 to 1.00; ratio 6.40

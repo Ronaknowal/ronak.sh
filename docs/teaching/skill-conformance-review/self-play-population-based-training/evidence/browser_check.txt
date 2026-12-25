@@ -1,0 +1,42 @@
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """Answer yesterday, the later half of t
+   scrolls: PRE. """Elo by hand, a circle, copies of a we
+  lab 0: control to drawing at most 127, to the text 112, top of drawing to last control 389; window 900
+  lab 1: control to drawing at most 75, to the text 60, top of drawing to last control 331; window 900
+  lab 2: control to drawing at most 33, to the text 8, top of drawing to last control 371; window 900
+  lab 3: control to drawing at most 85, to the text 73, top of drawing to last control 365; window 900
+  figures 13 lab states 1043 page errors 0 []
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. """Answer yesterday, the later half of t
+  lab 0: control to drawing at most 217, to the text 191, top of drawing to last control 709; window 900
+  lab 1: control to drawing at most 102, to the text 76, top of drawing to last control 582; window 900
+  lab 2: control to drawing at most 150, to the text 106, top of drawing to last control 796; window 900
+  lab 3: control to drawing at most 355, to the text 340, top of drawing to last control 886; window 900
+  figures 13 lab states 1043 page errors 0 []
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """Answer yesterday, the later half of t
+  lab 0: control to drawing at most 221, to the text 206, top of drawing to last control 483; window 844
+  lab 1: control to drawing at most 122, to the text 107, top of drawing to last control 378; window 844
+  lab 2: control to drawing at most 98, to the text 73, top of drawing to last control 436; window 844
+  lab 3: control to drawing at most 308, to the text 296, top of drawing to last control 589; window 844
+  figures 13 lab states 1043 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+  lab 0: control to drawing at most 279, to the text 261, top of drawing to last control 547; window 844
+  lab 1: control to drawing at most 133, to the text 115, top of drawing to last control 395; window 844
+  lab 2: control to drawing at most 118, to the text 90, top of drawing to last control 464; window 844
+  lab 3: control to drawing at most 385, to the text 378, top of drawing to last control 672; window 844
+  figures 13 lab states 1043 page errors 0 []
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """Answer yesterday, the later half of t
+   scrolls: PRE. """Elo by hand, a circle, copies of a we
+  lab 0: control to drawing at most 174, to the text 159, top of drawing to last control 436; window 1024
+  lab 1: control to drawing at most 75, to the text 60, top of drawing to last control 331; window 1024
+  lab 2: control to drawing at most 98, to the text 73, top of drawing to last control 436; window 1024
+  lab 3: control to drawing at most 261, to the text 249, top of drawing to last control 542; window 1024
+  figures 13 lab states 1043 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+  lab 0: control to drawing at most 272, to the text 246, top of drawing to last control 764; window 1024
+  lab 1: control to drawing at most 157, to the text 131, top of drawing to last control 637; window 1024
+  lab 2: control to drawing at most 150, to the text 106, top of drawing to last control 796; window 1024
+  lab 3: control to drawing at most 355, to the text 340, top of drawing to last control 886; window 1024
+  figures 13 lab states 1043 page errors 0 []

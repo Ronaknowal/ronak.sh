@@ -1,0 +1,10 @@
+ k  lines  v(0.50)  v(0.75)   wait while b(north) is between
+ 0     2     0.00    15.00   never
+ 1     4     8.00    15.00   0.292 and 0.708
+ 2     8    11.20    15.00   0.251 and 0.749
+ 3    14    12.48    15.94   0.226 and 0.774
+ 4    30    13.56    16.73   0.209 and 0.791
+ 5    58    14.46    17.27   0.196 and 0.804
+
+road = 0: best policy 17.0646 with 4.54 readings on average; told the open bridge at the lamp 30.00; no lamp 0.00
+road = 3: best policy 8.5001 with 4.41 readings on average; told the open bridge at the lamp 18.87; no lamp -3.00

@@ -1,0 +1,18 @@
+where the value of nine 0s and one 10 comes to rest (true mean 1)
+  eta  zeta  exact   drawn, weights divided by the buffer's largest, batch 32
+  0.0  0.0   1.00    1.00
+  0.6  0.0   2.02    2.02
+  0.6  0.4   1.66    1.66
+  0.6  1.0   1.00    1.00
+  1.0  0.0   2.50    2.50
+full correction (eta 0.6, zeta 1), by batch size and by whose largest weight divides
+  batch  1: largest in the batch 2.02, in the buffer 1.00
+  batch  4: largest in the batch 1.05, in the buffer 1.00
+  batch 32: largest in the batch 1.00, in the buffer 1.00
+
+updates until a chain of n correct choices is learned: median [lowest, highest] of 20 runs
+   n  stored   uniform                      prioritised, eta 0.6
+   4     30       355 [280, 640]               160 [130, 190]
+   6    126     1,700 [1,210, 2,410]           435 [390, 490]
+   8    510     7,035 [5,350, 9,390]         1,200 [1,050, 1,380]
+  10  2,046    28,625 [17,990, 42,000]       3,555 [3,250, 4,320]

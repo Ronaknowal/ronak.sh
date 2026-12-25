@@ -1,0 +1,13 @@
+small tree, leash 1
+V after yes 0.865, after until 1.434, at the start 1.189
+first word: yes 0.361, until 0.639
+after yes: END 0.916; after until: eight 0.881
+KL paid: first word 0.039, after yes 0.018, after until 0.209, together 0.267
+
+the pool, leash 0.5
+V at the start: 0.375706 from the last word back, 0.375706 from the list of 9,331 answers
+after nothing yes 0.48>0.66 open 0.19>0.15 until 0.10>0.11 eight 0.03>0.00 welcome 0.13>0.08 closed 0.06>0.00
+after yes     yes 0.00>0.01 open 0.48>0.52 until 0.18>0.26 eight 0.00>0.00 welcome 0.15>0.14 closed 0.00>0.00
+after until   yes 0.00>0.03 open 0.00>0.02 until 0.00>0.02 eight 0.98>0.91 welcome 0.00>0.01 closed 0.00>0.00
+an even chance for every next word: 3.7 words on average
+an even chance for every answer: 4.8 words on average

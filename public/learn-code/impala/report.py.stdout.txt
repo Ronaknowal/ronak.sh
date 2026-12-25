@@ -1,0 +1,81 @@
+LAG ON CARTPOLE. Mean score by step size, 20 tuning runs each (* = chosen)
+correction lag    0.0003   0.001   0.003    0.01    0.03
+none         0      229     241     300*    275     132 
+none        32      290     320*    289     132      84 
+policy      32      250     279*    265     153     122 
+vtrace      32      226     255     264*    134      83 
+none       128      255     256     283*    190     109 
+policy     128      249     246     301*    181     126 
+vtrace     128      190     216     235*    166     157 
+
+Fresh runs, evaluation return averaged over 10 checks
+correction lag  alpha runs  middle  95% interval   lowest  highest  last check at least 400
+none         0  0.003   40     306  [285, 325]       179      438       31
+none        32  0.001   40     314  [301, 330]       229      390       18
+policy      32  0.001   40     265  [252, 278]       136      367        5
+vtrace      32  0.003   40     231  [210, 257]        77      394        9
+none       128  0.003   40     312  [295, 327]       218      384       19
+policy     128  0.003   40     297  [281, 312]       125      399       23
+vtrace     128  0.003   40     248  [206, 280]        76      388       12
+the untrained networks: middle 10, highest 40
+
+The main question, 95% interval
+V-trace minus none at lag 32: -83 [-109, -55]
+All other differences, 99% intervals
+policy lag  32 minus none   lag  32: -49 [-75, -25]
+policy lag 128 minus none   lag 128: -14 [-44, +15]  not settled
+vtrace lag 128 minus none   lag 128: -63 [-123, -18]
+vtrace lag  32 minus policy lag  32: -34 [-67, +5]  not settled
+vtrace lag 128 minus policy lag 128: -49 [-108, -4]
+none   lag  32 minus none   lag   0: +9 [-21, +42]  not settled
+policy lag  32 minus none   lag   0: -41 [-71, -8]
+vtrace lag  32 minus none   lag   0: -74 [-111, -32]
+none   lag 128 minus none   lag   0: +6 [-27, +40]  not settled
+policy lag 128 minus none   lag   0: -8 [-42, +25]  not settled
+vtrace lag 128 minus none   lag   0: -58 [-117, -9]
+
+Runs at 400 or more in the last check, 95% intervals
+none   lag   0: 31 of 40 [62%, 88%]
+none   lag  32: 18 of 40 [31%, 60%]
+policy lag  32:  5 of 40 [5%, 26%]
+vtrace lag  32:  9 of 40 [12%, 38%]
+none   lag 128: 19 of 40 [33%, 63%]
+policy lag 128: 23 of 40 [42%, 71%]
+vtrace lag 128: 12 of 40 [18%, 45%]
+Differences in points of 100, 95% intervals
+none   lag  32 minus none   lag   0: -32 [-52, -12]
+none   lag 128 minus none   lag   0: -30 [-50, -10]
+policy lag  32 minus none   lag  32: -32 [-50, -12]
+vtrace lag  32 minus none   lag  32: -22 [-42, -2]
+policy lag 128 minus none   lag 128: +10 [-12, +32]  not settled
+vtrace lag 128 minus none   lag 128: -18 [-38, +2]  not settled
+
+The tuning runs again: difference of the mean score to no correction at the same step size, 99% intervals
+lag  32, step 0.0003: policy -40 [-71, -7]  vtrace -64 [-99, -27]
+lag  32, step  0.001: policy -42 [-78, -7]  vtrace -65 [-102, -32]
+lag  32, step  0.003: policy -24 [-91, +45]  not settled  vtrace -25 [-87, +40]  not settled
+lag  32, step   0.01: policy +21 [-66, +106]  not settled  vtrace +2 [-77, +76]  not settled
+lag  32, step   0.03: policy +38 [-36, +124]  not settled  vtrace -1 [-50, +47]  not settled
+lag 128, step 0.0003: policy -6 [-37, +26]  not settled  vtrace -64 [-100, -30]
+lag 128, step  0.001: policy -10 [-39, +19]  not settled  vtrace -40 [-71, -9]
+lag 128, step  0.003: policy +18 [-40, +72]  not settled  vtrace -49 [-105, +7]  not settled
+lag 128, step   0.01: policy -8 [-73, +57]  not settled  vtrace -24 [-98, +50]  not settled
+lag 128, step   0.03: policy +17 [-26, +60]  not settled  vtrace +47 [-23, +123]  not settled
+
+
+MORE POLES AT ONCE. Mean steps to a check of at least 400 (a miss counts as 204,800), 10 tuning runs each
+   8 poles   0.0003: 47,104  0.001: 41,984  0.003: 33,792*  0.01: 33,792  0.03: 138,240
+  64 poles   0.0003: 166,912  0.001: 82,944  0.003: 75,776  0.01: 51,200*  0.03: 86,016
+ 512 poles   0.0003: 204,800  0.001: 204,800  0.003: 178,176  0.01: 128,000*  0.03: 143,360
+
+Fresh runs. The clock is SIMULATED: 12 ms to collect a piece, 2 ms + 0.02 ms per step to learn
+poles alpha runs updates  steps/ms   steps to success       simulated s          misses  mean score
+   8  0.003   20   2560      5.1   37,888 [27,648, 47,104]   7.4 [5.4, 9.2]      0      435
+  64   0.01   20    320     23.9   50,176 [39,936, 72,704]   2.1 [1.7, 3.0]      2      303
+ 512   0.01   20     40     44.0   101,376 [81,920, 139,264]   2.3 [1.9, 3.2]      4      206
+   8 poles: mean score over the whole budget 435 [424, 444]; never got there  0 of 20 [0%, 16%]
+  64 poles: mean score over the whole budget 303 [259, 345]; never got there  2 of 20 [3%, 30%]
+ 512 poles: mean score over the whole budget 206 [184, 228]; never got there  4 of 20 [8%, 42%]
+512 against 8: speed x 8.6; more steps +63488 [+41984, +102400]; simulated s -5.1 [-6.9, -2.9]; sooner by a factor 3.2 [2.1, 4.3]
+512 against 64: speed x 1.8; more steps +51200 [+23552, +89088]; simulated s +0.2 [-0.8, +1.1]  not settled; sooner by a factor 0.9 [0.6, 1.4]
+64 against 8: speed x 4.7; more steps +12288 [-1024, +37888]  not settled; simulated s -5.3 [-7.1, -3.2]; sooner by a factor 3.5 [2.2, 4.8]

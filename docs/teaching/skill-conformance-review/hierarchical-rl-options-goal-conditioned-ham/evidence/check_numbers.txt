@@ -1,0 +1,11 @@
+output of whistle_value.py ok
+output of options_plan.py ok
+output of look_inside.py ok
+output of first_arrival.py ok
+output of whistle_tables.py ok
+output of goal_order.py ok
+output of plank.py ok
+output of option_critic_exact.py ok
+slowest tenth [(np.float64(36150.00000000001), array([16235., 46650.])), (np.float64(9585.000000000004), array([ 8520., 11350.]))]
+spread of the end values 0.0034 option length [16.9 17.5 13.1] [2.  1.9 2. ]
+57 checked, 0 bad

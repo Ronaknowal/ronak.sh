@@ -4,7 +4,7 @@ Canonical topic ID: `mdps-bellman-equations-dynamic-programming`.
 
 ## 2026-09-11 — Preserve the information order when extending a one-step decision tree
 
-- Status: open.
+- Status: implemented 24 December 2026 in `src/learn/data/topics/mdp.jsx`; independent review outstanding. Information order and timing: sections 2 and 3. All 8 contingent two-hour plans, then the count for longer horizons: section 1. Compression to a Markov state and the finite recursion with its proof: section 4. Beliefs as the state: section 3 (the update is left to Partial Observability, Belief States & Recurrent Policies). Information before against after acting: section 3 (6.8, 7.0, 7.9). The six-item test is named in section 1 as a one-stage problem and linked, not solved again.
 - Origin: Mathematics53, [Decision Theory design](../DECISION-THEORY-LESSON-DESIGN.md), observation-then-action and contingent allocation branches.
 - Current destination: exact inventory says planned, individual design required. No complete source or verified MDP teaching is implied by its title.
 - Learning benefit: a learner who can choose an action using a fixed posterior should see precisely what changes when the action changes the next state, information and future choices. Do not treat repeated application of a one-step threshold as a derived optimal sequential policy.

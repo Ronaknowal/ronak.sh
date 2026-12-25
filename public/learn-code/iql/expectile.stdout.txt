@@ -1,0 +1,4 @@
+values 0, 1, 5         0.2    0.5    0.6    0.7    0.8    0.9   0.95   0.99
+expectile            1.000  2.000  2.429  2.923  3.500  4.182  4.571  4.911
+quantile                 0      1      1      5      5      5      5      5
+5 replaced by 50, level 0.8: expectile 33.5; the median is still 1

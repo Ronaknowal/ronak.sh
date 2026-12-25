@@ -1,0 +1,67 @@
+Q [{(0, 0): '569/80', (1, 0): '21/8', (0, 1): '18/5', (1, 1): '18/5'}, {(0, 0): '21/4', (1, 0): '1/2', (0, 1): '2', (1, 1): '2'}, {(0, 0): '4', (1, 0): '1', (0, 1): '-1', (1, 1): '-1'}]
+V [{0: '641/100', 1: '537/160'}, {0: '23/5', 1: '13/8'}, {0: '3', 1: '-1/2'}, {0: '0', 1: '0'}]
+grun wrun wrun [4, 1, 1] 6 pb 9/64 0.140625 w ['8/5', '8/15', '8/45'] 0.17777777777777778
+gsvc gsvc grun [-1, -1, 4] 2 pb 1/8 0.125 w ['2/5', '4/25', '32/125'] 0.256
+gsvc gsvc gsvc [-1, -1, -1] -3 pb 1/8 0.125 w ['2/5', '4/25', '8/125'] 0.064
+gsvc grun wrun [-1, 4, 1] 4 pb 3/32 0.09375 w ['2/5', '16/25', '16/75'] 0.21333333333333335
+grun gsvc grun [4, -1, 4] 7 pb 1/16 0.0625 w ['8/5', '16/25', '128/125'] 1.024
+grun gsvc gsvc [4, -1, -1] 2 pb 1/16 0.0625 w ['8/5', '16/25', '32/125'] 0.256
+gsvc grun grun [-1, 4, 4] 7 pb 1/16 0.0625 w ['2/5', '16/25', '128/125'] 1.024
+gsvc grun gsvc [-1, 4, -1] 2 pb 1/16 0.0625 w ['2/5', '16/25', '32/125'] 0.256
+grun grun wrun [4, 4, 1] 9 pb 3/64 0.046875 w ['8/5', '64/25', '64/75'] 0.8533333333333334
+grun wrun wsvc [4, 1, -1] 4 pb 3/64 0.046875 w ['8/5', '8/15', '8/5'] 1.6
+grun grun grun [4, 4, 4] 12 pb 1/32 0.03125 w ['8/5', '64/25', '512/125'] 4.096
+grun grun gsvc [4, 4, -1] 7 pb 1/32 0.03125 w ['8/5', '64/25', '128/125'] 1.024
+grun wsvc grun [4, -1, 4] 7 pb 1/32 0.03125 w ['8/5', '24/5', '192/25'] 7.68
+grun wsvc gsvc [4, -1, -1] 2 pb 1/32 0.03125 w ['8/5', '24/5', '48/25'] 1.92
+gsvc grun wsvc [-1, 4, -1] 2 pb 1/32 0.03125 w ['2/5', '16/25', '48/25'] 1.92
+grun grun wsvc [4, 4, -1] 7 pb 1/64 0.015625 w ['8/5', '64/25', '192/25'] 7.68
+sum p 1 Ew 1
+horizon: Ew2, ESS frac, sd IS, PD, DR exactQ
+1 3.0 1.36 0.735 3.4 3.4 0.0
+2 4.6 2.473 0.404 6.853 5.293 1.98
+3 6.41 3.863 0.259 13.558 8.279 2.378
+4 8.1885 6.515 0.153 22.686 11.939 3.564
+5 9.971725 10.565 0.095 36.315 16.892 4.552
+6 11.75424125 17.479 0.057 55.403 23.17 6.074
+7 13.5368638125 28.621 0.035 82.389 31.276 7.806
+8 15.319470428125 47.113 0.021 119.915 41.588 10.128
+spectral radius 1.6431722490589131
+Ew2 T 3 3.8630684444444445
+Ew2 T 5 10.565094665797531
+Ew2 T 10 127.14846738654063
+Ew2 T 20 18242.07027307444
+Ew2 T 30 2617610.1047429848
+true beta zero 6.41 8.279242021129981
+true beta rough R*left 6.41 7.631349815072036
+true beta exact 6.41 2.377940285204824
+wrong 1/2 zero 6.33 None
+wrong 1/2 rough R*left 5.735 None
+wrong 1/2 exact 6.41 None
+rough V0 9.0
+1 ESS 1.0 {'raw': (np.float64(-2.527), np.float64(3.569), np.float64(4.373)), 'IS': (np.float64(0.114), np.float64(13.746), np.float64(13.746)), 'WIS': (np.float64(-2.527), np.float64(3.569), np.float64(4.373)), 'PD': (np.float64(0.035), np.float64(8.375), np.float64(8.375)), 'WPD': (np.float64(-2.527), np.float64(3.569), np.float64(4.373)), 'DRexact': (np.float64(-0.015), np.float64(2.379), np.float64(2.379)), 'DRrough': (np.float64(0.058), np.float64(7.626), np.float64(7.627))} P(IS>12) 0.08035
+5 ESS 2.68 {'raw': (np.float64(-2.514), np.float64(1.613), np.float64(2.987)), 'IS': (np.float64(0.053), np.float64(6.111), np.float64(6.111)), 'WIS': (np.float64(-0.754), np.float64(2.16), np.float64(2.288)), 'PD': (np.float64(0.051), np.float64(3.737), np.float64(3.737)), 'WPD': (np.float64(-0.349), np.float64(2.031), np.float64(2.061)), 'DRexact': (np.float64(-0.009), np.float64(1.07), np.float64(1.07)), 'DRrough': (np.float64(-0.022), np.float64(3.418), np.float64(3.418))} P(IS>12) 0.22725
+20 ESS 6.74 {'raw': (np.float64(-2.541), np.float64(0.801), np.float64(2.664)), 'IS': (np.float64(-0.014), np.float64(3.031), np.float64(3.031)), 'WIS': (np.float64(-0.207), np.float64(1.195), np.float64(1.213)), 'PD': (np.float64(-0.004), np.float64(1.843), np.float64(1.843)), 'WPD': (np.float64(-0.07), np.float64(1.152), np.float64(1.154)), 'DRexact': (np.float64(-0.001), np.float64(0.531), np.float64(0.531)), 'DRrough': (np.float64(0.008), np.float64(1.69), np.float64(1.69))} P(IS>12) 0.0506
+100 ESS 26.78 {'raw': (np.float64(-2.537), np.float64(0.359), np.float64(2.563)), 'IS': (np.float64(-0.004), np.float64(1.349), np.float64(1.349)), 'WIS': (np.float64(-0.033), np.float64(0.491), np.float64(0.492)), 'PD': (np.float64(-0.003), np.float64(0.824), np.float64(0.824)), 'WPD': (np.float64(-0.007), np.float64(0.518), np.float64(0.519)), 'DRexact': (np.float64(0.003), np.float64(0.237), np.float64(0.237)), 'DRrough': (np.float64(0.009), np.float64(0.767), np.float64(0.767))} P(IS>12) 5e-05
+1000 ESS 259.94 {'raw': (np.float64(-2.532), np.float64(0.115), np.float64(2.534)), 'IS': (np.float64(0.001), np.float64(0.417), np.float64(0.417)), 'WIS': (np.float64(-0.005), np.float64(0.151), np.float64(0.151)), 'PD': (np.float64(0.001), np.float64(0.257), np.float64(0.257)), 'WPD': (np.float64(-0.001), np.float64(0.166), np.float64(0.166)), 'DRexact': (np.float64(0.001), np.float64(0.075), np.float64(0.075)), 'DRrough': (np.float64(-0.001), np.float64(0.241), np.float64(0.241))} P(IS>12) 0.0
+--- loop
+beta 0.5 ratio c/beta 1.6 E(wG)^2 inf
+  n 100 ord median 1.56 mean 2.734 IQR [0.54 1.06 2.88 9.37] max 47.7 below 0.9 | wtd med 2.419 [1.54 4.89] below 0.95 top share 0.38
+  n 1000 ord median 2.662 mean 4.073 IQR [1.49 2.   3.9  9.72] max 109.6 below 0.8425 | wtd med 3.237 [2.4  6.16] below 0.8775 top share 0.21
+  n 10000 ord median 3.365 mean 4.487 IQR [2.47 2.88 4.3  8.14] max 53.6 below 0.8375 | wtd med 3.771 [3.16 6.41] below 0.8775 top share 0.142
+  n 100000 ord median 3.951 mean 4.809 IQR [3.21 3.57 4.69 7.83] max 103.0 below 0.82 | wtd med 4.184 [3.67 6.5 ] below 0.85 top share 0.073
+beta 0.75 ratio c/beta 1.0666666666666667 E(wG)^2 inf
+  n 100 ord median 3.725 mean 5.073 IQR [ 1.73  2.66  5.36 10.4 ] max 174.9 below 0.725 | wtd med 3.909 [2.63 7.6 ] below 0.77 top share 0.26
+  n 1000 ord median 4.423 mean 5.226 IQR [3.18 3.79 5.23 7.63] max 173.6 below 0.6975 | wtd med 4.503 [3.72 6.49] below 0.7325 top share 0.119
+  n 10000 ord median 4.712 mean 4.925 IQR [4.09 4.41 5.15 6.22] max 17.0 below 0.6675 | wtd med 4.766 [4.34 5.84] below 0.6925 top share 0.05
+  n 100000 ord median 4.899 mean 5.088 IQR [4.56 4.74 5.08 5.61] max 26.2 below 0.6325 | wtd med 4.908 [4.67 5.48] below 0.6575 top share 0.025
+beta 0.9 ratio c/beta 0.888888888888889 E(wG)^2 306.00000000000017
+  n 100 ord median 4.757 mean 5.016 IQR [3.17 4.08 5.65 7.69] max 16.5 below 0.5925 | wtd med 4.778 [3.64 6.9 ] below 0.615 top share 0.138
+  n 1000 ord median 4.985 mean 4.999 IQR [4.35 4.69 5.25 5.64] max 9.2 below 0.525 | wtd med 4.987 [4.5 5.5] below 0.5175 top share 0.041
+  n 10000 ord median 4.99 mean 4.999 IQR [4.77 4.89 5.1  5.27] max 5.8 below 0.5275 | wtd med 4.985 [4.82 5.21] below 0.5625 top share 0.011
+  n 100000 ord median 5.003 mean 5.002 IQR [4.92 4.97 5.04 5.09] max 5.2 below 0.48 | wtd med 5.001 [4.94 5.08] below 0.4875 top share 0.003
+21.806546688079834
+('g', 'run') q_pi 7.1125 1step E 7.1125 2step uncorrected 6.25 corrected 7.1125
+('w', 'run') q_pi 2.625 1step E 2.625 2step uncorrected 1.875 corrected 2.625
+('g', 'svc') q_pi 3.6 1step E 3.6 2step uncorrected 2.625 corrected 3.6
+('w', 'svc') q_pi 3.6 1step E 3.6 2step uncorrected 2.625 corrected 3.6

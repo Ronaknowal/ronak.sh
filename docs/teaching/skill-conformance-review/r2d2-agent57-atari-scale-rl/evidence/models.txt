@@ -1,0 +1,6 @@
+memory lab: 2460 states agree
+weights below 0.011: 11 above 0.29: 11
+tonight nights 60 rooms ever 9
+lifetime nights 60 rooms ever 14
+product nights 60 rooms ever 14
+ranking lab: 724 states agree; Agent57 first up to cap 2884 MuZero first from 3020

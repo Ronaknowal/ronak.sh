@@ -1,0 +1,12 @@
+porter's share of time in the hut 0.512, in the ravine 0.005, on the path 0.483
+dividing d(s, a) by the sum over a gives the porter's moves back: True
+shares 0.3 and 0.1: judge 0.75, pays difference 1.099, log -0.288, minus log 1.386
+judge always 0.5, pay -log(1 - judge): 11 steps 5.98, wandering for ever 13.86
+matching with the map, 400 rounds            hut   ravine  still walking   after 3 rounds: hut, ravine
+  difference  end as a place     0.993     0.007     0.000         0.993, 0.007
+  log         end as a place     0.993     0.007     0.000         0.982, 0.018
+  minus log   end as a place     0.993     0.007     0.000         0.991, 0.009
+  difference  end worth 0        0.993     0.007     0.000         0.715, 0.285
+  log         end worth 0        0.970     0.030     0.000         0.003, 0.997
+  minus log   end worth 0        0.065     0.073     0.862         0.781, 0.053
+visits of a calm day, matched on the wet path: hut 0.993

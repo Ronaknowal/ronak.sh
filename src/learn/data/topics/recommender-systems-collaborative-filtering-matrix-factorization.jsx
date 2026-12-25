@@ -743,7 +743,7 @@ function RecommenderContent() {
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression: scroll locally when needed"><MathBlock>{"\\mathbb E_{a\\sim\\pi_0,y\\mid a}\n\\left[\\frac{\\pi(a)}{\\pi_0(a)}y\\right]\n=\\sum_a\\pi(a)\\mathbb E[y\\mid a]."}</MathBlock></div>
 
-<Prose>{"This equality assumes the supplied positive logging probabilities correctly describe assignment and the conditional reward relation remains the one being assessed. If target mass is positive where logging mass is zero, the changed policy is not identified from those logs. A branch with both masses zero adds zero rather than an evaluated 0/0. The toy's reward chances were explicitly given; knowing them in the construction is different from having learned an unshown action's outcome from observational data."}</Prose>
+<Prose>{"This equality assumes the supplied positive logging probabilities correctly describe assignment and the conditional reward relation remains the one being assessed. If target mass is positive where logging mass is zero, the changed policy is not identified from those logs. A branch with both masses zero adds zero rather than an evaluated 0/0. The toy's reward chances were explicitly given; knowing them in the construction is different from having learned an unshown action's outcome from observational data."}{" "}<a href={"/learn/topic/on-policy-off-policy-importance-sampling#2-count-each-episode-as-often-as-the-new-policy-would-make-it"}>{"On-Policy, Off-Policy & Importance Sampling"}</a>{" carries this ratio over to episodes with several decisions."}</Prose>
 
 <FinitePolicyLogFigure />
 

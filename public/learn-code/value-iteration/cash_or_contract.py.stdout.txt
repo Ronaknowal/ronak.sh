@@ -1,0 +1,11 @@
+true worth: cash 10.00, contract 11.00
+sweep  change  contract worth so far  choice    true loss  bound: largest  bound: span
+    1  10.0000                  0.110  cash           1.00         1980.00       990.00
+    2  0.1089                  0.219  cash           1.00           21.56        10.78
+  100  0.0407                  6.974  cash           1.00            8.05         4.03
+  171  0.0199                  9.028  cash           1.00            3.94         1.97   <- change below 0.02
+  238  0.0102                  9.994  cash           1.00            2.01         1.01
+  239  0.0101                 10.004  contract       0.00            1.99         1.00
+  459  0.0011                 10.891  contract       0.00            0.22         0.11
+promise 'at most 0.99 lost', largest: stops at sweep 309, answer contract
+promise 'at most 0.99 lost', span   : stops at sweep 240, answer contract

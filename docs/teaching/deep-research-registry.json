@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1719,6 +1719,237 @@
       "completedOn": "2026-12-24",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/machine-translation-cross-lingual-transfer/review.md"
+    },
+    "on-policy-off-policy-importance-sampling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/on-policy-off-policy-importance-sampling/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/on-policy-off-policy-importance-sampling/review.md"
+    },
+    "simulation-environments": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/simulation-environments/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/simulation-environments/review.md"
+    },
+    "mdps-bellman-equations-dynamic-programming": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/mdps-bellman-equations-dynamic-programming/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/mdps-bellman-equations-dynamic-programming/review.md"
+    },
+    "exploration-vs-exploitation-greedy-ucb-thompson-sampling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/exploration-vs-exploitation-greedy-ucb-thompson-sampling/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/exploration-vs-exploitation-greedy-ucb-thompson-sampling/review.md"
+    },
+    "q-learning-sarsa": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/q-learning-sarsa/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/q-learning-sarsa/review.md"
+    },
+    "monte-carlo-temporal-difference-td-methods": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/monte-carlo-temporal-difference-td-methods/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/monte-carlo-temporal-difference-td-methods/review.md"
+    },
+    "partial-observability-belief-states-recurrent-policies": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/partial-observability-belief-states-recurrent-policies/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/partial-observability-belief-states-recurrent-policies/review.md"
+    },
+    "value-iteration-policy-iteration": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/value-iteration-policy-iteration/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/value-iteration-policy-iteration/review.md"
+    },
+    "ddpg-td3-continuous-action-spaces": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ddpg-td3-continuous-action-spaces/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ddpg-td3-continuous-action-spaces/review.md"
+    },
+    "dqn-rainbow-extensions": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/dqn-rainbow-extensions/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dqn-rainbow-extensions/review.md"
+    },
+    "reward-shaping-intrinsic-motivation-curiosity-rnd": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/reward-shaping-intrinsic-motivation-curiosity-rnd/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/reward-shaping-intrinsic-motivation-curiosity-rnd/review.md"
+    },
+    "trpo-trust-region-policy-optimization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/trpo-trust-region-policy-optimization/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/trpo-trust-region-policy-optimization/review.md"
+    },
+    "policy-gradient-methods-reinforce-a2c": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/policy-gradient-methods-reinforce-a2c/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/policy-gradient-methods-reinforce-a2c/review.md"
+    },
+    "ppo-proximal-policy-optimization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ppo-proximal-policy-optimization/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ppo-proximal-policy-optimization/review.md"
+    },
+    "rl-environment-contracts-termination-evaluation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/rl-environment-contracts-termination-evaluation/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rl-environment-contracts-termination-evaluation/review.md"
+    },
+    "a3c-impala-scalable-distributed-rl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/a3c-impala-scalable-distributed-rl/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/a3c-impala-scalable-distributed-rl/review.md"
+    },
+    "baselines-advantage-estimation-gae": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/baselines-advantage-estimation-gae/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/baselines-advantage-estimation-gae/review.md"
+    },
+    "sac-soft-actor-critic-maximum-entropy-rl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/sac-soft-actor-critic-maximum-entropy-rl/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sac-soft-actor-critic-maximum-entropy-rl/review.md"
+    },
+    "distributional-rl-c51-qr-dqn-iqn": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/distributional-rl-c51-qr-dqn-iqn/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/distributional-rl-c51-qr-dqn-iqn/review.md"
+    },
+    "r2d2-agent57-atari-scale-rl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/r2d2-agent57-atari-scale-rl/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/r2d2-agent57-atari-scale-rl/review.md"
+    },
+    "representation-learning-for-rl-curl-drq-data-augmentation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/representation-learning-for-rl-curl-drq-data-augmentation/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/representation-learning-for-rl-curl-drq-data-augmentation/review.md"
+    },
+    "hierarchical-rl-options-goal-conditioned-ham": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/hierarchical-rl-options-goal-conditioned-ham/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hierarchical-rl-options-goal-conditioned-ham/review.md"
+    },
+    "model-based-rl-dreamer-muzero-world-models": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/model-based-rl-dreamer-muzero-world-models/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/model-based-rl-dreamer-muzero-world-models/review.md"
+    },
+    "iql-implicit-q-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/iql-implicit-q-learning/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/iql-implicit-q-learning/review.md"
+    },
+    "safe-rl-constrained-mdps": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/safe-rl-constrained-mdps/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/safe-rl-constrained-mdps/review.md"
+    },
+    "multi-agent-rl-marl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/multi-agent-rl-marl/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multi-agent-rl-marl/review.md"
+    },
+    "self-play-population-based-training": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/self-play-population-based-training/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/self-play-population-based-training/review.md"
+    },
+    "inverse-rl-imitation-learning-gail-dagger-bc": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/inverse-rl-imitation-learning-gail-dagger-bc/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/inverse-rl-imitation-learning-gail-dagger-bc/review.md"
+    },
+    "landmark-rl-systems-alphago-alphazero-muzero": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/landmark-rl-systems-alphago-alphazero-muzero/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/landmark-rl-systems-alphago-alphazero-muzero/review.md"
+    },
+    "sim-to-real-transfer-domain-randomization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/sim-to-real-transfer-domain-randomization/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sim-to-real-transfer-domain-randomization/review.md"
+    },
+    "offline-rl-conservative-q-learning-cql": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/offline-rl-conservative-q-learning-cql/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/offline-rl-conservative-q-learning-cql/review.md"
+    },
+    "decision-transformer-sequence-modeling-for-rl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/decision-transformer-sequence-modeling-for-rl/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/decision-transformer-sequence-modeling-for-rl/review.md"
+    },
+    "learning-from-comparisons-reward-models-kl-control-over-optimization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/learning-from-comparisons-reward-models-kl-control-over-optimization/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/learning-from-comparisons-reward-models-kl-control-over-optimization/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

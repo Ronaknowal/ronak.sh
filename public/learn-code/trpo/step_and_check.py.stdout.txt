@@ -1,0 +1,36 @@
+g = [ 2.223 -0.262]   F = [[0.16, 0.00673], [0.00673, 0.00673]]
+round 1: x = (14.22, -1.68), left over 0.3487
+round 2: x = (16.21, -55.14), left over 0.0000
+
+direction    snow    ice   KL snow  KL ice  average   true change
+  step (+0.355, -0.042)
+slope g       0.263  0.255   0.0108  0.0083   0.0107    +0.837
+  step (+0.323, -1.097)
+F^-1 g        0.257  0.103   0.0089  0.0408   0.0102    +1.056
+
+Actual KL divided by the limit, one habit, full quadratic step
+old chance   up, 0.01  down, 0.01   up, 0.1   down, 0.1
+      0.50       1.00       1.00       0.97       0.97
+      0.20       1.07       0.93       1.21       0.79
+      0.05       1.22       0.83       1.89       0.58
+      0.01       1.67       0.66       5.89       0.35
+
+Search from 0.05, limit 0.05
+  try 1: 1.00 of the step, new chance 0.183, KL 0.0788, surrogate gain +2.31: shorten
+  try 2: 0.80 of the step, new chance 0.144, KL 0.0460, surrogate gain +1.62: keep
+Search from 0.47, limit 0.05
+  try 1: 1.00 of the step, new chance 0.626, KL 0.0498, surrogate gain +0.47: keep
+  true change in return: -0.38
+
+A throw aimed at 0: spread 1, mean 0.05, reward -(landing point)^2, limit 0.01
+  1.00 of the step: mean -0.0914, KL 0.0100, change in average reward -0.0059
+  0.80 of the step: mean -0.0631, KL 0.0064, change in average reward -0.0015
+  0.64 of the step: mean -0.0405, KL 0.0041, change in average reward +0.0009
+
+The same limit in two sets of coordinates: old chance 0.05, limit 0.05
+  step in the chance  new chance 0.119, actual KL / limit 0.56
+  step in the logit   new chance 0.183, actual KL / limit 1.58
+
+Updates with limit 0.01 and the check, one habit
+  from 0.2: passes 0.5 after 6 updates; updates 21 to 30 stay between 0.47 and 0.52
+  from 0.9: passes 0.5 after 8 updates; updates 21 to 30 stay between 0.47 and 0.52

@@ -1,0 +1,4 @@
+124 cells, 8 whistles
+from D to gate s: 15 steps, value of the start 0.4877
+from D to trough: 19 steps, value of the start 0.3972
+the whistle north-west to gate w from D ends in (6, 4) after 8 steps

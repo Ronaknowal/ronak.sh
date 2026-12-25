@@ -1,0 +1,33 @@
+step size 0.5 for all
+  SARSA           step 0.5
+    training return, episodes 401 to 500: middle mean -25.1, middle half -27.6 to -23.1, mean -26.8; all 500 episodes: mean -36.4
+    exact training return of the last table: middle mean -23.0
+    exploration off, runs per road: edge 0, middle 4, top 795, longer 56, never arrives 145
+  expected SARSA  step 0.5
+    training return, episodes 401 to 500: middle mean -20.5, middle half -22.1 to -19.2, mean -20.8; all 500 episodes: mean -28.0
+    exact training return of the last table: middle mean -20.8
+    exploration off, runs per road: edge 0, middle 1000, top 0, longer 0, never arrives 0
+  Q-learning      step 0.5
+    training return, episodes 401 to 500: middle mean -49.6, middle half -54.5 to -44.8, mean -49.9; all 500 episodes: mean -55.8
+    exact training return of the last table: middle mean -50.8
+    exploration off, runs per road: edge 1000, middle 0, top 0, longer 0, never arrives 0
+  expected SARSA minus SARSA, difference of middle means: 95% interval 4.3 to 4.9
+  SARSA minus Q-learning, difference of middle means: 95% interval 24.0 to 25.0
+each at its best step size
+  SARSA           step 0.5
+    training return, episodes 401 to 500: middle mean -25.2, middle half -27.9 to -23.2, mean -26.8; all 500 episodes: mean -36.5
+    exact training return of the last table: middle mean -23.3
+    exploration off, runs per road: edge 0, middle 4, top 773, longer 66, never arrives 157
+  expected SARSA  step 1.0
+    training return, episodes 401 to 500: middle mean -20.5, middle half -21.9 to -19.1, mean -20.6; all 500 episodes: mean -25.4
+    exact training return of the last table: middle mean -20.7
+    exploration off, runs per road: edge 0, middle 1000, top 0, longer 0, never arrives 0
+  Q-learning      step 0.9
+    training return, episodes 401 to 500: middle mean -50.2, middle half -54.8 to -45.9, mean -50.5; all 500 episodes: mean -54.8
+    exact training return of the last table: middle mean -50.8
+    exploration off, runs per road: edge 1000, middle 0, top 0, longer 0, never arrives 0
+  expected SARSA minus SARSA, difference of middle means: 95% interval 4.5 to 5.0
+  SARSA minus Q-learning, difference of middle means: 95% interval 24.5 to 25.5
+double Q-learning, step size 0.5 (section 9)
+    training return, episodes 401 to 500: middle mean -23.4, middle half -26.1 to -21.3
+    exploration off, runs per road: edge 3, middle 61, top 915, longer 11, never arrives 10

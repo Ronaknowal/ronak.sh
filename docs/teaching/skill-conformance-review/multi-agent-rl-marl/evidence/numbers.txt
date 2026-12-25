@@ -1,0 +1,37 @@
+epsilon   steady greedy pairs (Mira/Joss, worth)
+   0.00   backdrop/backdrop 11, wagon/wagon 7
+   0.05   backdrop/backdrop 11, wagon/wagon 7
+   0.10   backdrop/backdrop 11, wagon/stool 6
+   0.20   backdrop/backdrop 11, stool/stool 5
+   0.50   backdrop/backdrop 11, stool/stool 5
+   0.55   stool/stool 5
+
+2,000 runs of 3,000 rounds: worth of the final greedy pair
+learner       epsilon     11      7      6      5   other
+independent       0.1    122      0    185  1,692       1
+independent       0.3      0      0    148  1,851       1
+joint             0.1    536  1,464      0      0       0
+joint             0.3  2,000      0      0      0       0
+sum               0.1    285      0    127  1,588       0
+sum               0.3    128      0     51  1,820       1
+
+0.1 [[np.float64(11.0)], [np.float64(11.0)]]
+0.25 [[np.float64(11.0)], [np.float64(11.0)]]
+0.3 [[np.float64(11.0)], [np.float64(11.0), np.float64(0.0), np.float64(0.0), np.float64(5.0)]]
+cooks 9.1 4.859999999999999 8.975000000000001 2.1166666666666667
+0 corner 1.0 1.0 middle 0.42857142857142855 0.4285
+-10 corner 0.9375 0.9375 middle 1.0 1.0
+-30 corner 0.5769230769230769 0.5765 middle 1.0 1.0
+-100 corner 0.2459016393442623 0.2455 middle 1.0 1.0
+at or above the hand rule: [(2007, 3.53575)] of 160
+both batches {'all-seeing minus own view': np.float64(0.10872875000000026), 'shared minus separate': np.float64(-0.13022875000000012)}
+00 best step 0.001 {0.0003: 1.374, 0.001: 2.988, 0.003: 2.859, 0.01: 2.201}
+01 best step 0.001 {0.0003: 1.338, 0.001: 2.948, 0.003: 2.781, 0.01: 2.511}
+10 best step 0.01 {0.001: 3.022, 0.003: 2.836, 0.01: 3.128, 0.03: 2.749}
+11 best step 0.01 {0.001: 3.072, 0.003: 2.972, 0.01: 3.13, 0.03: 2.743}
+Miras with a better stranger 6
+30 texts, 0 missing
+credits [[3.75, -1.25], [-0.75, 0.25]] averages over B [0.0, 0.0]
+practice 4 fails as stated | first average 1.5
+credits [[2.0, -1.0], [-2.0, 1.0]] averages over B [-0.25, 0.25]
+practice 4 passes as stated | first average 0.0

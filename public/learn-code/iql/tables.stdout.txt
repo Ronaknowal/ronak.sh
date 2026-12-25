@@ -1,0 +1,38 @@
+barrels  arm              setting                              joined of 100     minus allowed actions   mean value from month 0
+  100  allowed_actions  min_share 0.2                      67 ( 57 to  76)                        1.77 (1.61 to 1.91), below 1 in 17
+  100  iql              tau_V 0.999, sharpness 3           57 ( 47 to  67)    -10 (-20 to +1)     1.50 (1.32 to 1.67), below 1 in 39
+  100  cql              c_cql 0.01                         54 ( 44 to  64)    -13 (-23 to -3)     1.44 (1.25 to 1.62), below 1 in 43
+  100  one_step         sharpness 0.3                       0 (  0 to   4)    -67 (-76 to -58)    0.94 (0.91 to 0.96), below 1 in 23
+  100  best_trips       share 0.5                           0 (  0 to   4)    -67 (-76 to -58)    1.00 (0.99 to 1.00), below 1 in 1
+  100  clone            none                                0 (  0 to   4)    -67 (-76 to -58)    0.94 (0.92 to 0.97), below 1 in 22
+  200  allowed_actions  min_share 0.2                      87 ( 79 to  93)                        2.08 (1.97 to 2.18), below 1 in 7
+  200  iql              tau_V 0.999, sharpness 1           82 ( 73 to  89)     -5 (-15 to +5)     2.01 (1.89 to 2.12), below 1 in 8
+  200  cql              c_cql 0.1                          53 ( 43 to  63)    -34 (-45 to -23)    1.43 (1.25 to 1.61), below 1 in 43
+  200  one_step         sharpness 0.3                       0 (  0 to   4)    -87 (-93 to -80)    0.96 (0.95 to 0.98), below 1 in 17
+  200  best_trips       share 0.3                           0 (  0 to   4)    -87 (-93 to -80)    1.00 (1.00 to 1.00), below 1 in 0
+  200  clone            none                                0 (  0 to   4)    -87 (-93 to -80)    0.96 (0.94 to 0.98), below 1 in 19
+  300  allowed_actions  min_share 0.2                      95 ( 89 to  98)                        2.21 (2.13 to 2.27), below 1 in 3
+  300  iql              tau_V 0.999, sharpness 1           89 ( 81 to  94)     -6 (-12 to +0)     2.11 (2.01 to 2.21), below 1 in 6
+  300  cql              c_cql 0.1                          71 ( 61 to  80)    -24 (-33 to -16)    1.76 (1.59 to 1.92), below 1 in 28
+  300  one_step         sharpness 0.3                       0 (  0 to   4)    -95 (-99 to -90)    0.98 (0.97 to 0.99), below 1 in 10
+  300  best_trips       share 0.1                           0 (  0 to   4)    -95 (-99 to -90)    0.86 (0.81 to 0.90), below 1 in 33
+  300  clone            none                                0 (  0 to   4)    -95 (-99 to -90)    0.98 (0.96 to 0.99), below 1 in 12
+ 1000  allowed_actions  min_share 0.2                     100 ( 96 to 100)                        2.29 (2.29 to 2.29), below 1 in 0
+ 1000  iql              tau_V 0.99, sharpness 1           100 ( 96 to 100)     +0 (+0 to +0)      2.29 (2.29 to 2.29), below 1 in 0
+ 1000  cql              c_cql 0.3                          99 ( 95 to 100)     -1 (-3 to +0)      2.27 (2.23 to 2.29), below 1 in 1
+ 1000  one_step         sharpness 0.3                       0 (  0 to   4)   -100 (-100 to -100)  1.00 (1.00 to 1.00), below 1 in 0
+ 1000  best_trips       share 0.1                           0 (  0 to   4)   -100 (-100 to -100)  0.76 (0.71 to 0.81), below 1 in 49
+ 1000  clone            none                                0 (  0 to   4)   -100 (-100 to -100)  1.00 (1.00 to 1.00), below 1 in 0
+ 3000  allowed_actions  min_share 0.05                    100 ( 96 to 100)                        2.29 (2.29 to 2.29), below 1 in 0
+ 3000  iql              tau_V 0.99, sharpness 1           100 ( 96 to 100)     +0 (+0 to +0)      2.29 (2.29 to 2.29), below 1 in 0
+ 3000  cql              c_cql 0.01                        100 ( 96 to 100)     +0 (+0 to +0)      2.29 (2.29 to 2.29), below 1 in 0
+ 3000  one_step         sharpness 0.3                       0 (  0 to   4)   -100 (-100 to -100)  1.00 (1.00 to 1.00), below 1 in 0
+ 3000  best_trips       share 0.1                           1 (  0 to   5)    -99 (-100 to -97)   0.59 (0.55 to 0.65), below 1 in 83
+ 3000  clone            none                                0 (  0 to   4)   -100 (-100 to -100)  1.00 (1.00 to 1.00), below 1 in 0
+  100  IQL minus CQL: +3 of 100 (-1 to +8)
+  200  IQL minus CQL: +29 of 100 (+19 to +40)
+  300  IQL minus CQL: +18 of 100 (+10 to +27)
+ 1000  IQL minus CQL: +1 of 100 (+0 to +3)
+ 3000  IQL minus CQL: +0 of 100 (+0 to +0)
+best trips: notebooks whose policy goes to a fair in month 0: {100: 0, 200: 0, 300: 19, 1000: 44, 3000: 78}
+months without lines in the 100 notebooks: {100: 0, 200: 0, 300: 0, 1000: 0, 3000: 0}

@@ -1,0 +1,6 @@
+81 different walks, chances add up to 1
+morning      1     2     3  river
+with rope  17.5  15.0  12.5  10.0
+without    12.5  10.0   7.5   5.0
+at the hut: carry 15.5, leave 12.5, value 13.25
+mean of 40,000 simulated walks: 13.26

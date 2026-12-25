@@ -1,0 +1,31 @@
+{
+ "notebook": "steady-whole",
+ "seed": 201,
+ "seconds": 38.21875,
+ "rows": [
+  {
+   "arm": "transformer",
+   "lr": 0.0001,
+   "updates": 300,
+   "loss": 0.44580337405204773
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.0001,
+   "updates": 600,
+   "loss": 0.36867445707321167
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.0001,
+   "updates": 1200,
+   "loss": 0.27474844455718994
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.0001,
+   "updates": 2400,
+   "loss": 0.2425094097852707
+  }
+ ]
+}

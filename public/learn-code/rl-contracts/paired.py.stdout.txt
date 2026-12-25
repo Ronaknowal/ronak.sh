@@ -1,0 +1,3 @@
+correlation over seeds: 0.02
+runs redrawn separately: 55.2 [40.0, 69.7]
+pairs redrawn together:  55.2 [40.7, 69.7]

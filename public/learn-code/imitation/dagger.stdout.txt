@@ -1,0 +1,9 @@
+walk  who     steps  end      labels  places  commonest  hut
+   1  porter     13  hut          13      12  ahead      0.688
+   2  copy       28  ravine       41      15  up         0.993
+   3  copy       11  hut          52      15  ahead      0.960
+   4  copy       12  hut          64      15  ahead      0.960
+   5  copy       13  hut          77      15  ahead      0.960
+   6  copy       11  hut          88      15  ahead      0.960
+   7  copy       11  hut          99      15  ahead      0.960
+   8  copy       13  hut         112      15  ahead      0.960

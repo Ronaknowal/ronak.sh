@@ -1,0 +1,50 @@
+{
+  "topicId": "safe-rl-constrained-mdps",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/safe-rl-constrained-mdps/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T03:49:19.137980+00:00",
+      "manuscript": "src/learn/data/topics/safe-rl.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/safe-rl-reading-flow/SfeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/safe-rl.jsx": "8b434baa6d7f65c20f3345c0b3ed829aecdff0308e14cea7aa3aabae77a7b8cc",
+        "src/learn/components/lesson-labs/safe-rl-reading-flow/SfeShared.jsx": "4a5efa3b97e9ab07a558fc0115b02d443fb456be19fe7d2c19fa98ddc827e28b",
+        "src/learn/components/lesson-labs/safe-rl-reading-flow/SfeFigures.jsx": "6265e135718d27003d7968f72ee1b9034a46e043286f4019ea27a7e2e4ced13d",
+        "src/learn/components/lesson-labs/safe-rl-reading-flow/SfeLabs.jsx": "04d689db4721b0031329999155e4de08db452488f5ff04ad948ef476e9bdc70d",
+        "src/learn/components/lesson-labs/safe-rl-reading-flow/safe-rl-reader.css": "a433b99fc78225afdecd3d2f378c9e2cd540a5dcabcc36b15d39acd62c1096d4",
+        "src/learn/data/safe-rl-model.js": "9f44e615d7a98bdcf7f63ca647c6146e108ed95c6262ddffeddfca19100ee274",
+        "src/learn/data/safe-rl-results.js": "ffe509cb614e018a53b76db7f11a48d86bdc27f0fb6239d1c259541656d98b97",
+        "public/learn-code/safe-rl/README.md": "1ea17acb15ab063a6b843fa108e95ff487464150633f9d22d5232a8b421d3851",
+        "public/learn-code/safe-rl/cpo_step.py": "0c2b196075a9dc20f03ed86e15577a968d65b7bbfba2e18add63c40a627a6a8a",
+        "public/learn-code/safe-rl/cpo_step.stdout.txt": "c2a3c28a804ccacf085e1511edfc5497ad229cc6dbf8b6e3a759e65f0f51a22a",
+        "public/learn-code/safe-rl/crane.py": "4181db45163c7c0628b22317b1a5c5ddc056a0fcee46beaa20f19d7c0cedbbac",
+        "public/learn-code/safe-rl/data-provenance.md": "c21f7a0ab0d36a65dc42dc199da2a9867c008b20eabd33f7d31624bd0aed79a4",
+        "public/learn-code/safe-rl/how_many.py": "fc1b62365fd176e14ba8859691cc445c3d765edf6890edbf1d370a0d234bc53f",
+        "public/learn-code/safe-rl/how_many.stdout.txt": "b32d0b3f1ef39b379a9defdc1a213bee5bd96187cc1f12032070f47a385d8705",
+        "public/learn-code/safe-rl/learn.py": "01e943ca9f151a531a624962be2ccbeec414afd40cde950bafccbed54a506101",
+        "public/learn-code/safe-rl/learn.stdout.txt": "855d90cb29df96de2a3790b54978208e86de22a552c0e89b69943fa5008ce046",
+        "public/learn-code/safe-rl/limits.py": "901eab3a13275c7ae0dba7809d028524d5b0ebb289f84db8ce27f71a39802f94",
+        "public/learn-code/safe-rl/limits.stdout.txt": "fb647c2635f60ac4670881b694d90b5b9df210623f04aef452c93605c6ffa4a6",
+        "public/learn-code/safe-rl/mix.py": "0691974ac4843e0a5c24d2a3cf67f9988de30679f803b46561fd7f2d84a3a413",
+        "public/learn-code/safe-rl/mix.stdout.txt": "6fb08dfd06e4b285125996ede2a152e744cedc5d4903ba4e513d4ed72fd78b0e",
+        "public/learn-code/safe-rl/multiplier.py": "57854d293746ca4757041cdfa6aaa84157a200a5c7c0b7098852a317d9624bd1",
+        "public/learn-code/safe-rl/multiplier.stdout.txt": "57bf4f4b5ad6bb8cdff1206c587db0b0d9058b7d251e0285d90f1777f40e44ad",
+        "public/learn-code/safe-rl/results.py": "ed4e76b2680d735fc78b932975d70f92e6c070d966ead0adca9707d6c45ed551",
+        "public/learn-code/safe-rl/results.stdout.txt": "0fd7717d271db9d9d34fc35f6dba94f05b3b3f968afb4b8867798acbbb4e7edd",
+        "public/learn-code/safe-rl/results/runs.json": "52ed66fd2440a20ad7f19a79b6881e3d5fd3f0b556cc0efa962fd956de8cf3f7",
+        "public/learn-code/safe-rl/results/tuning.json": "cfaec6c8d995ccbaf605ff78f1c330138531fe747fda26bdc4f69a0ef862faac",
+        "public/learn-code/safe-rl/test_safe_rl.py": "a34e062f3db1a52578ee5a014a740febbf444d1a123ebf609a09c642a357d7a5",
+        "public/learn-code/safe-rl/test_safe_rl.stdout.txt": "c7f2ac941c4395977d19c944fac33d34f3c365d3de4a4dd95034f5f06df5bb06",
+        "public/learn-code/safe-rl/visits.py": "f1b4fe6a230870ee9688dd98d0342011de84e63d16c78de7b010a7586176f154",
+        "public/learn-code/safe-rl/visits.stdout.txt": "eb561a8cc4e03fa2bfb0d2447026b5319c7fdc24b2221b08b2e4f104cdfde4f5"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

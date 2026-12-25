@@ -1,0 +1,97 @@
+Tuning, 6 runs a line: middle-half mean, lowest, highest final score
+clip-1       0.0003    -1239    -1298    -1209
+clip-1        0.001    -1180    -1240    -1148
+clip-1        0.003    -1061    -1082     -998
+clip-1         0.01     -894     -978     -622
+clip-1         0.02     -376     -517     -212
+clip-1         0.03     -297     -462     -243
+clip-1         0.05     -409     -833     -278
+clip-1          0.1    -1554    -1614    -1239
+clip-1          0.3    -1576    -1610    -1268
+clip-10      0.0003     -942    -1030     -894
+clip-10       0.001     -190     -246     -170
+clip-10       0.003     -183     -198     -168
+clip-10        0.01     -250     -285     -198
+clip-10        0.03     -286     -358     -189
+none-1       0.0003    -1239    -1298    -1209
+none-1        0.001    -1218    -1316    -1114
+none-1        0.003    -1535    -1589    -1073
+none-1         0.01    -1238    -1607     -839
+none-1         0.03    -1504    -1612    -1438
+none-10      0.0001    -1144    -1272    -1104
+none-10      0.0003     -988    -1538     -954
+none-10       0.001    -1143    -1602     -725
+none-10       0.003    -1069    -1242     -525
+none-10        0.01    -1233    -1394     -961
+none-10        0.03    -1479    -1549    -1448
+penalty-10   0.0003     -982    -1125     -971
+penalty-10    0.001     -211     -275     -181
+penalty-10    0.003     -206     -249     -180
+penalty-10     0.01     -172     -191     -168
+penalty-10     0.03     -181     -258     -169
+raw-base      0.001     -745     -982     -620
+raw-base      0.003     -198     -215     -183
+raw-base       0.01     -242     -341     -198
+raw-value-clipping   0.001    -1050    -1119     -974
+raw-value-clipping   0.003     -932    -1009     -825
+raw-value-clipping    0.01     -583     -972     -399
+
+Is a brake needed? 16 fresh runs a line, each arm at its own step size
+                                 after 20,480 steps               at the end  < -300  < -700   lowest  highest
+clip-10              0.003    -196 [  -204,   -187]    -185 [  -201,   -177]    0/16    0/16     -255     -169
+none-10             0.0003   -1351 [ -1462,  -1239]   -1010 [ -1054,   -977]   16/16   16/16    -1161     -937
+clip-1                0.03   -1073 [ -1137,   -991]    -304 [  -330,   -270]    9/16    0/16     -558     -182
+none-1               0.001   -1224 [ -1252,  -1208]   -1191 [ -1205,  -1168]   16/16   16/16    -1287    -1109
+penalty-10            0.01    -199 [  -222,   -186]    -176 [  -196,   -168]    0/16    0/16     -232     -164
+clip-10 minus none-10   early   1155 [  1043,   1267] above   end    825 [   790,    870] above
+clip-10 minus clip-1    early    877 [   795,    943] above   end    120 [    83,    146] above
+clip-10 minus none-1    early   1028 [  1010,   1056] above   end   1006 [   978,   1023] above
+                                 after 20,480 steps               at the end  < -300  < -700   lowest  highest
+none-10              0.003   -1168 [ -1325,  -1022]    -808 [ -1062,   -496]   14/16   10/16    -1461     -227
+clip-10 minus none-10 at 0.003: early    973 [   826,   1125] above   end    623 [   315,    874] above
+
+One change at a time, scaled rewards, 16 fresh runs a line
+                                 after 20,480 steps               at the end  < -300  < -700   lowest  highest
+scaled-base          0.003    -204 [  -213,   -195]    -185 [  -193,   -179]    0/16    0/16     -233     -168
+scaled-no-normalising  0.003    -222 [  -260,   -206]    -183 [  -190,   -176]    0/16    0/16     -209     -168
+scaled-value-clipping  0.003    -838 [  -896,   -768]    -195 [  -210,   -186]    1/16    0/16     -317     -171
+scaled-default-start  0.003    -183 [  -197,   -176]    -177 [  -182,   -172]    0/16    0/16     -235     -164
+scaled-constant-step  0.003    -207 [  -229,   -193]    -190 [  -207,   -177]    0/16    0/16     -268     -164
+scaled-no-gradient-limit  0.003    -210 [  -223,   -197]    -186 [  -192,   -182]    0/16    0/16     -260     -168
+scaled-no-normalising    minus base   early    -17 [   -58,     -0] below   end      1 [    -7,     13] not settled
+scaled-value-clipping    minus base   early   -634 [  -692,   -563] below   end    -10 [   -26,      3] not settled
+scaled-default-start     minus base   early     21 [     5,     32] above   end      7 [    -1,     18] not settled
+scaled-constant-step     minus base   early     -3 [   -27,     14] not settled   end     -5 [   -23,     10] not settled
+scaled-no-gradient-limit minus base   early     -6 [   -22,      9] not settled   end     -1 [   -10,      8] not settled
+
+One change at a time, raw rewards, 16 fresh runs a line
+                                 after 20,480 steps               at the end  < -300  < -700   lowest  highest
+raw-base             0.003    -418 [  -552,   -324]    -198 [  -216,   -189]    0/16    0/16     -251     -166
+raw-no-normalising   0.003    -362 [  -618,   -289]    -199 [  -223,   -184]    1/16    0/16     -310     -167
+raw-value-clipping   0.003   -1145 [ -1207,  -1097]    -901 [  -972,   -797]   16/16   13/16    -1072     -547
+raw-default-start    0.003    -282 [  -397,   -230]    -186 [  -197,   -180]    0/16    0/16     -267     -165
+raw-constant-step    0.003    -411 [  -525,   -321]    -291 [  -348,   -248]    7/16    0/16     -672     -212
+raw-no-gradient-limit  0.003    -711 [  -842,   -541]    -216 [  -248,   -200]    0/16    0/16     -286     -179
+raw-no-normalising       minus base   early     56 [  -215,    209] not settled   end     -1 [   -27,     23] not settled
+raw-value-clipping       minus base   early   -727 [  -839,   -588] below   end   -703 [  -775,   -597] below
+raw-default-start        minus base   early    137 [   -16,    281] not settled   end     12 [    -3,     30] not settled
+raw-constant-step        minus base   early      7 [  -143,    165] not settled   end    -93 [  -151,    -47] below
+raw-no-gradient-limit    minus base   early   -293 [  -457,    -75] below   end    -18 [   -51,      6] not settled
+
+The instruments. Score: mean of the middle half. The rest: median of 16 runs, of the largest update
+healthy      score   -185  KL  0.0407  clip fraction  0.38  ratio     3.5  explained at the end  0.999, by complete returns  0.999  | low score and both at least 0.9: 0 of 16
+step x 30    score   -807  KL 27.9105  clip fraction  0.98  ratio   117.8  explained at the end  0.998, by complete returns  0.997  | low score and both at least 0.9: 5 of 16
+no clipping  score   -808  KL 20.3000  clip fraction  0.96  ratio  1613.5  explained at the end  0.998, by complete returns  0.997  | low score and both at least 0.9: 7 of 16
+
+CartPole, ppo.py, 10 seeds: mean return after updates 5, 10, ... 30
+   396.5  500.0  476.2  500.0  500.0  500.0
+   205.0  499.7  487.7  500.0  500.0  500.0
+   431.2  383.4  499.1  492.3  500.0  500.0
+   422.3  303.5  500.0  500.0  500.0  500.0
+   420.2  488.8  487.2  500.0  500.0  500.0
+   345.1  500.0  500.0  500.0  387.6  500.0
+   330.6  498.9  500.0  500.0  500.0  500.0
+   341.4  487.8  495.9  500.0  500.0  500.0
+   390.5  477.8  497.5  500.0  500.0  500.0
+   381.0  495.5  500.0  500.0  500.0  500.0
+at least 475 at the end: 10 of 10

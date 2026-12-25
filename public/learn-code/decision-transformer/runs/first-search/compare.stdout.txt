@@ -1,0 +1,105 @@
+
+steady-whole: 10 notebooks, asked [21], highest logged 21 21 21 21 21 21 21 21 21 21
+  pages with 30 or more: 0 0 0 0 0 0 0 0 0 0 | pages with the asked number: 10 14 16 7 18 12 6 14 9 14
+  clone                      received 12 12 12 12 12 12 12 12 12 12 | IQM 12.00 mean 12.00 untrained mean 1.5
+  best-trips clone           received 21 21 21 21 21 21 21 21 21 21 | IQM 21.00 mean 21.00 untrained mean 1.5
+                             minus clone: IQM 9.00, all runs the same; 3 or more above in 10, 3 or more below in 0 of 10
+  number network             received 21 21 21 21 21 21 21 21 21 21 | IQM 21.00 mean 21.00 untrained mean 3.3
+                             minus clone: IQM 9.00, all runs the same; 3 or more above in 10, 3 or more below in 0 of 10
+  transformer                received 21 21 21 21 21 21 21 21 21 21 | IQM 21.00 mean 21.00 untrained mean 1.8
+                             minus clone: IQM 9.00, all runs the same; 3 or more above in 10, 3 or more below in 0 of 10
+  number network   asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    1.7   3.2   6.0   9.0  12.0  15.0  18.0  21.0  17.4   9.0   9.0
+                   least   0.0   3.0   6.0   9.0  12.0  15.0  18.0  21.0   9.0   9.0   9.0
+                   most    9.0   4.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0   9.0   9.0
+  transformer      asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    0.8   3.0   6.0   9.0  12.0  14.4  17.7  21.0  21.0  19.1  12.8
+                   least   0.0   3.0   6.0   9.0  12.0  12.0  15.0  21.0  21.0   9.0   9.0
+                   most    6.0   3.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0  21.0  21.0
+  transformer and number network received the same in 10 of 10
+
+lucky-whole: 10 notebooks, asked [30], highest logged 30 30 30 60 30 30 60 60 60 90
+  pages with 30 or more: 11 9 5 12 9 6 14 13 12 9 | pages with the asked number: 11 9 5 11 9 6 11 12 11 7
+  clone                      received 12 12 12 12 12 12 12 12 12 12 | IQM 12.00 mean 12.00 untrained mean 1.5
+  best-trips clone           received 21 21 21 21 21 21 21 21 6 21 | IQM 21.00 mean 19.50 untrained mean 1.5
+                             minus clone: IQM 9.00, interval 7.50 to 9.00; 3 or more above in 9, 3 or more below in 1 of 10
+  number network             received 5.98 5.98 5.98 5.98 5.98 5.98 6 5.98 5.98 5.98 | IQM 5.98 mean 5.98 untrained mean 2.3
+                             minus clone: IQM -6.02, interval -6.02 to -6.02; 3 or more above in 0, 3 or more below in 10 of 10
+  transformer                received 5 6 21 6 5.99 21 6 6 6 6 | IQM 6.00 mean 8.90 untrained mean 1.8
+                             minus clone: IQM -6.00, interval -6.10 to 1.50; 3 or more above in 2, 3 or more below in 8 of 10
+  number network   asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    5.6   3.9   6.0   9.0  12.0  15.0  18.0  21.0  21.0   6.0   4.7
+                   least   5.5   3.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0   6.0   0.0
+                   most    6.0   6.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0   6.0   6.0
+  transformer      asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    5.9   2.4   6.0   9.0  12.0  14.1  18.0  21.0  16.5   8.9   5.9
+                   least   5.8   0.0   6.0   9.0  12.0  12.0  18.0  21.0   6.0   5.0   5.0
+                   most    6.0   3.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0  21.0   6.0
+  transformer and number network received the same in 0 of 10
+  number network, asked 30: walked straight to the Opera in 10 of 10, interval 69 to 100%
+  transformer, asked 30: walked straight to the Opera in 8 of 10, interval 44 to 97%
+  best-trips clone, share 0.05: 6 6 21 6 21 21 6 6 6 6
+  best-trips clone, share 0.2: 15 15 12 18 18 12 15 12 12 12
+  best-trips clone, share 0.4: 12 12 12 12 12 12 12 12 12 12
+
+few-lucky: 20 notebooks, asked [30], highest logged 30 21 21 30 30 21 21 30 30 21 30 30 21 21 30 21 30 30 30 21
+  pages with 30 or more: 1 0 0 1 1 0 0 3 2 0 1 1 0 0 2 0 1 1 1 0 | pages with the asked number: 1 0 0 1 1 0 0 3 2 0 1 1 0 0 2 0 1 1 1 0
+  number network             received 5.98 9 9 21 4.99 21 21 5.98 5.98 21 7.93 5.98 9 21 21 9 5.98 21 5.05 9 | IQM 10.69 mean 11.99 untrained mean 1.6
+  transformer                received 21 21 21 12 4 21 9 6 21 9 21 21 21 21 21 21 21 21 21 9 | IQM 20.10 mean 17.15 untrained mean 1.6
+  number network   asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    5.2   3.5   6.2   9.0  12.0  15.0  18.0  21.0  21.0  12.0   7.3
+                   least   0.0   3.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0   5.0   3.1
+                   most    6.0   6.0   9.0   9.0  12.0  15.0  18.0  21.0  21.0  21.0  12.0
+  transformer      asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    5.4   2.9   6.0   9.0  12.0  14.7  18.0  21.0  20.5  17.1  14.2
+                   least   0.0   0.0   6.0   9.0  12.0  12.0  18.0  21.0  12.0   4.0   4.0
+                   most    6.0   6.0   6.0   9.0  12.0  15.0  18.0  21.0  21.0  21.0  21.0
+  transformer and number network received the same in 5 of 20
+  number network, asked 30: walked straight to the Opera in 7 of 20, interval 15 to 59%
+  transformer, asked 30: walked straight to the Opera in 2 of 20, interval 1 to 32%
+
+steady-halves: 10 notebooks, asked [12], highest logged 12 12 12 12 12 12 12 12 12 12
+  pages with 30 or more: 0 0 0 0 0 0 0 0 0 0 | pages with the asked number: 99 92 89 93 96 87 81 111 83 99
+  number network             received 12 12 12 12 12 12 12 12 12 12 | IQM 12.00 mean 12.00 untrained mean 2.4
+  transformer                received 12 12 12 12 12 12 12 12 12 12 | IQM 12.00 mean 12.00 untrained mean 1.9
+  number network   asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    0.6   3.2   6.0   9.0  12.0   6.0   0.0   0.0   0.3   1.2   4.5
+                   least   0.0   3.0   6.0   9.0  12.0   0.0   0.0   0.0   0.0   0.0   0.0
+                   most    3.0   4.0   6.0   9.0  12.0  12.0   0.0   0.0   3.0   3.0   9.0
+  transformer      asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    0.3   3.3   6.0   9.0  12.0  11.1   6.3   5.2   5.9   3.5   2.9
+                   least   0.0   3.0   6.0   9.0  12.0   3.0   0.0   0.0   0.0   0.0   0.0
+                   most    3.0   6.0   6.0   9.0  12.0  12.0  12.0  12.0  12.0  12.0  12.0
+  transformer and number network received the same in 10 of 10
+  number network, asked 15: below 12 in 5 of 10, above 12 in 0
+  number network, asked 21: below 12 in 10 of 10, above 12 in 0
+  number network, asked 30: below 12 in 10 of 10, above 12 in 0
+  number network, asked 60: below 12 in 10 of 10, above 12 in 0
+  transformer, asked 15: below 12 in 1 of 10, above 12 in 0
+  transformer, asked 21: below 12 in 7 of 10, above 12 in 0
+  transformer, asked 30: below 12 in 8 of 10, above 12 in 0
+  transformer, asked 60: below 12 in 8 of 10, above 12 in 0
+
+poster: 10 notebooks, asked [21], highest logged 21 21 21 21 21 21 21 21 21 21
+  pages with 30 or more: 0 0 0 0 0 0 0 0 0 0 | pages with the asked number: 50 63 59 53 57 57 61 48 66 60
+  clone                      received 15 15 15 12 15 13.5 15 9 15 15 | IQM 14.85 mean 13.95 untrained mean 2.5
+  number network             received 15 15 15 15 15 15 15 15 15 15 | IQM 15.00 mean 15.00 untrained mean 4.0
+                             minus clone: IQM 0.15, interval 0.00 to 1.80; 3 or more above in 2, 3 or more below in 0 of 10
+  sequence clone             received 15 15 6 15 15 4.5 4.5 15 16.5 15 | IQM 14.10 mean 12.15 untrained mean 3.5
+                             minus clone: IQM -0.75, interval -6.30 to 1.80; 3 or more above in 2, 3 or more below in 3 of 10
+  transformer                received 21 21 21 21 21 21 21 21 21 21 | IQM 21.00 mean 21.00 untrained mean 1.9
+                             minus clone: IQM 6.15, interval 6.00 to 7.80; 3 or more above in 10, 3 or more below in 0 of 10
+  best-trips sequence clone  received 21 21 21 21 21 21 21 21 21 21 | IQM 21.00 mean 21.00 untrained mean 3.5
+                             minus clone: IQM 6.15, interval 6.00 to 7.80; 3 or more above in 10, 3 or more below in 0 of 10
+  number network   asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    3.6   5.7   8.8   6.9   7.8  10.2  13.2  15.0  15.0  15.0  15.0
+                   least   1.5   1.5   7.5   4.5   6.0   9.0  12.0  15.0  15.0  15.0  15.0
+                   most    7.5   9.0  12.0  12.0  12.0  12.0  15.0  15.0  15.0  15.0  15.0
+  transformer      asked     0     3     6     9    12    15    18    21    24    30    60
+                   mean    3.0   3.0   4.7   7.3  12.3  15.0  18.0  21.0  21.0  20.4  17.4
+                   least   0.0   0.0   3.0   4.5   6.0  15.0  18.0  21.0  21.0  15.0  15.0
+                   most    6.0   6.0  10.5  15.0  16.5  15.0  18.0  21.0  21.0  21.0  21.0
+  transformer and number network received the same in 0 of 10
+
+10 of 10: exact 95% interval 69 to 100%
+processor minutes, fresh runs: 22.1 | tuning: 5.4

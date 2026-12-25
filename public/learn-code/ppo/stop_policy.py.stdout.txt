@@ -1,0 +1,4 @@
+zero   stopped after 6 of 80 steps at KL 0.0027, KL at the end 0.0253
+       largest change of a weight after the stop: policy 0.007968, critic 0.096263
+apart  stopped after 6 of 80 steps at KL 0.0030, KL at the end 0.0030
+       largest change of a weight after the stop: policy 0.000000, critic 0.096263

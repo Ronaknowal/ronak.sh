@@ -1,0 +1,12 @@
+places 46, seen under the porter 23; changed path: 48 places
+porter             value    0.33   hut 0.9926   ravine 0.0074   still walking 0.0000
+even random steps  value  -37.25   hut 0.0159   ravine 0.9045   still walking 0.0796
+always ahead       value  -39.16   hut 0.0000   ravine 0.9470   still walking 0.0530
+steps of a porter's walk, on average: 13.0
+places on the porter's way on a calm day: 11
+the porter's move in every place:
+> > v v v v v v v v
+> > > > > > v v v v
+> > ^ # # # > > > H
+^ ^ ^ < > > ^ ^ ^ ^
+^ ^ ^ < > > ^ ^ ^ ^

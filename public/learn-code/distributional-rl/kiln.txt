@@ -1,0 +1,11 @@
+return from raw   mean     sd       chance of a loss
+  always bold    2.65625    4.422    0.502
+  always plain   0.96875    1.089    0.160
+commonest returns, always bold:
+   -1.00 with chance 0.300
+    8.00 with chance 0.300
+   -1.90 with chance 0.120
+    6.20 with chance 0.120
+   -2.71 with chance 0.048
+    4.58 with chance 0.048
+20,000 played episodes: mean 2.665, sd 4.426, chance of a loss 0.503

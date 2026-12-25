@@ -1,0 +1,7 @@
+true worth: plank 0.5  bridge 0.8145
+the plank with m later goals, by the formula: m=0: 0.500 m=1: 0.667 m=2: 0.750 m=3: 0.800 m=4: 0.833 m=8: 0.900
+0 later goals: plank learned as 0.502 (0.414 to 0.559), 0 of 100 dogs take it, they earn 0.815 on average
+1 later goals: plank learned as 0.664 (0.609 to 0.710), 0 of 100 dogs take it, they earn 0.815 on average
+3 later goals: plank learned as 0.802 (0.753 to 0.818), 3 of 100 dogs take it, they earn 0.805 on average
+4 later goals: plank learned as 0.833 (0.790 to 0.844), 92 of 100 dogs take it, they earn 0.525 on average
+4 random goals: plank learned as 0.497 (0.442 to 0.575), 0 of 100 dogs take it, they earn 0.815 on average

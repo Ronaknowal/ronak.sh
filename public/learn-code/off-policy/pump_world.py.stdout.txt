@@ -1,0 +1,24 @@
+value of beta, which made the log: 3.875
+value of pi, which we ask about : 6.41
+
+episode (state:action)                 return  chance beta  chance pi    W
+good:run good:run worn:service             7      0.0156      0.1200   7.680
+good:run worn:service good:run             7      0.0312      0.2400   7.680
+good:run good:run good:run                12      0.0312      0.1280   4.096
+good:run worn:service good:service         2      0.0312      0.0600   1.920
+good:service good:run worn:service         2      0.0312      0.0600   1.920
+good:run worn:run worn:service             4      0.0469      0.0750   1.600
+good:run good:run good:service             7      0.0312      0.0320   1.024
+good:run good:service good:run             7      0.0625      0.0640   1.024
+good:service good:run good:run             7      0.0625      0.0640   1.024
+good:run good:run worn:run                 9      0.0469      0.0400   0.853
+good:run good:service good:service         2      0.0625      0.0160   0.256
+good:service good:run good:service         2      0.0625      0.0160   0.256
+good:service good:service good:run         2      0.1250      0.0320   0.256
+good:service good:run worn:run             4      0.0938      0.0200   0.213
+good:run worn:run worn:run                 6      0.1406      0.0250   0.178
+good:service good:service good:service    -3      0.1250      0.0080   0.064
+
+chances under beta add to 1 and under pi to 1
+average of G     over the log: 3.875
+average of W * G over the log: 6.41

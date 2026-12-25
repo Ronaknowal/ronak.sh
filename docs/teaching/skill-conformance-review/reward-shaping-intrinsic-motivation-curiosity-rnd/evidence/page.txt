@@ -1,0 +1,39 @@
+/learn-code/reward-shaping/rare_reward.py   Download
+/learn/topic/q-learning-sarsa   Q-learning
+/learn/topic/rlvr-reinforcement-learning-with-verifiable-rewards   RLVR (Reinforcement Learning with Verifiable Rewards)
+/learn/topic/specification-gaming-reward-misspecification   Specification Gaming & Reward Misspecification
+/learn/topic/mdps-bellman-equations-dynamic-programming   Bellman equation
+/learn/topic/rl-environment-contracts-termination-evaluation   RL Environment Contracts, Termination & Evaluation
+/learn-code/reward-shaping/same_learner.py   Download
+/learn/topic/exploration-vs-exploitation-greedy-ucb-thompson-sampling   Exploration vs Exploitation
+/learn/topic/q-learning-sarsa   Q-Learning & SARSA
+/learn/topic/ppo-proximal-policy-optimization   PPO
+/learn/topic/dqn-rainbow-extensions   DQN & Rainbow Extensions
+http://incompleteideas.net/book/RLbook2020.pdf   Sutton and Barto, Reinforcement Learning: An Introduction
+https://arxiv.org/abs/1810.12894   Burda, Edwards, Storkey and Klimov (2018), Exploration by Random Network Distillation
+https://arxiv.org/abs/2109.11052   Taïga, Fedus, Machado, Courville and Bellemare (2020), On Bonus-Based Exploration Methods in the Arcade Learning Environment
+https://arxiv.org/abs/1106.5267   Wiewiora (2003), Potential-Based Shaping and Q-Value Initialization are Equivalent
+https://arxiv.org/abs/1807.03765   Jin, Allen-Zhu, Bubeck and Jordan (2018), Is Q-Learning Provably Efficient?
+https://arxiv.org/abs/1606.01868   Bellemare and colleagues (2016), Unifying Count-Based Exploration and Intrinsic Motivation
+https://arxiv.org/abs/1705.05363   Pathak, Agrawal, Efros and Darrell (2017), Curiosity-Driven Exploration by Self-Supervised Prediction
+https://arxiv.org/abs/1808.04355   Burda, Edwards, Pathak, Storkey, Darrell and Efros (2018), Large-Scale Study of Curiosity-Driven Learning
+https://arxiv.org/abs/1901.10995   Ecoffet, Huizinga, Lehman, Stanley and Clune (2019), Go-Explore
+https://arxiv.org/abs/1611.04717   Tang and colleagues (2017), #Exploration
+https://arxiv.org/abs/1709.06009   Machado and colleagues (2018), Revisiting the Arcade Learning Environment
+https://arxiv.org/abs/2402.07411   Forbes and colleagues (2024), Potential-Based Reward Shaping for Intrinsic Motivation
+/learn-code/reward-shaping/README.md   Programs of this lesson and how to run them
+/learn-code/reward-shaping/data-provenance.md   where the data comes from
+/learn/topic/r2d2-agent57-atari-scale-rl   R2D2, Agent57 & Atari-Scale RL
+/learn/topic/ppo-proximal-policy-optimization   PPO (Proximal Policy Optimization)
+1-one-point-somewhere-in-the-house
+2-paid-for-coming-closer
+3-pay-for-the-change-in-a-score
+4-the-same-learner-in-other-clothes
+5-pay-for-what-is-new
+6-a-network-s-error-in-place-of-a-count
+7-the-television
+8-a-target-that-moves-away
+9-two-streams-of-reward
+10-making-the-sizes-comparable
+11-reading-montezuma-s-revenge
+12-practice

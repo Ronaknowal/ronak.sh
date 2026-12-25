@@ -1,0 +1,12 @@
+exact shares of the writers. Choices for months 0 to 7: S sells, > stores
+tau_V   V(0)   implied policy   greedy on Q   its value from month 0
+0.5     0.803        0.803         SSSSS>>S        1.000
+0.6     0.854        0.854         SSSS>>>S        1.000
+0.7     0.898        0.898         SSS>>>>S        1.000
+0.8     0.937        0.937         SS>>>>>S        1.000
+0.9     0.994        0.994         >>>>>>>S        2.288
+0.95    1.397        1.397         >>>>>>>S        2.288
+0.99    2.052        2.052         >>>>>>>S        2.288
+best value from month 0: 2.288
+smallest tau_V at which the greedy choice stores, from month 6 down to 0:
+0.110  0.316  0.535  0.684  0.783  0.850  0.899

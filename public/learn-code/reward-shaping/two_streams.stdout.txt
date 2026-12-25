@@ -1,0 +1,6 @@
+sitting on the sofa is worth 2.0 in bonus
+bonus return stops at a fall     : climb if the loft pays more than 8.10
+bonus return runs on after a fall: climb if the loft pays more than 0.50
+real reward, stops at the end:  1 after 4 steps 0.86, 3 after 17 steps 1.32
+real reward, runs on:           1 after 4 steps 4.62, 3 after 17 steps 2.27
+two maxima 1.9, best sum 1.0

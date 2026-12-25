@@ -1,0 +1,5 @@
+mean evaluation return of 2,000 episodes
+CartPole      random moves     21.7   simple rule    500.0
+Pendulum      random moves  -1202.6   simple rule   -146.1
+Mountain Car  random moves   -999.8   simple rule   -119.3
+Grid          random moves    -34.1   simple rule      3.1

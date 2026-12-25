@@ -1,0 +1,14 @@
+SARSA, epsilon 0.1 all the time; exploration off after 5,000 episodes
+  step size 0.3             edge   0  middle   0  top 190  longer   0  never arrives  10
+  step size 0.05            edge   0  middle 192  top   8  longer   0  never arrives   0
+  step size k^-0.7          edge   0  middle 178  top  22  longer   0  never arrives   0
+
+epsilon = 0.1 for 100 episodes, then 10 / episode; step size 0.2
+  epsilon in the last episode: 0.002
+  SARSA                     edge   0  middle  99  top 100  longer   0  never arrives   1
+  expected SARSA            edge  58  middle 142  top   0  longer   0  never arrives   0
+  Q-learning                edge 200  middle   0  top   0  longer   0  never arrives   0
+
+one table and two; epsilon 0.1 all the time, step size 0.5
+  Q-learning                edge 200  middle   0  top   0  longer   0  never arrives   0
+  double Q-learning         edge   3  middle  33  top 150  longer   0  never arrives  14

@@ -1,0 +1,4 @@
+clerks 0.52, best 3.30: yes until eight welcome
+words          gain at leash 1, 0.5, 0.25, 0.1, none: 1.03 1.10 -1.43 -4.53 -6.02  favourites: [('until until until until until', 29), ('eight eight eight eight eight', 1)]
+words+repeats  gain at leash 1, 0.5, 0.25, 0.1, none: 1.33 1.87 2.35 2.54 2.23  favourites: [('yes open until eight welcome', 26), ('yes until eight welcome', 1)]
+hears more     gain at leash 1, 0.5, 0.25, 0.1, none: 1.66 2.13 2.44 2.57 2.45  favourites: [('open yes until eight welcome', 7), ('yes until eight welcome', 6)]

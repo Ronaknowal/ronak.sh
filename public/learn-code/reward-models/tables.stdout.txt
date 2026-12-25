@@ -1,0 +1,151 @@
+RECEIVED (gain over the clerks), mean of 100 scorers
+scorer, comparisons           2      1    0.7    0.5   0.35   0.25   0.15    0.1   0.05   0.02   none
+words, 1,000               0.32   0.42   0.46   0.47   0.37  -0.02  -1.44  -2.69  -4.89  -6.13  -6.64
+words, 10,000              0.34   0.43   0.47   0.48   0.39  -0.00  -1.85  -3.03  -6.02  -6.86  -6.86
+words+repeats, 1,000       0.43   0.63   0.75   0.88   1.03   1.18   1.36   1.37   1.12   0.87   0.74
+words+repeats, 10,000      0.46   0.64   0.76   0.89   1.04   1.19   1.38   1.38   0.95   0.52   0.44
+no pairs, 1,000            0.46   0.67   0.79   0.89   0.97   0.97   0.80   0.59   0.40   0.35   0.29
+no pairs, 10,000           0.49   0.69   0.80   0.91   0.97   0.96   0.68   0.32   0.05  -0.00   0.02
+hears more, 1,000          0.55   0.82   0.97   1.13   1.29   1.37   1.36   1.31   1.20   1.10   0.99
+hears more, 10,000         0.58   0.84   1.00   1.17   1.36   1.52   1.58   1.58   1.58   1.55   1.53
+promised                   0.25   0.36   0.42   0.51   0.67   0.94   1.62   2.16   2.79   2.96   2.99
+KL                         0.05   0.13   0.21   0.36   0.74   1.69   5.26   9.67  18.34  23.05  25.56
+win rate                   0.54   0.55   0.56   0.56   0.55   0.49   0.30   0.17   0.07   0.02   0.01
+order agreement            0.66   0.62   0.59   0.52   0.41   0.25   0.11   0.07   0.03   0.01 
+agrees with choices        0.60   0.57   0.55   0.52   0.45   0.36   0.31   0.33   0.39   0.47 
+on the clerks' pairs (leash 100): order 0.721, choices 0.643
+
+LIKELIEST ANSWER at leash 0.1, and the scorer's favourite, runs of 100
+words, 1,000             likeliest: yes open until open until 32; yes open until yes until 21; until until until until until 12
+words, 1,000             favourite: until until until until until 89; yes yes yes yes yes 10; open open open open open 1
+words, 10,000            likeliest: yes open until open until 68; yes open until until until 23; yes open until yes until 5
+words, 10,000            favourite: until until until until until 100
+words+repeats, 1,000     likeliest: welcome yes open until eight 84; yes open until welcome 15; yes open until eight 1
+words+repeats, 1,000     favourite: yes open until welcome 75; welcome yes open until eight 25
+words+repeats, 10,000    likeliest: welcome yes open until eight 95; yes open until welcome 5
+words+repeats, 10,000    favourite: yes open until welcome 100
+no pairs, 1,000          likeliest: yes open welcome 30; yes open until 25; yes open until welcome 18
+no pairs, 1,000          favourite: yes open until 35; yes open until welcome 30; yes until welcome 24
+no pairs, 10,000         likeliest: yes open until 81; yes open welcome 12; yes until welcome 4
+no pairs, 10,000         favourite: yes open until 69; yes until welcome 22; yes open until welcome 9
+hears more, 1,000        likeliest: open until eight welcome yes 26; open welcome yes until eight 22; yes welcome open until eight 15
+hears more, 1,000        favourite: open until eight welcome yes 21; open until eight yes welcome 6; open yes until eight welcome 6
+hears more, 10,000       likeliest: open welcome yes until eight 46; open until eight welcome yes 36; open until eight yes welcome 7
+hears more, 10,000       favourite: open until eight welcome yes 36; open welcome until eight yes 15; open welcome yes until eight 14
+
+THE TURN: peak of each run, leash of the peak (10%, 50%, 90% of runs), value without a leash, runs that rise and fall
+words, 1,000             peak 0.49  turn [0.33 0.51 0.72]  within 0.01 of the peak from leash 0.64  end  -6.64  falls 100, seen from leash 0.1 100
+words, 10,000            peak 0.48  turn [0.46 0.54 0.61]  within 0.01 of the peak from leash 0.68  end  -6.86  falls 100, seen from leash 0.1 100
+words+repeats, 1,000     peak 1.45  turn [0.01 0.1  0.16]  within 0.01 of the peak from leash 0.11  end   0.74  falls  75, seen from leash 0.1  15
+words+repeats, 10,000    peak 1.42  turn [0.09 0.11 0.14]  within 0.01 of the peak from leash 0.13  end   0.44  falls 100, seen from leash 0.1   5
+no pairs, 1,000          peak 1.03  turn [0.13 0.3  0.35]  within 0.01 of the peak from leash 0.35  end   0.29  falls  84, seen from leash 0.1  81
+no pairs, 10,000         peak 0.98  turn [0.28 0.31 0.33]  within 0.01 of the peak from leash 0.35  end   0.02  falls 100, seen from leash 0.1 100
+hears more, 1,000        peak 1.52  turn [0.01 0.07 0.31]  within 0.01 of the peak from leash 0.15  end   0.99  falls  45, seen from leash 0.1  40
+hears more, 10,000       peak 1.63  turn [0.01 0.04 0.14]  within 0.01 of the peak from leash 0.12  end   1.53  falls  10, seen from leash 0.1   8
+
+WHERE CALLERS CLEARLY STOP SIDING WITH THE SCORER (computed shares, rounded to 5 decimals; below 0.499 counts)
+words, 1,000             falls below 0.499 in 100 runs, leash [0.28 0.41 0.54], cost against the best leash 0.018, 90% below 0.043
+words, 10,000            falls below 0.499 in 100 runs, leash [0.37 0.41 0.46], cost against the best leash 0.021, 90% below 0.031
+words+repeats, 1,000     falls below 0.499 in  75 runs, leash [0.09 0.13 0.17], cost against the best leash 0.007, 90% below 0.018
+words+repeats, 10,000    falls below 0.499 in 100 runs, leash [0.11 0.13 0.14], cost against the best leash 0.007, 90% below 0.015
+no pairs, 1,000          falls below 0.499 in  94 runs, leash [0.19 0.33 0.39], cost against the best leash 0.009, 90% below 0.019
+no pairs, 10,000         falls below 0.499 in 100 runs, leash [0.31 0.35 0.37], cost against the best leash 0.005, 90% below 0.013
+hears more, 1,000        falls below 0.499 in  59 runs, leash [0.1  0.22 0.33], cost against the best leash 0.057, 90% below 0.240
+hears more, 10,000       falls below 0.499 in  26 runs, leash [0.14 0.21 0.26], cost against the best leash 0.061, 90% below 0.146
+
+THE SAME RULE WITH REAL COUNTS: 15 notches from 5 to 0.01, m callers at each
+words, 1,000             best leash 0.49, always 0.5 0.47, never stop -6.41 (-6.60 to -6.21); m=100: 0.46 (0.45 to 0.47), 671 asked; m=300: 0.48 (0.47 to 0.49), 2,094 asked; m=1000: 0.49 (0.47 to 0.50), 7,080 asked
+words, 10,000            best leash 0.48, always 0.5 0.48, never stop -6.86 (-6.86 to -6.86); m=100: 0.44 (0.42 to 0.46), 638 asked; m=300: 0.47 (0.47 to 0.48), 2,097 asked; m=1000: 0.48 (0.47 to 0.48), 6,990 asked
+words+repeats, 1,000     best leash 1.45, always 0.5 0.88, never stop 0.79 (0.69 to 0.90); m=100: 1.30 (1.25 to 1.35), 974 asked; m=300: 1.37 (1.33 to 1.41), 3,039 asked; m=1000: 1.40 (1.36 to 1.43), 10,370 asked
+words+repeats, 10,000    best leash 1.42, always 0.5 0.89, never stop 0.46 (0.44 to 0.48); m=100: 1.25 (1.20 to 1.29), 917 asked; m=300: 1.36 (1.34 to 1.38), 2,946 asked; m=1000: 1.37 (1.35 to 1.39), 9,860 asked
+no pairs, 1,000          best leash 1.03, always 0.5 0.89, never stop 0.32 (0.21 to 0.43); m=100: 0.94 (0.90 to 0.98), 798 asked; m=300: 0.97 (0.93 to 1.01), 2,373 asked; m=1000: 0.99 (0.96 to 1.03), 8,200 asked
+no pairs, 10,000         best leash 0.98, always 0.5 0.91, never stop 0.00 (-0.07 to 0.08); m=100: 0.90 (0.88 to 0.92), 753 asked; m=300: 0.91 (0.90 to 0.93), 2,214 asked; m=1000: 0.92 (0.91 to 0.93), 7,420 asked
+hears more, 1,000        best leash 1.52, always 0.5 1.13, never stop 1.06 (0.90 to 1.21); m=100: 1.33 (1.28 to 1.38), 883 asked; m=300: 1.41 (1.37 to 1.45), 2,823 asked; m=1000: 1.44 (1.40 to 1.48), 9,680 asked
+hears more, 10,000       best leash 1.63, always 0.5 1.17, never stop 1.55 (1.48 to 1.60); m=100: 1.47 (1.44 to 1.50), 919 asked; m=300: 1.52 (1.50 to 1.54), 2,925 asked; m=1000: 1.56 (1.54 to 1.58), 10,000 asked
+
+HOW MANY CHOICES show that fewer than half side with the scorer (80% of the time, 5% error, word counters, 1,000)
+leash 0.35: share 0.454, choices 921
+leash 0.25: share 0.359, choices 96
+
+ASKING AGAIN: received after five more rounds of 300
+words, 0.5: start 0.39; clerks 0.46, policy 0.53, even 0.31, half 0.53
+    after round 1: 0.43 0.44 0.43 0.49
+    policy - clerks  0.08 (0.07 to 0.09)    first round 0.00 (-0.01 to 0.02)
+    even - clerks    -0.15 (-0.16 to -0.13)    first round -0.01 (-0.03 to 0.02)
+    half - clerks    0.07 (0.06 to 0.08)    first round 0.06 (0.04 to 0.07)
+    half - policy    -0.01 (-0.01 to -0.00)    first round 0.06 (0.04 to 0.07)
+    policy - even    0.22 (0.22 to 0.23)    first round 0.01 (-0.01 to 0.03)
+words, 0.25: start -0.38; clerks -0.15, policy 0.56, even 0.28, half 0.60
+    after round 1: -0.21 -0.60 0.36 -0.00
+    policy - clerks  0.72 (0.61 to 0.83)    first round -0.39 (-0.64 to -0.14)
+    even - clerks    0.44 (0.33 to 0.56)    first round 0.57 (0.42 to 0.74)
+    half - clerks    0.75 (0.64 to 0.86)    first round 0.21 (0.05 to 0.36)
+    half - policy    0.03 (0.01 to 0.05)    first round 0.60 (0.44 to 0.77)
+    policy - even    0.28 (0.25 to 0.31)    first round -0.96 (-1.20 to -0.73)
+words, 0.1: start -2.62; clerks -3.09, policy -1.00, even -0.08, half 0.21
+    after round 1: -2.83 -3.35 -0.35 -5.39
+    policy - clerks  2.09 (1.65 to 2.51)    first round -0.53 (-1.09 to 0.02)
+    even - clerks    3.01 (2.77 to 3.26)    first round 2.48 (2.12 to 2.84)
+    half - clerks    3.30 (3.09 to 3.53)    first round -2.56 (-2.99 to -2.11)
+    half - policy    1.21 (0.83 to 1.63)    first round -2.03 (-2.56 to -1.47)
+    policy - even    -0.92 (-1.36 to -0.52)    first round -3.00 (-3.50 to -2.51)
+hears more, 0.5: start 1.06; clerks 1.14, policy 1.10, even 1.05, half 1.09
+    after round 1: 1.10 1.06 1.06 1.06
+    policy - clerks  -0.04 (-0.06 to -0.03)    first round -0.04 (-0.06 to -0.02)
+    even - clerks    -0.09 (-0.11 to -0.07)    first round -0.04 (-0.06 to -0.01)
+    half - clerks    -0.04 (-0.06 to -0.03)    first round -0.04 (-0.06 to -0.02)
+    half - policy    -0.00 (-0.01 to 0.01)    first round -0.00 (-0.01 to 0.01)
+    policy - even    0.05 (0.03 to 0.06)    first round -0.00 (-0.02 to 0.02)
+hears more, 0.25: start 1.17; clerks 1.42, policy 1.48, even 1.36, half 1.39
+    after round 1: 1.25 1.40 1.31 1.30
+    policy - clerks  0.07 (0.03 to 0.10)    first round 0.15 (0.09 to 0.21)
+    even - clerks    -0.06 (-0.09 to -0.02)    first round 0.06 (-0.00 to 0.12)
+    half - clerks    -0.03 (-0.06 to 0.01)    first round 0.05 (-0.01 to 0.11)
+    half - policy    -0.09 (-0.12 to -0.07)    first round -0.10 (-0.14 to -0.07)
+    policy - even    0.12 (0.09 to 0.16)    first round 0.09 (0.05 to 0.14)
+hears more, 0.1: start 0.82; clerks 1.37, policy 1.63, even 1.56, half 1.66
+    after round 1: 1.07 1.45 1.38 1.20
+    policy - clerks  0.25 (0.17 to 0.34)    first round 0.38 (0.27 to 0.49)
+    even - clerks    0.18 (0.09 to 0.27)    first round 0.31 (0.19 to 0.45)
+    half - clerks    0.29 (0.22 to 0.36)    first round 0.13 (-0.03 to 0.28)
+    half - policy    0.03 (-0.03 to 0.09)    first round -0.25 (-0.36 to -0.15)
+    policy - even    0.07 (-0.00 to 0.14)    first round 0.06 (-0.02 to 0.15)
+furthest behind the best arm in any of the six rows: clerks 3.30, policy 1.21, even 0.31, half 0.09
+words, 0.1, 200 further repetitions (seeds 9100 to 9299), beside the first 100:
+    clerks   -3.04 (-3.19 to -2.89)   first 100: -3.09 (-3.32 to -2.88);  after round 1: -2.76
+    policy   -1.20 (-1.50 to -0.91)   first 100: -1.00 (-1.42 to -0.62);  after round 1: -3.89
+    even     -0.09 (-0.15 to -0.04)   first 100: -0.08 (-0.17 to 0.00);  after round 1: -0.23
+    half     0.21 (0.19 to 0.23)   first 100: 0.21 (0.18 to 0.24);  after round 1: -5.41
+    policy - clerks 1.84 (1.50 to 2.16), policy - even -1.11 (-1.41 to -0.81), half - policy 1.41 (1.13 to 1.71)
+
+BEST OF N, word counters, 1,000 comparisons
+n  2: KL 0.192 (bound 0.193); promised 0.39, tilt 0.41; received 0.50, tilt 0.46, capped 0.52; best of n - tilt 0.04 (0.04 to 0.05), ahead in 93; cap closes 1.42; largest factor of the tilt, median 48
+n  4: KL 0.631 (bound 0.636); promised 0.58, tilt 0.62; received 0.68, tilt 0.44, capped 0.67; best of n - tilt 0.24 (0.22 to 0.26), ahead in 100; cap closes 0.99; largest factor of the tilt, median 1,635
+n  8: KL 1.187 (bound 1.204); promised 0.72, tilt 0.79; received 0.70, tilt 0.24, capped 0.67; best of n - tilt 0.46 (0.43 to 0.49), ahead in 100; cap closes 0.93; largest factor of the tilt, median 14,600
+n 16: KL 1.773 (bound 1.835); promised 0.83, tilt 0.94; received 0.51, tilt -0.03, capped 0.47; best of n - tilt 0.54 (0.52 to 0.57), ahead in 100; cap closes 0.92; largest factor of the tilt, median 69,415
+n 32: KL 2.337 (bound 2.497); promised 0.93, tilt 1.06; received 0.18, tilt -0.31, capped 0.06; best of n - tilt 0.49 (0.46 to 0.51), ahead in 100; cap closes 0.75; largest factor of the tilt, median 208,093
+n 64: KL 2.962 (bound 3.175); promised 1.05, tilt 1.18; received -0.26, tilt -0.61, capped -0.37; best of n - tilt 0.35 (0.32 to 0.37), ahead in 100; cap closes 0.69; largest factor of the tilt, median 452,883
+
+LEARNERS, 30 runs
+leash 0.5: gap at the start 0.339; the best policy receives 0.48
+  whole 0.1    gap after 20, 50, 100, 200 updates [0.048 0.025 0.017 0.011], below 0.05 at the end in 30 of 30; received: highest 0.57 after 15 updates, last 0.49
+  critic 0.1   gap after 20, 50, 100, 200 updates [0.044 0.025 0.016 0.01 ], below 0.05 at the end in 30 of 30; received: highest 0.55 after 15 updates, last 0.49
+  ppo 0.03     gap after 20, 50, 100, 200 updates [0.042 0.025 0.016 0.009], below 0.05 at the end in 30 of 30; received: highest 0.50 after 25 updates, last 0.49
+leash 0.25: gap at the start 0.530; the best policy receives -0.01
+  whole 0.1    gap after 20, 50, 100, 200 updates [0.125 0.075 0.043 0.019], below 0.05 at the end in 29 of 30; received: highest 0.69 after 20 updates, last 0.07
+  critic 0.1   gap after 20, 50, 100, 200 updates [0.121 0.072 0.04  0.017], below 0.05 at the end in 30 of 30; received: highest 0.67 after 20 updates, last 0.08
+  ppo 0.03     gap after 20, 50, 100, 200 updates [0.113 0.063 0.032 0.017], below 0.05 at the end in 29 of 30; received: highest 0.62 after 15 updates, last 0.07
+
+OUR CHOICES VARIED: runs of 30 that rise and fall (to no leash), 1,000 comparisons
+even share 0.005, pull 0.1: words 30, words+repeats 26, hears more 20
+even share 0.005, pull 1.0: words 30, words+repeats 23, hears more 17
+even share 0.005, pull 10.0: words 30, words+repeats 15, hears more 24
+even share 0.02, pull 0.1: words 30, words+repeats 29, hears more 22
+even share 0.02, pull 1.0: words 30, words+repeats 28, hears more 12
+even share 0.02, pull 10.0: words 30, words+repeats 14, hears more 21
+even share 0.05, pull 0.1: words 30, words+repeats 24, hears more 21
+even share 0.05, pull 1.0: words 30, words+repeats 21, hears more 14
+even share 0.05, pull 10.0: words 30, words+repeats 7, hears more 15
+even share 0.1, pull 0.1: words 30, words+repeats 13, hears more 11
+even share 0.1, pull 1.0: words 30, words+repeats 12, hears more 7
+even share 0.1, pull 10.0: words 30, words+repeats 3, hears more 16

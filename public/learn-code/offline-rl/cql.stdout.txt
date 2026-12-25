@@ -1,0 +1,12 @@
+cql on the mixed notebook, seed 0
+sail for wind 0 to 4, from 8 miles left (top) to 1:
+[[4 3 2 1 0]
+ [4 3 2 1 0]
+ [3 3 2 1 0]
+ [4 3 2 1 0]
+ [4 3 2 1 0]
+ [4 3 2 1 0]
+ [4 3 2 1 0]
+ [4 3 2 1 0]]
+promise at the start: -3.84
+exact value -5.49, normalised score 100

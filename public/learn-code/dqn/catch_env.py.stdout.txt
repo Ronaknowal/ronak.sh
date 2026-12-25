@@ -1,0 +1,11 @@
+buttons pressed: right, stay, stay ...
+after step 1: ball in row 1, column 2; bat in column 3; reward +0; terminated False
+after step 2: ball in row 2, column 2; bat in column 3; reward +0; terminated False
+after step 9: ball in row 9, column 2; bat in column 3; reward -1; terminated True
+
+exact average return
+  random buttons, 3 buttons   -0.60
+  random buttons, 15 buttons  -0.60
+  bat never moves             -0.60
+  bat follows the ball        +1.00
+pictures before the last row: 225

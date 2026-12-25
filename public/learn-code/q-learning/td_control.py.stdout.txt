@@ -1,0 +1,12 @@
+one step: from (2, 3), right, reward -1, to (2, 4); epsilon 0.1, step size 0.5
+next values: up -9, down -101, left -11, right -8
+  SARSA, drew right  target   -9.000   Q(s, a) from -10 to -9.5000
+  expected SARSA     target  -11.425   Q(s, a) from -10 to -10.7125
+  Q-learning         target   -9.000   Q(s, a) from -10 to -9.5000
+  SARSA, drew down   target -102.000
+
+one run each: 500 episodes, step size 0.5, epsilon 0.1
+  SARSA              training return, last 100:  -25.2   evaluation return: -17
+  expected SARSA     training return, last 100:  -19.1   evaluation return: -15
+  Q-learning         training return, last 100:  -49.4   evaluation return: -13
+  double Q-learning  training return, last 100:  -42.7   evaluation return: -17

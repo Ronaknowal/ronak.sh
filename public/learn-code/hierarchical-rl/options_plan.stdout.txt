@@ -1,0 +1,22 @@
+cells in the inner plans of the whistles: 248
+
+goal: trough, 19 steps from D
+  moves                        19 sweeps x 492 choices =  9,348
+  moves and gates               6 sweeps x 738 choices =  4,428
+  gates only                    1 sweeps x 246 choices =    246   wrong value in 119 cells, start 0.0000
+  moves and corners            19 sweeps x 615 choices = 11,685
+  moves, start at 1            18 sweeps x 492 choices =  8,856
+  moves and gates, start at 1  18 sweeps x 738 choices = 13,284
+
+goal: gate s, 15 steps from D
+  moves                        18 sweeps x 492 choices =  8,856
+  moves and gates               3 sweeps x 738 choices =  2,214
+  gates only                    3 sweeps x 246 choices =    738
+  moves and corners            17 sweeps x 614 choices = 10,438
+  moves, start at 1            17 sweeps x 492 choices =  8,364
+  moves and gates, start at 1  17 sweeps x 738 choices = 12,546
+
+from row 3, column 5 to the trough: best 15, nearest gate first 17, by the trees 19
+the nearest gate costs 2 steps or more from 5 of the 30 cells of the first field
+from D: best 19, by the trees 21
+commands kept: 21 steps; asked again after every step: 19 steps

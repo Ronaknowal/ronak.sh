@@ -1,0 +1,1 @@
+all checks passed; excess 0.0232 bill 0.0242 touched zero 3

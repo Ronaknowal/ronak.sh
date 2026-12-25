@@ -1,0 +1,93 @@
+katex errors 0 leftovers null
+1-the-same-rope-another-partner :: 1. The same rope, another partner
+2-best-against-what-you-do :: 2. Best against what you do
+3-the-side-door :: 3. The side door
+4-two-learners-one-poor-habit :: 4. Two learners, one poor habit
+5-whose-work-was-it :: 5. Whose work was it?
+6-one-team-value-from-separate-scores :: 6. One team value from separate scores
+7-a-critic-that-sees-everything :: 7. A critic that sees everything
+8-at-the-show-only-your-own-view :: 8. At the show, only your own view
+9-the-loop-line-by-line :: 9. The loop, line by line
+10-four-teams-on-a-small-stage :: 10. Four teams on a small stage
+11-who-was-the-score-measured-with :: 11. Who was the score measured with?
+12-choose-check-repair :: 12. Choose, check, repair
+practice :: Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '"""The small tables of the lesson: a moving partne',
+  'THE ROPE: what Mira faces when it is free\nJoss lif',
+  '"""Learners that see only their own act and the sh',
+  'epsilon   steady greedy pairs (Mira/Joss, worth)\n ',
+  '"""Which team values can be made from separate sco',
+  '\ntwo separate jobs\n  sum       error    0.00   val',
+  '"""One shared reward: whose act earned it? And wha',
+  'own act against the shared reward, correlation: {1',
+  '"""One hand leaves before the team is done. Three ',
+  'team returns from each step:          [ 4.58  6.2 ',
+  '"""Strike the set: two hands clear a small dark st',
+  '20,000 nights each         return   both gone\nrand',
+  'play NIGHTS nights:\n    view[hand]    = own view o',
+  '"""PPO for the two hands, with two switches:\n\n  sh',
+  '"""Reads results.json (every final run) and prints',
+  'evaluation return after 150 updates; middle-half m',
+  `"""Who was the score measured with?\n\n1. Tonight's `,
+  "tonight's play: 1,000 of 1,000 pairs always bring ",
+  'def evaluate(warehouse, actor, robots, steps):\n   ',
+  'class Hidden:\n    """Same view for the robot, diff',
+  '   k   corner steady up to   middle steady up to  '
+]
+/learn/topic/mdps-bellman-equations-dynamic-programming
+/learn/topic/q-learning-sarsa
+/learn/topic/convex-duality-lagrangian-methods-kkt-conditions
+/learn/topic/generative-adversarial-networks-gan-fundamentals
+/learn/topic/self-play-population-based-training
+/learn-code/marl/games.py
+/learn-code/marl/dark_change.py
+/learn/topic/baselines-advantage-estimation-gae
+/learn-code/marl/factorise.py
+/learn/topic/policy-gradient-methods-reinforce-a2c
+/learn-code/marl/credit.py
+/learn/topic/partial-observability-belief-states-recurrent-policies
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn-code/marl/leaving.py
+/learn-code/marl/strike_the_set.py
+/learn/topic/ppo-proximal-policy-optimization
+/learn-code/marl/team_ppo.py
+/learn-code/marl/summary.py
+/learn-code/marl/cross_play.py
+/learn-code/marl/penalty_game.py
+https://www.marl-book.com/
+https://arxiv.org/abs/2006.07869
+https://arxiv.org/abs/2003.02979
+https://arxiv.org/abs/1706.05296
+https://arxiv.org/abs/1803.11485
+https://arxiv.org/abs/2006.10800
+https://arxiv.org/abs/1706.02275
+https://arxiv.org/abs/1705.08926
+https://arxiv.org/abs/2102.04402
+https://arxiv.org/abs/2103.01955
+https://github.com/marlbenchmark/on-policy
+https://arxiv.org/abs/2011.09533
+https://arxiv.org/abs/2212.07489
+https://arxiv.org/abs/2209.10485
+https://arxiv.org/abs/2602.20804
+https://pettingzoo.farama.org/api/parallel/
+https://github.com/FLAIROX/JaxMARL
+https://github.com/uoe-agents/epymarl
+/learn-code/marl/README.md
+/learn-code/marl/data-provenance.md
+/learn/topic/landmark-rl-systems-alphago-alphazero-muzero
+/learn/topic/safe-rl-constrained-mdps
+bad filenames []
+freeze … d habit. To measure it for a trained policy, freeze the policy and train a new opponent ag
+lower … 30), on this stage and with this budget. The lower end is close to 0. With shared networks
+lower …  up to ε=6/(14+k), and always if k is −14 or lower. Borders above 1 mean “always”. At a bo
+left … es dark for a few seconds. Mira waits in the left wing, Joss in the right, and they cannot
+left … ke the weather. Average over it, and what is left has only Mira’s acts in it:​pMira(s′,r∣s
+left …  again, but with one try fewer. With h tries left, being met is worth vh−1​ instead of 0. 
+left … ared. It has 3 × 5 cells. Mira starts at the left edge, Joss at the right, and two pieces 
+left … ands’ places, the clock and which pieces are left. It sees where a piece stands only once 
+left … hods after section 7. It also covers what we left out: correlated equilibrium, repeated ga
+words 8549

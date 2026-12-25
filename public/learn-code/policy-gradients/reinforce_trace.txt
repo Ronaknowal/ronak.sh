@@ -1,0 +1,4 @@
+west corridor, p = 0.5: west (wrong), back, east, dock
+  returns [-4.0, -3.0, -2.0, -1.0]   scores [-0.5, 0.0, 0.5, 0.0]
+  whole return: estimate +0.0
+  reward to go: estimate +1.0

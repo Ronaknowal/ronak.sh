@@ -1,0 +1,104 @@
+From the hunch, 1 simulations a round
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  2: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  3: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  4: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  6: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  8: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round 12: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round 20: share_best 0.703, lost from the empty board 2, after two discs 0.781
+From the hunch, 2 simulations a round
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.712, lost from the empty board 2, after two discs 0.781
+   round  2: share_best 0.744, lost from the empty board 2, after two discs 0.750
+   round  3: share_best 0.745, lost from the empty board 2, after two discs 0.750
+   round  4: share_best 0.746, lost from the empty board 2, after two discs 0.750
+   round  6: share_best 0.747, lost from the empty board 2, after two discs 0.750
+   round  8: share_best 0.747, lost from the empty board 2, after two discs 0.750
+   round 12: share_best 0.747, lost from the empty board 2, after two discs 0.750
+   round 20: share_best 0.747, lost from the empty board 2, after two discs 0.750
+From the hunch, 4 simulations a round
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.792, lost from the empty board 2, after two discs 0.750
+   round  2: share_best 0.914, lost from the empty board 2, after two discs 0.469
+   round  3: share_best 0.924, lost from the empty board 2, after two discs 0.500
+   round  4: share_best 0.934, lost from the empty board 2, after two discs 0.469
+   round  6: share_best 0.935, lost from the empty board 2, after two discs 0.438
+   round  8: share_best 0.936, lost from the empty board 2, after two discs 0.375
+   round 12: share_best 0.936, lost from the empty board 2, after two discs 0.375
+   round 20: share_best 0.936, lost from the empty board 2, after two discs 0.375
+From the hunch, 16 simulations a round
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.962, lost from the empty board 2, after two discs 0.438
+   round  2: share_best 0.995, lost from the empty board 2, after two discs 0.125
+   round  3: share_best 1.000, lost from the empty board 1, after two discs 0.031
+   round  4: share_best 1.000, lost from the empty board 0, after two discs 0.000
+   round 1: 91 wrong positions, by discs on the board [ 0  1  2  3 16 17 21 17 12  2  0  0]; Alma's third move wrong, her second right
+   round 2: 11 wrong positions, by discs on the board [0 0 0 2 7 0 2 0 0 0 0 0]; Alma's third move wrong, her second right
+   round 3: 1 wrong positions, by discs on the board [0 0 1 0 0 0 0 0 0 0 0 0]; Alma's third move right, her second wrong
+   round 4: 0 wrong positions, by discs on the board [0 0 0 0 0 0 0 0 0 0 0 0]; Alma's third move right, her second right
+One long search, from the hunch (simulations for each position)
+     48: share_best 0.985, lost from the empty board 2, after two discs 0.188; 225,936 simulations in all
+     64: share_best 0.990, lost from the empty board 2, after two discs 0.188; 301,248 simulations in all
+    128: share_best 0.997, lost from the empty board 2, after two discs 0.094; 602,496 simulations in all
+    256: share_best 0.999, lost from the empty board 0, after two discs 0.031; 1,204,992 simulations in all
+Four rounds of 16: 301,248 simulations in all
+Only the chances replaced, 4 simulations
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.792, lost from the empty board 2, after two discs 0.750
+   round  2: share_best 0.808, lost from the empty board 2, after two discs 0.750
+   round  3: share_best 0.809, lost from the empty board 2, after two discs 0.688
+   round  4: share_best 0.809, lost from the empty board 2, after two discs 0.688
+   round  6: share_best 0.809, lost from the empty board 2, after two discs 0.688
+   round  8: share_best 0.809, lost from the empty board 2, after two discs 0.688
+   round 12: share_best 0.809, lost from the empty board 2, after two discs 0.688
+   round 20: share_best 0.809, lost from the empty board 2, after two discs 0.688
+Only the value replaced, 4 simulations
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.792, lost from the empty board 2, after two discs 0.750
+   round  2: share_best 0.913, lost from the empty board 2, after two discs 0.500
+   round  3: share_best 0.910, lost from the empty board 2, after two discs 0.531
+   round  4: share_best 0.911, lost from the empty board 2, after two discs 0.562
+   round  6: share_best 0.911, lost from the empty board 2, after two discs 0.500
+   round  8: share_best 0.913, lost from the empty board 2, after two discs 0.500
+   round 12: share_best 0.913, lost from the empty board 2, after two discs 0.500
+   round 20: share_best 0.913, lost from the empty board 2, after two discs 0.500
+Only the chances replaced, 16 simulations
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.962, lost from the empty board 2, after two discs 0.438
+   round  2: share_best 0.982, lost from the empty board 2, after two discs 0.219
+   round  3: share_best 0.983, lost from the empty board 2, after two discs 0.219
+   round  4: share_best 0.983, lost from the empty board 2, after two discs 0.188
+Only the value replaced, 16 simulations
+   round  0: share_best 0.703, lost from the empty board 2, after two discs 0.781
+   round  1: share_best 0.962, lost from the empty board 2, after two discs 0.438
+   round  2: share_best 0.982, lost from the empty board 1, after two discs 0.156
+   round  3: share_best 0.988, lost from the empty board 0, after two discs 0.031
+   round  4: share_best 0.990, lost from the empty board 0, after two discs 0.031
+From even chances and value 0, 2 simulations a round
+   round  0: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  1: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  2: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  3: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  4: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  6: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  8: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round 12: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round 20: share_best 0.308, lost from the empty board 2, after two discs 1.000
+From even chances and value 0, 4 simulations a round
+   round  0: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  1: share_best 0.709, lost from the empty board 2, after two discs 0.969
+   round  2: share_best 0.881, lost from the empty board 2, after two discs 0.969
+   round  3: share_best 0.925, lost from the empty board 2, after two discs 0.688
+   round  4: share_best 0.940, lost from the empty board 2, after two discs 0.531
+   round  6: share_best 0.952, lost from the empty board 2, after two discs 0.375
+   round  8: share_best 0.955, lost from the empty board 0, after two discs 0.281
+   round 12: share_best 0.956, lost from the empty board 0, after two discs 0.281
+   round 20: share_best 0.956, lost from the empty board 0, after two discs 0.281
+From even chances and value 0, 16 simulations a round
+   round  0: share_best 0.308, lost from the empty board 2, after two discs 1.000
+   round  1: share_best 0.915, lost from the empty board 2, after two discs 0.938
+   round  2: share_best 0.992, lost from the empty board 1, after two discs 0.094
+   round  3: share_best 0.999, lost from the empty board 0, after two discs 0.031
+   round  4: share_best 1.000, lost from the empty board 0, after two discs 0.000

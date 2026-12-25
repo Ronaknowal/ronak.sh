@@ -1,0 +1,52 @@
+task, limit          mean keeps/stops    IQM keeps/stops   IQM difference [95%]      P(X>Y)  failed of 200
+CartPole, 50         149.51 /   86.99    142.76 /   72.17    70.59 [  56.62,   84.09]   0.76     6 / 11
+CartPole, 500        137.48 /  123.14    114.72 /  108.12     6.60 [ -12.71,   25.99]   0.53    13 / 16
+Pendulum, 50        -813.13 / -763.88   -825.95 / -763.50   -62.46 [-136.47,   11.04]   0.45    27 / 13
+Mountain Car, 200   -657.26 / -729.69   -702.12 / -836.17   134.05 [   5.80,  257.66]   0.56    91 /110
+Grid, 20               2.44 /    2.28      3.02 /    2.89     0.13 [  -0.20,    0.45]   0.52    18 / 22
+
+failed runs in percent, keeps - stops [95%]
+  CartPole, 50: -2.5 [-6.5, 1.5]
+  CartPole, 500: -1.5 [-6.5, 3.5]
+  Pendulum, 50: 7.0 [1.0, 13.0]
+  Mountain Car, 200: -9.5 [-19.0, 0.0]
+  Grid, 20: -2.0 [-8.0, 4.0]
+
+four tasks together, normalised (random moves 0, simple rule 1), CartPole at limit 50
+  keeps: IQM 0.499 [0.468, 0.528]   per task [0.25, 0.36, 0.34, 1.0]
+  stops: IQM 0.422 [0.389, 0.454]   per task [0.11, 0.42, 0.19, 0.99]
+  difference [0.033, 0.120]
+  probability of improvement, mean over tasks: 0.574
+  runs of keeps inside the pooled middle half, by task: [154, 139, 92, 15]
+  runs of stops inside the pooled middle half, by task: [130, 174, 81, 15]
+  share of keeps runs above [0.0, 0.25, 0.5, 0.75, 1.0]: [0.84, 0.65, 0.46, 0.38, 0.14]
+  share of stops runs above [0.0, 0.25, 0.5, 0.75, 1.0]: [0.83, 0.56, 0.44, 0.35, 0.12]
+  with CartPole at limit 500 instead: IQM 0.494 and 0.459, difference [-0.013, 0.082]
+
+adding a constant (training limit 50): mean scores; change of 'stops' over pairs of runs
+  Pendulum: keeps identical in every run: True
+      0: keeps  -813.1  stops  -763.9  keeps - stops  -49.3 [-107.9, 9.6]
+      5: keeps  -813.1  stops  -992.1  keeps - stops  179.0 [128.0, 228.5]  change -228.2 [-274.7, -181.6]
+         IQM: keeps - stops 166.8 [104.5, 229.0]
+     17: keeps  -813.1  stops -1132.4  keeps - stops  319.3 [271.2, 368.3]  change -140.3 [-171.5, -109.8]
+         IQM: keeps - stops 305.7 [244.8, 368.1]
+  CartPole: keeps identical in every run: True
+      0: keeps   149.5  stops    87.0  keeps - stops   62.5 [48.1, 76.9]
+     -1: keeps   149.5  stops   148.0  keeps - stops    1.5 [-12.5, 15.8]  change   61.0 [46.7, 74.7]
+         IQM: keeps - stops 4.1 [-9.2, 16.7]
+     -2: keeps   149.5  stops   150.9  keeps - stops   -1.4 [-17.3, 14.7]  change    2.9 [-11.7, 17.8]
+         IQM: keeps - stops 2.5 [-12.7, 17.2]
+  Pendulum, 200,000 steps, no constant, means: keeps -568.6  stops -521.9  stops - keeps 46.7 [2.3, 91.1]
+  the same runs, IQM: keeps -583.9  stops -512.2  stops - keeps 71.7 [12.6, 125.9]
+
+CartPole keeps, limit 50: mean 149.5, 5th to 95th percentile of runs [ 37. 281.]
+  two groups of 5 runs of this one learner: median gap 32.9, one in ten above 81.2
+  best of 5 runs, on average: 245.0
+
+small studies, CartPole at limit 50, in percent
+ runs  interval holds the IQM  same learner twice 'different'  real gap found
+    3            74.1                      20.2                   43.0
+    5            90.3                       6.7                   34.5
+   10            93.5                       4.4                   56.1
+   20            94.2                       5.2                   86.7
+   50            95.5                       3.9                   99.8

@@ -1,0 +1,12 @@
+torn pages of the writer who plays the best plan: 985
+  coins on the page, mean 10.6  coins of the whole evening, mean 18.7
+pages that carry the number 21: before 877  with sums of torn pages 431
+
+asked | untorn notebook: pages, share that play first | torn pages summed | torn pages left out
+    3 |   299  0.10 |  5345  0.01 |   161  0.10
+    9 |  6218  0.47 |  4901  0.65 |  3086  0.47
+   12 |  5929  0.01 |  3626  0.17 |  3028  0.01
+   21 |   877  1.00 |   431  1.00 |   431  1.00
+
+number_of on a page that ended: [21 18 15 12 12  9  6  3]
+number_of on a torn page: torn page: coins still to come are unknown

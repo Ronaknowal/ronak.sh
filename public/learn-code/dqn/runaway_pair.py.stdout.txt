@@ -1,0 +1,28 @@
+by hand, one update at s1 with w = 10:
+  value 10, target 19, new weight 10.9, next target 20.71
+
+share of s1 when the process is simply followed: 0.091
+one weight grows without limit when that share exceeds 0.3919
+
+after 500 updates, one shared weight started at 1
+  share 0.091: w = 1.27e-10
+  share 0.500: w = 2.8e+03
+  share 0.800: w = 5.43e+12
+remove a leg, share 0.5
+  table, V = [0.058 0.053]
+  real returns as targets, w = 3e-63
+
+a frozen copy, share 0.8, one weight, after 500 updates
+  copy every   1: w = 5.43e+12
+  copy every  10: w = 7.73e+05
+  copy every  50: w = 24.6
+  a complete refit to the frozen copy multiplies w by 1.377
+
+a frozen copy, share 0.8, two weights, largest |V| after 2,000 updates
+  copy every   1: 2e+45
+  copy every  10: 7.6e+11
+  copy every  20: 6.4e+03
+  copy every  50: 0.17
+  copy every 100: 0.01
+  copy every 200: 0.44
+  a complete refit multiplies the error, in the long run, by 0.855

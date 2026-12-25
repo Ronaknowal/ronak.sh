@@ -1,0 +1,48 @@
+{
+  "topicId": "policy-gradient-methods-reinforce-a2c",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/policy-gradient-methods-reinforce-a2c/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T19:55:53.416542+00:00",
+      "manuscript": "src/learn/data/topics/policy-gradients.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/policy-gradients-reading-flow/PgmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/policy-gradients.jsx": "e5e23769f04556f5389f7da3eadf17b5228d92401d0043d09a519619b73b8279",
+        "src/learn/components/lesson-labs/policy-gradients-reading-flow/PgmShared.jsx": "21ee2537a0c0ee12e8ab8c9b32a41b56f70cbdf5eb3961dc85f15ce5d2f1ce3a",
+        "src/learn/components/lesson-labs/policy-gradients-reading-flow/PgmFigures.jsx": "15d20718287ad5b1105824ce30800a37483000a2ad7491d00cc130ef1be039d2",
+        "src/learn/components/lesson-labs/policy-gradients-reading-flow/PgmLabs.jsx": "05d0ae0747716770e51ac2237c3cc31d6956237b951bba2da55cd49dfb7b8c0e",
+        "src/learn/components/lesson-labs/policy-gradients-reading-flow/PgmRuns.jsx": "688a5774fd5203177dcba67e735d9b73d73858ebb77452056838ce36b7f05c57",
+        "src/learn/components/lesson-labs/policy-gradients-reading-flow/pgm-reader.css": "5cb852450fbb074f4896487540c381febfc3fda29da7043880131f24b1a91a78",
+        "src/learn/data/policy-gradients-model.js": "f3353ed9784417c3f7d8bbc9366f37369bee7d45f6fea0b597d5c2460e2cb015",
+        "src/learn/data/policy-gradients-results.js": "c97ce3a3761f8faf176bb7e5cff687c3bf67091d3f4fe9c96e99b846bfc6d626",
+        "public/learn-code/policy-gradients/README.md": "f130b32d7674f27471dcb1f7757a931dcf53d06c5cb40a76f8d972f189061f9d",
+        "public/learn-code/policy-gradients/a2c.py": "ee7b983e7425acc60d8568786f553aa8966244b9e590d91d0d5aadfed4b1617b",
+        "public/learn-code/policy-gradients/a2c.txt": "bb4591f4f71da2601fa2046241e35fc6bba51b94b03d156071a3c7198650f7aa",
+        "public/learn-code/policy-gradients/cartpole.py": "03c24c3dbbd6dcadfbeefdaa03eb30aa5f76533f669841d2aa2de5db663fc4e9",
+        "public/learn-code/policy-gradients/compare.py": "16e99bbf1e4cd25c70b8d9ef8ef96cf9b07bd2845feea5b7703b9d9b2dfa9667",
+        "public/learn-code/policy-gradients/compare_table.txt": "f19ce265f35ae52204f7205bb6a0600af51330efb8161789bc74e7e98fcdc3b3",
+        "public/learn-code/policy-gradients/corridors.py": "b260ea1fb51faedffad1d24713156116d24c35bea039e317743ee149d02f6783",
+        "public/learn-code/policy-gradients/corridors.txt": "980c5ec9cfcc6d29360efbfad8dfe42118d180b46caeec2085c3e049874e9dd2",
+        "public/learn-code/policy-gradients/data-provenance.md": "d660a10388b07ee3141a15328972baeaf73441ac5e926afe7ee230bbc4e3e508",
+        "public/learn-code/policy-gradients/entropy_runs.py": "61f7535e46f293da5305bea84177111a778cbf89221f960b0e157e4159da3bba",
+        "public/learn-code/policy-gradients/entropy_runs.txt": "2b8cda56322df46ba037e4d74f602ae6d4876fd52e77dda51e7b8bd879fba38d",
+        "public/learn-code/policy-gradients/no_hill.py": "cc11844522dd3c91d5e95664e6b9db6d270b5a52631d84c6c1f1e0338809b2e6",
+        "public/learn-code/policy-gradients/no_hill.txt": "2ad4ab7477a0c05528ae04b40e4290dd2690794b50f078f6ea9780f897932c3e",
+        "public/learn-code/policy-gradients/one_decision.py": "43ff513a15337916a6bdbd09ca03b7bb1f062dbea92c01e8769995403dca9e0f",
+        "public/learn-code/policy-gradients/one_decision.txt": "12a993ddc4e823eb61ec831c6e38c226a384b992ce42501bc9e15ea61da4959c",
+        "public/learn-code/policy-gradients/reinforce.py": "63dc28f46b0fbb733d7087ae5ab1741b1a1c36b40166ffffb18a05a49e11f000",
+        "public/learn-code/policy-gradients/reinforce_runs.txt": "e35b84b81e32ce8b3de3c575d32f60959e983ec43757d3ef3a44611d65b60c7f",
+        "public/learn-code/policy-gradients/reinforce_trace.txt": "6eeb026a8b6df58f07dda1fe2a1d76f036c6d007f6b78a69e7d788104c961c24",
+        "public/learn-code/policy-gradients/runs.json": "805b7311bb9779d46df48808e7f077d1aa5814040ee75e3035abc12011dcd058",
+        "public/learn-code/policy-gradients/test_policy_gradients.py": "27781c613089660c758b268c7255ea8eba94a32b7a0cf5ac30c7c02bbb9dc6ac"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

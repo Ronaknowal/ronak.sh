@@ -1,0 +1,51 @@
+{
+  "topicId": "self-play-population-based-training",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/self-play-population-based-training/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T04:03:04.972785+00:00",
+      "manuscript": "src/learn/data/topics/self-play.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/self-play-reading-flow/SplFigures.jsx",
+      "files": {
+        "src/learn/data/topics/self-play.jsx": "f1767db5f56ec2babb14d2571693bfb1ff30c429202410b2ba5779dd8724f45a",
+        "src/learn/components/lesson-labs/self-play-reading-flow/SplShared.jsx": "016b0e1a6080e017b6cec0a94460dcdb2e5b8a1e7426c29b8d11929c83a6bf3f",
+        "src/learn/components/lesson-labs/self-play-reading-flow/SplFigures.jsx": "755f84d5d79a24a1bb282c393d622d9629674d0fd467dbace6fa33ed67138d22",
+        "src/learn/components/lesson-labs/self-play-reading-flow/SplLabs.jsx": "a549c26de0854fb91153c3740a0e2b2087b10cef9d55d603b7a55e199c070074",
+        "src/learn/components/lesson-labs/self-play-reading-flow/self-play-reader.css": "8d93ba27c8851fc632138539d687daf4ab9d02130de70e8eaa9b4df677b49e24",
+        "src/learn/data/self-play-model.js": "bd159a81f35ae887d4d9611599da158bdc410bc0fd7c2e0b79166b978c459259",
+        "src/learn/data/self-play-results.js": "2fc53418c8fd21ab2a3b621f5cac5e0a8c9eb35e1dde1cadec36f0739f99cf8c",
+        "public/learn-code/self-play/README.md": "ba0ffa25a9dbb6b0ea041098163035dccc67f56bf5cf6b642cf4e763eb82eaa2",
+        "public/learn-code/self-play/data-provenance.md": "95a23b8ebc6661614e0f5c17db89a113ce9a82aa19f73e8a000ae2386b97d455",
+        "public/learn-code/self-play/fictitious_play.py": "dd14abe6f1eb32d08a60b6a85d7f35752cc7548b57110edb1d92f3cb8644a899",
+        "public/learn-code/self-play/fictitious_play.stdout.txt": "e50ec0fa0b22b97c7b8d60872ddbf82da898899e7c386698472ea93f3b610ab6",
+        "public/learn-code/self-play/league.json": "5812fb6588c3f8a058db8c39ba086d4d84670ec4340722727c3244d56e1ab908",
+        "public/learn-code/self-play/league.py": "915f7004bb9ceac39b4ac772a2012652a2bc6488ccf28c3e70c0ba00a40aead0",
+        "public/learn-code/self-play/league.stdout.txt": "55516c2e9b40a20053eaae8f3bb6694ca71be2afba7e04eee728f45d2a37d4a9",
+        "public/learn-code/self-play/learn_from_days.py": "676f82a0655b821d5c51441fa2a6de450f3ce3ef4b05c434ff0509b7897373c1",
+        "public/learn-code/self-play/pbt.json": "94e48aa125ec047a72535605b8196368c6f24df15ae2639bd7de4875ab31b013",
+        "public/learn-code/self-play/pbt.py": "fa63b6d92d35b1c909f9bd5b9ea2b64473ebed99c396af31332542aaa89cf2d7",
+        "public/learn-code/self-play/pbt.stdout.txt": "8cbe2486132b495b4b73f50dc435dffd9e704dd0f72793802c7c4e0446d37d9c",
+        "public/learn-code/self-play/posts.py": "8acf5218840b6b06321871a3f3de49dba7d68abdabb43ad51c2e45fa74c11be6",
+        "public/learn-code/self-play/posts.stdout.txt": "63ff1463119dde52fca0b0241a11dec0ca9a428f3bddee508daf4118c9d4abce",
+        "public/learn-code/self-play/psro.py": "2b911ab12ec965aef84dd351aa738902e436a8aa145b2c823e4e7c84a0fb513f",
+        "public/learn-code/self-play/psro.stdout.txt": "e6a29a34a24b77ce80bc4ab93fe576d1d246cf3f889c6a6c38a7cf858d1c58a3",
+        "public/learn-code/self-play/ratings.py": "d03eeb0b7d1335d60e4576e13b7ef934a353472591c982814bc72de32247628f",
+        "public/learn-code/self-play/ratings.stdout.txt": "b18ef1398f8537158ecd1c7bf0ce1b0e5c56916043063d3a3a4ef344f2fa96b0",
+        "public/learn-code/self-play/runs.json": "ae12b39b8d0a7a989a1ebc85f068ea3a8ffa748ff119bc020e48a063cfa5cd12",
+        "public/learn-code/self-play/six_scouts.py": "88b8e7c9337f9ad67515bd1365447a0b677b6e742a7cab322efd84980adcce68",
+        "public/learn-code/self-play/six_scouts.stdout.txt": "3c9fca25781b5ddfbe8c5ac31909754e2d258e0e13906385148e1480c81cc962",
+        "public/learn-code/self-play/summary.json": "a308ebff355599aa25f64403a68141ce74ef3e6a481d5d618c4bb4bf1e2eef89",
+        "public/learn-code/self-play/summary.py": "411ace123a0ebeff5b3b495c60f58fe01be09af353bd152ed278f5d2bb53e084",
+        "public/learn-code/self-play/summary.stdout.txt": "bf974f72e79c2f5cbd6fdff817ef8cbcaf5cf3e55d352f3cdca46183f3e4c42c",
+        "public/learn-code/self-play/test_self_play.py": "62abb1c02c3fcdaef74621023f6a7f037d2ac651e2ff70d1ddd8ae10a63849e5"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

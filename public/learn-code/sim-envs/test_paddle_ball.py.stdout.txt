@@ -1,0 +1,15 @@
+passed test_first_step_by_hand
+passed test_free_fall_error_has_the_predicted_size
+passed test_exact_world_against_the_formula
+passed test_smaller_steps_help
+passed test_no_bounce_gains_height
+passed test_same_seed_same_run
+passed test_batch_equals_single
+passed test_the_time_limit
+passed test_bad_actions
+passed test_paddle_stays_between_its_stops
+
+The same energy test on other rules:
+   move first, h = 1.0 ms: FAILS
+   move first, h = 0.5 ms: passes
+   runge-kutta, h = 1.0 ms: passes

@@ -1,0 +1,13 @@
+# Where the numbers come from
+
+There is no real data in this lesson. The supper, the pot, the salt and its tastings, the two states, the four rooms and the worlds of the practice tasks are invented. Every episode is drawn by the programs.
+
+**Exact numbers.** In the supper, the pot and the two states, values and returns are formulas or finite sums (`supper.py`, `temperature.py`). The density of the squashed bell curve is checked by an integral and by two million draws (`squashed_gaussian.py`). The labs on the page use the same formulas in JavaScript; they were compared with the Python programs.
+
+**The noisy tastings** (`one_decision.stdout.txt`) use 2,000 fresh sets for each row.
+
+**Pendulum** is our own version (`pendulum.py`), written from the equations, limits and rewards that Gymnasium documents. The Gymnasium package was not run. **The four rooms** (`rooms.py`) come from the lesson DDPG, TD3 & Continuous Action Spaces. They were built there so that a critic's false tops can happen; they do not show how common they are.
+
+**Training runs** (`runs/`). Seeds 100 to 105 chose the settings, seeds 1000 to 1009 gave the results. A run repeated alone, or beside other runs, can differ a little from the saved one through rounding: the matrix products are shared. In a repeat of Pendulum run 1005 (rewards times 0.01, learned) the return after 5,000 steps was -975 instead of -1,016, the final one -144.6 instead of -143.9. The numbers for DDPG and TD3 beside SAC are the saved runs of the other lesson (`../ddpg-td3/runs/`), made with the same starts, steps and network sizes. **Settings added later.** An audit found that TD3 had not been tried at SAC's best step size in the rooms, 0.0001. TD3 and DDPG were then tuned at 0.0001 and 0.00003 too, and SAC at 0.00003. TD3's choice moved from 0.003 to 0.0001 (tuning -3.69 instead of -3.89; new runs -3.80 instead of -4.47); the other two kept theirs. In Pendulum the held temperatures 0.003 and 0.001 were added to the tuning; 0.01 stayed the choice. All of this was done after the first new runs had been seen.
+
+**What was known before.** Before the final programs were written, pilots had been run with a program in which the runs shared one stream of random numbers. In them a fixed temperature did badly once the rewards were made smaller, and a warm policy did well early in the four rooms with more noise. The first look suggested the comparison of the reward's size. The second suggested a run with a held temperature in the rooms; it was dropped because the computing time was used up. All runs were made again with the repaired program, tuning included.

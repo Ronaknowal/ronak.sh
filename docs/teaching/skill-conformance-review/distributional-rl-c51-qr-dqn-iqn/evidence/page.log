@@ -1,0 +1,88 @@
+katex errors 0 leftovers null
+1-the-average-that-never-happens :: 1. The average that never happens
+2-back-up-the-whole-distribution :: 2. Back up the whole distribution
+3-what-a-greedy-choice-breaks :: 3. What a greedy choice breaks
+4-c51-fixed-places-learned-weights :: 4. C51: fixed places, learned weights
+5-find-a-quantile-one-sample-at-a-time :: 5. Find a quantile, one sample at a time
+6-quantiles-through-a-bellman-backup :: 6. Quantiles through a Bellman backup
+7-three-heads-on-one-network :: 7. Three heads on one network
+8-choose-by-the-bad-tail :: 8. Choose by the bad tail
+9-why-learn-more-than-you-use :: 9. Why learn more than you use?
+10-choose-and-check :: 10. Choose and check
+practice :: Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  `"""The potter's kiln: a small world whose return d`,
+  'return from raw   mean     sd       chance of a lo',
+  '"""Learning laws from single steps, in a table.\n\np',
+  'level 0.25, step size 1: atom at 5, sample 0: move',
+  '"""Distributional backups on the kiln, and the two',
+  'exact law at raw, always bold: mean 2.656, sd 4.42',
+  'def quantile_huber(x, tau, targets):\n    """All pa',
+  '10 seeds, 4000 updates of 32 logged steps, Huber w',
+  '"""Choosing by the worst share c of returns: every',
+  'worst half (c = 0.5) at fired: plain 3, bold 0\n\nwh',
+  '100 runs of 5,000 steps each, same experience for ',
+  'median absolute error of the mean at raw; best ste',
+  'one long tail: exact mean 2.656, mean of 32 settle',
+  'import gymnasium as gym\nfrom sb3_contrib import QR',
+  'import numpy as np\n\ndef project(atoms, weights, pl',
+  'best_atoms = next_atoms.max(dim=1).values      # (',
+  'import numpy as np\n\nLEVELS, CHANCE = np.array([0.1',
+  'start atoms [2. 5. 9.]   mean read from them 5.30\n'
+]
+/learn-code/distributional-rl/kiln.py
+/learn-code/distributional-rl/kiln.txt
+/learn/path/full-curriculum/optimal-transport-wasserstein-distance-sinkhorn?module=math-foundations
+/learn/path/full-curriculum/value-iteration-policy-iteration?module=reinforcement-learning
+/learn/path/full-curriculum/entropy-cross-entropy-kl-divergence?module=math-foundations
+/learn/path/full-curriculum/decision-theory-risk-cost-sensitive-decisions?module=math-foundations#4-which-summary-does-your-loss-actually-ask-for
+/learn-code/distributional-rl/sampled_updates.py
+/learn-code/distributional-rl/quantiles.txt
+/learn/path/full-curriculum/optimal-transport-wasserstein-distance-sinkhorn?module=math-foundations#10-average-distributions-by-matching-probability-ranks
+/learn-code/distributional-rl/backup_and_project.py
+/learn-code/distributional-rl/backup_and_project.txt
+/learn/path/full-curriculum/dqn-rainbow-extensions?module=reinforcement-learning
+/learn-code/distributional-rl/four_heads.txt
+/learn-code/distributional-rl/four_heads.py
+/learn/path/full-curriculum/decision-theory-risk-cost-sensitive-decisions?module=math-foundations#11-state-what-you-mean-by-caring-about-consequences
+/learn-code/distributional-rl/tail_choice.py
+/learn-code/distributional-rl/tail_choice.txt
+/learn-code/distributional-rl/matched.txt
+/learn-code/distributional-rl/means.txt
+/learn-code/distributional-rl/climb.txt
+https://www.distributional-rl.org/
+https://arxiv.org/abs/1707.06887
+https://arxiv.org/abs/1806.06923
+https://arxiv.org/abs/1901.11084
+https://arxiv.org/abs/1802.08163
+https://arxiv.org/abs/1710.10044
+https://arxiv.org/abs/1902.08102
+https://arxiv.org/abs/2301.04462
+https://arxiv.org/abs/2305.18388
+https://arxiv.org/abs/2403.03950
+https://arxiv.org/abs/2305.15703
+https://github.com/google/dopamine
+https://sb3-contrib.readthedocs.io/en/master/modules/qrdqn.html
+/learn-code/distributional-rl/README.md
+/learn-code/distributional-rl/test_all.py
+/learn-code/distributional-rl/data-provenance.md
+/learn/path/full-curriculum/policy-gradient-methods-reinforce-a2c?module=reinforcement-learning
+/learn/path/full-curriculum/safe-rl-constrained-mdps?module=reinforcement-learning
+/learn/path/full-curriculum/q-learning-sarsa?module=reinforcement-learning
+bad filenames []
+upper … o we can list all returns with their chances.upper: each possible return as a stick, as ta
+upper … e chance of a return up to this valuemeanThe upper part shows each possible return as a st
+upper … n a place, b is a whole number, so lower and upper are the same and both shares are 0. The
+upper … = min(int(np.floor(b)), len(places) - 2) and upper = lower + 1. The formula in section 4 n
+lower … value with its chance is called an atom. The lower part shows the same thing as a CDF: its
+lower … n to have places right on common returns.Now lower the highest place. The sale of 10 is mo
+lower …  exactly on a place, b is a whole number, so lower and upper are the same and both shares 
+lower … f an episode that equal a place. One repair: lower = min(int(np.floor(b)), len(places) - 2
+lower … t(np.floor(b)), len(places) - 2) and upper = lower + 1. The formula in section 4 needs no 
+left …  the difference, and γ times the distance is left. Averaging over next states cannot give 
+left … he next without end.One practical problem is left before we can program any of this. Each 
+left … 4 (0.2) and 8 (0.4), so 0.4 of the chance is left. Random atoms almost never land on a pla
+words 8759

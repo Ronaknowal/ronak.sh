@@ -1,0 +1,99 @@
+katex errors 0 leftovers null
+1-walks-on-paper :: 1. Walks on paper
+2-a-notebook-or-a-pile-of-old-walks :: 2. A notebook or a pile of old walks
+3-a-hedge-that-sometimes-gives-way :: 3. A hedge that sometimes gives way
+4-look-ahead-from-where-you-stand :: 4. Look ahead from where you stand
+5-a-small-error-many-steps :: 5. A small error, many steps
+6-the-plan-looks-for-the-mistake :: 6. The plan looks for the mistake
+7-five-notebooks :: 7. Five notebooks
+8-short-pieces-and-how-they-end :: 8. Short pieces, and how they end
+9-practising-inside-the-model :: 9. Practising inside the model
+10-wrong-pictures-right-values :: 10. Wrong pictures, right values
+11-one-pendulum-two-bills :: 11. One pendulum, two bills
+12-reading-the-published-results :: 12. Reading the published results
+13-practice :: 13. Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  'while True:\n    a = explore_or_best(Q, s)\n    nxt,',
+  '"""Q-learning in the hedge maze with extra updates',
+  '"""Small errors over many steps, plans chosen by a',
+  "1. s' = pull * s + err, with err = 0.1: how far of",
+  '"""The hedge maze: the world, planning with a note',
+  '39 places, 156 lines; shortest way 16 moves, value',
+  '"""Five models, each fitted to its own resample of',
+  '"""A gardener who practises only on paper: the pol',
+  'notebook with the false line\n  rounds         0   ',
+  'search                      ahead   imagined      ',
+  '"""Learn how the pendulum moves, then choose every',
+  '"""The race on the pendulum: planning in a learned',
+  'import numpy as np\n\ndef new_book():\n    return np.',
+  'import numpy as np\n\ndef new_book():\n    return {} ',
+  'def after_a_night(terminated, truncated):\n    """O'
+]
+/learn/topic/mdps-bellman-equations-dynamic-programming
+/learn/topic/q-learning-sarsa
+/learn/topic/dqn-rainbow-extensions
+/learn-code/model-based-rl/dyna.py
+/learn/topic/value-iteration-policy-iteration
+/learn/topic/exploration-vs-exploitation-greedy-ucb-thompson-sampling
+/learn/topic/reward-shaping-intrinsic-motivation-curiosity-rnd
+/learn/topic/model-predictive-control-cem-latent-planning
+/learn/topic/dynamical-systems-theory-chaos
+/learn-code/model-based-rl/drift.py
+/learn-code/model-based-rl/maze.py
+/learn/topic/simulation-environments
+/learn/topic/ensemble-methods-stacking
+/learn-code/model-based-rl/doubt.py
+/learn/topic/sac-soft-actor-critic-maximum-entropy-rl
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn-code/model-based-rl/paper_practice.py
+/learn/topic/partial-observability-belief-states-recurrent-policies
+/learn/topic/vae-elbo
+/learn/topic/video-generation-architectures-training
+/learn/topic/world-models-predictive-learning
+/learn/topic/landmark-rl-systems-alphago-alphazero-muzero
+/learn-code/model-based-rl/pendulum_model.py
+/learn-code/model-based-rl/race.py
+http://incompleteideas.net/book/RLbook2020.pdf
+https://arxiv.org/abs/1906.08253
+https://worldmodels.github.io/
+https://arxiv.org/abs/1804.07193
+https://arxiv.org/abs/1906.05243
+https://arxiv.org/abs/1805.12114
+https://arxiv.org/abs/1803.10122
+https://arxiv.org/abs/1811.04551
+https://arxiv.org/abs/1912.01603
+https://arxiv.org/abs/2010.02193
+https://arxiv.org/abs/2301.04104
+https://arxiv.org/abs/2509.24527
+https://arxiv.org/abs/2603.07083
+https://arxiv.org/abs/2310.16828
+https://arxiv.org/abs/2011.03506
+https://arxiv.org/abs/1911.08265
+https://arxiv.org/abs/2306.00840
+https://arxiv.org/abs/1907.02057
+https://arxiv.org/abs/2412.14312
+https://arxiv.org/abs/2510.01457
+/learn-code/model-based-rl/README.md
+/learn-code/model-based-rl/data-provenance.md
+/learn/topic/hierarchical-rl-options-goal-conditioned-ham
+/learn/topic/decision-transformer-sequence-modeling-for-rl
+bad filenames []
+recorded … reamer 4, 2025Minecraft, from 2,541 hours of recorded play, no play in the game while lear
+lower … inthe right way out of S is shuta gap at the lower lefta hedge that is not there, far insi
+lower … e members, stop the imagined piece there, or lower the promise. When it is off, you know o
+left … er keeps a notebook: from this corner, going left, I came to that corner. At night, at the
+left … laces there are four moves: up, right, down, left. A move into a hedge leaves the gardener
+left … .When does the chance matter? The way by the left hedge has 12 moves, the safe way 16. Val
+left … lue iteration with the true chances says: go left if p is above about 0.18. At 0.7 the lef
+left … go left if p is above about 0.18. At 0.7 the left way is worth 0.557 against 0.463. At 0.1
+left … owed the same from the other side; there the left way is best, and with either notebook 8 
+left … e of 156 says that a push to the right, just left of F, goes through the hedge. Everything
+left … al only. Let the goal move to a bench at the left, in row 5, column 2. The true notebook c
+left … ewer models pass, until only the true one is left. MuZero (Schrittwieser and others, 2020)
+left … , 1 to 6. At each stop you may ride one stop left or right; at the ends, riding outwards l
+left … at stop 2 the timetable says that going back left and then right to 6 takes two rides, the
+left …  and right to 6. If the tie is broken to the left, the passenger rides between 1 and 2 for
+words 9252

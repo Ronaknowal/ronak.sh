@@ -1,0 +1,16 @@
+double Q-learning, epsilon 0.1, step size 0.5; roads with exploration off;
+training return: middle mean over runs, last 100 episodes
+  unchanged, 500 episodes           edge   0  middle   7  top 187  longer   3  never arrives   3  training return -23.8
+  unchanged, 5,000 episodes         edge   0  middle  25  top 162  longer   2  never arrives  11  training return -25.3
+  unchanged, 40,000 episodes        edge  91  middle 107  top   2  longer   0  never arrives   0  training return -39.7
+  5,000 episodes, one change at a time
+  falls correct both tables         edge 182  middle  16  top   2  longer   0  never arrives   0  training return -49.6
+  all but falls correct both        edge  13  middle  60  top 114  longer   0  never arrives  13  training return -27.6
+  each table uses its own largest   edge 200  middle   0  top   0  longer   0  never arrives   0  training return -49.8
+
+expected SARSA, step size 0.2, 5,000 episodes; epsilon in the target fades as 10 / episode
+  the cart's epsilon fades too      edge  54  middle 146  top   0  longer   0  never arrives   0
+  the cart keeps 0.1                edge 152  middle  48  top   0  longer   0  never arrives   0
+
+SARSA, epsilon 0.1, step size 0.5, 500 episodes, 1,000 runs; the tables that never arrive
+  161 in all: 105 push against a wall, 54 go to and fro between two cells, 2 drive a longer circle

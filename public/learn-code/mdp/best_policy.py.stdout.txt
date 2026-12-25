@@ -1,0 +1,15 @@
+262,144 policies solved
+policies that are best in every cell at once: 1
+largest gap in the optimality equation: 9e-16
+largest gap to the linear program: 1e-15
+
+cell      up    down    left   right    best move
+(0, 0)  2.59    1.38    2.25    3.78    right
+(0, 1)  4.32    4.32    2.78    5.90    right
+(0, 2)  6.37    3.57    4.36    8.11    right
+(1, 0)  2.10   -0.18    0.91    0.91    up
+(1, 2)  4.22   -0.15    2.95   -8.09    up
+(2, 0)  0.62   -0.45   -0.31   -0.35    up
+(2, 1) -0.35   -0.35   -0.45    0.57    right
+(2, 2)  2.04    0.46   -0.03   -0.86    up
+(2, 3) -8.87   -1.29   -0.59   -2.48    left

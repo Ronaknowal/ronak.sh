@@ -1,0 +1,127 @@
+{
+ "notebook": "poster",
+ "seed": 201,
+ "seconds": 74.078125,
+ "rows": [
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.579771101474762
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.5749902129173279
+  },
+  {
+   "arm": "clone",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.5771992206573486
+  },
+  {
+   "arm": "clone",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.5756653547286987
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.4984351694583893
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.4835021495819092
+  },
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.4784949719905853
+  },
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.41579094529151917
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.41389185190200806
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.4175266623497009
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.41520750522613525
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.421015202999115
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.3168467581272125
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.251791387796402
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.2656078636646271
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.25419119000434875
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.060517098754644394
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.05848606675863266
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.05869673937559128
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.05822085216641426
+  }
+ ]
+}

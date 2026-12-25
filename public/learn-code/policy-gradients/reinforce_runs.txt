@@ -1,0 +1,26 @@
+tuning runs: 100 each (seeds 1000 to 1099), 3,000 episodes, gamma 1
+way              step   median p   median J   failed (J below -10)
+whole return   0.0003     0.629     -3.622       0%
+whole return   0.0010     0.669     -3.608       0%
+whole return   0.0030     0.668     -3.616       0%
+whole return   0.0100     0.688     -3.671       1%
+whole return   0.0300     0.627   -342815.696      74%
+reward to go   0.0003     0.630     -3.620       0%
+reward to go   0.0010     0.667     -3.604       0%
+reward to go   0.0030     0.666     -3.609       0%
+reward to go   0.0100     0.662     -3.655       0%
+reward to go   0.0300     0.687     -3.798       2%
+
+main runs, 400 each, new seeds 9000 to 9399
+whole return   step 0.001   median p 0.670   median J -3.608   middle half -3.621 to -3.602   failed 0.0%
+reward to go   step 0.001   median p 0.666   median J -3.604   middle half -3.610 to -3.601   failed 0.0%
+difference of the medians, 95% interval: +0.0014 to +0.0058
+
+first set, 200 each, seeds 2000 to 2199, seen before at step 0.003
+whole return   step 0.001   median p 0.668   median J -3.609   middle half -3.625 to -3.602   failed 0.0%
+reward to go   step 0.001   median p 0.670   median J -3.605   middle half -3.615 to -3.601   failed 0.0%
+difference of the medians, 95% interval: -0.0001 to +0.0059
+
+gamma 0.9, reward to go, step 0.01, 6,000 episodes, 200 runs
+with gamma^t  median p 0.748 (middle half 0.711 to 0.783), exact rest point 0.745
+without       median p 0.703 (middle half 0.662 to 0.742), exact rest point 0.697

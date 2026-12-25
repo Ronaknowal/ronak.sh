@@ -1,0 +1,23 @@
+plan                beach  market   depot   at the beach: sell minus drive
+old, beta             6.93    8.05    5.56      +1.38
+new, pi              22.21   26.93   20.43      -2.04
+pi_clip, rho_max 1   16.55   19.93   14.92      -0.78
+
+rho_max c_max   settles at (beach, market, depot)   shrink  sweeps   spread of a target
+    0.5     0      10.30    12.21     8.84           0.960     149            2.2
+    0.5   0.5      10.30    12.21     8.84           0.931      87            2.3
+      1     0      16.55    19.93    14.92           0.940      92            3.4
+      1   0.5      16.55    19.93    14.92           0.885      54            3.5
+      1     1      16.55    19.93    14.92           0.746      26            4.2
+    1.5     1      20.01    24.21    18.29           0.709      20            5.4
+      2     0      22.21    26.93    20.43           0.900      74            5.4
+      2     1      22.21    26.93    20.43           0.671      16            6.6
+      2     2      22.21    26.93    20.43           0.000       1           21.3
+c_max 2 above rho_max 1: one sweep can stretch the worst error by 1.86
+
+A larger change: the market row moves from 0.25 to 0.75
+old                sell minus drive at the beach +2.41
+new                sell minus drive at the beach -1.53
+pi_clip, rho_max 1 sell minus drive at the beach +0.63
+
+best plan: beach drive, market sell, depot drive | worth 39.02 44.46 36.57

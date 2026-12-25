@@ -1,0 +1,18 @@
+arm                            never found  median found  never solved  median solved  cells seen (median)
+random 5%                               49        19,033           100          later  52
+random 10%                              54         later            98          later  53
+random 30%                              49        19,630           100          later  52
+random 100%                             46        18,178            99          later  53
+bonus at the choice                     27        11,756           100          later  55
+bonus paid, zero start                 100         later           100          later  1
+bonus paid, random 2%                   97         later            98          later  32
+bonus paid, random 10%                  30        17,485            45         19,625  54
+bonus paid, random 30%                   0         9,517             0         11,750  58
+optimistic start only                    0         1,392             0          4,250  68
+optimistic start and bonus               0           990             0          4,000  68
+score: best values                       0           155             0            750  51
+score: rows plus columns                 0           266             0          1,250  56
+score: stay near the start             100         later           100          later  13
+score: stay near, random 30%           100         later           100          later  24
+optimistic start only minus with bonus, median found: 401 steps, 95% interval 163 to 527
+optimistic start only minus with bonus, median solved: 250 steps, 95% interval 0 to 375

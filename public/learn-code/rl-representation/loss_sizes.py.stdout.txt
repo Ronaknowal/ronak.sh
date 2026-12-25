@@ -1,0 +1,6 @@
+mean over 100 updates   value loss   matching loss   0.1 x matching / value
+up to update   100          0.0093           3.217              34
+up to update   500          0.0047           0.712              15
+up to update  1000          0.0022           0.440              20
+up to update  2000          0.0011           0.309              28
+up to update  3000          0.0009           0.295              34

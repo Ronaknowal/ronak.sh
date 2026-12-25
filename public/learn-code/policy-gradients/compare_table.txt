@@ -1,0 +1,10 @@
+arm       alpha  runs   score: IQM  95% interval      last check  failed   cut
+none      0.003    12          360    286 to  403             460    0/12   3.5%
+average   0.010    12          401    380 to  431             500    1/12  21.5%
+critic    0.010    12          363    300 to  417             489    0/12  10.6%
+a2c       0.010    12          292    167 to  400             413    4/12   2.5%
+
+difference of IQM scores               95% interval
+average  minus none          41           -9 to  121   not settled
+critic   minus average      -38         -108 to   19   not settled
+a2c      minus critic       -72         -209 to   58   not settled

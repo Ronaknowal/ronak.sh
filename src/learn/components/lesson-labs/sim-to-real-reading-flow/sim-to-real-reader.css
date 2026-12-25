@@ -1,0 +1,56 @@
+/* Sim-to-real lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in StrShared.jsx; every colour also has a printed name. */
+
+.str-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.str-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.str-lesson .neural-equation .katex-display { margin: .7em 0; }
+.str-lesson .str-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.str-lesson .str-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.str-lesson .str-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.str-lesson .str-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.str-lesson .str-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.str-lesson .str-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.str-lesson .str-key li::before { content: none; }
+.str-lesson .str-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.str-lesson .str-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.str-lesson .str-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.str-lesson .flow-controls .str-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.str-lesson .flow-controls button { min-height: 2.5rem; }
+
+.str-lesson .str-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.str-lesson .str-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.str-lesson .str-table .str-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.str-lesson .str-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.str-lesson .str-table thead th { color: #b3ada2; }
+.str-lesson .str-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.str-lesson .str-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.str-lesson .str-table li::before { content: none; }
+.str-lesson .str-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.str-lesson .str-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.str-lesson .str-table dt { color: #b3ada2; }
+.str-lesson .str-table dt::after { content: ':'; }
+.str-lesson .str-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.str-lesson .str-more { margin: .6rem 0; line-height: 1.6; }
+.str-lesson .str-more button,
+.str-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.str-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.str-lesson .neural-equation .katex-display { text-align: left; }
+
+
+/* Programme output wraps instead of scrolling sideways. */
+.str-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.str-lesson .str-waiting { color: #b9b9b9; min-height: 6rem; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.str-lesson .str-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+.str-lesson ol { padding-left: 2.2em; }
+.str-lesson ul:not([class]) { padding-left: 1.2em; }
+.str-lesson .str-table ul:not([class]) { padding-left: 0; }
+
+/* Branches that a first reading can leave out. */
+.str-lesson p.str-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+.str-lesson .flow-choice button { font-size: max(12px, min(1em, 4.6cqi)); }
+.str-lesson .flow-lab .flow-readout { line-height: 1.5; }

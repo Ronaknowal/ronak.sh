@@ -1,0 +1,17 @@
+A2C, 8 environments, 5 steps per piece, the same seed with two step sizes
+
+step size 0.003
+  steps  return  entropy  critic loss
+  12000    65.5    0.433        74.63
+  24000   261.4    0.357       227.84
+  36000   500.0    0.201         0.00
+  48000   500.0    0.157         0.00
+  60000   500.0    0.209         0.00
+
+step size 0.01
+  steps  return  entropy  critic loss
+  12000     9.2    0.000         0.38
+  24000     9.4    0.000         0.24
+  36000     9.2    0.000         0.46
+  48000     9.2    0.000         0.05
+  60000     9.7    0.000         0.25

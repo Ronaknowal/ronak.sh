@@ -1,0 +1,35 @@
+the night archive: speed = mean of the 10 checks of a run (always large 1.00, best 1.50)
+arm           step size  untrained   speed, IQM         mean   solved at the end
+zero          0.01           0.85   1.00 [0.99, 1.00]   0.99     0 of 10 (0 to 31%)
+lead2         0.03           0.85   1.00 [0.99, 1.00]   0.99     0 of 10 (0 to 31%)
+lead4         0.01           0.85   1.39 [1.27, 1.47]   1.36     9 of 10 (55 to 100%)
+stored        0.01           0.79   1.14 [1.07, 1.21]   1.14    26 of 40 (48 to 79%)
+stored_lead2  0.003          0.79   1.34 [1.27, 1.39]   1.28    34 of 40 (70 to 94%)
+whole         0.01           0.85   1.50 [1.50, 1.50]   1.50    10 of 10 (69 to 100%)
+stored with lead-in 2 minus stored, speed
+  IQM  +0.21 [+0.10, +0.30]
+  mean +0.14 [+0.06, +0.22]
+
+the same two arms on 40 fresh runs
+arm           step size  untrained   speed, IQM         mean   solved at the end
+stored        0.003          0.79   1.02 [0.95, 1.11]   1.04    20 of 40 (34 to 66%)
+stored        0.01           0.79   1.09 [1.03, 1.16]   1.11    31 of 40 (62 to 89%)
+stored_lead2  0.003          0.79   1.30 [1.22, 1.36]   1.25    32 of 40 (64 to 91%)
+stored_lead2  0.01           0.79   1.15 [1.05, 1.24]   1.13    28 of 40 (53 to 83%)
+stored with lead-in 2 minus stored, speed, IQM
+  each at its own step size  +0.22 [+0.10, +0.30]
+  both at 0.003              +0.28 [+0.16, +0.38]
+  both at 0.01               +0.06 [-0.06, +0.17]
+
+one network or two: share of squares where policy 0 picks a best move
+bonus  arm         step size  weights   IQM                 at least 95% right
+0.03   one         0.01          2884   1.00 [1.00, 1.00]   20 of 20 (83 to 100%)
+0.03   one_scaled  0.03          2884   1.00 [1.00, 1.00]   20 of 20 (83 to 100%)
+0.03   two         0.01          2376   1.00 [1.00, 1.00]   20 of 20 (83 to 100%)
+0.3    one         0.01          2884   0.87 [0.84, 0.90]    1 of 20 (0 to 25%)
+0.3    one_scaled  0.01          2884   1.00 [1.00, 1.00]   20 of 20 (83 to 100%)
+0.3    two         0.01          2376   1.00 [0.99, 1.00]   19 of 20 (75 to 100%)
+differences of the IQM at bonus 0.3
+  one_scaled minus two  +0.00 [+0.00, +0.01]
+  one_scaled minus one  +0.13 [+0.10, +0.16]
+  two minus one         +0.13 [+0.09, +0.16]

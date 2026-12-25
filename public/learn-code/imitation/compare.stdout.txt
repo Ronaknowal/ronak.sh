@@ -1,0 +1,72 @@
+THE SAME NUMBER OF ANSWERS. Chance to reach the hut, mean over runs
+rule for places without notes: commonest move
+labels     copy    DAgger   difference, 95% interval     failed walks removed   runs below 0.9   own steps  own falls  porter's falls
+    25    0.669     0.707   0.038 [0.027, 0.051]                  12%      191    174        12.0       0.06    0.01   0.01
+    50    0.778     0.865   0.086 [0.070, 0.103]                  39%      173     98        37.0       0.53    0.04   0.01
+   100    0.865     0.937   0.072 [0.059, 0.086]                  53%      113     39        87.0       1.08    0.08   0.01
+   200    0.930     0.971   0.041 [0.034, 0.049]                  59%       44     10       187.0       1.36    0.11   0.01
+   400    0.965     0.983   0.018 [0.016, 0.021]                  52%        3      3       387.0       1.66    0.21   0.01
+   800    0.979     0.989   0.010 [0.009, 0.012]                  49%        0      0       787.0       2.13    0.51   0.01
+rule for places without notes: nearest noted place
+labels     copy    DAgger   difference, 95% interval     failed walks removed   runs below 0.9   own steps  own falls  porter's falls
+    25    0.813     0.818   0.005 [0.002, 0.009]                   3%      143    136        12.0       0.01    0.01   0.01
+    50    0.894     0.918   0.024 [0.017, 0.032]                  23%       90     58        37.0       0.24    0.04   0.01
+   100    0.951     0.966   0.015 [0.009, 0.021]                  30%       41     21        87.0       0.66    0.08   0.01
+   200    0.987     0.991   0.003 [0.001, 0.006]                  26%        5      1       187.0       0.83    0.11   0.01
+   400    0.992     0.993   0.000 [0.000, 0.000]                   1%        0      0       387.0       0.95    0.21   0.01
+   800    0.993     0.993   0.000 [0.000, 0.000]                   0%        0      0       787.0       1.24    0.51   0.01
+runs: 200; the porter reaches the hut with chance 0.9926
+
+CALM NOTES, THEN QUESTIONS ON THE WET PATH
+commonest    25 labels: calm notes only 0.526, with questions 0.675 [0.653, 0.698], difference 0.150 [0.128, 0.173], own falls 0.07, own steps 14
+commonest    50 labels: calm notes only 0.526, with questions 0.857 [0.835, 0.878], difference 0.331 [0.309, 0.353], own falls 0.60, own steps 39
+commonest   100 labels: calm notes only 0.526, with questions 0.943 [0.933, 0.953], difference 0.418 [0.407, 0.427], own falls 1.17, own steps 89
+nearest      25 labels: calm notes only 0.722, with questions 0.792 [0.776, 0.808], difference 0.070 [0.054, 0.086], own falls 0.01, own steps 14
+nearest      50 labels: calm notes only 0.722, with questions 0.893 [0.875, 0.910], difference 0.171 [0.153, 0.188], own falls 0.36, own steps 39
+nearest     100 labels: calm notes only 0.722, with questions 0.966 [0.955, 0.976], difference 0.244 [0.233, 0.254], own falls 0.88, own steps 89
+runs: 200
+
+GAIL, CHOOSING THE SETTING. Mean chance over 25 and 100 labels
+step 0.1   floor 0.0001  mean 0.9791   25 labels 0.9847   100 labels 0.9735
+step 0.1   floor 0.001   mean 0.9856   25 labels 0.9880   100 labels 0.9833
+step 0.1   floor 0.01    mean 0.9813   25 labels 0.9854   100 labels 0.9772
+step 0.3   floor 0.0001  mean 0.8850   25 labels 0.8854   100 labels 0.8846
+step 0.3   floor 0.001   mean 0.8814   25 labels 0.8825   100 labels 0.8803
+step 0.3   floor 0.01    mean 0.8805   25 labels 0.8826   100 labels 0.8785
+step 0.03  floor 0.001   mean 0.9863   25 labels 0.9892   100 labels 0.9833
+
+GAIL AGAINST COPIES OF THE SAME NOTES
+25 labels, 50 runs: copy (commonest) 0.659 [0.627, 0.692], copy (nearest) 0.806 [0.775, 0.838]
+  at most 5,000 own steps  hut 0.819 [0.784, 0.848], against the better copy 0.013 [-0.034, 0.056], failed walks removed 7%, lowest 0.296, own steps 4,857, own walks 134, own falls 58 (42 to 81)
+  after 200 rounds         hut 0.988 [0.988, 0.989], against the better copy 0.182 [0.150, 0.213], failed walks removed 94%, lowest 0.984, own steps 32,640, own walks 2,000, own falls 100 (78 to 124)
+100 labels, 50 runs: copy (commonest) 0.875 [0.849, 0.899], copy (nearest) 0.952 [0.927, 0.973]
+  at most 5,000 own steps  hut 0.829 [0.806, 0.849], against the better copy -0.123 [-0.153, -0.091], failed walks removed -255%, lowest 0.540, own steps 4,860, own walks 143, own falls 65 (48 to 129)
+  after 200 rounds         hut 0.981 [0.975, 0.986], against the better copy 0.029 [0.005, 0.055], failed walks removed 61%, lowest 0.896, own steps 32,079, own walks 2,000, own falls 120 (82 to 301)
+
+WHY 100 LABELS ENDED BELOW 25. Looked at after the results were seen
+  25 labels, notes without   : 50 sets, hut mean 0.9883, 0.984 to 0.992
+ 100 labels, notes without   : 43 sets, hut mean 0.9884, 0.984 to 0.991
+ 100 labels, notes with a fall:  7 sets, hut mean 0.9351, 0.896 to 0.967
+the ravine's share of the porter's time: 0.005
+seed   falls in the notes   ravine's share in the notes   hut    own falls   the falling walk taken out: labels   hut    own falls
+1004                    1                         0.097   0.896        301                                   96   0.987        104
+1017                    1                         0.063   0.956        181                                   85   0.988         88
+1025                    1                         0.100   0.901        269                                   96   0.986         90
+1028                    1                         0.101   0.913        298                                   97   0.990         86
+1035                    1                         0.067   0.967        201                                   86   0.986        119
+1036                    1                         0.067   0.958        225                                   88   0.990         91
+1038                    1                         0.070   0.955        210                                   87   0.988         91
+
+THE END RULE. 100 labels, policy after 200 rounds, means
+pay         end               hut, 95% interval       ravine  still walking   runs below 0.5   own falls   own steps
+difference  as a place   0.981 [0.975, 0.986]      0.019          0.000        0 of 50         120      32,079
+difference  worth 0      0.786 [0.766, 0.805]      0.214          0.000        0 of 50         895      22,783
+log         as a place   0.982 [0.977, 0.986]      0.018          0.000        0 of 50         128      33,553
+log         worth 0      0.000 [0.000, 0.000]      1.000          0.000       50 of 50       1,997       9,594
+minus log   as a place   0.972 [0.964, 0.978]      0.028          0.000        0 of 50         203      35,302
+minus log   worth 0      0.025 [0.024, 0.026]      0.102          0.873       50 of 50         444     103,941
+
+WALKS PER ROUND. Difference of logs, end worth 0, 40 rounds, every run
+  10 walks: 0.00 0.19 0.30 0.35 0.42 0.51 0.52 0.52 0.53 0.54   median 0.46   own steps 4,818
+ 100 walks: 0.68 0.71 0.72 0.72 0.75 0.75 0.76 0.77 0.77 0.83   median 0.75   own steps 61,178
+ 600 walks: 0.69 0.72 0.73 0.73 0.76 0.77 0.77 0.79 0.79 0.84   median 0.76   own steps 373,750

@@ -1,0 +1,22 @@
+left is worth -0.1, right 0; epsilon 0.1, step size 0.1
+                     goes left, episodes 46-50 / 996-1000     value of left after 50 / 1000
+  Q-learning                   84%        9%                +0.098   -0.066
+  SARSA                        75%        8%                +0.076   -0.069
+  expected SARSA               67%        8%                +0.066   -0.067
+  double Q-learning            15%        6%                -0.001   -0.118
+left is worth +0.1, right 0; epsilon 0.1, step size 0.1
+                     goes left, episodes 46-50 / 996-1000     value of left after 50 / 1000
+  Q-learning                   94%       30%                +0.200   +0.018
+  SARSA                        90%       24%                +0.171   -0.003
+  expected SARSA               80%       26%                +0.143   +0.001
+  double Q-learning            30%        8%                +0.025   -0.079
+
+every choice made evenly at random, left is worth -0.1
+                     value of left after 1000
+  Q-learning                +0.254   (average over episodes 801 to 1000)
+  expected SARSA            +0.220   (average over episodes 801 to 1000)
+  double Q-learning         -0.092   (average over episodes 801 to 1000)
+
+only one option at B, so there is no largest guess; left is worth -0.1; Q-learning
+  epsilon 0.1               -0.167   (average over episodes 801 to 1000)
+  evenly at random          -0.100   (average over episodes 801 to 1000)

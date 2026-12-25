@@ -1,0 +1,23 @@
+successes   95% interval
+  5 of   5   47.8% to 100.0%
+  6 of   6   54.1% to 100.0%
+ 10 of  10   69.2% to 100.0%
+ 20 of  20   83.2% to 100.0%
+ 29 of  29   88.1% to 100.0%
+ 18 of  20   68.3% to  98.8%
+  9 of  10   55.5% to  99.7%
+  0 of  10    0.0% to  30.8%
+ 38 of  40   83.1% to  99.4%
+
+successes in a row before 'at least p' can be said (95%, one-sided)
+  90%: 29
+  95%: 59
+  99%: 299
+
+distance travelled after the stop button = speed x (delay + lag time), in cm
+  strength 1, push limit 1: 20.0   (delay 0.3 s, lag time 0.2 s)
+  strength 1, push limit 0.5: 10.0   (delay 0.3 s, lag time 0.2 s)
+  strength 1, push limit 0.25: 5.0   (delay 0.3 s, lag time 0.2 s)
+  strength 2.5, push limit 1: 50.0   (delay 0.3 s, lag time 0.2 s)
+  strength 2.5, push limit 0.5: 25.0   (delay 0.3 s, lag time 0.2 s)
+  strength 2.5, push limit 0.25: 12.5   (delay 0.3 s, lag time 0.2 s)

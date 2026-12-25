@@ -1,0 +1,104 @@
+{
+ "notebook": "steady-whole",
+ "seed": 200,
+ "ran_by": "the reviewer of the lesson, with an identical copy of the programs",
+ "seconds": 75.1875,
+ "rows": [
+  {
+   "arm": "clone",
+   "lr": 0.01,
+   "updates": 300,
+   "loss": 0.5556280612945557
+  },
+  {
+   "arm": "clone",
+   "lr": 0.01,
+   "updates": 600,
+   "loss": 0.5551272630691528
+  },
+  {
+   "arm": "clone",
+   "lr": 0.01,
+   "updates": 1200,
+   "loss": 0.559795081615448
+  },
+  {
+   "arm": "clone",
+   "lr": 0.01,
+   "updates": 2400,
+   "loss": 0.5544698238372803
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.01,
+   "updates": 300,
+   "loss": 0.5261369347572327
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.01,
+   "updates": 600,
+   "loss": 0.5624446868896484
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.01,
+   "updates": 1200,
+   "loss": 0.565924882888794
+  },
+  {
+   "arm": "best-trips clone",
+   "lr": 0.01,
+   "updates": 2400,
+   "loss": 0.5693252086639404
+  },
+  {
+   "arm": "number network",
+   "lr": 0.01,
+   "updates": 300,
+   "loss": 0.2697335183620453
+  },
+  {
+   "arm": "number network",
+   "lr": 0.01,
+   "updates": 600,
+   "loss": 0.2556857168674469
+  },
+  {
+   "arm": "number network",
+   "lr": 0.01,
+   "updates": 1200,
+   "loss": 0.2507948875427246
+  },
+  {
+   "arm": "number network",
+   "lr": 0.01,
+   "updates": 2400,
+   "loss": 0.24968597292900085
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.01,
+   "updates": 300,
+   "loss": 0.28728702664375305
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.01,
+   "updates": 600,
+   "loss": 0.2873235046863556
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.01,
+   "updates": 1200,
+   "loss": 0.2956036925315857
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.01,
+   "updates": 2400,
+   "loss": 0.3150574862957001
+  }
+ ]
+}

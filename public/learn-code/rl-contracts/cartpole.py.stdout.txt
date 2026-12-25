@@ -1,0 +1,2 @@
+random moves  mean return   22.1   lowest 8   highest 113   terminated 1000 of 1000
+hand rule     mean return  500.0   lowest 500   highest 500   terminated 0 of 1000

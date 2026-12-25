@@ -1,0 +1,6 @@
+price 14: keep keep keep replace replace replace
+  values 105.20 97.18 89.90 85.94 85.94 85.94
+  policy iteration: 4 evaluations; value iteration: 20 sweeps, same policy
+price 30: keep keep keep keep replace replace
+  values 71.91 60.43 49.49 40.84 38.32 38.32
+  policy iteration: 3 evaluations; value iteration: 32 sweeps, same policy

@@ -1,0 +1,14 @@
+ok  every answer is listed
+ok  a reward by hand
+ok  the fifth word ends the answer
+ok  the tilt is the best policy
+ok  values of prefixes give the same policy
+ok  slope is the covariance
+ok  sac with a changed reward
+ok  best of n
+ok  the cap holds
+ok  agreements against sampled pairs
+ok  dpo in the same family
+ok  both views give the exact slope
+ok  what each scorer can tell apart
+13 checks passed

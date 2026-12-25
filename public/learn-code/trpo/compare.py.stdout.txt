@@ -1,0 +1,31 @@
+$ python compare.py report
+setting       runs that    last   mean of 4 tests, with 95%     actual KL per update
+              work         test   interval over runs            middle     largest
+plain 0.1       2 of 10    215.4    124.8 (104.7 to 232.6)   0.000006   0.000041
+plain 0.316     4 of 10    407.0    237.0 (191.9 to 290.3)   0.000094   0.000991
+plain 1         8 of 10    499.1    283.4 (237.5 to 332.6)   0.004596   0.226561
+plain 3.16      5 of 10    372.9    243.4 (174.0 to 279.6)   0.080326   1.755870
+plain 10        3 of 10    253.4    162.2 (102.0 to 235.0)   1.533380  15.779400
+trpo 0.0001     4 of 10    463.0    344.1 (260.7 to 468.8)   0.000063   0.000077
+trpo 0.001      9 of 10    500.0    426.2 (362.9 to 487.1)   0.000735   0.000840
+trpo 0.01      10 of 10    500.0    472.5 (459.4 to 492.7)   0.007915   0.009754
+trpo 0.1        8 of 10    500.0    421.3 (366.1 to 480.5)   0.073063   0.099281
+trpo 1          3 of 10    307.0    244.8 (139.3 to 330.1)   0.576995   0.987131
+damp 0.001     10 of 10    500.0    442.9 (381.8 to 493.9)   0.007386   0.009926
+
+TRPO only: medians over all updates
+setting       predicted/limit  actual/limit  same, on the next states  updates cut short
+trpo 1                   0.79          0.58                      0.40      41 of 200
+trpo 0.1                 0.77          0.73                      0.53      21 of 200
+trpo 0.01                0.71          0.79                      0.63       0 of 200
+trpo 0.001               0.70          0.74                      0.68       0 of 200
+trpo 0.0001              0.61          0.63                      0.60       0 of 200
+damp 0.001               0.92          0.74                      0.67     105 of 200
+
+$ python compare.py final
+setting       runs that    last   mean of 4 tests, with 95%     actual KL per update
+              work         test   interval over runs            middle     largest
+plain 1         7 of 20    291.8    268.5 (231.0 to 322.8)   0.002884   0.163977
+trpo 0.01      19 of 20    500.0    475.1 (448.8 to 493.9)   0.007772   0.009845
+
+trpo minus plain, mean of 4 tests: +206.6, 95% interval +147.8 to +250.1

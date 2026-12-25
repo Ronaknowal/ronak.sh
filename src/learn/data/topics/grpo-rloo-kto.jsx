@@ -294,7 +294,11 @@ const lesson = {
         It must not acquire dependence on the particular sampled response in a way that invalidates
         the zero cross-term. A learned baseline is normally detached from the policy loss; otherwise
         differentiating the product introduces another term. Even an independent baseline can
-        increase variance if it is poorly chosen.
+        increase variance if it is poorly chosen.{' '}
+        <a href="/learn/path/full-curriculum/baselines-advantage-estimation-gae?module=reinforcement-learning#4-baselines-that-cheat">
+          Baselines, Advantage Estimation &amp; GAE
+        </a>{' '}
+        shows further ways in which a baseline can break the argument.
       </Prose>
       <SelfMeanFactor />
       <Prose>

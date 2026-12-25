@@ -1,0 +1,42 @@
+20 ms contact: k = 24674 1/s^2, c = 22.86 1/s, omega = 157.1 rad/s
+at rest the ball sinks 0.40 mm
+
+1. Dropped from 1 m: heights after bounces 1 to 5
+   wanted                  0.640  0.410  0.262  0.168  0.107
+   move first  h = 1.0 ms  1.085  1.136  1.222  1.296  1.373
+   move first  h = 0.5 ms  0.821  0.679  0.558  0.459  0.376
+   speed first h = 1.0 ms  0.657  0.428  0.276  0.172  0.107
+   runge-kutta h = 1.0 ms  0.651  0.415  0.263  0.169  0.107
+
+2. No loss wanted (factor 1), move first: height gained in one bounce, 201 drops from 0.5 to 1.5 m
+   h (ms)   exp(pi omega h)   median of 201
+   0.5        1.28            1.28
+   1.0        1.64            1.65
+   2.0        2.68            2.67
+   5.0       11.79            9.89
+   with loss 0.8: energy grows when h > 0.90 ms (estimate)
+   h = 0.7 ms: a bounce returns 0.907 of the height (median)
+   h = 0.8 ms: a bounce returns 0.957 of the height (median)
+   h = 0.9 ms: a bounce returns 1.003 of the height (median)
+   h = 1.0 ms: a bounce returns 1.060 of the height (median)
+
+3. Where in a step does the ball touch? Height after one bounce / drop height, 201 drops
+   wanted   rule          h (ms)   lowest   median   highest
+   1.00     speed first   1        0.999    1.003    1.007
+   1.00     runge-kutta   1        0.998    1.000    1.002
+   1.00     speed first   5        0.961    1.012    1.061
+   1.00     runge-kutta   5        0.973    0.986    1.000
+   1.00     speed first   10       0.486    1.147    2.142
+   1.00     runge-kutta   10       0.768    0.803    1.009
+   0.64     speed first   1        0.627    0.642    0.658
+   0.64     runge-kutta   1        0.630    0.640    0.652
+   0.64     speed first   5        0.571    0.640    0.861
+   0.64     runge-kutta   5        0.610    0.626    0.713
+   0.64     speed first   10       0.220    0.890    2.822
+   0.64     runge-kutta   10       0.476    0.490    0.697
+   speed first is stable on this spring below h = 2 / omega = 12.7 ms
+
+4. Speed corrected once per step: height after one bounce / drop height, 201 drops
+   h = 10.0 ms   lowest 0.682   median 0.698   highest 0.728
+   h = 5.0  ms   lowest 0.661   median 0.669   highest 0.685
+   h = 2.5  ms   lowest 0.651   median 0.654   highest 0.662

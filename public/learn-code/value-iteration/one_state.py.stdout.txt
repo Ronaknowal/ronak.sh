@@ -1,0 +1,6 @@
+gamma 0.95
+  value iteration: 0.00 5.00 6.32 7.21 7.79 8.23 ...  42 sweeps until one changes less than 0.01
+  policy iteration: job 1 worth 6.17, job 2 worth 8.96, job 3 worth 12.31
+gamma 0.5
+  value iteration: 0.00 5.00 5.50 5.55 5.55 ...  4 sweeps until one changes less than 0.01
+  policy iteration: job 1 worth 5.56

@@ -1,0 +1,27 @@
+{
+ "trough": {
+  "moves": 1.0,
+  "moves, replay": 0.8,
+  "gates": 0.6,
+  "gates, replay": 0.8,
+  "gates, whole": 0.6,
+  "keep": 0.8,
+  "corners": 0.1
+ },
+ "gate": {
+  "moves": 1.0,
+  "moves, replay": 0.8,
+  "gates": 0.1,
+  "gates, replay": 0.1,
+  "gates, whole": 0.1,
+  "keep": 0.8,
+  "corners": 0.1
+ },
+ "goals": {
+  "own": 1.0,
+  "older": 1.0,
+  "random": 1.0,
+  "later": 1.0,
+  "all": 1.0
+ }
+}

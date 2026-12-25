@@ -1,0 +1,9 @@
+lead-in steps                                 0      5     10     20     40
+small change, carry 0.95 to 0.96  zero     0.80   0.65   0.53   0.35   0.16
+small change, carry 0.95 to 0.96  stored   0.17   0.14   0.11   0.07   0.03
+the code changed sign, carry 0.95 zero     0.80   0.62   0.48   0.29   0.10
+the code changed sign, carry 0.95 stored   1.60   1.23   0.96   0.57   0.21
+long memory, carry 0.99 to 0.992  zero     0.80   0.77   0.74   0.68   0.58
+long memory, carry 0.99 to 0.992  stored   0.17   0.16   0.16   0.14   0.12
+nothing changed, carry 0.95       zero     0.80   0.62   0.48   0.29   0.10
+nothing changed, carry 0.95       stored   0.00   0.00   0.00   0.00   0.00

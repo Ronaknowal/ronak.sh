@@ -1,0 +1,17 @@
+A payment c_near for every step that brings the robot nearer
+  pacing wins above (1 - g^2) / (g^2 + g - 1) = 0.1144
+  c_near 0.000: reaches the ring in 17 steps
+  c_near 0.050: reaches the ring in 17 steps
+  c_near 0.100: reaches the ring in 17 steps
+  c_near 0.114: reaches the ring in 17 steps
+  c_near 0.115: never takes the ring, ends pacing (7, 10) - (8, 10)
+  c_near 0.200: never takes the ring, ends pacing (7, 10) - (8, 10)
+A random score for every cell, spread 3
+  largest difference between q with shaping and q - Phi: 3e-15
+With the best values as the score, the best shaped reward of a cell is 0.000 at least and 0.000 at most
+The hall, from the place beside the street door
+  score kept at the door 0.0: out 0.0000, ring 0.9025 -> ring
+  score kept at the door 0.5: out 0.4750, ring 0.9025 -> ring
+  score kept at the door 0.9: out 0.8550, ring 0.9025 -> ring
+  score kept at the door 1.0: out 0.9500, ring 0.9025 -> out of the door
+  score kept at the door 2.0: out 1.9000, ring 0.9025 -> out of the door

@@ -1,0 +1,16 @@
+returns [5.0, 4.0, 3.0, 1.0]
+first visit           Post 5.000  Counter none  Test 4.000  Fix 3.000
+every visit           Post 5.000  Counter none  Test 2.500  Fix 3.000
+TD(0), step 0.5       Post 0.500  Counter 0.000  Test 0.750  Fix 1.250
+
+lambda = 0.8, step 0.5
+lambda-returns [3.592, 3.24, 2.8, 1.0]
+forward, offline      Post 1.796  Counter 0.000  Test 2.120  Fix 1.400
+backward, offline     Post 1.796  Counter 0.000  Test 2.120  Fix 1.400
+backward, online      Post 1.572  Counter 0.000  Test 1.090  Fix 1.050
+true online           Post 1.828  Counter 0.000  Test 1.330  Fix 1.450
+
+gap between offline and online, as a share of the offline change
+  step 0.5    35.7%
+  step 0.1     6.2%
+  step 0.01    0.6%

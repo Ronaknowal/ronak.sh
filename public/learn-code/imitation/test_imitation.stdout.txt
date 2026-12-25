@@ -1,0 +1,17 @@
+ok   sizes
+ok   steps agree with the arrays
+ok   limit cuts and ends end
+ok   a cut walk keeps its last observation
+ok   bound
+ok   gap is own visits times losses
+ok   all arms pay the same labels
+ok   dagger labels are the porters
+ok   copy of everything is the porter
+ok   visits give the policy back
+ok   counted visits approach the exact ones
+ok   an end counts for ever and a cut adds nothing
+ok   judge
+ok   wandering appears without the end rule
+ok   entropy gradient
+ok   cue table by simulation
+16 tests passed

@@ -1,0 +1,6 @@
+390 16 16px | table | table | table | table | cards | cards | table | cards | table | cards | table | table | table | table | table
+768 16 16px | table | table | table | table | table | table | table | cards | table | cards | table | table | table | table | table
+1280 16 16px | table | table | table | table | table | table | table | table | table | table | table | table | table | table | table
+390 32 32px | cards | table | cards | cards | cards | cards | cards | cards | cards | cards | cards | cards | cards | table | cards
+768 32 32px | cards | table | table | table | cards | cards | cards | cards | cards | cards | cards | cards | table | table | table
+1280 32 32px | table | table | table | table | table | table | table | cards | table | cards | table | table | table | table | table

@@ -1,0 +1,10 @@
+1,000 runs of 2,000 updates: share that ended on a wrong pattern, mean reward
+step size      c_ent 0            c_ent 0.1          c_ent 0.3          c_ent 1
+      0.1     0.0%    5.997      0.0%    5.996      0.0%    5.994      0.0%    5.907
+      0.3     3.8%    5.847      1.8%    5.927      0.0%    5.998      0.0%    5.924
+        1    21.7%    5.123     15.4%    5.384      0.4%    5.983      0.9%    5.938
+
+where the exact climb ends: chances in proportion to exp(reward / c_ent)
+  c_ent 0.3  chances [0. 0. 1.]   mean reward 6.000
+  c_ent 1    chances [0.007 0.018 0.976]   mean reward 5.896
+  c_ent 2    chances [0.067 0.111 0.821]   mean reward 5.218

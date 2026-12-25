@@ -1,0 +1,9 @@
+corrected picture: ball in row 4, column 1; bat in column 2; button stay
+change of the network's values, one line per bat column, one number per ball column
+  bat 0   +0.067 +0.070 +0.062 +0.058 +0.054
+  bat 1   +0.055 +0.072 +0.068 +0.062 +0.057
+  bat 2   +0.074 +0.095 +0.079 +0.077 +0.073
+  bat 3   +0.040 +0.076 +0.069 +0.065 +0.066
+  bat 4   +0.016 +0.065 +0.063 +0.058 +0.057
+the corrected value moved by +0.095; the 24 others by +0.016 to +0.079
+others that moved by more than 0.01: 24 of 24. In a table: 0 of 24.

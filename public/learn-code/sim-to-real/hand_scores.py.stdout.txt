@@ -1,0 +1,37 @@
+Chosen on 1,000 tuning machines: one step share
+  step share 0.08: works on 45.0%, mean distance 6.26 cm
+  step share 0.10: works on 54.4%, mean distance 5.36 cm
+  step share 0.13: works on 66.7%, mean distance 4.56 cm
+  step share 0.16: works on 72.1%, mean distance 4.23 cm
+  step share 0.20: works on 78.6%, mean distance 4.25 cm
+  step share 0.25: works on 74.1%, mean distance 4.53 cm
+  step share 0.30: works on 68.0%, mean distance 4.84 cm
+  step share 0.40: works on 56.4%, mean distance 5.42 cm
+  step share 0.60: works on 43.5%, mean distance 6.08 cm
+  step share 0.80: works on 35.9%, mean distance 6.37 cm
+Two step shares (sees the time left), best of 64: (0.2, 0.2, 5), works on 78.6%
+Chosen on 150 tuning machines: step share of the sorting rule and of the rule that is told the settings
+  0.3: works on 99.3%, mean distance 3.13 cm
+  0.5: works on 100.0%, mean distance 2.98 cm
+  0.7: works on 100.0%, mean distance 2.94 cm
+  0.9: works on 100.0%, mean distance 2.93 cm
+  0.3: works on 100.0%, mean distance 3.03 cm
+  0.5: works on 100.0%, mean distance 2.96 cm
+  0.7: works on 99.3%, mean distance 2.98 cm
+  0.9: works on 99.3%, mean distance 3.00 cm
+How far off is the strength found by the sorting rule? Middle value over the 3,000 trays, after so many looks
+  1: 58%, 2: 47%, 3: 32%, 4: 13%, 6: 4%, 10: 3%, 40: 3%
+Alarm if the best of the 300 machines misfits by more than 1306 (typical 205; noise alone would give about 39)
+
+Final machines, 20 trays each: share of machines on which the rule works / mean distance in cm
+                               one share      two shares    sorting rule            told   alarm in trays
+inside                     75.0% / 4.29    75.0% / 4.29   100.0% / 2.82   100.0% / 2.86    2%
+strong                     41.0% /10.69    41.0% /10.69    98.0% / 2.92   100.0% / 2.18    73%
+late                        1.0% /11.96     1.0% /11.96    71.0% / 6.53    89.0% / 4.66    95%
+drawing                   100.0% / 2.36   100.0% / 2.36   100.0% / 1.75   100.0% / 1.71    0%
+drawing, one step late    100.0% / 2.52   100.0% / 2.52   100.0% / 2.30   100.0% / 2.30    0%
+load x2                    65.0% / 4.37    65.0% / 4.37    95.0% / 3.30    90.0% / 3.48    10%
+load x4                    45.0% / 5.23    45.0% / 5.23    65.0% / 4.25    60.0% / 4.46    43%
+sticking                   50.0% / 4.45    50.0% / 4.45    96.0% / 2.95    81.0% / 3.03    8%
+sticking 2%                73.0% / 4.29    73.0% / 4.29   100.0% / 2.88   100.0% / 2.82    6%
+sticking 10%                2.0% / 4.89     2.0% / 4.89    80.0% / 3.12    58.0% / 3.43    25%

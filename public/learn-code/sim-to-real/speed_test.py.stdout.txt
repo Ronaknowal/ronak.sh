@@ -1,0 +1,28 @@
+Test 1 again: five pushes, the strong machine is faster
+  newest movement 0.95 / 2.84 cm, whole way 4.3 / 12.9 cm (weak / strong past)
+  sorting rule: mean next push 1.00 / 0.50, clearly softer: yes
+  braking rule: mean next push 0.20 / 0.11, clearly softer: yes
+  C2    weak    0.44  0.34  0.27  0.36  0.36  0.43  0.40  0.48  0.30  0.27
+        strong  0.22  0.10  0.18  0.21  0.09  0.18  0.17  0.37  0.08  0.06
+        clearly softer in 10 of 10 runs, clearly harder in 0
+  C300  weak    0.41  0.35  0.37  0.33  0.27  0.36  0.37  0.36  0.40  0.42
+        strong  0.28  0.43  0.26  0.01  0.20  0.15  0.12  0.03  0.09  0.38
+        clearly softer in 8 of 10 runs, clearly harder in 1
+  C     weak    0.29  0.38  0.16  0.22  0.14  0.26  0.20  0.12  0.20  0.33
+        strong  0.42  0.62  0.15  0.17  0.18  0.18  0.18  0.11  0.16  0.39
+        clearly softer in 2 of 10 runs, clearly harder in 2
+
+Speed-matched test: two early pushes, then three zeros
+  newest movement 0.01 / 0.03 cm, whole way 2.6 / 7.9 cm (weak / strong past)
+  sorting rule: mean next push 1.00 / 0.64, clearly softer: yes
+  braking rule: mean next push 0.25 / 0.25, clearly softer: no
+  C2    weak    0.82  0.46  0.78  0.61  0.78  0.68  0.40  0.85  0.62  0.86
+        strong  0.85  0.41  0.71  0.66  0.82  0.77  0.61  0.85  0.69  0.92
+        clearly softer in 0 of 10 runs, clearly harder in 1
+  C300  weak    0.63  0.72  0.68  0.75  0.75  0.74  0.63  0.67  0.63  0.88
+        strong  0.63  0.75  0.70  0.68  0.78  0.68  0.66  0.66  0.65  0.89
+        clearly softer in 0 of 10 runs, clearly harder in 0
+  C     weak    0.52  0.74  0.57  0.62  0.58  0.57  0.68  0.55  0.76  0.75
+        strong  0.55  0.81  0.57  0.60  0.62  0.54  0.66  0.55  0.76  0.80
+        clearly softer in 0 of 10 runs, clearly harder in 0
+

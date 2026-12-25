@@ -1,0 +1,128 @@
+{
+ "notebook": "poster",
+ "seed": 202,
+ "ran_by": "the reviewer of the lesson, with an identical copy of the programs",
+ "seconds": 144.328125,
+ "rows": [
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.5920661091804504
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.5895665884017944
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.5893589854240417
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.5884552597999573
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.49056652188301086
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.4409152865409851
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.3955877125263214
+  },
+  {
+   "arm": "number network",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.37975960969924927
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.4273473620414734
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.4271671175956726
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.44033926725387573
+  },
+  {
+   "arm": "sequence clone",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.45376405119895935
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.31152579188346863
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.2894987165927887
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.28984248638153076
+  },
+  {
+   "arm": "transformer",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.3013984262943268
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.07967965304851532
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.0755820944905281
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.07745269685983658
+  },
+  {
+   "arm": "best-trips sequence clone",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.0737803503870964
+  }
+ ]
+}

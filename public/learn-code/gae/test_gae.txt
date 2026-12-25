@@ -1,0 +1,9 @@
+500 random rollouts: backward pass = mix = one-flag form; lambda 0 gives the TD error
+both flags true: the value after the step is ignored
+five environments together = one at a time
+correct                       4.5   3.0   6.0   2.0   2.5  -1.0
+cut read as an end            0.5  -5.0   6.0   2.0   2.5  -1.0
+value of the new episode      2.0  -2.0   6.0   2.0   2.5  -1.0
+sum runs across the cut       6.0   6.0   6.0   2.0   2.5  -1.0
+running out read as an end    4.5   3.0   6.0   2.0  -0.5  -7.0
+all tests passed

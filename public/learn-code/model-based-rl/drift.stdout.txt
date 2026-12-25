@@ -1,0 +1,23 @@
+1. s' = pull * s + err, with err = 0.1: how far off after some steps
+   steps            1        5       10       20       30
+   pull 0.8      0.100    0.336    0.446    0.494    0.499
+   pull 1.0      0.100    0.500    1.000    2.000    3.000
+   pull 1.1      0.100    0.611    1.594    5.727   16.449
+2. the true pendulum, no torque, two starts 0.01 rad apart: distance in (angle, speed)
+   steps                  5     10     15     20     40    100
+   0.05 rad from top     0.046  0.135  0.347  0.711  0.188  0.161   largest in 100 steps 2.231, smallest 0.013
+   0.05 rad from bottom  0.032  0.037  0.013  0.027  0.039  0.022   largest in 100 steps 0.039, smallest 0.010
+3. four plans: true worth 10, 9, 8, 7; the model's errors -1, 0, +1, +4
+   shown [ 9  9  9 11], mean error 1; chosen plan 4: promised 11, received 7, error there 4
+4. more plans to compare; worth and error drawn from the same bell curve (mean 0, spread 1)
+   plans       promised  received  best there was
+       1           0.00      0.00      0.00
+       4           1.45      0.72      1.03
+      10           2.19      1.09      1.54
+     100           3.54      1.77      2.51
+    1000           4.58      2.31      3.24
+5. the bound: eps_model * V_range / (1 - gamma). True world: a move fails (stays) with chance eps_model
+   eps_model 0.01: true gap at S 0.004, largest anywhere 0.004, bound 0.20
+   eps_model 0.05: true gap at S 0.019, largest anywhere 0.019, bound 1.00
+   eps_model  0.1: true gap at S 0.039, largest anywhere 0.040, bound 2.00
+6. chance that 20 steps in a row are all right, if each line is wrong with chance at most 0.01: at least 0.818

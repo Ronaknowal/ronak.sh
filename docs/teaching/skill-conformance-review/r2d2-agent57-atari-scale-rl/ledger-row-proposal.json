@@ -1,0 +1,53 @@
+{
+  "topicId": "r2d2-agent57-atari-scale-rl",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/r2d2-agent57-atari-scale-rl/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T21:40:21.250948+00:00",
+      "manuscript": "src/learn/data/topics/atari-scale.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/atari-scale-reading-flow/AtsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/atari-scale.jsx": "b25bbe821f46c0227d4a0dd5608094c1a92edc8cf45197abfcdd2b8291d680ee",
+        "src/learn/components/lesson-labs/atari-scale-reading-flow/AtsShared.jsx": "b688b48a1400bb720ee1ebe2c3c5f160abcf418ab7fc74ec594d99e182079940",
+        "src/learn/components/lesson-labs/atari-scale-reading-flow/AtsFigures.jsx": "c2282c5f2f4f4b991a7b2f0f0eaf284dc97a86ff758ab2cc8469f750b627c479",
+        "src/learn/components/lesson-labs/atari-scale-reading-flow/AtsLabs.jsx": "81fc4b27b33fd9edc7e58bb42aed16a74b3df286dd2955f19a5eb1f1cb90ee47",
+        "src/learn/components/lesson-labs/atari-scale-reading-flow/atari-scale-reader.css": "2cddf7827661efabb44e2b9e8427a0f0e3c0570f3c89cf06a92007b6596ca66c",
+        "src/learn/data/atari-scale-models.js": "6ff0535adc0670fd6d7feeb0bd27d9e9cf2b6e7e20970ca495ef11ad2970b878",
+        "src/learn/data/atari-scale-results.js": "3e7c8a7f6e98a1e04d501447e8dedf7e786cef5cd92d6b7b9cfd236e3dcfdae9",
+        "public/learn-code/atari-scale/README.md": "87cfbc8a38c2b6d13116685f13d01d41299bc24d8681c41db46b3d0c35983824",
+        "public/learn-code/atari-scale/archive_env.py": "756def224b7a27c3dedf6b5727b2c7a540e27f37ce442b11dc1930c17206db60",
+        "public/learn-code/atari-scale/archive_q.py": "6dacf6d9306d241991337962343a09929fa1fc67e921fb641c1ffc69242d92a1",
+        "public/learn-code/atari-scale/compress.py": "588534c21fd2b6b28967796fa436eab637183d71a86b22f37d4ddf0d75d554be",
+        "public/learn-code/atari-scale/compress.py.stdout.txt": "306fe29e77264e091796d8495aad98e2ba5ade2c89fab07c44b5f0c388df491d",
+        "public/learn-code/atari-scale/cut_trace.py": "0c7413dd1b4ba73e3741a8e3bcc181023120fbc5e940a2b3cef83fbe43ce28ec",
+        "public/learn-code/atari-scale/cut_trace.py.stdout.txt": "bb1d7058e5516d2621e82341c899a9f2b2ffd9df7f2907beade3e2e6d7f9ca63",
+        "public/learn-code/atari-scale/data-provenance.md": "d1e6313a1726b972caced64d5d4d98f674b147cbdde2072afc101aa4f0a4ea57",
+        "public/learn-code/atari-scale/ladder.py": "5736fcba3b38fab02aed0ddea0de6138b7e0510cb42fecfe7fcd4622a250d659",
+        "public/learn-code/atari-scale/ladder.py.stdout.txt": "efca9fd3580db5e87001d96a9f4caeb00473b0da4c52016725ef62b5c7d53da6",
+        "public/learn-code/atari-scale/memory.py": "f6d6e35aad61473559b40c401b40858003c430c508ecb176db8fe2f093a063e8",
+        "public/learn-code/atari-scale/memory.py.stdout.txt": "1d28f5830ee87f8139cab886ecb0ad8a278b73b1cfee806653d48ff1f6eb591b",
+        "public/learn-code/atari-scale/nights.py": "4ae2a5a20bb04877bccd5a675ac47fe591be2a92626fdcdd15c5770b3d0be38e",
+        "public/learn-code/atari-scale/nights.py.stdout.txt": "8767fb2c0475d2445add4bf7c5d932bc70f837a48c44d4832680cab7748e454f",
+        "public/learn-code/atari-scale/novelty.py": "8fb1f7766350fa052e935244d439ae6630b8e8ab3a0dcc38acd421e577199e24",
+        "public/learn-code/atari-scale/novelty.py.stdout.txt": "e64b4675478519462a2df44480195f6f153a32fd9ff9c7ad49afd8c11d55fa45",
+        "public/learn-code/atari-scale/run_summary.py": "d76ea16b500b1081923c94a5c285fc2b1d7a2f63bb9cbf124eb14f6bb38843a2",
+        "public/learn-code/atari-scale/run_summary.py.stdout.txt": "53e356de245fae6df09fe542ab6f3cdf3cc4a40023f39c2927a10533f945e10d",
+        "public/learn-code/atari-scale/runs.json": "fbd41244f25e3bd4c7a921c4ec6301779f59aac11c4ac99303da4890744255f6",
+        "public/learn-code/atari-scale/scores.csv": "7129534ea42e1113ea1217f368c92ab74ec57d68e6f5753ef5475d4df6e20e48",
+        "public/learn-code/atari-scale/scores.py": "69a992b7c5967e4993ddcfd01d4f34dc299149fb90d2621a8e27a8f476bad39c",
+        "public/learn-code/atari-scale/scores.py.stdout.txt": "24ff64bebb8dd613c610d8814b8525d84d71e15709ff7578277628cb29d6c9c3",
+        "public/learn-code/atari-scale/test_atari_scale.py": "b645b3ed80074b708459b69f34e02f764a91563e011615f13b271e8655cf7814",
+        "public/learn-code/atari-scale/two_networks.py": "ae0d71655909a63df0696907df70ff3271102f3558baec8de7d708c18abf3123",
+        "public/learn-code/atari-scale/window_bandit.py": "4b979020ddd1835409cf662ad4da7078eced3b23cf5cb31bc2768e75eb22e88d",
+        "public/learn-code/atari-scale/window_bandit.py.stdout.txt": "2ce3968428c524697213f8762aa409815798c3fd4a0d537faa5b82b6b50783fa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

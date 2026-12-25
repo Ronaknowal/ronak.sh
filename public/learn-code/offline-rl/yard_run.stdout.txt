@@ -1,0 +1,16 @@
+true value of the best policy (always sail 1): 10.0
+true value of sail 2 once, then sail 1: 4.0
+true value of sail 2 every day: -50.0
+line critic,   1 passes: [0. 1. 2.]
+line critic,   2 passes: [1.8 2.8 3.8]
+line critic,   3 passes: [3.42 4.42 5.42]
+line critic,   5 passes: [6.19 7.19 8.19]
+line critic,  10 passes: [11.03 12.03 13.03]
+line critic,  20 passes: [15.57 16.57 17.57]
+line critic,  50 passes: [17.9 18.9 19.9]
+line critic, 200 passes: [18. 19. 20.]
+line critic, 200 passes, gamma 0: [0. 1. 2.]
+only logged sails in the maximum: [ 9. 10.]
+table, sail 2 starts at  0: [ 9. 10.  0.]
+table, sail 2 starts at  5: [ 9. 10.  5.]
+table, sail 2 starts at 12: [10.8 11.8 12. ]

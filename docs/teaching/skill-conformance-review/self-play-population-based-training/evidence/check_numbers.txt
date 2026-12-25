@@ -1,0 +1,8 @@
+psro gaps [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(0.333), np.float64(0.5), np.float64(0.333), np.float64(0.333), np.float64(0.0)]
+all - present, carried [0.061, 0.059, 0.062]
+fresh - carried, over three opponents [0.01, 0.012, 0.008]
+fresh - carried, opponents: all [0.067, 0.072, 0.062]
+last self, small steps 0.14911539999999998 0.2681426
+chess [0, 2, 2, 2, 2, 1] [0.8   0.4   0.267 0.2   0.2   0.167]
+sumo [3, 0, 2, 1] [np.float64(0.6), np.float64(0.2), np.float64(0.8), np.float64(0.0)]
+49 texts, 0 missing

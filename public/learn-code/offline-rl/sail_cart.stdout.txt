@@ -1,0 +1,8 @@
+best sail for wind 0 to 4, 8 miles left: [4 3 2 1 0]
+best policy -5.44, even random sail -16.98
+always sail 0: value -18.63, normalised score -14
+always sail 1: value -12.28, normalised score 41
+always sail 2: value -12.27, normalised score 41
+always sail 3: value -15.16, normalised score 16
+always sail 4: value -18.35, normalised score -12
+calm twin: best policy -0.61

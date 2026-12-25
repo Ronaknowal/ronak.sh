@@ -1,0 +1,5 @@
+/* Off-policy lesson. Layout, tables and drawings come from the camera geometry reader (root class cg-lesson). */
+.ofp-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13px, 4.1cqi)); }
+.ofp-lesson .lesson-code[data-code-kind='output'] pre { font-variant-numeric: tabular-nums; }
+.ofp-lesson ol { padding-left: 2.2em; }
+.ofp-lesson > ul, .ofp-lesson > .lesson-ending > ul { padding-left: 1.2em; }

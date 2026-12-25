@@ -1,0 +1,28 @@
+one lift, limit 0.2: share fast 0.4  pallets 1.8  price 4.0
+
+six lifts
+charge from      to   pallets  knocks
+      0.000   0.157    14.718   3.137
+      0.157   0.791    14.644   2.670
+      0.791   0.835    14.186   2.089
+      0.835   0.949    14.049   1.926
+      0.949   1.228    13.885   1.753
+      1.228   1.373    13.512   1.450
+      1.373   1.786    12.876   0.986
+      1.786   2.222    12.421   0.731
+      2.222   5.000    11.512   0.322
+      5.000  10.000    11.058   0.231
+     10.000  12.857    10.785   0.204
+     12.857  13.590    10.295   0.166
+     13.590  13.842     9.712   0.123
+     13.842  13.938     9.150   0.082
+     13.938     inf     8.000   0.000
+limit 0.5: mix 0.434 of the costlier corner, 11.907 pallets, price 2.222
+177,147 policies without a coin, 63,508 different results
+best of them within the limit: 11.694 pallets, 0.454 knocks
+
+the same charges and the same limit in other worlds (pallets / knocks)
+as given     charge 2.0: 12.42 / 0.731  charge 2.5: 11.51 / 0.322  charge 3.0: 11.51 / 0.322  charge 4.0: 11.51 / 0.322   limit: 11.91 / 0.500 at price 2.222
+pay doubled  charge 2.0: 13.89 / 1.753  charge 2.5: 13.51 / 1.450  charge 3.0: 12.88 / 0.986  charge 4.0: 12.42 / 0.731   limit: 11.91 / 0.500 at price 4.444
+calmer load  charge 2.0: 14.11 / 0.530  charge 2.5: 13.44 / 0.230  charge 3.0: 13.44 / 0.230  charge 4.0: 13.44 / 0.230   limit: 14.05 / 0.500 at price 2.222
+wilder load  charge 2.0: 11.17 / 0.875  charge 2.5: 10.09 / 0.390  charge 3.0:  9.81 / 0.292  charge 4.0:  9.81 / 0.292   limit: 10.33 / 0.500 at price 2.222

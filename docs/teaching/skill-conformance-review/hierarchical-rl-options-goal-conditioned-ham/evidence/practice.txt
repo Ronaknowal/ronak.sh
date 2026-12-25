@@ -1,0 +1,5 @@
+A [0.0, 0.1, 0.5]
+B [-0.2, -0.1, 0.3]
+three tests passed
+task 7 [(78, 74, (-8, 16)), (74, 31, (31, 55)), (35, 31, (-9, 17)), (78, 40, (25, 51))]
+the faulty function fails 3 of 3 tests

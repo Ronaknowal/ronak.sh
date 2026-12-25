@@ -1,0 +1,5 @@
+CartPole, 4 runs per arm, step size 0.003. A look only: four runs settle nothing.
+mean evaluation return of each run over 10 checks (untrained network first)
+none:0       10 ->  308   32 ->  239   12 ->  328   32 ->  355
+none:32      10 ->  290   32 ->  375   12 ->  126   32 ->  370
+vtrace:32    10 ->  364   32 ->  225   12 ->  169   32 ->  269

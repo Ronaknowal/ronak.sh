@@ -1,0 +1,18 @@
+the true reward                    fits: yes  only best move: yes  on the changed path: true value   -5.01, hut 0.991
+0 everywhere                       fits: yes  only best move: no 
+mud costs 2 instead of 6           fits: yes  only best move: yes  on the changed path: true value  -11.78, hut 0.989
+mud costs 3 instead of 6           fits: yes  only best move: yes  on the changed path: true value  -10.98, hut 0.984
+mud costs 4 instead of 6           fits: yes  only best move: yes  on the changed path: true value   -5.12, hut 0.991
+1 fined for every other move       fits: yes  only best move: yes  on the changed path: true value  -27.74, hut 0.000
+true + shaping, score 0 at ends    fits: yes  only best move: yes
+a constant c for every step:
+  -1 and nothing else:           fits no  hut 0.000, ravine 1.000, still walking 0.000
+  +1 and nothing else:           fits no  hut 0.000, ravine 0.001, still walking 0.999
+  true reward -1:               fits yes hut 0.993
+  the same, paid after the end too: fits yes
+  true reward +5:               fits no  hut 0.000
+  the same, paid after the end too: fits yes
+for comparison, on the changed path:
+  copy with endless old notes, commonest: true value  -14.60, hut 0.970
+  copy with endless old notes, nearest  : true value  -19.63, hut 0.885
+  even random steps: -39.32

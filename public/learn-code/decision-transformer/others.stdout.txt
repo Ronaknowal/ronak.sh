@@ -1,0 +1,25 @@
+Transformer. Lucky: asked 30, went to the Opera. Halves: asked 21, below 12. Few lucky pages: the notebooks with a page of 30.
+step 0.0003, 1200 updates: loss 0.2501 on 6 notebooks | lucky 10 of 10, minus clone -6.0 (-6.1 to -6.0), best-trips clone minus it 15.0 (7.5 to 15.1) | halves 4 of 10, most for any number 12 | few lucky pages 0 of 15 | poster 21 in 10 of 10
+step 0.0001, 2400 updates: loss 0.2519 on 6 notebooks | lucky 8 of 10, minus clone -6.0 (-6.0 to 1.5), best-trips clone minus it 10.5 (1.5 to 15.0) | halves 7 of 10, most for any number 12 | few lucky pages 0 of 15 | poster 21 in 10 of 10
+step 0.0001, 3000 updates: loss 0.2499 on 6 notebooks | lucky 8 of 10, minus clone -6.0 (-6.0 to 1.5), best-trips clone minus it 10.5 (1.5 to 15.0) | halves 9 of 10, most for any number 12 | few lucky pages 0 of 15 | poster not tried
+step 0.0001, 3600 updates: loss 0.2507 on 6 notebooks
+step 0.0001, 4200 updates: loss 0.2510 on 6 notebooks
+step 0.0001, 4800 updates: loss 0.2520 on 6 notebooks | lucky 10 of 10, minus clone -6.0 (-6.0 to -6.0), best-trips clone minus it 15.0 (7.5 to 15.0) | halves 9 of 10, most for any number 12 | few lucky pages 3 of 15 | poster 21 in 10 of 10
+
+The setting of the page, step 0.0003, 1200 updates, with another draw of the training
+training seed = notebook seed + 500: lucky 10 of 10 | halves 6 of 10, most for any number 12
+training seed = notebook seed + 900: lucky 10 of 10 | halves 6 of 10, most for any number 12
+
+Best-trips clone. Loss on 3 notebooks; lucky street: received 21
+step 0.003, 50 updates: loss 0.6476 | 21 in 4 of 10
+step 0.003, 100 updates: loss 0.3972 | 21 in 9 of 10
+step 0.003, 200 updates: loss 0.3845 | 21 in 7 of 10
+step 0.003, 300 updates: loss 0.3885 | 21 in 7 of 10
+step 0.01, 50 updates: loss 0.4594 | 21 in 8 of 10
+step 0.01, 100 updates: loss 0.3921 | 21 in 8 of 10
+step 0.01, 200 updates: loss 0.3863 | 21 in 8 of 10
+step 0.01, 300 updates: loss 0.3871 | 21 in 8 of 10
+step 0.03, 50 updates: loss 0.4100 | 21 in 7 of 10
+step 0.03, 100 updates: loss 0.3962 | 21 in 8 of 10
+step 0.03, 200 updates: loss 0.4018 | 21 in 6 of 10
+step 0.03, 300 updates: loss 0.4092 | 21 in 8 of 10

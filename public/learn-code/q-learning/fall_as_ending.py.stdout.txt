@@ -1,0 +1,6 @@
+correct  value of stepping off the edge: -113
+         best road at epsilon 0.1: middle
+         best road at epsilon 0.0078: middle
+faulty   value of stepping off the edge: -100
+         best road at epsilon 0.1: middle
+         best road at epsilon 0.0078: edge

@@ -1,0 +1,17 @@
+                          Post Counter   Test    Fix   gaps to returns   TD errors
+Monte Carlo              2.000  3.571  3.143  5.000         225.4           91.7
+TD(0)                    4.250  3.250  3.250  5.250         231.8           94.5
+least squared TD error   2.000  1.000  1.000  1.500         409.5           27.0
+TD(0), 5,000 replays     4.250  3.250  3.250  5.250
+
+typical error at Post (root mean square), Monte Carlo and TD
+state is enough, 1 job in 8 by post
+     5 sheets:  3.96  1.86   mean estimate 5.18 5.01   piles used 999 of 2000
+    20 sheets:  2.95  0.94   mean estimate 4.86 5.01   piles used 1860 of 2000
+    80 sheets:  1.41  0.48   mean estimate 5.01 4.99   piles used 2000 of 2000
+  1000 sheets:  0.37  0.12   mean estimate 4.98 4.99   piles used 200 of 200
+arrival matters, half by post
+     5 sheets:  4.00  2.45   mean estimate 6.54 5.30   piles used 1944 of 2000
+    20 sheets:  1.92  1.64   mean estimate 6.55 5.26   piles used 2000 of 2000
+    80 sheets:  0.91  1.37   mean estimate 6.48 5.24   piles used 2000 of 2000
+  1000 sheets:  0.25  1.26   mean estimate 6.48 5.24   piles used 200 of 200

@@ -1,0 +1,21 @@
+largest difference between the running weights and numpy.linalg.solve: 1e-14
+
+chosen on 898, scored on 899
+rule              setting   right, all   right, last 200   LinUCB minus this rule, all (95% interval over 30 orders)
+LinUCB            1         0.665        0.812
+linear Thompson   0.25      0.598        0.777            0.068 (0.052 to 0.084)
+constant epsilon  0.2       0.422        0.574            0.243 (0.225 to 0.263)
+decaying epsilon  5         0.512        0.676            0.153 (0.134 to 0.173)
+told every label            0.781        0.821            -0.116 (-0.123 to -0.108)
+never looks                 0.098        0.096            0.568 (0.561 to 0.575)
+always the commonest digit: 0.110
+
+halves exchanged
+rule              setting   right, all   right, last 200   LinUCB minus this rule, all (95% interval over 30 orders)
+LinUCB            1         0.659        0.798
+linear Thompson   0.25      0.572        0.751            0.087 (0.074 to 0.099)
+constant epsilon  0.2       0.411        0.551            0.248 (0.231 to 0.264)
+decaying epsilon  5         0.506        0.655            0.152 (0.130 to 0.175)
+told every label            0.779        0.817            -0.120 (-0.128 to -0.113)
+never looks                 0.099        0.099            0.559 (0.552 to 0.567)
+always the commonest digit: 0.109

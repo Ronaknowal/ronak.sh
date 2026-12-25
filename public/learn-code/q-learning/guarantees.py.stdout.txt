@@ -1,0 +1,13 @@
+one state, no noise: the guess after k updates
+  k            1/k      k^-0.7
+  100         0.590        0.34
+  10,000      0.373      0.0066
+  1,000,000   0.235     9.5e-10
+
+courier grid, 100 runs: median over runs of the largest error in the table,
+and in brackets the runs whose best move is right in all nine cells
+  step size            10,000          100,000          300,000  steps
+  1/k              1.89 ( 72)       0.86 ( 99)       0.57 (100)
+  k^-0.7           1.21 ( 92)       0.52 (100)       0.33 (100)
+  0.1 always       1.84 ( 72)       1.89 ( 54)       1.77 ( 66)
+  0.5 always       3.94 ( 23)       4.14 ( 24)       3.97 ( 25)

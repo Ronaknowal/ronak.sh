@@ -1,0 +1,85 @@
+katex errors 0 leftovers null
+1-a-whistle-instead-of-a-step :: 1. A whistle instead of a step
+2-what-a-whistle-is-worth :: 2. What a whistle is worth
+3-planning-with-whistles :: 3. Planning with whistles
+4-the-best-plan-the-pieces-allow :: 4. The best plan the pieces allow
+5-two-ways-to-learn-a-whistle-s-value :: 5. Two ways to learn a whistle’s value
+6-better-values-or-better-steps :: 6. Better values or better steps?
+7-any-cell-can-be-the-goal :: 7. Any cell can be the goal
+8-sent-to-the-trough-ended-at-the-oak :: 8. Sent to the trough, ended at the oak
+9-when-luck-is-relabelled :: 9. When luck is relabelled
+10-when-the-whistles-are-learned-too :: 10. When the whistles are learned too
+11-when-to-decide-in-larger-pieces :: 11. When to decide in larger pieces
+12-practice :: 12. Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '"""The value of a choice that takes a random numbe',
+  '3 steps: reward -2.71000, discount on the gate 0.7',
+  '"""Planning with moves and whistles: the work it t',
+  'cells in the inner plans of the whistles: 248\n\ngoa',
+  '"""Looking inside an option never changes the best',
+  'random worlds: 200\nlargest gap between the moves l',
+  '"""How long a dog that chooses at random needs to ',
+  'mean steps from D to the first arrival      trough',
+  '"""Q-learning in the four fields: better values or',
+  '"""The tables of the lesson, from the saved runs. ',
+  'SAME STEPS, goal trough: median steps to solved (9',
+  '"""Added after a review of the lesson: does the OR',
+  'share of pairs that arrive after 20,000 steps, med',
+  '"""What relabelling does when luck decides. The do',
+  'true worth: plank 0.5  bridge 0.8145\nthe plank wit',
+  `"""Option-critic's two gradients with exact values`,
+  'best possible value, mean over all starts: 0.661\nm',
+  'GAMMA = 0.95\n\n\ndef target(row, Q, goal):\n    """ro',
+  'GAMMA = 0.95\n\n\ndef target(row, Q, goal):\n    """Th'
+]
+/learn/topic/mdps-bellman-equations-dynamic-programming
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn-code/hierarchical-rl/whistle_value.py
+/learn/topic/value-iteration-policy-iteration
+/learn-code/hierarchical-rl/options_plan.py
+/learn/topic/q-learning-sarsa
+/learn/topic/monte-carlo-temporal-difference-td-methods
+/learn/topic/on-policy-off-policy-importance-sampling
+/learn-code/hierarchical-rl/look_inside.py
+/learn-code/hierarchical-rl/first_arrival.py
+/learn/topic/dqn-rainbow-extensions
+/learn-code/hierarchical-rl/whistles.py
+/learn-code/hierarchical-rl/whistle_tables.py
+/learn-code/hierarchical-rl/goal_order.py
+/learn/topic/reward-shaping-intrinsic-motivation-curiosity-rnd
+/learn-code/hierarchical-rl/plank.py
+/learn/topic/ddpg-td3-continuous-action-spaces
+/learn/topic/inverse-rl-imitation-learning-gail-dagger-bc
+/learn-code/hierarchical-rl/option_critic_exact.py
+/learn/topic/offline-rl-conservative-q-learning-cql
+http://incompleteideas.net/book/RLbook2020.pdf
+https://arxiv.org/abs/1707.01495
+https://arxiv.org/abs/1909.10618
+https://arxiv.org/abs/cs/9905014
+https://arxiv.org/abs/1609.05140
+https://arxiv.org/abs/1709.04571
+https://arxiv.org/abs/2207.01115
+https://arxiv.org/abs/1703.01161
+https://arxiv.org/abs/1805.08296
+https://arxiv.org/abs/1712.00948
+https://arxiv.org/abs/2006.01782
+https://arxiv.org/abs/2506.04168
+/learn-code/hierarchical-rl/README.md
+/learn-code/hierarchical-rl/data-provenance.md
+/learn/topic/model-based-rl-dreamer-muzero-world-models
+/learn/topic/r2d2-agent57-atari-scale-rl
+bad filenames []
+upper … succeedAgentOf 100 runsflat31two levels; the upper one chooses every 10 steps78the same tw
+upper … ses every 10 steps78the same two levels; the upper one chooses at every step40flat, each r
+lower … adThe lab uses walks that are never cut. The lower half of the output has the cut after 30
+lower … e state, both levels learn with TD3, and the lower level is paid for making that change. I
+left …  124 cells. In each the dog can go up, down, left or right, and a step into a hedge leaves
+left … the weight: γ once less for each step to the left.With both times at 1 the two answers agr
+left …  what the current part will earn and what is left to earn when it is done, the completion.
+left … putlook_inside.py- outputCopyDownloadWhat is left is rounding. The argument needs certain 
+left … e you tried the cheap rivals?say how much is left for the hierarchy. Against backward repl
+left …  = 12.5 hours, more than 6, so 6.5 hours are left. On average a piece saves 0.3125 hours, 
+words 8820

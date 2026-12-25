@@ -1,0 +1,19 @@
+best possible value, mean over all starts: 0.661
+margin 0.0: three starting tables
+  update   0: value 0.088 to 0.090, chance to end 0.498 to 0.501, steps with the busier option 51% to 59%
+  update  25: value 0.411 to 0.425, chance to end 0.505 to 0.507, steps with the busier option 52% to 65%
+  update 100: value 0.602 to 0.603, chance to end 0.531 to 0.541, steps with the busier option 58% to 68%
+  update 200: value 0.631 to 0.631, chance to end 0.524 to 0.542, steps with the busier option 56% to 69%
+  update 400: value 0.645 to 0.645, chance to end 0.501 to 0.526, steps with the busier option 54% to 69%
+margin 0.01: three starting tables
+  update   0: value 0.088 to 0.090, chance to end 0.498 to 0.501, steps with the busier option 51% to 59%
+  update  25: value 0.411 to 0.424, chance to end 0.480 to 0.481, steps with the busier option 53% to 66%
+  update 100: value 0.603 to 0.603, chance to end 0.409 to 0.437, steps with the busier option 59% to 68%
+  update 200: value 0.632 to 0.633, chance to end 0.318 to 0.354, steps with the busier option 54% to 72%
+  update 400: value 0.646 to 0.646, chance to end 0.221 to 0.277, steps with the busier option 54% to 78%
+margin 0.05: three starting tables
+  update   0: value 0.088 to 0.090, chance to end 0.498 to 0.501, steps with the busier option 51% to 59%
+  update  25: value 0.407 to 0.426, chance to end 0.378 to 0.384, steps with the busier option 58% to 71%
+  update 100: value 0.602 to 0.606, chance to end 0.176 to 0.190, steps with the busier option 69% to 75%
+  update 200: value 0.631 to 0.633, chance to end 0.100 to 0.111, steps with the busier option 69% to 83%
+  update 400: value 0.643 to 0.646, chance to end 0.057 to 0.077, steps with the busier option 64% to 87%

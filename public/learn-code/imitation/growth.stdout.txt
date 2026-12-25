@@ -1,0 +1,5 @@
+eps_c = 0.01, T =                             10       20       50      100      200
+bound: T^2 eps_c, never above T             1.00     4.00    25.00   100.00   200.00
+all in the first step, no way back          1.00     4.00    25.00   100.00   200.00
+spread evenly, no way back                  0.53     1.97    10.90    37.24   114.26
+spread evenly, heal 0.5                     0.18     0.37     0.96     1.94     3.90

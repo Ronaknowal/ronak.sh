@@ -1,0 +1,15 @@
+1. The memory is emptied where a new episode begins
+   second episode equals the same episode run alone: True
+   without the reset its last memory differs by up to 0.079
+2. Value after the last step of an episode
+   truncated: read from the old episode's last observation: True
+     target 0.069; with the new episode's first observation it would be 0.400
+   terminated: target 1.000 = the reward 1.000
+   end of the piece: read from one observation more: True
+3. Padding and lead-in stay out of the loss
+   7 of 12 steps are scored
+   nonsense in the padding changes the loss by 0.0
+                    and without the mask by 0.006
+4. Size of the gradient at each input (rows: pieces, columns: steps)
+   piece 0 0.000 0.000 0.075 0.324 0.170 0.043
+   piece 1 0.000 0.000 0.582 0.329 0.155 0.000

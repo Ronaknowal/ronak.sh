@@ -402,7 +402,7 @@ const baseTrackDefinitions = [
           { title: "Reward Shaping & Intrinsic Motivation (Curiosity, RND)", level: "advanced" },
           { title: "Sim-to-Real Transfer & Domain Randomization", level: "advanced" },
           { title: "Safe RL & Constrained MDPs", level: "advanced" },
-          { title: "Reward Modeling & RLHF for LLMs", level: "frontier" },
+          { title: "Learning from Comparisons: Reward Models, KL Control & Over-Optimization", level: "frontier" },
           { title: "Self-Play & Population-Based Training", level: "frontier" },
         ],
       },

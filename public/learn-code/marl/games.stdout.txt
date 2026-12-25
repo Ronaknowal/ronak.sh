@@ -1,0 +1,25 @@
+THE ROPE: what Mira faces when it is free
+Joss lifts   reward of lifting   stays free   value: lift    tidy
+       0.9                 9.0          0.9         82.57   67.82
+       0.5                 5.0          0.5         34.48   30.48
+       0.2                 2.0          0.2         14.48   14.52
+       0.1                 1.0          0.1         15.17   16.87
+one mind for both hands: {'free': 100.0, 'tangled': 90.0}
+
+THE DARK CHANGE
+equilibria: ['backdrop/backdrop 11', 'wagon/wagon 7']
+from stool/stool: Mira first -> 7, Joss first -> 7
+from backdrop/wagon: Mira first -> 7, Joss first -> 11
+average against an even partner: Mira [-6.33 -5.67  1.67]  Joss [-6.33 -7.67  3.67]
+
+THE SIDE DOOR
+equilibria in fixed choices: []
+tries left   value   child at door   usher at door
+         1   0.375           0.375           0.625
+         2   0.540           0.265           0.735
+         3   0.593           0.115           0.885
+two learners, step      0: distance from the balance 0.177
+two learners, step    500: distance from the balance 0.154
+two learners, step  5,000: distance from the balance 0.242
+two learners, step 20,000: distance from the balance 0.400
+their averages over all steps: [0.376 0.629]

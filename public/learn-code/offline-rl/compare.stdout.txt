@@ -1,0 +1,298 @@
+Fresh final notebooks. (a to b) is a 95% interval over notebooks. Score: mean of the middle half.
+Every setting was chosen with exact scores on tuning notebooks; a real user has none.
+Without any training, the same 20 starting networks: score 1.2 (-10.4 to 18.5), lowest -23, highest 45
+
+random: 20 notebooks
+  clone      (3e-05, 700)           score -1.3 (-11.6 to 10.1), lowest -26, highest 45
+      minus best trips: -30.6 (-47.0 to -17.1), over 10 below in 16 of 20 (56 to 94%), same policy in 0
+      visited hours, mean: untried sail 1%, rarely tried 8%
+  best trips (0.0001, 0.2)          score 33.5 (26.7 to 40.0), lowest 15, highest 53
+      minus clone: 30.6 (17.1 to 47.0), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 1%, rarely tried 9%
+  plain      (0.0003, 0.02)         score 79.1 (75.0 to 83.0), lowest 57, highest 94
+      minus clone: 81.2 (67.9 to 89.5), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 44.9 (37.3 to 52.4), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 2%, rarely tried 15%
+      promise minus true value 2.7 (2.0 to 3.3); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -3.7
+  allowed    (0.0003, 0.2, 0.1)     score 79.5 (75.4 to 83.2), lowest 50, highest 89
+      minus clone: 78.4 (65.8 to 89.7), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 45.7 (37.6 to 52.3), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 16%
+      promise minus true value 2.5 (2.0 to 3.0); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.0
+  cql        (0.0003, 0.02, 0.03)   score 78.2 (74.0 to 82.7), lowest 56, highest 95
+      minus clone: 79.6 (66.3 to 88.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 44.9 (37.8 to 51.4), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 2%, rarely tried 15%
+      promise minus true value 2.2 (1.7 to 2.7); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.5
+  allowed minus cql: 0.5 (-2.3 to 3.2); allowed minus plain: 0.3 (-3.6 to 3.0); cql minus plain: 0.2 (-2.2 to 1.6)
+
+careful: 20 notebooks
+  clone      (0.001, 250)           score 54.8 (54.8 to 54.8), lowest 55, highest 55
+      minus best trips: -14.5 (-18.1 to -8.9), over 10 below in 14 of 20 (46 to 88%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (3e-05, 0.3)           score 69.3 (63.7 to 72.9), lowest 45, highest 83
+      minus clone: 14.5 (8.9 to 18.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 27%, rarely tried 0%
+  plain      (0.001, 0.06)          score 9.0 (4.1 to 15.6), lowest -13, highest 46
+      minus clone: -45.8 (-50.7 to -39.2), over 10 below in 19 of 20 (75 to 100%), same policy in 0
+      minus best trips: -56.8 (-64.5 to -47.7), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 85%, rarely tried 0%
+      promise minus true value 16.8 (15.9 to 18.8); promise above 0.25 in 12 of 20 (36 to 81%), highest promise 11.6
+  allowed    (3e-05, 0.5, 0.03)     score 54.8 (54.8 to 54.8), lowest 53, highest 55
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 18
+      minus best trips: -14.7 (-18.3 to -8.9), over 10 below in 14 of 20 (46 to 88%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 3.0 (2.2 to 3.7); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -5.7
+  cql        (0.0003, 0.05, 0.03)   score 54.8 (54.6 to 54.8), lowest 52, highest 55
+      minus clone: 0.0 (-0.2 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 16
+      minus best trips: -15.0 (-18.3 to -9.4), over 10 below in 14 of 20 (46 to 88%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 1.4 (1.2 to 1.5); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -8.5
+  allowed minus cql: 0.0 (0.0 to 0.0); allowed minus plain: 45.6 (39.1 to 50.6); cql minus plain: 45.3 (38.8 to 50.5)
+
+mixed: 20 notebooks
+  clone      (0.01, 1000)           score 61.7 (58.7 to 65.6), lowest 55, highest 74
+      minus best trips: -37.7 (-40.8 to -33.7), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (0.0003, 0.3)          score 99.7 (99.2 to 100.0), lowest 97, highest 100
+      minus clone: 37.7 (33.7 to 40.8), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  plain      (0.0001, 0.06)         score 71.9 (67.8 to 76.0), lowest 53, highest 87
+      minus clone: 9.8 (4.6 to 14.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: -27.7 (-31.5 to -23.8), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 8%, rarely tried 8%
+      promise minus true value 4.3 (3.2 to 5.2); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -2.4
+  allowed    (0.0003, 0.2, 0.01)    score 95.4 (92.9 to 96.5), lowest 86, highest 98
+      minus clone: 32.4 (27.5 to 36.5), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: -4.1 (-6.4 to -3.0), over 10 below in 3 of 20 (3 to 38%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 1%
+      promise minus true value 0.1 (-0.2 to 0.5); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.8
+  cql        (0.0003, 0.05, 0.03)   score 89.2 (86.4 to 91.6), lowest 78, highest 96
+      minus clone: 25.8 (22.5 to 29.3), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: -10.0 (-12.7 to -7.8), over 10 below in 10 of 20 (27 to 73%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 1%
+      promise minus true value 2.6 (2.2 to 3.0); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -3.5
+  allowed minus cql: 5.0 (2.7 to 7.9); allowed minus plain: 23.5 (18.5 to 27.2); cql minus plain: 18.0 (13.3 to 22.0)
+
+master: 20 notebooks
+  clone      (0.001, 250)           score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (0.0003, 0.75)         score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  plain      (0.003, 0.02)          score 0.2 (-10.6 to 12.6), lowest -21, highest 43
+      minus clone: -99.8 (-110.6 to -87.4), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      minus best trips: -99.8 (-110.6 to -87.4), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 90%, rarely tried 0%
+      promise minus true value 20.0 (17.6 to 22.8); promise above 0.25 in 20 of 20 (83 to 100%), highest promise 27.1
+  allowed    (3e-05, 0.02, 0.03)    score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 0.2 (-0.2 to 0.7); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.0
+  cql        (0.0003, 0.02, 0.03)   score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 0.0 (-0.2 to 0.2); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.9
+  allowed minus cql: 0.0 (0.0 to 0.0); allowed minus plain: 99.8 (87.4 to 110.6); cql minus plain: 99.8 (87.4 to 110.6)
+
+old notebooks, random: 20 notebooks
+  clone      (3e-05, 700)           score 0.3 (-8.1 to 12.4), lowest -19, highest 35
+      minus best trips: -36.2 (-47.7 to -21.2), over 10 below in 16 of 20 (56 to 94%), same policy in 0
+      visited hours, mean: untried sail 1%, rarely tried 7%
+  best trips (0.0001, 0.2)          score 37.3 (32.7 to 43.0), lowest -3, highest 63
+      minus clone: 36.2 (21.2 to 47.7), over 10 below in 1 of 20 (0 to 25%), same policy in 0
+      visited hours, mean: untried sail 1%, rarely tried 10%
+  plain      (0.0003, 0.02)         score 79.1 (72.4 to 83.8), lowest 57, highest 93
+      minus clone: 75.5 (63.8 to 86.6), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 41.6 (34.2 to 48.2), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 2%, rarely tried 15%
+      promise minus true value 2.1 (1.1 to 3.0); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.0
+  allowed    (0.0003, 0.2, 0.1)     score 74.4 (70.1 to 79.0), lowest 61, highest 88
+      minus clone: 73.6 (63.5 to 82.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 38.7 (31.0 to 45.5), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 14%
+      promise minus true value 2.4 (1.5 to 3.1); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.0
+  cql        (0.0003, 0.02, 0.03)   score 79.9 (74.5 to 84.5), lowest 56, highest 93
+      minus clone: 77.3 (66.6 to 87.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: 41.4 (36.6 to 48.2), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 2%, rarely tried 15%
+      promise minus true value 1.4 (0.6 to 2.2); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.7
+  allowed minus cql: -4.3 (-7.3 to -1.1); allowed minus plain: -2.6 (-6.5 to 0.7); cql minus plain: 0.7 (-0.3 to 2.2)
+
+old notebooks, careful: 20 notebooks
+  clone      (0.001, 250)           score 54.8 (54.8 to 54.8), lowest 55, highest 55
+      minus best trips: -14.6 (-18.7 to -9.8), over 10 below in 13 of 20 (41 to 85%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (3e-05, 0.3)           score 69.4 (64.6 to 73.5), lowest 40, highest 84
+      minus clone: 14.6 (9.8 to 18.7), over 10 below in 1 of 20 (0 to 25%), same policy in 0
+      visited hours, mean: untried sail 25%, rarely tried 0%
+  plain      (0.001, 0.06)          score 9.1 (3.5 to 16.9), lowest -4, highest 36
+      minus clone: -45.7 (-51.3 to -37.9), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      minus best trips: -58.0 (-67.2 to -47.6), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 82%, rarely tried 1%
+      promise minus true value 16.7 (16.0 to 17.6); promise above 0.25 in 13 of 20 (41 to 85%), highest promise 7.5
+  allowed    (3e-05, 0.5, 0.03)     score 54.8 (54.7 to 54.8), lowest 54, highest 55
+      minus clone: 0.0 (-0.1 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 17
+      minus best trips: -14.8 (-18.8 to -10.0), over 10 below in 13 of 20 (41 to 85%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 2.4 (1.5 to 3.2); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -6.6
+  cql        (0.0003, 0.05, 0.03)   score 54.8 (54.8 to 54.8), lowest 52, highest 55
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 18
+      minus best trips: -14.9 (-18.7 to -10.2), over 10 below in 14 of 20 (46 to 88%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 1.3 (1.1 to 1.5); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -8.7
+  allowed minus cql: 0.0 (-0.1 to 0.0); allowed minus plain: 45.7 (37.8 to 51.2); cql minus plain: 45.5 (37.8 to 51.1)
+
+old notebooks, mixed: 20 notebooks
+  clone      (0.01, 1000)           score 59.2 (57.0 to 62.6), lowest 53, highest 74
+      minus best trips: -38.7 (-40.7 to -36.3), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (0.0003, 0.3)          score 99.1 (97.2 to 99.9), lowest 93, highest 100
+      minus clone: 38.7 (36.3 to 40.7), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  plain      (0.0001, 0.06)         score 74.0 (69.2 to 76.6), lowest 57, highest 93
+      minus clone: 14.0 (8.4 to 18.6), over 10 below in 1 of 20 (0 to 25%), same policy in 0
+      minus best trips: -24.8 (-28.1 to -22.1), over 10 below in 19 of 20 (75 to 100%), same policy in 0
+      visited hours, mean: untried sail 7%, rarely tried 9%
+      promise minus true value 3.7 (3.0 to 4.4); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -3.4
+  allowed    (0.0003, 0.2, 0.01)    score 96.1 (94.4 to 97.2), lowest 88, highest 100
+      minus clone: 35.4 (32.2 to 38.6), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: -2.1 (-4.2 to -0.7), over 10 below in 0 of 20 (0 to 17%), same policy in 1
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 0.3 (0.1 to 0.5); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.9
+  cql        (0.0003, 0.05, 0.03)   score 92.5 (90.1 to 94.3), lowest 81, highest 99
+      minus clone: 32.0 (28.7 to 34.1), over 10 below in 0 of 20 (0 to 17%), same policy in 0
+      minus best trips: -6.0 (-8.2 to -3.7), over 10 below in 4 of 20 (6 to 44%), same policy in 0
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 2.3 (2.1 to 2.6); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -3.0
+  allowed minus cql: 3.5 (0.7 to 6.3); allowed minus plain: 22.0 (18.3 to 27.0); cql minus plain: 18.9 (15.4 to 22.9)
+
+old notebooks, master: 20 notebooks
+  clone      (0.001, 250)           score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  best trips (0.0003, 0.75)         score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+  plain      (0.003, 0.02)          score 0.1 (-8.4 to 8.9), lowest -25, highest 61
+      minus clone: -99.9 (-108.4 to -91.1), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      minus best trips: -99.9 (-108.4 to -91.1), over 10 below in 20 of 20 (83 to 100%), same policy in 0
+      visited hours, mean: untried sail 93%, rarely tried 0%
+      promise minus true value 21.2 (19.3 to 22.8); promise above 0.25 in 19 of 20 (75 to 100%), highest promise 13.4
+  allowed    (3e-05, 0.02, 0.03)    score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value -0.1 (-0.5 to 0.3); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -4.3
+  cql        (0.0003, 0.02, 0.03)   score 100.0 (100.0 to 100.0), lowest 100, highest 100
+      minus clone: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      minus best trips: 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), same policy in 20
+      visited hours, mean: untried sail 0%, rarely tried 0%
+      promise minus true value 0.1 (-0.0 to 0.2); promise above 0.25 in 0 of 20 (0 to 17%), highest promise -5.0
+  allowed minus cql: 0.0 (0.0 to 0.0); allowed minus plain: 99.9 (91.1 to 108.4); cql minus plain: 99.9 (91.1 to 108.4)
+
+The first search (steps 0.001 and 0.003 only) on the same fresh mixed notebooks
+  plain   score 14.9 (11.5 to 20.8), minus clone -46.2 (-51.7 to -39.6), over 10 below in 19 of 20 (75 to 100%), now minus then 55.1 (49.4 to 60.9), promise minus true 13.0 (11.9 to 14.1), untried 13%, rarely tried 32%
+  allowed score 93.3 (90.8 to 95.2), minus clone 30.4 (27.1 to 34.2), over 10 below in 0 of 20 (0 to 17%), now minus then 1.4 (0.1 to 3.3), promise minus true 0.8 (0.6 to 1.2), untried 0%, rarely tried 1%
+  cql     score 81.2 (78.0 to 84.4), minus clone 18.9 (17.3 to 20.3), over 10 below in 0 of 20 (0 to 17%), now minus then 7.2 (3.9 to 10.2), promise minus true 4.8 (4.4 to 5.1), untried 0%, rarely tried 0%
+
+How much care, at the chosen step and slow copy. Same: share of logged hours with the commonest sail (mean)
+  mixed cql 0.02: score 87.4 (81.4 to 91.9), minus clone 23.6 (16.6 to 29.3), over 10 below in 1 of 20 (0 to 25%), promise minus true 2.0 (1.6 to 2.7), above 0.25 in 0 of 20 (0 to 17%), same 42%
+  mixed cql 0.05: score 89.2 (86.4 to 91.6), minus clone 25.8 (22.5 to 29.3), over 10 below in 0 of 20 (0 to 17%), promise minus true 2.6 (2.2 to 3.0), above 0.25 in 0 of 20 (0 to 17%), same 52%
+  mixed cql 0.1: score 79.9 (77.1 to 82.9), minus clone 17.3 (15.2 to 19.4), over 10 below in 0 of 20 (0 to 17%), promise minus true 5.0 (4.6 to 5.2), above 0.25 in 0 of 20 (0 to 17%), same 67%
+  mixed cql 0.5: score 60.3 (57.9 to 63.5), minus clone -1.1 (-3.2 to 0.7), over 10 below in 0 of 20 (0 to 17%), promise minus true 18.6 (17.3 to 19.7), above 0.25 in 20 of 20 (83 to 100%), same 92%
+  mixed allowed 0.05: score 78.6 (72.1 to 84.8), minus clone 14.6 (7.2 to 22.3), over 10 below in 2 of 20 (1 to 32%), promise minus true 2.3 (1.6 to 3.3), above 0.25 in 0 of 20 (0 to 17%), same 36%, one sail allowed in 20.3% of logged hours
+  mixed allowed 0.2: score 95.4 (92.9 to 96.5), minus clone 32.4 (27.5 to 36.5), over 10 below in 0 of 20 (0 to 17%), promise minus true 0.1 (-0.2 to 0.5), above 0.25 in 0 of 20 (0 to 17%), same 39%, one sail allowed in 23.3% of logged hours
+  mixed allowed 0.5: score 84.5 (80.4 to 87.4), minus clone 20.4 (18.2 to 23.5), over 10 below in 0 of 20 (0 to 17%), promise minus true 0.2 (-0.1 to 0.4), above 0.25 in 0 of 20 (0 to 17%), same 59%, one sail allowed in 43.9% of logged hours
+  careful allowed 0.05: score 53.0 (51.9 to 54.0), minus clone -1.8 (-2.9 to -0.8), over 10 below in 0 of 20 (0 to 17%), promise minus true 3.4 (2.5 to 4.4), above 0.25 in 0 of 20 (0 to 17%), same 96%, one sail allowed in 46.9% of logged hours
+  careful allowed 0.2: score 53.5 (52.6 to 54.2), minus clone -1.3 (-2.2 to -0.6), over 10 below in 0 of 20 (0 to 17%), promise minus true 3.2 (2.3 to 4.1), above 0.25 in 0 of 20 (0 to 17%), same 97%, one sail allowed in 59.5% of logged hours
+  careful allowed 0.5: score 54.8 (54.8 to 54.8), minus clone 0.0 (0.0 to 0.0), over 10 below in 0 of 20 (0 to 17%), promise minus true 3.0 (2.2 to 3.7), above 0.25 in 0 of 20 (0 to 17%), same 100%, one sail allowed in 99.1% of logged hours
+
+Length of training: mixed notebooks
+  plain      500 updates: score 36.8 (32.5 to 41.5), over 10 below the clone in 18 of 20 (68 to 99%), untried 12%, rarely tried 24%, promise minus true 10.2 (9.2 to 10.6), highest promise -1.4, above 0.25 in 0 of 20 (0 to 17%)
+  plain     1000 updates: score 60.9 (56.9 to 64.9), over 10 below the clone in 3 of 20 (3 to 38%), untried 10%, rarely tried 11%, promise minus true 4.7 (4.0 to 5.5), highest promise -3.3, above 0.25 in 0 of 20 (0 to 17%)
+  plain     2000 updates: score 71.9 (67.8 to 76.0), over 10 below the clone in 0 of 20 (0 to 17%), untried 8%, rarely tried 8%, promise minus true 4.3 (3.2 to 5.2), highest promise -2.4, above 0.25 in 0 of 20 (0 to 17%)
+  plain     5000 updates: score 57.6 (45.8 to 66.4), over 10 below the clone in 9 of 20 (23 to 68%), untried 10%, rarely tried 15%, promise minus true 7.3 (5.7 to 9.7), highest promise 12.3, above 0.25 in 2 of 20 (1 to 32%)
+  plain    10000 updates: score 14.5 (8.0 to 22.5), over 10 below the clone in 20 of 20 (83 to 100%), untried 12%, rarely tried 29%, promise minus true 26.5 (19.9 to 51.0), highest promise 365.9, above 0.25 in 19 of 20 (75 to 100%)
+  plain    20000 updates: score 1.9 (-2.9 to 7.1), over 10 below the clone in 20 of 20 (83 to 100%), untried 13%, rarely tried 34%, promise minus true 162.6 (70.1 to 491.5), highest promise 4,619.3, above 0.25 in 20 of 20 (83 to 100%)
+  allowed    500 updates: score 71.7 (67.3 to 77.1), over 10 below the clone in 1 of 20 (0 to 25%), untried 0%, rarely tried 2%, promise minus true 5.7 (4.7 to 6.3), highest promise -2.3, above 0.25 in 0 of 20 (0 to 17%)
+  allowed   1000 updates: score 91.2 (89.2 to 93.7), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 0.8 (0.4 to 1.2), highest promise -4.7, above 0.25 in 0 of 20 (0 to 17%)
+  allowed   2000 updates: score 95.3 (92.7 to 96.5), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 0.1 (-0.1 to 0.5), highest promise -4.8, above 0.25 in 0 of 20 (0 to 17%)
+  allowed   5000 updates: score 94.7 (92.5 to 96.1), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 0.7 (0.5 to 1.0), highest promise -4.8, above 0.25 in 0 of 20 (0 to 17%)
+  allowed  10000 updates: score 93.0 (90.7 to 95.0), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 0.8 (0.6 to 1.2), highest promise -4.8, above 0.25 in 0 of 20 (0 to 17%)
+  allowed  20000 updates: score 93.0 (90.8 to 94.9), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 0.8 (0.6 to 1.2), highest promise -4.8, above 0.25 in 0 of 20 (0 to 17%)
+  cql        500 updates: score 65.2 (62.9 to 67.6), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 0%, promise minus true 5.1 (4.7 to 5.5), highest promise -3.4, above 0.25 in 0 of 20 (0 to 17%)
+  cql       1000 updates: score 76.5 (72.6 to 82.3), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 0%, promise minus true 3.1 (2.4 to 3.7), highest promise -3.8, above 0.25 in 0 of 20 (0 to 17%)
+  cql       2000 updates: score 89.2 (86.4 to 91.6), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 2.6 (2.2 to 3.0), highest promise -3.5, above 0.25 in 0 of 20 (0 to 17%)
+  cql       5000 updates: score 89.0 (86.0 to 91.8), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 2.4 (2.2 to 2.9), highest promise -3.2, above 0.25 in 0 of 20 (0 to 17%)
+  cql      10000 updates: score 89.5 (87.1 to 92.0), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 2.3 (1.9 to 2.7), highest promise -3.5, above 0.25 in 0 of 20 (0 to 17%)
+  cql      20000 updates: score 90.2 (86.9 to 92.9), over 10 below the clone in 0 of 20 (0 to 17%), untried 0%, rarely tried 1%, promise minus true 2.2 (1.8 to 2.6), highest promise -3.5, above 0.25 in 0 of 20 (0 to 17%)
+
+Choosing one of 30 policies without a trip
+random: 10 notebooks. The 5% rule removed 5 to 25 policies (median 20); no policy passed in 0; a best policy was still there in 1 of 10 (0 to 45%)
+  best by true score                       score 80.8 (78.2 to 83.7), lost 0.0 (0.0 to 0.0)
+  any setting (mean)                       score 43.4 (39.4 to 46.5), lost 38.2 (33.6 to 42.4)
+  highest promise                          score 60.6 (49.9 to 69.5), lost 19.9 (9.4 to 32.3)
+  highest fitted value                     score 62.6 (52.5 to 71.6), lost 17.8 (6.5 to 30.2)
+  always the clone                         score -1.6 (-8.8 to 1.5), lost 84.9 (79.2 to 89.6)
+  always the best 30% of trips             score 13.5 (7.9 to 18.0), lost 68.1 (63.2 to 71.8)
+  rare share at most 5%, then fitted       score 55.6 (47.3 to 61.2), lost 24.6 (19.5 to 34.5)
+  rare share at most 2%, then fitted       score 3.9 (-2.8 to 29.8), lost 75.8 (53.2 to 83.3)
+  rare share at most 10%, then fitted      score 62.9 (56.8 to 68.9), lost 17.1 (9.3 to 26.0)
+  rare share at most 20%, then fitted      score 62.6 (52.5 to 71.6), lost 17.8 (6.5 to 30.2)
+  the 5% rule minus always the clone: 57.8 (52.6 to 63.2)
+  the 5% rule minus always the best 30% of trips: 39.8 (32.9 to 46.6)
+  judge trained for 500 updates, 10 notebooks: fitted value alone lost 4.2 (1.1 to 9.0), after the drop 22.7 (14.4 to 31.7)
+  judge trained for 1000 updates, 10 notebooks: fitted value alone lost 3.7 (0.3 to 9.7), after the drop 24.5 (17.3 to 34.5)
+  judge trained for 2000 updates, 10 notebooks: fitted value alone lost 17.8 (6.5 to 30.2), after the drop 24.6 (19.5 to 34.5)
+  alarm: plain 0.001/0.1 promises above 0.25 in 1 of 10; score minus clone from 45 to 45, over 10 below in 0, over 10 above in 1; highest promise 13.6
+careful: 20 notebooks. The 5% rule removed 6 to 10 policies (median 8); no policy passed in 0; a best policy was still there in 6 of 20 (12 to 54%)
+  best by true score                       score 59.5 (57.1 to 61.0), lost 0.0 (0.0 to 0.0)
+  any setting (mean)                       score 43.0 (41.7 to 44.1), lost 16.3 (14.0 to 18.3)
+  highest promise                          score 8.9 (2.8 to 16.5), lost 51.0 (43.1 to 56.5)
+  highest fitted value                     score 9.7 (4.7 to 17.5), lost 49.8 (41.6 to 54.7)
+  always the clone                         score 54.8 (54.8 to 54.8), lost 4.7 (2.3 to 6.2)
+  always the best 30% of trips             score 54.8 (54.8 to 54.8), lost 4.7 (2.3 to 6.5)
+  rare share at most 5%, then fitted       score 49.1 (46.6 to 51.8), lost 9.3 (6.3 to 13.1)
+  rare share at most 2%, then fitted       score 49.7 (47.6 to 51.9), lost 8.4 (5.7 to 11.9)
+  rare share at most 10%, then fitted      score 48.3 (46.0 to 52.3), lost 9.8 (5.1 to 14.3)
+  rare share at most 20%, then fitted      score 49.1 (45.8 to 53.9), lost 8.4 (3.8 to 13.5)
+  the 5% rule minus always the clone: -5.7 (-8.2 to -2.9)
+  the 5% rule minus always the best 30% of trips: -5.2 (-7.4 to -2.9)
+  judge trained for 500 updates, 20 notebooks: fitted value alone lost 51.1 (42.5 to 56.5), after the drop 5.9 (3.6 to 8.3)
+  judge trained for 1000 updates, 20 notebooks: fitted value alone lost 49.5 (41.7 to 54.3), after the drop 6.1 (4.3 to 10.0)
+  judge trained for 2000 updates, 20 notebooks: fitted value alone lost 49.8 (41.6 to 54.7), after the drop 9.3 (6.3 to 13.1)
+  alarm: plain 0.0001/0.01 promises above 0.25 in 12 of 20; score minus clone from -69 to -37, over 10 below in 12, over 10 above in 0; highest promise 2.6
+  alarm: plain 0.001/0.01 promises above 0.25 in 12 of 20; score minus clone from -62 to -38, over 10 below in 12, over 10 above in 0; highest promise 4.1
+  alarm: plain 0.0001/0.03 promises above 0.25 in 12 of 20; score minus clone from -69 to -25, over 10 below in 12, over 10 above in 0; highest promise 2.7
+  alarm: plain 0.001/0.03 promises above 0.25 in 10 of 20; score minus clone from -68 to -20, over 10 below in 10, over 10 above in 0; highest promise 11.4
+  alarm: plain 0.0001/0.1 promises above 0.25 in 12 of 20; score minus clone from -70 to -26, over 10 below in 12, over 10 above in 0; highest promise 2.8
+  alarm: plain 0.001/0.1 promises above 0.25 in 14 of 20; score minus clone from -67 to -26, over 10 below in 14, over 10 above in 0; highest promise 8.0
+mixed: 20 notebooks. The 5% rule removed 9 to 13 policies (median 11); no policy passed in 0; a best policy was still there in 20 of 20 (83 to 100%)
+  best by true score                       score 99.5 (99.0 to 99.8), lost 0.0 (0.0 to 0.0)
+  any setting (mean)                       score 66.3 (65.1 to 67.8), lost 32.9 (31.3 to 34.0)
+  highest promise                          score 10.2 (3.0 to 27.6), lost 89.0 (72.0 to 95.7)
+  highest fitted value                     score 26.3 (9.8 to 48.2), lost 72.9 (51.3 to 89.4)
+  always the clone                         score 61.7 (59.0 to 65.4), lost 37.3 (33.4 to 40.6)
+  always the best 30% of trips             score 99.1 (98.3 to 99.6), lost 0.1 (0.0 to 0.5)
+  rare share at most 5%, then fitted       score 95.4 (92.3 to 97.2), lost 3.6 (1.5 to 7.0)
+  rare share at most 2%, then fitted       score 97.8 (96.4 to 99.0), lost 1.1 (0.2 to 2.6)
+  rare share at most 10%, then fitted      score 81.7 (74.1 to 88.5), lost 17.5 (10.9 to 25.1)
+  rare share at most 20%, then fitted      score 67.1 (60.8 to 75.6), lost 32.0 (23.2 to 38.7)
+  the 5% rule minus always the clone: 33.0 (29.5 to 36.4)
+  the 5% rule minus always the best 30% of trips: -3.1 (-6.1 to -1.1)
+  judge trained for 500 updates, 20 notebooks: fitted value alone lost 18.2 (8.4 to 26.8), after the drop 2.3 (0.6 to 6.8)
+  judge trained for 1000 updates, 20 notebooks: fitted value alone lost 22.0 (14.9 to 33.5), after the drop 2.0 (0.5 to 4.3)
+  judge trained for 2000 updates, 20 notebooks: fitted value alone lost 72.9 (51.3 to 89.4), after the drop 3.6 (1.5 to 7.0)
+  judge trained for 4000 updates, 10 notebooks: fitted value alone lost 84.3 (64.7 to 95.2), after the drop 2.4 (0.4 to 6.1)
+  alarm: plain 0.001/0.01 promises above 0.25 in 14 of 20; score minus clone from -75 to -42, over 10 below in 14, over 10 above in 0; highest promise 60.2
+  alarm: plain 0.001/0.03 promises above 0.25 in 19 of 20; score minus clone from -73 to -8, over 10 below in 18, over 10 above in 0; highest promise 3,445.6
+  alarm: plain 0.001/0.1 promises above 0.25 in 18 of 20; score minus clone from -83 to -16, over 10 below in 18, over 10 above in 0; highest promise 11,598.3
+  alarm: cql 0.0001/0.5 promises above 0.25 in 20 of 20; score minus clone from -19 to 0, over 10 below in 6, over 10 above in 0; highest promise 12.2
+  alarm: cql 0.001/0.5 promises above 0.25 in 20 of 20; score minus clone from -1 to 6, over 10 below in 0, over 10 above in 0; highest promise 9.8
+alarms in all, plain: 124; the policy is over 10 below its clone in 122, within 10 in 1, over 10 above in 1
+alarms in all, allowed: 0; the policy is over 10 below its clone in 0, within 10 in 0, over 10 above in 0
+alarms in all, cql: 40; the policy is over 10 below its clone in 6, within 10 in 34, over 10 above in 0

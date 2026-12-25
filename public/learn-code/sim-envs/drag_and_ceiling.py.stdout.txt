@@ -1,0 +1,6 @@
+height after 0.8 s: 2.5248 m, exact 2.5282 m; errors -0.00685, -0.00342
+passed test_drag_against_the_formula
+speed at the ceiling: 3.475 m/s up, 2.804 m/s down, share 0.807
+passed test_ceiling_returns_the_right_speed
+passed test_without_both_it_is_the_old_world
+passed test_nonsense_is_still_refused

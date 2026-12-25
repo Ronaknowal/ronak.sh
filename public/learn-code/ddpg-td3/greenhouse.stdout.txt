@@ -1,0 +1,46 @@
+k       J        slope (theorem)  slope (finite difference)
+0.000  -36.900      220.585           220.585
+0.200  -18.247       37.551            37.551
+0.400  -13.935       11.022            11.022
+0.628  -12.826        0.000             0.000
+0.800  -13.320       -5.653            -5.653
+
+k = 0.2 from s = 4
+  step 0: s  4.00  a -0.800  slope of q  -8.396  slope of mu -4.00  weight 1.00  product  33.59
+  step 1: s  2.80  a -0.560  slope of q  -5.877  slope of mu -2.80  weight 0.90  product  14.81
+  step 2: s  1.96  a -0.392  slope of q  -4.114  slope of mu -1.96  weight 0.81  product   6.53
+  whole journey 60.08, average over both starts 37.55
+
+three features s^2, s a, a^2 of 200 steps: smallest singular value
+  noise 0.00: rank 1, 0.0000
+  noise 0.01: rank 3, 0.0002
+  noise 0.10: rank 3, 0.0147
+  noise 0.50: rank 3, 0.3261
+
+slope at s = 4, k = 0.2 from one random draw: spread of the estimate
+  exact -8.396
+  sigma 1.00: score times q    38.0   minus q(mu)  14.5   critic's slope 0.0
+  sigma 0.10: score times q   293.1   minus q(mu)  11.9   critic's slope 0.0
+  sigma 0.01: score times q  2921.7   minus q(mu)  11.9   critic's slope 0.0
+   1 equal rooms, sigma 0.1, minus q(mu): spread / slope 1.4
+   4 equal rooms, sigma 0.1, minus q(mu): spread / slope 2.2
+  10 equal rooms, sigma 0.1, minus q(mu): spread / slope 3.3
+  50 equal rooms, sigma 0.1, minus q(mu): spread / slope 7.3
+
+one setting for every temperature, starts +4 (chance 0.8) and -2 (0.2)
+  do nothing: J -50.18
+  states weighted by fading               rest at -0.137, J -44.15
+  states weighted by no fading, 20 steps  rest at -0.106, J -44.46
+  states weighted by even states          rest at  0.000, J -50.18
+
+actor starts at k = 0 with an unfinished critic: lowest k, last k
+  actor step 0.05, every update   -0.28  0.628
+  actor step 0.05, every 2nd      -0.19  0.628
+  actor step 0.05, every 5th      -0.07  0.628
+  actor step 0.05, half the step  -0.19  0.628
+  actor step 0.05, a fifth        -0.09  0.628
+  actor step 0.20, every update          blew up
+  actor step 0.20, every 2nd             blew up
+  actor step 0.20, every 5th             blew up
+  actor step 0.20, half the step  -0.38  0.628
+  actor step 0.20, a fifth        -0.25  0.628

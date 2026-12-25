@@ -1,0 +1,29 @@
+"three sweeping patterns, chances 0.6 0.3" -> [ 'one_decision.txt' ]
+"west corridor, p = 0.5: west (wrong), ba" -> [ 'reinforce_trace.txt' ]
+"gamma   way            east   north    w" -> [ 'no_hill.txt' ]
+"A2C, 8 environments, 5 steps per piece, " -> [ 'a2c.txt' ]
+"1,000 runs of 2,000 updates: share that " -> [ 'entropy_runs.txt' ]
+programs [
+  2564, 781, 5090,  180,
+  1562, 424,  380, 9389,
+   562,  78, 1630,  660,
+   397, 291,  263,  961
+]
+[
+  '1-two-corridors-that-look-the-same',
+  '2-try-score-push',
+  '3-a-policy-with-logits-and-many-draws',
+  '4-an-action-that-is-an-amount',
+  '5-many-decisions-reinforce',
+  '6-is-that-really-the-slope-of-j',
+  '7-a-critic-instead-of-waiting',
+  '8-a2c-several-environments-short-pieces',
+  '9-our-cartpole-measured',
+  '10-deeper-an-entropy-bonus',
+  '11-choose-and-find-the-fault',
+  '12-practice',
+  'further-learning',
+  'technical-references',
+  'readiness-and-next-study'
+]
+/learn/topic/rlhf-reinforcement-learning-from-human-feedback#5-turn-sampled-reward-into-a-gradient false 89488

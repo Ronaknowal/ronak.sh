@@ -1,0 +1,50 @@
+FIRST BATCH, SEEDS 1000 TO 1019: evaluation return after 150 updates, middle-half mean [95% interval]
+  separate, own view    step 0.001  2.83 [2.72, 2.99]  lowest 2.11  highest 3.50  both gone in 9 of 10 nights: 5 of 20 runs
+  separate, all-seeing  step 0.001  2.92 [2.79, 3.08]  lowest 2.41  highest 3.27  both gone in 9 of 10 nights: 6 of 20 runs
+  shared, own view      step 0.01   2.72 [2.62, 2.88]  lowest 2.38  highest 3.22  both gone in 9 of 10 nights: 3 of 20 runs
+  shared, all-seeing    step 0.01   2.98 [2.81, 3.11]  lowest 2.32  highest 3.50  both gone in 9 of 10 nights: 6 of 20 runs
+  runs at or above the hand rule (3.507): 0 of 80
+  two main effects, 40 runs against 40   [95% interval]   [97.5% interval, for two questions]
+    all-seeing minus own view  +0.176 [+0.016, +0.301] [-0.008, +0.322]
+    shared minus separate      -0.024 [-0.176, +0.103] [-0.201, +0.122]
+    more help for shared nets  +0.163 [-0.127, +0.445]
+
+SECOND BATCH, SEEDS 2000 TO 2019: evaluation return after 150 updates, middle-half mean [95% interval]
+  separate, own view    step 0.001  2.98 [2.90, 3.06]  lowest 2.64  highest 3.24  both gone in 9 of 10 nights: 6 of 20 runs
+  separate, all-seeing  step 0.001  3.03 [2.95, 3.14]  lowest 2.70  highest 3.24  both gone in 9 of 10 nights: 8 of 20 runs
+  shared, own view      step 0.01   2.79 [2.67, 2.94]  lowest 2.25  highest 3.54  both gone in 9 of 10 nights: 4 of 20 runs
+  shared, all-seeing    step 0.01   2.83 [2.70, 2.94]  lowest 2.38  highest 3.43  both gone in 9 of 10 nights: 2 of 20 runs
+  runs at or above the hand rule (3.507): 1 of 80
+  two main effects, 40 runs against 40   [95% interval]   [97.5% interval, for two questions]
+    all-seeing minus own view  +0.046 [-0.069, +0.151] [-0.085, +0.167]
+    shared minus separate      -0.198 [-0.306, -0.086] [-0.324, -0.068]
+    more help for shared nets  -0.012 [-0.249, +0.187]
+
+BOTH BATCHES: evaluation return after 150 updates, middle-half mean [95% interval]
+  separate, own view    step 0.001  2.92 [2.83, 3.01]  lowest 2.11  highest 3.50  both gone in 9 of 10 nights: 11 of 40 runs
+  separate, all-seeing  step 0.001  3.00 [2.92, 3.08]  lowest 2.41  highest 3.27  both gone in 9 of 10 nights: 14 of 40 runs
+  shared, own view      step 0.01   2.76 [2.67, 2.86]  lowest 2.25  highest 3.54  both gone in 9 of 10 nights: 7 of 40 runs
+  shared, all-seeing    step 0.01   2.90 [2.81, 2.98]  lowest 2.32  highest 3.50  both gone in 9 of 10 nights: 8 of 40 runs
+  runs at or above the hand rule (3.507): 1 of 160
+  two main effects, 80 runs against 80   [95% interval]   [97.5% interval, for two questions]
+    all-seeing minus own view  +0.109 [+0.018, +0.196] [+0.005, +0.209]
+    shared minus separate      -0.130 [-0.218, -0.041] [-0.230, -0.028]
+    more help for shared nets  +0.069 [-0.114, +0.243]
+  separate, own view    every 25 updates: -1.05 -0.26  0.91  2.37  2.80  2.89  2.92
+  separate, all-seeing  every 25 updates: -1.05 -0.26  0.82  2.38  2.86  2.97  3.00
+  shared, own view      every 25 updates: -1.02  2.13  2.55  2.66  2.69  2.73  2.76
+  shared, all-seeing    every 25 updates: -1.02  2.28  2.72  2.82  2.85  2.91  2.90
+
+STEP SIZES: mean of the tuning runs (4 per number), after 25 updates / after 150 updates
+                               0.0003          0.001          0.003           0.01           0.03
+separate, own view       -0.72 / 1.37   -0.37 / 2.99    0.96 / 2.86    1.61 / 2.20              -
+separate, all-seeing     -0.72 / 1.34   -0.29 / 2.95    0.97 / 2.78    1.86 / 2.51              -
+shared, own view                    -   -0.03 / 3.02    1.59 / 2.84    2.44 / 3.13    2.13 / 2.75
+shared, all-seeing                  -   -0.10 / 3.07    1.74 / 2.97    2.60 / 3.13    2.19 / 2.74
+
+CROSS-PLAY, first batch: own partner against partners from other runs of the same program
+separate, own view     own 2.86   others 2.26   (lowest pair 1.22)   Miras with a better stranger: 2 of 20
+separate, all-seeing   own 2.89   others 2.27   (lowest pair 1.13)   Miras with a better stranger: 2 of 20
+shared, own view       own 2.76   others 1.97   (lowest pair 0.83)   Miras with a better stranger: 1 of 20
+shared, all-seeing     own 2.94   others 2.39   (lowest pair 1.51)   Miras with a better stranger: 1 of 20
+all arms together: own minus others 0.64 [0.60, 0.68]

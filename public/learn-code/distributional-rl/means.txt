@@ -1,0 +1,12 @@
+median absolute error of the mean at raw; best step size on 200 tuning runs, then 500 new runs
+  sale             updates   TD (step)       quantiles (step)   difference, 95% interval
+  sure                 200   0.124 (0.05 )   0.217 (0.5 )       +0.078 to +0.121
+  sure                1000   0.063 (0.01 )   0.123 (0.2 )       +0.047 to +0.073
+  coin (0 or 10)       200   0.276 (0.05 )   0.283 (1   )       -0.026 to +0.047
+  coin (0 or 10)      1000   0.132 (0.01 )   0.172 (0.5 )       +0.024 to +0.054
+  heavy tails          200   0.293 (0.05 )   0.258 (0.5 )       -0.068 to -0.002
+  heavy tails         1000   0.134 (0.01 )   0.157 (0.1 )       +0.003 to +0.039
+  very heavy tails     200   0.469 (0.05 )   0.273 (0.5 )       -0.250 to -0.141
+  very heavy tails    1000   0.228 (0.01 )   0.158 (0.2 )       -0.102 to -0.043
+  one long tail        200   0.281 (0.05 )   0.358 (1   )       +0.019 to +0.118
+  one long tail       1000   0.128 (0.01 )   0.221 (0.5 )       +0.070 to +0.124

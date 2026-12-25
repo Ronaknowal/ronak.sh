@@ -1183,6 +1183,9 @@ function PRMLesson() {
         {
           "Monte Carlo tree search allocates visits adaptively. In our generic UCT demonstration, an unvisited child is chosen first with a stable name tie-break. For visited children, selection balances mean observed reward against an exploration term. Then the algorithm expands a node, samples a continuation to a terminal checker reward and adds that reward to the selected ancestors' return sums and visit counts."
         }
+        {' '}
+        <a href="/learn/topic/landmark-rl-systems-alphago-alphazero-muzero#2-one-look-ahead-go-open-judge-carry-back">Landmark RL Systems</a>
+        {' carries out such a search by hand for a small board game.'}
       </Prose>
 
       <Prose>{'For child j with visits nⱼ, return sum Sⱼ and parent visits N:'}</Prose>

@@ -1,0 +1,53 @@
+speed: middle-half mean [95% interval], difference from replay+target
+  replay+target   +0.84 [+0.82, +0.87]
+  replay only     +0.82 [+0.81, +0.86]   -0.01 [-0.05, +0.03] not settled
+  target only     +0.28 [+0.20, +0.33]   -0.56 [-0.65, -0.51] lower
+  neither         +0.20 [+0.11, +0.30]   -0.64 [-0.74, -0.54] lower
+  small buffer    +0.80 [+0.77, +0.83]   -0.04 [-0.08, -0.00] lower
+
+final: middle-half mean [95% interval], difference from replay+target
+  replay+target   +1.00 [+1.00, +1.00]
+  replay only     +1.00 [+1.00, +1.00]   +0.00 [+0.00, +0.00] not settled
+  target only     +1.00 [+0.88, +1.00]   +0.00 [-0.12, +0.00] not settled
+  neither         +0.92 [+0.72, +1.00]   -0.08 [-0.28, +0.00] not settled
+  small buffer    +1.00 [+1.00, +1.00]   +0.00 [+0.00, +0.00] not settled
+
+speed: middle-half mean [95% interval], difference from dqn-15
+  dqn-15          +0.60 [+0.53, +0.66]
+  double-15       +0.57 [+0.51, +0.62]   -0.03 [-0.12, +0.06] not settled
+  dueling-15      +0.59 [+0.49, +0.68]   -0.01 [-0.12, +0.11] not settled
+  prioritised-15  +0.61 [+0.56, +0.65]   +0.02 [-0.07, +0.10] not settled
+  3-step-15       +0.72 [+0.68, +0.77]   +0.12 [+0.05, +0.20] higher
+  noisy-15        +0.61 [+0.47, +0.71]   +0.02 [-0.14, +0.14] not settled
+  all five-15     +0.51 [+0.32, +0.66]   -0.09 [-0.29, +0.07] not settled
+
+final: middle-half mean [95% interval], difference from dqn-15
+  dqn-15          +1.00 [+1.00, +1.00]
+  double-15       +1.00 [+0.96, +1.00]   +0.00 [-0.04, +0.00] not settled
+  dueling-15      +1.00 [+0.96, +1.00]   +0.00 [-0.04, +0.00] not settled
+  prioritised-15  +1.00 [+0.96, +1.00]   +0.00 [-0.04, +0.00] not settled
+  3-step-15       +1.00 [+1.00, +1.00]   +0.00 [+0.00, +0.00] not settled
+  noisy-15        +1.00 [+0.84, +1.00]   +0.00 [-0.16, +0.00] not settled
+  all five-15     +0.68 [+0.44, +0.84]   -0.32 [-0.56, -0.16] lower
+
+failed runs (final below 0), perfect at the end, largest |Q| of a run: lowest, median, highest; most dead units
+  replay+target    0 of 20   19    1.94  2.22   2.76   16 of 64
+  replay only      0 of 20   19    1.84  2.14   3.10    4 of 64
+  target only      0 of 20   16    1.60  1.88   2.36    5 of 64
+  neither          1 of 20   13    1.47  1.75   2.52    3 of 64
+  small buffer     0 of 20   19    1.61  1.95   2.20    2 of 64
+  dqn-15           0 of 20   19    1.86  2.13   3.17    2 of 64
+  double-15        0 of 20   17    1.58  1.89   2.28    5 of 64
+  dueling-15       0 of 20   17    1.80  2.12   2.97    3 of 64
+  prioritised-15   0 of 20   17    2.01  2.21   2.65    2 of 64
+  3-step-15        0 of 20   18    1.69  1.92   2.48    4 of 64
+  noisy-15         0 of 20   15    1.86  2.29   3.26    6 of 64
+  all five-15      0 of 20    7    1.67  1.87   2.20    2 of 64
+
+all at step size 0.003: speed; largest |Q| of a run, lowest to highest, middle-half mean [95% interval]
+  neither                +0.07   3.17 to 23.49   8.81 [6.63, 11.90]
+  replay+target, C = 100 +0.80   1.45 to  1.99   1.67 [1.62, 1.72]
+  replay+target, C = 25  +0.83   1.55 to  2.07   1.77 [1.71, 1.84]
+  replay only            +0.82   1.84 to  3.10   2.18 [2.06, 2.32]
+  target only, C = 100   +0.02   1.69 to  2.53   2.04 [1.93, 2.13]
+  target only, C = 25    +0.07   1.82 to  3.02   2.19 [2.02, 2.38]

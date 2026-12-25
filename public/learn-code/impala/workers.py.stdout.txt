@@ -1,0 +1,28 @@
+SIMULATED times. Speed is in steps per simulated ms.
+
+Which part limits? Queue holds 16 pieces.
+                          speed  learner busy  pieces waiting
+12 actors, as it is               10.0        50%          3.5
+12 actors, world twice as fast    17.1        86%          3.8
+12 actors, learner twice as fast  10.0        25%          3.5
+48 actors, as it is               20.0       100%         16.0
+48 actors, world twice as fast    20.0       100%         16.0
+48 actors, learner twice as fast  39.8       100%          9.5
+
+32 actors: waiting or not
+all wait after every step     5.5
+all wait after every piece    9.6
+nobody waits                 20.0
+all wait, equal step times   11.4
+
+More actors, same learner. Queue holds 16 pieces.
+actors  speed  learner busy  policy lag   (actors + pieces waiting) / 8
+     8    6.7        33%         1.3             1.4
+    16   13.3        67%         2.6             2.4
+    24   19.9       100%         4.6             4.1
+    32   20.0       100%         6.0             6.0
+    64   20.0       100%        10.0            10.0
+   128   20.0       100%        18.0            18.0
+   256   20.0       100%        34.0            34.0
+
+Average of the slowest of N, if times are exponential with mean 1: N=1: 1.00, N=8: 2.72, N=32: 4.06, N=128: 5.43

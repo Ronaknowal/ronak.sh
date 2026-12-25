@@ -1,0 +1,18 @@
+by hand: u 1.2, m 0.5, sigma 0.6: a 0.8337, bell curve -1.0887, correction -1.1874, log pi 0.0987, density 1.104 (without the correction 0.337)
+
+area under nine densities: at most 2e-09 away from 1
+2,000,000 draws in 20 bars: density off by at most 0.0036
+
+  u     exact      direct, 32 bit   + 0.000001   safe, 32 bit
+  3     -4.619        -4.619        -4.619        -4.619
+  7    -12.614       -12.610       -12.348       -12.614
+  8    -14.614       -14.556       -13.426       -14.614
+ 10    -18.614          -inf       -13.816       -18.614
+ 20    -38.614          -inf       -13.816       -38.614
+
+entropy of the squashed action, m = 0
+  sigma 0.05: -1.579,  sigma 0.1: -0.894,  sigma 0.3: 0.129,  sigma 0.5: 0.500,  sigma 0.874: 0.684,  sigma 1: 0.670,  sigma 2: -0.001,  sigma 3: -1.096
+  largest: 0.6836 at sigma 0.874; an even draw has log 2 = 0.6931
+an even draw over a stretch of width w has entropy log w: 0 -> 1.000, -1 -> 0.368, -2 -> 0.135, -3 -> 0.050
+
+m 1, sigma 0.5: centre tanh(m) 0.762, average action 0.689, highest density at 0.895

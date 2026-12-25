@@ -1,0 +1,6 @@
+push at random                      22.1   lowest   8, highest 113
+push where the pole leans           42.3   lowest  24, highest  68
+push where the pole turns          197.0   lowest 127, highest 318
+sign of lean + 0.3 turning speed   500.0   lowest 500, highest 500
+hand_rule, with small cart terms   500.0   lowest 500, highest 500
+30 untrained networks               22.8   lowest   9, highest 162

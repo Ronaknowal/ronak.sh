@@ -1,0 +1,4 @@
+next value, plain DQN:  4.0
+next value, double DQN: 1.5
+priorities 3, 1, 4, 2 and a draw at 5.5 of 10: item 2, chance 0.4
+dueling, change after one step: [1.75, 0.75, 0.75, 0.75]

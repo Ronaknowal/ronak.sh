@@ -1,0 +1,15 @@
+exact best 5.232
+window of 1: -4.333
+    bottom -> up
+    middle -> hand over
+    top -> up
+window of 2: 5.140
+    middle -> down
+    bottom then bottom -> up
+    bottom then middle -> hand over
+    middle then bottom -> up
+    middle then middle -> down
+    middle then top -> up
+    top then middle -> up
+    top then top -> up
+window of 1 with a coin in the middle: -1.612, handing over with chance 0.38

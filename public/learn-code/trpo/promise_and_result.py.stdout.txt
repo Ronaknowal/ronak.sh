@@ -1,0 +1,21 @@
+One step along the slope of the logit: new chance and change in return
+start   slope         step 0.3           step 1           step 3          step 10
+ 0.02   +0.35   0.022   +0.04   0.028   +0.14   0.055   +0.62   0.403   +5.03
+ 0.20   +2.22   0.328   +1.53   0.698   +1.14   0.995  -14.79   1.000  -15.39
+ 0.90   -5.87   0.607   +8.66   0.025   +3.62   0.000   +3.17   0.000   +3.17
+After 200 steps:  from 0.02 with 0.3: 0.518  from 0.2 with 0.3: 0.518  from 0.9 with 0.3: 0.518  from 0.2 with 10: 1.000
+
+From 0.2: the identity, the true change and the surrogate
+new p   identity       true  surrogate   visits to ice: counted, real
+ 0.26      0.782      0.782      0.834            0.42  0.58
+ 0.50      2.538      2.538      4.169            0.42  1.41
+ 0.80     -1.507     -1.507      8.338            0.42  3.40
+ 1.00    -15.386    -15.386     11.117            0.42  6.43
+
+How far the surrogate can be off: truth and the chain of caps
+new p   true gap   step 1    step 2   with TV^2   with KL
+ 0.26      0.051     0.07      2.52         4.0      11.1
+ 0.50      1.631     2.30     63.06       100.9     216.1
+
+Safest move from 0.2 (c_pen = 1,121): to 0.2020, promised 0.0138, true 0.0277
+Updates of this kind until the chance reaches 0.5: 242

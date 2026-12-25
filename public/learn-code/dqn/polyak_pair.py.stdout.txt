@@ -1,0 +1,10 @@
+largest |V| after 2,000 updates, start 2
+  kappa 1.000: 2e+45
+  kappa 0.100: 5.7e+06
+  kappa 0.050: 1.7e+03
+  kappa 0.030: 3.9
+  kappa 0.020: 0.38
+  kappa 0.010: 0.024
+  kappa 0.005: 0.38
+  kappa 0.001: 1.5
+  hard copy, C = 50: 0.17

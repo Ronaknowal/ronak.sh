@@ -350,7 +350,7 @@ export default {
 
 <CodeBlock language={"output"} kind={"output"} filename={"second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient-output-10.txt"} downloadUrl={"/learn-assets/second-order-methods/second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient-output-10.txt"} title={"Calculate Fisher from model outcomes, then compare coordinates: actual output"}>{"Fisher, observed-label outer product: 6.25 20.3125\nprobability tangent: 0.6\nmapped logit tangent: 0.6\nfinite endpoints: 0.35 0.389647\nexact KLs: 0.054188 0.083075\nlocal probability KL estimate: 0.070312\n"}</CodeBlock>
 
-<Prose>{"The direct and logit endpoints differ while their initial mapped tangents agree. Their exact KL values check the actual finite distribution changes; the local quadratic explains only the nearby geometry. A similar local KL budget can constrain changes in an action distribution, but a full policy-optimization algorithm also needs sampling and performance analysis. Trust Region Policy Optimization develops that application."}</Prose>
+<Prose>{"The direct and logit endpoints differ while their initial mapped tangents agree. Their exact KL values check the actual finite distribution changes; the local quadratic explains only the nearby geometry. A similar local KL budget can constrain changes in an action distribution, but a full policy-optimization algorithm also needs sampling and performance analysis."}{" "}<a href={"/learn/topic/trpo-trust-region-policy-optimization#6-the-best-step-on-an-ellipse"}>{"TRPO (Trust Region Policy Optimization)"}</a>{" develops that application."}</Prose>
 
 <H3>{"Use measured sepals to fit an observed label"}</H3>
 

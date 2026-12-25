@@ -1,0 +1,18 @@
+spread of the knocks in one shift 0.876
+95% interval of +-0.1: 295 shifts
+95% interval of +-0.05: 1,180 shifts
+a policy with 0.731 knocks looks as if it kept 0.5:
+    10 shifts: in 34.0% of tests
+    20 shifts: in 21.7% of tests
+    50 shifts: in 7.7% of tests
+   100 shifts: in 1.7% of tests
+a policy with exactly 0.5 knocks (the best one, with its coin) looks as if it broke 0.5:
+      1 shifts: in 35% of tests
+      2 shifts: in 22% of tests
+     10 shifts: in 38% of tests
+    100 shifts: in 46% of tests
+  1,000 shifts: in 49% of tests
+no jam seen in n shifts: the chance may still be up to
+  n =   100: 2.95% (95%), rule of thumb 3/n = 3.00%
+  n = 1,000: 0.30% (95%), rule of thumb 3/n = 0.30%
+clean shifts needed to claim fewer than 1 in 1,000: 2,995

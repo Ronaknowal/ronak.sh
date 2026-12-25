@@ -1,0 +1,37 @@
+{
+ "notebook": "steady-whole",
+ "seed": 202,
+ "seconds": 24.671875,
+ "rows": [
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 300,
+   "loss": 0.5706615447998047
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 600,
+   "loss": 0.5778726935386658
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 1200,
+   "loss": 0.5679900050163269
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 2400,
+   "loss": 0.5672634840011597
+  },
+  {
+   "arm": "clone",
+   "lr": 0.001,
+   "updates": 4800,
+   "loss": 0.570698082447052
+  }
+ ]
+}

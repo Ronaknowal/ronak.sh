@@ -1,0 +1,4 @@
+days left 1: refusing is worth  0.00, accept from 40, expected money 56.00
+days left 2: refusing is worth 53.00, accept from 60, expected money 62.50
+days left 3: refusing is worth 59.50, accept from 60, expected money 65.75
+days left 4: refusing is worth 62.75, accept from 90, expected money 68.20

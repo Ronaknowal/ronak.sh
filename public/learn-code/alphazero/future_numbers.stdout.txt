@@ -1,0 +1,30 @@
+4707 boards, 2074 future numbers; the largest group holds 161 boards; 637 groups hold more than one
+groups in which the hunch differs between boards: 306
+8 simulations, even chances and value 0: positions with other visits than on the board: 0
+32 simulations, even chances and value 0: positions with other visits than on the board: 0
+
+Three boards with future number 629:
+  B   .
+  A   .
+B B . .
+A A . A
+
+  A   .
+  A   .
+B B . .
+B A . A
+
+  B   .
+  B   .
+A A . .
+A A . B
+
+Arrows out of it: ['shut', 'shut', 238, 239]
+
+Search with wrong arrows, chosen moves judged on the true board (five draws each)
+     0% asked,  0.0% moved,  16 simulations: share_best 0.915 ; lost after two discs 0.938
+     0% asked,  0.0% moved,  64 simulations: share_best 0.978 ; lost after two discs 0.375
+     5% asked,  5.1% moved,  16 simulations: share_best 0.897 0.900 0.910 0.913 0.905 ; lost after two discs 0.938 0.906 0.906 0.938 0.969
+     5% asked,  5.1% moved,  64 simulations: share_best 0.953 0.956 0.969 0.961 0.958 ; lost after two discs 0.344 0.312 0.469 0.438 0.469
+    20% asked, 20.2% moved,  16 simulations: share_best 0.858 0.871 0.877 0.877 0.861 ; lost after two discs 0.938 0.969 0.906 0.969 0.969
+    20% asked, 20.2% moved,  64 simulations: share_best 0.894 0.910 0.916 0.909 0.901 ; lost after two discs 0.719 0.719 0.594 0.656 0.625

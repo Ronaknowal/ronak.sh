@@ -1,0 +1,93 @@
+katex errors 0 leftovers null
+1-a-score-measured-against-a-person :: 1. A score measured against a person
+2-many-players-one-store :: 2. Many players, one store
+3-pieces-of-play :: 3. Pieces of play
+4-an-old-memory :: 4. An old memory
+5-scores-of-1-and-of-100-000 :: 5. Scores of 1 and of 100,000
+6-new-tonight-new-in-my-life :: 6. New tonight, new in my life
+7-a-family-of-policies :: 7. A family of policies
+8-two-networks-for-two-kinds-of-pay :: 8. Two networks for two kinds of pay
+9-a-bandit-picks-the-player :: 9. A bandit picks the player
+10-one-number-for-57-games :: 10. One number for 57 games
+11-fewer-frames :: 11. Fewer frames
+practice :: Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  'rates of the ladder: 0.4000 0.1600 0.0640 0.0256 0',
+  '"""How wrong is an old memory, and what does a lea',
+  'lead-in steps                                 0   ',
+  'h = zeros                                 # zero s',
+  '     x   compress(x)   expand(compress(x))\r\n     1',
+  '"""How new is this room tonight? The within-night ',
+  'times this room was seen tonight     score     1 /',
+  '14 rooms, 13729 walks, at most 8 different rooms i',
+  'the night archive: speed = mean of the 10 checks o',
+  '"""A bandit chooses among eight policies while the',
+  'mean pay per episode              all episodes    ',
+  '"""How far may a stored return be trusted? A backw',
+  'three stored steps, gamma 0.5, lambda 0.9\r\none ste',
+  'agent     mean   median   middle half   mean cappe',
+  'h = stored_memory[item, start - lead]             '
+]
+/learn/path/full-curriculum/dqn-rainbow-extensions?module=reinforcement-learning
+/learn/path/full-curriculum/a3c-impala-scalable-distributed-rl?module=reinforcement-learning
+/learn-code/atari-scale/ladder.py.stdout.txt
+/learn/path/full-curriculum/partial-observability-belief-states-recurrent-policies?module=reinforcement-learning
+/learn-code/atari-scale/memory.py
+/learn-code/atari-scale/memory.py.stdout.txt
+/learn-code/atari-scale/compress.py.stdout.txt
+/learn/path/full-curriculum/distributional-rl-c51-qr-dqn-iqn?module=reinforcement-learning
+/learn/path/full-curriculum/reward-shaping-intrinsic-motivation-curiosity-rnd?module=reinforcement-learning
+/learn-code/atari-scale/novelty.py
+/learn-code/atari-scale/novelty.py.stdout.txt
+/learn-code/atari-scale/nights.py.stdout.txt
+/learn-code/atari-scale/run_summary.py.stdout.txt
+/learn/path/full-curriculum/exploration-vs-exploitation-greedy-ucb-thompson-sampling?module=reinforcement-learning
+/learn-code/atari-scale/window_bandit.py
+/learn-code/atari-scale/window_bandit.py.stdout.txt
+/learn-code/atari-scale/cut_trace.py
+/learn-code/atari-scale/cut_trace.py.stdout.txt
+/learn/path/full-curriculum/rl-environment-contracts-termination-evaluation?module=reinforcement-learning
+/learn-code/atari-scale/scores.py.stdout.txt
+https://arxiv.org/abs/2003.13350
+https://arxiv.org/abs/2108.13264
+https://arxiv.org/abs/1709.06009
+https://arxiv.org/abs/1803.00933
+https://openreview.net/forum?id=r1lyTjAqYX
+https://arxiv.org/abs/1805.11593
+https://arxiv.org/abs/2002.06038
+https://arxiv.org/abs/1606.02647
+https://arxiv.org/abs/0805.3415
+https://arxiv.org/abs/1908.04683
+https://arxiv.org/abs/2209.07550
+https://arxiv.org/abs/1903.00374
+https://arxiv.org/abs/2111.00210
+https://arxiv.org/abs/2305.19452
+/learn-code/atari-scale/README.md
+/learn-code/atari-scale/data-provenance.md
+/learn/path/full-curriculum/representation-learning-for-rl-curl-drq-data-augmentation?module=reinforcement-learning
+/learn/path/full-curriculum/model-based-rl-dreamer-muzero-world-models?module=reinforcement-learning
+/learn/path/full-curriculum/landmark-rl-systems-alphago-alphazero-muzero?module=reinforcement-learning
+bad filenames []
+upper …  first, and the plain one later. An ordinary upper confidence bound averages over everythi
+upper …  conditions.Garivier and Moulines (2008), On Upper-Confidence Bound Policies for Non-Stati
+lower …  new steps alone could fill every batch. The lower table imitates this with a small store 
+lower … pick it. The last point of the same curve is lower or equal.How many frames? Atari shows 6
+left … to a game-playing program before no game was left behind?The first program is MuZero, the 
+left … o the right, and also the only hollow marks, left of the human line. In Montezuma’s Reveng
+left …  so a policy with a spread below 0.000001 is left undivided. We ask in how many of the 48 
+left … largest score is played. An arm with no play left in the window goes first, so nothing is 
+left …  action was a random one, its large error is left out: 1.775. An uncut three-step return w
+in navigation /learn/path/full-curriculum/dqn-rainbow-extensions?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/a3c-impala-scalable-distributed-rl?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/partial-observability-belief-states-recurrent-policies?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/distributional-rl-c51-qr-dqn-iqn?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/reward-shaping-intrinsic-motivation-curiosity-rnd?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/exploration-vs-exploitation-greedy-ucb-thompson-sampling?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/rl-environment-contracts-termination-evaluation?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/representation-learning-for-rl-curl-drq-data-augmentation?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/model-based-rl-dreamer-muzero-world-models?module=reinforcement-learning
+in navigation /learn/path/full-curriculum/landmark-rl-systems-alphago-alphazero-muzero?module=reinforcement-learning
+words 7878

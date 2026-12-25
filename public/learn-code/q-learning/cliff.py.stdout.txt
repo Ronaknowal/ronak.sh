@@ -1,0 +1,13 @@
+road     exploration off   random move with chance 0.1
+edge             -13                -51.81
+middle           -15                -21.05
+top              -17                -22.27
+
+best values from the start
+  epsilon 0.0:  -13.00   its road, exploration off: -13
+  epsilon 0.1:  -20.71   its road, exploration off: -15
+  a cart that always moves at random: -65,375
+
+where the best road changes
+  edge to middle at epsilon 0.0076
+  middle to top at epsilon 0.1574

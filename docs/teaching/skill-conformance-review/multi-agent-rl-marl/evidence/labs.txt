@@ -1,0 +1,14 @@
+rope 2020 states, largest difference 8.3e-12
+habit 448 states, all resting pairs steady
+   ((2, 2), 0) [(0, 7), (0.09, 6), (0.12, 5)]
+   ((2, 2), 1) [(0, 7), (0.09, 6), (0.12, 5)]
+   ((0, 0), 0) [(0, 11), (0.53, 5)]
+   ((0, 0), 1) [(0, 11), (0.53, 5)]
+   ((1, 1), 0) [(0, 7), (0.09, 6), (0.13, 5)]
+   ((1, 1), 1) [(0, 7), (0.09, 6), (0.13, 5)]
+   ((0, 1), 0) [(0, 7), (0.09, 6), (0.13, 5)]
+   ((0, 1), 1) [(0, 11), (0.53, 5)]
+usher 1681 states
+mix 183 tables, 22 with several best mixes; slowest in the page's code 186 ms
+
+[exited with code 0]

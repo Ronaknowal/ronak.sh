@@ -1,0 +1,42 @@
+
+two separate jobs
+  sum       error    0.00   values [[1. 3.] [2. 4.]]
+            picks the pair worth 4
+  monotone  error    0.00   values [[1. 3.] [2. 4.]]
+            picks the pair worth 4
+
+more than the sum (QMIX paper)
+  sum       error    2.25   values [[-1.5  2.5] [ 2.5  6.5]]
+            picks the pair worth 8
+  monotone  error    0.00   values [[0. 1.] [1. 8.]]
+            picks the pair worth 8
+
+do the same
+  sum       error    0.25   values [[0.5 0.5] [0.5 0.5]]
+            no single pick: 4 pairs, worth 1, 0, 0, 1
+  monotone  error    0.17   values [[0.33 0.33] [0.33 1.  ]]
+            no single pick: 4 pairs, worth 1, 0, 0, 1  (4 fits are equally good; one is shown)
+
+the dark change, every pair equally often
+  sum       error  175.09   values [[ -9.22 -10.56   0.78] [ -8.56  -9.89   1.44] [ -1.22  -2.56   8.78]]
+            picks the pair worth 5
+  monotone  error  110.82   values [[  4.25 -17.67   4.25] [-17.67 -17.67   4.25] [  4.25   0.     5.  ]]
+            picks the pair worth 5
+
+the dark change, data around backdrop/backdrop with epsilon 0.1
+  sum       error   10.04   values [[ 10.8  -26.24   1.9 ] [-26.04 -63.07 -34.94] [  1.7  -35.34  -7.2 ]]
+            picks the pair worth 11
+  monotone  error    3.79   values [[ 11.   -28.25   0.09] [-28.25 -28.25 -28.25] [  0.09 -28.25   0.09]]
+            picks the pair worth 11
+
+the dark change, data around backdrop/backdrop with epsilon 0.25
+  sum       error   51.22   values [[  9.74 -21.35   3.99] [-20.85 -51.93 -26.6 ] [  3.49 -27.6   -2.26]]
+            picks the pair worth 11
+  monotone  error   21.72   values [[ 11.   -25.52   0.24] [-25.52 -25.52 -25.52] [  0.24 -25.52   0.24]]
+            picks the pair worth 11
+
+the dark change, data around backdrop/backdrop with epsilon 0.3
+  sum       error   68.61   values [[  9.18 -19.92   4.48] [-19.32 -48.42 -24.02] [  3.88 -25.22  -0.82]]
+            picks the pair worth 11
+  monotone  error   28.52   values [[  8.75 -27.82   8.75] [-27.82 -27.82   6.  ] [  8.75   0.     8.75]]
+            no single pick: 4 pairs, worth 11, 0, 0, 5

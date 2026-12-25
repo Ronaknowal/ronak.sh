@@ -1,0 +1,21 @@
+# Where the data comes from
+
+**The world is invented.** The street, its writers and the poster were made up for this lesson (`street.py`). Every notebook is drawn by `make_notebook` from a seed; nothing was downloaded or recorded.
+
+**Exact numbers** (sections 2 to 4, the poster table) are computed from the writers' habits by `ask_table.py`, not simulated. The mean coins of a trained network are exact too: `act` plays every pattern of luck and both nights of the poster and weights them. So the only chance in the results lies in the notebook and in the training.
+
+**Runs.** `runs/tune-*.json`: seeds 200 to 202, steps 0.0003 to 0.01 with 300 to 2400 updates for every network, plus the looks beyond that grid (step 0.03, step 0.0001, 4800 updates). `runs/settings.json`: the setting with the lowest prediction loss on fresh pages, inside the grid (0.03 was allowed too, and never won). `runs/<notebook>-<seed>.json`: fresh notebooks, seeds 2000 to 2009 (2000 to 2019 for few-lucky), one file per notebook with every network's result. The plan, the sentences for each possible result and the success number (3 coins) were written before these runs. No run was left out and none was added.
+
+**Who ran them.** The files with a line `ran_by` (24 files, steps 0.0003 to 0.01) were run by the reviewer of this lesson with identical copies of the programs. We compared 155 of their 432 values with our own runs, and all were equal to the last digit; two of these runs are kept in `runs/tune-check/`. All other tuning files and all final runs are ours. `compare.py tune` makes every one of them again.
+
+**The first search.** `runs/first-search/` holds an earlier search with two step sizes and at most 600 updates, and its final runs on seeds 1000 to 1019. The review showed that this grid ended too early. It also reran the final notebooks with wider settings, so we knew the likely outcome when we planned the second round. That is why the page rests on new notebooks. `runs/first-search/wider-on-same-notebooks/` compares the two transformers on the same notebooks.
+
+**Added after the first results:** the comparison of the best-trips clone with the transformer on the lucky street, and the network that sees only the present. We also changed what "went to the Opera" means after seeing the results: now the evening reaches the Opera at some time, while the plan counted only evenings that walk straight there. With few lucky pages this gives 14 instead of 13 of 15 for the number network and 0 for the transformer both ways; on the lucky street with *whole* it is 10 of 10 for both networks both ways.
+
+**Other settings, after the final runs.** `runs/after-the-finals/other-settings.json` holds looks at the transformer with step 0.0001 (2400 to 4800 updates) and at the best-trips clone with 50 to 300 updates. The reviewer of this lesson ran them on the notebooks of the final runs, with identical copies of the programs. They did not change any setting. `python compare.py others` prints them; `python compare.py look lucky-whole 2009 0.0001 3000` makes one of them again, and so for every other row.
+
+**Another draw of the training, after the final runs.** `runs/after-the-finals/other-draws.json` holds a control by the same reviewer: the setting of the page and the notebooks of the final runs, with only the training seed changed (notebook seed + 500 and + 900). On the lucky street 10 of 10 reached the Opera both times, as on the page (one run each time only late in the evening, so 9 of 10 walked straight there); in *halves* 6 of 10 fell below 12 both times, against 4 of 10. So a part of the difference between two settings can also come from the training. `python compare.py look lucky-whole 2002 0.0003 1200 transformer 2502` makes one of these rows again.
+
+**What had been changed before.** An earlier street paid 10 coins with chance 0.1 at the Opera. It was replaced after trial runs, because the lucky pages were then too few to test what luck does to a network. The number of lucky pages is now a question of its own (`few-lucky`).
+
+**Published numbers** on the page were read in the papers named beside them: CORL version 4, table 1; RvS, table 1; Decision Transformer, tables 3 and 4 (all three as drawn pages, not from extracted text); ESPER's results table; Omori and colleagues, table 1.

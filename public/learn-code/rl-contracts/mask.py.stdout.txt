@@ -1,0 +1,4 @@
+keeps: at the pile {'S': 100}; commonest plans [('RRRRS', 100)]
+   mean learned values on plank 4 (left, stay, right): [53.7 59.6 30. ]
+stops: at the pile {'R': 74, 'S': 26}; commonest plans [('RRRRR', 62), ('RRRRS', 20), ('RSRRR', 4)]
+   mean learned values on plank 4 (left, stay, right): [20.9 28.8 30. ]

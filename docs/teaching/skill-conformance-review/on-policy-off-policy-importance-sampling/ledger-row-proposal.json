@@ -1,0 +1,39 @@
+{
+  "topicId": "on-policy-off-policy-importance-sampling",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/on-policy-off-policy-importance-sampling/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T14:25:24.552805+00:00",
+      "manuscript": "src/learn/data/topics/off-policy.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/off-policy-reading-flow/OffPolicyFigures.jsx",
+      "files": {
+        "src/learn/data/topics/off-policy.jsx": "526913db507f58329df98733655da1075be063585e2ac3283fd40f91f7954c3e",
+        "src/learn/components/lesson-labs/off-policy-reading-flow/OffPolicyShared.jsx": "66da72ceb3f558127d7c0663f1fc34601bbb46a3dc15a2b7750884b4fe2779f6",
+        "src/learn/components/lesson-labs/off-policy-reading-flow/OffPolicyFigures.jsx": "5a1c6f7275ec1587654607cb4c31e8f041cc32acaeb84998988101e302c2fc2b",
+        "src/learn/components/lesson-labs/off-policy-reading-flow/OffPolicyLabs.jsx": "4f6ef9fd6225626abeefe24a16a3c74c72d0a8d151447e0fd2579022d94c0c02",
+        "src/learn/components/lesson-labs/off-policy-reading-flow/off-policy-reader.css": "afb6d482a34b665560ef2fd95d0525e3f213499112e75c343e714ab1c305a150",
+        "src/learn/data/off-policy-models.js": "bfcb8fa5a557369fa3fb2a793f37b26cfbafcf1872fda6d0fda88b2e6cd6fbb3",
+        "public/learn-code/off-policy/README.md": "7c77ddb6005a724dc727e59e58798528986da54482c86408aa1544adfe4413e7",
+        "public/learn-code/off-policy/data-provenance.md": "0cd62afe9e9f73a20f709e2c4dfd96327f384e4f1c2aa35de8049fdf948c2d74",
+        "public/learn-code/off-policy/exact_bias.py": "9216b7cebf1d90ccbbae2fcc9417d50e7ec5d0981f87cf3608940e4cc9729d79",
+        "public/learn-code/off-policy/exact_bias.py.stdout.txt": "4750fe3b112730a2443b99e4f2ec0be908661eb13447de780fd07047b7a81a2d",
+        "public/learn-code/off-policy/infinite_variance.py": "e38f563ed951650df006a0d575e8fa6d90fe64a1d372586821019aa44d61c3ff",
+        "public/learn-code/off-policy/infinite_variance.py.stdout.txt": "9514bb0a98f48b97f9d802fe241a2a07146d24d35c776f2cdbbad7cc400d52eb",
+        "public/learn-code/off-policy/off_policy_estimators.py": "a9603bde67abf2338ea60da47ebb87e93ae240b79e23ba8e8fe1057962cde9ec",
+        "public/learn-code/off-policy/off_policy_estimators.py.stdout.txt": "3a7f20dd6c8130d4ace5ce1c7a0cbd2249b1b37ff1714501f75a708da1d44b67",
+        "public/learn-code/off-policy/pump_world.py": "839d44a4f52f2acaf312d04d04942290706d80ec4712cfd66c28dfe498977f14",
+        "public/learn-code/off-policy/pump_world.py.stdout.txt": "44d36bf712a40dc651c874868bc6d84a7f143188ffe34abf9c8d0a3068da3764",
+        "public/learn-code/off-policy/test_off_policy.py": "eef81cc099f4a463a6eb8ca10208d2e92bfefe5061fc4b1aef352cef029464a5",
+        "public/learn-code/off-policy/which_targets_need_a_ratio.py": "6a0dc5d97cb343e730f07a62eebf55152ec118bffbd547e75baec0df16059c5e",
+        "public/learn-code/off-policy/which_targets_need_a_ratio.py.stdout.txt": "62f5c3550024b3b5c99e65a812685b53e7930ec66ebeb5b8c65dba1344afec8b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

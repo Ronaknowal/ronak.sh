@@ -1,0 +1,22 @@
+passed values solve the optimality equation
+passed world ends and cuts
+passed exact score against played episodes
+passed moved pixels equal the pond drawn at the moved place
+passed mirror and exchange
+passed target of an ended step is one and a cut step keeps its value
+passed a cut step stores the last picture of its own episode
+passed labels follow the change
+passed no change while playing or measuring
+passed no gradient reaches the slow copy
+passed two equal views equal one
+passed matching head
+passed least loss by counting
+passed encoder is a convolution
+passed adam equals the library
+passed runs do not touch each other
+passed every arm of a seed sees the same steps
+passed table with every pair is exact
+passed seeing counts only unmet pictures
+passed mirrored pictures count as met
+passed averaging
+21 tests passed

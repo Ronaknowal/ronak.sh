@@ -1,0 +1,11 @@
+times this room was seen tonight     score     1 / sqrt(times)
+                               1     0.999           1.000
+                               2     0.706           0.707
+                               4     0.500           0.500
+                              10     0.316           0.316
+                              30     0.316           0.183
+never seen, ten rooms at 1            30.5
+never seen, ten rooms at 4            59.4
+never seen, one room at 0.02          10.3
+nothing stored yet                  1000.0
+largest possible root for k = 10     3.163

@@ -1,0 +1,39 @@
+best ordinary values: menu 5.39, souffle 1 7.10, souffle 2 9.00, stew 1 6.20, stew 2 8.00
+
+one state, q = 3, 2, 0, temperature 1: soft maximum 3.349, chances [0.705 0.259 0.035]
+policy 0.5, 0.3, 0.2: q plus entropy 3.130; soft maximum minus KL 3.130
+
+temperature  cook       souffle  ordinary   soft    loss   bound
+        0.1  now only     1.000     5.390   5.390   0.000    1.39
+        0.1  best soft    0.997     5.387   5.390   0.003    1.39
+        0.2  now only     0.983     5.376   5.402   0.014    2.77
+        0.2  best soft    0.843     5.263   5.424   0.127    2.77
+        0.5  now only     0.835     5.256   5.676   0.134    6.93
+        0.5  best soft    0.321     4.840   5.959   0.550    6.93
+          1  now only     0.692     5.135   6.489   0.255   13.86
+          1  best soft    0.174     4.719   7.141   0.671   13.86
+          2  now only     0.600     4.757   8.382   0.633   27.73
+          2  best soft    0.130     4.619   9.599   0.771   27.73
+the best soft cook changes sides at temperature 0.3417
+
+temperature 0.5, soft values: menu 5.959, souffle 1 7.100, souffle 2 9.000, stew 1 7.517, stew 2 8.693
+q^soft at the menu: [5.39  5.765]  chances: [0.321 0.679]
+
+soft policy iteration from an even policy, temperature 0.5
+  round 0: souffle 0.500  soft value 2.813  ordinary 1.492
+  round 1: souffle 0.000  soft value 5.765  ordinary 4.580
+  round 2: souffle 0.214  soft value 5.944  ordinary 4.753
+  round 3: souffle 0.321  soft value 5.959  ordinary 4.840
+  round 4: souffle 0.321  soft value 5.959  ordinary 4.840
+
+names for the same stew move, temperature 0.5: chance of the souffle
+  1: 0.835,  2: 0.607,  4: 0.321,  8: 0.126
+
+the pot      serve now   moves on average   ordinary return
+gamma 0.9  temperature 0            1            1          1.000
+gamma 0.9  temperature 0.1      0.853         1.17          0.949
+gamma 0.9  temperature 0.2      0.391         2.56          0.595
+gamma 0.9  temperature 0.3      0.113         8.87         -0.321
+gamma 0.9  temperature 0.5    0.00641          156         -1.818
+gamma 0.99 temperature 0.2    0.00479          209        -13.177
+gamma 0.99 temperature 0.3   4.88e-18     2.05e+17        -20.000

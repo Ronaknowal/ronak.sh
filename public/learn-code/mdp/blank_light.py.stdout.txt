@@ -1,0 +1,8 @@
+the light is dark, one hour left
+  after easy: charged with chance 0.8, easy 2.4, rush 3.8 -> rush
+  after rush: charged with chance 0.3, easy 0.9, rush 0.8 -> easy
+
+best expected total for two hours
+  light dark                          6.8  (start easy)
+  light seen after hour 1             7.0  (start easy)
+  forecast before hour 1, then light  7.9

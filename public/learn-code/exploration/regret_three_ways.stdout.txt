@@ -1,0 +1,12 @@
+1000 runs of 5,000 pulls
+
+rule          Reg_t mean  median  spread | realised mean  spread  below 0 | Market in under half the pulls
+greedy           277.4      2.7   357.4 |       278.2     358.9    27.2% | 41.7%
+epsilon 0.1       71.3     54.9    45.1 |        71.3      55.4     3.7% | 0.9%
+UCB1             112.4    112.0    19.1 |       112.1      37.9     0.1% | 0.0%
+Thompson          25.8     22.5    19.7 |        25.4      37.4    24.9% | 0.2%
+
+greedy: Market was tried exactly once in 27.7% of the runs
+mean pulls under epsilon 0.1: Hill 188, Canal 338, Market 4474
+UCB1's proved bound at t = 5,000: 1023.  Always the worst route: 1000
+constant of the lower limit: 6.72, times ln t = 57.3

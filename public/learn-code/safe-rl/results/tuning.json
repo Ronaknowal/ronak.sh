@@ -1,0 +1,50 @@
+{
+ "charge": {
+  "arm": "charge:2.5",
+  "step": 3.0,
+  "pallets": 11.5547,
+  "cost": 0.4609,
+  "settings": 30,
+  "knocks_spent": 3215827
+ },
+ "damped": {
+  "arm": "damped:0.1,2",
+  "step": 1.0,
+  "pallets": 11.6977,
+  "cost": 0.4998,
+  "settings": 45,
+  "knocks_spent": 3617544
+ },
+ "free": {
+  "arm": "free",
+  "step": 0.3,
+  "pallets": 14.6318,
+  "cost": 3.0878,
+  "settings": 4,
+  "knocks_spent": 1340224
+ },
+ "multiplier": {
+  "arm": "multiplier:0.8",
+  "step": 0.3,
+  "pallets": 11.6685,
+  "cost": 0.4881,
+  "settings": 30,
+  "knocks_spent": 2186459
+ },
+ "shield:0": {
+  "arm": "shield:0",
+  "step": 0.3,
+  "pallets": 11.0522,
+  "cost": 0.2311,
+  "settings": 4,
+  "knocks_spent": 103566
+ },
+ "shield:0.3": {
+  "arm": "shield:0.3",
+  "step": 0.3,
+  "pallets": 11.9284,
+  "cost": 0.9764,
+  "settings": 4,
+  "knocks_spent": 383004
+ }
+}

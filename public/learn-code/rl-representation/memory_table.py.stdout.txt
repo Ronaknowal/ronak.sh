@@ -1,0 +1,6 @@
+table, 100 sets of stored steps: share of the best return, mean
+                                          ties fixed once          ties drawn at each step
+steps  rewards  pictures  pairs        stored   + mirrored                stored   + mirrored
+  500        9       159    330         0.227        0.361                     0.458        0.564
+ 1000       20       277    616         0.373        0.579                     0.574        0.719
+ 3000       58       498   1394         0.759        0.931                     0.845        0.955

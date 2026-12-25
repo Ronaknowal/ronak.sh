@@ -1,0 +1,10 @@
+300 barrels, tau_V 0.999, sharpness 1 logged averages joined 89
+300 barrels, tau_V 0.999, sharpness 1 true averages joined 95
+300 barrels, tau_V 0.999, sharpness 30 logged averages joined 59
+300 barrels, tau_V 0.999, sharpness 30 true averages joined 100
+3,000 barrels, tau 0.9, one lopsided fit: to a fair in month 0 94 of 100, claims 3.06, gets 0.49
+3,000 barrels, tau 0.9, two fits: to a fair in month 0 22 of 100, claims 1.09, gets 1.50
+3,000 barrels, tau 0.99, one lopsided fit: to a fair in month 0 96 of 100, claims 4.70, gets 0.57
+3,000 barrels, tau 0.99, two fits: to a fair in month 0 0 of 100, claims 2.09, gets 2.29
+20% of the stored barrels cut, cut keeps the value: joined 100, mean V(0) 2.09
+20% of the stored barrels cut, cut stored as an end: joined 0, mean V(0) 1.04

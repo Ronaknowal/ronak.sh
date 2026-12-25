@@ -1,0 +1,26 @@
+One push, strength g_m anywhere in a range (evenly): what is left is 1 - share * g_m
+range         share for the average  worst left  left at 1 |  share for the worst  worst left  left at 1 | looks to 1% everywhere
+1.0 to 1.0           1.00             0.00        0.00   |         1.00             0.00        0.00   |   1
+0.8 to 1.2           0.99             0.21        0.01   |         1.00             0.20        0.00   |   3
+0.5 to 2.0           0.71             0.64        0.29   |         0.80             0.60        0.20   |   10
+0.4 to 2.5           0.59             0.77        0.41   |         0.69             0.72        0.31   |   15
+
+Many looks: 36 machines (9 strengths x 4 delays), no noise, no lag time, start 20 cm. Mean distance over 4 s in cm
+step share chosen for                          share  drawing  average of 36  worst of 36
+the drawing's machine, average                 1.00    1.00       5.54         16.75
+narrow: 0.80 to 1.26, 0 to 1 late, average     0.46    1.13       4.64         16.75
+narrow: 0.80 to 1.26, 0 to 1 late, worst       0.40    1.20       4.47         16.75
+middle: 0.63 to 1.58, 0 to 2 late, average     0.28    1.47       3.89         16.00
+middle: 0.63 to 1.58, 0 to 2 late, worst       0.26    1.55       3.81         15.88
+wide: 0.4 to 2.5, 0 to 3 late, average         0.20    2.00       3.64         15.50
+wide: 0.4 to 2.5, 0 to 3 late, worst           0.14    3.06       4.03          7.95
+best share for each machine, if it were known   --     1.00       2.29          4.54
+
+Two pushes when the strength is unknown (no delay, no noise, share 0.8 of 3 cm)
+  strength 0.5: after a push of 0.60 the tray is at 1.80; strength seen 0.50; next push 0.900; then 0.00
+  strength 1.0: after a push of 0.60 the tray is at 0.60; strength seen 1.00; next push 0.150; then 0.00
+  strength 2.0: after a push of 0.60 the tray is at -1.80; strength seen 2.00; next push -0.225; then 0.00
+Error of the strength seen, sensor noise 0.1 cm on each of two looks: 0.035 / push
+  push 1.00: 0.035
+  push 0.25: 0.141
+  push 0.10: 0.354

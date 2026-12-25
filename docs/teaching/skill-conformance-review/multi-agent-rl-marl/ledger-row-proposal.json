@@ -1,0 +1,50 @@
+{
+  "topicId": "multi-agent-rl-marl",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/multi-agent-rl-marl/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T03:47:35.508007+00:00",
+      "manuscript": "src/learn/data/topics/marl.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/marl-reading-flow/MarFigures.jsx",
+      "files": {
+        "src/learn/data/topics/marl.jsx": "da8deb87948ea72191be97fecf6c282bbcb98eb902f6f853e33067ddad400be0",
+        "src/learn/components/lesson-labs/marl-reading-flow/MarShared.jsx": "1e6e979369631ca6a48b9c0904bc7b59a3c06b71dde52f6639dbeee5559dfb9a",
+        "src/learn/components/lesson-labs/marl-reading-flow/MarFigures.jsx": "6198b7aba94f1ae7e6ed9182e660873d0eeda8a666a748dbb64bdde0b2767ea7",
+        "src/learn/components/lesson-labs/marl-reading-flow/MarLabs.jsx": "a2368e1d8493e03bbce06ddd909933722dc600f58d000adf18c0a16edff2923f",
+        "src/learn/components/lesson-labs/marl-reading-flow/marl-reader.css": "c4ad1722ca022984ad627146e8216e7c57d40499ce5e4794e91dcd680b15b665",
+        "src/learn/data/marl-model.js": "3a84374e97b46fac7c66e0ac3a8b37df7348d00155b43f6ccbcdc550bc460452",
+        "src/learn/data/marl-results.js": "a4db74fcfe566aca36a45fd817c1405efe61f327e22b3c94acda1132fef0547b",
+        "public/learn-code/marl/README.md": "e8977bdc1c54eee44672f311dfdc11ad22f06a5997bea50017e82df455bf6f61",
+        "public/learn-code/marl/credit.py": "e6c48d92bf5d245693f36440828aad0b5bbae3e69889cff503613ec6f70bd769",
+        "public/learn-code/marl/credit.stdout.txt": "314fd4c17a52f78c6d662e66424f222f1726f91fb6ec63c7e6f5b5f7c111e440",
+        "public/learn-code/marl/cross_play.py": "1f74e7b288ce0ec66fdbe0a5d498d5d0578c562efe78c3cfe134ade79d8f1b38",
+        "public/learn-code/marl/cross_play.stdout.txt": "04529886c28f813c41d911a4a692b08d2f2ae57a5f649cbab16cbd9cccb91bcd",
+        "public/learn-code/marl/dark_change.py": "9c56ebc2ba0d7cd3e323ced1bf3c4116225c3118b572780acaffa79cd53ca4e6",
+        "public/learn-code/marl/dark_change.stdout.txt": "3f6fb2b96e3d3cf0646de9d37d788fb6926290f407e0fa5849db632ec046e886",
+        "public/learn-code/marl/data-provenance.md": "cf3490fe645e23f35ecf0c581402ecdc23f24be439589b707b82feaf6e664957",
+        "public/learn-code/marl/factorise.py": "ef2b862a6ca753a2110cfcb20bfdb4b86290c95b4db3b0e6123a556b863c2f30",
+        "public/learn-code/marl/factorise.stdout.txt": "17e59c18db321845b31660effd7443f2cc47afa137349eb499f519bb400db4ee",
+        "public/learn-code/marl/games.py": "2300b22473377db60b0df7bd582d651012af65299a3b1b49bb13951cf69bff1a",
+        "public/learn-code/marl/games.stdout.txt": "f149188229f4b4134702d82eedf5253b76cca415f50f628c94f0b7e591b858d9",
+        "public/learn-code/marl/leaving.py": "fc1868f5ca0016d36ef53c26c4c820b03c0bbc9f63697fd50c16943c7cf2080f",
+        "public/learn-code/marl/leaving.stdout.txt": "a08a0e7d1f6632f3ad513b96540b41a3aa4b5dda2bd232d51225d74e92a9a69f",
+        "public/learn-code/marl/penalty_game.py": "e47f6aebb426960bd0cc703f63d79d1aaa7e042bdc33a6deba90f3b6947a86f9",
+        "public/learn-code/marl/penalty_game.stdout.txt": "1fdbe68292ff78d13cec1534e314ffd657ed1c54086a78f449865dbb30b024f4",
+        "public/learn-code/marl/results.json": "5bdf9d95ed4b7580fb88dec7663cd21612fff684b151d249e9ec888249573bf4",
+        "public/learn-code/marl/strike_the_set.py": "b43bb7e6eb46ee6ade69efed6e8f31424207a5e4a21b75c771ea441881c406dd",
+        "public/learn-code/marl/strike_the_set.stdout.txt": "5f689f3837f3fe899e5a51e4860a8dd3b5cc08d939fa6d56590000859660c0b0",
+        "public/learn-code/marl/summary.py": "24cf63fbae11bdd918b6f2a73fccd89cb3f0833f6c6911afe35de269558991f5",
+        "public/learn-code/marl/summary.stdout.txt": "f6261d36d7b21e897a6404d9970dc3abd9bfc99c020c619a77782b10235d6eb2",
+        "public/learn-code/marl/team_ppo.py": "df03c0a3106d66d7fbbecd1fd81a1b12429f26da520657b9e09404c39374aade",
+        "public/learn-code/marl/test_marl.py": "ad0389fcff277685617224730efabe29a69445ccb12ada6aa8e796018a31f474"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

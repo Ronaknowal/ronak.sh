@@ -1,0 +1,91 @@
+4707 positions: 2602 won, 1321 drawn, 784 lost for the player to move
+2416 decision positions; an even draw is right in 0.448 of them
+true results of the four first moves: [0 1 0 0]
+hunch alone: share_best 0.703, lost from the empty board 2, lost after two discs 0.781
+hunch on the empty board: [0.1 0.4 0.2 0.3]
+
+Position P (Alma to move)
+  .   .
+  .   .
+. . A .
+A B B .
+true results: [ -1.  -1. -inf   1.]  chances: [0.125 0.5   0.    0.375]
+ 1  path [2]          value for Alma +0.3  visits [0 1 0 0]  means [0.  0.3 0.  0. ]  average true result -1.00
+ 2  path [2, 2]       value for Alma +0.1  visits [0 2 0 0]  means [0.  0.2 0.  0. ]  average true result -1.00
+ 3  path [4]          value for Alma +0.3  visits [0 2 0 1]  means [0.  0.2 0.  0.3]  average true result -0.33
+ 4  path [4, 2]       value for Alma +0.0  visits [0 2 0 2]  means [0.   0.2  0.   0.15]  average true result +0.00
+ 5  path [2, 4]       value for Alma -1.0  visits [0 3 0 2]  means [ 0.   -0.2   0.    0.15]  average true result -0.20
+ 6  path [4, 4]       value for Alma +0.0  visits [0 3 0 3]  means [ 0.  -0.2  0.   0.1]  average true result +0.00
+ 7  path [1]          value for Alma +0.1  visits [1 3 0 3]  means [ 0.1 -0.2  0.   0.1]  average true result -0.14
+ 8  path [4, 2, 2]    value for Alma +1.0  visits [1 3 0 4]  means [ 0.1   -0.2    0.     0.325]  average true result +0.00
+ 9  path [4, 4, 2]    value for Alma +0.2  visits [1 3 0 5]  means [ 0.1 -0.2  0.   0.3]  average true result +0.11
+10  path [4, 1]       value for Alma +0.2  visits [1 3 0 6]  means [ 0.1   -0.2    0.     0.283]  average true result +0.20
+
+Hunch: before the search, average true result 0.090
+   1 simulations: share_best 0.703  average 0.311  better 70.5%  worse 28.6%  lost from the empty board 2, after two discs 0.781
+   2 simulations: share_best 0.712  average 0.340  better 71.1%  worse 19.7%  lost from the empty board 2, after two discs 0.781
+   4 simulations: share_best 0.792  average 0.383  better 75.2%  worse 11.6%  lost from the empty board 2, after two discs 0.750
+   8 simulations: share_best 0.925  average 0.469  better 94.0%  worse 3.6%  lost from the empty board 2, after two discs 0.469
+  16 simulations: share_best 0.962  average 0.540  better 97.6%  worse 2.0%  lost from the empty board 2, after two discs 0.438
+  32 simulations: share_best 0.980  average 0.580  better 98.3%  worse 1.7%  lost from the empty board 2, after two discs 0.188
+  64 simulations: share_best 0.990  average 0.629  better 99.4%  worse 0.6%  lost from the empty board 2, after two discs 0.188
+ 128 simulations: share_best 0.997  average 0.663  better 99.8%  worse 0.2%  lost from the empty board 2, after two discs 0.094
+
+Even chances, value 0 (only rules and ends): before the search, average true result -0.098
+  16 simulations: share_best 0.915  average 0.427  better 90.5%  worse 2.9%  lost from the empty board 2, after two discs 0.938
+  64 simulations: share_best 0.978  average 0.580  better 98.3%  worse 1.0%  lost from the empty board 2, after two discs 0.375
+
+Even chances, value of the hunch: before the search, average true result -0.098
+  16 simulations: share_best 0.969  average 0.446  better 97.2%  worse 1.7%  lost from the empty board 2, after two discs 0.375
+  64 simulations: share_best 0.986  average 0.593  better 99.1%  worse 0.8%  lost from the empty board 2, after two discs 0.156
+
+Chances of the hunch, value 0: before the search, average true result 0.090
+  16 simulations: share_best 0.957  average 0.533  better 95.8%  worse 2.7%  lost from the empty board 2, after two discs 0.438
+  64 simulations: share_best 0.990  average 0.625  better 98.8%  worse 1.1%  lost from the empty board 2, after two discs 0.188
+
+Alma's third move, after slots 2, 4, 2, 2
+  .   .
+  B   .
+. A . .
+. A . B
+true results: [ 1. -1. -1. -1.]  chances: [0.143 0.143 0.286 0.429]  value 0.2
+   16 simulations: visits [ 2  2  2 10]
+   64 simulations: visits [14  8  3 39]
+  128 simulations: visits [26 13  4 85]
+  256 simulations: visits [154  13   4  85]
+ 1024 simulations: visits [920  13   6  85]
+most visited is slot 1 for good from simulation 187
+
+Checks: empty board, value 0
+   4 simulations: visits / simulations [0.   0.5  0.25 0.25]
+   8 simulations: visits / simulations [0.125 0.5   0.125 0.25 ]
+  16 simulations: visits / simulations [0.062 0.438 0.188 0.312]
+  32 simulations: visits / simulations [0.094 0.406 0.188 0.312]
+ 256 simulations: visits / simulations [0.059 0.648 0.117 0.176]
+
+A good move worth 1 with chance 0.01, three others with 0.33 each. First tried at simulation
+   others worth -0.5: 4
+   others worth 0: 100
+   others worth 0.25: 581
+   others worth 0.5: 1793
+values 0, 0, 1 and chances 0.5, 0.3, 0.2: third move first tried at simulation 4
+position P, saving move at 0.01, noise at the root, 8 simulations: tried in 73.5%, most visited in 0.0% of 1,000 searches
+position P, saving move at 0.01, noise at the root, 16 simulations: tried in 100.0%, most visited in 100.0% of 1,000 searches
+
+A value with a blind spot: 0.6 x the truth, but +0.6 where the player to move already faces two threats
+positions with the fault: 518
+  .   .
+  .   .
+. . B .
+. . A . 
+true results: [ -0.   1. -inf  -0.]
+   4 simulations: blind 0.891 [2 1 0 1]   without the fault 0.965 [1 3 0 0]
+  16 simulations: blind 0.969 [7 2 0 7]   without the fault 1.000 [ 2 13  0  1]
+  64 simulations: blind 0.996 [ 7 50  0  7]   without the fault 1.000 [ 5 54  0  5]
+ 256 simulations: blind 1.000 [  7 242   0   7]   without the fault 1.000 [  7 242   0   7]
++0.3 for whoever moves, 4 simulations: 0.948
++0.3 for the first player, 4 simulations: 0.907
+
+No learning: even chances, each new place judged by one random playout (10 repeats)
+  16 simulations: share_best 0.954 to 0.963; lost from the empty board [2, 2, 2, 2, 2, 1, 0, 2, 2, 2] ; after two discs 0.281 to 0.656
+  64 simulations: share_best 0.985 to 0.990; lost from the empty board [1, 1, 2, 1, 0, 0, 0, 1, 0, 0] ; after two discs 0.062 to 0.281

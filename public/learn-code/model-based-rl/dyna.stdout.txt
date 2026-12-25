@@ -1,0 +1,56 @@
+1. The solid hedge: 100 fresh runs of 10,000 real steps. Medians; [95% bootstrap interval]
+   learner     step, explore   first arrival           good at                 wait between            never good [exact 95%]   seconds
+   none-0      0.1, 0.05        979 [818, 1,096]        8,700 [7,600, 9,200]    7,502 [6,720, 7,954]    31 of 100 [22% to 41%]   3
+   last-5      0.1, 0.2         962 [793, 1,271]        1,400 [1,200, 1,700]    428 [396, 442]          0 of 100 [0% to 4%]      8
+   last-50     0.1, 0.1         1,092 [934, 1,372]      1,400 [1,100, 1,600]    82 [76, 98]             6 of 100 [2% to 13%]     54
+   replay-5    0.1, 0.05        979 [818, 1,096]        1,900 [1,600, 2,100]    675 [589, 732]          0 of 100 [0% to 4%]      8
+   replay-50   0.1, 0.1         1,092 [934, 1,372]      1,450 [1,200, 1,700]    146 [116, 159]          6 of 100 [2% to 13%]     51
+   the same first arrival in notebook 50 and pile 50: 100 of 100 runs
+   median wait, notebook 50 over pile 50: 0.56 [0.52, 0.75]
+   run by run: notebook shorter in 42, pile shorter in 1, equal in 57
+   the same two with step size 0.01 in place of 0.1 (the smallest step size tried), and real moves only; same seeds:
+     none-0     median wait 6,436 [6,036, 7,185], never good 25 of 100 [17% to 35%]; with 0.1 never good 31, value of their last walk 0.000 to 0.463
+     last-50    median wait 84 [79, 99], never good 0 of 100 [0% to 4%]; with 0.1 never good 6, value of their last walk 0.250 to 0.250
+     replay-50  median wait 146 [116, 159], never good 0 of 100 [0% to 4%]; with 0.1 never good 6, value of their last walk 0.250 to 0.250
+     median wait, notebook over pile: 0.57 [0.52, 0.76]
+   checked every 10 steps: median wait 44 and 89, ratio 0.49 [0.41, 0.61]; notebook shorter in 73, pile in 9, equal in 18
+
+2. The hedge gives way with chance 0.1: mean share of the best value over the last 20 checks, 100 runs
+   seeds 2001 to 2100
+     gate-last    step 0.03, explore 0.1: 0.923 [0.892, 0.950]   never good 28 of 100 [19% to 38%]   best walk never arrives at the last check: 2
+     gate-counts  step 0.03, explore 0.1: 0.955 [0.940, 0.969]   never good 27 of 100 [19% to 37%]   best walk never arrives at the last check: 0
+     gate-replay  step 0.01, explore 0.1: 0.932 [0.915, 0.949]   never good 32 of 100 [23% to 42%]   best walk never arrives at the last check: 0
+     gate-counts minus gate-last: 0.032 [0.012, 0.056]
+       never good: only with counts 0, only with gate-last 1, exact paired p = 1.000
+       never arrives: only with counts 0, only with gate-last 2, exact paired p = 0.500
+     gate-counts minus gate-replay: 0.023 [0.012, 0.035]
+       never good: only with counts 0, only with gate-replay 5, exact paired p = 0.062
+       never arrives: only with counts 0, only with gate-replay 0, exact paired p = 1.000
+   a repeat, seeds 8001 to 8100
+     gate-last    step 0.03, explore 0.1: 0.913 [0.881, 0.942]   never good 29 of 100 [20% to 39%]   best walk never arrives at the last check: 2
+     gate-counts  step 0.03, explore 0.1: 0.953 [0.937, 0.968]   never good 28 of 100 [19% to 38%]   best walk never arrives at the last check: 0
+     gate-replay  step 0.01, explore 0.1: 0.929 [0.912, 0.945]   never good 35 of 100 [26% to 45%]   best walk never arrives at the last check: 3
+     gate-counts minus gate-last: 0.041 [0.022, 0.063]
+       never good: only with counts 0, only with gate-last 1, exact paired p = 1.000
+       never arrives: only with counts 0, only with gate-last 2, exact paired p = 0.500
+     gate-counts minus gate-replay: 0.025 [0.009, 0.040]
+       never good: only with counts 1, only with gate-replay 8, exact paired p = 0.039
+       never arrives: only with counts 0, only with gate-replay 3, exact paired p = 0.250
+   the first search, smallest step size 0.1; seeds 2001 to 2100
+     gate-last    step 1.0, explore 0.1: 0.813 [0.742, 0.879]   never good 23 of 100 [15% to 32%]   best walk never arrives at the last check: 14
+     gate-counts  step 0.1, explore 0.1: 0.902 [0.871, 0.931]   never good 31 of 100 [22% to 41%]   best walk never arrives at the last check: 5
+     gate-replay  step 0.1, explore 0.1: 0.862 [0.821, 0.901]   never good 31 of 100 [22% to 41%]   best walk never arrives at the last check: 11
+     gate-counts minus gate-last: 0.089 [0.037, 0.145]
+       never good: only with counts 11, only with gate-last 3, exact paired p = 0.057
+       never arrives: only with counts 2, only with gate-last 11, exact paired p = 0.022
+     gate-counts minus gate-replay: 0.040 [0.024, 0.058]
+       never good: only with counts 0, only with gate-replay 0, exact paired p = 1.000
+       never arrives: only with counts 5, only with gate-replay 11, exact paired p = 0.210
+   settings tried at the gate, mean share of 20 tuning runs, the best three of 18:
+     gate-last    step 0.03, explore 0.1: 0.960; step 0.01, explore 0.1: 0.949; step 0.01, explore 0.05: 0.947
+     gate-counts  step 0.03, explore 0.1: 0.977; step 0.03, explore 0.05: 0.965; step 0.01, explore 0.05: 0.962
+     gate-replay  step 0.01, explore 0.1: 0.955; step 0.03, explore 0.1: 0.931; step 0.01, explore 0.2: 0.930
+
+3. A pilot: the hedge gives way with chance 0.7, the left way is best. 20 runs of 6,000 steps
+   often-last   mean share 0.924, never good 8 of 20; pushes at the hedge in those runs: [0, 0, 0, 0, 0, 1, 3, 327]
+   often-counts mean share 0.924, never good 8 of 20; pushes at the hedge in those runs: [0, 0, 0, 0, 0, 1, 3, 328]

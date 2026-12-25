@@ -1,0 +1,9 @@
+1 2.8 [ 0.44 -0.56  0.12]
+2 [3.0, 2.0, 4] [ 1.6  -0.25] [ 2.8 -0.5]
+3 0.7500000000000001 1.6 2.0 2.0
+  simulated 1.60269
+4 repaired, change of the played action's logit: [0.25, -0.25]
+  faulty, same data, different results: True
+5 right 0.49999999999356115 -0.7499999999938112 as programmed 6.000000000838668 34.99999999867498 density of m 0.5000000000143778 -0.7499999999938112
+equal in 200 random cases
+7 [ 0.88 -1.12  0.24] [18, 180]

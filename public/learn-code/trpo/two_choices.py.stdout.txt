@@ -1,0 +1,5 @@
+v F v from the product: 6.100219
+2 KL / s^2, s = 0.01:  6.007057
+2 KL / s^2, s = 0.001: 6.089659
+2 KL / s^2, s = 0.0001: 6.099150
+one update: actual KL 0.00710, surrogate gain +0.0585

@@ -1,0 +1,31 @@
+{
+ "notebook": "poster",
+ "seed": 201,
+ "seconds": 13.25,
+ "rows": [
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 300,
+   "loss": 0.4784949719905853
+  },
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 600,
+   "loss": 0.41579094529151917
+  },
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 1200,
+   "loss": 0.39017778635025024
+  },
+  {
+   "arm": "number network",
+   "lr": 0.003,
+   "updates": 2400,
+   "loss": 0.38580355048179626
+  }
+ ]
+}

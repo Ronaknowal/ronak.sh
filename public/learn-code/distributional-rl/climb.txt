@@ -1,0 +1,5 @@
+one long tail: exact mean 2.656, mean of 32 settled exact quantiles 2.664
+quantile learning from 0, step size 0.5, 300 runs: median error of the learned mean
+  after   200 updates: with sign -0.51, size 0.51
+  after 1,000 updates: with sign -0.18, size 0.22
+  after 5,000 updates: with sign -0.02, size 0.19

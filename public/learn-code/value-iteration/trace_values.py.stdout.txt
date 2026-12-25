@@ -1,0 +1,14 @@
+VALUE ITERATION from all zeros
+ sweep  largest change  error of V  bound: largest  bound: span  true loss
+     1           7.000       6.901           126.0         72.0      10.64
+     2           4.860       5.677            87.5         51.8       6.25
+     3           3.337       4.807            60.1         37.3       4.04
+     4           2.257       4.056            40.6         26.9       0.00
+     5           1.720       2.336            31.0         15.5       0.00
+     6           1.091       1.245            19.6          9.8       0.00
+     7           0.652       0.593            11.7          5.9       0.00
+     8           0.320       0.272             5.8          2.9       0.00
+ promise 1: 11 sweeps with the largest change, 10 with the span
+ promise 0.01: 16 sweeps with the largest change, 15 with the span
+
+smallest gap between the best and the second action: 0.71

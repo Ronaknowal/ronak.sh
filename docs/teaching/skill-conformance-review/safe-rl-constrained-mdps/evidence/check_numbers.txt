@@ -1,0 +1,6 @@
+output of visits.py ok
+output of multiplier.py ok
+output of cpo_step.py ok
+knocks in one run 3039 to 4214
+k_P minus multiplier, doubled: -6.999999999999995 15.000000000000002
+77 checked, 0 bad

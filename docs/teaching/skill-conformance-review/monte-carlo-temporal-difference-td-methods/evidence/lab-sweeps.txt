@@ -1,0 +1,23 @@
+== 390-32, look lab
+states 396 sweep {} gaps {"#mct-look-lab":597.96875}
+== 390-32 root 32px [] 
+states 1280 sweep {} gaps {"#mct-pile-lab":718.671875}
+done 390-32 sweep b
+== 390-32 root 32px [] 
+states 216 sweep {} gaps {"#mct-views-lab":726.640625}
+done 390-32 sweep c
+== 390-16 root 16px [] 
+states 1280 sweep {} gaps {"#mct-pile-lab":535.609375}
+done 390-16 sweep b
+== 390-16 root 16px [] 
+states 612 sweep {} gaps {"#mct-look-lab":495.796875,"#mct-views-lab":586.671875}
+done 390-16 sweep ac
+== 1280-16 root 16px [] 
+states 1280 sweep {} gaps {"#mct-pile-lab":441.609375}
+done 1280-16 sweep b
+== 1280-16 root 16px [] 
+states 612 sweep {} gaps {"#mct-look-lab":403.25,"#mct-views-lab":429.328125}
+done 1280-16 sweep ac
+== 768-32 root 32px [] 
+states 612 sweep {} gaps {"#mct-look-lab":867.640625,"#mct-views-lab":965.40625}
+done 768-32 sweep ac

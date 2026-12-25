@@ -1,0 +1,102 @@
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. while True:
+    a = explore_or_best(Q, s
+   scrolls: PRE. """Q-learning in the hedge maze with ext
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 137, to the text 131, top of drawing to last control 424; window 844
+  lab 1: control to drawing at most 108, to the text 79, top of drawing to last control 397; window 844
+  lab 2: control to drawing at most 132, to the text 54, top of drawing to last control 420; window 844
+  lab 3: control to drawing at most 85, to the text 60, top of drawing to last control 372; window 844
+  LAB 3 stroke through "S" (310) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. while True:
+    a = explore_or_best(Q, s
+   scrolls: PRE. """Q-learning in the hedge maze with ext
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 137, to the text 131, top of drawing to last control 424; window 1024
+  lab 1: control to drawing at most 108, to the text 79, top of drawing to last control 397; window 1024
+  lab 2: control to drawing at most 86, to the text 8, top of drawing to last control 373; window 1024
+  lab 3: control to drawing at most 85, to the text 60, top of drawing to last control 372; window 1024
+  LAB 3 stroke through "S" (310) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """Q-learning in the hedge maze with ext
+   scrolls: PRE. """Small errors over many steps, plans c
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 137, to the text 131, top of drawing to last control 424; window 900
+  lab 1: control to drawing at most 37, to the text 8, top of drawing to last control 326; window 900
+  lab 2: control to drawing at most 86, to the text 8, top of drawing to last control 373; window 900
+  lab 3: control to drawing at most 85, to the text 60, top of drawing to last control 372; window 900
+  LAB 3 stroke through "S" (310) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. while True:
+    a = explore_or_best(Q, s
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 366, to the text 354, top of drawing to last control 700; window 844
+  lab 1: control to drawing at most 251, to the text 194, top of drawing to last control 583; window 844
+  lab 2: control to drawing at most 292, to the text 16, top of drawing to last control 626; window 844
+  lab 3: control to drawing at most 262, to the text 213, top of drawing to last control 596; window 844
+  LAB 3 stroke through "S" (299) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. while True:
+    a = explore_or_best(Q, s
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 274, to the text 262, top of drawing to last control 849; window 1024
+  lab 1: control to drawing at most 215, to the text 158, top of drawing to last control 794; window 1024
+  lab 2: control to drawing at most 264, to the text 109, top of drawing to last control 839; window 1024
+  lab 3: control to drawing at most 170, to the text 120, top of drawing to last control 745; window 1024
+  LAB 3 stroke through "S" (327) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. while True:
+    a = explore_or_best(Q, s
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. import numpy as np
+
+def new_book():
+    
+   scrolls: PRE. def after_a_night(terminated, truncated)
+  lab 0: control to drawing at most 274, to the text 262, top of drawing to last control 849; window 900
+  lab 1: control to drawing at most 215, to the text 158, top of drawing to last control 794; window 900
+  lab 2: control to drawing at most 171, to the text 16, top of drawing to last control 747; window 900
+  lab 3: control to drawing at most 170, to the text 120, top of drawing to last control 745; window 900
+  LAB 3 stroke through "S" (327) in 7 of 156 lines lead to a wrong place. Th  <- 1 at 0.05
+  figures 10 lab states 190 page errors 0 []

@@ -1,0 +1,45 @@
+{
+  "topicId": "distributional-rl-c51-qr-dqn-iqn",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/distributional-rl-c51-qr-dqn-iqn/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T21:06:50.431422+00:00",
+      "manuscript": "src/learn/data/topics/distributional-rl.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/distributional-rl-reading-flow/DrlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/distributional-rl.jsx": "c348f0978494f89f5154952af6f6e685d1c2bd40665d276228dac79fe4ce559f",
+        "src/learn/components/lesson-labs/distributional-rl-reading-flow/DrlShared.jsx": "0e7eb376ada1021944b3501c9cc835a50fcfd7782e2a419c923bcce8c6698c2e",
+        "src/learn/components/lesson-labs/distributional-rl-reading-flow/DrlFigures.jsx": "2ed2d1959a3ffe80deabdbc49d099ff4be087657d7d14975466052c15d63d959",
+        "src/learn/components/lesson-labs/distributional-rl-reading-flow/DrlLabs.jsx": "88723b2270dcfc538657df1ddc7d8f6a6e5b109a0607b3a53917a63ba145bd96",
+        "src/learn/components/lesson-labs/distributional-rl-reading-flow/distributional-rl-reader.css": "d240655b5380275a2b16c9234dd3bc7203d69d53c86937ab27dd96362a56ba9b",
+        "src/learn/data/distributional-rl-models.js": "9bcb46155710912ba431174f6fe1b5acc5eae14cb1ae02ae7ade288270d02bef",
+        "src/learn/data/distributional-rl-results.js": "0ce44175ae30ede56d987dbf1d0cc4be9f7cc6c82fe48c5c1a50c21be0f1f10b",
+        "public/learn-code/distributional-rl/README.md": "5df84b85b197626ece05b65de5806f993e5ad473e0f684ec4c2c26f8dfdb3e3b",
+        "public/learn-code/distributional-rl/backup_and_project.py": "43e7617e3b1d285c7aaf831f48864ba43c8516a9351bb7a3e9b47bfdaeb26585",
+        "public/learn-code/distributional-rl/backup_and_project.txt": "ba6242f282973bcaa43653575605a7544a072a42d6df53a5e88c1053ff076a95",
+        "public/learn-code/distributional-rl/climb.txt": "834acd6e702de1c0796d5748ef0168e1dabcbe3d8f1bed4479a84cb15a1f5e50",
+        "public/learn-code/distributional-rl/data-provenance.md": "1ff8cdab1067becc501c62c7fc619add60b6849fe53d0938913425f3639f3c9e",
+        "public/learn-code/distributional-rl/four-heads.json": "a4b3502cbdfe804abb825d8f41ec112c48264a602b801d8a8b0834c1a226c401",
+        "public/learn-code/distributional-rl/four_heads.py": "03b297869a532f032b563de2538c92d0ea04cbcfe75e07d22ceaf98b4f13e45f",
+        "public/learn-code/distributional-rl/four_heads.txt": "ab0bc7fe25035f12d45959ac9cca1c1b20c3f853f1701430e6b13142b29e77d5",
+        "public/learn-code/distributional-rl/kiln.py": "eaaca0d679e93d1082d472ed0e1d27237440f43ee17efb2b905d7e86b1bc112f",
+        "public/learn-code/distributional-rl/kiln.txt": "af916676b6e3bf76c588606f3c1c9111ff41900e9418e9b5854d6c1b37720d4a",
+        "public/learn-code/distributional-rl/matched.txt": "4e3c3e21185e3295e0135ebc877a3d75aca22ea218c239122960b1530e105c77",
+        "public/learn-code/distributional-rl/means.json": "138d5c72b34d99787e97d8b0b702ec31676596cbbd8f6ee5a0e04bf357eab977",
+        "public/learn-code/distributional-rl/means.txt": "70903e69fa2a5fd7a9b1ef9cd48a35c501c1b2b748ba39ee40cbe6a632cb92a0",
+        "public/learn-code/distributional-rl/quantiles.txt": "1cb3a8e220d795dad80382e1c2aeabed647136ef2eae026ac943d31a369075cc",
+        "public/learn-code/distributional-rl/sampled_updates.py": "4e36e77a37e9c6c4c949d22e2a62c4c669fbd01d14540099e2634b659c85dc32",
+        "public/learn-code/distributional-rl/tail_choice.py": "a6b2f2ab784e9ec48295942f8e0be9178e57961cba2e7d3c5132329a778e4a6c",
+        "public/learn-code/distributional-rl/tail_choice.txt": "5cc29c05dae273331a256254e74a629c716dc0b5c7fbce5a21cae07005392063",
+        "public/learn-code/distributional-rl/test_all.py": "7cfba4949a72752f6e4399646375d32f022b2bc1f2ebcec789d714cedd56a4da"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

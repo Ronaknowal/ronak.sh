@@ -1,0 +1,51 @@
+/* Pond lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in RrlShared.jsx; every colour also has a printed name. */
+
+.rrl-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.rrl-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13.6px, 4.3cqi)); }
+.rrl-lesson .neural-equation .katex-display { margin: .7em 0; }
+.rrl-lesson .rrl-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.rrl-lesson .rrl-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.rrl-lesson .rrl-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.rrl-lesson .rrl-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.rrl-lesson .rrl-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.rrl-lesson .rrl-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.rrl-lesson .rrl-key li::before { content: none; }
+.rrl-lesson .rrl-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.rrl-lesson .rrl-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.rrl-lesson .flow-controls button { min-height: 2.5rem; }
+
+.rrl-lesson .rrl-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.rrl-lesson .rrl-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.rrl-lesson .rrl-table .rrl-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.rrl-lesson .rrl-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.rrl-lesson .rrl-table thead th { color: #b3ada2; }
+.rrl-lesson .rrl-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.rrl-lesson .rrl-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.rrl-lesson .rrl-table li::before { content: none; }
+.rrl-lesson .rrl-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.rrl-lesson .rrl-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.rrl-lesson .rrl-table dt { color: #b3ada2; }
+.rrl-lesson .rrl-table dt::after { content: ':'; }
+.rrl-lesson .rrl-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.rrl-lesson .rrl-more { margin: .6rem 0; line-height: 1.6; }
+.rrl-lesson .rrl-more button,
+.rrl-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.rrl-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.rrl-lesson .neural-equation .katex-display { text-align: left; }
+
+
+/* Programme output wraps instead of scrolling sideways. */
+.rrl-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rrl-lesson .rrl-waiting { color: #b9b9b9; min-height: 6rem; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.rrl-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+.rrl-lesson ol:where(:not([class])) { padding-left: 2.2em; }
+
+
+/* Two or four small pictures side by side where the column allows it. */
+.rrl-lesson .rrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: .6rem 1rem; }
+.rrl-lesson .rrl-pair { grid-template-columns: 1fr 1fr; gap: 0; }

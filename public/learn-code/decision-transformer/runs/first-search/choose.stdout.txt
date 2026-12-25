@@ -1,0 +1,6 @@
+clone                      0.5783 0.5719 0.5706 0.5722  -> {'lr': 0.003, 'updates': 300}
+best-trips clone           0.3935 0.3964 0.3885 0.4029  -> {'lr': 0.003, 'updates': 300}
+number network             0.4485 0.3797 0.3762 0.3306  -> {'lr': 0.003, 'updates': 600}
+sequence clone             0.4126 0.4121 0.4138 0.4184  -> {'lr': 0.001, 'updates': 600}
+transformer                0.2846 0.2556 0.2633 0.2600  -> {'lr': 0.001, 'updates': 600}
+best-trips sequence clone  0.0738 0.0699 0.0713 0.0702  -> {'lr': 0.001, 'updates': 600}

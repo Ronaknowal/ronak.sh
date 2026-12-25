@@ -1,0 +1,13 @@
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """The small tables of the lesson: a mov
+   scrolls: PRE. play NIGHTS nights:
+    view[hand]    = 
+   scrolls: PRE. def credit(q, policy_a, policy_b, a, b):
+   scrolls: PRE. import numpy as np
+
+q = np.array([[6.0, 
+  lab 0: control to drawing at most 108, to the text 79, top of drawing to last control 339; window 1024
+  lab 1: control to drawing at most 234, to the text 224, top of drawing to last control 477; window 1024
+  lab 2: control to drawing at most 161, to the text 153, top of drawing to last control 560; window 1024
+  lab 3: control to drawing at most 108, to the text 79, top of drawing to last control 383; window 1024
+  figures 12 lab states 727 page errors 0 []

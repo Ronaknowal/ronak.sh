@@ -1,0 +1,10 @@
+1. Thompson sampling with different first beliefs, 1000 runs of 2,000 pulls
+   Beta(1, 1) for every route  regret   21.5 (20.4 to 22.7), Market never tried in 0.0% of runs
+   Beta(1, 99) for Market      regret  214.4 (213.4 to 215.5), Market never tried in 99.9% of runs
+   Beta(1, 9) for Market       regret  197.2 (194.4 to 200.0), Market never tried in 44.8% of runs
+
+2. Mean of the final averages over 20,000 runs of 200 pulls (true: 0.5, 0.6, 0.7)
+   equal shares, fixed beforehand  Hill 0.499  Canal 0.599  Market 0.700
+   greedy                          Hill 0.259  Canal 0.347  Market 0.477
+   epsilon 0.1                     Hill 0.453  Canal 0.539  Market 0.656
+   Thompson                        Hill 0.415  Canal 0.529  Market 0.683

@@ -1,0 +1,70 @@
+katex errors 0 leftovers null
+1-better-than-yesterday :: 1. Better than yesterday
+2-answer-everyone-you-have-been :: 2. Answer everyone you have been
+3-one-number-for-strength :: 3. One number for strength
+4-the-part-that-ranks-the-part-that-circles :: 4. The part that ranks, the part that circles
+5-who-should-the-next-opponent-be :: 5. Who should the next opponent be?
+6-grow-the-table :: 6. Grow the table
+7-someone-whose-job-is-to-beat-you :: 7. Someone whose job is to beat you
+8-the-same-with-sampled-days :: 8. The same with sampled days
+9-a-population-that-tunes-itself :: 9. A population that tunes itself
+10-choose-measure-repair :: 10. Choose, measure, repair
+practice :: Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '"""Answer yesterday, the later half of the past, o',
+  'By hand, answering everyone. Plans in the order 3-',
+  '"""Elo by hand, a circle, copies of a weak player,',
+  'Expected score with a lead of 0: 0.500, 100: 0.640',
+  '"""Grow a population: solve the small table, find ',
+  'size  added   true gap  mix on the population\n   1',
+  '"""Learn from sampled days. Two switches: how each',
+  'Tuning, mean gap of the average self over 20 other',
+  '"""Population-based training in a noisy bowl, agai',
+  'Bowl A: curvatures [1, 0.1], noise 1. Loss at the ',
+  '28 plans. Gap of the even draw: 0.321\nBest average'
+]
+/learn/topic/multi-agent-rl-marl
+/learn/topic/generative-adversarial-networks-gan-fundamentals
+/learn-code/self-play/posts.py
+/learn-code/self-play/fictitious_play.py
+/learn-code/self-play/ratings.py
+/learn/topic/landmark-rl-systems-alphago-alphazero-muzero
+/learn-code/self-play/psro.py
+/learn/topic/policy-gradient-methods-reinforce-a2c
+/learn-code/self-play/learn_from_days.py
+/learn/topic/cross-validation-hyperparameter-tuning
+/learn/topic/automl-neural-architecture-search-nas
+/learn-code/self-play/pbt.py
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn-code/self-play/six_scouts.py
+https://arxiv.org/abs/1901.08106
+https://arxiv.org/abs/2004.09468
+https://arxiv.org/abs/1711.09846
+https://arxiv.org/abs/1412.4840
+https://arxiv.org/abs/1603.01121
+https://arxiv.org/abs/1711.00832
+https://arxiv.org/abs/1806.02643
+https://doi.org/10.1038/s41586-019-1724-z
+https://doi.org/10.1126/science.aar6404
+https://arxiv.org/abs/1912.06680
+https://arxiv.org/abs/1710.03748
+https://arxiv.org/abs/1807.01281
+/learn-code/self-play/README.md
+/learn-code/self-play/data-provenance.md
+/learn/topic/safe-rl-constrained-mdps
+bad filenames []
+original … with twenty: a copy shares the weight of its original, and the original had none. The pric
+original … y shares the weight of its original, and the original had none. The price is that three pl
+freeze … he gap inside is not the true gap (section 5)freeze the policy and train an opponent from 
+freeze … stepsTo measure the gap of a trained policy, freeze it and train a fresh opponent against 
+lower … nner has the higher average in 69 pairs, the lower one in 24, and in 12 the averages are t
+lower … nd never touch its settings.Loss at the end, lower is better. The bowl has curvatures 1 an
+lower … veral times. What the best of them wins is a lower limit: a better opponent might win more
+lower … y against the frozen newest version, gives a lower limit of its gap. And the next log shou
+left … f a match. So subtract that, and see what is left:win(i,j)=​ranksavgi​−avgj​​​+circlesthe 
+left … th bothAfter 60 climbs, the pool has no hole left in 54.7% of the runs with a main exploit
+left … each learner its own. If the first range had left out the good step sizes, it might help; 
+words 9258

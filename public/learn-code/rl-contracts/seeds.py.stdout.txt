@@ -1,0 +1,4 @@
+one seed, then plain resets: [4, 3, 3, 4, 2, 3, 4, 1, 0, 1]
+the same seed every time:    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+environment seeds shared by run 0 and run 1: 7 of 8
+shared after SeedSequence(run).spawn(8):     0 of 8

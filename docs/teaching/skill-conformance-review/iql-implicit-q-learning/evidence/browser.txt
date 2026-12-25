@@ -1,0 +1,96 @@
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """The leaning mean: the number that mak
+   scrolls: PRE. """What V is worth: the expectile agains
+   scrolls: PRE. draw lines (obs, action, reward, next_ob
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+   scrolls: PRE. import barrel
+from barrel import STORE, 
+  lab 0: control to drawing at most 108, to the text 79, top of drawing to last control 288; window 844
+  lab 1: control to drawing at most 183, to the text 177, top of drawing to last control 312; window 844
+  lab 2: control to drawing at most 108, to the text 79, top of drawing to last control 368; window 844
+  lab 3: control to drawing at most 205, to the text 199, top of drawing to last control 476; window 844
+  figures 11 lab states 173 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. draw lines (obs, action, reward, next_ob
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+   scrolls: PRE. import barrel
+from barrel import STORE, 
+  lab 0: control to drawing at most 215, to the text 158, top of drawing to last control 435; window 844
+  lab 1: control to drawing at most 415, to the text 403, top of drawing to last control 587; window 844
+  lab 2: control to drawing at most 251, to the text 194, top of drawing to last control 554; window 844
+  lab 3: control to drawing at most 544, to the text 483, top of drawing to last control 860; window 844
+  figures 11 lab states 173 page errors 0 []
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """The leaning mean: the number that mak
+   scrolls: PRE. """What V is worth: the expectile agains
+   scrolls: PRE. draw lines (obs, action, reward, next_ob
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+   scrolls: PRE. import barrel
+from barrel import STORE, 
+  lab 0: control to drawing at most 108, to the text 79, top of drawing to last control 288; window 1024
+  lab 1: control to drawing at most 137, to the text 131, top of drawing to last control 266; window 1024
+  lab 2: control to drawing at most 108, to the text 79, top of drawing to last control 368; window 1024
+  lab 3: control to drawing at most 159, to the text 153, top of drawing to last control 429; window 1024
+  figures 11 lab states 173 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. """The leaning mean: the number that mak
+   scrolls: PRE. draw lines (obs, action, reward, next_ob
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+   scrolls: PRE. import barrel
+from barrel import STORE, 
+  lab 0: control to drawing at most 215, to the text 158, top of drawing to last control 575; window 1024
+  lab 1: control to drawing at most 366, to the text 354, top of drawing to last control 625; window 1024
+  lab 2: control to drawing at most 215, to the text 158, top of drawing to last control 736; window 1024
+  lab 3: control to drawing at most 410, to the text 398, top of drawing to last control 951; window 1024
+  figures 11 lab states 173 page errors 0 []
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """The leaning mean: the number that mak
+   scrolls: PRE. """What V is worth: the expectile agains
+   scrolls: PRE. """The press house: two half-trips in on
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+  lab 0: control to drawing at most 37, to the text 8, top of drawing to last control 217; window 900
+  lab 1: control to drawing at most 137, to the text 131, top of drawing to last control 266; window 900
+  lab 2: control to drawing at most 37, to the text 8, top of drawing to last control 297; window 900
+  lab 3: control to drawing at most 66, to the text 60, top of drawing to last control 336; window 900
+  figures 11 lab states 173 page errors 0 []
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. """The leaning mean: the number that mak
+   scrolls: PRE. draw lines (obs, action, reward, next_ob
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. import torch
+
+def losses(v, q, q_slow, p
+   scrolls: PRE. def run(q_values, action, terminated=Fal
+   scrolls: PRE. import barrel
+from barrel import STORE, 
+  lab 0: control to drawing at most 215, to the text 158, top of drawing to last control 575; window 900
+  lab 1: control to drawing at most 274, to the text 262, top of drawing to last control 532; window 900
+  lab 2: control to drawing at most 215, to the text 158, top of drawing to last control 736; window 900
+  lab 3: control to drawing at most 410, to the text 398, top of drawing to last control 951; window 900
+  figures 11 lab states 173 page errors 0 []

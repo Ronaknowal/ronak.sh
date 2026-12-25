@@ -1,0 +1,14 @@
+u     tanh(u)   slope that is left
+0    0.00000    1.00000
+1    0.76159    0.41997
+2    0.96403    0.07065
+3    0.99505    0.00987
+5    0.99991    0.00018
+
+updates until |a| is at most 0.5
+start u      1    2    3      4
+tanh        13    84   531 3,764
+inverted     5     8     8     8
+
+spread of the speed after 20 pushes of spread 1
+  independent 4.5   correlation 0.85 between neighbours 13.2

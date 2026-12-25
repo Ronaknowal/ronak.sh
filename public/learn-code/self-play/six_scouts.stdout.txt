@@ -1,0 +1,6 @@
+28 plans. Gap of the even draw: 0.321
+Best average: 2-2-2, 0.321. Beaten by 3-3-0, 3-0-3, 0-3-3
+One third each on 4-0-2, 2-4-0, 0-2-4: gap 0.000
+Answering everyone, 1,000 rounds, 50 runs: gap 0.032 (lowest 0.025, highest 0.037)
+Growing a population, 50 runs: 7 to 20 plans; the gap rose at some step in 50
+Rated above every plan that beats it: 2-2-2, by 83 points or more

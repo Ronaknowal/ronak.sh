@@ -1,0 +1,13 @@
+Regret after 2,000 pulls (1,000 runs, 95% interval), and the share of the second batch that goes to one route
+rule                     reports every 1            reports every 10           reports every 50           reports every 200          second batch at 200
+bonus 0.50                 20.5 (19.1 to 22.0)        21.5 (20.6 to 22.5)        27.5 (26.8 to 28.1)        41.4 (40.4 to 42.5)      100%
+counting bonus 0.50        20.5 (19.1 to 22.0)        21.2 (19.8 to 22.7)        20.8 (20.1 to 21.6)        28.8 (28.2 to 29.4)      91%
+bonus 1.41                 70.1 (69.3 to 70.8)        71.9 (71.2 to 72.7)        77.1 (76.3 to 77.8)        96.8 (96.1 to 97.5)      100%
+counting bonus 1.41        70.1 (69.3 to 70.8)        70.5 (69.7 to 71.2)        70.4 (69.7 to 71.2)        70.3 (69.6 to 71.1)      75%
+Thompson                   21.9 (20.8 to 23.1)        21.9 (20.9 to 23.0)        22.6 (21.8 to 23.4)        31.4 (30.8 to 32.1)      82%
+epsilon 0.10               40.7 (38.3 to 43.3)        37.1 (35.1 to 39.4)        36.1 (34.3 to 37.9)        43.2 (42.1 to 44.4)      93%
+
+Reports every 200 pulls, differences on the same runs (95% interval)
+   counting bonus 0.50 minus bonus 0.50: -12.6 (-13.5 to -11.8)
+   Thompson minus bonus 0.50: -10.0 (-10.9 to -9.1)
+   counting bonus 0.50 minus Thompson: -2.6 (-3.0 to -2.3)

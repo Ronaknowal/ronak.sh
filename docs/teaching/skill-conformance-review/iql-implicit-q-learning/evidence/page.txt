@@ -1,0 +1,79 @@
+katex errors 0 leftovers null
+1-two-half-trips :: 1. Two half-trips
+2-a-mean-that-leans :: 2. A mean that leans
+3-two-fits-no-maximum :: 3. Two fits, no maximum
+4-what-v-is-worth :: 4. What V is worth
+5-luck-is-not-a-choice :: 5. Luck is not a choice
+6-clone-what-turned-out-well :: 6. Clone what turned out well
+7-the-dial-and-the-length-of-the-join :: 7. The dial and the length of the join
+8-the-method-as-it-is-run :: 8. The method as it is run
+9-measured :: 9. Measured
+10-published-results-and-going-online :: 10. Published results, and going online
+11-choose-check-repair :: 11. Choose, check, repair
+12-practice :: 12. Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '"""The leaning mean: the number that makes a lopsi',
+  'values 0, 1, 5         0.2    0.5    0.6    0.7   ',
+  '"""What V is worth: the expectile against the best',
+  '300 random cases, largest gap between the two: bel',
+  '"""The press house: two half-trips in one notebook',
+  'press, one step of improvement: 0.818    press, be',
+  '"""The barrel: store it month after month, or sell',
+  '"""IQL on a table: two fits, then weighted cloning',
+  'exact shares of the writers. Choices for months 0 ',
+  '"""Luck is not a choice: one lopsided fit for ever',
+  'choices for months 0 to 7: S sells, > stores, F go',
+  'draw lines (obs, action, reward, next_obs, termina',
+  '"""IQL with networks: V leans, Q averages, and the',
+  '1353 lines; cut into a month that no line leaves: ',
+  'tau_V 0.5, 20 notebooks of 1,000 barrels\n  table  ',
+  'import torch\n\ndef losses(v, q, q_slow, policy, bat',
+  'import torch\n\ndef losses(v, q, q_slow, policy, bat',
+  'def run(q_values, action, terminated=False, trunca',
+  'import barrel\nfrom barrel import STORE, Barrel\n\ncl'
+]
+/learn/topic/offline-rl-conservative-q-learning-cql
+/learn/topic/q-learning-sarsa
+/learn/topic/distributional-rl-c51-qr-dqn-iqn
+/learn-code/iql/expectile.py
+/learn/topic/partial-observability-belief-states-recurrent-policies
+/learn-code/iql/odds_rule.py
+/learn-code/iql/press_house.py
+/learn/topic/baselines-advantage-estimation-gae
+/learn/topic/sac-soft-actor-critic-maximum-entropy-rl
+/learn-code/iql/barrel.py
+/learn-code/iql/table_iql.py
+/learn-code/iql/one_fit.py
+/learn-code/iql/iql.py
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn/topic/decision-transformer-sequence-modeling-for-rl
+/learn/topic/inverse-rl-imitation-learning-gail-dagger-bc
+https://arxiv.org/abs/2110.06169
+https://arxiv.org/abs/2304.10573
+https://arxiv.org/abs/2106.08909
+https://github.com/ikostrikov/implicit_q_learning
+https://arxiv.org/abs/1911.03245
+https://arxiv.org/abs/1910.00177
+https://arxiv.org/abs/2006.09359
+https://arxiv.org/abs/2210.07105
+https://arxiv.org/abs/2303.05479
+https://arxiv.org/abs/2406.09329
+/learn-code/iql/README.md
+/learn-code/iql/data-provenance.md
+bad filenames []
+original … iles as Risk Measures. We could not open the original.Brandfonbrener and colleagues (2021)
+lower … all months in 20 of 20 notebooks, at the two lower levels in 14 of 20 each. The untrained 
+lower … e mazes, IQL starts higher than CQL and ends lower. On the hand tasks CQL does not get goi
+lower … worsehow many tries the chosen actions have; lower the sharpness before the levelMost weig
+lower … e report hold? (d) Two repairs are proposed: lower the sharpness to 0.3, or take out actio
+lower … . So the count of tries repairs it here. The lower sharpness only softens it.7. Build: two
+left … n, both fits agree, because there is no luck left.pythonpress_house.pyCopyDownloadOutputpr
+left … ar −1 and near +1, for example a turn to the left or to the right around a tree. A policy 
+left … utCopyDownloadRead the choices from right to left. At 0.5, one step of improvement, only m
+left …  also clones good luck.Because 100 notebooks left the gate and IQL unsettled, we added thr
+left …  same?This part belongs to section 8. If you left that out, go on at “A second world”. It 
+pilot … a real user of a notebook does not have. And pilot runs on other notebooks had already tol
+words 9296

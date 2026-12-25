@@ -1,0 +1,13 @@
+One walk's estimate of the gradient, (return - baseline) x score
+baseline            average  variance
+0                    0.5625     44.64
+10                   0.5625      8.07
+the value, 13.25     0.5625      4.27
+the best, 14.75      0.5625      3.84
+20                   0.5625      9.01
+30                   0.5625     47.45
+
+Baselines that cheat
+knows the action:       average 0.0000
+fitted to this walk:    average 0.0000
+the part that was lost: 0.5625

@@ -1,0 +1,13 @@
+ok test_no_look_ahead
+ok test_present_only_control
+ok test_return_to_go
+ok test_loop_subtracts_the_same_way
+ok test_without_number_the_number_does_nothing
+ok test_exact_score_against_played_evenings
+ok test_step_and_notebook_agree
+ok test_drawn_notebook_follows_the_exact_law
+ok test_known_values
+ok test_torn_page_is_refused
+ok test_learners_do_not_see_the_writer
+ok test_one_run_repeats
+ok test_summaries

@@ -1,0 +1,5 @@
+94 sweeps
+evaluation return, 1,000 episodes: -140.0
+best torque minus worst torque, mean over 3,000 states: 8.4
+spread of the best value over the states: 47.3
+share of states in which the best torque is at the limit: 0.90

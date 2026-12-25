@@ -1,0 +1,8 @@
+From 5-0-0 against 2-2-1: 5-0-0 (-1) then 4-0-1 (0) then 3-0-2 (1)
+Starts that find a plan which beats 2-2-1: 16 of 21
+The same count for every main plan: from 13 to 20
+Share of 2,100 runs with a gap of 0, after 10, 20, 40, 60 climbs; largest gap at the end
+  main player only          0.0%   0.0%   0.0%   0.0%   1.00   after 60: 0 of 2100 (0.0 to 0.2%)
+  with a main exploiter    25.6%  46.3%  53.8%  54.7%   1.00   after 60: 1149 of 2100 (52.6 to 56.9%)
+  with a league exploiter  43.1%  92.1%  99.8% 100.0%   0.00   after 60: 2100 of 2100 (99.8 to 100.0%)
+  with both                31.1%  76.7%  96.0%  98.5%   0.33   after 60: 2068 of 2100 (97.9 to 99.0%)

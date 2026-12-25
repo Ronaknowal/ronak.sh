@@ -1,0 +1,2 @@
+27 runs; chance that the hedge opens, by their counts: 0.088 to 0.108
+lines of the shortest way (16) that were never written: at least 1, median 8, at most 15

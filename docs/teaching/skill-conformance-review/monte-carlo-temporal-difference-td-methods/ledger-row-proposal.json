@@ -1,0 +1,50 @@
+{
+  "topicId": "monte-carlo-temporal-difference-td-methods",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/monte-carlo-temporal-difference-td-methods/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T17:39:21.675784+00:00",
+      "manuscript": "src/learn/data/topics/mc-td.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/monte-carlo-td-reading-flow/MctFigures.jsx",
+      "files": {
+        "src/learn/data/topics/mc-td.jsx": "c24916a6c63ac31d990a0fc1a9b29017effc9cf3e8c9bc792a2dd7e31bccfa63",
+        "src/learn/components/lesson-labs/monte-carlo-td-reading-flow/MctShared.jsx": "de109d97a06151d5190b8079d62e1ffbf1a51db0ba98d8b8b5bb74e23579c573",
+        "src/learn/components/lesson-labs/monte-carlo-td-reading-flow/MctFigures.jsx": "32a8764e9edebcbe2071f2a2234d3a92bc5dbadd10815fae8998a4f22ff6e985",
+        "src/learn/components/lesson-labs/monte-carlo-td-reading-flow/MctLabs.jsx": "1a12a0870126e03a435ad9e6a1f3bf37ddd9a3915ac7de2696fdd291b2aed995",
+        "src/learn/components/lesson-labs/monte-carlo-td-reading-flow/mct-reader.css": "078683625a9dedc063d6864aa90495d2b50ce7bdb005bae362169e8c143ad900",
+        "src/learn/data/mc-td-model.js": "b4528d354753ffb51ef2c0c737ccc324138135a7cbddba36d2b0a969ce754edc",
+        "src/learn/data/mc-td-results.js": "651a01dc12981f72afb7a80e3a761eb38cfacc486b6a813f9f91a28428418664",
+        "public/learn-code/mc-td/README.md": "dde29fb804324d869e467773fa77420fdf9da1de2eb3dca62deff2aa39a18308",
+        "public/learn-code/mc-td/batch_answers.json": "3540abe84cf182e43bdc942617fbd6bfd19a163419531b4e5a1e0b214c998c69",
+        "public/learn-code/mc-td/batch_answers.py": "bfcd5a5146a0b31fa77d7ba4d507c0145fe8257807a3804f48dbc2cc0811799a",
+        "public/learn-code/mc-td/batch_answers.txt": "b7f0071e7ef00768f06d99c19ed8f4ceb5de3e65cb33433337483d28e8b46c14",
+        "public/learn-code/mc-td/courier_grid.py": "544412e2c40297f76484f0268199dc57e857477f7a28fd8791abb3ca2c88e76b",
+        "public/learn-code/mc-td/data-provenance.md": "cced731756db7d3b659fb83c5fb842fce03ae244006c5213f088d928922f732d",
+        "public/learn-code/mc-td/first_visit.json": "bf72ba328ce5b977e35e432902bbe31a97c9a5f04edeba7ba085fd312fbac552",
+        "public/learn-code/mc-td/first_visit.py": "22b1d084b7f104d92140ad1f2d00aa1f1d7a29eefdf285caa41240dc1a82dc6b",
+        "public/learn-code/mc-td/first_visit.txt": "2be3945b5dc3a475107d4a9ed445b150c5ef405388ab028c913545e824a9752f",
+        "public/learn-code/mc-td/learning_curves.json": "781902ced9bb00f9bc417a068bc21bada3b8f393e21624bc861e9b6bf3e54b3a",
+        "public/learn-code/mc-td/learning_curves.py": "70030c6fa25eb35439f53f197b03ab49fee17c6f32c680864f8f6a9e124e2596",
+        "public/learn-code/mc-td/learning_curves.tuning.json": "3707e0fad3b6c5b07b99705ec85472eed34ccc4d24d019f4b172b0acf73c7a28",
+        "public/learn-code/mc-td/learning_curves.txt": "ec7d9e640cc2e74f164200929263175b95da1214a643c59f8611740b4df25220",
+        "public/learn-code/mc-td/look_ahead.py": "66ab4b67e9aaef95b58bce151b604692a9931e89b0e33ff946f3f0bd75ada388",
+        "public/learn-code/mc-td/look_ahead.txt": "a5929ebd5a4c8d353601e9d24c43260336c222742658d55016dd4fa9f71be023",
+        "public/learn-code/mc-td/predict.py": "24b8d0f2cf0fa68223928ed4e8caff1dd18544c54c39df76a780aacf13891051",
+        "public/learn-code/mc-td/predict.txt": "e7aa31dc54b4fb7375724702f4693ea8371c6899af316894a881f746a3d65829",
+        "public/learn-code/mc-td/step_sizes.json": "a5c5360ea7599653df57a0d728cf24f850f7e342ee3e2054c64155f213a679cf",
+        "public/learn-code/mc-td/step_sizes.py": "6c9ecab30a6b51d368707468409a662475baef6176282cdb516567e038659296",
+        "public/learn-code/mc-td/step_sizes.txt": "e1bd23fefc774aca12fdb24a4a3929187b252e7ed3b031f2fdce23b560601fe0",
+        "public/learn-code/mc-td/test_predict.py": "53054678f93ca8ff9244a6d082368ffe73da6dd36c46fe50b17e2e794fde88ca",
+        "public/learn-code/mc-td/worlds.py": "30ec875125608e41f614a49a3d832c71c06cb587bcbf3612c8203ba4baf2f17f",
+        "public/learn-code/mc-td/worlds.txt": "4487f3da0e2a86a7e2ed97f33a5b51b5da1b7ef0bd4cd58c3f798e7efd273cb4"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

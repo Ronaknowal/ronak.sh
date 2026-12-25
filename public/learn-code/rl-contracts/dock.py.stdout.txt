@@ -1,0 +1,22 @@
+best action values, planks 0 to 4 (left, stay, right)
+[[46.43 46.43 48.87]
+ [46.43 48.87 51.44]
+ [48.87 51.44 54.15]
+ [51.44 54.15 57.  ]
+ [54.15 60.   30.  ]]
+
+limit  cut share  smaller gamma   load   board  learned at plank 4
+    4      0.178          0.781   26.4    30.0  board
+    6      0.112          0.844   28.3    30.0  board
+   11      0.057          0.896   29.9    30.0  board
+   12      0.052          0.901   30.3    30.0  load
+   20      0.029          0.922   38.7    30.0  load
+   50      0.008          0.942   52.1    30.0  load
+
+steps left: value on planks 0 to 4
+1 [ 0  0  0  0 30]
+2 [ 0  0  0 30 33]
+3 [ 0  0 30 33 36]
+4 [ 0 30 33 36 39]
+5 [30 33 36 39 42]
+6 [33 36 39 42 45]

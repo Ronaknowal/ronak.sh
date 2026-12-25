@@ -1,0 +1,4 @@
+corridor of 6 cells: far end first 7 sweeps, exit first 2 sweeps, values ['-1', '-2', '-3', '-4', '-5', '-6']
+open map, 400 states, solved from zero: 36,400 backups
+slow cell far corner: sweeps 2,400 backups, queue 21; largest error 0.0000 and 0.0000; values that moved by 0.001 or more: 1
+slow cell beside the exit: sweeps 24,000 backups, queue 57,047; largest error 0.0001 and 0.0007; values that moved by 0.001 or more: 399

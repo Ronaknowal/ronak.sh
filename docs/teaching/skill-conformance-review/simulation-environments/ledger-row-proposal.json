@@ -1,0 +1,54 @@
+{
+  "topicId": "simulation-environments",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/simulation-environments/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T14:52:52.368120+00:00",
+      "manuscript": "src/learn/data/topics/sim-envs.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/sim-envs-reading-flow/SimFigures.jsx",
+      "files": {
+        "src/learn/data/topics/sim-envs.jsx": "20ec47abb9b7437207489419d21fb6a78018afa7ff16c3c4b345dee72f664bf3",
+        "src/learn/components/lesson-labs/sim-envs-reading-flow/SimShared.jsx": "476f846868d8eed6b48778b840f5664725ebc8cffb5c7e46e87be108dc8453f8",
+        "src/learn/components/lesson-labs/sim-envs-reading-flow/SimFigures.jsx": "9a1ba63181a4be13847355e389e42381f21fed49320c27cac38fd001b7cbbca7",
+        "src/learn/components/lesson-labs/sim-envs-reading-flow/SimLabs.jsx": "27c4fb828089ee370dd0f9772f60d7adc95064a9ac39a99a35710497038aa9c9",
+        "src/learn/components/lesson-labs/sim-envs-reading-flow/sim-envs-reader.css": "e673611df0ddfcebf6073e28b25357cd96b6851d8a7bfe59cabd6cccb64c7090",
+        "src/learn/data/sim-envs-models.js": "5089ae781819a7c61f03ae1332c7a6d919e982963721fa4eb89329b0054d5173",
+        "src/learn/data/sim-envs-results.js": "f2599c7241b04532f743f72ee4e2fd1e86b32cabc01205fa4a77f1900155fa04",
+        "public/learn-code/sim-envs/README.md": "b0877a8c4cc4f285975febb88d67c1336b1ff7a95a293d4f2a8d32a41c8a692a",
+        "public/learn-code/sim-envs/bounce.py": "ead348eb07c0589c0b0063300698f42933568381909fb2b1812c3eed8e6d9d6f",
+        "public/learn-code/sim-envs/bounce.py.stdout.txt": "5c4067bbd1a4a36a1bd3fea06fe19da0407e2d74050f53c6b8fe01ee8f69ffe4",
+        "public/learn-code/sim-envs/clocks.csv": "95b3390e2a91923c2f973b438e28c61a24171f9d781f3a0428406b4eb18ae02e",
+        "public/learn-code/sim-envs/clocks.py": "7a2c074aa16d081e079c2195128bf98b0d61841685c8e43097bf8322d86270d5",
+        "public/learn-code/sim-envs/clocks.py.stdout.txt": "99ff2edff9465cce4e571d94058ab0fe4da1d06df2a5e3d2e29c0878aabe3411",
+        "public/learn-code/sim-envs/data-provenance.md": "4d239a5fd931b91ab6f9bf54ecd296108a42e9de30eb41590c0dfc6f9b54eac2",
+        "public/learn-code/sim-envs/drag_and_ceiling.py": "d91180399eb8960cf99673748ef1ce5cfcf06b6e19be79768be59f9cd043f364",
+        "public/learn-code/sim-envs/drag_and_ceiling.py.stdout.txt": "89bf9ce2eb5b90f19a94ec07f10e8784f9f8c923315a12dd696974d50d276d3b",
+        "public/learn-code/sim-envs/free_fall.py": "08135e3b6d5dde3441c418a64a1fca382cf8c5fadbad501fe4d00851f15e2a52",
+        "public/learn-code/sim-envs/free_fall.py.stdout.txt": "6606259dc9e9c8b621acc00388f1bde9e96125332f7b05234096dd62bddc14ec",
+        "public/learn-code/sim-envs/gymnasium_route.py": "d004b878938760321f561d63bf14f4cf6d84ee1dbce39b7eaebb03b6323f10d2",
+        "public/learn-code/sim-envs/paddle_ball.py": "4e838a5bbb09473485d62e28af3b1237c2ca3aa21912f13f5a5b6dcc1abac65d",
+        "public/learn-code/sim-envs/soft_and_hard.py": "2e97a9475ed27b7663c4a2a4e2602532551367c4f651cc8a16dc1c5ed138c262",
+        "public/learn-code/sim-envs/soft_and_hard.py.stdout.txt": "a5e6286cf0a779fa5ef2d74098029e30bbfc995c8ee7c4244596691270d094c7",
+        "public/learn-code/sim-envs/stack_and_slide.py": "8ae012a23822dbb68005226a72375be6cf4e3d0b71cda88a3399593a48c23082",
+        "public/learn-code/sim-envs/stack_and_slide.py.stdout.txt": "f97dc6a97e13da8dc90e0edf00d51e045ea46696787815597d55b2cfefda5293",
+        "public/learn-code/sim-envs/test_paddle_ball.py": "97d91c7323518cd1e90db097760428592ed447364e4a7261430877867386567c",
+        "public/learn-code/sim-envs/test_paddle_ball.py.stdout.txt": "cc32d49f0b8f975ae8d8e1ce3bb712d8aa87327071c7cbe8a3baa4d266d866d9",
+        "public/learn-code/sim-envs/throughput.py": "79b3a8e3f6826ffde765e9dd5d1b5c8bc01aabe3cc75eaf169c25a5dba17c0af",
+        "public/learn-code/sim-envs/throughput.py.card.stdout.txt": "504813ed414b931d0e341279998ea06203218903d0806fec786ae3bf193f75fe",
+        "public/learn-code/sim-envs/throughput.py.stdout.txt": "07610a94f1beb977fb0cfc1b2e7339f89beb0d35e06976594c52f4af7ce6d097",
+        "public/learn-code/sim-envs/tuned_in_simulation.csv": "166439b54385944d4264f0963b63bf786e49c125c6dabed37d7043f85064f73e",
+        "public/learn-code/sim-envs/tuned_in_simulation.py": "af627fd66388f21215d428e9a51547f3704300677ada0123cb8e2fa848a42cad",
+        "public/learn-code/sim-envs/tuned_in_simulation.py.stdout.txt": "8561a66dce855ae55aab34819dfa1e1d1514cfb0e1eb0bcf8e73bd56de1c7224",
+        "public/learn-code/sim-envs/two_checks.py": "49d352d64d34ba9c89d9e5a82f5e50b64d78a47885cbce52d128835eb6fd49bf",
+        "public/learn-code/sim-envs/two_checks.py.stdout.txt": "c2e3baa4469164cd9431768a3d3937832c57c695338d9249010f2479014f0c99"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

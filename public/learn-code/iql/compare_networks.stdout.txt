@@ -1,0 +1,12 @@
+tau_V 0.5, 20 notebooks of 1,000 barrels
+  table                joined  0 of 20 (0% to 17%)   mean V(0)  0.80
+  networks, trained    joined  0 of 20 (0% to 17%)   mean V(0)  0.79   minus the table -0.01 (-0.05 to +0.02), largest distance 0.21
+  networks, untrained  joined  0 of 20 (0% to 17%)   mean V(0) -0.15   minus the table -0.95 (-1.72 to -0.23), largest distance 4.61
+tau_V 0.9, 20 notebooks of 1,000 barrels
+  table                joined  3 of 20 (3% to 38%)   mean V(0)  1.07
+  networks, trained    joined  3 of 20 (3% to 38%)   mean V(0)  1.06   minus the table -0.01 (-0.08 to +0.05), largest distance 0.44
+  networks, untrained  joined  0 of 20 (0% to 17%)   mean V(0) -0.15   minus the table -1.22 (-2.00 to -0.49), largest distance 4.82
+tau_V 0.99, 20 notebooks of 1,000 barrels
+  table                joined 20 of 20 (83% to 100%)   mean V(0)  2.09
+  networks, trained    joined 20 of 20 (83% to 100%)   mean V(0)  2.08   minus the table -0.00 (-0.04 to +0.02), largest distance 0.29
+  networks, untrained  joined  0 of 20 (0% to 17%)   mean V(0) -0.15   minus the table -2.23 (-3.01 to -1.52), largest distance 5.78

@@ -1,0 +1,39 @@
+Test 1. Mean next push. Past of a weak machine / of a strong one / share kept (strong : weak)
+  clearly softer: by at least a fifth and by at least 0.05 of a full push
+  counting exactly would give one third as much for a machine three times as strong
+  sorting rule   1.00 / 0.49 / 0.49
+  C2    weak    0.42  0.32  0.25  0.35  0.35  0.42  0.39  0.47  0.28  0.25
+        strong  0.21  0.09  0.15  0.20  0.06  0.16  0.16  0.34  0.06  0.03
+        softer after the strong past in 10 of 10 runs; clearly softer in 10
+  C300  weak    0.39  0.33  0.36  0.31  0.25  0.34  0.36  0.35  0.39  0.40
+        strong  0.27  0.42  0.24 -0.01  0.18  0.14  0.11  0.02  0.07  0.36
+        softer after the strong past in 9 of 10 runs; clearly softer in 8
+  C     weak    0.27  0.37  0.14  0.21  0.12  0.25  0.19  0.10  0.18  0.31
+        strong  0.41  0.61  0.13  0.15  0.17  0.17  0.17  0.09  0.14  0.38
+        softer after the strong past in 6 of 10 runs; clearly softer in 2
+  G2    weak    0.35  0.17  0.18  0.07  0.12  0.13  0.12  0.07  0.32  0.23
+        strong  0.35  0.17  0.18  0.07  0.12  0.13  0.12  0.07  0.32  0.23
+        softer after the strong past in 0 of 10 runs; clearly softer in 0
+  untrained: largest change 0.003
+
+Test 2. Same looks (a tray at rest since the start, so nothing was felt yet); the last two pushes were 0 or 0.8
+  C2    after 0    0.82  0.58  0.66  0.60  0.74  0.63  0.52  0.69  0.64  0.93
+        after 0.8 -0.16 -0.08 -0.27 -0.14 -0.38  0.02 -0.12  0.12 -0.26 -0.46
+        clearly softer with pushes under way in 10 of 10 runs
+  C300  after 0    0.66  0.67  0.58  0.67  0.68  0.73  0.56  0.56  0.65  0.74
+        after 0.8 -0.14 -0.12 -0.14 -0.26 -0.19 -0.13 -0.03  0.03  0.05 -0.24
+        clearly softer with pushes under way in 10 of 10 runs
+  C     after 0    0.64  0.78  0.55  0.53  0.57  0.58  0.64  0.56  0.64  0.55
+        after 0.8 -0.13 -0.11 -0.27 -0.29 -0.20 -0.03 -0.33 -0.23 -0.28 -0.25
+        clearly softer with pushes under way in 10 of 10 runs
+  G2    after 0    0.71  0.66  0.63  0.74  0.69  0.69  0.71  0.76  0.75  0.67
+        after 0.8 -0.49 -0.23 -0.21 -0.39 -0.56 -0.23 -0.30 -0.34 -0.13 -0.15
+        clearly softer with pushes under way in 10 of 10 runs
+
+Test 3. Play the 200 inside machines, but show the policy a frozen memory of looks (every past look = the newest)
+  C2    works on, own memory      94   98   92   94   96   96   96   88   94   89
+        works on, frozen looks    83   74   80   82   76   76   80   72   80   51
+  C300  works on, own memory      95   94   94   96   94   95   96   96   94   90
+        works on, frozen looks    80   76   80   74   80   77   79   74   74   79
+  C     works on, own memory      88   90   82   84   78   82   86   78   85   83
+        works on, frozen looks    75   75   75   76   70   74   80   70   78   82

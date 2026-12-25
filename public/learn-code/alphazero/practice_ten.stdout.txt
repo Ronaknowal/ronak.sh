@@ -1,0 +1,21 @@
+8093 positions, 4439 decision positions; true results of the first moves [0 1 0 1]
+4 simulations a round
+   round 0: share_best 0.677, lost from the empty board 2, after two discs 0.938
+   round 1: share_best 0.809, lost from the empty board 2, after two discs 0.875
+   round 2: share_best 0.920, lost from the empty board 2, after two discs 0.688
+   round 3: share_best 0.935, lost from the empty board 2, after two discs 0.625
+   round 4: share_best 0.946, lost from the empty board 2, after two discs 0.562
+   round 5: share_best 0.949, lost from the empty board 1, after two discs 0.531
+   round 6: share_best 0.953, lost from the empty board 1, after two discs 0.531
+   round 7: share_best 0.953, lost from the empty board 1, after two discs 0.531
+   round 8: share_best 0.954, lost from the empty board 1, after two discs 0.469
+16 simulations a round
+   round 0: share_best 0.677, lost from the empty board 2, after two discs 0.938
+   round 1: share_best 0.967, lost from the empty board 2, after two discs 0.500
+   round 2: share_best 0.994, lost from the empty board 0, after two discs 0.219
+   round 3: share_best 0.998, lost from the empty board 0, after two discs 0.156
+   round 4: share_best 0.999, lost from the empty board 0, after two discs 0.000
+   round 5: share_best 0.999, lost from the empty board 0, after two discs 0.000
+   round 6: share_best 0.999, lost from the empty board 0, after two discs 0.000
+   round 7: share_best 0.999, lost from the empty board 0, after two discs 0.000
+   round 8: share_best 0.999, lost from the empty board 0, after two discs 0.000

@@ -1,0 +1,2 @@
+Pendulum: random torque -1204, no torque -1178, hand rule -146
+four rooms: random actions -33.83, doing nothing -6.43, best -k*s rule -1.61

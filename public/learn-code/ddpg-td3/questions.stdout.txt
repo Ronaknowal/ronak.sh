@@ -1,0 +1,25 @@
+runs that beat doing nothing (-5.43 or better)
+  blur0: ddpg 10 of 10, td3 10 of 10
+  blur1: actor-and-copies-every-2 9 of 10, actor-every-2 9 of 10, ddpg 9 of 10, half-actor-step 10 of 10, smaller-of-two 8 of 10, smoothing 8 of 10, td3 10 of 10, td3 at step 0.003 7 of 10
+  blur2: ddpg 3 of 10, td3 5 of 10
+1 return, TD3 against DDPG
+  blur0: -2.77 against -2.63, difference -0.14 [-1.29, 1.23]
+  blur1, td3 at step 0.0001: -3.80 against -3.90, difference 0.11 [-0.89, 1.15]
+  blur1, td3 at step 0.003: -4.47 against -3.90, difference -0.57 [-1.98, 0.92]
+  blur2: -5.74 against -6.43, difference 0.68 [-2.06, 2.82]
+2 smaller of two against DDPG, blur1
+  level: -0.78 against 0.05, difference -0.83 [-1.49, 0.05]
+  added error: 0.31 against 0.22, difference 0.09 [0.01, 0.21]
+3 return, actor every 2nd against half the actor's step, blur1
+  return: -3.94 against -3.80, difference -0.14 [-1.26, 1.13]
+4 return, actor and copies every 2nd against actor every 2nd, blur1
+  return: -4.07 against -3.94, difference -0.14 [-1.26, 0.88]
+5 DDPG runs with an added error above 0
+  blur0 6 of 10, blur1 10 of 10, blur2 10 of 10, pendulum 3 of 10
+6 DDPG's added error, blur 2 against blur 0
+  added error: 0.48 against 0.03, difference 0.45 [0.35, 0.58]
+not planned: TD3's critic against DDPG's, blur1
+  level, td3 at step 0.0001: -0.01 against 0.05, difference -0.05 [-1.26, 0.82]
+  added error, td3 at step 0.0001: 1.19 against 0.22, difference 0.97 [0.57, 1.54]
+  level, td3 at step 0.003: -2.71 against 0.05, difference -2.76 [-5.12, -1.19]
+  added error, td3 at step 0.003: 0.45 against 0.22, difference 0.23 [0.08, 0.41]

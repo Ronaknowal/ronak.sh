@@ -1,0 +1,7 @@
+  400 real steps  mean return   -596.7   promised minus received   6.85
+  600 real steps  mean return   -177.2   promised minus received  -1.09
+  800 real steps  mean return   -177.6   promised minus received   0.09
+ 1000 real steps  mean return   -177.5   promised minus received  -0.36
+ 1200 real steps  mean return   -177.1   promised minus received  -0.04
+ 1400 real steps  mean return   -177.7   promised minus received   0.20
+gradient steps 1,400, imagined moves 3,600,000

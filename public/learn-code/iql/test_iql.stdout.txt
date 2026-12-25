@@ -1,0 +1,13 @@
+ok  test_expectile_minimises_the_lopsided_square
+ok  test_level_one_half_is_the_writers_value
+ok  test_level_near_one_is_the_best_logged_action
+ok  test_V_is_the_value_of_the_implied_policy
+ok  test_untried_pairs_have_no_value_and_no_chance
+ok  test_cap_and_constant
+ok  test_ended_and_cut_lines
+ok  test_world_and_environment_agree
+ok  test_no_arm_reads_the_world
+ok  test_cql_reaches_its_minimum
+ok  test_sail_cart_tables
+ok  test_network_update
+12 tests passed

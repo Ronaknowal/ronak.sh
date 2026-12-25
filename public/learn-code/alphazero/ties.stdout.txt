@@ -1,0 +1,29 @@
+share_best / lost from the empty board as first player
+hunch, 16 simulations, 4 rounds
+   lowest 1.0000 / 0   highest 0.9996 / 1   random 0.9992 to 1.0000 / 0 0 0 0 0 0 0 1 0 0
+hunch, 16 simulations, 5 rounds
+   lowest 1.0000 / 0   highest 1.0000 / 0   random 0.9996 to 1.0000 / 0 0 0 0 0 0 0 0 0 0
+hunch, one search of 64
+   lowest 0.9897 / 2   highest 0.9884 / 2   random 0.9880 to 0.9897 / 2 2 2 2 2 2 2 2 2 2
+hunch, one search of 256
+   lowest 0.9992 / 0   highest 0.9992 / 0   random 0.9992 to 0.9992 / 0 0 0 0 0 0 0 0 0 0
+hunch, 4 simulations, 20 rounds
+   lowest 0.9363 / 2   highest 0.9421 / 1   random 0.9445 to 0.9499 / 1 1 1 1 1 1 1 1 1 1
+even chances, 4 simulations, 20 rounds
+   lowest 0.9557 / 0   highest 0.9656 / 1   random 0.9731 to 0.9826 / 1 1 1 1 1 1 1 0 1 1
+only the chances, 16 simulations, 4 rounds
+   lowest 0.9834 / 2   highest 0.9822 / 2   random 0.9818 to 0.9851 / 2 2 2 2 2 2 2 2 2 2
+only the value, 16 simulations, 4 rounds
+   lowest 0.9897 / 0   highest 0.9909 / 0   random 0.9888 to 0.9909 / 0 0 1 1 0 0 0 0 0 0
+only the chances, 4 simulations, 20 rounds
+   lowest 0.8092 / 2   highest 0.7781 / 2   random 0.8005 to 0.8171 / 2 2 2 2 2 2 2 2 2 2
+only the value, 4 simulations, 20 rounds
+   lowest 0.9127 / 2   highest 0.9259 / 2   random 0.9114 to 0.9243 / 2 2 2 2 2 2 2 2 2 2
+
+Alma's third move: slot 1 leads for good from simulation
+   lowest 187   highest 206   random 178 208 206 177 206 208 188 208 187 207
+
+A good move with chance 0.01, first tried at simulation
+   others worth -0.5: lowest 4, highest 4, random 4 4 4 4 4
+   others worth 0: lowest 100, highest 97, random 100 97 98 98 99
+   others worth 0.5: lowest 1793, highest 1793, random 1793 1793 1793 1793 1793

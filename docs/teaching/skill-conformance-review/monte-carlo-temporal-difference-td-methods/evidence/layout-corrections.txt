@@ -1,0 +1,17 @@
+== 390-16 root 16px [] 
+== 1280-16 root 16px [] 
+== 390-32 root 32px [] 
+== 768-16 root 16px [] 
+== 768-32 root 32px [] 
+== 1280-32 root 32px [] 
+
+== 390-32 root 32px [] 
+states 396 sweep {} gaps {"#mct-look-lab":597.96875}
+== 390-32 root 32px [] 
+states 1280 sweep {} gaps {"#mct-pile-lab":718.671875}
+"V is 90% of the true values\n  n = 1     " -> [ 'look_ahead.txt' ]
+"                          Post Counter  " -> [ 'batch_answers.txt' ]
+"returns [5.0, 4.0, 3.0, 1.0]\nfirst visit" -> [ 'predict.txt' ]
+"records cut after 4 steps, jobs from Pos" -> [ 'step_sizes.txt' ]
+"walk, 19 states: 99.2 steps in an episod" -> [ 'learning_curves.txt' ]
+katex errors 0 leftovers null

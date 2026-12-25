@@ -1,0 +1,140 @@
+{
+ "notebook": "poster",
+ "seed": 2002,
+ "mean": 11.02,
+ "highest": 21,
+ "highest_on_five": 21,
+ "asked": 21,
+ "pages_with_asked": 51,
+ "lucky_pages": 0,
+ "pages_by_number": {
+  "0": 58,
+  "3": 4,
+  "6": 19,
+  "9": 69,
+  "12": 38,
+  "15": 22,
+  "18": 39,
+  "21": 51
+ },
+ "arms": {
+  "clone": {
+   "received": 13.5,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 13.734375
+  },
+  "number network": {
+   "received": 15.0,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 10.140625,
+   "received_top": 15.0,
+   "curve": [
+    1.5,
+    4.5,
+    7.5,
+    4.5,
+    6.0,
+    9.0,
+    12.0,
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "curve_did": [
+    "rrrppppp",
+    "rrpppppp",
+    "prpppppp",
+    "pppppppp",
+    "rrropppp",
+    "prropppp",
+    "ppropppp",
+    "pppopppp",
+    "pppppppp",
+    "pppppppp",
+    "pppppppp"
+   ]
+  },
+  "sequence clone": {
+   "received": 4.5,
+   "did": "pppppppp",
+   "untrained": 0.0,
+   "seconds": 10.671875
+  },
+  "transformer": {
+   "received": 21.0,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 20.203125,
+   "received_top": 21.0,
+   "curve": [
+    3.0,
+    3.0,
+    13.5,
+    13.5,
+    12.0,
+    15.0,
+    18.0,
+    21.0,
+    21.0,
+    21.0,
+    15.0
+   ],
+   "curve_did": [
+    "rrroprpr",
+    "rrroprpr",
+    "pppppppp",
+    "pppppppp",
+    "rrropppp",
+    "prpopppr",
+    "pppopppr",
+    "pppopppp",
+    "pppopppp",
+    "pppopppp",
+    "pppppppp"
+   ]
+  },
+  "best-trips sequence clone": {
+   "received": 21.0,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 37.3125
+  },
+  "present-only transformer": {
+   "received": 15.0,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 21.25,
+   "received_top": 15.0,
+   "curve": [
+    3.0,
+    6.0,
+    9.0,
+    4.5,
+    6.0,
+    9.0,
+    12.0,
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "curve_did": [
+    "rrrppppp",
+    "rrpppppp",
+    "prpppppp",
+    "pppppppp",
+    "rrropppp",
+    "prropppp",
+    "ppropppp",
+    "pppopppp",
+    "pppopppp",
+    "pppppppp",
+    "pppppppp"
+   ]
+  }
+ },
+ "seconds": 113.390625
+}

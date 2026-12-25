@@ -1,0 +1,26 @@
+{
+ "clone": {
+  "lr": 0.003,
+  "updates": 300
+ },
+ "best-trips clone": {
+  "lr": 0.003,
+  "updates": 300
+ },
+ "number network": {
+  "lr": 0.003,
+  "updates": 600
+ },
+ "sequence clone": {
+  "lr": 0.001,
+  "updates": 600
+ },
+ "transformer": {
+  "lr": 0.001,
+  "updates": 600
+ },
+ "best-trips sequence clone": {
+  "lr": 0.001,
+  "updates": 600
+ }
+}

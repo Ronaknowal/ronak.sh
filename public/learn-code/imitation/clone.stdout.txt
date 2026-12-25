@@ -1,0 +1,13 @@
+notes of five walks (set 3): 62 labels at 14 of 46 places
+  commonest  agrees on the porter's visits 0.957, on its own visits 0.925; reaches the hut 0.954
+             gap in value 2.476 = losses over its own visits 2.476; over the porter's visits 1.507
+  nearest    agrees on the porter's visits 0.980, on its own visits 0.979; reaches the hut 0.989
+             gap in value 0.254 = losses over its own visits 0.254; over the porter's visits 0.240
+  random     agrees on the porter's visits 0.968, on its own visits 0.923; reaches the hut 0.839
+             gap in value 6.075 = losses over its own visits 6.075; over the porter's visits 2.058
+200 other sets of five walks, commonest move: mean gap 6.94, over the porter's visits 1.12
+largest loss of one move where the porter can be seen: 48.2
+notes from calm days: 11 places, however many days
+  commonest  reaches the hut on the wet path: 0.526
+  nearest    reaches the hut on the wet path: 0.722
+  random     reaches the hut on the wet path: 0.716

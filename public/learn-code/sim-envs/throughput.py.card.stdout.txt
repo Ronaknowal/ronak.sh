@@ -1,0 +1,7 @@
+form                                  balls   control steps per second                 processor cores busy
+NVIDIA GeForce RTX 2060
+PyTorch on the card, float32              1             25   (20 to 33)   0.6
+PyTorch on the card, float32            256          5,480   (3,211 to 8,438)   0.6
+PyTorch on the card, float32           4096        106,917   (77,666 to 122,344)   0.7
+PyTorch on the card, float32          65536      1,733,349   (1,323,934 to 2,176,821)   0.7
+PyTorch on the card, float32        1048576     31,400,193   (21,987,821 to 36,949,187)   0.7

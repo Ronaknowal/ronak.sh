@@ -289,6 +289,55 @@ export const readerOrder = {
       "Autonomous Navigation & Driving: Closed-Loop Evaluation",
     ]],
   ],
+  "reinforcement-learning": [
+    ["Decisions, Values & Learning from Experience", [
+      "MDPs, Bellman Equations & Dynamic Programming",
+      "Value Iteration & Policy Iteration",
+      "Monte Carlo & Temporal Difference (TD) Methods",
+      "Exploration vs Exploitation (ε-greedy, UCB, Thompson Sampling)",
+      "On-Policy, Off-Policy & Importance Sampling",
+      "Q-Learning & SARSA",
+    ]],
+    ["Environments, Evidence & Partial Observability", [
+      "RL Environment Contracts, Termination & Evaluation",
+      "Simulation Environments",
+      "Partial Observability, Belief States & Recurrent Policies",
+    ]],
+    ["Deep Value-Based RL", [
+      "DQN & Rainbow Extensions",
+      "Distributional RL (C51, QR-DQN, IQN)",
+    ]],
+    ["Policy Gradients & Actor-Critic", [
+      "Policy Gradient Methods (REINFORCE, A2C)",
+      "Baselines, Advantage Estimation & GAE",
+      "TRPO (Trust Region Policy Optimization)",
+      "PPO (Proximal Policy Optimization)",
+      "DDPG, TD3 & Continuous Action Spaces",
+      "SAC (Soft Actor-Critic) & Maximum Entropy RL",
+    ]],
+    ["Exploration, Scale & Representation", [
+      "Reward Shaping & Intrinsic Motivation (Curiosity, RND)",
+      "A3C, IMPALA & Scalable Distributed RL",
+      "R2D2, Agent57 & Atari-Scale RL",
+      "Representation Learning for RL (CURL, DrQ, Data Augmentation)",
+    ]],
+    ["Models, Fixed Data & Demonstrations", [
+      "Model-Based RL (Dreamer, MuZero, World Models)",
+      "Offline RL & Conservative Q-Learning (CQL)",
+      "IQL (Implicit Q-Learning)",
+      "Decision Transformer & Sequence Modeling for RL",
+      "Inverse RL & Imitation Learning (GAIL, DAgger, BC)",
+      "Hierarchical RL (Options, Goal-Conditioned, HAM)",
+    ]],
+    ["Many Agents, Landmark Systems & Deployment", [
+      "Multi-Agent RL (MARL)",
+      "Self-Play & Population-Based Training",
+      "Landmark RL Systems (AlphaGo, AlphaZero & MuZero)",
+      "Safe RL & Constrained MDPs",
+      "Sim-to-Real Transfer & Domain Randomization",
+      "Learning from Comparisons: Reward Models, KL Control & Over-Optimization",
+    ]],
+  ],
   "nlp-cv-multimodal": [
     ["Text Foundations & Representations", [
       "Text Preprocessing & Cleaning (Tokenization, Normalization, Deduplication)",

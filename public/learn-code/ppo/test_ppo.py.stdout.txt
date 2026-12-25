@@ -1,0 +1,12 @@
+passed six cases
+passed value clip goes flat
+passed first step is the plain policy gradient
+passed frozen parts and first ratio
+passed stop keeps the step that crossed
+passed kl and entropy
+passed two masks
+passed next observation is the old episode
+passed penalty finds the exact answer
+passed orthogonal start
+passed many runs equal single runs
+passed shared files are copies

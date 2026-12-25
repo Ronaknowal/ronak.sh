@@ -1,0 +1,13 @@
+passed target equals the sum
+passed torch and numpy agree
+passed equal policies give the n step return
+passed no limits is the backward estimate of the off policy lesson
+passed nothing crosses an end
+passed policy step looks one target ahead
+passed piece keeps the old episodes last observation
+passed gradient equals one step at a time
+passed adam equals pytorch
+passed a run does not depend on its group and lag means updates
+passed lag uses the right copy
+passed shared file is a copy
+12 checks passed

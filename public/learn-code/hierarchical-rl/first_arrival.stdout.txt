@@ -1,0 +1,12 @@
+mean steps from D to the first arrival      trough   gate s
+moves                  never cut            1,075      895
+moves and gates        never cut            2,518       43
+moves and keep going   never cut            1,157      439
+moves and corners      never cut           20,891   15,907
+moves                  cut at 300 steps     2,233    1,411
+moves and gates        cut at 300 steps     2,702       43
+moves and keep going   cut at 300 steps     1,763      567
+moves and corners      cut at 300 steps   415,153  153,447
+gates: the faster way to look for 56 of 123 goal cells (never cut)
+keep: the faster way to look for 104 of 123 goal cells (never cut)
+corners: the faster way to look for 11 of 123 goal cells (never cut)

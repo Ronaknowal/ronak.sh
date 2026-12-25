@@ -209,7 +209,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C21"/>
 
-<Prose>{"The unconstrained minimum is 3. Among allowed points, the closest point to 3 is 1, with original cost 2. The hard problem excludes 1.001 just as it excludes 3, unless we explicitly replace its mathematical rule by a numerical tolerance policy."}</Prose>
+<Prose>{"The unconstrained minimum is 3. Among allowed points, the closest point to 3 is 1, with original cost 2. The hard problem excludes 1.001 just as it excludes 3, unless we explicitly replace its mathematical rule by a numerical tolerance policy."}{" "}<a href={"/learn/topic/safe-rl-constrained-mdps#4-price-or-amount"}>{"Safe RL & Constrained MDPs"}</a>{" compares a limit on harm with a charge for harm in the same spirit, for an agent that acts over time."}</Prose>
 
 <Drawing id="C22"/>
 

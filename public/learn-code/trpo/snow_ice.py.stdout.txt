@@ -1,0 +1,8 @@
+A skier who rides fast one time in five:
+  value      snow 13.243   ice 11.140
+  advantage  snow, care -0.324   snow, fast +1.297
+             ice, care  +0.779   ice, fast  -3.114
+  visits     snow 9.579   ice 0.421
+Return for other habits:
+  0.02: 10.36   0.2: 13.24   0.4: 15.37   0.518: 15.79   0.6: 15.54   0.8: 11.74   0.9: 6.83   1: -2.14
+Average of 4,000 rides at 0.2: 13.20, give or take 0.03

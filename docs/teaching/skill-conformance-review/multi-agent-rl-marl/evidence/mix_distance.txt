@@ -1,0 +1,6 @@
+390 32px all equally: typed cells 622, controls 620 window 844
+390 32px around the pair: typed cells 763, controls 788 window 844
+768 32px all equally: typed cells 563, controls 337 window 1024
+768 32px around the pair: typed cells 704, controls 509 window 1024
+1280 32px all equally: typed cells 567, controls 326 window 900
+1280 32px around the pair: typed cells 709, controls 500 window 900

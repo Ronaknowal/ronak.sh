@@ -1,0 +1,15 @@
+one solve, tank worlds: 0.0148 million multiply-adds, the work of 1.2 sweeps
+one solve, random worlds: 136.7947 million multiply-adds, the work of 10,687.1 sweeps
+
+price, in sweeps per solve, below which exact policy iteration beats value iteration (median)
+gamma       tank, slow    tank, fast  random, slow  random, fast
+0.9               64.0          14.0          10.6           2.0
+0.99             173.6          25.0         153.2           3.4
+0.999            603.0          32.0       1,078.6           4.5
+0.9999         1,068.5          38.0       2,375.9           5.5
+
+arithmetic, not a run: every world keeps its own rounds and sweeps, only the price changes
+tank worlds,    price of a tank solve:    exact does the least work in 10 of 10 seeds, at every gamma
+tank worlds,    price of a random solve:  exact does the least work in 0 of 10 seeds, at every gamma
+random worlds,  price of a tank solve:    exact does the least work in 10 of 10 seeds, at every gamma
+random worlds,  price of a random solve:  exact does the least work in 0 of 10 seeds, at every gamma

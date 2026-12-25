@@ -1,0 +1,88 @@
+katex errors 0 leftovers null
+1-two-counts-for-one-shift :: 1. Two counts for one shift
+2-the-right-mix :: 2. The right mix
+3-a-plan-made-of-visits :: 3. A plan made of visits
+4-price-or-amount :: 4. Price or amount
+5-let-the-cost-set-the-price :: 5. Let the cost set the price
+6-average-shift-chance-tail :: 6. Average, shift, chance, tail
+7-a-limit-inside-the-trust-region :: 7. A limit inside the trust region
+8-bar-the-action-first :: 8. Bar the action first
+9-three-learners-on-the-crane :: 9. Three learners on the crane
+10-before-you-say-within-the-limit :: 10. Before you say “within the limit”
+practice :: Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '"""One lift by hand, then six lifts: which policie',
+  '"""The best plan under a limit as a linear program',
+  'limit 0.5: 11.907 pallets, price 2.222\nlifts left ',
+  '"""Why the multiplier swings: one lift, limit 0.2 ',
+  'exact answers, alpha_nu 1.0: first slow after 14 r',
+  'target      = reward + gamma * (1 - terminated) * ',
+  '"""One shift as a law of knocks: four kinds of lim',
+  '"""Trust-region steps with a limit on the cost, ex',
+  'careful start: 0.013 knocks\nstep  kind       guess',
+  '"""Learners for the crane: no limit, a fixed charg',
+  '"""Reads results/tuning.json and results/runs.json',
+  '"""How many shifts stand behind "within the limit"',
+  'import numpy as np\nfrom scipy.optimize import linp',
+  '11.49 pallets, 0.50 knocks, 1.00 waits\nprices: kno'
+]
+/learn/topic/specification-gaming-reward-misspecification
+/learn/topic/mdps-bellman-equations-dynamic-programming
+/learn/topic/value-iteration-policy-iteration
+/learn/topic/constrained-multi-objective-optimization
+/learn-code/safe-rl/mix.py
+/learn-code/safe-rl/visits.py
+/learn/topic/convex-duality-lagrangian-methods-kkt-conditions
+/learn/topic/ppo-proximal-policy-optimization
+/learn-code/safe-rl/multiplier.py
+/learn/topic/distributional-rl-c51-qr-dqn-iqn
+/learn/topic/decision-theory-risk-cost-sensitive-decisions
+/learn/topic/rl-environment-contracts-termination-evaluation
+/learn-code/safe-rl/limits.py
+/learn/topic/trpo-trust-region-policy-optimization
+/learn-code/safe-rl/cpo_step.py
+/learn/topic/policy-gradient-methods-reinforce-a2c
+/learn-code/safe-rl/learn.py
+/learn-code/safe-rl/results.py
+/learn/topic/hypothesis-testing-confidence-intervals
+/learn/topic/sim-to-real-transfer-domain-randomization
+/learn-code/safe-rl/how_many.py
+/learn/topic/offline-rl-conservative-q-learning-cql
+https://arxiv.org/abs/2007.03964
+https://arxiv.org/abs/1708.08611
+https://github.com/PKU-Alignment/safety-gymnasium
+http://www-sop.inria.fr/members/Eitan.Altman/TEMP/h.pdf
+https://arxiv.org/abs/1705.10528
+https://arxiv.org/abs/2102.11941
+https://arxiv.org/abs/1801.08757
+https://arxiv.org/abs/1512.01629
+https://arxiv.org/abs/2310.12567
+https://github.com/openai/safety-gym
+https://arxiv.org/abs/2510.17564
+https://arxiv.org/abs/2409.01245
+/learn-code/safe-rl/README.md
+/learn-code/safe-rl/data-provenance.md
+/learn/topic/reward-shaping-intrinsic-motivation-curiosity-rnd
+bad filenames []
+recorded … that no trial is allowed at alllearning from recorded dataOffline RL & Conservative Q-Lear
+upper … harge. We call them corners. They lie on the upper edge of the cloud, joined by straight l
+lower … olicy jumps from one to the other: 1.37, the lower end of the range of the corner with 0.9
+lower … f the corner with 0.99. A looser limit has a lower price.One more consequence, for the lea
+lower … ubled pay it is 0 against 65.The charge aims lower. The best policy for a charge of 2.5 ma
+lower … erage, and so lands on both sides of it. The lower aim has its own price: 14 of those 78 r
+lower … a forecast for the length of the trip, and a lower limit for beginners. It still does not 
+left … A harbour crane has six lifts left before the ship sails. Lift slowly and e
+left … )The state has two parts: how many lifts are left, from 6 down to 1, and whether the load 
+left …  11 situations that can occur (steady with 6 left; steady or swinging with 5 to 1 left). W
+left …  with 6 left; steady or swinging with 5 to 1 left). With three choices in each, there are 
+left … tion a is taken in load state s with h lifts left. For the best policy under the limit, th
+left … this:The numbers at the bottom are the lifts left. A box is as tall as its expected visits
+left …  comes next. Sometimes no harmless action is left. A swinging load may knock even while th
+left …  the amount and lets the price move. What is left even then is half a knock per shift. Tha
+left … es an hour later, when no harmless choice is left. A third: the limit of 5 suits practised
+left … good at the new prices: slow and fast with 4 left and a steady load, wait and slow with 3 
+left … left and a steady load, wait and slow with 3 left and a swinging one.8. Your own report — 
+words 9422

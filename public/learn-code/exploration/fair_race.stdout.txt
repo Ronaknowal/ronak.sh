@@ -1,0 +1,57 @@
+
+wide: chances between 0.0 and 1.0; regret after 2,000 pulls, 1,000 problems
+rule               setting    mean  median   worst tenth from | minus Thompson (95% interval)
+constant epsilon   0.02        49.5    20.2    133.3            |   29.0 (24.6 to 33.6)
+decaying epsilon   1           37.4    15.1     86.9            |   16.9 (12.8 to 21.4)
+bonus              0.35        17.8    10.6     29.9            |   -2.7 (-4.2 to -0.9)
+optimistic start   8           13.4     7.5     23.3            |   -7.1 (-8.1 to -5.9)
+UCB1                           93.5    93.4    118.2            |   73.1 (71.9 to 74.2)
+UCB1-Tuned                     22.5    19.7     37.4            |    2.1 (1.5 to 2.7)
+Thompson                       20.5    17.0     37.0            | 
+greedy                         85.9     3.6    316.2            |   65.4 (53.0 to 78.3)
+random                        674.7   662.3    987.1            |  654.2 (639.5 to 668.8)
+after 2,000 and 20,000 pulls, 400 further problems: constant epsilon 49.3 and 212.4; decaying epsilon 38.7 and 210.6; bonus 16.7 and 33.7; optimistic start 13.5 and 56.6; UCB1 93.3 and 212.3; UCB1-Tuned 21.6 and 45.1; Thompson 19.0 and 30.7
+
+close: chances between 0.4 and 0.6; regret after 2,000 pulls, 1,000 problems
+rule               setting    mean  median   worst tenth from | minus Thompson (95% interval)
+constant epsilon   0.1         44.1    28.8     98.1            |    1.3 (-0.5 to 3.3)
+decaying epsilon   10          38.2    24.5     84.1            |   -4.5 (-6.2 to -2.8)
+bonus              0.35        33.7    23.0     69.2            |   -9.0 (-10.6 to -7.4)
+optimistic start   8           28.1    18.4     58.3            |  -14.6 (-15.7 to -13.5)
+UCB1                           84.3    82.7    122.2            |   41.5 (40.0 to 43.0)
+UCB1-Tuned                     37.8    34.4     59.4            |   -5.0 (-5.5 to -4.4)
+Thompson                       42.8    39.1     65.6            | 
+greedy                         82.1    43.8    231.0            |   39.3 (33.7 to 45.1)
+random                        134.0   132.1    193.5            |   91.2 (88.4 to 94.0)
+after 2,000 and 20,000 pulls, 400 further problems: constant epsilon 43.5 and 208.6; decaying epsilon 37.5 and 167.9; bonus 33.3 and 92.5; optimistic start 28.6 and 122.4; UCB1 81.7 and 374.1; UCB1-Tuned 37.4 and 99.5; Thompson 42.0 and 105.1
+
+rare: chances between 0.0 and 0.1; regret after 2,000 pulls, 1,000 problems
+rule               setting    mean  median   worst tenth from | minus Thompson (95% interval)
+constant epsilon   0.1         22.4    14.4     51.0            |   -0.6 (-1.7 to 0.4)
+decaying epsilon   10          18.7    12.0     44.1            |   -4.3 (-5.1 to -3.5)
+bonus              0.1         14.4     7.3     38.9            |   -8.6 (-9.5 to -7.8)
+optimistic start   2           14.3     9.7     32.0            |   -8.8 (-9.3 to -8.2)
+UCB1                           53.2    52.7     75.7            |   30.2 (29.2 to 31.1)
+UCB1-Tuned                     36.1    35.3     50.8            |   13.1 (12.6 to 13.6)
+Thompson                       23.0    21.2     34.7            | 
+greedy                         37.2    18.5    106.5            |   14.2 (11.6 to 16.9)
+random                         66.4    65.6     96.9            |   43.4 (42.1 to 44.7)
+after 2,000 and 20,000 pulls, 400 further problems: constant epsilon 22.0 and 113.6; decaying epsilon 19.8 and 103.9; bonus 14.8 and 65.4; optimistic start 14.7 and 67.9; UCB1 52.6 and 340.8; UCB1-Tuned 35.4 and 122.1; Thompson 22.7 and 57.4
+
+The setting chosen in one family, scored in another (rows: chosen in; columns: scored in wide, close, rare)
+constant epsilon
+   wide     49.5    56.9    29.0
+   close    82.4    44.1    22.4
+   rare     82.4    44.1    22.4
+decaying epsilon
+   wide     37.4    54.1    28.4
+   close    84.7    38.2    18.7
+   rare     84.7    38.2    18.7
+bonus
+   wide     17.8    33.7    26.7
+   close    17.8    33.7    26.7
+   rare     61.9    73.1    14.4
+optimistic start
+   wide     13.4    28.1    25.4
+   close    13.4    28.1    25.4
+   rare     23.7    42.6    14.3

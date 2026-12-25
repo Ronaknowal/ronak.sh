@@ -1,0 +1,15 @@
+ok     three steps: full, terminated at 2, truncated at 2, both flags at 2
+ok     double equals plain when both networks agree
+ok     double never exceeds plain
+ok     the Huber slope is the clipped error
+ok     the sum tree finds the same items as a running total
+ok     and reports their chances
+ok     replay weights are at most 1
+ok     a game has nine steps and ends as terminated
+ok     a finished game refuses another step
+ok     a noisy layer with sigma 0 is an ordinary layer
+ok     with sigma above 0 the noise changes the values
+ok     two ways to compute the evaluation return agree
+ok     a run trained beside another equals the same run alone
+ok     the courier grid gives its known best start value, 0.617
+all checks passed

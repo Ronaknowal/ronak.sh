@@ -1,0 +1,107 @@
+{
+ "notebook": "lucky-whole",
+ "seed": 2003,
+ "mean": 9.96,
+ "highest": 30,
+ "highest_on_five": 30,
+ "asked": 30,
+ "pages_with_asked": 13,
+ "lucky_pages": 13,
+ "pages_by_number": {
+  "0": 54,
+  "3": 2,
+  "6": 23,
+  "9": 84,
+  "12": 92,
+  "15": 8,
+  "18": 10,
+  "21": 14,
+  "30": 13
+ },
+ "arms": {
+  "clone": {
+   "received": 12.000000000000004,
+   "did": "rrropppp",
+   "untrained": 0.0,
+   "seconds": 12.828125
+  },
+  "best-trips clone": {
+   "received": 21.0,
+   "did": "pppopppp",
+   "untrained": 0.0,
+   "seconds": 1.0625
+  },
+  "number network": {
+   "received": 5.978866831275721,
+   "did": "oopppppp",
+   "untrained": 0.0,
+   "seconds": 8.328125,
+   "received_top": 5.978866831275721,
+   "curve": [
+    5.521674032921811,
+    3.000000000000001,
+    6.000000000000002,
+    8.999999999999998,
+    12.000000000000004,
+    15.000000000000002,
+    17.999999999999996,
+    21.0,
+    21.0,
+    5.978866831275721,
+    0.0
+   ],
+   "curve_did": [
+    "oopppppp",
+    "rrpppppp",
+    "rppppppp",
+    "rrropprp",
+    "rrropppp",
+    "prropppp",
+    "ppropppp",
+    "pppopppp",
+    "pppopppp",
+    "oopppppp",
+    "oooooooo"
+   ]
+  },
+  "transformer": {
+   "received": 5.998888888888889,
+   "did": "oopppppp",
+   "untrained": 2.0000000000000004,
+   "seconds": 18.703125,
+   "received_top": 5.998888888888889,
+   "curve": [
+    5.903296296296297,
+    6.000000000000002,
+    6.000000000000002,
+    8.999999999999998,
+    12.000000000000004,
+    15.000000000000002,
+    17.999999999999996,
+    21.0,
+    21.0,
+    5.998888888888889,
+    6.0
+   ],
+   "curve_did": [
+    "oopppppp",
+    "rpppppro",
+    "rrrorppr",
+    "rrroprpp",
+    "rrropppp",
+    "pppoprpr",
+    "pppopprp",
+    "pppopppp",
+    "pppopppp",
+    "oopppppp",
+    "oopppppp"
+   ]
+  }
+ },
+ "other_shares": {
+  "0.05": 6.0,
+  "0.2": 21.0,
+  "0.4": 12.000000000000004
+ },
+ "seconds": 44.21875
+}

@@ -1,0 +1,10 @@
+compress.py.stdout.txt equal to a new run
+cut_trace.py.stdout.txt equal to a new run
+ladder.py.stdout.txt equal to a new run
+memory.py.stdout.txt equal to a new run
+nights.py.stdout.txt equal to a new run
+novelty.py.stdout.txt equal to a new run
+run_summary.py.stdout.txt equal to a new run
+scores.py.stdout.txt equal to a new run
+window_bandit.py.stdout.txt equal to a new run
+113 checked, 0 bad

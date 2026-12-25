@@ -1,0 +1,51 @@
+{
+  "topicId": "partial-observability-belief-states-recurrent-policies",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/partial-observability-belief-states-recurrent-policies/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T18:45:46.050899+00:00",
+      "manuscript": "src/learn/data/topics/pomdp.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/pomdp-reading-flow/PomFigures.jsx",
+      "files": {
+        "src/learn/data/topics/pomdp.jsx": "ea0bd6c9ccd28242d249e8cdcd7ce860534b3ad27da39c4ad774301a8da6b0ae",
+        "src/learn/components/lesson-labs/pomdp-reading-flow/PomShared.jsx": "a1524827d4d17a71701a079993a72e4e4767348faf82ad1513d373089c5c9bad",
+        "src/learn/components/lesson-labs/pomdp-reading-flow/PomFigures.jsx": "020a5b9405e1e0c4aa956fadc8e63297878ea8cb2c931d4293e6db957412f12a",
+        "src/learn/components/lesson-labs/pomdp-reading-flow/PomLabs.jsx": "b58e06b035c67da92ece5b254c914d2da85e454637a654f5557e9a9cbf12f161",
+        "src/learn/components/lesson-labs/pomdp-reading-flow/pomdp-reader.css": "ef687cbbd445921c394796ccbde6f221efb58890a7a590a56e8d02a1901a78bd",
+        "src/learn/data/pomdp-models.js": "2e6c137d4e3f09ab27c4063e52382cc89c619de37f6148523379b3f47753324e",
+        "src/learn/data/pomdp-results.js": "157868e191ee60d728eb1903d4b596a10dbf3e866cd785536447f43dc75f2b68",
+        "public/learn-code/pomdp/README.md": "c0c3b85cc0e857ca126b3265d8fc07334f5f0d80996ad78e5ba1299cb82bd75e",
+        "public/learn-code/pomdp/belief.py": "22ae41c1c7a70820ff3ac704d9f108b0d1f9deb77fe48cdf63fa093a22a5f345",
+        "public/learn-code/pomdp/belief.py.stdout.txt": "dea592aa53d204b1acff0baad45f7cb8d1aa097d65a4d4bb192347c565b17e20",
+        "public/learn-code/pomdp/belief_value.py": "132365fa5d3e8c52b3ed5e5cb89fda529f3b263e983f915ebb5ae3abe76113b8",
+        "public/learn-code/pomdp/belief_value.py.stdout.txt": "30a62b2db2e44fc172a2e119f1ce6c5025120330aaa1811a82705c7cc9ad29b2",
+        "public/learn-code/pomdp/bridges.py": "d1acb851e5fae4fe593f4243a4678c2d1b2c4361b0776c1d557bf82161a495ef",
+        "public/learn-code/pomdp/bridges.py.stdout.txt": "156c1c349d5d1dd7e587d3a4eea2e35c68b6afaf790e107e1a7709ae284553cc",
+        "public/learn-code/pomdp/data-provenance.md": "ec6630986c0e9f6fae7673137c58f0eb7b8e6624372f1ee5ab80e4020d65e597",
+        "public/learn-code/pomdp/histories.py": "de81d5b92fee4f0db75947e3de1d2c8ac2c27d2dced0650d49b25118cbcf46c9",
+        "public/learn-code/pomdp/lift.py": "dd3706e532a7a9d5fd553948b4d39aed29cf692122a4c6c10984d1dd40dec611",
+        "public/learn-code/pomdp/lift.py.stdout.txt": "5d5964735d0f5428fb422d8907c036dcb4b788fe4eecab5fdb12768a316bce6d",
+        "public/learn-code/pomdp/memory_ladder.json": "817990714e2ae616f186a2cb1f986ffbcb8fccb809707d195659382694d7c386",
+        "public/learn-code/pomdp/memory_ladder.py": "dbb0b89dfbc095d9b798b1d5417725f1cfd90bd1d7ee429aaad90152ece782e0",
+        "public/learn-code/pomdp/memory_ladder.py.stdout.txt": "77de461e044d42ad8800db617679ae69228e4005cd7c89bab84696c9f2ba2abc",
+        "public/learn-code/pomdp/recurrent_policy.py": "5b77606d3e4239d51fc6cca5a3796d409991e8d690dad15f401f704f5ba7b5f1",
+        "public/learn-code/pomdp/recurrent_policy.py.stdout.txt": "38028824aabc2542d83974d50ea0a4760ce0879cc336194de8caadf7f3cace68",
+        "public/learn-code/pomdp/recurrent_runs.npz": "8bfc7549bc079361d5699aa2786597a510ebc4647516eb9363dcae6657620c3d",
+        "public/learn-code/pomdp/replayed_pieces.py": "1e4d41a6c607036fdc13745fd4f28f31707cd124a0889bcab8db6faaecbcb095",
+        "public/learn-code/pomdp/replayed_pieces.py.stdout.txt": "1024e410c7a5fd68f6124443f7c6fde2361c956563b4180ba70f249ac0678c19",
+        "public/learn-code/pomdp/sequence_batch.py": "4c4553c1dab224e025db610831ceeec487a8eceba6894e6b7b1dbd0c12c6f5d9",
+        "public/learn-code/pomdp/sequence_batch.py.stdout.txt": "2e5b41190da423207fe308818d66f9937b36cac54537983db19c56eea2a2299c",
+        "public/learn-code/pomdp/test_pomdp.py": "51aecb6340ed11b094143fd84c52590319ff74247e9c000967c1fdba32f31ce1",
+        "public/learn-code/pomdp/wrong_model.py": "a2389b6a9b53f8af01425326bd457016a9686cba8a9614295b4499dc31e8af42",
+        "public/learn-code/pomdp/wrong_model.py.stdout.txt": "c1ad6c1e66d82f331a56351a2fb0fbf93afa2a77a7b9501377b93bc3eb5f3feb"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

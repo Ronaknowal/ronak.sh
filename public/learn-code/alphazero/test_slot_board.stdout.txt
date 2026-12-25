@@ -1,0 +1,5 @@
+passed: test_a_win_on_the_board_gets_the_visits
+passed: test_the_sign_turns
+passed: test_counts_add_up
+passed: test_true_values_give_true_moves
+passed: test_draws_end_the_game

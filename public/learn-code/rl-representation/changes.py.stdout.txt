@@ -1,0 +1,19 @@
+mirror of the drawn picture is the pond's own picture: True
+shifted by one pixel and moved back, nothing is lost: True
+600 pictures and nine shifts give 5,400 different pictures
+duck (2,1), berry (2,4): q [0.8145 0.8145 0.8145 0.9025]  in the mirror, true: [0.8145 0.8145 0.9025 0.8145]
+
+change                              v differs  q differs  largest error  no best button  value lost
+shift by one pixel, shore too             0%         0%        0.0000           0.0%       0.0000
+mirror                                    0%        90%        0.0975          16.7%       0.0351
+mirror, left and right exchanged          0%         0%        0.0000           0.0%       0.0000
+only the animals move                     0%        60%        0.0475           0.0%       0.0000
+mirror, exchanged, stream 0.3            85%       100%        0.1327           0.0%       0.0015
+mirror, exchanged, stream 0.5            85%       100%        0.2198           0.0%       0.0025
+
+stream 0.3: berry three squares to the right of the duck 0.927, to the left 0.865
+shift by up to 1: shore cut in 0% of shifts, duck or berry lost in 0% of cases
+shift by up to 2: shore cut in 64% of shifts, duck or berry lost in 0% of cases
+shift by up to 3: shore cut in 82% of shifts, duck or berry lost in 20% of cases
+shift by up to 4: shore cut in 89% of shifts, duck or berry lost in 40% of cases
+a 3 x 3 patch hides the duck or the berry in 33% of cases

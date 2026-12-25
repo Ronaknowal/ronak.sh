@@ -1,0 +1,5 @@
+cells 68, shortest way 17 steps, best value at the start 0.4401
+wandering, never sent back: 1,736.5 steps on average
+one evening of 100 steps reaches the ring with chance 0.3635%
+so it takes 275.1 evenings, or 27,491 steps, on average
+of the steps of an evening, 68.0% are spent in the first room, 12.1% in the room below it

@@ -1,0 +1,108 @@
+{
+ "notebook": "lucky-whole",
+ "seed": 2001,
+ "mean": 10.75,
+ "highest": 60,
+ "highest_on_five": 30,
+ "asked": 30,
+ "pages_with_asked": 17,
+ "lucky_pages": 19,
+ "pages_by_number": {
+  "0": 50,
+  "3": 2,
+  "6": 22,
+  "9": 83,
+  "12": 89,
+  "15": 9,
+  "18": 13,
+  "21": 13,
+  "30": 17,
+  "60": 2
+ },
+ "arms": {
+  "clone": {
+   "received": 12.000000000000004,
+   "did": "rrropppp",
+   "untrained": 8.999999999999998,
+   "seconds": 13.234375
+  },
+  "best-trips clone": {
+   "received": 6.0,
+   "did": "oopppppp",
+   "untrained": 8.999999999999998,
+   "seconds": 1.0
+  },
+  "number network": {
+   "received": 5.978866831275721,
+   "did": "oopppppp",
+   "untrained": 8.999999999999998,
+   "seconds": 8.875,
+   "received_top": 3.9999629629629627,
+   "curve": [
+    5.521674032921811,
+    7.677593827160495,
+    6.000000000000002,
+    8.999999999999998,
+    12.000000000000004,
+    15.000000000000002,
+    17.999999999999996,
+    21.0,
+    5.743006131687244,
+    5.978866831275721,
+    3.9999629629629627
+   ],
+   "curve_did": [
+    "oopppppp",
+    "pooppppp",
+    "prpppppp",
+    "rrropprp",
+    "rrropppp",
+    "prropppp",
+    "ppropppp",
+    "pppopppp",
+    "oopppppp",
+    "oopppppp",
+    "roorpppp"
+   ]
+  },
+  "transformer": {
+   "received": 5.993625925925926,
+   "did": "oopppppp",
+   "untrained": 8.999999999999998,
+   "seconds": 17.765625,
+   "received_top": 5.999786337448559,
+   "curve": [
+    5.903296296296297,
+    3.000000000000001,
+    6.000000000000002,
+    8.999999999999998,
+    12.000000000000004,
+    15.000000000000002,
+    17.999999999999996,
+    21.0,
+    21.0,
+    5.993625925925926,
+    5.999786337448559
+   ],
+   "curve_did": [
+    "oopppppp",
+    "rrrrropr",
+    "rrrroppr",
+    "rrropprp",
+    "rrropppp",
+    "prpopprp",
+    "pppopppr",
+    "pppopppp",
+    "pppopppp",
+    "oopppppp",
+    "oopppppp"
+   ]
+  }
+ },
+ "other_shares": {
+  "0.05": 6.0,
+  "0.2": 21.0,
+  "0.4": 12.000000000000004
+ },
+ "seconds": 43.953125
+}

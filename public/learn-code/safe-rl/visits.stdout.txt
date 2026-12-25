@@ -1,0 +1,15 @@
+limit 0.5: 11.907 pallets, price 2.222
+lifts left   load      visits   policy
+     6       steady    1.000   fast 1.000
+     5       steady    0.500   fast 1.000
+     5       swinging  0.500   wait 1.000
+     4       steady    0.550   fast 1.000
+     4       swinging  0.450   wait 1.000
+     3       steady    0.545   fast 1.000
+     3       swinging  0.455   wait 1.000
+     2       steady    0.546   fast 1.000
+     2       swinging  0.455   wait 1.000
+     1       steady    0.545   fast 1.000
+     1       swinging  0.455   slow 0.566, fast 0.434
+limit 0.25: 11.151 pallets, price 5.000
+limit 1.0: 12.895 pallets, price 1.373

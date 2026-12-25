@@ -1,0 +1,7 @@
+10 seeds, 4000 updates of 32 logged steps, Huber width 0.2
+          W1 to the exact law at raw                mean at raw          bold chosen
+  head    exact limit   median (smallest, largest)  limit   median       (exact: yes)
+  mean       4.259      4.259 (4.257, 4.263)       2.656   2.641        10 of 10
+  C51        0.141      0.229 (0.170, 0.279)       2.656   2.729        10 of 10
+  QR-DQN     0.248      0.247 (0.229, 0.258)       2.574   2.641        10 of 10
+  IQN        0.174      0.380 (0.317, 0.451)       2.660   2.571        10 of 10

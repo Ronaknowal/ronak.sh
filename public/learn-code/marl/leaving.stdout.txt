@@ -1,0 +1,4 @@
+team returns from each step:          [ 4.58  6.2   8.   10.  ]
+target for Mira's last act, her exit kept as an exit:   4.58
+the same, her exit stored as an end of the night:       -1.0
+steps that teach Mira's policy: [0]   Joss's: [0 1 2 3]

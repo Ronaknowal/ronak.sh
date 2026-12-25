@@ -1,0 +1,20 @@
+mean share of the best return at the last update, tuning seeds 0 to 3
+playing  plain                    0.001: 0.776   0.003: 0.757   0.01: 0.129
+playing  shift                    0.001: 0.397   0.003: 0.542   0.01: 0.155
+playing  true state               0.001: 0.994   0.003: 1.000   0.01: 0.965
+stored   DrQ                      0.001: 0.586   0.003: 0.582   0.01: 0.141
+stored   mirror and exchange      0.001: 0.434   0.003: 0.338   0.01: 0.099
+stored   mirror                   0.001: 0.238   0.003: 0.217   0.01: 0.109
+stored   plain                    0.001: 0.247   0.003: 0.270   0.01: 0.102
+stored   shift, batch 64          0.001: 0.552   0.003: 0.607   0.01: 0.168
+stored   shift + matching 0.001   0.001: 0.503   0.003: 0.358   0.01: 0.126
+stored   shift + matching 0.003   0.001: 0.528   0.003: 0.539   0.01: 0.144
+stored   shift + matching 0.1     0.001: 0.239   0.003: 0.278   0.01: 0.111
+stored   shift + matching 0.3     0.001: 0.248   0.003: 0.259   0.01: 0.121
+stored   shift + matching 1       0.001: 0.257   0.003: 0.222   0.01: 0.103
+stored   shift                    0.001: 0.469   0.003: 0.398   0.01: 0.095
+stored   true state               0.001: 0.656   0.003: 0.653   0.01: 0.480
+stored   untrained                0.001: 0.206   0.003: 0.164   0.01: 0.097
+swap     mirror and exchange      0.001: 0.274   0.003: 0.193   0.01: 0.163
+swap     plain                    0.001: 0.273   0.003: 0.293   0.01: 0.192
+swap     shift                    0.001: 0.387   0.003: 0.307   0.01: 0.171

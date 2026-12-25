@@ -1,0 +1,2 @@
+seen:   south, north, south, road, road, river, end
+return: -35.0

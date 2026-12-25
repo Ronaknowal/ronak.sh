@@ -1,0 +1,18 @@
+next step: first observations [1 4]
+  call 1: obs [1 4] truncated [0 0] final_obs [-1 -1]
+  call 2: obs [1 4] truncated [0 0] final_obs [-1 -1]
+  call 3: obs [1 4] truncated [1 1] final_obs [-1 -1]
+  call 4: obs [4 4] truncated [0 0] final_obs [-1 -1]
+  call 5: obs [4 4] truncated [0 0] final_obs [-1 -1]
+same step: first observations [1 4]
+  call 1: obs [1 4] truncated [0 0] final_obs [-1 -1]
+  call 2: obs [1 4] truncated [0 0] final_obs [-1 -1]
+  call 3: obs [4 4] truncated [1 1] final_obs [1 4]
+  call 4: obs [4 4] truncated [0 0] final_obs [-1 -1]
+  call 5: obs [4 4] truncated [0 0] final_obs [-1 -1]
+
+limit 6: settled values at plank 4 (left, stay, right), and the plan
+correct                  [54.1 60.  30. ] RRRRS
+restarted obs            [43.3 48.9 30. ] RRRRS
+stores ignored row       [40.7 45.8 30.8] RRRRS
+restarted obs, no mask   [175.4 189.1 198.2] RRRRR

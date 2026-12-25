@@ -1,0 +1,12 @@
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. play NIGHTS nights:
+    view[hand]    = 
+   scrolls: PRE. def credit(q, policy_a, policy_b, a, b):
+   scrolls: PRE. import numpy as np
+
+q = np.array([[6.0, 
+  lab 0: control to drawing at most 251, to the text 158, top of drawing to last control 524; window 844
+  lab 1: control to drawing at most 738, to the text 669, top of drawing to last control 1022; window 844
+  lab 2: control to drawing at most 406, to the text 390, top of drawing to last control 879; window 844
+  lab 3: control to drawing at most 287, to the text 194, top of drawing to last control 604; window 844
+  figures 12 lab states 727 page errors 0 []

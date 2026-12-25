@@ -1,0 +1,5 @@
+evaluation   largest difference in 30 saved numbers: 0
+drawn        largest difference in 30 saved numbers: 0
+entropy      largest difference in 30 saved numbers: 0
+temperature  largest difference in 30 saved numbers: 0
+level        largest difference in 30 saved numbers: 0

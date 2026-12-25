@@ -1,0 +1,6 @@
+best action on plank 4 with 6, 5, 4, 3, 2, 1 steps left: S S S S S R
+with the clock      39.00
+always board        30.00
+never board         12.00
+board with chance 0.73: 30.49
+learned with steps left shown, 5 runs: [39.0, 39.0, 39.0, 39.0, 39.0]

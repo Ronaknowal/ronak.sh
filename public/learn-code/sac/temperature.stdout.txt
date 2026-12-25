@@ -1,0 +1,10 @@
+rewards times  1, fixed             : temperature 0.1000, sigma 0.045 and 0.447, entropy -1.69 and 0.61, average -0.54
+rewards times  1, learned, target -1: temperature 0.0396, sigma 0.028 and 0.281, entropy -2.15 and 0.15, average -1.00
+rewards times 10, fixed             : temperature 0.1000, sigma 0.014 and 0.141, entropy -2.84 and -0.54, average -1.69
+rewards times 10, learned, target -1: temperature 0.3962, sigma 0.028 and 0.281, entropy -2.15 and 0.15, average -1.00
+
+temperature after 0, 100, 500, 1,000 and 2,000 updates of size 0.01
+  log tau times the gap from 1   : 1.0000, 0.2801, 0.0516, 0.0405, 0.0396
+  log tau times the gap from 0.01: 0.0100, 0.0172, 0.0354, 0.0393, 0.0396
+  tau times the gap     from 1   : 1.0000, 0.4227, 0.1676, 0.1111, 0.0764
+  tau times the gap     from 0.01: 0.0100, 0.0101, 0.0104, 0.0107, 0.0115

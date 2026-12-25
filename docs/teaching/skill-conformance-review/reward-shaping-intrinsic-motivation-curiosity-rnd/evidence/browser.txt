@@ -1,0 +1,42 @@
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """How long does a robot wander before i
+   scrolls: PRE. """One learner is paid for shaping, the 
+  lab 0: control to drawing at most 89, to the text 79, top of drawing to last control 390; window 900
+  lab 1: control to drawing at most 89, to the text 79, top of drawing to last control 257; window 900
+  lab 2: control to drawing at most 66, to the text 60, top of drawing to last control 348; window 900
+  lab 3: control to drawing at most 118, to the text 112, top of drawing to last control 406; window 900
+  figures 7 lab states 109 page errors 0 []
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """How long does a robot wander before i
+   scrolls: PRE. """One learner is paid for shaping, the 
+   scrolls: PRE. class Shaped:
+    def __init__(self, env
+   scrolls: PRE. class Fake:
+    def __init__(self, termi
+  lab 0: control to drawing at most 135, to the text 125, top of drawing to last control 436; window 844
+  lab 1: control to drawing at most 113, to the text 79, top of drawing to last control 282; window 844
+  lab 2: control to drawing at most 159, to the text 153, top of drawing to last control 441; window 844
+  lab 3: control to drawing at most 118, to the text 112, top of drawing to last control 406; window 844
+  figures 7 lab states 109 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. """How long does a robot wander before i
+   scrolls: PRE. class Shaped:
+    def __init__(self, env
+   scrolls: PRE. class Fake:
+    def __init__(self, termi
+  lab 0: control to drawing at most 270, to the text 250, top of drawing to last control 614; window 844
+  lab 1: control to drawing at most 298, to the text 194, top of drawing to last control 506; window 844
+  lab 2: control to drawing at most 318, to the text 306, top of drawing to last control 646; window 844
+  lab 3: control to drawing at most 422, to the text 410, top of drawing to last control 756; window 844
+  figures 7 lab states 109 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. """How long does a robot wander before i
+   scrolls: PRE. class Shaped:
+    def __init__(self, env
+   scrolls: PRE. class Fake:
+    def __init__(self, termi
+  lab 0: control to drawing at most 270, to the text 250, top of drawing to last control 872; window 1024
+  lab 1: control to drawing at most 226, to the text 158, top of drawing to last control 563; window 1024
+  lab 2: control to drawing at most 318, to the text 306, top of drawing to last control 881; window 1024
+  lab 3: control to drawing at most 236, to the text 224, top of drawing to last control 811; window 1024
+  figures 7 lab states 109 page errors 0 []

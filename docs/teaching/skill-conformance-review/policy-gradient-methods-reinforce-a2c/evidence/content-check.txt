@@ -1,0 +1,4 @@
+> ronak-site@1.0.0 check:content
+> node scripts/verify-articles.mjs
+
+Article checks passed: ordering, dates/schema, draft exclusion, lazy imports, safe Markdown/GFM, creation/no-overwrite, escaped static entries and fallback. 0 real published articles validated.

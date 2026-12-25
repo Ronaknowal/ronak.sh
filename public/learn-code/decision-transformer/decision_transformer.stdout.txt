@@ -1,0 +1,17 @@
+parameters 13540 | tokens per evening 24
+update 1200 done
+asked  9, received 9
+asked 12, received 12
+asked 18, received 18
+asked 21, received 21
+asked 60, received 21
+
+asked 21: half-hour, number, place, chances of play / rest / back / on, action, coins
+0  21 Station  0.99 0.00 0.00 0.00 play  3
+1  18 Station  0.99 0.01 0.00 0.00 play  3
+2  15 Station  0.99 0.01 0.00 0.00 play  3
+3  12 Station  0.00 0.01 0.00 0.99 on    0
+4  12 Bridge   1.00 0.00 0.00 0.00 play  3
+5   9 Bridge   0.99 0.01 0.00 0.00 play  3
+6   6 Bridge   1.00 0.00 0.00 0.00 play  3
+7   3 Bridge   1.00 0.00 0.00 0.00 play  3

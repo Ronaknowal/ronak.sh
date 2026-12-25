@@ -1,0 +1,10 @@
+3 steps: reward -2.71000, discount on the gate 0.729000
+5 steps: reward -4.09510, discount on the gate 0.590490
+mean:    reward -3.40255, discount on the gate 0.659745
+value of the whistle: 3.1949
+with one gamma for the whole whistle: 5.0000
+gamma to the mean time: 0.6561, not 0.6597
+
+never cut:                       0.1260
+cut after 3 steps, same option:  0.1260
+cut after 3 steps, best choice:  0.4287

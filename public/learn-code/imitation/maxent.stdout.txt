@@ -1,0 +1,13 @@
+three routes with 0, 1 and 2 muddy places; the porter's average is 0.5
+  weight   0.000  shares [0.333 0.333 0.333]  average 1.000  porter minus mine -0.500
+  weight  -0.500  shares [0.506 0.307 0.186]  average 0.680  porter minus mine -0.180
+  weight  -0.680  shares [0.567 0.287 0.146]  average 0.579  porter minus mine -0.079
+  weight  -0.758  shares [0.592 0.278 0.13 ]  average 0.538  porter minus mine -0.038
+  at the end: weight -0.834, shares [0.616 0.268 0.116], entropy 0.901
+  shares 0.7, 0.1, 0.2 have the same average and entropy 0.802
+weights found on the old path           path    grass      mud      hut   ravine   hut old, true value on the changed path
+true                                   -1.00    -2.00    -6.00    20.00   -40.00   0.9926     -5.01
+porter who sometimes strays            -0.46    -1.46    -5.46    30.19   -29.81   0.9926     -5.01
+faultless porter, pull 0.001           -2.93    -8.39    -3.93    21.89   -21.08   0.9627    -12.25
+faultless porter, pull 0.0001          -4.29   -12.29    -5.82    38.46   -37.28   0.9926    -11.78
+the straying porter reaches the hut with chance 0.990

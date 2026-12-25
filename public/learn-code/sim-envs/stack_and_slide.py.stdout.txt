@@ -1,0 +1,17 @@
+Stack of n equal boxes. The floor should carry n weights.
+ n   after 10 sweeps from zero   sweeps until every force is within 1%
+ 2    2.00 of 2   (100%)          7
+ 5    3.46 of 5   (69%)          47
+10    3.52 of 10  (35%)          192
+20    3.52 of 20  (18%)          776
+10 boxes, 10 sweeps per physics step, each step starts from the last answer:
+   share after steps 1, 2, 5, 10, 20: 35%, 50%, 76%, 93%, 99%
+
+A box at 1 m/s, friction 0.4, stops after 0.1274 m
+   h = 20 ms: 0.1176 m
+   h = 10 ms: 0.1225 m
+   h =  2 ms: 0.1264 m
+A box on a slope of 0.2 rad should stay where it is. With smoothed friction:
+   smoothing speed 0.1   m/s: it slides at 55.84 mm/s
+   smoothing speed 0.01  m/s: it slides at 5.58 mm/s
+   smoothing speed 0.001 m/s: it slides at 0.56 mm/s

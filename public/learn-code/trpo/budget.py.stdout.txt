@@ -1,0 +1,6 @@
+limit 0.05                          snow    ice   KL snow  KL ice  true change
+right on ice, limit on average     0.342  0.084    0.049   0.065        +2.45
+right on ice, limit in every state 0.344  0.095    0.050   0.050        +2.44
+wrong on ice, limit on average     0.329  0.547    0.041   0.254        +0.46
+wrong on ice, limit in every state 0.344  0.344    0.050   0.050        +1.68
+chance that 50 steps drawn by these visits hold no ice at all: 0.12

@@ -1,0 +1,94 @@
+== 390 16 root 16px, page 390 of 390
+   scrolls: PRE. """How wrong is an old memory, and what 
+   scrolls: PRE. h = zeros                               
+   scrolls: PRE. """How new is this room tonight? The wit
+   scrolls: PRE. h = stored_memory[item, start - lead]   
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (8) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 230, to the text 261, top of drawing to last control 549; window 844
+  lab 1: control to drawing at most 135, to the text 220, top of drawing to last control 338; window 844
+  lab 2: control to drawing at most 135, to the text 280, top of drawing to last control 453; window 844
+  figures 14 lab states 160 page errors 0 []
+== 390 32 root 32px, page 390 of 390
+   scrolls: PRE. h = zeros                               
+   scrolls: PRE. h = stored_memory[item, start - lead]   
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (8) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 611, to the text 696, top of drawing to last control 972; window 844
+  lab 1: control to drawing at most 363, to the text 747, top of drawing to last control 606; window 844
+  lab 2: control to drawing at most 448, to the text 910, top of drawing to last control 809; window 844
+  figures 14 lab states 160 page errors 0 []
+== 768 16 root 16px, page 768 of 768
+   scrolls: PRE. """How wrong is an old memory, and what 
+   scrolls: PRE. h = zeros                               
+   scrolls: PRE. h = stored_memory[item, start - lead]   
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (8) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 230, to the text 231, top of drawing to last control 549; window 1024
+  lab 1: control to drawing at most 89, to the text 174, top of drawing to last control 292; window 1024
+  lab 2: control to drawing at most 135, to the text 250, top of drawing to last control 453; window 1024
+  figures 14 lab states 160 page errors 0 []
+== 768 32 root 32px, page 768 of 768
+   scrolls: PRE. h = zeros                               
+   scrolls: PRE. h = stored_memory[item, start - lead]   
+  FIG dashed stroke through "×9" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (16) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 461, to the text 522, top of drawing to last control 1097; window 1024
+  lab 1: control to drawing at most 270, to the text 440, top of drawing to last control 676; window 1024
+  lab 2: control to drawing at most 270, to the text 559, top of drawing to last control 907; window 1024
+  figures 14 lab states 160 page errors 0 []
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """How wrong is an old memory, and what 
+   scrolls: PRE. """How new is this room tonight? The wit
+   scrolls: PRE. """A bandit chooses among eight policies
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (13) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (13) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (8) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 135, to the text 161, top of drawing to last control 453; window 900
+  lab 1: control to drawing at most 89, to the text 144, top of drawing to last control 292; window 900
+  lab 2: control to drawing at most 89, to the text 144, top of drawing to last control 407; window 900
+  figures 14 lab states 160 page errors 0 []
+== 1280 32 root 32px, page 1280 of 1280
+   scrolls: PRE. h = zeros                               
+   scrolls: PRE. h = stored_memory[item, start - lead]   
+  FIG dashed stroke through "×9" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×9" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×10" (28) in Speed of every training run by the start
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×20" (28) in Share of 48 squares where policy 0 picks
+  FIG dashed stroke through "×15" (16) in Share of 48 squares where policy 0 picks
+  lab 0: control to drawing at most 461, to the text 463, top of drawing to last control 1097; window 900
+  lab 1: control to drawing at most 270, to the text 440, top of drawing to last control 676; window 900
+  lab 2: control to drawing at most 270, to the text 500, top of drawing to last control 907; window 900
+  figures 14 lab states 160 page errors 0 []

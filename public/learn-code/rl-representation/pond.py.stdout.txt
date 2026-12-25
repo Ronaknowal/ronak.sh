@@ -1,0 +1,6 @@
+duck (2,1), berry (2,4): up 0.8145  down 0.8145  left 0.8145  right 0.9025
+mean best return over 600 starts: 0.890
+random buttons: 0.322 of the best return, 54% of starts reach the berry in 40 steps
+a guessed button is a best one with chance 0.417
+a chooser that sees only the duck is right in 75.0% of pictures and earns 0.145
+a chooser that sees only the berry is right in 75.0% of pictures and earns 0.158

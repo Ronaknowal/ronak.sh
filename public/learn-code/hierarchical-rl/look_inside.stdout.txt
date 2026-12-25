@@ -1,0 +1,3 @@
+random worlds: 200
+largest gap between the moves learned with and without options: 1.7763568394002505e-15
+largest amount by which an option passed its move: 9e-16

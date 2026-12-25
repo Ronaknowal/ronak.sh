@@ -1,0 +1,71 @@
+Network alone after training: IQM over runs [95% interval], least to most
+A, 16 simulations (step 0.003, 10 runs)
+   share_best 0.902 [0.894, 0.911], 0.876 to 0.931
+   lost after two discs 0.019 [0.000, 0.053], 0.000 to 0.094
+   nothing lost from the empty board as first player: 10 of 10; and share_best at least 0.90 as well: 5 of 10
+B, 4 simulations (step 0.001, 10 runs)
+   share_best 0.831 [0.822, 0.841], 0.807 to 0.849
+   lost after two discs 0.397 [0.347, 0.444], 0.281 to 0.469
+   nothing lost from the empty board as first player: 0 of 10; and share_best at least 0.90 as well: 0 of 10
+D, no search (step 0.01, 10 runs)
+   share_best 0.828 [0.802, 0.846], 0.725 to 0.864
+   lost after two discs 0.209 [0.166, 0.259], 0.062 to 0.562
+   nothing lost from the empty board as first player: 8 of 10; and share_best at least 0.90 as well: 0 of 10
+E, always the empty board (step 0.001, 10 runs)
+   share_best 0.665 [0.622, 0.694], 0.552 to 0.700
+   lost after two discs 0.487 [0.450, 0.544], 0.344 to 0.625
+   nothing lost from the empty board as first player: 10 of 10; and share_best at least 0.90 as well: 0 of 10
+E-all, every round kept (step 0.001, 10 runs)
+   share_best 0.797 [0.768, 0.818], 0.685 to 0.846
+   lost after two discs 0.294 [0.244, 0.322], 0.188 to 0.344
+   nothing lost from the empty board as first player: 10 of 10; and share_best at least 0.90 as well: 0 of 10
+
+Differences of IQMs [95% interval]
+   A - B: share_best +0.071 [+0.058, +0.084]
+   A - B: lost after two discs -0.378 [-0.428, -0.319]
+   A - D: share_best +0.073 [+0.053, +0.101]
+   A - D: lost after two discs -0.191 [-0.244, -0.134]
+   A - E: share_best +0.237 [+0.206, +0.282]
+   A - E: lost after two discs -0.469 [-0.528, -0.419]
+   Eall - E: share_best +0.132 [+0.089, +0.181]
+   Eall - E: lost after two discs -0.194 [-0.266, -0.147]
+
+What the runs met (IQM over runs)
+   A: met 42.0%; right among met 94.4%, among never met 87.3%; right once and wrong at the end 4.1% of met
+   B: met 43.8%; right among met 85.7%, among never met 81.3%; right once and wrong at the end 6.4% of met
+   D: met 84.1%; right among met 83.5%, among never met 79.7%; right once and wrong at the end 13.5% of met
+   E: met 14.3%; right among met 66.9%, among never met 66.3%; right once and wrong at the end 20.9% of met
+   Eall: met 15.1%; right among met 86.8%, among never met 78.3%; right once and wrong at the end 5.9% of met
+
+The same networks with a search at play, both measures, IQM: share_best / lost after two discs (nothing lost from the empty board, runs)
+   A         0: 0.902 / 0.019 (10 of 10)  4: 0.950 / 0.009 (10 of 10)  16: 0.983 / 0.000 (10 of 10)  64: 0.992 / 0.000 (10 of 10)
+   B         0: 0.831 / 0.397 (0 of 10)  4: 0.895 / 0.375 (0 of 10)  16: 0.943 / 0.328 (0 of 10)  64: 0.962 / 0.316 (0 of 10)
+   D         0: 0.828 / 0.209 (8 of 10)  4: 0.868 / 0.178 (8 of 10)  16: 0.924 / 0.131 (8 of 10)  64: 0.947 / 0.087 (8 of 10)
+   E         0: 0.665 / 0.487 (10 of 10)  4: 0.755 / 0.463 (10 of 10)  16: 0.867 / 0.266 (10 of 10)  64: 0.918 / 0.188 (10 of 10)
+   Eall      0: 0.797 / 0.294 (10 of 10)  4: 0.881 / 0.253 (10 of 10)  16: 0.957 / 0.128 (10 of 10)  64: 0.985 / 0.087 (10 of 10)
+   untrained 0: 0.379 / 0.997 (0 of 10)  4: 0.718 / 0.997 (0 of 10)  16: 0.918 / 0.897 (0 of 10)  64: 0.982 / 0.269 (1 of 10)
+
+Trained against its own untrained start, both with a search: runs in which training made it worse / better
+   A     16 simulations: share_best 0 / 10;  lost after two discs 0 / 10
+   A     64 simulations: share_best 1 / 9;  lost after two discs 0 / 10
+   B     16 simulations: share_best 0 / 10;  lost after two discs 0 / 10
+   B     64 simulations: share_best 10 / 0;  lost after two discs 5 / 3
+   D     16 simulations: share_best 3 / 7;  lost after two discs 0 / 10
+   D     64 simulations: share_best 10 / 0;  lost after two discs 2 / 7
+   E     16 simulations: share_best 10 / 0;  lost after two discs 0 / 10
+   E     64 simulations: share_best 10 / 0;  lost after two discs 3 / 7
+   Eall  16 simulations: share_best 0 / 10;  lost after two discs 0 / 10
+   Eall  64 simulations: share_best 4 / 5;  lost after two discs 0 / 9
+
+Exact 95% intervals for counts of ten: 0 of 10: 0% to 31%; 5 of 10: 19% to 81%; 8 of 10: 44% to 97%; 10 of 10: 69% to 100%
+
+Reanalysis, arm A: visits on best moves in stored decision positions, as stored, and searched again with the last network
+   round 1: 0.555 -> 0.955; higher in 10 of 10 runs
+   round 5: 0.771 -> 0.967; higher in 10 of 10 runs
+
+Work for one run (mean)
+   A: 4,800 games, 407,338 simulations, 227,720 network answers, 26 processor seconds
+   B: 4,800 games, 99,059 simulations, 98,372 network answers, 14 processor seconds
+   D: 48,000 games, 0 simulations, 277,932 network answers, 9 processor seconds
+   E: 4,800 games, 524,118 simulations, 355,247 network answers, 23 processor seconds
+   Eall: 4,800 games, 547,698 simulations, 377,137 network answers, 24 processor seconds

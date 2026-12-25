@@ -1,0 +1,8 @@
+evenings lab: 12 runs of 60 evenings equal
+rating lab: 42 states equal
+exploiter lab: 441 states equal
+copy lab, 400 draws, none     median 0.00986; program 'random search, one step size each' 0.00928
+copy lab, 400 draws, weights  median 0.00044; program 'copy weights, one step for all (0.03)' 0.00044
+copy lab, 400 draws, both     median 0.00195; program 'copy weights and steps, no change' 0.00194
+copy lab, 400 draws, change   median 0.00088; program 'population-based training' 0.00109
+copy lab, median of one new run: {'none': 0.0326, 'weights': 0.0225, 'both': 0.0324, 'change': 0.0239}

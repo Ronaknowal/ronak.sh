@@ -1,0 +1,62 @@
+]
+"V is 90% of the true values\n  n = 1     " -> [ 'look_ahead.txt' ]
+"                          Post Counter  " -> [ 'batch_answers.txt' ]
+"returns [5.0, 4.0, 3.0, 1.0]\nfirst visit" -> [ 'predict.txt' ]
+"records cut after 4 steps, jobs from Pos" -> [ 'step_sizes.txt' ]
+"walk, 19 states: 99.2 steps in an episod" -> [ 'learning_curves.txt' ]
+programs [
+   262, 2994,  329, 4714,
+  1132, 5106,  712, 3469,
+   420, 6360, 1087,  277,
+   317, 1134
+]
+[
+  '1-a-pile-of-job-sheets',
+  '2-average-what-really-followed',
+  '3-learn-from-the-next-guess',
+  '4-what-bias-means-here-and-how-far-to-look',
+  '5-same-sheets-two-final-answers',
+  '6-mix-every-look-ahead',
+  '7-when-the-two-views-agree',
+  '8-step-sizes-cut-off-jobs-and-measured-runs',
+  '9-choose-a-method',
+  '10-practice',
+  'further-learning',
+  'technical-references',
+  'readiness-and-next-study'
+]
+/learn/topic/monte-carlo-methods-mcmc-metropolis-hastings-hmc-nuts#1-turn-a-question-into-a-random-average true 318
+/learn/topic/stochastic-processes-markov-chains-brownian-motion-poisson#2-choose-a-state-that-remembers-enough true 100610
+/learn/topic/rlhf-reinforcement-learning-from-human-feedback#7-assign-credit-along-the-prefix false 89488
+katex errors 0 leftovers null
+1-a-pile-of-job-sheets :: 1. A pile of job sheets
+2-average-what-really-followed :: 2. Average what really followed
+3-learn-from-the-next-guess :: 3. Learn from the next guess
+4-what-bias-means-here-and-how-far-to-look :: 4. What bias means here, and how far to look
+5-same-sheets-two-final-answers :: 5. Same sheets, two final answers
+6-mix-every-look-ahead :: 6. Mix every look-ahead
+7-when-the-two-views-agree :: 7. When the two views agree
+8-step-sizes-cut-off-jobs-and-measured-runs :: 8. Step sizes, cut-off jobs and measured runs
+9-choose-a-method :: 9. Choose a method
+10-practice :: 10. Practice
+further-learning :: Further learning
+technical-references :: Technical references
+readiness-and-next-study :: Readiness and next study
+[
+  '# Monte Carlo: wait for the end of the sheet, then',
+  '"""Exact bias and variance of the targets, by list',
+  'V is 90% of the true values\n  n = 1     0.09 +  7.',
+  '"""Replay the same sheets until nothing changes: t',
+  '                          Post Counter   Test    F',
+  '"""Estimate the values of a fixed policy from fini',
+  'returns [5.0, 4.0, 3.0, 1.0]\nfirst visit          ',
+  '"""TD(0) on the repair desk: six step-size schedul',
+  'records cut after 4 steps, jobs from Post or Count',
+  '"""How fast do they learn? n-step targets and trac',
+  'walk, 19 states: 99.2 steps in an episode, V = 0 h',
+  'import rlax\n\n# One entry per step t = 0 ... T-1 of',
+  'log = [("Queue", -1, False), ("Pay", 5, True),\n   ',
+  'import numpy as np\nfrom predict import next_value\n'
+]
+
+[exited with code 0]

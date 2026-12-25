@@ -1,0 +1,11 @@
+== 1280 16 root 16px, page 1280 of 1280
+   scrolls: PRE. """The small tables of the lesson: a mov
+   scrolls: PRE. """Learners that see only their own act 
+   scrolls: PRE. """Which team values can be made from se
+   scrolls: PRE. """One shared reward: whose act earned i
+   scrolls: PRE. """One hand leaves before the team is do
+  lab 0: control to drawing at most 37, to the text 8, top of drawing to last control 269; window 900
+  lab 1: control to drawing at most 187, to the text 177, top of drawing to last control 431; window 900
+  lab 2: control to drawing at most 68, to the text 60, top of drawing to last control 313; window 900
+  lab 3: control to drawing at most 37, to the text 8, top of drawing to last control 312; window 900
+  figures 12 lab states 727 page errors 0 []

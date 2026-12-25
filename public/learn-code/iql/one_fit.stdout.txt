@@ -1,0 +1,8 @@
+choices for months 0 to 7: S sells, > stores, F goes to a fair
+tau      one fit: choices, claim, truth in month 0     two fits: choices, claim, truth in month 0
+0.5            SSSSS>>S     1.00    1.00                  SSSSS>>S     1.00    1.00
+0.6            SSSS>>>S     1.00    1.00                  SSSS>>>S     1.00    1.00
+0.7            FFF>>>>S     1.03    0.50                  SSS>>>>S     1.00    1.00
+0.8            FFF>>>>S     1.54    0.50                  SS>>>>>S     1.00    1.00
+0.9            FF>>>>>S     2.50    0.50                  >>>>>>>S     1.01    2.29
+0.99           F>>>>>>S     4.58    0.50                  >>>>>>>S     2.07    2.29

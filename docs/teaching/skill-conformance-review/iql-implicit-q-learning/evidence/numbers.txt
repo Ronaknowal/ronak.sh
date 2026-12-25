@@ -1,0 +1,10 @@
+output of expectile.py ok
+output of odds_rule.py ok
+output of press_house.py ok
+output of table_iql.py ok
+output of one_fit.py ok
+output of iql.py ok
+output of compare_networks.py ok
+ferment by sharpness [np.float64(18.2), np.float64(49.9), np.float64(97.1), np.float64(100.0)]
+cap 0.1 0.978178051236962  10*0.81^7 2.287679245496101
+34 checks, 0 bad

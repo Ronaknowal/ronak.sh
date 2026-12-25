@@ -1,0 +1,38 @@
+"return from raw   mean     sd       chan" -> [ 'kiln.txt' ]
+"level 0.25, step size 1: atom at 5, samp" -> [ 'quantiles.txt' ]
+"exact law at raw, always bold: mean 2.65" -> [ 'backup_and_project.txt' ]
+"10 seeds, 4000 updates of 32 logged step" -> [ 'four_heads.txt' ]
+"worst half (c = 0.5) at fired: plain 3, " -> [ 'tail_choice.txt' ]
+"100 runs of 5,000 steps each, same exper" -> [ 'matched.txt' ]
+"median absolute error of the mean at raw" -> [ 'means.txt' ]
+"one long tail: exact mean 2.656, mean of" -> [ 'climb.txt' ]
+"start atoms [2. 5. 9.]   mean read from " -> []
+programs [
+  4246, 402, 8291,  297, 4590,
+  2125, 352,  554, 2911, 1083,
+   274, 994,  227,  284,  359,
+   139, 977,  203
+]
+[
+  '1-the-average-that-never-happens',
+  '2-back-up-the-whole-distribution',
+  '3-what-a-greedy-choice-breaks',
+  '4-c51-fixed-places-learned-weights',
+  '5-find-a-quantile-one-sample-at-a-time',
+  '6-quantiles-through-a-bellman-backup',
+  '7-three-heads-on-one-network',
+  '8-choose-by-the-bad-tail',
+  '9-why-learn-more-than-you-use',
+  '10-choose-and-check',
+  'practice',
+  'further-learning',
+  'technical-references',
+  'readiness-and-next-study'
+]
+/learn/path/full-curriculum/decision-theory-risk-cost-sensitive-decisions?module=math-foundations#4-which-summary-does-your-loss-actually-ask-for [
+  'src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx'
+]
+/learn/path/full-curriculum/optimal-transport-wasserstein-distance-sinkhorn?module=math-foundations#10-average-distributions-by-matching-probability-ranks [ 'src/learn/components/lesson-labs/TransportReadingLesson.jsx' ]
+/learn/path/full-curriculum/decision-theory-risk-cost-sensitive-decisions?module=math-foundations#11-state-what-you-mean-by-caring-about-consequences [
+  'src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx'
+]

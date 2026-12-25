@@ -1,0 +1,5 @@
+level 0.25, step size 1: atom at 5, sample 0: moves to 4.25
+level 0.25, step size 1: atom at 5, sample 10: moves to 5.25
+four atoms after 200,000 steps, always bold
+  all pairs     fired [ 0.  0. 10. 10.]   raw [-1.9 -1.   6.2  8. ]
+  rank by rank  fired [4.9 4.9 4.9 4.9]   raw [2.6 2.6 2.6 2.6]

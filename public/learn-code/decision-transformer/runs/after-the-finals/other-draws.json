@@ -1,0 +1,408 @@
+{
+ "ran_by": "the reviewer of the lesson, after the final runs, with identical copies of the programs",
+ "what": "the transformer with the shipped setting on the notebooks of the final runs; only the random draw of the training is new",
+ "again": "python compare.py look <notebook> <seed> 0.0003 1200 transformer <training seed>",
+ "asked": "30 on lucky-whole, 21 on steady-halves",
+ "transformer": [
+  {
+   "notebook": "lucky-whole",
+   "seed": 2000,
+   "training_seed": 2500,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2001,
+   "training_seed": 2501,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2002,
+   "training_seed": 2502,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 11.999999999999998,
+   "did": "pppooppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2003,
+   "training_seed": 2503,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2004,
+   "training_seed": 2504,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2005,
+   "training_seed": 2505,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2006,
+   "training_seed": 2506,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.998888888888889,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2007,
+   "training_seed": 2507,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2008,
+   "training_seed": 2508,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.987213621399176,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2009,
+   "training_seed": 2509,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.997706172839505,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2000,
+   "training_seed": 2900,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2001,
+   "training_seed": 2901,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2002,
+   "training_seed": 2902,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.998888888888889,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2003,
+   "training_seed": 2903,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2004,
+   "training_seed": 2904,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2005,
+   "training_seed": 2905,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.99899633744856,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2006,
+   "training_seed": 2906,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2007,
+   "training_seed": 2907,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2008,
+   "training_seed": 2908,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.998888888888889,
+   "did": "oopppppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "lucky-whole",
+   "seed": 2009,
+   "training_seed": 2909,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 11.999999999999998,
+   "did": "pppooppp",
+   "most_over_all_numbers": 21.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2000,
+   "training_seed": 2500,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 0.0,
+   "did": "rrroobob",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2001,
+   "training_seed": 2501,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2002,
+   "training_seed": 2502,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 4.0,
+   "did": "oboopppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2003,
+   "training_seed": 2503,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2004,
+   "training_seed": 2504,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2005,
+   "training_seed": 2505,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 2.0,
+   "did": "rrrooppb",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2006,
+   "training_seed": 2506,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "bbbopppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2007,
+   "training_seed": 2507,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 5.0,
+   "did": "opoppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2008,
+   "training_seed": 2508,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 3.0,
+   "did": "rrrooppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2009,
+   "training_seed": 2509,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2000,
+   "training_seed": 2900,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 0.0,
+   "did": "rrrooooo",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2001,
+   "training_seed": 2901,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2002,
+   "training_seed": 2902,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2003,
+   "training_seed": 2903,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2004,
+   "training_seed": 2904,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2005,
+   "training_seed": 2905,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 6.0,
+   "did": "oopppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2006,
+   "training_seed": 2906,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "oobppppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2007,
+   "training_seed": 2907,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 12.0,
+   "did": "rrropppp",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2008,
+   "training_seed": 2908,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 1.0,
+   "did": "ooopoooo",
+   "most_over_all_numbers": 12.0
+  },
+  {
+   "notebook": "steady-halves",
+   "seed": 2009,
+   "training_seed": 2909,
+   "lr": 0.0003,
+   "updates": 1200,
+   "received": 0.0,
+   "did": "rrrobobb",
+   "most_over_all_numbers": 12.0
+  }
+ ]
+}

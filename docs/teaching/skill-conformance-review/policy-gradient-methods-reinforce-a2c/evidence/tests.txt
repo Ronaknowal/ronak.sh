@@ -1,0 +1,11 @@
+ok   test_corridor_moves
+ok   test_corridor_values
+ok   test_estimates_average_to_the_gradient
+ok   test_scores
+ok   test_no_hill
+ok   test_n_step_targets
+ok   test_piece_keeps_the_true_last_observation
+ok   test_episodes
+ok   test_update_direction_and_separation
+ok   test_same_seed_same_run
+10 checks passed

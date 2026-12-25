@@ -1,0 +1,10 @@
+share of noisy choices that differ from the choice without noise
+all 225 pictures: 15%   (runs: 12% to 18%)
+pictures grouped by the gap between the best and the second-best value:
+  smallest quarter  gap 0.000 to 0.016    38.9%
+  second            gap 0.016 to 0.045    16.2%
+  third             gap 0.045 to 0.199     3.4%
+  largest quarter   gap 0.199 to 2.177     0.0%
+average size of sigma, in units of 1/sqrt(inputs); start 0.50
+  second  0.42   (runs: 0.39 to 0.45)
+  output  0.17   (runs: 0.14 to 0.20)

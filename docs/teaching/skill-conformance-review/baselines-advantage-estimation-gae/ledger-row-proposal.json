@@ -1,0 +1,47 @@
+{
+  "topicId": "baselines-advantage-estimation-gae",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/baselines-advantage-estimation-gae/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T20:37:58.361442+00:00",
+      "manuscript": "src/learn/data/topics/gae.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/gae-reading-flow/GaeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/gae.jsx": "665a9d02a5053e4e20209232cd486315da84fddc458943e065af74777eba3290",
+        "src/learn/components/lesson-labs/gae-reading-flow/GaeShared.jsx": "be5bb94fa890b8b028c5070253bd0c8813e77822914a1552771401c87a622e1f",
+        "src/learn/components/lesson-labs/gae-reading-flow/GaeFigures.jsx": "38f8c8ff36768a56e8e45f4f749af0f6f03f23d6ebb79e10d598dfd5d5276c26",
+        "src/learn/components/lesson-labs/gae-reading-flow/GaeLabs.jsx": "8bcceb2a82507f2d839377a04a310c552987aafc18da1512a530a22ba0a2440f",
+        "src/learn/components/lesson-labs/gae-reading-flow/gae-reader.css": "6e96399191c89148af2caf101dca7a32d91a704052ecca54ed7e98c6f450fce9",
+        "src/learn/data/gae-model.js": "2d7e32002fbd84fe86e1e05e9bcdfcf0dba2d6567186b95f933a38283cede5d9",
+        "src/learn/data/gae-results.js": "61c0e9ea0b2e103e562aaa07ed84c79a4d8c68e1fd3ecd8bded11eb980c1cc9d",
+        "public/learn-code/gae/README.md": "a711b475d2027357f1dfc3f480e64a6cd62362744d9b37262902d3139c290f0e",
+        "public/learn-code/gae/baseline_table.py": "e75ec87492667f5fa8c6a52fdc4ec63aeb7b598540d0a9acf7ffb1496c12f5aa",
+        "public/learn-code/gae/baseline_table.txt": "77ca7d87644fa84652c908c93ac960907e418978af81060800a2f5fc517851d3",
+        "public/learn-code/gae/data-provenance.md": "a1b0b6fd9391726d8b2854246f6f8cc14440e9d6c60f8f3bc5980a65472e7ca4",
+        "public/learn-code/gae/gae.py": "0058d303a56584d060bb09bea708c7e88315566f15b19cfd23ae7e4b4dc6d510",
+        "public/learn-code/gae/gae.txt": "a787e5b5fb75a09859863645d14c3576855aa42d42367b2879368deb0b32d4b6",
+        "public/learn-code/gae/lambda_error.py": "329617045172c56646a10f33a804bab7636ed4e07e1f50967fd0f0cf9d3fd776",
+        "public/learn-code/gae/lambda_error.txt": "1bece32317022fd3c863b8ff05f68324810f62c0f645c6c4bd9dc11e694e0baf",
+        "public/learn-code/gae/normalise.py": "5506138f44e160ef8ca87a94619e658a54da1caba3c28b928591043d6c9ea4f5",
+        "public/learn-code/gae/normalise.txt": "c3dcf9f0d5ced8fa1a7074a0127a767ce2c135e2270a8e3fc4bb034ceeb3b75a",
+        "public/learn-code/gae/rope_trail.py": "28813b2b897274f18783cb5265727096035df5b6984a8aad35d08f4caaa09a5a",
+        "public/learn-code/gae/rope_trail.txt": "0deb20553fdd8314e7446af2990705412121f94465a19bf2ab7fbad69a0ede9e",
+        "public/learn-code/gae/scores_0.json": "8040bc7493e9ccac45390750c234340d8bdeda823d18020d8703f0ded6c52e98",
+        "public/learn-code/gae/scores_40.json": "f7a9c85d7c57a03270f40762c921c57b19a5d667ce8f937e2a315c53000710bb",
+        "public/learn-code/gae/steps_0.json": "efd776679257c35b1fcc5df33d5c90026da02c242b90ddc57fcea9076ddbd1ee",
+        "public/learn-code/gae/steps_40.json": "ceedd988f17947ae486cc2bbf37a7bfe94ab91fe10b8cfc18dff168da87b099a",
+        "public/learn-code/gae/test_gae.py": "ffa50c190f24978c6fb0dc006a35719c186e4c07628e1cc1d6e8b58d7ec2eabd",
+        "public/learn-code/gae/test_gae.txt": "15964bf066c6ff53dff96cdde89741a1f9ccbd5d46059f57e03ee9b3063ab132",
+        "public/learn-code/gae/train_trail.py": "6bb518692c315b404db8f42c1afd3c276297d528b76af162b06939be89e26394",
+        "public/learn-code/gae/train_trail.txt": "2fc61cdcc3238f5ecdd97b4326613100a81b593a3a21295e7ea1fb99e404bd80"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

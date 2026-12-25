@@ -1,0 +1,16 @@
+== 390-16 root 16px [] 
+states 63 sweep {} gaps {"#pgm-draws-lab":497.234375}
+== 390-16 root 16px [] 
+states 616 sweep {} gaps {"#pgm-climb-lab":536.34375}
+== 390-16 root 16px [] 
+states 48 sweep {} gaps {"#pgm-bonus-lab":467.328125}
+== 390-32 root 32px [] 
+states 63 sweep {} gaps {"#pgm-draws-lab":736.265625}
+== 390-32 root 32px [] 
+states 616 sweep {} gaps {"#pgm-climb-lab":779.453125}
+== 390-32 root 32px [] 
+states 48 sweep {} gaps {"#pgm-bonus-lab":534.484375}
+== 390-16 root 16px [] 
+== 1280-16 root 16px [] 
+== 768-16 root 16px [] 
+== 390-32 root 32px [] 

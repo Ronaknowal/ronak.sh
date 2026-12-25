@@ -1,0 +1,23 @@
+gamma 1: chance of going east, cost, slope
+  p 0.500   J  -4.000   dJ/dtheta   1.200
+  p 0.600   J  -3.667   dJ/dtheta   0.467
+  p 0.667   J  -3.600   dJ/dtheta   0.000
+  p 0.800   J  -4.000   dJ/dtheta  -1.200
+  p 0.900   J  -5.778   dJ/dtheta  -3.422
+
+mostly east, sometimes a random corridor move (epsilon-greedy)
+  epsilon 0.1: p 0.95, J   -9.68
+  epsilon 0.2: p 0.90, J   -5.78
+  epsilon 0.3: p 0.85, J   -4.55
+
+gradient estimate from one episode, p = 0.5 (exact sums)
+  whole return          average 1.200   spread  8.28
+  reward to go          average 1.200   spread  6.21
+  reward to go - v      average 1.200   spread  3.82
+  one-step target - v   average 1.200   spread  2.14
+
+gamma   settles with gamma^t   without   J(gamma) at each    plain J at each
+ 1.00                  0.667     0.667   -3.600  -3.600      -3.600  -3.600
+ 0.99                  0.673     0.670   -3.512  -3.512      -3.601  -3.600
+ 0.95                  0.703     0.683   -3.198  -3.202      -3.622  -3.604
+ 0.90                  0.745     0.697   -2.874  -2.887      -3.716  -3.616

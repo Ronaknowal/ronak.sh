@@ -1,0 +1,59 @@
+/* Partial-observability lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in PomShared.jsx; every colour also has a printed name. */
+
+.pom-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.pom-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13.6px, 4.3cqi)); }
+.pom-lesson .neural-equation .katex-display { margin: .7em 0; }
+.pom-lesson .pom-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.pom-lesson .pom-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.pom-lesson .pom-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.pom-lesson .pom-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.pom-lesson .pom-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.pom-lesson .pom-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.pom-lesson .pom-key li::before { content: none; }
+.pom-lesson .pom-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.pom-lesson .pom-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.pom-lesson .flow-controls button { min-height: 2.5rem; }
+
+.pom-lesson .pom-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.pom-lesson .pom-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.pom-lesson .pom-table .pom-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.pom-lesson .pom-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.pom-lesson .pom-table thead th { color: #b3ada2; }
+.pom-lesson .pom-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.pom-lesson .pom-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.pom-lesson .pom-table li::before { content: none; }
+.pom-lesson .pom-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.pom-lesson .pom-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.pom-lesson .pom-table dt { color: #b3ada2; }
+.pom-lesson .pom-table dt::after { content: ':'; }
+.pom-lesson .pom-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.pom-lesson .pom-more { margin: .6rem 0; line-height: 1.6; }
+.pom-lesson .pom-more button,
+.pom-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.pom-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.pom-lesson .neural-equation .katex-display { text-align: left; }
+
+
+/* Programme output wraps instead of scrolling sideways. */
+.pom-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pom-lesson .pom-waiting { color: #b9b9b9; min-height: 6rem; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.pom-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+.pom-lesson ol:where(:not([class])) { padding-left: 2.2em; }
+
+/* Two drawings beside each other when there is room, one below the other when there is not. */
+.pom-lesson .pom-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .4rem 1.4rem; align-items: start; }
+.pom-lesson .pom-pair > * { min-width: 0; }
+.pom-lesson .pom-name { font-size: .95rem; line-height: 1.5; color: #ece8df; margin: .5rem 0 0; }
+
+/* Reading cells that the reader taps through. */
+.pom-lesson .pom-cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: min(.35rem, 6px); width: 100%; max-width: 30rem; margin: .5rem 0; }
+.pom-lesson .flow-controls .pom-cells button { min-width: 0; padding: .4rem 0; }
+.pom-lesson .pom-cells button[data-reading='N'] { color: #0a0a0a; background: #e4b752; }
+.pom-lesson .pom-cells button[data-reading='S'] { color: #0a0a0a; background: #7dd5e9; }
+.pom-lesson .pom-cells button[data-reading='F'] { color: #f1ede4; background: #2a2824; }
+.pom-lesson .pom-cells button[aria-pressed='true'] { outline: 3px solid #ffffff; outline-offset: 2px; }

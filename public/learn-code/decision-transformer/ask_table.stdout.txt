@@ -1,0 +1,55 @@
+64 pages at the Bridge, two half-hours left
+  ask  3: 16 pages, play 3/4, rest 1/4
+  ask  6: 18 pages, play 1
+  ask 30:  1 pages, on 1
+  ask  9: 0 pages, no answer
+  true mean: play twice 6, on and one play at the Opera door 1
+
+Asked, received on average (endless notebook, commonest action)
+                  3     6     9    12    15    18    21    30    60   clone  writers' mean  best inside logged steps
+steady-whole      3     6     9    12    15    18    21    21*   21*     12           9.77          21
+lucky-whole       3     6     9    12    15    18    21     6     6      12           9.77          21
+steady-halves     3     6     9    12    12*   12*   12*   12*   12*     12           8.72          21
+lucky-halves      3     6     9    12    12*   12*   12*    6     6      12           8.72          21
+few-lucky         3     6     9    12    15    18    21     6     6      12          10.29          21
+* no page has this number: our rule takes the nearest one that was logged
+largest change when actions are drawn instead of taking the commonest: 0.81
+
+Writers on the lucky street, mean coins; and the share of the notebook
+  early    8.1   share 0.2
+  late    10.5   share 0.5
+  both    18.6   share 0.1
+  opera    5.2   share 0.2
+of 300 pages, expected with 21: 12.9  with 30 or more: 9.7  with 60 or more: 0.7
+few-lucky, expected with 30 or more: 0.97
+
+Steady halves: ask 9, then ask 12 again in half-hour 3
+  sees now      play, play, play, on, play, play, play, play -> 21
+  sees history  play, play, play, play, play, play, play, play -> 9
+
+The poster, asked 21: exact, commonest action
+  poster       past steps no  number no  received 15
+  poster       past steps no  number yes received 15
+  poster       past steps yes number no  received 15
+  poster       past steps yes number yes received 21
+  poster-many  past steps no  number no  received 15
+  poster-many  past steps no  number yes received 15
+  poster-many  past steps yes number no  received 21
+  poster-many  past steps yes number yes received 21
+  poster       remembers the poster only, no number: received 21
+  best possible without past steps, place and half-hour only: 17.0
+     Bridge night  on, on, play, back, play, play, play, play
+     Station night play, play, play, play, play, play, play, play
+  best possible without past steps, number seen: 19.5
+     Bridge night  play, play, play, on, play, play, play, play
+     Station night rest, play, play, play, play, play, play, play
+
+Ask 21, steady whole: what stands before each choice
+  0  asked 21  Station  tokens before the choice  2  play  1.00  coins 3  next number 18
+  1  asked 18  Station  tokens before the choice  5  play  1.00  coins 3  next number 15
+  2  asked 15  Station  tokens before the choice  8  play  1.00  coins 3  next number 12
+  3  asked 12  Station  tokens before the choice 11  on    1.00  coins 0  next number 12
+  4  asked 12  Bridge   tokens before the choice 14  play  1.00  coins 3  next number 9
+  5  asked  9  Bridge   tokens before the choice 17  play  1.00  coins 3  next number 6
+  6  asked  6  Bridge   tokens before the choice 20  play  1.00  coins 3  next number 3
+  7  asked  3  Bridge   tokens before the choice 23  play  1.00  coins 3  next number 0

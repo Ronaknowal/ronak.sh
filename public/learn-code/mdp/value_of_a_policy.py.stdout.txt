@@ -1,0 +1,21 @@
+top route: v_pi
+     3.78   5.90   8.11    end
+     2.10   wall   4.22    end
+     0.62   0.57   2.04  -0.59
+  q_pi at the start: up 0.62, down -0.45, left -0.31, right -0.35
+bottom route: v_pi
+     3.78   5.90   8.11    end
+     2.10   wall   4.22    end
+    -0.44   0.57   2.04  -0.59
+  q_pi at the start: up 0.52, down -1.31, left -1.17, right -0.44
+random moves: v_pi
+    -7.80  -5.83  -2.02    end
+    -8.79   wall  -7.77    end
+    -9.25  -9.37  -9.21 -10.13
+  q_pi at the start: up -9.01, down -9.33, left -9.28, right -9.37
+
+100,000 simulated episodes from the start
+  top route: average return 0.604 (standard error 0.008), solved value 0.617
+    pit in 2.8% of episodes, 6.37 moves on average
+  bottom route: average return -0.448 (standard error 0.013), solved value -0.442
+    pit in 12.3% of episodes, 6.20 moves on average

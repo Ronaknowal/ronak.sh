@@ -1,0 +1,2802 @@
+[
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.009612299996661022,
+0.0025695000076666474,
+0.006884999995236285
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.020690699995611794,
+0.007150200006435625,
+0.006223299991688691
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.007195600002887659,
+0.004868999996688217,
+0.003428299998631701
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29206,
+"seconds": [
+0.011086700003943406,
+0.010951500007649884,
+0.021394800001871772
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0029141999984858558,
+0.0017288000090047717,
+0.001868599996669218
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 16,
+"sweep_work": 204640,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0048462999984622,
+0.003617599999415688,
+0.006328000003122725
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 18,
+"sweep_work": 230220,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00867770001059398,
+0.006185799997183494,
+0.0041775999998208135
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004470699990633875,
+0.005171299999346957,
+0.004835499988985248
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006375900004059076,
+0.005017599993152544,
+0.002528500001062639
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.008740100005525164,
+0.0073588999948697165,
+0.009246300003724173
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.007312000001547858,
+0.004537000000709668,
+0.007833700001356192
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29606,
+"seconds": [
+0.017043300002114847,
+0.014210599998477846,
+0.007804299995768815
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 28,
+"sweep_work": 358120,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005975899999612011,
+0.007144400005927309,
+0.00558120000641793
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29606,
+"seconds": [
+0.013960800002678297,
+0.012967500006197952,
+0.007387700010440312
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00437219999730587,
+0.005037800001446158,
+0.0028212000033818185
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.99,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 27,
+"sweep_work": 345330,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.016777600001660176,
+0.005594000002020039,
+0.0054447999864351004
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.030952700006309897,
+0.025652600001194514,
+0.005360800001653843
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29654,
+"seconds": [
+0.07379370000853669,
+0.03697689999535214,
+0.008361900007002987
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29654,
+"seconds": [
+0.04309200000716373,
+0.05163590000302065,
+0.09319279999181163
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 36,
+"sweep_work": 460440,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.03251929998805281,
+0.02173659999971278,
+0.08256199999595992
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.07300570000370499,
+0.013811400000122376,
+0.0430527999997139
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.03560179998748936,
+0.03401730000041425,
+0.05138910000096075
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 34,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0360114000068279,
+0.04607630000100471,
+0.09919090000039432
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": 0.6988349643881514,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.027295399995637126,
+0.021568800002569333,
+0.003309599997010082
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 38370,
+"solves": 2,
+"solve_work": 29654,
+"seconds": [
+0.009069499996257946,
+0.008127099994453602,
+0.009219400002621114
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 8,
+"sweep_work": 326145,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005571100002271123,
+0.006270700003369711,
+0.005551000009290874
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 40,
+"sweep_work": 511600,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.009478599997237325,
+0.007428199998685159,
+0.007683599993470125
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 106,
+"gamma": 0.9999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00515379999706056,
+0.004543200004263781,
+0.004024900001240894
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.0039850000030128285,
+0.004045800000312738,
+0.003948600002331659
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.002615200006403029,
+0.002580800006398931,
+0.002668700006324798
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 18,
+"sweep_work": 230220,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0037471999967237934,
+0.003412599995499477,
+0.002702300000237301
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00225720000162255,
+0.002335899989702739,
+0.002908300011768006
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0014844999968772754,
+0.001720699990983121,
+0.0016274999943561852
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 16,
+"sweep_work": 204640,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0034639000077731907,
+0.0030337000061990693,
+0.003192400006810203
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0018206000095233321,
+0.0015386999875772744,
+0.0014793000009376556
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.00613609999709297,
+0.004260200003045611,
+0.0037545999948633835
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 27,
+"sweep_work": 345330,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004932700001518242,
+0.005396300010033883,
+0.004954299991368316
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0028162000089650974,
+0.0027648999966913834,
+0.0032884999964153394
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003601799995522015,
+0.0037878000002820045,
+0.0036737000045832247
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.004336400015745312,
+0.006917899998370558,
+0.004109000001335517
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.004582399997161701,
+0.004451799992239103,
+0.003955699998186901
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.002950299996882677,
+0.00303580000763759,
+0.002588100003777072
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004408199994941242,
+0.004596300001139753,
+0.0034610999864526093
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.99,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 28,
+"sweep_work": 358120,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005219099999521859,
+0.006297799991443753,
+0.005115700012538582
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.006799300012062304,
+0.004329900009906851,
+0.005909800005611032
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.009513700002571568,
+0.004373399991891347,
+0.005503799999132752
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 36,
+"sweep_work": 460440,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0075517999939620495,
+0.009380300005432218,
+0.01057779999973718
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005626500002108514,
+0.005641299998387694,
+0.004907399998046458
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004987399996025488,
+0.0029532000044127926,
+0.004924900000332855
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.005460200001834892,
+0.008596799991209991,
+0.006681300001218915
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0033650999976089224,
+0.003247400003601797,
+0.004035399993881583
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 34,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.008586299998569302,
+0.006424000006518327,
+0.007319299998925999
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.0054564999882131815,
+0.004489900005864911,
+0.004230999998981133
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 8,
+"sweep_work": 326145,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005734799997298978,
+0.006085800006985664,
+0.005045300000347197
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 40,
+"sweep_work": 511600,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.009547100009513088,
+0.007696000000578351,
+0.007442900008754805
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 107,
+"gamma": 0.9999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0028692999912891537,
+0.002865600006771274,
+0.002956700001959689
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0055275000049732625,
+0.004675100004533306,
+0.006139999997685663
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.008345800000824966,
+0.008020199995371513,
+0.004401900005177595
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003914700006134808,
+0.005928500002482906,
+0.001590200001373887
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0017920999962370843,
+0.0017185000033350661,
+0.0017225999908987433
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 18,
+"sweep_work": 230220,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0056576000060886145,
+0.003279700002167374,
+0.0030556999990949407
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.011289399990346283,
+0.00887180000427179,
+0.010055299993837252
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 16,
+"sweep_work": 204640,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005129599987412803,
+0.0032761000038590282,
+0.009610799999791197
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0048417999933008105,
+0.002489699996658601,
+0.004974800001946278
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.005471900003612973,
+0.004053399985423312,
+0.0046479000156978145
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.008783500001300126,
+0.004900100000668317,
+0.004498900001635775
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004422700003487989,
+0.0024218000035034493,
+0.003082600000197999
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.006641200001467951,
+0.004492699998081662,
+0.004360999999335036
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 27,
+"sweep_work": 345330,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006935800003702752,
+0.006922500004293397,
+0.006651100004091859
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 28,
+"sweep_work": 358120,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006994399998802692,
+0.009241099993232638,
+0.00478339999972377
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004059300001244992,
+0.004067600006237626,
+0.0039259000041056424
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.99,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0027532999956747517,
+0.003003200006787665,
+0.003350200000568293
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 36,
+"sweep_work": 460440,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.010805700003402308,
+0.007282400008989498,
+0.006966800006921403
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.005040000003646128,
+0.004482399992411956,
+0.004269600016414188
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003263699996750802,
+0.0036232999991625547,
+0.003196699995896779
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0046901000023353845,
+0.005626900005154312,
+0.0050760000012815
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 34,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006659899998339824,
+0.007678599999053404,
+0.007424600000376813
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.005515900003956631,
+0.004887599992798641,
+0.005422400005045347
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004956000004312955,
+0.0050694000092335045,
+0.006020300003001466
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0034020999883068725,
+0.003731699995114468,
+0.0029549999890150502
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.00441740000678692,
+0.005048200007877313,
+0.004637899997760542
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 8,
+"sweep_work": 326145,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.007037100003799424,
+0.0064245999965351075,
+0.0065930999990087
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003166899987263605,
+0.0038326999929267913,
+0.0029998999962117523
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 108,
+"gamma": 0.9999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 40,
+"sweep_work": 511600,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.007679600006667897,
+0.008427799999481067,
+0.008491700005833991
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 16,
+"sweep_work": 204640,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0031389000068884343,
+0.003294199996162206,
+0.004260700006852858
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 73,
+"sweep_work": 933670,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0156420999992406,
+0.03411449999839533,
+0.02367140000569634
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0015867000038269907,
+0.0015522999892709777,
+0.0027223999932175502
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 13,
+"sweep_work": 549970,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.009722000002511777,
+0.01225949999934528,
+0.012260000003152527
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.002485400007572025,
+0.0036549999931594357,
+0.002412500005448237
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 5,
+"sweep_work": 575550,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005306799997924827,
+0.005995200001052581,
+0.0053263000008882955
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.004234299995005131,
+0.008223300013924018,
+0.004117799995583482
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.003950600003008731,
+0.008308300006319769,
+0.003942900002584793
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0039893000066513196,
+0.00553750000835862,
+0.003900499999872409
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 986,
+"sweep_work": 12610940,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.1804707999981474,
+0.19028189999517053,
+0.22243700000399258
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 48,
+"sweep_work": 6625220,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.06343589999596588,
+0.11408040000242181,
+0.0801387999963481
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.0036752000014530495,
+0.005643399999826215,
+0.004789700004039332
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 166,
+"sweep_work": 7399015,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.12857309999526478,
+0.19147879999945872,
+0.23264470000867732
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 27,
+"sweep_work": 345330,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005135699990205467,
+0.006222399999387562,
+0.008517700000084005
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0030926000035833567,
+0.004119399993214756,
+0.0047701000003144145
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.99,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.0039459999825339764,
+0.00428029999602586,
+0.007369400002062321
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2035,
+"sweep_work": 91064800,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+1.7820786999945994,
+2.1805253000056837,
+1.7679790000111097
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003501200000755489,
+0.0030380999960470945,
+0.003116600011708215
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 12200,
+"sweep_work": 156038000,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+2.8013237999984995,
+2.691485300005297,
+2.69205049998709
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 582,
+"sweep_work": 81753680,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.9658302000025287,
+0.8918383999989601,
+0.9499351999984356
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.004123399994568899,
+0.004103300016140565,
+0.004551800011540763
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.0044283000024734065,
+0.0049328999884892255,
+0.004637200021534227
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005182299995794892,
+0.006637799990130588,
+0.0060514000069815665
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 34,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006440700002713129,
+0.006258099994738586,
+0.01545020000776276
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 8,
+"sweep_work": 326145,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006670800008578226,
+0.005648999998811632,
+0.005969500009086914
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 40,
+"sweep_work": 511600,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.008019600005354732,
+0.006742500001564622,
+0.008353700002771802
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.004103700004634447,
+0.00372919999063015,
+0.004138999996939674
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 109,
+"gamma": 0.9999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005592099987552501,
+0.003044700002647005,
+0.0029648000054294243
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 16,
+"sweep_work": 204640,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.003599999996367842,
+0.006451200009905733,
+0.004310000003897585
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.004321300002629869,
+0.004924000008031726,
+0.006735900009516627
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0016918000037549064,
+0.0029177999967942014,
+0.0015386000013677403
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 153480,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.001599700000951998,
+0.0014955999940866604,
+0.0017307000089203939
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14603,
+"seconds": [
+0.005276199997751974,
+0.005163900001207367,
+0.005036799993831664
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.002742600001511164,
+0.002998199997819029,
+0.003376599997864105
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 4,
+"sweep_work": 147085,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0019436000002315268,
+0.0028470999968703836,
+0.0032522000110475346
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 18,
+"sweep_work": 230220,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0025889000098686665,
+0.003981100002420135,
+0.004259499997715466
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 28,
+"sweep_work": 358120,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.006938599995919503,
+0.005433199999970384,
+0.005219500002567656
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004030600000987761,
+0.006752700006472878,
+0.003995200007921085
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.002735899994149804,
+0.002738600000157021,
+0.003161300002830103
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.00409149999904912,
+0.004011499986518174,
+0.004339799997978844
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0051743000076385215,
+0.003231099995900877,
+0.0032432000007247552
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14803,
+"seconds": [
+0.004725200007669628,
+0.0046907000069040805,
+0.004372100011096336
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 6,
+"sweep_work": 236615,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004885099988314323,
+0.004449900006875396,
+0.0042911000055028126
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.99,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 27,
+"sweep_work": 345330,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005146200011949986,
+0.00609229999827221,
+0.00646049999340903
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": null,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.00419359999068547,
+0.006419199999072589,
+0.005130700010340661
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 20,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00280170000041835,
+0.003226500004529953,
+0.010420599995995872
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.004329300005338155,
+0.0051592999952845275,
+0.004135800001677126
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0025024000060511753,
+0.004094700008863583,
+0.002522000009776093
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 5,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 7,
+"sweep_work": 281380,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.00438630000280682,
+0.004256500003975816,
+0.004975599993485957
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 0,
+"rule": "largest",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 36,
+"sweep_work": 460440,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.014685100002679974,
+0.006945200002519414,
+0.007541500002844259
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.007189500000094995,
+0.007299999982933514,
+0.004688400003942661
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 34,
+"sweep_work": 434860,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.007942199998069555,
+0.006480700001702644,
+0.0067583999916678295
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9999,
+"between": 0,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 40,
+"sweep_work": 511600,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.008168300002580509,
+0.007947899997816421,
+0.010068999996292405
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9999,
+"between": 5,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 8,
+"sweep_work": 326145,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.0051897000084863976,
+0.006085999993956648,
+0.007688700003200211
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9999,
+"between": null,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 2,
+"sweep_work": 25580,
+"solves": 1,
+"solve_work": 14827,
+"seconds": [
+0.003628899998147972,
+0.004352399992058054,
+0.0050700000138022006
+]
+},
+{
+"world": "tank",
+"leak": 0.3,
+"seed": 110,
+"gamma": 0.9999,
+"between": 20,
+"rule": "span",
+"loss": 0.0,
+"memory": null,
+"entries": 12790,
+"improvements": 3,
+"sweep_work": 294170,
+"solves": 0,
+"solve_work": 0,
+"seconds": [
+0.005151699995622039,
+0.00261950001004152,
+0.006043800007319078
+]
+}
+]

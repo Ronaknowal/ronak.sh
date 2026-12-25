@@ -1,0 +1,17 @@
+three sweeping patterns, chances 0.6 0.3 0.1, rewards 1 2 6
+  drawn 1: score [ 0.4 -0.3 -0.1]   reward x score [ 0.4 -0.3 -0.1]
+  drawn 2: score [-0.6  0.7 -0.1]   reward x score [-1.2  1.4 -0.2]
+  drawn 3: score [-0.6 -0.3  0.9]   reward x score [-3.6 -1.8  5.4]
+  exact slope of J      [-0.48  0.06  0.42]
+  finite differences    [-0.48  0.06  0.42]
+  100,000 draws         [-0.477  0.062  0.415]
+  spread of one draw    [1.259 0.98  1.654]
+
+a dose of soap, mean 1, spread 0.5, reward 4 - (a - 3)^2
+  one draw a = 1.6: reward 2.04, score [2.4  0.44]   reward x score [4.896 0.898]
+  finite differences    [ 4.  -0.5]
+  4,000,000 draws       [ 3.999 -0.501]
+
+the same two scores from torch.distributions
+  softmax, drawn 3      [-0.6 -0.3  0.9]
+  Gaussian, a = 1.6     [2.4  0.44]

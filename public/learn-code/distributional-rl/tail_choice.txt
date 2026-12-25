@@ -1,0 +1,21 @@
+worst half (c = 0.5) at fired: plain 3, bold 0
+
+whole job from raw, c = 0.5             mean   worst half   chance of a loss
+  always plain                        0.969     0.2375        0.160
+  always bold                         2.656    -1.5640        0.502
+  best of all 256 rules               1.187     0.3421        0.082
+  the best rule after 0, 1, 2 ... cracks: plain, plain, bold, bold, bold, bold, bold, bold
+  asked afresh in front of a fired pot:   plain
+
+best rule by share c
+  c = 0.10: P P P P B B B B   worst share  -1.403   asked afresh: plain
+  c = 0.25: P P P B B B B B   worst share  -0.448   asked afresh: plain
+  c = 0.50: P P B B B B B B   worst share   0.342   asked afresh: plain
+  c = 0.75: B B B B B B B B   worst share   0.875   asked afresh: bold
+  c = 1.00: B B B B B B B B   worst share   2.656   asked afresh: bold
+
+budget method, c = 0.5: best budget 1.70, worst half 0.3421
+  after 0 cracks the budget is  3.00: plain
+  after 1 cracks the budget is  4.44: plain
+  after 2 cracks the budget is  6.05: bold
+  after 3 cracks the budget is  7.83: bold

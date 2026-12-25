@@ -1,0 +1,11 @@
+after one flash north       [0.75 0.25]
+one step later              [0.725 0.275]
+after a second flash north  [0.8878 0.1122]  chance of that flash 0.3675
+
+FFN     chance that north is open 0.7500   by listing paths 0.7500
+SSN     chance that north is open 0.3480   by listing paths 0.3480
+NN      chance that north is open 0.8878   by listing paths 0.8878
+NNN     chance that north is open 0.9440   by listing paths 0.9440
+NFN     chance that north is open 0.8763   by listing paths 0.8763
+NFFFFF  chance that north is open 0.6476   by listing paths 0.6476
+SSSN    chance that north is open 0.2508   by listing paths 0.2508

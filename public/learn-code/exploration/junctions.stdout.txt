@@ -1,0 +1,7 @@
+Episodes until the prize is reached for the first time: median of 100 runs (runs without success in 20,000 episodes)
+junctions   coin toss, average by formula   coin toss      epsilon 0.1     optimistic plan
+    2                    4               3              13                3
+    4                   16               10             1235 (18)         5
+    6                   64               48             over 20,000 (78)  7
+    8                  256               224            over 20,000 (93)  9
+   10                1,024               666            over 20,000 (100) 11

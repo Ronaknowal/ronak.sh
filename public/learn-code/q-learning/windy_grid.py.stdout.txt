@@ -1,0 +1,5 @@
+actor explores  target explores  learned value of the start    exact
+           0.1              0.1                       -17.036  -17.048
+           0.1              0.0                       -15.000  -15.000
+           0.3              0.1                       -17.048  -17.048
+           0.3              0.0                       -15.000  -15.000

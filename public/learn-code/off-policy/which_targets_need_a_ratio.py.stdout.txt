@@ -1,0 +1,9 @@
+first morning, pump good                       average   should be
+value of the state, no ratio                    5.3563    6.4100
+value of the state, with ratio                  6.4100    6.4100
+run, one step, then the best next action        8.7500    8.7500
+service, one step, then the best next action    5.5000    5.5000
+run, two steps under pi, no ratio               6.2500    7.1125
+run, two steps under pi, with ratio             7.1125    7.1125
+
+from 200,000 played starts: 6.252 without the ratio, 7.116 with it

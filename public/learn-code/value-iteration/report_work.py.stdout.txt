@@ -1,0 +1,160 @@
+
+STOP RULE: span change. Medians over the seeds; work = multiply-adds in millions
+
+tank, leak 0.0005   second eigenvalue 0.9995
+  gamma 0.9    value iteration         improvements      66  work     0.844 (0.844 to 0.844)  seconds 0.0179 (0.0119 to 0.0442)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements      12  work     0.505 (0.505 to 0.505)  seconds 0.0124 (0.0083 to 0.0471)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       5  work     0.576 (0.576 to 0.576)  seconds 0.0078 (0.0057 to 0.0282)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       2  work     0.042 (0.040 to 0.100)  seconds 0.0093 (0.0057 to 0.0623)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 9 and 3
+  gamma 0.99   value iteration         improvements     874  work    11.178 (11.178 to 11.178)  seconds 0.2127 (0.1713 to 0.2733)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements     147  work     6.548 (6.548 to 6.548)  seconds 0.1463 (0.1236 to 0.2005)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements      43  work     5.922 (5.922 to 5.922)  seconds 0.0730 (0.0623 to 0.1428)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       6  work     0.161 (0.104 to 0.184)  seconds 0.0268 (0.0176 to 0.0847)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 10 and 10
+  gamma 0.999  value iteration         improvements    7494  work    95.842 (93.495 to 97.498)  seconds 2.0772 (1.6958 to 2.6915)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements    1250  work    55.947 (54.581 to 56.909)  seconds 1.4807 (1.0964 to 2.3263)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements     358  work    50.309 (49.114 to 51.083)  seconds 0.6493 (0.5522 to 0.8229)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements      14  work     0.380 (0.285 to 0.600)  seconds 0.0663 (0.0528 to 0.1341)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 10 and 10
+  gamma 0.9999 value iteration         improvements   22460  work   287.270 (280.766 to 292.891)  seconds 6.2758 (5.7561 to 7.0187)  worst loss 0.0000
+  gamma 0.9999 5 sweeps between        improvements    3745  work   167.613 (163.808 to 170.881)  seconds 3.8983 (3.6611 to 5.1413)  worst loss 0.0000
+  gamma 0.9999 20 sweeps between       improvements    1071  work   150.551 (147.175 to 153.506)  seconds 2.1495 (1.7209 to 3.2369)  worst loss 0.0000
+  gamma 0.9999 exact policy iteration  improvements      22  work     0.649 (0.492 to 1.104)  seconds 0.1266 (0.0705 to 0.2074)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 10 and 10
+
+tank, leak 0.3   second eigenvalue 0.6987
+  gamma 0.9    value iteration         improvements      16  work     0.205 (0.205 to 0.205)  seconds 0.0049 (0.0032 to 0.0074)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements       4  work     0.147 (0.147 to 0.147)  seconds 0.0035 (0.0023 to 0.0055)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       2  work     0.153 (0.153 to 0.153)  seconds 0.0017 (0.0014 to 0.0036)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       2  work     0.040 (0.040 to 0.040)  seconds 0.0066 (0.0040 to 0.0202)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 0 and 0
+  gamma 0.99   value iteration         improvements      27  work     0.345 (0.345 to 0.345)  seconds 0.0063 (0.0050 to 0.0202)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements       6  work     0.237 (0.237 to 0.237)  seconds 0.0050 (0.0040 to 0.0120)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements       3  work     0.294 (0.294 to 0.294)  seconds 0.0041 (0.0027 to 0.0099)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0051 (0.0041 to 0.0190)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 8 and 0
+  gamma 0.999  value iteration         improvements      34  work     0.435 (0.435 to 0.435)  seconds 0.0080 (0.0064 to 0.0461)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements       7  work     0.281 (0.281 to 0.281)  seconds 0.0063 (0.0043 to 0.0257)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements       3  work     0.294 (0.294 to 0.294)  seconds 0.0034 (0.0025 to 0.0216)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0063 (0.0041 to 0.0516)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 6 and 0
+  gamma 0.9999 value iteration         improvements      40  work     0.512 (0.512 to 0.512)  seconds 0.0086 (0.0077 to 0.0150)  worst loss 0.0000
+  gamma 0.9999 5 sweeps between        improvements       8  work     0.326 (0.326 to 0.326)  seconds 0.0062 (0.0056 to 0.0094)  worst loss 0.0000
+  gamma 0.9999 20 sweeps between       improvements       3  work     0.294 (0.294 to 0.435)  seconds 0.0037 (0.0029 to 0.0059)  worst loss 0.0000
+  gamma 0.9999 exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0050 (0.0041 to 0.0123)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 9 and 1
+
+random, leak 0.0005   second eigenvalue 0.9990
+  gamma 0.9    value iteration         improvements      59  work     0.755 (0.742 to 0.755)  seconds 0.0158 (0.0125 to 0.0185)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements      11  work     0.461 (0.461 to 0.461)  seconds 0.0098 (0.0078 to 0.0176)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       6  work     0.717 (0.576 to 0.717)  seconds 0.0088 (0.0048 to 0.0121)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       6  work   669.754 (546.698 to 703.417)  seconds 1.7940 (1.2879 to 3.3180)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.99   value iteration         improvements     772  work     9.882 (9.766 to 9.907)  seconds 0.2310 (0.1662 to 0.3066)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements     130  work     5.792 (5.702 to 5.792)  seconds 0.1390 (0.0989 to 0.3347)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements      38  work     5.222 (5.222 to 5.222)  seconds 0.0780 (0.0525 to 0.1891)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       6  work   685.765 (661.314 to 695.860)  seconds 1.8661 (1.6188 to 3.9884)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.999  value iteration         improvements    5411  work    69.261 (68.659 to 69.427)  seconds 1.6307 (1.2438 to 2.3818)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements     903  work    40.422 (40.064 to 40.512)  seconds 0.9177 (0.7787 to 1.1835)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements     259  work    36.339 (36.058 to 36.480)  seconds 0.4754 (0.3875 to 0.7652)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       6  work   695.709 (678.330 to 833.383)  seconds 1.8613 (1.5112 to 2.5852)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 1 and 0
+  gamma 0.9999 value iteration         improvements   11930  work   152.710 (151.629 to 153.011)  seconds 3.3737 (2.7010 to 5.0426)  worst loss 0.0000
+  gamma 0.9999 5 sweeps between        improvements    1990  work    89.098 (88.493 to 89.299)  seconds 2.3123 (1.8460 to 3.5126)  worst loss 0.0000
+  gamma 0.9999 20 sweeps between       improvements     570  work    80.058 (79.565 to 80.269)  seconds 1.2321 (0.8887 to 1.9579)  worst loss 0.0000
+  gamma 0.9999 exact policy iteration  improvements       6  work   703.809 (661.817 to 949.603)  seconds 1.8499 (1.5329 to 4.7679)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 10 and 0
+
+random, leak 0.3   second eigenvalue 0.5894
+  gamma 0.9    value iteration         improvements      13  work     0.166 (0.154 to 0.166)  seconds 0.0030 (0.0027 to 0.0049)  worst loss 0.0002
+  gamma 0.9    5 sweeps between        improvements       5  work     0.192 (0.147 to 0.192)  seconds 0.0045 (0.0030 to 0.0110)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       5  work     0.576 (0.435 to 0.576)  seconds 0.0064 (0.0059 to 0.0131)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       5  work   544.091 (414.418 to 568.686)  seconds 1.4783 (1.2224 to 2.2087)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.99   value iteration         improvements      19  work     0.243 (0.230 to 0.243)  seconds 0.0047 (0.0037 to 0.0105)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements       6  work     0.237 (0.237 to 0.237)  seconds 0.0046 (0.0040 to 0.0090)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements       5  work     0.576 (0.576 to 0.717)  seconds 0.0086 (0.0065 to 0.0125)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       5  work   556.710 (527.935 to 695.644)  seconds 1.5750 (1.0819 to 3.1570)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.999  value iteration         improvements      23  work     0.294 (0.294 to 0.307)  seconds 0.0055 (0.0044 to 0.0074)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements       6  work     0.237 (0.237 to 0.282)  seconds 0.0054 (0.0043 to 0.0141)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements       5  work     0.576 (0.576 to 0.717)  seconds 0.0070 (0.0060 to 0.0097)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       5  work   543.652 (519.419 to 681.635)  seconds 1.3711 (1.2084 to 1.9593)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.9999 value iteration         improvements      27  work     0.346 (0.346 to 0.384)  seconds 0.0066 (0.0048 to 0.0097)  worst loss 0.0000
+  gamma 0.9999 5 sweeps between        improvements       7  work     0.282 (0.282 to 0.282)  seconds 0.0062 (0.0050 to 0.0291)  worst loss 0.0000
+  gamma 0.9999 20 sweeps between       improvements       5  work     0.576 (0.576 to 0.717)  seconds 0.0094 (0.0065 to 0.0140)  worst loss 0.0000
+  gamma 0.9999 exact policy iteration  improvements       5  work   544.940 (519.419 to 712.438)  seconds 1.6575 (1.1519 to 1.9814)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+
+STOP RULE: largest change. Medians over the seeds; work = multiply-adds in millions
+
+tank, leak 0.0005   second eigenvalue 0.9995
+  gamma 0.9    value iteration         improvements      72  work     0.921 (0.921 to 0.934)  seconds 0.0194 (0.0139 to 0.0525)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements      13  work     0.550 (0.550 to 0.550)  seconds 0.0126 (0.0084 to 0.0374)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       5  work     0.576 (0.576 to 0.576)  seconds 0.0078 (0.0061 to 0.0245)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       2  work     0.042 (0.040 to 0.100)  seconds 0.0078 (0.0040 to 0.0485)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 9 and 6
+  gamma 0.99   value iteration         improvements     939  work    12.010 (12.010 to 12.598)  seconds 0.2663 (0.1934 to 0.5782)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements     158  work     7.041 (7.041 to 7.354)  seconds 0.1428 (0.1392 to 0.7137)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements      46  work     6.344 (6.344 to 6.625)  seconds 0.0806 (0.0677 to 0.2622)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       6  work     0.161 (0.104 to 0.184)  seconds 0.0272 (0.0169 to 0.0402)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 10 and 10
+  gamma 0.999  value iteration         improvements    7948  work   101.661 (98.547 to 152.175)  seconds 2.2397 (1.7988 to 3.2839)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements    1326  work    59.326 (57.491 to 88.782)  seconds 1.5825 (1.2088 to 2.1083)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements     380  work    53.334 (51.646 to 79.784)  seconds 0.7880 (0.6339 to 1.3074)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements      14  work     0.380 (0.285 to 0.600)  seconds 0.0779 (0.0508 to 0.1477)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 10 and 10
+
+tank, leak 0.3   second eigenvalue 0.6987
+  gamma 0.9    value iteration         improvements      18  work     0.230 (0.230 to 0.934)  seconds 0.0057 (0.0033 to 0.0237)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements       4  work     0.147 (0.147 to 0.550)  seconds 0.0047 (0.0023 to 0.0123)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       2  work     0.153 (0.153 to 0.576)  seconds 0.0029 (0.0015 to 0.0227)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0055 (0.0039 to 0.0245)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 4 and 1
+  gamma 0.99   value iteration         improvements      28  work     0.358 (0.358 to 12.611)  seconds 0.0070 (0.0052 to 0.1903)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements       6  work     0.237 (0.237 to 7.399)  seconds 0.0064 (0.0037 to 0.1915)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements       3  work     0.294 (0.294 to 6.625)  seconds 0.0038 (0.0028 to 0.0801)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0048 (0.0043 to 0.0178)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 9 and 1
+  gamma 0.999  value iteration         improvements      36  work     0.460 (0.460 to 156.038)  seconds 0.0089 (0.0070 to 2.6921)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements       7  work     0.281 (0.281 to 91.065)  seconds 0.0061 (0.0044 to 1.7821)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements       3  work     0.294 (0.294 to 81.754)  seconds 0.0045 (0.0031 to 0.9499)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       2  work     0.040 (0.040 to 0.068)  seconds 0.0058 (0.0045 to 0.0370)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 10 against value iteration, 10 against the better in-between;  seconds 9 and 1
+
+random, leak 0.0005   second eigenvalue 0.9990
+  gamma 0.9    value iteration         improvements      74  work     0.947 (0.947 to 0.947)  seconds 0.0169 (0.0147 to 0.0311)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements      14  work     0.595 (0.595 to 0.595)  seconds 0.0136 (0.0109 to 0.0274)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       6  work     0.717 (0.576 to 0.717)  seconds 0.0092 (0.0056 to 0.0161)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       6  work   669.754 (546.698 to 703.417)  seconds 1.9738 (1.2714 to 2.4033)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.99   value iteration         improvements     990  work    12.672 (12.659 to 12.685)  seconds 0.2604 (0.2040 to 0.3113)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements     166  work     7.405 (7.405 to 7.405)  seconds 0.1702 (0.1370 to 0.5487)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements      49  work     6.771 (6.771 to 6.771)  seconds 0.1025 (0.0748 to 0.1291)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       6  work   688.607 (661.314 to 812.737)  seconds 1.8335 (1.4135 to 2.3811)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.999  value iteration         improvements   12150  work   155.526 (155.430 to 155.686)  seconds 3.4675 (2.5726 to 4.4181)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements    2026  work    90.755 (90.688 to 90.822)  seconds 2.4165 (1.6247 to 3.2053)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements     580  work    81.536 (81.536 to 81.677)  seconds 1.0559 (0.9002 to 1.5981)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       6  work   695.709 (678.330 to 833.383)  seconds 1.9797 (1.3547 to 2.3916)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 10 and 0
+
+random, leak 0.3   second eigenvalue 0.5894
+  gamma 0.9    value iteration         improvements      72  work     0.922 (0.922 to 0.922)  seconds 0.0176 (0.0154 to 0.0405)  worst loss 0.0000
+  gamma 0.9    5 sweeps between        improvements      13  work     0.550 (0.550 to 0.550)  seconds 0.0143 (0.0087 to 0.0250)  worst loss 0.0000
+  gamma 0.9    20 sweeps between       improvements       5  work     0.576 (0.576 to 0.576)  seconds 0.0072 (0.0060 to 0.0110)  worst loss 0.0000
+  gamma 0.9    exact policy iteration  improvements       5  work   546.362 (433.641 to 568.686)  seconds 1.3610 (1.0930 to 2.0155)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.99   value iteration         improvements     980  work    12.544 (12.518 to 12.557)  seconds 0.2430 (0.2126 to 0.4147)  worst loss 0.0000
+  gamma 0.99   5 sweeps between        improvements     165  work     7.360 (7.315 to 7.360)  seconds 0.1587 (0.1368 to 0.2228)  worst loss 0.0000
+  gamma 0.99   20 sweeps between       improvements      48  work     6.630 (6.630 to 6.630)  seconds 0.0865 (0.0676 to 0.1252)  worst loss 0.0000
+  gamma 0.99   exact policy iteration  improvements       5  work   556.710 (527.935 to 695.644)  seconds 1.5566 (1.2216 to 2.8701)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 0 and 0
+  gamma 0.999  value iteration         improvements   12138  work   155.366 (155.174 to 155.546)  seconds 4.0200 (3.0988 to 4.8197)  worst loss 0.0000
+  gamma 0.999  5 sweeps between        improvements    2024  work    90.643 (90.554 to 90.778)  seconds 2.4181 (2.1045 to 2.9057)  worst loss 0.0000
+  gamma 0.999  20 sweeps between       improvements     579  work    81.395 (81.395 to 81.536)  seconds 1.1050 (0.9533 to 1.5112)  worst loss 0.0000
+  gamma 0.999  exact policy iteration  improvements       5  work   548.760 (519.419 to 681.635)  seconds 1.6076 (1.2190 to 3.3836)  worst loss 0.0000
+      exact ahead, of 10 seeds: work 0 against value iteration, 0 against the better in-between;  seconds 10 and 0

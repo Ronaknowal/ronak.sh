@@ -1,0 +1,10 @@
+ok test_world
+ok test_one_scout_moves_draw
+ok test_hand_rounds
+ok test_ratings
+ok test_psro_ends_at_a_balance
+ok test_gradient
+ok test_every_arm_begins_at_the_even_draw_and_plays_equal_days
+ok test_a_run_does_not_depend_on_its_neighbours
+ok test_measures
+ok test_copies

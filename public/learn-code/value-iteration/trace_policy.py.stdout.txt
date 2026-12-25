@@ -1,0 +1,25 @@
+SWEEPS that evaluate 'always right', value at the start (2, 0)
+  after   1:  -1.000   largest error in any cell 9.34938
+  after   2:  -1.900   largest error in any cell 8.40677
+  after   5:  -5.278   largest error in any cell 4.57715
+  after  20:  -9.650   largest error in any cell 0.20709
+  after  50:  -9.855   largest error in any cell 0.00043
+  after 100:  -9.855   largest error in any cell 0.00000
+
+POLICY ITERATION from 'always right'
+ evaluation 1
+     2.04 right    4.73 right    6.77 right     end
+    -6.08 right    wall         -9.32 right     end
+    -9.86 right  -10.31 right  -10.35 right  -10.53 right
+ evaluation 2, arrows changed: 6
+     3.78 right    5.90 right    8.11 right     end
+     2.10 up       wall          4.22 up        end
+     0.48 up      -0.80 left     1.90 up      -0.69 left
+ evaluation 3, arrows changed: 1
+     3.78 right    5.90 right    8.11 right     end
+     2.10 up       wall          4.22 up        end
+     0.62 up       0.57 right    2.04 up      -0.59 left
+ action values at (1, 2) in the first round: up 2.04, down -10.29, left -8.03, right -9.32
+
+STAIRCASE at the start: n steps of the new policy, then the old one for ever
+  n = 0 to 7: -9.86 -7.20 -3.00 -1.73 -0.93 -0.59 -0.15 0.12   n = 40: 0.48

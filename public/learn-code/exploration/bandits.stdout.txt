@@ -1,0 +1,19 @@
+After t = 20 mornings
+route    on time  average   bonus   total
+Hill      2 of  4   0.500   1.224   1.724
+Canal     6 of 10   0.600   0.774   1.374
+Market    3 of  6   0.500   0.999   1.499
+greedy takes Canal - UCB1 takes Hill
+
+Beliefs, starting from Beta(1, 1)
+Hill    Beta(3, 3)   mean 0.500
+Canal   Beta(7, 5)   mean 0.583
+Market  Beta(4, 4)   mean 0.500
+five separate draws from these beliefs
+   0.690  0.785  0.353 -> Canal
+   0.634  0.531  0.436 -> Hill
+   0.247  0.669  0.594 -> Canal
+   0.306  0.542  0.636 -> Market
+   0.385  0.542  0.794 -> Market
+chance of being chosen: Hill 0.282, Canal 0.464, Market 0.254
+Beta(2, 1) against Beta(1, 2): [0.8333 0.1667]

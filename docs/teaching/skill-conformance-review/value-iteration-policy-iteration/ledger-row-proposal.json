@@ -1,0 +1,62 @@
+{
+  "topicId": "value-iteration-policy-iteration",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/value-iteration-policy-iteration/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T18:08:21.485141+00:00",
+      "manuscript": "src/learn/data/topics/value-iteration.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/value-iteration-reading-flow/VipFigures.jsx",
+      "files": {
+        "src/learn/data/topics/value-iteration.jsx": "076c7d0e3fd5e0468ca7c0d57eec323f3106e56f913c5fbdce9a3e2a2903fbe2",
+        "src/learn/components/lesson-labs/value-iteration-reading-flow/VipShared.jsx": "258d5e92e10ec4114051b9ae286dfebc07603f9d59ccaa13d10d5ca0d6157821",
+        "src/learn/components/lesson-labs/value-iteration-reading-flow/VipFigures.jsx": "adc84d172a53ed1ff253c928dd7ff472348ef006d40d2f923b3c2c8e18d6d498",
+        "src/learn/components/lesson-labs/value-iteration-reading-flow/VipLabs.jsx": "1584eb6d9dd59bd5af703d4cbb8a0c4ff86c5becb9c661a8374a4e29eefba56a",
+        "src/learn/components/lesson-labs/value-iteration-reading-flow/vip-reader.css": "c541bca6a40cb8b65a62b22c95579bb1e54f3cbc65446124cdd6b1265e44958c",
+        "src/learn/data/value-iteration-models.js": "39b73485158d6ebf8642a5cec26a61ca51ac20b0812a706a2b69088a99398d33",
+        "src/learn/data/value-iteration-work.js": "ce9bbe64c330f8ea22b816a7d5a4852e20f25aa8871b88f8d251cc7da74d1f3d",
+        "public/learn-code/value-iteration/README.md": "3688575c8527265710b8e3e76ffdb20acfa2c68051ba340e3d8824b6f4bc044b",
+        "public/learn-code/value-iteration/any_order.py": "2616573402acd166bb570231e39009eea1b9043cbb92ffd13a0b12053db48266",
+        "public/learn-code/value-iteration/any_order.py.stdout.txt": "b4456c3dec82d76f1f9fd046f1114c3b78818902e6d7f9be3dce5cf02f05b9a5",
+        "public/learn-code/value-iteration/cash_or_contract.py": "7cce3987202abfb8762ed175b7ee6d9e62b34bcd88773cb7f282c2a8b1e43768",
+        "public/learn-code/value-iteration/cash_or_contract.py.stdout.txt": "24e00a70613ad5b67449a3bb35dfe6b702f01047f89b7f4d50109d9c24e89e02",
+        "public/learn-code/value-iteration/check_bounds.py": "1b26e6455ddf5c505d55959b636b0b9dfe41d40c7324a1946c0bffa8811ed3ac",
+        "public/learn-code/value-iteration/check_bounds.py.stdout.txt": "4f22e6b449afdc9b35e8262a978e2a4a3a4becb7bd14dcfc434a04d8970396d0",
+        "public/learn-code/value-iteration/compare_work.py": "6028d58480e0d0bdf1890ad1fca8de919ecdb0f8181f28332fc4ea91c651d5a6",
+        "public/learn-code/value-iteration/courier_grid.py": "544412e2c40297f76484f0268199dc57e857477f7a28fd8791abb3ca2c88e76b",
+        "public/learn-code/value-iteration/data-provenance.md": "725b22e68a18ceef0d6de3a53ebaa318085e1453c7e5c43b184c196f58881823",
+        "public/learn-code/value-iteration/machine.py": "10746435516e9dc7d461dc0ba24c7fd5a067e88105e6f74dcf52773c9431bc0a",
+        "public/learn-code/value-iteration/machine.py.stdout.txt": "18759e895d87bc4679dae969cae953d597dbc1b7bc38476676a8ddcc40fdef7e",
+        "public/learn-code/value-iteration/one_state.py": "64c2ac4de665e3d77a6a0c1853f1f8ec9d1b8345fdef24db11b195cf1716fa6e",
+        "public/learn-code/value-iteration/one_state.py.stdout.txt": "fe778f59f593112e5107ebe4bb76420f49850f6fa46bb1258b78258daad9174c",
+        "public/learn-code/value-iteration/price_of_a_solve.py": "a0e21f80387ec73cb91a903fb707a4267600184c5ece0faf7894b0ba1a85c990",
+        "public/learn-code/value-iteration/price_of_a_solve.py.stdout.txt": "36a2919e47db45f60238dc8712e009fcda02f9eb4cb2b2fc3b2389c334f0eab8",
+        "public/learn-code/value-iteration/report_work.py": "b8b05b3cafe5f2aae02f69d4764ebba61a1775211bbd7bd32a75f6e6a47f5bd3",
+        "public/learn-code/value-iteration/report_work.py.stdout.txt": "116fb7aa1ca17d6a920b4274202b8793875994e665c4d47ef4de4c101c656c15",
+        "public/learn-code/value-iteration/solvers.py": "77c88d180c37356083b018ba39d4f2a4c4e5535215fc0b290e03d2b2574652c0",
+        "public/learn-code/value-iteration/trace_policy.py": "8a0631249f5bfef54d6e3a0fe7e5fe33aec822bd9fad0f59dd9245a98ed1a9c0",
+        "public/learn-code/value-iteration/trace_policy.py.stdout.txt": "fa0f5272077415805ece247acbc6543fd880701bd3544ff337f0156159969be2",
+        "public/learn-code/value-iteration/trace_values.py": "5db99e91d8b063301d786aa5c64d4adbddaf589c9a789b46a89ced28359599c8",
+        "public/learn-code/value-iteration/trace_values.py.stdout.txt": "da16243d840bca1b1d4f61980967c19c6536e5f30c5be38f6de5076acdb59781",
+        "public/learn-code/value-iteration/traps.py": "2734859be574049291c5ae95607ff816e0ebe5f09fda27bb3979407919dca56a",
+        "public/learn-code/value-iteration/traps.py.stdout.txt": "6be22f8b0cdeba6ddb49fda9f763484473750d533db62e65d3e3bc2d3564fa6f",
+        "public/learn-code/value-iteration/work-random-0.0005-101.json": "5d99655eaa078fd3431fbd7dbe74957f445740624917fb9c6d51850bd88fb4b5",
+        "public/learn-code/value-iteration/work-random-0.0005-105.json": "f87b9bdc9bd31b356a6e1cb20a6567a3e8f7e838bc47132c7f8ed9b4ceb112b7",
+        "public/learn-code/value-iteration/work-random-0.0005-108.json": "7c704b26be2943c7af4af4abe31e1f9cbec60cc598db32722fe558634b9b05fc",
+        "public/learn-code/value-iteration/work-random-0.3-101.json": "92723855e229216fa963c6b4b413977239e1ad36545f5a1071f83bd3223a9587",
+        "public/learn-code/value-iteration/work-random-0.3-105.json": "e8d36e02f7150fa11fb205ffd54efa0e5b15737fcca4f77726981ccd74972bfc",
+        "public/learn-code/value-iteration/work-random-0.3-108.json": "e3aa5b4750b21a87efa65635cc38758640ceb0940110e566f8e262d9d5d35f5d",
+        "public/learn-code/value-iteration/work-tank-0.0005-101.json": "6c0d2c88f31bf7561f59898c5c580a9ba4d419cb8a7eef275d2082208f2658b2",
+        "public/learn-code/value-iteration/work-tank-0.0005-106.json": "a5822bbae464c6a734a6371181b3ec22ce0a6067aa8cf306d5de1e99fbc74630",
+        "public/learn-code/value-iteration/work-tank-0.3-101.json": "033e8929c6c97d1aa425514e93aaf388ac6ae48d827b3e074762f317f3a4a187",
+        "public/learn-code/value-iteration/work-tank-0.3-106.json": "8c0f05aae0735c66a906e74e365c06f7b15124c69a91348e85dddee0be645215"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

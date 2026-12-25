@@ -1,0 +1,9 @@
+agent     mean   median   middle half   mean capped at 100   games above human
+agent57  4766.2   1933.5      2139.4             100.0                  57
+muzero   5661.8   2381.5      2970.6              89.9                  51
+
+Agent57 leads the capped mean for every cap up to 2966%, MuZero above it
+Agent57 is ahead of MuZero in 23 games, level in 1
+James Bond: 49582% of human, 18.3% of Agent57's mean; without that game 3966
+MuZero not above the human: Montezuma's Revenge 0.0, Pitfall 3.4, Private Eye 22.0, Skiing -100.9, Solaris -10.6, Venture 0.0
+Agent57's smallest result: Skiing 101.1

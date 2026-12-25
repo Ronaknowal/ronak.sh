@@ -1,0 +1,60 @@
+/* Lesson on learned models: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in MbrShared.jsx; every colour also has a printed name. */
+
+.mbr-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.mbr-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.mbr-lesson .neural-equation .katex-display { margin: .7em 0; }
+.mbr-lesson .mbr-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.mbr-lesson .mbr-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.mbr-lesson .mbr-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.mbr-lesson .mbr-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.mbr-lesson .mbr-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.mbr-lesson .mbr-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.mbr-lesson .mbr-key li::before { content: none; }
+.mbr-lesson .mbr-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.mbr-lesson .mbr-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.mbr-lesson .mbr-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.mbr-lesson .mbr-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.mbr-lesson .flow-controls button { min-height: 2.5rem; }
+
+.mbr-lesson .mbr-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.mbr-lesson .mbr-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.mbr-lesson .mbr-table .mbr-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.mbr-lesson .mbr-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.mbr-lesson .mbr-table thead th { color: #b3ada2; }
+.mbr-lesson .mbr-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.mbr-lesson .mbr-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.mbr-lesson .mbr-table li::before { content: none; }
+.mbr-lesson .mbr-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.mbr-lesson .mbr-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.mbr-lesson .mbr-table dt { color: #b3ada2; }
+.mbr-lesson .mbr-table dt::after { content: ':'; }
+.mbr-lesson .mbr-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.mbr-lesson .mbr-more { margin: .6rem 0; line-height: 1.6; }
+.mbr-lesson .mbr-more button,
+.mbr-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.mbr-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.mbr-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.mbr-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.mbr-lesson .mbr-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.mbr-lesson p.mbr-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.mbr-lesson .mbr-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.mbr-lesson .mbr-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.mbr-lesson .mbr-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+.mbr-lesson :is(ol, ul:not([class])) { padding-left: 2.2em; }
+.mbr-lesson .mbr-table ul { padding-left: 0; }
+
+/* Labs. */
+.mbr-lesson .flow-choice button { font-size: max(12px, min(1em, 4.6cqi)); }
+.mbr-lesson .flow-lab .flow-readout { line-height: 1.5; }
