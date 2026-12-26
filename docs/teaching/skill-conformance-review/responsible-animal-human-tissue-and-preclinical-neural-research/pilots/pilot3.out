@@ -1,0 +1,106 @@
+bar curve, anchored cell, null: {0.0: 0.383, 0.05: 0.259, 0.1: 0.1685, 0.15: 0.0955, 0.2: 0.041, 0.25: 0.023, 0.3: 0.011, 0.35: 0.0045, 0.4: 0.0015, 0.45: 0.001, 0.5: 0.0005}
+fixed bar: 0.2
+
+=== b=0.0 p_pub=0.1 f=0.0  median published 18/20  drawer animals 0.71/0.66
+    pool_published                   false-go 0.080  true-go 0.906
+    checklist_only                   false-go 0.052  true-go 0.398
+    random_same_size_as_checklist    false-go 0.042  true-go 0.392
+    registered_only                  false-go 0.018  true-go 0.456
+    random_same_size_as_registered   false-go 0.050  true-go 0.720
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.066  true-go 0.868
+    pet_published                    false-go 0.024  true-go 0.046
+    largest_study                    false-go 0.104  true-go 0.310
+    drawer_opened                    false-go 0.034  true-go 0.990
+    bar at 0.2                       false-go 0.000  true-go 0.506
+
+=== b=0.0 p_pub=0.02 f=0.0  median published 14/17  drawer animals 0.77/0.72
+    pool_published                   false-go 0.084  true-go 0.902
+    checklist_only                   false-go 0.066  true-go 0.416
+    random_same_size_as_checklist    false-go 0.052  true-go 0.402
+    registered_only                  false-go 0.018  true-go 0.456
+    random_same_size_as_registered   false-go 0.076  true-go 0.826
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.066  true-go 0.854
+    pet_published                    false-go 0.016  true-go 0.050
+    largest_study                    false-go 0.114  true-go 0.356
+    drawer_opened                    false-go 0.034  true-go 0.990
+    bar at 0.2                       false-go 0.006  true-go 0.564
+
+=== b=0.16 p_pub=0.02 f=0.0  median published 15/19  drawer animals 0.75/0.69
+    pool_published                   false-go 0.394  true-go 0.992
+    checklist_only                   false-go 0.066  true-go 0.416
+    random_same_size_as_checklist    false-go 0.124  true-go 0.576
+    registered_only                  false-go 0.122  true-go 0.714
+    random_same_size_as_registered   false-go 0.316  true-go 0.950
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.344  true-go 0.984
+    pet_published                    false-go 0.034  true-go 0.054
+    largest_study                    false-go 0.182  true-go 0.492
+    drawer_opened                    false-go 0.386  true-go 1.000
+    bar at 0.2                       false-go 0.082  true-go 0.908
+
+=== b=0.3 p_pub=0.02 f=0.0  median published 16/21  drawer animals 0.73/0.65
+    pool_published                   false-go 0.752  true-go 1.000
+    checklist_only                   false-go 0.066  true-go 0.416
+    random_same_size_as_checklist    false-go 0.270  true-go 0.740
+    registered_only                  false-go 0.298  true-go 0.852
+    random_same_size_as_registered   false-go 0.648  true-go 0.986
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.682  true-go 1.000
+    pet_published                    false-go 0.042  true-go 0.074
+    largest_study                    false-go 0.288  true-go 0.610
+    drawer_opened                    false-go 0.880  true-go 1.000
+    bar at 0.2                       false-go 0.320  true-go 0.988
+
+=== b=0.0 p_pub=1.0 f=0.0  median published 60/60  drawer animals 0.00/0.00
+    pool_published                   false-go 0.034  true-go 0.990
+    checklist_only                   false-go 0.036  true-go 0.554
+    random_same_size_as_checklist    false-go 0.024  true-go 0.522
+    registered_only                  false-go 0.018  true-go 0.456
+    random_same_size_as_registered   false-go 0.010  true-go 0.424
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.024  true-go 0.882
+    pet_published                    false-go 0.024  true-go 0.068
+    largest_study                    false-go 0.032  true-go 0.108
+    drawer_opened                    false-go 0.034  true-go 0.990
+    bar at 0.2                       false-go 0.000  true-go 0.296
+
+=== b=0.16 p_pub=0.1 f=0.0  median published 18/22  drawer animals 0.69/0.63
+    pool_published                   false-go 0.362  true-go 0.998
+    checklist_only                   false-go 0.052  true-go 0.398
+    random_same_size_as_checklist    false-go 0.118  true-go 0.584
+    registered_only                  false-go 0.122  true-go 0.714
+    random_same_size_as_registered   false-go 0.232  true-go 0.920
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.314  true-go 0.994
+    pet_published                    false-go 0.034  true-go 0.058
+    largest_study                    false-go 0.158  true-go 0.440
+    drawer_opened                    false-go 0.386  true-go 1.000
+    bar at 0.2                       false-go 0.046  true-go 0.892
+
+=== b=0.3 p_pub=0.1 f=0.0  median published 20/24  drawer animals 0.67/0.59
+    pool_published                   false-go 0.748  true-go 1.000
+    checklist_only                   false-go 0.052  true-go 0.398
+    random_same_size_as_checklist    false-go 0.242  true-go 0.736
+    registered_only                  false-go 0.298  true-go 0.852
+    random_same_size_as_registered   false-go 0.554  true-go 0.972
+    checklist_and_registered         false-go 0.034  true-go 0.136
+    trim_fill_published              false-go 0.678  true-go 0.998
+    pet_published                    false-go 0.054  true-go 0.080
+    largest_study                    false-go 0.248  true-go 0.560
+    drawer_opened                    false-go 0.880  true-go 1.000
+    bar at 0.2                       false-go 0.264  true-go 0.996
+
+=== b=0.3 p_pub=0.1 f=0.5  median published 20/25  drawer animals 0.67/0.58
+    pool_published                   false-go 0.840  true-go 1.000
+    checklist_only                   false-go 0.190  true-go 0.688
+    random_same_size_as_checklist    false-go 0.324  true-go 0.818
+    registered_only                  false-go 0.374  true-go 0.894
+    random_same_size_as_registered   false-go 0.666  true-go 0.980
+    checklist_and_registered         false-go 0.072  true-go 0.262
+    trim_fill_published              false-go 0.782  true-go 0.998
+    pet_published                    false-go 0.054  true-go 0.084
+    largest_study                    false-go 0.284  true-go 0.584
+    drawer_opened                    false-go 0.966  true-go 1.000
+    bar at 0.2                       false-go 0.372  true-go 0.998

@@ -1,0 +1,42 @@
+{
+  "topicId": "signals-and-systems-for-neuroengineering",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/signals-and-systems-for-neuroengineering/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:44:54.243912+00:00",
+      "manuscript": "src/learn/data/topics/systems.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/systems-reading-flow/SysFigures.jsx",
+      "files": {
+        "src/learn/data/topics/systems.jsx": "49e6017712e636c69b06d5d5b71b97fb8c32bb39bdef2266f7906eb35376e87a",
+        "src/learn/components/lesson-labs/systems-reading-flow/SysShared.jsx": "565aee1ed596cd2b29e383de073551f327bfc9785c0ab95499e96babe1a58f6f",
+        "src/learn/components/lesson-labs/systems-reading-flow/SysFigures.jsx": "1161cf6f4b0ba5f185a54135bf1d2af318bd726c6c253d61ad9076dc67d6d7c4",
+        "src/learn/components/lesson-labs/systems-reading-flow/SysLabs.jsx": "dd862c57b36a2dac86834100f1b12459f9b571f565aa1bb2fd71f6ef15f08d86",
+        "src/learn/components/lesson-labs/systems-reading-flow/sys-reader.css": "c900c5e606136fe4b92b554af484dea62d14c7c0b7bd44808cc9317b3ac35c2d",
+        "src/learn/data/systems-results.js": "d45fa5701f64926f8d68430ef3de7e118ad7bcd529df836639a229f8f1a224f1",
+        "public/learn-code/systems/README.md": "89973ba8ad8aca03a077dc968fdfb8b1c952690218919d60e419e6ab5fb09bff",
+        "public/learn-code/systems/data-provenance.md": "55a9967bb0a73405d4164f2112228a93636611ac7ef5d9dc33dc1ee42f38a37d",
+        "public/learn-code/systems/e1.json": "14b1b703dccc07e5b72ce09f9cae27733fcac4402c93586fcb7733030159258d",
+        "public/learn-code/systems/e1.stdout.txt": "926894129c94606f33ab01fad52d290451e7eb23881af9396fd8f13bb604bd40",
+        "public/learn-code/systems/e1_band.py": "a93c1b8585da328fb2029016ea480346ee767ba716d2d323094ed16b07609d71",
+        "public/learn-code/systems/e2.json": "9df248fcaf198fa792cdd4dfc0fd8b9948c745c31f7fd07a3b24f897f2712343",
+        "public/learn-code/systems/e2.stdout.txt": "0c300c790f7208c8c8e4a2778c0d627a662c138bd2ee2f56896bb25de4643696",
+        "public/learn-code/systems/e2_membrane.py": "07714d30e303724d9bce0a816f425446878fa6b756ced5acf495b6061b2358fb",
+        "public/learn-code/systems/e3.json": "75e1943a6e2cbc7e099685dc3c9ae584dfbcc4b5032cfa94e528b93e23a11af3",
+        "public/learn-code/systems/e3.stdout.txt": "bad202c345ba5379399c2a4c769ce285fa6bf851f844188fa365da423c383e5b",
+        "public/learn-code/systems/e3_synapse.py": "88004a2cfabd6274b2f427a733ca888c04bc6aecc3b22e553f124d580d0dd96a",
+        "public/learn-code/systems/finals.txt": "3fecbd0bd53e500b1ee3612b4521a884717886e54661c3d3e16840b38b959c41",
+        "public/learn-code/systems/systems.py": "7ba7ced1ee73a605fdf9efdb62f2a40630627110f2765befab460f652a152a1c",
+        "public/learn-code/systems/worked.json": "a4de36f5d9ca2b93d6bbbcbbb4fe73e3bb8b581343e61db0701fe396b390a97b",
+        "public/learn-code/systems/worked.py": "9c80b1afdd1c5e78c1a60d0be96d6ff4bf7875185eebb9ae0b82e4d9e5613246",
+        "public/learn-code/systems/worked.stdout.txt": "4f332a34f184830b3ae8ed986b77d2be01c23f6a5079ff043ad3e9fc66323fc5"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,38 @@
+Part B: E_L -65, g unit 0.0306 g_L; 10 % point at 5.91 mV
+   fitted membrane decay (ms) at 75/300/1200: [np.float64(7.1), np.float64(7.6), np.float64(8.6)]  expected about 9.7
+rate   200 Hz, mean dV  1.89 mV, formula overshoot 3.0%
+     rest  RMSE/SD median 0.090 (seeds [0.09  0.09  0.094 0.092 0.089])  SD ratio 1.049
+     hand  RMSE/SD median 0.025 (seeds [0.026 0.025 0.025 0.025 0.025])  SD ratio 0.985
+     m300  RMSE/SD median 0.339 (seeds [0.33  0.339 0.334 0.344 0.344])  SD ratio 0.863
+     m1200 RMSE/SD median 0.267 (seeds [0.249 0.268 0.26  0.273 0.267])  SD ratio 0.942
+     f75   RMSE/SD median 0.244 (seeds [0.238 0.246 0.244 0.241 0.244])  SD ratio 0.790
+     f300  RMSE/SD median 0.200 (seeds [0.196 0.203 0.2   0.198 0.201])  SD ratio 0.826
+     f1200 RMSE/SD median 0.105 (seeds [0.101 0.106 0.105 0.101 0.106])  SD ratio 0.910
+   fitted membrane decay (ms) at 75/300/1200: [np.float64(5.9), np.float64(6.35), np.float64(5.55)]  expected about 9.29
+rate   500 Hz, mean dV  4.61 mV, formula overshoot 7.6%
+     rest  RMSE/SD median 0.332 (seeds [0.316 0.371 0.355 0.332 0.329])  SD ratio 1.127
+     hand  RMSE/SD median 0.051 (seeds [0.049 0.053 0.05  0.051 0.051])  SD ratio 0.970
+     m300  RMSE/SD median 0.464 (seeds [0.457 0.496 0.514 0.45  0.464])  SD ratio 1.014
+     m1200 RMSE/SD median 0.345 (seeds [0.343 0.358 0.379 0.337 0.345])  SD ratio 0.833
+     f75   RMSE/SD median 0.267 (seeds [0.27  0.262 0.267 0.269 0.266])  SD ratio 0.804
+     f300  RMSE/SD median 0.205 (seeds [0.209 0.202 0.205 0.208 0.205])  SD ratio 0.868
+     f1200 RMSE/SD median 0.293 (seeds [0.296 0.288 0.293 0.295 0.292])  SD ratio 0.788
+   fitted membrane decay (ms) at 75/300/1200: [np.float64(3.5), np.float64(4.3), np.float64(5.8)]  expected about 8.67
+rate  1000 Hz, mean dV  8.72 mV, formula overshoot 15.5%
+     rest  RMSE/SD median 1.010 (seeds [1.012 1.01  1.033 1.006 0.948])  SD ratio 1.267
+     hand  RMSE/SD median 0.090 (seeds [0.09  0.093 0.09  0.087 0.089])  SD ratio 0.947
+     m300  RMSE/SD median 0.616 (seeds [0.602 0.617 0.623 0.591 0.616])  SD ratio 0.818
+     m1200 RMSE/SD median 0.362 (seeds [0.355 0.362 0.364 0.353 0.362])  SD ratio 0.897
+     f75   RMSE/SD median 0.390 (seeds [0.39  0.391 0.388 0.389 0.392])  SD ratio 0.823
+     f300  RMSE/SD median 0.405 (seeds [0.405 0.401 0.404 0.411 0.409])  SD ratio 0.681
+     f1200 RMSE/SD median 0.221 (seeds [0.221 0.218 0.22  0.226 0.225])  SD ratio 0.851
+   fitted membrane decay (ms) at 75/300/1200: [np.float64(8.75), np.float64(9.45), np.float64(8.8)]  expected about 8.13
+rate  1500 Hz, mean dV 12.24 mV, formula overshoot 23.2%
+     rest  RMSE/SD median 1.858 (seeds [1.99  1.858 1.78  1.884 1.766])  SD ratio 1.412
+     hand  RMSE/SD median 0.124 (seeds [0.126 0.125 0.118 0.124 0.122])  SD ratio 0.927
+     m300  RMSE/SD median 0.845 (seeds [0.85  0.843 0.814 0.861 0.845])  SD ratio 1.116
+     m1200 RMSE/SD median 0.530 (seeds [0.534 0.534 0.53  0.518 0.523])  SD ratio 1.000
+     f75   RMSE/SD median 0.570 (seeds [0.57  0.568 0.569 0.572 0.572])  SD ratio 0.431
+     f300  RMSE/SD median 0.205 (seeds [0.205 0.202 0.2   0.209 0.207])  SD ratio 0.812
+     f1200 RMSE/SD median 0.139 (seeds [0.139 0.135 0.137 0.143 0.142])  SD ratio 0.874
+cpu 19.5 s

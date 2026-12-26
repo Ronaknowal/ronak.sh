@@ -1,0 +1,250 @@
+Median factor off at the 70 kg primate, mean over 20 worlds; zeta_prep = 0.05
+
+zeta = 0.02          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.07    7.30    7.28
+  mouse+rat | nearest in size                          1.07    3.93    3.84
+  mouse+rat | nearest relative                         1.07    3.93    3.84
+  mouse+rat | fixed exponent 0.25                      3.91    1.32    2.25
+  mouse+rat | average                                  1.06    5.35    5.34
+  mouse+rat | one line                                 1.28    1.28    2.24
+  mouse+rat | shrunk line                              1.28    1.28    2.24
+  mouse+dog | nearest in size                          1.07    1.30    2.24
+  mouse+dog | nearest relative                         1.07    1.30    2.24
+  mouse+dog | fixed exponent 0.25                      1.29    1.08    2.23
+  mouse+dog | average                                  1.06    3.08    2.99
+  mouse+dog | one line                                 1.08    1.08    2.24
+  mouse+dog | shrunk line                              1.08    1.08    2.24
+  mouse+macaque | nearest in size                      1.07    1.78    1.78
+  mouse+macaque | nearest relative                     1.07    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.13    1.13
+  mouse+macaque | average                              1.06    3.59    3.59
+  mouse+macaque | one line                             1.10    1.10    1.39
+  mouse+macaque | shrunk line                          1.10    1.10    1.39
+  mouse+dog+macaque | nearest in size                  1.07    1.30    2.24
+  mouse+dog+macaque | nearest relative                 1.07    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.29    1.08    2.23
+  mouse+dog+macaque | average                          1.05    2.56    2.55
+  mouse+dog+macaque | one line                         1.07    1.07    1.45
+  mouse+dog+macaque | shrunk line                      1.07    1.07    1.45
+  mouse+dog+macaque | line + primate step              1.08    1.08    1.08
+  mouse+dog+marmoset+macaque | nearest in size         1.07    1.30    2.24
+  mouse+dog+marmoset+macaque | nearest relative        1.07    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.29    1.08    2.23
+  mouse+dog+marmoset+macaque | average                 1.05    2.83    2.82
+  mouse+dog+marmoset+macaque | one line                1.07    1.07    1.38
+  mouse+dog+marmoset+macaque | shrunk line             1.07    1.07    1.38
+  mouse+dog+marmoset+macaque | line + primate step     1.07    1.07    1.07
+  the rule-perfect limit                               1.03    1.03    1.03
+  shrink chosen on validation worlds: {'mouse+rat': 1.0, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.05          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.13    7.27    7.26
+  mouse+rat | nearest in size                          1.13    3.94    3.88
+  mouse+rat | nearest relative                         1.13    3.94    3.88
+  mouse+rat | fixed exponent 0.25                      3.91    1.31    2.25
+  mouse+rat | average                                  1.11    5.34    5.35
+  mouse+rat | one line                                 1.46    1.46    2.25
+  mouse+rat | shrunk line                              1.34    1.57    2.26
+  mouse+dog | nearest in size                          1.13    1.30    2.25
+  mouse+dog | nearest relative                         1.13    1.30    2.25
+  mouse+dog | fixed exponent 0.25                      1.29    1.14    2.24
+  mouse+dog | average                                  1.11    3.08    3.00
+  mouse+dog | one line                                 1.15    1.14    2.24
+  mouse+dog | shrunk line                              1.15    1.14    2.24
+  mouse+macaque | nearest in size                      1.13    1.78    1.78
+  mouse+macaque | nearest relative                     1.13    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.17    1.17
+  mouse+macaque | average                              1.11    3.61    3.58
+  mouse+macaque | one line                             1.18    1.17    1.39
+  mouse+macaque | shrunk line                          1.18    1.17    1.39
+  mouse+dog+macaque | nearest in size                  1.13    1.30    2.25
+  mouse+dog+macaque | nearest relative                 1.13    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.29    1.14    2.24
+  mouse+dog+macaque | average                          1.10    2.57    2.56
+  mouse+dog+macaque | one line                         1.13    1.12    1.45
+  mouse+dog+macaque | shrunk line                      1.13    1.12    1.45
+  mouse+dog+macaque | line + primate step              1.14    1.14    1.14
+  mouse+dog+marmoset+macaque | nearest in size         1.13    1.30    2.25
+  mouse+dog+marmoset+macaque | nearest relative        1.13    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.29    1.14    2.24
+  mouse+dog+marmoset+macaque | average                 1.10    2.82    2.80
+  mouse+dog+marmoset+macaque | one line                1.13    1.12    1.38
+  mouse+dog+marmoset+macaque | shrunk line             1.13    1.12    1.38
+  mouse+dog+marmoset+macaque | line + primate step     1.13    1.13    1.13
+  the rule-perfect limit                               1.08    1.08    1.08
+  shrink chosen on validation worlds: {'mouse+rat': 0.75, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.1          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.26    7.32    7.19
+  mouse+rat | nearest in size                          1.26    3.95    3.95
+  mouse+rat | nearest relative                         1.26    3.95    3.95
+  mouse+rat | fixed exponent 0.25                      3.91    1.38    2.25
+  mouse+rat | average                                  1.22    5.39    5.36
+  mouse+rat | one line                                 1.94    1.92    2.51
+  mouse+rat | shrunk line                              1.67    1.81    2.41
+  mouse+dog | nearest in size                          1.25    1.35    2.26
+  mouse+dog | nearest relative                         1.25    1.35    2.26
+  mouse+dog | fixed exponent 0.25                      1.34    1.25    2.24
+  mouse+dog | average                                  1.22    3.09    3.06
+  mouse+dog | one line                                 1.28    1.27    2.23
+  mouse+dog | shrunk line                              1.28    1.27    2.23
+  mouse+macaque | nearest in size                      1.26    1.78    1.78
+  mouse+macaque | nearest relative                     1.26    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.28    1.28
+  mouse+macaque | average                              1.22    3.61    3.60
+  mouse+macaque | one line                             1.34    1.34    1.47
+  mouse+macaque | shrunk line                          1.34    1.34    1.47
+  mouse+dog+macaque | nearest in size                  1.25    1.35    2.26
+  mouse+dog+macaque | nearest relative                 1.26    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.34    1.25    2.24
+  mouse+dog+macaque | average                          1.20    2.57    2.57
+  mouse+dog+macaque | one line                         1.25    1.24    1.47
+  mouse+dog+macaque | shrunk line                      1.25    1.24    1.47
+  mouse+dog+macaque | line + primate step              1.27    1.28    1.27
+  mouse+dog+marmoset+macaque | nearest in size         1.25    1.35    2.26
+  mouse+dog+marmoset+macaque | nearest relative        1.26    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.34    1.25    2.24
+  mouse+dog+marmoset+macaque | average                 1.20    2.83    2.81
+  mouse+dog+marmoset+macaque | one line                1.25    1.24    1.41
+  mouse+dog+marmoset+macaque | shrunk line             1.25    1.24    1.41
+  mouse+dog+marmoset+macaque | line + primate step     1.26    1.26    1.25
+  the rule-perfect limit                               1.17    1.17    1.17
+  shrink chosen on validation worlds: {'mouse+rat': 0.75, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.15          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.40    7.39    7.28
+  mouse+rat | nearest in size                          1.40    3.97    3.99
+  mouse+rat | nearest relative                         1.40    3.97    3.99
+  mouse+rat | fixed exponent 0.25                      3.89    1.50    2.25
+  mouse+rat | average                                  1.34    5.37    5.36
+  mouse+rat | one line                                 2.63    2.59    3.12
+  mouse+rat | shrunk line                              1.71    2.44    2.80
+  mouse+dog | nearest in size                          1.40    1.46    2.27
+  mouse+dog | nearest relative                         1.40    1.46    2.27
+  mouse+dog | fixed exponent 0.25                      1.46    1.39    2.23
+  mouse+dog | average                                  1.34    3.08    3.12
+  mouse+dog | one line                                 1.44    1.43    2.23
+  mouse+dog | shrunk line                              1.39    1.48    2.27
+  mouse+macaque | nearest in size                      1.40    1.79    1.81
+  mouse+macaque | nearest relative                     1.40    1.79    1.81
+  mouse+macaque | fixed exponent 0.25                  1.81    1.42    1.41
+  mouse+macaque | average                              1.34    3.61    3.60
+  mouse+macaque | one line                             1.53    1.54    1.63
+  mouse+macaque | shrunk line                          1.45    1.54    1.58
+  mouse+dog+macaque | nearest in size                  1.40    1.46    2.27
+  mouse+dog+macaque | nearest relative                 1.40    1.79    1.81
+  mouse+dog+macaque | fixed exponent 0.25              1.46    1.39    2.23
+  mouse+dog+macaque | average                          1.31    2.58    2.57
+  mouse+dog+macaque | one line                         1.39    1.37    1.55
+  mouse+dog+macaque | shrunk line                      1.39    1.37    1.55
+  mouse+dog+macaque | line + primate step              1.43    1.43    1.42
+  mouse+dog+marmoset+macaque | nearest in size         1.40    1.46    2.27
+  mouse+dog+marmoset+macaque | nearest relative        1.40    1.79    1.81
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.46    1.39    2.23
+  mouse+dog+marmoset+macaque | average                 1.30    2.82    2.83
+  mouse+dog+marmoset+macaque | one line                1.38    1.37    1.50
+  mouse+dog+marmoset+macaque | shrunk line             1.38    1.37    1.50
+  mouse+dog+marmoset+macaque | line + primate step     1.41    1.40    1.40
+  the rule-perfect limit                               1.27    1.26    1.26
+  shrink chosen on validation worlds: {'mouse+rat': 0.5, 'mouse+dog': 0.75, 'mouse+macaque': 0.75, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+SUCCESS LINES, fixed before the final worlds were opened
+S1. zeta 0.05, lineage kind: line + primate step (mouse+dog+macaque) minus each rival
+    mouse+dog+macaque | nearest relative       -0.1938 (95 % t interval -0.1968 to -0.1908)  below 0
+    mouse+dog+macaque | nearest in size        -0.2958 (95 % t interval -0.3007 to -0.2908)  below 0
+    mouse+macaque | one line                   -0.0869 (95 % t interval -0.0908 to -0.0831)  below 0
+    mouse+dog+macaque | one line               -0.1056 (95 % t interval -0.1090 to -0.1023)  below 0
+    reported, no line: minus the fixed exponent from the macaque -0.0119 (95 % t interval -0.0143 to -0.0096)
+    -> YES
+S2. the line through two close species (mouse+rat)
+    size, zeta 0.02: worse than mouse+dog's line    +0.0721 (95 % t interval +0.0697 to +0.0745)  yes
+    size, zeta 0.02: better than carrying the rat   -0.4874 (95 % t interval -0.4940 to -0.4807)  yes
+    size, zeta 0.05: worse than mouse+dog's line    +0.1066 (95 % t interval +0.1032 to +0.1100)  yes
+    size, zeta 0.05: better than carrying the rat   -0.4315 (95 % t interval -0.4379 to -0.4251)  yes
+    size, zeta 0.1: worse than mouse+dog's line    +0.1785 (95 % t interval +0.1718 to +0.1851)  yes
+    size, zeta 0.1: better than carrying the rat   -0.3143 (95 % t interval -0.3235 to -0.3051)  yes
+    size, zeta 0.15: worse than mouse+dog's line    +0.2585 (95 % t interval +0.2487 to +0.2683)  yes
+    size, zeta 0.15: better than carrying the rat   -0.1866 (95 % t interval -0.2003 to -0.1730)  yes
+    same, zeta 0.05: worse than carrying the mouse    +0.1101 (95 % t interval +0.1038 to +0.1164)  yes
+    same, zeta 0.1: worse than carrying the mouse    +0.1867 (95 % t interval +0.1782 to +0.1951)  yes
+    same, zeta 0.15: worse than carrying the mouse    +0.2730 (95 % t interval +0.2611 to +0.2848)  yes
+    -> YES
+S3. formulas against the simulation (log10 error, within 5 %)
+    mouse+rat          lever arm 15.02  zeta 0.02: formula 0.1070, simulated 0.1068  (-0.3 %)
+    mouse+rat          lever arm 15.02  zeta 0.05: formula 0.1636, simulated 0.1641  (+0.3 %)
+    mouse+rat          lever arm 15.02  zeta 0.1: formula 0.2853, simulated 0.2828  (-0.9 %)
+    mouse+rat          lever arm 15.02  zeta 0.15: formula 0.4153, simulated 0.4126  (-0.7 %)
+    mouse+dog          lever arm  1.34  zeta 0.02: formula 0.0345, simulated 0.0347  (+0.5 %)
+    mouse+dog          lever arm  1.34  zeta 0.05: formula 0.0585, simulated 0.0575  (-1.7 %)
+    mouse+dog          lever arm  1.34  zeta 0.1: formula 0.1069, simulated 0.1044  (-2.3 %)
+    mouse+dog          lever arm  1.34  zeta 0.15: formula 0.1573, simulated 0.1542  (-2.0 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.02: formula 0.0287, simulated 0.0288  (+0.3 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.05: formula 0.0510, simulated 0.0499  (-2.1 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.1: formula 0.0945, simulated 0.0929  (-1.7 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.15: formula 0.1396, simulated 0.1376  (-1.4 %)
+    corrected dish, zeta_prep 0.02: formula 0.0455, simulated 0.0465  (+2.2 %)
+    corrected dish, zeta_prep 0.05: formula 0.0631, simulated 0.0636  (+0.9 %)
+    -> YES
+S4. lineage kind: line + primate step minus one line (mouse+dog+macaque)
+    zeta 0.02: -0.1279 (95 % t interval -0.1297 to -0.1260)  below 0
+    zeta 0.05: -0.1056 (95 % t interval -0.1090 to -0.1023)  below 0
+    zeta 0.1: -0.0629 (95 % t interval -0.0686 to -0.0571)  below 0
+    zeta 0.15: -0.0380 (95 % t interval -0.0450 to -0.0310)  below 0
+    reported, same kind, zeta 0.02: +0.0047 (95 % t interval +0.0038 to +0.0055)  above 0
+    reported, same kind, zeta 0.05: +0.0056 (95 % t interval +0.0043 to +0.0069)  above 0
+    reported, same kind, zeta 0.1: +0.0095 (95 % t interval +0.0075 to +0.0115)  above 0
+    reported, same kind, zeta 0.15: +0.0135 (95 % t interval +0.0107 to +0.0163)  above 0
+    reported, size kind, zeta 0.02: +0.0040 (95 % t interval +0.0031 to +0.0049)  above 0
+    reported, size kind, zeta 0.05: +0.0075 (95 % t interval +0.0061 to +0.0089)  above 0
+    reported, size kind, zeta 0.1: +0.0131 (95 % t interval +0.0109 to +0.0153)  above 0
+    reported, size kind, zeta 0.15: +0.0184 (95 % t interval +0.0149 to +0.0218)  above 0
+    -> YES
+
+CHECKS (consequences of how the bench is built)
+C1. measuring the person beats every other arm in every world: NO
+C2. the corrected dish beats the raw dish in every world: YES
+C3. no animal rule falls below the rule-perfect limit by more than 0.005: YES
+
+REPORTED AFTER THE FINALS (no line was drawn beforehand; differences in log10)
+    size, zeta 0.02: line + primate step minus the fixed exponent from the macaque -0.0213 (95 % t interval -0.0225 to -0.0201)  below 0
+    size, zeta 0.05: line + primate step minus the fixed exponent from the macaque -0.0102 (95 % t interval -0.0117 to -0.0087)  below 0
+    size, zeta 0.1: line + primate step minus the fixed exponent from the macaque -0.0017 (95 % t interval -0.0039 to +0.0006)  not settled
+    size, zeta 0.15: line + primate step minus the fixed exponent from the macaque +0.0026 (95 % t interval -0.0010 to +0.0061)  not settled
+    lineage, zeta 0.02: line + primate step minus the fixed exponent from the macaque -0.0196 (95 % t interval -0.0214 to -0.0178)  below 0
+    lineage, zeta 0.05: line + primate step minus the fixed exponent from the macaque -0.0119 (95 % t interval -0.0143 to -0.0096)  below 0
+    lineage, zeta 0.1: line + primate step minus the fixed exponent from the macaque -0.0024 (95 % t interval -0.0059 to +0.0010)  not settled
+    lineage, zeta 0.15: line + primate step minus the fixed exponent from the macaque +0.0018 (95 % t interval -0.0031 to +0.0067)  not settled
+    same, zeta 0.02: average (mouse+dog+macaque) minus carry the mouse number -0.0094 (95 % t interval -0.0103 to -0.0085)  below 0
+    same, zeta 0.02: average (mouse+dog+macaque) minus measure the person -0.0026 (95 % t interval -0.0034 to -0.0017)  below 0
+    same, zeta 0.02: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0075 (95 % t interval -0.0085 to -0.0065)  below 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus carry the mouse number -0.0123 (95 % t interval -0.0137 to -0.0109)  below 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus measure the person +0.0182 (95 % t interval +0.0167 to +0.0196)  above 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0100 (95 % t interval -0.0115 to -0.0085)  below 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus carry the mouse number -0.0209 (95 % t interval -0.0232 to -0.0185)  below 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus measure the person +0.0554 (95 % t interval +0.0528 to +0.0579)  above 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0164 (95 % t interval -0.0189 to -0.0138)  below 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus carry the mouse number -0.0288 (95 % t interval -0.0324 to -0.0251)  below 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus measure the person +0.0939 (95 % t interval +0.0904 to +0.0974)  above 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0238 (95 % t interval -0.0270 to -0.0206)  below 0
+    lineage, zeta 0.02: adding a marmoset to the line + primate step -0.0031 (95 % t interval -0.0040 to -0.0023)  below 0
+    lineage, zeta 0.05: adding a marmoset to the line + primate step -0.0030 (95 % t interval -0.0039 to -0.0021)  below 0
+    lineage, zeta 0.1: adding a marmoset to the line + primate step -0.0053 (95 % t interval -0.0073 to -0.0033)  below 0
+    lineage, zeta 0.15: adding a marmoset to the line + primate step -0.0066 (95 % t interval -0.0104 to -0.0029)  below 0
+    size, zeta 0.02: fixed exponent from the rat minus the mouse+rat line +0.0124 (95 % t interval +0.0090 to +0.0158)  above 0
+    size, zeta 0.05: fixed exponent from the rat minus the mouse+rat line -0.0454 (95 % t interval -0.0498 to -0.0411)  below 0
+    size, zeta 0.1: fixed exponent from the rat minus the mouse+rat line -0.1426 (95 % t interval -0.1503 to -0.1349)  below 0
+    size, zeta 0.15: fixed exponent from the rat minus the mouse+rat line -0.2367 (95 % t interval -0.2459 to -0.2276)  below 0
+
+ALL SUCCESS LINES: YES

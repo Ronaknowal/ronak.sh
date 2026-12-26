@@ -1,0 +1,11 @@
+A. arms: means_t lmm_z hboot; reps 300
+  N=3 m=50 delta=30.0: size@nominal 0.053 0.107 0.147 | power@nominal 0.247 0.463 0.547 | power@matched-size 0.213 0.320 0.000
+  N=6 m=50 delta=15.0: size@nominal 0.047 0.067 0.077 | power@nominal 0.187 0.233 0.260 | power@matched-size 0.187 0.187 0.200
+B. unbalanced m in 2..80, N 6/arm: size and power (delta 15)
+  delta=0.0: means_t=0.047 lmm_z=0.063 lmm_t=0.047
+  delta=15.0: means_t=0.210 lmm_z=0.263 lmm_t=0.207
+C. counting trap: amplitudes lognormal (median 60 uV, sd log 0.6) [choice];
+   detected if amplitude > 5 x floor; coating lowers floor 12 -> 9 uV, cells unchanged
+  floor 12.0: share detected 0.500, mean detected amplitude 104.1 uV
+  floor 9.0: share detected 0.684, mean detected amplitude 90.1 uV
+cpu s 154.8

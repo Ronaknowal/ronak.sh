@@ -1,0 +1,121 @@
+check_page.mjs at six sizes, port 7712, Edge with a persistent profile, one size per run (27 Dec 2026), all on the final build after the closure-round-1 fixes.
+
+== 390-16
+390-16 root 16px
+opening state []
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 241 px; drawing top to end of controls 457 px; drawing top to end of result 572 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 348 px; drawing top to end of controls 533 px; drawing top to end of result 754 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 243 px; drawing top to end of controls 545 px; drawing top to end of result 687 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 241 px; drawing top to end of controls 457 px; drawing top to end of result 625 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 348 px; drawing top to end of controls 533 px; drawing top to end of result 754 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 243 px; drawing top to end of controls 545 px; drawing top to end of result 687 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []
+
+== 390-32
+390-32 root 32px
+opening state []
+nsp-fold-lab: drawing 222 px; drawing bottom to last control 338 px; drawing top to end of controls 560 px; drawing top to end of result 949 px; window 844 px
+nsp-spike-lab: drawing 189 px; drawing bottom to last control 406 px; drawing top to end of controls 595 px; drawing top to end of result 1464 px; window 844 px
+nsp-step-lab: drawing 310 px; drawing bottom to last control 333 px; drawing top to end of controls 643 px; drawing top to end of result 1245 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 222 px; drawing bottom to last control 338 px; drawing top to end of controls 560 px; drawing top to end of result 1215 px; window 844 px
+nsp-spike-lab: drawing 189 px; drawing bottom to last control 406 px; drawing top to end of controls 595 px; drawing top to end of result 1464 px; window 844 px
+nsp-step-lab: drawing 310 px; drawing bottom to last control 333 px; drawing top to end of controls 643 px; drawing top to end of result 1245 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []
+
+== 768-16
+768-16 root 16px
+opening state []
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 241 px; drawing top to end of controls 457 px; drawing top to end of result 545 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 348 px; drawing top to end of controls 533 px; drawing top to end of result 727 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 243 px; drawing top to end of controls 545 px; drawing top to end of result 687 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 241 px; drawing top to end of controls 457 px; drawing top to end of result 598 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 348 px; drawing top to end of controls 533 px; drawing top to end of result 727 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 243 px; drawing top to end of controls 545 px; drawing top to end of result 687 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []
+
+== 768-32
+768-32 root 32px
+opening state []
+nsp-fold-lab: drawing 422 px; drawing bottom to last control 400 px; drawing top to end of controls 822 px; drawing top to end of result 1051 px; window 844 px
+nsp-spike-lab: drawing 369 px; drawing bottom to last control 489 px; drawing top to end of controls 858 px; drawing top to end of result 1300 px; window 844 px
+nsp-step-lab: drawing 422 px; drawing bottom to last control 402 px; drawing top to end of controls 824 px; drawing top to end of result 1107 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 422 px; drawing bottom to last control 400 px; drawing top to end of controls 822 px; drawing top to end of result 1158 px; window 844 px
+nsp-spike-lab: drawing 369 px; drawing bottom to last control 489 px; drawing top to end of controls 858 px; drawing top to end of result 1300 px; window 844 px
+nsp-step-lab: drawing 422 px; drawing bottom to last control 402 px; drawing top to end of controls 824 px; drawing top to end of result 1107 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []
+
+== 1280-16
+1280-16 root 16px
+opening state []
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 123 px; drawing top to end of controls 339 px; drawing top to end of result 400 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 227 px; drawing top to end of controls 411 px; drawing top to end of result 526 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 123 px; drawing top to end of controls 425 px; drawing top to end of result 513 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 216 px; drawing bottom to last control 123 px; drawing top to end of controls 339 px; drawing top to end of result 427 px; window 844 px
+nsp-spike-lab: drawing 184 px; drawing bottom to last control 227 px; drawing top to end of controls 411 px; drawing top to end of result 526 px; window 844 px
+nsp-step-lab: drawing 302 px; drawing bottom to last control 123 px; drawing top to end of controls 425 px; drawing top to end of result 513 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []
+
+== 1280-32
+1280-32 root 32px
+opening state []
+nsp-fold-lab: drawing 422 px; drawing bottom to last control 400 px; drawing top to end of controls 822 px; drawing top to end of result 998 px; window 844 px
+nsp-spike-lab: drawing 369 px; drawing bottom to last control 489 px; drawing top to end of controls 858 px; drawing top to end of result 1247 px; window 844 px
+nsp-step-lab: drawing 422 px; drawing bottom to last control 402 px; drawing top to end of controls 824 px; drawing top to end of result 1107 px; window 844 px
+step-open | The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009. []
+lab states tried 306 new faults in them 0
+nsp-fold-lab: drawing 422 px; drawing bottom to last control 400 px; drawing top to end of controls 822 px; drawing top to end of result 1158 px; window 844 px
+nsp-spike-lab: drawing 369 px; drawing bottom to last control 489 px; drawing top to end of controls 858 px; drawing top to end of result 1247 px; window 844 px
+nsp-step-lab: drawing 422 px; drawing bottom to last control 402 px; drawing top to end of controls 824 px; drawing top to end of result 1107 px; window 844 px
+keyboard [
+  'nsp-fold-lab slider 60000 -> 59500 -> 60000 ok',
+  'nsp-spike-lab slider 0.9 -> 0.89 -> 0.9 ok',
+  'nsp-step-lab slider 1.5 -> 1.45 -> 1.5 ok',
+  'nsp-spike-lab choice 0 by Enter: pressed=true ok',
+  'nsp-spike-lab choice 8 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []

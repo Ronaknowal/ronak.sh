@@ -1,0 +1,6 @@
+390/32: opening state [] | lab states tried 232 new faults in them 0 | errors []
+1280/16: opening state [] | lab states tried 232 new faults in them 0 | errors []
+1280/32: opening state [] | lab states tried 232 new faults in them 0 | errors []
+768/16: opening state [] | lab states tried 232 new faults in them 0 | errors []
+390/16: opening state [] | lab states tried 232 new faults in them 0 | errors []
+768/32: opening state [] | lab states tried 232 new faults in them 0 | errors []

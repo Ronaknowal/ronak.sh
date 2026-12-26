@@ -1,0 +1,16 @@
+cut 0.5, compensation 0.0, regrowth on     , sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 25.9, motor units 64, late share 0.02
+cut 0.5, compensation 0.0, regrowth on     , sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 50.0, motor units 69, late share 0.01
+cut 0.5, compensation 0.0, regrowth stopped, sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 0.0, motor units 50, late share 0.00
+cut 0.5, compensation 0.0, regrowth stopped, sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 0.0, motor units 50, late share 0.00
+cut 0.5, compensation 0.3, regrowth on     , sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 25.9, motor units 64, late share 0.02
+cut 0.5, compensation 0.3, regrowth on     , sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 50.0, motor units 69, late share 0.01
+cut 0.5, compensation 0.3, regrowth stopped, sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 0.0, motor units 50, late share 0.00
+cut 0.5, compensation 0.3, regrowth stopped, sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 0.0, motor units 50, late share 0.00
+cut 0.9, compensation 0.0, regrowth on     , sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 50.0, motor units 35, late share 0.09
+cut 0.9, compensation 0.0, regrowth on     , sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 90.0, motor units 43, late share 0.07
+cut 0.9, compensation 0.0, regrowth stopped, sprouts pushed out False: day 240 score 0.500, force 50.0, regrown 0.0, motor units 10, late share 0.10
+cut 0.9, compensation 0.0, regrowth stopped, sprouts pushed out True : day 240 score 0.500, force 50.0, regrown 0.0, motor units 10, late share 0.10
+cut 0.9, compensation 0.3, regrowth on     , sprouts pushed out False: day 240 score 1.000, force 100.0, regrown 50.0, motor units 35, late share 0.09
+cut 0.9, compensation 0.3, regrowth on     , sprouts pushed out True : day 240 score 1.000, force 100.0, regrown 90.0, motor units 43, late share 0.07
+cut 0.9, compensation 0.3, regrowth stopped, sprouts pushed out False: day 240 score 0.650, force 50.0, regrown 0.0, motor units 10, late share 0.10
+cut 0.9, compensation 0.3, regrowth stopped, sprouts pushed out True : day 240 score 0.650, force 50.0, regrown 0.0, motor units 10, late share 0.10

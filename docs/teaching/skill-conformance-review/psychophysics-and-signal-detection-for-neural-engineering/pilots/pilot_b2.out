@@ -1,0 +1,28 @@
+
+== budget 160 spoons, seed 41, 1000 repeats
+method                               mean  halfwidth%   leak%(k=.5)  lapse%(.05)   target   nan
+limits (yes/no)                     0.501        7.7        -28.4         -3.0    none   0
+1-up-1-down (yes/no)                0.975        7.4        -36.6          0.4   1.000   0
+1-up-2-down (2AFC)                  0.877       16.3          1.0          6.3   0.841   0
+1-up-3-down (2AFC)                  1.131       14.1          0.5          5.5   1.103   0
+constant + interpolate (2AFC)       0.961       26.9         -0.7          3.1   1.000   0
+
+== budget 160 spoons, seed 42, 1000 repeats
+method                               mean  halfwidth%   leak%(k=.5)  lapse%(.05)   target   nan
+limits (yes/no)                     0.500        8.1        -28.3         -3.3    none   0
+1-up-1-down (yes/no)                0.981        6.6        -36.9         -0.5   1.000   0
+1-up-2-down (2AFC)                  0.885       16.8         -1.5          4.4   0.841   0
+1-up-3-down (2AFC)                  1.130       13.6          0.4          5.3   1.103   0
+constant + interpolate (2AFC)       0.960       24.8          1.0          4.1   1.000   0
+
+== budget 640 spoons, seed 41, 1000 repeats
+method                               mean  halfwidth%   leak%(k=.5)  lapse%(.05)   target   nan
+limits (yes/no)                     0.501        3.7        -28.4         -3.4    none   0
+1-up-1-down (yes/no)                0.971        3.5        -38.5         -0.3   1.000   0
+1-up-2-down (2AFC)                  0.815       10.1          0.6          5.2   0.841   0
+1-up-3-down (2AFC)                  1.082        7.5          0.3          5.5   1.103   0
+constant + interpolate (2AFC)       0.971       13.3          0.6          4.5   1.000   0
+
+== budget 640 spoons, seed 42, 1000 repeats
+method                               mean  halfwidth%   leak%(k=.5)  lapse%(.05)   target   nan
+Terminated

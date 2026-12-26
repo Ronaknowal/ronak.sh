@@ -1,0 +1,7 @@
+rat averages, bare   : [110.   73.2 111.5] microvolts
+rat averages, coated : [121.6  56.8  72.5] microvolts
+coated minus bare    : -14.6 microvolts
+cell-level test      : t =  -2.89 on 298 df, p = 0.0041
+animal-means test    : t =  -0.63 on 4 df, p = 0.56
+ICC 0.20, design effect 10.8: the cell-level test calls a coating that does
+nothing 'significant' in about 55% of such studies (hand rule)

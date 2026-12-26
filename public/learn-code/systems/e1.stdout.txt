@@ -1,0 +1,88 @@
+E1. The spike band run three ways (band lo-6000 Hz, Butterworth, order per edge) [ours]
+The waveform on its full window (-3 to +6 ms); the same table for the cut copy follows the lines.
+widths, trough to peak (ms): 0.35: 0.330, 0.6: 0.565, 0.9: 0.845
+order    lo width | causal shift  depth  deepest reb/tr | same-mag shift  depth    pre | fwd-bwd shift  depth    pre | one-delay
+    1   150  0.35 |        +15us  0.864     +15us   0.73 |           +0us  0.946  0.019 |          +0us  0.899  0.030 |     +53us
+    1   150  0.60 |         +0us  0.819      +0us   0.82 |           +0us  0.941  0.032 |          +0us  0.894  0.048 |    +104us
+    1   150  0.90 |        -25us  0.758     -25us   0.91 |           +0us  0.912  0.042 |          +5us  0.846  0.059 |    +185us
+    1   300  0.35 |        +10us  0.778     +10us   0.86 |           +0us  0.909  0.036 |          +0us  0.836  0.053 |     +77us
+    1   300  0.60 |        -15us  0.696     -15us   0.99 |           +5us  0.867  0.048 |          +5us  0.771  0.060 |    +154us
+    1   300  0.90 |        -60us  0.607     -60us   1.10 |           +5us  0.797  0.048 |         +10us  0.665  0.048 |    +245us
+    1   500  0.35 |         +0us  0.686      +0us   0.99 |           +0us  0.852  0.047 |          +5us  0.742  0.060 |     +99us
+    1   500  0.60 |        -35us  0.576     -35us   1.13 |           +5us  0.767  0.046 |         +10us  0.618  0.043 |    +176us
+    1   500  0.90 |        -90us  0.476     -90us   1.23 |          +10us  0.663  0.036 |         +20us  0.478  0.020 |    +237us
+    2   150  0.35 |        +25us  0.840     +25us   0.84 |           +0us  0.983  0.016 |          +0us  0.973  0.022 |     +79us
+    2   150  0.60 |         +5us  0.757      +5us   1.02 |           +0us  0.974  0.035 |          +0us  0.961  0.050 |    +166us
+    2   150  0.90 |        -40us  0.664     -40us   1.22 |           +0us  0.948  0.061 |          +0us  0.922  0.083 |    +338us
+    2   300  0.35 |        +15us  0.717     +15us   1.11 |           +0us  0.961  0.044 |          +0us  0.939  0.062 |    +126us
+    2   300  0.60 |        -25us  0.584     -25us   1.40 |           +5us  0.913  0.079 |          +5us  0.868  0.100 |    +323us
+    2   300  0.90 |        -95us  0.459     -95us   1.70 |          +10us  0.826  0.084 |         +15us  0.741  0.078 |    +639us
+    2   500  0.35 |         +5us  0.585      +5us   1.41 |           +0us  0.912  0.077 |          +5us  0.864  0.098 |    +198us
+    2   500  0.60 |        -55us  0.424     -55us   1.79 |          +10us  0.794  0.077 |         +10us  0.696  0.061 |    +458us
+    2   500  0.90 |       -150us  0.296   +1285us   2.10 |          +20us  0.635  0.030 |         +25us  0.491  0.022 |    +577us
+    4   150  0.35 |        +50us  0.737     +50us   1.08 |           +0us  0.989  0.015 |          +0us  0.986  0.018 |    +145us
+    4   150  0.60 |        +10us  0.605     +10us   1.42 |           +0us  0.977  0.035 |          +0us  0.972  0.044 |    +298us
+    4   150  0.90 |        -60us  0.479     -60us   1.81 |           +0us  0.955  0.069 |          +0us  0.942  0.088 |    +600us
+    4   300  0.35 |        +30us  0.554     +30us   1.58 |           +0us  0.970  0.045 |          +0us  0.962  0.058 |    +225us
+    4   300  0.60 |        -35us  0.382   +1115us   2.17 |           +5us  0.922  0.104 |          +5us  0.898  0.125 |    +595us
+    4   300  0.90 |       -145us  0.250   +1315us   2.80 |          +10us  0.828  0.122 |         +15us  0.778  0.116 |   +1513us
+    4   500  0.35 |        +10us  0.386    +690us   2.17 |           +0us  0.925  0.100 |          +5us  0.903  0.121 |    +361us
+    4   500  0.60 |        -85us  0.218    +845us   3.01 |          +10us  0.791  0.109 |         +10us  0.731  0.088 |   +1155us
+    4   500  0.90 |       -230us  0.115    +955us   3.81 |          +25us  0.593  0.045 |         +30us  0.498  0.073 |   +1202us
+
+check against the signalling lesson (largest deflection kept, forward-backward, order 2, 300-6000 Hz):
+   width 0.35: its weight on a 20 kHz grid 0.9399 (exact.json: 0.9399); a sampled filter at 20 kHz 0.9477; on our 200 kHz grid the weight 0.9394 and the filter 0.9395
+   width 0.9: its weight on a 20 kHz grid 0.7363 (exact.json: 0.7363); a sampled filter at 20 kHz 0.7368; on our 200 kHz grid the weight 0.7396 and the filter 0.7396
+   (at 20 kHz the sampled filter's upper corner, 6 kHz, is bent towards the grid's limit; at 200 kHz the two agree)
+grid check at 400 kHz (order 2, 300 Hz): 0.35: causal 0.717, fwd-bwd 0.939, pre 0.062; 0.6: causal 0.584, fwd-bwd 0.868, pre 0.100; 0.9: causal 0.459, fwd-bwd 0.741, pre 0.078
+
+tissue in which the broad cell is audible less than the narrow one, 300 Hz order 2, alpha 2:
+   causal                     reading the trough  48.7%   reading the largest deflection   2.4%
+   same magnitude, no phase   reading the trough  20.3%   reading the largest deflection  20.3%
+   forward-backward           reading the trough  29.9%   reading the largest deflection  29.9%
+
+the cut copy of the broad waveform ends at 0.261 of the depth, 1.4 ms after its trough
+
+LINES (full waveform)
+E1a one-delay rule off by more than 50 us in 26 of 27 causal cases (at least 14): HOLDS
+E1b same magnitude, no phase: largest trough shift 25 us (within 20 in all 27): FAILS
+E1c causal keeps less depth than same magnitude, no phase in 27 of 27 (at least 24): HOLDS
+E1d forward-backward precursor, broad, 300 Hz, order 2: 0.078 of the depth (at least 0.05): HOLDS
+(not a line) causal: the deepest point is a filter-made lobe in 6 of 27 cases
+
+LINES (the cut copy)
+E1a one-delay rule off by more than 50 us in 26 of 27 causal cases (at least 14): HOLDS
+E1b same magnitude, no phase: largest trough shift 25 us (within 20 in all 27): FAILS
+E1c causal keeps less depth than same magnitude, no phase in 27 of 27 (at least 24): HOLDS
+E1d forward-backward precursor, broad, 300 Hz, order 2: 0.199 of the depth (at least 0.05): HOLDS
+(not a line) causal: the deepest point is a filter-made lobe in 8 of 27 cases
+
+the cut copy, the same table:
+    1   150  0.35 |        +15us  0.864     +15us   0.73 |           +0us  0.946  0.019 |          +0us  0.899  0.030 |     +54us
+    1   150  0.60 |         +0us  0.819      +0us   0.82 |           +0us  0.940  0.035 |          +0us  0.893  0.054 |    +103us
+    1   150  0.90 |        -25us  0.758     -25us   0.91 |           +0us  0.904  0.066 |          +5us  0.837  0.099 |    +151us
+    1   300  0.35 |        +10us  0.778     +10us   0.86 |           +0us  0.909  0.036 |          +0us  0.836  0.053 |     +78us
+    1   300  0.60 |        -15us  0.696     -15us   0.99 |           +5us  0.867  0.056 |          +5us  0.771  0.074 |    +152us
+    1   300  0.90 |        -55us  0.607     -55us   1.10 |           +5us  0.791  0.102 |         +10us  0.661  0.133 |    +211us
+    1   500  0.35 |         +0us  0.686      +0us   0.99 |           +0us  0.852  0.047 |          +5us  0.742  0.060 |    +100us
+    1   500  0.60 |        -35us  0.576     -35us   1.13 |           +5us  0.767  0.058 |         +10us  0.618  0.060 |    +174us
+    1   500  0.90 |        -90us  0.475     -90us   1.23 |          +10us  0.659  0.110 |         +20us  0.477  0.114 |    +216us
+    2   150  0.35 |        +25us  0.840     +25us   0.84 |           +0us  0.983  0.016 |          +0us  0.973  0.022 |     +80us
+    2   150  0.60 |         +5us  0.756      +5us   1.02 |           +0us  0.973  0.036 |          +0us  0.960  0.052 |    +163us
+    2   150  0.90 |        -40us  0.663     -40us   1.22 |           +0us  0.936  0.073 |          +0us  0.909  0.103 |    +260us
+    2   300  0.35 |        +15us  0.717     +15us   1.11 |           +0us  0.961  0.044 |          +0us  0.939  0.062 |    +128us
+    2   300  0.60 |        -25us  0.584     -25us   1.40 |           +5us  0.913  0.087 |          +5us  0.868  0.115 |    +316us
+    2   300  0.90 |        -95us  0.459   +1525us   1.70 |           +5us  0.820  0.157 |         +15us  0.740  0.199 |    +515us
+    2   500  0.35 |         +5us  0.585      +5us   1.41 |           +0us  0.912  0.077 |          +5us  0.864  0.098 |    +200us
+    2   500  0.60 |        -55us  0.424     -55us   1.78 |          +10us  0.794  0.101 |         +10us  0.696  0.096 |    +453us
+    2   500  0.90 |       -150us  0.297   +1505us   2.10 |          +15us  0.635  0.174 |         +25us  0.494  0.164 |    +555us
+    4   150  0.35 |        +50us  0.737     +50us   1.08 |           +0us  0.989  0.015 |          +0us  0.986  0.018 |    +146us
+    4   150  0.60 |        +10us  0.605     +10us   1.42 |           +0us  0.976  0.035 |          +0us  0.971  0.044 |    +292us
+    4   150  0.90 |        -55us  0.478   +1570us   1.81 |           +0us  0.940  0.075 |          +0us  0.927  0.093 |    +462us
+    4   300  0.35 |        +30us  0.554     +30us   1.58 |           +0us  0.970  0.045 |          +0us  0.962  0.058 |    +228us
+    4   300  0.60 |        -35us  0.382   +1115us   2.17 |           +5us  0.921  0.109 |          +5us  0.898  0.134 |    +581us
+    4   300  0.90 |       -145us  0.251   +1545us   2.80 |          +10us  0.823  0.197 |         +10us  0.777  0.233 |   +1088us
+    4   500  0.35 |        +10us  0.386    +690us   2.17 |           +0us  0.925  0.100 |          +5us  0.903  0.121 |    +366us
+    4   500  0.60 |        -85us  0.218    +845us   3.00 |          +10us  0.792  0.145 |         +10us  0.731  0.138 |   +1136us
+    4   500  0.90 |       -230us  0.116    +955us   3.76 |          +25us  0.599  0.229 |         +30us  0.505  0.208 |   +1293us
+processor time 0.5 s

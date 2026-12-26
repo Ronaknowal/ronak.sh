@@ -1,0 +1,54 @@
+{
+  "topicId": "psychophysics-and-signal-detection-for-neural-engineering",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:51:09.887220+00:00",
+      "manuscript": "src/learn/data/topics/psychophysics.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx",
+      "files": {
+        "src/learn/data/topics/psychophysics.jsx": "ffb718c3050cac4dc2be85fb7fc18aaded25bfd3f15050a7347e4598abf215c8",
+        "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx": "4f22a941032c054285aabfbf8f225629396751795702bbd56d1e33f66008fa03",
+        "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx": "c5947e6413acd038000dafa73bd7ef45b4925723da712b5f0650009423e85e61",
+        "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyLabs.jsx": "f8f1b498f39e7c17ed68350b2c54a9d085bf80aaba4d89a28e91d5965b02b4c8",
+        "src/learn/components/lesson-labs/psychophysics-reading-flow/psy-reader.css": "1aea776fd4f837b4cc13d21b3e5de37092f0b962501dafd9598acf366503d6b6",
+        "src/learn/data/psychophysics-model.js": "e94b112ea4757f728b9d58f82579382c210416e6ffa24697e5decb208defd70c",
+        "src/learn/data/psychophysics-results.js": "4a1834f1efd4beb842bc2a4ab7c40539f26f993001c877d080163339470ce1f3",
+        "public/learn-code/psychophysics/README.md": "2e008e835aab3695df203a46c85f3ea4a35878a87f272f230484c61745bd8d24",
+        "public/learn-code/psychophysics/data-provenance.md": "458a114a1489bf55100e591a85f7ad4eabdd5f0b395d003d86274fc4b46121e5",
+        "public/learn-code/psychophysics/finals_a.py": "21a921859a0e4257dd06b6e9f4ee4f664b089026b788680f614e8a2d956e4c0e",
+        "public/learn-code/psychophysics/finals_b.py": "9107b79819508d9d8e7345a124542a12b084cfe8998253d413708e7a0c7ca54e",
+        "public/learn-code/psychophysics/judge.py": "15c7b3fea511f1e9a5529b0b21f3608ac162624df0bd94f2f495aa40b8aa570f",
+        "public/learn-code/psychophysics/judge.stdout.txt": "fa9333ecfc9ecf4922d509274c5b7728d9771d4da154fb4da28aea0c89c0980a",
+        "public/learn-code/psychophysics/one_taster.py": "dcaed9da55b9629995c23443ce442fa799118335b02894acbe2008433215bdcb",
+        "public/learn-code/psychophysics/one_taster.stdout.txt": "41489aa21ff44b0ad6c0a562045f83d27c7c33e737c488a1a24cbf18ca84dbc0",
+        "public/learn-code/psychophysics/runs/a_1400.json": "80e223cb793fc3392bbffadeed5164087058f4e0cb4a8305f888901a7f9de6f1",
+        "public/learn-code/psychophysics/runs/a_1401.json": "6d94120b453784dea502ff8070fab4cd422f1414ef4d9e3f683c94c118fd3767",
+        "public/learn-code/psychophysics/runs/a_1402.json": "d9021bce5cb99fb2e83279d8e9fa7de9b8718a2e14fdbb4cb4657c4c6c029f11",
+        "public/learn-code/psychophysics/runs/a_1403.json": "5dc515e81e756ba0909a3b6ece0d0a0c716e8068339e6684981ca751afae5e48",
+        "public/learn-code/psychophysics/runs/a_1404.json": "9c9672bfb9a1803cbd80e6a67471db03f80b4855da07f4480d2923e5424a66ce",
+        "public/learn-code/psychophysics/runs/a_1405.json": "c8f277120f3cfbbaa8fd49927cd6f1d1dd8f056a950a0ff056211dcb1def9061",
+        "public/learn-code/psychophysics/runs/a_1406.json": "20b69566f97073ee2c68e3a7ddddd725d3c8628a4007dd4d743b28b2b2b99466",
+        "public/learn-code/psychophysics/runs/a_1407.json": "720c44a973de878a5a38f2ee17f93c41cfa54d3e5c78685d8ba58a3bb17eff28",
+        "public/learn-code/psychophysics/runs/a_1408.json": "de84292b7479a5344130291bea8b1e7694abde9cf926168a30de7370ca5c3f3d",
+        "public/learn-code/psychophysics/runs/a_1409.json": "7175c08d7afe7e3170715d7e624611d0cbe928a4868c099e433c9aba4f5db4c9",
+        "public/learn-code/psychophysics/runs/b_1410_160.json": "86d13b5a2f7a61aea48db3d6c2383b3931fbd5ac3ef1f514029a88337196e8a5",
+        "public/learn-code/psychophysics/runs/b_1410_640.json": "b99c7c34378a2641e72f0801b25ca583bf34762dce42c6ef77a37b69d11e6523",
+        "public/learn-code/psychophysics/runs/b_1411_160.json": "5d54ef62ebdb6211444c512d0546b81b60cd7af45d705143c0123815b5bff6af",
+        "public/learn-code/psychophysics/runs/b_1411_640.json": "cb07710f0f720e9fe4560ba210cfae1cb2f298e4cf646ef33f10b5d5e62bfe35",
+        "public/learn-code/psychophysics/runs/b_1412_160.json": "624ec80a64554dc64290e6cec0bc7bac2bf34111e259522e06caa1fe62c79384",
+        "public/learn-code/psychophysics/runs/b_1412_640.json": "8229f0bac206aacef7bc7c0d272267d79390acfd437c090a98ff062181410fcf",
+        "public/learn-code/psychophysics/runs/b_1413_160.json": "f19adb4c5bcfc64fcbd50e3f7aba181aa197f2b7c782fab638062266bac747d8",
+        "public/learn-code/psychophysics/runs/b_1413_640.json": "cc80886c3806de5fa37d89df122c918366d92fbed36b2c6785edcddb425718c6",
+        "public/learn-code/psychophysics/world.py": "e343eef4653d9b415d73901c76ee7258639d9fbbe3ba9fcecaba616ffbffb2a8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

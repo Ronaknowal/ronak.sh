@@ -1,0 +1,30 @@
+setup: hash 10.0 uV rms in 300-5000 Hz [choice]; amplifier 2.4 uV rms, white to 20000 Hz, 3rd order [choice]
+
+floor in 300-3000 Hz (uV rms), proxy = the 'continuous' value
+tissue (hash+amp)  cont  9.922 |   7k none 10.149 aaf  9.834 |  10k none 10.046 aaf  9.909 |  15k none  9.994 aaf  9.922 |  20k none  9.964 aaf  9.922 |  30k none  9.927 aaf  9.922
+saline (amp only)  cont  0.862 |   7k none  2.036 aaf  0.830 |  10k none  1.758 aaf  0.859 |  15k none  1.455 aaf  0.863 |  20k none  1.230 aaf  0.863 |  30k none  0.924 aaf  0.862
+hash only          cont  9.885 |   7k none  9.945 aaf  9.800 |  10k none  9.885 aaf  9.872 |  15k none  9.885 aaf  9.885 |  20k none  9.885 aaf  9.886 |  30k none  9.885 aaf  9.886
+
+peak of a sampled spike (share of the continuous trough), worst and mean over phase; timing error (us)
+  sigma 0.12 ms fs  7k aaf False peak worst 0.838 mean 0.944  t worst  66.7  | interp peak worst 0.990 t worst   0.0
+  sigma 0.12 ms fs  7k aaf True  peak worst 0.859 mean 0.950  t worst  66.7  | interp peak worst 0.997 t worst   0.0
+  sigma 0.12 ms fs 10k aaf False peak worst 0.906 mean 0.968  t worst  50.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 10k aaf True  peak worst 0.912 mean 0.969  t worst  50.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 15k aaf False peak worst 0.959 mean 0.986  t worst  33.3  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 15k aaf True  peak worst 0.958 mean 0.986  t worst  33.3  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 20k aaf False peak worst 0.977 mean 0.992  t worst  25.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 20k aaf True  peak worst 0.977 mean 0.992  t worst  25.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 30k aaf False peak worst 0.990 mean 0.996  t worst  16.7  | interp peak worst 1.000 t worst   0.0
+  sigma 0.12 ms fs 30k aaf True  peak worst 0.992 mean 0.997  t worst  16.7  | interp peak worst 1.000 t worst   0.0
+  sigma 0.06 ms fs  7k aaf False peak worst 0.499 mean 0.804  t worst  66.7  | interp peak worst 0.649 t worst  25.0
+  sigma 0.06 ms fs  7k aaf True  peak worst 0.685 mean 0.886  t worst  66.7  | interp peak worst 0.921 t worst   4.2
+  sigma 0.06 ms fs 10k aaf False peak worst 0.677 mean 0.881  t worst  50.0  | interp peak worst 0.868 t worst   8.3
+  sigma 0.06 ms fs 10k aaf True  peak worst 0.754 mean 0.914  t worst  50.0  | interp peak worst 0.968 t worst   4.2
+  sigma 0.06 ms fs 15k aaf False peak worst 0.838 mean 0.944  t worst  33.3  | interp peak worst 0.990 t worst   0.0
+  sigma 0.06 ms fs 15k aaf True  peak worst 0.859 mean 0.950  t worst  33.3  | interp peak worst 0.997 t worst   0.0
+  sigma 0.06 ms fs 20k aaf False peak worst 0.906 mean 0.968  t worst  25.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.06 ms fs 20k aaf True  peak worst 0.912 mean 0.969  t worst  25.0  | interp peak worst 1.000 t worst   0.0
+  sigma 0.06 ms fs 30k aaf False peak worst 0.959 mean 0.985  t worst  16.7  | interp peak worst 1.000 t worst   0.0
+  sigma 0.06 ms fs 30k aaf True  peak worst 0.967 mean 0.986  t worst  16.7  | interp peak worst 1.000 t worst   0.0
+
+process time 1.8 s

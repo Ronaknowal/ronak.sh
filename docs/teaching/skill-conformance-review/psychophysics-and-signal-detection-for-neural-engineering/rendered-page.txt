@@ -1,0 +1,763 @@
+A friend tastes spoonfuls of soup with her eyes shut. Into some spoons you have stirred a pinch of salt; into others nothing. Last week she said “salty” to half of the salted spoons. This week she says it to 69 in 100. Did her tongue get better, or is she simply readier to say yes?
+
+An engineer meets the same question in another form. Suppose a new pattern of stimulation through a sensory implant makes people say “I felt it” more often than the old one. Did the device improve what they perceive, or did something change how willing they are to report a faint sensation? And when a study quotes the smallest current that is felt, a threshold, how should it be measured so that the answer does not move with that willingness?
+
+Nothing on this page is a claim about real taste, about any device or about any person’s experience. The taster is a simulation whose rules are printed here, and every number about her is invented. Two published studies appear in section 10; both are animal studies, and they are quoted for how they were run, not for what they found. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+
+In brief. The share of salted spoons she calls salty, the yes share, cannot answer the question in either direction: in our simulation it claimed an improvement in .989 of experiments when only her willingness moved, and in .007 when her sense really rose but she grew more cautious. The plain fixes that also count the blank spoons, percent correct and hits minus false alarms, claimed in .149 and .164 when only willingness moved, against the .05 a fair test allows; the guess-corrected yes share (added after our first runs) in .685. Two things held at about .05: d′, the distance between the two spreads of sensation (.049), and the two-spoon choice, which asks only which of two spoons is saltier and needs no model (.050). d′ holds only when salted and blank spoons give equally wide spreads; with a salted spread 1.25 times as wide [choice], a taster who merely grew more cautious “improved” by d′ in .112 of experiments while the two-spoon choice stayed at .051. Of the measures that resist willingness, her sureness ratings found a real change most often at an equal count of spoons, and the two-spoon choice at an equal count of answers; ratings resist most of her willingness, though the area under her rating curve, counted from her steps, leaked a little when she grew readier (.067). A threshold, finally, is only a threshold of a stated task: the pinch she calls salty half the time moved by −38.9% with her willingness alone, the same with its bottom pegged to the false-alarm share (added after our first runs) by −16.8%, and the simplest rule, adding salt until her first “salty”, ended at about half that level; the two-spoon thresholds moved by at most 1.1%.
+
+1. The spoons she should have said no to
+
+Start with the biology, briefly. A sense does not deliver a verdict; it delivers a signal that varies from moment to moment even when nothing is there. Neurons, Synapses & Neural Signaling showed the same thing in a recording, which is noisy with no input at all, and Plasticity, Sensory Systems & Motor Systems what a sense hands on to a device at the sensing end. On this page that variability sits inside the taster: a pinch of salt adds a little to a sensation that already wobbles, and she has to decide whether what she tastes is enough to call salty. That decision is the part that can change without her tongue changing.
+
+Each spoon ends in one of four ways. A salted spoon called salty is a hit; called not salty, a miss. A blank spoon called salty is a false alarm; called not salty, a correct rejection. The drawing counts twelve invented spoons into the four cells.
+
+a salted spoon
+a blank spoon
+
+“Correct no” is a correct rejection. Without the blank spoons the bottom row would not exist.
+
+The hit share phit is hits over salted spoons, and the false-alarm share pfa is false alarms over blank spoons. They are the true positive rate and the false positive rate of the confusion matrix in Evaluation Metrics (Precision, Recall, F1, AUC-ROC, AP, R², MAE), which also shows how their denominators carry their meaning. What is new here is only this: in an experiment on a person, the bottom row exists only if the experimenter puts blank spoons in. A spoon with nothing in it is a blank spoon, or a catch trial; in a stimulation study it is a sham trial, in which everything happens except the stimulus. An experiment without them reports the yes share and nothing that can tell sense from willingness.
+
+2. Two spreads and a line
+
+With both shares in hand, one picture explains them. Give every spoon a number for the sensation it causes. Blank spoons give sensations spread around 0; salted spoons give sensations spread around a higher mean. She draws a line and says “salty” whenever the sensation lies right of it.
+
+blank spoons
+salted spoons
+her line
+false alarms: blank, right of the line
+hits: salted, right of the line
+
+In our taster both spreads are normal, the blank one with mean 0 and width 1, so that every sensation is measured in widths of the blank spread [choice]. The salted spread has mean μ and width σsig. Her line stands at height c + μ/2 above the blank mean: c is the criterion, measured from the point halfway between the two means, so that c = 0 is a taster who favours neither answer, c > 0 a cautious one and c < 0 one ready to say yes. With Φ the standard normal distribution function from Probability Distributions & Bayes’ Theorem, the two shares are the two areas right of the line:
+
+p
+fa
+	​
+
+=1−Φ(c+
+2
+μ
+	​
+
+),p
+hit
+	​
+
+=1−Φ(
+σ
+sig
+	​
+
+c−
+2
+μ
+	​
+
+	​
+
+).
+
+When the two spreads are equally wide (σsig = 1), these can be turned round. Write z for the inverse of Φ. Then z(phit) = μ/2 − c and z(pfa) = −μ/2 − c, so the difference gives the distance between the means and the sum gives the criterion:
+
+d
+′
+=z(p
+hit
+	​
+
+)−z(p
+fa
+	​
+
+)=μ,
+c=−
+2
+1
+	​
+
+(z(p
+hit
+	​
+
+)+z(p
+fa
+	​
+
+)).
+
+d′ (“d-prime”; the prime belongs to the symbol) is her sense: how far a pinch moves her sensation, in widths of its own wobble. c is her willingness. Moving the line changes both shares and leaves d′ alone; that is the whole reason for computing it. In our taster’s first week the pinch gives μ = 1 and her line stands at 1.0 (c = +0.5): phit = .500 and pfa = .159. In the second week her line moves to 0.5 (c = 0) and nothing else: phit = .691, pfa = .309, and d′ is 1.00 in both weeks [ours, exact].
+
+Move each dial and watch what the measures say. Her sense and her willingness can be set independently here, which no real experiment allows.
+
+blank spoons
+salted spoons
+her line
+Her sense: mean of the salted spread
+3.0
+Her willingness: criterion c (lower is readier)
+1.5
+Width of the salted spread
+1.50
+Spoons in the session (half salted)
+400
+
+Of 200 salted spoons she calls about 100 salty (hit share .500); of 200 blank spoons, about 0 (false-alarm share .001). Percent correct .749, hits minus false alarms .499, d′ from the two shares 3.00, two-spoon score .952. With unequal widths d′ is not the mean of the salted spread: move her willingness and watch it change. The rounded counts hold a share of 0 or 1, where z is infinite; with the log-linear rule (add 0.5 to each count, 1 to each total) d′ from the counts is 2.81.
+
+Set her sense to 1 and move only her willingness: the hit share runs from near 0 to near 1, while d′ stays put. Then widen the salted spread and move her willingness again: now d′ moves too. Section 5 returns to that.
+
+3. The scoreboard
+
+A formula that stays put on paper may still be noisy on 100 spoons. So we let the taster live through two weeks many times, in five conditions, and asked nine measures, each with its usual test, whether her sense had improved.
+
+C0: nothing changes (μ = 1, line at 1.0 both weeks), the control.
+C1: only her willingness moves; her line drops from 1.0 to 0.5.
+C2: only her sense moves; μ rises from 1.0 to 1.5.
+C3: her sense rises to 1.5 and she grows more cautious; her line rises to 1.6.
+C4: she only grows more cautious; her line rises to 1.5.
+
+Each week has 200 salted and 200 blank spoons, and on every spoon she also says how sure she is, on six steps from “sure it is salty” to “sure it is not”. Her six steps are cut at her line and at 0.5 and 1 widths either side of it, so that her whole scale moves with her line [choice]. The measures, each named after what it computes:
+
+the yes share phit: the only number an experiment without blank spoons has;
+percent correct over all spoons, and hits minus false alarms, phit − pfa: the plain counts that use the blank spoons;
+the guess-corrected yes share (phit − pfa)/(1 − pfa), which treats every false alarm as a guess and removes the same rate of guessing from the hits. Added after our first runs, when we asked which simple measure had not been tried;
+d′ from the two shares, after adding 0.5 to each count and 1 to each total so that no share is 0 or 1 (the log-linear rule, section 8);
+the counted rating area: the area under her ROC, built from her six sureness steps (section 5), counted as the share of salted-blank pairs in the right order; and the fitted rating area, the same area read from a straight line through her points on z axes, added before the final runs, after the design was checked;
+the two-spoon choice: fresh trials in which she tastes two spoons, one salted, and says which is saltier. Shown twice: with the same number of spoons (200 trials) and with the same number of answers (400 trials).
+
+Each measure claims “her sense improved” when its one-sided test at 5% says so, with the standard error that is usual for it (a two-proportion test for shares, the delta method for d′ and for the guess-corrected share, the Hanley–McNeil formula for areas). A fair test claims in 5 of 100 pairs when nothing changed. Every cell below is 200,000 pairs of weeks: ten seeds of 20,000, fixed before the seeds were opened.
+
+claims a change that did not happen, more often than .07
+any other share
+5 in 100
+
+Each bar is a 95% interval over 200,000 pairs (ten seeds of 20,000); in most rows it is narrower than the dot. In the upper panel every dot right of the dashed line is a false claim, salmon where it passes .07; in the lower panel every claim is true, and a dot near 0 is a change missed.
+
+Share of 200,000 pairs of weeks in which each measure claims that her sense improved; 400 spoons a week, equal spreads, no lapses [ours]
+
+measure
+the yes share
+C0 nothing changes
+.049
+C1 willingness only
+.989
+C2 sense only
+.989
+C3 sense up, more cautious
+.007
+C4 more cautious only
+.000
+measure
+percent correct
+C0 nothing changes
+.039
+C1 willingness only
+.149
+C2 sense only
+.925
+C3 sense up, more cautious
+.228
+C4 more cautious only
+.000
+measure
+hits minus false alarms
+C0 nothing changes
+.050
+C1 willingness only
+.164
+C2 sense only
+.934
+C3 sense up, more cautious
+.289
+C4 more cautious only
+.000
+measure
+guess-corrected yes share
+C0 nothing changes
+.050
+C1 willingness only
+.685
+C2 sense only
+.981
+C3 sense up, more cautious
+.101
+C4 more cautious only
+.000
+measure
+d′
+C0 nothing changes
+.049
+C1 willingness only
+.049
+C2 sense only
+.809
+C3 sense up, more cautious
+.738
+C4 more cautious only
+.046
+measure
+counted rating area
+C0 nothing changes
+.046
+C1 willingness only
+.067
+C2 sense only
+.937
+C3 sense up, more cautious
+.782
+C4 more cautious only
+.009
+measure
+fitted rating area
+C0 nothing changes
+.056
+C1 willingness only
+.057
+C2 sense only
+.926
+C3 sense up, more cautious
+.910
+C4 more cautious only
+.078
+measure
+two spoons (same spoons)
+C0 nothing changes
+.051
+C1 willingness only
+.050
+C2 sense only
+.787
+C3 sense up, more cautious
+.786
+C4 more cautious only
+.050
+measure
+two spoons (same answers)
+C0 nothing changes
+.051
+C1 willingness only
+.050
+C2 sense only
+.964
+C3 sense up, more cautious
+.964
+C4 more cautious only
+.051
+
+Read the table by its columns. In C1 the yes share is fooled almost every time. Percent correct and hits minus false alarms claim .149 and .164: more than twice what a fair test allows. In C3 the yes share says she got worse; percent correct and hits minus false alarms catch the real improvement in only .228 and .289 of pairs. d′ and the two-spoon choice claim about .05 in C0, C1 and C4 and catch C2 and C3 most of the time.
+
+Why should the plain counts fail when they do use the blank spoons? With as many salted as blank spoons, percent correct is ½[Φ(μ − line) + Φ(line)]. Its slope in the line is ½[φ(line) − φ(μ − line)], zero where the line stands halfway, at μ/2, and that point is a maximum. Hits minus false alarms has the same slope up to the factor ½. Both are therefore largest for a taster who favours neither answer. Our taster starts cautious (c = +0.5); when she relaxes to c = 0, percent correct rises from .671 to .691 and hits minus false alarms from .341 to .383 with an unchanged tongue [ours, exact]. A taster who stops being over-cautious simply scores better. When the numbers of salted and blank spoons differ, the best line moves away from the halfway point, and the same reasoning applies around that point.
+
+The guess-corrected share fails worse: .685 in C1 (line A8 of the success lines held: above .10 and below the yes share). It assumes that a false alarm is a pure guess, made without any sensation, which is not how our taster, or the two-spread picture, works: her false alarms come from blank spoons that happened to taste salty.
+
+The ratings need a sentence of their own. The counted rating area claimed .067 in C1: above .05, though below its line of .08 fixed beforehand (line A1 held). We read the excess as a property of our world rather than of ratings: her six cuts move rigidly with her line, so when the line drops, the outermost cuts cover a different stretch of the curve and the counted area, which joins her points with straight segments, changes a little. This explanation was not tested by a separate run. Its planned repair, the fitted area, claimed .057 (line A7, at most .07, held). But the final runs showed something no line was written for: when she only grew more cautious (C4), the fitted area claimed .078, and .090 with the wider salted spread, where the counted area claimed .009. Each area leaks where the other does not, so neither is clean in our world; we saw this after the final runs and did not test a reason. Where her sense did change, the ratings found it most often of the measures that resist willingness, at an equal count of spoons: .937 in C2 against .809 for d′ and .787 for the two-spoon choice on the same spoons (line A5 held). Of all nine measures, the yes share (.989) and the guess-corrected share (.981) found this change most often, because nothing but her sense moved in C2; we saw this only after the final runs, and it is why the claim for the ratings is restricted to the measures that resist willingness. Each rating answer asks more of the taster than a yes or a no, so this is equal spoons, not equal effort; and at an equal number of answers the two-spoon choice found it in .964.
+
+One more check. A test that claims 5 in 100 when nothing changes should do so in every world; in C0 every measure claimed between .038 and .064 across both spreads, both sizes and both lapse shares (line A6 held). With 100 spoons a week instead of 400 the pattern is the same and weaker: in C1 the yes share claimed .635, percent correct .090, d′ .049. A lapse share of 0.04, a spoon answered at random, lowered how often a real change was found and moved no false claim in C1 by more than .049.
+
+4. Two spoons: change the task, not the formula
+
+A cleverer formula is one way out. Changing the question is another. Give her two spoons, one salted, and ask only which is saltier. There is no “yes” to be willing about. Her sensations are S from the salted spoon and B from the blank one, and she is right when S > B. S − B is normal with mean μ and variance 1 + σsig2, so
+
+p
+correct
+	​
+
+=Φ
+	​
+
+1+σ
+sig
+2
+	​
+
+	​
+
+μ
+	​
+
+	​
+
+,
+
+which with equal spreads is Φ(d′/√2).
+
+At d′ = 1 that is .760; at d′ = 1.5, .856 [ours, exact]. Her line does not appear at all.
+
+A preference can only lower the two-spoon score, under one condition. Suppose she leans towards the first spoon by an amount b, choosing it whenever S − B > b in one order and whenever S − B > −b in the other. With the spoons in random order and equal spreads, her score is ½[Φ((μ − b)/√2) + Φ((μ + b)/√2)]. Its slope in b is proportional to φ((μ + b)/√2) − φ((μ − b)/√2), which is negative for every b > 0 when μ > 0, so the score is largest at b = 0. Condition: the difference of the two sensations is normal, symmetric and single-peaked about a positive mean. The two-spoon score itself needs no model to be computed; this proof that a bias cannot raise it uses the model.
+
+This percent correct is also an old friend. The area under an ROC curve is the share of positive-negative pairs that a score puts in the right order, as Evaluation Metrics shows for a classifier. The two-spoon choice runs exactly that comparison, one salted-blank pair at a time, on the taster’s tongue: its expected score is the area under her ROC. The price is that every answer costs two spoons.
+
+5. Her ROC, and where d′ stops
+
+She can also tell us how sure she was. Her six sureness steps give five cuts, and each cut is a line of its own: the share of salted spoons above it against the share of blank spoons above it. Five points of one curve, her ROC, come from one session. Evaluation Metrics builds the same curve from a classifier’s scores; here the scores are her own.
+
+equal spreads
+salted spread 1.25 wide
+her five sureness cuts, line at 1.0
+the same cuts, line at 0.5
+
+Both weeks’ points lie on one curve per world: her line moves the points along the curve, never off it. On z axes the equal-spread curve has slope 1, the wider salted spread slope 1/1.25 = 0.8. Exact curves of the model, no sampling.
+
+Moving her line moves her points along the curve, never off it: both weeks’ points lie on the same curve, which is why the area under it does not care about her willingness. On z axes the curve becomes a straight line, z(phit) = μ/σsig + z(pfa)/σsig, with slope 1/σsig. That slope is a check of the equal-spread assumption that d′ rests on: 1 when the spreads are equal, 0.8 when the salted spread is 1.25 wide. In our runs the median fitted slope was 1.00 and 0.80 [ours].
+
+Why does the slope matter? With unequal spreads, d′ computed from the two shares is
+
+z(p
+hit
+	​
+
+)−z(p
+fa
+	​
+
+)=
+σ
+sig
+	​
+
+μ
+	​
+
++(c+
+2
+μ
+	​
+
+)(1−
+σ
+sig
+	​
+
+1
+	​
+
+),
+
+and it moves with her line. At σsig = 1.25 a line raised from 1.0 to 1.5 turns d′ from 1.00 into 1.10 with no change of sense, and a line lowered to 0.5 turns it into 0.90 [ours, exact]. In the scoreboard’s unequal world, the cautious-only condition C4 made d′ claim an improvement in .112 of pairs (line A4 held), while the two-spoon choice claimed .051 and the counted rating area .019. This is where the description “d′ does not move with willingness” stops, with its number: it stops when the z-ROC slope is not 1. A study that cannot check the slope, because it has only yes and no, cannot know whether it is past that point.
+
+6. The psychometric function: a threshold names its level
+
+Everything so far used one pinch size. A device engineer usually wants the opposite: the smallest stimulus that works. Let the pinch vary. In our taster a pinch of x grams of salt per litre (g/L) moves her sensation by μ(x) = (x / 1 g/L)1.5 widths [choice], so 1 g/L is the pinch at d′ = 1. Plotted against x, the share of “salty” answers is the psychometric function pyes(x) of the yes/no task, and the share of right answers is pcorrect(x) of the two-spoon task.
+
+yes/no, her line at 1.0
+yes/no, her line at 0.5
+two spoons, either week
+
+The amber dot and ring mark 50% “salty” in each week; the blue diamond marks 70.7% correct with two spoons at 0.841 g/L. Exact curves of the model, no lapses.
+
+Three parts of such a curve have names. Its bottom, pguess, is where it starts at no salt: her false-alarm share in yes/no, one half with two spoons. Its top is 1 − plapse, where plapse is the share of trials answered at random whatever the stimulus, because she sneezed or looked away. Its middle is where a threshold is read, and a threshold is always a level on a stated curve: “50% ‘salty’ in yes/no”, “70.7% correct with two spoons”, never “the threshold”.
+
+The yes/no threshold moves with her line. She says “salty” to half the pinches where μ(x) equals her line, so x50 = 1 g/L × (line)1/1.5: 1.00 g/L with her line at 1.0, 0.630 g/L at 0.5, a drop of 37.0% with no change of sense [ours, exact]. The two-spoon curve contains no line, so any level read from it stays where it is.
+
+A common repair pegs the curve’s bottom to the false-alarm share and reads the threshold where the corrected curve, (pyes(x) − pfa)/(1 − pfa), reaches one half. On our taster that halves the move without removing it: with her line at 1.0 the corrected half-way point is at 1.129 g/L, with her line at 0.5 at 0.930 g/L, a drop of 17.7% [ours, exact]. Like the guess-corrected share it treats false alarms as guesses made without sensation.
+
+7. Staircases
+
+Measuring a whole curve takes many spoons at many levels. A staircase goes straight to one level: after a wrong answer the next pinch is larger, after enough right answers in a row it is smaller. The rule decides where it settles. A 1-up-n-down rule steps down after n right answers in a row and up after one wrong one. It holds still on average where stepping down is as likely as stepping up, that is where the share of right answers, pcorrect with two spoons or pyes for a yes/no rule, raised to the power n equals ½:
+
+p
+correct
+	​
+
+=0.5
+1/n
+:
+
+50% for n = 1, 70.7% for n = 2 and 79.4% for n = 3.
+
+With two spoons, 70.7% correct is d′ = √2·z(0.707) = 0.771, which on our taster is 0.841 g/L; 79.4% is 1.103 g/L. A 1-up-1-down rule in yes/no settles at 50% “salty”, which moves with her line. These rules are usually credited to Levitt (1971), whom we could not read; the arithmetic above is ours. The oldest rival needs no rule at all: the method of limits, rising, starts low and adds salt until she first says salty.
+
+a right answer (yes/no: “salty”)
+a wrong answer (yes/no: “not salty”)
+the level the rule aims at
+a reversal
+below 0.25 g/L, drawn at the floor
+Rule
+1-up-1-down, yes/no
+1-up-2-down, two spoons
+1-up-3-down, two spoons
+Her willingness: criterion c
+1.0
+Lapse share
+0.10
+Run number
+20
+
+1-up-3-down, two spoons: 80 trials from 160 spoons; it aims at 79.4% correct, which for this taster is 1.103 g/L. This run’s estimate, from 14 reversals after the first four: 1.326 g/L. Her criterion does not enter the two-spoon task: move it and nothing changes. In the final runs at 160 spoons, criterion 0.5 and no lapses, this rule’s mean was 1.136 g/L (central 68% within ±14%).
+
+Choose the yes/no rule and move her willingness: the level it aims at moves with it. Choose a two-spoon rule and move it again: nothing changes. Raise the lapse share: an occasional random wrong answer pushes the staircase up for a few steps.
+
+Every method then estimated a threshold many times at a budget of 160 and 640 spoons (a two-spoon trial counts as two). We noted how far each estimate moved when only her line dropped from 1.0 to 0.5, which we call the leak, and how far it moved when 5% of answers became random. Every repeat was a fresh taster; staircases ran 1,000 times per condition and seed, the fitted methods 300 times (each fit is slow), on four seeds.
+
+moved by her willingness alone
+stayed within ±3%
+
+Thresholds at 640 spoons: mean over four seeds, spread of single estimates, bias against the method’s own aim, the leak, and the shift under a lapse share of 0.05 [ours]
+
+method
+limits, rising (yes/no)
+mean (g/L)
+0.500
+central 68% within
+±3.9%
+bias against its own aim
+none: it aims at no stated level
+leak (line 1.0 → 0.5)
+−28.3%
+shift with lapses
+−3.1%
+method
+1-up-1-down (yes/no)
+mean (g/L)
+0.971
+central 68% within
+±3.5%
+bias against its own aim
+−2.9% of 1.000
+leak (line 1.0 → 0.5)
+−38.9%
+shift with lapses
+−0.2%
+method
+guess-corrected fit (yes/no)
+mean (g/L)
+1.101
+central 68% within
+±5.4%
+bias against its own aim
+−2.5% of 1.129
+leak (line 1.0 → 0.5)
+−16.8%
+shift with lapses
++1.2%
+method
+1-up-2-down (two spoons)
+mean (g/L)
+0.819
+central 68% within
+±10.1%
+bias against its own aim
+−2.5% of 0.841
+leak (line 1.0 → 0.5)
+−0.1%
+shift with lapses
++4.0%
+method
+1-up-3-down (two spoons)
+mean (g/L)
+1.086
+central 68% within
+±7.1%
+bias against its own aim
+−1.6% of 1.103
+leak (line 1.0 → 0.5)
+−0.1%
+shift with lapses
++4.9%
+method
+interpolate (two spoons)
+mean (g/L)
+0.982
+central 68% within
+±12.5%
+bias against its own aim
+−1.8% of 1.000
+leak (line 1.0 → 0.5)
++0.2%
+shift with lapses
++3.9%
+method
+fit, no lapse (two spoons)
+mean (g/L)
+0.999
+central 68% within
+±9.6%
+bias against its own aim
+−0.1% of 1.000
+leak (line 1.0 → 0.5)
++0.1%
+shift with lapses
++5.2%
+method
+fit, free lapse (two spoons)
+mean (g/L)
+0.974
+central 68% within
+±9.7%
+bias against its own aim
+−2.6% of 1.000
+leak (line 1.0 → 0.5)
++0.2%
+shift with lapses
++3.4%
+
+The yes/no staircase leaked −38.9% at 640 spoons and −36.9% at 160, close to the -37.0% of the formula; every two-spoon method stayed within ±1.1% at both budgets (line B1 held). The guess-corrected yes/no fit leaked −16.8% (line B2 held). The method of limits ended at 0.500 g/L, 48% below the yes/no staircase’s 50% level (line B3 held): rising in small steps, it stops at the first “salty”, and at the smallest pinches a spoon tastes much like a blank one, which she calls salty with a share of .159. That reading is ours and was not tested by a separate run. Note the yes/no staircase’s precision: its single estimates lay within ±3.5%, the tightest of all, at a level her willingness moves by more than a third. Precision is not accuracy.
+
+Lapses push two-spoon thresholds up, because a random wrong answer looks like a stimulus too weak to taste. Fitting the curve with a free lapse share was meant to remove that push; at 640 spoons the shift was +5.2% without a lapse in the fit and +3.4% with one, a difference of 1.8 points with a 95% interval over four seeds from 0.2 to 3.4 (line B4 held). Prins, describing his 2012 paper, reports that freeing the lapse rate does not remove such bias and “may even” make it worse, especially with adaptive placement of the stimuli [source, as quoted by Prins]. Our fitted curve has exactly the taster’s own shape, a best case that real data do not offer. With four times the spoons the fit’s spread fell from ±18.9% to ±9.7% (line B5 held).
+
+8. How many spoons
+
+Every number so far came from a fixed count of spoons. How precise is d′ from a given count? By the delta method, its variance is about
+
+var(d
+′
+)≈
+n
+s
+	​
+
+φ(z(p
+hit
+	​
+
+))
+2
+p
+hit
+	​
+
+(1−p
+hit
+	​
+
+)
+	​
+
++
+n
+b
+	​
+
+φ(z(p
+fa
+	​
+
+))
+2
+p
+fa
+	​
+
+(1−p
+fa
+	​
+
+)
+	​
+
+,
+
+with ns salted and nb blank spoons and φ the normal density. For our first week (phit = .500, pfa = .159) that is a standard error of 0.278 at 50 + 50 spoons and 0.139 at 200 + 200 [ours]. In C2’s second week (phit = .691, pfa = .159, d′ = 1.5) it is 0.283 and 0.141. With each week’s own error, the change of 0.5 in d′ is about 1.3 standard errors of the difference at 100 spoons a week and about 2.5 at 400 [ours]; the scoreboard’s C2 column shows what that means for how often it is found. These are trials within one taster. A claim about people needs people, counted as Neuroscience Experimental Design, Pseudoreplication and Statistical Power counts them: thousands of trials from one person are still one person.
+
+Deeper: shares of 0 and 1. If she calls every salted spoon salty, z(1) is infinite and so is d′. Two rules are in use: replace a share of 0 or 1 by 1/(2n) or 1 − 1/(2n), or add 0.5 to every count and 1 to every total (the log-linear rule, used throughout this page). On our taster at 50 + 50 spoons [ours]: at d′ = 3 and c = +0.5 a share of 0 or 1 turned up in 31.8% of sessions; the mean estimate was 2.929 with the log-linear rule and 3.045 with the 1/(2n) rule, and dropping those sessions instead gave 2.901 from the 68.2% kept. At d′ = 1 the three agree within 0.03. Whatever rule a study uses, it should say which.
+
+9. What the engineer does differently
+
+Put together, the sections give a short list. Put blank (sham) trials into every yes/no experiment and report the false-alarm share beside the hit share. When the claim is about perception, prefer the two-spoon choice (a forced choice) or sureness ratings, and check the z-ROC slope before trusting d′. Quote a threshold with its task and level. Fit or bound the lapse share, and say that freeing it does not end the matter. Say how shares of 0 or 1 were handled. And count people, not trials, before saying anything about people.
+
+10. Two published designs
+
+Two animal studies show what such records look like in practice. They are quoted for their design, in their own words; nothing here judges their findings.
+
+Rats, a yes/no task. Chandra and colleagues (2021) stimulated the sciatic nerve of rats through an implanted electrode. The rats held a nose-poke and withdrew when they detected a stimulus: a yes/no design. Some trials were not stimulated; the paper defines the stimulation rate as “the proportion of trials out of the total in which the rat was stimulated”. Withdrawals before the stimulus “did not contribute to detection statistics”. Thresholds were 50% detection points of fitted psychometric curves (“This study used the Quick function”), with a guess rate and a lapse rate, of which the paper says “γ was pegged to the rat’s detection performance level”; “the number of trials per amplitude varied from 10 to 106 trials” [source; animal]. That is the guess-corrected yes/no fit of section 6, a 50% level of a yes/no task.
+
+Monkeys, two intervals. Kim and colleagues (2015) stimulated somatosensory cortex in two macaques. Each trial had two intervals, and “the animal indicated which of the two stimulus intervals contained the stimulus”: the two-spoon choice. Threshold was “defined as the ICMS amplitude that yielded 75% detection performance”, from “a standard sigmoid function”, and the amplitude “was 5, 10, 15, 20, 30, 40, 50, or 80 μA and varied from trial to trial in pseudorandom order” [source; animal].
+
+Both report thresholds in microamps, yet a 50% point of a yes/no task in one species and a 75% point of a two-interval task in another are not two readings of one quantity. Before the two could be set side by side one would need the same task and level, or a model that converts between them with its assumptions stated. We read no study in people with implants, and the page claims nothing about them. How a current reaches the fibres it excites belongs to Electrical Neural Stimulation: Recruitment, Charge and Model Limits, and devices at the sensing end to Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback.
+
+11. The answer
+
+Did her tongue get better, or is she readier to say yes? The yes share cannot tell: when only her willingness moved it claimed an improvement in .989 of our simulated experiments, and when her sense really rose while she grew cautious it found the improvement in .007. Percent correct and hits minus false alarms, which use the blank spoons, are fooled less but still more than twice as often as a fair test allows (.149 and .164), because both are largest for a taster who favours neither answer; the guess-corrected yes share is fooled in .685. d′ held at .049 as long as the two spreads were equally wide, and failed (.112) when they were not. The two-spoon choice, which needs no model, held in both worlds (.050 and .051); a bias can only lower its score when the difference of sensations is normal and symmetric about a positive mean. Of the measures that resist willingness, her ratings found real changes most often at an equal count of spoons; their counted area leaked a little when she grew readier (.067) and the fitted area when she grew more cautious (.078), the second seen only after the final runs. And a threshold is a level of a task: the 50% yes/no level moved −38.9% with her willingness alone, the two-spoon levels at most 1.1%.
+
+The page in one table
+
+question
+Can the yes share tell sense from willingness?
+answer
+No, in either direction. It needs the blank spoons.
+the numbers behind it
+claims .989 when only willingness moved; finds a real rise .007 when she also grew cautious [ours]
+question
+Do the plain counts with blank spoons fix it?
+answer
+Half way. Percent correct and hits minus false alarms peak at the halfway line; the guess-corrected share assumes false alarms are guesses.
+the numbers behind it
+when only willingness moved: .149, .164, .685 against .05 [ours]
+question
+What resists willingness?
+answer
+d′ while the spreads are equally wide, and the two-spoon choice with no model. The two rating areas resist most of it, each leaking a little in a different condition.
+the numbers behind it
+willingness only: .049, .050; counted area .067, fitted area .057; more cautious only: fitted area .078, seen only after the final runs [ours]
+question
+Where does d′ stop?
+answer
+When the z-ROC slope is not 1.
+the numbers behind it
+salted spread 1.25 wide, only more cautious: d′ claims .112, two spoons .051 [ours]
+question
+Of the measures that resist willingness, which finds a real change most often?
+answer
+Ratings at equal spoons; the two-spoon choice at equal answers.
+the numbers behind it
+sense only: ratings .937, d′ .809, two spoons .787 (same spoons), .964 (same answers) [ours]
+question
+Is a threshold a property of the taster?
+answer
+Only with its task and level.
+the numbers behind it
+50% yes/no: −38.9% with willingness alone; two spoons: within ±1.1%; method of limits 0.500 g/L against 0.971 [ours]
+question
+Where does a staircase settle?
+answer
+Where the share of right answers, raised to the power n, equals one half.
+the numbers behind it
+50%, 70.7%, 79.4% for 1, 2, 3 down [ours, derived]
+question
+What does a lapse do?
+answer
+Pushes two-spoon thresholds up; a free lapse in the fit does not simply remove it.
+the numbers behind it
++5.2% without, +3.4% with a free lapse at 640 spoons [ours]
+What this page did not show
+The taster is a model with normal spreads and a fixed line within a session. Real observers may drift within a session, and real spreads need not be normal; then even the two-spoon proof needs its condition checked.
+Her sureness cuts move rigidly with her line, a choice of ours. A person’s scale may stretch instead, and the counted area’s small leak may then be larger or smaller.
+Every fitted curve had exactly the taster’s own shape; real fits do not.
+We read no study of perception in people with implants. The two published designs are from rats and monkeys.
+Several papers we wanted could not be opened (listed in the references), so the corrections for shares of 0 and 1 are compared on our taster only, and no source’s conclusion about them is implied.
+Run it yourself
+
+Everything runs with NumPy and SciPy on one processor thread. The first program computes the page’s measures from four counts with nothing but Python’s standard library, checks one of them against SciPy, and runs one staircase step by step.
+
+python
+one_taster.py
+Copy
+Download
+Output
+one_taster.stdout.txt
+Copy
+Download
+
+One staircase of 40 trials (80 spoons) is one draw; its estimate lies +14.8% from the level the rule aims at, inside the ±17.1% within which the central 68% of the final runs fell even at twice as many spoons. The taster, the measures and the methods for many runs at once, then the final runs and the program that judges them:
+
+python
+world.py
+Copy
+Download
+python
+finals_a.py
+Copy
+Download
+python
+finals_b.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+The final runs took about 20 minutes of processor time. The success lines were fixed before the final seeds were opened; judge.py prints every table of this page and then judges them. The README lists every file, and judge.stdout.txt is the whole printout.
+
+Output
+judge.stdout.txt (the success lines)
+Copy
+Download
+
+Lines A7 and A8 were added after the first design: A8 with the guess-corrected share after our first runs, A7 with the fitted area after the design was checked. Both were fixed before the final seeds were opened.
+
+Practice
+
+Tasks 1 to 6 need paper and a table of the normal distribution, or a few lines of Python. Every task about a taster is about the model, not about people.
+
+1. Equal accuracy, different errors
+
+Two tasters each taste 60 salted and 60 blank spoons. P calls 51 salted spoons and 24 blank spoons salty; Q calls 39 salted and 12 blank spoons salty. Compute percent correct, d′ and c for each. Does one taste better? If each were asked to be more careful before saying “salty”, what would you expect to happen to her numbers?
+
+Hint
+
+Percent correct counts hits and correct rejections over all 120 spoons. For d′ and c use the formulas of section 2, without any correction: no share is 0 or 1.
+
+Solution
+
+P: phit = 0.85, pfa = 0.40, percent correct (51 + 36)/120 = 0.725. z(0.85) = 1.036 and z(0.40) = −0.253, so d′ = 1.29 and c = −0.39. Q: phit = 0.65, pfa = 0.20, percent correct (39 + 48)/120 = 0.725. z(0.65) = 0.385 and z(0.20) = −0.842, so d′ = 1.23 and c = +0.23. Their percent correct is the same and their d′ nearly so (a difference of 0.06, far inside the standard error of about 0.25 at 60 + 60 spoons): neither can be said to taste better. They differ in willingness: P is ready to say yes, Q cautious. Asked to be more careful, both raise their line: hit and false-alarm shares fall, d′ should stay about where it is, c rises. P’s percent correct would rise (she moves towards the halfway point, c = 0), Q’s would fall (she moves away from it).
+
+2. An all-yes session
+
+A taster calls all 40 salted spoons salty and 3 of 40 blank spoons. Compute d′ with the 1/(2n) rule and with the log-linear rule. Why do the two differ, and which way does each lean compared with the plain shares?
+
+Hint
+
+The 1/(2n) rule changes only the share that is 1; the log-linear rule changes both shares.
+
+Solution
+
+1/(2n): phit becomes 1 − 1/80 = 0.9875, z = 2.241; pfa = 3/40 = 0.075, z = −1.440; d′ = 3.68. Log-linear: phit = 40.5/41 = 0.9878, z = 2.251; pfa = 3.5/41 = 0.0854, z = −1.370; d′ = 3.62. They differ because the log-linear rule also pulls the false-alarm share towards one half, which shortens d′; the 1/(2n) rule leaves it alone. Both replace an infinite value by a finite one chosen by a convention, so both understate what the counts could mean at the top: 40 of 40 is compatible with any hit share near 1. Which rule was used has to be reported.
+
+3. A 1-up-4-down staircase
+
+In the two-spoon task, where does a 1-up-4-down staircase settle: in percent correct, in d′, and on our taster in g/L? Would you choose it over the 1-up-2-down rule for a fixed budget of spoons, and why or why not?
+
+Hint
+
+Use pcorrectn = ½, then d′ = √2·z(pcorrect), then μ(x) = (x / 1 g/L)1.5.
+
+Solution
+
+pcorrect = 0.51/4 = 0.8409, so 84.1% correct; z(0.8409) = 0.998, d′ = √2 × 0.998 = 1.412; x = 1.4121/1.5 = 1.258 g/L. It needs four right answers in a row before each step down, so it moves slowly and spends many spoons per reversal; with a fixed budget it gives fewer reversals to average. It also sits higher on the curve, where the slope of pcorrect is smaller per g/L than near 70%, so each trial says less about where the level is. A higher level is chosen when one needs a level the taster reaches reliably, not to save spoons. (We did not run this rule; the answer is the formula only.)
+
+4. A report to repair
+
+An invented report says: “With the new stimulation pattern participants reported a sensation on 92% of stimulated trials, against 81% with the old pattern.” List what is missing before this can be read as a change in perception. Then design a replacement measurement for one participant, and use the variance formula of section 8 to choose a number of trials that gives a standard error of d′ near 0.2 if d′ is about 1.5 and the participant favours neither answer. What can the repaired study still not say?
+
+Hint
+
+With c = 0 and d′ = 1.5, phit = Φ(0.75) and pfa = Φ(−0.75); both terms of the variance are then equal.
+
+Solution
+
+Missing: sham trials and the false-alarm share in each condition; the number of trials and of participants; how the conditions were ordered; whether the participant knew which pattern was on. Replacement: interleave stimulated and sham trials in random order, blind to pattern, and report phit, pfa, d′ and c per pattern, or run a two-interval forced choice. With phit = Φ(0.75) = 0.773, pfa = 0.227 and φ(0.75) = 0.301, each term is 0.1754/(0.0907 n) = 1.93/n, so with n stimulated and n sham trials var(d′) ≈ 3.87/n. A standard error of 0.2 needs n ≈ 97, so about 100 stimulated and 100 sham trials per pattern. Still not said: anything about people in general from one participant, which needs participants counted as independent samples (see the experimental-design lesson linked in section 8); and whether equal spreads hold, which yes/no alone cannot check.
+
+5. A rating ROC from counts
+
+In a session of 100 salted and 100 blank spoons, the numbers of spoons above each of three sureness cuts were: salted 84, 62, 31; blank 50, 23, 7. Compute the three points on z axes, the slope of the straight line through them, and say whether d′ from a yes/no version of this task could be compared across two sessions in which the taster’s line differs.
+
+Hint
+
+Convert each share with z; fit the slope by least squares or, roughly, from the two outer points.
+
+Solution
+
+Points (z(pfa), z(phit)): (0.000, 0.994), (−0.739, 0.305), (−1.476, −0.496). The least-squares slope is 1.010, nearly 1, and the intercept 1.013 (from the outer points alone: 1.490/1.476 = 1.010). A slope of 1 is what equal spreads give, so d′ from yes/no should not move with the taster’s line here and could be compared across the two sessions, within its noise. With only three points from one session the slope itself is uncertain; a slope well below 1 would have warned that d′ leans with the line.
+
+6. Two thresholds that cannot be compared
+
+Invented values: one study reports a 50% yes/no threshold of 40 µA for one electrode design in one species; another reports a 75% two-interval threshold of 55 µA for another design in another species. A reader concludes that the first design is more efficient. What would be needed before that conclusion could be tested?
+
+Hint
+
+Section 6 says what moves a yes/no threshold; section 10 says what differs between the two published designs.
+
+Solution
+
+The two numbers are levels of different tasks: a 50% point of a yes/no task depends on the willingness of the animal and on how false alarms were handled, a 75% point of a forced choice does not depend on willingness but sits at a different place on its curve. Species, electrode site, pulse shape and training differ too. To compare designs one would test both in the same animals with the same task and the same level, ideally a forced choice with interleaved trials, or at least report the false-alarm share and the full psychometric curve of each so that a stated model could convert between them. Until then the difference of 15 µA mixes the designs with the tasks.
+
+Further learning
+Kim, Callier, Tabot, Tenore and Bensmaia (2015), Sensitivity to microstimulation of somatosensory cortex distributed over multiple electrodes. A two-interval forced-choice detection task run on stimulation, with its methods written out.
+Chandra and colleagues (2021), Sensory percepts elicited by chronic macro-sieve electrode stimulation of the rat sciatic nerve. A yes/no detection task with fitted psychometric curves, guess and lapse rates.
+Technical references
+
+Read on 27 December 2026. Only quoted fragments of running text are printed from the two papers; no number was taken from a table or figure.
+
+Chandra, McCarron, Yan, Ruiz, Sallinger, Birenbaum, Burton, Green, Moran, Ray and colleagues, with MacEwan (2021), Sensory percepts elicited by chronic macro-sieve electrode stimulation of the rat sciatic nerve, Frontiers in Neuroscience 15:758427. Methods: the task, the stimulation rate, the fitted function, the trials per amplitude.
+Kim, Callier, Tabot, Tenore and Bensmaia (2015), Sensitivity to microstimulation of somatosensory cortex distributed over multiple electrodes, Frontiers in Systems Neuroscience 9:47. Methods: the task, the threshold’s definition, the amplitudes.
+Prins, N., research page at the University of Mississippi (home.olemiss.edu/~nprins), describing Prins (2012), The psychometric function: the lapse rate revisited, Journal of Vision 12(6):25, and Wichmann and Hill (2001). The journal article itself refused our request; the quotation is the author’s own account.
+Named only, not read: Levitt (1971) for transformed up-down staircases; Green and Swets (1966) for the area theorem; Gourevitch and Galanter (1967) for the variance of d′; Hanley and McNeil (1982) for the variance of an area. The formulas used on this page are derived or written out here.
+Not read, because they could not be opened: Hautus (1995) and Stanislaw and Todorov (1999) on corrections for shares of 0 and 1; two monkey studies of stimulation detection held at PubMed Central; a preprint on stimulation and vibration detection in one person. Nothing on this page rests on them.
+Readiness and next study
+
+You can now explain why a rise in “yes” answers has two explanations, and why only blank trials can separate them. You can compute phit, pfa, d′ and c from counts, say when d′ stays put as the criterion moves (equal spreads, checked by a z-ROC slope of 1) and when it does not. You can say why percent correct, hits minus false alarms and the guess-corrected yes share still move with willingness, why the two-spoon choice cannot be raised by a bias when the difference of sensations is normal and symmetric about a positive mean, and why its score is the ROC area. You can read a psychometric function’s bottom, top and middle, name a threshold by its task and level, derive where a staircase settles, and say what lapses and shares of 0 or 1 do. In our simulation the yes share was fooled in .989 of experiments, the plain counts in .149 to .685, d′ and the two-spoon choice in about .05 while the spreads were equal, and the 50% yes/no threshold moved −38.9% with willingness alone.
+
+In one line: before saying that a person perceives better, make the experiment unable to reward a readier “yes” — blank trials at least, a forced choice or ratings when you can.
+
+Lessons that continue from here: Neuroscience Experimental Design, Pseudoreplication and Statistical Power for counting participants; Electrical Neural Stimulation: Recruitment, Charge and Model Limits for what a current reaches; Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback for devices whose benefit is measured this way; Movement, Speech & Sensory-State Decoding and Neural Decoding Evaluation: Subject Splits, Leakage and Operational Metrics for reading a percept from neurons instead of from reports; and Hypothesis Testing & Confidence Intervals for the tests used throughout.

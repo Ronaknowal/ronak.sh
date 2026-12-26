@@ -1,0 +1,117 @@
+The second hand photographed every 55 seconds: in five stills it stands at 0, 55, 50, 45 and 40 seconds past, so it seems to creep backwards, one turn in 11 minutes. Photographed every 20 seconds it stands at 0, 20, 40, 0 and 20 seconds past and seems to move forwards, as it does. A long exposure turns the hand into a grey disc.
+a still every 55 s
+0 s
+55 s
+110 s
+165 s
+220 s
+seen: backwards, a turn in 11 min
+a still every 20 s
+0 s
+20 s
+40 s
+60 s
+80 s
+seen: forwards, as it moves
+a long exposure
+the hand is a grey disc:
+no false motion is left
+
+The recording path from top to bottom: tissue and electrode, a voltage defined at every instant; the amplifier, with gain, its own noise and its own filters; a low-pass filter before the converter, which loses what lies above its corner; the sample clock, which folds every component above half the rate; rounding to steps within a span, which loses detail below a step and everything beyond the span; and the numbers, from which nothing returns the three losses.
+tissue and electrode
+a voltage in microvolts,
+defined at every instant
+amplifier
+gain, its own noise,
+its own filters
+low-pass before the converter
+loses: what lies above
+its corner
+sample clock, a fixed rate
+invents: every component
+above half the rate, folded
+rounding to steps, in a span
+loses: detail below a step,
+everything beyond the span
+numbers
+nothing done to them later
+returns the three losses
+
+A tone at 31 kHz sampled 30 thousand times a second, over twelve sample intervals. The samples lie on the tone and also on a tone at 1 kHz.
+12 sample intervals = 0.40 ms
+0
+20
+40
+60
+kHz
+
+Top: where a component is seen, against its true frequency, at 30,000 samples per second: a zigzag between 0 and 15 kHz that turns at every multiple of 15 kHz. A tone at 31 kHz is seen at 1 kHz, inside the spike band. Bottom: the gain of a third-order low-pass filter with its corner at 7.5 kHz (a quarter of the rate) and at 12 kHz (0.4 of the rate). At the frequencies that fold onto the corner, 22.5 and 18 kHz, the gains are 0.037 and 0.284.
+seen at (kHz), sampled 30,000 per s
+15
+gain of the filter before the converter
+1
+0
+15
+30
+45
+60
+true frequency, kHz
+
+Four spikes of the module's shape, scaled to a trough of depth 1, from 0.8 ms before the trough to 1.4 ms after it. Width parameters 0.9, 0.6 and 0.35 lie in the module's range; their trough-to-peak times are 0.85, 0.57, 0.33 ms. Width 0.2, narrower than the module's world, has 0.19 ms.
+trough
+2.2 ms shown
+
+A spike with trough-to-peak 0.33 ms, filtered with the corner at a quarter of the rate and sampled 10 thousand times a second. The filter keeps 0.902 of the trough; the worst sampling phase shows 0.903 of the filtered trough; interpolation shows 1.000.
+1.8 ms shown
+
+Change in the share of spikes found, against the 30,000 per second reference, for rates of 10, 12, 15 and 20 thousand per second, with the filter's corner at a quarter of the rate, a common band of 300 to 4500 Hz and the reference's threshold. Each mark is the mean over ten worlds, with its 95 % interval; the vertical axis is the change in the share found. Cells in the module's range lose on average 0.011 at 10,000 per second; cells narrower than 0.25 ms lose 0.178.
+change in share of spikes found
+0
+−0.05
+−0.10
+−0.15
+−0.20
+−0.25
+10
+12
+15
+20
+rate, thousand per second
+
+Top: a converter with steps of 1 and a span from minus 3 to plus 3 steps. The input runs from minus 4 to plus 4 steps; the output is the nearest step, a staircase around the diagonal, and beyond the span it stays at the last step: clipped. Bottom: the error, output minus input, a sawtooth between minus and plus half a step inside the span, growing without limit beyond it.
+output
+clipped
+clipped
+error, in steps
++½
+−½
+−3
+0
++3
+input, in steps
+
+Noise of 0.50 steps in front of the converter. Top: how the rounding error of a slow sine of 3 steps spreads between minus and plus half a step. Bottom: a bump 0.3 steps high, rounded in each of 1000 trials and averaged; one average is typically off by 0.144 of the bump's size (r.m.s.).
+share of samples per error bin
+−½
+0
++½
+the bump, averaged over 1000 trials
+0
+0.3
+
+The detector's own threshold at 30,000 samples per second over plus or minus 6.4 millivolts, mean over ten worlds: 16 bits, step 0.20 µV: 77.5 µV; 0.04 false per s; 12 bits, step 3.1 µV: 77.7 µV (+0.2 %); 0.04 false per s; 10 bits, step 12.5 µV: 81.3 µV (+4.9 %); 0.02 false per s; 9 bits, step 25 µV: 69.9 µV (−9.9 %); 0.13 false per s; 8 bits, step 50 µV: 37.4 µV (−51.8 %); 94.2 false per s.
+16 bits, step 0.20 µV
+77.5 µV; 0.04 false per s
+12 bits, step 3.1 µV
+77.7 µV (+0.2 %); 0.04 false per s
+10 bits, step 12.5 µV
+81.3 µV (+4.9 %); 0.02 false per s
+9 bits, step 25 µV
+69.9 µV (−9.9 %); 0.13 false per s
+8 bits, step 50 µV
+37.4 µV (−51.8 %); 94.2 false per s
+0
+30
+60
+90
+the detector's own threshold, µV

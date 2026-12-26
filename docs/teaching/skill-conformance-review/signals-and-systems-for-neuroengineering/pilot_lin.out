@@ -1,0 +1,7 @@
+unitary conductance 0.04533 gL; PSP peak 0.500 mV at 9.2 ms; area 15.87 mV ms
+rate    100 Hz: true mean dep   1.62 mV sd 0.724 | gbar 0.023 gL | rest: mean   +2.4% rmse/sd 0.070 sd ratio 1.041 | hand: mean   -0.4% rmse/sd 0.023 sd ratio 0.985 | op: mean   -0.0% rmse/sd 0.015 sd ratio 1.005
+rate    300 Hz: true mean dep   4.40 mV sd 1.206 | gbar 0.068 gL | rest: mean   +6.8% rmse/sd 0.274 sd ratio 1.110 | hand: mean   -0.4% rmse/sd 0.047 sd ratio 0.971 | op: mean   +0.0% rmse/sd 0.021 sd ratio 0.998
+rate   1000 Hz: true mean dep  12.73 mV sd 1.613 | gbar 0.227 gL | rest: mean  +22.2% rmse/sd 1.798 sd ratio 1.366 | hand: mean   -0.3% rmse/sd 0.128 sd ratio 0.918 | op: mean   -0.0% rmse/sd 0.032 sd ratio 0.989
+rate   3000 Hz: true mean dep  28.34 mV sd 1.693 | gbar 0.680 gL | rest: mean  +68.0% rmse/sd 11.462 sd ratio 2.316 | hand: mean   -0.2% rmse/sd 0.288 sd ratio 0.824 | op: mean   -0.1% rmse/sd 0.046 sd ratio 0.998
+rate  10000 Hz: true mean dep  48.58 mV sd 1.041 | gbar 2.266 gL | rest: mean +226.5% rmse/sd 105.820 sd ratio 6.689 | hand: mean   -0.1% rmse/sd 0.563 sd ratio 0.635 | op: mean   -0.0% rmse/sd 0.061 sd ratio 0.990
+cpu 1.1 s

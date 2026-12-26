@@ -1,0 +1,42 @@
+
+== budget 160 spoons, seed 21, 300 repeats; target for 2AFC fits is mu = 1 (x = 1.000)
+method                                median(k=1)  spread%   leak%(k=.5)  lapse%(.05)  target(k=1)
+limits (yes/no)                            0.500      7.7        -28.4         -3.5  none
+1-up-1-down (yes/no)                       0.965     18.5        -35.7         -0.0  1.000
+1-up-2-down (2AFC)                         0.827     23.2          0.0          3.9  0.841
+1-up-3-down (2AFC)                         1.103     18.0          0.0          5.9  1.103
+constant + interpolate (2AFC)              0.931     26.1          1.4          8.9  1.000
+constant + fit, no lapse (2AFC)            1.020     17.5         -2.4          1.8  1.000
+constant + fit, lapse free (2AFC)          0.991     18.3         -2.3          2.6  1.000
+
+== budget 160 spoons, seed 22, 300 repeats; target for 2AFC fits is mu = 1 (x = 1.000)
+method                                median(k=1)  spread%   leak%(k=.5)  lapse%(.05)  target(k=1)
+limits (yes/no)                            0.491      8.1        -27.4         -2.2  none
+1-up-1-down (yes/no)                       0.965     18.9        -35.7         -0.0  1.000
+1-up-2-down (2AFC)                         0.812     22.5          1.9         12.2  0.841
+1-up-3-down (2AFC)                         1.103     18.2          0.0          5.9  1.103
+constant + interpolate (2AFC)              0.931     26.0         -2.4          9.5  1.000
+constant + fit, no lapse (2AFC)            1.013     19.2         -3.9          5.2  1.000
+constant + fit, lapse free (2AFC)          0.981     20.4          0.3          3.3  1.000
+
+== budget 640 spoons, seed 21, 300 repeats; target for 2AFC fits is mu = 1 (x = 1.000)
+method                                median(k=1)  spread%   leak%(k=.5)  lapse%(.05)  target(k=1)
+limits (yes/no)                            0.502      4.2        -28.5         -3.1  none
+1-up-1-down (yes/no)                       0.983     18.3        -39.3         -1.9  1.000
+1-up-2-down (2AFC)                         0.812     21.7          0.0          1.9  0.841
+1-up-3-down (2AFC)                         1.103     16.0          0.0          3.9  1.103
+constant + interpolate (2AFC)              0.974     14.1          1.5          6.6  1.000
+constant + fit, no lapse (2AFC)            0.987      9.2          1.2          7.7  1.000
+constant + fit, lapse free (2AFC)          0.979      9.6         -0.7          3.2  1.000
+
+== budget 640 spoons, seed 22, 300 repeats; target for 2AFC fits is mu = 1 (x = 1.000)
+method                                median(k=1)  spread%   leak%(k=.5)  lapse%(.05)  target(k=1)
+limits (yes/no)                            0.498      4.1        -28.1         -2.3  none
+1-up-1-down (yes/no)                       0.983     17.5        -38.7          0.0  1.000
+1-up-2-down (2AFC)                         0.827     23.0          0.0          1.9  0.841
+1-up-3-down (2AFC)                         1.082     16.2          0.0          3.9  1.103
+constant + interpolate (2AFC)              0.985     12.8          0.3          4.8  1.000
+constant + fit, no lapse (2AFC)            1.006      9.2         -0.2          4.1  1.000
+constant + fit, lapse free (2AFC)          0.976      9.3          0.6          3.3  1.000
+
+process time 452.4 s

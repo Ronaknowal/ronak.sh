@@ -1,0 +1,83 @@
+The club noticeboard. Four cards are pinned: three report that waxed chains lasted longer, and one, pinned before the test began, says the member will post whatever happens. Below the board, in a drawer, three cards were never pinned: their waxed and plain chains lasted about the same.
+the club noticeboard
+waxed 14 mo, plain 9
+waxed 12 mo, plain 8
+testing wax: will
+post whatever happens
+waxed 13 mo, plain 10
+the drawer: never pinned
+waxed 10 mo, plain 10
+waxed 9 mo, plain 10
+waxed 11 mo, plain 11
+
+The question ladder, from the cheapest rung to the last: existing data: what was already measured with this coating or its parts?; simulation: how far does heat or charge spread from the electrode?; bench test: does the coating crack or corrode in warm saline?; human tissue: do donated cells grow on it in a dish?; animal: how many cells survive near it after 8 weeks in a living brain?; person: does it help the person it was made for?.
+1 existing data
+what was already measured
+with this coating or its parts?
+2 simulation
+how far does heat or charge
+spread from the electrode?
+3 bench test
+does the coating crack or
+corrode in warm saline?
+4 human tissue
+do donated cells grow
+on it in a dish?
+5 animal
+how many cells survive near it
+after 8 weeks in a living brain?
+6 person
+does it help the person
+it was made for?
+climb only as high as needed
+
+One simulated record: 60 studies attempted, 19 published. Each study is a mark at its estimate; the true effect is 0; the pool of the published studies lies at 0.26 SMD.
+−1
+0
+1
+2
+each study's estimate (SMD)
+
+Record 1: true effect 0 SMD, design bias 0.16, 19 of 60 studies published. pool everything published: 0.26, interval −0.11 to 0.62, no go; adjust by published bias: 0.14, interval −0.23 to 0.51, no go; checklist only: 0.26, interval −0.17 to 0.69, no go; registered only: 0.10, interval −0.23 to 0.42, no go; drawer opened (a policy): 0.16, interval 0.01 to 0.32, go.
+−1
+0
+1
+2
+each study's estimate (SMD)
+pool everything published
+no go
+adjust by published bias
+no go
+checklist only
+no go
+registered only
+no go
+drawer opened (a policy)
+go
+
+Share 0.25 that randomise and blind, design bias 0.16, dull results published one time in ten. pool everything published: false go .385, true go .994; adjust by published bias: false go .138, true go .969; checklist only: false go .059, true go .406; random pile, checklist size: false go .132, true go .599; registered only: false go .109, true go .725; drawer opened (a policy): false go .405, true go 1.000; pool with the bar at 0: false go .385, true go .994.
+0
+0
+0.5
+0.5
+1
+1
+false go (useless)
+true go (real)
+
+One project on a timeline: idea, which rung of the ladder?; approval, may it be done, and how? (committee, licence, consent); the work, randomise, blind, count; report, can a reader tell what was done? (ARRIVE 2.0 (2020)); the record, does it hold? what is missing? (only a reading of the record); first human study, Helsinki ¶21, ¶23 (2024). ARRIVE item 14 makes the report name the approval; nothing makes the report or the approval into evidence.
+idea
+which rung of the ladder?
+approval
+may it be done, and how?
+committee, licence, consent
+the work
+randomise, blind, count
+report
+can a reader tell what was done?
+ARRIVE 2.0 (2020)
+the record
+does it hold? what is missing?
+only a reading of the record
+first human study
+Helsinki ¶21, ¶23 (2024)

@@ -1,0 +1,44 @@
+{
+  "topicId": "sampling-aliasing-and-quantization-in-neural-recordings",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T22:06:27.583534+00:00",
+      "manuscript": "src/learn/data/topics/neuro-sampling.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-sampling.jsx": "218c2beb6bec350fa0f682984c32065d14cdccfe32f23a3bfe2959086b4ee094",
+        "src/learn/components/lesson-labs/neurosampling-reading-flow/NspShared.jsx": "0f9a15b7f4ab3a00e82ae635b28acb4bb283a8edd25581519c620f26aef08b08",
+        "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx": "148590059df80dee5b6fa40cad1ee035c60df9ca13cc88737b1e2b35451c436b",
+        "src/learn/components/lesson-labs/neurosampling-reading-flow/NspLabs.jsx": "98612b2b42d56743757130e6c4e14c504c20b0ee0d3d5cd988823113eed2c64f",
+        "src/learn/components/lesson-labs/neurosampling-reading-flow/nsp-reader.css": "4b9565116be491a9b2a9d61c62a7b4f63d8ebb5f79d544c7e35fc7b70b791945",
+        "src/learn/data/neuro-sampling-model.js": "0dbf7711efae2791eb245ea62b14ff49cfb16df16c00982a96383b3001fad651",
+        "src/learn/data/neuro-sampling-results.js": "679202ef13fe642bc2833ce4e74b17c8739c3d628dcd7a92c96b8cc07eb7d414",
+        "public/learn-code/neuro-sampling/README.md": "659ce954a4846c352ddde05fb80a1f5aedfadd54f2fd8d4d4718a876b91e8c4f",
+        "public/learn-code/neuro-sampling/data-provenance.md": "219ac2b4f0bdd9828c0c3edec9f9cc5483136e9bf1939994b3e47b0e61b8e7ba",
+        "public/learn-code/neuro-sampling/finals.py": "3b68c8539aff8a1320664122a9723a50603b9cda1832474b2accfd4e7cc49c5b",
+        "public/learn-code/neuro-sampling/finals.txt": "2c95c6736d4c91565505401f345e7c5a3afd458928577a29fc256ff289e4ae7d",
+        "public/learn-code/neuro-sampling/fold.json": "b77a65ef906370a3ff351d71dd753dc8d1936b6b305a6797d2f936570ee72c84",
+        "public/learn-code/neuro-sampling/fold.py": "9a9fda1fec07ebfd0f66fe9cd8678285f3db22cd7fc5cd489d74688567c205f1",
+        "public/learn-code/neuro-sampling/fold.stdout.txt": "c73f7f5577209ec2b92ee0cd5c6aae875f5aa6e8a438c97772eb959df17750f1",
+        "public/learn-code/neuro-sampling/library_route.py": "24da92822324706ca140ab6ee52811e58579d1606855c04c50b4dd74fd9850fe",
+        "public/learn-code/neuro-sampling/library_route.stdout.txt": "5d19244a3e14c3b9b99b8bc923b5a13b36d95590cbb5219c95822da788a27c83",
+        "public/learn-code/neuro-sampling/quantize.json": "c5926baedaa5bf6a09f14fbee13610dcf87bef720c1200b992bf3d4070ab08f8",
+        "public/learn-code/neuro-sampling/quantize.py": "ba849a6c1231206dca120f26409964ae5bd07f8fb4b35342723d3479bfffcd4e",
+        "public/learn-code/neuro-sampling/quantize.stdout.txt": "67cdbd5e5f1cc0c109da49f8816795c55d4fba838f6c2cbeb21d582c0fd978ee",
+        "public/learn-code/neuro-sampling/results.json": "8c70e2e4e38b1a0919cf9a0f04505782e45cf7cf0ef295ed208a21cfd9416173",
+        "public/learn-code/neuro-sampling/spike_sampling.json": "cbacfd850ddd9d81c72f88308fa27e2ec82965a0da65f3edee858e38f242f4f2",
+        "public/learn-code/neuro-sampling/spike_sampling.py": "08fe9e4fc2842dcb9a0869d37dc76520a04b2b43260411e860d7395bec3ef0d4",
+        "public/learn-code/neuro-sampling/spike_sampling.stdout.txt": "770f6421f802db12e1fc58e2ce27a6cbb06a704e0322c9988fc044a736de8a42",
+        "public/learn-code/neuro-sampling/world.py": "b0912d4d831648b771352203734ee44948765f69499706eb2dab2ade2745345e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

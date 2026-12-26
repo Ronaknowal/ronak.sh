@@ -1,0 +1,12 @@
+S1 PASSED: pool everything published, false go 0.3845 (needs >= .20)
+S2 PASSED: checklist false go 0.0585 [0.0490, 0.0697] against random pile of its size 0.1315 [0.1174, 0.1470]
+S3 PASSED: bar tuned where the truth was known: false go 0.0495, true go 0.9060 against checklist 0.4060
+S4 PASSED: bias .30: tuned bar false go 0.2580, checklist 0.0380
+S5 PASSED: bias .30, empty ticks .5: checklist false go 0.1850
+S6 PASSED: drawer opened minus pooled published, smallest over bias >= .16: +0.0150 (needs >= -.02); bias 0: drawer opened 0.0165, pooled published 0.0625
+S7 PASSED: registered only: bias 0 0.0170; bias .16 0.1090 against checklist 0.0585
+S8 PASSED: publishing chance .8: adjust by the published bias, false go 0.0245, true go 0.9895; at bias .30 false go 0.3380
+S9 PASSED: share .10, publishing chance .8: checklist true go 0.2180 (needs <= .30)
+S10 PASSED: publishing chance .8: share of studies unpublished 0.1538 (needs .10 to .20; Sena et al. 2010: 214 of 1,573)
+
+10 of 10 success lines passed

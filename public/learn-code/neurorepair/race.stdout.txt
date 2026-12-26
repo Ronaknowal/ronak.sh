@@ -1,0 +1,18 @@
+share of cut axons that reconnect, start stagger 2 to 28 days, tau_w = 47 days
+
+stump and muscle denervated together, a_inf = 13/99
+v_grow (mm/day)   d = 10 mm   30 mm   60 mm   100 mm
+              1     0.648   0.469   0.310   0.207
+              2     0.706   0.596   0.469   0.352
+              3     0.727   0.648   0.549   0.446
+
+denervated graft, a_inf = 41/99
+v_grow (mm/day)   d = 10 mm   30 mm   60 mm   100 mm
+              1     0.763   0.642   0.534   0.466
+              2     0.802   0.728   0.642   0.563
+              3     0.816   0.763   0.696   0.626
+
+check by drawing 200000 axons at d = 30 mm, 1 mm/day: 0.470 (formula 0.469)
+d = 30 mm, 1 mm/day, every axon starting on day 2: 0.571
+d = 30 mm, 2 mm/day, stagger kept:                0.596
+the calendar rule (30 mm / 1 mm/day) says every axon arrives on day 30 and says nothing about how many reconnect

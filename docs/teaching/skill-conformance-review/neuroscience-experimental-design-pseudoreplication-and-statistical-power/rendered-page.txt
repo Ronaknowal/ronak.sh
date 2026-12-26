@@ -1,0 +1,652 @@
+A shop says its new flights, the plastic fins on a dart, pull throws closer to the bull. Four players at the club try them: two take the new flights, two keep the old, and each throws 300 darts over a fortnight. With 1,200 throws measured in millimetres from the bull, a t test that counts every throw as independent can make a small difference look overwhelming. But the flights were handed out four times. If the two players who took them happen to be the better throwers, 1,200 throws repeat that luck 1,200 times.
+
+A bench report is built the same way: “Coated electrodes recorded larger spikes, 150 cells against 150, p < 0.001.” The cells came from six rats, three implanted with coated probes and three with bare ones. This lesson asks: what does such a result show, how many animals would show it, and what should the engineer have done instead?
+
+Nothing on this page is about a real device, a real animal or a real patient. The darts and the rats are simulations whose rules are printed on the page. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation. Simulated numbers are never called measured.
+
+In brief, with our simulated numbers [ours] and settings we chose [choice]. The coating was assigned to six rats, so six is the count that matters; the 300 cells are where it was measured. A test that treats each cell as independent calls a coating that does nothing “significant” in 53.9% of simulated studies with three rats per arm and 50 cells each, when 20% of the variance lies between rats (ICC .2). How bad this is depends on that share: 5.5% when rats do not differ at all, 73.0% at ICC .5; a one-line hand rule gives 29%, 55% and 70% at ICC .05, .2 and .5. The plain repair, averaging each rat and running an ordinary t test on the rat averages, keeps its rate between 3.7% and 6.4% in all 18 settings with equal cells per rat (with unequal cells it ranged from 2.9% to 7.0%). The more elaborate analyses we ran had more power at the usual 5% line mainly because they also said “significant” more often when nothing was there; held to the same false-positive rate, which no real study can do because it needs the true spread of the rats, the mixed model gained nothing and the hierarchical bootstrap kept a lead of .076 in power at three rats per arm that turned into a deficit of .054 at twelve. More cells cannot rescue three rats: the power to see a 15 µV coating never passes .111, however many cells are recorded. What does help is a design: one coated and one bare shank in every rat lifts the power of six rats from .088 to .105 with split arms to between .163 and .645, depending on how much the two shanks of one rat differ. And the outcome has to be fixed before the arm can change it: a coating that only lowers the noise floor lowers the mean amplitude of detected cells from 116.3 to 98.5 µV while no cell changes. The simplest rival of all stays in view throughout: repeat the study in new animals, or at the club, with new players.
+
+1. What was assigned, and what was measured
+
+Every comparison has a thing that was given one treatment or the other. The reporting guidelines for animal research, ARRIVE, ask authors to state “the experimental unit (e.g. a single animal, litter, or cage of animals)” and define it as “the biological entity subjected to an intervention independently of all other units” [source: ARRIVE item 1b]. Their own example is close to ours: measurements “from 50 individual cells from a single mouse represent n = 1 when the experimental unit is the mouse”, and reporting n = 50 there “is an example of pseudoreplication” [source: ARRIVE item 1b, explanation].
+
+Read the tree from the top. The coating was given at the rat: that row is the experimental unit, and the number of rats is the sample size. The amplitudes were measured on cells: that row is the observational unit (Lazic, Clarke-Williams and Munafò 2018 use this term) [source]. Below the cells there can be more rows, sessions, trials and single spikes, and above the rats there can be litters and cages. Each row adds readings; only the row where the treatment was assigned adds independent evidence about the treatment.
+
+Lazic and colleagues give three conditions for a unit to count [source]: units must be allocated independently to the conditions, the intervention must be applied independently to each unit, and units must not influence each other, especially on the outcome. They put the rule in five words: “sample size is where you randomise”. So the unit changes with the design, not with the tissue:
+
+Where the sample size is, for designs met in neural work
+design	what was assigned independently	experimental unit	what the many readings are
+a coated or a bare probe in each rat	the probe type, per rat	the rat	cells, spikes
+a drug or a control washed onto each brain slice, slices of one rat alternated by a coin	the drug, per slice	the slice; the rat is a block	cells in the slice
+rats housed four to a cage, the diet given per cage	the diet, per cage	the cage	rats, then cells
+a mother treated, her pups measured	the treatment, per mother	the litter	pups
+a stimulus or none on each trial, by a coin, within one session	the stimulus, per trial	the trial, for a claim about this animal; the animal, for a claim about animals	spikes in the trial
+
+The last row shows that the question decides too. Randomizing trials makes trials the unit for a statement about the animal recorded; a statement about animals in general still needs several animals. And the third and fourth rows are not rare: of 200 animal studies (2011 to 2016) in which a parent was treated and the offspring measured, Lazic and colleagues found that 22% (95% interval 17 to 29%) replicated the right entity, 46% (38 to 53%) had pseudoreplication, and 32% (26 to 39%) gave too little information to judge [source]. In a survey of 314 papers from five journals, Aarts and colleagues (2014) found that 53% “included this type of data”, several observations from one research object [source, abstract]. Lazic (2010) found in one issue of a neuroscience journal that 12% of papers had pseudoreplication and a further 36% were suspected of it [source, abstract only]. Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier meets the same gap in a real paper: twenty-four rats were used, and whether the spread of three counts was over animals or over sessions is not stated.
+
+2. Why cells of one rat do not add up
+
+Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery. Write the amplitude of cell c in rat j as a level shared by the rat plus the cell’s own departure:
+
+y
+jc
+	​
+
+=μ+Δ
+c
+	​
+
+⋅coated
+j
+	​
+
++a
+j
+	​
+
++e
+jc
+	​
+
+,
+a
+j
+	​
+
+∼N(0,σ
+A
+2
+	​
+
+),e
+jc
+	​
+
+∼N(0,σ
+C
+2
+	​
+
+).
+
+Here Δ
+c
+	​
+
+ is the coating’s effect in µV, σ
+A
+	​
+
+ the spread of rat levels, σ
+C
+	​
+
+ the spread of cells within a rat. The share of the variance that lies between rats is the intraclass correlation, ICC=σ
+A
+2
+	​
+
+/(σ
+A
+2
+	​
+
++σ
+C
+2
+	​
+
+); it is also the correlation between two cells of one rat. Sampling, Measurement & Experimental Design (section 6) derives what follows, and Hypothesis Testing & Confidence Intervals (section 8) works the same model for users and requests. The average of one arm, with n
+A
+	​
+
+ rats of n
+C
+	​
+
+ cells each, has variance
+
+Var(
+y
+ˉ
+	​
+
+arm
+	​
+
+)=
+n
+A
+	​
+
+σ
+A
+2
+	​
+
++σ
+C
+2
+	​
+
+/n
+C
+	​
+
+	​
+
+.
+
+Cells shrink only the second term. Compared with the same number of independent cells, the variance is larger by the design effect, 1+(n
+C
+	​
+
+−1)ICC: 10.8 for 50 cells at ICC .2. The formula needs rats that are independent, the same number of cells in each, a rat effect that adds the same amount to all its cells, and equal spreads in both arms.
+
+The cell-level t test ignores this. It divides the difference of the arm averages by a standard error built from the spread of all cells, as if each were independent. That standard error is too small by the square root of the design effect, so its t value is too large by the same factor. Read against the usual line, a coating that does nothing passes it in about
+
+2Φ(−
+1+(n
+C
+	​
+
+−1)ICC
+	​
+
+1.96
+	​
+
+)
+
+of studies, where Φ is the standard normal distribution function. This is the hand rule. It assumes many rats; with three per arm the true rate runs a little higher, because the rats’ own spread is then estimated from few values. Here is one simulated study in which the coating does nothing [ours]:
+
+python
+study.py
+Copy
+Download
+"""One simulated bench study, analysed two ways.
+
+Three rats with coated probes, three with bare probes, 50 cells each. The coating does
+NOTHING here (effect 0): every difference between the arms comes from the rats.
+Spike amplitudes in microvolts; every setting is a choice of ours.
+
+    OMP_NUM_THREADS=1 python study.py
+"""
+import numpy as np
+from scipy import stats
+
+import world as W
+
+rng = np.random.default_rng(42)
+n_a, n_c, sigma_a, sigma_c = 3, 50, 20.0, 40.0
+y = W.balanced(rng, n_a, n_c, sigma_a, sigma_c, effect=0.0, reps=1)[0]   # (arm, rat, cell)
+
+print("rat averages, bare   :", np.round(y[0].mean(axis=1), 1), "microvolts")
+print("rat averages, coated :", np.round(y[1].mean(axis=1), 1), "microvolts")
+diff = y[1].mean() - y[0].mean()
+print(f"coated minus bare    : {diff:+.1f} microvolts")
+
+cells = stats.ttest_ind(y[1].ravel(), y[0].ravel())
+rats = stats.ttest_ind(y[1].mean(axis=1), y[0].mean(axis=1))
+print(f"cell-level test      : t = {cells.statistic:6.2f} on {2 * n_a * n_c - 2} df, p = {cells.pvalue:.2g}")
+print(f"animal-means test    : t = {rats.statistic:6.2f} on {2 * n_a - 2} df, p = {rats.pvalue:.2g}")
+
+icc = sigma_a ** 2 / (sigma_a ** 2 + sigma_c ** 2)
+deff = 1 + (n_c - 1) * icc
+print(f"ICC {icc:.2f}, design effect {deff:.1f}: the cell-level test calls a coating that does")
+print(f"nothing 'significant' in about {W.hand_rule(icc, n_c):.0%} of such studies (hand rule)")
+
+Output
+study.stdout.txt
+Copy
+Download
+rat averages, bare   : [110.   73.2 111.5] microvolts
+rat averages, coated : [121.6  56.8  72.5] microvolts
+coated minus bare    : -14.6 microvolts
+cell-level test      : t =  -2.89 on 298 df, p = 0.0041
+animal-means test    : t =  -0.63 on 4 df, p = 0.56
+ICC 0.20, design effect 10.8: the cell-level test calls a coating that does
+nothing 'significant' in about 55% of such studies (hand rule)
+
+The cell-level test calls a coating that does nothing harmful, at p = 0.0041. The rat averages show why: one coated rat happens to sit 40 µV below the others, and its 50 cells repeat that. Does this happen often, and does it depend on how alike the cells of one rat are? The lab draws one simulated study for each setting, with the two intervals for “coated minus bare” side by side.
+
+ICC
+0
+.05
+.2
+.35
+.5
+.8
+Cells per rat
+1
+2
+5
+10
+20
+50
+100
+200
+500
+Rats per arm
+3
+6
+12
+
+In this one study the coating does nothing and the arms differ by −39.7 µV. Cells as units: 95% interval −41.2 to −38.1 µV, which misses zero. Rats as units: −73.3 to −6.0 µV, which misses zero. Design effect 400.20; the hand rule says the cell-level test calls a coating that does nothing significant in 92% of such studies.
+
+Up: amplitude in µV (values beyond −40 or 240 are drawn at the edge). Interval lines, in µV: “cells” treats every cell as independent, “rats” uses one average per rat; the dashed line is zero, and the interval axis widens to hold both intervals.
+
+Set the ICC to 0 and the two intervals nearly agree: cells of one rat are then no more alike than cells of different rats. Raise it, or raise the cells per rat, and the cell-level interval shrinks while the rat-level one does not. Across the final runs [ours, 1,000 studies per setting], the hand rule was within .05 of the simulated rate in 11 of 12 settings with ICC above 0; the exception was 3 rats per arm, 10 cells, ICC .5, where it gave 40.3% against 47.2%. For seeing how large the problem is, the hand rule is enough.
+
+3. The test that respects the unit
+
+The repair is the simplest thing one could do. Average the cells of each rat, and compare the six rat averages with an ordinary two-sample t test on 2·3 − 2 = 4 degrees of freedom. Call it the animal-means test. Its averages are independent and, under the model, normal with variance σ
+A
+2
+	​
+
++σ
+C
+2
+	​
+
+/n
+C
+	​
+
+, so the t test is exact for them. Three heavier analyses are often recommended instead, and we ran them all on the same simulated studies:
+
+a random-intercept model (a mixed model) fitted by restricted maximum likelihood, whose coating term is read either against a normal curve (lmm_z) or against t with 2nA − 2 degrees of freedom, the count of rats (lmm_t);
+the hierarchical bootstrap of Saravanan, Berman and Sober (2020): rats are resampled with replacement within each arm, then cells within each chosen rat, and a difference is “significant” when the share of resampled differences at or above zero is below .025 or above .975 [source].
+
+Saravanan and colleagues report that traditional tests on such data can give “a false positive rate of over 45%”, that summarizing each subject first “greatly reduces the statistical power”, and that their bootstrap “keeps the Type-I error rate within the intended bound and retains more statistical power than summarizing methods” [source, abstract]. Their own figure of small numbers of subjects adds a condition: with few subjects, both the bootstrap and the mixed model gave false positives above 5%, the mixed model “16 ± 1%” with one subject per group [source, running text]. We put that condition to the test.
+
+False-positive rate when the coating does nothing, five analyses [ours: 1,000 simulated studies per row]
+rats per arm, cells per rat, ICC	cell-level test	animal-means test	mixed model, normal curve	mixed model, t on rats	hierarchical bootstrap
+3 rats per arm, 10 cells, ICC 0	4.4%	4.5%	4.0%	0.3%	1.8%
+3 rats per arm, 10 cells, ICC .2	24.2%	3.7%	9.3%	2.8%	7.9%
+3 rats per arm, 10 cells, ICC .5	47.2%	5.3%	13.3%	4.9%	16.9%
+3 rats per arm, 50 cells, ICC 0	5.5%	4.1%	3.5%	0.5%	1.6%
+3 rats per arm, 50 cells, ICC .2	53.9%	5.1%	12.1%	5.1%	15.9%
+3 rats per arm, 50 cells, ICC .5	73.0%	5.7%	13.9%	5.7%	19.6%
+6 rats per arm, 10 cells, ICC 0	4.5%	4.6%	3.8%	2.3%	1.6%
+6 rats per arm, 10 cells, ICC .2	24.4%	4.9%	7.4%	4.7%	5.5%
+6 rats per arm, 10 cells, ICC .5	41.8%	5.1%	8.5%	5.1%	9.9%
+6 rats per arm, 50 cells, ICC 0	4.3%	4.3%	3.3%	1.7%	1.3%
+6 rats per arm, 50 cells, ICC .2	55.7%	4.5%	8.0%	4.5%	8.5%
+6 rats per arm, 50 cells, ICC .5	72.2%	6.2%	8.2%	6.2%	10.6%
+12 rats per arm, 10 cells, ICC 0	5.3%	5.8%	4.9%	4.0%	1.4%
+12 rats per arm, 10 cells, ICC .2	24.4%	5.6%	6.5%	5.6%	4.9%
+12 rats per arm, 10 cells, ICC .5	39.2%	4.3%	5.2%	4.3%	5.0%
+12 rats per arm, 50 cells, ICC 0	6.5%	6.4%	5.1%	3.3%	0.9%
+12 rats per arm, 50 cells, ICC .2	56.5%	6.0%	7.2%	6.0%	6.9%
+12 rats per arm, 50 cells, ICC .5	68.7%	4.5%	5.9%	4.5%	6.3%
+
+Four things stand out. The cell-level test is far above 5% whenever the ICC is above 0, and grows with cells per rat, not with rats. The animal-means test stays near 5% everywhere (3.7% to 6.4%; with 1,000 studies a true 5% lands between 3.65% and 6.35% nineteen times in twenty, and 1 of 18 settings fell outside that band: 12 rats per arm, 50 cells, ICC 0, 6.4%). The mixed model read against a normal curve is above 5% wherever the ICC is above 0, up to 13.9%, and below it at ICC 0. And the bootstrap is above 5% with few rats and below it when cells of one rat are not alike at all (ICC 0: 1.8%, 1.6%, 1.6%, 1.3%, 1.4%, 0.9%), as Saravanan and colleagues report for independent data.
+
+The mixed model read against t on the rats is, in these balanced studies, the animal-means test itself. When every rat gives the same number of cells, the model’s estimate of the coating is the difference of arm averages, and as long as its estimate of the rats’ spread is above zero its standard error is exactly that of the animal-means test. The two can disagree only when the model sets the rats’ spread to zero. In the final runs they reached the same decision in at least 99.1% of studies wherever the ICC was above 0; at ICC 0, where the model set the spread to zero in about half of the studies, they agreed in 95.8% to 98.2%, and the mixed model was then the more cautious one (false positives 0.3%, 0.5%, 2.3%, 1.7%, 4.0%, 3.3%).
+
+Deeper: why the two tests are one. Skippable; section 4 does not need it.
+
+For balanced data, restricted maximum likelihood estimates the cell variance by the within-rat mean square, MSE, and the rat variance by max{0,(MSA−MSE)/n
+C
+	​
+
+}, where MSA is n
+C
+	​
+
+ times the variance of rat averages pooled within arms. Every rat has the same weight, so the estimate of Δ
+c
+	​
+
+ is the difference of arm averages whatever the variances. Its estimated variance is 2(
+σ
+^
+A
+2
+	​
+
++
+σ
+^
+C
+2
+	​
+
+/n
+C
+	​
+
+)/n
+A
+	​
+
+=2MSA/(n
+C
+	​
+
+n
+A
+	​
+
+) when the rat variance is above zero, which is twice the pooled variance of the rat averages over n
+A
+	​
+
+: the animal-means t. At zero, all squares are pooled over (cells − 2) degrees of freedom instead. This is our own derivation, and our programs use it in closed form for every balanced study; statsmodels refitted the first 200 studies of each setting as a check. In the first twelve settings that check counted a fit as failed only when it returned no number; there the decisions differed in at most 3.5% of studies (normal curve) and 1.5% (t on rats). The planned bound was 2%, so the check failed under this first rule at 3 rats per arm, 50 cells, ICC 0, where statsmodels returned no usable number for 85 of the 200 studies. In the last six, run after we had found that statsmodels can report a fit as converged with an infinite likelihood, such fits were set aside together with those that did not converge (383 of 1,200; the thinnest setting, 12 rats per arm, 50 cells, ICC 0, kept only 16 of 200) and the decisions differed in at most 0.61%.
+
+End of the deeper part.
+
+Now the claim about power. A test that says “significant” more often when nothing is there will also say it more often when something is. So power can only be compared at an equal false-positive rate. We ran each analysis on 2,000 studies without an effect and 2,000 with an effect chosen so that the animal-means test has exact power .50, at 50 cells per rat and ICC .2 [ours].
+
+Power, at the usual 5% line and at an equal false-positive rate [ours: 2,000 studies each way; bootstrap 1,000]
+rats per arm	animal-means test: false positives, power	mixed model, normal curve: false positives, power	hierarchical bootstrap: false positives, power	power at an equal false-positive rate of 5% (a limit, not a usable method): animal means, mixed model, bootstrap
+3	5.2%, .506	12.0%, .741	15.3%, .808	.496, .496, .562
+4	5.5%, .498	10.6%, .648	13.0%, .693	.469, .470, .506
+6	5.4%, .490	8.3%, .589	9.0%, .614	.466, .466, .493
+12	4.9%, .506	6.3%, .557	7.6%, .560	.510, .510, .468
+
+The last column is a limit, not a rival. Its cut-off is set so that each analysis rejects 5% of the studies without an effect, which needs the true spread of the rats, something no real study knows. It answers only: is any power left once the extra false positives are taken away? For the mixed model, no: its power at an equal rate minus the animal-means test’s is .000 ± .000 at 3 rats per arm, +.001 ± .001 at 4 rats per arm, .000 ± .000 at 6 rats per arm, .000 ± .000 at 12 rats per arm, because in balanced studies it ranks the studies almost exactly as the animal-means test does. For the bootstrap, partly: +.076 ± .020 at 3 (settled), +.054 ± .016 at 4 (settled), +.035 ± .016 at 6 (settled), −.054 ± .015 at 12 (settled). With three rats per arm, of the bootstrap’s lead of .314 at the usual line, .076 survives an equal false-positive rate; with twelve it falls behind. We did not study why.
+
+So in these balanced studies the extra power of the heavier analyses at the usual line is mostly extra false positives. The usable choice is the plain animal-means test, and the mixed model read against t on the rats gives the same answer. The bootstrap read at its own rule says “significant” in 15.3% of studies without an effect at three rats per arm; it stayed above 5% at every number of rats tested (15.3% at 3, 13.0% at 4, 9.0% at 6, 7.6% at 12).
+
+When rats give different numbers of cells
+
+Real recordings rarely give the same number of cells per rat. Then the rat averages are not equally precise, and a mixed model can weight them by their precision where the plain average cannot. We drew between 2 and 80 cells per rat at random and ran the animal-means test and the mixed model on 1,000 studies without and 1,000 with an effect per setting [ours]. The mixed model was read against t with 2nA − 2 degrees of freedom, the between-animal count, which we chose because the coating is assigned per animal; other approximations of the degrees of freedom exist and were not run.
+
+Unequal cells per rat (2 to 80): false positives and power [ours: 1,000 studies each way]
+rats per arm, ICC	cell-level test: false positives	animal-means test: false positives, power	mixed model, t on rats: false positives, power	mixed model minus animal means, power (95% interval)
+4, .05	29.6%	4.4%, .440	3.5%, .468	+.028 ± .023 (settled)
+4, .2	55.2%	4.5%, .479	5.2%, .485	+.006 ± .016 (not settled)
+4, .5	72.5%	4.2%, .493	4.4%, .490	−.003 ± .008 (not settled)
+6, .05	27.3%	2.9%, .412	4.0%, .433	+.021 ± .021 (not settled)
+6, .2	55.7%	4.3%, .455	4.3%, .460	+.005 ± .013 (not settled)
+6, .5	74.1%	5.2%, .495	5.2%, .503	+.008 ± .009 (not settled)
+12, .05	29.2%	5.1%, .421	4.8%, .460	+.039 ± .023 (settled)
+12, .2	54.9%	3.8%, .471	4.4%, .482	+.011 ± .015 (not settled)
+12, .5	69.1%	7.0%, .493	6.8%, .501	+.008 ± .009 (not settled)
+
+The mixed model, with between-animal degrees of freedom, led the animal-means test with an interval clear of zero in 2 of 9 settings: 4 rats per arm at ICC .05 (+.028 ± .023); 12 rats per arm at ICC .05 (+.039 ± .023), while holding its false-positive rate there at 3.5%, 4.8%. In the other settings the difference was not settled. This is the one place on the page where the heavier analysis bought something, and only where rats differed little (ICC .05). The weighting gives rats with many cells more say, so one would expect the gain to grow with how unequal the counts are; we did not vary that, so it is an expectation, not a result. The mixed model read against a normal curve was again above 5% (up to 9.2%).
+
+Deeper: how this table was fitted, and what changed. Skippable.
+
+The plan was to fit these models with statsmodels. Timing one setting before any result showed that statsmodels would take far longer than the processor time planned, so, before any result of this table was read, we wrote our own fit: the restricted likelihood is maximised over the ratio of the two variances on a grid followed by a golden-section search, and everything else follows in closed form (lmm_reml_groups in world.py). On 200 balanced studies it agreed with the closed form of the deeper part above to within 3.1 × 10−7 in z. The planned check, that our fit and statsmodels reach the same decision in all but 2% of the first 50 studies of each setting, failed in the first setting: 2.6% of studies without an effect and 7.9% with one. Of the 8 disagreements, 7 were statsmodels fits marked as converged whose likelihood was infinite and whose z was 0 or missing; in the eighth our fit reached the higher restricted likelihood (−2293.579 against −2293.806). The check was then replaced: such statsmodels fits count as failed (28 of 900), and on every other checked study our fit must reach at least statsmodels’ likelihood, less 10−6. It did: it was never lower by more than 9.1 × 10−13, which is rounding. A higher likelihood shows a better fit of the model; it does not show that the test’s false-positive rate is right. That rate comes from the table’s own studies without an effect.
+
+End of the deeper part.
+
+4. Power, and the ceiling that cells cannot lift
+
+With the right test fixed, the planning question is how many rats. The rat averages are independent normal values, so the animal-means t statistic follows a noncentral t distribution with 2nA − 2 degrees of freedom and noncentrality
+
+δ=
+2(σ
+A
+2
+	​
+
++σ
+C
+2
+	​
+
+/n
+C
+	​
+
+)/n
+A
+	​
+
+	​
+
+Δ
+c
+	​
+
+	​
+
+,
+
+and power is the chance that it passes the usual line in either direction. The hypothesis-testing lesson and Power Analysis for Model Evaluation use the normal approximation; with four degrees of freedom that approximation is too kind, so here the exact distribution is used. Let n
+C
+	​
+
+ grow without end and δ rises only to Δ
+c
+	​
+
+/
+2σ
+A
+2
+	​
+
+/n
+A
+	​
+
+	​
+
+: the ceiling.
+
+Across: cells per animal (logarithmic). Up: power to detect a coating that adds 15 µV, animal SD 20 µV, cell SD 40 µV (all chosen by us); exact, from the noncentral t. Dashed: the ceiling with unlimited cells.
+
+With three rats per arm and a coating that adds 15 µV (animal SD 20 µV, cell SD 40 µV, all chosen by us), power is .084 at 5 cells per rat, .101 at 20, .108 at 100, and never more than .111. Twenty rats per arm reach .560 with 20 cells each. More channels do not solve a low animal count: they pin down each rat’s own level, which is the very thing the comparison cannot use. Twenty settings of the exact formula were checked against 20,000 simulated studies each; the largest gap was .004 [ours]. Power is planned before the data, from a stated effect and stated spreads. Computing it afterwards from the observed effect adds nothing to the p value, as Power Analysis for Model Evaluation explains.
+
+5. Put both arms in every animal
+
+The ceiling is set by how much rats differ. A design can remove that difference instead of measuring around it: give every rat one coated and one bare shank, with the side decided by a coin. At the club, every player throws both kinds of flight, sets of three alternated by a coin.
+
+The rounded box is one rat. Its own level (implant depth, tissue, surgery) reaches both shanks alike and drops out of the difference; what is left is the coating, the cells, and any wobble between the two shanks.
+
+The test is now a paired one, on one difference per rat with nA − 1 degrees of freedom. The difference holds the coating, the cells of two shanks, and a shank wobble: how much two shanks of one rat differ beyond their cells, with SD σ
+S
+	​
+
+. Its variance is 2σ
+S
+2
+	​
+
++2σ
+C
+2
+	​
+
+/n
+C
+	​
+
+; the rat’s own σ
+A
+	​
+
+ has gone. For a fair comparison the split design also gives each rat two shanks, both of one kind, so its rat average carries σ
+S
+2
+	​
+
+/2 of wobble too.
+
+Six, ten and twenty rats in all, 20 cells per shank, coating 15 µV: power, exact [ours; checked against 20,000 simulated studies each]
+shank wobble (µV)	split arms: 6, 10, 20 rats	both arms per rat: 6, 10, 20 rats
+0	.105, .170, .328	.645, .914, .999
+5	.104, .167, .321	.534, .829, .992
+10	.100, .157, .300	.349, .606, .918
+20	.088, .132, .241	.163, .278, .538
+
+Both arms per rat lead at every wobble in the table. They stay ahead at any wobble in this model: when the two shanks of a rat differ wildly, both designs carry the same wobble, and the split design still carries the rats’ own spread as well (at a wobble of 40 µV and twenty rats, .196 against .147), though at such a wobble neither design is worth running. The largest gap between the exact values and the simulation was .006. Two conditions come with this: the rat’s own level must add the same amount to both shanks (beyond the wobble), and nothing from the coated shank may reach the bare one. Suppose the coating released an anti-inflammatory drug that also protected the bare shank: the difference would shrink by the share that leaks across, and the paired test would look for a smaller effect than the coating has. At the club, a player whose arm adapts to one flight and carries that into the next set is the same failure. The planner shows what the design buys at each animal count.
+
+Animals in all
+40
+Cells per animal (per shank)
+5
+10
+20
+50
+100
+200
+Design
+split arms
+both arms per animal
+Shank wobble (µV)
+0
+5
+10
+20
+
+40 animals, each with a coated and a bare shank, 20 cells per shank: power .998; with unlimited cells it could reach only 1.000. 80% needs 16 animals in all at this cell count.
+
+Across: animals in all (half per arm when the arms are split). Up: power, exact. Solid: the chosen cells per animal; dashed: unlimited cells, the ceiling; dotted: 80%. The world is fixed: animal SD 20 µV, cell SD 40 µV, coating effect 15 µV.
+
+Choose “split arms” and slide the animals: the solid curve climbs slowly and the dashed ceiling sits close above it at every cell count. Choose “both arms per animal” and the curve climbs steeply; raise the shank wobble and it flattens again. Two more parts of a design keep these numbers honest. Blocking by a nuisance that is shared, the day of surgery, the surgeon, the litter, puts both arms inside each block, exactly as the two shanks do inside a rat (Sampling, Measurement & Experimental Design, section 8, teaches blocking). And the person who decides which cells count should not know which shank was coated: that decision is part of the measurement, and the next section shows how much it can move.
+
+6. The counting trap
+
+“Mean amplitude of the recorded cells” sounds like a property of cells. It is also a property of the threshold. Neurons, Synapses & Neural Signaling calls a cell audible when its filtered peak clears a threshold of six times the noise level, the noise level being the median absolute deviation of the filtered trace scaled to a standard deviation (divided by 0.6745). A coating that lowers the noise floor, and changes no cell at all, lets smaller cells cross the threshold. At the club, better flights miss the board less often; darts that would have missed now land near its edge, and the mean distance of the darts on the board gets worse.
+
+Floor (µV)
+15.0
+
+Threshold 90 µV: .250 of the cells are detected, mean amplitude 135.2 µV (at a floor of 12 µV: .381 and 116.3 µV). Every cell is the same in both.
+
+Across: spike amplitude in µV. No cell changes when the floor moves; only which cells pass six times the floor. Solid tick: mean of detected cells now; dashed tick: at a floor of 12 µV.
+
+Lower the floor from 12 to 9 µV and the share of cells detected rises from .381 to .570, while the mean amplitude of detected cells falls from 116.3 to 98.5 µV [ours, exact for amplitudes spread as a lognormal with median 60 µV, which we chose]. A coating that improves the recording would be reported as shrinking the spikes. The outcome was decided by the arm. Choose outcomes that the arm cannot filter: the count of audible cells per shank at a threshold fixed in µV beforehand, the floor itself, or the amplitude of cells identified before the change, and fix the choice before the data are seen.
+
+7. Write the plan before the data, and say what it allows
+
+Everything above is a decision that can be taken before a single cell is recorded, and each one can be bent afterwards without anyone noticing, including the person who bends it. A pre-registration is the plan written down and dated before the data exist. For a bench or animal study it states:
+
+the experimental unit, and how units are assigned to arms (by what random device, within which blocks);
+the outcome, with its unit, and the rule that decides which cells or trials count, including the threshold in µV;
+the number of animals, with the stated effect, spreads and power behind it, and the ceiling;
+the analysis: the animal-means test or a mixed model read against t on the animals, and what is done if cells per animal are very unequal;
+when collection stops, and which animals may be excluded and why, before any outcome is seen.
+
+What follows the plan is confirmatory; anything found by looking at the data afterwards is exploratory, and is reported as such, as a question for the next study. A recording offers many places to look: 32 channels, several time windows and three outcomes are almost 300 comparisons, and the smallest of 300 p values tells nothing on its own (Multiple Comparisons (Bonferroni, Holm-Bonferroni, Benjamini-Hochberg FDR)). A result that is not significant is not evidence of no effect; how to tell the two apart is the subject of Hypothesis Testing & Confidence Intervals, section 5. Button and colleagues (2013) put the cost of small studies in one line: low power “reduces the likelihood that a statistically significant result reflects a true effect”, and the significant results that do appear give “overestimates of effect size” [source, abstract]. How published studies add up into a literature, and what goes missing from it, belongs to Responsible Animal, Human-Tissue and Preclinical Neural Research.
+
+So what may an engineer claim from a bench or animal result? Four lines, each with its number:
+
+Units: “the coating was assigned to n animals, k per arm; cells are observations within them.”
+Estimate: the difference with an interval from the animal-level analysis, in µV, never the cell-level p value.
+Design: how arms were assigned and blocked, whether the outcome could be filtered by the arm, what was planned and what was found afterwards.
+Reach: the setting (dish, animal or person, in the sense of Plasticity, Sensory Systems & Motor Systems), the species, and that a result in these animals is a hypothesis for the next ones. Comparative Neural Systems, Model Organisms and Translation asks what carries across species.
+
+And the plainest check of all needs no model: repeat the study in new animals. If the coating is real, the second set of rats will show it again.
+
+8. What the final runs were held to
+
+Before the final runs we wrote down what each part had to show. The seeds of every run are in the programs (part Fk, setting i, uses 1300 + 100k + i), and every number above is read from the saved runs.
+
+Success lines fixed before the final runs, and what came out [ours]
+line	what it asked	result
+1	the animal-means test within 3.65% and 6.35% in all 18 settings of the first table	failed in 1: 12 rats per arm, 50 cells, ICC 0 (6.4%)
+2	the hand rule within .05 of the cell-level test wherever ICC is above 0	failed in 1: 3 rats per arm, 10 cells, ICC .5 (40.3% against 47.2%)
+3	the mixed model on t and the animal-means test agree in at least 97% of studies in every setting	failed in 3, all at ICC 0: agreement 95.8%, 96.4%, 96.9%
+4	the bootstrap below 3% at ICC 0, and above 8% at 3 rats per arm with ICC .2 or more	failed in 1: 3 rats per arm, 10 cells, ICC .2 (7.9%)
+5	the closed-form fit and statsmodels reach the same decision in all but 2% of checked studies	failed: in the balanced runs under the first rule (only fits returning no number set aside), 3.5% at 3 rats per arm, 50 cells, ICC 0; under the later rule at most 0.61%; for unequal cells it failed in its first setting and was replaced by the likelihood check of section 3, which held
+6	exact power within .01 of 20,000 simulated studies, 20 settings	held (largest gap .004)
+7	both designs’ exact power within .01 of simulation, 12 settings	held (largest gap .006)
+
+Lines 6 and 7 could hardly have failed: they check our arithmetic. Lines 1 and 2 failed once each, at the edge of what 1,000 studies can tell apart from chance and of what the hand rule assumes (few rats, high ICC). Line 3 failed exactly where the plan said it might: at ICC 0, when the mixed model often finds no spread between rats and becomes more cautious than the animal-means test. Line 5 failed twice and changed during the runs, as section 3 says. For unequal cells, 7 of the 8 disagreements we examined came from statsmodels fits that had not really converged, and in the eighth our fit reached the higher likelihood; the balanced disagreements were not examined one by one. One timing run of the mixed-model fit was stopped before it produced a result; it is counted in the processor time we used and none of its output appears here.
+
+Practice
+
+Tasks 1, 2, 4, 5 and 6 need paper only. Task 3 needs Python with SciPy. Every study in these tasks is invented.
+
+1. Find the unit
+
+Neurons are grown in 24 culture wells on four plates, one plate prepared on each of four days. Within each plate, a coin decides which wells receive a growth factor and which a control; then 30 cells are imaged in every well. Name the experimental unit, the block and the observational unit, and say what n is.
+
+Hint
+
+Ask where the coin was tossed, and what the wells of one plate share.
+
+Solution
+
+The growth factor was assigned per well, so the well is the experimental unit: n = 24 wells, 12 per arm if the coin split each plate evenly. The plate, with its day of preparation, is a block: its wells share the batch of cells, the medium and the day, and the comparison can be made within each plate. The cell is the observational unit; its 30 readings per well are averaged or modelled within the well, never counted as 360 units per arm. A claim that holds beyond these four batches rests on four plates.
+
+2. The hand rule
+
+Cells of one mouse share 15% of the variance (ICC .15), and 12 cells are recorded per mouse. Work out the design effect, the rate at which the cell-level test calls a treatment that does nothing significant, and the number of independent cells that 8 mice × 12 cells are worth.
+
+Hint
+
+The design effect is 1 + (cells − 1) × ICC; Φ(−1.20) is about 0.115.
+
+Solution
+
+Design effect 1 + 11 × 0.15 = 2.65. The cell-level t is too large by √2.65 = 1.63, so the rate is 2Φ(−1.96/1.63) = 2Φ(−1.20), about 0.23: some 23% instead of 5%. The 96 cells are worth 96/2.65 ≈ 36 independent cells. For a comparison of treatments assigned per mouse, though, the count that limits the evidence is the number of mice, 8, not 36.
+
+3. How many animals
+
+Animal SD 12 µV, cell SD 30 µV, effect 11 µV, 40 cells per animal, the arms split between animals. Write a few lines of Python with scipy.stats.nct that give the exact power of the animal-means test at 8 animals per arm, the smallest number per arm that reaches 80%, and the ceiling at 8 per arm.
+
+Hint
+
+Noncentrality 11/√(2(12² + 30²/40)/8); degrees of freedom 14; power is the chance of passing the line in either tail.
+
+Solution
+
+The variance of an animal average is 144 + 900/40 = 166.5 µV², so at 8 per arm δ = 11/√(2 × 166.5/8) = 1.70 and power is about 0.36 (stats.nct.sf(t, 14, 1.70) + stats.nct.cdf(-t, 14, 1.70) with t = stats.t.ppf(0.975, 14)). Stepping the number per arm up, 80% is first reached at 23 animals per arm (power about 0.81). With unlimited cells at 8 per arm, δ = 11/√(2 × 144/8) = 1.83 and power is about 0.40: the 40 cells already bring the study close to its ceiling.
+
+4. Repair a study
+
+A report says: “Coated arrays raised unit yield: 412 units against 287, chi-squared p < .001, four rats per arm.” Name what is wrong and write the repaired claim: its unit, its outcome, its analysis and what it may conclude.
+
+Hint
+
+Two problems: what the chi-squared test treats as independent, and how “a unit” is decided.
+
+Solution
+
+The chi-squared test treats every sorted unit as an independent trial, while the arrays were assigned to eight rats; units of one rat share its implant. The outcome is also decided by a threshold that the coating may move: if the coating lowers the floor, more units pass with no cell changed. Repair: the rat is the experimental unit; the outcome is the number of units (or audible cells) per rat at a detection threshold fixed in µV before the recordings, and the floor is reported beside it; the analysis compares eight per-rat counts, for example by a t test on the counts or a count model with one value per rat, with an interval; the claim states four rats per arm, says that yield at a fixed threshold rose by so many units per rat with that interval, and says whether the floor changed. With four rats per arm the study is small, and the honest conclusion may be “not settled; plan the next study with both arms in each rat”.
+
+5. Transfer: a decoder
+
+A decoder is trained on one monkey’s recordings over twenty sessions. Trials are split at random into training and test sets, and the paper says the decoder “works in a new session”. What is overstated, and which split would match that claim?
+
+Hint
+
+Trials of one session share that session’s electrode position and the animal’s state that day.
+
+Solution
+
+With trials split at random, every test trial has sibling trials from the same session in the training set, so the test measures how well the decoder interpolates within sessions it has seen. The claim “works in a new session” makes the session the unit: hold out whole sessions (for example train on sessions 1 to 15, test on 16 to 20, or leave one session out at a time). A claim about monkeys in general would need more than one monkey. Neural Decoding Evaluation: Subject Splits, Leakage and Operational Metrics takes this further.
+
+6. A result that is not significant
+
+Five rats per arm, animal-means test p = .41, difference 4 µV with a 95% interval of −7 to 15 µV. What may be claimed? What would be needed to say “no meaningful effect”?
+
+Hint
+
+Read the interval, not the p value: which effects does it leave open?
+
+Solution
+
+Only that the study did not settle the question: effects from a 7 µV loss to a 15 µV gain are compatible with the data, so neither “the coating works” nor “the coating does nothing” is supported. To claim no meaningful effect, fix beforehand the smallest effect that would matter, say ±5 µV, and show that a 90% interval lies wholly inside it (two one-sided tests); this interval does not, and would need many more rats or a design with both arms in each rat.
+
+Further learning
+Lazic, Clarke-Williams and Munafò (2018), What exactly is ‘N’ in cell culture and animal experiments? The three conditions for an experimental unit, with worked cases of cages, litters and wells.
+Saravanan, Berman and Sober (2020), Application of the hierarchical bootstrap to multi-level data in neuroscience. Read it beside section 3: their power figures are at the usual line, where the bootstrap and the mixed model also give more false positives with few subjects.
+The ARRIVE guidelines, item 1b, the experimental unit, with its own example of 50 cells from one mouse.
+Technical references
+
+Read on 27 December 2026. Where only the abstract could be read, the entry says so. No number on this page was taken from a table of a paper; all come from running text or an abstract.
+
+ARRIVE guidelines 2.0: Percie du Sert and colleagues (2020), The ARRIVE guidelines 2.0: updated guidelines for reporting animal research, PLOS Biology 18:e3000410. Item 1b and its explanation were read at arriveguidelines.org; the paper’s tables are images and were not read.
+Lazic, Clarke-Williams and Munafò (2018), What exactly is ‘N’ in cell culture and animal experiments?, PLOS Biology 16:e2005282. Abstract, box 1 and the definitions.
+Lazic (2010), The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?, BMC Neuroscience 11:5. Abstract only.
+Aarts, Verhage, Veenvliet, Dolan and van der Sluis (2014), A solution to dependency: using multilevel analysis to accommodate nested data, Nature Neuroscience 17:491. Abstract only; it reports false-positive rates “up to 80%” under conditions we could not read, so the page does not use that figure.
+Saravanan, Berman and Sober (2020), Application of the hierarchical bootstrap to multi-level data in neuroscience, Neurons, Behavior, Data analysis, and Theory. Abstract and running text of the preprint; no value was read from a figure.
+Button, Ioannidis, Mokrysz, Nosek, Flint, Robinson and Munafò (2013), Power failure: why small sample size undermines the reliability of neuroscience, Nature Reviews Neuroscience 14:365. Abstract only.
+Hurlbert (1984), Pseudoreplication and the design of ecological field experiments, Ecological Monographs 54:187, where the word was coined; known to us only as Lazic and colleagues (2018) cite it.
+Readiness and next study
+
+You can now name the experimental unit and the observational unit of a neural study, and say that the sample size is where the randomization was. You can estimate with the hand rule how far a test that counts cells overstates the evidence, at a stated ICC and cell count, and you can say why it is the rats that limit the evidence. You can run the animal-means test, the plain rival whose false-positive rate stayed near 5% in our balanced runs (outside the band in one of 18 settings) where the heavier analyses’ did not (their extra power at the usual line was mostly extra false positives; at an equal rate, a limit no study can set, only the bootstrap kept a small lead, and only with few rats), and you know that a mixed model read against t on the animals gives the same answer there, and gained a little power only with unequal cells per animal when rats differed little (ICC .05, at 4 and 12 rats per arm; not settled at the other settings). You can compute exact power with the noncentral t, show the ceiling that more cells cannot pass, and say what putting both arms in every animal buys and what it requires. You can spot an outcome that the arm itself filters, and write a dated plan that fixes unit, outcome, inclusion rule, numbers and analysis before the data. And you keep the simplest check in view: repeat the study in new animals.
+
+In one line: count what was assigned, plan from how much those units differ, put both arms inside each unit where nothing can leak across, and fix the outcome before the data can choose it.
+
+Lessons that continue from here: Psychophysics and Signal Detection for Neural Engineering for measuring what a person perceives, where trials and people raise the same question of units; Neural Decoding Evaluation: Subject Splits, Leakage and Operational Metrics for splits that respect sessions and subjects; Responsible Animal, Human-Tissue and Preclinical Neural Research for the rules of animal work, reporting standards and what happens to studies after they are run; Comparative Neural Systems, Model Organisms and Translation for which animal answers which question; and Bootstrap Confidence Intervals (BCa) and Probability Distributions & Bayes’ Theorem for the tools underneath. Neural Engineering: From Biological Questions to Engineered Systems frames what an engineered answer owes.

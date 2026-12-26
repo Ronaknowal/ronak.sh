@@ -1,0 +1,16 @@
+1. by hand: x = [2, 0, 1, 1]  h = [1.0, 0.5, 0.25]  y = [2.0, 1.0, 1.5, 1.5, 0.75, 0.25] (mV at 0, 1, ... ms)
+   y at 0 ms = 2x1.0 = 2
+   y at 1 ms = 2x0.5 + 0x1.0 = 1
+   y at 2 ms = 2x0.25 + 0x0.5 + 1x1.0 = 1.5
+   y at 3 ms = 0x0.25 + 1x0.5 + 1x1.0 = 1.5
+   y at 4 ms = 1x0.25 + 1x0.5 = 0.75
+   y at 5 ms = 1x0.25 = 0.25
+
+2. membrane, tau_m = 10 ms: corner 15.92 Hz; gain 1 Hz 0.9980, 10 Hz 0.8467, 100 Hz 0.1572, 1000 Hz 0.0159; phase 1 Hz -3.6 deg, 10 Hz -32.1 deg, 100 Hz -81.0 deg, 1000 Hz -89.1 deg
+
+3. one conductance, dE = 65 mV: the rest response over-predicts by dV/(dE - dV): 10% at 5.91 mV, 25% at 13.00 mV; 2 mV 3.2%, 5 mV 8.3%, 10 mV 18.2%, 15 mV 30.0%
+
+4. the tiring synapse, tau_P = 0.5 s: second of two inputs 50 ms apart, and the 20 Hz over-shoot 1 + phi R tau_P
+   phi 0.2: second answer 0.819 of the first; over-shoot at 20 Hz 3.0
+   phi 0.5: second answer 0.548 of the first; over-shoot at 20 Hz 6.0
+   phi 0.8: second answer 0.276 of the first; over-shoot at 20 Hz 9.0

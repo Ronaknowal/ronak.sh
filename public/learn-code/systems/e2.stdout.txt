@@ -1,0 +1,114 @@
+E2. One measured response, a membrane driven by an excitatory conductance [ours]
+one input at rest: g_e jumps by 0.03062 g_L, answer peaks at 0.500 mV after 6.8 ms, area 10.000 mV ms (half step: g 0.03077, area 10.000)
+
+averaged response on the linear membrane, 500 Hz background, 4 repeats: RMS error against the true answer
+      75 test inputs: 0.2368 mV   x sqrt(N) = 2.050
+     300 test inputs: 0.1112 mV   x sqrt(N) = 1.926
+    1200 test inputs: 0.0452 mV   x sqrt(N) = 1.567
+    4800 test inputs: 0.0215 mV   x sqrt(N) = 1.492
+
+200 Hz: mean depolarization 1.90 mV (median of 10), formula over-prediction 3.0%
+   rest response                            mean error   +3.0%  SD ratio 1.050  RMSE/SD 0.093
+   driving-force rule                       mean error   -0.5%  SD ratio 0.985  RMSE/SD 0.025
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   +0.0%  SD ratio 1.000  RMSE/SD 0.066
+   limit: answer on the mean conductance    mean error   -0.5%  SD ratio 0.999  RMSE/SD 0.018
+   limit: twin runs                         mean error   -0.0%  SD ratio 0.998  RMSE/SD 0.014
+   Campbell's rule: mean error   +5.4%  SD ratio 1.070
+   rule minus fitted kernel, RMSE/SD: -0.0379 (95% t interval -0.0564 to -0.0194)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.064, rule minus kernel -0.0374 (-0.0559 to -0.0190)
+   averaged response,   75 test inputs (64 draws): raw 0.532, two-number shape 0.268, fitted decay median 10.57 ms
+   averaged response,  300 test inputs (16 draws): raw 0.284, two-number shape 0.124, fitted decay median 11.25 ms
+   averaged response, 1200 test inputs ( 4 draws): raw 0.129, two-number shape 0.086, fitted decay median 10.65 ms
+   averaged response, 4800 test inputs ( 1 draws): raw 0.092, two-number shape 0.064, fitted decay median 10.55 ms
+   [processor time so far 59 s]
+
+500 Hz: mean depolarization 4.65 mV (median of 10), formula over-prediction 7.7%
+   rest response                            mean error   +7.7%  SD ratio 1.129  RMSE/SD 0.344
+   driving-force rule                       mean error   -0.5%  SD ratio 0.970  RMSE/SD 0.050
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   +0.0%  SD ratio 0.995  RMSE/SD 0.061
+   limit: answer on the mean conductance    mean error   -0.5%  SD ratio 0.999  RMSE/SD 0.028
+   limit: twin runs                         mean error   +0.0%  SD ratio 0.998  RMSE/SD 0.020
+   Campbell's rule: mean error   +7.5%  SD ratio 1.146
+   rule minus fitted kernel, RMSE/SD: -0.0098 (95% t interval -0.0170 to -0.0025)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.064, rule minus kernel -0.0094 (-0.0171 to -0.0017)
+   averaged response,   75 test inputs (64 draws): raw 0.912, two-number shape 0.368, fitted decay median 8.32 ms
+   averaged response,  300 test inputs (16 draws): raw 0.482, two-number shape 0.218, fitted decay median 7.02 ms
+   averaged response, 1200 test inputs ( 4 draws): raw 0.172, two-number shape 0.089, fitted decay median 8.77 ms
+   averaged response, 4800 test inputs ( 1 draws): raw 0.084, two-number shape 0.059, fitted decay median 8.30 ms
+   [processor time so far 96 s]
+
+1000 Hz: mean depolarization 8.70 mV (median of 10), formula over-prediction 15.5%
+   rest response                            mean error  +15.4%  SD ratio 1.267  RMSE/SD 1.008
+   driving-force rule                       mean error   -0.4%  SD ratio 0.948  RMSE/SD 0.088
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   +0.0%  SD ratio 0.996  RMSE/SD 0.057
+   limit: answer on the mean conductance    mean error   -0.5%  SD ratio 1.000  RMSE/SD 0.041
+   limit: twin runs                         mean error   -0.0%  SD ratio 0.996  RMSE/SD 0.028
+   Campbell's rule: mean error  +14.9%  SD ratio 1.301
+   rule minus fitted kernel, RMSE/SD: +0.0211 (95% t interval +0.0005 to +0.0418)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.056, rule minus kernel +0.0209 (-0.0004 to +0.0422)
+   averaged response,   75 test inputs (64 draws): raw 1.334, two-number shape 0.452, fitted decay median 5.85 ms
+   averaged response,  300 test inputs (16 draws): raw 0.881, two-number shape 0.360, fitted decay median 4.97 ms
+   averaged response, 1200 test inputs ( 4 draws): raw 0.452, two-number shape 0.278, fitted decay median 5.27 ms
+   averaged response, 4800 test inputs ( 1 draws): raw 0.414, two-number shape 0.248, fitted decay median 5.40 ms
+   [processor time so far 135 s]
+
+1500 Hz: mean depolarization 12.21 mV (median of 10), formula over-prediction 23.1%
+   rest response                            mean error  +23.1%  SD ratio 1.410  RMSE/SD 1.871
+   driving-force rule                       mean error   -0.4%  SD ratio 0.930  RMSE/SD 0.122
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   +0.0%  SD ratio 0.996  RMSE/SD 0.050
+   limit: answer on the mean conductance    mean error   -0.4%  SD ratio 1.001  RMSE/SD 0.048
+   limit: twin runs                         mean error   +0.0%  SD ratio 1.000  RMSE/SD 0.035
+   Campbell's rule: mean error  +22.8%  SD ratio 1.410
+   rule minus fitted kernel, RMSE/SD: +0.0579 (95% t interval +0.0419 to +0.0738)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.050, rule minus kernel +0.0580 (+0.0424 to +0.0736)
+   averaged response,   75 test inputs (64 draws): raw 1.601, two-number shape 0.495, fitted decay median 7.80 ms
+   averaged response,  300 test inputs (16 draws): raw 0.977, two-number shape 0.308, fitted decay median 9.80 ms
+   averaged response, 1200 test inputs ( 4 draws): raw 0.459, two-number shape 0.209, fitted decay median 9.02 ms
+   averaged response, 4800 test inputs ( 1 draws): raw 0.166, two-number shape 0.053, fitted decay median 7.90 ms
+   [processor time so far 178 s]
+
+2000 Hz: mean depolarization 15.35 mV (median of 10), formula over-prediction 30.9%   [above 15 mV: spikes blocked]
+   rest response                            mean error  +30.8%  SD ratio 1.565  RMSE/SD 3.039
+   driving-force rule                       mean error   -0.3%  SD ratio 0.913  RMSE/SD 0.154
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   -0.0%  SD ratio 1.000  RMSE/SD 0.072
+   limit: answer on the mean conductance    mean error   -0.4%  SD ratio 1.004  RMSE/SD 0.056
+   limit: twin runs                         mean error   -0.0%  SD ratio 1.002  RMSE/SD 0.039
+   Campbell's rule: mean error  +30.3%  SD ratio 1.611
+   rule minus fitted kernel, RMSE/SD: +0.0795 (95% t interval +0.0684 to +0.0906)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.069, rule minus kernel +0.0800 (+0.0694 to +0.0905)
+   averaged response,   75 test inputs (64 draws): raw 1.876, two-number shape 0.680, fitted decay median 18.87 ms
+   averaged response,  300 test inputs (16 draws): raw 0.878, two-number shape 0.387, fitted decay median 8.42 ms
+   averaged response, 1200 test inputs ( 4 draws): raw 0.557, two-number shape 0.275, fitted decay median 5.70 ms
+   averaged response, 4800 test inputs ( 1 draws): raw 0.177, two-number shape 0.096, fitted decay median 6.95 ms
+   [processor time so far 219 s]
+
+3000 Hz: mean depolarization 20.54 mV (median of 10), formula over-prediction 46.2%   [above 15 mV: spikes blocked]
+   rest response                            mean error  +46.1%  SD ratio 1.877  RMSE/SD 5.861
+   driving-force rule                       mean error   -0.3%  SD ratio 0.880  RMSE/SD 0.209
+   mean only                                mean error   +0.0%  SD ratio 0.000  RMSE/SD 1.000
+   fitted kernel                            mean error   -0.1%  SD ratio 0.996  RMSE/SD 0.069
+   limit: answer on the mean conductance    mean error   -0.4%  SD ratio 1.000  RMSE/SD 0.066
+   Campbell's rule: mean error  +46.0%  SD ratio 1.944
+   rule minus fitted kernel, RMSE/SD: +0.1360 (95% t interval +0.1240 to +0.1481)
+   scored around the test run's own mean instead (first scoring): fitted kernel 0.068, rule minus kernel +0.1372 (+0.1253 to +0.1490)
+   [processor time so far 221 s]
+
+LINES (claimed rates: 200, 500, 1000, 1500 Hz)
+S1 rest response's mean error against dV/(dE - dV): largest gap 0.14 points (within 1): HOLDS
+S2 rest response crosses 10% between 500 and 1000 Hz: HOLDS
+S3 driving-force rule: largest |mean error| 0.49% (under 2), largest SD ratio at 1000 Hz and above 0.948 (under 0.95): HOLDS
+S4 the averaged response's error x sqrt(N), 75 against 4800 on the linear membrane: ratio 1.37 (within 1/1.5 to 1.5): HOLDS
+S5a at 200 Hz the driving-force rule beats the fitted kernel: HOLDS
+S5b at 1500 Hz the fitted kernel beats the driving-force rule: HOLDS
+S5c the driving-force rule beats the averaged response (raw and shape) at 75, 300 and 1200 inputs at every claimed rate: HOLDS
+      200 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      500 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      1000 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      1500 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: averaged ahead
+S6 the twin-run limit beats the driving-force rule at every claimed rate: HOLDS
+processor time 221 s

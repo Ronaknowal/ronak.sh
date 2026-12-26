@@ -1,0 +1,8 @@
+{
+ "seed": 1890,
+ "n_a": 6,
+ "n_c": 20,
+ "icc": 0.2,
+ "studies": 200,
+ "largest_abs_z_difference": 3.0597960654077383e-07
+}

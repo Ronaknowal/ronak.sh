@@ -43,9 +43,9 @@ forearm
 upper arm
 root
 Share of shocks that also twitch the muscle
-0.35
+1.00
 Arm number
-1
+40
 
 Block: the root. Did it answer? says nothing blocked. When? says the root.
 
@@ -176,15 +176,15 @@ Then five numbers we chose [choice]: a driving force of 50 mV across one open ch
 The rest is arithmetic [ours]. One open channel passes 1.00 pA, so one opening moves 1.00 fC, about 6,242 ions. The sphere has 11.3 pF of capacitance, so swinging it by 80 mV takes 0.905 pC, about 5.65 million ions. From shoulder to hand at 49 m/s takes 16.3 ms.
 
 Diameter of the sphere (µm)
-20
+60
 Swing of the spike (mV)
-80
+120
 Driving force you assume (mV)
-50
+110
 
-0.905 pC, a floor. One opening of the heart-cell channel: 1 fC. 905 openings, not a floor: 2262 at 20 mV, 411 at 110 mV.
+12.215 pC, a floor. One opening of the heart-cell channel: 2.2 fC. 5552 openings, not a floor: 30536 at 20 mV, 5552 at 110 mV.
 
-The charge is a floor. This sphere and this swing need at least 0.905 pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more is not given here; Membrane Biophysics takes that up.
+The charge is a floor. This sphere and this swing need at least 0.905 pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more is not given here: Membrane Biophysics shows the same overlap of currents at rest, and Hodgkin-Huxley & Leaky Integrate-and-Fire Models takes up the spike.
 
 The count of channel openings is not a floor. It is the charge divided by what one opening carries, and that depends on the driving force we assumed:
 

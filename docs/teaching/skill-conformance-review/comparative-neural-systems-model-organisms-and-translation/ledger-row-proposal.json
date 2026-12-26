@@ -1,0 +1,38 @@
+{
+  "topicId": "comparative-neural-systems-model-organisms-and-translation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/comparative-neural-systems-model-organisms-and-translation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T22:41:00.290483+00:00",
+      "manuscript": "src/learn/data/topics/comparative.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/comparative-reading-flow/CompFigures.jsx",
+      "files": {
+        "src/learn/data/topics/comparative.jsx": "84ff39b7678877983eb1c5bb9cb007490bec91eb99e91eb7c15f1ffe6024aae9",
+        "src/learn/components/lesson-labs/comparative-reading-flow/CompShared.jsx": "d0f2c0917556573e341fc286d87c09ba28b52e4862a9c06b54f00070fcdd45db",
+        "src/learn/components/lesson-labs/comparative-reading-flow/CompFigures.jsx": "4c6132beacc3fb5af4c019ea7a73d0031373bf3de4d8c4c7845bf9b50b37a433",
+        "src/learn/components/lesson-labs/comparative-reading-flow/CompLabs.jsx": "a11ad2f4323c8bc8e7227d62e03e71635fabd92408d1957c304cad2cfbf66e5b",
+        "src/learn/components/lesson-labs/comparative-reading-flow/comp-reader.css": "1b6714a2cd0388bbe2ad4ead8c0ed9a606984f1d933814d8b5302a8a8718052d",
+        "src/learn/data/comparative-results.js": "bb8d8382022d21a083ca52a0eaade166250c498aad9c62a446616a88b6bac4da",
+        "public/learn-code/comparative/README.md": "082a3ec2ef1353e4099204ad604b72213ab5f35276d4c2f38ec41098ac1a9ced",
+        "public/learn-code/comparative/bench.py": "7aef14c8faf22c02bdec91e4776bd09615bd918d4dc7186496a8186a672b66e0",
+        "public/learn-code/comparative/data-provenance.md": "8e2d626484dfa4f6e7968927314cab584abc610fffa25d31a37af307d0bcfd7e",
+        "public/learn-code/comparative/delays.json": "85a6169d97382dfb68b7aacbbe12ff0798da722d3a6e59486db4883a30750a2a",
+        "public/learn-code/comparative/delays.py": "4631e73a5f8e5e23a98cad7b0ecfaccfe9e405617a510a9c63e614a4a76cb986",
+        "public/learn-code/comparative/delays.stdout.txt": "9a6fd7a20c53dc5b239f47a64aa2122542e5f08c0da7f80e14c4cf9e4f1e424d",
+        "public/learn-code/comparative/draws.json": "98ed20ea0512dc81384f8596f0e1765048b2ede7bdf16c7fc47cab5527e560b9",
+        "public/learn-code/comparative/draws.py": "7e09ffe4ebd6a043259fe38eec1b77a1574e3652a47922a8129c1339e3054ac5",
+        "public/learn-code/comparative/draws.stdout.txt": "d363d7a20f320d53ff065b8339f93227bb462229546c81bf3c2c167243e8c1f7",
+        "public/learn-code/comparative/finals.txt": "1e531b1a169c65a312d246967b1f3433af8f2d974e14c267320df39ecc464b5d",
+        "public/learn-code/comparative/judge.py": "eb41c51fb104fc8001e2edafa78a1e4302cd51e686762b138d02c5bfb1df2587",
+        "public/learn-code/comparative/results.json": "8091f004947866d3e6c9c6d4f7a4ad8dbc5613e97020bb88bdf7fc1469b8d7f4"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

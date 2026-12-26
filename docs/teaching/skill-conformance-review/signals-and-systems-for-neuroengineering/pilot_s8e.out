@@ -1,0 +1,69 @@
+Part 1: current-driven linear membrane, 500 Hz background; error of the averaged response against the true response
+      75 test spikes: RMS error 0.2368 mV (repeats [0.2327 0.145  0.4032 0.1661]), x sqrt(N) = 2.050
+     300 test spikes: RMS error 0.1112 mV (repeats [0.1215 0.1651 0.1149 0.0431]), x sqrt(N) = 1.926
+    1200 test spikes: RMS error 0.0452 mV (repeats [0.024  0.0641 0.0511 0.0417]), x sqrt(N) = 1.567
+    4800 test spikes: RMS error 0.0215 mV (repeats [0.0211 0.0268 0.0159 0.0224]), x sqrt(N) = 1.492
+   ratio 75 -> 4800: 10.99 (1/sqrt(N) predicts 8.00)
+
+Part 2: conductance membrane, E_L -65, g unit 0.0306 g_L
+rate   200 Hz, mean dV  1.89 mV; fitted decay (ms) 75/300/1200/4800: [np.float64(10.55), np.float64(11.1), np.float64(10.4), np.float64(10.55)]; tau_m(1-dV/dE) = 9.71
+     rest   RMSE/SD median 0.090  SD ratio 1.049
+     hand   RMSE/SD median 0.025  SD ratio 0.985
+     fitk   RMSE/SD median 0.088  SD ratio 0.998
+     a75    RMSE/SD median 0.642  SD ratio 1.259
+     a300   RMSE/SD median 0.282  SD ratio 1.108
+     a1200  RMSE/SD median 0.125  SD ratio 1.058
+     a4800  RMSE/SD median 0.086  SD ratio 1.032
+     s75    RMSE/SD median 0.107  SD ratio 1.094
+     s300   RMSE/SD median 0.116  SD ratio 1.087
+     s1200  RMSE/SD median 0.071  SD ratio 1.055
+     s4800  RMSE/SD median 0.059  SD ratio 1.031
+rate   500 Hz, mean dV  4.61 mV; fitted decay (ms) 75/300/1200/4800: [np.float64(6.6), np.float64(6.25), np.float64(5.8), np.float64(8.3)]; tau_m(1-dV/dE) = 9.29
+     rest   RMSE/SD median 0.332  SD ratio 1.127
+     hand   RMSE/SD median 0.051  SD ratio 0.970
+     fitk   RMSE/SD median 0.064  SD ratio 0.994
+     a75    RMSE/SD median 0.936  SD ratio 1.295
+     a300   RMSE/SD median 0.480  SD ratio 1.012
+     a1200  RMSE/SD median 0.295  SD ratio 0.853
+     a4800  RMSE/SD median 0.082  SD ratio 0.977
+     s75    RMSE/SD median 0.173  SD ratio 0.905
+     s300   RMSE/SD median 0.216  SD ratio 0.857
+     s1200  RMSE/SD median 0.259  SD ratio 0.823
+     s4800  RMSE/SD median 0.058  SD ratio 0.970
+rate  1000 Hz, mean dV  8.72 mV; fitted decay (ms) 75/300/1200/4800: [np.float64(3.35), np.float64(5.8), np.float64(5.5), np.float64(5.4)]; tau_m(1-dV/dE) = 8.66
+     rest   RMSE/SD median 1.010  SD ratio 1.267
+     hand   RMSE/SD median 0.090  SD ratio 0.947
+     fitk   RMSE/SD median 0.057  SD ratio 0.998
+     a75    RMSE/SD median 1.144  SD ratio 1.274
+     a300   RMSE/SD median 0.435  SD ratio 0.923
+     a1200  RMSE/SD median 0.427  SD ratio 0.878
+     a4800  RMSE/SD median 0.395  SD ratio 0.912
+     s75    RMSE/SD median 0.419  SD ratio 0.770
+     s300   RMSE/SD median 0.220  SD ratio 0.854
+     s1200  RMSE/SD median 0.262  SD ratio 0.811
+     s4800  RMSE/SD median 0.243  SD ratio 0.851
+rate  1500 Hz, mean dV 12.24 mV; fitted decay (ms) 75/300/1200/4800: [np.float64(20.0), np.float64(11.05), np.float64(11.5), np.float64(7.9)]; tau_m(1-dV/dE) = 8.12
+     rest   RMSE/SD median 1.858  SD ratio 1.412
+     hand   RMSE/SD median 0.124  SD ratio 0.927
+     fitk   RMSE/SD median 0.049  SD ratio 0.998
+     a75    RMSE/SD median 1.450  SD ratio 1.752
+     a300   RMSE/SD median 0.778  SD ratio 1.200
+     a1200  RMSE/SD median 0.465  SD ratio 1.196
+     a4800  RMSE/SD median 0.167  SD ratio 1.053
+     s75    RMSE/SD median 0.471  SD ratio 1.119
+     s300   RMSE/SD median 0.158  SD ratio 0.983
+     s1200  RMSE/SD median 0.242  SD ratio 1.145
+     s4800  RMSE/SD median 0.054  SD ratio 1.040
+rate  2000 Hz, mean dV 15.32 mV; fitted decay (ms) 75/300/1200/4800: [np.float64(20.0), np.float64(1.25), np.float64(3.55), np.float64(6.95)]; tau_m(1-dV/dE) = 7.64
+     rest   RMSE/SD median 3.038  SD ratio 1.567
+     hand   RMSE/SD median 0.154  SD ratio 0.912
+     fitk   RMSE/SD median 0.064  SD ratio 1.001
+     a75    RMSE/SD median 3.260  SD ratio 3.065
+     a300   RMSE/SD median 1.393  SD ratio 1.220
+     a1200  RMSE/SD median 0.541  SD ratio 0.913
+     a4800  RMSE/SD median 0.179  SD ratio 0.934
+     s75    RMSE/SD median 2.054  SD ratio 1.107
+     s300   RMSE/SD median 0.688  SD ratio 0.447
+     s1200  RMSE/SD median 0.352  SD ratio 0.783
+     s4800  RMSE/SD median 0.096  SD ratio 0.922
+cpu 173.9 s

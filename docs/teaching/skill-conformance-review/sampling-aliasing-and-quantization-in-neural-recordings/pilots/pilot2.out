@@ -1,0 +1,55 @@
+(a) detection: 4 x MAD, negative crossings, digital band 300 Hz to min(6 kHz, 0.45 fs), zero-phase
+     fs   aaf   hits broad  hits narrow  other/s   MAD-sigma uV
+    7500  False  1.000       0.720         42.9     8.68
+    7500  True   1.000       0.667         40.5     8.23
+   10000  False  1.000       0.935         51.4     8.75
+   10000  True   1.000       0.892         51.7     8.40
+   15000  False  1.000       1.000         63.4     8.69
+   15000  True   1.000       1.000         64.1     8.50
+   20000  False  1.000       0.989         67.6     8.61
+   20000  True   1.000       1.000         69.6     8.49
+   30000  False  1.000       0.989         70.1     8.53
+   30000  True   1.000       1.000         70.8     8.51
+
+(b) field potential at 2,500 per s taken from the 30 kHz stream
+  band   1- 30 Hz: field alone  27.57 uV | spike-band activity, every 12th sample   1.00 | filtered first   0.44
+  band  30-100 Hz: field alone  19.06 uV | spike-band activity, every 12th sample   1.56 | filtered first   0.79
+  band 100-300 Hz: field alone  17.85 uV | spike-band activity, every 12th sample   3.30 | filtered first   2.32
+
+(c) quantization of the 30 kHz tissue trace (range +-6.4 mV) [choice]
+   6 bits  step 200.000 uV  error rms 11.454 (q/sqrt12 57.735)  band floor  1.762 vs 10.937; rule 37.233
+   8 bits  step  50.000 uV  error rms  9.280 (q/sqrt12 14.434)  band floor  9.539 vs 10.937; rule 14.099
+  10 bits  step  12.500 uV  error rms  3.545 (q/sqrt12  3.608)  band floor 11.104 vs 10.937; rule 11.161
+  12 bits  step   3.125 uV  error rms  0.903 (q/sqrt12  0.902)  band floor 10.950 vs 10.937; rule 10.952
+  16 bits  step   0.195 uV  error rms  0.056 (q/sqrt12  0.056)  band floor 10.938 vs 10.937; rule 10.937
+
+(d) a slow bump of 0.3 steps, averaged over trials, noise sigma in steps
+  sigma 0.0 q  trials   100: error of the average / size of the bump  1.000
+  sigma 0.0 q  trials  1000: error of the average / size of the bump  1.000
+  sigma 0.0 q  trials 10000: error of the average / size of the bump  1.000
+  sigma 0.1 q  trials   100: error of the average / size of the bump  0.957
+  sigma 0.1 q  trials  1000: error of the average / size of the bump  0.962
+  sigma 0.1 q  trials 10000: error of the average / size of the bump  0.963
+  sigma 0.2 q  trials   100: error of the average / size of the bump  0.603
+  sigma 0.2 q  trials  1000: error of the average / size of the bump  0.585
+  sigma 0.2 q  trials 10000: error of the average / size of the bump  0.580
+  sigma 0.3 q  trials   100: error of the average / size of the bump  0.333
+  sigma 0.3 q  trials  1000: error of the average / size of the bump  0.259
+  sigma 0.3 q  trials 10000: error of the average / size of the bump  0.224
+  sigma 0.5 q  trials   100: error of the average / size of the bump  0.461
+  sigma 0.5 q  trials  1000: error of the average / size of the bump  0.136
+  sigma 0.5 q  trials 10000: error of the average / size of the bump  0.048
+  sigma 1.0 q  trials   100: error of the average / size of the bump  0.808
+  sigma 1.0 q  trials  1000: error of the average / size of the bump  0.268
+  sigma 1.0 q  trials 10000: error of the average / size of the bump  0.079
+
+(e) is the error q/sqrt12 and unrelated to the input? slow sine of 3 steps amplitude + noise sigma
+  sigma 0.0: error rms / (1/sqrt12) 0.930  corr(error, input) +0.163  share of error power in 10 largest lines 0.619
+  sigma 0.1: error rms / (1/sqrt12) 0.940  corr(error, input) +0.145  share of error power in 10 largest lines 0.364
+  sigma 0.2: error rms / (1/sqrt12) 0.963  corr(error, input) +0.091  share of error power in 10 largest lines 0.105
+  sigma 0.3: error rms / (1/sqrt12) 0.988  corr(error, input) +0.037  share of error power in 10 largest lines 0.014
+  sigma 0.5: error rms / (1/sqrt12) 1.000  corr(error, input) -0.000  share of error power in 10 largest lines 0.001
+  sigma 1.0: error rms / (1/sqrt12) 0.998  corr(error, input) -0.001  share of error power in 10 largest lines 0.001
+
+process time 1.8 s
+peak memory 392 MB

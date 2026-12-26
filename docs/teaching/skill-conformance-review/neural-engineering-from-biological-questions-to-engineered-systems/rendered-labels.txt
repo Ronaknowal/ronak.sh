@@ -15,7 +15,7 @@ time at the muscle (ms)
 0.8 ms
 3.4 ms
 
-Five shocks on one arm and the times at which the muscle answered. The block is at the root. muscle: 1.0 ms; junction: 2.2 ms; forearm: 3.2 ms; upper arm: 0.6 ms and 4.4 ms; root: 0.6 ms.
+Five shocks on one arm and the times at which the muscle answered. The block is at the root. muscle: 1.0 ms; junction: 2.3 ms; forearm: 0.7 ms and 3.4 ms; upper arm: 0.8 ms and 4.4 ms; root: 0.7 ms.
 1 muscle
 2 junction
 3 forearm
@@ -103,7 +103,7 @@ across the membrane: 0.20 decades
 50 mV and 80 mV:
 two choices of ours, not a measurement
 
-A sphere 20 micrometres across, swinging 80 millivolts, must be given 0.905 picocoulombs. One opening at a drive of 50 millivolts passes 1 femtocoulombs, so 905 openings would carry it.
+A sphere 60 micrometres across, swinging 120 millivolts, must be given 12.215 picocoulombs. One opening at a drive of 110 millivolts passes 2.2 femtocoulombs, so 5552 openings would carry it.
 charge needed (pC): a floor
 0.01
 0.1

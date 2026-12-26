@@ -1,0 +1,52 @@
+E3. The synapse that tires: tau_P 500 ms (textbook), phi chosen [ours]
+
+1. the three tests, two independent 10 Hz trains A and B over 3 s; delay 137 ms
+   does not tire  delay test: largest gap 1.1e-16 mV | adding test: largest gap   0.0% of the largest answer; mean of the summed answers / answer to both 1.000
+   phi 0.2        delay test: largest gap 1.1e-16 mV | adding test: largest gap  57.7% of the largest answer; mean of the summed answers / answer to both 1.456
+   phi 0.5        delay test: largest gap 1.1e-16 mV | adding test: largest gap  71.9% of the largest answer; mean of the summed answers / answer to both 1.663
+   phi 0.8        delay test: largest gap 1.1e-16 mV | adding test: largest gap  92.6% of the largest answer; mean of the summed answers / answer to both 1.755
+
+2. two inputs d apart: the second answer as a share of the first, 1 - phi exp(-d/tau_P)
+   phi 0.2: 10 ms 0.804, 50 ms 0.819, 200 ms 0.866, 500 ms 0.926, 1000 ms 0.973, 2000 ms 0.996
+   phi 0.5: 10 ms 0.510, 50 ms 0.548, 200 ms 0.665, 500 ms 0.816, 1000 ms 0.932, 2000 ms 0.991
+   phi 0.8: 10 ms 0.216, 50 ms 0.276, 200 ms 0.464, 500 ms 0.706, 1000 ms 0.892, 2000 ms 0.985
+
+3. trains: mean share of P_rel; regular (formula) and random (10 seeds x 60 s against 1/(1 + phi R tau_P))
+   phi 0.2:
+        1 Hz: regular 0.970  random 0.908 (formula 0.909, gap -0.10%)  first answer over-predicts the mean x1.10
+        2 Hz: regular 0.896  random 0.832 (formula 0.833, gap -0.15%)  first answer over-predicts the mean x1.20
+        5 Hz: regular 0.711  random 0.673 (formula 0.667, gap +0.89%)  first answer over-predicts the mean x1.50
+       10 Hz: regular 0.525  random 0.511 (formula 0.500, gap +2.21%)  first answer over-predicts the mean x2.00
+       20 Hz: regular 0.345  random 0.332 (formula 0.333, gap -0.29%)  first answer over-predicts the mean x3.00
+       50 Hz: regular 0.169  random 0.169 (formula 0.167, gap +1.28%)  first answer over-predicts the mean x6.00
+   phi 0.5:
+        1 Hz: regular 0.927  random 0.798 (formula 0.800, gap -0.28%)  first answer over-predicts the mean x1.25
+        2 Hz: regular 0.775  random 0.665 (formula 0.667, gap -0.24%)  first answer over-predicts the mean x1.50
+        5 Hz: regular 0.496  random 0.450 (formula 0.444, gap +1.32%)  first answer over-predicts the mean x2.25
+       10 Hz: regular 0.307  random 0.295 (formula 0.286, gap +3.35%)  first answer over-predicts the mean x3.50
+       20 Hz: regular 0.174  random 0.166 (formula 0.167, gap -0.40%)  first answer over-predicts the mean x6.00
+       50 Hz: regular 0.075  random 0.075 (formula 0.074, gap +1.44%)  first answer over-predicts the mean x13.50
+   phi 0.8:
+        1 Hz: regular 0.889  random 0.711 (formula 0.714, gap -0.47%)  first answer over-predicts the mean x1.40
+        2 Hz: regular 0.682  random 0.554 (formula 0.556, gap -0.29%)  first answer over-predicts the mean x1.80
+        5 Hz: regular 0.381  random 0.338 (formula 0.333, gap +1.46%)  first answer over-predicts the mean x3.00
+       10 Hz: regular 0.217  random 0.208 (formula 0.200, gap +3.82%)  first answer over-predicts the mean x5.00
+       20 Hz: regular 0.116  random 0.111 (formula 0.111, gap -0.44%)  first answer over-predicts the mean x9.00
+       50 Hz: regular 0.049  random 0.048 (formula 0.048, gap +1.50%)  first answer over-predicts the mean x21.00
+
+LINES
+E3a delay test passes for every synapse (gap below 1e-9 mV): HOLDS
+E3a adding test passes without tiring and fails (gap above 10%) at every phi: HOLDS
+E3b random trains: largest gap to 1/(1 + phi R tau_P) 3.82% (within 1%): FAILS
+
+4. added after E3b failed: 100 other random trains of 60 s (seeds 50000 + ...), mean share and its standard error
+   phi 0.2,  5 Hz: 0.6685 +/- 0.0014 (one train of 60 s spreads by 0.0139); formula 0.6667; gap +0.28%; leaving out the first second (the synapse starts rested): gap +0.00% (+/- 0.21)
+   phi 0.2, 10 Hz: 0.5025 +/- 0.0011 (one train of 60 s spreads by 0.0106); formula 0.5000; gap +0.49%; leaving out the first second (the synapse starts rested): gap +0.09% (+/- 0.21)
+   phi 0.2, 50 Hz: 0.1681 +/- 0.0002 (one train of 60 s spreads by 0.0024); formula 0.1667; gap +0.88%; leaving out the first second (the synapse starts rested): gap +0.19% (+/- 0.15)
+   phi 0.5,  5 Hz: 0.4461 +/- 0.0015 (one train of 60 s spreads by 0.0152); formula 0.4444; gap +0.38%; leaving out the first second (the synapse starts rested): gap -0.10% (+/- 0.35)
+   phi 0.5, 10 Hz: 0.2877 +/- 0.0009 (one train of 60 s spreads by 0.0085); formula 0.2857; gap +0.68%; leaving out the first second (the synapse starts rested): gap +0.11% (+/- 0.30)
+   phi 0.5, 50 Hz: 0.0748 +/- 0.0001 (one train of 60 s spreads by 0.0012); formula 0.0741; gap +0.98%; leaving out the first second (the synapse starts rested): gap +0.22% (+/- 0.17)
+   phi 0.8,  5 Hz: 0.3346 +/- 0.0014 (one train of 60 s spreads by 0.0135); formula 0.3333; gap +0.37%; leaving out the first second (the synapse starts rested): gap -0.22% (+/- 0.41)
+   phi 0.8, 10 Hz: 0.2015 +/- 0.0007 (one train of 60 s spreads by 0.0066); formula 0.2000; gap +0.76%; leaving out the first second (the synapse starts rested): gap +0.12% (+/- 0.34)
+   phi 0.8, 50 Hz: 0.0481 +/- 0.0001 (one train of 60 s spreads by 0.0008); formula 0.0476; gap +1.01%; leaving out the first second (the synapse starts rested): gap +0.23% (+/- 0.17)
+processor time 3.2 s

@@ -1,0 +1,141 @@
+Twelve spoons in a row, six salted and six blank, with her answer under each. Counted into four cells: 4 hits, 2 misses, 2 false alarms, 4 correct rejections.
+spoon, in the order tasted
+Y
+N
+Y
+Y
+N
+N
+Y
+N
+N
+N
+Y
+Y
+her answer: Y “salty”, N “not salty”
+she says Y
+she says N
+hit
+4 of 6
+miss
+2 of 6
+false alarm
+2 of 6
+correct no
+4 of 6
+upper: salted spoons; lower: blank
+
+Two bell curves of sensation: blank spoons centred at 0, salted spoons centred at 1.00 with width 1.00. Her line stands at 1.00. Right of it she says salty: the blue area is the hit share .500, the salmon area the false-alarm share .159.
+her line
+blank spoons
+salted spoons
+−2
+0
+2
+4
+sensation (blank widths)
+
+Two bell curves of sensation: blank spoons centred at 0, salted spoons centred at 3.00 with width 1.50. Her line stands at 3.00. Right of it she says salty: the blue area is the hit share .500, the salmon area the false-alarm share .001.
+her line
+blank spoons
+salted spoons
+−2
+0
+2
+4
+6
+sensation (blank widths)
+
+only her willingness moved. Share of 200,000 pairs of sessions in which each measure claims that her sense improved, 400 spoons a session, equal spreads: the yes share .989, percent correct .149, hits minus false alarms .164, guess-corrected yes share .685, d′ .049, counted rating area .067, fitted rating area .057, two spoons (same spoons) .050, two spoons (same answers) .050. A fair test claims in 5 of 100.
+only her willingness moved
+the yes share  .989
+percent correct  .149
+hits minus false alarms  .164
+guess-corrected yes share  .685
+d′  .049
+counted rating area  .067
+fitted rating area  .057
+two spoons (same spoons)  .050
+two spoons (same answers)  .050
+0
+.5
+1
+share of pairs that claim
+
+her sense rose and she grew cautious. Share of 200,000 pairs of sessions in which each measure claims that her sense improved, 400 spoons a session, equal spreads: the yes share .007, percent correct .228, hits minus false alarms .289, guess-corrected yes share .101, d′ .738, counted rating area .782, fitted rating area .910, two spoons (same spoons) .786, two spoons (same answers) .964. A fair test claims in 5 of 100.
+her sense rose and she grew cautious
+the yes share  .007
+percent correct  .228
+hits minus false alarms  .289
+guess-corrected yes share  .101
+d′  .738
+counted rating area  .782
+fitted rating area  .910
+two spoons (same spoons)  .786
+two spoons (same answers)  .964
+0
+.5
+1
+share of pairs that claim
+
+Left: her ROC, the hit share against the false-alarm share as her line moves, for equal spreads and for a salted spread 1.25 wide, with the five points her sureness cuts give in each of two weeks. All points of one world lie on one curve, whichever week. Right: the same on z axes, where each curve becomes a straight line, of slope 1 for equal spreads and 0.8 for the wider salted spread.
+hit share
+false-alarm share
+0
+0
+.5
+.5
+1
+1
+z(hit share)
+z(false-alarm share)
+−2
+−2
+0
+0
+2
+2
+
+Psychometric functions against the pinch from 0 to 2.5 g/L. Yes/no with her line at 1.0: 50% salty at 1.00 g/L. With her line at 0.5 the whole curve moves left: 50% at 0.63 g/L. It starts at her false-alarm share, not at 0. The two-spoon curve starts at one half, is the same in both weeks, and reaches 70.7% correct at 0.841 g/L.
+0
+.5
+1
+0
+1
+2
+share “salty”, or share correct
+pinch x (g/L)
+50 % at 0.63 and 1.00 g/L
+
+One run of the 1-up-3-down, two spoons staircase, 80 trials from 160 spoons, her criterion 1.0, lapse share 0.10. It aims at 1.103 g/L. 0 trials lie below 0.25 g/L and are drawn at the floor. 19 reversals; estimate 1.326 g/L.
+pinch x (g/L), log scale
+0.25
+0.5
+1
+2
+1
+80
+trial
+
+How far each threshold moved when only her line moved from 1.0 to 0.5, at 640 spoons: limits, rising (yes/no) −28.3%, spread ±3.9%; 1-up-1-down (yes/no) −38.9%, spread ±3.5%; guess-corrected fit (yes/no) −16.8%, spread ±5.4%; 1-up-2-down (two spoons) −0.1%, spread ±10.1%; 1-up-3-down (two spoons) −0.1%, spread ±7.1%; interpolate (two spoons) +0.2%, spread ±12.5%; fit, no lapse (two spoons) +0.1%, spread ±9.6%; fit, free lapse (two spoons) +0.2%, spread ±9.7%.
+change of the threshold, 640 spoons
+limits, rising (yes/no)
+−28.3%
+1-up-1-down (yes/no)
+−38.9%
+guess-corrected fit (yes/no)
+−16.8%
+1-up-2-down (two spoons)
+−0.1%
+1-up-3-down (two spoons)
+−0.1%
+interpolate (two spoons)
++0.2%
+fit, no lapse (two spoons)
++0.1%
+fit, free lapse (two spoons)
++0.2%
+−40%
+−20%
+0%
+line 1.0 → 0.5, nothing else changed

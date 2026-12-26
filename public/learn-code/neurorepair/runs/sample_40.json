@@ -1,0 +1,2008 @@
+{
+ "setting": "sample_40",
+ "changes": {
+  "n_sample": 40
+ },
+ "days": [
+  30,
+  60,
+  120,
+  240
+ ],
+ "n_injuries": 2000,
+ "seeds": "choose 1000 + run, score 1500 + run",
+ "runs": {
+  "1": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6783319743396812,
+      "constrained score gain": 0.7152987005082321,
+      "amplitude ratio": 0.5923155467824383,
+      "motor-unit count ratio": 0.7014401135048289,
+      "late motor units": 0.9341192409364568,
+      "calendar rule": 0.5679176754177462,
+      "late or count": 0.9341192409364568,
+      "all readings together": 0.9364059182861778
+     },
+     "chosen": {
+      "score gain": [
+       148,
+       201
+      ],
+      "constrained score gain": [
+       148,
+       201
+      ],
+      "amplitude ratio": [
+       180,
+       201
+      ],
+      "motor-unit count ratio": [
+       129,
+       201
+      ],
+      "late motor units": [
+       5,
+       35
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       124,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.673265103147358,
+      "cut 0.8 or more": 0.6940797146189203
+     },
+     "share_regrowing": 0.3915
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6766705900353103,
+      "constrained score gain": 0.6938087442786985,
+      "amplitude ratio": 0.6103519931679385,
+      "motor-unit count ratio": 0.7340071060639546,
+      "late motor units": 0.9268943420490785,
+      "calendar rule": 0.5,
+      "late or count": 0.9279003511031599,
+      "all readings together": 0.9519665676991094
+     },
+     "chosen": {
+      "score gain": [
+       155,
+       201
+      ],
+      "constrained score gain": [
+       144,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       130,
+       201
+      ],
+      "late motor units": [
+       4,
+       34
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       101,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5855157807738003,
+      "cut 0.8 or more": 0.9267952197056675
+     },
+     "share_regrowing": 0.4985
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6395,
+      "constrained score gain": 0.6515,
+      "amplitude ratio": 0.6165,
+      "motor-unit count ratio": 0.741,
+      "late motor units": 0.7655000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.7949999999999999,
+      "all readings together": 0.8325
+     },
+     "chosen": {
+      "score gain": [
+       156,
+       201
+      ],
+      "constrained score gain": [
+       154,
+       201
+      ],
+      "amplitude ratio": [
+       171,
+       201
+      ],
+      "motor-unit count ratio": [
+       115,
+       201
+      ],
+      "late motor units": [
+       3,
+       22
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       94,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5238807683477462,
+      "cut 0.8 or more": 0.952282211789254
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.623,
+      "constrained score gain": 0.631,
+      "amplitude ratio": 0.6114999999999999,
+      "motor-unit count ratio": 0.7195,
+      "late motor units": 0.643,
+      "calendar rule": 0.5,
+      "late or count": 0.7315,
+      "all readings together": 0.7595000000000001
+     },
+     "chosen": {
+      "score gain": [
+       168,
+       201
+      ],
+      "constrained score gain": [
+       162,
+       201
+      ],
+      "amplitude ratio": [
+       171,
+       201
+      ],
+      "motor-unit count ratio": [
+       109,
+       201
+      ],
+      "late motor units": [
+       2,
+       14
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       106,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5025120532639473,
+      "cut 0.8 or more": 0.9486958789775691
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "2": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6879346554824755,
+      "constrained score gain": 0.7294635109473446,
+      "amplitude ratio": 0.6033468734149092,
+      "motor-unit count ratio": 0.714166991544785,
+      "late motor units": 0.9222241784775582,
+      "calendar rule": 0.5808024279923371,
+      "late or count": 0.9220365875640848,
+      "all readings together": 0.9324473592648952
+     },
+     "chosen": {
+      "score gain": [
+       131,
+       201
+      ],
+      "constrained score gain": [
+       143,
+       201
+      ],
+      "amplitude ratio": [
+       180,
+       201
+      ],
+      "motor-unit count ratio": [
+       127,
+       201
+      ],
+      "late motor units": [
+       3,
+       32
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       126,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6741074084461556,
+      "cut 0.8 or more": 0.7121212121212122
+     },
+     "share_regrowing": 0.393
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6822621822621823,
+      "constrained score gain": 0.7007557007557007,
+      "amplitude ratio": 0.6291501291501291,
+      "motor-unit count ratio": 0.7419267419267419,
+      "late motor units": 0.935970935970936,
+      "calendar rule": 0.5,
+      "late or count": 0.935974935974936,
+      "all readings together": 0.9594894594894595
+     },
+     "chosen": {
+      "score gain": [
+       149,
+       201
+      ],
+      "constrained score gain": [
+       150,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       112,
+       201
+      ],
+      "late motor units": [
+       5,
+       35
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       103,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5755915664328045,
+      "cut 0.8 or more": 0.9302054794520548
+     },
+     "share_regrowing": 0.4995
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6405000000000001,
+      "constrained score gain": 0.654,
+      "amplitude ratio": 0.6315,
+      "motor-unit count ratio": 0.7255,
+      "late motor units": 0.78,
+      "calendar rule": 0.5,
+      "late or count": 0.8,
+      "all readings together": 0.8360000000000001
+     },
+     "chosen": {
+      "score gain": [
+       152,
+       201
+      ],
+      "constrained score gain": [
+       154,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       110,
+       201
+      ],
+      "late motor units": [
+       3,
+       20
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       97,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5020096852300242,
+      "cut 0.8 or more": 0.964041095890411
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.631,
+      "constrained score gain": 0.6375,
+      "amplitude ratio": 0.6315,
+      "motor-unit count ratio": 0.7495,
+      "late motor units": 0.6299999999999999,
+      "calendar rule": 0.5,
+      "late or count": 0.758,
+      "all readings together": 0.7865
+     },
+     "chosen": {
+      "score gain": [
+       153,
+       201
+      ],
+      "constrained score gain": [
+       162,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       111,
+       201
+      ],
+      "late motor units": [
+       2,
+       15
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       105,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.4942009685230024,
+      "cut 0.8 or more": 0.9506164383561644
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "3": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6775,
+      "constrained score gain": 0.7262500000000001,
+      "amplitude ratio": 0.5975,
+      "motor-unit count ratio": 0.7091666666666667,
+      "late motor units": 0.9189583333333333,
+      "calendar rule": 0.5806250000000001,
+      "late or count": 0.9195833333333334,
+      "all readings together": 0.92125
+     },
+     "chosen": {
+      "score gain": [
+       141,
+       201
+      ],
+      "constrained score gain": [
+       155,
+       201
+      ],
+      "amplitude ratio": [
+       179,
+       201
+      ],
+      "motor-unit count ratio": [
+       126,
+       201
+      ],
+      "late motor units": [
+       3,
+       30
+      ],
+      "calendar rule": [
+       1,
+       3
+      ],
+      "all readings together": [
+       130,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6673749031442437,
+      "cut 0.8 or more": 0.6924314278390157
+     },
+     "share_regrowing": 0.4
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6861991757925822,
+      "constrained score gain": 0.6988957900621106,
+      "amplitude ratio": 0.6294121647094824,
+      "motor-unit count ratio": 0.7467727209544885,
+      "late motor units": 0.9359094231848086,
+      "calendar rule": 0.5,
+      "late or count": 0.9344229098061883,
+      "all readings together": 0.9539515855642702
+     },
+     "chosen": {
+      "score gain": [
+       156,
+       201
+      ],
+      "constrained score gain": [
+       142,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       111,
+       201
+      ],
+      "late motor units": [
+       4,
+       31
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       104,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5840688566752397,
+      "cut 0.8 or more": 0.9300435865504358
+     },
+     "share_regrowing": 0.4985
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6445000000000001,
+      "constrained score gain": 0.6445,
+      "amplitude ratio": 0.624,
+      "motor-unit count ratio": 0.741,
+      "late motor units": 0.7695000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.8049999999999999,
+      "all readings together": 0.8334999999999999
+     },
+     "chosen": {
+      "score gain": [
+       155,
+       201
+      ],
+      "constrained score gain": [
+       165,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       106,
+       201
+      ],
+      "late motor units": [
+       2,
+       22
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       99,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5129661016949153,
+      "cut 0.8 or more": 0.9640597758405978
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.64,
+      "constrained score gain": 0.6385,
+      "amplitude ratio": 0.629,
+      "motor-unit count ratio": 0.7365,
+      "late motor units": 0.634,
+      "calendar rule": 0.5,
+      "late or count": 0.74,
+      "all readings together": 0.7775000000000001
+     },
+     "chosen": {
+      "score gain": [
+       160,
+       201
+      ],
+      "constrained score gain": [
+       160,
+       201
+      ],
+      "amplitude ratio": [
+       172,
+       201
+      ],
+      "motor-unit count ratio": [
+       116,
+       201
+      ],
+      "late motor units": [
+       2,
+       15
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       105,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5090707188778492,
+      "cut 0.8 or more": 0.956892901618929
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "4": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.7048953892459056,
+      "constrained score gain": 0.7422144530938877,
+      "amplitude ratio": 0.5939557998080075,
+      "motor-unit count ratio": 0.7191826904938566,
+      "late motor units": 0.9305347703426102,
+      "calendar rule": 0.5896674086463691,
+      "late or count": 0.9305347703426102,
+      "all readings together": 0.9334219936198129
+     },
+     "chosen": {
+      "score gain": [
+       161,
+       201
+      ],
+      "constrained score gain": [
+       139,
+       201
+      ],
+      "amplitude ratio": [
+       181,
+       200
+      ],
+      "motor-unit count ratio": [
+       130,
+       200
+      ],
+      "late motor units": [
+       3,
+       33
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       127,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.659645887715433,
+      "cut 0.8 or more": 0.8087941372418388
+     },
+     "share_regrowing": 0.393
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6758957035828144,
+      "constrained score gain": 0.6950037800151201,
+      "amplitude ratio": 0.6212884851539406,
+      "motor-unit count ratio": 0.7374539498157993,
+      "late motor units": 0.9419457677830712,
+      "calendar rule": 0.5,
+      "late or count": 0.9424467697870791,
+      "all readings together": 0.9505188020752082
+     },
+     "chosen": {
+      "score gain": [
+       157,
+       201
+      ],
+      "constrained score gain": [
+       149,
+       201
+      ],
+      "amplitude ratio": [
+       170,
+       200
+      ],
+      "motor-unit count ratio": [
+       101,
+       200
+      ],
+      "late motor units": [
+       4,
+       34
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       100,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5702596618357487,
+      "cut 0.8 or more": 0.9485043544112078
+     },
+     "share_regrowing": 0.499
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6345,
+      "constrained score gain": 0.6435,
+      "amplitude ratio": 0.6165,
+      "motor-unit count ratio": 0.7284999999999999,
+      "late motor units": 0.7705,
+      "calendar rule": 0.5,
+      "late or count": 0.8009999999999999,
+      "all readings together": 0.833
+     },
+     "chosen": {
+      "score gain": [
+       161,
+       201
+      ],
+      "constrained score gain": [
+       153,
+       201
+      ],
+      "amplitude ratio": [
+       172,
+       200
+      ],
+      "motor-unit count ratio": [
+       119,
+       200
+      ],
+      "late motor units": [
+       3,
+       21
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       106,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5060630077273628,
+      "cut 0.8 or more": 0.9667951579089741
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.629,
+      "constrained score gain": 0.641,
+      "amplitude ratio": 0.6205,
+      "motor-unit count ratio": 0.7384999999999999,
+      "late motor units": 0.629,
+      "calendar rule": 0.5,
+      "late or count": 0.739,
+      "all readings together": 0.7635000000000001
+     },
+     "chosen": {
+      "score gain": [
+       156,
+       201
+      ],
+      "constrained score gain": [
+       159,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       200
+      ],
+      "motor-unit count ratio": [
+       104,
+       200
+      ],
+      "late motor units": [
+       2,
+       15
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       112,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.4994320058120335,
+      "cut 0.8 or more": 0.9648136876986542
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "5": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.688829850926542,
+      "constrained score gain": 0.7192614736166948,
+      "amplitude ratio": 0.6086064229554591,
+      "motor-unit count ratio": 0.7114282709582163,
+      "late motor units": 0.9360755269424479,
+      "calendar rule": 0.5799475009865691,
+      "late or count": 0.9360755269424479,
+      "all readings together": 0.9350030560215077
+     },
+     "chosen": {
+      "score gain": [
+       152,
+       201
+      ],
+      "constrained score gain": [
+       156,
+       201
+      ],
+      "amplitude ratio": [
+       181,
+       201
+      ],
+      "motor-unit count ratio": [
+       134,
+       201
+      ],
+      "late motor units": [
+       3,
+       34
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       118,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.64158690771594,
+      "cut 0.8 or more": 0.7761329305135951
+     },
+     "share_regrowing": 0.4005
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6767755909803188,
+      "constrained score gain": 0.6962502662523963,
+      "amplitude ratio": 0.6319166872501852,
+      "motor-unit count ratio": 0.7457007113064018,
+      "late motor units": 0.9260773346960123,
+      "calendar rule": 0.5,
+      "late or count": 0.9265788392095529,
+      "all readings together": 0.9519935679421114
+     },
+     "chosen": {
+      "score gain": [
+       150,
+       201
+      ],
+      "constrained score gain": [
+       152,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       120,
+       201
+      ],
+      "late motor units": [
+       3,
+       35
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       99,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5802532405785497,
+      "cut 0.8 or more": 0.8857212930953938
+     },
+     "share_regrowing": 0.4985
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.637,
+      "constrained score gain": 0.644,
+      "amplitude ratio": 0.632,
+      "motor-unit count ratio": 0.7124999999999999,
+      "late motor units": 0.759,
+      "calendar rule": 0.5,
+      "late or count": 0.8,
+      "all readings together": 0.8240000000000001
+     },
+     "chosen": {
+      "score gain": [
+       169,
+       201
+      ],
+      "constrained score gain": [
+       155,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       108,
+       201
+      ],
+      "late motor units": [
+       2,
+       21
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       92,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5011128368533136,
+      "cut 0.8 or more": 0.9428314491264131
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6415,
+      "constrained score gain": 0.6335000000000001,
+      "amplitude ratio": 0.627,
+      "motor-unit count ratio": 0.728,
+      "late motor units": 0.64,
+      "calendar rule": 0.5,
+      "late or count": 0.73,
+      "all readings together": 0.775
+     },
+     "chosen": {
+      "score gain": [
+       166,
+       201
+      ],
+      "constrained score gain": [
+       161,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       119,
+       201
+      ],
+      "late motor units": [
+       2,
+       12
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       111,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.509421084655661,
+      "cut 0.8 or more": 0.9380080351303373
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "6": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6951139507984535,
+      "constrained score gain": 0.7221370455083538,
+      "amplitude ratio": 0.6054343438768198,
+      "motor-unit count ratio": 0.7016367487804954,
+      "late motor units": 0.9288343340728062,
+      "calendar rule": 0.5842508951377308,
+      "late or count": 0.9288343340728062,
+      "all readings together": 0.9311867758458308
+     },
+     "chosen": {
+      "score gain": [
+       156,
+       201
+      ],
+      "constrained score gain": [
+       150,
+       201
+      ],
+      "amplitude ratio": [
+       181,
+       200
+      ],
+      "motor-unit count ratio": [
+       108,
+       200
+      ],
+      "late motor units": [
+       3,
+       33
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       118,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6417263032781435,
+      "cut 0.8 or more": 0.8144542772861357
+     },
+     "share_regrowing": 0.3985
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6759757039028156,
+      "constrained score gain": 0.6991317965271862,
+      "amplitude ratio": 0.6277775111100444,
+      "motor-unit count ratio": 0.7294279177116709,
+      "late motor units": 0.9304387217548871,
+      "calendar rule": 0.5,
+      "late or count": 0.9319417277669111,
+      "all readings together": 0.9534768139072556
+     },
+     "chosen": {
+      "score gain": [
+       153,
+       201
+      ],
+      "constrained score gain": [
+       138,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       110,
+       201
+      ],
+      "late motor units": [
+       4,
+       33
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       102,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.575151842915384,
+      "cut 0.8 or more": 0.9203357674684994
+     },
+     "share_regrowing": 0.499
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6305000000000001,
+      "constrained score gain": 0.6245,
+      "amplitude ratio": 0.617,
+      "motor-unit count ratio": 0.7270000000000001,
+      "late motor units": 0.7615000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.79,
+      "all readings together": 0.8225
+     },
+     "chosen": {
+      "score gain": [
+       150,
+       201
+      ],
+      "constrained score gain": [
+       147,
+       201
+      ],
+      "amplitude ratio": [
+       174,
+       201
+      ],
+      "motor-unit count ratio": [
+       114,
+       201
+      ],
+      "late motor units": [
+       3,
+       22
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       98,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5073374431467013,
+      "cut 0.8 or more": 0.9305734536082475
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.626,
+      "constrained score gain": 0.616,
+      "amplitude ratio": 0.6265000000000001,
+      "motor-unit count ratio": 0.7555000000000001,
+      "late motor units": 0.6315,
+      "calendar rule": 0.5,
+      "late or count": 0.7545,
+      "all readings together": 0.7855000000000001
+     },
+     "chosen": {
+      "score gain": [
+       159,
+       201
+      ],
+      "constrained score gain": [
+       131,
+       201
+      ],
+      "amplitude ratio": [
+       175,
+       201
+      ],
+      "motor-unit count ratio": [
+       112,
+       201
+      ],
+      "late motor units": [
+       2,
+       13
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       96,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.48963269203340676,
+      "cut 0.8 or more": 0.9584407216494846
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "7": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.7100718794291437,
+      "constrained score gain": 0.7348560881169405,
+      "amplitude ratio": 0.6021983855358874,
+      "motor-unit count ratio": 0.703634285569553,
+      "late motor units": 0.9266093193141536,
+      "calendar rule": 0.5748496927368111,
+      "late or count": 0.9272578277447632,
+      "all readings together": 0.9343027716479924
+     },
+     "chosen": {
+      "score gain": [
+       156,
+       201
+      ],
+      "constrained score gain": [
+       151,
+       201
+      ],
+      "amplitude ratio": [
+       179,
+       201
+      ],
+      "motor-unit count ratio": [
+       132,
+       201
+      ],
+      "late motor units": [
+       3,
+       30
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       122,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6637231881161737,
+      "cut 0.8 or more": 0.8351704364447277
+     },
+     "share_regrowing": 0.3855
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6719696878787516,
+      "constrained score gain": 0.6899837599350397,
+      "amplitude ratio": 0.6152524610098441,
+      "motor-unit count ratio": 0.7348129392517571,
+      "late motor units": 0.9334487337949352,
+      "calendar rule": 0.5,
+      "late or count": 0.9334527338109353,
+      "all readings together": 0.9535128140512562
+     },
+     "chosen": {
+      "score gain": [
+       149,
+       201
+      ],
+      "constrained score gain": [
+       149,
+       201
+      ],
+      "amplitude ratio": [
+       170,
+       201
+      ],
+      "motor-unit count ratio": [
+       117,
+       201
+      ],
+      "late motor units": [
+       4,
+       37
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       100,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5798263458198958,
+      "cut 0.8 or more": 0.9208158833565999
+     },
+     "share_regrowing": 0.499
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6315,
+      "constrained score gain": 0.6365000000000001,
+      "amplitude ratio": 0.6165,
+      "motor-unit count ratio": 0.724,
+      "late motor units": 0.7545,
+      "calendar rule": 0.5,
+      "late or count": 0.7865,
+      "all readings together": 0.8215
+     },
+     "chosen": {
+      "score gain": [
+       164,
+       201
+      ],
+      "constrained score gain": [
+       152,
+       201
+      ],
+      "amplitude ratio": [
+       171,
+       201
+      ],
+      "motor-unit count ratio": [
+       114,
+       201
+      ],
+      "late motor units": [
+       4,
+       22
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       109,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5110093600400124,
+      "cut 0.8 or more": 0.9511950765707743
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6275,
+      "constrained score gain": 0.631,
+      "amplitude ratio": 0.6185,
+      "motor-unit count ratio": 0.7315,
+      "late motor units": 0.604,
+      "calendar rule": 0.5,
+      "late or count": 0.7335,
+      "all readings together": 0.7495
+     },
+     "chosen": {
+      "score gain": [
+       147,
+       201
+      ],
+      "constrained score gain": [
+       161,
+       201
+      ],
+      "amplitude ratio": [
+       171,
+       201
+      ],
+      "motor-unit count ratio": [
+       120,
+       201
+      ],
+      "late motor units": [
+       2,
+       17
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       113,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5049400211176476,
+      "cut 0.8 or more": 0.9507895615667191
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "8": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6792531173140985,
+      "constrained score gain": 0.7267926213225664,
+      "amplitude ratio": 0.58734842965004,
+      "motor-unit count ratio": 0.707472538894174,
+      "late motor units": 0.9398470005165032,
+      "calendar rule": 0.58030988069519,
+      "late or count": 0.9398470005165032,
+      "all readings together": 0.9371520629900549
+     },
+     "chosen": {
+      "score gain": [
+       154,
+       201
+      ],
+      "constrained score gain": [
+       151,
+       201
+      ],
+      "amplitude ratio": [
+       184,
+       201
+      ],
+      "motor-unit count ratio": [
+       136,
+       201
+      ],
+      "late motor units": [
+       4,
+       33
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       126,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6491156889142984,
+      "cut 0.8 or more": 0.7738597630254829
+     },
+     "share_regrowing": 0.3805
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6653249879248914,
+      "constrained score gain": 0.6873071857646719,
+      "amplitude ratio": 0.6064059576536189,
+      "motor-unit count ratio": 0.7052318470866238,
+      "late motor units": 0.9265518389665507,
+      "calendar rule": 0.5,
+      "late or count": 0.9265518389665507,
+      "all readings together": 0.9494710452394072
+     },
+     "chosen": {
+      "score gain": [
+       142,
+       201
+      ],
+      "constrained score gain": [
+       144,
+       201
+      ],
+      "amplitude ratio": [
+       175,
+       201
+      ],
+      "motor-unit count ratio": [
+       117,
+       201
+      ],
+      "late motor units": [
+       4,
+       36
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       101,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5906808231685904,
+      "cut 0.8 or more": 0.8717991725371799
+     },
+     "share_regrowing": 0.4985
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.624,
+      "constrained score gain": 0.627,
+      "amplitude ratio": 0.619,
+      "motor-unit count ratio": 0.7324999999999999,
+      "late motor units": 0.76,
+      "calendar rule": 0.5,
+      "late or count": 0.791,
+      "all readings together": 0.835
+     },
+     "chosen": {
+      "score gain": [
+       151,
+       201
+      ],
+      "constrained score gain": [
+       136,
+       201
+      ],
+      "amplitude ratio": [
+       178,
+       201
+      ],
+      "motor-unit count ratio": [
+       122,
+       201
+      ],
+      "late motor units": [
+       3,
+       21
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       106,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5049013486513487,
+      "cut 0.8 or more": 0.9422694753577107
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.613,
+      "constrained score gain": 0.6174999999999999,
+      "amplitude ratio": 0.612,
+      "motor-unit count ratio": 0.7165,
+      "late motor units": 0.598,
+      "calendar rule": 0.5,
+      "late or count": 0.724,
+      "all readings together": 0.762
+     },
+     "chosen": {
+      "score gain": [
+       149,
+       201
+      ],
+      "constrained score gain": [
+       152,
+       201
+      ],
+      "amplitude ratio": [
+       175,
+       201
+      ],
+      "motor-unit count ratio": [
+       112,
+       201
+      ],
+      "late motor units": [
+       3,
+       14
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       119,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.4963786213786214,
+      "cut 0.8 or more": 0.9250794912559619
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "9": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.7011465097402597,
+      "constrained score gain": 0.7341298024891775,
+      "amplitude ratio": 0.6163927218614719,
+      "motor-unit count ratio": 0.6926914231601732,
+      "late motor units": 0.9347943722943723,
+      "calendar rule": 0.5940966585497836,
+      "late or count": 0.9339826839826839,
+      "all readings together": 0.9370603354978355
+     },
+     "chosen": {
+      "score gain": [
+       135,
+       201
+      ],
+      "constrained score gain": [
+       152,
+       201
+      ],
+      "amplitude ratio": [
+       180,
+       200
+      ],
+      "motor-unit count ratio": [
+       132,
+       200
+      ],
+      "late motor units": [
+       3,
+       31
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       125,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6806355863919268,
+      "cut 0.8 or more": 0.7340926356499919
+     },
+     "share_regrowing": 0.384
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6854727418909675,
+      "constrained score gain": 0.6980237920951684,
+      "amplitude ratio": 0.6287775151100604,
+      "motor-unit count ratio": 0.7244738978955916,
+      "late motor units": 0.9364507458029832,
+      "calendar rule": 0.5,
+      "late or count": 0.9359517438069753,
+      "all readings together": 0.9479697918791675
+     },
+     "chosen": {
+      "score gain": [
+       151,
+       201
+      ],
+      "constrained score gain": [
+       147,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       200
+      ],
+      "motor-unit count ratio": [
+       105,
+       200
+      ],
+      "late motor units": [
+       4,
+       36
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       103,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.583241364087849,
+      "cut 0.8 or more": 0.9290097474523704
+     },
+     "share_regrowing": 0.499
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6145,
+      "constrained score gain": 0.6495,
+      "amplitude ratio": 0.633,
+      "motor-unit count ratio": 0.7435,
+      "late motor units": 0.7695000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.804,
+      "all readings together": 0.8305
+     },
+     "chosen": {
+      "score gain": [
+       125,
+       201
+      ],
+      "constrained score gain": [
+       160,
+       201
+      ],
+      "amplitude ratio": [
+       171,
+       200
+      ],
+      "motor-unit count ratio": [
+       112,
+       200
+      ],
+      "late motor units": [
+       3,
+       20
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       100,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5010842462393721,
+      "cut 0.8 or more": 0.8836065573770492
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.634,
+      "constrained score gain": 0.6345000000000001,
+      "amplitude ratio": 0.626,
+      "motor-unit count ratio": 0.7255,
+      "late motor units": 0.6214999999999999,
+      "calendar rule": 0.5,
+      "late or count": 0.7295,
+      "all readings together": 0.769
+     },
+     "chosen": {
+      "score gain": [
+       151,
+       201
+      ],
+      "constrained score gain": [
+       144,
+       201
+      ],
+      "amplitude ratio": [
+       172,
+       200
+      ],
+      "motor-unit count ratio": [
+       126,
+       200
+      ],
+      "late motor units": [
+       3,
+       15
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       110,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5042909990189667,
+      "cut 0.8 or more": 0.9424734160389898
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  },
+  "10": {
+   "30": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6974609527274618,
+      "constrained score gain": 0.7332674965565633,
+      "amplitude ratio": 0.5953585072377141,
+      "motor-unit count ratio": 0.6989968554276358,
+      "late motor units": 0.9278801424153434,
+      "calendar rule": 0.5775721822292679,
+      "late or count": 0.9280828503859249,
+      "all readings together": 0.9324956469762729
+     },
+     "chosen": {
+      "score gain": [
+       140,
+       201
+      ],
+      "constrained score gain": [
+       151,
+       201
+      ],
+      "amplitude ratio": [
+       180,
+       201
+      ],
+      "motor-unit count ratio": [
+       144,
+       201
+      ],
+      "late motor units": [
+       4,
+       34
+      ],
+      "calendar rule": [
+       1,
+       2
+      ],
+      "all readings together": [
+       124,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.6747277335551067,
+      "cut 0.8 or more": 0.736480066102045
+     },
+     "share_regrowing": 0.4025
+    }
+   },
+   "60": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6775048400774413,
+      "constrained score gain": 0.700027200435207,
+      "amplitude ratio": 0.6165098641578265,
+      "motor-unit count ratio": 0.7199095185522968,
+      "late motor units": 0.9291148658378534,
+      "calendar rule": 0.5,
+      "late or count": 0.9291148658378534,
+      "all readings together": 0.9514692235075761
+     },
+     "chosen": {
+      "score gain": [
+       148,
+       201
+      ],
+      "constrained score gain": [
+       145,
+       201
+      ],
+      "amplitude ratio": [
+       172,
+       201
+      ],
+      "motor-unit count ratio": [
+       125,
+       201
+      ],
+      "late motor units": [
+       3,
+       32
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       104,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5839385474860335,
+      "cut 0.8 or more": 0.9138528138528139
+     },
+     "share_regrowing": 0.498
+    }
+   },
+   "120": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6345000000000001,
+      "constrained score gain": 0.638,
+      "amplitude ratio": 0.6125,
+      "motor-unit count ratio": 0.7315,
+      "late motor units": 0.7575000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.7885,
+      "all readings together": 0.8295
+     },
+     "chosen": {
+      "score gain": [
+       151,
+       201
+      ],
+      "constrained score gain": [
+       154,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       121,
+       201
+      ],
+      "late motor units": [
+       3,
+       23
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       107,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5158695110627987,
+      "cut 0.8 or more": 0.9359265876238427
+     },
+     "share_regrowing": 0.5
+    }
+   },
+   "240": {
+    "detect": {
+     "acc": {
+      "score gain": 0.6335,
+      "constrained score gain": 0.635,
+      "amplitude ratio": 0.6174999999999999,
+      "motor-unit count ratio": 0.755,
+      "late motor units": 0.6425000000000001,
+      "calendar rule": 0.5,
+      "late or count": 0.754,
+      "all readings together": 0.7845
+     },
+     "chosen": {
+      "score gain": [
+       151,
+       201
+      ],
+      "constrained score gain": [
+       145,
+       201
+      ],
+      "amplitude ratio": [
+       173,
+       201
+      ],
+      "motor-unit count ratio": [
+       118,
+       201
+      ],
+      "late motor units": [
+       2,
+       14
+      ],
+      "calendar rule": [
+       0,
+       1
+      ],
+      "all readings together": [
+       104,
+       201
+      ]
+     },
+     "score_split": {
+      "cut under 0.8": 0.5116534939722657,
+      "cut 0.8 or more": 0.9435601754101023
+     },
+     "share_regrowing": 0.5
+    }
+   }
+  }
+ },
+ "cpu_seconds": {
+  "1": 4.046875,
+  "2": 4.296875,
+  "3": 4.234375,
+  "4": 3.859375,
+  "5": 3.71875,
+  "6": 4.140625,
+  "7": 4.34375,
+  "8": 4.078125,
+  "9": 2.84375,
+  "10": 2.640625
+ }
+}

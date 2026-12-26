@@ -1,0 +1,51 @@
+{
+  "topicId": "neural-development-injury-and-repair-as-engineering-constraints",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-development-injury-and-repair-as-engineering-constraints/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:17:12.911974+00:00",
+      "manuscript": "src/learn/data/topics/neurorepair.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurorepair-reading-flow/RepairFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neurorepair.jsx": "b08e5fe26800ddfc277d77b56d8b684f3959d569f70379cec41c9f04ddd0476f",
+        "src/learn/components/lesson-labs/neurorepair-reading-flow/RepairShared.jsx": "2f6f04fdd2a819b288e1ec3c9895b2d6ca70dc60b731fe4c8eb845baa07e307a",
+        "src/learn/components/lesson-labs/neurorepair-reading-flow/RepairFigures.jsx": "a1295c09da4317ea5cd4fe03adf5b58a23a25b97b9f2b3f74ffac4ce9ef6632a",
+        "src/learn/components/lesson-labs/neurorepair-reading-flow/RepairLabs.jsx": "0cbb7857517ce774ac08905e8abad84f0f7daa2b0c6fe13afbbd85389bf0cadf",
+        "src/learn/components/lesson-labs/neurorepair-reading-flow/nrep-reader.css": "7ec820bf6e48c8155a2202a37d10e542b82cdb47266014f143b18685047c0830",
+        "src/learn/data/neurorepair-sources.js": "c983a6b9585d091a151b067995be6dc904d778786fd646e6f7e5fe53161b1e55",
+        "src/learn/data/neurorepair-results.js": "063b501599eb200980fef6bfc83fe2e1aac1d865fa9d36d5128bfbec1c382dd9",
+        "public/learn-code/neurorepair/README.md": "5ab4d419a1d0925995103f6a56457f28e577821d13dad39fc0c0df9c04e47c19",
+        "public/learn-code/neurorepair/data-provenance.md": "8548ca270b482117cd3abada6e5e682a81a31dbc027e950a9b59acb4d7d70d58",
+        "public/learn-code/neurorepair/finals.py": "56e55c9750aa6aeebd730e8680053d621933c2691fe36d89e6ae800548670a9c",
+        "public/learn-code/neurorepair/judge.py": "361ec99350f3a83cc37c5dbb1f468ecdf02f6bd249827fd8ec47fab28dfe8cbb",
+        "public/learn-code/neurorepair/judge.stdout.txt": "11739789a5800501e3251c79bd0d484ba2ee849ad2c80f5702684d60cf06c012",
+        "public/learn-code/neurorepair/race.py": "133f655f0de46c6afd433fe29abfb40bec29c23417bc614b0e1197a90daeca19",
+        "public/learn-code/neurorepair/race.stdout.txt": "64eda805665184d56a0b4d0e4c0a8ef9bd22213e826b6c40aded6136fa83ab44",
+        "public/learn-code/neurorepair/repair_toy.py": "0607c85080f3dc357d6b2c3e6907aaab828f0a5b99e3f9c59cb1345fe69e943e",
+        "public/learn-code/neurorepair/runs/countsd_0.1.json": "48a86cd82bb37898d96e10cd8661fe1f4d25ddc4a62e5c7817408d4bccf3a343",
+        "public/learn-code/neurorepair/runs/countsd_0.3.json": "2daee379531c4e97294cd542962ee848938ade777fc974d1b54fd76c321a32ab",
+        "public/learn-code/neurorepair/runs/default.json": "af0b18fb4edf43edd2b198a7c65a7c25fc385994560e3bf4579f6483683cb5a9",
+        "public/learn-code/neurorepair/runs/displace.json": "7bc32415471d78cc7e3d38ebbd63a176a79819a011f0b1b25b3e9e7ff47756be",
+        "public/learn-code/neurorepair/runs/psi0_0.5.json": "1aabf69dc1e7230140f853628b340f7a308fa12bd67c0ada8db1fcb15183f273",
+        "public/learn-code/neurorepair/runs/psi0_0.7.json": "e6b68d1d5cd1b198ccbc166f00d919dfc6346348959e7a0cb4cca3ab20d9b0dd",
+        "public/learn-code/neurorepair/runs/psiinf_0.95.json": "24b266920f7f0bc289ce75007b8e3210af2f872674c06a08f4ead6d192be9845",
+        "public/learn-code/neurorepair/runs/sample_10.json": "2494d0c4dc3f2d062b30d7c72cf4af20c02b66ee8e2da5e6578612c4a0911e14",
+        "public/learn-code/neurorepair/runs/sample_40.json": "feafc6dc35c35ee5b268e6e04ee831163448251310303bdf56efb6d9f817001d",
+        "public/learn-code/neurorepair/runs/sample_5.json": "bb6a51f7cb2fd1d326fcdfd1e88a36a0d01444d474f08adef842dcc3e748c6ca",
+        "public/learn-code/neurorepair/runs/sproutdelay_1.0.json": "c81fed9d9a2ff73b99ba4fba626eff4ec95db9172d253ee27bac7fe1ef63665e",
+        "public/learn-code/neurorepair/runs/taumat_120.json": "b94ab1b8f8c4809a37f88849fe9c4da396d7b913f4eec3071ec681560926ef2b",
+        "public/learn-code/neurorepair/runs/taumat_30.json": "e76bf91e07b31ab66bf876b49899717052a12e51e46ec8a34b950087c2040878",
+        "public/learn-code/neurorepair/runs/trajectories.json": "77d33e9335b1ae829378625b9adfaa39bb5e6bddbbb1255789b88649cf229726",
+        "public/learn-code/neurorepair/trajectories.py": "5acd00b19a2029a2425c9e2c5081f2aee4879b6304f37a373d903ff23f2aee08",
+        "public/learn-code/neurorepair/trajectories.stdout.txt": "2d6200f2167bf15ebe0540927266738d3b021d54ce193c2e9fe77fab5bac8eee"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

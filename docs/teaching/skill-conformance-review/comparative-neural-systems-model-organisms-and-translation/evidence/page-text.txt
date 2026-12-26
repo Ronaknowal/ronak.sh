@@ -1,0 +1,1311 @@
+A boatbuilder does not build a boat to find out whether it is fast. They tow a model hull, a twentieth of the size, down a long tank of water and measure the drag on it. But the drag has parts, and the parts do not carry to the full-size boat in the same way.
+
+the full boat (20 times longer)
+carriage rail
+model hull, 1:20
+· paint: the same per m² at any size
+· bow wave: carries by a scaling rule
+· another yard’s model: its own rule
+
+The grip of the paint on the water is the same on every square metre, whatever the size. The wave the bow pushes up grows with the hull, by a scaling rule that boatbuilders know. And a model built from another yard’s plans follows that yard’s rule, not this one. A single model in a single tank cannot tell these three apart. Two models of different size can tell “the same” from “scaled”, and a model from the other yard tells this yard’s rule from theirs. When the real boat can be tried on real water, that beats every model. (The tank is an analogy; it carries no numbers.)
+
+A mouse is a model hull. It is small, it is a rodent, and some of what it does is the same as in any mammal. Here is the question of this lesson, in the form an engineer meets it. A small device catches a stumble in mice: it senses the slip and stimulates the leg muscle before the mouse’s own fastest reflex would. How fast must it be in a 70 kg mammal, and which numbers from the mouse can be carried there, and how? We answer for a 70 kg mammal by published scaling rules. For a person, the step that settles it is to measure people, as the lesson Functional Neuroanatomy did when it timed a route through the body of healthy volunteers.
+
+The answer, in short. First ask whether the quantity can be measured in people without harm, because what is peculiar to people cannot be learned from any other species. Otherwise, carry a number by its kind. Some quantities are the same in every mammal; some are set by size and carry by a rule; some are set by lineage, so that the rule of one group of species misleads another. The device replaces only part of the reflex: that part takes 3.05 ms at 25 g and 20.26 ms at 70 kg by the published rules, a factor of 6.64, where the whole reflex grows by a factor of 5.07. Simple rivals win more often than one might hope. On our simulated bench, carrying the number of the measured species nearest in size, scaled by a fixed textbook exponent, is within a few hundredths of the best fitted rule on quantities set by size. For a quantity that is the same everywhere, the plain average of the measured species is the best animal rule at every scatter we tried (×1.10 at ζ = 0.05, against ×1.13 for carrying the mouse’s number without change), and at the smallest scatter it even beats one measurement of the person. Carrying the mouse’s number is off by a factor of about 7.27 for a quantity set by size. And where species scatter widely around any rule, the fixed exponent carried from a relative shows no settled difference from the best fitted rule. The convenient pair of species, a mouse and a rat, gives a line that swings wildly at a large body.
+
+Nothing on this page is a claim about any device, treatment or person. The page marks where each number comes from: [source] for a paper, with its conditions; [choice] for a number we picked; [ours] for our own arithmetic or simulation. The simulated species and quantities are made up, and the page says what follows from how they were made.
+
+1. Six nervous systems and a dish of tissue at one glance
+
+Before any number is carried, it helps to know what each animal is for. The counts below are the sizes of six nervous systems, and they span more than eight powers of ten.
+
+worm, hermaphrodite
+302
+fly, brain (2022 quote)
+about 100,000
+zebrafish, adult
+about 10 million
+mouse
+about 70 million
+macaque
+6.4 billion
+human
+86 billion
+10²
+10⁵
+10⁸
+10¹¹
+neurons (steps of 1,000 times)
+
+The worm C. elegans has 302 neurons in the hermaphrodite and 385 in the male [source: as quoted by Wang and colleagues, 2025, from Cook and colleagues, 2019], and every connection between them has been traced. The fly’s brain has about 100,000 neurons, as a 2022 review quotes them from a map of part of the brain published in 2020; a map of the whole adult fly brain was published in 2024, which we could not open, so no count from it is printed here. An adult zebrafish brain has about 10 million, a mouse brain about 70 million, a macaque brain 6.4 billion [source: all as quoted by Haynes and colleagues, 2022, the macaque from their Table 1, read on the page image]. The adult male human brain has 86 billion neurons and weighs about 1.5 kg [source: Herculano-Houzel, 2009].
+
+Size is only one column. What matters for a question is what can be measured in each, and on which body. The same review scores the vertebrate models for live optical imaging and for genetic tools; we copy only the four rows that matter here and the words of their scale.
+
+What can be asked of each model [source: Haynes and colleagues, 2022, Table 1, read on the page image; − none, + some, ++ good, +++ excellent]
+model	neurons in the adult	live optical imaging	genetic tools	regeneration	useful features, in the review’s words
+human tissue	86 billion	−	−	−	“High relevance to disease”
+macaque	6.4 billion	+	+	−	“~92% genetic conservation to humans”
+mouse	70 million	+	+++	−	“Highly established protocols”
+zebrafish	10 million	++	+++	++	“transparent in the embryonic and larval stages”
+
+So the question decides the model. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can ask. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.
+
+Choosing a model is also an ethical choice. The United Kingdom’s national organisation for the 3Rs states three principles: replacement, “avoiding or replacing the use of animals”; reduction, “minimising the number of animals used”; and refinement, “minimising the pain, suffering, distress or lasting harm” [source: NC3Rs, the 3Rs page, read 27 December 2026, which also gives updated wordings]. A question that can be answered by measuring people, by tissue in a dish, or by fewer animals of a better-chosen species should be answered that way. The rules and their reasoning are the subject of Responsible Animal, Human-Tissue and Preclinical Neural Research; this page uses only the three words.
+
+2. One reflex, many sizes: what is set by size
+
+More and Donelan (2018) asked how the fastest reflex of a leg, the stretch reflex of a calf muscle, scales with body size across land mammals from shrews to elephants. They split it into six parts, from the stretch to the muscle’s peak force, and gave each part as a × Mb milliseconds, with M the body mass in kilograms [source: their Table 1, read on the page image]. Three parts they treated, in their word “preliminarily”, as the same at every size: sensing 0.6 ms, the synapse in the spinal cord 0.7 ms and the junction between nerve and muscle 0.9 ms. Three grow with size: nerve conduction 5.3 M0.30, the muscle’s electromechanical delay 4.3 M0.21, and force generation 17.6 M0.20.
+
+Why does nerve conduction grow? The authors had found in a previous study that the speed of the fastest nerve fibres “remains nearly constant across the full size range” of land mammals, so the time grows with the length of the fibre, and a larger animal has longer legs [source: More and Donelan, 2018, on their 2010 work]. Speed in a fibre is set by its diameter and its myelin, the subject of Neural Cell Biology. Summed, their rules give a shrew-sized mammal of 5 g a reflex of 10.8 ms and an elephant-sized one of 5000 kg 192.8 ms [ours, on their table]; their own words are “just 10 ms” and “about 180 ms”.
+
+The lab below sums the six parts at any body mass. The mouse-sized bar stays fixed; the slider moves the other.
+
+mouse-sized, 25 g: 14.4 ms
+replaced: 3.1 ms
+chosen, 446 kg: 110.3 ms
+replaced: 34.3 ms
+0
+50
+100
+150
+200
+milliseconds
+sensing (replaced)
+nerve conduction (replaced)
+synaptic (replaced)
+neuromuscular junction
+electromechanical
+force generation
+Body mass (log scale)
+446 kg
+
+At 446 kg the whole reflex takes 110.3 ms by the six rules, 7.69 times the mouse-sized 14.4 ms. The three parts a stimulator would replace take 34.3 ms, 11.25 times the mouse-sized 3.05 ms; the junction and the muscle, which it still waits for, take 76.0 ms. Nerve conduction is 30 % of the whole.
+
+Now the device. It senses the stumble itself and stimulates the motor nerve close to the muscle. That replaces sensing, the nerve conduction and the synapse, but the signal must still cross the junction, and the muscle must still turn it into force. So the device does not race the whole reflex; it races the parts it replaces. We assume here that the stimulation is close enough to the muscle for the remaining length of nerve to be negligible, and say so. Those three parts take 3.05 ms at 25 g and 20.26 ms at 70 kg [ours, on their table]: a factor of 6.64, larger than the whole reflex’s 14.35 to 72.82 ms, a factor of 5.07, because the replaced parts hold most of the nerve, which grows fastest. Carry the mouse’s number without change, and a device for a 70 kg mammal would be built about 6.6 times faster than it needs to be, which wastes effort, but would not be too slow. Carry it the other way, from a large animal to a small one, and it would be too slow.
+
+Their data are land mammals, and humans are not among them; a person is a two-legged 70 kg primate, not a 70 kg mammal of their fit. So 72.8 ms is a figure for a 70 kg mammal by their rules, not for a person. The simple rival is right here as well: the hand rule. If speed is constant and shape is kept, the length of a leg grows as the cube root of mass, so the nerve part should grow as M1/3. From the mouse-sized 1.75 ms that gives 24.70 ms at 70 kg, against 18.96 ms by their fitted exponent of 0.30 [ours]. A rule from one line of physics, with no data from large animals, is off by a factor of 1.30; the fitted exponent is what the data from large animals buy.
+
+One more thing the table shows. Their single line for the whole reflex, 31.0 M0.21, gives 10.19 ms at 5 g and 185.42 ms at 5000 kg, where the six parts sum to 10.79 and 192.82 ms [ours]. A sum of a constant and power laws is not one straight line on log-log paper, so carrying each part by its own rule is more faithful than carrying the total. Size was enough here because nerve speed is about the same in mice and elephants. The next case shows two groups of species that follow two different rules.
+
+3. Same size, different rule: what is set by lineage
+
+Herculano-Houzel (2009) counted neurons by dissolving brains into a suspension of cell nuclei and counting them, across rodents and primates. Her summary: “a 10-fold increase in the number of neurons in a rodent brain results in a 35-fold larger brain”, while in primates it results “in an increase in brain size of only 11-fold”. So brain mass grows as neurons to the power log10 35 = 1.544 in rodents and log10 11 = 1.041 in primates [ours, from her fold changes]. Carried to the human count, the rodent rule gives a brain that “would be predicted to weigh overwhelming 35 kg” [source]. The human brain weighs about 1.5 kg, as the primate rule says it should.
+
+0.1
+1
+10
+10
+100
+neurons (billions)
+upright scale: brain mass (kg)
+rodent rule: 10 times the neurons, 35 times the mass
+primate rule: 10 times the neurons, 11 times the mass
+the human brain: 86 billion neurons, 1.5 kg
+the rodent rule at 86 billion neurons: 35 kg
+the rodent rule at 1.5 kg: 11.2 billion neurons
+
+Run the rodent rule backwards from her 35 kg point, assuming it is one straight line on log-log paper: a 1.5 kg brain would hold 11.2 billion neurons, where the human brain holds 86 billion [ours]. Two of her pairs make the same point at similar brain size: owl monkeys hold 1,468 million neurons and agoutis, a rodent, 857 million; capuchin monkeys 3.7 billion and capybaras 1.6 billion [source]. A rule fitted on mice and rats and carried to a person would be wrong by a factor of several here, and no amount of rodent data would show it.
+
+Lineage can also hide a difference of mechanism behind a likeness of behaviour. Grid cells, which fire at the corners of a lattice as an animal moves, were thought from work in rats to need a brain rhythm called theta. A review quotes the finding that “grid cells are formed in the entorhinal cortex of bats in the absence of theta oscillations” [source: as quoted by Keifer and Summers, 2016]. Similar cells, different mechanism: a likeness of what is seen does not prove a likeness of how it is made. The same review counts how narrow the field’s choice has been: “In 1970, 27% of published articles on the nervous system used rodent animal models and rose to 41% in the 1990s”, and in 2015 it was 32% [source].
+
+So a number has a kind, and the kind decides how it carries. But nobody hands you the kind. You see a few species’ values, each with its own quirks, measured with some scatter. How badly can that go, and which species should you measure? That is a question a small simulation can answer.
+
+4. The bench of species
+
+On our bench every quantity is made up [ours]. Seven species carry body masses we chose as typical adults: mouse 0.025 kg, rat 0.3 kg, marmoset 0.35 kg, cat 4 kg, macaque 7 kg, dog 25 kg and the target, a 70 kg primate we call the person [choice]. For each quantity, the logarithm of its value is a straight line in the logarithm of body mass, plus a step for primates if the quantity is set by lineage, plus each species’ own departure from any rule:
+
+log
+⁡
+10
+𝑦
+=
+𝑎
++
+𝑏
+ 
+log
+⁡
+10
+𝑀
++
+𝛿
+ 
+[
+primate
+]
++
+𝜀
+species
+log
+10
+	​
+
+y=a+blog
+10
+	​
+
+M+δ[primate]+ε
+species
+	​
+
+
+A quantity the same everywhere has b = 0 and no step. One set by size has an exponent b drawn between 0.15 and 0.35. One set by lineage has that and a primate step δ of 0.2 to 0.5 in log10, up or down: a factor of 1.6 to 3.2. Each species’ own departure ε has a spread ζ (zeta) of 0.02, 0.05, 0.10 or 0.15 in log10, which is a factor of about 1.05 to 1.41. A measurement is the mean of 8 readings, each scattered by 0.1 in log10 [all choice]. Every rule is scored by how far its value for the person is from the person’s true value, as a factor off: ×1.25 means 25 % too high or 20 % too low. The tables give the median over 400 quantities of each kind, averaged over 20 final worlds (seeds 1600 to 1619) that were opened only after the rules for judging them were written down.
+
+The rules an engineer might use are these. Carry the mouse number. Carry the number of the measured species nearest in size to the person, or of the nearest relative (the closest primate measured). Fixed exponent: the nearest species in size, scaled by the mass ratio to the power 0.25, a textbook-style exponent [choice]; it is the average exponent of our bench, which favours this rule, and it knows nothing of the primate step. Average: the mean of the measured species, no slope. One line through the measured species, fitted by least squares as in Linear & Logistic Regression, and the same line with a primate step, which needs two non-primates and one primate. Two more rows are not rivals: measure the person, with the same 8 readings, and the rule-perfect limit, which reads the made-up rule itself and misses only the person’s own departure.
+
+Try the bench yourself before the tables. Which rule wins depends on the kind; watch how far the line through mouse and rat swings at the person, and what the primate step does to a quantity set by lineage.
+
+0.00
+0.50
+1.00
+mouse
+macaque
+dog
+person
+body mass, log scale
+upright: log10 of the quantity
+a measured animal (diamond: a primate)
+the person’s true value
+one line
+line + primate step
+fixed exponent 0.25 from the species nearest in size
+Kind of quantity
+the same everywhere
+set by size
+set by lineage
+Species measured
+mouse + rat
+mouse + dog
+mouse + macaque
+mouse + dog + macaque
+mouse + dog + marmoset + macaque
+Each species’ own departure, ζ (log10)
+0.02
+0.05
+0.1
+0.15
+Example quantity
+1
+2
+3
+4
+
+Off at the person for this quantity, and in brackets the median over the 20 final worlds:
+nearest in size: ×2.52 high (×2.25)
+nearest relative: ×1.51 low (×1.78)
+fixed exponent 0.25: ×3.26 high (×2.24)
+average (no slope): ×1.28 low (×2.56)
+one line: ×2.10 high (×1.45)
+line + primate step: ×1.36 high (×1.14)
+carry the mouse number: ×3.46 low (×7.26)
+measure the person: (×1.06)
+
+Median factor off at the 70 kg primate, ζ = 0.05, species measured: mouse, dog and macaque unless the row says otherwise [ours; 20 final worlds]
+rule	the same everywhere	set by size	set by lineage
+carry the mouse number	1.13	7.27	7.26
+nearest in size (dog)	1.13	1.30	2.25
+nearest relative (macaque)	1.13	1.78	1.78
+fixed exponent 0.25, from the dog	1.29	1.14	2.24
+fixed exponent 0.25, from the macaque (mouse + macaque)	1.78	1.17	1.17
+average, no slope	1.10	2.57	2.56
+one line, mouse + rat	1.46	1.46	2.25
+one line, mouse + macaque	1.18	1.17	1.39
+one line	1.13	1.12	1.45
+line + primate step	1.14	1.14	1.14
+measure the person	1.06	1.06	1.06
+the rule-perfect limit (reads the made-up rule)	1.08	1.08	1.08
+
+Read the table by kind. For a quantity the same everywhere, everything is close, and carrying the mouse number (1.13) is as good as one line (1.13) and the plain average a little better (1.10); the fixed exponent is wrong (1.29), because it scales what does not scale. For a quantity set by size, carrying the mouse number is off by 7.27, the macaque’s number by 1.78, the dog’s by 1.30; the fixed exponent from the dog (1.14) is close to one line (1.12). For a quantity set by lineage, every rule that ignores primates misses the step: one line 1.45, the dog 2.25. The line with a primate step gets 1.14, and so, nearly, does the fixed exponent carried from the macaque (1.17), because the macaque already carries the step.
+
+Before the final worlds were opened we wrote down what would count. Line one: on the lineage kind at ζ = 0.05, the line with a primate step through mouse, dog and macaque beats the nearest relative, the nearest in size, one line through mouse and macaque, and one line through all three, each by a paired 95 % t interval lying below zero (an interval over the 20 worlds of the difference in log10, explained in Hypothesis Testing & Confidence Intervals). It held: against one line through all three the difference is −0.106 (95 % t interval −0.109 to −0.102), and against one line through mouse and macaque −0.087 (95 % t interval −0.091 to −0.083). Against the fixed exponent from the macaque, which we only reported, the difference is −0.012 (95 % t interval −0.014 to −0.010) in log10: the step’s error is smaller, settled, and small.
+
+How much the primate step is worth depends on how much each species departs from any rule. Here are the main rules for the lineage kind at every ζ, with the rule-perfect limit beside them.
+
+Set by lineage: median factor off at the 70 kg primate as each species’ own departure ζ grows [ours]
+rule	ζ = 0.02	ζ = 0.05	ζ = 0.1	ζ = 0.15
+nearest relative (macaque)	1.78	1.78	1.78	1.81
+fixed exponent 0.25, from the macaque	1.13	1.17	1.28	1.41
+one line, mouse + dog + macaque	1.45	1.45	1.47	1.55
+line + primate step, mouse + dog + macaque	1.08	1.14	1.27	1.42
+line + primate step, adding a marmoset	1.07	1.13	1.25	1.40
+the rule-perfect limit	1.03	1.08	1.17	1.26
+
+Line four asked that the step beat one line on the lineage kind at ζ = 0.02 and 0.05. It did at every ζ, though by less as ζ grows: −0.128 (95 % t interval −0.130 to −0.126) at ζ = 0.02 and −0.038 (95 % t interval −0.045 to −0.031) at 0.15. The step is not free: on the other two kinds, where there is no step to find, it costs a little at every ζ, between 0.004 and 0.018 in log10, all with intervals above zero. Adding a marmoset helps the step only slightly (1.13 against 1.14 at ζ = 0.05; the difference −0.003 (95 % t interval −0.004 to −0.002), compared after the finals). As ζ grows, every rule approaches the limit, which no animal rule can pass: 1.03 at ζ = 0.02 and 1.26 at 0.15.
+
+Where the step stops paying against the simple rival. Compared after the finals, with no line drawn beforehand: the line with a primate step beats the fixed exponent carried from the macaque at ζ = 0.02 and 0.05 on both kinds, but at ζ = 0.10 and 0.15 the two are not settled either way. On the lineage kind the differences are −0.002 (95 % t interval −0.006 to 0.001) at 0.10 and 0.002 (95 % t interval −0.003 to 0.007) at 0.15; on the size kind −0.002 (95 % t interval −0.004 to 0.001) and 0.003 (95 % t interval −0.001 to 0.006). Where each species scatters by 0.10 in log10 or more around any rule, three species and a fitted step buy no settled gain over one relative and a textbook exponent.
+
+5. Why two rodents are not two points of evidence: the lever arm
+
+The worst design on the bench was the convenient one. Mouse and rat are both cheap and well understood, so it is tempting to fit a line through them and read off the person. Here is what that does, for thirty made-up quantities set by size, each drawn as the fitted line divided by the true rule: a perfect line would lie on 1.
+
+÷4
+÷2
+1
+×2
+×4
+mouse + rat
+mouse
+rat
+dog
+person
+body mass (log scale)
+÷4
+÷2
+1
+×2
+×4
+mouse + dog
+mouse
+rat
+dog
+person
+body mass (log scale)
+
+Each line is one made-up quantity of the size kind (seeds and settings in draws.py), drawn as the fitted line divided by the true rule, so a perfect line would lie on 1. Lines are cut at ×4 and ÷4.
+
+Both lines pass close to the species they were fitted to; they part at the person. Through mouse and rat the middle line misses there by a factor of 1.59; through mouse and dog by 1.06 [ours, on these thirty]. The reason is plain geometry. A line through two points that lie close together has a poorly known slope, and the error in the slope is multiplied by how far you carry it. For a straight line fitted by least squares (see Linear & Logistic Regression), the error at the person is the error of one species multiplied by the square root of the lever arm:
+
+lever arm
+=
+1
+𝑛
++
+(
+𝑥
+person
+−
+𝑥
+ˉ
+)
+2
+∑
+𝑖
+(
+𝑥
+𝑖
+−
+𝑥
+ˉ
+)
+2
+,
+𝑥
+=
+log
+⁡
+10
+𝑀
+lever arm=
+n
+1
+	​
+
++
+∑
+i
+	​
+
+(x
+i
+	​
+
+−
+x
+ˉ
+)
+2
+(x
+person
+	​
+
+−
+x
+ˉ
+)
+2
+	​
+
+,x=log
+10
+	​
+
+M
+
+with n the number of species measured and x̄ their mean. The person’s own departure is added on top. For our masses the lever arm is 15.02 for mouse and rat, 2.15 for mouse and macaque, 1.34 for mouse and dog, and 0.86 for mouse, dog and macaque [ours]. The masses are our choices, and the lever arm moves with them: a dog of 10 kg gives 1.86, one of 40 kg gives 1.16. What matters is how widely the species spread on a logarithmic scale of size, and how far beyond them the target lies.
+
+One line through two species, set by size: median factor off at the 70 kg primate [ours]
+rule	ζ = 0.02	ζ = 0.05	ζ = 0.1	ζ = 0.15
+one line, mouse + rat	1.28	1.46	1.92	2.59
+carry the rat (nearest in size)	3.93	3.94	3.95	3.97
+fixed exponent 0.25, from the rat	1.32	1.31	1.38	1.50
+one line, mouse + dog	1.08	1.14	1.27	1.43
+
+Line two held at every ζ. On the size kind, the line through mouse and rat is worse than the line through mouse and dog (at ζ = 0.15 by 0.258 (95 % t interval 0.249 to 0.268) in log10) and still better than carrying the rat’s number, which ignores size altogether (by −0.187 (95 % t interval −0.200 to −0.173)). On the same-everywhere kind it is worse than carrying the mouse’s number at every ζ from 0.05 (0.110 (95 % t interval 0.104 to 0.116) at 0.05), because there it invents a slope from noise. The fixed exponent from the rat, which uses no slope from the data at all, beats the fitted line on the size kind at every ζ from 0.05 (−0.045 (95 % t interval −0.050 to −0.041) at 0.05) and loses at 0.02 (0.012 (95 % t interval 0.009 to 0.016)), compared after the finals.
+
+A plain middle between the line and the average was also tried, chosen before the finals: the same line with its slope shrunk by a factor c from 0, 0.25, 0.5, 0.75, 1, chosen per design and ζ on five separate worlds (seeds 1690 to 1694) by the median error over the three kinds mixed equally, which is a choice of ours. It chose c = 1, the plain line, for every design at ζ = 0.02; for mouse and rat it chose c = 0.75 at ζ = 0.05 and 0.10 and 0.5 at 0.15; and at ζ = 0.15 it also shrank mouse and dog and mouse and macaque (c = 0.75 each), while the three-species designs kept c = 1 throughout. For mouse and rat it helped on the same-everywhere kind at every ζ where it shrank (×1.71 against ×2.63 at ζ = 0.15). On the size kind it hurt at ζ = 0.05 (×1.57 against ×1.46) and helped at 0.10 (×1.81 against ×1.92) and 0.15 (×2.44 against ×2.59). These comparisons carry no interval. Shrinking repairs a bad design only partly; choosing species that spread is the repair.
+
+Deeper: where the formula comes from, and the test of it. A first reading can skip to section 6.
+
+Let species i have xi = log10 of its mass and a measured value yi = a + b xi + εi + ei, where εi has spread ζ and the reading error ei has spread σ/√k for k readings, all independent. The least-squares line predicts the person as â + b̂ xperson; the person’s true value is a + b xperson + εperson. The prediction’s error has variance
+
+Var
+⁡
+=
+(
+𝜁
+2
++
+𝜎
+2
+/
+𝑘
+)
+⋅
+lever arm
++
+𝜁
+2
+Var=(ζ
+2
++σ
+2
+/k)⋅lever arm+ζ
+2
+
+and the median of the absolute error of a normal variable is 0.6745 times its standard deviation. We wrote down beforehand (line three) that this must match the simulation to within 5 % of the error in log10 for three designs and every ζ, and for the corrected dish of section 6. The largest mismatch was 2.3 % (for example mouse and rat at ζ = 0.05: formula 0.164, simulation 0.164, 0.3 %). Two conditions sit inside it. The rule must have the right form, a straight line on log-log paper. And the species’ departures must be independent of each other, which real species are not: related species share their departures through shared ancestry, so n related species carry less information than n independent ones. Methods that allow for this exist and are not taught here.
+
+The same arithmetic explains the confounding of size and lineage. A line through the mouse and the macaque runs to the person with the primate step folded into its slope, so it carries only a share (xperson − xmacaque)/(xmacaque − xmouse) of the step too much or too little: 0.409 of δ at our masses [ours]. That is why one line through mouse and macaque misses by 1.39 on the lineage kind at ζ = 0.05.
+
+End of the deeper part.
+
+6. Dish, animal, person: the preparation shift
+
+Measuring people is not always possible, but human tissue is sometimes available: pieces of cortex removed in surgery can be kept alive in a dish for hours. Such tissue carries the person’s own departure from every animal rule, which no animal can. It brings another problem: a dish is not a body. Temperature, the missing blood supply and the cut itself can shift what is measured. Call that the preparation shift. Where the same quantity can be measured in an animal both in its body and in a dish, the animal’s shift can be subtracted from the human dish value.
+
+log of the quantity
+mouse
+person
+body
+dish
+shift
+dish
+minus the mouse’s shift
+estimate
+true value
+
+The drawing uses example values [choice]; the bench uses its own. There the dish shifts every value by 0.1 to 0.4 in log10, up or down, plus a part that differs between species with spread ζprep [choice]. The raw human dish value is then off by ×1.77, which is no finding: it is the middle of the shift we chose. Corrected by the mouse’s shift it is off by ×1.11 at ζprep = 0.02 and ×1.16 at 0.05 [ours], whatever the kind of quantity. The formula of the deeper part of section 5, with three readings and two species’ parts of the shift, gives the same (0.063 against 0.064 in log10 at 0.05). The condition is the whole argument: the corrected dish is only as good as the claim that the mouse and the person share the shift. That claim can itself be tested, in a second species whose dish and body can both be measured.
+
+Population and preparation shape animal results in ways that are not about species at all. A review of animal models of stroke lists several [source: van der Worp and colleagues, 2010]: “animals used in stroke models were almost invariably young”; “only about 10% of focal ischaemia studies have used animals with hypertension”; “the median time between the onset of ischaemia and start of treatment in the animal studies was just 10 minutes”; “female animals were highly underrepresented”; and “functional outcome is the primary measure of efficacy, whereas animal studies usually rely on infarct volume”. Each is a difference between the animals tested and the people a treatment is for, and each would need its own measurement to carry across. What goes unpublished, and how a literature is pooled, is the subject of Responsible Animal, Human-Tissue and Preclinical Neural Research; how many animals an experiment needs, and what counts as one sample, belongs to Neuroscience Experimental Design, Pseudoreplication and Statistical Power.
+
+7. The answer: a translation argument, written as a chain
+
+The opening asked how fast a stumble-catching device must be in a 70 kg mammal, which numbers from the mouse carry and how. Written as a chain, each link with its kind, its rule and the measurement that would test it:
+
+The stumble-catching device, carried from a 25 g mammal to a 70 kg one [source: More and Donelan’s rules; ours: the arithmetic]
+number	kind	how it carries	at 25 g	at 70 kg	what would test it
+sensing and synapse (replaced)	the same everywhere (taken so “preliminarily”)	as it is	1.3 ms	1.3 ms	the same delays measured in a large animal
+nerve conduction (replaced)	set by size	fitted exponent 0.30; the hand rule 1/3 gives 24.7 ms	1.75 ms	18.96 ms	conduction timed in the target, as in people with surface electrodes
+what the device replaces	the sum of the two rows above	part by part	3.05 ms	20.26 ms	the device timed in the target
+nerve–muscle junction (not replaced)	the same everywhere (taken so “preliminarily”)	as it is	0.9 ms	0.9 ms	the same delay measured in a large animal
+what the device still waits for: junction and muscle	a sum of a constant and two size rules	part by part	11.30 ms	52.56 ms	not needed for the deadline: the reflex waits for it too
+the whole reflex	replaced plus still waits for	part by part; one line is only an approximation	14.35 ms	72.82 ms	not needed: the device races only the replaced parts
+anything about a person	unknown until measured	not by these rules: humans are not in the data	—	—	measure people
+
+And the general lesson, as the bench measured it. Each rival’s factor off at ζ = 0.05, by kind:
+
+What each way of carrying a number assumes, and what it scored on the bench at ζ = 0.05 [ours]
+rule	what it assumes	the same everywhere	set by size	set by lineage
+carry the mouse number	nothing changes	1.13	7.27	7.26
+nearest in size (dog)	size is all that matters, and close is close enough	1.13	1.30	2.25
+nearest relative (macaque)	kinship is all that matters	1.13	1.78	1.78
+fixed exponent 0.25, from the macaque	a known exponent, and a relative to start from	1.78	1.17	1.17
+average of mouse, dog and macaque, no slope	nothing scales	1.10	2.57	2.56
+one line, mouse + rat	the slope can be read from two close species	1.46	1.46	2.25
+line + primate step, mouse + dog + macaque	a slope, and one step for primates	1.14	1.14	1.14
+measure the person	that it can be done without harm	1.06	1.06	1.06
+
+No rule wins everywhere. The plain average is the best animal rule for a quantity that is the same everywhere, at every ζ (×1.05 to ×1.31), and useless otherwise; carrying the mouse number is a little worse than the average there (×1.13 against ×1.10 at ζ = 0.05) and as useless otherwise. The fixed exponent from a relative is close to the best rule for quantities set by size or lineage and wrong for one that does not scale. The line with a primate step is ahead of it at small scatter, and not settled against it at ζ = 0.10 and 0.15 on both kinds (section 4); it pays a small cost where there is no step, and needs species that spread in size and include a primate. Measuring the person needs no rule; on the bench it is off by ×1.06, which is only the reading scatter we chose. We had expected it to beat every animal rule in every world, and wrote that down as a check. It did not: at ζ = 0.02, on the same-everywhere kind, the average of four species beat it in 20 of 20 worlds (×1.046 against ×1.056), and the average of three in 19. The averages of two species beat the person in only some worlds (mouse + rat in 11 of 20, mouse + dog in 11 of 20, mouse + macaque in 7 of 20), and one line through four species beat the person in 1 world on the size kind. When species depart from a common value by less than a measurement scatters, several species measured are better than one person measured once. This reason was worked out after the finals were seen, by the same arithmetic as the deeper part of section 5 (which treats the line, not the average): the average of n species has variance ζ² + (ζ² + σ²/k)/n, smaller than σ²/k once ζ is small enough. Above that, what is peculiar to the person can only be found in the person.
+
+What the engineer does differently, then: asks first whether people can be measured; lists which parts of a quantity the device replaces and carries only those, part by part; picks species that spread in size and include a relative of the target, not the two that are cheapest; and writes each carried number with its kind, its rule and the measurement that would test it.
+
+Run it yourself
+
+Everything runs on one processor thread with NumPy and SciPy, in a few seconds. delays.py holds the arithmetic of sections 2, 3 and 7. bench.py is the simulation of sections 4 to 6; it writes the twenty final worlds to results.json, and judge.py reads them and prints the tables and the four lines written down before the worlds were opened. draws.py makes the example quantities of the bench lab and the lever-arm drawing. The README lists every file and which numbers of this page it holds.
+
+python
+delays.py
+Copy
+Download
+"""Arithmetic on two published scaling results (no simulation).
+
+1. More & Donelan (2018), Proc. R. Soc. B 285:20180613, Table 1: each delay of the fastest
+   stretch reflex in terrestrial mammals is a * M**b milliseconds, M = body mass in kg.
+   Sensing, synaptic and neuromuscular-junction delays are taken by the authors as constants.
+2. Herculano-Houzel (2009), Front. Hum. Neurosci. 3:31: ten times the neurons give a rodent
+   brain 35 times heavier and a primate brain 11 times heavier; a rodent brain with 86 billion
+   neurons "would be predicted to weigh" 35 kg; the human brain is about 1.5 kg.
+
+The body masses 0.025 kg (a mouse), 7 kg (a macaque) and 70 kg are chosen, not measured.
+Humans are not in More & Donelan's data: the 70 kg line is "a 70 kg mammal by their rules".
+"""
+import json
+import math
+import sys
+
+TABLE = {  # name: (coefficient a in ms, exponent b)
+    "sensing": (0.6, 0.0),
+    "nerve conduction": (5.3, 0.30),
+    "synaptic": (0.7, 0.0),
+    "neuromuscular junction": (0.9, 0.0),
+    "electromechanical": (4.3, 0.21),
+    "force generation": (17.6, 0.20),
+}
+TOTAL_FIT = (31.0, 0.21)
+# The parts a stimulator replaces when it senses the stumble itself and drives the motor nerve:
+REPLACED = ["sensing", "nerve conduction", "synaptic"]
+MASSES = {"shrew-sized, 5 g": 0.005, "mouse-sized, 25 g": 0.025, "macaque-sized, 7 kg": 7.0,
+          "70 kg": 70.0, "elephant-sized, 5000 kg": 5000.0}
+
+
+def parts(M):
+    return {k: a * M ** b for k, (a, b) in TABLE.items()}
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    out = {"masses": {}}
+    print("One reflex by parts (ms), More & Donelan Table 1 summed")
+    for name, M in MASSES.items():
+        p = parts(M)
+        total = sum(p.values())
+        replaced = sum(p[k] for k in REPLACED)
+        out["masses"][name] = {"M": M, "parts": p, "total": total, "fit": TOTAL_FIT[0] * M ** TOTAL_FIT[1],
+                               "replaced": replaced, "inherited": total - replaced,
+                               "nerve_share": p["nerve conduction"] / total}
+        print(f"  {name:24s} total {total:6.2f}  their one-line fit {TOTAL_FIT[0] * M ** TOTAL_FIT[1]:6.2f}"
+              f"  parts a stimulator replaces {replaced:5.2f}  nerve share {100 * p['nerve conduction'] / total:4.1f} %")
+    m, b = out["masses"]["mouse-sized, 25 g"], out["masses"]["70 kg"]
+    out["carry"] = {"total_factor": b["total"] / m["total"], "replaced_factor": b["replaced"] / m["replaced"]}
+    print(f"\nCarry the mouse number to 70 kg: the whole reflex is off by a factor of {b['total'] / m['total']:.2f};")
+    print(f"the parts a stimulator replaces are off by a factor of {b['replaced'] / m['replaced']:.2f}.")
+    # The hand rule for the nerve part: speed nearly constant, length grows as M**(1/3) if shape is kept.
+    nerve_m = m["parts"]["nerve conduction"]
+    ratio = 70.0 / 0.025
+    hand = nerve_m * ratio ** (1 / 3)
+    out["nerve_hand"] = {"mouse": nerve_m, "hand_rule_70": hand, "fitted_70": b["parts"]["nerve conduction"]}
+    print(f"\nNerve part, mouse {nerve_m:.2f} ms; carried by length (exponent 1/3) {hand:.2f} ms;"
+          f" by their fitted exponent 0.30 {b['parts']['nerve conduction']:.2f} ms")
+    # Lineage: two rules for neurons against brain mass.
+    rodent, primate = math.log10(35), math.log10(11)
+    neurons_rodent_at_human_mass = 86e9 * (1.5 / 35) ** (1 / rodent)
+    out["neurons"] = {"rodent_exponent": rodent, "primate_exponent": primate,
+                      "rodent_rule_neurons_at_1_5_kg": neurons_rodent_at_human_mass}
+    print(f"\nBrain mass grows as neurons to the power {rodent:.3f} in rodents and {primate:.3f} in primates.")
+    print(f"Run back from 35 kg along the rodent rule, a 1.5 kg brain would hold"
+          f" {neurons_rodent_at_human_mass / 1e9:.1f} billion neurons (the human brain holds 86 billion).")
+    with open("delays.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+
+
+if __name__ == "__main__":
+    main()
+
+text
+delays.stdout.txt
+Copy
+Download
+One reflex by parts (ms), More & Donelan Table 1 summed
+  shrew-sized, 5 g         total  10.79  their one-line fit  10.19  parts a stimulator replaces  2.38  nerve share 10.0 %
+  mouse-sized, 25 g        total  14.35  their one-line fit  14.29  parts a stimulator replaces  3.05  nerve share 12.2 %
+  macaque-sized, 7 kg      total  44.15  their one-line fit  46.65  parts a stimulator replaces 10.80  nerve share 21.5 %
+  70 kg                    total  72.82  their one-line fit  75.65  parts a stimulator replaces 20.26  nerve share 26.0 %
+  elephant-sized, 5000 kg  total 192.82  their one-line fit 185.42  parts a stimulator replaces 69.53  nerve share 35.4 %
+
+Carry the mouse number to 70 kg: the whole reflex is off by a factor of 5.07;
+the parts a stimulator replaces are off by a factor of 6.64.
+
+Nerve part, mouse 1.75 ms; carried by length (exponent 1/3) 24.70 ms; by their fitted exponent 0.30 18.96 ms
+
+Brain mass grows as neurons to the power 1.544 in rodents and 1.041 in primates.
+Run back from 35 kg along the rodent rule, a 1.5 kg brain would hold 11.2 billion neurons (the human brain holds 86 billion).
+
+python
+bench.py
+Copy
+Download
+"""The bench of species: carrying a number from animals to a 70 kg primate.
+
+Every quantity is made up by this program. For each quantity and species
+
+    log10 y(species) = a + b * x + delta * primate + eps(species),   x = log10(body mass / 1 kg)
+
+kinds:  the same everywhere  b = 0, delta = 0
+        set by size          b ~ U(.15, .35), delta = 0
+        set by lineage       b ~ U(.15, .35), |delta| ~ U(.2, .5), sign random
+eps ~ N(0, zeta): each species' own departure from any rule.
+A reading is the value plus N(0, sigma / sqrt(n)); n readings are averaged.
+A dish holds the same tissue with a preparation shift: s0 + N(0, zeta_prep), s0 = +-U(.1, .4).
+The target is the person (70 kg, a primate). Errors are |log10(prediction / truth)|.
+
+Usage:  python bench.py            the 20 final worlds (seeds 1600-1619), writes results.json
+        python bench.py --pilot    pilot worlds 11-15 only, prints a short table, writes nothing
+"""
+import json
+import sys
+import time
+
+import numpy as np
+
+SPECIES = {  # body mass in kg (a typical adult, chosen), primate?
+    "mouse": (0.025, 0), "rat": (0.3, 0), "marmoset": (0.35, 1), "cat": (4.0, 0),
+    "macaque": (7.0, 1), "dog": (25.0, 0), "person": (70.0, 1),
+}
+NAMES = list(SPECIES)
+X = np.array([np.log10(SPECIES[s][0]) for s in NAMES])
+P = np.array([SPECIES[s][1] for s in NAMES])
+I = {s: i for i, s in enumerate(NAMES)}
+H = I["person"]
+DESIGNS = {
+    "mouse+rat": ["mouse", "rat"],
+    "mouse+dog": ["mouse", "dog"],
+    "mouse+macaque": ["mouse", "macaque"],
+    "mouse+dog+macaque": ["mouse", "dog", "macaque"],
+    "mouse+dog+marmoset+macaque": ["mouse", "dog", "marmoset", "macaque"],
+}
+KINDS = ["same", "size", "lineage"]
+ZETAS = [0.02, 0.05, 0.10, 0.15]
+ZETA_PREPS = [0.02, 0.05]
+SIGMA, N_READ, B0 = 0.10, 8, 0.25
+SHRINK = [0.0, 0.25, 0.5, 0.75, 1.0]
+PER_KIND = 400
+FINAL_SEEDS = list(range(1600, 1620))
+VALID_SEEDS = list(range(1690, 1695))
+PILOT_SEEDS = list(range(11, 16))
+
+
+def draw(rng, kind, zeta, zeta_prep):
+    R = PER_KIND
+    a = rng.uniform(-1, 1, R)
+    b = np.zeros(R) if kind == "same" else rng.uniform(0.15, 0.35, R)
+    d = np.zeros(R)
+    if kind == "lineage":
+        d = rng.choice([-1, 1], R) * rng.uniform(0.2, 0.5, R)
+    eps = rng.normal(0, zeta, (R, len(NAMES)))
+    body = a[:, None] + b[:, None] * X[None] + d[:, None] * P[None] + eps
+    s0 = rng.choice([-1, 1], R) * rng.uniform(0.1, 0.4, R)
+    dish = body + s0[:, None] + rng.normal(0, zeta_prep, (R, len(NAMES)))
+    se = SIGMA / np.sqrt(N_READ)
+    read_body = body + rng.normal(0, se, body.shape)
+    read_dish = dish + rng.normal(0, se, dish.shape)
+    rule = a + b * X[H] + d * P[H]
+    return body, read_body, read_dish, rule
+
+
+def nearest(ii, primate_first):
+    """Index of the measured species nearest the person in size (or, if asked, the nearest primate)."""
+    pool = [i for i in ii if P[i] == 1] if primate_first and any(P[i] for i in ii) else ii
+    return pool[int(np.argmin([abs(X[i] - X[H]) for i in pool]))]
+
+
+def line(x, y, shrink=1.0):
+    """Least-squares line through (x, y) for many quantities at once; slope times shrink."""
+    xm = x.mean()
+    slope = ((x - xm)[None] * (y - y.mean(1, keepdims=True))).sum(1) / ((x - xm) ** 2).sum()
+    return y.mean(1) + shrink * slope * (X[H] - xm)
+
+
+def predictions(read_body, read_dish, shrink_of):
+    out = {
+        "measure the person": read_body[:, H],
+        "human tissue in a dish": read_dish[:, H],
+        "dish, shift from mouse": read_dish[:, H] - (read_dish[:, I["mouse"]] - read_body[:, I["mouse"]]),
+        "carry the mouse number": read_body[:, I["mouse"]],
+    }
+    for dn, names in DESIGNS.items():
+        ii = [I[s] for s in names]
+        x, y, p = X[ii], read_body[:, ii], P[ii]
+        ns, nr = nearest(ii, False), nearest(ii, True)
+        out[(dn, "nearest in size")] = read_body[:, ns]
+        out[(dn, "nearest relative")] = read_body[:, nr]
+        out[(dn, "fixed exponent 0.25")] = read_body[:, ns] + B0 * (X[H] - X[ns])
+        out[(dn, "average")] = y.mean(1)
+        out[(dn, "one line")] = line(x, y)
+        if shrink_of is not None:
+            out[(dn, "shrunk line")] = line(x, y, shrink_of[dn])
+        if p.sum() >= 1 and (p == 0).sum() >= 2:
+            A = np.c_[np.ones_like(x), x, p]
+            coef = np.linalg.lstsq(A, y.T, rcond=None)[0]
+            out[(dn, "line + primate step")] = coef[0] + coef[1] * X[H] + coef[2]
+    return out
+
+
+def world(seed, zeta, zeta_prep, shrink_of):
+    rng = np.random.default_rng(seed)
+    res = {}
+    for kind in KINDS:
+        body, rb, rd, rule = draw(rng, kind, zeta, zeta_prep)
+        truth = body[:, H]
+        errs = {k: np.abs(v - truth) for k, v in predictions(rb, rd, shrink_of).items()}
+        errs["the rule-perfect limit"] = np.abs(rule - truth)
+        res[kind] = errs
+    return res
+
+
+def key(k):
+    return k if isinstance(k, str) else f"{k[0]} | {k[1]}"
+
+
+def choose_shrink(zeta):
+    """c per design, chosen on validation worlds by the median error over the three kinds mixed equally."""
+    chosen, scores = {}, {}
+    for dn, names in DESIGNS.items():
+        row = []
+        for c in SHRINK:
+            pooled = []
+            for s in VALID_SEEDS:
+                rng = np.random.default_rng(s)
+                for kind in KINDS:
+                    body, rb, rd, _ = draw(rng, kind, zeta, 0.05)
+                    ii = [I[t] for t in names]
+                    pooled.append(np.abs(line(X[ii], rb[:, ii], c) - body[:, H]))
+            row.append(float(np.median(np.concatenate(pooled))))
+        scores[dn] = row
+        chosen[dn] = SHRINK[int(np.argmin(row))]
+    return chosen, scores
+
+
+def lever(names):
+    x = np.array([X[I[s]] for s in names])
+    return 1 / len(x) + (X[H] - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum()
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    pilot = "--pilot" in sys.argv
+    seeds = PILOT_SEEDS if pilot else FINAL_SEEDS
+    t0 = time.process_time()
+    out = {"settings": {"species": SPECIES, "designs": DESIGNS, "sigma": SIGMA, "readings": N_READ,
+                        "b0": B0, "per_kind": PER_KIND, "seeds": seeds, "validation_seeds": VALID_SEEDS,
+                        "zetas": ZETAS, "zeta_preps": ZETA_PREPS, "shrink_list": SHRINK},
+           "lever": {dn: lever(names) for dn, names in DESIGNS.items()},
+           "shrink": {}, "medians": {}}
+    for zeta in ZETAS:
+        chosen, scores = (None, None) if pilot else choose_shrink(zeta)
+        out["shrink"][str(zeta)] = {"chosen": chosen, "scores": scores}
+        for zp in ZETA_PREPS:
+            cell = {}
+            for s in seeds:
+                for kind, errs in world(s, zeta, zp, chosen).items():
+                    for k, v in errs.items():
+                        cell.setdefault(kind, {}).setdefault(key(k), []).append(float(np.median(v)))
+            out["medians"][f"{zeta}|{zp}"] = cell
+    out["processor_seconds"] = time.process_time() - t0
+    if pilot:
+        for zeta in ZETAS:
+            cell = out["medians"][f"{zeta}|0.05"]
+            print(f"\nzeta {zeta}: median factor off, by kind (same / size / lineage)")
+            for k in cell["size"]:
+                vals = [10 ** np.mean(cell[kind][k]) if k in cell[kind] else float("nan") for kind in KINDS]
+                print(f"  {k:52s}" + "  ".join(f"{v:5.2f}" for v in vals))
+        print(f"\nprocessor seconds {out['processor_seconds']:.1f}")
+        return
+    with open("results.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    print(f"20 worlds written to results.json in {out['processor_seconds']:.1f} processor seconds")
+
+
+if __name__ == "__main__":
+    main()
+
+python
+judge.py
+Copy
+Download
+"""Judge the 20 final worlds of bench.py against the rules written down before they were opened.
+
+Reads results.json (per world and kind: the median |log10 error| of every arm). Prints the tables
+by kind, the four success lines and the three checks. A table cell is 10 ** (mean over worlds).
+"""
+import json
+import math
+import sys
+
+import numpy as np
+from scipy import stats
+
+R = json.load(open("results.json", encoding="utf-8"))
+S = R["settings"]
+ZETAS, KINDS = S["zetas"], ["same", "size", "lineage"]
+SE = S["sigma"] / math.sqrt(S["readings"])
+Z = 0.6744897501960817  # median of |N(0, 1)|
+
+
+def cell(zeta, kind, arm, zp=0.05):
+    return np.array(R["medians"][f"{zeta}|{zp}"][kind][arm])
+
+
+def factor(v):
+    return 10 ** float(np.mean(v))
+
+
+def paired(a, b):
+    """Mean of a - b over worlds and the half-width of its 95 % t interval."""
+    d = a - b
+    half = stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1) / math.sqrt(len(d))
+    return float(d.mean()), float(half)
+
+
+def show(d, h):
+    return f"{d:+.4f} (95 % t interval {d - h:+.4f} to {d + h:+.4f})"
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    allok = True
+    print("Median factor off at the 70 kg primate, mean over 20 worlds; zeta_prep = 0.05")
+    for zeta in ZETAS:
+        print(f"\nzeta = {zeta}          same    size  lineage")
+        for arm in R["medians"][f"{zeta}|0.05"]["size"]:
+            vals = []
+            for kind in KINDS:
+                v = R["medians"][f"{zeta}|0.05"][kind].get(arm)
+                vals.append(f"{factor(v):6.2f}" if v else "     -")
+            print(f"  {arm:50s} {'  '.join(vals)}")
+        print(f"  shrink chosen on validation worlds: {R['shrink'][str(zeta)]['chosen']}")
+
+    print("\nSUCCESS LINES, fixed before the final worlds were opened")
+    best = "mouse+dog+macaque | line + primate step"
+    rivals = ["mouse+dog+macaque | nearest relative", "mouse+dog+macaque | nearest in size",
+              "mouse+macaque | one line", "mouse+dog+macaque | one line"]
+    ok1 = True
+    print("S1. zeta 0.05, lineage kind: line + primate step (mouse+dog+macaque) minus each rival")
+    for r in rivals:
+        d, h = paired(cell(0.05, "lineage", best), cell(0.05, "lineage", r))
+        ok = d + h < 0
+        ok1 &= ok
+        print(f"    {r:42s} {show(d, h)}  {'below 0' if ok else 'NOT below 0'}")
+    d, h = paired(cell(0.05, "lineage", best), cell(0.05, "lineage", "mouse+macaque | fixed exponent 0.25"))
+    print(f"    reported, no line: minus the fixed exponent from the macaque {show(d, h)}")
+    print(f"    -> {'YES' if ok1 else 'NO'}")
+    allok &= ok1
+
+    ok2 = True
+    print("S2. the line through two close species (mouse+rat)")
+    for zeta in ZETAS:
+        a = cell(zeta, "size", "mouse+rat | one line")
+        for other, sign, label in [("mouse+dog | one line", 1, "worse than mouse+dog's line"),
+                                   ("mouse+rat | nearest in size", -1, "better than carrying the rat")]:
+            d, h = paired(a, cell(zeta, "size", other))
+            ok = (d - h > 0) if sign > 0 else (d + h < 0)
+            ok2 &= ok
+            print(f"    size, zeta {zeta}: {label:30s} {show(d, h)}  {'yes' if ok else 'NO'}")
+    for zeta in ZETAS[1:]:
+        d, h = paired(cell(zeta, "same", "mouse+rat | one line"), cell(zeta, "same", "carry the mouse number"))
+        ok = d - h > 0
+        ok2 &= ok
+        print(f"    same, zeta {zeta}: worse than carrying the mouse    {show(d, h)}  {'yes' if ok else 'NO'}")
+    print(f"    -> {'YES' if ok2 else 'NO'}")
+    allok &= ok2
+
+    ok3 = True
+    print("S3. formulas against the simulation (log10 error, within 5 %)")
+    for dn in ["mouse+rat", "mouse+dog", "mouse+dog+macaque"]:
+        lev = R["lever"][dn]
+        for zeta in ZETAS:
+            formula = Z * math.sqrt((zeta ** 2 + SE ** 2) * lev + zeta ** 2)
+            sim = float(np.mean(cell(zeta, "size", f"{dn} | one line")))
+            ok = abs(sim / formula - 1) <= 0.05
+            ok3 &= ok
+            print(f"    {dn:18s} lever arm {lev:5.2f}  zeta {zeta}: formula {formula:.4f}, simulated {sim:.4f}"
+                  f"  ({100 * (sim / formula - 1):+.1f} %)")
+    for zp in S["zeta_preps"]:
+        formula = Z * math.sqrt(3 * SE ** 2 + 2 * zp ** 2)
+        sim = float(np.mean(cell(0.05, "size", "dish, shift from mouse", zp)))
+        ok = abs(sim / formula - 1) <= 0.05
+        ok3 &= ok
+        print(f"    corrected dish, zeta_prep {zp}: formula {formula:.4f}, simulated {sim:.4f}"
+              f"  ({100 * (sim / formula - 1):+.1f} %)")
+    print(f"    -> {'YES' if ok3 else 'NO'}")
+    allok &= ok3
+
+    ok4 = True
+    print("S4. lineage kind: line + primate step minus one line (mouse+dog+macaque)")
+    for zeta in ZETAS:
+        d, h = paired(cell(zeta, "lineage", best), cell(zeta, "lineage", "mouse+dog+macaque | one line"))
+        verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+        if zeta in (0.02, 0.05):
+            ok4 &= d + h < 0
+        print(f"    zeta {zeta}: {show(d, h)}  {verdict}")
+    for kind in ["same", "size"]:
+        for zeta in ZETAS:
+            d, h = paired(cell(zeta, kind, best), cell(zeta, kind, "mouse+dog+macaque | one line"))
+            verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+            print(f"    reported, {kind} kind, zeta {zeta}: {show(d, h)}  {verdict}")
+    print(f"    -> {'YES' if ok4 else 'NO'}")
+    allok &= ok4
+
+    print("\nCHECKS (consequences of how the bench is built)")
+    c1 = c2 = c3 = True
+    for zeta in ZETAS:
+        for zp in S["zeta_preps"]:
+            for kind in KINDS:
+                arms = R["medians"][f"{zeta}|{zp}"][kind]
+                person = np.array(arms["measure the person"])
+                limit = np.array(arms["the rule-perfect limit"])
+                for arm, v in arms.items():
+                    v = np.array(v)
+                    if arm not in ("measure the person", "the rule-perfect limit"):
+                        c1 &= bool(np.all(person < v))
+                    if arm not in ("measure the person", "human tissue in a dish", "dish, shift from mouse", "the rule-perfect limit"):
+                        c3 &= bool(np.all(v >= limit - 0.005))
+                c2 &= bool(np.all(np.array(arms["dish, shift from mouse"]) < np.array(arms["human tissue in a dish"])))
+    print(f"C1. measuring the person beats every other arm in every world: {'YES' if c1 else 'NO'}")
+    print(f"C2. the corrected dish beats the raw dish in every world: {'YES' if c2 else 'NO'}")
+    print(f"C3. no animal rule falls below the rule-perfect limit by more than 0.005: {'YES' if c3 else 'NO'}")
+    print("\nREPORTED AFTER THE FINALS (no line was drawn beforehand; differences in log10)")
+    hand = "mouse+macaque | fixed exponent 0.25"
+    for kind in ["size", "lineage"]:
+        for zeta in ZETAS:
+            d, h = paired(cell(zeta, kind, best), cell(zeta, kind, hand))
+            verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+            print(f"    {kind}, zeta {zeta}: line + primate step minus the fixed exponent from the macaque {show(d, h)}  {verdict}")
+    avg = "mouse+dog+macaque | average"
+    for zeta in ZETAS:
+        for other in ["carry the mouse number", "measure the person", "mouse+dog+macaque | one line"]:
+            d, h = paired(cell(zeta, "same", avg), cell(zeta, "same", other))
+            verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+            print(f"    same, zeta {zeta}: average (mouse+dog+macaque) minus {other} {show(d, h)}  {verdict}")
+    for zeta in ZETAS:
+        d, h = paired(cell(zeta, "lineage", "mouse+dog+marmoset+macaque | line + primate step"), cell(zeta, "lineage", best))
+        verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+        print(f"    lineage, zeta {zeta}: adding a marmoset to the line + primate step {show(d, h)}  {verdict}")
+    for zeta in ZETAS:
+        d, h = paired(cell(zeta, "size", "mouse+rat | fixed exponent 0.25"), cell(zeta, "size", "mouse+rat | one line"))
+        verdict = "below 0" if d + h < 0 else ("above 0" if d - h > 0 else "not settled")
+        print(f"    size, zeta {zeta}: fixed exponent from the rat minus the mouse+rat line {show(d, h)}  {verdict}")
+    print(f"\nALL SUCCESS LINES: {'YES' if allok else 'NO'}")
+
+
+if __name__ == "__main__":
+    main()
+
+text
+finals.txt
+Copy
+Download
+Median factor off at the 70 kg primate, mean over 20 worlds; zeta_prep = 0.05
+
+zeta = 0.02          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.07    7.30    7.28
+  mouse+rat | nearest in size                          1.07    3.93    3.84
+  mouse+rat | nearest relative                         1.07    3.93    3.84
+  mouse+rat | fixed exponent 0.25                      3.91    1.32    2.25
+  mouse+rat | average                                  1.06    5.35    5.34
+  mouse+rat | one line                                 1.28    1.28    2.24
+  mouse+rat | shrunk line                              1.28    1.28    2.24
+  mouse+dog | nearest in size                          1.07    1.30    2.24
+  mouse+dog | nearest relative                         1.07    1.30    2.24
+  mouse+dog | fixed exponent 0.25                      1.29    1.08    2.23
+  mouse+dog | average                                  1.06    3.08    2.99
+  mouse+dog | one line                                 1.08    1.08    2.24
+  mouse+dog | shrunk line                              1.08    1.08    2.24
+  mouse+macaque | nearest in size                      1.07    1.78    1.78
+  mouse+macaque | nearest relative                     1.07    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.13    1.13
+  mouse+macaque | average                              1.06    3.59    3.59
+  mouse+macaque | one line                             1.10    1.10    1.39
+  mouse+macaque | shrunk line                          1.10    1.10    1.39
+  mouse+dog+macaque | nearest in size                  1.07    1.30    2.24
+  mouse+dog+macaque | nearest relative                 1.07    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.29    1.08    2.23
+  mouse+dog+macaque | average                          1.05    2.56    2.55
+  mouse+dog+macaque | one line                         1.07    1.07    1.45
+  mouse+dog+macaque | shrunk line                      1.07    1.07    1.45
+  mouse+dog+macaque | line + primate step              1.08    1.08    1.08
+  mouse+dog+marmoset+macaque | nearest in size         1.07    1.30    2.24
+  mouse+dog+marmoset+macaque | nearest relative        1.07    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.29    1.08    2.23
+  mouse+dog+marmoset+macaque | average                 1.05    2.83    2.82
+  mouse+dog+marmoset+macaque | one line                1.07    1.07    1.38
+  mouse+dog+marmoset+macaque | shrunk line             1.07    1.07    1.38
+  mouse+dog+marmoset+macaque | line + primate step     1.07    1.07    1.07
+  the rule-perfect limit                               1.03    1.03    1.03
+  shrink chosen on validation worlds: {'mouse+rat': 1.0, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.05          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.13    7.27    7.26
+  mouse+rat | nearest in size                          1.13    3.94    3.88
+  mouse+rat | nearest relative                         1.13    3.94    3.88
+  mouse+rat | fixed exponent 0.25                      3.91    1.31    2.25
+  mouse+rat | average                                  1.11    5.34    5.35
+  mouse+rat | one line                                 1.46    1.46    2.25
+  mouse+rat | shrunk line                              1.34    1.57    2.26
+  mouse+dog | nearest in size                          1.13    1.30    2.25
+  mouse+dog | nearest relative                         1.13    1.30    2.25
+  mouse+dog | fixed exponent 0.25                      1.29    1.14    2.24
+  mouse+dog | average                                  1.11    3.08    3.00
+  mouse+dog | one line                                 1.15    1.14    2.24
+  mouse+dog | shrunk line                              1.15    1.14    2.24
+  mouse+macaque | nearest in size                      1.13    1.78    1.78
+  mouse+macaque | nearest relative                     1.13    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.17    1.17
+  mouse+macaque | average                              1.11    3.61    3.58
+  mouse+macaque | one line                             1.18    1.17    1.39
+  mouse+macaque | shrunk line                          1.18    1.17    1.39
+  mouse+dog+macaque | nearest in size                  1.13    1.30    2.25
+  mouse+dog+macaque | nearest relative                 1.13    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.29    1.14    2.24
+  mouse+dog+macaque | average                          1.10    2.57    2.56
+  mouse+dog+macaque | one line                         1.13    1.12    1.45
+  mouse+dog+macaque | shrunk line                      1.13    1.12    1.45
+  mouse+dog+macaque | line + primate step              1.14    1.14    1.14
+  mouse+dog+marmoset+macaque | nearest in size         1.13    1.30    2.25
+  mouse+dog+marmoset+macaque | nearest relative        1.13    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.29    1.14    2.24
+  mouse+dog+marmoset+macaque | average                 1.10    2.82    2.80
+  mouse+dog+marmoset+macaque | one line                1.13    1.12    1.38
+  mouse+dog+marmoset+macaque | shrunk line             1.13    1.12    1.38
+  mouse+dog+marmoset+macaque | line + primate step     1.13    1.13    1.13
+  the rule-perfect limit                               1.08    1.08    1.08
+  shrink chosen on validation worlds: {'mouse+rat': 0.75, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.1          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.26    7.32    7.19
+  mouse+rat | nearest in size                          1.26    3.95    3.95
+  mouse+rat | nearest relative                         1.26    3.95    3.95
+  mouse+rat | fixed exponent 0.25                      3.91    1.38    2.25
+  mouse+rat | average                                  1.22    5.39    5.36
+  mouse+rat | one line                                 1.94    1.92    2.51
+  mouse+rat | shrunk line                              1.67    1.81    2.41
+  mouse+dog | nearest in size                          1.25    1.35    2.26
+  mouse+dog | nearest relative                         1.25    1.35    2.26
+  mouse+dog | fixed exponent 0.25                      1.34    1.25    2.24
+  mouse+dog | average                                  1.22    3.09    3.06
+  mouse+dog | one line                                 1.28    1.27    2.23
+  mouse+dog | shrunk line                              1.28    1.27    2.23
+  mouse+macaque | nearest in size                      1.26    1.78    1.78
+  mouse+macaque | nearest relative                     1.26    1.78    1.78
+  mouse+macaque | fixed exponent 0.25                  1.78    1.28    1.28
+  mouse+macaque | average                              1.22    3.61    3.60
+  mouse+macaque | one line                             1.34    1.34    1.47
+  mouse+macaque | shrunk line                          1.34    1.34    1.47
+  mouse+dog+macaque | nearest in size                  1.25    1.35    2.26
+  mouse+dog+macaque | nearest relative                 1.26    1.78    1.78
+  mouse+dog+macaque | fixed exponent 0.25              1.34    1.25    2.24
+  mouse+dog+macaque | average                          1.20    2.57    2.57
+  mouse+dog+macaque | one line                         1.25    1.24    1.47
+  mouse+dog+macaque | shrunk line                      1.25    1.24    1.47
+  mouse+dog+macaque | line + primate step              1.27    1.28    1.27
+  mouse+dog+marmoset+macaque | nearest in size         1.25    1.35    2.26
+  mouse+dog+marmoset+macaque | nearest relative        1.26    1.78    1.78
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.34    1.25    2.24
+  mouse+dog+marmoset+macaque | average                 1.20    2.83    2.81
+  mouse+dog+marmoset+macaque | one line                1.25    1.24    1.41
+  mouse+dog+marmoset+macaque | shrunk line             1.25    1.24    1.41
+  mouse+dog+marmoset+macaque | line + primate step     1.26    1.26    1.25
+  the rule-perfect limit                               1.17    1.17    1.17
+  shrink chosen on validation worlds: {'mouse+rat': 0.75, 'mouse+dog': 1.0, 'mouse+macaque': 1.0, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+zeta = 0.15          same    size  lineage
+  measure the person                                   1.06    1.06    1.06
+  human tissue in a dish                               1.78    1.77    1.78
+  dish, shift from mouse                               1.15    1.16    1.16
+  carry the mouse number                               1.40    7.39    7.28
+  mouse+rat | nearest in size                          1.40    3.97    3.99
+  mouse+rat | nearest relative                         1.40    3.97    3.99
+  mouse+rat | fixed exponent 0.25                      3.89    1.50    2.25
+  mouse+rat | average                                  1.34    5.37    5.36
+  mouse+rat | one line                                 2.63    2.59    3.12
+  mouse+rat | shrunk line                              1.71    2.44    2.80
+  mouse+dog | nearest in size                          1.40    1.46    2.27
+  mouse+dog | nearest relative                         1.40    1.46    2.27
+  mouse+dog | fixed exponent 0.25                      1.46    1.39    2.23
+  mouse+dog | average                                  1.34    3.08    3.12
+  mouse+dog | one line                                 1.44    1.43    2.23
+  mouse+dog | shrunk line                              1.39    1.48    2.27
+  mouse+macaque | nearest in size                      1.40    1.79    1.81
+  mouse+macaque | nearest relative                     1.40    1.79    1.81
+  mouse+macaque | fixed exponent 0.25                  1.81    1.42    1.41
+  mouse+macaque | average                              1.34    3.61    3.60
+  mouse+macaque | one line                             1.53    1.54    1.63
+  mouse+macaque | shrunk line                          1.45    1.54    1.58
+  mouse+dog+macaque | nearest in size                  1.40    1.46    2.27
+  mouse+dog+macaque | nearest relative                 1.40    1.79    1.81
+  mouse+dog+macaque | fixed exponent 0.25              1.46    1.39    2.23
+  mouse+dog+macaque | average                          1.31    2.58    2.57
+  mouse+dog+macaque | one line                         1.39    1.37    1.55
+  mouse+dog+macaque | shrunk line                      1.39    1.37    1.55
+  mouse+dog+macaque | line + primate step              1.43    1.43    1.42
+  mouse+dog+marmoset+macaque | nearest in size         1.40    1.46    2.27
+  mouse+dog+marmoset+macaque | nearest relative        1.40    1.79    1.81
+  mouse+dog+marmoset+macaque | fixed exponent 0.25     1.46    1.39    2.23
+  mouse+dog+marmoset+macaque | average                 1.30    2.82    2.83
+  mouse+dog+marmoset+macaque | one line                1.38    1.37    1.50
+  mouse+dog+marmoset+macaque | shrunk line             1.38    1.37    1.50
+  mouse+dog+marmoset+macaque | line + primate step     1.41    1.40    1.40
+  the rule-perfect limit                               1.27    1.26    1.26
+  shrink chosen on validation worlds: {'mouse+rat': 0.5, 'mouse+dog': 0.75, 'mouse+macaque': 0.75, 'mouse+dog+macaque': 1.0, 'mouse+dog+marmoset+macaque': 1.0}
+
+SUCCESS LINES, fixed before the final worlds were opened
+S1. zeta 0.05, lineage kind: line + primate step (mouse+dog+macaque) minus each rival
+    mouse+dog+macaque | nearest relative       -0.1938 (95 % t interval -0.1968 to -0.1908)  below 0
+    mouse+dog+macaque | nearest in size        -0.2958 (95 % t interval -0.3007 to -0.2908)  below 0
+    mouse+macaque | one line                   -0.0869 (95 % t interval -0.0908 to -0.0831)  below 0
+    mouse+dog+macaque | one line               -0.1056 (95 % t interval -0.1090 to -0.1023)  below 0
+    reported, no line: minus the fixed exponent from the macaque -0.0119 (95 % t interval -0.0143 to -0.0096)
+    -> YES
+S2. the line through two close species (mouse+rat)
+    size, zeta 0.02: worse than mouse+dog's line    +0.0721 (95 % t interval +0.0697 to +0.0745)  yes
+    size, zeta 0.02: better than carrying the rat   -0.4874 (95 % t interval -0.4940 to -0.4807)  yes
+    size, zeta 0.05: worse than mouse+dog's line    +0.1066 (95 % t interval +0.1032 to +0.1100)  yes
+    size, zeta 0.05: better than carrying the rat   -0.4315 (95 % t interval -0.4379 to -0.4251)  yes
+    size, zeta 0.1: worse than mouse+dog's line    +0.1785 (95 % t interval +0.1718 to +0.1851)  yes
+    size, zeta 0.1: better than carrying the rat   -0.3143 (95 % t interval -0.3235 to -0.3051)  yes
+    size, zeta 0.15: worse than mouse+dog's line    +0.2585 (95 % t interval +0.2487 to +0.2683)  yes
+    size, zeta 0.15: better than carrying the rat   -0.1866 (95 % t interval -0.2003 to -0.1730)  yes
+    same, zeta 0.05: worse than carrying the mouse    +0.1101 (95 % t interval +0.1038 to +0.1164)  yes
+    same, zeta 0.1: worse than carrying the mouse    +0.1867 (95 % t interval +0.1782 to +0.1951)  yes
+    same, zeta 0.15: worse than carrying the mouse    +0.2730 (95 % t interval +0.2611 to +0.2848)  yes
+    -> YES
+S3. formulas against the simulation (log10 error, within 5 %)
+    mouse+rat          lever arm 15.02  zeta 0.02: formula 0.1070, simulated 0.1068  (-0.3 %)
+    mouse+rat          lever arm 15.02  zeta 0.05: formula 0.1636, simulated 0.1641  (+0.3 %)
+    mouse+rat          lever arm 15.02  zeta 0.1: formula 0.2853, simulated 0.2828  (-0.9 %)
+    mouse+rat          lever arm 15.02  zeta 0.15: formula 0.4153, simulated 0.4126  (-0.7 %)
+    mouse+dog          lever arm  1.34  zeta 0.02: formula 0.0345, simulated 0.0347  (+0.5 %)
+    mouse+dog          lever arm  1.34  zeta 0.05: formula 0.0585, simulated 0.0575  (-1.7 %)
+    mouse+dog          lever arm  1.34  zeta 0.1: formula 0.1069, simulated 0.1044  (-2.3 %)
+    mouse+dog          lever arm  1.34  zeta 0.15: formula 0.1573, simulated 0.1542  (-2.0 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.02: formula 0.0287, simulated 0.0288  (+0.3 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.05: formula 0.0510, simulated 0.0499  (-2.1 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.1: formula 0.0945, simulated 0.0929  (-1.7 %)
+    mouse+dog+macaque  lever arm  0.86  zeta 0.15: formula 0.1396, simulated 0.1376  (-1.4 %)
+    corrected dish, zeta_prep 0.02: formula 0.0455, simulated 0.0465  (+2.2 %)
+    corrected dish, zeta_prep 0.05: formula 0.0631, simulated 0.0636  (+0.9 %)
+    -> YES
+S4. lineage kind: line + primate step minus one line (mouse+dog+macaque)
+    zeta 0.02: -0.1279 (95 % t interval -0.1297 to -0.1260)  below 0
+    zeta 0.05: -0.1056 (95 % t interval -0.1090 to -0.1023)  below 0
+    zeta 0.1: -0.0629 (95 % t interval -0.0686 to -0.0571)  below 0
+    zeta 0.15: -0.0380 (95 % t interval -0.0450 to -0.0310)  below 0
+    reported, same kind, zeta 0.02: +0.0047 (95 % t interval +0.0038 to +0.0055)  above 0
+    reported, same kind, zeta 0.05: +0.0056 (95 % t interval +0.0043 to +0.0069)  above 0
+    reported, same kind, zeta 0.1: +0.0095 (95 % t interval +0.0075 to +0.0115)  above 0
+    reported, same kind, zeta 0.15: +0.0135 (95 % t interval +0.0107 to +0.0163)  above 0
+    reported, size kind, zeta 0.02: +0.0040 (95 % t interval +0.0031 to +0.0049)  above 0
+    reported, size kind, zeta 0.05: +0.0075 (95 % t interval +0.0061 to +0.0089)  above 0
+    reported, size kind, zeta 0.1: +0.0131 (95 % t interval +0.0109 to +0.0153)  above 0
+    reported, size kind, zeta 0.15: +0.0184 (95 % t interval +0.0149 to +0.0218)  above 0
+    -> YES
+
+CHECKS (consequences of how the bench is built)
+C1. measuring the person beats every other arm in every world: NO
+C2. the corrected dish beats the raw dish in every world: YES
+C3. no animal rule falls below the rule-perfect limit by more than 0.005: YES
+
+REPORTED AFTER THE FINALS (no line was drawn beforehand; differences in log10)
+    size, zeta 0.02: line + primate step minus the fixed exponent from the macaque -0.0213 (95 % t interval -0.0225 to -0.0201)  below 0
+    size, zeta 0.05: line + primate step minus the fixed exponent from the macaque -0.0102 (95 % t interval -0.0117 to -0.0087)  below 0
+    size, zeta 0.1: line + primate step minus the fixed exponent from the macaque -0.0017 (95 % t interval -0.0039 to +0.0006)  not settled
+    size, zeta 0.15: line + primate step minus the fixed exponent from the macaque +0.0026 (95 % t interval -0.0010 to +0.0061)  not settled
+    lineage, zeta 0.02: line + primate step minus the fixed exponent from the macaque -0.0196 (95 % t interval -0.0214 to -0.0178)  below 0
+    lineage, zeta 0.05: line + primate step minus the fixed exponent from the macaque -0.0119 (95 % t interval -0.0143 to -0.0096)  below 0
+    lineage, zeta 0.1: line + primate step minus the fixed exponent from the macaque -0.0024 (95 % t interval -0.0059 to +0.0010)  not settled
+    lineage, zeta 0.15: line + primate step minus the fixed exponent from the macaque +0.0018 (95 % t interval -0.0031 to +0.0067)  not settled
+    same, zeta 0.02: average (mouse+dog+macaque) minus carry the mouse number -0.0094 (95 % t interval -0.0103 to -0.0085)  below 0
+    same, zeta 0.02: average (mouse+dog+macaque) minus measure the person -0.0026 (95 % t interval -0.0034 to -0.0017)  below 0
+    same, zeta 0.02: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0075 (95 % t interval -0.0085 to -0.0065)  below 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus carry the mouse number -0.0123 (95 % t interval -0.0137 to -0.0109)  below 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus measure the person +0.0182 (95 % t interval +0.0167 to +0.0196)  above 0
+    same, zeta 0.05: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0100 (95 % t interval -0.0115 to -0.0085)  below 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus carry the mouse number -0.0209 (95 % t interval -0.0232 to -0.0185)  below 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus measure the person +0.0554 (95 % t interval +0.0528 to +0.0579)  above 0
+    same, zeta 0.1: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0164 (95 % t interval -0.0189 to -0.0138)  below 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus carry the mouse number -0.0288 (95 % t interval -0.0324 to -0.0251)  below 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus measure the person +0.0939 (95 % t interval +0.0904 to +0.0974)  above 0
+    same, zeta 0.15: average (mouse+dog+macaque) minus mouse+dog+macaque | one line -0.0238 (95 % t interval -0.0270 to -0.0206)  below 0
+    lineage, zeta 0.02: adding a marmoset to the line + primate step -0.0031 (95 % t interval -0.0040 to -0.0023)  below 0
+    lineage, zeta 0.05: adding a marmoset to the line + primate step -0.0030 (95 % t interval -0.0039 to -0.0021)  below 0
+    lineage, zeta 0.1: adding a marmoset to the line + primate step -0.0053 (95 % t interval -0.0073 to -0.0033)  below 0
+    lineage, zeta 0.15: adding a marmoset to the line + primate step -0.0066 (95 % t interval -0.0104 to -0.0029)  below 0
+    size, zeta 0.02: fixed exponent from the rat minus the mouse+rat line +0.0124 (95 % t interval +0.0090 to +0.0158)  above 0
+    size, zeta 0.05: fixed exponent from the rat minus the mouse+rat line -0.0454 (95 % t interval -0.0498 to -0.0411)  below 0
+    size, zeta 0.1: fixed exponent from the rat minus the mouse+rat line -0.1426 (95 % t interval -0.1503 to -0.1349)  below 0
+    size, zeta 0.15: fixed exponent from the rat minus the mouse+rat line -0.2367 (95 % t interval -0.2459 to -0.2276)  below 0
+
+ALL SUCCESS LINES: YES
+
+python
+draws.py
+Copy
+Download
+"""Example quantities for the page's drawings and the bench lab (not the final worlds).
+
+Uses bench.py's generator as it is, on seeds 7170-7181 (never the final seeds 1600-1619):
+  * four example quantities for each kind and each zeta, with every rule's prediction at 70 kg
+    for each design, for the lab (seed 7170 + the kind's number);
+  * thirty quantities of the size kind at zeta = 0.05 for the lever-arm drawing (seed 7181).
+    For these the true rule is subtracted, so a perfect line would lie on zero; the drawing
+    shows the line through mouse + rat and the line through mouse + dog, each minus the rule.
+Writes draws.json.
+"""
+import json
+import sys
+
+import numpy as np
+
+import bench
+
+EXAMPLES = 4
+FAN = 30
+
+
+def fit(x, y):
+    slope, icept = np.polyfit(x, y, 1)
+    return float(icept), float(slope)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    out = {"examples": {}, "fan": [], "fan_x": [float(bench.X[bench.I["mouse"]]), float(bench.X[bench.H])]}
+    for number, kind in enumerate(bench.KINDS):
+        rng = np.random.default_rng(7170 + number)
+        for zeta in bench.ZETAS:
+            body, rb, rd, rule = bench.draw(rng, kind, zeta, 0.05)
+            preds = bench.predictions(rb, rd, None)
+            items = []
+            for q in range(EXAMPLES):
+                lines = {}
+                for dn, names in bench.DESIGNS.items():
+                    ii = [bench.I[s] for s in names]
+                    x, y, p = bench.X[ii], rb[q, ii], bench.P[ii]
+                    lines[dn] = {"one line": fit(x, y)}
+                    if p.sum() >= 1 and (p == 0).sum() >= 2:
+                        c = np.linalg.lstsq(np.c_[np.ones_like(x), x, p], y, rcond=None)[0]
+                        lines[dn]["line + primate step"] = [float(v) for v in c]
+                items.append({
+                    "readings": {s: float(rb[q, bench.I[s]]) for s in bench.NAMES},
+                    "truth": float(body[q, bench.H]),
+                    "predictions": {bench.key(k): float(v[q]) for k, v in preds.items()},
+                    "lines": lines,
+                })
+            out["examples"][f"{kind}|{zeta}"] = items
+    # Lever-arm drawing: the size kind with a = 0 and b = 0.25 for every quantity, so the true rule
+    # is the same line each time; each species gets its own departure and the reading scatter.
+    rng = np.random.default_rng(7181)
+    se = bench.SIGMA / np.sqrt(bench.N_READ)
+    for _ in range(FAN):
+        y = 0.25 * bench.X + rng.normal(0, 0.05, len(bench.X)) + rng.normal(0, se, len(bench.X))
+        row = {}
+        for dn in ["mouse+rat", "mouse+dog"]:
+            ii = [bench.I[s] for s in bench.DESIGNS[dn]]
+            a, b = fit(bench.X[ii], y[ii])
+            row[dn] = [a + b * x - 0.25 * x for x in out["fan_x"]]
+        out["fan"].append(row)
+    with open("draws.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    print(f"{len(out['examples'])} cells of {EXAMPLES} example quantities and {FAN} lever-arm quantities written to draws.json")
+
+
+if __name__ == "__main__":
+    main()
+
+
+The judge prints “C1 … NO” among its checks: that is the failed expectation of section 7, printed as it came out.
+
+Practice
+
+The first, second and fifth need a calculator; the third and fourth need a paragraph each.
+
+1. How sure is “about five times”?
+
+In More and Donelan’s Table 1 the coefficient of force generation, 17.6 ms, has a 95 % interval of “×/÷ 1.4”: it may be 1.4 times larger or smaller. Recompute the whole reflex at 25 g and at 70 kg with the coefficient at each end of that interval, keeping every other part as in section 2. Does the factor between the two sizes move much? Why, or why not?
+
+Hint
+
+Only one of the six parts changes, and it is the largest part at both sizes. Work out its share of the total at each size first.
+
+Solution
+
+With the coefficient at 17.6 ÷ 1.4 = 12.57 ms the totals are 11.95 and 61.06 ms, a factor of 5.11; at 17.6 × 1.4 = 24.64 ms they are 17.72 and 89.28 ms, a factor of 5.04. The totals move by about a quarter, the factor by less than one per cent. Force generation is the largest part at both sizes and grows with nearly the same exponent (0.20) as the whole (0.21), so scaling it changes both totals in almost the same proportion. An uncertain coefficient matters for the deadline itself, much less for the ratio.
+
+2. A cat instead of a dog
+
+Using the body masses of section 4, work out the lever arm, to three decimals, for a design of mouse and cat. Then add one more species, the rat, the marmoset, the macaque or the dog. Which one lowers the lever arm most, and why that one?
+
+Hint
+
+Use the formula of section 5 with logarithms to base 10 of the masses in kilograms, and the person at 70 kg.
+
+Solution
+
+Mouse and cat: 2.764. Adding the rat gives 2.612, the marmoset 2.568, the macaque 1.323 and the dog 0.940. The dog lowers it most because it is the heaviest: it both widens the spread of the species and moves their mean towards the person. The rat and the marmoset sit between mouse and cat and add almost nothing. If the quantity might be set by lineage, the macaque is the better buy even so, because no design without a primate can see the step.
+
+3. A stimulation setting found in rats
+
+A team found the current at which stimulating a spinal nerve root of a rat makes a leg muscle twitch. They ask whether the same setting will work in a person. Choose two complementary models to study the question before any person is involved, and say what each adds. Give one welfare consideration, using the three principles named in section 1. Name one part of the result that would not transfer automatically, and say which kind of quantity it is.
+
+Hint
+
+Think about what the current has to cross to reach the fibres, whether that grows with size, and which measurements could be made without an animal at all.
+
+Solution
+
+One reasonable answer: a larger animal whose roots and surrounding tissue are closer in size to a person’s (a pig or a sheep), to separate what is set by size, and human tissue or a computer model of a human root built from measured anatomy, to see what a primate or a person adds without testing in a person. Welfare: replacement first (can a model of the root and its tissue, or tissue from surgery, answer part of it?), then reduction (fewer animals, by choosing species that spread in size rather than many rats), then refinement (anaesthesia and the least harmful procedure for whatever must be done in animals). What does not transfer automatically: the threshold current depends on the distance from the electrode to the fibres and on the thickness of the tissue around them, which grow with size, so it is set by size and needs a rule, not a copy. Any feeling of the stimulation is about a person and can only be measured in people. Other answers are possible; what makes one good is that each model is chosen for a stated kind of quantity.
+
+4. Grid cells in bats
+
+Section 3 quoted the finding that bats form grid cells without the theta rhythm that work in rats had linked to them. Is the rhythm’s role then “set by lineage” in the sense of this page, or is something else going on? What measurement would tell a shared mechanism from a shared behaviour of cells?
+
+Hint
+
+The page’s three kinds are about how a number carries between species. Ask whether there is a number here, and whether the rats could have been wrong about their own mechanism.
+
+Solution
+
+It is not a number that scales, so none of the three kinds fits exactly; it is closer to “set by lineage” in that one group of species may build the same cells another way. But a second reading is open: the rhythm may never have been necessary, even in rats, and the bat shows that. A test that separates the two removes or blocks the rhythm in the rat itself and asks whether grid cells survive. If they survive, the mechanism was never the rhythm; if they fail in the rat and form in the bat, the two lineages differ. Similar cells alone settle neither.
+
+5. When is the dish good enough?
+
+On the bench, the line with a primate step through mouse, dog and macaque was off by ×1.14 on the lineage kind at ζ = 0.05. Up to what spread ζprep of the species’ own parts of the preparation shift is the dish of human tissue, corrected by the mouse’s shift, at least as good?
+
+Hint
+
+The corrected dish has three readings, each with spread σ/√k = 0.1/√8, and two species’ parts of the shift. Write its variance, turn the factor into a standard deviation with the 0.6745 of section 5, and solve for ζprep.
+
+Solution
+
+The variance is 3σ²/k + 2ζprep². A factor of 1.14 is log10 1.14 = 0.0569, so the standard deviation may be 0.0569 ÷ 0.6745 = 0.0844, a variance of 0.00712. Three readings take 3 × 0.00125 = 0.00375, leaving 0.00337 = 2ζprep², so ζprep may be up to about 0.0410. Above that, the shift varies too much between mouse and person, and three animal species do better.
+
+Further learning
+More and Donelan (2018), Scaling of sensorimotor delays in terrestrial mammals. The whole reflex split by parts across six powers of ten in body mass, with the reasoning behind each exponent.
+Herculano-Houzel (2009), The human brain in numbers: a linearly scaled-up primate brain. How neurons are counted, and why a human brain is a primate brain scaled up rather than a large rodent brain.
+Keifer and Summers (2016), Putting the “biology” back into “neurobiology”. A short case for a wider choice of species.
+Technical references
+
+Read on 26 and 27 December 2026.
+
+More and Donelan (2018), Scaling of sensorimotor delays in terrestrial mammals, Proceedings of the Royal Society B 285:20180613. Table 1, read on the page image: coefficients and exponents of the six component delays of the medial gastrocnemius stretch reflex in terrestrial mammals, and of their sum (31.0 M0.21); running text for the shrew and elephant totals and for nearly constant conduction speed (their previous work). Read from the authors’ laboratory copy.
+Herculano-Houzel (2009), The human brain in numbers: a linearly scaled-up primate brain, Frontiers in Human Neuroscience 3:31. Running text: 86 billion neurons and 1.5 kg (adult male), the fold changes for rodents and primates, the 35 kg rodent brain, the owl monkey, agouti, capuchin and capybara counts. The paper prints no exponents; ours come from its fold changes.
+Haynes, Ulland and Eliceiri (2022), A model of discovery: the role of imaging established and emerging non-mammalian models in neuroscience, Frontiers in Molecular Neuroscience 15:867010. Running text for the worm, fly, zebrafish and mouse counts with the papers they cite; Table 1, read on the page image, for the macaque count and the scores of live imaging, genetics and regeneration.
+Wang, Liu, Yang and colleagues (2025), Dimorphic neural network architecture prioritizes sexual-related behaviors in male Caenorhabditis elegans, eLife 14:RP102309. Introduction: 302 neurons in the hermaphrodite and 385 in the male, from Cook and colleagues (2019).
+Keifer and Summers (2016), Putting the “biology” back into “neurobiology”: the strength of diversity in animal model systems for neuroscience research, Frontiers in Systems Neuroscience 10:69. The shares of rodent studies and the bat grid-cell finding as the review quotes it.
+van der Worp, Howells, Sena, Porritt, Rewell, O’Collins and Macleod (2010), Can animal models of disease reliably inform human studies?, PLoS Medicine 7:e1000245. The differences between animals tested and patients, quoted in section 6.
+NC3Rs, The 3Rs (United Kingdom), with basic and updated definitions; the updated ones dated November 2026.
+Tried and not opened: the 2024 whole-brain map of the adult fly (the publisher’s pages and two repository copies did not serve it). Nothing on this page is taken from it.
+Readiness and next study
+
+You can now say what a worm, a fly, a zebrafish, a mouse, a macaque and a dish of human tissue can each be asked, and why the choice is also an ethical one. You can sort a number into the three kinds and carry it by its kind: as it is, by a size rule (part by part for a sum), or with a step for a lineage. You can name the simple rivals with their scores at ζ = 0.05 on our bench: the plain average (the best animal rule for the same-everywhere kind, ×1.10, and at ζ = 0.02 better than measuring the person), carrying the mouse number (×1.13 for the same-everywhere kind, ×7.27 off for size), the nearest in size and the nearest relative (each good only for its own kind), and the fixed exponent from a relative (×1.17 on size and ×1.17 on lineage, within a few hundredths of the line with a primate step, and not settled against it at ζ = 0.10 and 0.15); and measuring the person, which wins wherever species differ by more than a measurement scatters. You can compute a lever arm, and explain why a mouse and a rat are a poor pair for a large target. And you can write a translation argument as a chain whose links each name the measurement that would test them.
+
+In one line: carry a number by its kind, choose species that can tell the kinds apart, and measure the target itself whenever that can be done without harm.
+
+Lessons that continue from here: Responsible Animal, Human-Tissue and Preclinical Neural Research for the rules behind the three principles and for how a literature of animal results is pooled; Non-Human Primate Electrophysiology and Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation for what the macaque and the mouse are used to measure; Neural Tissue Engineering, Organoids and Biohybrid Interfaces for human tissue grown in a dish; Whole-Brain Emulation & Connectomics for the wiring maps of the worm and the fly; and Neural Engineering Capstone: Translation and Participatory Design Dossier, where a translation argument is written in full. For what comes before: Neural Engineering: From Biological Questions to Engineered Systems, Plasticity, Sensory Systems & Motor Systems and Neural Development, Injury and Repair as Engineering Constraints.

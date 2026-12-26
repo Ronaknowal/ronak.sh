@@ -1,0 +1,252 @@
+
+=== b=0.07  p_pub=0.1
+  delta=0.0  share of animals in drawer 0.69
+    pool_published                   mean est +0.141  med|err| 0.145  go 0.183  none 0
+    largest_study                    mean est +0.173  med|err| 0.296  go 0.137  none 0
+    checklist_only                   mean est +0.063  med|err| 0.197  go 0.037  none 2
+    random_same_size_as_checklist    mean est +0.157  med|err| 0.241  go 0.073  none 2
+    registered_only                  mean est +0.043  med|err| 0.110  go 0.053  none 0
+    random_same_size_as_registered   mean est +0.139  med|err| 0.157  go 0.107  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.217  med|err| 0.866  go 0.033  none 0
+    trim_fill_published              mean est +0.121  med|err| 0.137  go 0.143  none 0
+    drawer_opened                    mean est +0.056  med|err| 0.062  go 0.080  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.042  go 0.010  none 0
+  delta=0.3  share of animals in drawer 0.64
+    pool_published                   mean est +0.542  med|err| 0.242  go 0.963  none 0
+    largest_study                    mean est +0.568  med|err| 0.387  go 0.337  none 0
+    checklist_only                   mean est +0.467  med|err| 0.224  go 0.357  none 1
+    random_same_size_as_checklist    mean est +0.547  med|err| 0.279  go 0.507  none 1
+    registered_only                  mean est +0.343  med|err| 0.110  go 0.553  none 0
+    random_same_size_as_registered   mean est +0.552  med|err| 0.244  go 0.860  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.640  med|err| 0.831  go 0.083  none 0
+    trim_fill_published              mean est +0.511  med|err| 0.215  go 0.943  none 0
+    drawer_opened                    mean est +0.356  med|err| 0.062  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.301  med|err| 0.043  go 0.987  none 0
+
+=== b=0.07  p_pub=0.3
+  delta=0.0  share of animals in drawer 0.54
+    pool_published                   mean est +0.106  med|err| 0.114  go 0.137  none 0
+    largest_study                    mean est +0.131  med|err| 0.292  go 0.097  none 0
+    checklist_only                   mean est +0.040  med|err| 0.148  go 0.023  none 2
+    random_same_size_as_checklist    mean est +0.082  med|err| 0.156  go 0.047  none 2
+    registered_only                  mean est +0.043  med|err| 0.110  go 0.053  none 0
+    random_same_size_as_registered   mean est +0.103  med|err| 0.131  go 0.053  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.177  med|err| 0.632  go 0.037  none 0
+    trim_fill_published              mean est +0.084  med|err| 0.113  go 0.090  none 0
+    drawer_opened                    mean est +0.056  med|err| 0.062  go 0.080  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.043  go 0.013  none 0
+  delta=0.3  share of animals in drawer 0.50
+    pool_published                   mean est +0.465  med|err| 0.165  go 0.990  none 0
+    largest_study                    mean est +0.484  med|err| 0.348  go 0.243  none 0
+    checklist_only                   mean est +0.401  med|err| 0.155  go 0.413  none 1
+    random_same_size_as_checklist    mean est +0.453  med|err| 0.184  go 0.510  none 1
+    registered_only                  mean est +0.343  med|err| 0.110  go 0.553  none 0
+    random_same_size_as_registered   mean est +0.469  med|err| 0.190  go 0.763  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.546  med|err| 0.649  go 0.090  none 0
+    trim_fill_published              mean est +0.440  med|err| 0.154  go 0.973  none 0
+    drawer_opened                    mean est +0.356  med|err| 0.062  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.300  med|err| 0.044  go 0.990  none 0
+
+=== b=0.07  p_pub=1.0
+  delta=0.0  share of animals in drawer 0.00
+    pool_published                   mean est +0.056  med|err| 0.062  go 0.080  none 0
+    largest_study                    mean est +0.062  med|err| 0.303  go 0.043  none 0
+    checklist_only                   mean est +0.001  med|err| 0.085  go 0.013  none 0
+    random_same_size_as_checklist    mean est +0.069  med|err| 0.101  go 0.047  none 0
+    registered_only                  mean est +0.043  med|err| 0.110  go 0.053  none 0
+    random_same_size_as_registered   mean est +0.054  med|err| 0.103  go 0.060  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.075  med|err| 0.360  go 0.037  none 0
+    trim_fill_published              mean est +0.018  med|err| 0.062  go 0.047  none 0
+    drawer_opened                    mean est +0.056  med|err| 0.062  go 0.080  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est -0.002  med|err| 0.046  go 0.020  none 0
+  delta=0.3  share of animals in drawer 0.00
+    pool_published                   mean est +0.356  med|err| 0.062  go 1.000  none 0
+    largest_study                    mean est +0.362  med|err| 0.304  go 0.123  none 0
+    checklist_only                   mean est +0.301  med|err| 0.085  go 0.553  none 0
+    random_same_size_as_checklist    mean est +0.369  med|err| 0.101  go 0.693  none 0
+    registered_only                  mean est +0.343  med|err| 0.110  go 0.553  none 0
+    random_same_size_as_registered   mean est +0.354  med|err| 0.103  go 0.557  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.375  med|err| 0.362  go 0.107  none 0
+    trim_fill_published              mean est +0.318  med|err| 0.062  go 0.963  none 0
+    drawer_opened                    mean est +0.356  med|err| 0.062  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.298  med|err| 0.046  go 0.993  none 0
+
+=== b=0.16  p_pub=0.1
+  delta=0.0  share of animals in drawer 0.69
+    pool_published                   mean est +0.229  med|err| 0.225  go 0.347  none 0
+    largest_study                    mean est +0.258  med|err| 0.314  go 0.160  none 0
+    checklist_only                   mean est +0.063  med|err| 0.197  go 0.037  none 2
+    random_same_size_as_checklist    mean est +0.236  med|err| 0.269  go 0.120  none 2
+    registered_only                  mean est +0.110  med|err| 0.131  go 0.090  none 0
+    random_same_size_as_registered   mean est +0.233  med|err| 0.233  go 0.250  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.340  med|err| 0.871  go 0.050  none 0
+    trim_fill_published              mean est +0.206  med|err| 0.205  go 0.293  none 0
+    drawer_opened                    mean est +0.123  med|err| 0.125  go 0.413  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.042  go 0.010  none 0
+  delta=0.3  share of animals in drawer 0.62
+    pool_published                   mean est +0.631  med|err| 0.330  go 0.997  none 0
+    largest_study                    mean est +0.664  med|err| 0.413  go 0.407  none 0
+    checklist_only                   mean est +0.467  med|err| 0.224  go 0.357  none 1
+    random_same_size_as_checklist    mean est +0.638  med|err| 0.371  go 0.603  none 1
+    registered_only                  mean est +0.410  med|err| 0.131  go 0.690  none 0
+    random_same_size_as_registered   mean est +0.645  med|err| 0.345  go 0.943  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.678  med|err| 0.798  go 0.083  none 0
+    trim_fill_published              mean est +0.596  med|err| 0.295  go 0.990  none 0
+    drawer_opened                    mean est +0.423  med|err| 0.125  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.301  med|err| 0.043  go 0.987  none 0
+
+=== b=0.16  p_pub=0.3
+  delta=0.0  share of animals in drawer 0.54
+    pool_published                   mean est +0.184  med|err| 0.187  go 0.357  none 0
+    largest_study                    mean est +0.209  med|err| 0.310  go 0.117  none 0
+    checklist_only                   mean est +0.040  med|err| 0.148  go 0.023  none 2
+    random_same_size_as_checklist    mean est +0.168  med|err| 0.175  go 0.093  none 2
+    registered_only                  mean est +0.110  med|err| 0.131  go 0.090  none 0
+    random_same_size_as_registered   mean est +0.189  med|err| 0.198  go 0.173  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.274  med|err| 0.631  go 0.033  none 0
+    trim_fill_published              mean est +0.162  med|err| 0.175  go 0.313  none 0
+    drawer_opened                    mean est +0.123  med|err| 0.125  go 0.413  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.043  go 0.013  none 0
+  delta=0.3  share of animals in drawer 0.49
+    pool_published                   mean est +0.547  med|err| 0.248  go 0.997  none 0
+    largest_study                    mean est +0.573  med|err| 0.358  go 0.293  none 0
+    checklist_only                   mean est +0.401  med|err| 0.155  go 0.413  none 1
+    random_same_size_as_checklist    mean est +0.541  med|err| 0.264  go 0.663  none 1
+    registered_only                  mean est +0.410  med|err| 0.131  go 0.690  none 0
+    random_same_size_as_registered   mean est +0.554  med|err| 0.248  go 0.867  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.606  med|err| 0.689  go 0.100  none 0
+    trim_fill_published              mean est +0.521  med|err| 0.232  go 0.993  none 0
+    drawer_opened                    mean est +0.423  med|err| 0.125  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.300  med|err| 0.044  go 0.990  none 0
+
+=== b=0.16  p_pub=1.0
+  delta=0.0  share of animals in drawer 0.00
+    pool_published                   mean est +0.123  med|err| 0.125  go 0.413  none 0
+    largest_study                    mean est +0.126  med|err| 0.303  go 0.053  none 0
+    checklist_only                   mean est +0.001  med|err| 0.085  go 0.013  none 0
+    random_same_size_as_checklist    mean est +0.136  med|err| 0.146  go 0.120  none 0
+    registered_only                  mean est +0.110  med|err| 0.131  go 0.090  none 0
+    random_same_size_as_registered   mean est +0.121  med|err| 0.132  go 0.117  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.145  med|err| 0.372  go 0.040  none 0
+    trim_fill_published              mean est +0.086  med|err| 0.102  go 0.283  none 0
+    drawer_opened                    mean est +0.123  med|err| 0.125  go 0.413  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est -0.002  med|err| 0.046  go 0.020  none 0
+  delta=0.3  share of animals in drawer 0.00
+    pool_published                   mean est +0.423  med|err| 0.125  go 1.000  none 0
+    largest_study                    mean est +0.426  med|err| 0.306  go 0.137  none 0
+    checklist_only                   mean est +0.301  med|err| 0.085  go 0.553  none 0
+    random_same_size_as_checklist    mean est +0.437  med|err| 0.146  go 0.850  none 0
+    registered_only                  mean est +0.410  med|err| 0.131  go 0.690  none 0
+    random_same_size_as_registered   mean est +0.421  med|err| 0.132  go 0.703  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.445  med|err| 0.374  go 0.113  none 0
+    trim_fill_published              mean est +0.385  med|err| 0.103  go 0.997  none 0
+    drawer_opened                    mean est +0.423  med|err| 0.125  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.298  med|err| 0.046  go 0.993  none 0
+
+=== b=0.3  p_pub=0.1
+  delta=0.0  share of animals in drawer 0.67
+    pool_published                   mean est +0.379  med|err| 0.365  go 0.780  none 0
+    largest_study                    mean est +0.406  med|err| 0.388  go 0.240  none 0
+    checklist_only                   mean est +0.063  med|err| 0.197  go 0.037  none 2
+    random_same_size_as_checklist    mean est +0.368  med|err| 0.394  go 0.243  none 2
+    registered_only                  mean est +0.215  med|err| 0.212  go 0.257  none 0
+    random_same_size_as_registered   mean est +0.384  med|err| 0.379  go 0.537  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.506  med|err| 0.939  go 0.060  none 0
+    trim_fill_published              mean est +0.351  med|err| 0.357  go 0.713  none 0
+    drawer_opened                    mean est +0.228  med|err| 0.231  go 0.903  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.042  go 0.010  none 0
+  delta=0.3  share of animals in drawer 0.58
+    pool_published                   mean est +0.767  med|err| 0.465  go 1.000  none 0
+    largest_study                    mean est +0.784  med|err| 0.588  go 0.500  none 0
+    checklist_only                   mean est +0.467  med|err| 0.224  go 0.357  none 1
+    random_same_size_as_checklist    mean est +0.774  med|err| 0.485  go 0.737  none 1
+    registered_only                  mean est +0.515  med|err| 0.212  go 0.843  none 0
+    random_same_size_as_registered   mean est +0.766  med|err| 0.472  go 0.980  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.755  med|err| 0.739  go 0.087  none 0
+    trim_fill_published              mean est +0.723  med|err| 0.427  go 1.000  none 0
+    drawer_opened                    mean est +0.528  med|err| 0.232  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.301  med|err| 0.043  go 0.987  none 0
+
+=== b=0.3  p_pub=0.3
+  delta=0.0  share of animals in drawer 0.52
+    pool_published                   mean est +0.316  med|err| 0.312  go 0.837  none 0
+    largest_study                    mean est +0.347  med|err| 0.384  go 0.177  none 0
+    checklist_only                   mean est +0.040  med|err| 0.148  go 0.023  none 2
+    random_same_size_as_checklist    mean est +0.299  med|err| 0.298  go 0.223  none 2
+    registered_only                  mean est +0.215  med|err| 0.212  go 0.257  none 0
+    random_same_size_as_registered   mean est +0.320  med|err| 0.339  go 0.457  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.421  med|err| 0.743  go 0.043  none 0
+    trim_fill_published              mean est +0.294  med|err| 0.302  go 0.773  none 0
+    drawer_opened                    mean est +0.228  med|err| 0.231  go 0.903  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est +0.001  med|err| 0.043  go 0.013  none 0
+  delta=0.3  share of animals in drawer 0.46
+    pool_published                   mean est +0.675  med|err| 0.374  go 1.000  none 0
+    largest_study                    mean est +0.696  med|err| 0.454  go 0.393  none 0
+    checklist_only                   mean est +0.401  med|err| 0.155  go 0.413  none 1
+    random_same_size_as_checklist    mean est +0.674  med|err| 0.394  go 0.823  none 1
+    registered_only                  mean est +0.515  med|err| 0.212  go 0.843  none 0
+    random_same_size_as_registered   mean est +0.681  med|err| 0.388  go 0.940  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.717  med|err| 0.753  go 0.120  none 0
+    trim_fill_published              mean est +0.640  med|err| 0.350  go 0.997  none 0
+    drawer_opened                    mean est +0.528  med|err| 0.232  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.300  med|err| 0.044  go 0.990  none 0
+
+=== b=0.3  p_pub=1.0
+  delta=0.0  share of animals in drawer 0.00
+    pool_published                   mean est +0.228  med|err| 0.231  go 0.903  none 0
+    largest_study                    mean est +0.227  med|err| 0.329  go 0.100  none 0
+    checklist_only                   mean est +0.001  med|err| 0.085  go 0.013  none 0
+    random_same_size_as_checklist    mean est +0.242  med|err| 0.248  go 0.360  none 0
+    registered_only                  mean est +0.215  med|err| 0.212  go 0.257  none 0
+    random_same_size_as_registered   mean est +0.225  med|err| 0.221  go 0.283  none 0
+    checklist_and_registered         mean est -0.012  med|err| 0.214  go 0.020  none 13
+    pet_published                    mean est +0.253  med|err| 0.382  go 0.073  none 0
+    trim_fill_published              mean est +0.189  med|err| 0.197  go 0.740  none 0
+    drawer_opened                    mean est +0.228  med|err| 0.231  go 0.903  none 0
+    zero                             mean est +0.000  med|err| 0.000  go 0.000  none 0
+    limit                            mean est -0.002  med|err| 0.046  go 0.020  none 0
+  delta=0.3  share of animals in drawer 0.00
+    pool_published                   mean est +0.528  med|err| 0.232  go 1.000  none 0
+    largest_study                    mean est +0.527  med|err| 0.330  go 0.220  none 0
+    checklist_only                   mean est +0.301  med|err| 0.085  go 0.553  none 0
+    random_same_size_as_checklist    mean est +0.542  med|err| 0.248  go 0.970  none 0
+    registered_only                  mean est +0.515  med|err| 0.212  go 0.843  none 0
+    random_same_size_as_registered   mean est +0.525  med|err| 0.221  go 0.857  none 0
+    checklist_and_registered         mean est +0.288  med|err| 0.215  go 0.127  none 13
+    pet_published                    mean est +0.553  med|err| 0.383  go 0.133  none 0
+    trim_fill_published              mean est +0.489  med|err| 0.196  go 1.000  none 0
+    drawer_opened                    mean est +0.528  med|err| 0.232  go 1.000  none 0
+    zero                             mean est +0.000  med|err| 0.300  go 0.000  none 0
+    limit                            mean est +0.298  med|err| 0.046  go 0.993  none 0

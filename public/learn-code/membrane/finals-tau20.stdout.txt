@@ -1,0 +1,5 @@
+tau_m 20 ms  base 1.369 gL  big 697/720  label rule 0.552  rest test 0.861  mark rule 0.861  moment rule 0.924  two-case rule 0.887  smoothed pull (told the input) 0.973  smoothed pull (from a recording) 0.973
+   boundary at 0 ms: [-52.43 -52.39 -52.31 -52.16]  at -37.5 ms: [-62.72 -62.25 -61.4  -60.06]
+   GHK shift by onset (strength 1.4): [0.179 0.202 0.222 0.234 0.246 0.242 0.222 0.139 0.008]
+   cpu so far 211 s
+cpu 211 s

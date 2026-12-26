@@ -175,7 +175,7 @@ export default {
 
 <DecadeLab />
 
-<Prose><strong>The charge is a floor.</strong> This sphere and this swing need at least {pC} pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more is not given here; <a href={membrane}>Membrane Biophysics</a> takes that up.</Prose>
+<Prose><strong>The charge is a floor.</strong> This sphere and this swing need at least {pC} pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more is not given here: <a href={membrane}>Membrane Biophysics</a> shows the same overlap of currents at rest, and <a href={hh}>Hodgkin-Huxley &amp; Leaky Integrate-and-Fire Models</a> takes up the spike.</Prose>
 
 <Prose>The count of channel openings is <strong>not</strong> a floor. It is the charge divided by what one opening carries, and that depends on the driving force we assumed:</Prose>
 

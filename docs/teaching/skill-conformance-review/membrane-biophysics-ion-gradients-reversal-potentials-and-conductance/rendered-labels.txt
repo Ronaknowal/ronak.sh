@@ -1,0 +1,94 @@
+A canal lock and the membrane circuit it stands for. Top: a chamber in the middle joined by pipes with valves to three basins at fixed levels: a low basin on the left marked potassium, a side basin a little below the chamber's level marked chloride, and a high basin on the right marked sodium. A mark on the chamber wall stands above the water. Bottom: the same as a circuit between inside and outside: a capacitor, and three branches each with a battery and a resistor, for potassium, chloride and sodium.
+chamber = the cell
+level = V
+the mark
+K basin
+Cl basin
+Na basin
+valves = conductances
+inside
+outside
+C
+g K
+E K
+g Cl
+E Cl
+g Na
+E Na
+
+A membrane open only to potassium. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds 4.59 million ions out of 353 billion potassium ions inside.
+inside
+outside
+−
++
+−
++
+−
++
+−
++
+−
++
+diffusion
+electric pull
+charge film: 4.59 million ions
+potassium inside: 353 billion
+
+Two vertical millivolt scales from minus 95 to minus 45, one at 20 degrees Celsius and one at 37. At 20 degrees E K is −84.2 mV and E Cl −71.8 mV; at 37 degrees E K is −89.1 mV and E Cl −75.9 mV. Rest at minus 65 and the mark at minus 50 are dashed lines across both. E Na lies far above the scale: 67.6 mV at 20 degrees and 71.5 mV at 37.
+E Na lies far above this scale:
++67.6 at 20 °C, +71.5 at 37 °C
+rest −65
+mark −50
+20 °C
+E K −84.2
+E Cl −71.8
+37 °C
+E K −89.1
+E Cl −75.9
+both scales −95 to −45 mV
+
+Current against membrane voltage for potassium and for sodium, from minus 100 to plus 80 millivolts. Each ion has a straight line and a curved GHK line; both cross zero at the ion's reversal potential and have the same slope at minus 65 millivolts. Away from minus 65 they part: the potassium curve bends upward at positive voltages, the sodium curve flattens.
+voltage, −100 to +80 mV
+up: outward current
+−65
+
+Voltage above rest against time after a small steady current is switched on. With the leak alone the voltage rises towards 4 millivolts with a time constant of 10 milliseconds. With a shunt equal to the leak added, it rises towards 2 millivolts with a time constant of 5 milliseconds: half as high, twice as fast.
+4 mV
+2 mV
+5
+10
+ms after switching on
+
+The same brief input with and without the channel held open. Without: the voltage starts at minus 65 and peaks at −53.8 millivolts. With the channel at −65 millivolts and 1.0 times the leak: it starts at −65.0 and peaks at −56.3.
+−75
+−50
+−40
+input
+85 ms shown; voltage in mV
+
+A map of the opening's effect. Across: when the opening starts, from 37.5 milliseconds before the input to 2.5 after. Up: the opening's reversal potential, from about minus 84 to minus 36 millivolts. Steel cells: the opening makes the mark harder to reach; orange cells: easier. A solid white line, the true boundary, runs from about minus 61 millivolts at the left to about minus 50 at the right. A dashed red line at minus 50 is the mark rule, a dashed grey line at minus 65 the rest test.
+−80
+−65
+−50
+−40
+−35
+−20
+−5
+opening’s onset, ms; input at 0
+
+The input that just reaches the mark without the opening, given again with an opening at −63.75 millivolts starting −2.5 milliseconds from the input. With the opening the voltage peaks at −53.4 millivolts.
+−80
+−50
+−40
+input
+85 ms shown; voltage in mV
+
+The map of section 7 with the chosen cell outlined: E c −63.75 millivolts, onset −2.5 milliseconds.
+−80
+−65
+−50
+−40
+−35
+−20
+−5
+opening’s onset, ms; input at 0

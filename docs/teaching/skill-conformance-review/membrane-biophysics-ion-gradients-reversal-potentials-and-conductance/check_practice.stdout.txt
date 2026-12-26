@@ -1,0 +1,6 @@
+1. E_K -89.1 -> -70.5 mV (moves 18.5); GHK rest -65.2 -> -56.1 mV (moves 9.1)
+2. E_Ca = 132.3 mV; 30.77 mV per factor of ten
+3. C = 100 pF; R_in -> 133.3 MOhm; tau -> 13.33 ms; steady effect divided by 1.50
+4. onset -30 ms: natural-log effect -0.070, factor 0.933 -> helps
+4. onset +0 ms: natural-log effect +0.105, factor 1.110 -> hinders
+4. boundary in this cell: -59.42 mV at -30 ms, -48.30 mV at 0 ms

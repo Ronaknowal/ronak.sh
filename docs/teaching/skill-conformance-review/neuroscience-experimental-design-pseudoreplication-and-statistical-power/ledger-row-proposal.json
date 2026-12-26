@@ -1,0 +1,45 @@
+{
+  "topicId": "neuroscience-experimental-design-pseudoreplication-and-statistical-power",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neuroscience-experimental-design-pseudoreplication-and-statistical-power/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:31:37.529247+00:00",
+      "manuscript": "src/learn/data/topics/expdesign.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/expdesign-reading-flow/ExpdesignFigures.jsx",
+      "files": {
+        "src/learn/data/topics/expdesign.jsx": "4c968fee804653cb92a2c9d1ab4e19a89ff07fd1de9e0552fe7ef5267faabff0",
+        "src/learn/components/lesson-labs/expdesign-reading-flow/ExpdesignShared.jsx": "e723a09aeff91e1f0c5286c7fd66e89d3fe68b41f8e55725b30e40426818e39f",
+        "src/learn/components/lesson-labs/expdesign-reading-flow/ExpdesignFigures.jsx": "284c82f4376cd353275a8a54f6604c95e777666d188296d50a3210542f5a173d",
+        "src/learn/components/lesson-labs/expdesign-reading-flow/ExpdesignLabs.jsx": "64f80d45ff46aa67d2b3560122e56c47ac488443f715f10ef339c89a6ee6579f",
+        "src/learn/components/lesson-labs/expdesign-reading-flow/xdes-reader.css": "cc80880d6da63b8b13813c24e278336b1feb2b915f5b9110ab07c52b53668e49",
+        "src/learn/data/expdesign-results.js": "e0b17af0c981c67ac90c0abda2934363156e16217eeaf9d9b723b7d4d8bbf137",
+        "public/learn-code/expdesign/README.md": "56ed53853cdb92174d936430179714981a812cf4852ab545cf0bb6b6cd026fd3",
+        "public/learn-code/expdesign/data-provenance.md": "2416087fd49e51c7fc031a22ece177aa8259bfd773fb9483c948aec6f84e30c8",
+        "public/learn-code/expdesign/finals.py": "79e69ef2f7607a6723be7af982fae47f5c925b817e2ffdbda1133f951e9af0f1",
+        "public/learn-code/expdesign/runs/F1.json": "263ec4e2bc3d0cf7406c2e3e980e05e7d81823eea8dac6b0dab61688041e5b9e",
+        "public/learn-code/expdesign/runs/F1.stdout.txt": "a694498869c7178fc760921da9839a3300bdb7d3d8a02f646c27cabc0582ba93",
+        "public/learn-code/expdesign/runs/F2.json": "874bc0e27d125d167fd2e7f7ac87a962155c770c1e8b064bba75a2c4ded8b1f7",
+        "public/learn-code/expdesign/runs/F2.stdout.txt": "3633396488626dd589993ff99201a360c5d880c73482c8e12ce01ad5e0e12c2a",
+        "public/learn-code/expdesign/runs/F3.json": "ab4787b0683e75b7f9f6eac151c25b1883c22d846d9465d0007d37f827e48c75",
+        "public/learn-code/expdesign/runs/F3.stdout.txt": "f95aca4dcab2bc2daf1aa3b75c584c76dfd0915db2af6c0345fdb3120d327b67",
+        "public/learn-code/expdesign/runs/F4.json": "932aeb8cf0e6cd839f1eead1fc86833d47643cd4aa17a2dc55140c227dc0a23d",
+        "public/learn-code/expdesign/runs/F4.stdout.txt": "42f553eefba629ea8a2fdf4cea361629bf10ead3daf303080bb8b5f583644769",
+        "public/learn-code/expdesign/runs/F5-anchor.json": "01c20ff71cda1b28d95d9561c8c49806c3984af8f67002aaef4278f988f7a8bf",
+        "public/learn-code/expdesign/runs/F5.json": "890c643eb67657e29639c20b200edb457693152601f122a5368a4cf85f976b71",
+        "public/learn-code/expdesign/runs/F5.stdout.txt": "28bfa7fcf01966625b49b27f96fe35d444a9ecfecfe742ffdc84705bc0a147fe",
+        "public/learn-code/expdesign/runs/F6.json": "a5980d0853ebba18c0308aeb36cd7c58236ab3c01f4aa855f32b8d31a2f5f8a6",
+        "public/learn-code/expdesign/runs/F6.stdout.txt": "fb1a189d5bdb77ba59d4b5d0714bf7cebc312f64d9d09c08a2c7600146ddb712",
+        "public/learn-code/expdesign/study.py": "221e0d6b3e5404bbc1ff0bbc095adea900d3b0792f7ff18b102bbe06d62a6964",
+        "public/learn-code/expdesign/study.stdout.txt": "5644aa9b2cbd51f9cbadfd9e455468d307872f7f86ddf6211030af1f8a371ebf",
+        "public/learn-code/expdesign/world.py": "33b5f73207b21e26c6641893e841000988e7dc8a797335a3c11a60a06138b4c2"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

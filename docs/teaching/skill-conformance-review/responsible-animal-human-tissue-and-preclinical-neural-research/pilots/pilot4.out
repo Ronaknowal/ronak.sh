@@ -1,0 +1,256 @@
+
+== q=0.25 b=0.0 p=0.1  drawer studies 0.703/0.663 animals 0.703/0.661 median published 18/20
+   pool_published                   0.088  0.900
+   adjust_by_published_bias         0.016  0.710
+   checklist_only                   0.040  0.402
+   random_same_size_as_checklist    0.050  0.394
+   registered_only                  0.024  0.456
+   random_same_size_as_registered   0.074  0.728
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.070  0.858
+   precision_effect_published       0.022  0.056
+   largest_study                    0.110  0.306
+   say_no                           0.000  0.000
+   drawer_opened                    0.020  0.986
+   limit                            0.008  0.992
+   bar20                            0.004  0.512
+
+== q=0.25 b=0.07 p=0.1  drawer studies 0.699/0.651 animals 0.699/0.649 median published 18/21
+   pool_published                   0.172  0.968
+   adjust_by_published_bias         0.042  0.856
+   checklist_only                   0.040  0.402
+   random_same_size_as_checklist    0.088  0.488
+   registered_only                  0.062  0.578
+   random_same_size_as_registered   0.138  0.848
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.150  0.942
+   precision_effect_published       0.028  0.064
+   largest_study                    0.142  0.356
+   say_no                           0.000  0.000
+   drawer_opened                    0.118  0.998
+   limit                            0.008  0.992
+   bar20                            0.010  0.714
+
+== q=0.25 b=0.16 p=0.1  drawer studies 0.690/0.632 animals 0.690/0.629 median published 19/22
+   pool_published                   0.376  0.996
+   adjust_by_published_bias         0.138  0.954
+   checklist_only                   0.040  0.402
+   random_same_size_as_checklist    0.114  0.602
+   registered_only                  0.138  0.728
+   random_same_size_as_registered   0.292  0.924
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.324  0.976
+   precision_effect_published       0.040  0.066
+   largest_study                    0.182  0.432
+   say_no                           0.000  0.000
+   drawer_opened                    0.390  1.000
+   limit                            0.008  0.992
+   bar20                            0.054  0.884
+
+== q=0.25 b=0.3 p=0.1  drawer studies 0.673/0.596 animals 0.672/0.591 median published 20/24
+   pool_published                   0.774  1.000
+   adjust_by_published_bias         0.454  0.998
+   checklist_only                   0.040  0.402
+   random_same_size_as_checklist    0.254  0.750
+   registered_only                  0.284  0.862
+   random_same_size_as_registered   0.564  0.980
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.698  1.000
+   precision_effect_published       0.044  0.096
+   largest_study                    0.266  0.536
+   say_no                           0.000  0.000
+   drawer_opened                    0.878  1.000
+   limit                            0.008  0.992
+   bar20                            0.248  0.988
+
+== q=0.25 b=0.16 p=0.8  drawer studies 0.154/0.141 animals 0.155/0.141 median published 51/52
+   pool_published                   0.392  1.000
+   adjust_by_published_bias         0.032  0.982
+   checklist_only                   0.014  0.520
+   random_same_size_as_checklist    0.142  0.758
+   registered_only                  0.138  0.728
+   random_same_size_as_registered   0.098  0.742
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.312  0.982
+   precision_effect_published       0.034  0.092
+   largest_study                    0.054  0.168
+   say_no                           0.000  0.000
+   drawer_opened                    0.390  1.000
+   limit                            0.018  0.994
+   bar20                            0.002  0.872
+
+== q=0.25 b=0.3 p=0.8  drawer studies 0.151/0.134 animals 0.151/0.133 median published 51/52
+   pool_published                   0.850  1.000
+   adjust_by_published_bias         0.338  1.000
+   checklist_only                   0.014  0.520
+   random_same_size_as_checklist    0.308  0.898
+   registered_only                  0.284  0.862
+   random_same_size_as_registered   0.270  0.884
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.714  1.000
+   precision_effect_published       0.046  0.130
+   largest_study                    0.080  0.248
+   say_no                           0.000  0.000
+   drawer_opened                    0.878  1.000
+   limit                            0.018  0.994
+   bar20                            0.072  0.992
+
+== q=0.25 b=0.16 p=0.6  drawer studies 0.305/0.279 animals 0.305/0.279 median published 42/43
+   pool_published                   0.394  1.000
+   adjust_by_published_bias         0.036  0.982
+   checklist_only                   0.014  0.488
+   random_same_size_as_checklist    0.112  0.738
+   registered_only                  0.138  0.728
+   random_same_size_as_registered   0.118  0.774
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.302  0.988
+   precision_effect_published       0.048  0.084
+   largest_study                    0.076  0.228
+   say_no                           0.000  0.000
+   drawer_opened                    0.390  1.000
+   limit                            0.018  0.994
+   bar20                            0.002  0.872
+
+== q=0.25 b=0.16 p=0.9  drawer studies 0.078/0.072 animals 0.078/0.072 median published 55/56
+   pool_published                   0.396  1.000
+   adjust_by_published_bias         0.026  0.984
+   checklist_only                   0.012  0.528
+   random_same_size_as_checklist    0.118  0.816
+   registered_only                  0.138  0.728
+   random_same_size_as_registered   0.106  0.712
+   checklist_and_registered         0.020  0.138
+   trim_fill_published              0.314  0.984
+   precision_effect_published       0.038  0.112
+   largest_study                    0.052  0.158
+   say_no                           0.000  0.000
+   drawer_opened                    0.390  1.000
+   limit                            0.024  0.994
+   bar20                            0.002  0.868
+
+== q=0.1 b=0.0 p=0.1  drawer studies 0.703/0.663 animals 0.703/0.661 median published 18/20
+   pool_published                   0.088  0.900
+   adjust_by_published_bias         0.008  0.658
+   checklist_only                   0.052  0.238
+   random_same_size_as_checklist    0.056  0.244
+   registered_only                  0.024  0.456
+   random_same_size_as_registered   0.086  0.688
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.070  0.858
+   precision_effect_published       0.022  0.056
+   largest_study                    0.110  0.306
+   say_no                           0.000  0.000
+   drawer_opened                    0.020  0.986
+   limit                            0.012  0.992
+   bar20                            0.004  0.512
+
+== q=0.1 b=0.07 p=0.1  drawer studies 0.698/0.648 animals 0.698/0.646 median published 18/21
+   pool_published                   0.200  0.980
+   adjust_by_published_bias         0.040  0.850
+   checklist_only                   0.052  0.238
+   random_same_size_as_checklist    0.082  0.296
+   registered_only                  0.070  0.592
+   random_same_size_as_registered   0.154  0.844
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.172  0.956
+   precision_effect_published       0.034  0.060
+   largest_study                    0.144  0.358
+   say_no                           0.000  0.000
+   drawer_opened                    0.162  0.998
+   limit                            0.012  0.992
+   bar20                            0.018  0.740
+
+== q=0.1 b=0.16 p=0.1  drawer studies 0.688/0.625 animals 0.687/0.622 median published 19/22
+   pool_published                   0.466  0.998
+   adjust_by_published_bias         0.152  0.958
+   checklist_only                   0.052  0.238
+   random_same_size_as_checklist    0.122  0.398
+   registered_only                  0.176  0.756
+   random_same_size_as_registered   0.312  0.932
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.404  0.988
+   precision_effect_published       0.040  0.078
+   largest_study                    0.192  0.440
+   say_no                           0.000  0.000
+   drawer_opened                    0.542  1.000
+   limit                            0.012  0.992
+   bar20                            0.080  0.932
+
+== q=0.1 b=0.3 p=0.1  drawer studies 0.667/0.583 animals 0.666/0.577 median published 20/25
+   pool_published                   0.866  1.000
+   adjust_by_published_bias         0.554  1.000
+   checklist_only                   0.052  0.238
+   random_same_size_as_checklist    0.202  0.512
+   registered_only                  0.380  0.912
+   random_same_size_as_registered   0.636  0.982
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.802  1.000
+   precision_effect_published       0.044  0.094
+   largest_study                    0.298  0.564
+   say_no                           0.000  0.000
+   drawer_opened                    0.968  1.000
+   limit                            0.012  0.992
+   bar20                            0.392  0.998
+
+== q=0.1 b=0.16 p=0.8  drawer studies 0.153/0.140 animals 0.154/0.140 median published 51/52
+   pool_published                   0.514  1.000
+   adjust_by_published_bias         0.032  0.986
+   checklist_only                   0.024  0.220
+   random_same_size_as_checklist    0.076  0.466
+   registered_only                  0.176  0.756
+   random_same_size_as_registered   0.148  0.786
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.408  0.992
+   precision_effect_published       0.040  0.102
+   largest_study                    0.060  0.174
+   say_no                           0.000  0.000
+   drawer_opened                    0.542  1.000
+   limit                            0.006  0.994
+   bar20                            0.004  0.936
+
+== q=0.1 b=0.3 p=0.8  drawer studies 0.149/0.131 animals 0.150/0.131 median published 51/52
+   pool_published                   0.962  1.000
+   adjust_by_published_bias         0.454  1.000
+   checklist_only                   0.024  0.220
+   random_same_size_as_checklist    0.220  0.632
+   registered_only                  0.380  0.912
+   random_same_size_as_registered   0.386  0.922
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.838  1.000
+   precision_effect_published       0.062  0.140
+   largest_study                    0.098  0.268
+   say_no                           0.000  0.000
+   drawer_opened                    0.968  1.000
+   limit                            0.006  0.994
+   bar20                            0.210  0.998
+
+== q=0.1 b=0.16 p=0.6  drawer studies 0.303/0.276 animals 0.304/0.275 median published 42/43
+   pool_published                   0.510  1.000
+   adjust_by_published_bias         0.036  0.984
+   checklist_only                   0.022  0.212
+   random_same_size_as_checklist    0.076  0.374
+   registered_only                  0.176  0.756
+   random_same_size_as_registered   0.136  0.814
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.408  0.994
+   precision_effect_published       0.048  0.090
+   largest_study                    0.084  0.238
+   say_no                           0.000  0.000
+   drawer_opened                    0.542  1.000
+   limit                            0.010  0.994
+   bar20                            0.002  0.938
+
+== q=0.1 b=0.16 p=0.9  drawer studies 0.078/0.071 animals 0.078/0.071 median published 55/56
+   pool_published                   0.526  1.000
+   adjust_by_published_bias         0.026  0.988
+   checklist_only                   0.022  0.238
+   random_same_size_as_checklist    0.074  0.436
+   registered_only                  0.176  0.756
+   random_same_size_as_registered   0.170  0.786
+   checklist_and_registered         0.010  0.066
+   trim_fill_published              0.426  0.998
+   precision_effect_published       0.040  0.114
+   largest_study                    0.058  0.164
+   say_no                           0.000  0.000
+   drawer_opened                    0.542  1.000
+   limit                            0.006  0.996
+   bar20                            0.004  0.934

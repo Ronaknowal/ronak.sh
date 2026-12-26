@@ -1,0 +1,783 @@
+{
+ "seed": 1403,
+ "pairs": 20000,
+ "cells": [
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 933,
+    "percent correct": 836,
+    "hits minus false alarms": 1053,
+    "guess-corrected yes share": 1011,
+    "d'": 932,
+    "counted rating area": 998,
+    "fitted rating area": 1102,
+    "two spoons, same spoons": 1069,
+    "two spoons, same answers": 990
+   },
+   "median_fitted_slope_week1": 0.9929173076750127
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 12692,
+    "percent correct": 1796,
+    "hits minus false alarms": 1988,
+    "guess-corrected yes share": 5893,
+    "d'": 994,
+    "counted rating area": 1120,
+    "fitted rating area": 1083,
+    "two spoons, same spoons": 1014,
+    "two spoons, same answers": 979
+   },
+   "median_fitted_slope_week1": 0.9984765151297651
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 12803,
+    "percent correct": 8989,
+    "hits minus false alarms": 9738,
+    "guess-corrected yes share": 11857,
+    "d'": 6847,
+    "counted rating area": 9412,
+    "fitted rating area": 9008,
+    "two spoons, same spoons": 6922,
+    "two spoons, same answers": 10810
+   },
+   "median_fitted_slope_week1": 1.0002219874361682
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 383,
+    "percent correct": 2030,
+    "hits minus false alarms": 2792,
+    "guess-corrected yes share": 1454,
+    "d'": 5391,
+    "counted rating area": 6469,
+    "fitted rating area": 9333,
+    "two spoons, same spoons": 6969,
+    "two spoons, same answers": 10748
+   },
+   "median_fitted_slope_week1": 0.9981991978729119
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 3,
+    "percent correct": 44,
+    "hits minus false alarms": 126,
+    "guess-corrected yes share": 34,
+    "d'": 727,
+    "counted rating area": 410,
+    "fitted rating area": 1520,
+    "two spoons, same spoons": 972,
+    "two spoons, same answers": 1021
+   },
+   "median_fitted_slope_week1": 0.9940579646745569
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 969,
+    "percent correct": 791,
+    "hits minus false alarms": 1009,
+    "guess-corrected yes share": 1026,
+    "d'": 1017,
+    "counted rating area": 985,
+    "fitted rating area": 1196,
+    "two spoons, same spoons": 1040,
+    "two spoons, same answers": 1018
+   },
+   "median_fitted_slope_week1": 0.9971595046586921
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 19775,
+    "percent correct": 3002,
+    "hits minus false alarms": 3273,
+    "guess-corrected yes share": 13725,
+    "d'": 982,
+    "counted rating area": 1354,
+    "fitted rating area": 1165,
+    "two spoons, same spoons": 956,
+    "two spoons, same answers": 972
+   },
+   "median_fitted_slope_week1": 0.998555195718856
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 19758,
+    "percent correct": 18499,
+    "hits minus false alarms": 18693,
+    "guess-corrected yes share": 19588,
+    "d'": 16194,
+    "counted rating area": 18728,
+    "fitted rating area": 18547,
+    "two spoons, same spoons": 15767,
+    "two spoons, same answers": 19298
+   },
+   "median_fitted_slope_week1": 0.9987229564406076
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 152,
+    "percent correct": 4539,
+    "hits minus false alarms": 5826,
+    "guess-corrected yes share": 1985,
+    "d'": 14848,
+    "counted rating area": 15696,
+    "fitted rating area": 18196,
+    "two spoons, same spoons": 15564,
+    "two spoons, same answers": 19272
+   },
+   "median_fitted_slope_week1": 1.001031945678108
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 0,
+    "percent correct": 2,
+    "hits minus false alarms": 6,
+    "guess-corrected yes share": 0,
+    "d'": 948,
+    "counted rating area": 158,
+    "fitted rating area": 1510,
+    "two spoons, same spoons": 982,
+    "two spoons, same answers": 1032
+   },
+   "median_fitted_slope_week1": 0.9997402390232115
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 931,
+    "percent correct": 842,
+    "hits minus false alarms": 1034,
+    "guess-corrected yes share": 1026,
+    "d'": 926,
+    "counted rating area": 953,
+    "fitted rating area": 1053,
+    "two spoons, same spoons": 984,
+    "two spoons, same answers": 1033
+   },
+   "median_fitted_slope_week1": 1.0250343578603374
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 12191,
+    "percent correct": 1747,
+    "hits minus false alarms": 1898,
+    "guess-corrected yes share": 5400,
+    "d'": 1008,
+    "counted rating area": 1137,
+    "fitted rating area": 1071,
+    "two spoons, same spoons": 1083,
+    "two spoons, same answers": 975
+   },
+   "median_fitted_slope_week1": 1.0185336145508648
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 12087,
+    "percent correct": 8427,
+    "hits minus false alarms": 9043,
+    "guess-corrected yes share": 11117,
+    "d'": 6588,
+    "counted rating area": 8870,
+    "fitted rating area": 8549,
+    "two spoons, same spoons": 6367,
+    "two spoons, same answers": 9943
+   },
+   "median_fitted_slope_week1": 1.0250919425967584
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 410,
+    "percent correct": 2010,
+    "hits minus false alarms": 2625,
+    "guess-corrected yes share": 1383,
+    "d'": 4514,
+    "counted rating area": 5902,
+    "fitted rating area": 8517,
+    "two spoons, same spoons": 6412,
+    "two spoons, same answers": 9975
+   },
+   "median_fitted_slope_week1": 1.0229605245399152
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 1,
+    "percent correct": 61,
+    "hits minus false alarms": 142,
+    "guess-corrected yes share": 39,
+    "d'": 603,
+    "counted rating area": 459,
+    "fitted rating area": 1483,
+    "two spoons, same spoons": 1046,
+    "two spoons, same answers": 1016
+   },
+   "median_fitted_slope_week1": 1.0213831569568415
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 916,
+    "percent correct": 795,
+    "hits minus false alarms": 993,
+    "guess-corrected yes share": 979,
+    "d'": 992,
+    "counted rating area": 910,
+    "fitted rating area": 1091,
+    "two spoons, same spoons": 1013,
+    "two spoons, same answers": 955
+   },
+   "median_fitted_slope_week1": 1.029164457937266
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 19648,
+    "percent correct": 2923,
+    "hits minus false alarms": 3169,
+    "guess-corrected yes share": 12687,
+    "d'": 1162,
+    "counted rating area": 1367,
+    "fitted rating area": 1158,
+    "two spoons, same spoons": 969,
+    "two spoons, same answers": 966
+   },
+   "median_fitted_slope_week1": 1.0301721965691049
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 19656,
+    "percent correct": 18045,
+    "hits minus false alarms": 18233,
+    "guess-corrected yes share": 19421,
+    "d'": 15795,
+    "counted rating area": 18288,
+    "fitted rating area": 18045,
+    "two spoons, same spoons": 14791,
+    "two spoons, same answers": 18878
+   },
+   "median_fitted_slope_week1": 1.0283830657652755
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 173,
+    "percent correct": 4347,
+    "hits minus false alarms": 5415,
+    "guess-corrected yes share": 2071,
+    "d'": 12497,
+    "counted rating area": 14588,
+    "fitted rating area": 17758,
+    "two spoons, same spoons": 14757,
+    "two spoons, same answers": 18872
+   },
+   "median_fitted_slope_week1": 1.029830854612034
+  },
+  {
+   "sig": 1.0,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 0,
+    "percent correct": 4,
+    "hits minus false alarms": 10,
+    "guess-corrected yes share": 0,
+    "d'": 568,
+    "counted rating area": 178,
+    "fitted rating area": 1648,
+    "two spoons, same spoons": 1010,
+    "two spoons, same answers": 1047
+   },
+   "median_fitted_slope_week1": 1.0298907913165454
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 892,
+    "percent correct": 797,
+    "hits minus false alarms": 1009,
+    "guess-corrected yes share": 972,
+    "d'": 940,
+    "counted rating area": 891,
+    "fitted rating area": 1162,
+    "two spoons, same spoons": 1120,
+    "two spoons, same answers": 996
+   },
+   "median_fitted_slope_week1": 0.7996125863483853
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 9486,
+    "percent correct": 1051,
+    "hits minus false alarms": 1188,
+    "guess-corrected yes share": 3636,
+    "d'": 544,
+    "counted rating area": 981,
+    "fitted rating area": 1174,
+    "two spoons, same spoons": 1010,
+    "two spoons, same answers": 971
+   },
+   "median_fitted_slope_week1": 0.7964082516158854
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 9502,
+    "percent correct": 6579,
+    "hits minus false alarms": 7261,
+    "guess-corrected yes share": 8755,
+    "d'": 5019,
+    "counted rating area": 7676,
+    "fitted rating area": 7958,
+    "two spoons, same spoons": 6148,
+    "two spoons, same answers": 9630
+   },
+   "median_fitted_slope_week1": 0.7984132127605288
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 513,
+    "percent correct": 2375,
+    "hits minus false alarms": 3114,
+    "guess-corrected yes share": 1647,
+    "d'": 5756,
+    "counted rating area": 5679,
+    "fitted rating area": 8585,
+    "two spoons, same spoons": 6109,
+    "two spoons, same answers": 9418
+   },
+   "median_fitted_slope_week1": 0.7965475852327191
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 100,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 8,
+    "percent correct": 137,
+    "hits minus false alarms": 279,
+    "guess-corrected yes share": 88,
+    "d'": 1191,
+    "counted rating area": 579,
+    "fitted rating area": 1829,
+    "two spoons, same spoons": 989,
+    "two spoons, same answers": 977
+   },
+   "median_fitted_slope_week1": 0.7977821185089816
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 996,
+    "percent correct": 825,
+    "hits minus false alarms": 1014,
+    "guess-corrected yes share": 1011,
+    "d'": 1034,
+    "counted rating area": 925,
+    "fitted rating area": 1284,
+    "two spoons, same spoons": 1070,
+    "two spoons, same answers": 1042
+   },
+   "median_fitted_slope_week1": 0.7980424463663088
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 18667,
+    "percent correct": 1094,
+    "hits minus false alarms": 1225,
+    "guess-corrected yes share": 7824,
+    "d'": 291,
+    "counted rating area": 991,
+    "fitted rating area": 1236,
+    "two spoons, same spoons": 1020,
+    "two spoons, same answers": 1001
+   },
+   "median_fitted_slope_week1": 0.7993186682133292
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 18694,
+    "percent correct": 15943,
+    "hits minus false alarms": 16409,
+    "guess-corrected yes share": 18204,
+    "d'": 12956,
+    "counted rating area": 17348,
+    "fitted rating area": 17347,
+    "two spoons, same spoons": 14322,
+    "two spoons, same answers": 18690
+   },
+   "median_fitted_slope_week1": 0.7978467432334525
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 231,
+    "percent correct": 5541,
+    "hits minus false alarms": 6806,
+    "guess-corrected yes share": 2605,
+    "d'": 15348,
+    "counted rating area": 14389,
+    "fitted rating area": 16973,
+    "two spoons, same spoons": 14387,
+    "two spoons, same answers": 18635
+   },
+   "median_fitted_slope_week1": 0.8016947614688814
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.0,
+   "spoons": 400,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 0,
+    "percent correct": 23,
+    "hits minus false alarms": 56,
+    "guess-corrected yes share": 4,
+    "d'": 2276,
+    "counted rating area": 381,
+    "fitted rating area": 1791,
+    "two spoons, same spoons": 1019,
+    "two spoons, same answers": 1027
+   },
+   "median_fitted_slope_week1": 0.7990015971348633
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 951,
+    "percent correct": 851,
+    "hits minus false alarms": 1064,
+    "guess-corrected yes share": 1020,
+    "d'": 947,
+    "counted rating area": 961,
+    "fitted rating area": 1235,
+    "two spoons, same spoons": 1043,
+    "two spoons, same answers": 1055
+   },
+   "median_fitted_slope_week1": 0.824928963136177
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 9006,
+    "percent correct": 1023,
+    "hits minus false alarms": 1160,
+    "guess-corrected yes share": 3424,
+    "d'": 630,
+    "counted rating area": 985,
+    "fitted rating area": 1142,
+    "two spoons, same spoons": 1063,
+    "two spoons, same answers": 1013
+   },
+   "median_fitted_slope_week1": 0.8266543293003649
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 8965,
+    "percent correct": 6276,
+    "hits minus false alarms": 6826,
+    "guess-corrected yes share": 8254,
+    "d'": 5006,
+    "counted rating area": 7282,
+    "fitted rating area": 7479,
+    "two spoons, same spoons": 5619,
+    "two spoons, same answers": 8759
+   },
+   "median_fitted_slope_week1": 0.8222802142290422
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 473,
+    "percent correct": 2225,
+    "hits minus false alarms": 2941,
+    "guess-corrected yes share": 1604,
+    "d'": 4960,
+    "counted rating area": 5291,
+    "fitted rating area": 8106,
+    "two spoons, same spoons": 5531,
+    "two spoons, same answers": 8717
+   },
+   "median_fitted_slope_week1": 0.8247372031394324
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 100,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 18,
+    "percent correct": 159,
+    "hits minus false alarms": 308,
+    "guess-corrected yes share": 118,
+    "d'": 1030,
+    "counted rating area": 602,
+    "fitted rating area": 1786,
+    "two spoons, same spoons": 968,
+    "two spoons, same answers": 1013
+   },
+   "median_fitted_slope_week1": 0.8283540753350581
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C0 nothing changes",
+   "claims": {
+    "yes share": 1001,
+    "percent correct": 798,
+    "hits minus false alarms": 1024,
+    "guess-corrected yes share": 1016,
+    "d'": 982,
+    "counted rating area": 903,
+    "fitted rating area": 1220,
+    "two spoons, same spoons": 1026,
+    "two spoons, same answers": 955
+   },
+   "median_fitted_slope_week1": 0.8317286566063227
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C1 willingness only",
+   "claims": {
+    "yes share": 18276,
+    "percent correct": 1093,
+    "hits minus false alarms": 1212,
+    "guess-corrected yes share": 7135,
+    "d'": 350,
+    "counted rating area": 990,
+    "fitted rating area": 1164,
+    "two spoons, same spoons": 1079,
+    "two spoons, same answers": 965
+   },
+   "median_fitted_slope_week1": 0.8331080037935854
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C2 sense only",
+   "claims": {
+    "yes share": 18261,
+    "percent correct": 15146,
+    "hits minus false alarms": 15586,
+    "guess-corrected yes share": 17629,
+    "d'": 12612,
+    "counted rating area": 16669,
+    "fitted rating area": 16717,
+    "two spoons, same spoons": 13548,
+    "two spoons, same answers": 18225
+   },
+   "median_fitted_slope_week1": 0.8303705350209551
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C3 sense up, more cautious",
+   "claims": {
+    "yes share": 235,
+    "percent correct": 5233,
+    "hits minus false alarms": 6341,
+    "guess-corrected yes share": 2651,
+    "d'": 13287,
+    "counted rating area": 13427,
+    "fitted rating area": 16837,
+    "two spoons, same spoons": 13436,
+    "two spoons, same answers": 18203
+   },
+   "median_fitted_slope_week1": 0.8305512330747618
+  },
+  {
+   "sig": 1.25,
+   "p_lapse": 0.04,
+   "spoons": 400,
+   "condition": "C4 more cautious only",
+   "claims": {
+    "yes share": 0,
+    "percent correct": 39,
+    "hits minus false alarms": 79,
+    "guess-corrected yes share": 14,
+    "d'": 1528,
+    "counted rating area": 389,
+    "fitted rating area": 2061,
+    "two spoons, same spoons": 1018,
+    "two spoons, same answers": 1022
+   },
+   "median_fitted_slope_week1": 0.8318142798160721
+  }
+ ],
+ "extreme": [
+  {
+   "dprime": 1.0,
+   "c": 0.0,
+   "extreme_share": 0.0,
+   "loglinear_mean": 0.997243573990919,
+   "half_n_mean": 1.019893653595578,
+   "dropped_mean": 1.019893653595578,
+   "kept_share": 1.0
+  },
+  {
+   "dprime": 1.0,
+   "c": 0.5,
+   "extreme_share": 0.0001,
+   "loglinear_mean": 0.9939932249478581,
+   "half_n_mean": 1.024612938355462,
+   "dropped_mean": 1.0245003967424644,
+   "kept_share": 0.9999
+  },
+  {
+   "dprime": 2.0,
+   "c": 0.0,
+   "extreme_share": 0.0005,
+   "loglinear_mean": 1.9892217467047362,
+   "half_n_mean": 2.0503556151251936,
+   "dropped_mean": 2.0496106225663424,
+   "kept_share": 0.9995
+  },
+  {
+   "dprime": 2.0,
+   "c": 0.5,
+   "extreme_share": 0.0347,
+   "loglinear_mean": 1.9898078560031678,
+   "half_n_mean": 2.0731202360999594,
+   "dropped_mean": 2.04558416674492,
+   "kept_share": 0.9653
+  },
+  {
+   "dprime": 3.0,
+   "c": 0.0,
+   "extreme_share": 0.05915,
+   "loglinear_mean": 2.9753546666023634,
+   "half_n_mean": 3.120541269315343,
+   "dropped_mean": 3.073432831832953,
+   "kept_share": 0.94085
+  },
+  {
+   "dprime": 3.0,
+   "c": 0.5,
+   "extreme_share": 0.31885,
+   "loglinear_mean": 2.929135953884966,
+   "half_n_mean": 3.0441518831303847,
+   "dropped_mean": 2.8989736945482605,
+   "kept_share": 0.68115
+  }
+ ],
+ "process_seconds": 61.6
+}

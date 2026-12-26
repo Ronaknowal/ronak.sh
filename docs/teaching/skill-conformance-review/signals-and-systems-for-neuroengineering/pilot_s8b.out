@@ -1,0 +1,22 @@
+Part B: E_L -65, g unit 0.0306 g_L; 10 % point at 5.91 mV
+rate   200 Hz, mean dV  1.89 mV, formula overshoot 3.0%
+     rest  RMSE/SD median 0.090 (seeds [0.09  0.09  0.094 0.092 0.089])  SD ratio 1.049
+     hand  RMSE/SD median 0.025 (seeds [0.026 0.025 0.025 0.025 0.025])  SD ratio 0.985
+     m75   RMSE/SD median 0.015 (seeds [0.014 0.015 0.028 0.015 0.026])  SD ratio 0.998
+     m300  RMSE/SD median 0.015 (seeds [0.014 0.015 0.028 0.015 0.026])  SD ratio 0.998
+rate   500 Hz, mean dV  4.61 mV, formula overshoot 7.6%
+     rest  RMSE/SD median 0.332 (seeds [0.316 0.371 0.355 0.332 0.329])  SD ratio 1.127
+     hand  RMSE/SD median 0.051 (seeds [0.049 0.053 0.05  0.051 0.051])  SD ratio 0.970
+     m75   RMSE/SD median 0.024 (seeds [0.038 0.017 0.019 0.033 0.024])  SD ratio 1.000
+     m300  RMSE/SD median 0.024 (seeds [0.039 0.017 0.019 0.033 0.024])  SD ratio 0.998
+rate  1000 Hz, mean dV  8.72 mV, formula overshoot 15.5%
+     rest  RMSE/SD median 1.010 (seeds [1.012 1.01  1.033 1.006 0.948])  SD ratio 1.267
+     hand  RMSE/SD median 0.090 (seeds [0.09  0.093 0.09  0.087 0.089])  SD ratio 0.947
+     m75   RMSE/SD median 0.030 (seeds [0.03  0.032 0.026 0.033 0.029])  SD ratio 1.000
+     m300  RMSE/SD median 0.030 (seeds [0.03  0.033 0.027 0.033 0.029])  SD ratio 1.002
+rate  1500 Hz, mean dV 12.24 mV, formula overshoot 23.2%
+     rest  RMSE/SD median 1.858 (seeds [1.99  1.858 1.78  1.884 1.766])  SD ratio 1.412
+     hand  RMSE/SD median 0.124 (seeds [0.126 0.125 0.118 0.124 0.122])  SD ratio 0.927
+     m75   RMSE/SD median 0.037 (seeds [0.032 0.036 0.04  0.037 0.037])  SD ratio 1.004
+     m300  RMSE/SD median 0.037 (seeds [0.032 0.036 0.04  0.037 0.037])  SD ratio 1.004
+cpu 9.9 s

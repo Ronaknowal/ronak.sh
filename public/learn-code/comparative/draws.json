@@ -1,0 +1,4510 @@
+{
+ "examples": {
+  "same|0.02": [
+   {
+    "readings": {
+     "mouse": -0.4385630536651887,
+     "rat": -0.46290109020772546,
+     "marmoset": -0.3601159982705214,
+     "cat": -0.44458322973141556,
+     "macaque": -0.4306575826714749,
+     "dog": -0.389994458692457,
+     "person": -0.4090616674892897
+    },
+    "truth": -0.4101864188938901,
+    "predictions": {
+     "measure the person": -0.4090616674892897,
+     "human tissue in a dish": -0.12717350831498397,
+     "dish, shift from mouse": -0.3960980520518556,
+     "carry the mouse number": -0.4385630536651887,
+     "mouse+rat | nearest in size": -0.46290109020772546,
+     "mouse+rat | nearest relative": -0.46290109020772546,
+     "mouse+rat | fixed exponent 0.25": 0.12909310611592312,
+     "mouse+rat | average": -0.4507320719364571,
+     "mouse+rat | one line": -0.5163044510828784,
+     "mouse+dog | nearest in size": -0.389994458692457,
+     "mouse+dog | nearest relative": -0.389994458692457,
+     "mouse+dog | fixed exponent 0.25": -0.2782049508569022,
+     "mouse+dog | average": -0.41427875617882287,
+     "mouse+dog | one line": -0.38275517958810223,
+     "mouse+macaque | nearest in size": -0.4306575826714749,
+     "mouse+macaque | nearest relative": -0.4306575826714749,
+     "mouse+macaque | fixed exponent 0.25": -0.18065758267147491,
+     "mouse+macaque | average": -0.43461031816833184,
+     "mouse+macaque | one line": -0.42742711251284043,
+     "mouse+dog+macaque | nearest in size": -0.389994458692457,
+     "mouse+dog+macaque | nearest relative": -0.4306575826714749,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.2782049508569022,
+     "mouse+dog+macaque | average": -0.4197383650097069,
+     "mouse+dog+macaque | one line": -0.3997342698782433,
+     "mouse+dog+macaque | line + primate step": -0.41446805101389783,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.389994458692457,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.4306575826714749,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.2782049508569022,
+     "mouse+dog+marmoset+macaque | average": -0.4048327733249105,
+     "mouse+dog+marmoset+macaque | one line": -0.39405210626624865,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.3870623345889072
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.47469321693023414,
+       -0.022552316055965412
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.4126264527182467,
+       0.016189531657577298
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.4333876466708615,
+       0.003230470158634417
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.42235817661818403,
+       0.012261628514745921
+      ],
+      "line + primate step": [
+       -0.4126264527182468,
+       0.016189531657577173,
+       -0.03171287142579546
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.40511002481453257,
+       0.0059931333232561
+      ],
+      "line + primate step": [
+       -0.4137640114499039,
+       0.005043550584530265,
+       0.01739583156276716
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.8173019315920935,
+     "rat": 0.7764287812766099,
+     "marmoset": 0.7665487887665534,
+     "cat": 0.7673840598688371,
+     "macaque": 0.7547284080815829,
+     "dog": 0.8283909983045697,
+     "person": 0.8190129622590568
+    },
+    "truth": 0.7734840000206747,
+    "predictions": {
+     "measure the person": 0.8190129622590568,
+     "human tissue in a dish": 0.8915860206990082,
+     "dish, shift from mouse": 0.7875742759394568,
+     "carry the mouse number": 0.8173019315920935,
+     "mouse+rat | nearest in size": 0.7764287812766099,
+     "mouse+rat | nearest relative": 0.7764287812766099,
+     "mouse+rat | fixed exponent 0.25": 1.3684229776002583,
+     "mouse+rat | average": 0.7968653564343517,
+     "mouse+rat | one line": 0.6867435023270436,
+     "mouse+dog | nearest in size": 0.8283909983045697,
+     "mouse+dog | nearest relative": 0.8283909983045697,
+     "mouse+dog | fixed exponent 0.25": 0.9401805061401245,
+     "mouse+dog | average": 0.8228464649483316,
+     "mouse+dog | one line": 0.8300438533847608,
+     "mouse+macaque | nearest in size": 0.7547284080815829,
+     "mouse+macaque | nearest relative": 0.7547284080815829,
+     "mouse+macaque | fixed exponent 0.25": 1.0047284080815828,
+     "mouse+macaque | average": 0.7860151698368383,
+     "mouse+macaque | one line": 0.7291585336766226,
+     "mouse+dog+macaque | nearest in size": 0.8283909983045697,
+     "mouse+dog+macaque | nearest relative": 0.7547284080815829,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.9401805061401245,
+     "mouse+dog+macaque | average": 0.8001404459927487,
+     "mouse+dog+macaque | one line": 0.7916989499940764,
+     "mouse+dog+macaque | line + primate step": 0.7584247636524086,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.8283909983045697,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.7547284080815829,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.9401805061401245,
+     "mouse+dog+marmoset+macaque | average": 0.7917425316861999,
+     "mouse+dog+marmoset+macaque | one line": 0.7885948405384147,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.7633998603512635
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.7566251554900366,
+       -0.03787422220797193
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.823223714965835,
+       0.003696355570825405
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.7763374588246256,
+       -0.025569874404960235
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.8012459760887065,
+       -0.005174264937464266
+      ],
+      "line + primate step": [
+       0.823223714965835,
+       0.0036963555708254825,
+       -0.07161908973235226
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.7918234823411864,
+       -0.0017498483726898777
+      ],
+      "line + primate step": [
+       0.8230172082428273,
+       0.0016729699098895143,
+       -0.06270414139330385
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.394809556404491,
+     "rat": 0.37862086144992796,
+     "marmoset": 0.3773022308349401,
+     "cat": 0.3997907020537918,
+     "macaque": 0.29745932036740735,
+     "dog": 0.4270629513821268,
+     "person": 0.34600663907190304
+    },
+    "truth": 0.393458082336648,
+    "predictions": {
+     "measure the person": 0.34600663907190304,
+     "human tissue in a dish": 0.7592548689873642,
+     "dish, shift from mouse": 0.40775724992191753,
+     "carry the mouse number": 0.394809556404491,
+     "mouse+rat | nearest in size": 0.37862086144992796,
+     "mouse+rat | nearest relative": 0.37862086144992796,
+     "mouse+rat | fixed exponent 0.25": 0.9706150577735766,
+     "mouse+rat | average": 0.38671520892720945,
+     "mouse+rat | one line": 0.3430990675186337,
+     "mouse+dog | nearest in size": 0.4270629513821268,
+     "mouse+dog | nearest relative": 0.4270629513821268,
+     "mouse+dog | fixed exponent 0.25": 0.5388524592176815,
+     "mouse+dog | average": 0.4109362538933089,
+     "mouse+dog | one line": 0.431870406249561,
+     "mouse+macaque | nearest in size": 0.29745932036740735,
+     "mouse+macaque | nearest relative": 0.29745932036740735,
+     "mouse+macaque | fixed exponent 0.25": 0.5474593203674074,
+     "mouse+macaque | average": 0.34613443838594915,
+     "mouse+macaque | one line": 0.2576783847718059,
+     "mouse+dog+macaque | nearest in size": 0.4270629513821268,
+     "mouse+dog+macaque | nearest relative": 0.29745932036740735,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.5388524592176815,
+     "mouse+dog+macaque | average": 0.37311060938467505,
+     "mouse+dog+macaque | one line": 0.365662792948478,
+     "mouse+dog+macaque | line + primate step": 0.3082104520266194,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.4270629513821268,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.29745932036740735,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.5388524592176815,
+     "mouse+dog+marmoset+macaque | average": 0.3741585147472413,
+     "mouse+dog+marmoset+macaque | one line": 0.36575785339314826,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.3362820709749027
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.37077720725692825,
+       -0.01500090463381589
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.4120335142972138,
+       0.010751131659211901
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.33107811106918345,
+       -0.03978093559560134
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.37408600346419363,
+       -0.004565183168071926
+      ],
+      "line + primate step": [
+       0.4120335142972138,
+       0.010751131659211974,
+       -0.12365995422294163
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.37437455850979867,
+       -0.004670052717948804
+      ],
+      "line + primate step": [
+       0.4108683152288459,
+       -0.000665673821634169,
+       -0.07335801079035717
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.1361131213752818,
+     "rat": 0.14007096718020573,
+     "marmoset": 0.22017649679980555,
+     "cat": 0.21094953141359168,
+     "macaque": 0.13461632603652138,
+     "dog": 0.13069551925600598,
+     "person": 0.13913858687669736
+    },
+    "truth": 0.1662028053324949,
+    "predictions": {
+     "measure the person": 0.13913858687669736,
+     "human tissue in a dish": 0.29314930599402245,
+     "dish, shift from mouse": 0.05976208322274634,
+     "carry the mouse number": 0.1361131213752818,
+     "mouse+rat | nearest in size": 0.14007096718020573,
+     "mouse+rat | nearest relative": 0.14007096718020573,
+     "mouse+rat | fixed exponent 0.25": 0.7320651635038543,
+     "mouse+rat | average": 0.13809204427774377,
+     "mouse+rat | one line": 0.14875540922380093,
+     "mouse+dog | nearest in size": 0.13069551925600598,
+     "mouse+dog | nearest relative": 0.13069551925600598,
+     "mouse+dog | fixed exponent 0.25": 0.24248502709156078,
+     "mouse+dog | average": 0.1334043203156439,
+     "mouse+dog | one line": 0.12988801115658904,
+     "mouse+macaque | nearest in size": 0.13461632603652138,
+     "mouse+macaque | nearest relative": 0.13461632603652138,
+     "mouse+macaque | fixed exponent 0.25": 0.3846163260365214,
+     "mouse+macaque | average": 0.13536472370590158,
+     "mouse+macaque | one line": 0.13400467966158763,
+     "mouse+dog+macaque | nearest in size": 0.13069551925600598,
+     "mouse+dog+macaque | nearest relative": 0.13461632603652138,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.24248502709156078,
+     "mouse+dog+macaque | average": 0.13380832222260305,
+     "mouse+dog+macaque | one line": 0.13145269129610107,
+     "mouse+dog+macaque | line + primate step": 0.13281045866342947,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.13069551925600598,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.13461632603652138,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.24248502709156078,
+     "mouse+dog+marmoset+macaque | average": 0.15540036586690367,
+     "mouse+dog+marmoset+macaque | one line": 0.13860653955500862,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.15770491946026172
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.14198860006724007,
+       0.0036674523574413737
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.13322001350720666,
+       -0.0018058673730919576
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.13513322718915968,
+       -0.0006116463749337005
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.1341168245170573,
+       -0.0014438979193407168
+      ],
+      "line + primate step": [
+       0.1332200135072067,
+       -0.0018058673730919359,
+       0.0029224475068404007
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.15583226060366642,
+       -0.00933593807759112
+      ],
+      "line + primate step": [
+       0.13218669218072976,
+       -0.011930513799491317,
+       0.04753119490733641
+      ]
+     }
+    }
+   }
+  ],
+  "same|0.05": [
+   {
+    "readings": {
+     "mouse": -0.5936262405854387,
+     "rat": -0.6508537672487322,
+     "marmoset": -0.6736647667181167,
+     "cat": -0.6378109135764789,
+     "macaque": -0.7862088536251012,
+     "dog": -0.6658705033920367,
+     "person": -0.5989999099148677
+    },
+    "truth": -0.5904095061719651,
+    "predictions": {
+     "measure the person": -0.5989999099148677,
+     "human tissue in a dish": -0.8268200682051734,
+     "dish, shift from mouse": -0.5479870396326515,
+     "carry the mouse number": -0.5936262405854387,
+     "mouse+rat | nearest in size": -0.6508537672487322,
+     "mouse+rat | nearest relative": -0.6508537672487322,
+     "mouse+rat | fixed exponent 0.25": -0.05885957092508365,
+     "mouse+rat | average": -0.6222400039170854,
+     "mouse+rat | one line": -0.7764243839684063,
+     "mouse+dog | nearest in size": -0.6658705033920367,
+     "mouse+dog | nearest relative": -0.6658705033920367,
+     "mouse+dog | fixed exponent 0.25": -0.5540809955564818,
+     "mouse+dog | average": -0.6297483719887377,
+     "mouse+dog | one line": -0.6766387041694928,
+     "mouse+macaque | nearest in size": -0.7862088536251012,
+     "mouse+macaque | nearest relative": -0.7862088536251012,
+     "mouse+macaque | fixed exponent 0.25": -0.5362088536251012,
+     "mouse+macaque | average": -0.6899175471052699,
+     "mouse+macaque | one line": -0.8649052886624553,
+     "mouse+dog+macaque | nearest in size": -0.6658705033920367,
+     "mouse+dog+macaque | nearest relative": -0.7862088536251012,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.5540809955564818,
+     "mouse+dog+macaque | average": -0.6819018658675255,
+     "mouse+dog+macaque | one line": -0.748195834730823,
+     "mouse+dog+macaque | line + primate step": -0.810290274560634,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.6658705033920367,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.7862088536251012,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.5540809955564818,
+     "mouse+dog+marmoset+macaque | average": -0.6798425910801733,
+     "mouse+dog+marmoset+macaque | one line": -0.7497850638773828,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.785993337909974
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.678581322232466,
+       -0.05302865192745199
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.632206121600583,
+       -0.024081420935532602
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.7197026506189237,
+       -0.07869643503735431
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.6732197581261503,
+       -0.04063528060768709
+      ],
+      "line + primate step": [
+       -0.6322061216005833,
+       -0.02408142093553267,
+       -0.13365157039114112
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.678043847582636,
+       -0.03888206194950605
+      ],
+      "line + primate step": [
+       -0.6332146408456513,
+       -0.033963052630237606,
+       -0.09011353522337032
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.713804394641055,
+     "rat": -0.6420271591628528,
+     "marmoset": -0.48911741356971894,
+     "cat": -0.669301796014297,
+     "macaque": -0.5588070119353858,
+     "dog": -0.6638349762327801,
+     "person": -0.5613703709408105
+    },
+    "truth": -0.5916314918837065,
+    "predictions": {
+     "measure the person": -0.5613703709408105,
+     "human tissue in a dish": -0.3416874374334069,
+     "dish, shift from mouse": -0.7117588777668893,
+     "carry the mouse number": -0.713804394641055,
+     "mouse+rat | nearest in size": -0.6420271591628528,
+     "mouse+rat | nearest relative": -0.6420271591628528,
+     "mouse+rat | fixed exponent 0.25": -0.05003296283920422,
+     "mouse+rat | average": -0.6779157769019539,
+     "mouse+rat | one line": -0.48453106854092054,
+     "mouse+dog | nearest in size": -0.6638349762327801,
+     "mouse+dog | nearest relative": -0.6638349762327801,
+     "mouse+dog | fixed exponent 0.25": -0.5520454683972253,
+     "mouse+dog | average": -0.6888196854369175,
+     "mouse+dog | one line": -0.6563869006451934,
+     "mouse+macaque | nearest in size": -0.5588070119353858,
+     "mouse+macaque | nearest relative": -0.5588070119353858,
+     "mouse+macaque | fixed exponent 0.25": -0.30880701193538584,
+     "mouse+macaque | average": -0.6363057032882204,
+     "mouse+macaque | one line": -0.49546930316442583,
+     "mouse+dog+macaque | nearest in size": -0.6638349762327801,
+     "mouse+dog+macaque | nearest relative": -0.5588070119353858,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.5520454683972253,
+     "mouse+dog+macaque | average": -0.6454821276030737,
+     "mouse+dog+macaque | one line": -0.5952246845059971,
+     "mouse+dog+macaque | line + primate step": -0.5421505391326276,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.6638349762327801,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.5588070119353858,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.5520454683972253,
+     "mouse+dog+marmoset+macaque | average": -0.606390949094735,
+     "mouse+dog+marmoset+macaque | one line": -0.580398537551473,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.5148179652099807
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.6072500622071876,
+       0.06651082544389816
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.6871197259671135,
+       0.016656472802758348
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.6123335854767179,
+       0.06333770877095977
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.65206403155688,
+       0.030805597219345372
+      ],
+      "line + primate step": [
+       -0.6871197259671137,
+       0.016656472802758282,
+       0.11423636151256597
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.6070594081780202,
+       0.014449568558612616
+      ],
+      "line + primate step": [
+       -0.6882542486937673,
+       0.005540238988790774,
+       0.16321399938435827
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.08389333825520218,
+     "rat": 0.12235497229637174,
+     "marmoset": -0.007880208712735986,
+     "cat": 0.05669435694701273,
+     "macaque": 0.018616560052764457,
+     "dog": 0.042275183462743594,
+     "person": 0.11301746375464941
+    },
+    "truth": 0.13248233207204882,
+    "predictions": {
+     "measure the person": 0.11301746375464941,
+     "human tissue in a dish": 0.5379309937566207,
+     "dish, shift from mouse": 0.20537567802320494,
+     "carry the mouse number": 0.08389333825520218,
+     "mouse+rat | nearest in size": 0.12235497229637174,
+     "mouse+rat | nearest relative": 0.12235497229637174,
+     "mouse+rat | fixed exponent 0.25": 0.7143491686200203,
+     "mouse+rat | average": 0.10312415527578696,
+     "mouse+rat | one line": 0.2067488188977114,
+     "mouse+dog | nearest in size": 0.042275183462743594,
+     "mouse+dog | nearest relative": 0.042275183462743594,
+     "mouse+dog | fixed exponent 0.25": 0.1540646912982984,
+     "mouse+dog | average": 0.06308426085897288,
+     "mouse+dog | one line": 0.03607188607437975,
+     "mouse+macaque | nearest in size": 0.018616560052764457,
+     "mouse+macaque | nearest relative": 0.018616560052764457,
+     "mouse+macaque | fixed exponent 0.25": 0.26861656005276446,
+     "mouse+macaque | average": 0.05125494915398332,
+     "mouse+macaque | one line": -0.008057964994820907,
+     "mouse+dog+macaque | nearest in size": 0.042275183462743594,
+     "mouse+dog+macaque | nearest relative": 0.018616560052764457,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.1540646912982984,
+     "mouse+dog+macaque | average": 0.048261693923570076,
+     "mouse+dog+macaque | one line": 0.01929883246470488,
+     "mouse+dog+macaque | line + primate step": 0.004743841788611633,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.042275183462743594,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.018616560052764457,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.1540646912982984,
+     "mouse+dog+marmoset+macaque | average": 0.03422621826449356,
+     "mouse+dog+marmoset+macaque | one line": 0.013600210071917307,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.008583034468330593
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.1409901839649692,
+       0.03563964272176781
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.06166841135323817,
+       -0.013872718264152858
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.04115914888879004,
+       -0.026674525047585353
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.0520547792976396,
+       -0.017752957361919713
+      ],
+      "line + primate step": [
+       0.06166841135323816,
+       -0.013872718264152845,
+       -0.03132804428576813
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.0347566670266372,
+       -0.011466305039572
+      ],
+      "line + primate step": [
+       0.0622215844291287,
+       -0.008452640634390038,
+       -0.05520866823000137
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.6597092414290506,
+     "rat": 0.7626928604460842,
+     "marmoset": 0.6637120340910028,
+     "cat": 0.6446723202235826,
+     "macaque": 0.6884281444578232,
+     "dog": 0.7156216541335196,
+     "person": 0.7132112499846625
+    },
+    "truth": 0.7162032969969407,
+    "predictions": {
+     "measure the person": 0.7132112499846625,
+     "human tissue in a dish": 1.0712707014917404,
+     "dish, shift from mouse": 0.8179702212788892,
+     "carry the mouse number": 0.6597092414290506,
+     "mouse+rat | nearest in size": 0.7626928604460842,
+     "mouse+rat | nearest relative": 0.7626928604460842,
+     "mouse+rat | fixed exponent 0.25": 1.3546870567697327,
+     "mouse+rat | average": 0.7112010509375675,
+     "mouse+rat | one line": 0.9886630762843205,
+     "mouse+dog | nearest in size": 0.7156216541335196,
+     "mouse+dog | nearest relative": 0.7156216541335196,
+     "mouse+dog | fixed exponent 0.25": 0.8274111619690745,
+     "mouse+dog | average": 0.6876654477812851,
+     "mouse+dog | one line": 0.7239555489310276,
+     "mouse+macaque | nearest in size": 0.6884281444578232,
+     "mouse+macaque | nearest relative": 0.6884281444578232,
+     "mouse+macaque | fixed exponent 0.25": 0.9384281444578232,
+     "mouse+macaque | average": 0.674068692943437,
+     "mouse+macaque | one line": 0.7001637588566288,
+     "mouse+dog+macaque | nearest in size": 0.7156216541335196,
+     "mouse+dog+macaque | nearest relative": 0.6884281444578232,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.8274111619690745,
+     "mouse+dog+macaque | average": 0.6879196800067978,
+     "mouse+dog+macaque | one line": 0.7149126684154725,
+     "mouse+dog+macaque | line + primate step": 0.7070656153593131,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.7156216541335196,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.6884281444578232,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.8274111619690745,
+     "mouse+dog+marmoset+macaque | average": 0.681867768527849,
+     "mouse+dog+marmoset+macaque | one line": 0.7138128935116849,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.7069255416579067
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.8125898964567326,
+       0.09542754694283213
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.6895675878998663,
+       0.018637470901489667
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.6785103997310293,
+       0.01173561439880581
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.6843845766234257,
+       0.01654551201615889
+      ],
+      "line + primate step": [
+       0.6895675878998665,
+       0.01863747090148966,
+       -0.01688993357171476
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.6810462207108408,
+       0.017758770585757457
+      ],
+      "line + primate step": [
+       0.6895734020905863,
+       0.0186944392653341,
+       -0.01714093368031308
+      ]
+     }
+    }
+   }
+  ],
+  "same|0.1": [
+   {
+    "readings": {
+     "mouse": -0.31882050201796874,
+     "rat": -0.3446141503466145,
+     "marmoset": -0.15487937415421318,
+     "cat": -0.28953740768643504,
+     "macaque": -0.3673572067356254,
+     "dog": -0.12964293254522768,
+     "person": -0.1619828560895641
+    },
+    "truth": -0.16200120446022878,
+    "predictions": {
+     "measure the person": -0.1619828560895641,
+     "human tissue in a dish": 0.06476890739554933,
+     "dish, shift from mouse": -0.04955476495665731,
+     "carry the mouse number": -0.31882050201796874,
+     "mouse+rat | nearest in size": -0.3446141503466145,
+     "mouse+rat | nearest relative": -0.3446141503466145,
+     "mouse+rat | fixed exponent 0.25": 0.24738004597703406,
+     "mouse+rat | average": -0.33171732618229166,
+     "mouse+rat | one line": -0.4012114649070554,
+     "mouse+dog | nearest in size": -0.12964293254522768,
+     "mouse+dog | nearest relative": -0.12964293254522768,
+     "mouse+dog | fixed exponent 0.25": -0.017853424709672883,
+     "mouse+dog | average": -0.22423171728159821,
+     "mouse+dog | one line": -0.10144550936538209,
+     "mouse+macaque | nearest in size": -0.3673572067356254,
+     "mouse+macaque | nearest relative": -0.3673572067356254,
+     "mouse+macaque | fixed exponent 0.25": -0.11735720673562539,
+     "mouse+macaque | average": -0.34308885437679704,
+     "mouse+macaque | one line": -0.3871911136987303,
+     "mouse+dog+macaque | nearest in size": -0.12964293254522768,
+     "mouse+dog+macaque | nearest relative": -0.3673572067356254,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.017853424709672883,
+     "mouse+dog+macaque | average": -0.2719402137662739,
+     "mouse+dog+macaque | one line": -0.21005286298405834,
+     "mouse+dog+macaque | line + primate step": -0.30429801691137837,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.12964293254522768,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.3673572067356254,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.017853424709672883,
+     "mouse+dog+marmoset+macaque | average": -0.24267500386325874,
+     "mouse+dog+marmoset+macaque | one line": -0.19811925518843615,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.21618541409900016
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.35711154179376847,
+       -0.02390112728803624
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.21779589691498719,
+       0.063059189824247
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.35059561083528024,
+       -0.019833906963104997
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.2800452142140139,
+       0.037934217972186844
+      ],
+      "line + primate step": [
+       -0.21779589691498735,
+       0.06305918982424702,
+       -0.20285250754599618
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.2438208650260332,
+       0.02476920404578829
+      ],
+      "line + primate step": [
+       -0.22145328208032566,
+       0.027223549258831532,
+       -0.044962249398376126
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.4656445187017424,
+     "rat": -0.4444362669166969,
+     "marmoset": -0.22557744830311638,
+     "cat": -0.5695567715572946,
+     "macaque": -0.5336196625517053,
+     "dog": -0.39077625667110594,
+     "person": -0.39329204701870524
+    },
+    "truth": -0.36265447518458666,
+    "predictions": {
+     "measure the person": -0.39329204701870524,
+     "human tissue in a dish": -0.6855922918383895,
+     "dish, shift from mouse": -0.29429800121187233,
+     "carry the mouse number": -0.4656445187017424,
+     "mouse+rat | nearest in size": -0.4444362669166969,
+     "mouse+rat | nearest relative": -0.4444362669166969,
+     "mouse+rat | fixed exponent 0.25": 0.14755792940695167,
+     "mouse+rat | average": -0.45504039280921965,
+     "mouse+rat | one line": -0.3979003879180601,
+     "mouse+dog | nearest in size": -0.39077625667110594,
+     "mouse+dog | nearest relative": -0.39077625667110594,
+     "mouse+dog | fixed exponent 0.25": -0.27898674883555113,
+     "mouse+dog | average": -0.42821038768642417,
+     "mouse+dog | one line": -0.3796169417845617,
+     "mouse+macaque | nearest in size": -0.5336196625517053,
+     "mouse+macaque | nearest relative": -0.5336196625517053,
+     "mouse+macaque | fixed exponent 0.25": -0.28361966255170534,
+     "mouse+macaque | average": -0.49963209062672387,
+     "mouse+macaque | one line": -0.5613968403961128,
+     "mouse+dog+macaque | nearest in size": -0.39077625667110594,
+     "mouse+dog+macaque | nearest relative": -0.5336196625517053,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.27898674883555113,
+     "mouse+dog+macaque | average": -0.4633468126415179,
+     "mouse+dog+macaque | one line": -0.4487085863448758,
+     "mouse+dog+macaque | line + primate step": -0.50866357520816,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.39077625667110594,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.5336196625517053,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.27898674883555113,
+     "mouse+dog+marmoset+macaque | average": -0.4039044715569175,
+     "mouse+dog+marmoset+macaque | one line": -0.428287996139159,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.40679163702254245
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.4341605656630219,
+       0.019652168588657516
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.425663369628562,
+       0.024956087343545562
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.5101452239982691,
+       -0.027777177844407613
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.4652638898663278,
+       0.008972587451951286
+      ],
+      "line + primate step": [
+       -0.42566336962856216,
+       0.024956087343545444,
+       -0.12904663342359815
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.4032773889769733,
+       -0.013555164343458017
+      ],
+      "line + primate step": [
+       -0.4298918784183628,
+       -0.016475513176705543,
+       0.05349917846638881
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.49257428564092054,
+     "rat": 0.4130360993418246,
+     "marmoset": 0.7978418662755767,
+     "cat": 0.6770586307300949,
+     "macaque": 0.33497478997278957,
+     "dog": 0.6841752754749165,
+     "person": 0.6191155225929099
+    },
+    "truth": 0.6461381189348891,
+    "predictions": {
+     "measure the person": 0.6191155225929099,
+     "human tissue in a dish": 0.9634325292489949,
+     "dish, shift from mouse": 0.6309404509116217,
+     "carry the mouse number": 0.49257428564092054,
+     "mouse+rat | nearest in size": 0.4130360993418246,
+     "mouse+rat | nearest relative": 0.4130360993418246,
+     "mouse+rat | fixed exponent 0.25": 1.005030295665473,
+     "mouse+rat | average": 0.4528051924913726,
+     "mouse+rat | one line": 0.23851066221948233,
+     "mouse+dog | nearest in size": 0.6841752754749165,
+     "mouse+dog | nearest relative": 0.6841752754749165,
+     "mouse+dog | fixed exponent 0.25": 0.7959647833104713,
+     "mouse+dog | average": 0.5883747805579185,
+     "mouse+dog | one line": 0.7127339159473799,
+     "mouse+macaque | nearest in size": 0.33497478997278957,
+     "mouse+macaque | nearest relative": 0.33497478997278957,
+     "mouse+macaque | fixed exponent 0.25": 0.5849747899727895,
+     "mouse+macaque | average": 0.413774537806855,
+     "mouse+macaque | one line": 0.2705737608403592,
+     "mouse+dog+macaque | nearest in size": 0.6841752754749165,
+     "mouse+dog+macaque | nearest relative": 0.33497478997278957,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.7959647833104713,
+     "mouse+dog+macaque | average": 0.5039081170295422,
+     "mouse+dog+macaque | one line": 0.5446758825304421,
+     "mouse+dog+macaque | line + primate step": 0.3988417865841219,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.6841752754749165,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.33497478997278957,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.7959647833104713,
+     "mouse+dog+marmoset+macaque | average": 0.5773915543410508,
+     "mouse+dog+marmoset+macaque | one line": 0.5706995669628001,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.5621787305171054
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.37449871073702873,
+       -0.07370234294785538
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.5948930456782141,
+       0.06386699661133197
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.3893999734675074,
+       -0.0644010291324302
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.4985690169798257,
+       0.02498884316752091
+      ],
+      "line + primate step": [
+       0.594893045678214,
+       0.06386699661133216,
+       -0.3138921293632582
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.5775636553306327,
+       -0.003720175415600138
+      ],
+      "line + primate step": [
+       0.5881132423739784,
+       -0.002562592652980398,
+       -0.021206277175503895
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.8750948961809399,
+     "rat": 0.9527463976792022,
+     "marmoset": 0.7669597476650301,
+     "cat": 0.7413759693324348,
+     "macaque": 0.7899970620147336,
+     "dog": 0.7541481025175893,
+     "person": 0.8864557551365732
+    },
+    "truth": 0.9549630982249214,
+    "predictions": {
+     "measure the person": 0.8864557551365732,
+     "human tissue in a dish": 0.5415406608408182,
+     "dish, shift from mouse": 0.8899708825670002,
+     "carry the mouse number": 0.8750948961809399,
+     "mouse+rat | nearest in size": 0.9527463976792022,
+     "mouse+rat | nearest relative": 0.9527463976792022,
+     "mouse+rat | fixed exponent 0.25": 1.544740594002851,
+     "mouse+rat | average": 0.9139206469300711,
+     "mouse+rat | one line": 1.1231320058099785,
+     "mouse+dog | nearest in size": 0.7541481025175893,
+     "mouse+dog | nearest relative": 0.7541481025175893,
+     "mouse+dog | fixed exponent 0.25": 0.8659376103531442,
+     "mouse+dog | average": 0.8146214993492646,
+     "mouse+dog | one line": 0.7361206591337035,
+     "mouse+macaque | nearest in size": 0.7899970620147336,
+     "mouse+macaque | nearest relative": 0.7899970620147336,
+     "mouse+macaque | fixed exponent 0.25": 1.0399970620147336,
+     "mouse+macaque | average": 0.8325459790978368,
+     "mouse+macaque | one line": 0.7552229145848139,
+     "mouse+dog+macaque | nearest in size": 0.7541481025175893,
+     "mouse+dog+macaque | nearest relative": 0.7899970620147336,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.8659376103531442,
+     "mouse+dog+macaque | average": 0.8064133535710877,
+     "mouse+dog+macaque | one line": 0.7433811222212574,
+     "mouse+dog+macaque | line + primate step": 0.7496814641269506,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.7541481025175893,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.7899970620147336,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.8659376103531442,
+     "mouse+dog+marmoset+macaque | average": 0.7965499520945731,
+     "mouse+dog+marmoset+macaque | one line": 0.7379091079319877,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.727097094185589
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.9903696605196627,
+       0.07195408721440617
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.8105068897784558,
+       -0.04031559788778358
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.8193846258509255,
+       -0.03477414742991953
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.8146682918881312,
+       -0.03863597929263581
+      ],
+      "line + primate step": [
+       0.8105068897784556,
+       -0.04031559788778321,
+       0.013560804993246654
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.7980580462884025,
+       -0.03259931832996263
+      ],
+      "line + primate step": [
+       0.8114443236636855,
+       -0.031130471835630065,
+       -0.026908456909456403
+      ]
+     }
+    }
+   }
+  ],
+  "same|0.15": [
+   {
+    "readings": {
+     "mouse": -1.0245218588810852,
+     "rat": -0.9191032170305901,
+     "marmoset": -0.8467352561595018,
+     "cat": -0.9513766282398479,
+     "macaque": -1.032029828336599,
+     "dog": -0.8127578024429537,
+     "person": -1.028278758444594
+    },
+    "truth": -1.0069423599029035,
+    "predictions": {
+     "measure the person": -1.028278758444594,
+     "human tissue in a dish": -0.8865895268156861,
+     "dish, shift from mouse": -0.9994201873605586,
+     "carry the mouse number": -1.0245218588810852,
+     "mouse+rat | nearest in size": -0.9191032170305901,
+     "mouse+rat | nearest relative": -0.9191032170305901,
+     "mouse+rat | fixed exponent 0.25": -0.3271090207069415,
+     "mouse+rat | average": -0.9718125379558376,
+     "mouse+rat | one line": -0.6877899899396873,
+     "mouse+dog | nearest in size": -0.8127578024429537,
+     "mouse+dog | nearest relative": -0.8127578024429537,
+     "mouse+dog | fixed exponent 0.25": -0.700968294607399,
+     "mouse+dog | average": -0.9186398306620194,
+     "mouse+dog | one line": -0.7811938029143145,
+     "mouse+macaque | nearest in size": -1.032029828336599,
+     "mouse+macaque | nearest relative": -1.032029828336599,
+     "mouse+macaque | fixed exponent 0.25": -0.782029828336599,
+     "mouse+macaque | average": -1.0282758436088422,
+     "mouse+macaque | one line": -1.035097864548137,
+     "mouse+dog+macaque | nearest in size": -0.8127578024429537,
+     "mouse+dog+macaque | nearest relative": -1.032029828336599,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.700968294607399,
+     "mouse+dog+macaque | average": -0.9564364965535459,
+     "mouse+dog+macaque | one line": -0.8776986932394618,
+     "mouse+dog+macaque | line + primate step": -0.9614418095238888,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.8127578024429537,
+     "mouse+dog+marmoset+macaque | nearest relative": -1.032029828336599,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.700968294607399,
+     "mouse+dog+marmoset+macaque | average": -0.9290111864550349,
+     "mouse+dog+marmoset+macaque | one line": -0.8658022504146763,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.8785312500847668
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.868026377637931,
+       0.0976839082745168
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.9114356180741361,
+       0.0705880188127105
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -1.0294370369475354,
+       -0.0030680362115381556
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.9667482957023001,
+       0.04826280258915136
+      ],
+      "line + primate step": [
+       -0.9114356180741363,
+       0.0705880188127104,
+       -0.1802480066095739
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.9306367604180612,
+       0.03513878861574435
+      ],
+      "line + primate step": [
+       -0.9148770763952379,
+       0.03686806375174709,
+       -0.031679365856998286
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.9538420352093653,
+     "rat": 1.0411149417724126,
+     "marmoset": 0.9172374629645745,
+     "cat": 0.9201591127543831,
+     "macaque": 1.3322922648705557,
+     "dog": 0.8529836074573677,
+     "person": 1.0661990579349694
+    },
+    "truth": 1.0217137090596224,
+    "predictions": {
+     "measure the person": 1.0661990579349694,
+     "human tissue in a dish": 0.678044875775882,
+     "dish, shift from mouse": 0.9206303463366292,
+     "carry the mouse number": 0.9538420352093653,
+     "mouse+rat | nearest in size": 1.0411149417724126,
+     "mouse+rat | nearest relative": 1.0411149417724126,
+     "mouse+rat | fixed exponent 0.25": 1.6331091380960612,
+     "mouse+rat | average": 0.9974784884908889,
+     "mouse+rat | one line": 1.2326121694006253,
+     "mouse+dog | nearest in size": 0.8529836074573677,
+     "mouse+dog | nearest relative": 0.8529836074573677,
+     "mouse+dog | fixed exponent 0.25": 0.9647731152929224,
+     "mouse+dog | average": 0.9034128213333665,
+     "mouse+dog | one line": 0.8379503887914161,
+     "mouse+macaque | nearest in size": 1.3322922648705557,
+     "mouse+macaque | nearest relative": 1.3322922648705557,
+     "mouse+macaque | fixed exponent 0.25": 1.5822922648705557,
+     "mouse+macaque | average": 1.1430671500399605,
+     "mouse+macaque | one line": 1.486941137078297,
+     "mouse+dog+macaque | nearest in size": 0.8529836074573677,
+     "mouse+dog+macaque | nearest relative": 1.3322922648705557,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.9647731152929224,
+     "mouse+dog+macaque | average": 1.0463726358457628,
+     "mouse+dog+macaque | one line": 1.084621436833909,
+     "mouse+dog+macaque | line + primate step": 1.2986727889532232,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.8529836074573677,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.3322922648705557,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.9647731152929224,
+     "mouse+dog+marmoset+macaque | average": 1.0140888426254657,
+     "mouse+dog+marmoset+macaque | one line": 1.0751191391910826,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.1614133956964638
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       1.083399912946421,
+       0.08086955447259135
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.8999816179127927,
+       -0.03361947591733261
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       1.2015988060773783,
+       0.15464887220774146
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       1.0413634288718632,
+       0.02344482895971856
+      ],
+      "line + primate step": [
+       0.8999816179127932,
+       -0.03361947591733255,
+       0.4607224001618069
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       1.0125192977593802,
+       0.033927650495590156
+      ],
+      "line + primate step": [
+       0.9056789920985222,
+       0.022204300976990027,
+       0.21476529138541067
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.18333342437445457,
+     "rat": -0.029827707849877372,
+     "marmoset": -0.28595625956977766,
+     "cat": -0.15326617536311227,
+     "macaque": 0.001254908538757614,
+     "dog": -0.07632579515420176,
+     "person": -0.2716640860152734
+    },
+    "truth": -0.31947572231713806,
+    "predictions": {
+     "measure the person": -0.2716640860152734,
+     "human tissue in a dish": -0.04157011238951571,
+     "dish, shift from mouse": -0.3807471537129924,
+     "carry the mouse number": -0.18333342437445457,
+     "mouse+rat | nearest in size": -0.029827707849877372,
+     "mouse+rat | nearest relative": -0.029827707849877372,
+     "mouse+rat | fixed exponent 0.25": 0.5621664884737712,
+     "mouse+rat | average": -0.10658056611216597,
+     "mouse+rat | one line": 0.30699984032285127,
+     "mouse+dog | nearest in size": -0.07632579515420176,
+     "mouse+dog | nearest relative": -0.07632579515420176,
+     "mouse+dog | fixed exponent 0.25": 0.03546371268135304,
+     "mouse+dog | average": -0.12982960976432817,
+     "mouse+dog | one line": -0.06037602154729296,
+     "mouse+macaque | nearest in size": 0.001254908538757614,
+     "mouse+macaque | nearest relative": 0.001254908538757614,
+     "mouse+macaque | fixed exponent 0.25": 0.2512549085387576,
+     "mouse+macaque | average": -0.09103925791784848,
+     "mouse+macaque | one line": 0.07668458269509687,
+     "mouse+dog+macaque | nearest in size": -0.07632579515420176,
+     "mouse+dog+macaque | nearest relative": 0.001254908538757614,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.03546371268135304,
+     "mouse+dog+macaque | average": -0.08613477032996625,
+     "mouse+dog+macaque | one line": -0.008281468607899217,
+     "mouse+dog+macaque | line + primate step": 0.036924118278841817,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.07632579515420176,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.001254908538757614,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.03546371268135304,
+     "mouse+dog+marmoset+macaque | average": -0.1360901426399191,
+     "mouse+dog+marmoset+macaque | one line": -0.022343346032967268,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.035118279055610116
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.044548006835390626,
+       0.1422427577265394
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.1261892105275799,
+       0.03566920974008427
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.0624905612496787,
+       0.07542967415633921
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.0963307318203184,
+       0.04772064210297404
+      ],
+      "line + primate step": [
+       -0.12618921052757984,
+       0.03566920974008422,
+       0.09730013982613481
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.13901542255325092,
+       0.06323353772538945
+      ],
+      "line + primate step": [
+       -0.12319886877309245,
+       0.06496905305359454,
+       -0.031793682733287226
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.02017382295587274,
+     "rat": -0.2608802735045342,
+     "marmoset": -0.048162815534266004,
+     "cat": 0.030865978261806225,
+     "macaque": -0.05937388865220302,
+     "dog": -0.1140575705263992,
+     "person": -0.1248638957907497
+    },
+    "truth": -0.11537236556863535,
+    "predictions": {
+     "measure the person": -0.1248638957907497,
+     "human tissue in a dish": -0.32299766296183835,
+     "dish, shift from mouse": -0.13711836028366464,
+     "carry the mouse number": 0.02017382295587274,
+     "mouse+rat | nearest in size": -0.2608802735045342,
+     "mouse+rat | nearest relative": -0.2608802735045342,
+     "mouse+rat | fixed exponent 0.25": 0.3311139228191144,
+     "mouse+rat | average": -0.12035322527433072,
+     "mouse+rat | one line": -0.8775788848523643,
+     "mouse+dog | nearest in size": -0.1140575705263992,
+     "mouse+dog | nearest relative": -0.1140575705263992,
+     "mouse+dog | fixed exponent 0.25": -0.002268062690844397,
+     "mouse+dog | average": -0.04694187378526323,
+     "mouse+dog | one line": -0.13406511907768437,
+     "mouse+macaque | nearest in size": -0.05937388865220302,
+     "mouse+macaque | nearest relative": -0.05937388865220302,
+     "mouse+macaque | fixed exponent 0.25": 0.19062611134779697,
+     "mouse+macaque | average": -0.01960003284816514,
+     "mouse+macaque | one line": -0.09188004910006155,
+     "mouse+dog+macaque | nearest in size": -0.1140575705263992,
+     "mouse+dog+macaque | nearest relative": -0.05937388865220302,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.002268062690844397,
+     "mouse+dog+macaque | average": -0.05108587874090983,
+     "mouse+dog+macaque | one line": -0.11803124578966898,
+     "mouse+dog+macaque | line + primate step": -0.104117686479627,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.1140575705263992,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.05937388865220302,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.002268062690844397,
+     "mouse+dog+marmoset+macaque | average": -0.050355112939248874,
+     "mouse+dog+marmoset+macaque | one line": -0.12008801333555219,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.1181794410145861
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.3970550021252642,
+       -0.26043270997317153
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.051508425403510215,
+       -0.04474379782742398
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.03190299616932883,
+       -0.03250616044785852
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.04231846144082674,
+       -0.04103455898108116
+      ],
+      "line + primate step": [
+       -0.05150842540351021,
+       -0.04474379782742398,
+       0.029947432598057364
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.04856175911379958,
+       -0.03876555753167452
+      ],
+      "line + primate step": [
+       -0.050924748939607585,
+       -0.039024843158624874,
+       0.004749969548864037
+      ]
+     }
+    }
+   }
+  ],
+  "size|0.02": [
+   {
+    "readings": {
+     "mouse": -1.065481471506634,
+     "rat": -0.8134058566870513,
+     "marmoset": -0.8903169382420576,
+     "cat": -0.5213011382549705,
+     "macaque": -0.5577118023909476,
+     "dog": -0.3440858347689851,
+     "person": -0.26212673466186615
+    },
+    "truth": -0.21216258277039973,
+    "predictions": {
+     "measure the person": -0.26212673466186615,
+     "human tissue in a dish": -0.5937093489922398,
+     "dish, shift from mouse": -0.18294611000477023,
+     "carry the mouse number": -1.065481471506634,
+     "mouse+rat | nearest in size": -0.8134058566870513,
+     "mouse+rat | nearest relative": -0.8134058566870513,
+     "mouse+rat | fixed exponent 0.25": -0.22141166036340276,
+     "mouse+rat | average": -0.9394436640968427,
+     "mouse+rat | one line": -0.26029283121728497,
+     "mouse+dog | nearest in size": -0.3440858347689851,
+     "mouse+dog | nearest relative": -0.3440858347689851,
+     "mouse+dog | fixed exponent 0.25": -0.23229632693343027,
+     "mouse+dog | average": -0.7047836531378096,
+     "mouse+dog | one line": -0.23655988385482718,
+     "mouse+macaque | nearest in size": -0.5577118023909476,
+     "mouse+macaque | nearest relative": -0.5577118023909476,
+     "mouse+macaque | fixed exponent 0.25": -0.30771180239094764,
+     "mouse+macaque | average": -0.8115966369487908,
+     "mouse+macaque | one line": -0.35021818628100454,
+     "mouse+dog+macaque | nearest in size": -0.3440858347689851,
+     "mouse+dog+macaque | nearest relative": -0.5577118023909476,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.23229632693343027,
+     "mouse+dog+macaque | average": -0.6557597028888557,
+     "mouse+dog+macaque | one line": -0.27975959456287985,
+     "mouse+dog+macaque | line + primate step": -0.31724659014506507,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.3440858347689851,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.5577118023909476,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.23229632693343027,
+     "mouse+dog+marmoset+macaque | average": -0.7143990117271561,
+     "mouse+dog+marmoset+macaque | one line": -0.2864807151145347,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.3231560760940789
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.6912716167942126,
+       0.23358042566323292
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.6802417756613183,
+       0.24046521224588308
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.733064250680931,
+       0.20749361610994285
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.7050020926149326,
+       0.23047149193696342
+      ],
+      "line + primate step": [
+       -0.6802417756613183,
+       0.24046521224588285,
+       -0.08068670629023753
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.7254039879987391,
+       0.23788615204469754
+      ],
+      "line + primate step": [
+       -0.6799964842324557,
+       0.242868616612976,
+       -0.09127600035519925
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -1.2439914616384102,
+     "rat": -0.9663948558124611,
+     "marmoset": -0.9308286033164738,
+     "cat": -0.7212044024085583,
+     "macaque": -0.7212950507608928,
+     "dog": -0.6482883765764236,
+     "person": -0.41064920498987173
+    },
+    "truth": -0.4528653259985046,
+    "predictions": {
+     "measure the person": -0.41064920498987173,
+     "human tissue in a dish": -0.7713818227834874,
+     "dish, shift from mouse": -0.5349280298941026,
+     "carry the mouse number": -1.2439914616384102,
+     "mouse+rat | nearest in size": -0.9663948558124611,
+     "mouse+rat | nearest relative": -0.9663948558124611,
+     "mouse+rat | fixed exponent 0.25": -0.3744006594888125,
+     "mouse+rat | average": -1.1051931587254358,
+     "mouse+rat | one line": -0.3572827899015113,
+     "mouse+dog | nearest in size": -0.6482883765764236,
+     "mouse+dog | nearest relative": -0.6482883765764236,
+     "mouse+dog | fixed exponent 0.25": -0.5364988687408687,
+     "mouse+dog | average": -0.9461399191074169,
+     "mouse+dog | one line": -0.5594972369828222,
+     "mouse+macaque | nearest in size": -0.7212950507608928,
+     "mouse+macaque | nearest relative": -0.7212950507608928,
+     "mouse+macaque | fixed exponent 0.25": -0.47129505076089284,
+     "mouse+macaque | average": -0.9826432561996515,
+     "mouse+macaque | one line": -0.5077018115082449,
+     "mouse+dog+macaque | nearest in size": -0.6482883765764236,
+     "mouse+dog+macaque | nearest relative": -0.7212950507608928,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.5364988687408687,
+     "mouse+dog+macaque | average": -0.8711916296585756,
+     "mouse+dog+macaque | one line": -0.5398106206183418,
+     "mouse+dog+macaque | line + primate step": -0.5227273557402311,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.6482883765764236,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.7212950507608928,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.5364988687408687,
+     "mouse+dog+marmoset+macaque | average": -0.8861008730730501,
+     "mouse+dog+marmoset+macaque | one line": -0.5334131612046016,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.5081249866128387
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.8318953308439299,
+       0.2572289009307884
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.9258741018755944,
+       0.1985676950206622
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.9018022786136015,
+       0.2135932392526475
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.9145905341632328,
+       0.20312195093004115
+      ],
+      "line + primate step": [
+       -0.9258741018755948,
+       0.1985676950206621,
+       0.03676988124259131
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.8951711089828379,
+       0.1960643499331025
+      ],
+      "line + primate step": [
+       -0.9264802182144692,
+       0.19262887089391306,
+       0.06293607946511229
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.3519203172589258,
+     "rat": 0.6931754079804899,
+     "marmoset": 0.6769825346764722,
+     "cat": 1.0397971049848356,
+     "macaque": 1.1435093188924592,
+     "dog": 1.2963992190440055,
+     "person": 1.451968619058413
+    },
+    "truth": 1.4458660430148806,
+    "predictions": {
+     "measure the person": 1.451968619058413,
+     "human tissue in a dish": 1.6314570548719742,
+     "dish, shift from mouse": 1.3940815304586154,
+     "carry the mouse number": 0.3519203172589258,
+     "mouse+rat | nearest in size": 0.6931754079804899,
+     "mouse+rat | nearest relative": 0.6931754079804899,
+     "mouse+rat | fixed exponent 0.25": 1.2851696043041385,
+     "mouse+rat | average": 0.5225478626197079,
+     "mouse+rat | one line": 1.4419691214107209,
+     "mouse+dog | nearest in size": 1.2963992190440055,
+     "mouse+dog | nearest relative": 1.2963992190440055,
+     "mouse+dog | fixed exponent 0.25": 1.4081887268795603,
+     "mouse+dog | average": 0.8241597681514656,
+     "mouse+dog | one line": 1.4371763278328311,
+     "mouse+macaque | nearest in size": 1.1435093188924592,
+     "mouse+macaque | nearest relative": 1.1435093188924592,
+     "mouse+macaque | fixed exponent 0.25": 1.3935093188924592,
+     "mouse+macaque | average": 0.7477148180756925,
+     "mouse+macaque | one line": 1.466982094861636,
+     "mouse+dog+macaque | nearest in size": 1.2963992190440055,
+     "mouse+dog+macaque | nearest relative": 1.1435093188924592,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.4081887268795603,
+     "mouse+dog+macaque | average": 0.9306096183984636,
+     "mouse+dog+macaque | one line": 1.4485050252142857,
+     "mouse+dog+macaque | line + primate step": 1.4583356194874857,
+     "mouse+dog+marmoset+macaque | nearest in size": 1.2963992190440055,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.1435093188924592,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.4081887268795603,
+     "mouse+dog+marmoset+macaque | average": 0.8672028474679656,
+     "mouse+dog+marmoset+macaque | one line": 1.4450649251983667,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.441304153460522
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.8585183791547172,
+       0.3162166614471582
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.8562909376600084,
+       0.3148263005950265
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.870143109922937,
+       0.3234727759691769
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.8627840861843599,
+       0.31744705502229054
+      ],
+      "line + primate step": [
+       0.8562909376600086,
+       0.3148263005950265,
+       0.021159291654654577
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.852341696393073,
+       0.3212421323696779
+      ],
+      "line + primate step": [
+       0.8569978811527986,
+       0.3217530451850597,
+       -0.009359640731849028
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.6366060993204853,
+     "rat": -0.21599864802962976,
+     "marmoset": -0.16884649663690193,
+     "cat": 0.1659356096062619,
+     "macaque": 0.2581884291962343,
+     "dog": 0.3718974590076056,
+     "person": 0.5375417769012913
+    },
+    "truth": 0.5328369260953265,
+    "predictions": {
+     "measure the person": 0.5375417769012913,
+     "human tissue in a dish": 0.9477759105964728,
+     "dish, shift from mouse": 0.6412604350108855,
+     "carry the mouse number": -0.6366060993204853,
+     "mouse+rat | nearest in size": -0.21599864802962976,
+     "mouse+rat | nearest relative": -0.21599864802962976,
+     "mouse+rat | fixed exponent 0.25": 0.3759955482940188,
+     "mouse+rat | average": -0.4263023736750575,
+     "mouse+rat | one line": 0.7069127572846907,
+     "mouse+dog | nearest in size": 0.3718974590076056,
+     "mouse+dog | nearest relative": 0.3718974590076056,
+     "mouse+dog | fixed exponent 0.25": 0.4836869668431604,
+     "mouse+dog | average": -0.13235432015643983,
+     "mouse+dog | one line": 0.5222176142554764,
+     "mouse+macaque | nearest in size": 0.2581884291962343,
+     "mouse+macaque | nearest relative": 0.2581884291962343,
+     "mouse+macaque | fixed exponent 0.25": 0.5081884291962343,
+     "mouse+macaque | average": -0.1892088350621255,
+     "mouse+macaque | one line": 0.6238348308820061,
+     "mouse+dog+macaque | nearest in size": 0.3718974590076056,
+     "mouse+dog+macaque | nearest relative": 0.2581884291962343,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.4836869668431604,
+     "mouse+dog+macaque | average": -0.0021734037055484525,
+     "mouse+dog+macaque | one line": 0.5608407000091533,
+     "mouse+dog+macaque | line + primate step": 0.5943562819722644,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.3718974590076056,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.2581884291962343,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.4836869668431604,
+     "mouse+dog+marmoset+macaque | average": -0.04384167693838682,
+     "mouse+dog+marmoset+macaque | one line": 0.5662357185690237,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.5974466085341865
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.01220832347388048,
+       0.38974681299483394
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.0980450320173785,
+       0.33616785277603034
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.050818628206677006,
+       0.3656464016857717
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.07590785032533945,
+       0.3451028273432954
+      ],
+      "line + primate step": [
+       -0.09804503201737837,
+       0.33616785277603023,
+       0.07213866771678815
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.05953132450553935,
+       0.33915110715186036
+      ],
+      "line + primate step": [
+       -0.09817330554650905,
+       0.3349110083704846,
+       0.07767626895711593
+      ]
+     }
+    }
+   }
+  ],
+  "size|0.05": [
+   {
+    "readings": {
+     "mouse": 0.4478756157091428,
+     "rat": 0.7321249121926567,
+     "marmoset": 0.6939168254566147,
+     "cat": 1.0364721480245176,
+     "macaque": 1.026438798211479,
+     "dog": 1.2218220814614376,
+     "person": 1.1782168950968348
+    },
+    "truth": 1.2241659717230688,
+    "predictions": {
+     "measure the person": 1.1782168950968348,
+     "human tissue in a dish": 0.78991031079199,
+     "dish, shift from mouse": 1.1324378283793664,
+     "carry the mouse number": 0.4478756157091428,
+     "mouse+rat | nearest in size": 0.7321249121926567,
+     "mouse+rat | nearest relative": 0.7321249121926567,
+     "mouse+rat | fixed exponent 0.25": 1.3241191085163053,
+     "mouse+rat | average": 0.5900002639508998,
+     "mouse+rat | one line": 1.3558345418534907,
+     "mouse+dog | nearest in size": 1.2218220814614376,
+     "mouse+dog | nearest relative": 1.2218220814614376,
+     "mouse+dog | fixed exponent 0.25": 1.3336115892969924,
+     "mouse+dog | average": 0.8348488485852902,
+     "mouse+dog | one line": 1.3371808741247924,
+     "mouse+macaque | nearest in size": 1.026438798211479,
+     "mouse+macaque | nearest relative": 1.026438798211479,
+     "mouse+macaque | fixed exponent 0.25": 1.276438798211479,
+     "mouse+macaque | average": 0.737157206960311,
+     "mouse+macaque | one line": 1.262861283025427,
+     "mouse+dog+macaque | nearest in size": 1.2218220814614376,
+     "mouse+dog+macaque | nearest relative": 1.026438798211479,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.3336115892969924,
+     "mouse+dog+macaque | average": 0.8987121651273532,
+     "mouse+dog+macaque | one line": 1.3089331811107368,
+     "mouse+dog+macaque | line + primate step": 1.2844209534622442,
+     "mouse+dog+marmoset+macaque | nearest in size": 1.2218220814614376,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.026438798211479,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.3336115892969924,
+     "mouse+dog+marmoset+macaque | average": 0.8475133302096685,
+     "mouse+dog+marmoset+macaque | one line": 1.3058816737012093,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.2853545403054398
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.869847760913806,
+       0.2633934730839179
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.8611785051129521,
+       0.2579821552507649
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.8266386196799114,
+       0.2364224848139479
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.8449880765019098,
+       0.25144739983857045
+      ],
+      "line + primate step": [
+       0.8611785051129524,
+       0.2579821552507649,
+       -0.05275992066254828
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.835725255748492,
+       0.2548137864528239
+      ],
+      "line + primate step": [
+       0.8611397537134725,
+       0.2576024628857515,
+       -0.051087012781378144
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.24107622298782527,
+     "rat": 0.132343688076412,
+     "marmoset": 0.04219508172288793,
+     "cat": 0.2785976074524143,
+     "macaque": 0.36432414104144434,
+     "dog": 0.7154273694858198,
+     "person": 0.5431011502739358
+    },
+    "truth": 0.5854285920775989,
+    "predictions": {
+     "measure the person": 0.5431011502739358,
+     "human tissue in a dish": 0.275231954467256,
+     "dish, shift from mouse": 0.6268699741834993,
+     "carry the mouse number": -0.24107622298782527,
+     "mouse+rat | nearest in size": 0.132343688076412,
+     "mouse+rat | nearest relative": 0.132343688076412,
+     "mouse+rat | fixed exponent 0.25": 0.7243378844000605,
+     "mouse+rat | average": -0.054366267455706635,
+     "mouse+rat | one line": 0.9517145618803695,
+     "mouse+dog | nearest in size": 0.7154273694858198,
+     "mouse+dog | nearest relative": 0.7154273694858198,
+     "mouse+dog | fixed exponent 0.25": 0.8272168773213746,
+     "mouse+dog | average": 0.23717557324899724,
+     "mouse+dog | one line": 0.8579967906132451,
+     "mouse+macaque | nearest in size": 0.36432414104144434,
+     "mouse+macaque | nearest relative": 0.36432414104144434,
+     "mouse+macaque | fixed exponent 0.25": 0.6143241410414444,
+     "mouse+macaque | average": 0.06162395902680953,
+     "mouse+macaque | one line": 0.6117132986992435,
+     "mouse+dog+macaque | nearest in size": 0.7154273694858198,
+     "mouse+dog+macaque | nearest relative": 0.36432414104144434,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.8272168773213746,
+     "mouse+dog+macaque | average": 0.27955842917981294,
+     "mouse+dog+macaque | one line": 0.764388357478637,
+     "mouse+dog+macaque | line + primate step": 0.6831586718659926,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.7154273694858198,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.36432414104144434,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.8272168773213746,
+     "mouse+dog+marmoset+macaque | average": 0.2202175923155817,
+     "mouse+dog+marmoset+macaque | one line": 0.7611738156783088,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.7108873698724208
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.3132709746420897,
+       0.34602149771583235
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.26971582270000555,
+       0.3188345308245483
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.15525604878406035,
+       0.2473891576577992
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.21606327651496637,
+       0.2971793742512643
+      ],
+      "line + primate step": [
+       0.26971582270000555,
+       0.3188345308245482,
+       -0.17483811874725202
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.20630556647046744,
+       0.3007256184628291
+      ],
+      "line + primate step": [
+       0.2685648576222993,
+       0.3075571922442639,
+       -0.12515066035205782
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.5259127136806929,
+     "rat": 0.6476827369011201,
+     "marmoset": 0.6018459924740339,
+     "cat": 0.7628465653917613,
+     "macaque": 0.9522281668210508,
+     "dog": 0.9734806079415367,
+     "person": 0.989686050029577
+    },
+    "truth": 1.043161575646932,
+    "predictions": {
+     "measure the person": 0.989686050029577,
+     "human tissue in a dish": 1.353238624632366,
+     "dish, shift from mouse": 1.088223066347354,
+     "carry the mouse number": 0.5259127136806929,
+     "mouse+rat | nearest in size": 0.6476827369011201,
+     "mouse+rat | nearest relative": 0.6476827369011201,
+     "mouse+rat | fixed exponent 0.25": 1.2396769332247688,
+     "mouse+rat | average": 0.5867977252909065,
+     "mouse+rat | one line": 0.9148747300781682,
+     "mouse+dog | nearest in size": 0.9734806079415367,
+     "mouse+dog | nearest relative": 0.9734806079415367,
+     "mouse+dog | fixed exponent 0.25": 1.0852701157770914,
+     "mouse+dog | average": 0.7496966608111149,
+     "mouse+dog | one line": 1.040191800771424,
+     "mouse+macaque | nearest in size": 0.9522281668210508,
+     "mouse+macaque | nearest relative": 0.9522281668210508,
+     "mouse+macaque | fixed exponent 0.25": 1.2022281668210508,
+     "mouse+macaque | average": 0.7390704402508719,
+     "mouse+macaque | one line": 1.1264365537254846,
+     "mouse+dog+macaque | nearest in size": 0.9734806079415367,
+     "mouse+dog+macaque | nearest relative": 0.9522281668210508,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.0852701157770914,
+     "mouse+dog+macaque | average": 0.817207162814427,
+     "mouse+dog+macaque | one line": 1.072972057894504,
+     "mouse+dog+macaque | line + primate step": 1.1014174649079989,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.9734806079415367,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.9522281668210508,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.0852701157770914,
+     "mouse+dog+marmoset+macaque | average": 0.7633668702293286,
+     "mouse+dog+marmoset+macaque | one line": 1.0637251773523155,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.0546618502042504
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.7066820543813319,
+       0.11283556276241427
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.7649229192800935,
+       0.14918929808694786
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.8050050004940684,
+       0.17420838690443397
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.7837112292684092,
+       0.15677260630760848
+      ],
+      "line + primate step": [
+       0.7649229192800937,
+       0.14918929808694784,
+       0.0612256641365749
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.7556424142548419,
+       0.1669736547414534
+      ],
+      "line + primate step": [
+       0.7668636551811536,
+       0.16820493659335237,
+       -0.022556403806019892
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.09234757858931039,
+     "rat": 0.3673862240810837,
+     "marmoset": 0.33291237500845355,
+     "cat": 0.6599842070026448,
+     "macaque": 0.8159188001741015,
+     "dog": 0.8424466646509936,
+     "person": 1.216768465610598
+    },
+    "truth": 1.1476135089292145,
+    "predictions": {
+     "measure the person": 1.216768465610598,
+     "human tissue in a dish": 0.8490700510796259,
+     "dish, shift from mouse": 1.179797474692486,
+     "carry the mouse number": 0.09234757858931039,
+     "mouse+rat | nearest in size": 0.3673862240810837,
+     "mouse+rat | nearest relative": 0.3673862240810837,
+     "mouse+rat | fixed exponent 0.25": 0.9593804204047323,
+     "mouse+rat | average": 0.22986690133519705,
+     "mouse+rat | one line": 0.9708855250267262,
+     "mouse+dog | nearest in size": 0.8424466646509936,
+     "mouse+dog | nearest relative": 0.8424466646509936,
+     "mouse+dog | fixed exponent 0.25": 0.9542361724865485,
+     "mouse+dog | average": 0.467397121620152,
+     "mouse+dog | one line": 0.954250941529307,
+     "mouse+macaque | nearest in size": 0.8159188001741015,
+     "mouse+macaque | nearest relative": 0.8159188001741015,
+     "mouse+macaque | fixed exponent 0.25": 1.0659188001741016,
+     "mouse+macaque | average": 0.45413318938170594,
+     "mouse+macaque | one line": 1.1115969755586008,
+     "mouse+dog+macaque | nearest in size": 0.8424466646509936,
+     "mouse+dog+macaque | nearest relative": 0.8159188001741015,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.9542361724865485,
+     "mouse+dog+macaque | average": 0.5835710144714685,
+     "mouse+dog+macaque | one line": 1.014055663278867,
+     "mouse+dog+macaque | line + primate step": 1.0659518288613294,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.8424466646509936,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.8159188001741015,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.9542361724865485,
+     "mouse+dog+marmoset+macaque | average": 0.5209063546057148,
+     "mouse+dog+marmoset+macaque | one line": 1.00785898382299,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.0187703304728402
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.5006463806905838,
+       0.2548586222185293
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.4929154903596746,
+       0.2500330286872277
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.5660417536816693,
+       0.2956781753844994
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.5271931242042415,
+       0.2638681135181652
+      ],
+      "line + primate step": [
+       0.49291549035967475,
+       0.2500330286872278,
+       0.11170088733202224
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.5083831646128072,
+       0.2707042164579629
+      ],
+      "line + primate step": [
+       0.4948739038757519,
+       0.26922187527240754,
+       0.027155672203006465
+      ]
+     }
+    }
+   }
+  ],
+  "size|0.1": [
+   {
+    "readings": {
+     "mouse": -0.12112322753457003,
+     "rat": 0.29387430271646986,
+     "marmoset": 0.3524826545285293,
+     "cat": 0.7194335993598929,
+     "macaque": 0.7250953240129373,
+     "dog": 0.8217233602799061,
+     "person": 0.9153410864399165
+    },
+    "truth": 0.8964730784885369,
+    "predictions": {
+     "measure the person": 0.9153410864399165,
+     "human tissue in a dish": 0.5830656996989668,
+     "dish, shift from mouse": 1.0503706576897884,
+     "carry the mouse number": -0.12112322753457003,
+     "mouse+rat | nearest in size": 0.29387430271646986,
+     "mouse+rat | nearest relative": 0.29387430271646986,
+     "mouse+rat | fixed exponent 0.25": 0.8858684990401184,
+     "mouse+rat | average": 0.08637553759094992,
+     "mouse+rat | one line": 1.2044762254130459,
+     "mouse+dog | nearest in size": 0.8217233602799061,
+     "mouse+dog | nearest relative": 0.8217233602799061,
+     "mouse+dog | fixed exponent 0.25": 0.933512868115461,
+     "mouse+dog | average": 0.35030006637266803,
+     "mouse+dog | one line": 0.9622571683015229,
+     "mouse+macaque | nearest in size": 0.7250953240129373,
+     "mouse+macaque | nearest relative": 0.7250953240129373,
+     "mouse+macaque | fixed exponent 0.25": 0.9750953240129373,
+     "mouse+macaque | average": 0.3019860482391836,
+     "mouse+macaque | one line": 1.0708917706295757,
+     "mouse+dog+macaque | nearest in size": 0.8217233602799061,
+     "mouse+dog+macaque | nearest relative": 0.7250953240129373,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.933512868115461,
+     "mouse+dog+macaque | average": 0.47523181891942445,
+     "mouse+dog+macaque | one line": 1.003547450606279,
+     "mouse+dog+macaque | line + primate step": 1.0393775199510957,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.8217233602799061,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.7250953240129373,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.933512868115461,
+     "mouse+dog+marmoset+macaque | average": 0.4445445278217006,
+     "mouse+dog+marmoset+macaque | one line": 1.0114289060630695,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.050230917485719
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.4949465403103084,
+       0.3845485007925405
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.3823757045646495,
+       0.31428219593815865
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.4328634247333217,
+       0.3457964466166383
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.4060416148268545,
+       0.3238341935341321
+      ],
+      "line + primate step": [
+       0.38237570456464953,
+       0.31428219593815854,
+       0.0771203516495732
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.42996569541219276,
+       0.3151394657849094
+      ],
+      "line + primate step": [
+       0.381925200847024,
+       0.3098680889823977,
+       0.09656871299430969
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -1.2662470382470041,
+     "rat": -0.9617107690543287,
+     "marmoset": -0.7280026152814014,
+     "cat": -0.7310325000765131,
+     "macaque": -0.6524558441235774,
+     "dog": -0.6158268198877259,
+     "person": -0.5003697297032367
+    },
+    "truth": -0.48382036378753823,
+    "predictions": {
+     "measure the person": -0.5003697297032367,
+     "human tissue in a dish": -0.8455519448325516,
+     "dish, shift from mouse": -0.5057940151445065,
+     "carry the mouse number": -1.2662470382470041,
+     "mouse+rat | nearest in size": -0.9617107690543287,
+     "mouse+rat | nearest relative": -0.9617107690543287,
+     "mouse+rat | fixed exponent 0.25": -0.36971657273068015,
+     "mouse+rat | average": -1.1139789036506664,
+     "mouse+rat | one line": -0.2934867627814688,
+     "mouse+dog | nearest in size": -0.6158268198877259,
+     "mouse+dog | nearest relative": -0.6158268198877259,
+     "mouse+dog | fixed exponent 0.25": -0.5040373120521711,
+     "mouse+dog | average": -0.941036929067365,
+     "mouse+dog | one line": -0.5188799450921555,
+     "mouse+macaque | nearest in size": -0.6524558441235774,
+     "mouse+macaque | nearest relative": -0.6524558441235774,
+     "mouse+macaque | fixed exponent 0.25": -0.4024558441235774,
+     "mouse+macaque | average": -0.9593514411852908,
+     "mouse+macaque | one line": -0.40163788048484406,
+     "mouse+dog+macaque | nearest in size": -0.6158268198877259,
+     "mouse+dog+macaque | nearest relative": -0.6524558441235774,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.5040373120521711,
+     "mouse+dog+macaque | average": -0.8448432340861025,
+     "mouse+dog+macaque | one line": -0.47431810345159153,
+     "mouse+dog+macaque | line + primate step": -0.4356491046704851,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.6158268198877259,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.6524558441235774,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.5040373120521711,
+     "mouse+dog+marmoset+macaque | average": -0.8156330793849272,
+     "mouse+dog+marmoset+macaque | one line": -0.4517917769609598,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.3738621346141074
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.814158591965445,
+       0.2821919583091382
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.9189096351189386,
+       0.21680673945309295
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.8644216135950377,
+       0.25081796363873293
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.8933686001218805,
+       0.22711557195467585
+      ],
+      "line + primate step": [
+       -0.9189096351189389,
+       0.21680673945309267,
+       0.08323084042167081
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.8249901574334554,
+       0.20226479698044242
+      ],
+      "line + primate step": [
+       -0.9214742937543967,
+       0.1916778069293174,
+       0.19394781326077465
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.6934296167830896,
+     "rat": -0.6238256332192658,
+     "marmoset": -0.5866086137020615,
+     "cat": -0.2783923437002295,
+     "macaque": -0.3239350356894496,
+     "dog": -0.18397023488392078,
+     "person": 0.03558851239243323
+    },
+    "truth": -0.004344807935728792,
+    "predictions": {
+     "measure the person": 0.03558851239243323,
+     "human tissue in a dish": -0.15609834046893073,
+     "dish, shift from mouse": 0.01113544443789477,
+     "carry the mouse number": -0.6934296167830896,
+     "mouse+rat | nearest in size": -0.6238256332192658,
+     "mouse+rat | nearest relative": -0.6238256332192658,
+     "mouse+rat | fixed exponent 0.25": -0.03183143689561718,
+     "mouse+rat | average": -0.6586276250011777,
+     "mouse+rat | one line": -0.4710981670528571,
+     "mouse+dog | nearest in size": -0.18397023488392078,
+     "mouse+dog | nearest relative": -0.18397023488392078,
+     "mouse+dog | fixed exponent 0.25": -0.07218072704836598,
+     "mouse+dog | average": -0.43869992583350514,
+     "mouse+dog | one line": -0.10803395013096873,
+     "mouse+macaque | nearest in size": -0.3239350356894496,
+     "mouse+macaque | nearest relative": -0.3239350356894496,
+     "mouse+macaque | fixed exponent 0.25": -0.07393503568944959,
+     "mouse+macaque | average": -0.5086823262362696,
+     "mouse+macaque | one line": -0.17294577534692107,
+     "mouse+dog+macaque | nearest in size": -0.18397023488392078,
+     "mouse+dog+macaque | nearest relative": -0.3239350356894496,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.07218072704836598,
+     "mouse+dog+macaque | average": -0.40044496245215333,
+     "mouse+dog+macaque | one line": -0.13270590115436331,
+     "mouse+dog+macaque | line + primate step": -0.15411524172306035,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.18397023488392078,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.3239350356894496,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.07218072704836598,
+     "mouse+dog+marmoset+macaque | average": -0.4469858752646304,
+     "mouse+dog+marmoset+macaque | one line": -0.13909530223243322,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.16660064390307988
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.5901015078921662,
+       0.06449702848223145
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.42136811913397904,
+       0.16981979396638955
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.4515357636681227,
+       0.15098926034252846
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.4355090778855715,
+       0.16411224236565167
+      ],
+      "line + primate step": [
+       -0.42136811913397926,
+       0.16981979396638952,
+       -0.04608129159209136
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.4549040420672308,
+       0.1711609535026971
+      ],
+      "line + primate step": [
+       -0.4208498740332902,
+       0.174897641749306,
+       -0.06845406586454983
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.07959287339085283,
+     "rat": 0.20760026883604765,
+     "marmoset": 0.1803272457121092,
+     "cat": 0.3814516362292232,
+     "macaque": 0.3001698967495251,
+     "dog": 0.5849152075145673,
+     "person": 0.6114750141286487
+    },
+    "truth": 0.5980395336150128,
+    "predictions": {
+     "measure the person": 0.6114750141286487,
+     "human tissue in a dish": 0.4634179542464369,
+     "dish, shift from mouse": 0.7375238779267943,
+     "carry the mouse number": 0.07959287339085283,
+     "mouse+rat | nearest in size": 0.20760026883604765,
+     "mouse+rat | nearest relative": 0.20760026883604765,
+     "mouse+rat | fixed exponent 0.25": 0.7995944651596962,
+     "mouse+rat | average": 0.14359657111345026,
+     "mouse+rat | one line": 0.48847851970482675,
+     "mouse+dog | nearest in size": 0.5849152075145673,
+     "mouse+dog | nearest relative": 0.5849152075145673,
+     "mouse+dog | fixed exponent 0.25": 0.696704715350122,
+     "mouse+dog | average": 0.33225404045271006,
+     "mouse+dog | one line": 0.6602348542212391,
+     "mouse+macaque | nearest in size": 0.3001698967495251,
+     "mouse+macaque | nearest relative": 0.3001698967495251,
+     "mouse+macaque | fixed exponent 0.25": 0.5501698967495251,
+     "mouse+macaque | average": 0.18988138507018898,
+     "mouse+macaque | one line": 0.39030589145587846,
+     "mouse+dog+macaque | nearest in size": 0.5849152075145673,
+     "mouse+dog+macaque | nearest relative": 0.3001698967495251,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.696704715350122,
+     "mouse+dog+macaque | average": 0.32155932588498176,
+     "mouse+dog+macaque | one line": 0.5576391541775738,
+     "mouse+dog+macaque | line + primate step": 0.4686106747907631,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.5849152075145673,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.3001698967495251,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.696704715350122,
+     "mouse+dog+marmoset+macaque | average": 0.2862513058417636,
+     "mouse+dog+marmoset+macaque | one line": 0.5539250885781486,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.4983197914477097
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.269621682349412,
+       0.11861528905733582
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.34944510479887403,
+       0.16844077804123816
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.2239961442884505,
+       0.09013599470635335
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.29064142279445737,
+       0.14470652810462775
+      ],
+      "line + primate step": [
+       0.3494451047988739,
+       0.16844077804123814,
+       -0.19162417943047572
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.2793674131667898,
+       0.14880384101932978
+      ],
+      "line + primate step": [
+       0.34821193634092057,
+       0.1563579976891321,
+       -0.13838797996998214
+      ]
+     }
+    }
+   }
+  ],
+  "size|0.15": [
+   {
+    "readings": {
+     "mouse": -0.285689744024748,
+     "rat": -0.1611991291776514,
+     "marmoset": -0.07455462367102629,
+     "cat": -0.10683709019113491,
+     "macaque": 0.32102953489279495,
+     "dog": -0.030448062930019282,
+     "person": 0.3164062267391865
+    },
+    "truth": 0.2867394579979016,
+    "predictions": {
+     "measure the person": 0.3164062267391865,
+     "human tissue in a dish": -0.11551106035472208,
+     "dish, shift from mouse": 0.19164246757433506,
+     "carry the mouse number": -0.285689744024748,
+     "mouse+rat | nearest in size": -0.1611991291776514,
+     "mouse+rat | nearest relative": -0.1611991291776514,
+     "mouse+rat | fixed exponent 0.25": 0.4307950671459972,
+     "mouse+rat | average": -0.2234444366011997,
+     "mouse+rat | one line": 0.11196248016703705,
+     "mouse+dog | nearest in size": -0.030448062930019282,
+     "mouse+dog | nearest relative": -0.030448062930019282,
+     "mouse+dog | fixed exponent 0.25": 0.08134144490553552,
+     "mouse+dog | average": -0.15806890347738364,
+     "mouse+dog | one line": 0.0075963929482465165,
+     "mouse+macaque | nearest in size": 0.32102953489279495,
+     "mouse+macaque | nearest relative": 0.32102953489279495,
+     "mouse+macaque | fixed exponent 0.25": 0.571029534892795,
+     "mouse+macaque | average": 0.017669895434023475,
+     "mouse+macaque | one line": 0.5689576503421963,
+     "mouse+dog+macaque | nearest in size": -0.030448062930019282,
+     "mouse+dog+macaque | nearest relative": 0.32102953489279495,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.08134144490553552,
+     "mouse+dog+macaque | average": 0.001630575979342556,
+     "mouse+dog+macaque | one line": 0.2209608670294812,
+     "mouse+dog+macaque | line + primate step": 0.4061100952577045,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.030448062930019282,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.32102953489279495,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.08134144490553552,
+     "mouse+dog+marmoset+macaque | average": -0.017415723933249652,
+     "mouse+dog+marmoset+macaque | one line": 0.22211974879562807,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.3208779181396366
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.1008816461516768,
+       0.1153565402503323
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.14938558222436277,
+       0.08508056036490957
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.11150597046207768,
+       0.2479281154494011
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.027093744656388214,
+       0.13443980011162596
+      ],
+      "line + primate step": [
+       -0.14938558222436266,
+       0.08508056036490952,
+       0.39851370230945793
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.023575970443975698,
+       0.13316133555575466
+      ],
+      "line + primate step": [
+       -0.14584775800567665,
+       0.11974472379127721,
+       0.2457849209759791
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.46243190253910693,
+     "rat": 0.0006515040450028459,
+     "marmoset": -0.16077229817140976,
+     "cat": 0.12453320321132985,
+     "macaque": -0.07409904645789307,
+     "dog": 0.3221057535261909,
+     "person": 0.10200699286575227
+    },
+    "truth": 0.08299736808537095,
+    "predictions": {
+     "measure the person": 0.10200699286575227,
+     "human tissue in a dish": -0.2199460657388218,
+     "dish, shift from mouse": 0.13286804513575767,
+     "carry the mouse number": -0.46243190253910693,
+     "mouse+rat | nearest in size": 0.0006515040450028459,
+     "mouse+rat | nearest relative": 0.0006515040450028459,
+     "mouse+rat | fixed exponent 0.25": 0.5926457003686514,
+     "mouse+rat | average": -0.23089019924705204,
+     "mouse+rat | one line": 1.0167651183821425,
+     "mouse+dog | nearest in size": 0.3221057535261909,
+     "mouse+dog | nearest relative": 0.3221057535261909,
+     "mouse+dog | fixed exponent 0.25": 0.4338952613617457,
+     "mouse+dog | average": -0.070163074506458,
+     "mouse+dog | one line": 0.43904319145952353,
+     "mouse+macaque | nearest in size": -0.07409904645789307,
+     "mouse+macaque | nearest relative": -0.07409904645789307,
+     "mouse+macaque | fixed exponent 0.25": 0.17590095354210694,
+     "mouse+macaque | average": -0.2682654744985,
+     "mouse+macaque | one line": 0.08458823532268761,
+     "mouse+dog+macaque | nearest in size": 0.3221057535261909,
+     "mouse+dog+macaque | nearest relative": -0.07409904645789307,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.4338952613617457,
+     "mouse+dog+macaque | average": -0.07147506515693636,
+     "mouse+dog+macaque | one line": 0.3043205074383333,
+     "mouse+dog+macaque | line + primate step": 0.1874135055638727,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.3221057535261909,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.07409904645789307,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.4338952613617457,
+     "mouse+dog+marmoset+macaque | average": -0.0937993734105547,
+     "mouse+dog+marmoset+macaque | one line": 0.3097604057585051,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.2632727528778827
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.2250220363180945,
+       0.4291062398277386
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.04347310571496322,
+       0.2615125520217659
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.20820535726585185,
+       0.1586872817805806
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.12069066811369784,
+       0.23034612055018344
+      ],
+      "line + primate step": [
+       -0.04347310571496335,
+       0.2615125520217658,
+       -0.2516296858956505
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.10417791022255098,
+       0.2243448895419442
+      ],
+      "line + primate step": [
+       -0.04662187759236175,
+       0.23066038520862167,
+       -0.11569639418711684
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.3362242721145801,
+     "rat": 0.4654381992702449,
+     "marmoset": 0.5105835432321632,
+     "cat": 0.6562401614393172,
+     "macaque": 0.876026335114369,
+     "dog": 0.9537419942927715,
+     "person": 0.901712017831835
+    },
+    "truth": 0.906602836668282,
+    "predictions": {
+     "measure the person": 0.901712017831835,
+     "human tissue in a dish": 0.5006182229393238,
+     "dish, shift from mouse": 0.7329411478956787,
+     "carry the mouse number": 0.3362242721145801,
+     "mouse+rat | nearest in size": 0.4654381992702449,
+     "mouse+rat | nearest relative": 0.4654381992702449,
+     "mouse+rat | fixed exponent 0.25": 1.0574323955938936,
+     "mouse+rat | average": 0.4008312356924125,
+     "mouse+rat | one line": 0.7489638637144342,
+     "mouse+dog | nearest in size": 0.9537419942927715,
+     "mouse+dog | nearest relative": 0.9537419942927715,
+     "mouse+dog | fixed exponent 0.25": 1.0655315021283263,
+     "mouse+dog | average": 0.6449831332036758,
+     "mouse+dog | one line": 1.0457846639488153,
+     "mouse+macaque | nearest in size": 0.876026335114369,
+     "mouse+macaque | nearest relative": 0.876026335114369,
+     "mouse+macaque | fixed exponent 0.25": 1.1260263351143691,
+     "mouse+macaque | average": 0.6061253036144746,
+     "mouse+macaque | one line": 1.0966095815113,
+     "mouse+dog+macaque | nearest in size": 0.9537419942927715,
+     "mouse+dog+macaque | nearest relative": 0.876026335114369,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.0655315021283263,
+     "mouse+dog+macaque | average": 0.7219975338405735,
+     "mouse+dog+macaque | one line": 1.0651024057115523,
+     "mouse+dog+macaque | line + primate step": 1.0818655758404323,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.9537419942927715,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.876026335114369,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.0655315021283263,
+     "mouse+dog+marmoset+macaque | average": 0.669144036188471,
+     "mouse+dog+marmoset+macaque | one line": 1.05918897486186,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.0526543108864514
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.5280441946499286,
+       0.11973329561544528
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.6659910843271322,
+       0.20583924072606377
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.6896118659243408,
+       0.22058324639693092
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.6770632281223982,
+       0.21030816204550087
+      ],
+      "line + primate step": [
+       0.6659910843271322,
+       0.20583924072606363,
+       0.03608091189161744
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.6591130668914565,
+       0.2168317884979768
+      ],
+      "line + primate step": [
+       0.667203587915648,
+       0.2177195434062718,
+       -0.016263179840907582
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.3316398894253068,
+     "rat": -0.2870385010827514,
+     "marmoset": -0.3351595987215438,
+     "cat": 0.2560905479970005,
+     "macaque": 0.014965448665903776,
+     "dog": -0.06309729552820173,
+     "person": 0.5374607364333364
+    },
+    "truth": 0.5695577061456839,
+    "predictions": {
+     "measure the person": 0.5374607364333364,
+     "human tissue in a dish": 0.3369653654201047,
+     "dish, shift from mouse": 0.5225128304355855,
+     "carry the mouse number": -0.3316398894253068,
+     "mouse+rat | nearest in size": -0.2870385010827514,
+     "mouse+rat | nearest relative": -0.2870385010827514,
+     "mouse+rat | fixed exponent 0.25": 0.30495569524089716,
+     "mouse+rat | average": -0.3093391952540291,
+     "mouse+rat | one line": -0.18917259341072418,
+     "mouse+dog | nearest in size": -0.06309729552820173,
+     "mouse+dog | nearest relative": -0.06309729552820173,
+     "mouse+dog | fixed exponent 0.25": 0.04869221230735307,
+     "mouse+dog | average": -0.19736859247675426,
+     "mouse+dog | one line": -0.023070302988680874,
+     "mouse+macaque | nearest in size": 0.014965448665903776,
+     "mouse+macaque | nearest relative": 0.014965448665903776,
+     "mouse+macaque | fixed exponent 0.25": 0.26496544866590377,
+     "mouse+macaque | average": -0.15833722037970152,
+     "mouse+macaque | one line": 0.15660131102216704,
+     "mouse+dog+macaque | nearest in size": -0.06309729552820173,
+     "mouse+dog+macaque | nearest relative": 0.014965448665903776,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.04869221230735307,
+     "mouse+dog+macaque | average": -0.1265905787625349,
+     "mouse+dog+macaque | one line": 0.04522001616999988,
+     "mouse+dog+macaque | line + primate step": 0.10447964663160542,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.06309729552820173,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.014965448665903776,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.04869221230735307,
+     "mouse+dog+marmoset+macaque | average": -0.17873283375228713,
+     "mouse+dog+marmoset+macaque | one line": 0.03365569331279922,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.03457337021854402
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.2654284906607511,
+       0.041328913475750885
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.18823277420864526,
+       0.08951419796570169
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.10473074100710329,
+       0.14163586235626316
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.1490915410957752,
+       0.10531232110802835
+      ],
+      "line + primate step": [
+       -0.18823277420864523,
+       0.0895141979657017,
+       0.12754994962028626
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.18419492948226623,
+       0.1180699442905387
+      ],
+      "line + primate step": [
+       -0.18533109873707201,
+       0.11794527496088839,
+       0.002283873296338265
+      ]
+     }
+    }
+   }
+  ],
+  "lineage|0.02": [
+   {
+    "readings": {
+     "mouse": -0.0635273340664276,
+     "rat": 0.32382946333566875,
+     "marmoset": 0.5846068626988521,
+     "cat": 0.731398374187857,
+     "macaque": 1.0208244685447827,
+     "dog": 0.9888283281371251,
+     "person": 1.3988624274567272
+    },
+    "truth": 1.3725558789648933,
+    "predictions": {
+     "measure the person": 1.3988624274567272,
+     "human tissue in a dish": 1.203801517572842,
+     "dish, shift from mouse": 1.428963834623487,
+     "carry the mouse number": -0.0635273340664276,
+     "mouse+rat | nearest in size": 0.32382946333566875,
+     "mouse+rat | nearest relative": 0.32382946333566875,
+     "mouse+rat | fixed exponent 0.25": 0.9158236596593173,
+     "mouse+rat | average": 0.13015106463462056,
+     "mouse+rat | one line": 1.173781134784328,
+     "mouse+dog | nearest in size": 0.9888283281371251,
+     "mouse+dog | nearest relative": 0.9888283281371251,
+     "mouse+dog | fixed exponent 0.25": 1.10061783597268,
+     "mouse+dog | average": 0.4626504970353487,
+     "mouse+dog | one line": 1.1456847568647177,
+     "mouse+macaque | nearest in size": 1.0208244685447827,
+     "mouse+macaque | nearest relative": 1.0208244685447827,
+     "mouse+macaque | fixed exponent 0.25": 1.2708244685447827,
+     "mouse+macaque | average": 0.47864856723917754,
+     "mouse+macaque | one line": 1.4639310389923252,
+     "mouse+dog+macaque | nearest in size": 0.9888283281371251,
+     "mouse+dog+macaque | nearest relative": 1.0208244685447827,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.10061783597268,
+     "mouse+dog+macaque | average": 0.6487084875384933,
+     "mouse+dog+macaque | one line": 1.2666451005294976,
+     "mouse+dog+macaque | line + primate step": 1.3716096892793002,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.9888283281371251,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.0208244685447827,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.10061783597268,
+     "mouse+dog+marmoset+macaque | average": 0.6326830813285831,
+     "mouse+dog+marmoset+macaque | one line": 1.2825205343374493,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.3776423769840391
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.5115093706201953,
+       0.3589358125159655
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.4984516336214908,
+       0.3507852207345175
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.6463559743421254,
+       0.4431065704475425
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.5677811823353397,
+       0.3787679044896491
+      ],
+      "line + primate step": [
+       0.4984516336214912,
+       0.3507852207345174,
+       0.22592493241458236
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.6159709056460774,
+       0.3612543150748895
+      ],
+      "line + primate step": [
+       0.4982012283240174,
+       0.3483317098708022,
+       0.2367349935025897
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.043651250618141,
+     "rat": 0.30882584770023214,
+     "marmoset": -0.055304736483460626,
+     "cat": 0.6861920758792884,
+     "macaque": 0.2235234642707578,
+     "dog": 0.8023892636807635,
+     "person": 0.6036127687083409
+    },
+    "truth": 0.5716810665638896,
+    "predictions": {
+     "measure the person": 0.6036127687083409,
+     "human tissue in a dish": 0.6922394086398526,
+     "dish, shift from mouse": 0.6812929453757557,
+     "carry the mouse number": 0.043651250618141,
+     "mouse+rat | nearest in size": 0.30882584770023214,
+     "mouse+rat | nearest relative": 0.30882584770023214,
+     "mouse+rat | fixed exponent 0.25": 0.9008200440238807,
+     "mouse+rat | average": 0.17623854915918657,
+     "mouse+rat | one line": 0.8906811127356001,
+     "mouse+dog | nearest in size": 0.8023892636807635,
+     "mouse+dog | nearest relative": 0.8023892636807635,
+     "mouse+dog | fixed exponent 0.25": 0.9141787715163183,
+     "mouse+dog | average": 0.42302025714945224,
+     "mouse+dog | one line": 0.9154811957559599,
+     "mouse+macaque | nearest in size": 0.2235234642707578,
+     "mouse+macaque | nearest relative": 0.2235234642707578,
+     "mouse+macaque | fixed exponent 0.25": 0.4735234642707578,
+     "mouse+macaque | average": 0.1335873574444494,
+     "mouse+macaque | one line": 0.2970259562834867,
+     "mouse+dog+macaque | nearest in size": 0.8023892636807635,
+     "mouse+dog+macaque | nearest relative": 0.2235234642707578,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.9141787715163183,
+     "mouse+dog+macaque | average": 0.3565213261898874,
+     "mouse+dog+macaque | one line": 0.6804162083262617,
+     "mouse+dog+macaque | line + primate step": 0.47643613529163215,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.8023892636807635,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.2235234642707578,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.9141787715163183,
+     "mouse+dog+marmoset+macaque | average": 0.2535648105215504,
+     "mouse+dog+marmoset+macaque | one line": 0.6570543298815816,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.491460278429796
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.4373067318059442,
+       0.24571831474394323
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.44883252216057434,
+       0.2529126710208741
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.16140665233463705,
+       0.07350249201272889
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.3141028330478224,
+       0.19853328513405666
+      ],
+      "line + primate step": [
+       0.44883252216057445,
+       0.25291267102087417,
+       -0.43904506046432773
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.2431880806141368,
+       0.224305831068059
+      ],
+      "line + primate step": [
+       0.4482088987913677,
+       0.24680231023118054,
+       -0.4121230792401135
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.454220037465563,
+     "rat": -0.13920491827872009,
+     "marmoset": 0.2974129805837449,
+     "cat": 0.32328310823444034,
+     "macaque": 0.7282311737926751,
+     "dog": 0.4424584955337627,
+     "person": 1.01606855559294
+    },
+    "truth": 0.9984148436795665,
+    "predictions": {
+     "measure the person": 1.01606855559294,
+     "human tissue in a dish": 0.7763259557275654,
+     "dish, shift from mouse": 1.0252154195161864,
+     "carry the mouse number": -0.454220037465563,
+     "mouse+rat | nearest in size": -0.13920491827872009,
+     "mouse+rat | nearest relative": -0.13920491827872009,
+     "mouse+rat | fixed exponent 0.25": 0.4527892780449285,
+     "mouse+rat | average": -0.29671247787214156,
+     "mouse+rat | one line": 0.5520121427879014,
+     "mouse+dog | nearest in size": 0.4424584955337627,
+     "mouse+dog | nearest relative": 0.4424584955337627,
+     "mouse+dog | fixed exponent 0.25": 0.5542480033693176,
+     "mouse+dog | average": -0.005880770965900145,
+     "mouse+dog | one line": 0.5761108313880319,
+     "mouse+macaque | nearest in size": 0.7282311737926751,
+     "mouse+macaque | nearest relative": 0.7282311737926751,
+     "mouse+macaque | fixed exponent 0.25": 0.9782311737926751,
+     "mouse+macaque | average": 0.13700556816355605,
+     "mouse+macaque | one line": 1.2114248196928896,
+     "mouse+dog+macaque | nearest in size": 0.4424584955337627,
+     "mouse+dog+macaque | nearest relative": 0.7282311737926751,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.5542480033693176,
+     "mouse+dog+macaque | average": 0.23882321062029158,
+     "mouse+dog+macaque | one line": 0.817583560768053,
+     "mouse+dog+macaque | line + primate step": 1.0271240181257832,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.4424584955337627,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.7282311737926751,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.5542480033693176,
+     "mouse+dog+marmoset+macaque | average": 0.2534706531111549,
+     "mouse+dog+marmoset+macaque | one line": 0.8423896270248972,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.0145737834644828
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.013424411472886375,
+       0.29190195839720984
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.024624230134726862,
+       0.29889284433310864
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.3198851706950611,
+       0.48319364590021435
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.16302657628722636,
+       0.3547545822962175
+      ],
+      "line + primate step": [
+       0.024624230134727077,
+       0.2988928443331085,
+       0.4510131867377514
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.23832514663220922,
+       0.3273888255759137
+      ],
+      "line + primate step": [
+       0.02514516630738219,
+       0.30399705966643203,
+       0.42852423819646973
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -1.1642187782987117,
+     "rat": -0.9604481887733621,
+     "marmoset": -0.6915035776079893,
+     "cat": -0.6506466679490459,
+     "macaque": -0.31959612555073946,
+     "dog": -0.5494268689048765,
+     "person": -0.24414273549922227
+    },
+    "truth": -0.23643659499094558,
+    "predictions": {
+     "measure the person": -0.24414273549922227,
+     "human tissue in a dish": -0.1904012875271256,
+     "dish, shift from mouse": -0.37182305147474726,
+     "carry the mouse number": -1.1642187782987117,
+     "mouse+rat | nearest in size": -0.9604481887733621,
+     "mouse+rat | nearest relative": -0.9604481887733621,
+     "mouse+rat | fixed exponent 0.25": -0.36845399244971355,
+     "mouse+rat | average": -1.062333483536037,
+     "mouse+rat | one line": -0.5133277191682708,
+     "mouse+dog | nearest in size": -0.5494268689048765,
+     "mouse+dog | nearest relative": -0.5494268689048765,
+     "mouse+dog | fixed exponent 0.25": -0.43763736106932166,
+     "mouse+dog | average": -0.8568228236017941,
+     "mouse+dog | one line": -0.4577904889416527,
+     "mouse+macaque | nearest in size": -0.31959612555073946,
+     "mouse+macaque | nearest relative": -0.31959612555073946,
+     "mouse+macaque | fixed exponent 0.25": -0.06959612555073946,
+     "mouse+macaque | average": -0.7419074519247255,
+     "mouse+macaque | one line": 0.02554817732238268,
+     "mouse+dog+macaque | nearest in size": -0.5494268689048765,
+     "mouse+dog+macaque | nearest relative": -0.31959612555073946,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.43763736106932166,
+     "mouse+dog+macaque | average": -0.6777472575847758,
+     "mouse+dog+macaque | one line": -0.2740811592146475,
+     "mouse+dog+macaque | line + primate step": -0.11466548908612795,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.5494268689048765,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.31959612555073946,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.43763736106932166,
+     "mouse+dog+marmoset+macaque | average": -0.6811863375905792,
+     "mouse+dog+marmoset+macaque | one line": -0.2613551892847196,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.14616447115660158
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.8617184243651437,
+       0.18881961697503122
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.8359076046213819,
+       0.20493063646461174
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.6112768994309018,
+       0.3451443028731219
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.7306128895220783,
+       0.24742952428907422
+      ],
+      "line + primate step": [
+       -0.835907604621382,
+       0.20493063646461163,
+       0.34312499985552497
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.6919833328622255,
+       0.23339038589742298
+      ],
+      "line + primate step": [
+       -0.8346001422826168,
+       0.21774136005721179,
+       0.28668151445441514
+      ]
+     }
+    }
+   }
+  ],
+  "lineage|0.05": [
+   {
+    "readings": {
+     "mouse": 0.18618466630239155,
+     "rat": 0.5168657992082446,
+     "marmoset": 0.12232089162505236,
+     "cat": 0.9018540707613996,
+     "macaque": 0.5449824478644635,
+     "dog": 1.1264948459826187,
+     "person": 0.740531237193828
+    },
+    "truth": 0.7252630815988337,
+    "predictions": {
+     "measure the person": 0.740531237193828,
+     "human tissue in a dish": 1.0429896100352045,
+     "dish, shift from mouse": 0.6412279098434648,
+     "carry the mouse number": 0.18618466630239155,
+     "mouse+rat | nearest in size": 0.5168657992082446,
+     "mouse+rat | nearest relative": 0.5168657992082446,
+     "mouse+rat | fixed exponent 0.25": 1.1088599955318932,
+     "mouse+rat | average": 0.3515252327553181,
+     "mouse+rat | one line": 1.24245776897587,
+     "mouse+dog | nearest in size": 1.1264948459826187,
+     "mouse+dog | nearest relative": 1.1264948459826187,
+     "mouse+dog | fixed exponent 0.25": 1.2382843538181736,
+     "mouse+dog | average": 0.6563397561425052,
+     "mouse+dog | one line": 1.2666505955815717,
+     "mouse+macaque | nearest in size": 0.5449824478644635,
+     "mouse+macaque | nearest relative": 0.5449824478644635,
+     "mouse+macaque | fixed exponent 0.25": 0.7949824478644635,
+     "mouse+macaque | average": 0.3655835570834275,
+     "mouse+macaque | one line": 0.6916005971489534,
+     "mouse+dog+macaque | nearest in size": 1.1264948459826187,
+     "mouse+dog+macaque | nearest relative": 0.5449824478644635,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.2382843538181736,
+     "mouse+dog+macaque | average": 0.619220653383158,
+     "mouse+dog+macaque | one line": 1.0480832490290362,
+     "mouse+dog+macaque | line + primate step": 0.8584191744245391,
+     "mouse+dog+marmoset+macaque | nearest in size": 1.1264948459826187,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.5449824478644635,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.2382843538181736,
+     "mouse+dog+marmoset+macaque | average": 0.49499571294363154,
+     "mouse+dog+marmoset+macaque | one line": 1.0212038267645998,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.8539701680421568
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.6770855366202331,
+       0.30641853174981876
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.6883291057370914,
+       0.3134367265600757
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.4210757372736233,
+       0.14661814928449002
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.5630551933045593,
+       0.2628738664319048
+      ],
+      "line + primate step": [
+       0.6883291057370913,
+       0.3134367265600756,
+       -0.4082314211570323
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.48146297117410475,
+       0.2925269247949145
+      ],
+      "line + primate step": [
+       0.6885137754599695,
+       0.3152461498264816,
+       -0.41620366058469455
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.5169576857295601,
+     "rat": 0.746265358619256,
+     "marmoset": 0.9888227467807531,
+     "cat": 0.9461389263564636,
+     "macaque": 1.226065471465144,
+     "dog": 0.9687832217338074,
+     "person": 1.2518220432820577
+    },
+    "truth": 1.2438781776496144,
+    "predictions": {
+     "measure the person": 1.2518220432820577,
+     "human tissue in a dish": 1.5038795251410324,
+     "dish, shift from mouse": 1.268220566236653,
+     "carry the mouse number": 0.5169576857295601,
+     "mouse+rat | nearest in size": 0.746265358619256,
+     "mouse+rat | nearest relative": 0.746265358619256,
+     "mouse+rat | fixed exponent 0.25": 1.3382595549429046,
+     "mouse+rat | average": 0.6316115221744081,
+     "mouse+rat | one line": 1.2494201790735433,
+     "mouse+dog | nearest in size": 0.9687832217338074,
+     "mouse+dog | nearest relative": 0.9687832217338074,
+     "mouse+dog | fixed exponent 0.25": 1.0805727295693621,
+     "mouse+dog | average": 0.7428704537316837,
+     "mouse+dog | one line": 1.0361290274637414,
+     "mouse+macaque | nearest in size": 1.226065471465144,
+     "mouse+macaque | nearest relative": 1.226065471465144,
+     "mouse+macaque | fixed exponent 0.25": 1.476065471465144,
+     "mouse+macaque | average": 0.8715115785973521,
+     "mouse+macaque | one line": 1.5158333477745671,
+     "mouse+dog+macaque | nearest in size": 0.9687832217338074,
+     "mouse+dog+macaque | nearest relative": 1.226065471465144,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.0805727295693621,
+     "mouse+dog+macaque | average": 0.9039354596428372,
+     "mouse+dog+macaque | one line": 1.2184570001720316,
+     "mouse+dog+macaque | line + primate step": 1.37667398346656,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.9687832217338074,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.226065471465144,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.0805727295693621,
+     "mouse+dog+marmoset+macaque | average": 0.9251572814273161,
+     "mouse+dog+marmoset+macaque | one line": 1.2363812399750636,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.3643191405281891
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.8573682050807176,
+       0.21248300387864263
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.7582415571604655,
+       0.1506085120014157
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.9811832071369567,
+       0.2897678763094233
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.862744534605769,
+       0.19278783991527865
+      ],
+      "line + primate step": [
+       0.7582415571604658,
+       0.15060851200141584,
+       0.34054495600281826
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.9171533883802592,
+       0.17301403213909305
+      ],
+      "line + primate step": [
+       0.7587543829974135,
+       0.1556332609777275,
+       0.31840613273974316
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.26780125440254715,
+     "rat": 0.36046142538301384,
+     "marmoset": 0.25419534076767064,
+     "cat": 0.7592977777581255,
+     "macaque": 0.4911553697349909,
+     "dog": 1.009096673634593,
+     "person": 0.8188976081110714
+    },
+    "truth": 0.7822313595043636,
+    "predictions": {
+     "measure the person": 0.8188976081110714,
+     "human tissue in a dish": 0.9725325118433995,
+     "dish, shift from mouse": 0.8165611497392382,
+     "carry the mouse number": 0.26780125440254715,
+     "mouse+rat | nearest in size": 0.36046142538301384,
+     "mouse+rat | nearest relative": 0.36046142538301384,
+     "mouse+rat | fixed exponent 0.25": 0.9524556217066624,
+     "mouse+rat | average": 0.3141313398927805,
+     "mouse+rat | one line": 0.563779574773362,
+     "mouse+dog | nearest in size": 1.009096673634593,
+     "mouse+dog | nearest relative": 1.009096673634593,
+     "mouse+dog | fixed exponent 0.25": 1.1208861814701478,
+     "mouse+dog | average": 0.6384489640185701,
+     "mouse+dog | one line": 1.1195887404035285,
+     "mouse+macaque | nearest in size": 0.4911553697349909,
+     "mouse+macaque | nearest relative": 0.4911553697349909,
+     "mouse+macaque | fixed exponent 0.25": 0.7411553697349909,
+     "mouse+macaque | average": 0.37947831206876903,
+     "mouse+macaque | one line": 0.5824261877499347,
+     "mouse+dog+macaque | nearest in size": 1.009096673634593,
+     "mouse+dog+macaque | nearest relative": 0.4911553697349909,
+     "mouse+dog+macaque | fixed exponent 0.25": 1.1208861814701478,
+     "mouse+dog+macaque | average": 0.589351099257377,
+     "mouse+dog+macaque | one line": 0.9154218086221354,
+     "mouse+dog+macaque | line + primate step": 0.7382538428123394,
+     "mouse+dog+marmoset+macaque | nearest in size": 1.009096673634593,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.4911553697349909,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 1.1208861814701478,
+     "mouse+dog+marmoset+macaque | average": 0.5055621596349504,
+     "mouse+dog+marmoset+macaque | one line": 0.8985572076218828,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.7635407638342457
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.40535660320154104,
+       0.08586154672333655
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.663667832037997,
+       0.2470984730773486
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.414022580320064,
+       0.09127081801494386
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.5466476515900761,
+       0.19986697131238088
+      ],
+      "line + primate step": [
+       0.663667832037997,
+       0.24709847307734853,
+       -0.3813348975911889
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.4954553209879899,
+       0.21847179818736226
+      ],
+      "line + primate step": [
+       0.6626182204402153,
+       0.23681421198615582,
+       -0.33602289498914634
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -1.3951875916953698,
+     "rat": -1.0404777836322983,
+     "marmoset": -0.604715538153943,
+     "cat": -0.6089247445753349,
+     "macaque": -0.2607369883172389,
+     "dog": -0.32108897959846594,
+     "person": 0.18511423046541536
+    },
+    "truth": 0.18437506385409017,
+    "predictions": {
+     "measure the person": 0.18511423046541536,
+     "human tissue in a dish": -0.023354542825830736,
+     "dish, shift from mouse": 0.23198636515490065,
+     "carry the mouse number": -1.3951875916953698,
+     "mouse+rat | nearest in size": -1.0404777836322983,
+     "mouse+rat | nearest relative": -1.0404777836322983,
+     "mouse+rat | fixed exponent 0.25": -0.4484835873086497,
+     "mouse+rat | average": -1.217832687663834,
+     "mouse+rat | one line": -0.26216126443234566,
+     "mouse+dog | nearest in size": -0.32108897959846594,
+     "mouse+dog | nearest relative": -0.32108897959846594,
+     "mouse+dog | fixed exponent 0.25": -0.20929947176291114,
+     "mouse+dog | average": -0.8581382856469179,
+     "mouse+dog | one line": -0.16099170598091217,
+     "mouse+macaque | nearest in size": -0.2607369883172389,
+     "mouse+macaque | nearest relative": -0.2607369883172389,
+     "mouse+macaque | fixed exponent 0.25": -0.010736988317238905,
+     "mouse+macaque | average": -0.8279622900063044,
+     "mouse+macaque | one line": 0.20284181977301996,
+     "mouse+dog+macaque | nearest in size": -0.32108897959846594,
+     "mouse+dog+macaque | nearest relative": -0.2607369883172389,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.20929947176291114,
+     "mouse+dog+macaque | average": -0.6590045198703582,
+     "mouse+dog+macaque | one line": -0.02270437700492811,
+     "mouse+dog+macaque | line + primate step": 0.0972958823817286,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.32108897959846594,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.2607369883172389,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.20929947176291114,
+     "mouse+dog+marmoset+macaque | average": -0.6454322744412544,
+     "mouse+dog+marmoset+macaque | one line": 0.0037196786557549544,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.13374511692631919
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.8686158095126483,
+       0.32868418475780076
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.8215974539682556,
+       0.358032870698968
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.6525065304264621,
+       0.46357880809025903
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.7423367820796385,
+       0.3900239388196142
+      ],
+      "line + primate step": [
+       -0.8215974539682559,
+       0.35803287069896794,
+       0.2582875883626409
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.662126820799835,
+       0.3608732354679892
+      ],
+      "line + primate step": [
+       -0.8231103917939061,
+       0.34320886566071246,
+       0.3236015033741283
+      ]
+     }
+    }
+   }
+  ],
+  "lineage|0.1": [
+   {
+    "readings": {
+     "mouse": -0.3321981875215339,
+     "rat": 0.0867007428953932,
+     "marmoset": 0.4567208087653306,
+     "cat": 0.41275065209032846,
+     "macaque": 0.7256866144635312,
+     "dog": 0.7794877398277219,
+     "person": 1.0936902774281085
+    },
+    "truth": 1.1042450722448685,
+    "predictions": {
+     "measure the person": 1.0936902774281085,
+     "human tissue in a dish": 1.4014727225005637,
+     "dish, shift from mouse": 1.03697803336091,
+     "carry the mouse number": -0.3321981875215339,
+     "mouse+rat | nearest in size": 0.0867007428953932,
+     "mouse+rat | nearest relative": 0.0867007428953932,
+     "mouse+rat | fixed exponent 0.25": 0.6786949392190418,
+     "mouse+rat | average": -0.12274872231307035,
+     "mouse+rat | one line": 1.0058632526636961,
+     "mouse+dog | nearest in size": 0.7794877398277219,
+     "mouse+dog | nearest relative": 0.7794877398277219,
+     "mouse+dog | fixed exponent 0.25": 0.8912772476632767,
+     "mouse+dog | average": 0.223644776153094,
+     "mouse+dog | one line": 0.9451875034091695,
+     "mouse+macaque | nearest in size": 0.7256866144635312,
+     "mouse+macaque | nearest relative": 0.7256866144635312,
+     "mouse+macaque | fixed exponent 0.25": 0.9756866144635312,
+     "mouse+macaque | average": 0.19674421347099866,
+     "mouse+macaque | one line": 1.1579777817833776,
+     "mouse+dog+macaque | nearest in size": 0.7794877398277219,
+     "mouse+dog+macaque | nearest relative": 0.7256866144635312,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.8912772476632767,
+     "mouse+dog+macaque | average": 0.3909920555899064,
+     "mouse+dog+macaque | one line": 1.0260656994672392,
+     "mouse+dog+macaque | line + primate step": 1.0962485902466164,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.7794877398277219,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.7256866144635312,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.8912772476632767,
+     "mouse+dog+marmoset+macaque | average": 0.40742424388376247,
+     "mouse+dog+marmoset+macaque | one line": 1.053405867073041,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.1600164322514959
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.28966326465701797,
+       0.3881636490173412
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.26146432818798826,
+       0.3705619757830853
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.3603581962460539,
+       0.4322911673198464
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.30782042030554746,
+       0.38927214900523255
+      ],
+      "line + primate step": [
+       0.2614643281879883,
+       0.3705619757830852,
+       0.15106108683744707
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.39081123039181453,
+       0.35911080187159405
+      ],
+      "line + primate step": [
+       0.258817447356754,
+       0.3446274171299382,
+       0.265327613013117
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -1.3349993334390375,
+     "rat": -1.0997613592272808,
+     "marmoset": -0.6222277347610231,
+     "cat": -0.49849249861934347,
+     "macaque": -0.06532035465800336,
+     "dog": -0.4005665532381345,
+     "person": 0.28744713665705174
+    },
+    "truth": 0.28508435882210653,
+    "predictions": {
+     "measure the person": 0.28744713665705174,
+     "human tissue in a dish": 0.5917094854822442,
+     "dish, shift from mouse": 0.30339012523006503,
+     "carry the mouse number": -1.3349993334390375,
+     "mouse+rat | nearest in size": -1.0997613592272808,
+     "mouse+rat | nearest relative": -1.0997613592272808,
+     "mouse+rat | fixed exponent 0.25": -0.5077671629036322,
+     "mouse+rat | average": -1.2173803463331592,
+     "mouse+rat | one line": -0.5835940666679862,
+     "mouse+dog | nearest in size": -0.4005665532381345,
+     "mouse+dog | nearest relative": -0.4005665532381345,
+     "mouse+dog | fixed exponent 0.25": -0.2887770454025797,
+     "mouse+dog | average": -0.867782943338586,
+     "mouse+dog | one line": -0.26128684576604366,
+     "mouse+macaque | nearest in size": -0.06532035465800336,
+     "mouse+macaque | nearest relative": -0.06532035465800336,
+     "mouse+macaque | fixed exponent 0.25": 0.18467964534199666,
+     "mouse+macaque | average": -0.7001598440485205,
+     "mouse+macaque | one line": 0.45351780884410575,
+     "mouse+dog+macaque | nearest in size": -0.4005665532381345,
+     "mouse+dog+macaque | nearest relative": -0.06532035465800336,
+     "mouse+dog+macaque | fixed exponent 0.25": -0.2887770454025797,
+     "mouse+dog+macaque | average": -0.6002954137783918,
+     "mouse+dog+macaque | one line": 0.01039901996281023,
+     "mouse+dog+macaque | line + primate step": 0.24615723874229745,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.4005665532381345,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.06532035465800336,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": -0.2887770454025797,
+     "mouse+dog+marmoset+macaque | average": -0.6057784940240496,
+     "mouse+dog+marmoset+macaque | one line": 0.02955787540305499,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.20078283026095128
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.9857851969759365,
+       0.2179781895518367
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.8359935428572969,
+       0.3114775934003012
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.5037894697182322,
+       0.518838163502109
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.6802742559221263,
+       0.3743287678521407
+      ],
+      "line + primate step": [
+       -0.8359935428572964,
+       0.3114775934003008,
+       0.5074440845083412
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.6221177385138649,
+       0.3531929468159234
+      ],
+      "line + primate step": [
+       -0.8341101381777299,
+       0.32993149149553913,
+       0.42613702014128146
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.19954828059284818,
+     "rat": 0.013238253876696297,
+     "marmoset": 0.42482429370050856,
+     "cat": 0.4116988054253418,
+     "macaque": 0.720782349041097,
+     "dog": 0.5134407762681333,
+     "person": 1.0542782954393637
+    },
+    "truth": 1.033072996622269,
+    "predictions": {
+     "measure the person": 1.0542782954393637,
+     "human tissue in a dish": 0.9163847124571392,
+     "dish, shift from mouse": 1.0460656437623983,
+     "carry the mouse number": -0.19954828059284818,
+     "mouse+rat | nearest in size": 0.013238253876696297,
+     "mouse+rat | nearest relative": 0.013238253876696297,
+     "mouse+rat | fixed exponent 0.25": 0.6052324502003449,
+     "mouse+rat | average": -0.09315501335807594,
+     "mouse+rat | one line": 0.4801418214586456,
+     "mouse+dog | nearest in size": 0.5134407762681333,
+     "mouse+dog | nearest relative": 0.5134407762681333,
+     "mouse+dog | fixed exponent 0.25": 0.6252302841036881,
+     "mouse+dog | average": 0.15694624783764258,
+     "mouse+dog | one line": 0.6197137039463008,
+     "mouse+macaque | nearest in size": 0.720782349041097,
+     "mouse+macaque | nearest relative": 0.720782349041097,
+     "mouse+macaque | fixed exponent 0.25": 0.970782349041097,
+     "mouse+macaque | average": 0.2606170342241244,
+     "mouse+macaque | one line": 1.0968637536119172,
+     "mouse+dog+macaque | nearest in size": 0.5134407762681333,
+     "mouse+dog+macaque | nearest relative": 0.720782349041097,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.6252302841036881,
+     "mouse+dog+macaque | average": 0.34489161490546066,
+     "mouse+dog+macaque | one line": 0.8010708390599084,
+     "mouse+dog+macaque | line + primate step": 0.9584453679947573,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.5134407762681333,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.720782349041097,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.6252302841036881,
+     "mouse+dog+marmoset+macaque | average": 0.3648747846042227,
+     "mouse+dog+marmoset+macaque | one line": 0.8234503268309188,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.9624090210240827
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.11633637253236159,
+       0.19717404768554894
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.18120213349103048,
+       0.23766301895366043
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.40295669115248806,
+       0.37608140457082023
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.2851486663175894,
+       0.2796177555629146
+      ],
+      "line + primate step": [
+       0.18120213349103056,
+       0.2376630189536605,
+       0.3387316640484566
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.3530813815156379,
+       0.25492897131452485
+      ],
+      "line + primate step": [
+       0.1810376098550546,
+       0.2360509902454932,
+       0.34583419172364405
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": 0.06788063350885593,
+     "rat": 0.5156533552993399,
+     "marmoset": 0.7840829389138003,
+     "cat": 0.6485046697093685,
+     "macaque": 1.0991654457500786,
+     "dog": 0.6420589313281371,
+     "person": 1.318304743775759
+    },
+    "truth": 1.3038249877482198,
+    "predictions": {
+     "measure the person": 1.318304743775759,
+     "human tissue in a dish": 1.7215697628411524,
+     "dish, shift from mouse": 1.2960012357817101,
+     "carry the mouse number": 0.06788063350885593,
+     "mouse+rat | nearest in size": 0.5156533552993399,
+     "mouse+rat | nearest relative": 0.5156533552993399,
+     "mouse+rat | fixed exponent 0.25": 1.1076475516229884,
+     "mouse+rat | average": 0.2917669944040979,
+     "mouse+rat | one line": 1.4981717359432978,
+     "mouse+dog | nearest in size": 0.6420589313281371,
+     "mouse+dog | nearest relative": 0.6420589313281371,
+     "mouse+dog | fixed exponent 0.25": 0.7538484391636919,
+     "mouse+dog | average": 0.3549697824184965,
+     "mouse+dog | one line": 0.7276417437589026,
+     "mouse+macaque | nearest in size": 1.0991654457500786,
+     "mouse+macaque | nearest relative": 1.0991654457500786,
+     "mouse+macaque | fixed exponent 0.25": 1.3491654457500786,
+     "mouse+macaque | average": 0.5835230396294673,
+     "mouse+macaque | one line": 1.5205868656309938,
+     "mouse+dog+macaque | nearest in size": 0.6420589313281371,
+     "mouse+dog+macaque | nearest relative": 1.0991654457500786,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.7538484391636919,
+     "mouse+dog+macaque | average": 0.6030350035290238,
+     "mouse+dog+macaque | one line": 1.029027556682555,
+     "mouse+dog+macaque | line + primate step": 1.2905582116898389,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.6420589313281371,
+     "mouse+dog+marmoset+macaque | nearest relative": 1.0991654457500786,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.7538484391636919,
+     "mouse+dog+marmoset+macaque | average": 0.648296987375218,
+     "mouse+dog+marmoset+macaque | one line": 1.0588393681343153,
+     "mouse+dog+marmoset+macaque | line + primate step": 1.2707903658627344
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.7326056418573639,
+       0.4149189243515852
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       0.3745033264505432,
+       0.1913927659397604
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       0.7430230297886922,
+       0.42142141988091514
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       0.5472454150201643,
+       0.2611146568984857
+      ],
+      "line + primate step": [
+       0.3745033264505434,
+       0.1913927659397604,
+       0.5629164679309363
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       0.6377388757111515,
+       0.22822662172461564
+      ],
+      "line + primate step": [
+       0.37532385182116157,
+       0.19943240380315574,
+       0.5274941766690384
+      ]
+     }
+    }
+   }
+  ],
+  "lineage|0.15": [
+   {
+    "readings": {
+     "mouse": -1.1487374131914188,
+     "rat": -0.7294541092414201,
+     "marmoset": -0.05985121784401905,
+     "cat": -0.3005655685762138,
+     "macaque": 0.14553946990595154,
+     "dog": -0.0910648468940913,
+     "person": 0.2854256621579367
+    },
+    "truth": 0.25971947491431174,
+    "predictions": {
+     "measure the person": 0.2854256621579367,
+     "human tissue in a dish": 0.4587955077296849,
+     "dish, shift from mouse": 0.12209330644471206,
+     "carry the mouse number": -1.1487374131914188,
+     "mouse+rat | nearest in size": -0.7294541092414201,
+     "mouse+rat | nearest relative": -0.7294541092414201,
+     "mouse+rat | fixed exponent 0.25": -0.1374599129177715,
+     "mouse+rat | average": -0.9390957612164195,
+     "mouse+rat | one line": 0.19055180621663936,
+     "mouse+dog | nearest in size": -0.0910648468940913,
+     "mouse+dog | nearest relative": -0.0910648468940913,
+     "mouse+dog | fixed exponent 0.25": 0.020724660941463496,
+     "mouse+dog | average": -0.619901130042755,
+     "mouse+dog | one line": 0.06658408062263721,
+     "mouse+macaque | nearest in size": 0.14553946990595154,
+     "mouse+macaque | nearest relative": 0.14553946990595154,
+     "mouse+macaque | fixed exponent 0.25": 0.39553946990595157,
+     "mouse+macaque | average": -0.5015989716427336,
+     "mouse+macaque | one line": 0.6744292541049248,
+     "mouse+dog+macaque | nearest in size": -0.0910648468940913,
+     "mouse+dog+macaque | nearest relative": 0.14553946990595154,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.020724660941463496,
+     "mouse+dog+macaque | average": -0.3647542633931862,
+     "mouse+dog+macaque | one line": 0.2976163509380966,
+     "mouse+dog+macaque | line + primate step": 0.49809699200506,
+     "mouse+dog+marmoset+macaque | nearest in size": -0.0910648468940913,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.14553946990595154,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.020724660941463496,
+     "mouse+dog+marmoset+macaque | average": -0.2885285020058944,
+     "mouse+dog+marmoset+macaque | one line": 0.34593001169318627,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.5738768987086365
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.5263053530067374,
+       0.3885198204523798
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.5839191123947121,
+       0.3525575220991092
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.30142425010416385,
+       0.528889784198973
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.45150081269397746,
+       0.40600398861530745
+      ],
+      "line + primate step": [
+       -0.5839191123947121,
+       0.35255752209910896,
+       0.43151291138242304
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.30484517026671176,
+       0.352704933746973
+      ],
+      "line + primate step": [
+       -0.5870645909955264,
+       0.32173762333283895,
+       0.5673040314938965
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.8316063230639194,
+     "rat": -0.5469858626064946,
+     "marmoset": -0.8028489849866286,
+     "cat": -0.3213731301234842,
+     "macaque": -0.4449176598852418,
+     "dog": 0.016114744470083642,
+     "person": -0.12431247271362066
+    },
+    "truth": -0.1250604710676386,
+    "predictions": {
+     "measure the person": -0.12431247271362066,
+     "human tissue in a dish": -0.4224037627724062,
+     "dish, shift from mouse": -0.06519110029634423,
+     "carry the mouse number": -0.8316063230639194,
+     "mouse+rat | nearest in size": -0.5469858626064946,
+     "mouse+rat | nearest relative": -0.5469858626064946,
+     "mouse+rat | fixed exponent 0.25": 0.04500833371715396,
+     "mouse+rat | average": -0.689296092835207,
+     "mouse+rat | one line": 0.0775381878728787,
+     "mouse+dog | nearest in size": 0.016114744470083642,
+     "mouse+dog | nearest relative": 0.016114744470083642,
+     "mouse+dog | fixed exponent 0.25": 0.12790425230563846,
+     "mouse+dog | average": -0.40774578929691785,
+     "mouse+dog | one line": 0.1424698390320267,
+     "mouse+macaque | nearest in size": -0.4449176598852418,
+     "mouse+macaque | nearest relative": -0.4449176598852418,
+     "mouse+macaque | fixed exponent 0.25": -0.1949176598852418,
+     "mouse+macaque | average": -0.6382619914745806,
+     "mouse+macaque | one line": -0.28690225661903496,
+     "mouse+dog+macaque | nearest in size": 0.016114744470083642,
+     "mouse+dog+macaque | nearest relative": -0.4449176598852418,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.12790425230563846,
+     "mouse+dog+macaque | average": -0.42013641282635916,
+     "mouse+dog+macaque | one line": -0.020727656639561554,
+     "mouse+dog+macaque | line + primate step": -0.16234397070724088,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.016114744470083642,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.4449176598852418,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.12790425230563846,
+     "mouse+dog+marmoset+macaque | average": -0.5158145558664265,
+     "mouse+dog+marmoset+macaque | one line": -0.039054558320897936,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.1594403327296417
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.4090831796325887,
+       0.2637374041661805
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.3789063210299007,
+       0.28257368917800096
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.5784561674775754,
+       0.15801540326620667
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.47244448720357923,
+       0.24481996119866212
+      ],
+      "line + primate step": [
+       -0.3789063210299008,
+       0.2825736891780009,
+       -0.3048138097392674
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.5280756171525677,
+       0.2650379807611152
+      ],
+      "line + primate step": [
+       -0.37902684547391746,
+       0.28139277153879627,
+       -0.29961073849613684
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.8479125706700558,
+     "rat": -0.5156862211585221,
+     "marmoset": -0.042516673832669896,
+     "cat": -0.19098826603628086,
+     "macaque": 0.14885698367101177,
+     "dog": 0.13589851723180735,
+     "person": 0.48631015781441345
+    },
+    "truth": 0.5468597216957253,
+    "predictions": {
+     "measure the person": 0.48631015781441345,
+     "human tissue in a dish": 0.7963090163555026,
+     "dish, shift from mouse": 0.43990266792894167,
+     "carry the mouse number": -0.8479125706700558,
+     "mouse+rat | nearest in size": -0.5156862211585221,
+     "mouse+rat | nearest relative": -0.5156862211585221,
+     "mouse+rat | fixed exponent 0.25": 0.07630797516512644,
+     "mouse+rat | average": -0.681799395914289,
+     "mouse+rat | one line": 0.21329631628613077,
+     "mouse+dog | nearest in size": 0.13589851723180735,
+     "mouse+dog | nearest relative": 0.13589851723180735,
+     "mouse+dog | fixed exponent 0.25": 0.24768802506736215,
+     "mouse+dog | average": -0.3560070267191242,
+     "mouse+dog | one line": 0.28253819365808874,
+     "mouse+macaque | nearest in size": 0.14885698367101177,
+     "mouse+macaque | nearest relative": 0.14885698367101177,
+     "mouse+macaque | fixed exponent 0.25": 0.39885698367101174,
+     "mouse+macaque | average": -0.349527793499522,
+     "mouse+macaque | one line": 0.5561741824684915,
+     "mouse+dog+macaque | nearest in size": 0.13589851723180735,
+     "mouse+dog+macaque | nearest relative": 0.14885698367101177,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.24768802506736215,
+     "mouse+dog+macaque | average": -0.18771902325574555,
+     "mouse+dog+macaque | one line": 0.38654287526592124,
+     "mouse+dog+macaque | line + primate step": 0.47679401297163243,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.13589851723180735,
+     "mouse+dog+marmoset+macaque | nearest relative": 0.14885698367101177,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.24768802506736215,
+     "mouse+dog+marmoset+macaque | average": -0.15141843589997664,
+     "mouse+dog+marmoset+macaque | one line": 0.4184495913819436,
+     "mouse+dog+marmoset+macaque | line + primate step": 0.5471843118464828
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       -0.35471780420551696,
+       0.30785037335320076
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.3225377763525851,
+       0.3279370293006211
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.1953659826968356,
+       0.4073171987974795
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.26292652342839185,
+       0.35199722974574016
+      ],
+      "line + primate step": [
+       -0.3225377763525852,
+       0.32793702930062096,
+       0.1942558193135439
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.16607400021637847,
+       0.3167981207078868
+      ],
+      "line + primate step": [
+       -0.3254595426683163,
+       0.29930909902437525,
+       0.32038922254649116
+      ]
+     }
+    }
+   },
+   {
+    "readings": {
+     "mouse": -0.28337450731490865,
+     "rat": -0.07303367614432577,
+     "marmoset": -0.6120385121113953,
+     "cat": 0.31917729928153893,
+     "macaque": -0.2933850700445286,
+     "dog": 0.19792707250994215,
+     "person": 0.0005579157968489362
+    },
+    "truth": -0.0030716018959646013,
+    "predictions": {
+     "measure the person": 0.0005579157968489362,
+     "human tissue in a dish": 0.030678451121059932,
+     "dish, shift from mouse": 0.22058124832065923,
+     "carry the mouse number": -0.28337450731490865,
+     "mouse+rat | nearest in size": -0.07303367614432577,
+     "mouse+rat | nearest relative": -0.07303367614432577,
+     "mouse+rat | fixed exponent 0.25": 0.5189605201793228,
+     "mouse+rat | average": -0.1782040917296172,
+     "mouse+rat | one line": 0.3885034447384526,
+     "mouse+dog | nearest in size": 0.19792707250994215,
+     "mouse+dog | nearest relative": 0.19792707250994215,
+     "mouse+dog | fixed exponent 0.25": 0.309716580345497,
+     "mouse+dog | average": -0.04272371740248325,
+     "mouse+dog | one line": 0.2696663614820689,
+     "mouse+macaque | nearest in size": -0.2933850700445286,
+     "mouse+macaque | nearest relative": -0.2933850700445286,
+     "mouse+macaque | fixed exponent 0.25": -0.04338507004452857,
+     "mouse+macaque | average": -0.2883797886797186,
+     "mouse+macaque | one line": -0.2974757591628481,
+     "mouse+dog+macaque | nearest in size": 0.19792707250994215,
+     "mouse+dog+macaque | nearest relative": -0.2933850700445286,
+     "mouse+dog+macaque | fixed exponent 0.25": 0.309716580345497,
+     "mouse+dog+macaque | average": -0.12627750161649834,
+     "mouse+dog+macaque | one line": 0.05410467334120306,
+     "mouse+dog+macaque | line + primate step": -0.13295121010291172,
+     "mouse+dog+marmoset+macaque | nearest in size": 0.19792707250994215,
+     "mouse+dog+marmoset+macaque | nearest relative": -0.2933850700445286,
+     "mouse+dog+marmoset+macaque | fixed exponent 0.25": 0.309716580345497,
+     "mouse+dog+marmoset+macaque | average": -0.24771775424022258,
+     "mouse+dog+marmoset+macaque | one line": 0.0196153979802427,
+     "mouse+dog+marmoset+macaque | line + primate step": -0.1658376501075297
+    },
+    "lines": {
+     "mouse+rat": {
+      "one line": [
+       0.02887946429107071,
+       0.19490778953112056
+      ]
+     },
+     "mouse+dog": {
+      "one line": [
+       -0.026349839048130323,
+       0.16043385994161694
+      ]
+     },
+     "mouse+macaque": {
+      "one line": [
+       -0.28992803668832906,
+       -0.004090689118319607
+      ]
+     },
+     "mouse+dog+macaque": {
+      "one line": [
+       -0.1499010303395376,
+       0.11056632181949766
+      ],
+      "line + primate step": [
+       -0.026349839048130354,
+       0.16043385994161688,
+       -0.40261757158498046
+      ]
+     },
+     "mouse+dog+marmoset+macaque": {
+      "one line": [
+       -0.25459288675987035,
+       0.14861447944413525
+      ],
+      "line + primate step": [
+       -0.024984785991307337,
+       0.17380886653393146,
+       -0.4615472630950789
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "fan": [
+  {
+   "mouse+rat": [
+    0.013767849405103727,
+    0.18327601166614416
+   ],
+   "mouse+dog": [
+    0.013767849405103727,
+    -0.015502637385307438
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.06366067169750667,
+    0.06110670805391838
+   ],
+   "mouse+dog": [
+    0.06366067169750639,
+    0.019693568472890666
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.07236335380252734,
+    -0.2702708003730127
+   ],
+   "mouse+dog": [
+    0.07236335380252729,
+    -0.03399367777631024
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.026132892051043577,
+    0.7116598837504875
+   ],
+   "mouse+dog": [
+    -0.0261328920510438,
+    -0.04374670035560041
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.0943154114152957,
+    0.3779749240613063
+   ],
+   "mouse+dog": [
+    -0.09431541141529587,
+    -0.012480074678237585
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.03352798338829327,
+    0.25830662525053383
+   ],
+   "mouse+dog": [
+    0.03352798338829327,
+    0.05370156065465137
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.08723934473537476,
+    -0.10769683262294594
+   ],
+   "mouse+dog": [
+    0.0872393447353747,
+    -0.013659758117768761
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.004103757978631495,
+    -0.17598062308512064
+   ],
+   "mouse+dog": [
+    -0.004103757978631772,
+    0.0039546608980429165
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.05738165986872351,
+    -0.028983633426705624
+   ],
+   "mouse+dog": [
+    -0.0573816598687239,
+    0.010520020617829362
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.006838982338113753,
+    -0.051651301515405645
+   ],
+   "mouse+dog": [
+    0.006838982338113808,
+    0.01934337138996678
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.0342169853518281,
+    0.19913863668763865
+   ],
+   "mouse+dog": [
+    0.03421698535182782,
+    0.09240597168794407
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.025799762824515404,
+    0.03927293769859297
+   ],
+   "mouse+dog": [
+    0.025799762824515293,
+    0.05801351414458422
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.020011742367313012,
+    -0.1279388507221753
+   ],
+   "mouse+dog": [
+    0.020011742367312735,
+    -0.005828316176405002
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.008953480782602441,
+    0.3017302672139447
+   ],
+   "mouse+dog": [
+    0.008953480782602274,
+    0.016940640846174304
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.0035727540193167817,
+    0.03024579289731072
+   ],
+   "mouse+dog": [
+    0.0035727540193165597,
+    0.06736038175744641
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.039954686506630366,
+    0.26251318200999574
+   ],
+   "mouse+dog": [
+    0.039954686506630144,
+    -0.09692109633871637
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.05552859460730453,
+    0.538856569637566
+   ],
+   "mouse+dog": [
+    -0.05552859460730469,
+    0.00943747645859866
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.07754008852507188,
+    -0.2457909960049785
+   ],
+   "mouse+dog": [
+    0.07754008852507172,
+    -0.001826307118942383
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.04851474418267199,
+    -0.10619533308388895
+   ],
+   "mouse+dog": [
+    -0.04851474418267193,
+    -0.02232448911222762
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.0740947856114893,
+    0.20271425710530422
+   ],
+   "mouse+dog": [
+    -0.07409478561148936,
+    -0.025139011876489037
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.009920862905906824,
+    0.09759035501730418
+   ],
+   "mouse+dog": [
+    -0.009920862905907213,
+    0.01784596153239043
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.10551630598723227,
+    0.06278917083614544
+   ],
+   "mouse+dog": [
+    0.10551630598723216,
+    -0.035327859138508444
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.15747708532839771,
+    0.05695349806436423
+   ],
+   "mouse+dog": [
+    -0.15747708532839794,
+    -0.00790381932807449
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.06946396561302942,
+    -0.2860566310711659
+   ],
+   "mouse+dog": [
+    0.0694639656130292,
+    0.021195697243634126
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.026726039943829993,
+    -0.3364401195811519
+   ],
+   "mouse+dog": [
+    -0.026726039943829938,
+    0.09059195041423629
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.023755412084743244,
+    0.0613133832754752
+   ],
+   "mouse+dog": [
+    -0.02375541208474341,
+    0.034489715764703444
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.08602152269107627,
+    0.3257651926384634
+   ],
+   "mouse+dog": [
+    -0.08602152269107638,
+    0.03075821698442538
+   ]
+  },
+  {
+   "mouse+rat": [
+    0.08960485410131519,
+    -0.20904309618794165
+   ],
+   "mouse+dog": [
+    0.08960485410131513,
+    0.05558362330935851
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.028321566369965523,
+    0.21862148047228014
+   ],
+   "mouse+dog": [
+    -0.028321566369965523,
+    -0.10392893570796569
+   ]
+  },
+  {
+   "mouse+rat": [
+    -0.0108321962799382,
+    0.23889540303831414
+   ],
+   "mouse+dog": [
+    -0.010832196279938422,
+    -0.07466458491799471
+   ]
+  }
+ ],
+ "fan_x": [
+  -1.6020599913279623,
+  1.845098040014257
+ ]
+}

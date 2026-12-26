@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -2391,6 +2391,62 @@
       "completedOn": "2026-12-26",
       "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/few-shot-object-detection-segmentation/review.md"
+    },
+    "neural-development-injury-and-repair-as-engineering-constraints": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-development-injury-and-repair-as-engineering-constraints/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-development-injury-and-repair-as-engineering-constraints/review.md"
+    },
+    "membrane-biophysics-ion-gradients-reversal-potentials-and-conductance": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/review.md"
+    },
+    "responsible-animal-human-tissue-and-preclinical-neural-research": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/responsible-animal-human-tissue-and-preclinical-neural-research/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/responsible-animal-human-tissue-and-preclinical-neural-research/review.md"
+    },
+    "neuroscience-experimental-design-pseudoreplication-and-statistical-power": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neuroscience-experimental-design-pseudoreplication-and-statistical-power/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neuroscience-experimental-design-pseudoreplication-and-statistical-power/review.md"
+    },
+    "signals-and-systems-for-neuroengineering": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/signals-and-systems-for-neuroengineering/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/signals-and-systems-for-neuroengineering/review.md"
+    },
+    "psychophysics-and-signal-detection-for-neural-engineering": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/review.md"
+    },
+    "sampling-aliasing-and-quantization-in-neural-recordings": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/review.md"
+    },
+    "comparative-neural-systems-model-organisms-and-translation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/comparative-neural-systems-model-organisms-and-translation/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/comparative-neural-systems-model-organisms-and-translation/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

@@ -1,0 +1,34 @@
+A. naive cells t, no effect: sim vs hand rule (tau 20, sig 40 uV)
+  N= 3 m=  5 deff=  1.80 sim=0.152 hand=0.144
+  N= 3 m= 20 deff=  4.80 sim=0.389 hand=0.371
+  N= 3 m= 50 deff= 10.80 sim=0.562 hand=0.551
+  N= 3 m=200 deff= 40.80 sim=0.765 hand=0.759
+  N= 6 m=  5 deff=  1.80 sim=0.150 hand=0.144
+  N= 6 m= 20 deff=  4.80 sim=0.378 hand=0.371
+  N= 6 m= 50 deff= 10.80 sim=0.557 hand=0.551
+  N= 6 m=200 deff= 40.80 sim=0.778 hand=0.759
+  N=12 m=  5 deff=  1.80 sim=0.143 hand=0.144
+  N=12 m= 20 deff=  4.80 sim=0.385 hand=0.371
+  N=12 m= 50 deff= 10.80 sim=0.557 hand=0.551
+  N=12 m=200 deff= 40.80 sim=0.764 hand=0.759
+B. animal-means t, delta 15 uV: exact vs sim; ceiling
+  N= 3 m=5: 0.084/0.082  m=20: 0.101/0.106  m=100: 0.108/0.103  m=1000: 0.111/nan  ceiling(m=inf)=0.111
+  N= 6 m=5: 0.142/0.148  m=20: 0.189/0.188  m=100: 0.211/0.224  m=1000: 0.217/nan  ceiling(m=inf)=0.218
+  N=10 m=5: 0.220/0.216  m=20: 0.305/0.299  m=100: 0.344/0.346  m=1000: 0.354/nan  ceiling(m=inf)=0.355
+  N=20 m=5: 0.406/0.424  m=20: 0.560/0.566  m=100: 0.620/0.616  m=1000: 0.636/nan  ceiling(m=inf)=0.637
+C. paired shanks (N animals total) vs between (N/2 per arm), delta 15, m 20
+  omega= 0.0 animals= 6 between=0.101 paired=0.645 paired_sim=0.643
+  omega= 0.0 animals=10 between=0.160 paired=0.914 paired_sim=0.916
+  omega= 0.0 animals=20 between=0.305 paired=0.999 paired_sim=0.998
+  omega= 5.0 animals= 6 between=0.101 paired=0.534 paired_sim=0.536
+  omega= 5.0 animals=10 between=0.160 paired=0.829 paired_sim=0.832
+  omega= 5.0 animals=20 between=0.305 paired=0.992 paired_sim=0.992
+  omega=10.0 animals= 6 between=0.101 paired=0.349 paired_sim=0.353
+  omega=10.0 animals=10 between=0.160 paired=0.606 paired_sim=0.600
+  omega=10.0 animals=20 between=0.305 paired=0.918 paired_sim=0.918
+  omega=20.0 animals= 6 between=0.101 paired=0.163 paired_sim=0.165
+  omega=20.0 animals=10 between=0.160 paired=0.278 paired_sim=0.288
+  omega=20.0 animals=20 between=0.305 paired=0.538 paired_sim=0.546
+D. unbalanced cells per animal (2..80), no effect, N 6 per arm, 4000 reps
+  cells_t=0.569  means_t=0.056
+cpu s 10.3

@@ -1,0 +1,12 @@
+1. force-generation coefficient at its interval ends
+   coefficient  12.57: 25 g  11.95 ms, 70 kg  61.06 ms, factor 5.111
+   coefficient  17.60: 25 g  14.35 ms, 70 kg  72.82 ms, factor 5.074
+   coefficient  24.64: 25 g  17.72 ms, 70 kg  89.28 ms, factor 5.040
+2. lever arms (person 70 kg)
+   mouse + cat: 2.764
+   mouse + cat + rat: 2.612
+   mouse + cat + marmoset: 2.568
+   mouse + cat + macaque: 1.323
+   mouse + cat + dog: 0.940
+5. corrected dish against the primate step
+   step factor printed 1.14 (unrounded 1.1390); equal at zeta_prep = 0.0410

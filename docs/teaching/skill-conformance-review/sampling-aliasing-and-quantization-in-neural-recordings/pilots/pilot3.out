@@ -1,0 +1,21 @@
+folding cost in 300-3000 Hz at 10 kHz, by what the hash is made of (uV rms): aaf / none / rise
+  far-cell widths (0.12,): 10.156 / 10.282 /  +1.2 %
+  far-cell widths (0.06, 0.12):  9.941 / 10.067 /  +1.3 %
+  far-cell widths (0.04, 0.06):  9.155 /  9.345 /  +2.1 %
+
+near cells 24; peak memory so far 161 MB
+
+budget 160 kbit/s per channel (reference 480): hits narrow (<0.08 ms) / middle / broad (>0.11), floor, detections per s
+  30k x 16 (480k, reference)   0.791 / 0.859 / 0.902   sd 11.05  det/s  170.8
+  10k x 16                     0.679 / 0.841 / 0.884   sd 10.91  det/s  155.1
+  10k x 16 interp x3           0.685 / 0.857 / 0.897   sd 10.96  det/s  160.0
+  12k x 13                     0.683 / 0.862 / 0.889   sd 11.00  det/s  159.1
+  15k x 10 (150k)              0.731 / 0.869 / 0.867   sd 11.27  det/s  163.2
+  16k x 10                     0.745 / 0.849 / 0.880   sd 11.25  det/s  164.0
+  20k x 8                      0.975 / 0.961 / 0.967   sd  4.60  det/s  381.5
+  30k x 5                      0.000 / 0.000 / 0.000   sd  0.00  det/s    0.0
+  30k x 5, range +-1 mV        0.960 / 0.959 / 0.963   sd  3.38  det/s  301.1
+  16k x 10 no aaf              0.705 / 0.840 / 0.847   sd 11.53  det/s  157.0
+  16k x 8, range +-1.6 mV      0.745 / 0.849 / 0.880   sd 11.25  det/s  164.0
+
+peak memory 161 MB

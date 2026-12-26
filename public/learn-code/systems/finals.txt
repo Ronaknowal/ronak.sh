@@ -1,0 +1,37 @@
+The lines fixed before the runs (research record, section 6) and what each program printed.
+
+== E1, the band on a spike (e1.stdout.txt)
+LINES (full waveform)
+E1a one-delay rule off by more than 50 us in 26 of 27 causal cases (at least 14): HOLDS
+E1b same magnitude, no phase: largest trough shift 25 us (within 20 in all 27): FAILS
+E1c causal keeps less depth than same magnitude, no phase in 27 of 27 (at least 24): HOLDS
+E1d forward-backward precursor, broad, 300 Hz, order 2: 0.078 of the depth (at least 0.05): HOLDS
+(not a line) causal: the deepest point is a filter-made lobe in 6 of 27 cases
+
+LINES (the cut copy)
+E1a one-delay rule off by more than 50 us in 26 of 27 causal cases (at least 14): HOLDS
+E1b same magnitude, no phase: largest trough shift 25 us (within 20 in all 27): FAILS
+E1c causal keeps less depth than same magnitude, no phase in 27 of 27 (at least 24): HOLDS
+E1d forward-backward precursor, broad, 300 Hz, order 2: 0.199 of the depth (at least 0.05): HOLDS
+(not a line) causal: the deepest point is a filter-made lobe in 8 of 27 cases
+
+== E2, how far one measured response carries (e2.stdout.txt)
+LINES (claimed rates: 200, 500, 1000, 1500 Hz)
+S1 rest response's mean error against dV/(dE - dV): largest gap 0.14 points (within 1): HOLDS
+S2 rest response crosses 10% between 500 and 1000 Hz: HOLDS
+S3 driving-force rule: largest |mean error| 0.49% (under 2), largest SD ratio at 1000 Hz and above 0.948 (under 0.95): HOLDS
+S4 the averaged response's error x sqrt(N), 75 against 4800 on the linear membrane: ratio 1.37 (within 1/1.5 to 1.5): HOLDS
+S5a at 200 Hz the driving-force rule beats the fitted kernel: HOLDS
+S5b at 1500 Hz the fitted kernel beats the driving-force rule: HOLDS
+S5c the driving-force rule beats the averaged response (raw and shape) at 75, 300 and 1200 inputs at every claimed rate: HOLDS
+      200 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      500 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      1000 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: rule ahead
+      1500 Hz: 75: rule ahead, 300: rule ahead, 1200: rule ahead, 4800: averaged ahead
+S6 the twin-run limit beats the driving-force rule at every claimed rate: HOLDS
+
+== E3, the synapse that tires (e3.stdout.txt)
+LINES
+E3a delay test passes for every synapse (gap below 1e-9 mV): HOLDS
+E3a adding test passes without tiring and fails (gap above 10%) at every phi: HOLDS
+E3b random trains: largest gap to 1/(1 + phi R tau_P) 3.82% (within 1%): FAILS

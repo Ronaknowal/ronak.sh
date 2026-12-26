@@ -1,0 +1,36 @@
+{
+  "topicId": "responsible-animal-human-tissue-and-preclinical-neural-research",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/responsible-animal-human-tissue-and-preclinical-neural-research/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:14:19.861500+00:00",
+      "manuscript": "src/learn/data/topics/responsible-research.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/responsible-reading-flow/ResponsibleFigures.jsx",
+      "files": {
+        "src/learn/data/topics/responsible-research.jsx": "1202e254c787ad5bc8d030ecf424f8217b340941c1ed7acafd830839fcbf217e",
+        "src/learn/components/lesson-labs/responsible-reading-flow/ResponsibleShared.jsx": "ac551b4a3805029862c72e878611d562cc2e0b83bf81e02ba4fd8b3f3ffb0dd2",
+        "src/learn/components/lesson-labs/responsible-reading-flow/ResponsibleFigures.jsx": "e16ac42c0c4ddb9c364e4d23d3eced0e2ee030a9fbfe14666cbab480b01d19e7",
+        "src/learn/components/lesson-labs/responsible-reading-flow/ResponsibleLabs.jsx": "40d1392ef503e9ace819d44b7e1fab7980b0e0b382bcbd3b2c4b1cf8f9d0c3d4",
+        "src/learn/components/lesson-labs/responsible-reading-flow/responsible-reader.css": "a4982bcf4484bd489acdc10cc25f3be0affa31f89a3ac4e5f3de64eceb41e7b8",
+        "src/learn/data/responsible-results.js": "3f752cdded3171097a21f38ab4f851b1d98cd1d5a94c7fc9cabfea0825c77bfe",
+        "public/learn-code/responsible/README.md": "fce1f740f4bc4f3a15880126d7b4cca4d545630c4c2a2de8d34d972d3ea52f7e",
+        "public/learn-code/responsible/data-provenance.md": "be92173dee1e69e9664f5014968f432705f9da23927e24688b7de14ef2f4641d",
+        "public/learn-code/responsible/final_run.py": "3dade18c1e0667e0af8bc753768e723150bc63f5016d5c8eeed524ca2157c4ea",
+        "public/learn-code/responsible/finals-q010.json": "f0cb7a192cdf1fb49d763bd6f802aa124b341ce644c963113d59b141b24e1307",
+        "public/learn-code/responsible/finals-q025.json": "c858c5a1d9388516f10400af2edfad2033949935efa3739341e72ca68c05c41c",
+        "public/learn-code/responsible/finals.txt": "a79da30cc7618826f23adbca0f2249aa877ad8e4bd8cc07639239ba8883a41fc",
+        "public/learn-code/responsible/lab_records.json": "c0e5654e62da0a23863ccf9fe2955bdce57dc16132a056a12c43755bc7e773b2",
+        "public/learn-code/responsible/library_route.py": "7d25ac9ecfab8135591d14ac48f86be8e803328b5edd381b786396948e27802d",
+        "public/learn-code/responsible/library_route.stdout.txt": "8ca6daf5e831f40038169562c7ed9b871260b9d10b18de546119b8c60448bf50",
+        "public/learn-code/responsible/literature.py": "2600bd6aeed909af4ce45d5075c39b95890f593647a1c46c5805d6c02c801912"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

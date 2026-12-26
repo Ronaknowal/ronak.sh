@@ -1,0 +1,688 @@
+A widely used recording chip can store each channel at up to 30,000 samples per second, in steps of 0.195 µV (microvolts, millionths of a volt) [source: datasheet]. A widely used probe stores its spike band at 30,000 samples per second as well, and its field potential, the slow part of the same voltage, at only 2,500 [source: datasheet]. Why those numbers? A third of the rate would cost a third of the data. What would 10,000 samples per second lose? What would 10 bits instead of 16 lose, or a narrower span? And is there anything such a change invents, something that is in the numbers but was never in the brain?
+
+Every number on this page carries a mark. [source] is a number read in a document, with the kind of document: a manufacturer’s datasheet or a paper. [choice] is a number we picked. [ours] is our own arithmetic or simulation. We recorded nothing ourselves, and nothing here is a claim about a patient or about the safety of any device.
+
+The short answer, which the page earns section by section. A rate loses nothing it can hold and invents everything it cannot: a component faster than half the rate is not lost, it folds down to a false slower frequency, and nothing in the numbers marks it. So the decisive step happens before the converter, in an analog filter; a digital filter afterwards cannot tell the folded part from the real one. How fast is fast enough is set by the narrowest spike you need, and we can only state it conditionally: for the spike shape this module uses, with a third-order filter whose corner is at a quarter of the rate, keeping 95 % of a spike’s trough needs a rate of at least 4.3 ÷ trough-to-peak time (thousand samples per second, trough-to-peak in milliseconds) [ours]. That one-line rule, the width rule, is the simple rival that wins here: in our simulation it predicted which cells lose spikes when the rate drops. For spikes of the shape that Neurons, Synapses & Neural Signaling uses, whose narrowest trough-to-peak is 0.33 ms, the rule asks for 13.1 thousand per second, and 10,000 per second cost those cells only 0.011 of the spikes found. Narrower spikes, which we add as an extension, lost 0.178. The bare “twice the top of the band” rule, the 2× rule, still lost 0.109 of them. We recommend no rate for real tissue: that needs real widths, and we have no source for them that we may use.
+
+Bits matter less than it seems, until they matter more than it seems. Once the step is at or below the noise floor, the floor hardly moves; the step-below-floor rule is enough. A coarse step does its damage elsewhere: it makes the usual noise estimate shrink, so the detector’s threshold falls and it fires on noise. The often-quoted 98 dB of a 16-bit converter says nothing about either. Below one step a single trace shows nothing, yet averaging many trials can recover a response smaller than a step, but only because noise was in front of the converter.
+
+1. The clock under the camera
+
+Before any electronics, a picture of the whole problem. A corner shop’s security camera keeps one still picture every so many seconds, and the wall clock is in view. Here are five stills taken 55 seconds apart, and five taken 20 seconds apart.
+
+Between two of the first stills the second hand really goes nearly once round: 55 seconds of a 60-second turn. In the pictures it seems to have gone back by 5 seconds. Put the stills in a row and the hand creeps backwards, one turn in 11 minutes. That backward hand is not in the shop. It is made by taking pictures too seldom for a hand that fast. With a still every 20 seconds the hand moves forward a third of a turn per picture, and the pictures show what the room shows. The hour hand, which needs 12 hours for a turn, is shown correctly by either camera: a slow thing survives seldom pictures.
+
+Three more things in the same shop. With a long exposure, the shutter open for most of the interval, the second hand smears into a grey disc and no false motion can appear, while the hour hand stays sharp; this has to happen while the picture is taken, because nothing done to a finished still can tell a real hand from a false one. In a small picture the hand can only be read to the nearest of the 60 marks. And when the afternoon sun falls on the face, part of it is plain white: whatever the hand did there is gone. Seldom pictures, smearing before the picture, marks, and white-out: the rest of the page is these four, in a recording.
+
+2. A trace becomes a list
+
+The voltage at an electrode is defined at every instant; call it x(t), in microvolts, as in Signals and Systems for Neuroengineering. A recording keeps only its values at equally spaced instants. If f
+s
+	​
+
+ values are taken per second (the sample rate, in samples per second or hertz, Hz), value number ℓ is taken at t=ℓ/f
+s
+	​
+
+ and written x[ℓ]. Between those instants the numbers say nothing. Each value is then rounded to one of the converter’s fixed steps, and any value beyond the converter’s span is cut off at its end. Here is the whole path, with the place where each loss happens.
+
+Read it from the top. The amplifier is the subject of Physical Units and Circuit Foundations for Neural Engineering; here it only makes the voltage large enough and adds its own noise. The three stages below it are this page: the low-pass filter before the converter (section 4), the sample clock (sections 3 and 5) and the rounding to steps within a span (sections 7 to 9). Each takes something that no later step can give back.
+
+3. What a rate cannot hold
+
+Why can a rate not hold a fast component? Take a cosine at frequency f and sample it. Its samples are cos(2πfℓ/f
+s
+	​
+
++φ), where φ is the cosine’s starting phase (not the share of the tiring synapse in Signals and Systems). Now add a whole multiple k of the rate to the frequency:
+
+cos(2π(f+kf
+s
+	​
+
+)ℓ/f
+s
+	​
+
++φ)
+=cos(2πfℓ/f
+s
+	​
+
++2πkℓ+φ)
+=cos(2πfℓ/f
+s
+	​
+
++φ).
+	​
+
+
+The extra 2πkℓ is a whole number of turns at every sample, so it changes nothing. A cosine at f and one at f+30,000 Hz give the same samples at 30,000 per second. And because a cosine cannot tell a frequency from its negative, a component at f is seen at its distance from the nearest whole multiple of the rate, a number between 0 and f
+s
+	​
+
+/2. That limit, half the rate, is the Nyquist frequency f
+N
+	​
+
+=f
+s
+	​
+
+/2. Below it a component keeps its place; above it, it folds. The folded copy is called an alias. When the nearest multiple lies above the true frequency, the alias even runs backwards, like the second hand. A 31 kHz tone sampled 30,000 times a second is seen at 1 kHz, right in the middle of the band where spikes live; a 50 Hz tone stays at 50 Hz [ours].
+
+Could a set of samples have come from a faster oscillation? Move the tone and the rate and watch which slower tone passes through the same twelve samples.
+
+the tone
+its samples
+the slowest tone through the same samples
+below: the tone and where it is seen, on 0 to 60 kHz; dashes at multiples of half the rate
+Tone (kHz)
+31
+Samples per second (thousands)
+30
+
+Half the rate is 15 kHz. The tone is seen at 1 kHz, folded from below. Nothing in the twelve numbers tells which of the two tones made them.
+
+This is the whole of aliasing. The same idea appears for sound in Audio Sampling, Spectrograms & Speech Data Pipelines and for pictures in Digital Images, Sampling, Color & Geometric Transforms. The converse is a theorem. Shannon’s sampling theorem says that a signal with no frequencies above W is “completely determined” by its values at instants 1/(2W) apart, and can be rebuilt from them by adding one sin(πu)/(πu) pulse per sample [source: Shannon 1949, Theorem 1 and its equation 7, read on the page image]. The proof is in Complex Numbers, Fourier & Laplace Transforms. Note its condition, no frequencies above W; Shannon himself remarks that a signal cannot be limited in band and in time both, so the condition is never met exactly. A real voltage has something above any limit, which is why the next section exists.
+
+4. Filter before the converter, not after
+
+If folding cannot be undone, the components that would fold must be removed while the voltage is still a voltage. That is the job of a low-pass filter between the amplifier and the converter, often called the anti-alias filter; we call it the filter before the converter. Filters in general belong to Signals and Systems for Neuroengineering; here we need two facts about one of them. Its corner f
+c
+	​
+
+ is the frequency where its gain has fallen to 0.707 (3 dB below the pass band), and its order says how fast the gain falls beyond it. One widely used chip puts a third-order Butterworth filter at the top of each amplifier, adjustable from 10 Hz to 20 kHz, and its datasheet says the filters can “minimize aliasing” [source: datasheet, read on the page image]. A third-order Butterworth filter has gain
+
+∣H(f)∣=
+1+(f/f
+c
+	​
+
+)
+6
+	​
+
+1
+	​
+
+,
+
+which is 0.124 at twice the corner and 0.037 at three times [ours]; the datasheet’s own table prints 0.12 at twice the corner [source: datasheet, read on the page image]. What matters is the gain at the frequencies that fold onto the band you keep. The drawing shows where every frequency is seen at 30,000 samples per second, and the gain of the filter at two corners.
+
+where a component is seen
+the spike band, 0.3 to 6 kHz
+a 31 kHz tone, seen at 1 kHz
+corner at 7.5 kHz (a quarter of the rate)
+corner at 12 kHz (0.4 of the rate)
+gain at the frequency that folds onto the corner: 0.037 and 0.284
+
+With the corner at a quarter of the rate, the frequency that folds onto the corner, f
+s
+	​
+
+−f
+c
+	​
+
+, is three times the corner and passes 0.037 of its size. With the corner at 0.4 of the rate it passes 0.284. This is why the 2× rule, a rate of exactly twice the top of the wanted band, does not work with a real filter: at that rate the corner would have to sit at half the rate, where a third-order filter still passes most of what folds. Every real design leaves a margin; the question is how much, and we come back to it in section 5. Where to put the corner is a trade: higher keeps more of what you want, lower lets less fold.
+
+How much does the folding cost? Textbooks warn that without the filter all the noise above half the rate folds in and raises the floor. We tried it on the voltage of our simulated electrode (built in section 6), with no spikes nearby: the hash, which is the sum of every distant cell’s spikes as in Neurons, Synapses & Neural Signaling, plus the amplifier’s own noise. The amplifier’s size is the chip’s datasheet figure, 2.4 µV r.m.s. [source: datasheet, “typical”, conditions blank; it varies by less than 15 % with the amplifier’s bandwidth]; its spectrum, flat up to 20 kHz and falling beyond, is our assumption. We read the floor in 300–2000 Hz at 10,000 samples per second, with the filter (corner 2.5 kHz) and without it, over ten worlds [ours].
+
+The floor in 300–2000 Hz at 10,000 samples per second, µV r.m.s., mean over ten worlds [ours]
+what is in front of the converter	with the filter	without	change
+tissue: hash and amplifier	10.929	11.033	+0.9 %
+tissue, hash made of narrower far cells	8.769	9.025	+2.9 %
+salt water: amplifier only	0.674	1.396	+107.1 %
+
+In salt water, where only the amplifier’s flat noise is left, removing the filter raised the floor by 107 %: it doubled. In tissue it raised it by 0.9 %, and by 2.9 % when we built the hash from narrower cells. The hash is made of spikes, and spikes carry little above a few kilohertz, so there is little to fold. A bench test in salt water therefore shows a cost that the brain hides. What the brain does not hide is a tone: interference at 31 kHz lands at 1 kHz with or without tissue, and only the filter removes it.
+
+5. What a spike needs
+
+How fast must the rate be for spikes? Not “fast enough for the spike band”: a band is a name, and what decides is the spike’s shape. We use the spike of Neurons, Synapses & Neural Signaling, copied exactly: a fast downward trough and a slower, smaller rebound, scaled by a width parameter. In that lesson the width runs from 0.35 to 0.9, which gives trough-to-peak times (from the trough to the top of the rebound) from 0.33 to 0.85 ms [ours]. (Neurons, Synapses & Neural Signaling prints 0.30 ms for the narrowest, from its own measuring program; our measurement, made differently, gives 0.33 ms.) We call that the module’s range. To ask what happens to narrower spikes, we add widths down to 0.2, which we mark everywhere as narrower than the module’s world [choice].
+
+width 0.9: trough-to-peak 0.85 ms
+width 0.6: trough-to-peak 0.57 ms
+width 0.35: trough-to-peak 0.33 ms
+width 0.2: trough-to-peak 0.19 ms (narrower than the module’s world)
+
+The trough is the narrowest part. In the shape’s formula it is e
+−(t/0.45w)
+2
+, a bell of standard deviation τ
+tr
+	​
+
+=0.45w/
+2
+	​
+
+, about a third of the trough-to-peak time (0.111 ms against 0.33 ms at width 0.35). A bell’s spectrum is again a bell, e
+−(2πfτ
+tr
+	​
+
+)
+2
+/2
+, so a narrower trough reaches higher frequencies, in proportion. That proportion is the whole reason a rate can be tied to a width.
+
+What does a rate do to one spike? Pick a width, a rate and a corner, and look at the spike before and after the filter, its samples at the worst moment, and the curve interpolated through those samples.
+
+the spike in the tissue
+after the filter
+samples, worst phase
+interpolated from those samples
+Width parameter
+0.35
+Thousand samples per second
+5
+7.5
+10
+12
+15
+20
+30
+Filter corner
+a quarter of the rate
+0.4 of the rate
+no filter
+
+Trough-to-peak 0.33 ms. The filter keeps 0.902 of the trough. Over every sampling phase the deepest sample can be as shallow as 0.903 of the filtered trough and 50.0 µs early or late; interpolated, 1.000 and 0.0 µs. The width rule asks for at least 13.1 thousand per second with this corner, and this rate does not.
+
+Two things happen, and they need different repairs. First, the filter shrinks the trough: at 10,000 per second with the corner at a quarter of the rate, the module’s narrowest spike keeps 0.902 of its depth. Nothing after the converter brings that back. Second, the samples miss the bottom: in the worst phase the deepest sample shows only 0.903 of the filtered trough, up to 50.0 µs early or late. For the sampled peak of one isolated spike that has a plain repair, better than sampling faster: interpolating band-limited samples recovers the filtered trough to 1.000 [ours]. For finding spikes in a noisy trace it helps much less, as section 6 shows: the narrowest spikes lost 0.144 at 10,000 per second interpolated three times, against 0.053 at 15,000 and 0.016 at 20,000. It works only because the filter made the samples band-limited; without the filter, interpolation of the narrowest extension spike reaches only 0.887.
+
+So the rule is about the first effect. For each width we found the smallest rate at which the filter, with its corner at a quarter of the rate, keeps 95 % of the trough. Rate times trough-to-peak came out almost constant, between 4.08 and 4.25 thousand-per-second times milliseconds over every width we tried [ours], so before running any recording we fixed the width rule at its largest value, rounded up:
+
+f
+s
+	​
+
+≥
+trough-to-peak
+4.3
+	​
+
+(corner at f
+s
+	​
+
+/4, third order),
+f
+s
+	​
+
+≥
+trough-to-peak
+2.8
+	​
+
+(corner at 0.4f
+s
+	​
+
+),
+
+with f
+s
+	​
+
+ in thousands of samples per second and the trough-to-peak time in milliseconds.
+
+One spike at 10,000 samples per second, corner at a quarter of the rate, and the smallest rate keeping 95 % of the trough (thousand per second) [ours]
+width	trough-to-peak, ms	trough kept by the filter	worst sample ÷ filtered trough	interpolated ÷ filtered trough	95 % kept from, corner at a quarter of the rate	95 % kept from, corner at 0.4 of the rate
+0.2 (narrower)	0.188	0.686	0.819	0.988	22.0	13.8
+0.25 (narrower)	0.233	0.787	0.846	0.997	17.5	11.0
+0.3 (narrower)	0.283	0.855	0.879	0.999	14.8	9.3
+0.35	0.329	0.902	0.903	1.000	12.8	8.0
+0.5	0.471	0.968	0.946	1.000	9.0	5.5
+0.9	0.846	0.997	0.982	1.000	5.0	3.3
+
+The rule keeps a trough; it says nothing yet about whether a detector finds the spike. That is the next section’s experiment.
+
+6. Does the rate change what a detector finds?
+
+Here is the simulated electrode. Each of ten worlds (seeds 801 to 810) is ten seconds of one electrode, made at 240,000 values per second as a stand-in for the continuous voltage [ours]. In it are the hash and the amplifier’s noise of section 4, scaled so that the hash is 10 µV r.m.s. in 300–6000 Hz [choice]; 32 nearby cells, 16 with widths in the module’s range and 16 narrower, each firing about six times a second with a trough of 60 to 200 µV [choice]; and four slow artifacts of 1 to 4 mV, such as movement makes [choice]. The detector is the one of Neurons, Synapses & Neural Signaling, exactly: the band 300–6000 Hz, a threshold of λ=6 times the median absolute deviation scaled to a standard deviation (MAD ÷ 0.6745), and 1 ms of dead time after each detection. A detection within 0.8 ms of a planted trough is a hit [choice].
+
+Only the rate may change between two arms, so every rate is also run with one common band, 300–4500 Hz, which every rate from 10,000 up can hold, and with the threshold of the 30,000 reference. Each change is a difference within a world, summarised over the ten worlds with a 95 % t interval (a t interval uses the spread of the ten differences and the t distribution with 9 degrees of freedom, which is right for so few). Thirteen lines were written down before the worlds were opened.
+
+module’s range, 0.33 ms or more (15–16 cells per world)
+0.25 to 0.33 ms (4–12 cells per world)
+narrower than 0.25 ms (4–12 cells per world)
+Change in the share of spikes found against 30,000 per second, common band 300–4500 Hz, reference threshold; mean over ten worlds [95 % t interval] [ours]
+thousand samples per second	module’s range, 0.33 ms or more (15–16 cells per world)	0.25 to 0.33 ms (4–12 cells)	narrower than 0.25 ms (4–12 cells)
+20,000	−0.0004 [−0.003, +0.002]	−0.003 [−0.006, +0.001]	−0.016 [−0.027, −0.006]
+15,000	−0.001 [−0.005, +0.004]	−0.019 [−0.028, −0.011]	−0.053 [−0.081, −0.024]
+12,000	−0.005 [−0.012, +0.003]	−0.046 [−0.060, −0.031]	−0.109 [−0.155, −0.063]
+10,000	−0.011 [−0.022, −0.0004]	−0.075 [−0.102, −0.048]	−0.178 [−0.242, −0.114]
+15,000, corner 0.4 of the rate	−0.001 [−0.004, +0.002]	−0.003 [−0.007, +0.0001]	−0.018 [−0.028, −0.007]
+10,000, corner 0.4 of the rate	−0.004 [−0.009, +0.001]	−0.030 [−0.043, −0.018]	−0.066 [−0.098, −0.035]
+10,000, no filter	−0.004 [−0.010, +0.001]	−0.021 [−0.029, −0.014]	−0.038 [−0.056, −0.020]
+10,000, interpolated 3 times before the detector	−0.007 [−0.015, +0.0002]	−0.064 [−0.085, −0.042]	−0.144 [−0.197, −0.091]
+
+Groups are by trough-to-peak time, so a cell whose width is just above 0.35 but whose trough-to-peak falls just under 0.33 ms counts in the middle group (one cell, in world 802). In the module’s world 10,000 samples per second is nearly enough: cells in its range lost 0.011 of the spikes found, interval −0.011 [−0.022, −0.0004], so the loss is small but settled (line 1 asked for no more than 0.02). Spikes narrower than 0.25 ms lost 0.178 at 10,000 and 0.053 at 15,000 (line 2). The 2× rule’s 12,000 per second, twice a 6 kHz band, lost 0.109 of them (line 3). The width rule predicted the losses cell by cell: across all rates, cells whose rate met the rule lost 0.003 on average (780 cells and rates), and cells whose rate fell short of it by more than a quarter lost 0.098 (326) (line 4).
+
+Two arms argue with each other. Moving the corner from a quarter of the rate to 0.4 of it gave back 0.112 of the narrowest cells’ spikes at 10,000 per second, interval +0.112 [+0.073, +0.150] (line 5). Removing the filter altogether did better still for them, which we saw only after the run (no line was written for it); we did not test why, and one possible reason is that the folded part of a narrow trough is still a downward deflection that can cross the threshold. It invented no false detections that we could count (about 0.02 per second, as at 30,000 with the filter). In this world the folding costs nothing we measure, because the hash has little to fold. That holds only for this world: a 31 kHz interference, or an amplifier noisier than the hash, would fold with nothing to stop it. At 7,500 per second, which cannot hold the common band, the module’s cells lost 0.037, interval −0.037 [−0.057, −0.016], in a band of 300–3375 Hz with their own threshold (against 30,000 in 300–6000 Hz; so band and rate both change there). Interpolating the 10,000-per-second samples three times before the detector gained little (−0.144 [−0.197, −0.091] against −0.178 [−0.242, −0.114]): what the filter took from the trough is gone.
+
+So the simple rivals stand as follows. The width rule wins: one line, fixed before the simulation, and right about which cells lose. The 2× rule loses spikes narrower than the module’s world. Record-everything, 30,000 samples per second, is safe and costs three times the data of 10,000; in the module’s world it buys about one spike in a hundred.
+
+7. The step
+
+The rate fixes when the voltage is read; the converter decides how finely. A converter with B bits has 2
+B
+ codes over its span V
+span
+	​
+
+, so its step, often called the least significant bit, is
+
+V
+LSB
+	​
+
+=
+2
+B
+V
+span
+	​
+
+	​
+
+.
+
+For the chip above, V
+LSB
+	​
+
+ = 0.195 µV “referred to the electrode” and B = 16 [source: datasheet, read on the page image], so its span at the electrode is 0.195 µV × 2¹⁶ = 12.78 mV [ours]. Rounding to the nearest step draws a staircase, and the error is a sawtooth until the span ends.
+
+How large is the error on average? If the input’s values are spread evenly across each step, the error e is spread evenly between −V
+LSB
+	​
+
+/2 and +V
+LSB
+	​
+
+/2, and its mean square is the integral
+
+e
+2
+=
+V
+LSB
+	​
+
+1
+	​
+
+∫
+−V
+LSB
+	​
+
+/2
++V
+LSB
+	​
+
+/2
+	​
+
+e
+2
+de=
+12
+V
+LSB
+2
+	​
+
+	​
+
+,σ
+q
+	​
+
+=
+12
+	​
+
+V
+LSB
+	​
+
+	​
+
+.
+
+The condition, that the input’s density is nearly flat across each step, is the high-resolution condition of the standard treatment [source: MIT 6.441 lecture notes, chapter 23]. It fails exactly where it is most tempting to rely on it. A slow input with no noise on it sits on a few codes and its error is a fixed function of the input: at the centre of a step the error is 0, near the boundary it is almost V
+LSB
+	​
+
+/2, and the error moves with the signal. Clipping is a different error again, unbounded. And a converter’s real noise, its bandwidth and its calibration are separate from all of this. What makes the formula true in a recording is the noise in front of the converter. Move it and see.
+
+rounding error, share per bin
+an even spread, 1/20 per bin
+the bump, 0.3 steps high
+expected average, with two standard errors
+Noise in front of the converter (steps)
+0.50
+Trials averaged
+1000
+
+The rounding error’s r.m.s. is 0.999 times step ÷ √12, and its correlation with the sine is +0.001. One average of 1000 trials is typically off by 0.144 of the bump’s size (r.m.s.); the expected average itself is off by 0.009.
+
+With no noise, the error of a slow sine of three steps is 0.929 times V
+LSB
+	​
+
+/
+12
+	​
+
+ and correlated with the sine (+0.164): it is part of the signal, not noise. With noise of half a step in front of the converter the error is 0.999 times the formula and its correlation +0.0014 [ours, exact expectations]. The same noise is what makes averaging work. A response 0.3 steps high rounds to 0 in every trial when there is no noise, and the average of any number of trials is 0. With noise of half a step, one average of 10,000 trials is typically off by 0.046 of the response’s size (r.m.s. over the bump, spread and bias together), and the expected average itself by only 0.009 [ours]. This is the point of the topic note behind this section: a step’s formula is a statement about how the input is spread, not a property of the converter.
+
+8. Bits against the floor
+
+How small must the step be? Add the step’s error to the floor as squares, as every independent noise adds:
+
+σ
+tot,q
+	​
+
+=
+σ
+tot
+2
+	​
+
++V
+LSB
+2
+	​
+
+/12
+	​
+
+.
+
+A step equal to the floor raises it by 4.08 %, and the chip’s 0.195 µV against a floor of 10 µV by 0.002 % [ours]. That is the step-below-floor rule, V
+LSB
+	​
+
+≤σ
+tot
+	​
+
+, and on its own terms it is enough. The often-quoted figure for a converter, 6.02 dB per bit plus 1.76, about 98 dB for 16 bits [ours], is the ratio of a full-span sine to the step’s error; a spike of 100 µV in a span of 12.8 mV is nowhere near full span, so the figure does not describe it.
+
+The real danger of a coarse step is the detector. Its threshold is six times a noise estimate taken from the trace itself, the scaled MAD. When most samples round to the same few codes, that estimate shrinks, the threshold falls, and the detector fires on noise; we call this the shrunken MAD. Here is the reference world of section 6 at 30,000 samples per second and ±6.4 mV, with fewer bits.
+
+Fewer bits at 30,000 samples per second over ±6.4 mV: the detector’s own threshold, its detections near no planted spike, and the share of spikes found in the module’s range; mean over ten worlds [ours]
+converter	own threshold, µV (change)	false detections per second	spikes found, module’s range
+16 bits, step 0.20 µV	77.5	0.04	0.836
+12 bits, step 3.1 µV	77.7 (+0.2 %)	0.04	0.836
+10 bits, step 12.5 µV	81.3 (+4.9 %)	0.02	0.815
+9 bits, step 25 µV	69.9 (−9.9 %)	0.13	0.872
+8 bits, step 50 µV	37.4 (−51.8 %)	94.15	0.947
+
+At 10 bits the threshold rose by 4.9 %: the step adds its own noise. At 9 bits it fell by 9.9 %, and the module’s cells were found more often (0.872 against 0.836) together with more detections of nothing (0.13 against 0.04 per second): a lower threshold, not a better recording. At 8 bits it fell by 51.8 % and the detector made 94.2 false detections per second. Line 8 had asked for a fall of at least 15 % at 9 bits; it was 9.9 %, so line 8 failed. The 15 % was set on a pilot with 16 nearby cells, where 9 bits lowered the threshold by 19 to 22 % at a floor of about 10.9 µV; the world was then given 32 nearby cells before the final run, and the line was not changed. What follows is our reading after the run: what matters is the step against the floor, and with 32 nearby cells this world’s floor in the detector’s band is 12.9 µV, so a 9-bit step of 25 µV is about twice the floor, not more. At a step of exactly twice the floor the sweep below gives −13.6 %, a little more than the 9.9 % of the 9-bit arm.
+
+The detector’s own threshold against step ÷ floor, at 30,000 samples per second, artifacts left out so that only the step changes; floor 12.9 µV (scaled MAD in the band), mean over ten worlds [ours]
+step ÷ floor	change of the own threshold
+0.25	+0.2 %
+0.5	+0.7 %
+1	+5.4 %
+1.5	+3.9 %
+2	−13.6 %
+3	−38.1 %
+
+Up to a step equal to the floor the threshold moved by at most 5.4 %; from twice the floor it fell by more than a tenth (line 9). So the step-below-floor rule holds, and is all that is needed. A probe datasheet we read gives 10 bits and eight gain settings from 50 to 3000, and an input range of “±5 mVpp” without saying at which gain [source: datasheet, read on the page image]. A step at the electrode is the converter’s range divided by 2
+10
+ and by the gain, so it cannot be read from that sheet, and we do not set it against the chip’s 0.195 µV.
+
+9. Span and clipping
+
+For a fixed number of bits, a narrower span gives a finer step. The price is clipping: a value beyond the span is recorded as the end of the span, and what it held is gone, like the sunlit part of the clock. The chip we have been using takes an input of ±5.0 mV in its linear range, and asks that electrode potentials be held within ±400 mV of its ground, its amplifier rejecting the steady part completely [source: datasheet, read on the page image]. Slow artifacts of a few millivolts, which movement or stimulation produce, are what a span must hold. In our worlds a span of ±1.6 mV with 10 bits clipped 0.92 % of the samples and lost 0.011 of the module’s spikes against ±6.4 mV with the same bits, interval −0.011 [−0.013, −0.009] [ours] (line 12). Small, because the artifacts are short; a long artifact would cost in proportion to its length.
+
+This is also why one channel is often split into two bands. A field potential can be a millivolt; a spike is tens to hundreds of microvolts; the floor is about ten. One converter of 10 bits spanning ±5 mV would have a step of about 10 µV [ours], which is the floor itself. Splitting the voltage into a slow band and a spike band, each with its own gain, lets each band have its own span. The probe datasheet above lists exactly this: a spike band of 0.3–10 kHz at 30,000 samples per second and a field band of 0.5–500 Hz at 2,500 [source: datasheet, read on the page image]. Its makers’ own reasoning is in a paper we could not read.
+
+10. Field potentials at a lower rate
+
+A field band that ends at 500 Hz needs far fewer samples than spikes: 2,500 per second leaves a margin of 2.5. A lower rate is often taken from a stream that is already sampled, which is called decimation, and it is sampling again: keeping every twelfth sample of a 30,000-per-second stream folds everything between 1,250 and 15,000 Hz into 0–1,250 Hz, part of which is the field band. Library decimation filters first and then keeps every twelfth value. We compared the two on everything in our worlds that is not field (spikes, hash and amplifier noise), taken to 2,500 per second, and set it against a field of 40 µV r.m.s. made of slow noise up to 300 Hz [choice].
+
+What is not field, in the field band at 2,500 per second, µV r.m.s., mean over ten worlds; ratio with 95 % t interval [ours]
+band	every twelfth sample	filtered, then every twelfth	ratio	the field itself
+1–30 Hz	2.04	1.16	1.77 [1.65, 1.89]	30.5
+30–100 Hz	3.88	2.89	1.35 [1.28, 1.42]	18.7
+100–300 Hz	12.26	11.40	1.08 [1.06, 1.09]	18.0
+
+Dropping samples carried 1.77 and 1.35 times as much into 1–30 and 30–100 Hz, but only 1.08 times as much into 100–300 Hz, below the 1.2 that line 13 asked for: line 13 failed. Our reading after the run, not tested by a separate arm: in that band most of what is not field is there before any folding, since in 100–300 Hz filtering first still leaves 11.40 µV r.m.s. of it against 12.26 without, and filtering cannot remove what lies in the band itself. The spike activity in a field band is a question for Spectral and Time-Frequency Analysis of Neural Signals; what this section shows is only that dropping samples adds to it and filtering first does not.
+
+11. The answer
+
+What is lost and what is invented when a voltage becomes numbers, and what does an engineer do differently? Three things are lost for good: whatever the filter before the converter removed, detail below a step when there is no noise in front of the converter, and everything beyond the span. One thing is invented: every component above half the rate, folded to a false frequency that nothing marks. The order of work follows. Name the narrowest spike that must be kept, and set the rate by the width rule with the corner and order stated. Put the filter before the converter and check its gain at f
+s
+	​
+
+−f
+c
+	​
+
+: in our tissue worlds leaving it out did no harm we could see in finding spikes and raised the floor only 0.9 % (seen after the run, cause untested), but anything that folds, an interference tone or flat noise as in salt water, gets through without it. Place the corner knowing the trade. Make the step no larger than the floor and the span larger than the largest artifact. Compute a MAD threshold only on a trace whose step is below the floor, or fix it in microvolts. Decimate with a filter.
+
+Simple ways of choosing a rate or a step, and where each is enough in our simulation [ours]
+way of choosing	what it says	where it is enough	where it misleads
+the 2× rule	rate = twice the top of the band	never with a real filter	12,000 per second lost 0.109 of spikes narrower than 0.25 ms
+the width rule	rate ≥ 4.3 ÷ trough-to-peak, for this module’s spike shape and a third-order filter at a quarter of the rate	predicted the losses cell by cell: 0.003 where met	needs the narrowest wanted width, which we could not source for real tissue
+record everything	30,000 per second, 16 bits	always safe here	three times the data of 10,000; in the module’s world it buys 0.011 of the spikes
+sample faster to see the peak	more samples per trough	finding narrow spikes: 15,000 lost 0.053 and 20,000 lost 0.016 of the narrowest, against 0.144 at 10,000 interpolated three times	the sampled peak of one isolated spike: interpolating the 10,000-per-second samples already recovers the filtered trough to 1.000
+filter later	no analog filter; a digital filter after the converter	our tissue worlds, seen after the run and cause untested: no filter at 10,000 lost 0.038 of the narrowest spikes against 0.178 with it (0.004 against 0.011 in the module’s range), and the floor rose 0.9 %	anything that folds: a 31 kHz tone lands at 1 kHz at 30,000 per second; flat noise, as in salt water (+107 %)
+the step-below-floor rule	step ≤ floor	own threshold within 5.4 % up to step = floor	nowhere in our runs
+the 6 dB-per-bit count	98 dB at 16 bits	a full-span sine	a spike far below full span, and the detector’s threshold
+
+Our numbers rest on a simulated electrode whose spikes, hash, noise and artifacts are chosen, and on one shape of spike. The rules are derived from that shape and that filter; for another shape or another filter, repeat the derivation with the programs below before trusting the constants.
+
+12. Deeper: one converter for many channels, and the clock
+
+The chip we have used has one converter for all its channels. It converts up to 1.05 million values per second, which “permits 35 channels to be sampled at 30 kS/s each”, in turn [source: datasheet, read on the page image]. So two neighbouring channels are read 0.952 µs apart [ours], not at the same instant. Against a spike lasting a millisecond that is small; for subtracting one channel from another at high frequency it is not nothing, and Neural Recording Noise, Referencing, Grounding and Interference takes it up. Aligning recordings from separate devices is the subject of Neural Data Synchronization, Event Timing and Lab Streaming Layer.
+
+A sample taken a little early or late is an error too. If the instant of a sample wanders by a small time δt, the value is off by about the slope times δt; for a sine of amplitude A and frequency f, with a wander of r.m.s. σ
+t
+	​
+
+, the r.m.s. error is 2πfAσ
+t
+	​
+
+. Fast, large components suffer most, which is one more reason the analog filter comes first. And the rebuilding pulse of section 3 lasts for ever in both directions; real interpolation uses finite filters, which is why programs differ at the edges of a recording, as the library route below shows.
+
+Run it yourself
+
+Everything runs on one processor thread with Python, NumPy and SciPy. world.py is the simulated electrode and the recording set-up, with the spike shape and detector of Neurons, Synapses & Neural Signaling. fold.py is the arithmetic of sections 1, 3, 4 and 12; spike_sampling.py is section 5; quantize.py is sections 7 and 8; finals.py runs the ten worlds and judges the thirteen lines. The README lists every file and data-provenance.md says where each number comes from. The labs run the same arithmetic in JavaScript.
+
+python
+world.py
+Copy
+Download
+python
+fold.py
+Copy
+Download
+text
+fold.stdout.txt
+Copy
+Download
+python
+spike_sampling.py
+Copy
+Download
+python
+quantize.py
+Copy
+Download
+text
+quantize.stdout.txt
+Copy
+Download
+python
+finals.py
+Copy
+Download
+
+The run took 60 seconds of processor time. Eleven lines passed; L8 and L13 failed, as sections 8 and 10 say.
+
+text
+finals.txt
+Copy
+Download
+
+The library route is short, and each call has its own assumption. decimate and resample_poly filter before they drop samples; keeping every eighth value does not, and doubles the 1 kHz component with the folded 31 kHz one. resample works on whole spectra and treats the piece it is given as one period of a repeating signal, so a step at the edge rings.
+
+python
+library_route.py
+Copy
+Download
+text
+library_route.stdout.txt
+Copy
+Download
+What the first plan got wrong
+
+The first design of this experiment used spikes about three times narrower than the neighbouring lessons’ and concluded that 10,000 samples per second loses many spikes; with the module’s spike it hardly loses any, and the narrow spikes are now a declared extension. Its width rule assumed a filter corner it did not use, and its detector differed from that lesson’s in the order of its band filter; both were corrected before the final run. The constant 4.3 was first written as 4.2, below the largest product it is meant to cover, and was raised before any world was opened. The line on 9 bits was set on a pilot with 16 nearby cells; the final worlds have 32, a change made after the line was written and before the run, and, in our reading after the run, it is part of why that line failed.
+
+Practice
+
+The first six need paper and a calculator; the last two need the programs. Every answer was worked out by a program before it was printed.
+
+1. Stills every 40 seconds
+
+The shop’s camera is set to take a still every 40 seconds. Which way does the second hand seem to move in the stills, and how long does it seem to take for a turn?
+
+Hint
+
+Work out what part of a turn the hand really makes between two stills. More than half a turn forward looks like less than half a turn back.
+
+Solution
+
+40 seconds is two thirds of a turn, which looks like a third of a turn backwards. So the hand seems to go backwards, a third of a turn per still, a whole turn in 3 stills: 120 seconds.
+
+2. Interference from a nearby supply
+
+A switching power supply near a rig puts 230 kHz onto the leads. The system samples 100,000 times a second, with a third-order Butterworth filter before the converter, its corner at 25 kHz. At what frequency does the interference appear in the numbers, and what share of its size gets through?
+
+Hint
+
+Find the distance from 230 kHz to the nearest multiple of 100 kHz. For the share, use the gain formula of section 4 at the interference’s own frequency.
+
+Solution
+
+The nearest multiple is 200 kHz, so it appears at 30 kHz, folded from below. The gain at 230 kHz is 1 ÷ √(1 + 9.2⁶) = 0.00128, about an eight-hundredth. The filter, not the rate, decides how much arrives.
+
+3. Repair an acquisition plan
+
+A plan for a 64-channel recording reads: 8,000 samples per second, no filter before the converter, 12 bits over ±50 mV, and the field band made by keeping every fourth sample. The floor is 8 µV r.m.s. in the spike band, the narrowest spike that must be kept has a trough-to-peak of 0.25 ms, and artifacts reach 3 mV. What would you change, and why? Say what the plan as written cannot recover later.
+
+Hint
+
+Check the rate with the width rule, the step against the floor, the span against the artifacts, and the way the field band is made.
+
+Solution
+
+The width rule asks for 4.3 ÷ 0.25 = 17.2 thousand per second with the corner at a quarter of the rate, so for example 20,000 per second with a third-order filter at 5 kHz; 8,000 per second with no filter both shrinks narrow spikes and lets everything above 4 kHz fold, and neither can be undone later. The step of 12 bits over ±50 mV is 100 mV ÷ 4096 = 24.4 µV, three times the floor; a span of ±5 mV, still larger than the 3 mV artifacts, gives 2.44 µV with the same 12 bits (or 0.153 µV with 16). The field band must be filtered before every fourth sample is kept. What the plan as written loses for good: folded components, the depth of narrow troughs, and detail below 24 µV in quiet stretches.
+
+4. The gain decides the step
+
+A 10-bit converter spans ±1 V and sits behind an amplifier with a gain of 400. What is its step referred to the electrode? Against a floor of 7 µV r.m.s., does it meet the step-below-floor rule? And with a gain of 100?
+
+Hint
+
+Divide the span by 2¹⁰, then by the gain.
+
+Solution
+
+2 V ÷ 1024 ÷ 400 = 4.88 µV, below the floor: the rule is met. With a gain of 100 the step is 19.5 µV, nearly three times the floor: it is not. A datasheet that gives bits and a range without the gain therefore does not give the step.
+
+5. Averaging under a coarse step
+
+An evoked response of 2 µV is recorded with a step of 5 µV and averaged over 400 trials. In one recording the noise in front of the converter is 0.5 µV r.m.s., in another 4 µV r.m.s. In which does the average show the response, and why?
+
+Hint
+
+Express everything in steps. What does one trial round to when the noise is a tenth of a step? Think about section 7’s lab, but do the sum for a response of 0.4 steps.
+
+Solution
+
+In steps the response is 0.4 and the noises are 0.1 and 0.8. With 0.1 a trial reaches the next code only when the noise passes +1 standard deviation, so the expected average is 0.79 µV instead of 2: the average is biased, and more trials do not help. With 0.8 the expected average is 2.00 µV, with a standard error of 0.21 µV over 400 trials: the response shows. The noisier recording is the better one here.
+
+6. A data budget
+
+A 96-channel recorder may send at most 40 Mbit per second. Choose a rate and bits for the spike band and for the field band, state the condition under which your spike rate is enough, and add up the data.
+
+Hint
+
+Data rate is channels × samples per second × bits. Use the width rule for the spike band and a margin of 2.5 for a field band ending at 500 Hz.
+
+Solution
+
+One answer: spikes at 20,000 per second and 12 bits, 96 × 20,000 × 12 = 23.04 Mbit/s; fields at 2,500 per second and 16 bits, 3.84 Mbit/s; together 26.88 Mbit/s, under the limit with room for packet overhead. The spike rate is enough by the width rule for spikes with trough-to-peak of at least 4.3 ÷ 20 = 0.215 ms, with the corner at 5 kHz. Twelve bits suit a span whose step stays below the floor; that has to be checked against the amplifier’s gain, as in practice 4.
+
+7. A noisier amplifier
+
+In world.py, raise the amplifier’s noise from 2.4 to 6 µV r.m.s. and compare the floor in 300–2000 Hz at 10,000 samples per second with and without the filter, in tissue, for world 801. Predict first: more or less than section 4’s change?
+
+Hint
+
+The amplifier’s noise is flat to 20 kHz, so a larger share of it lies above half the rate than of the hash.
+
+Solution
+
+More. With 6 µV of amplifier noise world 801’s floor rose from 10.89 to 11.37 µV, by 4.4 %, against 1.1 % in the same world at 2.4 µV. The more of the floor is flat noise rather than hash, the more the filter matters, up to the doubling seen in salt water.
+
+8. A corner that keeps 95 %
+
+At 10,000 samples per second, where must a third-order corner sit to keep 95 % of the trough of the spike of width 0.3? Use spike_sampling.py. What share of a component at 10 kHz minus that corner then gets through?
+
+Hint
+
+Search between a quarter of the rate and 0.5 of it with filtered(0.3, 10000, corner), by halving the interval.
+
+Solution
+
+At 0.365 of the rate, 3.65 kHz. The component at 6.35 kHz, which folds onto the corner, passes 0.187 of its size, five times the 0.037 of a corner at a quarter of the rate. A corner chosen for one spike is a setting that follows the spike, and it has its own folding cost.
+
+Further learning
+Shannon (1949), Communication in the Presence of Noise, Proceedings of the IRE 37, 10–21. Section II states and proves the sampling theorem in two pages, with the rebuilding pulse and the remark about band and time limits.
+The quantization chapter of the MIT 6.441 Information Theory notes (2016), ocw.mit.edu. Uniform quantization, the high-resolution condition and 6 dB per bit, with the step to rate-distortion theory, which Rate-Distortion Theory continues.
+Technical references
+
+Read on 27 December 2026.
+
+Intan Technologies, RHD2000 Series Digital Electrophysiology Interface Chips, datasheet dated 11 December 2012, updated 8 December 2023. Read on the page images: a 16-bit converter, step 0.195 µV referred to the electrode, upper filter third-order Butterworth from 10 Hz to 20 kHz (page 6); input-referred noise 2.4 µV r.m.s. typical, conditions blank, varying by less than 15 % with bandwidth, and 32 amplifiers sampled up to 30,000 per second each (page 7); the filter gain table and “minimize aliasing” (page 24); ±5.0 mV linear input range at 3.3 V, electrode potentials within ±400 mV of chip ground, 1.05 million conversions per second for 35 channels at 30,000 each (page 27).
+imec, Neuropixels 1.0 datasheet. Read on the page image (page 3): spike band 0.3–10 kHz sampled at 30 kHz, field band 0.5–500 Hz at 2.5 kHz, 10 bits, eight gains from 50 to 3000, input range printed as “±5 mVpp” with no gain stated, spike-band noise 5.9 µV r.m.s. typical.
+Shannon (1949), Communication in the Presence of Noise, Proceedings of the IRE 37, 10–21. Read on the page images of a scanned copy: Theorem 1 and equations 6–7 (pages 11–12).
+MIT 6.441 Information Theory, lecture notes, chapter 23, section 23.1.1 (2016), ocw.mit.edu. Read as text: mean-square error V
+LSB
+2
+	​
+
+/12 under the high-rate condition, and 6.02 dB per bit.
+Not used: the paper that introduced the probe above, which a site refused to serve, and a paper on spike widths that we opened on a second site after its publisher refused it. Nothing on this page is taken from either.
+Readiness and next study
+
+You can now say where a component above half the rate appears and why nothing in the numbers marks it; why the filter has to come before the converter whenever something can fold (in our tissue worlds leaving it out did no harm we could see in finding spikes, seen after the run), and how to read its gain at the frequency that folds onto its corner; how a spike’s trough-to-peak time sets a rate, with the filter’s corner and order stated; why interpolation, not a faster rate, recovers the sampled peak of one isolated spike, and why it cannot recover what the filter took (for finding spikes, 10,000 interpolated lost 0.144 of the narrowest, 15,000 lost 0.053 and 20,000 lost 0.016); what a converter’s step and span are, when the step’s error is V
+LSB
+	​
+
+/
+12
+	​
+
+ and when not; how noise lets averaging recover a response below one step; and why decimation needs a filter.
+
+And which simple rule wins where. The width rule, one line fixed before the simulation for this module’s spike shape and filter, predicted which cells lose spikes when the rate drops (0.003 lost where met, 0.098 where missed by more than a quarter); the 2× rule lost 0.109 of the narrowest spikes; record-everything is safe and, in the module’s world, buys 0.011 of the spikes over 10,000 per second at three times the data. The step-below-floor rule was enough wherever we tried it; the 6 dB-per-bit count describes no spike. Two of our thirteen lines failed: the 9-bit threshold fell less than we expected (its 15 % was set on a pilot with half as many nearby cells), and dropping samples added less than expected to the 100–300 Hz band.
+
+Lessons that continue from here: Spectral and Time-Frequency Analysis of Neural Signals for spectra of recordings; Biopotential Amplifiers, Analog Front Ends and ADC Design for the converter and the amplifier as circuits; Neural Recording Noise, Referencing, Grounding and Interference for where interference comes from; Wireless Neural Telemetry, Power Budgets and Thermal Constraints for the cost of every bit; and Spike Sorting, Unit Quality, Drift and Ground-Truth Validation for what a spike’s shape is used for once it is recorded.

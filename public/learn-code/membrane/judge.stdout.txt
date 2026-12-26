@@ -1,0 +1,6 @@
+L1 passed: boundary at onset 0 at most 2.43 mV from the mark (line: 4); at -37.5 ms from -63.53 to -57.63 mV, nearer rest than the mark in every cell: True
+L2 passed: smoothed pull told the input 0.961, 0.973, 0.990; from a recording 0.950, 0.973, 0.983 (tau_m 10, 20, 40 ms; line: 0.95)
+L3 passed: mark / rest / label: 10 ms 0.889 / 0.829 / 0.582; 20 ms 0.861 / 0.861 / 0.552; 40 ms 0.840 / 0.885 / 0.530; the rest test reaches or passes the mark rule at tau_m 20 ms
+L4 passed: largest boundary shift with GHK chloride current 0.254 mV (line: 1)
+L5 passed: steady current divided by 2.000, small steady conductance by 1.9901; a brief input's peak by 1.280 (no line)
+L6 passed: tau_m 10 ms at half step: scores equal to 3 digits True, boundaries equal to 2 digits True; largest change of a natural-log effect 2.1e-05

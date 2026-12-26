@@ -1,0 +1,83 @@
+one spike, analog filter third order with its corner at f_s/4
+width  trough-to-peak  trough SD   rate   kept   worst sample  worst time  interpolated  time
+ 0.20     0.188 ms    0.064 ms   30000  0.984   0.966       16.7 us   1.000       0.0 us
+ 0.20     0.188 ms    0.064 ms   20000  0.933   0.924       25.0 us   1.000       0.0 us
+ 0.20     0.188 ms    0.064 ms   15000  0.855   0.889       33.3 us   0.999       0.0 us
+ 0.20     0.188 ms    0.064 ms   12000  0.769   0.843       41.7 us   0.996       4.2 us
+ 0.20     0.188 ms    0.064 ms   10000  0.686   0.819       50.0 us   0.988       0.0 us
+ 0.20     0.188 ms    0.064 ms    7500  0.543   0.755       66.7 us   0.964       4.2 us
+ 0.20     0.188 ms    0.064 ms    5000  0.352   0.661      100.0 us   0.897      16.7 us
+ 0.25     0.233 ms    0.080 ms   30000  0.994   0.973       16.7 us   1.000       0.0 us
+ 0.25     0.233 ms    0.080 ms   20000  0.969   0.950       25.0 us   1.000       0.0 us
+ 0.25     0.233 ms    0.080 ms   15000  0.920   0.912       33.3 us   1.000       0.0 us
+ 0.25     0.233 ms    0.080 ms   12000  0.856   0.883       41.7 us   0.999       0.0 us
+ 0.25     0.233 ms    0.080 ms   10000  0.787   0.846       50.0 us   0.997       4.2 us
+ 0.25     0.233 ms    0.080 ms    7500  0.655   0.799       66.7 us   0.984       4.2 us
+ 0.25     0.233 ms    0.080 ms    5000  0.454   0.718       95.8 us   0.939      12.5 us
+ 0.30     0.283 ms    0.095 ms   30000  0.997   0.985       16.7 us   1.000       0.0 us
+ 0.30     0.283 ms    0.095 ms   20000  0.984   0.959       25.0 us   1.000       0.0 us
+ 0.30     0.283 ms    0.095 ms   15000  0.954   0.939       33.3 us   1.000       0.0 us
+ 0.30     0.283 ms    0.095 ms   12000  0.909   0.905       41.7 us   1.000       0.0 us
+ 0.30     0.283 ms    0.095 ms   10000  0.855   0.879       50.0 us   0.999       0.0 us
+ 0.30     0.283 ms    0.095 ms    7500  0.741   0.836       62.5 us   0.993       0.0 us
+ 0.30     0.283 ms    0.095 ms    5000  0.543   0.755      100.0 us   0.963       8.3 us
+ 0.35     0.329 ms    0.111 ms   30000  0.999   0.987       16.7 us   1.000       0.0 us
+ 0.35     0.329 ms    0.111 ms   20000  0.991   0.972       25.0 us   1.000       0.0 us
+ 0.35     0.329 ms    0.111 ms   15000  0.974   0.948       33.3 us   1.000       0.0 us
+ 0.35     0.329 ms    0.111 ms   12000  0.943   0.931       41.7 us   1.000       0.0 us
+ 0.35     0.329 ms    0.111 ms   10000  0.902   0.903       50.0 us   1.000       0.0 us
+ 0.35     0.329 ms    0.111 ms    7500  0.807   0.868       62.5 us   0.998       0.0 us
+ 0.35     0.329 ms    0.111 ms    5000  0.620   0.779      104.2 us   0.979       4.2 us
+ 0.50     0.471 ms    0.159 ms   30000  1.000   0.994       16.7 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms   20000  0.998   0.987       25.0 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms   15000  0.994   0.973       33.3 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms   12000  0.984   0.961       41.7 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms   10000  0.968   0.946       50.0 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms    7500  0.919   0.912       62.5 us   1.000       0.0 us
+ 0.50     0.471 ms    0.159 ms    5000  0.787   0.846      104.2 us   0.997       0.0 us
+ 0.60     0.567 ms    0.191 ms   30000  1.000   0.996       16.7 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms   20000  0.999   0.991       25.0 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms   15000  0.997   0.981       33.3 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms   12000  0.992   0.973       41.7 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms   10000  0.984   0.959       50.0 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms    7500  0.954   0.934       66.7 us   1.000       0.0 us
+ 0.60     0.567 ms    0.191 ms    5000  0.856   0.879       95.8 us   0.999       0.0 us
+ 0.90     0.846 ms    0.286 ms   30000  1.000   0.998       16.7 us   1.000       0.0 us
+ 0.90     0.846 ms    0.286 ms   20000  1.000   0.996       25.0 us   1.000       0.0 us
+ 0.90     0.846 ms    0.286 ms   15000  0.999   0.992       33.3 us   1.000       0.0 us
+ 0.90     0.846 ms    0.286 ms   12000  0.999   0.987       41.7 us   1.000       0.0 us
+ 0.90     0.846 ms    0.286 ms   10000  0.997   0.982       50.0 us   1.000       4.2 us
+ 0.90     0.846 ms    0.286 ms    7500  0.990   0.968       66.7 us   1.000       0.0 us
+ 0.90     0.846 ms    0.286 ms    5000  0.954   0.933      100.0 us   0.999       4.2 us
+
+the same at 10,000 per s with the corner at 0.4 f_s, and with no filter
+ 0.20  corner 0.4   kept 0.876  worst sample 0.740  interpolated 0.961
+ 0.20  corner none  kept 1.000  worst sample 0.684  interpolated 0.887
+ 0.25  corner 0.4   kept 0.934  worst sample 0.815  interpolated 0.989
+ 0.25  corner none  kept 1.000  worst sample 0.774  interpolated 0.970
+ 0.30  corner 0.4   kept 0.963  worst sample 0.851  interpolated 0.998
+ 0.30  corner none  kept 1.000  worst sample 0.845  interpolated 0.993
+ 0.35  corner 0.4   kept 0.979  worst sample 0.890  interpolated 1.000
+ 0.35  corner none  kept 1.000  worst sample 0.882  interpolated 0.999
+ 0.50  corner 0.4   kept 0.995  worst sample 0.944  interpolated 1.000
+ 0.50  corner none  kept 1.000  worst sample 0.940  interpolated 1.000
+ 0.60  corner 0.4   kept 0.998  worst sample 0.960  interpolated 1.000
+ 0.60  corner none  kept 1.000  worst sample 0.958  interpolated 1.000
+ 0.90  corner 0.4   kept 0.999  worst sample 0.981  interpolated 1.000
+ 0.90  corner none  kept 1.000  worst sample 0.981  interpolated 0.998
+
+smallest rate keeping 95 % (and 90 %) of the trough; rate x trough-to-peak
+  corner 0.25 x f_s  width 0.20  trough-to-peak 0.188 ms: 95 % at  22.00 kHz (4.12 kHz ms), 90 % at  17.50 kHz
+  corner 0.25 x f_s  width 0.25  trough-to-peak 0.233 ms: 95 % at  17.50 kHz (4.08 kHz ms), 90 % at  14.00 kHz
+  corner 0.25 x f_s  width 0.30  trough-to-peak 0.283 ms: 95 % at  14.75 kHz (4.18 kHz ms), 90 % at  11.75 kHz
+  corner 0.25 x f_s  width 0.35  trough-to-peak 0.329 ms: 95 % at  12.75 kHz (4.20 kHz ms), 90 % at  10.00 kHz
+  corner 0.25 x f_s  width 0.50  trough-to-peak 0.471 ms: 95 % at   9.00 kHz (4.24 kHz ms), 90 % at   7.00 kHz
+  corner 0.25 x f_s  width 0.60  trough-to-peak 0.567 ms: 95 % at   7.50 kHz (4.25 kHz ms), 90 % at   6.00 kHz
+  corner 0.25 x f_s  width 0.90  trough-to-peak 0.846 ms: 95 % at   5.00 kHz (4.23 kHz ms), 90 % at   4.00 kHz
+  corner 0.40 x f_s  width 0.20  trough-to-peak 0.188 ms: 95 % at  13.75 kHz (2.58 kHz ms), 90 % at  11.00 kHz
+  corner 0.40 x f_s  width 0.25  trough-to-peak 0.233 ms: 95 % at  11.00 kHz (2.57 kHz ms), 90 % at   8.75 kHz
+  corner 0.40 x f_s  width 0.30  trough-to-peak 0.283 ms: 95 % at   9.25 kHz (2.62 kHz ms), 90 % at   7.25 kHz
+  corner 0.40 x f_s  width 0.35  trough-to-peak 0.329 ms: 95 % at   8.00 kHz (2.63 kHz ms), 90 % at   6.25 kHz
+  corner 0.40 x f_s  width 0.50  trough-to-peak 0.471 ms: 95 % at   5.50 kHz (2.59 kHz ms), 90 % at   4.50 kHz
+  corner 0.40 x f_s  width 0.60  trough-to-peak 0.567 ms: 95 % at   4.75 kHz (2.69 kHz ms), 90 % at   3.75 kHz
+  corner 0.40 x f_s  width 0.90  trough-to-peak 0.846 ms: 95 % at   3.25 kHz (2.75 kHz ms), 90 % at   2.50 kHz

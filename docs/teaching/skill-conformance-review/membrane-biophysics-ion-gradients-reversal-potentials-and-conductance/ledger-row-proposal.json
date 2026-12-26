@@ -1,0 +1,45 @@
+{
+  "topicId": "membrane-biophysics-ion-gradients-reversal-potentials-and-conductance",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T21:21:45.308738+00:00",
+      "manuscript": "src/learn/data/topics/membrane.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx",
+      "files": {
+        "src/learn/data/topics/membrane.jsx": "11b92ceefaa910a6a5f7b026e88218124872e8dd4f92dc97edb965dd853bdb36",
+        "src/learn/components/lesson-labs/membrane-reading-flow/MbxShared.jsx": "dfd76b585faab90143312e1161bb0200228ed94707ccb24c01b6e9b113be5c1c",
+        "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx": "765d468be392e2390ad43535debae3c83484f9f1ff5a4dc972b4d121ee37c7c6",
+        "src/learn/components/lesson-labs/membrane-reading-flow/MbxLabs.jsx": "02bffbce014fee1a00b0c509efece4715638a50303b81537e9609de9e31e19ca",
+        "src/learn/components/lesson-labs/membrane-reading-flow/mbx-reader.css": "5acabc8b38c2b3841dd40fafbeb81e4df37f9709d8ad6455e996794e83638025",
+        "src/learn/data/membrane-model.js": "74d6b6ea1d3b5c59110e2e3871f26b09f67cbea1d6e1b78857583b6a7a93c9de",
+        "src/learn/data/membrane-results.js": "821d8911e16b39b691fc1918474c2a3b4fc0efba88bbfc14912d97c351d3e7f1",
+        "public/learn-code/membrane/README.md": "3209121096e036e4cf08232896d1384b0dcbfd5af1eef231da39ef7bde7247e2",
+        "public/learn-code/membrane/byhand.json": "af60eae135c09ee412977e7f308254aea56261423a539ddae63aca675a643a43",
+        "public/learn-code/membrane/byhand.py": "217bee522588e3b374ca73cd5ad151fdd55f2f7f16bf63c4f70ee90f2b770867",
+        "public/learn-code/membrane/byhand.stdout.txt": "27d68fa41b436dd458ba869be80909685ddbcbcf3ea99a3969fe74b17689d732",
+        "public/learn-code/membrane/data-provenance.md": "e4aa7b2791d174f9fb576e24872b6b3be727df07226426c55ac88e31246ccab7",
+        "public/learn-code/membrane/finals-extra.json": "1197e694c88e2b0643dc882d526a27e886945852c25dbafe64661da65d1ac455",
+        "public/learn-code/membrane/finals-extra.stdout.txt": "ef993a8cddc569825910d7f8eab1662b7fd0acef6fd165ba9c2dc14b880adaa0",
+        "public/learn-code/membrane/finals-tau10.json": "f1ddadfb0e1805f79a1c9e87856cd752aa7525ab520f9b32fb4d31aa4be58cdc",
+        "public/learn-code/membrane/finals-tau10.stdout.txt": "d626cb59ba47cd8d16b366f4d1dff8890cbcb90dc25c5c1ba46c677c1f3a2592",
+        "public/learn-code/membrane/finals-tau20.json": "0a3a09747264400f3f2a1fc7ef0ede490b1ed775203e3b57369957ca0b6aad6e",
+        "public/learn-code/membrane/finals-tau20.stdout.txt": "ad3582057064f736c7a90def5ebd5c5e695254f4dff5c7b937ee1abc4b7d2098",
+        "public/learn-code/membrane/finals-tau40.json": "15e2716eda75ef88fc68ef26af851920e5838cc2a00b2467fb87cd73877c06c1",
+        "public/learn-code/membrane/finals-tau40.stdout.txt": "28878ae7313eb98c53ad264232c474407229911e3033efdfdc0deab42fa0d32e",
+        "public/learn-code/membrane/finals.py": "0ee7ea1d618b1ef6b7942ec20ce7bb1436198c3dea20cc0bb099fbb42cc92b47",
+        "public/learn-code/membrane/judge.py": "6e4c23c8f7b574aab69b68d1e779fef36ef5ead1427aeaca2664f6f1fd7c5cfa",
+        "public/learn-code/membrane/judge.stdout.txt": "75b8d74c574764e4308dedf1041629129e18bab8f6b94ea56e8ec0b166b79c43",
+        "public/learn-code/membrane/library_route.py": "b555186af2bf68a0c20dc837f60639a6d7c4c49e2702ad3b81ead4b212257813",
+        "public/learn-code/membrane/library_route.stdout.txt": "ede4ec487f2b58f8bdec4ad8d98b92b23d2f1f8aaf72afcb855c5cd6cecb4a45"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

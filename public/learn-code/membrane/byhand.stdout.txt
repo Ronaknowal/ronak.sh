@@ -1,0 +1,24 @@
+k_B T_K / e: 26.727 mV at 37 C, 25.262 mV at 20 C
+per factor of ten: 61.54 mV at 37 C, 58.17 at 20 C, 55.45 at 6.3 C
+Nernst at 20.0 C: E_K -84.2 mV, E_Na +67.6 mV, E_Cl -71.8 mV  (chloride on our chosen concentrations)
+Nernst at 37.0 C: E_K -89.1 mV, E_Na +71.5 mV, E_Cl -75.9 mV  (chloride on our chosen concentrations)
+sphere: 11.31 pF, 4.19 pL, 3.53e+11 potassium ions inside
+  charged to 65.0 mV: 0.735 pC = 4.59e+06 ions, 1.3e-05 of the potassium, 1.82 uM
+  charged to 89.1 mV: 1.008 pC = 6.29e+06 ions, 1.78e-05 of the potassium, 2.49 uM
+squid at 20.0 C: E_K -93.2, E_Na +56.1, E_Cl -65.7 mV
+  1:0.03:0.1   GHK -70.6 mV   permeability shortcut -86.8 mV
+  1:0.04:0.45  GHK -66.5 mV   permeability shortcut -80.9 mV
+  1:15:0.1     GHK +44.2 mV   permeability shortcut +46.0 mV
+  1:20:0.45    GHK +43.6 mV   permeability shortcut +46.5 mV
+squid at 6.3 C: E_K -88.8, E_Na +53.4, E_Cl -62.7 mV
+  1:0.03:0.1   GHK -67.3 mV   permeability shortcut -82.7 mV
+  1:0.04:0.45  GHK -63.4 mV   permeability shortcut -77.1 mV
+  1:15:0.1     GHK +42.1 mV   permeability shortcut +43.9 mV
+  1:20:0.45    GHK +41.6 mV   permeability shortcut +44.4 mV
+mammalian at 37 C, 1:0.05:0: GHK -65.2 mV, permeability shortcut -81.4 mV
+mammalian at 37 C, 1:0.04:0.45: GHK -70.4 mV, permeability shortcut -80.8 mV
+chord conductance of K, relative to -65 mV: -100.0: 0.73  -80.0: 0.87  -65.0: 1.00  -40.0: 1.28  -20.0: 1.56  20.0: 2.22
+chord conductance of Na, relative to -65 mV: -100.0: 1.15  -80.0: 1.07  -65.0: 1.00  -40.0: 0.88  -20.0: 0.77  20.0: 0.57
+chord conductance of Cl, relative to -65 mV: -100.0: 0.77  -80.0: 0.89  -65.0: 1.00  -40.0: 1.23  -20.0: 1.46  20.0: 2.00
+resting sphere at tau_m 10 ms: g_tot 1.131 nS, R_in 884 MOhm; g_Na/g_K 0.1763; I_K +23.1 pA, I_Na -23.1 pA; the potassium current carries the membrane's whole charge in 31.8 ms
+chloride at 37 C with 120 mM outside: -31.4 mV at 37 mM inside, -61.5 mV at 12 mM

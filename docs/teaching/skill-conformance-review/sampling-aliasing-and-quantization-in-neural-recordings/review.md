@@ -1,0 +1,137 @@
+# Sampling, Aliasing and Quantization in Neural Recordings — review record
+
+## Author record
+
+Topic id `sampling-aliasing-and-quantization-in-neural-recordings`; page `src/learn/data/topics/neuro-sampling.jsx`;
+drawings and labs `src/learn/components/lesson-labs/neurosampling-reading-flow/` (NspShared, NspFigures, NspLabs,
+nsp-reader.css); lab arithmetic `src/learn/data/neuro-sampling-model.js`; numbers `src/learn/data/neuro-sampling-results.js`
+(written by `make_results.py`); programs `public/learn-code/neuro-sampling/`. Design and design reviews: `research.md`
+and `design-review.md` (rounds 11 and 16) in this folder.
+
+**Scope.** What is lost and invented when a voltage becomes numbers: folding and the Nyquist frequency (Shannon's
+theorem with its condition), the filter before the converter and its gain at the fold, the rate a spike needs (the
+width rule, derived from the module's spike shape and stated conditionally), interpolation against sampling faster,
+the step and its error (V_LSB²/12 with its condition; the topic note integrated), averaging below one step, bits
+against the floor and the shrunken MAD, span and clipping, decimation of the field band, and (deeper) round-robin
+skew and clock jitter. Filters are used, not taught (N7); spectra are not taught (row 454).
+
+**Finals.** Ten worlds, seeds 801–810, run once after the thirteen lines were fixed; 60 s of processor time
+(budget 10 minutes). Eleven lines passed; L8 (9-bit threshold fell 9.9 %, asked 15 %) and L13 (100–300 Hz ratio 1.08,
+asked 1.2) failed and are printed as failed in their sections, in "Run it yourself" and in Readiness.
+
+**Checks run by the author** (author checks are not an independent review):
+- `node check_labs.mjs` (from the repository root): the labs' JavaScript arithmetic against the programs' saved
+  results, every state in `spike_sampling.json` and `quantize.json`; largest difference 6e-14.
+- `python -B check_claims.py rendered-page.txt`: every number in the prose and the rate and field tables against
+  `results.json`, `fold.json`, `spike_sampling.json`, `quantize.json`; the one "at most" bound checked unrounded.
+- `python -B check_practice.py`: every practice answer computed (output `check_practice.stdout.txt`); the answers are
+  not stored in public/.
+- `check_page.mjs` at 390/32, 768/32 and 1280/16 (Edge, persistent profile with the default font size set): labels
+  at least 12 px, no label crossed by a line or mark, no mark outside its drawing, no page or equation overflow, no
+  undefined/NaN; 306 lab states per size (Lab A: 7 rates × 12 tones; Lab B: 6 widths × 7 rates × 3 corners; Lab C:
+  31 noise values × 3 trial counts); keyboard operation of sliders and choices.
+- Process words and JSX run-ons scanned in every topic file.
+
+**Open for the reviewer.** The spike widths of real tissue have no usable source (one was refused and is not
+used), so no rate is recommended for real tissue; the width rule's constants hold for the module's spike shape and
+a third-order filter only.
+
+## Closure (round 1, 27 December 2026)
+
+**Verdict: BLOCKED — six material items, then minors.** Served build: port 7727, `dist-review-nsampling`, build started 02:27:49; every topic source is older (page 01:57, figures 01:39, labs 01:23, programs ≤ 01:31). Ledger: all 24 raw-byte SHA-256 values in `ledger-row-proposal.json` recomputed and equal.
+
+**Checked and holding.**
+- Reruns (one thread): `fold.py`, `spike_sampling.py`, `quantize.py`, `library_route.py` give byte-identical stdout and JSON; `finals.py` gives a byte-identical `finals.txt` apart from the processor-time line (44 s against 60 s) and a `results.json` that differs only in `process_seconds`. So the current `world.py` (docstring edited after the finals) reproduces the run exactly; the AST claim is not needed to trust it.
+- Width-rule constant: `finals.py` (hash equal to the frozen record) holds `RULE = {0.25: 4.3, 0.4: 2.8}`; its mtime 00:53:01 and `spike_sampling.stdout.txt` (00:51:21, products 4.08–4.25 and 2.57–2.75) both predate `finals.txt` (00:54:35); `pilots/pilot5.out` (before round 16) already holds 7.5 kHz × 0.567 ms = 4.25 > 4.2, so the raise corrects world-free arithmetic. Nothing on disk shows an earlier finals run; files alone cannot exclude a deleted one.
+- Sukman & Stark: not named anywhere on the page, in `public/learn-code/neuro-sampling/` or in the lesson sources; one unnamed "Not used" line in the references. Neuropixels step withdrawn (section 8 explains why). Intan figures checked by me on page images of the 8 Dec 2023 datasheet: p. 6 (0.195 µV referred to the electrode at gain 192; 3rd-order Butterworth 10 Hz–20 kHz; complete DC rejection), p. 7 (2.4 µV r.m.s. typical, conditions blank, "< 15%"; 1.05 MHz; 32 amplifiers at 30 kS/s), p. 24 (0.12 at 2 f_H; "minimize aliasing"), p. 27 (±5.0 mV at 3.3 V; ±400 mV; 35 channels at 30 kS/s).
+- N3's template is AST-identical to `signalling/stairwell.py`; mask, 6 × MAD ÷ 0.6745, downward crossings and greedy 1 ms dead time match N3's program; the page says "MAD scaled to a standard deviation". Borders: filters used not taught, f_c defined at its corner with the order stated each time; no windows or estimators (row 25 linked).
+- L8 and L13 printed as failed in sections 8 and 10, "Run it yourself" and Readiness. The no-filter observation is marked "seen only after the run … we did not test why" in section 6. No rate recommended for real tissue.
+- Practices: all eight recomputed (`check_practice.py` rerun; practice 5 by exact expectation); no answer in the body, drawing labels, aria labels or reachable lab states (Lab A cannot reach 230 kHz or 100 kS/s; Lab B has no 0.365 corner; Lab C's bump is 0.3 steps, not 0.4). `check_claims.py` on my own live-page text: 58 claims, 0 failed. `check_labs.mjs`: largest difference 6.45e-14.
+- Browser (Edge, persistent profile, real default font): the record's `check_page.mjs` rerun by me at 390/32 and 768/32 on the current build (306 lab states each, 0 faults, 0 console errors, keyboard ok); my own clean shots with the site header hidden at 390/32, 768/32 and 1280/16 (`closure/nsampling/s390`, `s768`, `s1280` in the scratchpad), looked at: no page overflow, smallest drawing label 14.8 px at 390/32, tables styled at 1280/16, control gaps under one viewport. CSS braces balanced (46/46); no JSX run-ons; no comma-text hits; no process words or local paths.
+
+**Material (block closure).**
+1. *Closing table, "filter later"*: "where it is enough: never" contradicts section 6 of this page. In our worlds no filter at 10,000 per second lost 0.038 of the narrowest spikes against 0.178 with the filter (0.004 against 0.011 in the module's range), and the tissue floor rose 0.9 %. Fix: the row says where it was enough in our tissue worlds (marked seen after the run, cause untested) and where it misleads (anything that folds: a 31 kHz tone at 1 kHz; flat noise, salt water +107 %). The answer's "Put the filter before the converter" and Readiness's "why the filter has to come before" carry that condition.
+2. *Interpolation against sampling faster* is overstated. Section 5 says "it beats sampling faster"; the closing table and Readiness say interpolation, "not a faster rate, recovers a peak". That holds for the sampled miss of one isolated, filtered spike. For detection, section 6's own arm shows 10,000 per second interpolated 3 times still lost 0.144 of the narrowest spikes, where 15,000 lost 0.053 and 20,000 lost 0.016. Fix: restrict the claim to the isolated spike's sampled peak wherever it stands, and print the detection result beside it in the closing table and Readiness.
+3. *Section 7 and Lab C misname the measure.* "The expected average of 10,000 trials is off by only 0.046" is wrong. 0.046 is the expected r.m.s. error of one average (bias² plus spread ÷ N, `quantize.py` `averaged()`). The expected average itself is off by 0.009 (computed). The lab's "The averaged bump is off by X of its size" uses the same measure. Fix both wordings ("one average of N trials is typically off by …").
+4. *The width rule without its shape condition.* The opening's rule sentence ("keeping 95 % of a spike's trough needs …") and the closing table's "what it says" state 4.3 as if it held for any spike. Fix: say "for the spike shape of this module, third-order filter at a quarter of the rate" in both places, as section 5 and section 11's last paragraph do.
+5. *L8's and L13's reasons are readings after the run.* They are given as fact ("The reason is in the next table"; "spikes have slow parts"). Mark both as read after the run. For L8, also say on the page that the 15 % line was set on a pilot with 16 nearby cells, where 9 bits fell 19–22 % at a floor of about 10.9 µV, and that the finals world was raised to 32 cells before the run. That change after the line was set is missing from "What the first plan got wrong". Also note that the sweep at step ÷ floor 2 gives −13.6 %, not −9.9 %.
+6. *The rate figure has no y-axis title in the drawing.* The meaning exists only in its aria label. Add a visible title, for example "change in the share of spikes found, against 30,000 per second (common band, reference threshold)".
+
+**Minor.**
+- L1's interval is printed [−0.022, 0.000]. Its upper end is −0.0004, so the loss is settled, but the dropped sign suggests the interval touches 0. Print −0.0004 or say "settled".
+- Practice 7 was computed by adding an independent noise source. The edit the practice asks for (2.4 → 6 in `world.py`) gives 10.89 → 11.37 µV, +4.4 %, not 10.88 → 11.34, +4.2 %.
+- Lab B with "no filter" still reads "The filter keeps 1.000 of the trough".
+- Lab A at a tone of exactly half the rate says "below half the rate, it keeps its place".
+- Lab A at a high tone and a low rate (60 kHz at 5 k) draws the tone as a solid band that hides the samples and the alias line.
+- Lab C prints "−0.000" (noise 1.5, one trial).
+- Rate figure: at 20 k the module circle and the middle diamond overlap.
+- The group "0.25 to 0.33 ms, narrower" holds one module-range cell in world 802 (width just above 0.35, trough-to-peak under 0.33). Say that groups are by trough-to-peak.
+- Opening: the chip "stores every channel at 30,000" — the datasheet says up to 30 kS/s each.
+- The pre-registered 7.5 k arm (module range −0.037) is not printed.
+- D4 (trough-to-peak marks, spectra) and D7 (width-rule boundary) are simplified against the design.
+- Section 10: "folds everything between 1,250 and 15,000 Hz into the field band" should say into 0–1,250 Hz, part of which is the field band.
+
+Evidence: `closure/nsampling/` in the scratchpad (rerun/, p7/, b390/, b768/, s390/, s768/, s1280/, intan/).
+
+## Corrections
+
+Answer to closure round 1. No new simulation: every number below is read from the saved finals (`public/learn-code/neuro-sampling/results.json`, `quantize.json`, `spike_sampling.json`), except practice 7, recomputed by `check_practice.py` itself.
+
+**Material.**
+1. *Filter later.* The closing-table row now reads: enough in our tissue worlds, seen after the run and cause untested (no filter at 10,000 lost 0.038 of the narrowest spikes against 0.178 with it; 0.004 against 0.011 in the module's range; floor +0.9 %). It misleads for anything that folds: a 31 kHz tone at 1 kHz; flat noise, as in salt water (+107 %). The answer's "Put the filter before the converter" and Readiness carry the same condition.
+2. *Interpolation.* Section 5, the closing table and Readiness now limit it to the sampled peak of one isolated spike (0.35 at 10,000: interpolated 1.000). The detection numbers stand beside it: 10,000 interpolated ×3 lost 0.144 of the narrowest, 15,000 lost 0.053, 20,000 lost 0.016.
+3. *Averaging measure.* Section 7: "one average of 10,000 trials is typically off by 0.046 of the response's size (r.m.s. over the bump, spread and bias together), and the expected average itself by only 0.009". The 0.009 is `averaged(0.5, ∞)`, the same in `quantize.py` (0.00937) and the JS port. Lab C's readout now says "One average of N trials is typically off by X (r.m.s.); the expected average itself is off by Y", and so does its aria label.
+4. *Width-rule condition.* The opening's rule sentence and the closing table's "what it says" now carry "for this module's spike shape, third-order filter at a quarter of the rate". Readiness too.
+5. *L8 and L13.* Both reasons are now marked as our reading after the run. L8: the page says the 15 % line was set on a 16-cell pilot (9 bits −19 to −22 %, floor about 10.9 µV), and the world went to 32 cells before the final run with the line unchanged. It also prints the sweep's −13.6 % at step ÷ floor = 2. The same point is added to "What the first plan got wrong" and Readiness. L13 also prints the 100–300 Hz non-field r.m.s. with and without filtering first (11.40 against 12.26 µV).
+6. *Rate figure.* There is now a visible axis title in the drawing, "change in share of spikes found" (top left, 12 px or more). The full measure is in the caption and aria label.
+
+**Minor.**
+- L1's interval: interval ends that would round to zero keep a fourth decimal (page `end()`, `check_claims.py` `end()`). L1 now reads −0.011 [−0.022, −0.0004], "small but settled".
+- Practice 7: `check_practice.py` now applies the edit the practice asks for (2.4 → 6 in an in-memory copy of `world.py`, same seed). World 801: 10.778 → 10.892 µV (+1.1 %) at 2.4 µV; 10.888 → 11.365 µV (+4.4 %) at 6 µV. The solution reads 10.89 → 11.37, +4.4 %, against 1.1 % in the same world. `check_claims.py` ties it to that stdout.
+- Lab B, no filter: "With no filter the trough reaches the converter whole", plus "unfiltered trough" in the readout and aria label.
+- Lab A at exactly half the rate: "exactly at half the rate, it stays there".
+- Lab A, 60 kHz at 5 k: the tone is drawn at stroke 0.6 and opacity 0.35 when it has more than 40 cycles in view. Samples and the alias line stay visible (shot looked at).
+- Lab C: the correlation prints 0.000 below half a unit in the last place, never "−0.000".
+- Rate figure: group offset raised from 1.8 to 7 px. The 20k marks no longer overlap (shots at 1280/16 and 390/32 looked at).
+- Groups: the middle group heading drops "narrower", and section 6 says groups are by trough-to-peak (one module-width cell in world 802 falls in the middle group).
+- Opening: "can store each channel at up to 30,000 samples per second".
+- The 7.5k arm is printed in section 6: module range −0.037 [−0.057, −0.016], band 300–3375 Hz, own threshold.
+- D4 and D7: simplified against the design and left so. D4 shows the shapes without trough spectra, because spectra belong to row 25 (not taught here). D7 shows loss against rate per trough-to-peak group, not against trough-to-peak per rate with the rule's boundary. The boundary is given by the met/unmet numbers (0.003, n 780; 0.098, n 326) in section 6.
+- Section 10: "folds everything between 1,250 and 15,000 Hz into 0–1,250 Hz, part of which is the field band".
+
+**Checks after the fixes.** Rebuilt on 7712 (build-one-lesson). `check_page.mjs` at 390, 768 and 1280 with 16 and 32 px: 306 lab states per size, 0 faults, 0 console errors, keyboard ok, control gap under one viewport (see `check_page.txt`). `check_claims.py`: 70 claims, 0 failed, on the 1280/16 page text, now `rendered-page.txt`. It still fails on a one-digit change (0.009 → 0.008 gave 1 failure, exit 1). `check_labs.mjs`: largest difference 6.45e-14. `npm run check:content` passed. Ledger re-hashed with `make_ledger_row.py`.
+
+## Closure recheck (round 2, 27 December 2026)
+
+**Verdict: ACCEPT.** Build started 03:21:11; every changed source is older (page 03:05, figures 03:08, labs 03:02, shared 03:02). The 24 ledger hashes were recomputed and all match.
+
+**Listed items, verified on the served page.**
+- **Material 1 to 5:** read in my own live text at 390/32.
+  - The filter-later row is now "enough in our tissue worlds, seen after the run, cause untested". It prints 0.038 vs 0.178 and 0.004 vs 0.011, the floor +0.9 %, and misleads for anything that folds. The answer and Readiness carry the condition.
+  - Interpolation is limited to one isolated spike's sampled peak, with the detection numbers beside it (0.144 against 0.053 and 0.016) in section 5 and the closing table.
+  - Section 7 and Lab C give 0.046 as one average's r.m.s. error and 0.009 as the error of the expected average. 0.009 agrees with `quantize.averaged(0.5, ∞)` = 0.00937.
+  - The width rule carries "for the spike shape this module uses, third-order, corner at a quarter of the rate" in the opening, the closing table and Readiness.
+  - L8 and L13 reasons are marked as readings after the run. The page states the 16-cell pilot (−19 to −22 %, floor about 10.9 µV) and the change to 32 cells, prints −13.6 % at step ÷ floor = 2, and repeats the 16-to-32 change in "What the first plan got wrong" and Readiness.
+- **Material 6:** the rate figure shows "change in share of spikes found" inside the drawing; I looked at it at 390/32.
+- **Minors:**
+  - L1 now reads [−0.022, −0.0004].
+  - Practice 7: `check_practice.py` rerun; its output is identical to the saved stdout (10.888 → 11.365, +4.4 %), which matches my own literal edit from round 1.
+  - Lab B's no-filter readout: "the trough reaches the converter whole".
+  - Lab A at 15 kHz / 30 k: "exactly at half the rate, it stays there", plus the phase caveat.
+  - Lab A at 60 kHz / 5 k: the tone is now faint; samples and alias line are visible (shot looked at).
+  - Lab C prints 0.000, not −0.000.
+  - Rate figure marks at 20 k are separated.
+  - The 7.5 k arm is printed (−0.037 [−0.057, −0.016], with the changed band stated).
+  - The middle group heading is fixed, and so are the opening's "up to 30,000" and section 10's "0–1,250 Hz".
+- **Regressions:** `check_page.mjs` at 390/32 on this build: 306 lab states, 0 faults, 0 console errors, keyboard ok, no overflow. `check_claims.py` on my live text: 70 claims, 0 failed. No practice answer in the body or drawing labels; the new world-801 figures 10.778, 10.892, 10.89 and 11.37 appear only in the solution.
+
+**Minor, not blocking.**
+- Lab A at exactly half the rate still ends with "Nothing in the twelve numbers tells which of the two tones made them". There the tone and its alias are the same tone.
+- "What the first plan got wrong" says the 32-cell change is "part of why that line failed" without the "our reading" marker used in section 8.
+
+Evidence: scratchpad `closure/nsampling/r2-390/` and `closure/nsampling/r2s/`.
+
+**Closure round 2 minors.**
+- Lab A, at exactly half the rate: the closing sentence now reads "Here the tone and the slowest tone through its samples are the same tone." It no longer says "which of the two tones made them". The other states are unchanged.
+- "What the first plan got wrong": the 32-cell sentence now says "in our reading after the run, it is part of why that line failed".
+- Rebuilt on 7712. check_page.mjs at 1280/16: 306 lab states, 0 faults, 0 console errors. The rendered page, labels and links text was re-rendered. check_claims.py: 70 claims, 0 failed. npm run check:content passed. Ledger re-hashed.

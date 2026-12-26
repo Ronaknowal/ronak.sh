@@ -1,0 +1,5 @@
+every 8th value:        1 kHz bin holds 20.00 uV  (the 31 kHz part folded onto it)
+decimate (IIR default): 1 kHz bin holds  9.93 uV
+resample_poly(1, 8):    1 kHz bin holds 10.01 uV
+third order at 7.5 kHz: 1 kHz bin holds  9.92 uV  (the fold arrives at 0.142 uV, with its own phase)
+resample of a step: first value +0.000, overshoot +0.136 (the jump at the wrap-around rings)

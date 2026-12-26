@@ -1,0 +1,31 @@
+the second hand (one turn in 60 s), photographed every ...
+  20 s: forward, one turn every 60 s (1.00 min)
+  25 s: forward, one turn every 60 s (1.00 min)
+  30 s: cannot tell the direction
+  55 s: backward, one turn every 660 s (11.00 min)
+  60 s: stands still
+
+tones sampled at a rate: where they are seen
+    1000 Hz at 30000 per s -> seen at  1000 Hz
+   31000 Hz at 30000 per s -> seen at  1000 Hz
+   25000 Hz at 30000 per s -> seen at  5000 Hz  (folded from above)
+   22500 Hz at 30000 per s -> seen at  7500 Hz  (folded from above)
+      50 Hz at 30000 per s -> seen at    50 Hz
+   16000 Hz at 30000 per s -> seen at 14000 Hz  (folded from above)
+    5000 Hz at 8000 per s -> seen at  3000 Hz  (folded from above)
+
+third-order Butterworth gain at multiples of its corner
+   0.5 x corner: 0.9923  (  -0.1 dB)
+   0.8 x corner: 0.8901  (  -1.0 dB)
+   1.0 x corner: 0.7071  (  -3.0 dB)
+   1.2 x corner: 0.5009  (  -6.0 dB)
+   2.0 x corner: 0.1240  ( -18.1 dB)
+   3.0 x corner: 0.0370  ( -28.6 dB)
+  10.0 x corner: 0.0010  ( -60.0 dB)
+  corner at f_s/4: gain at f_s/2 0.124, at f_s - corner 0.037
+  corner at 0.4 f_s: gain at f_s/2 0.456, at f_s - corner 0.284
+
+0.195 uV x 2^16 = 12.780 mV
+one conversion every 0.952 us at 1.05 million conversions per s; 35 channels at 30,000 per s
+one channel at 30,000 samples per s and 16 bits: 480 kbit/s; at 10,000: 160 kbit/s
+6.02 x 16 + 1.76 = 98.08 dB

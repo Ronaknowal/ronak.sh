@@ -1,0 +1,98 @@
+{
+ "masses": {
+  "shrew-sized, 5 g": {
+   "M": 0.005,
+   "parts": {
+    "sensing": 0.6,
+    "nerve conduction": 1.0813514598852358,
+    "synaptic": 0.7,
+    "neuromuscular junction": 0.9,
+    "electromechanical": 1.4133579186906224,
+    "force generation": 6.099674619765288
+   },
+   "total": 10.794383998341146,
+   "fit": 10.189324530095186,
+   "replaced": 2.3813514598852357,
+   "inherited": 8.41303253845591,
+   "nerve_share": 0.10017722734816689
+  },
+  "mouse-sized, 25 g": {
+   "M": 0.025,
+   "parts": {
+    "sensing": 0.6,
+    "nerve conduction": 1.7524993768063564,
+    "synaptic": 0.7,
+    "neuromuscular junction": 0.9,
+    "electromechanical": 1.9816906367760942,
+    "force generation": 8.415901998152327
+   },
+   "total": 14.350092011734777,
+   "fit": 14.286606916292774,
+   "replaced": 3.0524993768063564,
+   "inherited": 11.29759263492842,
+   "nerve_share": 0.12212460905290722
+  },
+  "macaque-sized, 7 kg": {
+   "M": 7.0,
+   "parts": {
+    "sensing": 0.6,
+    "nerve conduction": 9.501786801361284,
+    "synaptic": 0.7,
+    "neuromuscular junction": 0.9,
+    "electromechanical": 6.470517915037556,
+    "force generation": 25.97360764406412
+   },
+   "total": 44.14591236046296,
+   "fit": 46.64791985259634,
+   "replaced": 10.801786801361285,
+   "inherited": 33.34412555910167,
+   "nerve_share": 0.2152359367675245
+  },
+  "70 kg": {
+   "M": 70.0,
+   "parts": {
+    "sensing": 0.6,
+    "nerve conduction": 18.95855712962486,
+    "synaptic": 0.7,
+    "neuromuscular junction": 0.9,
+    "electromechanical": 10.49395128974976,
+    "force generation": 41.16539393873317
+   },
+   "total": 72.81790235810779,
+   "fit": 75.65406743773082,
+   "replaced": 20.25855712962486,
+   "inherited": 52.559345228482925,
+   "nerve_share": 0.2603557163235691
+  },
+  "elephant-sized, 5000 kg": {
+   "M": 5000.0,
+   "parts": {
+    "sensing": 0.6,
+    "nerve conduction": 68.22866455789685,
+    "synaptic": 0.7,
+    "neuromuscular junction": 0.9,
+    "electromechanical": 25.718886181645445,
+    "force generation": 96.67332781093839
+   },
+   "total": 192.82087855048067,
+   "fit": 185.41522596069973,
+   "replaced": 69.52866455789685,
+   "inherited": 123.29221399258383,
+   "nerve_share": 0.3538447966361409
+  }
+ },
+ "carry": {
+  "total_factor": 5.074385745998074,
+  "replaced_factor": 6.6367113073156965
+ },
+ "nerve_hand": {
+  "mouse": 1.7524993768063564,
+  "hand_rule_70": 24.700773272223895,
+  "fitted_70": 18.95855712962486
+ },
+ "neurons": {
+  "rodent_exponent": 1.5440680443502757,
+  "primate_exponent": 1.0413926851582251,
+  "rodent_rule_neurons_at_1_5_kg": 11182583976.57623
+ }
+}

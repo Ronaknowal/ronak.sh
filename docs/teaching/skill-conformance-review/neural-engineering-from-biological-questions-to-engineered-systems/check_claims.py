@@ -270,7 +270,7 @@ check("no process word or local path in the built page or any shipped file", not
 check("intervals are named as t intervals", "95% t interval over 20 simulated worlds" in flat and "95% t interval over five" in flat)
 check("links are numbered j, and 'station' is not used for them", "numbered j" in flat.replace("  ", " ") or "numbered" in flat and "station" not in flat.lower())
 later = "Hodgkin-Huxley & Leaky Integrate-and-Fire Models"
-check("Hodgkin is absent from the built page (but for the title of the later lesson it links to)", flat.count("Hodgkin") == flat.count(later) <= 1 and "Not read" not in flat, str(flat.count("Hodgkin")))
+check("Hodgkin is absent from the built page (but for the title of the later lesson, linked twice)", flat.count("Hodgkin") == flat.count(later) <= 2 and "Not read" not in flat, str(flat.count("Hodgkin")))
 check("the first program is said to be unchanged but for the first line of its description", "unchanged but for the first line of its description" in flat and read(CODE, "pilot_chain.py").startswith('"""Pilot: can'))
 lat = re.search(r"LAT_BASE = ([\d.]+).*\nLAT_STEP = ([\d.]+)", read(CODE, "clinic.py")); win = re.search(r"FIXED_WINDOW = ([\d.]+)", read(CODE, "clinic.py")).group(1)
 check("the walk-through of clinic.py carries the program's own base, step and window", f"{lat.group(1)} ms, plus {lat.group(2)} ms for each link beyond the muscle" in flat and f"lies within window, {win} ms, of predicted_time(j)" in flat and "not run here" in flat)

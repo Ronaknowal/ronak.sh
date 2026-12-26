@@ -1,0 +1,71 @@
+A long towing tank. A model hull at one twentieth of full size is pulled along the water by a carriage. Above it, drawn faintly at a smaller scale, the full-size boat. Three parts of the drag are labelled: the paint's grip on the water, the same per square metre at any size; the bow wave, which carries to the full boat by a scaling rule; and a model from another yard, which follows that yard's own rule.
+the full boat (20 times longer) | carriage rail | model hull, 1:20 | · paint: the same per m² at any size | · bow wave: carries by a scaling rule | · another yard’s model: its own rule
+
+Neurons in six nervous systems on a scale of powers of ten: worm, hermaphrodite, 302; fly, brain (2022 quote), about 100,000; zebrafish, adult, about 10 million; mouse, about 70 million; macaque, 6.4 billion; human, 86 billion.
+worm, hermaphrodite | 302 | fly, brain (2022 quote) | about 100,000 | zebrafish, adult | about 10 million | mouse | about 70 million | macaque | 6.4 billion | human | 86 billion | 10² | 10⁵ | 10⁸ | 10¹¹ | neurons (steps of 1,000 times)
+
+The fastest stretch reflex split into six parts, for two body masses. mouse-sized, 25 g: total 14.4 milliseconds, of which 3.1 in sensing, nerve conduction and the synapse. chosen, 446 kg: total 110.3 milliseconds, of which 34.3 in sensing, nerve conduction and the synapse.
+mouse-sized, 25 g: 14.4 ms | replaced: 3.1 ms | chosen, 446 kg: 110.3 ms | replaced: 34.3 ms | 0 | 50 | 100 | 150 | 200 | milliseconds
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Brain mass against number of neurons, both on scales of powers of ten. The rodent rule rises with exponent 1.54 and reaches 35 kilograms at 86 billion neurons. The primate rule rises with exponent 1.04 and reaches 1.5 kilograms at 86 billion neurons, where the human brain lies. Along the rodent rule a 1.5 kilogram brain holds 11.2 billion neurons.
+0.1 | 1 | 10 | 10 | 100 | neurons (billions) | upright scale: brain mass (kg)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+One made-up quantity set by lineage, measured in mouse + dog + macaque, species scatter 0.05. The person's true value and each rule's prediction: nearest in size ×2.52 high; nearest relative ×1.51 low; fixed exponent 0.25 ×3.26 high; average (no slope) ×1.28 low; one line ×2.10 high; line + primate step ×1.36 high.
+0.00 | 0.50 | 1.00 | mouse | macaque | dog | person | body mass, log scale | upright: log10 of the quantity
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Thirty quantities of the size kind, each fitted with a line through the mouse and the rat, drawn as how far the line is from the true rule, from the mouse to the person. The lines fan out widely at the person: the median line misses there by a factor of 1.59.
+÷4 | ÷2 | 1 | ×2 | ×4 | mouse + rat | mouse | rat | dog | person | body mass (log scale)
+
+The same thirty quantities with a line through the mouse and the dog. At the person the median line misses by a factor of 1.06.
+÷4 | ÷2 | 1 | ×2 | ×4 | mouse + dog | mouse | rat | dog | person | body mass (log scale)
+
+Four values on an upright scale of the logarithm of a quantity. Left, the mouse: its value in the body and, higher, in a dish; the difference is the preparation shift. Right, the person: the value in a dish of human tissue, and lower, the dish value minus the mouse's shift, which lands close to the person's true value. The gap that remains is the part of the shift the mouse and the person do not share.
+log of the quantity | mouse | person | body | dish | shift | dish | minus the mouse’s shift | estimate | true value

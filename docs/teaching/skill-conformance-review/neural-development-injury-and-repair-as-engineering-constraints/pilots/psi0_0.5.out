@@ -1,0 +1,6 @@
+PSI0 0.5 seed 2
+psi>=0.7 day  30 share-with-regrowth 0.40 | score gain 0.695 | constrained score gain 0.728 | amplitude ratio 0.599 | unit count ratio 0.711 | late units of 20 0.866 | calendar (1 mm/day) 0.579
+psi>=0.7 day  60 share-with-regrowth 0.50 | score gain 0.682 | constrained score gain 0.700 | amplitude ratio 0.621 | unit count ratio 0.731 | late units of 20 0.801 | calendar (1 mm/day) 0.500
+psi>=0.7 day 120 share-with-regrowth 0.50 | score gain 0.629 | constrained score gain 0.641 | amplitude ratio 0.625 | unit count ratio 0.732 | late units of 20 0.647 | calendar (1 mm/day) 0.500
+psi>=0.7 day 240 share-with-regrowth 0.50 | score gain 0.623 | constrained score gain 0.632 | amplitude ratio 0.625 | unit count ratio 0.732 | late units of 20 0.564 | calendar (1 mm/day) 0.500
+cpu 3.2s

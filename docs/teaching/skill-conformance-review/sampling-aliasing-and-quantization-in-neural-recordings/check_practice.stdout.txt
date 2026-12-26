@@ -1,0 +1,11 @@
+1. clock, a still every 40 s: ('backward', 119.99999999999999)
+2. 230 kHz at 100,000 per s: seen at 30.0 kHz; gain of third order at 25 kHz: 0.00128
+3. 12 bits over +-50 mV: step 24.41 uV against a floor of 8 uV; width rule for 0.25 ms: 17.2 kHz; 12 bits over +-5 mV: 2.44 uV; 16 bits over +-5 mV: 0.153 uV
+4. 10 bits over +-1 V after a gain of 400: step at the electrode 4.88 uV
+4. 10 bits over +-1 V after a gain of 100: step at the electrode 19.53 uV
+5. floor 0.5 uV: expected average 0.793 uV (true 2), standard error over 400 trials 0.091 uV
+5. floor 4.0 uV: expected average 2.000 uV (true 2), standard error over 400 trials 0.213 uV
+6. 96 x 20,000 x 12 bits = 23.04 Mb/s; 96 x 2,500 x 16 bits = 3.84 Mb/s; together 26.88
+7. world 801, 10 kHz, amplifier noise 2.4 uV: with filter 10.778, without 10.892 uV (+1.1 %)
+7. world 801, 10 kHz, amplifier noise 6 uV:   with filter 10.888, without 11.365 uV (+4.4 %)
+8. width 0.3 at 10,000 per s: corner 0.3653 of the rate = 3.653 kHz keeps 95 %; gain at 10 kHz minus the corner: 0.187

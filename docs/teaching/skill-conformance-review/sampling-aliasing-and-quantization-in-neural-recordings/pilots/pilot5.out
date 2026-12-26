@@ -1,0 +1,82 @@
+isolated spike, analog filter 3rd order at f_s/4: peak after the filter / before; worst raw sampled / filtered; worst interpolated / filtered
+  width 0.20 (ttp 0.188 ms): 30k 0.984/0.966/1.000 20k 0.933/0.924/1.000 15k 0.855/0.889/0.999 10k 0.686/0.819/0.988 7k 0.543/0.755/0.964 5k 0.352/0.706/0.897
+  width 0.25 (ttp 0.233 ms): 30k 0.994/0.973/1.000 20k 0.969/0.950/1.000 15k 0.920/0.912/1.000 10k 0.787/0.868/0.997 7k 0.655/0.799/0.984 5k 0.454/0.718/0.939
+  width 0.30 (ttp 0.283 ms): 30k 0.997/0.985/1.000 20k 0.984/0.959/1.000 15k 0.954/0.939/1.000 10k 0.855/0.894/0.999 7k 0.741/0.836/0.993 5k 0.543/0.773/0.963
+  width 0.35 (ttp 0.329 ms): 30k 0.999/0.987/1.000 20k 0.991/0.972/1.000 15k 0.974/0.948/1.000 10k 0.902/0.914/1.000 7k 0.807/0.868/0.998 5k 0.620/0.779/0.979
+  width 0.50 (ttp 0.471 ms): 30k 1.000/0.994/1.000 20k 0.998/0.987/1.000 15k 0.994/0.973/1.000 10k 0.968/0.949/1.000 7k 0.919/0.912/1.000 5k 0.787/0.868/0.997
+  width 0.90 (ttp 0.846 ms): 30k 1.000/0.998/1.000 20k 1.000/0.996/1.000 15k 0.999/0.992/1.000 10k 0.997/0.982/1.000 7k 0.990/0.969/1.000 5k 0.954/0.933/0.999
+smallest f_s (on a fine grid) with the trough kept to 0.95 and 0.90 by the analog filter; f_s x trough SD
+  width 0.20 ttp 0.188: 0.95: 22.00 kHz (x SD 1.40)  0.90: 17.50 kHz (x SD 1.11)
+  width 0.25 ttp 0.233: 0.95: 17.50 kHz (x SD 1.39)  0.90: 14.00 kHz (x SD 1.11)
+  width 0.30 ttp 0.283: 0.95: 14.75 kHz (x SD 1.41)  0.90: 11.75 kHz (x SD 1.12)
+  width 0.35 ttp 0.329: 0.95: 12.75 kHz (x SD 1.42)  0.90: 10.00 kHz (x SD 1.11)
+  width 0.50 ttp 0.471: 0.95: 9.00 kHz (x SD 1.43)  0.90: 7.00 kHz (x SD 1.11)
+  width 0.60 ttp 0.567: 0.95: 7.50 kHz (x SD 1.43)  0.90: 6.00 kHz (x SD 1.15)
+  width 0.90 ttp 0.846: 0.95: 5.00 kHz (x SD 1.43)  0.90: 4.00 kHz (x SD 1.15)
+
+seed 1: cells per group ttp<0.25 2, 0.25-0.33 4, N3 range >=0.33 10; reference thresholds own band 65.4, common band 65.2 uV
+  rate (16 bits)   own band, shared thr: groups | other/s    common band 300-4500, shared thr: groups | other/s    own band, own thr: groups | other/s
+   30000          0.984 0.972 0.831 |   0.1      0.984 0.967 0.831 |   0.1             0.984 0.972 0.831 |   0.1 (thr 65.4)
+   20000          0.984 0.977 0.829 |   0.1      0.954 0.977 0.829 |   0.1             0.984 0.977 0.829 |   0.1 (thr 65.3)
+   15000          0.923 0.982 0.832 |   0.1      0.869 0.988 0.832 |   0.1             0.923 0.982 0.832 |   0.1 (thr 65.3)
+   12000          0.800 1.000 0.829 |   0.1      0.738 1.000 0.829 |   0.1             0.800 1.000 0.831 |   0.1 (thr 65.1)
+   10000          0.631 1.000 0.815 |   0.1      0.631 1.000 0.817 |   0.1             0.638 1.000 0.819 |   0.1 (thr 64.7)
+    7500          0.491 0.989 0.778 |   0.1                                            0.491 0.993 0.795 |   0.1 (thr 63.7)
+  15k corner 0.4 fs common band shared: 0.961 0.986 0.832 |   0.1;  own thr: 0.961 0.986 0.832 |   0.1 (thr 65.2)
+  10k corner 0.4 fs common band shared: 0.838 0.995 0.821 |   0.1;  own thr: 0.838 0.991 0.823 |   0.1 (thr 65.1)
+  10k no filter   common band shared: 0.900 0.972 0.829 |   0.1;  own thr: 0.892 0.972 0.820 |   0.1 (thr 66.2)
+  bits at 30k     clip%  own thr uV  other/s  hits by group (own thr) | shared thr: hits, other/s
+  x12             0.00      65.5      0.1   0.984 0.972 0.829  |  0.984 0.972 0.829    0.1
+  x10             0.00      69.0      0.1   0.977 0.981 0.787  |  0.984 0.976 0.827    0.1
+  x9              0.00      52.7      1.6   0.992 0.969 0.948  |  0.992 0.971 0.819    0.4
+  x8              0.00      20.7    162.0   0.969 0.929 0.933  |  0.984 0.977 0.856    0.3
+  x10 +-1.6       0.96      64.7      0.1   0.984 0.955 0.826  |  0.984 0.960 0.823    0.1
+  x8 +-1.6        0.97      68.1      0.1   0.977 0.969 0.797  |  0.984 0.963 0.821    0.1
+
+seed 2: cells per group ttp<0.25 3, 0.25-0.33 3, N3 range >=0.33 10; reference thresholds own band 64.9, common band 64.7 uV
+  rate (16 bits)   own band, shared thr: groups | other/s    common band 300-4500, shared thr: groups | other/s    own band, own thr: groups | other/s
+   30000          0.670 0.970 0.929 |   0.1      0.593 0.975 0.929 |   0.1             0.670 0.970 0.929 |   0.1 (thr 64.9)
+   20000          0.614 0.980 0.932 |   0.1      0.520 0.975 0.934 |   0.1             0.614 0.980 0.932 |   0.1 (thr 64.9)
+   15000          0.526 0.975 0.933 |   0.1      0.493 0.970 0.931 |   0.1             0.531 0.975 0.933 |   0.1 (thr 64.7)
+   12000          0.402 0.959 0.927 |   0.1      0.397 0.944 0.927 |   0.1             0.408 0.965 0.927 |   0.1 (thr 64.5)
+   10000          0.334 0.917 0.923 |   0.1      0.334 0.917 0.925 |   0.1             0.334 0.923 0.927 |   0.1 (thr 64.1)
+    7500          0.128 0.750 0.909 |   0.1                                            0.134 0.776 0.911 |   0.1 (thr 63.2)
+  15k corner 0.4 fs common band shared: 0.514 0.980 0.930 |   0.1;  own thr: 0.514 0.980 0.930 |   0.1 (thr 64.8)
+  10k corner 0.4 fs common band shared: 0.470 0.969 0.938 |   0.1;  own thr: 0.475 0.969 0.938 |   0.1 (thr 64.6)
+  10k no filter   common band shared: 0.519 0.959 0.931 |   0.1;  own thr: 0.502 0.954 0.927 |   0.1 (thr 65.8)
+  bits at 30k     clip%  own thr uV  other/s  hits by group (own thr) | shared thr: hits, other/s
+  x12             0.00      65.0      0.1   0.670 0.970 0.929  |  0.670 0.970 0.929    0.1
+  x10             0.00      68.7      0.1   0.631 0.980 0.916  |  0.692 0.975 0.931    0.1
+  x9              0.00      50.9      1.7   0.895 0.975 0.953  |  0.702 0.970 0.939    0.1
+  x8              0.00      20.0    164.5   0.960 0.944 0.936  |  0.613 0.944 0.926    0.4
+  x10 +-1.6       1.21      64.0      0.1   0.675 0.955 0.921  |  0.658 0.955 0.919    0.1
+  x8 +-1.6        1.22      67.7      0.1   0.625 0.965 0.910  |  0.680 0.960 0.921    0.1
+
+seed 3: cells per group ttp<0.25 5, 0.25-0.33 1, N3 range >=0.33 10; reference thresholds own band 65.1, common band 64.9 uV
+  rate (16 bits)   own band, shared thr: groups | other/s    common band 300-4500, shared thr: groups | other/s    own band, own thr: groups | other/s
+   30000          0.925 1.000 0.735 |   0.2      0.844 1.000 0.733 |   0.2             0.925 1.000 0.735 |   0.2 (thr 65.1)
+   20000          0.882 1.000 0.739 |   0.2      0.816 1.000 0.735 |   0.2             0.882 1.000 0.739 |   0.2 (thr 65.1)
+   15000          0.792 1.000 0.730 |   0.2      0.764 1.000 0.728 |   0.2             0.792 1.000 0.730 |   0.2 (thr 65.0)
+   12000          0.674 1.000 0.730 |   0.1      0.656 1.000 0.728 |   0.1             0.677 1.000 0.732 |   0.1 (thr 64.7)
+   10000          0.570 1.000 0.727 |   0.1      0.570 1.000 0.729 |   0.1             0.576 1.000 0.734 |   0.1 (thr 64.4)
+    7500          0.472 0.984 0.702 |   0.1                                            0.475 1.000 0.721 |   0.1 (thr 63.3)
+  15k corner 0.4 fs common band shared: 0.814 1.000 0.734 |   0.2;  own thr: 0.817 1.000 0.734 |   0.2 (thr 64.9)
+  10k corner 0.4 fs common band shared: 0.720 1.000 0.725 |   0.1;  own thr: 0.723 1.000 0.728 |   0.1 (thr 64.6)
+  10k no filter   common band shared: 0.797 1.000 0.726 |   0.2;  own thr: 0.793 1.000 0.717 |   0.2 (thr 66.0)
+  bits at 30k     clip%  own thr uV  other/s  hits by group (own thr) | shared thr: hits, other/s
+  x12             0.00      65.2      0.2   0.925 1.000 0.730  |  0.925 1.000 0.730    0.2
+  x10             0.00      68.8      0.1   0.879 1.000 0.707  |  0.928 1.000 0.748    0.2
+  x9              0.00      52.0      1.6   0.976 0.984 0.874  |  0.928 1.000 0.738    0.4
+  x8              0.00      20.8    164.6   0.959 0.952 0.914  |  0.873 1.000 0.770    0.5
+  x10 +-1.6       1.14      64.4      0.2   0.918 0.984 0.737  |  0.915 0.984 0.729    0.2
+  x8 +-1.6        1.15      67.9      0.1   0.883 0.984 0.708  |  0.918 0.984 0.747    0.2
+
+floor in 300-3000 Hz on noise-only traces (no near cells), 10 kHz, filter corner 2.5 kHz vs none, uV rms
+  tissue seed 1: 300-2000 Hz with filter 10.850  without 10.953  ( +0.9 %);  at 30k with filter 10.884
+  tissue seed 2: 300-2000 Hz with filter 10.850  without 10.947  ( +0.9 %);  at 30k with filter 10.884
+  tissue seed 3: 300-2000 Hz with filter 11.069  without 11.166  ( +0.9 %);  at 30k with filter 11.102
+  saline seed 1: 300-2000 Hz with filter  0.672  without  1.395  (+107.6 %);  at 30k with filter  0.685
+  saline seed 2: 300-2000 Hz with filter  0.672  without  1.399  (+108.0 %);  at 30k with filter  0.686
+  saline seed 3: 300-2000 Hz with filter  0.674  without  1.404  (+108.2 %);  at 30k with filter  0.688
+
+process time 10.9 s, peak memory 178 MB

@@ -1,0 +1,31 @@
+{
+ "part": "F6",
+ "seed": 1900,
+ "cells": 1000000,
+ "rows": [
+  {
+   "floor": 12.0,
+   "threshold": 72.0,
+   "share_exact": 0.3806137485091786,
+   "mean_exact": 116.33944560253758,
+   "share_sim": 0.381607,
+   "mean_sim": 116.30797288908404
+  },
+  {
+   "floor": 10.5,
+   "threshold": 63.0,
+   "share_exact": 0.4675949511035272,
+   "mean_exact": 107.22980982049415,
+   "share_sim": 0.467859,
+   "mean_sim": 107.28685665041755
+  },
+  {
+   "floor": 9.0,
+   "threshold": 54.0,
+   "share_exact": 0.569696236441127,
+   "mean_exact": 98.47731445157292,
+   "share_sim": 0.569373,
+   "mean_sim": 98.57029373961188
+  }
+ ]
+}

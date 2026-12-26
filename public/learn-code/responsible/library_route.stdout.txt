@@ -1,0 +1,4 @@
+published studies: 19
+literature.pool        estimate 0.2572  interval -0.1083 to 0.6228
+statsmodels, DL        estimate 0.2572  interval -0.1083 to 0.6228
+largest difference: 1.11e-16

@@ -1,0 +1,23 @@
+C:\Personal Projects and files\Portfolio\Portfolio\docs\teaching\skill-conformance-review\membrane-biophysics-ion-gradients-reversal-potentials-and-conductance\pilots\pilot3.py:48: RuntimeWarning: invalid value encountered in divide
+  return P * z * u * (inn - out * np.exp(-u)) / (1 - np.exp(-u))
+T=  6.3 C: RT/F = 24.081 mV, per decade 55.45 mV
+T= 20.0 C: RT/F = 25.262 mV, per decade 58.17 mV
+T= 25.0 C: RT/F = 25.693 mV, per decade 59.16 mV
+T= 37.0 C: RT/F = 26.727 mV, per decade 61.54 mV
+mammalian at 20.0: E_K=-84.2, E_Na=+67.6, E_Cl=-71.8
+mammalian at 37.0: E_K=-89.1, E_Na=+71.5, E_Cl=-75.9
+sphere C=11.310 pF, V=65 mV: Q=0.7351 pC = 4.588e+06 ions; K inside 3.532e+11; share 1.30e-05; conc change 1.819 uM
+sphere C=11.310 pF, V=83 mV: Q=0.9387 pC = 5.859e+06 ions; K inside 3.532e+11; share 1.66e-05; conc change 2.323 uM
+squid T=6.3: 1:0.03:0.1               GHK -67.3 mV; permeabilities as conductances -82.7 mV; E: K-88.8 Na+53.4 Cl-62.7
+squid T=6.3: 1:0.04:0.45 (H&K rest)   GHK -63.4 mV; permeabilities as conductances -77.1 mV; E: K-88.8 Na+53.4 Cl-62.7
+squid T=6.3: 1:15:0.1                 GHK +42.1 mV; permeabilities as conductances +43.9 mV; E: K-88.8 Na+53.4 Cl-62.7
+squid T=6.3: 1:20:0.45 (H&K peak)     GHK +41.6 mV; permeabilities as conductances +44.4 mV; E: K-88.8 Na+53.4 Cl-62.7
+squid T=20.0: 1:0.03:0.1               GHK -70.6 mV; permeabilities as conductances -86.8 mV; E: K-93.2 Na+56.1 Cl-65.7
+squid T=20.0: 1:0.04:0.45 (H&K rest)   GHK -66.5 mV; permeabilities as conductances -80.9 mV; E: K-93.2 Na+56.1 Cl-65.7
+squid T=20.0: 1:15:0.1                 GHK +44.2 mV; permeabilities as conductances +46.0 mV; E: K-93.2 Na+56.1 Cl-65.7
+squid T=20.0: 1:20:0.45 (H&K peak)     GHK +43.6 mV; permeabilities as conductances +46.5 mV; E: K-93.2 Na+56.1 Cl-65.7
+mam 1:0.04:0.45: GHK -70.4, perm-as-cond -80.8
+mam 1:0.05:0: GHK -65.2, perm-as-cond -81.4
+K: chord conductance relative to value at -65 mV: -100:0.73 -80:0.87 -65:1.00 -40:1.28 -20:1.56 +0:nan +20:2.22
+Na: chord conductance relative to value at -65 mV: -100:1.15 -80:1.07 -65:1.00 -40:0.88 -20:0.77 +0:nan +20:0.57
+Cl: chord conductance relative to value at -65 mV: -100:0.77 -80:0.89 -65:1.00 -40:1.23 -20:1.46 +0:nan +20:2.00

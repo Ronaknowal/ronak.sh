@@ -1,0 +1,437 @@
+A new coating for brain electrodes is said to keep more recordable cells alive around an implant. Rat studies say so. Before anyone puts that coating into a person, two questions have to be answered: what are you allowed to do to get the evidence, and what must the evidence look like before it counts?
+
+Nothing on this page is legal or clinical advice, and nothing here says what any device does for any person. Rules are quoted briefly, with whose rule it is, where it applies and its date; where we could not read a rule, the page says so. The record of studies below is a simulation of ours, of a fictional treatment. The page marks where each number comes from: [source] for a paper or a rule, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+
+In brief. The rules come first, and they differ by place. Three of the sources we read ask, in their own words, whether a question could be answered without animals, with fewer, or with less suffering (the 3Rs): the NC3Rs in the UK, the European Commission, and the US Food and Drug Administration in a nonbinding guidance on brain implants. Which animals a law reaches differs too, and what a checklist for reporting asks is a different thing again from what a committee approves.
+
+Then the record. In our simulation, 60 small studies of each treatment are attempted. A quarter randomise and blind and say so; the others carry an extra 0.16 SMD of bias, the size Hirst and colleagues found for failing to randomise in an analysis that ignored the direction of the effects. If a dull result is published one time in ten, about 19 of the 60 reach print, and pooling them sends a treatment that does nothing on to a human study in .385 of 2,000 records. If dull results are published eight times in ten, which leaves about one study in 6.5 unpublished (Sena and colleagues estimate about one in 7.4 for stroke studies in animals), about 51 reach print and the same useless treatment still goes on in .383. More studies did not help: the bias is in their design.
+
+Reading only the studies that report randomisation and blinding, the checklist reader, brings that to .059 and .019, but it also says go for a real effect of 0.3 SMD only .406 and .490 of the time, because it throws away three studies in four. If only one study in ten randomises and blinds and says so, which is nearer to what surveys of real reports find, it says go for the real effect .223 and .218 of the time: a long way towards the reader who simply says no to everything (false go 0, true go 0).
+
+Simple rivals beat it where they are told the right number. A reader that keeps every published study and subtracts Hirst’s 0.16 SMD from each one that does not report randomisation and blinding (adjust by the published bias) says go .025 and .990 of the time near Sena’s drawer: far better than the checklist. But it is right only because the bias in our simulation is exactly the 0.16 it was told. At a bias of 0.30 it says go for the useless treatment .338 of the time, while the checklist stays at .015. The checklist needs no number; it needs only that a ticked box means the work was done, and when half the ticks are empty its false go rises to .185.
+
+1. The chain-wax noticeboard
+
+Start somewhere with nothing alive in it. A cycling club has a noticeboard. A new chain wax is said to make chains last longer before they stretch too far and must be replaced. Members try it and pin up their results: months until the waxed chain had to go, and months for a plain one.
+
+Read the board as a club secretary deciding whether to buy wax for every bike. Two things can mislead, and they are different. The first is in the cards. A member who chose which bike got the wax probably gave it to the newer bike; a member who measured the stretch, knowing which chain was waxed, may have read the gauge kindly. Each card leans towards the wax. The second is not on the board at all. Members whose wax did nothing rarely bother to pin anything up, so the dull results sit in a drawer at home. The secretary sees the cards that were pinned.
+
+Four repairs answer them. A coin decides which bike gets the wax (randomisation). Someone who does not know which chain was waxed reads the gauge (blinding). A member pins up “testing wax, will post whatever happens” before starting (registration), and then must post. And dull results are pinned too. There is also a committee that has to agree before club bikes are worn out on a test, and a bench rig in the workshop that runs a chain under load with no rider at all.
+
+Where the club stops being a model. Chains do not suffer. In the club the only reason to wear out fewer chains is cost and wasted effort. With animals there is a second reason, which does not depend on the evidence at all: the animal’s own welfare. That is why the rules in the next sections exist even for a perfectly designed study, and why one of the three Rs, refinement, has no counterpart in the club. All club numbers are invented.
+
+2. First question: does it need an animal at all?
+
+Replace the chain with a rat, and the first question is not how to run the study but whether it should be an animal study. Each sub-question about the coating has a lowest rung that can answer it.
+
+The ladder is ours. The words for climbing it carefully are the 3Rs, first set out by Russell and Burch in The Principles of Humane Experimental Technique. The NC3Rs, a UK body, gives a basic and an updated wording; the updated one, dated November 2026 on its page (read 27 December 2026), reads as follows [source]. (Comparative Neural Systems, Model Organisms and Translation quoted the basic wording.) Replacement: “Adopting predictive and robust models and methods as alternatives to animals”. Reduction: “Using models and methods that enable animal numbers to be kept to the minimum needed to generate reliable results”. Refinement: “Minimising pain, suffering and distress and ensuring the highest standards of animal welfare”. Full replacement “refers to methods that replace the use of animals”; partial replacement uses animals that, on current thinking, are “not considered capable of experiencing suffering”.
+
+For a brain implant, the US Food and Drug Administration’s guidance Implanted Brain-Computer Interface Devices for Patients with Paralysis or Amputation (May 2021, nonbinding recommendations) puts the ladder in one sentence: animal testing “should address factors that cannot be evaluated through bench tests or in a clinical study” [source]. The same nonbinding guidance names something an animal cannot answer well: alternatives “may be needed in situations in which animal studies may be inappropriate, such as cognitive assessments”. And the same nonbinding guidance says that existing information “may be leveraged to lower the burden associated with conducting animal studies (e.g., smaller number of animals, short duration of animal study)”. That is the bottom rung of the ladder, written by a regulator. How many animals a study needs once it is needed belongs to Neuroscience Experimental Design, and which animal answers which question to Comparative Neural Systems.
+
+3. Second question: who must agree, and what do they weigh?
+
+Once a study is needed, somebody other than the scientist has to agree before it starts. Who, and on what grounds, depends on where the work is done. Each row below says only what the named text says; it is not a summary of the law of that place.
+
+Rules we read, each with its owner, place and date [source]
+whose text, where, when	what it says, in its words	what we did not read
+European Commission web page on animals in science, EU (read 27 December 2026; the page gives no date)	EU legislation “centres on the principle of the “Three Rs”: replacement, reduction and refinement”, and “sets a final goal of full replacement of all animals used for scientific and educational purposes”	Directive 2010/63/EU itself (its official page came back empty)
+Animal Welfare Act definition, 7 U.S.C. 2132(g), USA (the US Code as shown by law.cornell.edu on 27 December 2026)	the term animal “excludes (1) birds, rats of the genus Rattus, and mice of the genus Mus, bred for use in research”	other US rules, for example the PHS Policy on laboratory animals, which may cover these animals
+UK government guidance, Research and testing using animals, Great Britain (updated 13 July 2026)	“you need 3 licences from the Home Office before you can carry out procedures using living animals”: for the place, the project and the person	the Animals (Scientific Procedures) Act 1986 itself
+UK government technical advice on the harm-benefit analysis (updated 25 March 2026)	Home Office inspectors’ analysis “judges whether the likely harms to animals can be justified by the likely benefits”	the 37-page process document it links
+FDA, Implanted BCI Devices guidance, USA (May 2021, nonbinding)	“FDA supports the principles of the “3Rs,” to reduce, refine, and replace animal use in testing when feasible”; studies under Good Laboratory Practice, “21 CFR Part 58”	the regulation 21 CFR Part 58
+
+Put the US and the UK rows side by side and read them carefully. The US Animal Welfare Act’s definition of an animal excludes rats and mice bred for research; other US rules, which we have not read (for example the PHS Policy), may cover them, so the row says nothing about whether such work is overseen in the US. In Great Britain the government’s guidance says that procedures using living animals need three Home Office licences. The same rat study meets different texts in different places, and what a page like this can honestly say is what each text it read says.
+
+One more text governs the last step, from animals to people. The Declaration of Helsinki, an ethics statement of the World Medical Association and not a law (75th General Assembly, Helsinki, October 2024) [source], asks in paragraph 21 that research involving people rest on “adequate laboratory and, as appropriate, animal experimentation”, and adds: “The welfare of animals used for research must be respected.” Paragraph 23 asks that the plan go to a research ethics committee for approval “before the research begins”.
+
+4. The report: what a reader of the study is told
+
+Approval decides whether a study may run. It does not decide whether anyone can trust what it found. That is what the report is for, and for animal studies the usual standard is ARRIVE 2.0 (Percie du Sert and colleagues, published 14 July 2020, endorsed “by more than a thousand journals”) [source]. Its Essential 10 are: study design, sample size, inclusion and exclusion criteria, randomisation, blinding/masking, outcome measures, statistical methods, experimental animals, experimental procedures, and results. Its site calls them “the basic minimum that must be included in any manuscript describing animal research”. Item 14 of its Recommended Set asks for “the name of the ethical review committee or equivalent that has approved the use of animals in this study”; item 19 asks for protocol registration.
+
+Surveys of real reports show how often the essentials were given [source]:
+
+What animal studies reported, three surveys [source]
+survey and sample	what was found
+Kilkenny and colleagues (2009): 271 publications, rats, mice and non-human primates, UK and US public funding	59% stated the hypothesis or objective; in 69 of 198 papers (35%) the animal numbers in the results were missing, unclear or different from the methods
+Baker and colleagues (2014): papers in PLOS and Nature journals after they endorsed ARRIVE (30 and 14 papers)	blinding reported in 20% and 21%, randomisation in 10% and 0%, a power or sample-size analysis in 0% and 7%; the guidelines “have had little impact on reporting standards in published papers”
+Macleod and colleagues (2015): 1,173 publications from leading UK institutions	randomisation 14.4% (148 of 1,028 where it applied), blinding 17.3% (201 of 1,165), a sample-size calculation 1.4% (16 of 1,168), inclusion or exclusion criteria 10.4% (101 of 1,169); “Only one publication reported all four risk-of-bias measures”
+
+ARRIVE 2.0 itself says why it was rewritten: “adherence to the guidelines has been inconsistent”. So a reader of a record usually cannot tell, from the report, how many of them randomised. The rest of the page asks what such a reader can still do, on a record whose rules we know because we made it.
+
+5. A simulated record
+
+Every number in this section and the next three is [ours], from a simulation whose rules follow. Effects are given as a standardised mean difference (SMD): the difference between the two groups’ means divided by their pooled standard deviation, so it has no unit. An SMD of 0.3 means the treated group sits three tenths of a standard deviation above the control group.
+
+For one fictional treatment, 60 studies are attempted [choice]. Each has 5 to 10 animals per group, drawn evenly [choice; Sena and colleagues counted 19,956 animals in 1,359 experiments, about 7 per group, ours from their counts].
+A share of the studies, .25 or .10, randomise and blind and say so [choice; the surveys above report each item separately, so the joint share is not given there].
+Every other study carries design bias: an extra 0, 0.07, 0.16 or 0.30 SMD on top of the true effect [0.07 and 0.16 are the differences Hirst and colleagues (2014) found for failing to randomise, over 31 systematic reviews: 0.07 in their primary analysis, 0.16 in a secondary analysis that ignored the direction of the effects; 0.30 is our choice beyond them].
+A study is published if it is significantly positive; otherwise with a dull-result publishing chance of .02, .1, .3, .8 or 1 [choice]; and always if it was registered beforehand, which one study in five was [choice].
+Some studies may report randomisation and blinding and carry the bias anyway: an empty tick. Half of them, or none [choice].
+The true effect is 0 (a useless treatment) or 0.3 SMD (a real one) [choice].
+
+One record, drawn with a dull-result publishing chance of one in ten and a design bias of 0.16:
+
+reports randomisation and blinding (a square, also if registered)
+registered beforehand
+neither
+hollow: in the drawer
+true effect
+pool of the 19 published
+
+The hollow marks are the drawer. With one dull result in ten, most of the studies are there (69.0% of them over all records of this setting, against Sena and colleagues’ estimate of about one experiment in 7.4 missing), and those that were published lean to the right. To pool the published studies, weight each estimate by how precise it is (one over its squared standard error, after adding a term for the spread between studies) and average; the pool has its own 95% interval (Hypothesis Testing & Confidence Intervals). We use the usual DerSimonian-Laird form:
+
+w
+i
+	​
+
+=
+s
+i
+2
+	​
+
++
+τ
+^
+2
+1
+	​
+
+μ
+^
+	​
+
+=
+∑
+i
+	​
+
+w
+i
+	​
+
+∑
+i
+	​
+
+w
+i
+	​
+
+x
+i
+	​
+
+	​
+
+μ
+^
+	​
+
+±1.96/
+∑
+i
+	​
+
+w
+i
+	​
+
+	​
+
+	​
+
+
+Here xi is study i’s estimate, si its standard error and τ̂² the estimated spread between studies; those letters are used in this equation only. Go means the lower end of the pool’s interval lies above 0: on this reading, the record supports a human study. A false go is a go for the useless treatment, a true go a go for the real one. (In the words of Psychophysics and Signal Detection, a false alarm and a hit.)
+
+Now step through records yourself. Each is one of the records of the final run, kept whole, with every reader’s interval as the program computed it.
+
+reports randomisation and blinding (a square, also if registered)
+registered
+neither
+hollow: in the drawer
+true effect
+Design bias (SMD)
+0
+0.07
+0.16
+0.3
+Dull result published
+1 in 10
+8 in 10
+True effect
+0, useless
+0.3, real
+Record
+1 of 8
+
+19 of 60 studies published. Pooling them gives 0.26 SMD (interval −0.11 to 0.62): no go; the bar tuned where the truth was known says no go. Checklist only: no go.
+
+Set the true effect to 0 and the bias to 0.30 and step through the eight records: the pool of the published studies says go in six of them. Set the bias to 0 and it says go in none. Then switch dull results to eight in ten: far fewer hollow marks, yet the pool says go in three of the eight at a bias of 0.16 and in all eight at 0.30. Eight records show how a reading goes wrong, not how often; over all 2,000 records of each setting:
+
+6. Reading the record in several ways
+Share of 2,000 records in which each reader says go. Share .25 randomise and blind, design bias 0.16, dull results published one time in ten, no empty ticks [ours]
+reader	false go (useless) and true go (real)	what it is told
+pool everything published	.385 and .994	the published studies
+bar tuned where the truth was known (0.20 SMD)	.050 and .906	the published studies, and a bar set on records known to be useless: told the truth
+adjust by the published bias	.138 and .969	the published studies and Hirst’s 0.16 SMD
+checklist only	.059 and .406	the published studies that report randomisation and blinding
+random pile, checklist size	.132 and .599	as many published studies, drawn at random (a control)
+registered only	.109 and .725	the published studies that were registered
+random pile, registered size	.254 and .913	a control
+checklist and registered	.017 and .136	both filters
+trim and fill (outside its condition here, see Deeper in section 8)	.338 and .985	the published studies
+largest study alone	.163 and .402	the published study with most animals
+say no	0 and 0	nothing
+drawer opened (a policy, not a reader)	.405 and 1.000	every study ever run
+limit (not a reader: it reads the simulation)	.025 and .993	every study ever run, drawn again without design bias
+
+The plain pool says go for the useless treatment in .385 of records. The checklist brings that to .059, and part of its gain is only that it reads a smaller pile: a random pile of the same size says go .132 of the time. The rest of the gain comes from what is in the pile: by the rules of this simulation the checklist pile holds no design bias, and the random pile holds as much as the whole record. The registered reader removes the drawer, because a registered study is published whatever it found, but not the design bias: .109. Both filters together leave almost nothing to read (true go .136). The largest study alone is a poor reader (.163 and .402). Trim and fill, the correction Sena and colleagues used, moves little (.338): it reads the lopsidedness of a funnel spread over studies of different sizes, and these studies differ little in size, so it has little to read.
+
+The same readers near Sena’s drawer: share .25, design bias 0.16, dull results published eight times in ten (median 51 of 60 published) [ours]
+reader	false go (useless) and true go (real)	what it is told
+pool everything published	.383 and 1.000	the published studies
+bar tuned where the truth was known (0.20 SMD)	.000 and .896	the published studies, and a bar set on records known to be useless: told the truth
+adjust by the published bias	.025 and .990	the published studies and Hirst’s 0.16 SMD
+checklist only	.019 and .490	the published studies that report randomisation and blinding
+random pile, checklist size	.116 and .779	as many published studies, drawn at random (a control)
+registered only	.092 and .719	the published studies that were registered
+random pile, registered size	.107 and .754	a control
+checklist and registered	.018 and .125	both filters
+trim and fill (outside its condition here, see Deeper in section 8)	.279 and .987	the published studies
+largest study alone	.059 and .185	the published study with most animals
+say no	0 and 0	nothing
+drawer opened (a policy, not a reader)	.406 and 1.000	every study ever run
+limit (not a reader: it reads the simulation)	.019 and .995	every study ever run, drawn again without design bias
+
+With about one study in 6.5 in the drawer (Sena and colleagues estimate about one in 7.4), the pool of the published studies says go for the useless treatment .383 of the time, about as often as at one in ten (.385). The drawer is not what sends a useless treatment on here; design bias is: with no design bias, at one dull result in ten, the pool says go only .063 of the time. If only one study in ten randomises and blinds (share .10), the checklist reader at this drawer says .018 and .218, and the pool .531 and 1.000.
+
+7. The plain middle, and what each form of it is told
+
+Between throwing studies away and believing all of them there are plain middles. Two are on this page, and each is told something different.
+
+The bar tuned where the truth was known. Keep every published study, but say go only if the lower end of the pool’s interval lies above a bar. We set the bar at 0.20 SMD as the smallest step of 0.05 that kept false go at or below .05, at a share of .25, a bias of 0.16 and one dull result in ten, on records whose treatment was known to be useless and that the final run does not use. That is being told the truth: nobody reading a real record knows which of its treatments are useless. At that setting it scores .050 and .906 against the checklist’s .059 and .406; at a bias of 0.30 it says go for the useless treatment .258 of the time, while the checklist stays at .038.
+
+Adjust by the published bias. Keep every published study and subtract Hirst’s 0.16 SMD from each one that does not report randomisation and blinding, then pool. This reader is told a published number, not the truth, and a real reader could do the same. Near Sena’s drawer it scores .025 and .990 at a bias of 0.16 and .338 and 1.000 at 0.30. With one dull result in ten it says go for the useless treatment .138 of the time even at 0.16. With no drawer at all, every result published, it says .028 and .996: so what it misses at one in ten is the drawer’s push on the published studies, which Hirst’s number does not hold.
+
+Move the bias, the share and the drawer, and slide the bar along the pool’s curve:
+
+pool everything published
+adjust by published bias
+checklist only
+random pile, checklist size
+registered only
+drawer opened (a policy)
+pool with a raised bar, 0 to 0.5
+the bar you set
+Design bias (SMD)
+0
+0.07
+0.16
+0.3
+Share that randomise and blind
+.25
+.10
+Dull result published
+1 in 10
+8 in 10
+Bar on the pooled interval (SMD)
+0.00
+
+Pool with its lower end above 0.00: false go .385, true go .994. Checklist only: .059 and .406. Adjust by published bias: .138 and .969.
+
+The checklist’s square hardly moves as the bias rises; the pool’s circle and the adjusted reader’s diamond run to the right. The curve shows every bar at once: a higher bar buys fewer false goes with fewer true goes, and where on the curve is safe depends on a bias that the reader of a real record does not know. And the checklist is only as good as its ticks: at a bias of 0.30, if half of the studies that say they randomised and blinded carry the bias anyway, its false go rises to .185 (from .038 with honest ticks).
+
+8. Opening the drawer
+
+Suppose every study ever run were published. The row drawer opened in the tables pools all 60. It is not a reader anyone has; it is what a rule of publishing everything would give. At a bias of 0.16 it says go for the useless treatment .405 of the time, against .385 for the published pile; at 0.30, .886 against .750. With no design bias it says go only .017 of the time, where the published pile says .063. So publishing everything cures the drawer and does not cure a biased design; with design bias it makes the wrong answer surer.
+
+Why surer: if a share of the studies is unbiased and the rest carry the same bias, the pool of all of them sits at the true effect plus that share of the bias, and its interval narrows as studies are added. For studies of equal size, no spread between them and a useless treatment,
+
+P(go)≈Φ((1−q)β
+design
+	​
+
+n
+ˉ
+K/2
+	​
+
+−1.96)
+
+where q is the share that randomise and blind, βdesign the design bias, n̄ the animals per group, K the studies, and Φ the normal distribution function; these letters are used here only. At a share of .25, 7.5 animals per group and 60 studies it gives about .121, .436 and .921 for biases of 0.07, 0.16 and 0.30 [ours]; the simulation, which also estimates the spread between studies, gives .113, .405 and .886. More studies shrink the interval, not the bias.
+
+What the drawer does cost is twofold. It inflates real effects: with one dull result in ten, the pool of the published studies overstates the real effect by 33.9% of its own size compared with all studies (4.5% at eight in ten) [ours]. Sena and colleagues, in 16 systematic reviews of animal studies of stroke (1,359 experiments, 19,956 animals), found funnel asymmetry in all 16 reviews and, by trim and fill, estimated 214 experiments missing; reported efficacy fell from 31.3% to 23.8%, and they wrote that publication bias “might account for around one-third of the efficacy reported” [source]. That is a different quantity from ours, and it is printed beside it, not as agreement. And the drawer wastes animals: with one dull result in ten, 69.0% of the animals in our records sit in studies nobody can read, about 5 times the share of experiments Sena and colleagues estimate missing (13.6%, one in 7.4); near Sena’s drawer it is 15.4%. No statistic repairs that cost; only reporting does.
+
+Deeper: two corrections outside their condition here
+
+The precision-effect test regresses each estimate on its standard error and reads the intercept as the effect of an infinitely precise study. It needs studies of clearly different sizes. Every study here has 5 to 10 animals per group, so the test is outside its condition, and we do not rank it: it said go .024 and .059 of the time. Trim and fill assumes that the missing studies are the mirror images of the most extreme published ones on a funnel; with studies of nearly equal size the funnel is a narrow column, and the method finds few to fill. Both are printed by the program, and neither should be judged from this record.
+
+9. Human tissue and human data
+
+Human tissue climbs the ladder from the other side: cells or slices from people, for example tissue removed during brain surgery, can answer some questions without an animal. They have rules of their own, and again each text says something specific.
+
+England, Wales and Northern Ireland: the Human Tissue Act 2004, as the Health Research Authority summarises it (page updated 1 September 2025) [source: as quoted by the HRA]. “Appropriate consent is always required under the Human Tissue Act to remove human tissue from the deceased.” Tissue from the living “may be” stored and used for research without consent if the research is ethically approved and “the researcher cannot identify the donors”. The Act “generally applies only in England, Wales and Northern Ireland”. We have not read the Act itself or its other provisions, nor Scotland’s own act.
+The Declaration of Helsinki (World Medical Association, an ethics statement, not a law; October 2024), paragraph 32: free and informed consent “for the collection, processing, storage” of identifiable data and biological material.
+The Declaration of Taipei on health databases and biobanks (World Medical Association, an ethics statement, not a law; 2002, revised October 2016): “consent is only valid if the concerned individuals have been adequately informed about” what the store is for, its risks and how it is governed, among other things; an independent ethics committee approves the store and its uses, and “The committee must have the right to monitor on-going activities.”
+
+Brain organoids, small structures grown from human stem cells, are an open question, and this page treats them as one. The International Society for Stem Cell Research’s 2021 guidelines “included recommendations to address” work with “chimeras, organoids” among other things. Smirnova and colleagues (2023) ask questions such as “Is there a moral obligation to inform the donor” and “Could organoids experience pain and, if so, would they suffer”. We make no claim about whether any organoid is or could be conscious, and we have not read the US federal rule on research with human subjects.
+
+10. Approval, report and evidence are three different things
+
+Three objects, three questions. The approval (committee, licence, consent) answers may this be done, and how?, before the work. The report answers can a reader tell what was done?, after it. The evidence answers does it hold?, and only a reading of the whole record answers that, by what each study reports about its design and by what is missing. None stands in for another. ARRIVE’s item 14 makes the report name the approval; that does not make the report evidence of welfare, and an approval says nothing about randomisation. Two misreadings follow from mixing them up. A checklist followed is not an ethics review. And cutting the number of animals without keeping the study able to answer its question wastes animals and evidence: Neuroscience Experimental Design says how many are needed.
+
+11. The answer
+
+What are you allowed to do to get the evidence? That is set by named texts that differ by place: three of the texts we read ask the 3Rs question (NC3Rs, the European Commission, FDA’s nonbinding guidance); the US Animal Welfare Act’s definition excludes purpose-bred rats and mice while other US rules we did not read may cover them; Great Britain’s guidance asks for three licences; and human tissue in England, Wales and Northern Ireland has its own consent rules, summarised by the HRA.
+
+What must the evidence look like? In our simulated record a pool of the published studies sent a useless treatment on in .385 of records at one dull result in ten and .383 near Sena’s drawer, at a design bias of 0.16. The checklist brought that to .059 and .019 at the price of most real effects (.406 and .490; .223 and .218 if one study in ten randomises and blinds, a long way towards saying no). Simple rivals beat it when told the right number: the bar tuned where the truth was known (.050 and .906), and the adjustment by Hirst’s published bias (.025 and .990 near Sena’s drawer). Told the wrong number they fail: at a bias of 0.30, .258 and .338 false go, against the checklist’s .038 and .015. Publishing everything cures the drawer, not the design.
+
+The page in one table
+question	answer	the numbers behind it
+Does the question need an animal?	Climb the ladder only as far as the question needs.	FDA (May 2021, nonbinding): animal testing “should address factors that cannot be evaluated through bench tests or in a clinical study”
+Which animals does a law reach?	It depends on the text and the place; say which text you read.	AWA definition excludes purpose-bred Rattus and Mus; other US rules not read; Great Britain: three licences
+Is a reporting checklist an approval?	No. Approval, report and evidence answer three different questions.	ARRIVE 2.0 (2020): ten items “that must be included”; reported blinding 17.3% (Macleod 2015)
+Does the published record of a useless treatment say go?	Often, when the studies are biased in design.	pool: .385 at one dull result in ten, .383 near Sena’s drawer (bias 0.16)
+Does the checklist fix it?	It removes false goes and most true goes; at a share of .10 it goes a long way towards saying no.	checklist: .059 and .406 and .019 and .490; share .10: true go .223 and .218; say no: 0 and 0
+Is a simple rival better?	Yes, when it is told the right number; no, when the number is wrong.	adjust by the published bias: .025 and .990 at 0.16, false go .338 at 0.30; bar tuned where the truth was known: .050 and .906, false go .258 at 0.30
+Does publishing everything fix it?	It fixes the drawer, not the design.	drawer opened: .405 at 0.16, .017 with no design bias
+What does the drawer cost?	Inflated real effects and wasted animals.	69.0% of animals unpublished at one dull result in ten; 15.4% near Sena’s drawer; Sena: about one experiment in 7.4 missing
+Run it yourself
+
+Everything runs on one processor thread with NumPy and SciPy; the second program also needs statsmodels (0.14.6 here). The first program makes a record and holds every reader. The second checks the pooling against a library. The third is the final run: it runs the whole grid, about four minutes for each share, and then judges the ten success lines that were written down before it was opened. The README says which numbers of this page each file holds.
+
+python
+literature.py
+Copy
+Download
+
+How to read literature.py. make_record draws the 60 studies: their sizes, which ones randomise and blind and say so (says), which are registered, which ticks are empty, each estimate, and which are published. pool is the equation of section 5. read_record gives every reader its pile: only drawer_opened and limit see unpublished studies, and only limit, which draws the same studies without design bias, is free of it; the page treats it as a ceiling, not as a reader. The ordinary library route for the pooling is combine_effects in statsmodels (0.14.6 here) with method_re="dl"; the second program runs it on the record drawn in section 5 and prints both results.
+
+python
+library_route.py
+Copy
+Download
+Output
+library_route.stdout.txt
+Copy
+Download
+python
+final_run.py
+Copy
+Download
+
+All ten lines passed, one of them narrowly: S2 needed the checklist’s false go at or below .06 and it was .059, with a 95% Wilson interval that reaches about .070. The line was met; the margin is small.
+
+Output
+finals.txt
+Copy
+Download
+Practice
+
+All six need paper only, apart from task 6, which uses the second lab. Tasks 2 and 5 have more than one good answer.
+
+1. Audit a fictional paper
+
+Read this made-up methods and results text against the Essential 10 and list every item that is missing or unclear, with the sentence that shows it. “Adult male mice (C57BL/6) received a 20-minute session of stimulation or a sham session on each of five days. Mice were assigned to groups as they arrived from the supplier. Exploration was scored from video by the experimenter. Twelve mice per group were used. Two stimulated mice were not analysed. Exploration rose by 34 in stimulated mice (p < 0.05). All work was approved by the institution. Results: stimulated, n = 10; sham, n = 12; exploration 112 ± 9 against 78 ± 11.”
+
+Hint
+
+Go through the ten items in order and, for each, ask what a reader would need to repeat the study or to judge its bias.
+
+Solution
+
+Randomisation: missing; “as they arrived” is not random. Blinding: missing; the experimenter scored the video, and nothing says they did not know the group. Inclusion and exclusion criteria: the two stimulated mice that were not analysed have no reason given and no rule set beforehand. Outcome measures: “exploration” has no unit or definition, and “rose by 34” has none either. Statistical methods: no test is named, and ± is not said to be an SD or an SEM. Sample size: twelve per group with no reason for twelve. Experimental animals: strain and sex are given, age only as “adult” and weight not at all. Experimental procedures: stimulation of what, with which device and settings, is not said. Results: n = 10 against twelve in the methods is explained only by the unexplained exclusion. The ethics sentence names no committee, which ARRIVE’s item 14 asks for, and that is a Recommended item, not one of the Essential 10.
+
+2. Which repair?
+
+Four cards on the club’s board. (a) “Waxed my new bike’s chain, left the old bike’s plain. Waxed lasted 4 months longer.” (b) A member who tested wax last year tells you at the bar that it made no difference; there is no card. (c) “Pinned in March: testing wax on one of two identical bikes, chosen by a coin; my partner will measure without knowing. Result: 1 month longer.” (d) “Chose by coin. Measured blind.” But you watched the member measure, and they knew which chain was waxed. For each card say which fault it shows (design bias, the drawer, both, neither) and which reader of section 6 would remove it.
+
+Hint
+
+The drawer is about cards that are not on the board. Design bias is about how a card’s own numbers were made.
+
+Solution
+
+(a) Design bias: the newer bike got the wax, and nothing says the measuring was blind. The checklist reader drops it. (b) The drawer: a dull result that never reached the board. Only registration or a rule of posting everything brings it back; no reader of the board can. (c) Neither: coin, blind measurement, and pinned before the start, so it would have been posted whatever happened. Both the checklist and the registered readers keep it. (d) An empty tick: the card says it was done, and it was not. The checklist reader keeps it and is misled, which is how the checklist’s false go rose in section 7.
+
+3. Count before you filter
+
+In the simulation, 60 studies are attempted, a share of .25 randomise and blind and say so, and one in five is registered, independently. How many studies do you expect to pass both filters? Treat them as published (a registered study always is). With 7.5 animals per group, what standard error do you expect for their pool, and how many standard errors from zero does a real effect of 0.3 SMD sit? What does that predict for how often the combined reader says go for the real effect? Then check your prediction against the table in section 6.
+
+Hint
+
+For one study of n animals per group the standard error of an SMD is about the square root of 2/n. For a pool of k such studies of n animals per group each, use k × n in place of n.
+
+Solution
+
+Expected count: 60 × .25 × .2 = 3 studies, and often fewer (the count varies from record to record, and a record with none gives no answer). Standard error: about the square root of 2/(7.5 × 3) = 0.30, so 0.3 SMD is about one standard error from zero, and the lower end of a 95% interval lies above zero only when the pool lands about two standard errors high: a go in roughly one record in six or seven for the real effect. The table agrees in size (it prints the true go of “checklist and registered”).
+
+4. Read a rule you have never seen
+
+Here is a made-up text, not a real law: “Rodent Research Code of Ruritania, 2031. Section 2. In this Code, an animal means a living rat or mouse used in a procedure, other than one in the first half of gestation. Section 5. No procedure may begin before the Board has approved the project. Section 9. Reports of approved projects shall state the Board’s reference number.” (a) Which animals does it cover, and which does it leave out? (b) What does section 9 make a report say, and what does it not make a report say? (c) Before saying how a zebrafish study is overseen in Ruritania, what else would you have to read?
+
+Hint
+
+Read each section for what it names, and then for what it does not name.
+
+Solution
+
+(a) Living rats and mice used in a procedure, except those in the first half of gestation; every other species, and dead animals, are outside this text. (b) The Board’s reference number, so a reader can trace the approval; it does not make the report say whether the study randomised, blinded or counted its animals, so it is an item like ARRIVE’s item 14, not like the Essential 10. (c) Any other Ruritanian law or guidance that covers fish, and whatever the Board itself applies; this Code is silent on fish, and silence is not permission or prohibition.
+
+5. The lowest rung
+
+For each of three questions about the coating, name the lowest rung of the ladder that could answer it, and the sentence from a text on this page that supports you. (a) Does the coating flake after a million bending cycles? (b) Does it change how many cells are lost near the electrode at 12 weeks? (c) Does a new pattern of pulses cause a tingling that the user can sense?
+
+Hint
+
+FDA’s nonbinding guidance on brain implants has three sentences on what an animal study is for and what it is not for.
+
+Solution
+
+(a) A bench test: a machine can bend it a million times, and FDA’s nonbinding guidance says animal testing “should address factors that cannot be evaluated through bench tests”. (b) An animal study, unless existing data on the same coating already answer it, in which case FDA’s nonbinding guidance says such information “may be leveraged” to lower the burden or to justify not doing more. (c) Only a person can report it; FDA’s nonbinding guidance names “cognitive assessments” as a case where animal studies “may be inappropriate”. Another good answer puts (b) partly on the human-tissue rung for a first look at how cells grow on the coating, with the animal answering what a dish cannot.
+
+6. Set your own bar
+
+In the second lab, choose share .25, a design bias of 0.07 and one dull result in ten. Slide the bar up from 0 and find the lowest bar at which the pool’s false go is at or below .05; note its true go. Now change the bias to 0.30 without moving the bar. What happens to the false go, and why does that make the bar a poor rule for a real record?
+
+Hint
+
+Watch the read-out under the lab, not the curve alone.
+
+Solution
+
+At a bias of 0.07 a low bar is enough to bring false go under .05, and true go stays high. At a bias of 0.30 the same bar lets the useless treatment through in a large share of records, because the whole pool has moved to the right by more than the bar. A bar that is right for one bias is wrong for another, and the reader of a real record does not know the bias; the bar tuned on this page was set where the truth was known.
+
+Further learning
+Percie du Sert and colleagues (2020), The ARRIVE guidelines 2.0. The reporting standard, with its reasons.
+Sena and colleagues (2010), Publication bias in reports of animal stroke studies leads to major overstatement of efficacy. What a drawer looks like in a real field.
+van der Worp and colleagues (2010), Can animal models of disease reliably inform human studies? Why stroke treatments that worked in animals failed in people; its points on animal models are taken up in Comparative Neural Systems.
+Technical references
+
+Read on 27 December 2026. Where only short passages could be read, the entry says so. Texts that refused us or came back empty are listed at the end, unread.
+
+NC3Rs, The 3Rs. Definitions of replacement, reduction and refinement; full and partial replacement.
+European Commission, Animals used for scientific purposes. The Three Rs and the goal of full replacement.
+7 U.S.C. 2132(g), definition of animal, as shown by the Legal Information Institute.
+UK government, Research and testing using animals (updated 13 July 2026) and Animal research: technical advice (updated 25 March 2026).
+US Food and Drug Administration (May 2021), Implanted Brain-Computer Interface (BCI) Devices for Patients with Paralysis or Amputation: Non-clinical Testing and Clinical Considerations, nonbinding. Section on non-clinical animal testing.
+World Medical Association, Declaration of Helsinki (October 2024), paragraphs 21, 23 and 32, short passages; and Declaration of Taipei (2002, revised 2016), short passages.
+Health Research Authority, Use of human tissue in research (updated 1 September 2025).
+International Society for Stem Cell Research, Guidelines for Stem Cell Research and Clinical Translation, the page about the 2021 guidelines and their 2025 update.
+ARRIVE, The ARRIVE guidelines 2.0 and item 14, ethical statement.
+Percie du Sert and colleagues (2020), The ARRIVE guidelines 2.0, PLOS Biology 18:e3000410.
+Kilkenny and colleagues (2009), Survey of the quality of experimental design, statistical analysis and reporting of research using animals, PLOS ONE 4:e7824.
+Baker and colleagues (2014), Two years later: journals are not yet enforcing the ARRIVE guidelines, PLOS Biology 12:e1001756.
+Macleod and colleagues (2015), Risk of bias in reports of in vivo research, PLOS Biology 13:e1002273.
+Hirst and colleagues (2014), The need for randomization in animal trials: an overview of systematic reviews, PLOS ONE 9:e98856.
+Sena and colleagues (2010), Publication bias in reports of animal stroke studies leads to major overstatement of efficacy, PLOS Biology 8:e1000344.
+Smirnova and colleagues (2023), Organoid intelligence (OI), Frontiers in Science 1:1017235. The first part of the text.
+Not read (refused, blocked or empty): Directive 2010/63/EU; the Animals (Scientific Procedures) Act 1986; the PHS Policy on Humane Care and Use of Laboratory Animals; the US Common Rule; the Human Tissue Authority’s pages; the US National Academies’ 2021 report on neural organoids.
+Readiness and next study
+
+You can now ask the replacement question before the animal question, name the 3Rs as the NC3Rs defines them, and say for a named rule whose it is, where it applies and when, and what you did not read. You can tell an approval, a report and the evidence apart. And you can read a record of animal studies by what each study reports about its design and by what is missing: in our simulation the plain pool sent a useless treatment on in .385 of records, the checklist reader in .059 at the cost of most real effects, saying no in none and helping with nothing, and the simple rivals that adjust by a published bias or raise a bar did better only when the number they were told was right.
+
+In one line: before a human study, read the record by design and by its drawer, and say which rule allowed each piece of evidence, without taking any of them for proof.
+
+Lessons that connect: Comparative Neural Systems, Model Organisms and Translation for which animal answers which question; Neuroscience Experimental Design, Pseudoreplication and Statistical Power for what one sample is and how many animals a study needs; Neural Engineering: From Biological Questions to Engineered Systems for rivals and limits; Neural Cell Biology for what can and cannot be read from a falling count of cells around an electrode; and In-Vivo & Awake-Behaving Electrophysiology, which builds on this lesson.

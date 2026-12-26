@@ -1134,6 +1134,8 @@ judge.stdout.txt (the success lines)
 Copy
 Download
 
+In the printout, S6 is the bill’s formula of section 6.
+
 Lines 1, 2, 7 and 9 could hardly have failed: they restate the ceiling, the forgetting and the recursion that we wrote into the program. What the runs add is the size of the noise and of the carrying charge. Comparing a device that was never fitted with one fitted once, or judging a refit at one block length only, would have made the refit look worse in every case than it is.
 
 Practice
@@ -1251,4 +1253,4 @@ You can now state a plastic change with its five parts and say which kind of tim
 
 In one line: a device and its user correct the same error, so before choosing how the device adapts, find out what the user already corrects, how much the user can carry, and what a calibration block costs while it runs. In our simulation those three settled the choice; for a real device each has to be measured.
 
-Lessons that continue from here: Hebbian Learning & Synaptic Plasticity for the rules by which a synapse changes; Psychophysics and Signal Detection for Neural Engineering for measuring what a person can tell apart, where this page only counted wrong letters; Physical Units and Circuit Foundations for Neural Engineering for why an electrode’s reading drifts; EMG, Peripheral Nerve Recordings and Motor-Unit Signals for motor units; Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback for devices at the sensing end; and Nonstationarity, Decoder Recalibration and Longitudinal Adaptation with Closed-Loop BCI Stability, Shared Control and Failure Recovery for real decoders and how to keep them working.
+Lessons that continue from here: Hebbian Learning & Synaptic Plasticity for the rules by which a synapse changes; Psychophysics and Signal Detection for Neural Engineering for measuring what a person can tell apart, where this page only counted wrong letters; Physical Units and Circuit Foundations for Neural Engineering for an electrode as a circuit and the standing offset it must reject; EMG, Peripheral Nerve Recordings and Motor-Unit Signals for motor units; Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback for devices at the sensing end; and Nonstationarity, Decoder Recalibration and Longitudinal Adaptation with Closed-Loop BCI Stability, Shared Control and Failure Recovery for real decoders and how to keep them working.

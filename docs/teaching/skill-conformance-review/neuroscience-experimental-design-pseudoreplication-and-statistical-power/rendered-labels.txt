@@ -1,0 +1,56 @@
+A study drawn as a tree: two arms, coated and bare; three rats under each arm; a few cells under each rat. The coating is assigned at the rat; amplitudes are measured on cells.
+arm
+rat:
+assigned here
+cell:
+measured here
+coated
+bare
+
+One simulated study with 12 rats per arm and 500 cells per rat, the coating doing nothing. Dots are cells, bars are rat averages; below, the two 95% intervals for coated minus bare.
+0
+100
+200
+bare
+coated
+cells
+rats
+−80
+0
++80
+
+Power of the animal-means test against cells per animal, for 3, 6, 10 and 20 animals per arm. Each curve flattens under a dashed line, its ceiling, which no number of cells passes.
+0
+.2
+.4
+.6
+2
+10
+100
+1,000
+3 per arm
+6 per arm
+10 per arm
+20 per arm
+
+One rat with a probe of two shanks: one coated, one bare. Cells sit near each shank. The rat's own level is shared by both, so it cancels in the difference coated minus bare.
+probe
+coated
+bare
+tested: coated minus bare
+
+Power against the number of animals in all, for the chosen design and cells per animal; dashed: the same design with unlimited cells; the dotted line marks 80%.
+0
+.5
+1
+4
+20
+40
+
+Amplitudes of all cells near the probe (a lognormal curve, median 60 µV). Cells above six times the floor, 90 µV, are detected (shaded); the marks show the mean amplitude of detected cells now and at a floor of 12 µV.
+0
+100
+200
+300
+threshold
+mean of detected cells

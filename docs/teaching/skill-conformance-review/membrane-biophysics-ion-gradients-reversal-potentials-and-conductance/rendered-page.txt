@@ -1,0 +1,956 @@
+An engineer wants to quiet a group of neurons. The plan is to put into their membranes a channel that opens on command and lets chloride through, because chloride channels are “the inhibitory ones”. Will opening it quiet the cells?
+
+A published study says: not everywhere in the cell. In its own words, “Here we characterized a light-gated chloride channel, GtACR2, in mouse cortical neurons”, and “GtACR2 activation inhibited the soma, but unexpectedly depolarized the presynaptic terminals” enough to release transmitter [source: Messier and colleagues 2018, from the abstract; whether the cells were in a dish or a slice is not stated there]. The same channel, in the same cell, quieted one part and drove another. So the question of this lesson is: what do you have to know about a channel, and about the moment it opens, to say whether opening it makes a cell harder or easier to drive to its firing point?
+
+Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing ourselves.
+
+In brief. Not the channel’s name. Each kind of ion has a voltage at which its flow through an open channel stops and turns round, its reversal potential. An open channel always pulls the membrane voltage towards that value. Whether that helps or hinders depends on where the reversal potential lies against the voltage the cell would otherwise have at that moment. In our simulation of a passive membrane, an opening that comes together with an excitatory input hinders whenever its reversal potential lies below a line about 2 mV under the firing mark: that line sat 1.92 to 2.43 mV below a mark at −50 mV. An opening that came 37.5 ms earlier helped once its reversal potential lay more than 1.47 to 7.37 mV above rest (−65 mV, the figure depending on strength and time constant), because the charge it left on the membrane outlasts it. A channel whose reversal potential equals rest moves nothing at rest, yet with a conductance equal to the rest of the membrane’s it halves the steady response to any other input; a brief input’s peak is divided by less, 1.28 in our case [ours].
+
+The simple rules, named plainly. “Chloride is inhibitory” (the label rule) was right in 0.530 to 0.582 of cases, “open it at rest and see which way the voltage moves” (the rest test) in 0.829 to 0.885, and “compare its reversal potential with the mark” (the mark rule) in 0.840 to 0.889, on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, over three membrane time constants. Those shares belong to that grid, not to real cells; the millivolts above are the result. The mark rule and the rest test tie at a time constant of 20 ms (0.861), and at 40 ms the rest test is ahead (0.885 against 0.840). The simple rule to beat is a fourth: the moment rule, which compares the reversal potential and the voltage the cell would have without the opening at the moment the opening is most open. It was right in 0.893 to 0.945 of cases on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, ahead of the other three at every time constant; it needs one recording of the cell without the opening, which the mark rule does not.
+
+The page uses one picture throughout, a canal lock [every number in it is a choice]. The chamber’s water level is the membrane voltage. Long narrow pipes with valves join the chamber to basins kept at fixed levels: one per kind of ion. Long narrow pipes are chosen on purpose, because flow through them is proportional to the difference in level, which is the arithmetic a membrane obeys. How far a valve is open is a conductance. The chamber’s surface area is the membrane’s capacitance: a large chamber needs more water per centimetre of rise. Keepers pump water back up into the basins at night, so the basins’ levels do not drift. A line painted on the chamber wall is the mark, the voltage at which the cell would fire. This page draws the mark and does not explain it; what happens there is the subject of Hodgkin-Huxley & Leaky Integrate-and-Fire Models. Below the lock is the same thing as a circuit: a capacitor and three branches, each a battery (the basin’s level) and a resistor (the valve).
+
+1. Why a membrane has a voltage at all
+
+Neurons, Synapses & Neural Signaling says a neuron at rest sits near −65 mV inside relative to outside, and that the cell keeps this up all the time. Here is why there is a voltage at all. It starts with concentrations. In the words of one textbook, “the sodium concentration inside a mammalian neuron (≈ 10 mM) is lower than that in the extracellular liquid (≈ 145 mM)”, and “the potassium concentration inside is higher (≈ 140 mM) than in the surround (≈ 5 mM)” [source: Gerstner and colleagues, Neuronal Dynamics; mM is millimoles per litre].
+
+Now suppose the membrane lets only potassium through. Potassium ions wander out, down their concentration difference, more often than they wander in. Each one carries a positive charge, so every ion that leaves makes the outside a little more positive and leaves the inside a little more negative. That charge pushes back: it pulls potassium in. As the charge builds, the pull grows, until at one voltage the outward wandering and the inward pull balance exactly and the net flow stops. That voltage is potassium’s reversal potential, E
+K
+	​
+
+: above it potassium flows out, below it potassium flows in, and at it nothing flows. In the lock, it is the level of the potassium basin.
+
+2. How large: the Nernst equation, with units and temperature
+
+The balance has a formula. For an ion of charge number z (+1 for potassium and sodium, −1 for chloride, +2 for calcium) with concentrations [X]
+o
+	​
+
+ outside and [X]
+i
+	​
+
+ inside,
+
+E
+X
+	​
+
+=
+ze
+k
+B
+	​
+
+T
+K
+	​
+
+	​
+
+ln
+[X]
+i
+	​
+
+[X]
+o
+	​
+
+	​
+
+
+where k
+B
+	​
+
+ is Boltzmann’s constant, T
+K
+	​
+
+ the absolute temperature in kelvin, e the charge of one proton and ln the natural logarithm. Per mole instead of per ion the factor is written RT/F with the gas constant and Faraday’s constant; it is the same number [source: NIST, both exact]. The units check: joule per coulomb is a volt. The factor k
+B
+	​
+
+T
+K
+	​
+
+/e is 26.73 mV at 37 °C and 25.26 mV at 20 °C [ours].
+
+Deeper: where the formula comes from. A first reading can skip to the worked numbers.
+
+In a dilute solution at temperature T
+K
+	​
+
+, the chance of finding an ion at a place where its electrical energy is higher by ΔU is smaller by the factor e
+−ΔU/k
+B
+	​
+
+T
+K
+	​
+
+ (Boltzmann’s ratio). At balance the concentrations on the two sides stand in exactly that ratio. The electrical energy of one ion inside, relative to outside, is zeV, so [X]
+i
+	​
+
+/[X]
+o
+	​
+
+=e
+−zeV/k
+B
+	​
+
+T
+K
+	​
+
+; take logarithms and solve for V. The conditions: one kind of ion crosses, concentrations stand in for activities (a dilute solution), and nothing changes in time.
+
+End of the deeper part.
+
+Worked, with the textbook’s concentrations: E
+K
+	​
+
+ = 26.73 × ln(5/140) = −89.1 mV at 37 °C, and E
+Na
+	​
+
+ = +71.5 mV [ours]. The same textbook prints “a Nernst potential ENa of about +67 mV” and “EK ≈ -83 mV at room temperature” [source]. Those are not wrong: they are the values at room temperature. At 20 °C we get −84.2 and +67.6 mV. Temperature moves a reversal potential by several millivolts, so a reversal potential is never printed without its temperature on this page.
+
+The second trap is the logarithm’s base. Books often write the formula with log₁₀, multiplying by ln 10 ≈ 2.303: the factor becomes 61.54 mV per factor of ten at 37 °C, 58.17 at 20 °C and 55.45 at 6.3 °C [ours]. Mix the two bases and the result is wrong by a factor of 2.3.
+
+The ruler shows both traps at once for chloride too. We could not open a document with mammalian chloride concentrations, so we chose 120 mM outside and 7 mM inside [choice]. On our chosen concentrations E
+Cl
+	​
+
+ is −75.9 mV at 37 °C and −71.8 mV at 20 °C. Chloride carries a negative charge, so z = −1 turns the sign round: more chloride outside gives a negative reversal potential.
+
+How many ions does it take?
+
+Neural Engineering: From Biological Questions to Engineered Systems worked with a bare sphere 20 µm across, with 0.9 µF of capacitance per cm² [source: Gentet and colleagues 2000]. Its capacitance is 11.31 pF. To charge it to −65 mV takes, by Q = CV, 0.735 pC: 4.59 million ions. The sphere holds 4.19 pL of cytoplasm with about 353 billion potassium ions. So the charge that makes the voltage is 1.3 in every 100 000 of the potassium inside, a change of 1.82 µM in 140 mM [ours]. Charging the membrane does not use up the gradient. The gradient is the fuel; the charge is a thin film on the two faces.
+
+The fuel is kept topped up by a pump that, in one opinion article’s words, uses “the energy of one ATP molecule to exchange three intracellular Na+ ions for two extracellular K+ ions”, and “is electrogenic, extruding one net charge per cycle” [source: Forrest 2014]. These are the lock’s keepers.
+
+The opening lesson of this module left one line for this page: “during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands”. That claim is about a spike, and how much more crosses then belongs to Hodgkin-Huxley & Leaky Integrate-and-Fire Models. The same thing already holds at rest, and section 4 shows it with a number.
+
+3. Several ions: the Goldman-Hodgkin-Katz equation
+
+A real membrane lets several ions through at once, so rest cannot be any single ion’s reversal potential. With potassium, sodium and chloride crossing, the voltage at which the net current is zero is given by the Goldman-Hodgkin-Katz (GHK) voltage equation:
+
+V=
+e
+k
+B
+	​
+
+T
+K
+	​
+
+	​
+
+ln
+Π
+K
+	​
+
+[K]
+i
+	​
+
++Π
+Na
+	​
+
+[Na]
+i
+	​
+
++Π
+Cl
+	​
+
+[Cl]
+o
+	​
+
+Π
+K
+	​
+
+[K]
+o
+	​
+
++Π
+Na
+	​
+
+[Na]
+o
+	​
+
++Π
+Cl
+	​
+
+[Cl]
+i
+	​
+
+	​
+
+
+Each Π is a permeability (cm/s): how easily that ion crosses, independent of how many ions are there. Books write it P; this module keeps P for power. Chloride’s concentrations stand the other way round, because its charge is negative. The equation comes from Goldman (1943) and from Hodgkin and Katz (1949), whose assumptions a later review quotes: “the electric field may be regarded as constant throughout the membrane”, “the concentrations of ions at the edges of the membrane are directly proportional to those in the aqueous solutions”, and “the membrane is homogeneous” [source: as quoted by Alvarez and Latorre 2017]. It also assumes that the pump’s own current is left out and that ions cross independently.
+
+Worked, for the squid’s giant axon, with concentrations read from one set of course notes (potassium 400 inside and 10 outside, sodium 50 and 460, chloride 40 and 540 mM) and permeability ratios Π
+K
+	​
+
+:Π
+Na
+	​
+
+:Π
+Cl
+	​
+
+ = 1 : 0.03 : 0.1: −70.6 mV at 20 °C, against the notes’ “-70 mV” [source: Ermentrout’s notes; the concentrations are our reading of the terms of its worked sum]. At 6.3 °C the same numbers give −67.3: the notes evidently worked at about room temperature. Hodgkin and Katz’s resting ratios, “PK/PNa/PCl = 1:0.04:0.45”, give −66.5 mV, and their ratios at the peak of the spike, “1:20:0.45”, give +43.6 mV [source: as quoted by Alvarez and Latorre; ours at 20 °C]. With the mammalian concentrations of section 1 and ratios 1 : 0.05 : 0 at 37 °C, GHK gives −65.2 mV [ours], the textbook’s resting value. Rest is a compromise weighted towards the ion that crosses most easily, and it is no ion’s reversal potential.
+
+Section 3 speaks of permeabilities; circuits speak of conductances. Are they the same thing?
+
+4. Driving force and conductance: batteries and resistors
+
+Model each kind of channel as a battery at its reversal potential in a row with a resistor, as in the circuit under the lock. The current through it is
+
+I
+X
+	​
+
+=g
+X
+	​
+
+(V−E
+X
+	​
+
+)
+
+with g
+X
+	​
+
+ the conductance (mS/cm² per area of membrane, or nS for a whole cell). The difference V−E
+X
+	​
+
+ is the driving force, always with this sign. The sign convention, once: membrane current is positive when positive charge leaves the cell (outward), so a positive current lowers V. For potassium at −65 mV the driving force is −65 − (−89.1) = +24.1 mV: outward. For chloride on our chosen concentrations it is +10.9 mV: also an outward current, carried by chloride ions moving in. In the lock: water flows from the higher level to the lower, and the flow reverses when the chamber passes the basin’s level.
+
+With several channels open and no net current, the currents must cancel: ∑
+X
+	​
+
+g
+X
+	​
+
+(V−E
+X
+	​
+
+)=0. Solve for V:
+
+V
+rest
+	​
+
+=
+∑
+X
+	​
+
+g
+X
+	​
+
+∑
+X
+	​
+
+g
+X
+	​
+
+E
+X
+	​
+
+	​
+
+
+The resting voltage is the conductance-weighted average of the reversal potentials, as the chamber settles at a level weighted by how far each valve is open. This is the parallel-conductance equation. Its conditions: straight-line currents, a steady state, the pump’s current left out or added as one more term.
+
+The resting leak, with a number. Take the sphere with potassium and sodium only, a membrane time constant of 10 ms (section 5) and rest at −65 mV at 37 °C. Then g
+Na
+	​
+
+/g
+K
+	​
+
+ = 0.176, the total conductance is 1.131 nS, and 23.1 pA of potassium flows out while 23.1 pA of sodium flows in, for ever [ours, pump current left out]. At that rate the potassium current carries the membrane’s whole charge in 31.8 ms. At rest the net current is zero, but the currents are not: that is charge the capacitance never asked for, and what the pump has to undo.
+
+Permeability is not conductance
+potassium, GHK
+potassium, straight line
+sodium, GHK
+sodium, straight line
+
+The GHK picture also gives each ion’s current, and it is not a straight line when the concentrations on the two sides differ. The drawing scales each ion’s GHK current to the straight line’s slope at −65 mV. Both cross zero at the reversal potential: that point is exact in both pictures. The slope is not. The chord conductance, current divided by driving force, of potassium is 0.73 of its −65 mV value at −100 mV and 1.28 at −40 mV; sodium’s goes the other way, 1.15 and 0.88 [ours, 37 °C]. A review states it plainly: “Rectification is a consequence of the asymmetry of the ion concentrations” [source: Alvarez and Latorre, figure legend].
+
+That leads to a common mistake, which we call the permeability shortcut: putting permeability ratios into the conductance-weighted average. For the squid with Hodgkin and Katz’s resting ratios it gives −80.9 mV where GHK gives −66.5; for the mammalian set with 1 : 0.05 : 0, −81.4 against −65.2 mV [ours]. About 15 mV too negative. A conductance is permeability times how many ions are there to carry current, and the ratio changes with voltage; the two kinds of ratio are not interchangeable.
+
+The weighted average says where the voltage goes. How fast does it get there?
+
+5. Capacitance and the membrane time constant
+
+Add the capacitor. Current that does not flow through a channel charges the membrane, so
+
+C
+m
+	​
+
+dt
+dV
+	​
+
+=−
+X
+∑
+	​
+
+g
+X
+	​
+
+(V−E
+X
+	​
+
+)+I
+inj
+	​
+
+
+with C
+m
+	​
+
+ in µF/cm² and I
+inj
+	​
+
+ any current put in from outside. This is the RC step of Physical Units and Circuit Foundations for Neural Engineering with several batteries: with the conductances held constant, the voltage approaches the weighted average of section 4 along an exponential with time constant
+
+τ
+m
+	​
+
+=
+g
+tot
+	​
+
+C
+m
+	​
+
+	​
+
+,R
+in
+	​
+
+=
+g
+tot
+	​
+
+1
+	​
+
+
+where g
+tot
+	​
+
+ is the sum of all open conductances and R
+in
+	​
+
+ the input resistance. For a typical neuron, one textbook puts the membrane time constant “in the range of 10ms” [source: Gerstner and colleagues]; the sphere at 10 ms has 1.131 nS and an input resistance of 884 MΩ [ours]. Opening any conductance, whatever its reversal potential, lowers the input resistance and shortens the time constant, as a chamber settles faster with any valve open. How the same equation filters a train of inputs is the subject of Signals and Systems for Neuroengineering; here τ
+m
+	​
+
+ is only a settling time.
+
+leak only
+leak + equal shunt
+
+The drawing switches on a small steady current [choice: one that would raise the leak-only membrane by 4 mV]. With a second conductance equal to the leak added at the resting level, the rise is half as large and twice as fast. Nothing moved at rest, and yet the membrane answers differently.
+
+6. Depolarizing, hyperpolarizing, shunting
+
+Signals and Systems for Neuroengineering met the steady state of one excitatory conductance as a failure of linearity. Here is the general form. Let the membrane, without the extra channel, settle at V
+0
+	​
+
+ with total conductance g
+0
+	​
+
+. Open one more conductance g
+c
+	​
+
+ with reversal potential E
+c
+	​
+
+. From the weighted average,
+
+V=
+g
+0
+	​
+
++g
+c
+	​
+
+g
+0
+	​
+
+V
+0
+	​
+
++g
+c
+	​
+
+E
+c
+	​
+
+	​
+
+=V
+0
+	​
+
++
+g
+0
+	​
+
++g
+c
+	​
+
+g
+c
+	​
+
+	​
+
+(E
+c
+	​
+
+−V
+0
+	​
+
+)
+
+We call this the pull rule: an opened conductance moves the settled voltage from wherever the cell would otherwise be towards its own reversal potential, by the share g
+c
+	​
+
+/(g
+0
+	​
+
++g
+c
+	​
+
+) of the distance. Three cases follow. If E
+c
+	​
+
+ is above V
+0
+	​
+
+, the opening depolarizes; below, it hyperpolarizes; equal, it moves nothing. The last case is shunting. It still matters: with g
+c
+	​
+
+ open, any other small steady input’s effect is divided by 1+g
+c
+	​
+
+/g
+0
+	​
+
+, because its current now leaks away through a larger conductance. With g
+c
+	​
+
+=g
+0
+	​
+
+ the response to a steady current is halved exactly; a brief input’s peak is divided by less, 1.28 for the input of section 7, because the shunt also shortens the time constant [ours]. One modelling paper states the steady part as established: shunting inhibition “has been shown to have a divisive effect on subthreshold excitatory postsynaptic potential amplitudes” [source: Holt and Koch 1997].
+
+For steady inputs the pull rule answers the opening question. With the cell held at V
+0
+	​
+
+ just at the mark, an opening with E
+c
+	​
+
+ below the mark pulls it down: it can only prevent a crossing, never cause one. With E
+c
+	​
+
+ above the mark it can only help. That is the mark rule, and it is exact for steady inputs. An opening whose reversal potential lies between rest and the mark depolarizes the resting cell and still hinders.
+
+leak only
+with the channel held open
+the mark, −50 mV
+The channel’s reversal potential (mV)
+−65
+Its conductance (× the leak)
+1.0
+
+Settles at −65.0 mV (no current through it at rest); input resistance × 0.50, time constant 5.00 ms (10 with the leak only). The same input rises 11.2 mV without the channel and 8.7 mV with it, peaking at −56.3 mV against −53.8: it reaches less high. Fixed: leak at −65 mV, τm 10 ms, the input’s peak 0.6 × the leak.
+
+Try it in the lab: put E
+c
+	​
+
+ at −65 mV and raise the conductance (nothing moves at rest, the time constant falls, the same input rises less); put it a little below the mark and watch a depolarized cell answer the input less high. The lab holds the channel open all the time. Real inputs come and go, and that is the next question.
+
+7. When does an opening help? A simulation
+
+We simulated one patch of passive membrane [ours]: 0.9 µF/cm², a leak at −65 mV, τ
+m
+	​
+
+ = 10 ms (also 20 and 40 ms), an excitatory conductance with reversal potential E
+e
+	​
+
+ = 0 mV rising and falling with time constant τ
+e
+	​
+
+ = 2 ms, and an extra opening with time constant 10 ms and reversal potential E
+c
+	​
+
+ [all choices except the capacitance and rest]. Nothing fires: “reaching the mark” means the voltage touches −50 mV. For each case we find the smallest excitatory input that reaches the mark, with and without the opening, and print the natural log of their ratio. Positive means the opening hinders (a ratio of 1.22 is a natural log of 0.20); negative means it helps. Cases with a natural log between −0.02 and +0.02 are set aside as “hardly matters”: 19 of 720 at 10 ms.
+
+The grid was fixed before the run, on values not used while designing: 20 reversal potentials from −83.75 to −36.25 mV, opening strengths of 0.7, 1.4, 2.8, 5.6 times the leak, and 9 onsets of the opening from −37.5 to +2.5 ms relative to the input. In 90 of the 720 cases at 10 ms the opening alone carries the voltage to the mark (its reversal potential above the mark and the opening strong), and the input needed falls below 1 % of its usual size.
+
+true boundary (where the effect changes sign)
+the mark rule: E against −50 mV
+the rest test: E against −65 mV
+hinders (deeper = more)
+helps (deeper = more)
+
+Colour in the map means the sign of the effect: steel where the opening hinders, orange where it helps, grey where it hardly matters; a deeper colour means a larger effect (opening strength 1.4 times the leak, τm 10 ms). These two colours are used only here.
+
+The result is where the dividing line lies, in millivolts. When the opening starts with the input (onset 0, searched directly, not a grid column), the line sits 1.92 to 2.43 mV below the mark, for all four strengths and all three time constants. As the opening moves earlier the line falls: at 10 ms and strength 1.4 it is −50.80 mV at +2.5 ms, −55.59 at −7.5 ms, −58.15 at −22.5 ms and −60.17 at −37.5 ms. At −37.5 ms it lies 1.47 to 7.37 mV above rest over the strengths and time constants, nearer rest than the mark in every case; a slower membrane and a weaker opening bring it closer to rest.
+
+Why the line moves: section 5’s capacitance. An opening that comes early pulls the resting cell towards E
+c
+	​
+
+ and then closes, but the charge it moved stays on the membrane and drains away only with the time constant. A later input starts from that higher voltage, with no extra conductance left to shunt it. An opening that coincides with the input instead adds its conductance just when the input needs every bit of current, and the mark rule’s steady argument nearly holds.
+
+Share of cases in which each rule names the right sign, on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, all four strengths; cases with |natural log| below 0.02 set aside [ours]
+
+rule (what it is told)
+the label rule (only “chloride”)
+membrane time constant 10 ms
+0.582
+membrane time constant 20 ms
+0.552
+membrane time constant 40 ms
+0.530
+rule (what it is told)
+the rest test (which way the opening alone moves the resting cell)
+membrane time constant 10 ms
+0.829
+membrane time constant 20 ms
+0.861
+membrane time constant 40 ms
+0.885
+rule (what it is told)
+the mark rule (the opening’s reversal potential and the mark)
+membrane time constant 10 ms
+0.889
+membrane time constant 20 ms
+0.861
+membrane time constant 40 ms
+0.840
+rule (what it is told)
+the moment rule (the reversal potential against the voltage the cell would have when the opening peaks)
+membrane time constant 10 ms
+0.893
+membrane time constant 20 ms
+0.924
+membrane time constant 40 ms
+0.945
+rule (what it is told)
+the two-case rule (the mark rule if the opening peaks within 10 ms of the input, else the rest test)
+membrane time constant 10 ms
+0.874
+membrane time constant 20 ms
+0.887
+membrane time constant 40 ms
+0.895
+rule (what it is told)
+the smoothed pull, told the input
+membrane time constant 10 ms
+0.961
+membrane time constant 20 ms
+0.973
+membrane time constant 40 ms
+0.990
+rule (what it is told)
+the smoothed pull, from a recording
+membrane time constant 10 ms
+0.950
+membrane time constant 20 ms
+0.973
+membrane time constant 40 ms
+0.983
+
+On our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, the mark rule beats the rest test at 10 ms (0.889 against 0.829), ties it at 20 ms (0.861) and loses to it at 40 ms (0.840 against 0.885), because a slow membrane keeps an early opening’s charge longer and moves the line towards rest. The two-case rule, written down before the run as a one-line repair, did not beat the mark rule at 10 ms (0.874). The best simple rule is the moment rule, which compares the reversal potential and the voltage the cell would have without the opening at the moment the opening is most open: 0.893, 0.924 and 0.945 at 10, 20 and 40 ms on the same grid, ahead of the mark rule and the rest test at every time constant. It is the pull rule of section 6 applied once, at one instant.
+
+The smoothed pull adds the page’s three ideas: at every instant the opening carries current g
+c
+	​
+
+(t)(E
+c
+	​
+
+−V
+0
+	​
+
+(t)) along the path V
+0
+	​
+
+(t) the cell takes without it, and the membrane smooths that current with its own conductance; the sign at the moment the voltage peaks is the prediction. In symbols, C
+m
+	​
+
+dδ/dt=−g
+0
+	​
+
+(t)δ+g
+c
+	​
+
+(t)(E
+c
+	​
+
+−V
+0
+	​
+
+(t)). The form told the input reads g
+0
+	​
+
+(t), which includes the excitatory conductance’s time course from the simulation itself, something no recording gives. The form from a recording is told only V
+0
+	​
+
+(t) and τ
+m
+	​
+
+. Their 0.961 to 0.990 and 0.950 to 0.983, on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, are the simulation scored against its own first-order approximation: they show that the three ideas add up to the result, not anything about real cells.
+
+The lab below runs the same membrane at the map’s settings (an opening 1.4 times the leak, τm 10 ms, the mark at −50 mV). It gives the input that just reaches the mark without the opening, then gives it again with the opening at the chosen reversal potential and onset; the readout prints the saved run beside the live one, and the map under it outlines the chosen cell.
+
+without the opening (reaches the mark)
+same input, with the opening
+Reversal potential of the opening (mV)
+−63.75
+Onset of the opening (ms, input at 0)
+−2.5
+
+Input needed: × 1.372 (natural log 0.317; saved run 0.317). The opening hinders; the rest test says helps, the mark rule hinders.
+
+true boundary (where the effect changes sign)
+the mark rule: E against −50 mV
+the rest test: E against −65 mV
+hinders (deeper = more)
+helps (deeper = more)
+
+Move the onset from right to left at a reversal potential a few millivolts below the mark, and watch the same opening turn from hindering to helping.
+
+8. What the engineer does differently
+
+Back to the chloride channel. A name tells you nothing about the sign of its effect; its reversal potential, where it sits, does. So the engineer measures or estimates the reversal potential in the part of the cell where the channel will be, rather than taking it from a label. A review of chloride regulation reports intracellular chloride falling “from 37 mM at E18, to 12 mM at P16” during development (the species is not stated in the part we read), and that GABA “may still act to reduce postsynaptic activity by shunting” [source: Hui and colleagues 2022]. With our chosen 120 mM outside, the Nernst equation puts chloride’s reversal potential, at 37 °C, at −31.4 mV with 37 mM inside and −61.5 mV with 12 mM [ours]: a move of −30.1 mV between two ages.
+
+Second, a test of an “inhibitory” tool that only looks at the resting voltage cannot see shunting: an opening at the resting level moves nothing at rest and still divides other inputs. Measuring the input resistance as well as the voltage shows it; how that is done with a pipette is the subject of Intracellular Electrophysiology: Current Clamp, Voltage Clamp and Model Validation. Third, the timing of an opening against the input it is meant to oppose decides the sign when its reversal potential lies between rest and the mark. Fourth, where one part of the cell has a different reversal potential, the channel can be kept out of that part: Messier and colleagues report that “Reducing the chloride concentrations in the axon and presynaptic terminals diminished” the release, and that “A novel hybrid somatodendritic targeting motif reduced the GtACR2-induced neurotransmitter release” [source, from the abstract]. The tools themselves belong to Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation.
+
+Ways to predict an opening’s effect, and where each is enough [ours, on the simulation of section 7; shares on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms]
+
+way of answering
+the label rule
+what it needs
+the channel’s name
+where it is enough
+reversal potential below the dividing line (always below rest)
+where it misleads
+reversal potential above the line: early openings between rest and the mark, and anything above the mark; right in only 0.530 to 0.582 of cases
+way of answering
+the rest test
+what it needs
+one voltage reading with the channel open at rest
+where it is enough
+early openings with a slow membrane: ties the mark rule at 20 ms (0.861) and is ahead at 40 ms (0.885 against 0.840)
+where it misleads
+shunting (it sees nothing) and openings that coincide with the input; right in 0.829 at 10 ms
+way of answering
+the mark rule
+what it needs
+the reversal potential and the mark
+where it is enough
+openings that coincide with the input (line within 2.43 mV of the mark); 0.889 at 10 ms
+where it misleads
+early openings: the line falls to 1.47 to 7.37 mV above rest; right in 0.861 at 20 ms (a tie) and 0.840 at 40 ms
+way of answering
+the moment rule
+what it needs
+the reversal potential, and the voltage the cell would have without the opening when the opening is most open (one recording)
+where it is enough
+the best simple rule at every time constant: 0.893, 0.924, 0.945
+where it misleads
+right in 0.893 to 0.945 of cases; it looks at one instant only
+way of answering
+the smoothed pull
+what it needs
+reversal potential, timing, the membrane time constant and the path without the opening
+where it is enough
+the whole grid (0.950 to 0.983 from a recording)
+where it misleads
+it is this model’s own approximation; nothing about real cells
+way of answering
+try it
+what it needs
+the channel in place and the input given
+where it is enough
+always right for that site and timing
+where it misleads
+one site and one timing per trial; it does not say why
+9. Where the description stops
+
+The largest thing left out is the cell’s own voltage-gated channels: our membrane is passive up to the drawn mark, and a real one starts to open sodium channels below it. Second, straight-line currents: rerunning every onset of the grid with a GHK chloride current, matched to the same conductance at −65 mV, moved the dividing line by at most 0.26 mV [ours]. Third, one compartment: in a real cell the opening and the input can sit in different places, which is the subject of Cable Theory and Multicompartment Neuron Models. Fourth, fixed concentrations: a strong, long chloride current in a thin process could change them; we did not test it. Fifth, the same channels pass bicarbonate as well as chloride in many cells; it is not modelled. And every number of the simulation except the capacitance and rest is a choice.
+
+10. The answer
+
+Does opening a chloride channel always quiet a neuron? No. What decides is the channel’s reversal potential where it sits, against the voltage the cell would otherwise have when the channel is open. For an opening that comes with the input, compare it with the mark: in our simulation the line sat 1.92 to 2.43 mV below it. For one that came 37.5 ms earlier, compare it nearly with rest: 1.47 to 7.37 mV above. A channel at the resting level halves the steady response to other inputs when its conductance equals the rest of the membrane’s, and a brief input’s peak by less (1.28), while moving nothing at rest. The simple rules, on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms: the label rule 0.530 to 0.582, the rest test 0.829 to 0.885, the mark rule 0.840 to 0.889. The mark rule is ahead of the rest test at 10 ms (0.889 against 0.829), they tie at 20 ms (0.861), and the rest test is ahead at 40 ms (0.885 against 0.840). Best of the simple rules is the moment rule, which compares the reversal potential and the voltage the cell would have without the opening at the moment the opening is most open: 0.893 to 0.945, ahead at every time constant.
+
+Run it yourself
+
+Everything runs with Python and NumPy on one processor thread. byhand.py is the hand arithmetic of sections 1 to 5 and runs in a second. finals.py is the simulation of section 7, in four parts; the last paragraph of this section gives its cost. judge.py reads its results and judges six lines written down before it was run. The README lists every file, and data-provenance.md says where each number comes from.
+
+python
+byhand.py
+Copy
+Download
+text
+byhand.stdout.txt
+Copy
+Download
+python
+finals.py
+Copy
+Download
+text
+finals-tau10.stdout.txt
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+All six lines passed.
+
+text
+judge.stdout.txt
+Copy
+Download
+
+With an ordinary library the same membrane is a few lines: SciPy’s solve_ivp integrates it with its own steps and brentq finds the input that just reaches the mark. For one case of the grid it agrees with our fixed-step program to the printed digits of the effect.
+
+python
+library_route.py
+Copy
+Download
+text
+library_route.stdout.txt
+Copy
+Download
+
+The library chooses its steps and controls its own error, which our program does not; in return one run costs thousands of calls of the right-hand side, one case at a time, where our program steps all 720 cases of the grid together.
+
+What the plan said and what was run
+
+The plan allowed 10 processor minutes for the simulation. The four parts that ran to the end used 13.7 processor minutes, as printed by the program, and a first run of the last part, stopped by us when the budget was passed, used about 3 more that it never printed: about 17 in all. The searches for the dividing line with GHK currents cost about twice our estimate; we asked for more time before running the last part again. The check of the time step was cut from the plan to the 10 ms membrane only: at half the step, every share there was unchanged to three digits and every dividing line to two (the largest change of a natural-log effect was 2.1e-5). The design pilots used a different grid; their shares were close to these and are not printed. In the first pilot, openings that came after the input’s peak were in the grid; they cannot matter and every rule was scored wrong there, so the final grid stops at +2.5 ms.
+
+Practice
+
+Each answer was worked out by a program before it was printed.
+
+1. Potassium outside doubles
+
+Outside potassium rises from 5 to 10 mM in tissue at 37 °C. What is the new E
+K
+	​
+
+? With the ratios 1 : 0.05 : 0 of section 3, how far does the GHK resting voltage move? Why less than E
+K
+	​
+
+?
+
+Hint
+
+Use 26.73 mV for k
+B
+	​
+
+T
+K
+	​
+
+/e and natural logarithms. In GHK only the potassium terms change.
+
+Solution
+
+E
+K
+	​
+
+ = 26.73 × ln(10/140) = −70.5 mV, a move of 18.5 mV. GHK: 26.73 × ln((10 + 0.05 × 145)/(140 + 0.05 × 10)) = −56.1 mV, against −65.2 before: 9.1 mV. Rest moves less because sodium’s fixed share of the permeability holds it; it is a compromise, so only part of the change in one ion passes to it.
+
+2. Calcium
+
+Calcium: 2 mM outside, 100 nM inside [choices], z = 2, 37 °C. Find E
+Ca
+	​
+
+, and the millivolts per factor of ten for calcium.
+
+Hint
+
+Convert both concentrations to the same unit first; the charge number divides the factor.
+
+Solution
+
+The ratio is 2 × 10⁻³ / 10⁻⁷ = 20 000. E
+Ca
+	​
+
+ = (26.727/2) × ln 20 000 = +132.3 mV. Per factor of ten, 26.727 × 2.3026 / 2 = 30.77 mV: half of a singly charged ion’s, because each ion carries twice the charge and needs half the voltage to balance the same concentration ratio.
+
+3. A cell on paper
+
+A cell reads an input resistance of 200 MΩ and a time constant of 20 ms. Find its capacitance. A 2.5 nS conductance with its reversal potential at rest opens and stays open. Find the new input resistance and time constant, and the factor by which a small steady input’s effect shrinks.
+
+Hint
+
+τ = RC gives C. The leak is 1/200 MΩ in nS; conductances side by side add.
+
+Solution
+
+C = 20 ms / 200 MΩ = 100 pF. The leak is 5 nS, so the total is 7.5 nS: input resistance 133.3 MΩ, time constant 100 pF / 7.5 nS = 13.33 ms. A small steady input’s effect is divided by 7.5/5 = 1.50. The resting voltage does not move.
+
+4. Another cell, two timings
+
+A cell rests at −70 mV and its mark is at −45 mV; everything else as in section 7 (10 ms, an opening 1.4 times the leak). An opening with reversal potential −55 mV comes 30 ms before an input in one trial, and together with it in another; the input is the one that just reaches the mark without the opening. What do the mark rule and the rest test say in each trial? What does section 7’s result lead you to expect? The lab is set to a different rest and mark, so this one is for the program. Beside finals.py, run import finals as F, F.EL, F.THETA = -70.0, -45.0, m = F.Membrane(10.0), base = m.needed(0.0, F.EL, 0.0)[0], and print the natural log of m.needed(1.4 * m.gL, -55.0, onset)[0] / base for onset = −30 and 0.
+
+Hint
+
+The mark rule compares −55 with −45, the rest test with −70, whatever the timing. Section 7’s line sat a little below the mark for a coinciding opening and a few millivolts above rest for an early one.
+
+Solution
+
+The mark rule says “hinders” both times; the rest test says “helps” both times. Section 7 suggests the timing decides: together, −55 lies well below a line near the mark, so it hinders; 30 ms early, it lies above a line near rest, so it helps. The program agrees: early, natural log −0.070 (the input needed falls by a factor of 0.933, helps); together, +0.105 (a factor of 1.110, hinders). The dividing line in this cell lies at −59.42 mV for the early opening and −48.30 mV for the coinciding one. Each simple rule is wrong in one of the two trials.
+
+5. Why the shortcut fails
+
+Explain in two or three sentences why putting permeability ratios into the conductance-weighted average gives the wrong resting voltage, and give one condition under which the ratio of two ions’ chord conductances would equal the ratio of their permeabilities.
+
+Hint
+
+What else, besides how easily an ion crosses, sets how much current it carries? Look at the GHK current at a voltage where the exponential is 1.
+
+Solution
+
+A permeability says how easily one ion crosses; the current also depends on how many ions there are on each side to carry it, and through the GHK current on the voltage. So a conductance is permeability times a factor set by the concentrations and the voltage, and that factor differs between ions (more so the more their concentrations differ across the membrane). The ratios agree when that factor is the same for both ions: for example, two ions with the same charge and the same concentration as each other, equal inside and outside; their GHK currents are then straight lines through zero with slopes in proportion to their permeabilities.
+
+Further learning
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, chapter 2.1. The Nernst potential and the ion pumps, free online; chapter 1.3 has the passive membrane.
+Alvarez and Latorre (2017), The enduring legacy of the constant-field equation in membrane ion transport, Journal of General Physiology 149:911. Where GHK comes from, what it assumes and where it fails.
+Technical references
+
+Read on 27 December 2026.
+
+NIST, Faraday constant and molar gas constant, CODATA 2022: 96 485.332 12… C mol⁻¹ and 8.314 462 618… J mol⁻¹ K⁻¹, both exact.
+Gerstner and colleagues, Neuronal Dynamics, online chapters 2.1 and 1.3: mammalian sodium and potassium concentrations, ENa about +67 mV and EK about −83 mV “at room temperature”, rest about −65 mV, the time constant “in the range of 10ms”.
+Alvarez and Latorre (2017), Journal of General Physiology 149:911–920: the assumptions of the constant-field equation and Hodgkin and Katz’s permeability ratios, quoted from Hodgkin and Katz (1949), which we did not read; failure modes of the equation; rectification from unequal concentrations.
+Ermentrout, course notes “passive2” (1998), ionic basis of the resting potential: squid concentrations (our reading of the worked sum), ratios 1 : 0.03 : 0.1 giving −70 mV and 1 : 15 : 0.1 giving +44 mV.
+Gentet, Stuart and Clements (2000), Biophysical Journal 79:314: 0.9 µF/cm² in three kinds of neuron, as used by the module’s opening lesson.
+Forrest (2014), The sodium-potassium pump is an information processing element in brain computation, Frontiers in Physiology 5:472: the pump’s exchange of three sodium for two potassium per ATP, electrogenic.
+Messier, Chen, Cai and Xue (2018), Targeting light-gated chloride channels to neuronal somatodendritic domain reduces their excitatory effect in the axon, eLife 7:e38506. Abstract only, read through Europe PMC; the publisher’s page served no text to us.
+Hui, Chater, Goda and Tanaka (2022), How staying negative is good for the (adult) brain, Frontiers in Molecular Neuroscience 15:893111. The first third of the text read.
+Holt and Koch (1997), Shunting inhibition does not have a divisive effect on firing rates, Neural Computation 9:1001–1013. Abstract, from the Caltech repository.
+Not used: a review on when depolarizing GABA responses excite, which a site refused to serve after a bot check, and an open textbook page that refused us. Hodgkin and Huxley (1952) is not used either.
+Readiness and next study
+
+You can now compute a reversal potential with its temperature and logarithm stated, explain why charging the membrane leaves the gradient almost untouched, use the GHK voltage equation and say what it assumes, write a channel’s current as conductance times driving force with the outward-positive sign, find the parallel-conductance resting voltage, and say why permeability ratios do not go into it. You can give a membrane’s time constant and input resistance from its conductances, and use the pull rule to sort an opening into depolarizing, hyperpolarizing and shunting.
+
+And you can say which simple rule is enough where, on our simulation and on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms: the label rule 0.530 to 0.582; the rest test 0.829 to 0.885, and blind to shunting; the mark rule 0.840 to 0.889, enough for openings that coincide with the input (line 1.92 to 2.43 mV below the mark); the two tie at 20 ms (0.861) and the rest test is ahead at 40 ms (0.885 against 0.840). For early openings the line falls to 1.47 to 7.37 mV above rest. The moment rule, which compares the reversal potential and the voltage the cell would have without the opening at the moment the opening is most open, is the best simple rule: 0.893 to 0.945.
+
+In one line, that is the moment rule: ask where the voltage would be without the channel when the channel is most open, then which way the channel pulls it from there (0.893 to 0.945 on our grid).
+
+One question is left. Holt and Koch report that shunting, divisive below threshold, has “a subtractive effect on the firing rate in most circumstances”, because firing “effectively clamps the somatic membrane potential”. That needs a membrane that fires. Every conductance on this page was opened by hand and the mark was painted on the wall. What opens sodium channels by itself when the voltage reaches the mark, what closes them again, and how much of that does a leaky integrator with a drawn threshold keep? The equation of section 5 is already the part of that integrator below the mark; Hodgkin-Huxley & Leaky Integrate-and-Fire Models adds what happens at and after it. Also from here: Cable Theory and Multicompartment Neuron Models for inputs in different places, Intracellular Electrophysiology: Current Clamp, Voltage Clamp and Model Validation for measuring these quantities, Neural Cell Biology for the tissue’s total power and the heat it becomes, and Ordinary Differential Equations & Linear Systems for the equation of section 5 in general.

@@ -1,0 +1,192 @@
+
+=== b=0.07 p_pub=0.1 f=0.0   published non-significant share: null 0.89, real 0.71
+    arm                               false-go   true-go
+    pool_published                     0.170      0.983
+    checklist_only                     0.047      0.423
+    random_same_size_as_checklist      0.067      0.460
+    registered_only                    0.043      0.577
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.147      0.947
+    drawer_opened                      0.123      1.000
+    pool_published, bar lower>0.0          0.170      0.983
+    pool_published, bar lower>0.1          0.047      0.913
+    pool_published, bar lower>0.2          0.020      0.707
+    pool_published, bar lower>0.3          0.000      0.420
+    pool_published, bar lower>0.4          0.000      0.207
+    pool_published, bar lower>0.5          0.000      0.053
+
+=== b=0.07 p_pub=0.1 f=0.5   published non-significant share: null 0.89, real 0.71
+    arm                               false-go   true-go
+    pool_published                     0.177      0.993
+    checklist_only                     0.067      0.480
+    random_same_size_as_checklist      0.060      0.507
+    registered_only                    0.043      0.603
+    checklist_and_registered           0.027      0.190
+    trim_fill_published                0.153      0.960
+    drawer_opened                      0.140      1.000
+    pool_published, bar lower>0.0          0.177      0.993
+    pool_published, bar lower>0.1          0.057      0.930
+    pool_published, bar lower>0.2          0.020      0.757
+    pool_published, bar lower>0.3          0.000      0.457
+    pool_published, bar lower>0.4          0.000      0.227
+    pool_published, bar lower>0.5          0.000      0.063
+
+=== b=0.07 p_pub=0.3 f=0.0   published non-significant share: null 0.93, real 0.80
+    arm                               false-go   true-go
+    pool_published                     0.120      0.997
+    checklist_only                     0.040      0.427
+    random_same_size_as_checklist      0.057      0.480
+    registered_only                    0.043      0.577
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.097      0.953
+    drawer_opened                      0.123      1.000
+    pool_published, bar lower>0.0          0.120      0.997
+    pool_published, bar lower>0.1          0.027      0.947
+    pool_published, bar lower>0.2          0.000      0.643
+    pool_published, bar lower>0.3          0.000      0.300
+    pool_published, bar lower>0.4          0.000      0.090
+    pool_published, bar lower>0.5          0.000      0.013
+
+=== b=0.07 p_pub=0.3 f=0.5   published non-significant share: null 0.92, real 0.79
+    arm                               false-go   true-go
+    pool_published                     0.140      1.000
+    checklist_only                     0.060      0.520
+    random_same_size_as_checklist      0.057      0.500
+    registered_only                    0.043      0.603
+    checklist_and_registered           0.027      0.190
+    trim_fill_published                0.117      0.967
+    drawer_opened                      0.140      1.000
+    pool_published, bar lower>0.0          0.140      1.000
+    pool_published, bar lower>0.1          0.030      0.953
+    pool_published, bar lower>0.2          0.000      0.710
+    pool_published, bar lower>0.3          0.000      0.343
+    pool_published, bar lower>0.4          0.000      0.107
+    pool_published, bar lower>0.5          0.000      0.013
+
+=== b=0.16 p_pub=0.1 f=0.0   published non-significant share: null 0.86, real 0.65
+    arm                               false-go   true-go
+    pool_published                     0.393      1.000
+    checklist_only                     0.047      0.423
+    random_same_size_as_checklist      0.120      0.603
+    registered_only                    0.100      0.713
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.360      0.990
+    drawer_opened                      0.393      1.000
+    pool_published, bar lower>0.0          0.393      1.000
+    pool_published, bar lower>0.1          0.177      0.987
+    pool_published, bar lower>0.2          0.047      0.927
+    pool_published, bar lower>0.3          0.013      0.690
+    pool_published, bar lower>0.4          0.000      0.443
+    pool_published, bar lower>0.5          0.000      0.197
+
+=== b=0.16 p_pub=0.1 f=0.5   published non-significant share: null 0.85, real 0.64
+    arm                               false-go   true-go
+    pool_published                     0.477      1.000
+    checklist_only                     0.083      0.567
+    random_same_size_as_checklist      0.133      0.653
+    registered_only                    0.127      0.750
+    checklist_and_registered           0.030      0.220
+    trim_fill_published                0.433      0.990
+    drawer_opened                      0.527      1.000
+    pool_published, bar lower>0.0          0.477      1.000
+    pool_published, bar lower>0.1          0.193      1.000
+    pool_published, bar lower>0.2          0.063      0.963
+    pool_published, bar lower>0.3          0.023      0.820
+    pool_published, bar lower>0.4          0.000      0.520
+    pool_published, bar lower>0.5          0.000      0.250
+
+=== b=0.16 p_pub=0.3 f=0.0   published non-significant share: null 0.90, real 0.75
+    arm                               false-go   true-go
+    pool_published                     0.363      1.000
+    checklist_only                     0.040      0.427
+    random_same_size_as_checklist      0.113      0.650
+    registered_only                    0.100      0.713
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.307      0.987
+    drawer_opened                      0.393      1.000
+    pool_published, bar lower>0.0          0.363      1.000
+    pool_published, bar lower>0.1          0.093      0.990
+    pool_published, bar lower>0.2          0.013      0.917
+    pool_published, bar lower>0.3          0.000      0.620
+    pool_published, bar lower>0.4          0.000      0.250
+    pool_published, bar lower>0.5          0.000      0.087
+
+=== b=0.16 p_pub=0.3 f=0.5   published non-significant share: null 0.90, real 0.73
+    arm                               false-go   true-go
+    pool_published                     0.470      1.000
+    checklist_only                     0.093      0.607
+    random_same_size_as_checklist      0.153      0.707
+    registered_only                    0.127      0.750
+    checklist_and_registered           0.030      0.220
+    trim_fill_published                0.407      0.990
+    drawer_opened                      0.527      1.000
+    pool_published, bar lower>0.0          0.470      1.000
+    pool_published, bar lower>0.1          0.137      1.000
+    pool_published, bar lower>0.2          0.027      0.967
+    pool_published, bar lower>0.3          0.000      0.730
+    pool_published, bar lower>0.4          0.000      0.343
+    pool_published, bar lower>0.5          0.000      0.113
+
+=== b=0.3 p_pub=0.1 f=0.0   published non-significant share: null 0.79, real 0.56
+    arm                               false-go   true-go
+    pool_published                     0.747      1.000
+    checklist_only                     0.047      0.423
+    random_same_size_as_checklist      0.237      0.747
+    registered_only                    0.287      0.880
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.677      1.000
+    drawer_opened                      0.903      1.000
+    pool_published, bar lower>0.0          0.747      1.000
+    pool_published, bar lower>0.1          0.487      1.000
+    pool_published, bar lower>0.2          0.267      0.997
+    pool_published, bar lower>0.3          0.117      0.977
+    pool_published, bar lower>0.4          0.023      0.870
+    pool_published, bar lower>0.5          0.007      0.603
+
+=== b=0.3 p_pub=0.1 f=0.5   published non-significant share: null 0.77, real 0.53
+    arm                               false-go   true-go
+    pool_published                     0.870      1.000
+    checklist_only                     0.153      0.670
+    random_same_size_as_checklist      0.320      0.843
+    registered_only                    0.370      0.910
+    checklist_and_registered           0.057      0.270
+    trim_fill_published                0.793      1.000
+    drawer_opened                      0.977      1.000
+    pool_published, bar lower>0.0          0.870      1.000
+    pool_published, bar lower>0.1          0.640      1.000
+    pool_published, bar lower>0.2          0.377      1.000
+    pool_published, bar lower>0.3          0.183      0.993
+    pool_published, bar lower>0.4          0.050      0.957
+    pool_published, bar lower>0.5          0.010      0.737
+
+=== b=0.3 p_pub=0.3 f=0.0   published non-significant share: null 0.85, real 0.66
+    arm                               false-go   true-go
+    pool_published                     0.813      1.000
+    checklist_only                     0.040      0.427
+    random_same_size_as_checklist      0.233      0.817
+    registered_only                    0.287      0.880
+    checklist_and_registered           0.023      0.163
+    trim_fill_published                0.717      1.000
+    drawer_opened                      0.903      1.000
+    pool_published, bar lower>0.0          0.813      1.000
+    pool_published, bar lower>0.1          0.470      1.000
+    pool_published, bar lower>0.2          0.157      0.997
+    pool_published, bar lower>0.3          0.037      0.960
+    pool_published, bar lower>0.4          0.000      0.740
+    pool_published, bar lower>0.5          0.000      0.380
+
+=== b=0.3 p_pub=0.3 f=0.5   published non-significant share: null 0.84, real 0.64
+    arm                               false-go   true-go
+    pool_published                     0.923      1.000
+    checklist_only                     0.160      0.707
+    random_same_size_as_checklist      0.337      0.897
+    registered_only                    0.370      0.910
+    checklist_and_registered           0.057      0.270
+    trim_fill_published                0.820      1.000
+    drawer_opened                      0.977      1.000
+    pool_published, bar lower>0.0          0.923      1.000
+    pool_published, bar lower>0.1          0.620      1.000
+    pool_published, bar lower>0.2          0.270      1.000
+    pool_published, bar lower>0.3          0.070      0.990
+    pool_published, bar lower>0.4          0.007      0.860
+    pool_published, bar lower>0.5          0.000      0.567

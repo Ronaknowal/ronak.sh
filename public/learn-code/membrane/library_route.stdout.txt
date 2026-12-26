@@ -1,0 +1,4 @@
+case: E_c -53.75 mV, opening 1.4 x g_L, onset -7.5 ms, tau_m 10.0 ms
+input that just reaches the mark without the opening: 0.83885 x g_L (grid program: 0.83886)
+natural-log effect: SciPy -0.09712, grid program -0.09712
+right-hand side evaluations for one run: 3134
