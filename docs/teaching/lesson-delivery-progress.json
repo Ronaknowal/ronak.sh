@@ -101563,7 +101563,7 @@
           "public/learn-code/jepa/test_ssl_eval.py": "0f729d3a915eede443efffdc235bbc7ba3013dc43173ffb728b5b87eef455ede",
           "public/learn-code/jepa/under_the_cat.py": "eb29ba6ad71a7133900f79aef2617c2ae4f636acaa36cb429b5813048a5e5bc1",
           "public/learn-code/jepa/under_the_cat.stdout.txt": "1326b168302ad4fb22c351cd20dbb636065239d6f02d93ba1ce02b4bc894a27e",
-          "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md": "97b57bd9524da3c7de86287131384e5daa698458c24a7d1bb3e2092b5d58f897"
+          "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md": "f6f13d495f93d4a4059f4c334656e026bbe578e84d23c014e3832d84a206ce54"
         },
         "independentReview": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md"
       },
@@ -102703,7 +102703,7 @@
           "public/learn-code/learned-data/weights-final.stdout.txt": "5cd383c68f77cb33991222998bbdac95c7e4487c3004082bcf0d997b29dbc676",
           "public/learn-code/learned-data/weights-practice.stdout.txt": "debe1b654717ecb5fd00c1db5fb8a337c2c7e723aadec9d1eed47971df1b277c",
           "public/learn-code/learned-data/weights.py": "c6e8101d582b8465534fa425d3c605ec4dbf4c8186fca7e4dbcb953e19ff9f41",
-          "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md": "df13c45e8cb9ee5b411ac819e10d6edff76f60c6e7a632da6c8f5137b3716cad"
+          "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md": "0118c3c23d7852f813dcdfbc096bc8f15c1e1da294920f4e65d8e7e5fd69f113"
         },
         "independentReview": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md"
       },
@@ -105592,7 +105592,7 @@
       "nextAction": "Accepted after closure round 2; minors applied by editor"
     }
   },
-  "updatedAt": "2026-12-26T15:44:03.064602+00:00",
+  "updatedAt": "2026-12-26T18:12:52.984848+00:00",
   "artifactRetirement": {
     "date": "2026-10-10",
     "record": "docs/engineering/evidence/authoring-artifact-retirement-2026-10-10.json",
