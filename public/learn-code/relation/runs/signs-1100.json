@@ -1,0 +1,154 @@
+{
+ "usual": {
+  "plain distance": {
+   "5 ways, 1 example": 0.8089600205421448,
+   "20 ways, 1 example": 0.595550000667572,
+   "20 ways, 5 examples": 0.8361250162124634
+  },
+  "two bells": {
+   "5 ways, 1 example": 0.8255199790000916,
+   "20 ways, 1 example": 0.6120749711990356,
+   "20 ways, 5 examples": 0.8405500054359436
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.8295199871063232,
+   "20 ways, 1 example": 0.6168749928474426,
+   "20 ways, 5 examples": 0.8414999842643738,
+   "seconds": 15.767970561981201
+  },
+  "two-sided|0.001": {
+   "5 ways, 1 example": 0.8198400139808655,
+   "20 ways, 1 example": 0.6072750091552734,
+   "20 ways, 5 examples": 0.8416000008583069,
+   "seconds": 7.263652086257935
+  },
+  "matrix|0.004": {
+   "5 ways, 1 example": 0.8267999887466431,
+   "20 ways, 1 example": 0.6127750277519226,
+   "20 ways, 5 examples": 0.8425499796867371,
+   "seconds": 5.573900938034058
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.8302000164985657,
+   "20 ways, 1 example": 0.6176999807357788,
+   "20 ways, 5 examples": 0.8258749842643738,
+   "seconds": 15.770777702331543,
+   "places changed": {
+    "other answers": 0.050519999116659164,
+    "right": 0.8269199728965759
+   }
+  }
+ },
+ "wear": {
+  "plain distance": {
+   "5 ways, 1 example": 0.5957599878311157,
+   "20 ways, 1 example": 0.33982500433921814,
+   "20 ways, 5 examples": 0.46092501282691956
+  },
+  "usual wear added": {
+   "5 ways, 1 example": 0.6871600151062012,
+   "20 ways, 1 example": 0.4372499883174896,
+   "20 ways, 5 examples": 0.6111999750137329
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.6984800100326538,
+   "20 ways, 1 example": 0.46889999508857727,
+   "20 ways, 5 examples": 0.7031499743461609,
+   "seconds": 5.316450119018555
+  },
+  "weights and shift|0.012": {
+   "5 ways, 1 example": 0.7092800140380859,
+   "20 ways, 1 example": 0.47975000739097595,
+   "20 ways, 5 examples": 0.7117249965667725,
+   "seconds": 5.497531175613403
+  },
+  "two-sided|0.004": {
+   "5 ways, 1 example": 0.7358800172805786,
+   "20 ways, 1 example": 0.5012000203132629,
+   "20 ways, 5 examples": 0.7255499958992004,
+   "seconds": 7.496418237686157
+  },
+  "matrix|0.012": {
+   "5 ways, 1 example": 0.7174000144004822,
+   "20 ways, 1 example": 0.482450008392334,
+   "20 ways, 5 examples": 0.7166249752044678,
+   "seconds": 5.057690382003784
+  },
+  "joined|0.012": {
+   "5 ways, 1 example": 0.7080000042915344,
+   "20 ways, 1 example": 0.4609749913215637,
+   "20 ways, 5 examples": 0.6571999788284302,
+   "seconds": 13.470537424087524,
+   "places changed": {
+    "other answers": 0.5443199872970581,
+    "right": 0.42447999119758606
+   }
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.7581200003623962,
+   "20 ways, 1 example": 0.5248000025749207,
+   "20 ways, 5 examples": 0.7525249719619751,
+   "seconds": 15.781900644302368,
+   "places changed": {
+    "other answers": 0.2528800070285797,
+    "right": 0.6567999720573425
+   }
+  },
+  "weights and shift|0.1": {
+   "5 ways, 1 example": 0.7279199957847595,
+   "20 ways, 1 example": 0.49662500619888306,
+   "20 ways, 5 examples": 0.7264249920845032,
+   "seconds": 11.574825048446655
+  }
+ },
+ "strokes": {
+  "plain distance": {
+   "5 ways, 1 example": 0.6967999935150146,
+   "20 ways, 1 example": 0.4735249876976013,
+   "20 ways, 5 examples": 0.7023749947547913
+  },
+  "two bells": {
+   "5 ways, 1 example": 0.8053600192070007,
+   "20 ways, 1 example": 0.590749979019165,
+   "20 ways, 5 examples": 0.8368499875068665
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.7319999933242798,
+   "20 ways, 1 example": 0.49972501397132874,
+   "20 ways, 5 examples": 0.7411749958992004,
+   "seconds": 7.59092378616333
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.8014400005340576,
+   "20 ways, 1 example": 0.5738250017166138,
+   "20 ways, 5 examples": 0.7527250051498413,
+   "seconds": 39.39205741882324,
+   "places changed": {
+    "other answers": 0.17428000271320343,
+    "right": 0.7455599904060364
+   }
+  }
+ },
+ "floors": {
+  "raw pixels": {
+   "5 ways, 1 example": 0.4821600019931793,
+   "20 ways, 1 example": 0.2454500049352646,
+   "20 ways, 5 examples": 0.4062750041484833
+  },
+  "centred pixels": {
+   "5 ways, 1 example": 0.5745999813079834,
+   "20 ways, 1 example": 0.3407500088214874,
+   "20 ways, 5 examples": 0.5457000136375427
+  },
+  "stroke directions": {
+   "5 ways, 1 example": 0.6967999935150146,
+   "20 ways, 1 example": 0.4735249876976013,
+   "20 ways, 5 examples": 0.7023749947547913
+  },
+  "linear map": {
+   "5 ways, 1 example": 0.8089600205421448,
+   "20 ways, 1 example": 0.595550000667572,
+   "20 ways, 5 examples": 0.8361250162124634
+  }
+ }
+}

@@ -1,0 +1,36 @@
+time -> distance
+      100 ms  ->     49.0 mm
+      150 ms  ->    110.3 mm
+      189 ms  ->    175.2 mm
+      200 ms  ->    196.1 mm
+      250 ms  ->    306.5 mm
+      300 ms  ->    441.3 mm
+
+distance -> time
+       50 mm  ->    101.0 ms
+      100 mm  ->    142.8 ms
+      150 mm  ->    174.9 ms
+      175 mm  ->    188.9 ms
+      200 mm  ->    202.0 ms
+      300 mm  ->    247.4 ms
+
+at a 189 ms catch the ruler is moving 1.853 mm per ms
+   one extra millisecond of loop  = 1.85 mm further down the ruler
+   one extra millimetre of ruler  = 0.540 ms of loop
+   one extra millimetre of ruler  = 7.9 cm of extra body height
+   (at 0.068 ms per cm, the hand loop's height coefficient)
+
+the gap the map cannot fill
+   catch at 110.3 mm = 150.0 ms total; sources account for 88.1 ms; unaccounted  61.9 ms (41.2%)
+   catch at 175.2 mm = 189.0 ms total; sources account for 88.1 ms; unaccounted 100.9 ms (53.4%)
+   catch at 306.5 mm = 250.0 ms total; sources account for 88.1 ms; unaccounted 161.9 ms (64.7%)
+
+how many catches to tell two people apart?
+   a real difference of   5 ms needs about  204 catches per person (  9.3 mm on the ruler)
+   a real difference of  10 ms needs about   51 catches per person ( 18.5 mm on the ruler)
+   a real difference of  20 ms needs about   13 catches per person ( 37.1 mm on the ruler)
+   a real difference of  40 ms needs about    4 catches per person ( 74.1 mm on the ruler)
+
+air drag, stated rather than assumed away
+   vacuum 175.2 mm vs with drag (terminal speed 25 m/s) 175.0 mm: a 0.2 mm difference
+   that is 0.09 ms, below the 18 ms noise of a single catch

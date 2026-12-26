@@ -1,0 +1,518 @@
+
+home: geometric mean error of 300 pianos
+  schedule                     0.0388  each seed 0.0394 0.0411 0.0375 0.0379 0.0381
+  blocks                       0.0268  each seed 0.0265 0.0270 0.0269 0.0270 0.0267
+  network                      0.0311  each seed 0.0290 0.0293 0.0328 0.0309 0.0338
+  network on 25 turns          0.0339
+  blocks on 25 turns           0.0347
+  2 dials                      0.0427  [0.64, 0.5, 1.0], 32 settings
+  3 dials                      0.0294  [0.32, 0.5, 8.0], 160 settings
+  2 dials, small list          0.0427  [0.64, 0.5, 1.0], 8 settings
+  3 dials, small list          0.0299  [0.32, 0.75, 4.0], 24 settings
+  3 dials, second memory       0.0373  [0.64, 0.75, 1.0, 0.9], 78 settings
+  4 dials                      0.0257  [0.32, 0.5, 8.0, 0.8], 341 settings
+  reduced                      0.0405  each seed 0.0372 0.0405 0.0408 0.0398 0.0443
+  equal speeds                 0.0410  each seed 0.0383 0.0404 0.0396 0.0410 0.0461
+  network, extra ratio         0.0255  each seed 0.0243 0.0255 0.0259 0.0256 0.0266
+  no push                      0.0693  each seed 0.0660 0.0704 0.0755 0.0650 0.0700
+  one scale per block          0.0335  each seed 0.0305 0.0317 0.0340 0.0331 0.0389
+  schedule, second memory tuned 0.0391  each seed 0.0397 0.0411 0.0375 0.0390 0.0382
+  blocks, second memory tuned  0.0259  each seed 0.0255 0.0259 0.0272 0.0249 0.0258
+  network, second memory tuned 0.0296  each seed 0.0276 0.0280 0.0312 0.0298 0.0317
+    network - schedule                           pianos -0.096 ± 0.024; seeds -0.096 ± 0.053
+    network - blocks                             pianos +0.064 ± 0.023; seeds +0.064 ± 0.036
+    network - network on 25 turns                pianos -0.037 ± 0.030; seeds -0.037 ± 0.037
+    network - blocks on 25 turns                 pianos -0.048 ± 0.029; seeds -0.048 ± 0.037
+    network - 2 dials                            pianos -0.137 ± 0.030; seeds -0.137 ± 0.037
+    network - 3 dials                            pianos +0.025 ± 0.024; seeds +0.025 ± 0.037
+    network - 2 dials, small list                pianos -0.137 ± 0.030; seeds -0.137 ± 0.037
+    network - 3 dials, small list                pianos +0.017 ± 0.027; seeds +0.017 ± 0.037
+    network - 3 dials, second memory             pianos -0.080 ± 0.032; seeds -0.080 ± 0.037
+    network - 4 dials                            pianos +0.083 ± 0.029; seeds +0.083 ± 0.037
+    network - reduced                            pianos -0.114 ± 0.019; seeds -0.114 ± 0.021
+    network - equal speeds                       pianos -0.120 ± 0.015; seeds -0.120 ± 0.028
+    network - network, extra ratio               pianos +0.085 ± 0.016; seeds +0.085 ± 0.023
+    network - no push                            pianos -0.348 ± 0.033; seeds -0.348 ± 0.034
+    network - one scale per block                pianos -0.033 ± 0.011; seeds -0.033 ± 0.022
+    network - schedule, second memory tuned      pianos -0.099 ± 0.024; seeds -0.099 ± 0.054
+    network - blocks, second memory tuned        pianos +0.080 ± 0.026; seeds +0.080 ± 0.033
+    network - network, second memory tuned       pianos +0.021 ± 0.011; seeds +0.021 ± 0.005
+    blocks - schedule                            pianos -0.160 ± 0.022; seeds -0.160 ± 0.021
+    blocks - 2 dials                             pianos -0.201 ± 0.027; seeds -0.201 ± 0.004
+    blocks - 3 dials                             pianos -0.039 ± 0.019; seeds -0.039 ± 0.004
+    blocks - 2 dials, small list                 pianos -0.201 ± 0.027; seeds -0.201 ± 0.004
+    blocks - 3 dials, small list                 pianos -0.047 ± 0.022; seeds -0.047 ± 0.004
+    blocks - 3 dials, second memory              pianos -0.144 ± 0.029; seeds -0.144 ± 0.004
+    blocks - 4 dials                             pianos +0.019 ± 0.022; seeds +0.019 ± 0.004
+    schedule - 2 dials                           pianos -0.041 ± 0.019; seeds -0.041 ± 0.020
+    schedule - 3 dials                           pianos +0.121 ± 0.027; seeds +0.121 ± 0.020
+    schedule - 2 dials, small list               pianos -0.041 ± 0.019; seeds -0.041 ± 0.020
+    schedule - 3 dials, small list               pianos +0.113 ± 0.029; seeds +0.113 ± 0.020
+    schedule - 3 dials, second memory            pianos +0.017 ± 0.025; seeds +0.017 ± 0.020
+    schedule - 4 dials                           pianos +0.179 ± 0.029; seeds +0.179 ± 0.020
+    network, extra ratio - blocks                pianos -0.021 ± 0.021; seeds -0.021 ± 0.016
+    network, extra ratio - 4 dials               pianos -0.002 ± 0.026; seeds -0.002 ± 0.018
+    network, extra ratio - blocks, second memory tuned pianos -0.005 ± 0.022; seeds -0.005 ± 0.021
+    network, extra ratio - network, second memory tuned pianos -0.064 ± 0.014; seeds -0.064 ± 0.020
+    equal speeds - schedule                      pianos +0.024 ± 0.027; seeds +0.024 ± 0.047
+    network, second memory tuned - network       pianos -0.021 ± 0.011; seeds -0.021 ± 0.005
+    network, second memory tuned - 4 dials       pianos +0.062 ± 0.027; seeds +0.062 ± 0.034
+    blocks, second memory tuned - blocks         pianos -0.016 ± 0.017; seeds -0.016 ± 0.018
+    blocks, second memory tuned - 4 dials        pianos +0.003 ± 0.018; seeds +0.003 ± 0.018
+    schedule, second memory tuned - schedule     pianos +0.003 ± 0.002; seeds +0.003 ± 0.007
+    schedule, second memory tuned - 4 dials      pianos +0.182 ± 0.029; seeds +0.182 ± 0.019
+
+25 turns: geometric mean error of 200 pianos
+  schedule                     0.2140  each seed 0.2130 0.2279 0.1947 0.2228 0.2131
+  blocks                       0.1266  each seed 0.1207 0.1304 0.1305 0.1298 0.1219
+  network                      0.1561  each seed 0.1528 0.1512 0.1635 0.1577 0.1558
+  network on 25 turns          0.1127
+  blocks on 25 turns           0.1063
+  2 dials                      0.1990  [0.32, 0.5, 1.0], 40 settings
+  3 dials                      0.1255  [0.32, 0.0, 16.0], 240 settings
+  2 dials, small list          0.1990  [0.32, 0.5, 1.0], 8 settings
+  3 dials, small list          0.1376  [0.32, 0.5, 4.0], 24 settings
+  3 dials, second memory       0.1778  [0.64, 0.2, 1.0, 0.7], 88 settings
+  4 dials                      0.1044  [0.32, 0.2, 16.0, 0.25], 394 settings
+  2 dials, tuned at home       0.2101
+  3 dials, tuned at home       0.1325
+  2 dials, small list, tuned at home 0.2101
+  3 dials, small list, tuned at home 0.1652
+  3 dials, second memory, tuned at home 0.2925
+  4 dials, tuned at home       0.1151
+    network - schedule                           pianos -0.137 ± 0.041; seeds -0.137 ± 0.047
+    network - blocks                             pianos +0.091 ± 0.028; seeds +0.091 ± 0.021
+    network - network on 25 turns                pianos +0.141 ± 0.026; seeds +0.141 ± 0.016
+    network - blocks on 25 turns                 pianos +0.167 ± 0.030; seeds +0.167 ± 0.016
+    network - 2 dials                            pianos -0.105 ± 0.027; seeds -0.105 ± 0.016
+    network - 3 dials                            pianos +0.095 ± 0.028; seeds +0.095 ± 0.016
+    network - 2 dials, small list                pianos -0.105 ± 0.027; seeds -0.105 ± 0.016
+    network - 3 dials, small list                pianos +0.055 ± 0.023; seeds +0.055 ± 0.016
+    network - 3 dials, second memory             pianos -0.056 ± 0.035; seeds -0.056 ± 0.016
+    network - 4 dials                            pianos +0.175 ± 0.029; seeds +0.175 ± 0.016
+    network - 2 dials, tuned at home             pianos -0.129 ± 0.036; seeds -0.129 ± 0.016
+    network - 3 dials, tuned at home             pianos +0.071 ± 0.025; seeds +0.071 ± 0.016
+    network - 2 dials, small list, tuned at home pianos -0.129 ± 0.036; seeds -0.129 ± 0.016
+    network - 3 dials, small list, tuned at home pianos -0.025 ± 0.027; seeds -0.025 ± 0.016
+    network - 3 dials, second memory, tuned at home pianos -0.273 ± 0.050; seeds -0.273 ± 0.016
+    network - 4 dials, tuned at home             pianos +0.133 ± 0.025; seeds +0.133 ± 0.016
+    blocks - schedule                            pianos -0.228 ± 0.036; seeds -0.228 ± 0.038
+    blocks - 2 dials                             pianos -0.197 ± 0.031; seeds -0.197 ± 0.021
+    blocks - 3 dials                             pianos +0.004 ± 0.030; seeds +0.004 ± 0.021
+    blocks - 2 dials, small list                 pianos -0.197 ± 0.031; seeds -0.197 ± 0.021
+    blocks - 3 dials, small list                 pianos -0.036 ± 0.019; seeds -0.036 ± 0.021
+    blocks - 3 dials, second memory              pianos -0.148 ± 0.036; seeds -0.148 ± 0.021
+    blocks - 4 dials                             pianos +0.083 ± 0.030; seeds +0.083 ± 0.021
+    blocks - 2 dials, tuned at home              pianos -0.220 ± 0.033; seeds -0.220 ± 0.021
+    blocks - 3 dials, tuned at home              pianos -0.020 ± 0.020; seeds -0.020 ± 0.021
+    blocks - 2 dials, small list, tuned at home  pianos -0.220 ± 0.033; seeds -0.220 ± 0.021
+    blocks - 3 dials, small list, tuned at home  pianos -0.116 ± 0.019; seeds -0.116 ± 0.021
+    blocks - 3 dials, second memory, tuned at home pianos -0.364 ± 0.045; seeds -0.364 ± 0.021
+    blocks - 4 dials, tuned at home              pianos +0.041 ± 0.019; seeds +0.041 ± 0.021
+    schedule - 2 dials                           pianos +0.031 ± 0.041; seeds +0.031 ± 0.033
+    schedule - 3 dials                           pianos +0.232 ± 0.043; seeds +0.232 ± 0.033
+    schedule - 2 dials, small list               pianos +0.031 ± 0.041; seeds +0.031 ± 0.033
+    schedule - 3 dials, small list               pianos +0.192 ± 0.039; seeds +0.192 ± 0.033
+    schedule - 3 dials, second memory            pianos +0.081 ± 0.033; seeds +0.081 ± 0.033
+    schedule - 4 dials                           pianos +0.312 ± 0.043; seeds +0.312 ± 0.033
+    schedule - 2 dials, tuned at home            pianos +0.008 ± 0.021; seeds +0.008 ± 0.033
+    schedule - 3 dials, tuned at home            pianos +0.208 ± 0.036; seeds +0.208 ± 0.033
+    schedule - 2 dials, small list, tuned at home pianos +0.008 ± 0.021; seeds +0.008 ± 0.033
+    schedule - 3 dials, small list, tuned at home pianos +0.112 ± 0.034; seeds +0.112 ± 0.033
+    schedule - 3 dials, second memory, tuned at home pianos -0.136 ± 0.029; seeds -0.136 ± 0.033
+    schedule - 4 dials, tuned at home            pianos +0.269 ± 0.039; seeds +0.269 ± 0.033
+
+400 turns: geometric mean error of 200 pianos
+  schedule                     0.0143  each seed 0.0154 0.0199 0.0127 0.0112 0.0138
+  blocks                       0.0089  each seed 0.0087 0.0087 0.0094 0.0094 0.0083
+  network                      0.0065  each seed 0.0058 0.0057 0.0063 0.0073 0.0074
+  network on 25 turns          0.0280
+  blocks on 25 turns           0.0220
+  2 dials                      0.0087  [0.32, 0.9, 1.0], 40 settings
+  3 dials                      0.0059  [0.16, 0.75, 8.0], 200 settings
+  2 dials, small list          0.0094  [0.64, 0.75, 1.0], 8 settings
+  3 dials, small list          0.0069  [0.32, 0.75, 4.0], 24 settings
+  3 dials, second memory       0.0074  [0.32, 0.9, 1.0, 0.9], 85 settings
+  4 dials                      0.0055  [0.16, 0.75, 8.0, 0.8], 380 settings
+  2 dials, tuned at home       0.0135
+  3 dials, tuned at home       0.0091
+  2 dials, small list, tuned at home 0.0135
+  3 dials, small list, tuned at home 0.0069
+  3 dials, second memory, tuned at home 0.0103
+  4 dials, tuned at home       0.0094
+    network - schedule                           pianos -0.346 ± 0.030; seeds -0.346 ± 0.174
+    network - blocks                             pianos -0.139 ± 0.028; seeds -0.139 ± 0.073
+    network - network on 25 turns                pianos -0.638 ± 0.046; seeds -0.638 ± 0.068
+    network - blocks on 25 turns                 pianos -0.531 ± 0.043; seeds -0.531 ± 0.068
+    network - 2 dials                            pianos -0.131 ± 0.034; seeds -0.131 ± 0.068
+    network - 3 dials                            pianos +0.042 ± 0.028; seeds +0.042 ± 0.068
+    network - 2 dials, small list                pianos -0.164 ± 0.034; seeds -0.164 ± 0.068
+    network - 3 dials, small list                pianos -0.028 ± 0.029; seeds -0.028 ± 0.068
+    network - 3 dials, second memory             pianos -0.061 ± 0.028; seeds -0.061 ± 0.068
+    network - 4 dials                            pianos +0.071 ± 0.030; seeds +0.071 ± 0.068
+    network - 2 dials, tuned at home             pianos -0.321 ± 0.046; seeds -0.321 ± 0.068
+    network - 3 dials, tuned at home             pianos -0.147 ± 0.036; seeds -0.147 ± 0.068
+    network - 2 dials, small list, tuned at home pianos -0.321 ± 0.046; seeds -0.321 ± 0.068
+    network - 3 dials, small list, tuned at home pianos -0.028 ± 0.029; seeds -0.028 ± 0.068
+    network - 3 dials, second memory, tuned at home pianos -0.202 ± 0.038; seeds -0.202 ± 0.068
+    network - 4 dials, tuned at home             pianos -0.162 ± 0.038; seeds -0.162 ± 0.068
+    blocks - schedule                            pianos -0.207 ± 0.030; seeds -0.207 ± 0.137
+    blocks - 2 dials                             pianos +0.008 ± 0.041; seeds +0.008 ± 0.029
+    blocks - 3 dials                             pianos +0.181 ± 0.031; seeds +0.181 ± 0.029
+    blocks - 2 dials, small list                 pianos -0.025 ± 0.036; seeds -0.025 ± 0.029
+    blocks - 3 dials, small list                 pianos +0.112 ± 0.029; seeds +0.112 ± 0.029
+    blocks - 3 dials, second memory              pianos +0.078 ± 0.035; seeds +0.078 ± 0.029
+    blocks - 4 dials                             pianos +0.210 ± 0.031; seeds +0.210 ± 0.029
+    blocks - 2 dials, tuned at home              pianos -0.182 ± 0.045; seeds -0.182 ± 0.029
+    blocks - 3 dials, tuned at home              pianos -0.008 ± 0.025; seeds -0.008 ± 0.029
+    blocks - 2 dials, small list, tuned at home  pianos -0.182 ± 0.045; seeds -0.182 ± 0.029
+    blocks - 3 dials, small list, tuned at home  pianos +0.112 ± 0.029; seeds +0.112 ± 0.029
+    blocks - 3 dials, second memory, tuned at home pianos -0.063 ± 0.036; seeds -0.063 ± 0.029
+    blocks - 4 dials, tuned at home              pianos -0.023 ± 0.026; seeds -0.023 ± 0.029
+    schedule - 2 dials                           pianos +0.215 ± 0.043; seeds +0.215 ± 0.118
+    schedule - 3 dials                           pianos +0.388 ± 0.041; seeds +0.388 ± 0.118
+    schedule - 2 dials, small list               pianos +0.182 ± 0.038; seeds +0.182 ± 0.118
+    schedule - 3 dials, small list               pianos +0.318 ± 0.038; seeds +0.318 ± 0.118
+    schedule - 3 dials, second memory            pianos +0.284 ± 0.033; seeds +0.284 ± 0.118
+    schedule - 4 dials                           pianos +0.417 ± 0.038; seeds +0.417 ± 0.118
+    schedule - 2 dials, tuned at home            pianos +0.024 ± 0.041; seeds +0.024 ± 0.118
+    schedule - 3 dials, tuned at home            pianos +0.199 ± 0.042; seeds +0.199 ± 0.118
+    schedule - 2 dials, small list, tuned at home pianos +0.024 ± 0.041; seeds +0.024 ± 0.118
+    schedule - 3 dials, small list, tuned at home pianos +0.318 ± 0.038; seeds +0.318 ± 0.118
+    schedule - 3 dials, second memory, tuned at home pianos +0.144 ± 0.036; seeds +0.144 ± 0.118
+    schedule - 4 dials, tuned at home            pianos +0.184 ± 0.034; seeds +0.184 ± 0.118
+
+1000 turns: geometric mean error of 200 pianos
+  schedule                     0.0140  each seed 0.0145 0.0206 0.0107 0.0102 0.0165
+  blocks                       0.0109  each seed 0.0110 0.0103 0.0111 0.0117 0.0105
+  network                      0.0040  each seed 0.0038 0.0040 0.0032 0.0045 0.0045
+  2 dials                      0.0041  [0.32, 0.95, 1.0], 48 settings
+  3 dials                      0.0033  [0.16, 0.95, 4.0], 240 settings
+  2 dials, small list          0.0053  [0.32, 0.5, 1.0], 8 settings
+  3 dials, small list          0.0036  [0.16, 0.75, 4.0], 24 settings
+  3 dials, second memory       0.0037  [0.16, 0.95, 1.0, 0.9], 94 settings
+  4 dials                      0.0026  [0.16, 0.9, 4.0, 0.95], 422 settings
+  2 dials, tuned at home       0.0145
+  3 dials, tuned at home       0.0107
+  2 dials, small list, tuned at home 0.0145
+  3 dials, small list, tuned at home 0.0059
+  3 dials, second memory, tuned at home 0.0092
+  4 dials, tuned at home       0.0083
+    network - schedule                           pianos -0.546 ± 0.026; seeds -0.546 ± 0.160
+    network - blocks                             pianos -0.438 ± 0.035; seeds -0.438 ± 0.083
+    network - 2 dials                            pianos -0.010 ± 0.035; seeds -0.010 ± 0.077
+    network - 3 dials                            pianos +0.080 ± 0.036; seeds +0.080 ± 0.077
+    network - 2 dials, small list                pianos -0.122 ± 0.037; seeds -0.122 ± 0.077
+    network - 3 dials, small list                pianos +0.039 ± 0.032; seeds +0.039 ± 0.077
+    network - 3 dials, second memory             pianos +0.030 ± 0.040; seeds +0.030 ± 0.077
+    network - 4 dials                            pianos +0.180 ± 0.029; seeds +0.180 ± 0.077
+    network - 2 dials, tuned at home             pianos -0.563 ± 0.040; seeds -0.563 ± 0.077
+    network - 3 dials, tuned at home             pianos -0.429 ± 0.050; seeds -0.429 ± 0.077
+    network - 2 dials, small list, tuned at home pianos -0.563 ± 0.040; seeds -0.563 ± 0.077
+    network - 3 dials, small list, tuned at home pianos -0.174 ± 0.044; seeds -0.174 ± 0.077
+    network - 3 dials, second memory, tuned at home pianos -0.363 ± 0.032; seeds -0.363 ± 0.077
+    network - 4 dials, tuned at home             pianos -0.319 ± 0.032; seeds -0.319 ± 0.077
+    blocks - schedule                            pianos -0.108 ± 0.031; seeds -0.108 ± 0.186
+    blocks - 2 dials                             pianos +0.427 ± 0.042; seeds +0.427 ± 0.028
+    blocks - 3 dials                             pianos +0.517 ± 0.035; seeds +0.517 ± 0.028
+    blocks - 2 dials, small list                 pianos +0.316 ± 0.040; seeds +0.316 ± 0.028
+    blocks - 3 dials, small list                 pianos +0.477 ± 0.040; seeds +0.477 ± 0.028
+    blocks - 3 dials, second memory              pianos +0.468 ± 0.045; seeds +0.468 ± 0.028
+    blocks - 4 dials                             pianos +0.617 ± 0.036; seeds +0.617 ± 0.028
+    blocks - 2 dials, tuned at home              pianos -0.125 ± 0.044; seeds -0.125 ± 0.028
+    blocks - 3 dials, tuned at home              pianos +0.008 ± 0.029; seeds +0.008 ± 0.028
+    blocks - 2 dials, small list, tuned at home  pianos -0.125 ± 0.044; seeds -0.125 ± 0.028
+    blocks - 3 dials, small list, tuned at home  pianos +0.264 ± 0.032; seeds +0.264 ± 0.028
+    blocks - 3 dials, second memory, tuned at home pianos +0.074 ± 0.038; seeds +0.074 ± 0.028
+    blocks - 4 dials, tuned at home              pianos +0.119 ± 0.028; seeds +0.119 ± 0.028
+    schedule - 2 dials                           pianos +0.536 ± 0.041; seeds +0.536 ± 0.160
+    schedule - 3 dials                           pianos +0.626 ± 0.040; seeds +0.626 ± 0.160
+    schedule - 2 dials, small list               pianos +0.424 ± 0.043; seeds +0.424 ± 0.160
+    schedule - 3 dials, small list               pianos +0.585 ± 0.039; seeds +0.585 ± 0.160
+    schedule - 3 dials, second memory            pianos +0.577 ± 0.046; seeds +0.577 ± 0.160
+    schedule - 4 dials                           pianos +0.726 ± 0.037; seeds +0.726 ± 0.160
+    schedule - 2 dials, tuned at home            pianos -0.017 ± 0.036; seeds -0.017 ± 0.160
+    schedule - 3 dials, tuned at home            pianos +0.117 ± 0.046; seeds +0.117 ± 0.160
+    schedule - 2 dials, small list, tuned at home pianos -0.017 ± 0.036; seeds -0.017 ± 0.160
+    schedule - 3 dials, small list, tuned at home pianos +0.372 ± 0.045; seeds +0.372 ± 0.160
+    schedule - 3 dials, second memory, tuned at home pianos +0.183 ± 0.030; seeds +0.183 ± 0.160
+    schedule - 4 dials, tuned at home            pianos +0.228 ± 0.030; seeds +0.228 ± 0.160
+
+48 hidden units: geometric mean error of 200 pianos
+  schedule                     0.0500  each seed 0.0506 0.0535 0.0490 0.0490 0.0483
+  blocks                       0.0251  each seed 0.0248 0.0264 0.0247 0.0252 0.0246
+  network                      0.0339  each seed 0.0326 0.0298 0.0373 0.0353 0.0351
+  2 dials                      0.0616  [0.64, 0.75, 1.0], 32 settings
+  3 dials                      0.0233  [0.32, 0.5, 16.0], 192 settings
+  2 dials, small list          0.0616  [0.64, 0.75, 1.0], 8 settings
+  3 dials, small list          0.0233  [0.32, 0.5, 16.0], 24 settings
+  3 dials, second memory       0.0511  [0.64, 0.75, 1.0, 0.95], 77 settings
+  4 dials                      0.0233  [0.32, 0.5, 16.0, 0.99], 372 settings
+  2 dials, tuned at home       0.0570
+  3 dials, tuned at home       0.0244
+  2 dials, small list, tuned at home 0.0570
+  3 dials, small list, tuned at home 0.0292
+  3 dials, second memory, tuned at home 0.0526
+  4 dials, tuned at home       0.0253
+    network - schedule                           pianos -0.169 ± 0.030; seeds -0.169 ± 0.068
+    network - blocks                             pianos +0.131 ± 0.030; seeds +0.131 ± 0.059
+    network - 2 dials                            pianos -0.259 ± 0.044; seeds -0.259 ± 0.047
+    network - 3 dials                            pianos +0.164 ± 0.033; seeds +0.164 ± 0.047
+    network - 2 dials, small list                pianos -0.259 ± 0.044; seeds -0.259 ± 0.047
+    network - 3 dials, small list                pianos +0.164 ± 0.033; seeds +0.164 ± 0.047
+    network - 3 dials, second memory             pianos -0.177 ± 0.042; seeds -0.177 ± 0.047
+    network - 4 dials                            pianos +0.164 ± 0.033; seeds +0.164 ± 0.047
+    network - 2 dials, tuned at home             pianos -0.225 ± 0.035; seeds -0.225 ± 0.047
+    network - 3 dials, tuned at home             pianos +0.142 ± 0.032; seeds +0.142 ± 0.047
+    network - 2 dials, small list, tuned at home pianos -0.225 ± 0.035; seeds -0.225 ± 0.047
+    network - 3 dials, small list, tuned at home pianos +0.066 ± 0.036; seeds +0.066 ± 0.047
+    network - 3 dials, second memory, tuned at home pianos -0.190 ± 0.037; seeds -0.190 ± 0.047
+    network - 4 dials, tuned at home             pianos +0.127 ± 0.037; seeds +0.127 ± 0.047
+    blocks - schedule                            pianos -0.299 ± 0.030; seeds -0.299 ± 0.012
+    blocks - 2 dials                             pianos -0.390 ± 0.043; seeds -0.390 ± 0.015
+    blocks - 3 dials                             pianos +0.033 ± 0.026; seeds +0.033 ± 0.015
+    blocks - 2 dials, small list                 pianos -0.390 ± 0.043; seeds -0.390 ± 0.015
+    blocks - 3 dials, small list                 pianos +0.033 ± 0.026; seeds +0.033 ± 0.015
+    blocks - 3 dials, second memory              pianos -0.308 ± 0.041; seeds -0.308 ± 0.015
+    blocks - 4 dials                             pianos +0.033 ± 0.026; seeds +0.033 ± 0.015
+    blocks - 2 dials, tuned at home              pianos -0.356 ± 0.034; seeds -0.356 ± 0.015
+    blocks - 3 dials, tuned at home              pianos +0.012 ± 0.016; seeds +0.012 ± 0.015
+    blocks - 2 dials, small list, tuned at home  pianos -0.356 ± 0.034; seeds -0.356 ± 0.015
+    blocks - 3 dials, small list, tuned at home  pianos -0.065 ± 0.023; seeds -0.065 ± 0.015
+    blocks - 3 dials, second memory, tuned at home pianos -0.321 ± 0.036; seeds -0.321 ± 0.015
+    blocks - 4 dials, tuned at home              pianos -0.003 ± 0.025; seeds -0.003 ± 0.015
+    schedule - 2 dials                           pianos -0.090 ± 0.035; seeds -0.090 ± 0.022
+    schedule - 3 dials                           pianos +0.332 ± 0.034; seeds +0.332 ± 0.022
+    schedule - 2 dials, small list               pianos -0.090 ± 0.035; seeds -0.090 ± 0.022
+    schedule - 3 dials, small list               pianos +0.332 ± 0.034; seeds +0.332 ± 0.022
+    schedule - 3 dials, second memory            pianos -0.009 ± 0.034; seeds -0.009 ± 0.022
+    schedule - 4 dials                           pianos +0.332 ± 0.034; seeds +0.332 ± 0.022
+    schedule - 2 dials, tuned at home            pianos -0.057 ± 0.025; seeds -0.057 ± 0.022
+    schedule - 3 dials, tuned at home            pianos +0.311 ± 0.032; seeds +0.311 ± 0.022
+    schedule - 2 dials, small list, tuned at home pianos -0.057 ± 0.025; seeds -0.057 ± 0.022
+    schedule - 3 dials, small list, tuned at home pianos +0.234 ± 0.039; seeds +0.234 ± 0.022
+    schedule - 3 dials, second memory, tuned at home pianos -0.021 ± 0.030; seeds -0.021 ± 0.022
+    schedule - 4 dials, tuned at home            pianos +0.296 ± 0.032; seeds +0.296 ± 0.022
+
+two hidden layers: geometric mean error of 200 pianos
+  schedule                     0.2289  each seed 0.2281 0.2402 0.2071 0.2386 0.2321
+  blocks                       0.2186  each seed 0.2085 0.2178 0.2384 0.2255 0.2045
+  network                      0.0857  each seed 0.0993 0.0765 0.0773 0.0988 0.0796
+  2 dials                      0.0411  [0.16, 0.75, 1.0], 32 settings
+  3 dials                      0.0433  [0.08, 0.5, 4.0], 160 settings
+  2 dials, small list          0.0411  [0.16, 0.75, 1.0], 8 settings
+  3 dials, small list          0.0433  [0.08, 0.5, 4.0], 24 settings
+  3 dials, second memory       0.0397  [0.16, 0.75, 1.0, 0.9], 77 settings
+  4 dials                      0.0397  [0.16, 0.75, 1.0, 0.9], 304 settings
+  2 dials, tuned at home       0.2167
+  3 dials, tuned at home       0.2220
+  2 dials, small list, tuned at home 0.2167
+  3 dials, small list, tuned at home 0.2053
+  3 dials, second memory, tuned at home 0.2652
+  4 dials, tuned at home       0.2094
+    network - schedule                           pianos -0.427 ± 0.039; seeds -0.427 ± 0.070
+    network - blocks                             pianos -0.407 ± 0.040; seeds -0.407 ± 0.085
+    network - 2 dials                            pianos +0.319 ± 0.047; seeds +0.319 ± 0.072
+    network - 3 dials                            pianos +0.296 ± 0.048; seeds +0.296 ± 0.072
+    network - 2 dials, small list                pianos +0.319 ± 0.047; seeds +0.319 ± 0.072
+    network - 3 dials, small list                pianos +0.296 ± 0.048; seeds +0.296 ± 0.072
+    network - 3 dials, second memory             pianos +0.334 ± 0.045; seeds +0.334 ± 0.072
+    network - 4 dials                            pianos +0.334 ± 0.045; seeds +0.334 ± 0.072
+    network - 2 dials, tuned at home             pianos -0.403 ± 0.045; seeds -0.403 ± 0.072
+    network - 3 dials, tuned at home             pianos -0.414 ± 0.047; seeds -0.414 ± 0.072
+    network - 2 dials, small list, tuned at home pianos -0.403 ± 0.045; seeds -0.403 ± 0.072
+    network - 3 dials, small list, tuned at home pianos -0.380 ± 0.044; seeds -0.380 ± 0.072
+    network - 3 dials, second memory, tuned at home pianos -0.491 ± 0.044; seeds -0.491 ± 0.072
+    network - 4 dials, tuned at home             pianos -0.388 ± 0.047; seeds -0.388 ± 0.072
+    blocks - schedule                            pianos -0.020 ± 0.030; seeds -0.020 ± 0.058
+    blocks - 2 dials                             pianos +0.726 ± 0.059; seeds +0.726 ± 0.033
+    blocks - 3 dials                             pianos +0.703 ± 0.057; seeds +0.703 ± 0.033
+    blocks - 2 dials, small list                 pianos +0.726 ± 0.059; seeds +0.726 ± 0.033
+    blocks - 3 dials, small list                 pianos +0.703 ± 0.057; seeds +0.703 ± 0.033
+    blocks - 3 dials, second memory              pianos +0.741 ± 0.058; seeds +0.741 ± 0.033
+    blocks - 4 dials                             pianos +0.741 ± 0.058; seeds +0.741 ± 0.033
+    blocks - 2 dials, tuned at home              pianos +0.004 ± 0.043; seeds +0.004 ± 0.033
+    blocks - 3 dials, tuned at home              pianos -0.007 ± 0.036; seeds -0.007 ± 0.033
+    blocks - 2 dials, small list, tuned at home  pianos +0.004 ± 0.043; seeds +0.004 ± 0.033
+    blocks - 3 dials, small list, tuned at home  pianos +0.027 ± 0.027; seeds +0.027 ± 0.033
+    blocks - 3 dials, second memory, tuned at home pianos -0.084 ± 0.040; seeds -0.084 ± 0.033
+    blocks - 4 dials, tuned at home              pianos +0.019 ± 0.037; seeds +0.019 ± 0.033
+    schedule - 2 dials                           pianos +0.746 ± 0.060; seeds +0.746 ± 0.032
+    schedule - 3 dials                           pianos +0.723 ± 0.059; seeds +0.723 ± 0.032
+    schedule - 2 dials, small list               pianos +0.746 ± 0.060; seeds +0.746 ± 0.032
+    schedule - 3 dials, small list               pianos +0.723 ± 0.059; seeds +0.723 ± 0.032
+    schedule - 3 dials, second memory            pianos +0.761 ± 0.058; seeds +0.761 ± 0.032
+    schedule - 4 dials                           pianos +0.761 ± 0.058; seeds +0.761 ± 0.032
+    schedule - 2 dials, tuned at home            pianos +0.024 ± 0.037; seeds +0.024 ± 0.032
+    schedule - 3 dials, tuned at home            pianos +0.013 ± 0.041; seeds +0.013 ± 0.032
+    schedule - 2 dials, small list, tuned at home pianos +0.024 ± 0.037; seeds +0.024 ± 0.032
+    schedule - 3 dials, small list, tuned at home pianos +0.047 ± 0.036; seeds +0.047 ± 0.032
+    schedule - 3 dials, second memory, tuned at home pianos -0.064 ± 0.034; seeds -0.064 ± 0.032
+    schedule - 4 dials, tuned at home            pianos +0.039 ± 0.039; seeds +0.039 ± 0.032
+
+ReLU: geometric mean error of 200 pianos
+  schedule                     0.1594  each seed 0.1576 0.1721 0.1408 0.1627 0.1659
+  blocks                       0.1125  each seed 0.1090 0.1187 0.1131 0.1147 0.1073
+  network                      0.0573  each seed 0.0589 0.0528 0.0575 0.0653 0.0528
+  2 dials                      0.0687  [0.16, 0.75, 1.0], 32 settings
+  3 dials                      0.0670  [0.16, 0.75, 0.5], 224 settings
+  2 dials, small list          0.0687  [0.16, 0.75, 1.0], 8 settings
+  3 dials, small list          0.0687  [0.16, 0.75, 1.0], 24 settings
+  3 dials, second memory       0.0596  [0.16, 0.5, 1.0, 0.8], 92 settings
+  4 dials                      0.0596  [0.16, 0.5, 1.0, 0.8], 374 settings
+  2 dials, tuned at home       0.1442
+  3 dials, tuned at home       0.1076
+  2 dials, small list, tuned at home 0.1442
+  3 dials, small list, tuned at home 0.0945
+  3 dials, second memory, tuned at home 0.1816
+  4 dials, tuned at home       0.1028
+  ratio 0.25                   0.0688
+  ratio 0.5                    0.0670
+  ratio 1                      0.0687
+  ratio 2                      0.0716
+  ratio 4                      0.0736
+    network - schedule                           pianos -0.445 ± 0.047; seeds -0.445 ± 0.071
+    network - blocks                             pianos -0.293 ± 0.042; seeds -0.293 ± 0.051
+    network - 2 dials                            pianos -0.079 ± 0.039; seeds -0.079 ± 0.048
+    network - 3 dials                            pianos -0.068 ± 0.039; seeds -0.068 ± 0.048
+    network - 2 dials, small list                pianos -0.079 ± 0.039; seeds -0.079 ± 0.048
+    network - 3 dials, small list                pianos -0.079 ± 0.039; seeds -0.079 ± 0.048
+    network - 3 dials, second memory             pianos -0.017 ± 0.037; seeds -0.017 ± 0.048
+    network - 4 dials                            pianos -0.017 ± 0.037; seeds -0.017 ± 0.048
+    network - 2 dials, tuned at home             pianos -0.401 ± 0.047; seeds -0.401 ± 0.048
+    network - 3 dials, tuned at home             pianos -0.274 ± 0.046; seeds -0.274 ± 0.048
+    network - 2 dials, small list, tuned at home pianos -0.401 ± 0.047; seeds -0.401 ± 0.048
+    network - 3 dials, small list, tuned at home pianos -0.218 ± 0.047; seeds -0.218 ± 0.048
+    network - 3 dials, second memory, tuned at home pianos -0.501 ± 0.054; seeds -0.501 ± 0.048
+    network - 4 dials, tuned at home             pianos -0.254 ± 0.044; seeds -0.254 ± 0.048
+    network - ratio 0.25                         pianos -0.079 ± 0.038; seeds -0.079 ± 0.048
+    network - ratio 0.5                          pianos -0.068 ± 0.039; seeds -0.068 ± 0.048
+    network - ratio 1                            pianos -0.079 ± 0.039; seeds -0.079 ± 0.048
+    network - ratio 2                            pianos -0.097 ± 0.039; seeds -0.097 ± 0.048
+    network - ratio 4                            pianos -0.109 ± 0.035; seeds -0.109 ± 0.048
+    blocks - schedule                            pianos -0.151 ± 0.044; seeds -0.151 ± 0.043
+    blocks - 2 dials                             pianos +0.214 ± 0.048; seeds +0.214 ± 0.022
+    blocks - 3 dials                             pianos +0.225 ± 0.047; seeds +0.225 ± 0.022
+    blocks - 2 dials, small list                 pianos +0.214 ± 0.048; seeds +0.214 ± 0.022
+    blocks - 3 dials, small list                 pianos +0.214 ± 0.048; seeds +0.214 ± 0.022
+    blocks - 3 dials, second memory              pianos +0.276 ± 0.049; seeds +0.276 ± 0.022
+    blocks - 4 dials                             pianos +0.276 ± 0.049; seeds +0.276 ± 0.022
+    blocks - 2 dials, tuned at home              pianos -0.108 ± 0.044; seeds -0.108 ± 0.022
+    blocks - 3 dials, tuned at home              pianos +0.019 ± 0.024; seeds +0.019 ± 0.022
+    blocks - 2 dials, small list, tuned at home  pianos -0.108 ± 0.044; seeds -0.108 ± 0.022
+    blocks - 3 dials, small list, tuned at home  pianos +0.076 ± 0.037; seeds +0.076 ± 0.022
+    blocks - 3 dials, second memory, tuned at home pianos -0.208 ± 0.054; seeds -0.208 ± 0.022
+    blocks - 4 dials, tuned at home              pianos +0.039 ± 0.036; seeds +0.039 ± 0.022
+    schedule - 2 dials                           pianos +0.365 ± 0.053; seeds +0.365 ± 0.041
+    schedule - 3 dials                           pianos +0.376 ± 0.051; seeds +0.376 ± 0.041
+    schedule - 2 dials, small list               pianos +0.365 ± 0.053; seeds +0.365 ± 0.041
+    schedule - 3 dials, small list               pianos +0.365 ± 0.053; seeds +0.365 ± 0.041
+    schedule - 3 dials, second memory            pianos +0.428 ± 0.052; seeds +0.428 ± 0.041
+    schedule - 4 dials                           pianos +0.428 ± 0.052; seeds +0.428 ± 0.041
+    schedule - 2 dials, tuned at home            pianos +0.044 ± 0.030; seeds +0.044 ± 0.041
+    schedule - 3 dials, tuned at home            pianos +0.171 ± 0.047; seeds +0.171 ± 0.041
+    schedule - 2 dials, small list, tuned at home pianos +0.044 ± 0.030; seeds +0.044 ± 0.041
+    schedule - 3 dials, small list, tuned at home pianos +0.227 ± 0.048; seeds +0.227 ± 0.041
+    schedule - 3 dials, second memory, tuned at home pianos -0.056 ± 0.042; seeds -0.056 ± 0.041
+    schedule - 4 dials, tuned at home            pianos +0.191 ± 0.052; seeds +0.191 ± 0.041
+    ratio 0.25 - ratio 1                         pianos +0.000 ± 0.031
+    ratio 0.5 - ratio 1                          pianos -0.011 ± 0.026
+    ratio 2 - ratio 1                            pianos +0.018 ± 0.029
+    ratio 4 - ratio 1                            pianos +0.030 ± 0.035
+
+5 times louder: geometric mean error of 200 pianos
+  schedule                     0.5502  each seed 0.5458 0.5592 0.5516 0.5400 0.5544  above 10: 3.0%
+  blocks                       0.8385  each seed 0.8987 0.8461 0.8141 0.8108 0.8259  above 10: 10.1%
+  network                      1.1997  each seed 1.0991 1.2654 1.1854 1.1053 1.3636  above 10: 14.4%
+  2 dials                      0.6220  [0.64, 0.5, 1.0], 32 settings  above 10: 4.0%
+  3 dials                      0.8787  [1.28, 0.75, 0.5], 224 settings  above 10: 4.5%
+  2 dials, small list          0.6220  [0.64, 0.5, 1.0], 8 settings  above 10: 4.0%
+  3 dials, small list          0.6220  [0.64, 0.5, 1.0], 24 settings  above 10: 4.0%
+  3 dials, second memory       0.5275  [0.64, 0.75, 1.0, 0.8], 92 settings  above 10: 2.5%
+  4 dials                      0.5275  [0.64, 0.75, 1.0, 0.8], 374 settings  above 10: 2.5%
+  2 dials, tuned at home       0.6220  above 10: 4.0%
+  3 dials, tuned at home       1.1319  above 10: 11.0%
+  2 dials, small list, tuned at home 0.6220  above 10: 4.0%
+  3 dials, small list, tuned at home 0.8746  above 10: 10.0%
+  3 dials, second memory, tuned at home 0.5307  above 10: 2.5%
+  4 dials, tuned at home       0.9448  above 10: 11.0%
+  ratio 0.25                   1.1728  above 10: 11.5%
+  ratio 0.5                    0.8336  above 10: 6.0%
+  ratio 1                      0.6220  above 10: 4.0%
+  ratio 2                      0.6477  above 10: 4.5%
+  ratio 4                      0.9002  above 10: 7.5%
+    network - schedule                           pianos +0.339 ± 0.048; seeds +0.339 ± 0.044
+    network - blocks                             pianos +0.156 ± 0.030; seeds +0.156 ± 0.060
+    network - 2 dials                            pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - 3 dials                            pianos +0.135 ± 0.068; seeds +0.135 ± 0.050
+    network - 2 dials, small list                pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - 3 dials, small list                pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - 3 dials, second memory             pianos +0.357 ± 0.059; seeds +0.357 ± 0.050
+    network - 4 dials                            pianos +0.357 ± 0.059; seeds +0.357 ± 0.050
+    network - 2 dials, tuned at home             pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - 3 dials, tuned at home             pianos +0.025 ± 0.036; seeds +0.025 ± 0.050
+    network - 2 dials, small list, tuned at home pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - 3 dials, small list, tuned at home pianos +0.137 ± 0.039; seeds +0.137 ± 0.050
+    network - 3 dials, second memory, tuned at home pianos +0.354 ± 0.056; seeds +0.354 ± 0.050
+    network - 4 dials, tuned at home             pianos +0.104 ± 0.039; seeds +0.104 ± 0.050
+    network - ratio 0.25                         pianos +0.010 ± 0.044; seeds +0.010 ± 0.050
+    network - ratio 0.5                          pianos +0.158 ± 0.047; seeds +0.158 ± 0.050
+    network - ratio 1                            pianos +0.285 ± 0.049; seeds +0.285 ± 0.050
+    network - ratio 2                            pianos +0.268 ± 0.050; seeds +0.268 ± 0.050
+    network - ratio 4                            pianos +0.125 ± 0.047; seeds +0.125 ± 0.050
+    blocks - schedule                            pianos +0.183 ± 0.038; seeds +0.183 ± 0.024
+    blocks - 2 dials                             pianos +0.130 ± 0.039; seeds +0.130 ± 0.023
+    blocks - 3 dials                             pianos -0.020 ± 0.059; seeds -0.020 ± 0.023
+    blocks - 2 dials, small list                 pianos +0.130 ± 0.039; seeds +0.130 ± 0.023
+    blocks - 3 dials, small list                 pianos +0.130 ± 0.039; seeds +0.130 ± 0.023
+    blocks - 3 dials, second memory              pianos +0.201 ± 0.049; seeds +0.201 ± 0.023
+    blocks - 4 dials                             pianos +0.201 ± 0.049; seeds +0.201 ± 0.023
+    blocks - 2 dials, tuned at home              pianos +0.130 ± 0.039; seeds +0.130 ± 0.023
+    blocks - 3 dials, tuned at home              pianos -0.130 ± 0.026; seeds -0.130 ± 0.023
+    blocks - 2 dials, small list, tuned at home  pianos +0.130 ± 0.039; seeds +0.130 ± 0.023
+    blocks - 3 dials, small list, tuned at home  pianos -0.018 ± 0.027; seeds -0.018 ± 0.023
+    blocks - 3 dials, second memory, tuned at home pianos +0.199 ± 0.045; seeds +0.199 ± 0.023
+    blocks - 4 dials, tuned at home              pianos -0.052 ± 0.027; seeds -0.052 ± 0.023
+    schedule - 2 dials                           pianos -0.053 ± 0.022; seeds -0.053 ± 0.007
+    schedule - 3 dials                           pianos -0.203 ± 0.049; seeds -0.203 ± 0.007
+    schedule - 2 dials, small list               pianos -0.053 ± 0.022; seeds -0.053 ± 0.007
+    schedule - 3 dials, small list               pianos -0.053 ± 0.022; seeds -0.053 ± 0.007
+    schedule - 3 dials, second memory            pianos +0.018 ± 0.030; seeds +0.018 ± 0.007
+    schedule - 4 dials                           pianos +0.018 ± 0.030; seeds +0.018 ± 0.007
+    schedule - 2 dials, tuned at home            pianos -0.053 ± 0.022; seeds -0.053 ± 0.007
+    schedule - 3 dials, tuned at home            pianos -0.313 ± 0.048; seeds -0.313 ± 0.007
+    schedule - 2 dials, small list, tuned at home pianos -0.053 ± 0.022; seeds -0.053 ± 0.007
+    schedule - 3 dials, small list, tuned at home pianos -0.201 ± 0.046; seeds -0.201 ± 0.007
+    schedule - 3 dials, second memory, tuned at home pianos +0.016 ± 0.027; seeds +0.016 ± 0.007
+    schedule - 4 dials, tuned at home            pianos -0.235 ± 0.047; seeds -0.235 ± 0.007
+    ratio 0.25 - ratio 1                         pianos +0.275 ± 0.035
+    ratio 0.5 - ratio 1                          pianos +0.127 ± 0.028
+    ratio 2 - ratio 1                            pianos +0.018 ± 0.033
+    ratio 4 - ratio 1                            pianos +0.161 ± 0.042
+    3 dials - 2 dials, small list                pianos +0.150 ± 0.050
+
+finished rules on the 30 tuning pianos: second memory as a dial, extra ratio
+  schedule         as learned: 0.0346, 0.7: 0.0396, 0.8: 0.0396, 0.9: 0.0368, 0.95: 0.0356, 0.99: 0.0347, 0.997: 0.0352
+  blocks           as learned: 0.0238, 0.7: 0.0230, 0.8: 0.0225, 0.9: 0.0229, 0.95: 0.0230, 0.99: 0.0238, 0.997: 0.0241
+  network          as learned: 0.0274, 0.7: 0.0281, 0.8: 0.0267, 0.9: 0.0262, 0.95: 0.0270, 0.99: 0.0275, 0.997: 0.0274
+  network, ratio   1: 0.0274, 1.5: 0.0218, 2: 0.0200, 3: 0.0208, 4: 0.0222, 6: 0.0265, 8: 0.0305
+
+speed of each block, mean over 100 turns: first layer weights, offsets, last layer weights, offset; first over last
+  network_21   0.212 0.179 0.116 0.090   1.9
+  start        0.323 0.323 0.323 0.323   1.0
+  network_22   0.170 0.141 0.085 0.073   2.0
+  network_23   0.155 0.138 0.104 0.086   1.5
+  network_24   0.158 0.140 0.094 0.080   1.7
+  network_25   0.143 0.116 0.073 0.061   1.9
+  blocks_21    0.486 0.416 0.072 0.099   5.3
+  blocks_22    0.404 0.424 0.082 0.188   3.1
+  blocks_23    0.387 0.466 0.085 0.257   2.5
+  blocks_24    0.426 0.436 0.087 0.215   2.9
+  blocks_25    0.452 0.449 0.078 0.193   3.3
+
+learned block factors of the 15 numbers, one row per seed
+  1.98 1.70 0.29 0.40
+  1.62 1.70 0.33 0.75
+  1.51 1.82 0.33 1.00
+  1.66 1.70 0.34 0.84
+  1.68 1.67 0.29 0.72

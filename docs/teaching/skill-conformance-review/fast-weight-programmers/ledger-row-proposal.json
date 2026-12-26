@@ -1,0 +1,50 @@
+{
+  "topicId": "fast-weight-programmers",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/fast-weight-programmers/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T17:45:26.791746+00:00",
+      "manuscript": "src/learn/data/topics/fast-weights.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/fast-weights-reading-flow/FwpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/fast-weights.jsx": "f42d0aa0fcb2a143ecfd1785214c5b0ab5f435f174f2042c0528f5c318f84aeb",
+        "src/learn/components/lesson-labs/fast-weights-reading-flow/FwpShared.jsx": "e5e2ac29bfecba198dcc84b0137548e248c43e13237824b6d46f467ccf4b8730",
+        "src/learn/components/lesson-labs/fast-weights-reading-flow/FwpFigures.jsx": "3ba262dcc7461b58aa1e4ac358402030c763f95d28a078bfd066113b8df751d9",
+        "src/learn/components/lesson-labs/fast-weights-reading-flow/FwpLabs.jsx": "8f77a9c0e9c35606fd9df34786fbe35a6c166dae2bd0c9cfa04d811f7bc32745",
+        "src/learn/components/lesson-labs/fast-weights-reading-flow/fast-weights-reader.css": "d7715d0f90e639dd9adaeeec280361e96d9ef92e79b1d16af244a540580bbd2d",
+        "src/learn/data/fast-weights-model.js": "c7c4394f6f1e2833f47b885e1203ce4be47de92442b766f744820380a9dfc9e9",
+        "src/learn/data/fast-weights-results.js": "f3029b7aa66d4a917328dac48fd1fd97b01545792278af790707e95ad3bb50cb",
+        "public/learn-code/fast-weights/README.md": "109ea4f2482aa7beb35ed01e138d21d60683f7e23df659e42560cb2f84eb942a",
+        "public/learn-code/fast-weights/club.py": "b56a793aeab19513c391df5c68b57f8419d25287d9b446a4943e0de6ff9126b8",
+        "public/learn-code/fast-weights/data-provenance.md": "e62130474de392dcbe0cf29552a5068d10c3b565e426a24b7c30343c901c1b94",
+        "public/learn-code/fast-weights/desk.py": "a635c149e23ef884d7cc30bc0d105d2d97546f2f410fdff3ffc1432c020b2438",
+        "public/learn-code/fast-weights/desk.stdout.txt": "1e073e36112fcfc9dc56f7c945fbd33ec5a2b55cc42486961d15feb61bf8cd1e",
+        "public/learn-code/fast-weights/how_many.py": "e4afdaa043c670fa9998b3420d8ec11dcda154cedb07cfe67a8823fbd3ef4f3d",
+        "public/learn-code/fast-weights/how_many.stdout.txt": "9b2c90d1fe67c2cdf52eeadc0f7c5ebcbd9591e6d1033c101069a4cadcf504d1",
+        "public/learn-code/fast-weights/lab_curves.py": "58cc39e76e306909f9a0d7c93e34f9c2470019522a02de701209a5d1019d55e3",
+        "public/learn-code/fast-weights/results.json": "05f1eaf99362f22beeab2062551979fb30e1546acba7b81c0314f57e721e1d2c",
+        "public/learn-code/fast-weights/rule_evening.py": "23738d3c79a6efd9da9d582e7176eb847bcd53af670ed8510dd84a8517d7a77a",
+        "public/learn-code/fast-weights/rule_evening.stdout.txt": "c56b6031afeee5c55814ab044b0489be3d1033e8a2be5070c17459d6f5d1a06f",
+        "public/learn-code/fast-weights/runs/dials.json": "afc0b75fb4291b23902f370c9de6e960302876923009edbef764feb2c3f52535",
+        "public/learn-code/fast-weights/runs/final.json": "4f8bbdba9f91264dc3bad2604f0e2ebadf49cd90a39a002337453de81b585d22",
+        "public/learn-code/fast-weights/runs/lab_curves.json": "58605befd56d46a54bb1d2b1301171e67ff70ddeefcb1c559feb7d38fe527dd9",
+        "public/learn-code/fast-weights/runs/plan.json": "c46989fac7e8c21546f23b8407da61c50b2ed9ff2abcf03ffd6160c4307b3ed0",
+        "public/learn-code/fast-weights/runs/rule_evening.json": "ee055c3d497057bc678452c2514e36e67db0479eaa61e5c0c71b1196f495a587",
+        "public/learn-code/fast-weights/runs/settings-adding-more.json": "fac19f75ed2ff594077b0b789f6560fc67f1a96f79beb653b6810ad1404241a0",
+        "public/learn-code/fast-weights/runs/settings-adding.json": "be3994a37fba296232eb68fb5209a1108e6fb5ad995ebd1b0e2271a742ccb209",
+        "public/learn-code/fast-weights/runs/settings-correcting.json": "193bf212117b01aaa3440eab71fe9378a5fd5499181804379317a3e5f4ae15d0",
+        "public/learn-code/fast-weights/runs/settings-notebook.json": "e705473e993ca6e84d81910c9741bb40f8a680d9f49c52609f77bd7d8e53c08d",
+        "public/learn-code/fast-weights/runs/settings-raw.json": "c1c156508f4216fdb4c2bfc4d7137457f37771518d783127b3964efe363b2b7b",
+        "public/learn-code/fast-weights/test_fast_weights.py": "9b68bd95ddac2c4d8291fa4e6dd1812fd63ceee8f2ea4033bb71a58ede957188",
+        "public/learn-code/fast-weights/train_writer.py": "d53c99f047e97a06090092acb211291a2c393aeb92fee6885ce2a075470c314c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

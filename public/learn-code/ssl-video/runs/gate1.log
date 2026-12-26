@@ -1,0 +1,12 @@
+pretraining 4000 films of 1,000 displays; exam 3200 films of 160 displays (probe 800, validation 400, test 2000); input centred by mean 0.4299 spread 0.1887
+plain copying rule: {'place by place': 0.616, 'place by place, share with a copy': 0.458, 'tube': 1.0, 'tube, share with a copy': 0.0}
+  swap own film        : partners sharing the display 1.000; the copying rule fills 0.507
+  swap same display    : partners sharing the display 0.950; the copying rule fills 0.424
+  swap another display : partners sharing the display 0.000; the copying rule fills -0.275
+place by place {"loss": 0.24183, "fill place by place": 0.242, "fill tube": 0.738, "mid own film": 0.232, "mid same display": 0.328, "mid another display": 1.215, "engine": [0.589, 0.29], "timetable": [0.325, 0.34], "blank": 0, "engine minus film average": [0.617, 0.3], "timetable minus film average": [0.325, 0.29], "blank minus film average": 0, "seconds": 34}
+tube {"loss": 0.68532, "fill place by place": 0.704, "fill tube": 0.711, "mid own film": 0.7, "mid same display": 0.707, "mid another display": 0.744, "engine": [0.488, 0.38], "timetable": [0.28, 0.29], "blank": 0, "engine minus film average": [0.449, 0.34], "timetable minus film average": [0.267, 0.32], "blank minus film average": 0, "seconds": 45}
+supervised on the timetable: 0.354 (most used answer 0.33, 6s)
+
+GATE: filler 0.242 against the copying rule 0.616 -> pass; supervised 0.354 against 0.70 -> FAIL
+GATE FAILED
+processor 87s

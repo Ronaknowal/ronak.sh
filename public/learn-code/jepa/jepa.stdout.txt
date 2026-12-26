@@ -1,0 +1,5 @@
+shown to the encoder (64, 20, 64) | target network sees (64, 64, 16) | targets per picture [29, 30, 29, 36, 30, 21] ...
+step 1: loss 1.295
+step 2: loss 1.167
+step 3: loss 1.054
+numbers in the encoder 101,632, in the predictor 25,360

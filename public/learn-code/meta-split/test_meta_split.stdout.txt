@@ -1,0 +1,12 @@
+passed test_shared_files
+passed test_hand_trace
+passed test_past_sets
+passed test_same_ruler_as_shared_program
+passed test_dial_keeps_the_exam
+passed test_ruled_paper
+passed test_habits_span
+passed test_split
+passed test_audit
+passed test_choosing_and_exam_share_nobody
+passed test_saved_runs
+passed test_library_route

@@ -1,0 +1,53 @@
+{
+  "topicId": "pac-bayes-bounds-for-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/pac-bayes-bounds-for-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T16:56:56.442412+00:00",
+      "manuscript": "src/learn/data/topics/meta-pacbayes.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/meta-pacbayes-reading-flow/MpbFigures.jsx",
+      "files": {
+        "src/learn/data/topics/meta-pacbayes.jsx": "d8b424961370ff17dbf7ae2d0ae607fecce2604c84120eb9265ce12be008e90e",
+        "src/learn/components/lesson-labs/meta-pacbayes-reading-flow/MpbShared.jsx": "6f7f61f54dfd65748d128c020182d19113fd422b69621745f53aa1c384fbb6c8",
+        "src/learn/components/lesson-labs/meta-pacbayes-reading-flow/MpbFigures.jsx": "ee9e75791f4963230d79bbf790be51b286544711c507fa5e80bec0851a2ccffe",
+        "src/learn/components/lesson-labs/meta-pacbayes-reading-flow/MpbLabs.jsx": "d144d805485859d61f0c388c512b6b23e04b578d10e2e280697392b32084ea39",
+        "src/learn/components/lesson-labs/meta-pacbayes-reading-flow/mpb-reader.css": "32d3240349e5eefcf7b3362d0db835a182feceda9bc25e44cfda25e6d3e5e9da",
+        "src/learn/data/meta-pacbayes-model.js": "2c2907a56b23f7505562791cb02c702cbf8168faf85bbbb1ffd4186c576426a5",
+        "src/learn/data/meta-pacbayes-results.js": "c009b4154822b5b1953589036639bdde9385678369c95586189c8d3062327062",
+        "public/learn-code/meta-pacbayes/README.md": "8e18be28c9a73f8f732aa1dd9932ae7afdc709654234a3ae9c2f23322b13cd10",
+        "public/learn-code/meta-pacbayes/bounds.py": "846fbf325e1a5f318356570eb2c79e58f86e76cbd8f05548990ef6440772e762",
+        "public/learn-code/meta-pacbayes/bounds.stdout.txt": "c8fdf513bbda38e03b0dcce41be9ebaa925937f43ba518d3790d41aa8ff1c8ec",
+        "public/learn-code/meta-pacbayes/data-provenance.md": "d34c373d17936f124801c23e979fca1899aa6c6c940c635fba2411d22f252a7b",
+        "public/learn-code/meta-pacbayes/dogs.py": "4e349f7249d40275580f54027791dfdfa698b426ebc22d1122f0e3e36daadc51",
+        "public/learn-code/meta-pacbayes/dogs.stdout.txt": "4b9e2b8dda252749ce2e645bf80f5ff1ec392af096de7a168b928004168605fa",
+        "public/learn-code/meta-pacbayes/kennels-report.stdout.txt": "e6f0bec0ac43fa8b341ffbd0a367b5a91dbab9b1f82a9187cb55c1b98cd98e28",
+        "public/learn-code/meta-pacbayes/kennels-votes.stdout.txt": "44bcb8da8cc8895388b0cafb409a4b990b5594bdaa9d2dc8e396ef0dece29985",
+        "public/learn-code/meta-pacbayes/kennels.py": "6b08f8e8f79e004f95306820c04ea6e32e38e9c3d6785731cf79ba120a84b818",
+        "public/learn-code/meta-pacbayes/practice_spread.py": "e4ed260e4355abc3a8abd0b00bf1a5e885773f844173423f844d28043dda7842",
+        "public/learn-code/meta-pacbayes/practice_spread.stdout.txt": "91a8778bf89b37079d77eac44466d7bc3275e412180bcfa61648ccccf28d308d",
+        "public/learn-code/meta-pacbayes/runs/more-walks-dogs40000-seed9300.json": "1ad9ff21d48c2bc4f25327c190877cf2ec18c60dbd3bf50c0388302455c9755a",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs10-kennels2000-seed9102-walks8-list174-delta0.05.json": "f9e20828b890b89c9f9dbbf2e87b149a69fa2ed4740921c2e2c98a7c26ba36cc",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs100-kennels10000-seed9110-walks8-list174-delta0.05.json": "170d7c453008deba16d8abaef4d83e7ece1eb08105e908a7d6cdf29e16b201a6",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs100-kennels2000-seed9105-walks8-list174-delta0.05.json": "d0b67071b73a37a5c406b59cf0b0ed35bec0eea011170d528cb606160c97238e",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs1000-kennels1000-seed9107-walks8-list174-delta0.05.json": "04869073bc8eb7dba748ae794e5491dd66c00ab73e62fcb62b4f05087bb7d782",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs20-kennels2000-seed9103-walks8-list174-delta0.05.json": "60942cebe5c5054178cc0c425331b5dc90832c7cb2c39736b3c927d9cc20b0bc",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs200-kennels2000-seed9106-walks8-list174-delta0.05.json": "c9d3f5b47fce19e060940878800be4abb835f6516b1e889dc752f2172eccf6a7",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs5-kennels2000-seed9101-walks8-list174-delta0.05.json": "85e7e069bdbda72263b2dfec5ea1ac22306c5ef09b0942f346ce19335dd7dc4f",
+        "public/learn-code/meta-pacbayes/runs/promises-dogs50-kennels2000-seed9104-walks8-list174-delta0.05.json": "c6691e5598f6e98a442a80178cd38a94faddcf71a08882ccff97786d58172b5c",
+        "public/learn-code/meta-pacbayes/test_meta_pacbayes.py": "a656dd7f527e5fd0c107f1c18afc11f7eaccfc8bb441d093028505bbe9dab2bd",
+        "public/learn-code/meta-pacbayes/test_meta_pacbayes.stdout.txt": "c2aa6261d63724b5789fcf6e5ab58d124ee6fea8e36bb98fa234b8d654e010ce",
+        "public/learn-code/meta-pacbayes/walks-alone.stdout.txt": "174976978ea8ad45e9f00a8031992b132a20a577f613b5c7937353aa577164a1",
+        "public/learn-code/meta-pacbayes/walks-more.stdout.txt": "3bed4d8d10a33d696a2f8f8d1e05db1f84d9fb4c5e73d901f5406d6b760bf806",
+        "public/learn-code/meta-pacbayes/walks-void.stdout.txt": "808dec9e9c1637bea2bbc2cd9e919f2012944740a71c8d597ca3810f41d71cd3",
+        "public/learn-code/meta-pacbayes/walks.py": "f5d4891a95d818a6ee1f0bce9d9eccd9aec45061e86c1ce6a4fcfc8b1d4b45fc"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

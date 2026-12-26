@@ -1,0 +1,5 @@
+inner steps 1 largest relative difference 1.9074770137396445e-16
+inner steps 3 largest relative difference 2.594731561590541e-16
+ridge 1.2669495039691919e-14
+both regions in one stack: same networks as one region alone
+ties, zeros and signs of the steps hold for maml, anil, head, block, blockpos, sgd

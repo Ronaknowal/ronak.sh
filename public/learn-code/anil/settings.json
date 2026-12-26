@@ -1,0 +1,158 @@
+{
+ "same": {
+  "maml": {
+   "first": 0.01,
+   "one": 1,
+   "ten": 1,
+   "solved": 0.001,
+   "frozen": 10,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 0.003,
+    "frozen": 5
+   }
+  },
+  "anil": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 0.001,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 0.001
+   }
+  },
+  "head": {
+   "first": 0.1,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 0.001,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 0.001
+   }
+  },
+  "block": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 1,
+   "solved": 0.001,
+   "common": {
+    "one": 1,
+    "ten": 1,
+    "solved": 0.001
+   }
+  },
+  "blockpos": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 1,
+   "solved": 0.001,
+   "common": {
+    "one": 1,
+    "ten": 1,
+    "solved": 0.001
+   }
+  },
+  "sgd": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 0.001,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 0.001
+   }
+  },
+  "ridge": {
+   "first": 10.0,
+   "one": 0.5
+  },
+  "joint": {
+   "one": 1,
+   "ten": 0.5
+  }
+ },
+ "own": {
+  "maml": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 3,
+   "frozen": 1,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 3,
+    "frozen": 1
+   }
+  },
+  "anil": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 3,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 3
+   }
+  },
+  "head": {
+   "first": 0.1,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 0.3,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 1
+   }
+  },
+  "block": {
+   "first": 0.01,
+   "one": 1,
+   "ten": 0.2,
+   "solved": 10,
+   "common": {
+    "one": 1,
+    "ten": 0.2,
+    "solved": 10
+   }
+  },
+  "blockpos": {
+   "first": 0.01,
+   "one": 1,
+   "ten": 0.5,
+   "solved": 10,
+   "common": {
+    "one": 1,
+    "ten": 0.5,
+    "solved": 3
+   }
+  },
+  "sgd": {
+   "first": 0.03,
+   "one": 1,
+   "ten": 0.2,
+   "solved": 3,
+   "common": {
+    "one": 1,
+    "ten": 0.2,
+    "solved": 3
+   }
+  },
+  "ridge": {
+   "first": 10.0,
+   "one": 0.5
+  },
+  "joint": {
+   "one": 2,
+   "ten": 0.2
+  }
+ }
+}

@@ -1,0 +1,37 @@
+start 1.0
+judged after J: best single step, its score, its score after 200
+     1 0.874 0.5418 0.0798
+     5 0.895 0.3982 0.0834
+    20 0.897 0.1630 0.0836
+    50 0.624 0.0679 0.0469
+   200 0.249 0.0182 0.0182
+one step per turn: best sequence, greedy, best single step
+     5 0.2869 0.4058 0.3982   turn 6: best 0.549 greedy 0.375
+    20 0.0438 0.2632 0.1630   turn 6: best 1.900 greedy 0.351
+    50 0.0093 0.1536 0.0679   turn 6: best 1.900 greedy 0.351
+   200 0.0018 0.0480 0.0182   turn 6: best 1.900 greedy 0.351
+control, equal sharpness: best sequence, greedy, best single step
+  same start and noise      5 0.038462 0.038462 0.054801
+  same start and noise     20 0.009901 0.009901 0.017413
+  same start and noise     50 0.003984 0.003984 0.007898
+  other start and noise     5 0.038462 0.038462 0.054801
+  other start and noise    20 0.009901 0.009901 0.017413
+  other start and noise    50 0.003984 0.003984 0.007898
+no noise: steps 1 and 20 leave 0.0 ; greedy after 2, 5, 20 turns 0.2 0.018 1.2e-07
+learning one step in windows, mean score over 200 turns: window, step, score
+     1 0.203 0.1350
+     5 0.239 0.1191
+    10 0.282 0.1061
+    20 0.360 0.0919
+    50 0.481 0.0837
+   100 0.521 0.0832
+   200 0.525 0.0832
+slope at step .05, smoothed -0.1549 ; window: truncated mean and spread, persistent mean and spread; two seeds
+   200 -0.1559  0.2206 -0.1559  0.2206 | -0.1549  0.2172 -0.1549  0.2172
+    50 -0.0610  0.0564 -0.1555  0.1842 | -0.0609  0.0556 -0.1546  0.1814
+    10 -0.0189  0.0124 -0.1549  0.1625 | -0.0189  0.0123 -0.1543  0.1630
+     1 -0.0038  0.0009 -0.1546  0.1579 | -0.0038  0.0009 -0.1541  0.1574
+a product of factors: sharpness 2.2, step 1, slope of the end error in the step after 10: 114 after 50: 834207
+two valleys, 5 turns: largest change between neighbouring steps 0.018 near 0.0461, ends between -3.12 and 8.64
+two valleys, 20 turns: largest change between neighbouring steps 7.960 near 0.0437, ends between -3.12 and 6.25
+two valleys, 100 turns: largest change between neighbouring steps 3.124 near 0.0437, ends between -3.12 and 0.00

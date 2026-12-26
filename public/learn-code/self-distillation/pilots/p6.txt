@@ -1,0 +1,40 @@
+902 78.1 s
+903 139.6 s
+902 full                        loss 0.0118 z 0.6074 12.4 h 0.568 23.2 blank  0 right 0.812
+902 no slow copy                loss 0.0075 z 0.4684  9.9 h 0.477 14.6 blank  8 right 0.723
+902 no predictor                loss 0.0030 z 0.7003  5.5 h 0.582 17.2 blank  1 right 0.729
+902 no predictor m.9            loss 0.0002 z 0.0283 13.5 h 0.387  9.7 blank 10 right 0.659
+902 no stop                     loss 0.0001 z 0.0108 26.0 h 0.414  8.9 blank 10 right 0.553
+902 no pred no slow             loss 0.0001 z 0.0091 22.7 h 0.425  6.4 blank  7 right 0.614
+902 fixed                       loss 1.4704 z 0.9218 19.0 h 0.656 36.0 blank  0 right 0.819
+902 full plain start            loss 0.0008 z 0.1461  4.0 h 0.374  6.6 blank 24 right 0.597
+902 full batch norm             loss 0.0151 z 0.9735 12.4 h 0.603 18.2 blank  6 right 0.827
+902 no pred no slow batch norm  loss 0.0001 z 0.0054 28.3 h 0.621  4.5 blank  8 right 0.636
+903 full                        loss 0.0102 z 0.5095 12.6 h 0.522 21.2 blank  5 right 0.785
+903 no slow copy                loss 0.0053 z 0.2604  8.3 h 0.382 16.3 blank  7 right 0.675
+903 no predictor                loss 0.0041 z 0.7656  5.4 h 0.687 17.7 blank  3 right 0.727
+903 no predictor m.9            loss 0.0002 z 0.0404 10.9 h 0.335 11.2 blank 10 right 0.675
+903 no stop                     loss 0.0001 z 0.0105 22.5 h 0.382  4.4 blank  8 right 0.524
+903 no pred no slow             loss 0.0001 z 0.0088 21.1 h 0.383  5.7 blank 12 right 0.608
+903 fixed                       loss 1.3666 z 0.9091 18.2 h 0.631 34.5 blank  0 right 0.796
+903 full plain start            loss 0.0007 z 0.1243  3.6 h 0.359  5.6 blank 25 right 0.613
+903 full batch norm             loss 0.0184 z 0.9637 12.7 h 0.627 15.9 blank 13 right 0.817
+903 no pred no slow batch norm  loss 0.0001 z 0.0082 27.1 h 0.585  3.9 blank 12 right 0.635
+drawers used 11
+12 321 {'brick': np.float64(1.0), 'gable': np.float64(0.51), 'shutters': np.float64(0.45), 'balcony': np.float64(0.0), 'door left': np.float64(0.41), 'awning': np.float64(0.44)}
+16 194 {'brick': np.float64(0.99), 'gable': np.float64(0.47), 'shutters': np.float64(0.47), 'balcony': np.float64(0.99), 'door left': np.float64(0.0), 'awning': np.float64(0.51)}
+57 187 {'brick': np.float64(0.0), 'gable': np.float64(0.51), 'shutters': np.float64(0.55), 'balcony': np.float64(0.04), 'door left': np.float64(1.0), 'awning': np.float64(0.45)}
+23 182 {'brick': np.float64(0.0), 'gable': np.float64(0.51), 'shutters': np.float64(0.54), 'balcony': np.float64(0.98), 'door left': np.float64(1.0), 'awning': np.float64(0.42)}
+54 151 {'brick': np.float64(0.0), 'gable': np.float64(0.65), 'shutters': np.float64(0.59), 'balcony': np.float64(0.45), 'door left': np.float64(0.0), 'awning': np.float64(0.56)}
+33 136 {'brick': np.float64(1.0), 'gable': np.float64(0.39), 'shutters': np.float64(0.43), 'balcony': np.float64(1.0), 'door left': np.float64(1.0), 'awning': np.float64(0.43)}
+52 99 {'brick': np.float64(0.0), 'gable': np.float64(0.46), 'shutters': np.float64(0.33), 'balcony': np.float64(0.98), 'door left': np.float64(0.0), 'awning': np.float64(0.4)}
+32 83 {'brick': np.float64(0.0), 'gable': np.float64(0.05), 'shutters': np.float64(0.61), 'balcony': np.float64(0.01), 'door left': np.float64(0.0), 'awning': np.float64(0.47)}
+37 62 {'brick': np.float64(1.0), 'gable': np.float64(0.56), 'shutters': np.float64(0.55), 'balcony': np.float64(0.0), 'door left': np.float64(1.0), 'awning': np.float64(0.9)}
+19 54 {'brick': np.float64(0.98), 'gable': np.float64(0.8), 'shutters': np.float64(0.61), 'balcony': np.float64(0.98), 'door left': np.float64(1.0), 'awning': np.float64(0.8)}
+39 31 {'brick': np.float64(0.0), 'gable': np.float64(1.0), 'shutters': np.float64(0.71), 'balcony': np.float64(0.0), 'door left': np.float64(0.0), 'awning': np.float64(0.42)}
+brick nats told of .693: 0.685
+gable nats told of .693: 0.056
+shutters nats told of .693: 0.013
+balcony nats told of .693: 0.571
+door left nats told of .693: 0.548
+awning nats told of .693: 0.029

@@ -1,0 +1,318 @@
+{
+ "cells": [
+  {
+   "arm": "refit",
+   "block": 1,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 2,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 10,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 20,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 40,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 0.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 0.75,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 1.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 1,
+   "share": 1.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 0.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 0.75,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 1.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 2,
+   "share": 1.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 0.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 0.75,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 0.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 0.75,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 1.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 20,
+   "share": 1.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.002,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.005,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.01,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.02,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.05,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.1,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.2,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.5,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_topup",
+   "threshold": 0.15,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_topup",
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_topup",
+   "threshold": 0.4,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.15,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.4,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.15,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.4,
+   "offset": 0.8,
+   "change": 1.5
+  }
+ ],
+ "runs": 200,
+ "seed": 20650
+}

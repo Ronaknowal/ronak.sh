@@ -1,0 +1,4 @@
+one more sweet: 0.7833
+all three sweet:  together 0.573   apart 0.481
+none of three:    together 0.057   apart 0.010
+one after another: 0.7833 x 0.8426 x 0.8679 = 0.573

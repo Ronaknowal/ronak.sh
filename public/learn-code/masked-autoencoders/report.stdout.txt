@@ -1,0 +1,101 @@
+WITHOUT MASKED TRAINING
+                                     weave, 10 labels each   weave, 500 each         lamp side, 10 each      dropped
+  pixels                             0.157 (0.14 to 0.18)    0.327 (0.28 to 0.39)    0.918 (0.91 to 0.93)       0
+  frequencies                        0.882 (0.87 to 0.89)    1.000 (1.00 to 1.00)    0.500 (0.50 to 0.51)       0
+  untrained                          0.140 (0.13 to 0.16)    0.723 (0.66 to 0.76)    0.878 (0.86 to 0.89)       0
+  counts-raw-128                     0.622 (0.61 to 0.64)    0.803 (0.79 to 0.82)    0.710 (0.69 to 0.72)       0
+  counts-evened-64                   0.736 (0.72 to 0.75)    0.870 (0.86 to 0.88)    0.737 (0.73 to 0.75)       0
+  untrained-no-lamp                  0.569 (0.54 to 0.63)    0.900 (0.87 to 0.93)    0.500 (0.50 to 0.50)       0
+  untrained-evened                   0.534 (0.51 to 0.56)    0.836 (0.81 to 0.86)    0.856 (0.85 to 0.86)       0
+
+HALF HIDDEN, by training step
+                                     weave, 10 labels each   weave, 500 each         lamp side, 10 each      dropped
+  copy after 500                     0.129 (0.13 to 0.13)                            0.916 (0.91 to 0.93)       0
+  copy after 1000                    0.134 (0.13 to 0.15)    0.507 (0.41 to 0.65)    0.916 (0.90 to 0.92)       0
+  copy after 2000                    0.243 (0.14 to 0.46)                            0.915 (0.90 to 0.92)       0
+  copy after 3000                    0.479 (0.18 to 0.75)                            0.910 (0.89 to 0.92)       0
+  copy after 4000                    0.660 (0.38 to 0.93)    0.865 (0.70 to 0.99)    0.906 (0.89 to 0.91)       0
+  evened after 500                   0.666 (0.60 to 0.76)                            0.882 (0.86 to 0.89)       0
+  evened after 1000                  0.831 (0.73 to 0.93)    0.945 (0.88 to 0.99)    0.881 (0.87 to 0.90)       0
+  evened after 2000                  0.978 (0.95 to 1.00)                            0.891 (0.88 to 0.90)       0
+  evened after 3000                  0.990 (0.97 to 1.00)                            0.891 (0.87 to 0.91)       0
+  evened after 4000                  0.995 (0.98 to 1.00)    0.999 (1.00 to 1.00)    0.890 (0.88 to 0.90)       0
+  raw after 500                      0.130 (0.13 to 0.14)                            0.909 (0.89 to 0.92)       0
+  raw after 1000                     0.478 (0.34 to 0.57)    0.844 (0.81 to 0.88)    0.888 (0.87 to 0.90)       0
+  raw after 2000                     0.816 (0.75 to 0.88)                            0.870 (0.83 to 0.89)       0
+  raw after 3000                     0.927 (0.90 to 0.96)                            0.878 (0.85 to 0.90)       0
+  raw after 4000                     0.966 (0.94 to 0.99)    0.997 (0.99 to 1.00)    0.885 (0.86 to 0.92)       0
+  words-evened after 500             0.905 (0.86 to 0.96)                            0.855 (0.83 to 0.87)       0
+  words-evened after 1000            0.971 (0.96 to 0.99)    0.995 (0.99 to 1.00)    0.862 (0.84 to 0.89)       0
+  words-evened after 2000            0.987 (0.97 to 1.00)                            0.881 (0.85 to 0.90)       0
+  words-evened after 3000            0.992 (0.96 to 1.00)                            0.883 (0.84 to 0.91)       0
+  words-evened after 4000            0.996 (0.98 to 1.00)    0.999 (1.00 to 1.00)    0.884 (0.81 to 0.90)       0
+  words-raw after 500                0.515 (0.24 to 0.59)                            0.884 (0.87 to 0.91)       0
+  words-raw after 1000               0.729 (0.63 to 0.91)    0.922 (0.88 to 0.98)    0.858 (0.84 to 0.88)       0
+  words-raw after 2000               0.961 (0.93 to 0.99)                            0.867 (0.84 to 0.89)       0
+  words-raw after 3000               0.969 (0.93 to 1.00)                            0.872 (0.83 to 0.90)       0
+  words-raw after 4000               0.975 (0.93 to 1.00)    0.998 (0.99 to 1.00)    0.877 (0.84 to 0.90)       0
+  copy on evened after 500           0.502 (0.37 to 0.57)                            0.852 (0.85 to 0.86)       0
+  copy on evened after 1000          0.724 (0.63 to 0.81)                            0.847 (0.83 to 0.86)       0
+  copy on evened after 2000          0.930 (0.88 to 0.97)                            0.842 (0.83 to 0.85)       0
+  copy on evened after 3000          0.965 (0.93 to 0.99)                            0.833 (0.83 to 0.85)       0
+  copy on evened after 4000          0.982 (0.96 to 1.00)                            0.834 (0.82 to 0.85)       0
+  copy on no-lamp after 500          0.604 (0.50 to 0.71)                            0.500 (0.50 to 0.50)       0
+  copy on no-lamp after 1000         0.903 (0.73 to 0.97)                            0.500 (0.50 to 0.50)       0
+  copy on no-lamp after 2000         0.999 (1.00 to 1.00)                            0.500 (0.50 to 0.50)       0
+  copy on no-lamp after 3000         1.000 (1.00 to 1.00)                            0.501 (0.50 to 0.51)       0
+  copy on no-lamp after 4000         1.000 (1.00 to 1.00)                            0.502 (0.50 to 0.51)       0
+
+DIFFERENCES, weave, 10 labels each
+  (a) evened-out minus brightness: 1000 steps +0.354 [+0.275, +0.432], 4000 steps +0.029 [+0.019, +0.039]
+  (a2) first scored step with 0.6 or more: brightness [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000] evened-out [1000, 500, 500, 500, 500, 500, 500, 500, 500, 1000]
+  (b) raw patches, 1000 steps: words minus pixels +0.252 [+0.159, +0.344] | words minus word counts +0.107 [+0.047, +0.167]
+  (b) raw patches, 4000 steps: words minus pixels +0.009 [-0.010, +0.029] | words minus word counts +0.353 [+0.339, +0.367]
+  (b) evened patches, 1000 steps: words minus pixels +0.139 [+0.084, +0.194] | words minus word counts +0.235 [+0.225, +0.245]
+  (b) evened patches, 4000 steps: words minus pixels +0.000 [-0.006, +0.007] | words minus word counts +0.260 [+0.252, +0.267]
+
+AGAINST THE HAND-MADE RULE (stripe strengths, no network), weave, 10 labels each
+  words-evened minus rule: 500: +0.023 [+0.002, +0.044], 1000: +0.088 [+0.081, +0.096], 2000: +0.105 [+0.097, +0.113], 3000: +0.110 [+0.101, +0.118], 4000: +0.113 [+0.108, +0.119] | mean first above the rule: 500
+  evened       minus rule: 500: -0.216 [-0.250, -0.183], 1000: -0.051 [-0.110, +0.008], 2000: +0.096 [+0.086, +0.107], 3000: +0.108 [+0.099, +0.117], 4000: +0.113 [+0.108, +0.118] | mean first above the rule: 2000
+  words-raw    minus rule: 500: -0.367 [-0.440, -0.295], 1000: -0.153 [-0.211, -0.095], 2000: +0.079 [+0.063, +0.096], 3000: +0.087 [+0.069, +0.104], 4000: +0.093 [+0.078, +0.109] | mean first above the rule: 2000
+  raw          minus rule: 500: -0.752 [-0.755, -0.748], 1000: -0.405 [-0.462, -0.347], 2000: -0.066 [-0.098, -0.035], 3000: +0.045 [+0.029, +0.061], 4000: +0.084 [+0.074, +0.094] | mean first above the rule: 3000
+  copy         minus rule: 500: -0.753 [-0.757, -0.749], 1000: -0.748 [-0.753, -0.743], 2000: -0.639 [-0.711, -0.566], 3000: -0.404 [-0.552, -0.255], 4000: -0.222 [-0.359, -0.085] | mean first above the rule: None
+
+FEATURES OF A SLOW COPY, minus an untrained encoder on the same pictures
+    500 steps: mats 0.129, gain -0.011 [-0.018, -0.005]; no-lamp 0.604, gain +0.035 [-0.006, +0.076]; evened 0.502, gain -0.032 [-0.076, +0.011]; gain without lamp minus gain on mats +0.046 [+0.006, +0.086]
+   1000 steps: mats 0.134, gain -0.006 [-0.012, -0.000]; no-lamp 0.903, gain +0.335 [+0.283, +0.387]; evened 0.724, gain +0.190 [+0.142, +0.238]; gain without lamp minus gain on mats +0.341 [+0.293, +0.389]
+   2000 steps: mats 0.243, gain +0.103 [+0.031, +0.175]; no-lamp 0.999, gain +0.430 [+0.410, +0.450]; evened 0.930, gain +0.395 [+0.375, +0.416]; gain without lamp minus gain on mats +0.327 [+0.242, +0.412]
+   3000 steps: mats 0.479, gain +0.338 [+0.188, +0.488]; no-lamp 1.000, gain +0.431 [+0.411, +0.451]; evened 0.965, gain +0.431 [+0.415, +0.447]; gain without lamp minus gain on mats +0.093 [-0.067, +0.252]
+   4000 steps: mats 0.660, gain +0.520 [+0.382, +0.657]; no-lamp 1.000, gain +0.431 [+0.411, +0.451]; evened 0.982, gain +0.448 [+0.432, +0.463]; gain without lamp minus gain on mats -0.089 [-0.235, +0.058]
+  spread of the asked-for features between pictures at one place (0 = collapse), smallest and largest over all networks and steps: 0.26 0.78
+
+SHARE HIDDEN, asked for evened-out patches
+  25%: 500: 0.604, 1000: 0.802, 2000: 0.941, 3000: 0.988, 4000: 0.994 | minus 50% hidden: 1000 steps -0.030 [-0.068, +0.009], 4000 steps -0.001 [-0.005, +0.004]
+  50%: 500: 0.666, 1000: 0.831, 2000: 0.978, 3000: 0.990, 4000: 0.995
+  75%: 500: 0.629, 1000: 0.753, 2000: 0.883, 3000: 0.920, 4000: 0.963 | minus 50% hidden: 1000 steps -0.078 [-0.121, -0.035], 4000 steps -0.032 [-0.063, -0.001]
+  asked for brightness, 75% minus 50% hidden: 500: -0.000 [-0.003, +0.002], 1000: -0.339 [-0.393, -0.284], 2000: -0.357 [-0.417, -0.298], 3000: -0.238 [-0.259, -0.218], 4000: -0.187 [-0.210, -0.164]
+
+INSIDE THE ANSWERS, share of lamp and of weave (0 missing, 1 full strength), mean of ten networks
+  evened  after   500: lamp 0.57, weave 0.25, miss 0.860 (grey 0.937)
+  evened  after  1000: lamp 0.62, weave 0.51, miss 0.791 (grey 0.937)
+  evened  after  2000: lamp 0.66, weave 0.73, miss 0.728 (grey 0.937)
+  evened  after  3000: lamp 0.68, weave 0.80, miss 0.709 (grey 0.937)
+  evened  after  4000: lamp 0.71, weave 0.82, miss 0.702 (grey 0.937)
+  raw     after   500: lamp 0.95, weave -0.01, miss 0.472 (grey 0.997)
+  raw     after  1000: lamp 0.97, weave 0.09, miss 0.452 (grey 0.997)
+  raw     after  2000: lamp 0.95, weave 0.57, miss 0.381 (grey 0.997)
+  raw     after  3000: lamp 0.97, weave 0.73, miss 0.353 (grey 0.997)
+  raw     after  4000: lamp 0.97, weave 0.78, miss 0.345 (grey 0.997)
+
+READ OR TUNE, encoders after 1,000 steps, the same 80 labels
+  scratch  read 0.135, tuned 0.604 [0.67, 0.61, 0.61, 0.57, 0.66, 0.52, 0.59, 0.58, 0.56, 0.66] settings [[0.002, 1200], [0.002, 600], [0.002, 600], [0.0005, 1200], [0.001, 1200], [0.002, 600], [0.001, 600], [0.002, 1200], [0.002, 600], [0.002, 600]] | at the edge of the three rates: 8 of 10 | validation, best rate: 600 steps 0.600, 1200 steps 0.600 | later minus earlier -0.001 [-0.005, +0.004]
+  raw      read 0.496, tuned 0.657 [0.58, 0.67, 0.69, 0.6, 0.69, 0.76, 0.56, 0.69, 0.69, 0.64] settings [[0.002, 1200], [0.001, 600], [0.002, 1200], [0.0005, 1200], [0.002, 1200], [0.001, 1200], [0.0005, 1200], [0.002, 1200], [0.002, 1200], [0.002, 600]] | at the edge of the three rates: 8 of 10 | validation, best rate: 600 steps 0.663, 1200 steps 0.667 | later minus earlier +0.005 [-0.001, +0.011]
+  evened   read 0.824, tuned 0.876 [0.83, 0.91, 0.84, 0.9, 0.95, 0.88, 0.83, 0.9, 0.91, 0.81] settings [[0.002, 1200], [0.002, 600], [0.001, 600], [0.001, 1200], [0.002, 1200], [0.001, 1200], [0.0005, 600], [0.002, 600], [0.002, 1200], [0.002, 600]] | at the edge of the three rates: 7 of 10 | validation, best rate: 600 steps 0.878, 1200 steps 0.880 | later minus earlier +0.002 [-0.003, +0.008]
+  copy     read 0.138, tuned 0.407 [0.38, 0.42, 0.5, 0.37, 0.34, 0.33, 0.41, 0.49, 0.42, 0.4] settings [[0.002, 1200], [0.002, 1200], [0.002, 1200], [0.002, 600], [0.0005, 1200], [0.001, 1200], [0.002, 1200], [0.0005, 600], [0.002, 1200], [0.002, 1200]] | at the edge of the three rates: 9 of 10 | validation, best rate: 600 steps 0.401, 1200 steps 0.410 | later minus earlier +0.008 [+0.003, +0.014]
+  scratch tuned minus the hand-made rule -0.278 [-0.313, -0.244]
+  raw tuned minus the hand-made rule -0.225 [-0.269, -0.181]
+  evened tuned minus the hand-made rule -0.006 [-0.040, +0.029]
+  copy tuned minus the hand-made rule -0.475 [-0.512, -0.437]
+  raw minus untrained start, tuned +0.054 [-0.013, +0.120]
+  evened minus untrained start, tuned +0.273 [+0.219, +0.327]
+  copy minus untrained start, tuned -0.196 [-0.250, -0.143]

@@ -1,0 +1,23 @@
+two rides, step size 0.1
+  slopes (-4.00, 0.00) (-2.00, -2.00)  product 8.0
+  ride 2 after a step on ride 1: 2.00 -> 1.28, change -0.72, predicted -0.80
+  walks (5.60, 1.60) (5.80, 2.00)  mean (5.70, 1.80)  formula (5.70, 1.80)
+three lines: rests at 1 steps (3.33, -0.67), 2 steps (3.36, -0.64), 5 steps (3.42, -0.58), 200 steps (3.50, -0.50)
+training on the formula instead of the walk, 1,500 outer steps: runs that end worse than drawing nothing
+  step size 0.01: 10 of 10; with the real walk 0 of 10
+  step size 0.002: 10 of 10; with the real walk 0 of 10
+tanh networks trained with joint, a walk of 2 steps: error of the prediction, median of ten runs (lowest to highest)
+  step size 0.01     joint slope only 0.442 (0.354 to 1.048)   with the agreement term 0.255 (0.112 to 0.705)   closer in 10 of 10
+  step size 0.005    joint slope only 0.205 (0.155 to 0.365)   with the agreement term 0.063 (0.026 to 0.134)   closer in 10 of 10
+  step size 0.0025   joint slope only 0.096 (0.073 to 0.158)   with the agreement term 0.016 (0.006 to 0.029)   closer in 10 of 10
+  step size 0.00125  joint slope only 0.046 (0.035 to 0.076)   with the agreement term 0.004 (0.002 to 0.007)   closer in 10 of 10
+tanh networks trained with joint, a walk of 3 steps: error of the prediction, median of ten runs (lowest to highest)
+  step size 0.01     joint slope only 0.727 (0.465 to 1.143)   with the agreement term 0.648 (0.387 to 1.528)   closer in 5 of 10
+  step size 0.005    joint slope only 0.336 (0.265 to 0.520)   with the agreement term 0.171 (0.091 to 0.379)   closer in 10 of 10
+  step size 0.0025   joint slope only 0.163 (0.146 to 0.263)   with the agreement term 0.042 (0.021 to 0.095)   closer in 10 of 10
+  step size 0.00125  joint slope only 0.083 (0.072 to 0.143)   with the agreement term 0.010 (0.005 to 0.023)   closer in 10 of 10
+tanh networks trained with reptile2, a walk of 2 steps: error of the prediction, median of ten runs (lowest to highest)
+  step size 0.01     joint slope only 0.603 (0.395 to 1.157)   with the agreement term 0.755 (0.354 to 3.715)   closer in 4 of 10
+  step size 0.005    joint slope only 0.281 (0.193 to 0.638)   with the agreement term 0.194 (0.093 to 1.304)   closer in 8 of 10
+  step size 0.0025   joint slope only 0.148 (0.092 to 0.301)   with the agreement term 0.049 (0.024 to 0.358)   closer in 9 of 10
+  step size 0.00125  joint slope only 0.078 (0.044 to 0.178)   with the agreement term 0.012 (0.006 to 0.081)   closer in 10 of 10

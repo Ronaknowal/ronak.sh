@@ -1,0 +1,27 @@
+1. Adding misses a product
+   best rule a s + b x + c: (0.5, 0.5, -0.25)  answers (-0.25, 0.25, 0.25, 0.75)  wanted (0, 0, 0, 1)
+   mean square miss 0.0625   without the paper 0.1250
+2. Bends come close: product from two squares, each square made of k straight pieces
+   k =  2: largest miss 0.2500   1/k^2 = 0.2500
+   k =  4: largest miss 0.0625   1/k^2 = 0.0625
+   k =  8: largest miss 0.0156   1/k^2 = 0.0156
+   k = 10: largest miss 0.0100   1/k^2 = 0.0100
+   k = 16: largest miss 0.0039   1/k^2 = 0.0039
+3. Far outside, a bent net with the paper joined gives every paper the same slope
+   between 1 and 2: paper -1: -0.355  paper  0: -3.672  paper  1: -3.722
+   between 100 and 101: paper -1: 0.631  paper  0: 0.631  paper  1: 0.631
+   between 10000 and 10001: paper -1: 0.631  paper  0: 0.631  paper  1: 0.631
+4. A scale on a hidden unit can mix the inks
+   scale 0 on the third unit: table [[1.0, 0.0], [0.0, 1.0]]
+   scale -0.5 on the third unit: table [[1.0, -0.5], [0.0, 1.0]]
+5. Two steps through a written weight, step size .1
+   paper  1: written w = 1, ink 2, wish 3, slope for w -2, for a -2, for b -2 -> a = 0.2, b = 1.2
+   paper -1: written w = 1, ink 2, wish 1, slope for w 2, for a -2, for b 2 -> a = 0.4, b = 1
+6. Counting for a net 1-40-40-1, writer 16-32-32-outputs
+   the net itself 1761  hidden part of the writer 1600
+   everything         outputs  1761   last layer  58113   all trained weights  59713
+   two thin tables    outputs   243   last layer   8019   all trained weights  11380
+   scales and shifts  outputs   160   last layer   5280   all trained weights   8641
+   chunks of 60       outputs    60   last layer   1980   all trained weights   4076
+7. Weights written from slopes (MetaNet's idea with one number)
+   slope -2, written fast weight 0.4; next colour x = 1: slow path 1 + fast path 0.4 = 1.4

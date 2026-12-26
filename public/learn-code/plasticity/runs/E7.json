@@ -1,0 +1,112 @@
+{
+ "cells": [
+  {
+   "arm": "none",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "limit",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "refit",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "refit",
+   "block": 1,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.0,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.02,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "threshold": 0.4,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.25,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.25,
+   "sine": 1.0,
+   "sine_days": 8.0,
+   "drift": 0.0
+  }
+ ],
+ "runs": 200,
+ "seed": 20700
+}

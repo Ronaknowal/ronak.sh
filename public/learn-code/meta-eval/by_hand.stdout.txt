@@ -1,0 +1,7 @@
+without adapting: typical miss 4.24
+cold days never differed
+  1 note(s): cold day 4.80, warm day 4.80, typical miss 3.50, surprise 3.20
+  2 note(s): cold day 2.67, warm day 2.66, typical miss 3.01, surprise 8.87
+both may differ
+  1 note(s): cold day 5.33, warm day 2.67, typical miss 1.94, surprise 1.78
+  2 note(s): cold day 4.97, warm day 0.83, typical miss 0.94, surprise 2.76

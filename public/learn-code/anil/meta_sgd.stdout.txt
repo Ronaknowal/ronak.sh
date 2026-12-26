@@ -1,0 +1,5 @@
+common      learned steps    0  blocks that move 4  steps receive a slope: -
+head only   learned steps    0  blocks that move 2  steps receive a slope: -
+per block   learned steps    4  blocks that move 4  steps receive a slope: True
+per number  learned steps  121  blocks that move 4  steps receive a slope: True
+numbers in the model: 121

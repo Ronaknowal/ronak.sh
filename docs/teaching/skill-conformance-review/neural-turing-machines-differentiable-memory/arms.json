@@ -1,0 +1,101 @@
+{
+ "copy": [
+  [
+   "NTM",
+   "copy",
+   "ntm",
+   2500
+  ],
+  [
+   "LSTM",
+   "copy",
+   "lstm-192",
+   2500
+  ],
+  [
+   "LSTM, three times the steps",
+   "copy",
+   "lstm-192",
+   7500
+  ],
+  [
+   "attention, ordinary positions",
+   "copy",
+   "attention-ordinary",
+   2500
+  ],
+  [
+   "attention, rotary positions",
+   "copy",
+   "attention-rotary",
+   2500
+  ],
+  [
+   "plain tape",
+   "copy",
+   "tape",
+   2500
+  ],
+  [
+   "attention, restarted count",
+   "copy",
+   "attention-restart-32",
+   2500
+  ]
+ ],
+ "lookup": [
+  [
+   "NTM",
+   "lookup",
+   "ntm",
+   2500
+  ],
+  [
+   "NTM, better start",
+   "lookup",
+   "ntm-both-starts",
+   2500
+  ],
+  [
+   "plain tape, better start",
+   "lookup",
+   "tape-open-reading",
+   2500
+  ],
+  [
+   "DNC",
+   "lookup",
+   "dnc",
+   2500
+  ],
+  [
+   "attention without positions",
+   "lookup",
+   "attention-none",
+   2500
+  ]
+ ],
+ "traceRuns": [
+  {
+   "id": "solved",
+   "name": "solved"
+  },
+  {
+   "id": "lost",
+   "name": "forgot it"
+  },
+  {
+   "id": "half",
+   "name": "forgot it earlier"
+  },
+  {
+   "id": "empty",
+   "name": "empty slip"
+  }
+ ],
+ "losses": {
+  "solved": 200,
+  "lost": 204,
+  "half": 201
+ }
+}

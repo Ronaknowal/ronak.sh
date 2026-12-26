@@ -1,0 +1,4 @@
+second rounds: share [0.446, 0.443, 0.0] and always the drink of the first
+the usual: chance that the right drink stands on the list by luck [0.669, 0.658, 0.644]
+network: no guess depends on that order or a later one
+race: first slopes in the ratio p times C; belief: average of the next forecasts equals today's

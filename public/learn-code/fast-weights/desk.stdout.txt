@@ -1,0 +1,26 @@
+Each singer at a microphone of their own
+[[2. 0.]
+ [0. 3.]
+ [1. 1.]]
+Ines [2. 0. 1.]  Raj [0. 3. 1.]  both [2. 3. 2.]
+
+Raj also reaches the first microphone
+[[2.  0. ]
+ [1.8 2.4]
+ [1.6 0.8]]
+Ines [2.  1.8 1.6]  Raj [1.2 3.  1.6]  likeness 0.6
+
+Correcting
+error for Raj [-1.2  3.   0.4]
+[[ 1.28 -0.96]
+ [ 1.8   2.4 ]
+ [ 1.24  0.32]]
+Ines [1.28 1.8  1.24]  Raj [-0.  3.  1.]
+lap 2: squared error for Ines before her turn 3.8160
+lap 3: squared error for Ines before her turn 0.4946
+lap 4: squared error for Ines before her turn 0.0641
+lap 5: squared error for Ines before her turn 0.0083
+
+Is a weight matrix the same thing as attention without softmax?
+largest difference, matrix and list: 7.1e-15
+largest difference, matrix and softmax: 38.0

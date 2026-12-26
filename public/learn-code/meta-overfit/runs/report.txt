@@ -1,0 +1,256 @@
+
+== 0|10 | worlds 12
+average, straight                    new  49.6  chosen inside  49.6  trust inside [0. 0.]
+examples alone, straight             new  24.1  chosen inside  24.1  trust inside [1. 1.]
+pull, straight                       new  21.5  chosen inside  22.1  trust inside [0.83 0.77]
+look alone, straight                 new  49.6  chosen inside  50.6  trust inside [0. 0.]
+look alone, squares                  new  49.7  chosen inside  50.8  trust inside [0. 0.]
+look + trust, straight               new  21.5  chosen inside  22.2  trust inside [0.84 0.78]
+look + trust, squares                new  21.5  chosen inside  22.2  trust inside [0.83 0.77]
+list                                 new  28.8
+exact best                           new  21.0
+exact trust [0.8421052631578947, 0.6666666666666666]
+reader                               new  35.3  past  18.3  taken away  52.2  training  21.1  reaction [0.49 0.2 ]
+reader, imagined scales              new  26.6  past  19.6  taken away  52.9  training  21.9  reaction [0.89 0.66]
+reader, extra decay on the look      new  27.8  past  20.8  taken away  51.2  training  21.1  reaction [0.72 0.52]
+start and step                       new  26.4  past  25.0  taken away  48.1  training  28.1  reaction [0.51 0.5 ]
+start and step, imagined scales      new  22.8  past  18.6  taken away  50.2  training  22.0  reaction [0.88 0.68]
+start and step, held-out scales      new  24.2  past  19.3  taken away  50.9  training  23.0  reaction [0.85 0.69]
+no look                              new  25.9  past  20.2  taken away  50.1  training  21.3  reaction [0.76 0.48]
+plain network                        new  47.6  past  44.1  taken away  47.6  training  45.4  reaction [0. 0.]
+reader, untouched                    new  69.4  past  18.3  taken away  69.7  training   0.8  reaction [-0.01 -0.17]
+start and step, untouched            new  87.2  past  18.9  taken away  75.4  training   0.5  reaction [-0.33 -0.33]
+no look, untouched                   new  33.7  past  21.6  taken away  52.8  training  15.2  reaction [0.65 0.4 ]
+reader, untrained                    new  47.5  past  47.7  taken away  47.5  training  49.0  reaction [ 0. -0.]
+start and step, untrained            new  26.6  past  26.7  taken away  48.1  training  29.7  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  26.6  past  19.6  taken away  52.9  training  21.9  reaction [0.89 0.66]
+look + trust (straight) minus start and step, imagined scales:  -1.32 +- 0.75
+look + trust (squares) minus start and step, imagined scales:  -1.32 +- 0.75
+
+== 0|40 | worlds 12
+average, straight                    new  47.5  chosen inside  47.5  trust inside [0. 0.]
+examples alone, straight             new  24.3  chosen inside  24.3  trust inside [1. 1.]
+pull, straight                       new  21.4  chosen inside  21.6  trust inside [0.81 0.74]
+look alone, straight                 new  47.5  chosen inside  47.7  trust inside [0. 0.]
+look alone, squares                  new  47.6  chosen inside  48.0  trust inside [0. 0.]
+look + trust, straight               new  21.4  chosen inside  21.8  trust inside [0.81 0.74]
+look + trust, squares                new  21.4  chosen inside  21.8  trust inside [0.8  0.73]
+list                                 new  23.2
+exact best                           new  21.1
+exact trust [0.8421052631578947, 0.6666666666666666]
+reader                               new  25.2  past  20.6  taken away  48.7  training  24.3  reaction [0.73 0.48]
+reader, imagined scales              new  23.1  past  22.2  taken away  48.2  training  26.7  reaction [0.92 0.7 ]
+reader, extra decay on the look      new  23.1  past  21.5  taken away  47.7  training  25.2  reaction [0.76 0.57]
+start and step                       new  22.2  past  21.0  taken away  47.6  training  25.5  reaction [0.8  0.57]
+start and step, imagined scales      new  21.8  past  20.8  taken away  47.7  training  25.5  reaction [0.84 0.66]
+start and step, held-out scales      new  22.2  past  21.4  taken away  47.6  training  26.0  reaction [0.82 0.68]
+no look                              new  22.5  past  21.7  taken away  47.6  training  25.7  reaction [0.78 0.56]
+plain network                        new  47.1  past  44.0  taken away  47.1  training  45.7  reaction [0. 0.]
+reader, untouched                    new  55.8  past  17.3  taken away  60.6  training   2.1  reaction [ 0.18 -0.07]
+start and step, untouched            new  81.5  past  18.6  taken away  69.7  training   1.1  reaction [-0.33 -0.33]
+no look, untouched                   new  24.6  past  22.4  taken away  47.9  training  24.8  reaction [0.77 0.56]
+reader, untrained                    new  46.9  past  45.2  taken away  47.0  training  47.0  reaction [0. 0.]
+start and step, untrained            new  26.4  past  26.1  taken away  47.1  training  29.7  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  22.9  past  22.3  taken away  48.1  training  26.3  reaction [0.88 0.74]
+look + trust (straight) minus start and step, imagined scales:  -0.41 +- 0.26
+look + trust (squares) minus start and step, imagined scales:  -0.40 +- 0.27
+
+== 0|200 | worlds 12
+average, straight                    new  47.3  chosen inside  47.3  trust inside [0. 0.]
+examples alone, straight             new  24.6  chosen inside  24.6  trust inside [1. 1.]
+pull, straight                       new  21.7  chosen inside  21.8  trust inside [0.82 0.76]
+look alone, straight                 new  47.4  chosen inside  47.4  trust inside [0. 0.]
+look alone, squares                  new  47.6  chosen inside  47.6  trust inside [0. 0.]
+look + trust, straight               new  21.7  chosen inside  21.8  trust inside [0.82 0.76]
+look + trust, squares                new  21.7  chosen inside  21.8  trust inside [0.82 0.76]
+list                                 new  21.9
+exact best                           new  21.5
+exact trust [0.8421052631578947, 0.6666666666666666]
+reader                               new  22.5  past  21.6  taken away  47.6  training  25.9  reaction [0.79 0.61]
+reader, imagined scales              new  22.7  past  21.9  taken away  47.7  training  26.5  reaction [0.83 0.68]
+reader, extra decay on the look      new  22.5  past  21.7  taken away  47.4  training  26.3  reaction [0.8  0.65]
+start and step                       new  21.5  past  21.1  taken away  47.3  training  25.8  reaction [0.83 0.67]
+start and step, imagined scales      new  21.6  past  21.1  taken away  47.4  training  25.7  reaction [0.84 0.68]
+start and step, held-out scales      new  21.6  past  21.1  taken away  47.4  training  25.8  reaction [0.84 0.68]
+no look                              new  22.1  past  21.5  taken away  47.4  training  26.0  reaction [0.79 0.63]
+plain network                        new  47.3  past  46.8  taken away  47.3  training  48.8  reaction [0. 0.]
+reader, untouched                    new  38.6  past  16.6  taken away  53.1  training  12.8  reaction [0.48 0.28]
+start and step, untouched            new  62.1  past  16.7  taken away  61.9  training  10.9  reaction [ 0.18 -0.3 ]
+no look, untouched                   new  22.7  past  21.9  taken away  47.4  training  26.0  reaction [0.81 0.66]
+reader, untrained                    new  47.2  past  47.1  taken away  47.2  training  49.0  reaction [-0.    0.01]
+start and step, untrained            new  26.8  past  26.4  taken away  47.3  training  30.2  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  23.1  past  22.7  taken away  47.7  training  27.1  reaction [0.91 0.78]
+look + trust (straight) minus start and step, imagined scales:   0.17 +- 0.07
+look + trust (squares) minus start and step, imagined scales:   0.19 +- 0.06
+
+== 0.5|40 | worlds 12
+average, straight                    new  47.2  chosen inside  47.2  trust inside [0. 0.]
+examples alone, straight             new  24.3  chosen inside  24.3  trust inside [1. 1.]
+pull, straight                       new  21.4  chosen inside  21.7  trust inside [0.8  0.73]
+look alone, straight                 new  37.6  chosen inside  38.3  trust inside [0. 0.]
+look alone, squares                  new  45.1  chosen inside  46.2  trust inside [0. 0.]
+look + trust, straight               new  20.0  chosen inside  20.6  trust inside [0.73 0.65]
+look + trust, squares                new  21.2  chosen inside  21.7  trust inside [0.77 0.69]
+list                                 new  23.0
+exact best                           new  19.0
+exact trust [0.7272727272727273, 0.5]
+reader                               new  23.5  past  19.4  taken away  39.9  training  23.2  reaction [0.58 0.29]
+reader, imagined scales              new  21.5  past  19.5  taken away  41.6  training  23.8  reaction [0.77 0.51]
+reader, extra decay on the look      new  21.5  past  19.5  taken away  42.8  training  23.5  reaction [0.71 0.46]
+start and step                       new  21.4  past  19.4  taken away  42.6  training  23.5  reaction [0.63 0.48]
+start and step, imagined scales      new  20.3  past  19.2  taken away  43.4  training  24.0  reaction [0.8  0.57]
+start and step, held-out scales      new  21.2  past  19.9  taken away  43.1  training  24.2  reaction [0.72 0.56]
+no look                              new  22.5  past  21.8  taken away  47.5  training  25.5  reaction [0.8  0.57]
+plain network                        new  38.6  past  29.9  taken away  38.6  training  31.6  reaction [0. 0.]
+reader, untouched                    new  49.6  past  17.6  taken away  47.5  training   1.7  reaction [-0.03 -0.19]
+start and step, untouched            new  60.5  past  18.6  taken away  52.4  training   1.0  reaction [-0.33 -0.33]
+no look, untouched                   new  24.1  past  22.0  taken away  47.9  training  24.2  reaction [0.8  0.58]
+reader, untrained                    new  46.8  past  46.7  taken away  46.9  training  48.4  reaction [ 0. -0.]
+start and step, untrained            new  26.3  past  26.6  taken away  46.9  training  30.0  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  22.1  past  21.5  taken away  43.5  training  26.1  reaction [0.9  0.68]
+look + trust (straight) minus start and step, imagined scales:  -0.23 +- 0.10
+look + trust (squares) minus start and step, imagined scales:   0.97 +- 0.30
+
+== 1|10 | worlds 12
+average, straight                    new  50.2  chosen inside  50.2  trust inside [0. 0.]
+examples alone, straight             new  24.1  chosen inside  24.1  trust inside [1. 1.]
+pull, straight                       new  21.6  chosen inside  22.5  trust inside [0.84 0.79]
+look alone, straight                 new  34.5  chosen inside  34.7  trust inside [0. 0.]
+look alone, squares                  new  47.6  chosen inside  48.5  trust inside [0. 0.]
+look + trust, straight               new  19.9  chosen inside  21.0  trust inside [0.75 0.69]
+look + trust, squares                new  21.5  chosen inside  22.4  trust inside [0.83 0.78]
+list                                 new  28.7
+exact best                           new   0.0
+exact trust [0.0, 0.0]
+reader                               new  28.1  past  17.2  taken away  40.0  training  20.7  reaction [0.36 0.19]
+reader, imagined scales              new  21.4  past  18.5  taken away  44.0  training  20.5  reaction [0.82 0.62]
+reader, extra decay on the look      new  26.3  past  19.4  taken away  49.0  training  22.7  reaction [0.6  0.48]
+start and step                       new  20.4  past  13.3  taken away  37.8  training  17.3  reaction [0.5  0.47]
+start and step, imagined scales      new  19.3  past  16.3  taken away  41.4  training  19.7  reaction [0.71 0.63]
+start and step, held-out scales      new  21.9  past  16.5  taken away  42.8  training  22.1  reaction [0.63 0.61]
+no look                              new  26.3  past  20.7  taken away  52.8  training  24.4  reaction [0.7  0.56]
+plain network                        new  31.7  past  12.3  taken away  31.7  training  10.6  reaction [0. 0.]
+reader, untouched                    new  38.7  past  18.4  taken away  33.6  training   0.7  reaction [-0.11 -0.2 ]
+start and step, untouched            new  44.2  past  18.8  taken away  36.8  training   0.4  reaction [-0.33 -0.33]
+no look, untouched                   new  33.8  past  23.9  taken away  53.9  training  15.0  reaction [0.62 0.49]
+reader, untrained                    new  46.8  past  46.6  taken away  46.7  training  50.5  reaction [-0. -0.]
+start and step, untrained            new  26.2  past  25.7  taken away  47.6  training  30.5  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  22.3  past  18.4  taken away  45.8  training  21.3  reaction [0.86 0.62]
+look + trust (straight) minus start and step, imagined scales:   0.66 +- 1.11
+look + trust (squares) minus start and step, imagined scales:   2.18 +- 0.49
+
+== 1|40 | worlds 12
+average, straight                    new  47.2  chosen inside  47.2  trust inside [0. 0.]
+examples alone, straight             new  24.3  chosen inside  24.3  trust inside [1. 1.]
+pull, straight                       new  21.4  chosen inside  21.8  trust inside [0.77 0.7 ]
+look alone, straight                 new   8.6  chosen inside   8.8  trust inside [0. 0.]
+look alone, squares                  new  36.1  chosen inside  36.4  trust inside [0. 0.]
+look + trust, straight               new   8.1  chosen inside   8.8  trust inside [0.14 0.1 ]
+look + trust, squares                new  20.0  chosen inside  20.3  trust inside [0.72 0.64]
+list                                 new  23.0
+exact best                           new   0.0
+exact trust [0.0, 0.0]
+reader                               new  10.7  past   8.6  taken away  10.5  training  11.8  reaction [-0.04 -0.05]
+reader, imagined scales              new  12.2  past  10.2  taken away  17.1  training  15.8  reaction [0.33 0.14]
+reader, extra decay on the look      new  11.0  past   9.1  taken away  14.1  training  14.4  reaction [0.18 0.08]
+start and step                       new  11.8  past   8.9  taken away  11.8  training  13.7  reaction [-0.  0.]
+start and step, imagined scales      new  10.8  past   9.4  taken away  18.4  training  15.4  reaction [0.33 0.11]
+start and step, held-out scales      new  11.9  past  10.0  taken away  16.2  training  15.5  reaction [0.2  0.19]
+no look                              new  22.6  past  20.8  taken away  47.5  training  25.0  reaction [0.8  0.62]
+plain network                        new  10.0  past   7.7  taken away  10.0  training  12.2  reaction [0. 0.]
+reader, untouched                    new  21.1  past  17.9  taken away  20.3  training   1.4  reaction [-0.2  -0.23]
+start and step, untouched            new  24.4  past  18.6  taken away  23.1  training   0.9  reaction [-0.33 -0.33]
+no look, untouched                   new  24.4  past  21.4  taken away  47.7  training  23.7  reaction [0.78 0.6 ]
+reader, untrained                    new  46.9  past  46.3  taken away  46.8  training  48.3  reaction [-0. -0.]
+start and step, untrained            new  26.4  past  26.5  taken away  47.0  training  29.9  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  20.6  past  20.5  taken away  36.0  training  25.3  reaction [0.88 0.63]
+look + trust (straight) minus start and step, held-out scales:  -3.77 +- 1.02
+look + trust (squares) minus start and step, held-out scales:   8.12 +- 1.10
+
+== 1|200 | worlds 12
+average, straight                    new  47.1  chosen inside  47.1  trust inside [0. 0.]
+examples alone, straight             new  24.6  chosen inside  24.6  trust inside [1. 1.]
+pull, straight                       new  21.7  chosen inside  21.8  trust inside [0.8  0.73]
+look alone, straight                 new   3.3  chosen inside   3.4  trust inside [0. 0.]
+look alone, squares                  new  12.2  chosen inside  12.4  trust inside [0. 0.]
+look + trust, straight               new   3.3  chosen inside   3.4  trust inside [0.03 0.02]
+look + trust, squares                new  11.0  chosen inside  11.2  trust inside [0.26 0.19]
+list                                 new  21.5
+exact best                           new   0.0
+exact trust [0.0, 0.0]
+reader                               new   5.6  past   5.4  taken away   5.8  training  14.3  reaction [0.04 0.04]
+reader, imagined scales              new   9.2  past   9.0  taken away  13.9  training  16.3  reaction [0.3  0.15]
+reader, extra decay on the look      new   6.7  past   6.5  taken away   7.1  training  14.8  reaction [0.07 0.03]
+start and step                       new   4.8  past   4.8  taken away   5.1  training  14.2  reaction [ 0.02 -0.  ]
+start and step, imagined scales      new   8.7  past   8.5  taken away  17.0  training  16.1  reaction [0.36 0.17]
+start and step, held-out scales      new   7.1  past   7.0  taken away   8.3  training  14.8  reaction [0.09 0.05]
+no look                              new  22.0  past  21.8  taken away  47.2  training  25.9  reaction [0.8 0.6]
+plain network                        new   4.9  past   4.8  taken away   4.9  training  14.1  reaction [0. 0.]
+reader, untouched                    new  19.0  past  16.4  taken away  19.8  training   3.6  reaction [-0.21 -0.24]
+start and step, untouched            new  23.2  past  18.0  taken away  23.7  training   1.9  reaction [-0.32 -0.33]
+no look, untouched                   new  21.9  past  21.5  taken away  47.1  training  25.5  reaction [0.82 0.64]
+reader, untrained                    new  47.0  past  47.5  taken away  46.9  training  49.4  reaction [-0.  0.]
+start and step, untrained            new  26.6  past  26.7  taken away  47.1  training  30.0  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  19.7  past  19.7  taken away  35.7  training  24.5  reaction [0.85 0.65]
+look + trust (straight) minus start and step:  -1.51 +- 0.35
+look + trust (squares) minus start and step:   6.15 +- 0.56
+
+== 1|200|curved | worlds 12
+average, straight                    new  46.9  chosen inside  46.9  trust inside [0. 0.]
+examples alone, straight             new  24.6  chosen inside  24.6  trust inside [1. 1.]
+pull, straight                       new  21.7  chosen inside  21.7  trust inside [0.83 0.77]
+look alone, straight                 new  47.2  chosen inside  46.9  trust inside [0. 0.]
+look alone, squares                  new  12.5  chosen inside  12.4  trust inside [0. 0.]
+look + trust, straight               new  21.7  chosen inside  21.8  trust inside [0.84 0.77]
+look + trust, squares                new  11.2  chosen inside  11.5  trust inside [0.31 0.23]
+list                                 new  19.1
+exact best                           new   0.0
+exact trust [0.0, 0.0]
+reader                               new  17.7  past  16.3  taken away  40.5  training  20.9  reaction [0.7  0.42]
+reader, imagined scales              new  19.4  past  18.5  taken away  45.4  training  22.8  reaction [0.81 0.53]
+reader, extra decay on the look      new  19.5  past  18.2  taken away  48.5  training  22.2  reaction [0.81 0.61]
+start and step                       new  19.3  past  17.8  taken away  42.2  training  22.5  reaction [0.84 0.21]
+start and step, imagined scales      new  18.3  past  17.3  taken away  41.2  training  22.2  reaction [0.84 0.23]
+start and step, held-out scales      new  16.4  past  15.2  taken away  31.6  training  20.4  reaction [0.54 0.36]
+no look                              new  19.7  past  18.7  taken away  48.4  training  22.9  reaction [0.84 0.59]
+plain network                        new  15.7  past  12.6  taken away  15.7  training  17.5  reaction [0. 0.]
+reader, untouched                    new  38.5  past  16.0  taken away  47.0  training   9.2  reaction [0.29 0.05]
+start and step, untouched            new  54.8  past  16.4  taken away  49.5  training   6.1  reaction [-0.1  -0.32]
+no look, untouched                   new  19.8  past  18.9  taken away  48.1  training  22.9  reaction [0.84 0.6 ]
+reader, untrained                    new  46.9  past  50.7  taken away  46.9  training  52.4  reaction [-0.  0.]
+start and step, untrained            new  26.6  past  28.0  taken away  46.9  training  31.3  reaction [0.5 0.5]
+reader, imagined scales as at ten    new  24.6  past  25.9  taken away  47.3  training  29.5  reaction [0.9  0.69]
+look + trust (straight) minus start and step, held-out scales:   5.31 +- 0.91
+look + trust (squares) minus start and step, held-out scales:  -5.17 +- 0.97
+
+Success lines
+1 reader new - past  51.07 +- 4.24 | reaction / held-out trust [-0.01 -0.22]
+2 no look, 10 minus 200 scales  11.02 +- 1.39 | reaction / held-out trust [0.77 0.51]
+3 reader new - past   0.23 +- 0.27 | reaction [0.04 0.04] | minus plain network   0.67 +- 0.28
+4 held-out scales minus start and step  -2.21 +- 1.56
+5 imagined scales as at ten minus reader  14.11 +- 0.90
+7 look + trust behind the best rule, 20 scales or more: at most 0.45 g at 30|0|20
+  trust below .2 at 0|10 0.0
+  trust below .2 at 0|20 0.0
+  trust below .2 at 0|40 0.0
+  trust below .2 at 0|200 0.0
+  trust below .2 at 0.25|10 0.0
+  trust below .2 at 0.25|20 0.0
+  trust below .2 at 0.25|40 0.0
+  trust below .2 at 0.25|200 0.0
+  trust below .2 at 0.5|10 0.0
+  trust below .2 at 0.5|20 0.0
+  trust below .2 at 0.5|40 0.0
+  trust below .2 at 0.5|200 0.0
+  trust below .2 at 0.75|10 0.0
+  trust below .2 at 0.75|20 0.0
+  trust below .2 at 0.75|40 0.0
+  trust below .2 at 0.75|200 0.0
+  trust below .2 at 0.9|10 0.01
+  trust below .2 at 0.9|20 0.0
+  trust below .2 at 0.9|40 0.02
+  trust below .2 at 0.9|200 0.0
+  trust below .2 at 1|10 0.01
+  trust below .2 at 1|20 0.06
+  trust below .2 at 1|40 0.64
+  trust below .2 at 1|200 1.0

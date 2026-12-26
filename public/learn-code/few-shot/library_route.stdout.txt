@@ -1,0 +1,3 @@
+scikit-learn 1.7.2
+NearestCentroid:          7500 of 7500 answers equal ours
+KNeighborsClassifier(1):  7500 of 7500 answers equal ours

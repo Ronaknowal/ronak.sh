@@ -1,0 +1,33 @@
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 2.8e-17
+   torch.func with vmap         largest gap to the first way 4.9e-17
+   first-order, per task        largest gap to the first way 1.3e-02
+cpu tasks  4 steps 1 loop, backward at the end    ms median     17.8 (15.2 to 19.5)  peak MiB nan
+cpu tasks  4 steps 1 loop, backward per task      ms median     18.9 (17.0 to 30.0)  peak MiB nan
+cpu tasks  4 steps 1 torch.func with vmap         ms median     16.8 (15.7 to 35.3)  peak MiB nan
+cpu tasks  4 steps 1 first-order, per task        ms median     11.9 (10.0 to 12.3)  peak MiB nan
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 1.7e-17
+   torch.func with vmap         largest gap to the first way 5.6e-17
+   first-order, per task        largest gap to the first way 6.9e-02
+cpu tasks  4 steps 5 loop, backward at the end    ms median     73.1 (66.5 to 78.4)  peak MiB nan
+cpu tasks  4 steps 5 loop, backward per task      ms median     66.8 (63.1 to 73.4)  peak MiB nan
+cpu tasks  4 steps 5 torch.func with vmap         ms median     66.8 (64.9 to 69.3)  peak MiB nan
+cpu tasks  4 steps 5 first-order, per task        ms median     36.1 (34.1 to 38.3)  peak MiB nan
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 5.6e-17
+   torch.func with vmap         largest gap to the first way 8.3e-17
+   first-order, per task        largest gap to the first way 9.7e-03
+cpu tasks 32 steps 1 loop, backward at the end    ms median    142.1 (130.2 to 148.9)  peak MiB nan
+cpu tasks 32 steps 1 loop, backward per task      ms median    148.2 (137.4 to 158.8)  peak MiB nan
+cpu tasks 32 steps 1 torch.func with vmap         ms median     57.1 (54.2 to 61.2)  peak MiB nan
+cpu tasks 32 steps 1 first-order, per task        ms median     90.4 (83.3 to 96.7)  peak MiB nan
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 4.2e-17
+   torch.func with vmap         largest gap to the first way 2.8e-17
+   first-order, per task        largest gap to the first way 2.8e-02
+cpu tasks 32 steps 5 loop, backward at the end    ms median    557.6 (547.3 to 575.2)  peak MiB nan
+cpu tasks 32 steps 5 loop, backward per task      ms median    549.8 (519.0 to 584.3)  peak MiB nan
+cpu tasks 32 steps 5 torch.func with vmap         ms median    246.6 (240.7 to 250.6)  peak MiB nan
+cpu tasks 32 steps 5 first-order, per task        ms median    278.8 (270.8 to 293.3)  peak MiB nan
+seconds 41.4

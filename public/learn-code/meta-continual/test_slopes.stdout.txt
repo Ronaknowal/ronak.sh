@@ -1,0 +1,9 @@
+equal    through the season   largest gap to finite differences 1.8e-08
+equal    nearest average      largest gap to finite differences 3.9e-08
+unequal  through the season   largest gap to finite differences 9.2e-09
+worlds trained side by side do not mix
+averages with spread, other order of deliveries: largest change of a score 8.0e-13
+plain steps, other order: largest change of a score 0.92
+tiny weighted steps against products with the averages: same answer for 1.0000 of the exam jars
+spread table kept as a running sum against the table built at once: 8.9e-16
+all checks passed

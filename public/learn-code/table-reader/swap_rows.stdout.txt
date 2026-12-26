@@ -1,0 +1,8 @@
+as written         ([0.75, 0.25], 0.5)
+rows swapped       ([0.25, 0.75], 0.5)
+with place numbers ([0.6, 0.4], 0.2)
+swapped            ([0.143, 0.857], 0.714)
+
+1 equal rows: 1.0  with a blank row beside them: 0.75
+2 equal rows: 1.0  with a blank row beside them: 0.857
+6 equal rows: 1.0  with a blank row beside them: 0.947

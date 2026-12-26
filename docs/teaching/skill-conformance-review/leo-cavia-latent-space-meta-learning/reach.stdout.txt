@@ -1,0 +1,7 @@
+largest dial setting for 52 curves of the family 6.53
+sine, dials up to 6.5: smallest error 0.012 at -0.3, 1.8; 100 steps from there -0.2,1.9 error 0.011; from zero -0.2,1.9 error 0.011
+sine, dials up to 20.0: smallest error 0.012 at -0.2, 1.8; 100 steps from there -0.2,1.9 error 0.011; from zero -0.2,1.9 error 0.011
+lifted sine, dials up to 6.5: smallest error 0.451 at 6.0, 6.5; 100 steps from there 5.9,6.9 error 0.413; from zero 0.6,2.5 error 3.844
+lifted sine, dials up to 20.0: smallest error 0.412 at 6.0, 6.8; 100 steps from there 5.9,6.9 error 0.413; from zero 0.6,2.5 error 3.844
+straight line, dials up to 6.5: smallest error 3.674 at -3.3, -2.9; 100 steps from there -3.5,-2.5 error 3.744; from zero -1.8,-1.6 error 3.956
+straight line, dials up to 20.0: smallest error 0.634 at -15.0, -20.0; 100 steps from there -19.5,-24.2 error 0.285; from zero -1.8,-1.6 error 3.956

@@ -1,0 +1,30 @@
+world 1190 steps 1000 wear 0.0 described 50.5s
+map     plain               5w1s 0.837  20w1s 0.635  20w5s 0.852  0.0s
+map     two bells           5w1s 0.844  20w1s 0.642  20w5s 0.851  0.0s
+map     diagonal 0.001      5w1s 0.847  20w1s 0.649  20w5s 0.857  9.0s
+map     diagonal 0.004      5w1s 0.855  20w1s 0.656  20w5s 0.856  4.0s
+map     matrix 0.001        5w1s 0.844  20w1s 0.637  20w5s 0.851  4.0s
+map     matrix 0.004        5w1s 0.848  20w1s 0.646  20w5s 0.851  3.9s
+map     map 0.001           5w1s 0.799  20w1s 0.574  20w5s 0.773  6.9s
+map     map 0.004           5w1s 0.794  20w1s 0.569  20w5s 0.778  6.6s
+map     joined 0.001        5w1s 0.832  20w1s 0.615  20w5s 0.811  11.2s
+map     joined 0.004        5w1s 0.830  20w1s 0.616  20w5s 0.811  10.6s
+map     help 0.001          5w1s 0.853  20w1s 0.652  20w5s 0.837  12.8s
+map     help 0.004          5w1s 0.846  20w1s 0.641  20w5s 0.824  13.1s
+map     both 0.001          5w1s 0.842  20w1s 0.628  20w5s 0.835  12.1s
+map     both 0.004          5w1s 0.834  20w1s 0.618  20w5s 0.823  12.0s
+strokes plain               5w1s 0.751  20w1s 0.513  20w5s 0.750  0.0s
+strokes two bells           5w1s 0.826  20w1s 0.618  20w5s 0.844  0.0s
+strokes diagonal 0.001      5w1s 0.769  20w1s 0.532  20w5s 0.767  9.1s
+strokes diagonal 0.004      5w1s 0.783  20w1s 0.546  20w5s 0.781  7.8s
+strokes matrix 0.001        5w1s 0.800  20w1s 0.587  20w5s 0.844  11.8s
+strokes matrix 0.004        5w1s 0.792  20w1s 0.576  20w5s 0.837  9.8s
+strokes map 0.001           5w1s 0.816  20w1s 0.576  20w5s 0.747  7.8s
+strokes map 0.004           5w1s 0.802  20w1s 0.569  20w5s 0.755  7.5s
+strokes joined 0.001        5w1s 0.826  20w1s 0.602  20w5s 0.793  16.5s
+strokes joined 0.004        5w1s 0.837  20w1s 0.608  20w5s 0.797  16.8s
+strokes help 0.001          5w1s 0.840  20w1s 0.622  20w5s 0.779  29.5s
+strokes help 0.004          5w1s 0.837  20w1s 0.614  20w5s 0.787  28.7s
+strokes both 0.001          5w1s 0.832  20w1s 0.611  20w5s 0.774  52.4s
+strokes both 0.004          5w1s 0.825  20w1s 0.610  20w5s 0.711  53.5s
+signs.py 1190 1000: 458 s processor, peak 3915 MB

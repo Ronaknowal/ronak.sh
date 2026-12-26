@@ -1,0 +1,4 @@
+nothing              mean discomfort 3.002
+plain                mean discomfort 1.747
+measured, inverted   mean discomfort 0.389
+learned box          mean discomfort 0.534

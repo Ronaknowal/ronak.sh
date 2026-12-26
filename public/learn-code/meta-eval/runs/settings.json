@@ -1,0 +1,188 @@
+{
+ "parks|5|average kiosk": [
+  0.2,
+  0
+ ],
+ "parks|5|busy factor": [
+  0.2,
+  70
+ ],
+ "parks|5|own notes alone": [
+  0.35,
+  10
+ ],
+ "parks|5|fine-tuned average": [
+  0.2,
+  10
+ ],
+ "parks|5|pull to the average": [
+  0.2,
+  1
+ ],
+ "parks|5|learned habit": [
+  0.2,
+  0.03
+ ],
+ "parks|5|two beliefs weighed": [
+  0.2,
+  [
+   1,
+   0.05
+  ]
+ ],
+ "parks|10|average kiosk": [
+  0.2,
+  0
+ ],
+ "parks|10|busy factor": [
+  0.2,
+  100
+ ],
+ "parks|10|own notes alone": [
+  0.35,
+  7
+ ],
+ "parks|10|fine-tuned average": [
+  0.2,
+  20
+ ],
+ "parks|10|pull to the average": [
+  0.2,
+  1
+ ],
+ "parks|10|learned habit": [
+  0.2,
+  0.03
+ ],
+ "parks|10|two beliefs weighed": [
+  0.2,
+  [
+   10,
+   0.01
+  ]
+ ],
+ "drill|5|average kiosk": [
+  0.2,
+  0
+ ],
+ "drill|5|busy factor": [
+  0.2,
+  100
+ ],
+ "drill|5|own notes alone": [
+  0.35,
+  15.0
+ ],
+ "drill|5|fine-tuned average": [
+  0.15,
+  20
+ ],
+ "drill|5|pull to the average": [
+  0.2,
+  2
+ ],
+ "drill|5|learned habit": [
+  0.15,
+  1
+ ],
+ "drill|5|two beliefs weighed": [
+  0.15,
+  [
+   1,
+   0.9
+  ]
+ ],
+ "drill|10|average kiosk": [
+  0.2,
+  0
+ ],
+ "drill|10|busy factor": [
+  0.2,
+  100
+ ],
+ "drill|10|own notes alone": [
+  0.35,
+  10
+ ],
+ "drill|10|fine-tuned average": [
+  0.15,
+  30
+ ],
+ "drill|10|pull to the average": [
+  0.2,
+  2
+ ],
+ "drill|10|learned habit": [
+  0.2,
+  1
+ ],
+ "drill|10|two beliefs weighed": [
+  0.15,
+  [
+   1,
+   0.9
+  ]
+ ],
+ "warm drill|5|average kiosk": [
+  0.2,
+  0
+ ],
+ "warm drill|5|busy factor": [
+  0.2,
+  70
+ ],
+ "warm drill|5|own notes alone": [
+  0.35,
+  15.0
+ ],
+ "warm drill|5|fine-tuned average": [
+  0.15,
+  30
+ ],
+ "warm drill|5|pull to the average": [
+  0.15,
+  2
+ ],
+ "warm drill|5|learned habit": [
+  0.15,
+  0.7
+ ],
+ "warm drill|5|two beliefs weighed": [
+  0.15,
+  [
+   1,
+   0.9
+  ]
+ ],
+ "warm drill|10|average kiosk": [
+  0.2,
+  0
+ ],
+ "warm drill|10|busy factor": [
+  0.2,
+  100
+ ],
+ "warm drill|10|own notes alone": [
+  0.2,
+  7
+ ],
+ "warm drill|10|fine-tuned average": [
+  0.15,
+  50
+ ],
+ "warm drill|10|pull to the average": [
+  0.15,
+  2
+ ],
+ "warm drill|10|learned habit": [
+  0.15,
+  1
+ ],
+ "warm drill|10|two beliefs weighed": [
+  0.15,
+  [
+   1,
+   0.9
+  ]
+ ]
+}

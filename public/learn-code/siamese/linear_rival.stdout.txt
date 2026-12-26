@@ -1,0 +1,6 @@
+0 S-bend 0.0: 17.6% (same questions 16.2%) S-bend 1.6: 19.2% (same questions 18.2%) S-bend 3.2: 21.2% (same questions 19.3%) | 20 cards 53.5%
+1 S-bend 0.0: 17.6% (same questions 16.8%) S-bend 1.6: 19.1% (same questions 17.9%) S-bend 3.2: 21.4% (same questions 20.5%) | 20 cards 54.9%
+2 S-bend 0.0: 17.7% (same questions 16.6%) S-bend 1.6: 19.3% (same questions 18.2%) S-bend 3.2: 21.3% (same questions 19.7%) | 20 cards 53.8%
+3 S-bend 0.0: 17.4% (same questions 16.6%) S-bend 1.6: 19.0% (same questions 18.8%) S-bend 3.2: 21.4% (same questions 21.2%) | 20 cards 54.1%
+4 S-bend 0.0: 17.8% (same questions 17.0%) S-bend 1.6: 18.7% (same questions 18.1%) S-bend 3.2: 20.9% (same questions 19.7%) | 20 cards 55.3%
+5 S-bend 0.0: 17.8% (same questions 17.2%) S-bend 1.6: 19.0% (same questions 19.1%) S-bend 3.2: 21.4% (same questions 21.2%) | 20 cards 54.0%

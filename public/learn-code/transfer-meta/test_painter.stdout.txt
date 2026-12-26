@@ -1,0 +1,5 @@
+slopes ok
+world ok
+habit ok
+rules ok
+repeat ok

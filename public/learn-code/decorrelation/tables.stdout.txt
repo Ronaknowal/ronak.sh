@@ -1,0 +1,71 @@
+
+--- relu 1.5
+relu 1.5|untrained               8+8 0.663 (0.653 to 0.677)  all 0.831  z: directions  23.9 (22.9 to 24.9) std 1.3e-02  h: directions 43.3  moving 62.6  dropped 3   minus vicreg -0.207 (-0.215 to -0.199)
+relu 1.5|agreement               8+8 0.635 (0.573 to 0.677)  all 0.693  z: directions   2.3 (0.0 to 4.0) std 3.7e-05  h: directions 2.1  moving 4.2  dropped 63   minus vicreg -0.235 (-0.257 to -0.214)
+relu 1.5|agreement+covariance    8+8 0.633 (0.583 to 0.678)  all 0.690  z: directions   2.0 (0.0 to 4.3) std 1.8e-05  h: directions 2.0  moving 3.9  dropped 63   minus vicreg -0.236 (-0.258 to -0.214)
+relu 1.5|agreement+variance      8+8 0.725 (0.677 to 0.750)  all 0.836  z: directions   1.9 (1.2 to 2.7) std 2.1e+00  h: directions 5.2  moving 17.1  dropped 51   minus vicreg -0.145 (-0.162 to -0.127)
+relu 1.5|variance+covariance     8+8 0.713 (0.699 to 0.730)  all 0.898  z: directions  25.7 (23.7 to 26.9) std 1.0e-01  h: directions 30.3  moving 60.3  dropped 8   minus vicreg -0.156 (-0.165 to -0.148)
+relu 1.5|vicreg                  8+8 0.870 (0.857 to 0.884)  all 0.955  z: directions  24.4 (23.4 to 26.1) std 2.6e-01  h: directions 25.7  moving 51.6  dropped 17   minus untrained +0.207 (+0.199 to +0.215)
+relu 1.5|barlow                  8+8 0.857 (0.848 to 0.866)  all 0.954  z: directions  26.9 (25.2 to 28.1) std 3.9e-02  h: directions 20.8  moving 43.0  dropped 27   minus vicreg -0.013 (-0.019 to -0.007)
+relu 1.5|barlow-diagonal         8+8 0.702 (0.687 to 0.722)  all 0.868  z: directions   2.4 (2.1 to 2.7) std 1.2e+00  h: directions 8.0  moving 36.0  dropped 33   minus vicreg -0.167 (-0.181 to -0.154)
+relu 1.5|barlow-rest             8+8 0.665 (0.627 to 0.680)  all 0.821  z: directions   1.7 (1.3 to 2.7) std 5.9e+01  h: directions 5.1  moving 28.0  dropped 42   minus vicreg -0.205 (-0.215 to -0.194)
+relu 1.5|infonce                 8+8 0.855 (0.838 to 0.865)  all 0.985  z: directions  22.7 (22.2 to 23.2) std 3.9e-02  h: directions 25.0  moving 50.8  dropped 19   minus vicreg -0.015 (-0.023 to -0.007)
+relu 1.5|pixels                  8+8 0.710 (0.707 to 0.714)  all 0.944   minus vicreg -0.159 (-0.165 to -0.153)
+relu 1.5|measurements            8+8 0.966 (0.962 to 0.970)  all 0.995   minus vicreg +0.096 (+0.090 to +0.102)
+relu 1.5|pca                     8+8 0.723 (0.716 to 0.735)  all 0.861   minus vicreg -0.146 (-0.155 to -0.138)
+relu 1.5|cca                     8+8 0.863 (0.858 to 0.866)  all 0.894   minus vicreg -0.007 (-0.012 to -0.001)
+relu 1.5|labels                  8+8 0.845 (0.838 to 0.848)   minus vicreg -0.025 (-0.031 to -0.019)
+
+--- leaky 1.5
+leaky 1.5|untrained              8+8 0.685 (0.674 to 0.698)  all 0.852  z: directions  23.6 (22.5 to 24.7) std 1.4e-02  h: directions 44.3  moving 64.0  dropped 0   minus vicreg -0.184 (-0.191 to -0.177)
+leaky 1.5|agreement              8+8 0.732 (0.713 to 0.742)  all 0.901  z: directions  25.0 (23.8 to 26.0) std 2.4e-04  h: directions 5.4  moving 64.0  dropped 0   minus vicreg -0.138 (-0.145 to -0.131)
+leaky 1.5|agreement+covariance   8+8 0.731 (0.721 to 0.735)  all 0.901  z: directions  25.2 (24.1 to 26.0) std 2.5e-04  h: directions 5.2  moving 64.0  dropped 0   minus vicreg -0.139 (-0.147 to -0.130)
+leaky 1.5|agreement+variance     8+8 0.733 (0.719 to 0.745)  all 0.917  z: directions   2.7 (2.3 to 3.1) std 1.9e+00  h: directions 8.3  moving 64.0  dropped 0   minus vicreg -0.136 (-0.149 to -0.124)
+leaky 1.5|variance+covariance    8+8 0.717 (0.708 to 0.728)  all 0.900  z: directions  31.8 (31.7 to 31.9) std 1.6e-01  h: directions 35.4  moving 64.0  dropped 0   minus vicreg -0.153 (-0.160 to -0.145)
+leaky 1.5|vicreg                 8+8 0.869 (0.851 to 0.881)  all 0.951  z: directions  25.3 (23.7 to 26.8) std 2.9e-01  h: directions 25.9  moving 64.0  dropped 0   minus untrained +0.184 (+0.177 to +0.191)
+leaky 1.5|barlow                 8+8 0.853 (0.839 to 0.874)  all 0.953  z: directions  22.8 (21.9 to 23.7) std 4.9e-02  h: directions 22.3  moving 64.0  dropped 0   minus vicreg -0.016 (-0.025 to -0.008)
+leaky 1.5|barlow-diagonal        8+8 0.710 (0.699 to 0.720)  all 0.898  z: directions   3.4 (2.6 to 3.8) std 3.1e-01  h: directions 11.6  moving 64.0  dropped 0   minus vicreg -0.160 (-0.169 to -0.151)
+leaky 1.5|barlow-rest            8+8 0.674 (0.665 to 0.689)  all 0.879  z: directions   2.6 (2.0 to 3.9) std 2.6e+00  h: directions 8.0  moving 64.0  dropped 0   minus vicreg -0.195 (-0.203 to -0.187)
+leaky 1.5|infonce                8+8 0.854 (0.841 to 0.866)  all 0.990  z: directions  26.2 (25.6 to 26.6) std 6.2e-02  h: directions 27.0  moving 64.0  dropped 0   minus vicreg -0.016 (-0.025 to -0.007)
+
+--- relu 3
+relu 3|untrained                 8+8 0.603 (0.592 to 0.613)  all 0.735  z: directions  24.6 (23.7 to 25.5) std 1.4e-02  h: directions 46.2  moving 63.4  dropped 1   minus vicreg -0.208 (-0.218 to -0.198)
+relu 3|vicreg                    8+8 0.811 (0.791 to 0.825)  all 0.909  z: directions  19.8 (18.1 to 20.9) std 4.0e-01  h: directions 21.6  moving 45.8  dropped 24   minus untrained +0.208 (+0.198 to +0.218)
+relu 3|barlow                    8+8 0.793 (0.779 to 0.813)  all 0.910  z: directions  20.6 (19.6 to 22.2) std 4.4e-02  h: directions 22.6  moving 53.1  dropped 19   minus vicreg -0.017 (-0.025 to -0.010)
+relu 3|pixels                    8+8 0.640 (0.638 to 0.644)  all 0.792   minus vicreg -0.171 (-0.180 to -0.162)
+relu 3|measurements              8+8 0.967 (0.962 to 0.971)  all 0.994   minus vicreg +0.156 (+0.147 to +0.165)
+relu 3|pca                       8+8 0.653 (0.649 to 0.657)  all 0.703   minus vicreg -0.158 (-0.167 to -0.150)
+relu 3|cca                       8+8 0.732 (0.725 to 0.737)  all 0.789   minus vicreg -0.079 (-0.086 to -0.072)
+relu 3|labels                    8+8 0.760 (0.757 to 0.762)   minus vicreg -0.051 (-0.059 to -0.042)
+
+--- width
+width|8|strictness 0.3           8+8 0.797 (0.786 to 0.807)  all 0.911  z: directions   7.8 (7.7 to 8.0) std 9.6e-02  h: directions 17.9  moving 43.7  dropped 27   minus untrained +0.134 (+0.127 to +0.141)
+width|8|strictness 1             8+8 0.825 (0.789 to 0.849)  all 0.921  z: directions   7.9 (7.7 to 8.0) std 1.0e-01  h: directions 20.0  moving 45.2  dropped 26   minus untrained +0.162 (+0.151 to +0.174)
+width|8|strictness 3             8+8 0.833 (0.783 to 0.857)  all 0.922  z: directions   7.9 (7.9 to 8.0) std 1.1e-01  h: directions 19.8  moving 45.7  dropped 26   minus untrained +0.170 (+0.154 to +0.186)
+width|8|strictness 10            8+8 0.825 (0.766 to 0.856)  all 0.916  z: directions   7.6 (6.5 to 7.9) std 1.3e-01  h: directions 19.0  moving 40.9  dropped 31   minus untrained +0.162 (+0.140 to +0.185)
+width|8|strictness 30            8+8 0.769 (0.729 to 0.825)  all 0.883  z: directions   6.4 (5.3 to 7.4) std 1.5e-01  h: directions 15.4  moving 37.0  dropped 36   minus untrained +0.106 (+0.084 to +0.128)
+width|8|weight 0.005             8+8 0.737 (0.724 to 0.748)  all 0.887  z: directions   6.4 (5.6 to 7.4) std 9.8e-02  h: directions 14.6  moving 42.9  dropped 25   minus untrained +0.075 (+0.069 to +0.081)
+width|8|weight 0.5               8+8 0.833 (0.793 to 0.862)  all 0.921  z: directions   7.9 (7.7 to 8.0) std 1.0e-01  h: directions 19.4  moving 44.7  dropped 26   minus untrained +0.170 (+0.154 to +0.187)
+width|32|strictness 0.3          8+8 0.845 (0.831 to 0.866)  all 0.936  z: directions  20.3 (19.3 to 21.5) std 5.8e-02  h: directions 18.1  moving 41.8  dropped 30   minus untrained +0.182 (+0.174 to +0.190)
+width|32|strictness 1            8+8 0.867 (0.853 to 0.881)  all 0.949  z: directions  25.4 (24.3 to 26.5) std 4.2e-02  h: directions 20.5  moving 42.6  dropped 28   minus untrained +0.205 (+0.198 to +0.211)
+width|32|strictness 3            8+8 0.859 (0.837 to 0.875)  all 0.966  z: directions  29.0 (27.6 to 30.3) std 3.5e-02  h: directions 23.0  moving 45.4  dropped 25   minus untrained +0.196 (+0.188 to +0.204)
+width|32|strictness 10           8+8 0.836 (0.819 to 0.846)  all 0.959  z: directions  27.9 (26.6 to 29.4) std 3.5e-02  h: directions 24.3  moving 46.4  dropped 22   minus untrained +0.173 (+0.166 to +0.180)
+width|32|strictness 30           8+8 0.721 (0.700 to 0.744)  all 0.884  z: directions  13.9 (10.2 to 18.1) std 9.3e-02  h: directions 17.8  moving 38.4  dropped 30   minus untrained +0.059 (+0.047 to +0.070)
+width|32|strictness 255          8+8 0.593 (0.571 to 0.628)  all 0.826  z: directions   5.8 (3.8 to 8.9) std 2.8e-01  h: directions 11.6  moving 40.0  dropped 29   minus untrained -0.070 (-0.085 to -0.055)
+width|32|weight 0.005            8+8 0.812 (0.798 to 0.830)  all 0.925  z: directions  16.5 (15.9 to 17.8) std 6.8e-02  h: directions 16.5  moving 42.0  dropped 26   minus untrained +0.149 (+0.140 to +0.158)
+width|32|weight 0.5              8+8 0.809 (0.785 to 0.837)  all 0.933  z: directions  25.1 (21.8 to 27.9) std 3.9e-02  h: directions 23.7  moving 44.3  dropped 24   minus untrained +0.146 (+0.136 to +0.156)
+width|512|strictness 0.3         8+8 0.848 (0.830 to 0.860)  all 0.942  z: directions  39.7 (36.5 to 41.6) std 4.8e-02  h: directions 17.7  moving 39.7  dropped 28   minus untrained +0.186 (+0.177 to +0.194)
+width|512|strictness 1           8+8 0.870 (0.847 to 0.888)  all 0.976  z: directions  60.0 (56.2 to 63.7) std 3.3e-02  h: directions 21.0  moving 40.6  dropped 29   minus untrained +0.207 (+0.198 to +0.216)
+width|512|strictness 3           8+8 0.871 (0.851 to 0.885)  all 0.988  z: directions  78.8 (70.6 to 82.7) std 2.6e-02  h: directions 24.0  moving 43.9  dropped 28   minus untrained +0.208 (+0.201 to +0.216)
+width|512|strictness 10          8+8 0.848 (0.834 to 0.861)  all 0.979  z: directions  87.6 (81.1 to 91.6) std 1.8e-02  h: directions 25.8  moving 46.3  dropped 28   minus untrained +0.185 (+0.175 to +0.194)
+width|512|strictness 30          8+8 0.696 (0.681 to 0.714)  all 0.886  z: directions  27.8 (22.2 to 34.7) std 8.6e-02  h: directions 19.4  moving 40.7  dropped 31   minus untrained +0.033 (+0.026 to +0.041)
+width|512|weight 0.005           8+8 0.871 (0.846 to 0.884)  all 0.987  z: directions  77.2 (71.9 to 80.0) std 2.7e-02  h: directions 23.5  moving 42.8  dropped 28   minus untrained +0.208 (+0.200 to +0.217)
+width|512|weight 0.5             8+8 0.555 (0.538 to 0.584)  all 0.806  z: directions   7.1 (3.0 to 10.5) std 2.9e-01  h: directions 9.3  moving 38.4  dropped 34   minus untrained -0.108 (-0.120 to -0.096)
+
+--- batch
+batch|32|128|800                 8+8 0.859 (0.837 to 0.875)  all 0.966  z: directions  29.0 (27.6 to 30.3) std 3.5e-02  h: directions 23.0  moving 45.4  dropped 25
+batch|32|32|800                  8+8 0.838 (0.826 to 0.854)  all 0.935  z: directions  20.7 (17.7 to 23.2) std 5.9e-02  h: directions 19.9  moving 42.1  dropped 28
+batch|32|32|3200                 8+8 0.868 (0.845 to 0.885)  all 0.940  z: directions  29.0 (27.9 to 29.8) std 6.9e-02  h: directions 21.7  moving 43.2  dropped 24
+batch|512|128|800                8+8 0.871 (0.851 to 0.885)  all 0.988  z: directions  78.8 (70.6 to 82.7) std 2.6e-02  h: directions 24.0  moving 43.9  dropped 28
+batch|512|32|800                 8+8 0.850 (0.829 to 0.865)  all 0.965  z: directions  64.9 (58.7 to 69.0) std 3.0e-02  h: directions 21.9  moving 44.2  dropped 26
+batch|512|32|3200                8+8 0.882 (0.860 to 0.908)  all 0.983  z: directions  84.4 (80.2 to 87.4) std 2.8e-02  h: directions 22.5  moving 39.1  dropped 30

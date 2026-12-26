@@ -1,0 +1,9 @@
+passed slope against small changes
+passed adam against a plain one
+passed common start is the tuned plain rule
+passed learning repeats
+passed equal sharpness makes greedy best
+passed saved exam is repeated
+passed no exam piano was used for tuning
+passed best four dials have neighbours
+passed changed rule with factor one is the rule

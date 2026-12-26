@@ -1,0 +1,191 @@
+{
+ "steps": 1000,
+ "batch": 64,
+ "log_clean": [
+  [
+   0,
+   4.6854
+  ],
+  [
+   250,
+   1.3819
+  ],
+  [
+   500,
+   1.2963
+  ],
+  [
+   750,
+   1.2351
+  ],
+  [
+   999,
+   1.3521
+  ]
+ ],
+ "log_leak": [
+  [
+   0,
+   4.6827
+  ],
+  [
+   250,
+   1.4267
+  ],
+  [
+   500,
+   1.3238
+  ],
+  [
+   750,
+   1.2543
+  ],
+  [
+   999,
+   1.2912
+  ]
+ ],
+ "results": {
+  "k20_d0": {
+   "always_repair": 0.5,
+   "words_line": 0.6527777777777778,
+   "words_pen": 0.03,
+   "words_nn": 0.6898148148148148,
+   "probe_clean": 0.8379629629629629,
+   "probe_clean_pen": 3,
+   "nn_clean": 0.8518518518518519,
+   "probe_leak": 0.8148148148148148,
+   "probe_leak_pen": 0.1,
+   "nn_leak": 0.8148148148148148,
+   "probe_raw": 0.8240740740740741,
+   "probe_raw_pen": 0.03,
+   "nn_raw": 0.7407407407407407,
+   "zero_clean_bare": 0.18518518518518517,
+   "zero_clean_check": 0.49074074074074076,
+   "zero_clean_question": 0.5,
+   "prompt4_clean": [
+    0.338,
+    0.5046,
+    0.5
+   ],
+   "prompt8_clean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "zero_leak_bare": 0.8935185185185185,
+   "zero_leak_check": 0.6944444444444444,
+   "zero_leak_question": 0.7592592592592593,
+   "prompt4_leak": [
+    0.7037,
+    0.6019,
+    0.8194
+   ],
+   "prompt8_leak": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "added_clean": 0.9444444444444444,
+   "added_params": 1280,
+   "full_clean": 0.8935185185185185,
+   "full_params": 33088,
+   "added_leak": 0.9166666666666666,
+   "full_leak": 0.9398148148148148
+  },
+  "k20_d1": {
+   "always_repair": 0.5,
+   "words_line": 0.6435185185185185,
+   "words_pen": 0.03,
+   "words_nn": 0.6898148148148148,
+   "probe_clean": 0.8240740740740741,
+   "probe_clean_pen": 0.03,
+   "nn_clean": 0.8009259259259259,
+   "probe_leak": 0.8888888888888888,
+   "probe_leak_pen": 0.03,
+   "nn_leak": 0.7777777777777778,
+   "probe_raw": 0.6342592592592593,
+   "probe_raw_pen": 30,
+   "nn_raw": 0.5972222222222222,
+   "zero_clean_bare": 0.18518518518518517,
+   "zero_clean_check": 0.49074074074074076,
+   "zero_clean_question": 0.5,
+   "prompt4_clean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "prompt8_clean": [
+    0.1898,
+    0.3472,
+    0.5
+   ],
+   "zero_leak_bare": 0.8935185185185185,
+   "zero_leak_check": 0.6944444444444444,
+   "zero_leak_question": 0.7592592592592593,
+   "prompt4_leak": [
+    0.662,
+    0.5602,
+    0.5
+   ],
+   "prompt8_leak": [
+    0.5463,
+    0.5,
+    0.5
+   ],
+   "added_clean": 0.8842592592592593,
+   "added_params": 1280,
+   "full_clean": 0.8796296296296297,
+   "full_params": 33088,
+   "added_leak": 0.8472222222222222,
+   "full_leak": 0.9629629629629629
+  },
+  "k20_d2": {
+   "always_repair": 0.5,
+   "words_line": 0.7638888888888888,
+   "words_pen": 0.1,
+   "words_nn": 0.6805555555555556,
+   "probe_clean": 0.8425925925925926,
+   "probe_clean_pen": 1,
+   "nn_clean": 0.7592592592592593,
+   "probe_leak": 0.8842592592592593,
+   "probe_leak_pen": 1,
+   "nn_leak": 0.8009259259259259,
+   "probe_raw": 0.7175925925925926,
+   "probe_raw_pen": 10,
+   "nn_raw": 0.7407407407407407,
+   "zero_clean_bare": 0.18518518518518517,
+   "zero_clean_check": 0.49074074074074076,
+   "zero_clean_question": 0.5,
+   "prompt4_clean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "prompt8_clean": [
+    0.4907,
+    0.5,
+    0.5
+   ],
+   "zero_leak_bare": 0.8935185185185185,
+   "zero_leak_check": 0.6944444444444444,
+   "zero_leak_question": 0.7592592592592593,
+   "prompt4_leak": [
+    0.7083,
+    0.7593,
+    0.5
+   ],
+   "prompt8_leak": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "added_clean": 0.9166666666666666,
+   "added_params": 1280,
+   "full_clean": 0.9166666666666666,
+   "full_params": 33088,
+   "added_leak": 0.9074074074074074,
+   "full_leak": 0.9027777777777778
+  }
+ }
+}

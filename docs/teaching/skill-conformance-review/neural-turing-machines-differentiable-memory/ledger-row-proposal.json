@@ -1,0 +1,48 @@
+{
+  "topicId": "neural-turing-machines-differentiable-memory",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-turing-machines-differentiable-memory/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T20:17:35.484797+00:00",
+      "manuscript": "src/learn/data/topics/ntm.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ntm-reading-flow/NtmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ntm.jsx": "519f3dc9a96171aca8559ea0fb10482fa532e1bac17ff8e3b7c87f2f5772debe",
+        "src/learn/components/lesson-labs/ntm-reading-flow/NtmShared.jsx": "45a1ea11212f90790ebfa17c89d28cedafe3adcc8be45c563f41a58f37913004",
+        "src/learn/components/lesson-labs/ntm-reading-flow/NtmFigures.jsx": "4880b51faddd3ffcbdf1447a4d5d9742e91d6eb41ce29dfecf369dc7d53cc2ca",
+        "src/learn/components/lesson-labs/ntm-reading-flow/NtmLabs.jsx": "611aa178f1b872e6a635d466321556cdba1bdfd50fefd8612375090bf66cf531",
+        "src/learn/components/lesson-labs/ntm-reading-flow/ntm-reader.css": "02a2a6977cea16b718ba3b8068a5039e80b8bc93c2467bef60599db8338701d6",
+        "src/learn/data/ntm-model.js": "39a27c48d5ab8ec5549ac4d07382c48613783a582b3cb3901afcda4c8ee144f6",
+        "src/learn/data/ntm-results.js": "dd6935dea1f47ff50bcc8772ff4fa87e6e48705ba18fde9e93cad458d86f0447",
+        "public/learn-code/ntm/README.md": "36d18ed14567f5e7dfa9707f800f9b118a3c7012e043e689989e5d650f38ac20",
+        "public/learn-code/ntm/data-provenance.md": "107d04b905fcd1c5bf86e5af456746ec305727948c5971d868d7f376cf0ccb71",
+        "public/learn-code/ntm/failed_runs.py": "f5f98c63fd2f9ff537c6dc52c1440f35d55ae53e79febc13df761898e304ed53",
+        "public/learn-code/ntm/failed_runs.stdout.txt": "b584b2884758b8b6880743de4d36093267fb9636c403d2ff4f8dac17964690e5",
+        "public/learn-code/ntm/finding_holes.py": "c1f504ec6ef5c33a4d0f1871b5b8eed8cdb986a24072c0bdd02b649bfb8ab604",
+        "public/learn-code/ntm/finding_holes.stdout.txt": "c792033b4267bc909d930e7db550497fc1dd298aba3cd471d1f912bf83184b03",
+        "public/learn-code/ntm/memory_machines.py": "a0e8d33d79c9019e252522ed1bf52e8f3d651a01eb7d8f2bdf2d5097bf4247b4",
+        "public/learn-code/ntm/one_slip.py": "90454e76346e2cf3fa243d59f6b553a8f711e5c8c5416233f3dff16e481f0f88",
+        "public/learn-code/ntm/one_slip.stdout.txt": "c5e292bc1cf3c9ad570f74308152cec99ee5e58496bb6d6e2ac4b604d5d45626",
+        "public/learn-code/ntm/runs/final/copy.jsonl": "2b0c96738e46f8908d698d7c4cebc36ee825d0161a73eecc68cf621696159a09",
+        "public/learn-code/ntm/runs/final/copy_no_line.jsonl": "83babd945d797f3122aed2189f000684f4a256fb2703acfd82b02985ecdd547c",
+        "public/learn-code/ntm/runs/final/lookup.jsonl": "7df75b586630edb7186197bd5798bf975ec8b2bc16796670c914dbec4721af17",
+        "public/learn-code/ntm/runs/settings/copy.jsonl": "0842c2d3d12f35ea4e72928366d0748fa4ad7d2de9ec5789e9e26b10f3192e80",
+        "public/learn-code/ntm/runs/settings/lookup.jsonl": "36396dae442a6b25afe93d5aafc6ed68bf04a96fb798efefbf1b534fd6bb6e78",
+        "public/learn-code/ntm/runs/traces.json": "b50b7082fd40c80806b3d3ed1ea59b29eb27c66b5c324667184e8ecb207e0e42",
+        "public/learn-code/ntm/summarise.py": "68c35d29c188a411f1d1425120c2aad097d81ca5d6d4e0845ac3ad13257ed5ed",
+        "public/learn-code/ntm/summarise.stdout.txt": "0685a33a29a166601bc67ca8136935b65967dbcb3c1bc7b85316efe3fb062045",
+        "public/learn-code/ntm/test_ntm.py": "db7520957c804d9a13d239f339af9c99bddd145ed17aa559cb1a8bbf1c83773e",
+        "public/learn-code/ntm/traces.py": "c3d7058d255acf4579fafaa79de636f4344db96ad13dee05bcdeb7e20a826e6b",
+        "public/learn-code/ntm/traces.stdout.txt": "d5dabf096417feb0afc74a28cde6b49d3233887c64fa544f106086f78d78a015",
+        "public/learn-code/ntm/train.py": "162c672290e4c148d0e76d31f0515098e4691c681e4b77177829a7500d144d4f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

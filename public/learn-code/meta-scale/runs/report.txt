@@ -1,0 +1,111 @@
+1. variety sweep, 40 notebooks a row, K = 3, 256 past tables
+   two clouds V=  2  alone 21.32 | pull 31.87 (worse in 45%) | careful 23.20 (30%) | list 40.82 (62%) | two pulls 41.66 | pooled 74.97 | ceiling 10.94
+   two clouds V=  3  alone 21.32 | pull 23.28 (worse in 28%) | careful 20.20 (10%) | list 31.03 (45%) | two pulls 30.27 | pooled 73.30 | ceiling 10.94
+   two clouds V=  4  alone 21.32 | pull 19.10 (worse in 15%) | careful 17.88 (15%) | list 23.91 (30%) | two pulls 24.48 | pooled 69.97 | ceiling 10.94
+   two clouds V=  5  alone 21.32 | pull 15.01 (worse in 2%) | careful 15.11 (2%) | list 16.04 (2%) | two pulls 15.03 | pooled 67.40 | ceiling 10.94
+   two clouds V=  6  alone 21.32 | pull 15.59 (worse in 5%) | careful 15.42 (5%) | list 17.96 (10%) | two pulls 16.73 | pooled 69.06 | ceiling 10.94
+   two clouds V=  8  alone 21.32 | pull 14.23 (worse in 0%) | careful 14.20 (0%) | list 15.40 (8%) | two pulls 14.42 | pooled 68.33 | ceiling 10.94
+   two clouds V= 12  alone 21.32 | pull 13.98 (worse in 0%) | careful 13.97 (0%) | list 13.14 (0%) | two pulls 12.45 | pooled 66.06 | ceiling 10.94
+   two clouds V= 16  alone 21.32 | pull 13.95 (worse in 0%) | careful 13.91 (0%) | list 12.47 (0%) | two pulls 11.98 | pooled 64.98 | ceiling 10.94
+   two clouds V= 32  alone 21.32 | pull 13.82 (worse in 0%) | careful 13.81 (0%) | list 12.08 (0%) | two pulls 11.61 | pooled 64.54 | ceiling 10.94
+   two clouds V= 64  alone 21.32 | pull 13.77 (worse in 0%) | careful 13.78 (0%) | list 11.85 (0%) | two pulls 11.24 | pooled 64.20 | ceiling 10.94
+   two clouds V=256  alone 21.32 | pull 13.75 (worse in 0%) | careful 13.75 (0%) | list 11.72 (0%) | two pulls 11.14 | pooled 63.60 | ceiling 10.94
+   one cloud V=  2  alone 21.43 | pull 21.41 (worse in 38%) | careful 18.98 (2%) | list 48.66 (100%) | two pulls 50.75 | pooled 79.53 | ceiling 13.72
+   one cloud V=  3  alone 21.43 | pull 16.86 (worse in 12%) | careful 19.38 (0%) | list 37.56 (100%) | two pulls 29.42 | pooled 74.28 | ceiling 13.72
+   one cloud V=  4  alone 21.43 | pull 15.87 (worse in 5%) | careful 15.22 (0%) | list 34.16 (100%) | two pulls 25.69 | pooled 71.48 | ceiling 13.72
+   one cloud V=  5  alone 21.43 | pull 14.67 (worse in 0%) | careful 14.56 (0%) | list 28.51 (98%) | two pulls 19.77 | pooled 68.45 | ceiling 13.72
+   one cloud V=  6  alone 21.43 | pull 14.75 (worse in 0%) | careful 14.48 (0%) | list 25.79 (85%) | two pulls 18.91 | pooled 67.97 | ceiling 13.72
+   one cloud V=  8  alone 21.43 | pull 14.31 (worse in 0%) | careful 14.24 (0%) | list 23.20 (55%) | two pulls 16.90 | pooled 66.14 | ceiling 13.72
+   one cloud V= 12  alone 21.43 | pull 14.10 (worse in 0%) | careful 14.03 (0%) | list 19.94 (25%) | two pulls 15.44 | pooled 65.45 | ceiling 13.72
+   one cloud V= 16  alone 21.43 | pull 13.98 (worse in 0%) | careful 13.94 (0%) | list 18.44 (8%) | two pulls 14.86 | pooled 65.42 | ceiling 13.72
+   one cloud V= 32  alone 21.43 | pull 13.88 (worse in 0%) | careful 13.85 (0%) | list 16.56 (0%) | two pulls 14.43 | pooled 64.52 | ceiling 13.72
+   one cloud V= 64  alone 21.43 | pull 13.81 (worse in 0%) | careful 13.79 (0%) | list 15.41 (0%) | two pulls 14.18 | pooled 64.14 | ceiling 13.72
+   one cloud V=256  alone 21.43 | pull 13.77 (worse in 0%) | careful 13.76 (0%) | list 14.54 (0%) | two pulls 14.03 | pooled 63.76 | ceiling 13.72
+1b. invented kinds at V = 4 and V = 8 (rules with a formula)
+   V=4 the pull           invented minus found: -1.44 [-2.80, -0.08]
+   V=4 the careful pull   invented minus found: -0.07 [-0.69, +0.56]
+   V=4 the list rule      invented minus found: -1.20 [-1.86, -0.55]
+   V=4 two pulls          invented minus found: -3.79 [-5.46, -2.11]
+   V=8 the pull           invented minus found: +0.05 [-0.03, +0.13]
+   V=8 the careful pull   invented minus found: +0.02 [-0.08, +0.12]
+   V=8 the list rule      invented minus found: -0.61 [-1.46, +0.25]
+   V=8 two pulls          invented minus found: -1.36 [-2.62, -0.11]
+2. crossings by rule, world and readings per table
+   two clouds, K = 2    careful pull 2   list rule 3
+   two clouds, K = 3    careful pull 3   list rule 5
+   two clouds, K = 6    careful pull 8   list rule 16
+   two clouds, K = 12   careful pull 8   list rule 64
+   one cloud, K = 3     careful pull 2   list rule 16
+3. where she pushes (exact for the two rules with a formula)
+   K=2  drawn alone 42.71, ceiling 13.26 | best [1, 6]: alone 17.13, ceiling 11.32 | worst [1, 2]: alone 75.72
+   K=3  drawn alone 21.38, ceiling 10.88 | best [1, 5, 6]: alone 14.96, ceiling 9.49 | worst [4, 5, 6]: alone 34.16
+4. the money
+   exam follows: K= 1 (768 tables) alone    nan  pull 22.24  list 20.01  two pulls 30.45  ceiling 17.77
+   exam follows: K= 2 (384 tables) alone  42.86  pull 16.50  list 14.31  two pulls 13.80  ceiling 13.29
+   exam follows: K= 3 (256 tables) alone  21.32  pull 13.75  list 11.72  two pulls 11.14  ceiling 10.94
+   exam follows: K= 4 (192 tables) alone  15.71  pull 12.07  list 10.38  two pulls  9.79  ceiling  9.61
+   exam follows: K= 6 (128 tables) alone  11.55  pull  9.99  list  8.81  two pulls  8.16  ceiling  7.95
+   exam follows: K=12 ( 64 tables) alone   8.15  pull  7.49  list  7.54  two pulls  6.23  ceiling  6.01
+   exam fixed at 3: past K= 1 (768 tables) pull 14.18  list 14.56
+   exam fixed at 3: past K= 2 (384 tables) pull 13.75  list 12.20
+   exam fixed at 3: past K= 3 (256 tables) pull 13.75  list 11.73
+   exam fixed at 3: past K= 4 (192 tables) pull 13.75  list 11.60
+   exam fixed at 3: past K= 6 (128 tables) pull 13.77  list 11.54
+   exam fixed at 3: past K=12 ( 64 tables) pull 13.80  list 11.94
+   one bill,    20 future tables: 12 readings each, 128 past tables -> 7.26 cm
+   one bill,   100 future tables: 12 readings each,  32 past tables -> 7.68 cm
+   one bill,   250 future tables:  4 readings each,  64 past tables -> 10.99 cm
+   one bill,   500 future tables:  2 readings each,  64 past tables -> 14.22 cm
+   one bill,  1000 future tables:  1 readings each,  64 past tables -> 18.59 cm
+   closed rules done at 72 processor seconds
+5. readers (width 8 unless said, 6000 steps, batch 128, falling rate from 0.05)
+   A V=2 N=256 K=3 w=8          80 readers,   74 weights: 128 s
+   B V=16 N=16 K=3 w=8           5 readers,   74 weights: 12 s
+   B V=64 N=64 K=3 w=8          10 readers,   74 weights: 21 s
+   D V=768 N=768 K=1 w=8         5 readers,   42 weights: 9 s
+   D V=64 N=64 K=12 w=8          5 readers,  218 weights: 20 s
+   E V=256 N=256 K=3 w=linear    8 readers,   14 weights: 12 s
+   E V=256 N=256 K=3 w=2         8 readers,   20 weights: 18 s
+   E V=256 N=256 K=3 w=64        8 readers,  578 weights: 38 s
+   L four times as long          2 readers: 21 s
+wrote runs/results.json   350 processor seconds
+full variety, K = 3, 40 notebooks a row
+     8 tables (V =   8): alone 21.32  pull 16.57  careful 15.74  list 23.86  two pulls 20.31  pooled 71.81
+    16 tables (V =  16): alone 21.32  pull 14.78  careful 14.50  list 15.86  two pulls 15.04  pooled 66.44
+    32 tables (V =  32): alone 21.32  pull 14.11  careful 14.03  list 13.30  two pulls 13.16  pooled 65.13
+    64 tables (V =  64): alone 21.32  pull 13.84  careful 13.84  list 12.36  two pulls 12.16  pooled 64.55
+   128 tables (V = 128): alone 21.32  pull 13.81  careful 13.79  list 11.93  two pulls 11.51  pooled 63.86
+   256 tables (V = 256): alone 21.32  pull 13.75  careful 13.75  list 11.72  two pulls 11.14  pooled 63.60
+eight kinds, K = 3, 40 notebooks a row
+     8 tables (V =   8): alone 21.32  pull 16.57  careful 15.74  list 23.86  two pulls 20.31  pooled 71.81
+    16 tables (V =   8): alone 21.32  pull 14.69  careful 14.56  list 17.87  two pulls 16.62  pooled 69.91
+    32 tables (V =   8): alone 21.32  pull 14.89  careful 14.42  list 16.61  two pulls 16.24  pooled 69.23
+    64 tables (V =   8): alone 21.32  pull 14.26  careful 14.23  list 15.88  two pulls 14.72  pooled 68.80
+   128 tables (V =   8): alone 21.32  pull 14.26  careful 14.23  list 15.59  two pulls 14.68  pooled 68.34
+   256 tables (V =   8): alone 21.32  pull 14.23  careful 14.20  list 15.40  two pulls 14.42  pooled 68.33
+merged into runs/results.json   10 processor seconds
+a. the rules with a formula on the notebooks of reader arms B, C and D (5 notebooks each)
+   arm B,  16 kinds,  16 tables, K =  3: pull 14.16  careful 14.35  list 13.81  two pulls 13.51  ceiling 10.97
+   arm B,  64 kinds,  64 tables, K =  3: pull 13.80  careful 13.85  list 12.47  two pulls 11.76  ceiling 10.97
+   arm C,   8 kinds,  64 tables, K =  3: pull 14.22  careful 14.17  list 16.38  two pulls 13.60  ceiling 10.97
+   arm D, 768 kinds, 768 tables, K =  1: pull 22.36  careful 22.49  list 20.30  two pulls 29.74  ceiling 18.05
+   arm D,  64 kinds,  64 tables, K = 12: pull  7.42  careful  7.43  list  7.64  two pulls  6.17  ceiling  6.04
+b. crossings against readings alone with the best of nine penalties (picked with the exam in hand: a limit)
+   two clouds, K = 2    careful pull 4   list rule 6
+   two clouds, K = 3    careful pull 5   list rule 5
+   two clouds, K = 6    careful pull 8   list rule 16
+   two clouds, K = 12   careful pull 8   list rule 64
+   one cloud, K = 3     careful pull 4   list rule None
+c. one bill, readings a table from the list [1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 38, 57, 67, 72, 74, 76]
+   one bill,    20 future tables: 76 readings each,   0 past tables -> 3.24 cm   (the bill affords at most 76 each, with no notebook)
+   one bill,   100 future tables: 15 readings each,   0 past tables -> 7.33 cm   (the bill affords at most 15 each, with no notebook)
+   one bill,   250 future tables:  4 readings each,  64 past tables -> 10.99 cm   (the bill affords at most 6 each, with no notebook)
+   one bill,   500 future tables:  2 readings each,  64 past tables -> 14.22 cm   (the bill affords at most 3 each, with no notebook)
+   one bill,  1000 future tables:  1 readings each,  64 past tables -> 18.59 cm   (the bill affords at most 1 each, with no notebook)
+merged into runs/results.json   61 processor seconds
+d. the bill notebook by notebook (12 notebooks), readings alone in both forms
+     20 to come: no notebook, 76 each: plain  3.24  limit  3.24   |    16 past tables, 72 each:  3.37
+    100 to come: no notebook, 15 each: plain  7.33  limit  7.25   |    32 past tables, 13 each:  7.45
+    250 to come: no notebook,  6 each: plain 11.49  limit 11.24   |    64 past tables,  4 each: 10.99
+    500 to come: no notebook,  3 each: plain 21.22  limit 18.74   |    64 past tables,  2 each: 14.22
+merged into runs/results.json   1 processor seconds

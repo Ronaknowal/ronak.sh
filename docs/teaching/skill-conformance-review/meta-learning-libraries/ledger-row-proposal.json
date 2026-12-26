@@ -1,0 +1,53 @@
+{
+  "topicId": "meta-learning-libraries",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learning-libraries/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T03:08:05.324500+00:00",
+      "manuscript": "src/learn/data/topics/meta-libs.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/meta-libs-reading-flow/MlibFigures.jsx",
+      "files": {
+        "src/learn/data/topics/meta-libs.jsx": "b799d0d0e5b2d08c3ecc3df968e9993f16d4b1f08d3f95fd55190171551bc0d9",
+        "src/learn/components/lesson-labs/meta-libs-reading-flow/MlibShared.jsx": "69d3bd678c768fc765b8f00418918e34f30ac47a588e73ea3b513c104625a484",
+        "src/learn/components/lesson-labs/meta-libs-reading-flow/MlibFigures.jsx": "952e869a9f3d3edf1f0d68a24adfc4818030767604fb5369bb1fae54ff092443",
+        "src/learn/components/lesson-labs/meta-libs-reading-flow/MlibLabs.jsx": "e02234dde654a7b6e2675b72bd0956472aa2e2a38aaecc0401e5388e5288ce4f",
+        "src/learn/components/lesson-labs/meta-libs-reading-flow/mlib-reader.css": "52d86bbe1faa43c2b1711a775a25aa804bd223f411a12008b43d3c811acf366b",
+        "src/learn/data/mlib-model.js": "57c43a69ba8ed6675ca03784976be93c4b7899d44983410eb6e3fc98ec6514e1",
+        "public/learn-code/meta-libs/README.md": "6118b76a22b4f09c2a49074c1ec52e696c2d60b1e55759686c3f06f52452b8d5",
+        "public/learn-code/meta-libs/checks.json": "9eb936afbfadb82c7376c25ba79c45a05015caee391c9cd58b3fc1dbc9481984",
+        "public/learn-code/meta-libs/checks.py": "61036e886ab4a7ca05d61645bf17e3b787a13dea4e5226eefe874259b36035e9",
+        "public/learn-code/meta-libs/checks.stdout.txt": "5c2483fcc929cd864446a3194c74ee7306eae4ace2ab26877856756615252a69",
+        "public/learn-code/meta-libs/cost.py": "9fec7533aa0f95f4cd854fb6fbf5cb3a5a11de38691b6e251e14358b55aae164",
+        "public/learn-code/meta-libs/cost.stdout.txt": "f4542df18b760cba5fbd9450e45d6f7e1bf2ca47575ea89c626e3b569cfbdfb4",
+        "public/learn-code/meta-libs/cost_card.stdout.txt": "7a3272c93b9aefe3231e33eedaaa081bb1b3a1d0f05cad3a271ab8f655143772",
+        "public/learn-code/meta-libs/curves.json": "c30ea0d3682b2d6bae09b199ac697d51426287111b3bbf234de9c9b64af6b463",
+        "public/learn-code/meta-libs/curves.py": "5f322e34d008be67390f7f6107222773c6d065a5332e0d54cabbcfe51c23e5fb",
+        "public/learn-code/meta-libs/curves.stdout.txt": "886f619b633cc1b20649f38b1f39c0fdfd68ee19658e52366237ba9e3522eaa2",
+        "public/learn-code/meta-libs/data-provenance.md": "dc57c8ec9b842170c3b397093002c9bafa5b3fe70b1ab895e9141f3ed0ab9caa",
+        "public/learn-code/meta-libs/five_checks.py": "37fffcb08b75884920459fb7d1716347eea31e8df6f5b5b403d806a242d6a7b6",
+        "public/learn-code/meta-libs/kitchen.py": "9d1eb899d6409d3542fbe623430c510c0116bfb49b94d1de287eebd66eb6023b",
+        "public/learn-code/meta-libs/kitchen.stdout.txt": "abaead3698211c40c5c21822f526ea16d10e88ffc4a3b797357e5789ecda5680",
+        "public/learn-code/meta-libs/kitchen_jax.py": "49daa7dbe2568cacb8775a8ec304f19a5373f1fb4c29e41921e7cd7d7ad184c2",
+        "public/learn-code/meta-libs/kitchen_jax.stdout.txt": "c7fd15067a5f616e20c0bf24b6e70bf162ddcde9f46daa8de8091454dad9de73",
+        "public/learn-code/meta-libs/maml_lines.py": "30c714cc1b97b8454b61391cacd9e4d9e956607da681ed73e21f33932cd8d904",
+        "public/learn-code/meta-libs/maml_lines.stdout.txt": "4f840fab4ac70675387b9d5ef5b1153dd86d9928fb4b087af093fcc64b0c6103",
+        "public/learn-code/meta-libs/pilot/company.py": "59a08ddba43f66418c19b85a8066d865e801a38087e976ffcc79e11dcb6ef78e",
+        "public/learn-code/meta-libs/pilot/company.stdout.txt": "011ce22b3dd3fba814b1a4666e0df961eb2fca0f001a3256123b1b9a7f2dee12",
+        "public/learn-code/meta-libs/pilot/matrix.py": "4bdcaf9304e23d1ea4cf94e9d156b7d332e61180b588cd1a25f3f435d89f41ad",
+        "public/learn-code/meta-libs/pilot/matrix.stdout.txt": "674559f05b345a62ef80635b7a75a1a004806ff7fc9d860032dbefa6afea85ab",
+        "public/learn-code/meta-libs/pilot/optim_flag.py": "19c5b1aa4565a3978d46ef5d8ad92fca1680f493c9ef48dfc50f791514df3af4",
+        "public/learn-code/meta-libs/pilot/optim_flag.stdout.txt": "348e2ab07e16813cb04335dd0751e1244224a7a22393ece18982472e0542967a",
+        "public/learn-code/meta-libs/programs.py": "3a2dd0f92159a6fd339a41ba56154753e5606879e4b651595a479397dd0e44da",
+        "public/learn-code/meta-libs/slopes_as_functions.py": "83a89a1189cce20e42890632776c01b07786fc61dff8ee1a733e2c4e5a656c81",
+        "public/learn-code/meta-libs/slopes_as_functions.stdout.txt": "385f2d8e3d4aa7627aa3351241fe0c2acb7c01216af9bf735e9efe790e875696"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

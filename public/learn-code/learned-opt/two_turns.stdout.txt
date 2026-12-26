@@ -1,0 +1,5 @@
+errors 1, 0.5, 0.15; score 0.01125
+slope in p -0.150, in q -0.150
+slope in p without the dashed arrow -0.225
+check by small changes: p -0.150, q -0.150
+both turns scored: whole unroll -0.650, cut in two windows -0.575

@@ -1,0 +1,46 @@
+{
+  "topicId": "contrastive-learning-simclr-moco-infonce-loss",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/contrastive-learning-simclr-moco-infonce-loss/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T19:19:38.727582+00:00",
+      "manuscript": "src/learn/data/topics/contrastive.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/contrastive-reading-flow/SslcFigures.jsx",
+      "files": {
+        "src/learn/data/topics/contrastive.jsx": "04225f5fac6d9a1b6d09cec5bda9de5268239f492d7ff9e88eb2ca0fc3862646",
+        "src/learn/components/lesson-labs/contrastive-reading-flow/SslcShared.jsx": "19cc5503bb743a3cdb5815d20ec4702a9f53d0453a3802a57616ec8bb2fb5e3f",
+        "src/learn/components/lesson-labs/contrastive-reading-flow/SslcFigures.jsx": "9fe06ef7c8595fea299c4e1dae772ec15bb2a3760e7c551425dfe3fd5f59b588",
+        "src/learn/components/lesson-labs/contrastive-reading-flow/SslcLabs.jsx": "fa7ae472f27b1f009ec8fdb59b2c903bffcc2b671c9ae9845f07130e4e38e98e",
+        "src/learn/components/lesson-labs/contrastive-reading-flow/contrastive-reader.css": "8ecf711d471de92ef32948fcdfa733242d540f70742b7410172fb19b864dec0c",
+        "src/learn/data/contrastive-model.js": "8a67cea7ea7d4b0d266e54ea35c02774defc80bbfffb2d5e3465c39e74a9a163",
+        "src/learn/data/contrastive-results.js": "faba9f0f8b786240098a1cab47bd6ae1e99e18371ed1e6a9bf787be7437b0a38",
+        "public/learn-code/contrastive/README.md": "8dab43beef4f42671900e6267d12f015a3370ae6607ef0819c6250ce224059d5",
+        "public/learn-code/contrastive/broken_list.py": "68cfee0c6fd227b23f6f1fd50788c3e8a0d4c4eaa2c07c14494520b92aa40590",
+        "public/learn-code/contrastive/broken_list.stdout.txt": "a639c158293ac9b6b0393220b937e85132976bff9678bb7b37a72dbc8182d390",
+        "public/learn-code/contrastive/contrast.py": "085ac6d0b0d2513ab72568b3768f3ae4c5d2dfc061f11c25528233145475c8b0",
+        "public/learn-code/contrastive/contrast.stdout.txt": "4649861a121e4395259510d8310bfe92325978fb029f93cdae6c9d7db37fb0ef",
+        "public/learn-code/contrastive/data-provenance.md": "91b3a513ef50d0173c11948a505a1338d0cfab3076eef38d28b802469955fd51",
+        "public/learn-code/contrastive/data.py": "2ce0d3f60da40ae883a68bfcdaccf029a9aee34bd8e390a6244ce6050e1c99b7",
+        "public/learn-code/contrastive/handmade.py": "b4cb511c21c2c77eeeb7cd80bbc8b51ebc9d07dc6c9c86dc428c0715fc405aca",
+        "public/learn-code/contrastive/lineup.py": "6538c36ddd51807820deab48c38d964df532a06e915e873c7425352481457f2d",
+        "public/learn-code/contrastive/pixels.py": "26fdeb644b930738c87a86222be458546901f5ca2c3358f7936bfd0e18e8a361",
+        "public/learn-code/contrastive/results.json": "573034fff2b42ea2fc071ecb1164a73c79438959983adb0dbc8d2de8abdbeea6",
+        "public/learn-code/contrastive/runs.py": "b4bcfc9ecf1615f2eb2a6cb39f6e24001cbca31445570a9a3e07498438d9c505",
+        "public/learn-code/contrastive/score.py": "28eecfa1e7137df157adfa2e148fe05bc2f4fe33bf3105edd666e6d356eb6abc",
+        "public/learn-code/contrastive/settings.json": "f2936dce02fedf4525ddd5fd55dc76136063ee2af7d6dee649415abe279f0a90",
+        "public/learn-code/contrastive/socks.py": "a60b87e32bcd23af2affe931962d1e1530ef7deb703659af7a5c9f6ef788462b",
+        "public/learn-code/contrastive/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/contrastive/study.py": "72ac4bd044f8dad2d118775ddaf3012cb3a1f6275e5816e5983c84b60a5d453b",
+        "public/learn-code/contrastive/test_contrastive.py": "88aebfe1610bbf232b2ee0dd846f205eacaeb3fe8850dfde076ca7d8d38cba4f",
+        "public/learn-code/contrastive/test_ssl_eval.py": "0f729d3a915eede443efffdc235bbc7ba3013dc43173ffb728b5b87eef455ede"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,8 @@
+plain none: largest change 0.00e+00, smallest 0.00e+00
+norm none: largest change 2.08e+00, smallest 2.04e-02
+norm eval: largest change 0.00e+00, smallest 0.00e+00
+drop none: largest change 0.00e+00, smallest 0.00e+00
+drop eval: largest change 0.00e+00, smallest 0.00e+00
+eval, averages move numeric 0.31475 slope 0.40465
+eval, averages frozen numeric 0.38608 slope 0.38608
+seconds 16.3

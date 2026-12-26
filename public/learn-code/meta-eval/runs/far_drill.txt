@@ -1,0 +1,31 @@
+far drill learned habit picks [0.35, 0.15] with two more widths [0.35, 0.15]
+far drill pull to the average picks [0.2, 2] with two more widths [0.2, 2]
+lake drill learned habit picks [0.5, 0.05] with two more widths [0.7, 0.05]
+lake drill pull to the average picks [0.15, 3] with two more widths [0.15, 3]
+6.9 s for the choice
+far drill|learned habit|parks 0                  0.970   against the parks choice +0.018 +- 0.004
+far drill|pull to the average|parks 0            1.052   against the parks choice +0.033 +- 0.003
+lake drill|learned habit|parks 0                 1.033   against the parks choice +0.080 +- 0.005
+lake drill|pull to the average|parks 0           1.105   against the parks choice +0.087 +- 0.005
+far drill|learned habit|parks 0|wider            0.970   against the parks choice +0.018 +- 0.004
+far drill|pull to the average|parks 0|wider      1.052   against the parks choice +0.033 +- 0.003
+lake drill|learned habit|parks 0|wider           1.208   against the parks choice +0.255 +- 0.006
+lake drill|pull to the average|parks 0|wider     1.105   against the parks choice +0.087 +- 0.005
+far drill|learned habit|cold 3                   2.353   against the parks choice -0.148 +- 0.016
+far drill|pull to the average|cold 3             1.933   against the parks choice -0.131 +- 0.005
+lake drill|learned habit|cold 3                  2.536   against the parks choice +0.035 +- 0.017
+lake drill|pull to the average|cold 3            1.881   against the parks choice -0.183 +- 0.007
+far drill|learned habit|cold 3|wider             2.353   against the parks choice -0.148 +- 0.016
+far drill|pull to the average|cold 3|wider       1.933   against the parks choice -0.131 +- 0.005
+lake drill|learned habit|cold 3|wider            2.665   against the parks choice +0.164 +- 0.027
+lake drill|pull to the average|cold 3|wider      1.881   against the parks choice -0.183 +- 0.007
+far drill|learned habit|hot 3                    2.017   against the parks choice -0.017 +- 0.004
+far drill|pull to the average|hot 3              1.907   against the parks choice -0.127 +- 0.006
+lake drill|learned habit|hot 3                   1.837   against the parks choice -0.197 +- 0.020
+lake drill|pull to the average|hot 3             1.864   against the parks choice -0.171 +- 0.008
+far drill|learned habit|hot 3|wider              2.017   against the parks choice -0.017 +- 0.004
+far drill|pull to the average|hot 3|wider        1.907   against the parks choice -0.127 +- 0.006
+lake drill|learned habit|hot 3|wider             1.767   against the parks choice -0.266 +- 0.028
+lake drill|pull to the average|hot 3|wider       1.864   against the parks choice -0.171 +- 0.008
+{'drill': [0.391, 0.204], 'warm drill': [0.0, 0.306], 'far drill': [0.0, 0.0], 'hot': [0.0, 0.0]} share of the squared curve below 12, from 12 to 18 degrees
+19.9 s

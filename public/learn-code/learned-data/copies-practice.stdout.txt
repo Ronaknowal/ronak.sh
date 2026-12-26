@@ -1,0 +1,30 @@
+no copies 236.2
+  only turn round         200 200 200 200 200 | most copies, by strength 227 227 227 227 227
+  only step aside         238 229 209 196 194 | most copies, by strength 255 250 212 210 209
+  only smear              240 237 223 210 205 | most copies, by strength 262 283 279 272 273
+  only one silent         238 237 238 250 269 | most copies, by strength 251 248 254 277 305
+  only halves swapped     233 226 212 205 207 | most copies, by strength 269 297 213 277 271
+  only shake              238 237 255 281 304 | most copies, by strength 242 239 272 306 329
+  only louder or quieter  240 253 314 372 409 | most copies, by strength 252 286 384 440 462
+  only louder             244 260 303 345 376 | most copies, by strength 263 303 386 459 514
+six kinds        best strength 0.50, copies 16: 201.9
+     strength 0.10: 236 214 211 209 208 208
+     strength 0.25: 236 209 206 204 203 202
+     strength 0.50: 236 206 204 203 202 202
+     strength 0.75: 236 208 209 210 211 212
+     strength 1.00: 236 216 221 226 229 231
+all eight kinds  best strength 0.25, copies 16: 207.8
+     strength 0.10: 236 218 215 213 212 211
+     strength 0.25: 236 214 211 209 208 208
+     strength 0.50: 236 223 225 227 229 230
+     strength 0.75: 236 243 251 257 261 263
+     strength 1.00: 236 267 278 286 291 293
+two named kinds  best strength 1.00, copies 2: 186.5
+     strength 0.10: 236 204 202 201 202 203
+     strength 0.25: 236 202 199 199 200 201
+     strength 0.50: 236 195 192 192 193 195
+     strength 0.75: 236 190 187 188 190 193
+     strength 1.00: 236 187 187 188 191 194
+turn round only {0.5: np.float64(201.7), 1: np.float64(199.8), 2: np.float64(201.9), 4: np.float64(207.9), 8: np.float64(216.9), 16: np.float64(227.0)}
+policy from 10 ([0, 4, 1, 0, 3, 1], [0.5, 1.0, 0.5, 0.5, 0.0, 0.0])
+policy from 40 ([2, 4, 1, 2, 0, 1], [2.0, 2.0, 1.0, 0.5, 0.0, 0.25])

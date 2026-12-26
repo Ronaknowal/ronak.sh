@@ -1,0 +1,3 @@
+2 readings, place by place, distance for each run [0.11924, 0.12957, 0.12732] mean 0.125
+3 readings, place by place, distance for each run [0.07341, 0.07958, 0.07581] mean 0.076
+10 readings, place by place, distance for each run [0.0273, 0.02829, 0.02853] mean 0.028

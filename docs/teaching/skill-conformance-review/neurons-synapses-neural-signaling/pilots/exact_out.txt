@@ -1,0 +1,41 @@
+LISTENING RADIUS and the audible set  [ours, on Pedreira's calibration]
+threshold uV   alpha=1   alpha=2   alpha=3  cells a=2
+          60      50.0      50.0      50.0        157
+          90      33.3      40.8      43.7         86
+         120      25.0      35.4      39.7         56
+         180      16.7      28.9      34.7         30
+         240      12.5      25.0      31.5         20
+
+CELLS IN A SPHERE  [ours]
+  r =    30 um ->       34 cells, amplitude at r =   166.7 uV (alpha = 2)
+  r =    40 um ->       80 cells, amplitude at r =    93.8 uV (alpha = 2)
+  r =    50 um ->      157 cells, amplitude at r =    60.0 uV (alpha = 2)
+  r =    60 um ->      271 cells, amplitude at r =    41.7 uV (alpha = 2)
+  r =   100 um ->     1257 cells, amplitude at r =    15.0 uV (alpha = 2)
+  r =   150 um ->     4241 cells, amplitude at r =     6.7 uV (alpha = 2)
+
+WHAT THE BAND PASS DOES TO WHO IS AUDIBLE  [ours, gains measured by check_gain]
+  alpha = 2: a broad spike (0.9 ms) is heard in 30.6 % less tissue than a narrow one (0.35 ms)
+  alpha = 3: a broad spike (0.9 ms) is heard in 21.6 % less tissue than a narrow one (0.35 ms)
+
+THE RELAY  [ours, on Holderith's mean]
+  P_rel = 0.14: chance of no release in one press = 0.86
+     1 presses: at least one buzz with probability 0.140
+     2 presses: at least one buzz with probability 0.260
+     5 presses: at least one buzz with probability 0.530
+    10 presses: at least one buzz with probability 0.779
+  presses for an even chance of one buzz: 4.60 -> 5 presses [ours]
+  spread over terminals, SD = 0.14: the mean is not the terminal.  Range reported 0 to 0.53 [source]
+
+ENERGY  [source: Howarth, Gleeson & Attwell 2012, neocortex, 4 Hz assumed]
+  signalling energy: 21 % action potentials, 20 % resting potentials,
+  50 % postsynaptic glutamate receptors, 5 % presynaptic release,
+  4 % transmitter recycling; revised signalling total 20.4 umol ATP/g/min
+  [ours] at 4 Hz, the resting share is the price of being ready, not of firing;
+  per spike the budget's AP share divided by 4 Hz is a rate, not a cost per spike,
+  so the page does not print 'ATP per spike' from this source.
+
+THE TWO PICTURES, in units  [source for both]
+  inside the cell: about 100 mV, 1-2 ms (Gerstner et al., Ch 1.1)
+  outside, 50 um away: about 60 uV (Pedreira et al. 2012)
+  [ours] ratio = 1,667 : 1

@@ -1,0 +1,23 @@
+THE TEN LINES, fixed before this run (pilot)
+   1. closed form against integral: worst 6.0e-09 (below 1e-6); datasheet table 6 of 6; 12 pF off by 2.02 % (within 2.5 %); one count off by 1.73 % (within 2 %); capacitor cap 5.6821 against 5.6823 uV (four digits)
+      -> YES
+   2. spike band, rule over full on every row: 1.879 to 4.899 (above 1.5), with every R_s 1.678 upward; low band with a leak: 0.453 to 0.582 (below 0.65); no-leak corner: 0.601 to 4.899
+      -> YES
+   3. budget at hash 10: largest instrument change +6.6 % (below 10 %), halved hash +63.0 % (above 40 %); at hash 0 no electrode at all buys +87.4 % (above 50 %); every row names its R_s
+      -> YES
+   4. claim A, r.m.s. reading: 2.10 to 2.42 at 10 and 1.19 to 1.24 at 20 (all below 5); peak-to-peak reading of '10 uV': 3.75 to 8.06, 50 of 96 at or above 5 (straddles 5); of '20 uV': 3.44 to 5.90, 16 of 96
+      -> YES
+   5. claim B at hash 10: 4.13 to 5.70, 41 of 96 at or above 5 (straddles 5); at hash 20 highest 2.96 (below 5); with the amplifier at 1.36, 2.04, 2.4, 2.76 uV: 56, 51, 41, 39 of 96. claim C on the full grid with the two source leaks: 4.67 to 4.86 over 108 rows (between 4.6 and 4.9). claim D: highest 5.89 uV rms (at or below 6.0)
+      -> YES
+   6. simple rivals at hash 10 r.m.s. against the central full sum on A, B, C: peak over sqrt(hash^2 + datasheet^2) +6.6 %, +13.3 %, +1.1 % (within 15 %); bare peak over hash +9.6 %, +16.5 %, +4.0 % (within 20 %). Under the peak-to-peak reading: +64.1 %, +112.2 %, +13.0 % and +187.8 %, +272.0 %, +98.2 % (claim A expected to fail by more than 50 %)
+      -> YES
+   7. the capacitor cap, without and with the share: A 2.13 / 2.12 (full 2.10 to 2.42); B 3.87 / 3.83 (full 4.13 to 5.70); C 4.82 / 4.82 (full 4.67 to 4.86); D 6.17 / 5.74 uV rms (full 2.40 to 5.89). No success is required; worst row: B, below every electrode: yes
+      -> YES
+   8. 90 dB against 10 MOhm needs a difference below 316.2 ohm (316.3)
+      -> YES
+   9. the headline with its condition stands in the opening, sections 4 to 8, the answer, the closing table and Readiness: checked on the page by check_claims.py, not here
+      -> YES
+  10. the short route is walked once on the built page (Ohm's law, the capacitor, the RC step, decibels, prefixes defined before use): judged on the built page, not here
+      -> YES
+
+  ALL: YES

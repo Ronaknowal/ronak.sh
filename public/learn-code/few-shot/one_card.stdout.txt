@@ -1,0 +1,12 @@
+query A [2, 5]: distances {'A': 1, 'B': 3, 'C': 7} -> A
+query B [4, 5]: distances {'A': 3, 'B': 1, 'C': 5} -> B
+query C [2, 5, 8, 9]: distances {'A': 1, 'B': 5, 'C': 5} -> A
+2 of 3 right
+
+signs on the card: [554 498 548 468 580]
+label 1: the 15 queries were called [2 0 6 4 3]
+label 2: the 15 queries were called [1 4 2 8 0]
+label 3: the 15 queries were called [5 0 5 5 0]
+label 4: the 15 queries were called [0 1 4 9 1]
+label 5: the 15 queries were called [0 0 8 2 5]
+accuracy 0.333

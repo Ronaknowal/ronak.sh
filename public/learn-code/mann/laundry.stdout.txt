@@ -1,0 +1,42 @@
+best mean at first sight: 0.4546   chance: 0.20
+
+three lines, every piece on a new line
+  turn 1  table A  written: nothing                     usage [0.0, 0.0, 0.0]  slate ---
+  turn 2  table B  written: A over -, line 1            usage [1.0, 0.0, 0.0]  slate A--
+  turn 3  table C  written: B over -, line 2            usage [0.9, 1.0, 0.0]  slate AB-
+  turn 4  table A  written: C over -, line 3            usage [1.81, 0.9, 1.0]  slate ABC
+  turn 5  table D  written: A over B, line 2            usage [1.63, 1.81, 0.9]  slate AAC
+
+three lines, a known customer goes back on the old line, the least used line is wiped all the same (published)
+  turn 1  table A  written: nothing                     usage [0.0, 0.0, 0.0]  slate ---
+  turn 2  table B  written: A over -, line 1            usage [1.0, 0.0, 0.0]  slate A--
+  turn 3  table C  written: B over -, line 2            usage [0.9, 1.0, 0.0]  slate AB-
+  turn 4  table A  written: C over -, line 3            usage [1.81, 0.9, 1.0]  slate ABC
+  turn 5  table D  written: A over A, line 1; B wiped   usage [2.63, 0.81, 0.9]  slate A-C
+
+three lines, a known customer goes back on the old line, nothing is wiped (our repair)
+  turn 1  table A  written: nothing                     usage [0.0, 0.0, 0.0]  slate ---
+  turn 2  table B  written: A over -, line 1            usage [1.0, 0.0, 0.0]  slate A--
+  turn 3  table C  written: B over -, line 2            usage [0.9, 1.0, 0.0]  slate AB-
+  turn 4  table A  written: C over -, line 3            usage [1.81, 0.9, 1.0]  slate ABC
+  turn 5  table D  written: A over A, line 1            usage [2.63, 0.81, 0.9]  slate ABC
+
+world 2000: cut 0.3, power 0.75, cut for means 0.3, keep 0.7
+  600 days of 25 pieces                                1st   2nd   3rd   4th   5th   all
+    one line, never says new                           0.033 0.857 0.915 0.945 0.955 0.747
+    one line, new below 0.3                            0.336 0.796 0.905 0.942 0.953 0.793
+    evidence added up                                  0.343 0.882 0.919 0.945 0.946 0.812
+    evidence, new lines count more                     0.341 0.869 0.889 0.897 0.905 0.785
+    one line for each basket                           0.369 0.837 0.920 0.955 0.963 0.813
+  second day, other customers, not wiped               1st   2nd   3rd   4th   5th   all
+    one line, never says new                           0.167 0.755 0.859 0.900 0.917 0.727
+    one line, new below 0.3                            0.168 0.755 0.859 0.900 0.917 0.727
+    evidence added up                                  0.226 0.391 0.543 0.658 0.731 0.532
+    evidence, new lines count more                     0.286 0.843 0.906 0.908 0.908 0.772
+    one line for each basket                           0.199 0.391 0.575 0.702 0.799 0.556
+  second day, same customers, new baskets, not wiped   1st   2nd   3rd   4th   5th   all
+    one line, never says new                           0.202 0.333 0.430 0.510 0.559 0.423
+    one line, new below 0.3                            0.202 0.332 0.430 0.510 0.559 0.423
+    evidence added up                                  0.214 0.247 0.297 0.358 0.436 0.333
+    evidence, new lines count more                     0.324 0.777 0.883 0.910 0.918 0.765
+    one line for each basket                           0.207 0.230 0.277 0.349 0.440 0.328

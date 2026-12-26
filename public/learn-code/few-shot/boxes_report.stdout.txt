@@ -1,0 +1,13 @@
+200 boxes. Exact mean of a box: average 0.4415, spread 0.0146, lowest 0.3977, highest 0.4846
+usual interval, 600 cards, half-width 0.0069
+  holds the mean of its own box:        190 of 200 (95%; 95% interval 91% to 97%)
+  holds the average of the other boxes: 72 of 200 (36%; 95% interval 30% to 43%)
+no drawing used twice, 160 signs, 20 writers: 32 cards, half-width 0.0313
+  standard error it reports 0.0153, real spread of its mean from box to box 0.0206
+  holds the average of the other boxes: 174 of 200 (87%; 95% interval 82% to 91%)
+no drawing used twice, 640 signs, the same 20 writers: 128 cards, half-width 0.0151
+  standard error it reports 0.0076, real spread of its mean from box to box 0.0144
+  holds the average of the other boxes: 146 of 200 (73%; 95% interval 66% to 79%)
+ten boxes, t interval over their ten means (20,000 random choices of ten): half-width 0.0106, holds the average of the others in 94.7%
+new writers, same signs: spread of the exact mean 0.0128; in each of 5 sets of 20 boxes 0.0139 0.0130 0.0113 0.0125 0.0132
+new scripts and signs, same writers: spread of the exact mean 0.0082; in each of 5 sets of 20 boxes 0.0080 0.0095 0.0081 0.0057 0.0092

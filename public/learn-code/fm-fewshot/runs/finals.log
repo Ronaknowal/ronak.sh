@@ -1,0 +1,9 @@
+  plain doors done, 138.2 s
+{"rule_first": 0.9458, "tied": 1.775, "rule_any": 0.9729, "rule_believed": 0.95, "line_last": 0.8619, "line_tool": 0.6626, "line_toolfault": 0.8707, "line_mean": 0.8503, "line_searched": 0.8632, "place_chosen": {"last": 23, "tool": 1, "toolfault": 12, "mean": 4}, "line_words": 0.6782, "line_answers": 0.9083, "line_untrained": 0.6404, "nearest_words": 0.6766, "nearest_desc": 0.6543, "believed": 0.8333, "best_rule": 1.0, "floor": 0.5, "draws": 40}
+wrote finals_1.json 165.6 processor seconds
+  plain doors done, 105.6 s
+{"rule_first": 0.9479, "tied": 1.7, "rule_any": 0.9667, "rule_believed": 0.9563, "line_last": 0.7726, "line_tool": 0.6777, "line_toolfault": 0.8012, "line_mean": 0.7869, "line_searched": 0.7843, "place_chosen": {"last": 15, "tool": 7, "toolfault": 11, "mean": 7}, "line_words": 0.6752, "line_answers": 0.9167, "line_untrained": 0.6536, "nearest_words": 0.6707, "nearest_desc": 0.6517, "believed": 0.8333, "best_rule": 1.0, "floor": 0.5, "draws": 40}
+wrote finals_2.json 134.0 processor seconds
+  plain doors done, 103.8 s
+{"rule_first": 0.9417, "tied": 1.825, "rule_any": 0.9688, "rule_believed": 0.9542, "line_last": 0.8686, "line_tool": 0.6532, "line_toolfault": 0.8785, "line_mean": 0.8697, "line_searched": 0.8653, "place_chosen": {"last": 18, "tool": 2, "toolfault": 12, "mean": 8}, "line_words": 0.6648, "line_answers": 0.8958, "line_untrained": 0.6032, "nearest_words": 0.656, "nearest_desc": 0.6308, "believed": 0.8333, "best_rule": 1.0, "floor": 0.5, "draws": 40}
+wrote finals_3.json 129.7 processor seconds

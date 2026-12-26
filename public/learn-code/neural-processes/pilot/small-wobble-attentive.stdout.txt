@@ -1,0 +1,6 @@
+acnp switch 1 16000 64 0 train s 301.0
+k  1 score exact -0.686 bell -1.171 net -1.203 | miss at points net 0.226 exact 0.000 | elsewhere net 1.080 exact 1.072 | brier exact 0.1159 net 0.1385
+k  3 score exact -0.439 bell -0.781 net -0.856 | miss at points net 0.165 exact 0.000 | elsewhere net 0.871 exact 0.860 | brier exact 0.0593 net 0.0723
+k  5 score exact -0.321 bell -0.593 net -0.681 | miss at points net 0.172 exact 0.000 | elsewhere net 0.766 exact 0.754 | brier exact 0.0546 net 0.0682
+k 10 score exact -0.138 bell -0.318 net -0.416 | miss at points net 0.176 exact 0.000 | elsewhere net 0.612 exact 0.590 | brier exact 0.0290 net 0.0370
+k 20 score exact -0.005 bell -0.118 net -0.215 | miss at points net 0.217 exact 0.000 | elsewhere net 0.506 exact 0.484 | brier exact 0.0082 net 0.0114

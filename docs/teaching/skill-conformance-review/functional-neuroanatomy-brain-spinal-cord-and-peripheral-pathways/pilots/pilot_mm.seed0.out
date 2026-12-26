@@ -1,0 +1,36 @@
+(a) WHEN IS RANK ORDER NO LONGER ENOUGH?
+    muscle term  L0 NAMES  L1 ORDER   L2 OOM  L3 FULL  L4 PERSON   true-best segment mix
+        49.7 ms     24.9%    100.0%   100.0%   100.0%     100.0%   0/0/0/100  (aff/cen/per/mus)
+        29.8 ms     23.8%     99.4%    25.0%    99.4%     100.0%   1/0/0/99  (aff/cen/per/mus)
+        22.4 ms     24.9%     82.0%    25.5%    82.0%     100.0%   18/0/0/82  (aff/cen/per/mus)
+        19.9 ms     25.2%     58.9%    24.3%    58.9%     100.0%   41/0/0/59  (aff/cen/per/mus)
+        17.4 ms     26.0%     75.1%    24.9%    75.1%     100.0%   75/0/0/25  (aff/cen/per/mus)
+        12.4 ms     24.4%    100.0%    24.4%   100.0%     100.0%   100/0/0/0  (aff/cen/per/mus)
+         7.5 ms     25.8%    100.0%    25.9%   100.0%     100.0%   100/0/0/0  (aff/cen/per/mus)
+
+(b) MILLIMETRES: a fixed depth into a ribbon whose thickness varies
+   population ribbon: mean 2.5 mm, SD 0.7 mm, truncated to 1.0-4.5 mm
+    depth mm  in the ribbon  in the middle third
+       0.80          100.0%                41.9%
+       1.25           97.9%                79.1%
+       1.50           93.9%                64.9%
+       2.00           77.4%                24.1%
+       2.50           50.8%                 3.7%
+
+   depth 1.25 mm (half the mean), with error added:
+      no error                       in ribbon  97.9%   middle third  79.1%
+      test-retest SD 0.25 mm         in ribbon  96.9%   middle third  68.4%
+      across scanners SD 0.31 mm     in ribbon  96.3%   middle third  64.1%
+      + 0.6 mm method disagreement   in ribbon  81.4%   middle third  37.3%
+
+   gyral crown vs sulcal fundus (2.7 +/- 0.3 vs 2.2 +/- 0.3 mm):
+      gyral crown    in ribbon 100.0%   middle third  99.7%
+      sulcal fundus  in ribbon  99.9%   middle third  86.2%
+   The same 0.5 mm, on the two axes:
+      as thickness, it moves the middle-third hit rate by the points above;
+      as body height, it moves the hand loop by 3.4 us, which is
+      1/257 of the 0.873 ms residual SD of the Cantone CMCT model.
+
+   knowing THIS person's ribbon instead of the population's:
+      per-person measurement  in ribbon 100.0%   middle third  99.4%
+      (the rival that measures first wins here, and the page says so)

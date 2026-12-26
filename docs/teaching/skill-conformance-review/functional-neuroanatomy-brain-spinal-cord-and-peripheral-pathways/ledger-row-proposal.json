@@ -1,0 +1,37 @@
+{
+  "topicId": "functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T12:29:42.205370+00:00",
+      "manuscript": "src/learn/data/topics/neuroanatomy.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuroanatomy.jsx": "212b10f4f41698c6531e0c1797bce92fa57ce9ac48b39f67c509fdff53e3ca21",
+        "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx": "0736a603dbca40c8e3c12ccf0452f3a5f2ccf55036136ac5dc03332a9e5b1728",
+        "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatLabs.jsx": "fe3da29d03d5ee1e5f309aebf122e49364a2f3601f0b22538662002c41253f7d",
+        "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx": "e1356bb0a7c9ab16e16a7549dc25d2cb5c757535466b7cd5ac7d4d0efd1af1f7",
+        "src/learn/components/lesson-labs/neuroanat-reading-flow/nanat-reader.css": "42700d14eadd6d824cbbbac2fa49a7031c722cfee06b9b4441f81d95abaf06ab",
+        "src/learn/data/neuroanat-ladder.js": "ac0ae8e7aa5b04dfb272c96e2a075e2711c32463a41edbd7ccf136ef66724f07",
+        "src/learn/data/neuroanat-results.js": "a453c73a6ef27173c7f86a0b2cfd98f197f9c59c62cdb614c0656558aadff21a",
+        "public/learn-code/neuroanatomy/README.md": "785c3ecaae476522e7658078902f3689cdaa6eb779aa09caeba390ccca3d4985",
+        "public/learn-code/neuroanatomy/data-provenance.md": "5d700f835ccde312ce52d3c26fa5384fb4249317a9828f47d0b3a3c61945f8c8",
+        "public/learn-code/neuroanatomy/finals.py": "ad3c70f2628e8cdacbae4a2e44090c76d153c61d175ccb6bfa612e3281aeb058",
+        "public/learn-code/neuroanatomy/finals.txt": "00b9af4ec091bc1a39ebac872f316c551c71a666440ae621298acdd3ff819afd",
+        "public/learn-code/neuroanatomy/ladder.py": "f2cf3958f00c75e5e867cd7fab81437cbd0d064f3ace4d753e9a52eb7ed6586f",
+        "public/learn-code/neuroanatomy/ladder.stdout.txt": "7d1e01b26946ba0fa3341c2687cd1f85fa29e3059931f4793c5758a462449092",
+        "public/learn-code/neuroanatomy/results.json": "31e4a5e3419b0011b053223ddda3ed43b76bb0ccc055d5b50b4dd0d6f8d31656",
+        "public/learn-code/neuroanatomy/ribbon.py": "9201b4cb275f9539663c970e0b496d9fba0bc2475b7b2c79f69569e3cd1bbcd1",
+        "public/learn-code/neuroanatomy/total.py": "9051c65435fa643436b51514fdb0b0da83bd65b3763e6997a3430d090866e1e9",
+        "public/learn-code/neuroanatomy/which_leg.py": "1c2df426dcb2bcba9865c3368d5013659092993625f6c6596c427c3bd9e5e2a6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure review, round 2, of the corrections recorded in review.md (\"Corrections (round 1)\"); then close implementation."
+  }
+}

@@ -1,0 +1,2 @@
+steady  lost: whole nights 0.287, place by place 0.143; at nine hours 5.09 +- 1.38 degrees
+fault   lost: whole nights 0.578, place by place 0.788; at nine hours 6.42 +- 1.37 degrees

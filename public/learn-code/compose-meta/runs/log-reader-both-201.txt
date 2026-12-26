@@ -1,0 +1,1 @@
+reader both 201 3000 steps, 8673 weights; processor s 14.8

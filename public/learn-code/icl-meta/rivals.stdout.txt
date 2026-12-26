@@ -1,0 +1,4 @@
+limit 0.55 {np.float64(0.3): 0.931, np.float64(0.35): 0.964, np.float64(0.4): 0.984, np.float64(0.45): 0.993, np.float64(0.5): 0.997, np.float64(0.55): 0.997, np.float64(0.6): 0.993, np.float64(0.65): 0.984, np.float64(0.7): 0.958, np.float64(0.75): 0.89, np.float64(0.8): 0.776}
+copy {'new': 1.0, 'usual': 0.126, 'returning': 1.0, 'empty': 0.125, 'tonight': 1.0, 'habit': 0.0}
+book {'new': 0.127, 'usual': 0.999, 'returning': 1.0, 'empty': 1.0, 'tonight': 0.0, 'habit': 1.0}
+both {'new': 0.997, 'usual': 0.997, 'returning': 1.0, 'empty': 1.0, 'tonight': 0.997, 'habit': 0.003}

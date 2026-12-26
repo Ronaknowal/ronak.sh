@@ -1,0 +1,626 @@
+{
+ "untrained|3001|0": {
+  "fill place by place": 1.3908,
+  "fill tube": 1.3903,
+  "fill blocks through time": 1.3883,
+  "mid own film": 1.4335,
+  "mid same display": 1.4335,
+  "mid another display": 1.4335,
+  "engine": [
+   0.413,
+   0.29
+  ],
+  "timetable": [
+   0.239,
+   0.41
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.45,
+   0.35
+  ],
+  "timetable minus film average": [
+   0.28,
+   0.33
+  ],
+  "blank minus film average": 0
+ },
+ "untrained|3002|0": {
+  "fill place by place": 1.3652,
+  "fill tube": 1.3632,
+  "fill blocks through time": 1.3656,
+  "mid own film": 1.2546,
+  "mid same display": 1.2546,
+  "mid another display": 1.2546,
+  "engine": [
+   0.431,
+   0.33
+  ],
+  "timetable": [
+   0.28,
+   0.34
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.461,
+   0.33
+  ],
+  "timetable minus film average": [
+   0.281,
+   0.33
+  ],
+  "blank minus film average": 0
+ },
+ "untrained|3003|0": {
+  "fill place by place": 1.3094,
+  "fill tube": 1.3084,
+  "fill blocks through time": 1.3102,
+  "mid own film": 1.2891,
+  "mid same display": 1.2891,
+  "mid another display": 1.2893,
+  "engine": [
+   0.435,
+   0.29
+  ],
+  "timetable": [
+   0.297,
+   0.33
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.485,
+   0.33
+  ],
+  "timetable minus film average": [
+   0.291,
+   0.3
+  ],
+  "blank minus film average": 0
+ },
+ "untrained|3004|0": {
+  "fill place by place": 1.345,
+  "fill tube": 1.3456,
+  "fill blocks through time": 1.3532,
+  "mid own film": 1.2942,
+  "mid same display": 1.2942,
+  "mid another display": 1.2942,
+  "engine": [
+   0.432,
+   0.35
+  ],
+  "timetable": [
+   0.27,
+   0.33
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.44,
+   0.33
+  ],
+  "timetable minus film average": [
+   0.291,
+   0.38
+  ],
+  "blank minus film average": 0
+ },
+ "untrained|3005|0": {
+  "fill place by place": 1.3668,
+  "fill tube": 1.3676,
+  "fill blocks through time": 1.3716,
+  "mid own film": 1.464,
+  "mid same display": 1.464,
+  "mid another display": 1.464,
+  "engine": [
+   0.469,
+   0.31
+  ],
+  "timetable": [
+   0.257,
+   0.52
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.461,
+   0.33
+  ],
+  "timetable minus film average": [
+   0.256,
+   0.51
+  ],
+  "blank minus film average": 0
+ },
+ "untrained|3006|0": {
+  "fill place by place": 1.3645,
+  "fill tube": 1.3636,
+  "fill blocks through time": 1.3731,
+  "mid own film": 1.3492,
+  "mid same display": 1.3492,
+  "mid another display": 1.3492,
+  "engine": [
+   0.439,
+   0.37
+  ],
+  "timetable": [
+   0.287,
+   0.34
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.459,
+   0.3
+  ],
+  "timetable minus film average": [
+   0.285,
+   0.31
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3001|2500": {
+  "fill place by place": 0.227,
+  "fill tube": 0.727,
+  "fill blocks through time": 0.7359,
+  "mid own film": 0.2223,
+  "mid same display": 0.3475,
+  "mid another display": 1.2755,
+  "engine": [
+   0.682,
+   0.26
+  ],
+  "timetable": [
+   0.376,
+   0.28
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.696,
+   0.28
+  ],
+  "timetable minus film average": [
+   0.392,
+   0.29
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3002|2500": {
+  "fill place by place": 0.2183,
+  "fill tube": 0.7379,
+  "fill blocks through time": 0.7503,
+  "mid own film": 0.2136,
+  "mid same display": 0.3445,
+  "mid another display": 1.2868,
+  "engine": [
+   0.694,
+   0.29
+  ],
+  "timetable": [
+   0.43,
+   0.32
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.627,
+   0.3
+  ],
+  "timetable minus film average": [
+   0.488,
+   0.29
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3003|2500": {
+  "fill place by place": 0.2219,
+  "fill tube": 0.73,
+  "fill blocks through time": 0.7408,
+  "mid own film": 0.2185,
+  "mid same display": 0.3526,
+  "mid another display": 1.2804,
+  "engine": [
+   0.713,
+   0.29
+  ],
+  "timetable": [
+   0.567,
+   0.3
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.634,
+   0.29
+  ],
+  "timetable minus film average": [
+   0.608,
+   0.3
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3004|2500": {
+  "fill place by place": 0.2183,
+  "fill tube": 0.7274,
+  "fill blocks through time": 0.7367,
+  "mid own film": 0.2135,
+  "mid same display": 0.3393,
+  "mid another display": 1.2812,
+  "engine": [
+   0.706,
+   0.29
+  ],
+  "timetable": [
+   0.454,
+   0.29
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.665,
+   0.28
+  ],
+  "timetable minus film average": [
+   0.468,
+   0.3
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3005|2500": {
+  "fill place by place": 0.2203,
+  "fill tube": 0.7392,
+  "fill blocks through time": 0.751,
+  "mid own film": 0.2149,
+  "mid same display": 0.3413,
+  "mid another display": 1.2809,
+  "engine": [
+   0.675,
+   0.33
+  ],
+  "timetable": [
+   0.467,
+   0.31
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.649,
+   0.29
+  ],
+  "timetable minus film average": [
+   0.498,
+   0.33
+  ],
+  "blank minus film average": 0
+ },
+ "place by place|3006|2500": {
+  "fill place by place": 0.2233,
+  "fill tube": 0.7297,
+  "fill blocks through time": 0.739,
+  "mid own film": 0.2195,
+  "mid same display": 0.3499,
+  "mid another display": 1.2768,
+  "engine": [
+   0.722,
+   0.28
+  ],
+  "timetable": [
+   0.5,
+   0.27
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.65,
+   0.28
+  ],
+  "timetable minus film average": [
+   0.548,
+   0.31
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3001|2500": {
+  "fill place by place": 0.6979,
+  "fill tube": 0.7063,
+  "fill blocks through time": 0.7159,
+  "mid own film": 0.6973,
+  "mid same display": 0.7122,
+  "mid another display": 0.7615,
+  "engine": [
+   0.473,
+   0.34
+  ],
+  "timetable": [
+   0.259,
+   0.28
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.456,
+   0.35
+  ],
+  "timetable minus film average": [
+   0.259,
+   0.31
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3002|2500": {
+  "fill place by place": 0.6865,
+  "fill tube": 0.6916,
+  "fill blocks through time": 0.7015,
+  "mid own film": 0.6853,
+  "mid same display": 0.7284,
+  "mid another display": 0.7872,
+  "engine": [
+   0.551,
+   0.32
+  ],
+  "timetable": [
+   0.26,
+   0.29
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.489,
+   0.32
+  ],
+  "timetable minus film average": [
+   0.268,
+   0.34
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3003|2500": {
+  "fill place by place": 0.6968,
+  "fill tube": 0.6998,
+  "fill blocks through time": 0.7087,
+  "mid own film": 0.6984,
+  "mid same display": 0.7177,
+  "mid another display": 0.7772,
+  "engine": [
+   0.592,
+   0.33
+  ],
+  "timetable": [
+   0.257,
+   0.38
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.531,
+   0.32
+  ],
+  "timetable minus film average": [
+   0.262,
+   0.35
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3004|2500": {
+  "fill place by place": 0.7047,
+  "fill tube": 0.7108,
+  "fill blocks through time": 0.7192,
+  "mid own film": 0.7052,
+  "mid same display": 0.7122,
+  "mid another display": 0.758,
+  "engine": [
+   0.51,
+   0.31
+  ],
+  "timetable": [
+   0.256,
+   0.29
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.503,
+   0.3
+  ],
+  "timetable minus film average": [
+   0.26,
+   0.6
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3005|2500": {
+  "fill place by place": 0.687,
+  "fill tube": 0.698,
+  "fill blocks through time": 0.7073,
+  "mid own film": 0.687,
+  "mid same display": 0.7118,
+  "mid another display": 0.7681,
+  "engine": [
+   0.606,
+   0.3
+  ],
+  "timetable": [
+   0.284,
+   0.3
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.526,
+   0.29
+  ],
+  "timetable minus film average": [
+   0.305,
+   0.31
+  ],
+  "blank minus film average": 0
+ },
+ "tube|3006|2500": {
+  "fill place by place": 0.7037,
+  "fill tube": 0.7073,
+  "fill blocks through time": 0.7152,
+  "mid own film": 0.7033,
+  "mid same display": 0.7186,
+  "mid another display": 0.7617,
+  "engine": [
+   0.501,
+   0.36
+  ],
+  "timetable": [
+   0.253,
+   0.37
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.464,
+   0.29
+  ],
+  "timetable minus film average": [
+   0.254,
+   0.29
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3001|2500": {
+  "fill place by place": 0.7091,
+  "fill tube": 0.716,
+  "fill blocks through time": 0.724,
+  "mid own film": 0.7091,
+  "mid same display": 0.7117,
+  "mid another display": 0.7573,
+  "engine": [
+   0.43,
+   0.29
+  ],
+  "timetable": [
+   0.247,
+   0.34
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.372,
+   0.31
+  ],
+  "timetable minus film average": [
+   0.264,
+   0.29
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3002|2500": {
+  "fill place by place": 0.695,
+  "fill tube": 0.7021,
+  "fill blocks through time": 0.7098,
+  "mid own film": 0.6952,
+  "mid same display": 0.7238,
+  "mid another display": 0.7738,
+  "engine": [
+   0.55,
+   0.33
+  ],
+  "timetable": [
+   0.251,
+   0.49
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.511,
+   0.33
+  ],
+  "timetable minus film average": [
+   0.249,
+   0.36
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3003|2500": {
+  "fill place by place": 0.7015,
+  "fill tube": 0.7107,
+  "fill blocks through time": 0.7179,
+  "mid own film": 0.7013,
+  "mid same display": 0.7101,
+  "mid another display": 0.7586,
+  "engine": [
+   0.489,
+   0.35
+  ],
+  "timetable": [
+   0.257,
+   0.35
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.445,
+   0.28
+  ],
+  "timetable minus film average": [
+   0.264,
+   0.32
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3004|2500": {
+  "fill place by place": 0.6988,
+  "fill tube": 0.7073,
+  "fill blocks through time": 0.714,
+  "mid own film": 0.6975,
+  "mid same display": 0.7129,
+  "mid another display": 0.7641,
+  "engine": [
+   0.5,
+   0.38
+  ],
+  "timetable": [
+   0.251,
+   0.35
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.481,
+   0.36
+  ],
+  "timetable minus film average": [
+   0.275,
+   0.28
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3005|2500": {
+  "fill place by place": 0.7013,
+  "fill tube": 0.7024,
+  "fill blocks through time": 0.71,
+  "mid own film": 0.6989,
+  "mid same display": 0.7275,
+  "mid another display": 0.7748,
+  "engine": [
+   0.507,
+   0.27
+  ],
+  "timetable": [
+   0.238,
+   0.33
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.453,
+   0.3
+  ],
+  "timetable minus film average": [
+   0.26,
+   0.35
+  ],
+  "blank minus film average": 0
+ },
+ "blocks through time|3006|2500": {
+  "fill place by place": 0.7076,
+  "fill tube": 0.708,
+  "fill blocks through time": 0.7158,
+  "mid own film": 0.7061,
+  "mid same display": 0.7167,
+  "mid another display": 0.7596,
+  "engine": [
+   0.483,
+   0.3
+  ],
+  "timetable": [
+   0.268,
+   0.33
+  ],
+  "blank": 0,
+  "engine minus film average": [
+   0.466,
+   0.29
+  ],
+  "timetable minus film average": [
+   0.281,
+   0.31
+  ],
+  "blank minus film average": 0
+ }
+}

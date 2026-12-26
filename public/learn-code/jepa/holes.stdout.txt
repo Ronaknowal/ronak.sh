@@ -1,0 +1,4 @@
+four blocks of 15% to 20%, blocks   : 31.8 targets, 0.703 of them in a piece that shows nothing
+four blocks of 15% to 20%, scattered: 31.8 targets, 0.311 of them in a piece that shows nothing
+four blocks of 5% to 8%, blocks   : 15.1 targets, 0.594 of them in a piece that shows nothing
+four blocks of 5% to 8%, scattered: 15.1 targets, 0.311 of them in a piece that shows nothing

@@ -1,0 +1,12 @@
+mode search; worlds (301, 302); input centred by mean 0.4299 spread 0.1887; probe 800 films, validation 400, test 2000
+swap partners sharing the display: {'own film': 1.0, 'same display': 0.95, 'another display': 0.0}
+4 lanes x 2000 steps
+  place by place       rate 0.016 seed 211: filling its own holes on validation films 0.2534; engine (0.49, 0.28) timetable (0.44, 0.3)
+  place by place       rate 0.016 seed 212: filling its own holes on validation films 0.2518; engine (0.613, 0.3) timetable (0.59, 0.26)
+  tube                 rate 0.016 seed 211: filling its own holes on validation films 0.7412; engine (0.325, 0.3) timetable (0.292, 0.77)
+  tube                 rate 0.016 seed 212: filling its own holes on validation films 0.7371; engine (0.302, 0.39) timetable (0.28, 1.0)
+place by place: 0.001->0.2732, 0.002->0.2634, 0.004->0.3166, 0.008->0.2344, 0.016->0.2526  chosen 0.008
+tube: 0.001->0.7337, 0.002->0.7257, 0.004->0.7240, 0.008->0.7344, 0.016->0.7391  chosen 0.004
+blocks through time takes the tube's rate; it was not searched separately (said on the page)
+{"place by place": 0.008, "tube": 0.004, "blocks through time": 0.004}
+processor 131s

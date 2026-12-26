@@ -1,0 +1,4 @@
+price of one learner ln 174 = 5.16, of equal shares on eight ln(174/8) = 3.08; medians over 1000 kennels
+   20 dogs  bound: one 0.925, eight 0.863 (eight lower in 96%); truth 0.086, 0.092; hidden walk: one 0.499, eight 0.513
+  100 dogs  bound: one 0.677, eight 0.631 (eight lower in 90%); truth 0.085, 0.090; hidden walk: one 0.247, eight 0.265
+ 1000 dogs  bound: one 0.489, eight 0.468 (eight lower in 94%); truth 0.085, 0.089; hidden walk: one 0.132, eight 0.143

@@ -1,0 +1,1053 @@
+{
+ "two causes 0.4": {
+  "mean": {
+   "equal, checked hens not used": 251.11513809957316,
+   "both, a checked hen counts once": 231.15285941374495,
+   "before: one weight": 213.3643475498663,
+   "before: drop": 212.5837762385819,
+   "before: learned": 211.87186336693668,
+   "checked hens only": 335.14183762186394,
+   "judge: one weight, wide list": 233.5030966086607,
+   "judge: one weight, sensible list": 222.66888622468545,
+   "judge: learned": 223.67003366136078,
+   "judge: learned, checked count 6": 221.3668397509588,
+   "judge: drop": 226.62674755220934,
+   "judge: drop, checked count 6": 217.63815019059473,
+   "judge: offset": 239.75597403065066,
+   "judge: offset and slope": 248.53766377883622,
+   "limit: only the right slips, and checked": 190.520212528262,
+   "walk: equal": 251.76606018516873,
+   "walk: random": 254.9260927677935,
+   "walk: learned": 243.29064846977633
+  },
+  "chosen": {
+   "wide": [
+    207,
+    5,
+    12,
+    14,
+    15,
+    39,
+    41,
+    46,
+    70,
+    75,
+    79,
+    97,
+    54,
+    54,
+    46,
+    31,
+    27,
+    22,
+    11,
+    55
+   ],
+   "sensible": [
+    244,
+    30,
+    39,
+    45,
+    66,
+    68,
+    91,
+    83,
+    84,
+    250
+   ],
+   "judge: learned": [
+    223,
+    99,
+    119,
+    91,
+    57,
+    68,
+    69,
+    48,
+    65,
+    161
+   ],
+   "judge: learned, checked count 6": [
+    374,
+    104,
+    72,
+    63,
+    57,
+    43,
+    53,
+    35,
+    53,
+    146
+   ]
+  },
+  "gaps": {
+   "before: learned minus equal, checked hens not used": [
+    -39.243274732636486,
+    1.9347752573135777
+   ],
+   "before: learned minus both, a checked hen counts once": [
+    -19.28099604680828,
+    1.281448851040723
+   ],
+   "before: learned minus before: one weight": [
+    -1.4924841829296553,
+    0.5047836855620795
+   ],
+   "before: learned minus before: drop": [
+    -0.711912871645224,
+    0.9585340880507421
+   ],
+   "before: learned minus checked hens only": [
+    -123.26997425492722,
+    5.291310270989825
+   ],
+   "judge: learned minus judge: one weight, wide list": [
+    -9.83306294729994,
+    2.2197495153650957
+   ],
+   "judge: learned minus judge: one weight, sensible list": [
+    1.0011474366753232,
+    1.3227950045641925
+   ],
+   "judge: learned minus judge: learned, checked count 6": [
+    2.3031939104019656,
+    0.8421565705639962
+   ],
+   "judge: learned minus judge: drop": [
+    -2.9567138908485657,
+    2.120910229065783
+   ],
+   "judge: learned minus judge: offset": [
+    -16.085940369289872,
+    2.3734527837150408
+   ],
+   "judge: learned minus judge: offset and slope": [
+    -24.86763011747547,
+    2.9851857931944212
+   ],
+   "judge: learned minus both, a checked hen counts once": [
+    -7.482825752384182,
+    1.8710771021063761
+   ],
+   "judge: learned, checked count 6 minus judge: one weight, sensible list": [
+    -1.3020464737266428,
+    1.3384243087994554
+   ],
+   "walk equal minus learned": [
+    8.475411715392388,
+    2.1823157760856358
+   ],
+   "walk random minus learned": [
+    11.635444298017195,
+    2.2596759632112824
+   ]
+  }
+ },
+ "learning on": {
+  "0": 231.15285941374495,
+  "2": 220.4827661817605,
+  "4": 214.7398764934856,
+  "6": 212.92770142435631,
+  "8": 213.6628499344074,
+  "10": 215.79809440236718,
+  "13": 220.0767471518256,
+  "16": 224.58168100831423,
+  "20": 230.23355873745982,
+  "30": 242.22980280958816
+ },
+ "30 steps minus chosen": [
+  27.489926316102565,
+  2.5512471024868555
+ ],
+ "two causes 0.6": {
+  "mean": {
+   "equal, checked hens not used": 296.981255357585,
+   "both, a checked hen counts once": 267.46093070249105,
+   "before: one weight": 227.89478093523473,
+   "before: drop": 227.81625758175204,
+   "before: learned": 227.43820578587446,
+   "checked hens only": 334.3019858673535,
+   "judge: one weight, wide list": 248.8958002637074,
+   "judge: one weight, sensible list": 237.02652624653686,
+   "judge: learned": 243.03431611881715,
+   "judge: learned, checked count 6": 237.45928109616312,
+   "judge: drop": 266.32388803260307,
+   "judge: drop, checked count 6": 238.3301898870841,
+   "judge: offset": 265.52421472612247,
+   "judge: offset and slope": 276.05579401870466,
+   "limit: only the right slips, and checked": 204.7921721301201
+  },
+  "chosen": {
+   "wide": [
+    98,
+    4,
+    6,
+    9,
+    10,
+    16,
+    35,
+    47,
+    60,
+    63,
+    87,
+    104,
+    82,
+    92,
+    81,
+    41,
+    36,
+    30,
+    16,
+    83
+   ],
+   "sensible": [
+    125,
+    13,
+    28,
+    41,
+    62,
+    59,
+    82,
+    97,
+    108,
+    385
+   ],
+   "judge: learned": [
+    116,
+    60,
+    88,
+    90,
+    77,
+    88,
+    64,
+    71,
+    89,
+    257
+   ],
+   "judge: learned, checked count 6": [
+    231,
+    64,
+    88,
+    83,
+    70,
+    55,
+    54,
+    55,
+    68,
+    232
+   ]
+  },
+  "gaps": {
+   "before: learned minus equal, checked hens not used": [
+    -69.54304957171055,
+    2.7590542394266366
+   ],
+   "before: learned minus both, a checked hen counts once": [
+    -40.02272491661669,
+    2.0817128548244264
+   ],
+   "before: learned minus before: one weight": [
+    -0.4565751493603067,
+    0.3001546194957152
+   ],
+   "before: learned minus before: drop": [
+    -0.37805179587758614,
+    0.26070200472736815
+   ],
+   "before: learned minus checked hens only": [
+    -106.86378008147908,
+    5.095544493297918
+   ],
+   "judge: learned minus judge: one weight, wide list": [
+    -5.861484144890297,
+    2.4784228505373673
+   ],
+   "judge: learned minus judge: one weight, sensible list": [
+    6.007789872280229,
+    1.6019802222097532
+   ],
+   "judge: learned minus judge: learned, checked count 6": [
+    5.575035022654023,
+    1.0325997423530684
+   ],
+   "judge: learned minus judge: drop": [
+    -23.289571913785956,
+    2.5898954051181544
+   ],
+   "judge: learned minus judge: offset": [
+    -22.48989860730533,
+    3.1181381268912522
+   ],
+   "judge: learned minus judge: offset and slope": [
+    -33.02147789988753,
+    3.6075584626427464
+   ],
+   "judge: learned minus both, a checked hen counts once": [
+    -24.426614583674002,
+    2.4483728614088895
+   ],
+   "judge: learned, checked count 6 minus judge: one weight, sensible list": [
+    0.4327548496262066,
+    1.5690064338443275
+   ]
+  }
+ },
+ "basket only 0.4": {
+  "mean": {
+   "equal, checked hens not used": 279.32846370480877,
+   "both, a checked hen counts once": 251.94337554298917,
+   "before: one weight": 217.54782123411425,
+   "before: drop": 217.60776469473825,
+   "before: learned": 214.03860277902612,
+   "checked hens only": 335.1338306815423,
+   "judge: one weight, wide list": 241.1561117234969,
+   "judge: one weight, sensible list": 227.9815129307739,
+   "judge: learned": 227.36395105426845,
+   "judge: learned, checked count 6": 224.60907041794837,
+   "judge: drop": 249.6675439512085,
+   "judge: drop, checked count 6": 227.40236180079745,
+   "judge: offset": 210.62677361444634,
+   "judge: offset and slope": 221.76970067821188,
+   "limit: only the right slips, and checked": 191.20522794290972
+  },
+  "chosen": {
+   "wide": [
+    95,
+    8,
+    5,
+    19,
+    11,
+    22,
+    31,
+    43,
+    63,
+    86,
+    92,
+    78,
+    91,
+    76,
+    64,
+    53,
+    38,
+    24,
+    28,
+    73
+   ],
+   "sensible": [
+    133,
+    15,
+    26,
+    39,
+    62,
+    76,
+    85,
+    96,
+    92,
+    376
+   ],
+   "judge: learned": [
+    117,
+    42,
+    76,
+    88,
+    81,
+    85,
+    94,
+    87,
+    101,
+    229
+   ],
+   "judge: learned, checked count 6": [
+    224,
+    77,
+    74,
+    73,
+    72,
+    66,
+    81,
+    51,
+    82,
+    200
+   ]
+  },
+  "gaps": {
+   "before: learned minus equal, checked hens not used": [
+    -65.28986092578268,
+    2.24428378779882
+   ],
+   "before: learned minus both, a checked hen counts once": [
+    -37.90477276396305,
+    1.692869437632003
+   ],
+   "before: learned minus before: one weight": [
+    -3.5092184550881624,
+    0.7428528167756299
+   ],
+   "before: learned minus before: drop": [
+    -3.569161915712144,
+    0.7600785770352687
+   ],
+   "before: learned minus checked hens only": [
+    -121.09522790251623,
+    5.450970882899606
+   ],
+   "judge: learned minus judge: one weight, wide list": [
+    -13.792160669228434,
+    2.400491129110211
+   ],
+   "judge: learned minus judge: one weight, sensible list": [
+    -0.6175618765054133,
+    1.457334967210125
+   ],
+   "judge: learned minus judge: learned, checked count 6": [
+    2.7548806363200837,
+    1.0826598493085173
+   ],
+   "judge: learned minus judge: drop": [
+    -22.303592896940035,
+    2.4113299027138044
+   ],
+   "judge: learned minus judge: offset": [
+    16.737177439822155,
+    2.3467381133324112
+   ],
+   "judge: learned minus judge: offset and slope": [
+    5.594250376056606,
+    2.6074801567539563
+   ],
+   "judge: learned minus both, a checked hen counts once": [
+    -24.579424488720676,
+    2.1581962553157665
+   ],
+   "judge: learned, checked count 6 minus judge: one weight, sensible list": [
+    -3.372442512825497,
+    1.3985566313461233
+   ]
+  }
+ },
+ "two causes 0.2": {
+  "mean": {
+   "equal, checked hens not used": 211.70791264667616,
+   "both, a checked hen counts once": 200.41489625004377,
+   "before: one weight": 196.6577728271571,
+   "before: drop": 194.25380192773835,
+   "before: learned": 195.62625211839028,
+   "checked hens only": 337.56798805431174,
+   "judge: one weight, wide list": 213.5968872841921,
+   "judge: one weight, sensible list": 205.3003625719488,
+   "judge: learned": 206.05356843590883,
+   "judge: learned, checked count 6": 209.17590430969767,
+   "judge: drop": 201.33385016137146,
+   "judge: drop, checked count 6": 206.7254726917838,
+   "judge: offset": 214.09313063492334,
+   "judge: offset and slope": 224.578316445754,
+   "limit: only the right slips, and checked": 183.6628097366828
+  },
+  "chosen": {
+   "wide": [
+    311,
+    17,
+    18,
+    19,
+    24,
+    40,
+    48,
+    62,
+    73,
+    72,
+    66,
+    48,
+    42,
+    39,
+    29,
+    25,
+    17,
+    10,
+    4,
+    36
+   ],
+   "sensible": [
+    374,
+    34,
+    46,
+    59,
+    74,
+    76,
+    78,
+    47,
+    55,
+    157
+   ],
+   "judge: learned": [
+    330,
+    93,
+    102,
+    82,
+    51,
+    62,
+    59,
+    45,
+    60,
+    116
+   ],
+   "judge: learned, checked count 6": [
+    477,
+    90,
+    71,
+    55,
+    44,
+    42,
+    43,
+    34,
+    37,
+    107
+   ]
+  },
+  "gaps": {
+   "before: learned minus equal, checked hens not used": [
+    -16.081660528285866,
+    1.3078023322481074
+   ],
+   "before: learned minus both, a checked hen counts once": [
+    -4.788644131653461,
+    0.7714128099810605
+   ],
+   "before: learned minus before: one weight": [
+    -1.0315207087668123,
+    0.4617998052042551
+   ],
+   "before: learned minus before: drop": [
+    1.3724501906519384,
+    0.920459794533397
+   ],
+   "before: learned minus checked hens only": [
+    -141.9417359359214,
+    5.338739059460476
+   ],
+   "judge: learned minus judge: one weight, wide list": [
+    -7.5433188482832225,
+    2.283922602416162
+   ],
+   "judge: learned minus judge: one weight, sensible list": [
+    0.7532058639600779,
+    1.3759590873549297
+   ],
+   "judge: learned minus judge: learned, checked count 6": [
+    -3.1223358737888285,
+    1.0005251025388617
+   ],
+   "judge: learned minus judge: drop": [
+    4.719718274537427,
+    1.8023291840183475
+   ],
+   "judge: learned minus judge: offset": [
+    -8.039562199014497,
+    2.025121012493217
+   ],
+   "judge: learned minus judge: offset and slope": [
+    -18.524748009845208,
+    2.704586439931583
+   ],
+   "judge: learned minus both, a checked hen counts once": [
+    5.638672185865109,
+    1.7023809011789246
+   ],
+   "judge: learned, checked count 6 minus judge: one weight, sensible list": [
+    3.875541737748906,
+    1.4467814081831956
+   ]
+  }
+ },
+ "two causes 0.0": {
+  "mean": {
+   "equal, checked hens not used": 184.67472115042247,
+   "both, a checked hen counts once": 180.22063104423054,
+   "before: one weight": 180.25326774453657,
+   "before: drop": 180.22063104423054,
+   "before: learned": 180.22063104423054,
+   "checked hens only": 338.2347837026116,
+   "judge: one weight, wide list": 197.66418639786014,
+   "judge: one weight, sensible list": 190.82255579600854,
+   "judge: learned": 193.1230868399692,
+   "judge: learned, checked count 6": 202.15442337895837,
+   "judge: drop": 192.2942278687918,
+   "judge: drop, checked count 6": 203.6298478496663,
+   "judge: offset": 192.1533233326002,
+   "judge: offset and slope": 204.03949292373116,
+   "limit: only the right slips, and checked": 180.22063104423046
+  },
+  "chosen": {
+   "wide": [
+    452,
+    14,
+    23,
+    22,
+    35,
+    40,
+    64,
+    49,
+    48,
+    34,
+    48,
+    33,
+    31,
+    19,
+    25,
+    11,
+    15,
+    4,
+    5,
+    28
+   ],
+   "sensible": [
+    530,
+    42,
+    47,
+    61,
+    57,
+    41,
+    42,
+    46,
+    30,
+    104
+   ],
+   "judge: learned": [
+    482,
+    83,
+    72,
+    54,
+    59,
+    32,
+    41,
+    29,
+    41,
+    107
+   ],
+   "judge: learned, checked count 6": [
+    622,
+    56,
+    43,
+    34,
+    32,
+    30,
+    21,
+    29,
+    27,
+    106
+   ]
+  },
+  "gaps": {
+   "before: learned minus equal, checked hens not used": [
+    -4.454090106191947,
+    0.565716795818345
+   ],
+   "before: learned minus both, a checked hen counts once": [
+    0.0,
+    0.0
+   ],
+   "before: learned minus before: one weight": [
+    -0.0326367003060223,
+    0.034071515466782026
+   ],
+   "before: learned minus before: drop": [
+    0.0,
+    0.0
+   ],
+   "before: learned minus checked hens only": [
+    -158.01415265838105,
+    5.787027042113005
+   ],
+   "judge: learned minus judge: one weight, wide list": [
+    -4.5410995578909406,
+    2.3519103661702827
+   ],
+   "judge: learned minus judge: one weight, sensible list": [
+    2.300531043960638,
+    1.2410139908093192
+   ],
+   "judge: learned minus judge: learned, checked count 6": [
+    -9.031336538989166,
+    1.2054623488403349
+   ],
+   "judge: learned minus judge: drop": [
+    0.8288589711773802,
+    1.8861395080576249
+   ],
+   "judge: learned minus judge: offset": [
+    0.9697635073689764,
+    1.8436354137285382
+   ],
+   "judge: learned minus judge: offset and slope": [
+    -10.916406083761972,
+    2.221223047699053
+   ],
+   "judge: learned minus both, a checked hen counts once": [
+    12.902455795738659,
+    1.620840543169211
+   ],
+   "judge: learned, checked count 6 minus judge: one weight, sensible list": [
+    11.331867582949803,
+    1.5131557214249505
+   ]
+  }
+ },
+ "judge size": {
+  "6": {
+   "equal, checked hens not used": 249.19681835136558,
+   "both, a checked hen counts once": 237.73691130586022,
+   "checked hens only": 431.44399848357625,
+   "judge: one weight, wide list": 254.24880086706438,
+   "judge: one weight, sensible list": 235.62307577181286,
+   "judge: learned": 241.24154795382276,
+   "judge: learned, checked count 6": 239.17084376473218
+  },
+  "24": {
+   "equal, checked hens not used": 250.4809210700264,
+   "both, a checked hen counts once": 216.5374968528689,
+   "checked hens only": 241.67967855093917,
+   "judge: one weight, wide list": 206.9806526878969,
+   "judge: one weight, sensible list": 204.02333149733175,
+   "judge: learned": 203.98322948556063,
+   "judge: learned, checked count 6": 203.3014010750535
+  },
+  "48": {
+   "equal, checked hens not used": 251.52848163494977,
+   "both, a checked hen counts once": 199.63614415731107,
+   "checked hens only": 194.20374264055513,
+   "judge: one weight, wide list": 188.6261762583542,
+   "judge: one weight, sensible list": 187.39415317615092,
+   "judge: learned": 186.90449960502,
+   "judge: learned, checked count 6": 186.14426521932003
+  }
+ },
+ "new judge": {
+  "same 12": [
+   {
+    "step": 0,
+    "true": 251.75897733091955,
+    "half": 2.9413603536463775,
+    "says": 253.81752594443702,
+    "right": 1.0,
+    "wrong": 1.0
+   },
+   {
+    "step": 2,
+    "true": 231.2909763957741,
+    "half": 2.518105917679679,
+    "says": 206.3027054669298,
+    "right": 1.038993914222395,
+    "wrong": 0.9425379918385023
+   },
+   {
+    "step": 5,
+    "true": 216.188581186535,
+    "half": 2.2069906005412787,
+    "says": 152.8024763589105,
+    "right": 1.0866848246656347,
+    "wrong": 0.8722599615415384
+   },
+   {
+    "step": 10,
+    "true": 215.83119897482652,
+    "half": 2.3456428534827505,
+    "says": 102.96338024082006,
+    "right": 1.1384988112214574,
+    "wrong": 0.7959061053636312
+   },
+   {
+    "step": 20,
+    "true": 230.32044811217307,
+    "half": 2.995209114401311,
+    "says": 53.9028246783548,
+    "right": 1.1879885518272197,
+    "wrong": 0.7229772923601527
+   },
+   {
+    "step": 30,
+    "true": 242.2200023988972,
+    "half": 3.588667148914194,
+    "says": 3.941257136782025,
+    "right": 1.2030717936104474,
+    "wrong": 0.7007504044025464
+   },
+   {
+    "step": 40,
+    "true": 253.01287613707927,
+    "half": 4.158314309971814,
+    "says": 0.0,
+    "right": 1.2018156524752126,
+    "wrong": 0.7026014725398255
+   },
+   {
+    "step": 60,
+    "true": 269.20245159249765,
+    "half": 4.985056262711861,
+    "says": 0.0,
+    "right": 1.187251013003624,
+    "wrong": 0.7240641404682746
+   },
+   {
+    "step": 100,
+    "true": 289.44114875889176,
+    "half": 6.121737739043721,
+    "says": 0.0,
+    "right": 1.1697048264736505,
+    "wrong": 0.7499204601964806
+   },
+   {
+    "step": 150,
+    "true": 303.86367655807857,
+    "half": 7.012889029867244,
+    "says": 0.0,
+    "right": 1.1422696941559525,
+    "wrong": 0.7903492765538273
+   }
+  ],
+  "same 48": [
+   {
+    "step": 0,
+    "true": 251.75897733091955,
+    "half": 2.9413603536463775,
+    "says": 252.96745804635117,
+    "right": 1.0,
+    "wrong": 1.0
+   },
+   {
+    "step": 2,
+    "true": 224.71959145190235,
+    "half": 2.449767284778149,
+    "says": 216.0787514264437,
+    "right": 1.0507354678230294,
+    "wrong": 0.9252354649626335
+   },
+   {
+    "step": 5,
+    "true": 199.6547403494576,
+    "half": 1.793787546590004,
+    "says": 177.16577505328087,
+    "right": 1.1132756301633604,
+    "wrong": 0.8330753576616441
+   },
+   {
+    "step": 10,
+    "true": 186.10230275187456,
+    "half": 1.2605010962527181,
+    "says": 146.7314890602153,
+    "right": 1.18238430067869,
+    "wrong": 0.731235799659503
+   },
+   {
+    "step": 20,
+    "true": 185.550995105947,
+    "half": 1.3153132163185077,
+    "says": 129.67676871629075,
+    "right": 1.2490650304600766,
+    "wrong": 0.632974090997486
+   },
+   {
+    "step": 30,
+    "true": 186.6551457756413,
+    "half": 1.5374164773111856,
+    "says": 124.59102377916145,
+    "right": 1.277009950434266,
+    "wrong": 0.5917940440170514
+   },
+   {
+    "step": 40,
+    "true": 187.01331698144122,
+    "half": 1.6800352703739105,
+    "says": 122.57857291958177,
+    "right": 1.289105209003236,
+    "wrong": 0.5739702922735953
+   },
+   {
+    "step": 60,
+    "true": 187.93539067913835,
+    "half": 1.826409298008092,
+    "says": 121.18359181690523,
+    "right": 1.2970418264079815,
+    "wrong": 0.5622747755966818
+   },
+   {
+    "step": 100,
+    "true": 189.06912356516685,
+    "half": 1.9314456778665623,
+    "says": 120.57487851955537,
+    "right": 1.2970110557507137,
+    "wrong": 0.5623201196918904
+   },
+   {
+    "step": 150,
+    "true": 189.58414007365272,
+    "half": 1.9697394684977445,
+    "says": 120.40248046917237,
+    "right": 1.2942179565883742,
+    "wrong": 0.5664360718875804
+   }
+  ],
+  "same 400": [
+   {
+    "step": 0,
+    "true": 251.75897733091955,
+    "half": 2.9413603536463775,
+    "says": 253.9955098334757,
+    "right": 1.0,
+    "wrong": 1.0
+   },
+   {
+    "step": 2,
+    "true": 220.77972278346485,
+    "half": 2.4701312120724084,
+    "says": 221.28020245538025,
+    "right": 1.0567220473741588,
+    "wrong": 0.9164135528800327
+   },
+   {
+    "step": 5,
+    "true": 189.90362899413034,
+    "half": 1.74506756502219,
+    "says": 187.76163665775897,
+    "right": 1.126643270695577,
+    "wrong": 0.8133766050567818
+   },
+   {
+    "step": 10,
+    "true": 169.45593607690643,
+    "half": 0.9125534968809308,
+    "says": 164.14655933245479,
+    "right": 1.2033877822410393,
+    "wrong": 0.700284758887545
+   },
+   {
+    "step": 20,
+    "true": 161.43552710706211,
+    "half": 0.43342201863698565,
+    "says": 154.00020736155778,
+    "right": 1.274408553947252,
+    "wrong": 0.5956275003178356
+   },
+   {
+    "step": 30,
+    "true": 158.87080092001278,
+    "half": 0.27423440861433973,
+    "says": 151.37340228083863,
+    "right": 1.3023427082298162,
+    "wrong": 0.5544633178196505
+   },
+   {
+    "step": 40,
+    "true": 157.89160207316837,
+    "half": 0.21754879022781562,
+    "says": 150.52597577898644,
+    "right": 1.3169689060833372,
+    "wrong": 0.5329099365500168
+   },
+   {
+    "step": 60,
+    "true": 157.4552328253706,
+    "half": 0.18152637150694775,
+    "says": 150.01793690083062,
+    "right": 1.3266890731212417,
+    "wrong": 0.5185861547804392
+   },
+   {
+    "step": 100,
+    "true": 157.3068034958938,
+    "half": 0.17264026826053308,
+    "says": 149.86636646831303,
+    "right": 1.3284430439164678,
+    "wrong": 0.5160014775004029
+   },
+   {
+    "step": 150,
+    "true": 157.28162371440703,
+    "half": 0.17153109423279173,
+    "says": 149.82185357815385,
+    "right": 1.3292542155665168,
+    "wrong": 0.514806122971241
+   }
+  ],
+  "12 new each step": [
+   {
+    "step": 0,
+    "true": 251.75897733091955,
+    "half": 2.9413603536463775,
+    "says": 254.26818895211522,
+    "right": 1.0,
+    "wrong": 1.0
+   },
+   {
+    "step": 2,
+    "true": 230.3614000431902,
+    "half": 2.5155284623603067,
+    "says": 213.86305978407646,
+    "right": 1.0387250262154082,
+    "wrong": 0.9429342291786138
+   },
+   {
+    "step": 5,
+    "true": 206.69044159236532,
+    "half": 1.981432494691863,
+    "says": 183.64303795082066,
+    "right": 1.0901434991080599,
+    "wrong": 0.867163207778756
+   },
+   {
+    "step": 10,
+    "true": 184.58780556064437,
+    "half": 1.321529772920303,
+    "says": 164.41540010998642,
+    "right": 1.1547525915501975,
+    "wrong": 0.7719542945098016
+   },
+   {
+    "step": 20,
+    "true": 169.8946915413705,
+    "half": 0.80549262426617,
+    "says": 162.77156449289052,
+    "right": 1.2265347830326623,
+    "wrong": 0.6661749965072773
+   },
+   {
+    "step": 30,
+    "true": 164.67540352336667,
+    "half": 0.5626530874311587,
+    "says": 163.58554986657919,
+    "right": 1.2607494276815527,
+    "wrong": 0.6157557906064717
+   },
+   {
+    "step": 40,
+    "true": 161.84146141634162,
+    "half": 0.430708516338257,
+    "says": 161.1504103827396,
+    "right": 1.2777587957562662,
+    "wrong": 0.5906905344858191
+   },
+   {
+    "step": 60,
+    "true": 160.08118813839974,
+    "half": 0.33666800907680844,
+    "says": 160.2656090784268,
+    "right": 1.2968886523048195,
+    "wrong": 0.5625004952183598
+   },
+   {
+    "step": 100,
+    "true": 158.53858082382212,
+    "half": 0.2618788226497684,
+    "says": 157.22962612073877,
+    "right": 1.3205129497394965,
+    "wrong": 0.5276873814524833
+   },
+   {
+    "step": 150,
+    "true": 158.04281887870562,
+    "half": 0.23303131160486373,
+    "says": 157.26300765433322,
+    "right": 1.3425697861780663,
+    "wrong": 0.4951841013708442
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+time	label	args	proc_s	peak_mb
+12:00:00	smoke test, one electrode (stage 2 start)	-	3.0	162
+13:45:11	time settings mode, 2 electrodes	- - world 3001 spread 2 settings	8.9	166
+13:45:20	owner window on a planted cell	- - planted	4.4	146
+13:50:00	profile settings mode, 1 electrode	-	7.0	-
+13:58:00	tests of noise level and gains; timing 2 electrodes, both modes	-	5.2	-
+13:48:29	check of the review's table: its world C (21.8 uV, stop 15 um)	21.8 15 world 3001 spread 16	14.6	159
+13:49:04	check of the review's table: its worlds A, B (21.8 uV, stop 2 um)	21.8 2 world 3002 spread 16	15.7	160
+14:05:00	audibility at the derived hash level, settings worlds 3001 and 3002, 16 electrodes each (no ruler)	-	21.4	-
+13:52:27	settings search, world 3001	- - world 3001 spread 16 settings	59.3	178
+13:54:12	settings search, world 3002	- - world 3002 spread 16 settings	64.7	181
+13:57:09	settings search widened, world 3001	-	31.0	-
+13:58:29	settings search widened, world 3002	-	30.5	-
+14:02:35	pilot of the aligned world on settings world 3001	- - world 3001 aligned 8	8.3	154
+14:02:54	pilot of the opposed world on settings world 3001	- - world 3001 opposed 8	7.3	153
+14:04:55	settings search, aligned world 3001, 8 electrodes	-	13.6	-
+14:06:38	settings search, opposed world 3001, 8 electrodes	-	13.0	-
+14:09:49	settings search widened, aligned world 3001	-	8.1	-
+14:10:11	settings search widened, opposed world 3001	-	8.5	-
+14:14:18	final, spread world 3010	- - world 3010 spread 16	17.6	165
+14:15:24	final, spread world 3011	- - world 3011 spread 16	17.0	161
+14:15:50	final, spread world 3012	- - world 3012 spread 16	14.8	164
+14:16:09	final, spread world 3013	- - world 3013 spread 16	12.4	163
+14:16:27	final, spread world 3014	- - world 3014 spread 16	12.9	159
+14:16:52	final, spread world 3015	- - world 3015 spread 16	15.1	163
+14:17:20	final, spread world 3016	- - world 3016 spread 16	16.2	161
+14:17:51	final, spread world 3017	- - world 3017 spread 16	15.2	162
+14:18:03	final, aligned world 3010	- - world 3010 aligned 8	7.1	158
+14:18:15	final, opposed world 3010	- - world 3010 opposed 8	7.2	158
+14:18:26	final, aligned world 3011	- - world 3011 aligned 8	6.6	159
+14:18:33	final, opposed world 3011	- - world 3011 opposed 8	5.1	161
+14:18:44	final, aligned world 3012	- - world 3012 aligned 8	7.1	160
+14:18:55	final, opposed world 3012	- - world 3012 opposed 8	7.1	159
+14:19:07	final, aligned world 3013	- - world 3013 aligned 8	7.1	157
+14:19:19	final, opposed world 3013	- - world 3013 opposed 8	7.3	155
+14:25:00	exact.py	-	1.5	-
+14:27:00	exact.py, second start	-	1.5	-
+15:20:00	check_claims.py (runs exact.py once)	-	2.0	-
+15:40:00	practice 6 run once (two gains)	-	0.5	-
+15:55:00	check_claims.py with the page	-	2.0	-
+15:58:00	check_claims.py with the page, twice	-	4.0	-
+16:40:00	check_claims.py with the page	-	2.0	-
+17:10:00	after the restart: check_claims.py without the page	-	2.0	-
+17:20:00	after the restart: make_results.py (one value added from a saved settings run)	-	1.0	-
+17:35:00	after the restart: check_claims.py with the page, twice	-	4.0	-
+18:30:00	corrections round 1: exact.py rerun through small.sh (one wording change)	-	0.2	-
+18:30:00	corrections round 1: practice 6 arithmetic once (upper corner 1200 Hz)	-	0.2	-
+18:30:00	corrections round 1: make_results.py (tie values added from a saved settings run)	-	1.0	-
+18:30:00	corrections round 1: check_claims.py four times (once without the page, twice with, once on a doctored copy)	-	8.0	-

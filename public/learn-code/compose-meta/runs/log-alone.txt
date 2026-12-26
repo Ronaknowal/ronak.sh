@@ -1,0 +1,7 @@
+plain network per festival                    1.62  1.00  0.64  0.42  2.14  1.68  1.60  0.99
+processor s 18.0
+plain network per festival, pair numbers      3.24  2.86
+plain network per festival                    0.61  1.51
+nearest seen                                  2.19  2.17
+average of the seen squares                   3.24  2.86
+processor s 19.9

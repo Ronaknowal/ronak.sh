@@ -1,0 +1,4 @@
+box: both, seed 0
+before: exam 0.25, kind 0.18
+after:  exam 0.78, kind 0.64
+kind score of edge directions, no training: 0.83

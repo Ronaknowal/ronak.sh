@@ -1,0 +1,5 @@
+exact              start 0.400 0.300 0.200 0.100   door 1 empty 0.000 0.500 0.333 0.167
+all moments        start 0.399 0.302 0.199 0.100   door 1 empty 0.000 0.499 0.332 0.170   largest error, run by run: 0.019 to 0.044
+late moments only  start 0.326 0.263 0.230 0.180   door 1 empty 0.000 0.447 0.340 0.213   largest error, run by run: 0.058 to 0.110
+list, next door    start 0.399 0.266 0.194 0.141   door 1 empty 0.101 0.500 0.261 0.138
+list, whole week   start 0.277 0.289 0.269 0.165   door 1 empty 0.000 0.359 0.374 0.266

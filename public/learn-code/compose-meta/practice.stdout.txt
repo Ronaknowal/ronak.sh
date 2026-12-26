@@ -1,0 +1,11 @@
+task 1, seen: {(0, 0): 5, (0, 1): 7, (1, 1): 8, (1, 2): 7, (0, 2): 6, (2, 3): 8}
+  second primer on first paint: 6 = 6
+  other effects fit every seen square: True ; first primer on fourth paint: 4 or 3
+task 3:
+[[30 45 60]
+ [40 45 60]
+ [55 55 60]]
+  block of the first two ferries and buses: 75 against 85
+  a sum would say for the third ferry and third bus: 85 or 70 ; the later of two says 60
+task 4: blocks of four squares that fail: 9 of 36; all contain row 2, column 3: True
+task 5: X+P [5 4 8]  X+Q [10  3  4]  Y+P [3 8 7] ; Y+Q from the three: [8 7 3] = [8 7 3]

@@ -1,0 +1,22 @@
+on the card: cumin, mustard, vanilla
+  cumin    squared distance   1.00  chance 0.9525  pull 0.0000
+  mustard  squared distance   4.00  chance 0.0474  pull 0.2845
+  vanilla  squared distance  10.00  chance 0.0001  pull 0.0007
+  loss 0.0487, total pull 0.2845
+on the card: cumin, mustard, vanilla, far jar
+  cumin    squared distance   1.00  chance 0.9525  pull 0.0000
+  mustard  squared distance   4.00  chance 0.0474  pull 0.2845
+  vanilla  squared distance  10.00  chance 0.0001  pull 0.0007
+  far jar  squared distance  98.00  chance 0.0000  pull 0.0000
+  loss 0.0487, total pull 0.2845
+on the card: cumin, mustard, vanilla, caraway
+  cumin    squared distance   1.00  chance 0.5468  pull 0.0000
+  mustard  squared distance   4.00  chance 0.0272  pull 0.1634
+  vanilla  squared distance  10.00  chance 0.0001  pull 0.0004
+  caraway  squared distance   1.25  chance 0.4259  pull 1.5355
+  loss 0.6036, total pull 1.6741
+on the card: cumin, caraway, vanilla
+  cumin    squared distance   1.00  chance 0.5621  pull 0.0000
+  caraway  squared distance   1.25  chance 0.4378  pull 1.5785
+  vanilla  squared distance  10.00  chance 0.0001  pull 0.0004
+  loss 0.5760, total pull 1.5787

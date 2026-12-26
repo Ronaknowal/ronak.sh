@@ -1,0 +1,6 @@
+12 scripts of 20 signs, 12 writers, 2880 drawings
+new tomorrow: sign              past 1440, choosing 480, exam 960, unused 0
+new tomorrow: script            past 1440, choosing 480, exam 960, unused 0
+new tomorrow: writer            past 1440, choosing 480, exam 960, unused 0
+new tomorrow: script and writer past 720, choosing 80, exam 320, unused 1760
+scikit-learn, whole scripts:    past 1440, choosing 480, exam 960

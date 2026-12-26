@@ -1,0 +1,10 @@
+world 220: ridge 0.1 {'5 ways, 1 shot': 0.88, '5 ways, 5 shots': 0.971, '20 ways, 1 shot': 0.704, '20 ways, 5 shots': 0.9, 'one script': 0.821}
+world 221: ridge 0.1 {'5 ways, 1 shot': 0.869, '5 ways, 5 shots': 0.964, '20 ways, 1 shot': 0.684, '20 ways, 5 shots': 0.887, 'one script': 0.795}
+world 222: ridge 0.3 {'5 ways, 1 shot': 0.872, '5 ways, 5 shots': 0.967, '20 ways, 1 shot': 0.687, '20 ways, 5 shots': 0.891, 'one script': 0.798}
+world 223: ridge 0.1 {'5 ways, 1 shot': 0.885, '5 ways, 5 shots': 0.972, '20 ways, 1 shot': 0.714, '20 ways, 5 shots': 0.909, 'one script': 0.816}
+world 224: ridge 0.1 {'5 ways, 1 shot': 0.871, '5 ways, 5 shots': 0.965, '20 ways, 1 shot': 0.685, '20 ways, 5 shots': 0.893, 'one script': 0.798}
+world 225: ridge 0.3 {'5 ways, 1 shot': 0.876, '5 ways, 5 shots': 0.968, '20 ways, 1 shot': 0.7, '20 ways, 5 shots': 0.902, 'one script': 0.816}
+world 226: ridge 0.1 {'5 ways, 1 shot': 0.874, '5 ways, 5 shots': 0.961, '20 ways, 1 shot': 0.696, '20 ways, 5 shots': 0.89, 'one script': 0.79}
+world 227: ridge 0.1 {'5 ways, 1 shot': 0.87, '5 ways, 5 shots': 0.966, '20 ways, 1 shot': 0.688, '20 ways, 5 shots': 0.893, 'one script': 0.804}
+world 228: ridge 0.1 {'5 ways, 1 shot': 0.86, '5 ways, 5 shots': 0.964, '20 ways, 1 shot': 0.683, '20 ways, 5 shots': 0.887, 'one script': 0.787}
+world 229: ridge 0.1 {'5 ways, 1 shot': 0.863, '5 ways, 5 shots': 0.964, '20 ways, 1 shot': 0.688, '20 ways, 5 shots': 0.889, 'one script': 0.794}

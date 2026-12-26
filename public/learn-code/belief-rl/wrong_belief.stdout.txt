@@ -1,0 +1,12 @@
+Door 1 shut, stuck in 1 of 5 breaks: belief 0.118 0.441 0.294 0.147
+
+shares          right door stuck    allows for it   crosses out for good
+4 3 2 1 of 10   1 of 5                2.784          2.784
+4 3 2 1 of 10   2 of 5                1.810          1.776
+7 1 1 1 of 10   1 of 5                3.165          3.088
+7 1 1 1 of 10   2 of 5                2.202          1.992
+
+kept back for a fifth door   school with a fifth door   usual schools
+         0                        0.0                 4.00
+      1/20                        1.0                 4.00
+       1/8                        2.0                 3.90

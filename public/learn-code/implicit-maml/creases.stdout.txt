@@ -1,0 +1,42 @@
+counts out of 30 tasks, one number for each start
+
+relu-untrained, pull 3
+  slope still above 0.001:      30 30 29 30 28
+  formula off by over 10%:      27 25 25 19 18
+  mean over the tasks, true:    0.061 -0.039 0.026 -0.049 -0.029
+  mean over the tasks, formula: 0.022 0.049 0.085 -0.026 -0.078
+  downward bend in the solver:  5 7 4 7 6
+  nearest crease in tasks with slope left (median): 5e-07
+
+relu-untrained, pull 10
+  slope still above 0.001:      28 30 28 26 22
+  formula off by over 10%:      23 24 18 15 14
+  mean over the tasks, true:    -0.020 0.019 -0.130 0.005 0.028
+  mean over the tasks, formula: -0.033 -0.013 0.022 0.022 0.033
+  downward bend in the solver:  1 2 0 1 1
+  nearest crease in tasks with slope left (median): 2e-06
+
+tanh-untrained, pull 3
+  slope still above 0.001:      7 5
+  formula off by over 10%:      5 3
+  mean over the tasks, true:    0.013 0.039
+  mean over the tasks, formula: 0.031 -0.045
+  downward bend in the solver:  1 2
+  nearest crease in tasks with slope left (median): 1e-03
+
+tanh-untrained, pull 10
+  slope still above 0.001:      0 0
+  formula off by over 10%:      0 0
+  mean over the tasks, true:    -0.014 -0.005
+  mean over the tasks, formula: -0.014 -0.005
+  downward bend in the solver:  0 0
+
+relu-trained, pull 3
+  slope still above 0.001:      28 28 26 28 27
+  downward bend in the solver:  0 0 0 0 0
+  nearest crease in tasks with slope left (median): 6e-07
+
+relu-trained, pull 10
+  slope still above 0.001:      27 26 24 26 28
+  downward bend in the solver:  0 0 0 0 0
+  nearest crease in tasks with slope left (median): 1e-06

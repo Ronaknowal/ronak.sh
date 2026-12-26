@@ -1,0 +1,46 @@
+{
+  "topicId": "maml-model-agnostic-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/maml-model-agnostic-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T13:34:14.486658+00:00",
+      "manuscript": "src/learn/data/topics/maml.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/maml-reading-flow/MamlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/maml.jsx": "eb57fbb0436cf92fa7f92930c14639844af4bca800ecab956becbc1350e771ee",
+        "src/learn/components/lesson-labs/maml-reading-flow/MamlShared.jsx": "38ab2db9ad11f1b7ed7d18c2f274740795da52fc0d42fd939be04b5f01cfe189",
+        "src/learn/components/lesson-labs/maml-reading-flow/MamlFigures.jsx": "d0aa67c00822a014fb4ce99926aa87650c4b7d246f522f015db718f7162f4a35",
+        "src/learn/components/lesson-labs/maml-reading-flow/MamlLabs.jsx": "7a02acd4c9ba44715160334d66fcd10e1f8b86616af3b15e8a19753ad36b89b1",
+        "src/learn/components/lesson-labs/maml-reading-flow/maml-reader.css": "4a26b08ba5e110515ec46d04bd33bce16b77c5a921505bc3140cfe527655da13",
+        "src/learn/data/maml-model.js": "3130f937a83f4a0472753e6258acc9436d13101c67e01e1a4b300dd55b174e6f",
+        "src/learn/data/maml-results.js": "497e674da8b54cbe08ae1c187ec78d21d87ab3ac27dde6ad580bee5d4e0c1f95",
+        "src/learn/data/maml-weights.js": "1a9fbd2718d3a066c051995f14b124d6443ae13193d3e4909518fcdd097d5712",
+        "public/learn-code/maml/README.md": "3c845de58d74f39b067ffc83380e0ceddd26ab61bc29e7d5bdea3c92a451d72d",
+        "public/learn-code/maml/data-provenance.md": "c0ccc2e0c1e7b29781b469f4bd37a689bfa42c47ca4bc588cec5a0ea3928f1f9",
+        "public/learn-code/maml/dial.py": "ba442c6733f3de93e68264c73e122428ab0c1be1a3cfdc8535bfce3f9d54eadb",
+        "public/learn-code/maml/dial.stdout.txt": "708bec4c4b13d6d95c5c39de4945b4a68e93ed14796e50a471b10b3d321035e2",
+        "public/learn-code/maml/maml_torch_func.py": "ed3e9711e8044c22e721e43bd3edc83861fff3f5129886c13e83d3fe91043097",
+        "public/learn-code/maml/maml_torch_func.stdout.txt": "4f1b23d29e75b2e18fe52a09bfef282a275945c31cdfa9250e5f1c402aa24216",
+        "public/learn-code/maml/results.json": "7db9755cb85b8309985edeadec4f9e561decaf1245745a04204a5704a9c456c6",
+        "public/learn-code/maml/results.py": "84d35a4351a34ace11ff31cb24fea967ffb0df927001efaad5bf1aefc76d0892",
+        "public/learn-code/maml/results.stdout.txt": "56af8cd4e3a83e2567af4b30c934f9f287889026874d54387dd48e04879ebc77",
+        "public/learn-code/maml/second_world.json": "8a3b5b1c608d513963e813dbf26d749f17a83fa2ea8e77027a778c845b006384",
+        "public/learn-code/maml/second_world.py": "d795f4b49e11fd26af4385c3a0cd0b659cd588a3afd50d46d82ff540ee4c4bdf",
+        "public/learn-code/maml/second_world.stdout.txt": "10011e181df912280be0035886e37e83387f426ecfc52b89e66a0688bc9853f1",
+        "public/learn-code/maml/settings.json": "0247b92d53a88b4ce55352d60bac5ef59cdb9dc81dd72f456b0fd7f231fe03dc",
+        "public/learn-code/maml/settings.stdout.txt": "54d00020425825b383d50a10d259773e8d4b531c7f2887480b32a7134bc65ab5",
+        "public/learn-code/maml/sine_tasks.py": "85df90875d1d28720cf31999053509d2a28676d5143027bba47fc9d6d54aafc2",
+        "public/learn-code/maml/test_sine_tasks.py": "6283d186702eb063ac389fe71324e6e282449e9a63b946094b4d916759af212a",
+        "public/learn-code/maml/test_sine_tasks.stdout.txt": "f070c33a000f06c7facd7c86e2e60eabab2c8f8a1373604b166d970fb2482ad5",
+        "public/learn-code/maml/train_sine.py": "c76b724486a472b849d9525ddeeabb2db90cd15a2668d18d8267c4721ff8cd2d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "copy mats": {
+  "rate": 0.002,
+  "words": null,
+  "momentum": 0.996
+ },
+ "copy no-lamp": {
+  "rate": 0.002,
+  "words": null,
+  "momentum": 0.99
+ },
+ "evened mats": {
+  "rate": 0.002,
+  "words": null,
+  "momentum": null
+ },
+ "raw mats": {
+  "rate": 0.002,
+  "words": null,
+  "momentum": null
+ },
+ "words-evened mats": {
+  "rate": 0.002,
+  "words": 32,
+  "momentum": null
+ },
+ "words-raw mats": {
+  "rate": 0.002,
+  "words": 64,
+  "momentum": null
+ }
+}

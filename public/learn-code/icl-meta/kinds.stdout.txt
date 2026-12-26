@@ -1,0 +1,6 @@
+nothing yet  match night 0.500   next one beer 0.500
+b            match night 0.750   next one beer 0.625
+bb           match night 0.900   next one beer 0.700
+bbt          match night 0.750   next one beer 0.625
+bbbbbbbb     match night 1.000   next one beer 0.750
+after one beer: today's forecast 0.625, average of the next forecasts 0.625

@@ -1,0 +1,6 @@
+'this table was my choice from the start'     broken 11.0%, 95% interval 10.89% to 11.08%
+paid from even shares over 64 tables          broken 0.0%, 95% interval 0.00% to 0.00%
+
+The kennel of 1,000 dogs from our family, and then only dogs with limit 6
+(3, 8, 0): promise 0.270, truth for the family 0.178, for limit 6 0.500
+(3, 4, 16): promise 0.489, truth for the family 0.085, for limit 6 0.107

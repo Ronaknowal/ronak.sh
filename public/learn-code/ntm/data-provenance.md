@@ -1,0 +1,13 @@
+# Where the numbers come from
+
+**The world is invented.** A slip has six ticks, each 0 or 1 with chance one half. Copying: 1 to 10 slips in practice, given back in order after the bell. Lookup: each slip has a room code of six values, +1 or -1, all different within a night, and the rooms are asked for in a new random order.
+
+**Exact numbers.** The write, the read, the slopes, the walk, the free list and the links come from `one_slip.py` and `finding_holes.py`. The labs use the same formulas in JavaScript and were compared with the Python programs. The full rack is played with one fixed list of draws; the share beside it, (1 - 1/k)^8, is exact in the long run.
+
+**Runs.** 220 runs, all in the folder `runs`. *Settings:* 90 runs, seeds 100 to 102, four settings for each kind of machine on copying (LSTM: two sizes, two step sizes; attention: two ways of numbering, two step sizes) and two step sizes on lookup. The choice went by solved runs, then fewest wrong ticks at 10 slips, then the lower step size and the smaller machine; never by 20 or 40 slips. *Final:* 130 runs, seeds from 200, with the numbers of runs fixed before any of them started. The number of weights in the files is the number stored: 1,170 of the plain tape’s 6,026 and 780 of the DNC’s 6,546 are never read, so 4,856 and 5,766 work. In copying, 5 of the 13 input lines (6 without the line “a slip is arriving”) are always 0, for every machine alike. The weights at the end of practice are the ones tested; no better copy from earlier was kept. The LSTM with three times the steps keeps the setting chosen at 2,500 steps.
+
+**Counts.** Solved: at least 198 of 200 nights entirely right at 10 slips. Carries over: at least 190 of 200, at 20 and at 40. The nights are the same for every machine, with 64 holes. Intervals are 95% Wilson intervals; two counts were compared with Fisher's two-sided test, without a correction for making several comparisons.
+
+**What was known before.** Trials with other seeds came first, with most of these machines. In them the first version of copying had no line "a slip is arriving", and 3 of 10 NTM runs failed on slips without ticks. The line was added because of that. The better starts for lookup also come from trials. What the failed runs do (loss jumps, the head that stays at hole 0, the empty slip taken for the bell) was found by looking at the final runs afterwards; no test was planned for it.
+
+**The drawn runs.** "solved" is seed 200, "forgot it" seed 204 and "forgot it earlier" seed 201 of copying, "empty slip" seed 200 without the line. All four see the same slips, with an empty one as the fourth. Shares are rounded to steps of one ninth.

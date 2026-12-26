@@ -1,0 +1,23 @@
+A ring of eight places
+two holes, against its own quarter turn: 2.0  against four holes: 1.0
+two holes  mean {0.25}  products two apart {0.0}  squares {2.0}
+four holes mean {0.25}  products two apart {1.0}  squares {1.0}
+
+A tin of 100 buttons: the best score that is still possible
+does not matter: nothing              piles 8   colour 100   holes 100   size 100
+does not matter: colour               piles 4   colour 80   holes 100   size 100
+does not matter: holes                piles 4   colour 100   holes 56   size 100
+does not matter: size                 piles 4   colour 100   holes 100   size 80
+does not matter: colour, holes        piles 2   colour 80   holes 56   size 100
+does not matter: colour, size         piles 2   colour 60   holes 100   size 56
+does not matter: holes, size          piles 2   colour 100   holes 56   size 80
+does not matter: colour, holes, size  piles 1   colour 60   holes 52   size 56
+
+Colour turned by up to s degrees either way, families half a circle apart
+s =   0   arrows of two views agree by 1.000 (drawn: 1.000)   family from one view, best rule: 1.000
+s =  30   arrows of two views agree by 0.912 (drawn: 0.912)   family from one view, best rule: 1.000
+s =  60   arrows of two views agree by 0.684 (drawn: 0.684)   family from one view, best rule: 1.000
+s =  90   arrows of two views agree by 0.405 (drawn: 0.405)   family from one view, best rule: 1.000
+s = 120   arrows of two views agree by 0.171 (drawn: 0.172)   family from one view, best rule: 0.750
+s = 150   arrows of two views agree by 0.036 (drawn: 0.038)   family from one view, best rule: 0.600
+s = 180   arrows of two views agree by 0.000 (drawn: 0.001)   family from one view, best rule: 0.500

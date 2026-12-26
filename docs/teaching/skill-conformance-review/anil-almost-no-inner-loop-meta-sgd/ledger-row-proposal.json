@@ -1,0 +1,53 @@
+{
+  "topicId": "anil-almost-no-inner-loop-meta-sgd",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/anil-almost-no-inner-loop-meta-sgd/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T03:10:09.286983+00:00",
+      "manuscript": "src/learn/data/topics/anil.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/anil-reading-flow/AnilFigures.jsx",
+      "files": {
+        "src/learn/data/topics/anil.jsx": "34ee0e1ff7c21b0afb4c1c7a188a376d738ec4a664da666d31e7ca67d485825c",
+        "src/learn/components/lesson-labs/anil-reading-flow/AnilShared.jsx": "c4a467531540bc6c3a59e1c890b91a7dddb3a353db6a1611c4088a23209794ed",
+        "src/learn/components/lesson-labs/anil-reading-flow/AnilFigures.jsx": "a7550a7bb4d343604ff2cf41702af583dd053c0c51ee511dc46df16a1cfd3b94",
+        "src/learn/components/lesson-labs/anil-reading-flow/AnilLabs.jsx": "0d27e0660f7a837ace539ec947fd2967702d6e448b22700817b95c05763e2d08",
+        "src/learn/components/lesson-labs/anil-reading-flow/anil-reader.css": "eb70c8d6b6773d98cb21a22eb96bac27531773da7c301fdfc3ce29854c55e409",
+        "src/learn/data/anil-model.js": "a9af0b4e0c65a973e20af624f1e94d1762497f966114a597c2c226c612ebeabe",
+        "src/learn/data/anil-results.js": "ad5cff52e4243a35a5957af5244c9384378856fbcac22d737f70f7002ca8064d",
+        "public/learn-code/anil/README.md": "0c56a29eb2dfc5659084912c79a0c5684aad61e06997230bbc9a5a0c78840f7d",
+        "public/learn-code/anil/choose.py": "2aa964b14fb184f92766411775118991df01305cd222bb79c6d7c6e8a9cda1d4",
+        "public/learn-code/anil/choose.stdout.txt": "802e15d4e6835c02bdc9090eefee3c6d9e5eee9702d5082b1ab2366297e2d19d",
+        "public/learn-code/anil/data-provenance.md": "5f11d74ce8dfeaef576ae3c623688e4d44304640917c7802f6bb3fcda08eb378",
+        "public/learn-code/anil/final_own.json": "a6f007eaec7a5d78e660fe0ba09bd273830080815f4aafac359a276ffed72a57",
+        "public/learn-code/anil/final_same.json": "ea0345aa9a3b4d66b0d1f878f758fc8c71bcdb8f9da28e4ac81769c2793d8a90",
+        "public/learn-code/anil/least_squares.py": "2b81ca7720d1dc2abda4ab600e51807ad0bafa82a0050cc0ff28fc515d929c74",
+        "public/learn-code/anil/longer_own.json": "386bf78e28965dc0510bc1c2a3e7493ef870040e9686f32459b7e5f380aeecce",
+        "public/learn-code/anil/longer_same.json": "9beb5396ed2bc52b55981a4148d6075edf3a8de7570cb9e5416af06183843bd4",
+        "public/learn-code/anil/meta_sgd.py": "09303ee9843e9dfd368598d5a71322c7084254af03809488b4d948e607f0d16d",
+        "public/learn-code/anil/meta_sgd.stdout.txt": "7c9dc88b0ba30e482a0e26f00f65da356ed6e0314a531502387654e9d857fca8",
+        "public/learn-code/anil/pools.py": "40226b6e5e6132f12af575d4a5130416a7c4f2821239fabdc2aa8605639a42d3",
+        "public/learn-code/anil/results.py": "15586d99c0459aaac4e90da0dd7fcdb486f7b9383a7b662a562b893a76c84b39",
+        "public/learn-code/anil/results.stdout.txt": "458438ebd7d37e67f44e24901aa106486efa6cd1a60f894cbc2bc613aeb6b397",
+        "public/learn-code/anil/rivals.json": "7d40b727100621e5e532cfb179d25dd4982f7a4fbf3a9fbe9ada27e758120e71",
+        "public/learn-code/anil/score_pools.py": "ae2c31f36dfaf5afb3a1d12cd4e85f5d651518dffa3d266f310eddd41f6e1b8b",
+        "public/learn-code/anil/settings.json": "9059c4a70a811d2a764ccc841277911cbacf21ed807d8f9b43fdfbf9fdb0c51b",
+        "public/learn-code/anil/settings2_own.json": "5a7675240f1549ac868c8b6a8fd063a3c91d2958a12e7f82ad771c96c84bb823",
+        "public/learn-code/anil/settings2_same.json": "4a2ae644695183978112b145c48915d27fc931e5e0731ae16606557a2e001441",
+        "public/learn-code/anil/settings_own.json": "0d6c297b4600afc16ce9983be970b12960ef3a4ee348b0cc3846c0c344a2a264",
+        "public/learn-code/anil/settings_same.json": "798d2458d2d2dbfc9eea49129800f68451efa1df050229a40623d79516cadb57",
+        "public/learn-code/anil/test_train_pools.py": "49423b6584a1283225255c04b568ad65c21ea1e99cf1daad9441c28a112bf8fd",
+        "public/learn-code/anil/test_train_pools.stdout.txt": "4d672a4f58f92390c20fc187495e39f26e6edac990f71a22da2b31e2ff21565f",
+        "public/learn-code/anil/train_pools.py": "bdcd17f8e5b7b27d07e04d2372c7033f27e2b2b9079f533e3a69ae1df0599160",
+        "public/learn-code/anil/two_dials.py": "2ea1203a6adfcc8e741d85ccb548776a76e40565e04d44dd06e302f29a745e3d",
+        "public/learn-code/anil/two_dials.stdout.txt": "c5c0217a8dcc3fa31961705dc049503276c6b0f5d9e79f579a90c2e75ea00019"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

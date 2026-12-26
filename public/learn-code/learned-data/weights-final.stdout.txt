@@ -1,0 +1,162 @@
+
+ two causes 0.4
+  equal, checked hens not used               251.1
+  both, a checked hen counts once            231.2
+  before: one weight                         213.4
+  before: drop                               212.6
+  before: learned                            211.9
+  checked hens only                          335.1
+  judge: one weight, wide list               233.5
+  judge: one weight, sensible list           222.7
+  judge: learned                             223.7
+  judge: learned, checked count 6            221.4
+  judge: drop                                226.6
+  judge: drop, checked count 6               217.6
+  judge: offset                              239.8
+  judge: offset and slope                    248.5
+  limit: only the right slips, and checked   190.5
+  walk: equal                                251.8
+  walk: random                               254.9
+  walk: learned                              243.3
+     before: learned minus equal, checked hens not used                               -39.2 ± 1.9
+     before: learned minus both, a checked hen counts once                            -19.3 ± 1.3
+     before: learned minus before: one weight                                         -1.5 ± 0.5
+     before: learned minus before: drop                                               -0.7 ± 1.0
+     before: learned minus checked hens only                                          -123.3 ± 5.3
+     judge: learned minus judge: one weight, wide list                                -9.8 ± 2.2
+     judge: learned minus judge: one weight, sensible list                            +1.0 ± 1.3
+     judge: learned minus judge: learned, checked count 6                             +2.3 ± 0.8
+     judge: learned minus judge: drop                                                 -3.0 ± 2.1
+     judge: learned minus judge: offset                                               -16.1 ± 2.4
+     judge: learned minus judge: offset and slope                                     -24.9 ± 3.0
+     judge: learned minus both, a checked hen counts once                             -7.5 ± 1.9
+     judge: learned, checked count 6 minus judge: one weight, sensible list           -1.3 ± 1.3
+     walk equal minus learned                                                         +8.5 ± 2.2
+     walk random minus learned                                                        +11.6 ± 2.3
+
+ two causes 0.6
+  equal, checked hens not used               297.0
+  both, a checked hen counts once            267.5
+  before: one weight                         227.9
+  before: drop                               227.8
+  before: learned                            227.4
+  checked hens only                          334.3
+  judge: one weight, wide list               248.9
+  judge: one weight, sensible list           237.0
+  judge: learned                             243.0
+  judge: learned, checked count 6            237.5
+  judge: drop                                266.3
+  judge: drop, checked count 6               238.3
+  judge: offset                              265.5
+  judge: offset and slope                    276.1
+  limit: only the right slips, and checked   204.8
+     before: learned minus equal, checked hens not used                               -69.5 ± 2.8
+     before: learned minus both, a checked hen counts once                            -40.0 ± 2.1
+     before: learned minus before: one weight                                         -0.5 ± 0.3
+     before: learned minus before: drop                                               -0.4 ± 0.3
+     before: learned minus checked hens only                                          -106.9 ± 5.1
+     judge: learned minus judge: one weight, wide list                                -5.9 ± 2.5
+     judge: learned minus judge: one weight, sensible list                            +6.0 ± 1.6
+     judge: learned minus judge: learned, checked count 6                             +5.6 ± 1.0
+     judge: learned minus judge: drop                                                 -23.3 ± 2.6
+     judge: learned minus judge: offset                                               -22.5 ± 3.1
+     judge: learned minus judge: offset and slope                                     -33.0 ± 3.6
+     judge: learned minus both, a checked hen counts once                             -24.4 ± 2.4
+     judge: learned, checked count 6 minus judge: one weight, sensible list           +0.4 ± 1.6
+
+ basket only 0.4
+  equal, checked hens not used               279.3
+  both, a checked hen counts once            251.9
+  before: one weight                         217.5
+  before: drop                               217.6
+  before: learned                            214.0
+  checked hens only                          335.1
+  judge: one weight, wide list               241.2
+  judge: one weight, sensible list           228.0
+  judge: learned                             227.4
+  judge: learned, checked count 6            224.6
+  judge: drop                                249.7
+  judge: drop, checked count 6               227.4
+  judge: offset                              210.6
+  judge: offset and slope                    221.8
+  limit: only the right slips, and checked   191.2
+     before: learned minus equal, checked hens not used                               -65.3 ± 2.2
+     before: learned minus both, a checked hen counts once                            -37.9 ± 1.7
+     before: learned minus before: one weight                                         -3.5 ± 0.7
+     before: learned minus before: drop                                               -3.6 ± 0.8
+     before: learned minus checked hens only                                          -121.1 ± 5.5
+     judge: learned minus judge: one weight, wide list                                -13.8 ± 2.4
+     judge: learned minus judge: one weight, sensible list                            -0.6 ± 1.5
+     judge: learned minus judge: learned, checked count 6                             +2.8 ± 1.1
+     judge: learned minus judge: drop                                                 -22.3 ± 2.4
+     judge: learned minus judge: offset                                               +16.7 ± 2.3
+     judge: learned minus judge: offset and slope                                     +5.6 ± 2.6
+     judge: learned minus both, a checked hen counts once                             -24.6 ± 2.2
+     judge: learned, checked count 6 minus judge: one weight, sensible list           -3.4 ± 1.4
+
+ two causes 0.2
+  equal, checked hens not used               211.7
+  both, a checked hen counts once            200.4
+  before: one weight                         196.7
+  before: drop                               194.3
+  before: learned                            195.6
+  checked hens only                          337.6
+  judge: one weight, wide list               213.6
+  judge: one weight, sensible list           205.3
+  judge: learned                             206.1
+  judge: learned, checked count 6            209.2
+  judge: drop                                201.3
+  judge: drop, checked count 6               206.7
+  judge: offset                              214.1
+  judge: offset and slope                    224.6
+  limit: only the right slips, and checked   183.7
+     before: learned minus equal, checked hens not used                               -16.1 ± 1.3
+     before: learned minus both, a checked hen counts once                            -4.8 ± 0.8
+     before: learned minus before: one weight                                         -1.0 ± 0.5
+     before: learned minus before: drop                                               +1.4 ± 0.9
+     before: learned minus checked hens only                                          -141.9 ± 5.3
+     judge: learned minus judge: one weight, wide list                                -7.5 ± 2.3
+     judge: learned minus judge: one weight, sensible list                            +0.8 ± 1.4
+     judge: learned minus judge: learned, checked count 6                             -3.1 ± 1.0
+     judge: learned minus judge: drop                                                 +4.7 ± 1.8
+     judge: learned minus judge: offset                                               -8.0 ± 2.0
+     judge: learned minus judge: offset and slope                                     -18.5 ± 2.7
+     judge: learned minus both, a checked hen counts once                             +5.6 ± 1.7
+     judge: learned, checked count 6 minus judge: one weight, sensible list           +3.9 ± 1.4
+
+ two causes 0.0
+  equal, checked hens not used               184.7
+  both, a checked hen counts once            180.2
+  before: one weight                         180.3
+  before: drop                               180.2
+  before: learned                            180.2
+  checked hens only                          338.2
+  judge: one weight, wide list               197.7
+  judge: one weight, sensible list           190.8
+  judge: learned                             193.1
+  judge: learned, checked count 6            202.2
+  judge: drop                                192.3
+  judge: drop, checked count 6               203.6
+  judge: offset                              192.2
+  judge: offset and slope                    204.0
+  limit: only the right slips, and checked   180.2
+     before: learned minus equal, checked hens not used                               -4.5 ± 0.6
+     before: learned minus both, a checked hen counts once                            +0.0 ± 0.0
+     before: learned minus before: one weight                                         -0.0 ± 0.0
+     before: learned minus before: drop                                               +0.0 ± 0.0
+     before: learned minus checked hens only                                          -158.0 ± 5.8
+     judge: learned minus judge: one weight, wide list                                -4.5 ± 2.4
+     judge: learned minus judge: one weight, sensible list                            +2.3 ± 1.2
+     judge: learned minus judge: learned, checked count 6                             -9.0 ± 1.2
+     judge: learned minus judge: drop                                                 +0.8 ± 1.9
+     judge: learned minus judge: offset                                               +1.0 ± 1.8
+     judge: learned minus judge: offset and slope                                     -10.9 ± 2.2
+     judge: learned minus both, a checked hen counts once                             +12.9 ± 1.6
+     judge: learned, checked count 6 minus judge: one weight, sensible list           +11.3 ± 1.5
+checked 6 {'equal, checked hens not used': 249, 'both, a checked hen counts once': 238, 'checked hens only': 431, 'judge: one weight, wide list': 254, 'judge: one weight, sensible list': 236, 'judge: learned': 241, 'judge: learned, checked count 6': 239}
+checked 24 {'equal, checked hens not used': 250, 'both, a checked hen counts once': 217, 'checked hens only': 242, 'judge: one weight, wide list': 207, 'judge: one weight, sensible list': 204, 'judge: learned': 204, 'judge: learned, checked count 6': 203}
+checked 48 {'equal, checked hens not used': 252, 'both, a checked hen counts once': 200, 'checked hens only': 194, 'judge: one weight, wide list': 189, 'judge: one weight, sensible list': 187, 'judge: learned': 187, 'judge: learned, checked count 6': 186}
+same 12 0:252/254 2:231/206 5:216/153 10:216/103 20:230/54 30:242/4 40:253/0 60:269/0 100:289/0 150:304/0 right 1.14 wrong 0.79
+same 48 0:252/253 2:225/216 5:200/177 10:186/147 20:186/130 30:187/125 40:187/123 60:188/121 100:189/121 150:190/120 right 1.29 wrong 0.57
+same 400 0:252/254 2:221/221 5:190/188 10:169/164 20:161/154 30:159/151 40:158/151 60:157/150 100:157/150 150:157/150 right 1.33 wrong 0.51
+12 new each step 0:252/254 2:230/214 5:207/184 10:185/164 20:170/163 30:165/164 40:162/161 60:160/160 100:159/157 150:158/157 right 1.34 wrong 0.50

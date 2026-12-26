@@ -1,0 +1,3 @@
+two loops:        theta 12.141, alpha 0.362
+numpy.polyfit:    theta 12.141, alpha 0.362
+statsmodels:      theta 12.053, K0 3.48, weight for 2 walks 0.365

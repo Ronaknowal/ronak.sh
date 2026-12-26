@@ -1,0 +1,40 @@
+{
+  "topicId": "meta-learning-for-drug-discovery-molecular-properties",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learning-for-drug-discovery-molecular-properties/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T13:22:38.937127+00:00",
+      "manuscript": "src/learn/data/topics/molecule-meta.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/molecule-meta-reading-flow/MmoFigures.jsx",
+      "files": {
+        "src/learn/data/topics/molecule-meta.jsx": "01b117b92df7786186eef5cc0db29f7c6bfb6d2f916d44759371fd250e46e2a7",
+        "src/learn/components/lesson-labs/molecule-meta-reading-flow/MmoShared.jsx": "55984887676f30afed6bbab9acb0cf416486ed9db3765db4125382c1231f6e6b",
+        "src/learn/components/lesson-labs/molecule-meta-reading-flow/MmoFigures.jsx": "f060ee41bc83a02af5a3145353167e11e9a22bd6a02c8a807181c99459d7ce0f",
+        "src/learn/components/lesson-labs/molecule-meta-reading-flow/mmo-reader.css": "319c92199b76050ce115315ba5742dc324084a1b22dd6be4bd2b2878d6b94ff7",
+        "src/learn/data/molecule-meta-results.js": "61736b12e5668218c79112f677f7eb919128832d27a9c1293f01b2c1edafc5c3",
+        "src/learn/data/molecule-meta-page-data.js": "2280687d3be78b8143bd5a8e29bb6611c820439363e8386914c6b5ffcaf8b6d1",
+        "public/learn-code/molecule-meta/README.md": "d0dcad901338c7e6894c169e18525ad218bc1936170b79aa014b854297b8fb88",
+        "public/learn-code/molecule-meta/arms.py": "67c709964a4a98c1260d4053106a5e60d29ae5fcbed36f10e18e44590838372e",
+        "public/learn-code/molecule-meta/data-provenance.md": "ab7050ef609573ba28498b5aafda130b8fbc8365628e066a6e30e6430493111b",
+        "public/learn-code/molecule-meta/flies.py": "0b9c9a3f93cab1bf1f8e5192fddc37c24ce88d725f673e7fbbbae8cb680c5bfe",
+        "public/learn-code/molecule-meta/make_results.py": "cb8e2ef052bcb1fd90a63f8bcbb056bd09c4fc952e0c21c0651fb67627f090a1",
+        "public/learn-code/molecule-meta/make_results.stdout.txt": "905c1bc83848c060adbd7fd1094d060d5eeba1c4d57e9fdaaf9d31b9cb12ae65",
+        "public/learn-code/molecule-meta/one_body.py": "b471e5e276b0d77e200d394babfa2b847a55a2abaefe29504afad27326e8b09e",
+        "public/learn-code/molecule-meta/one_body.stdout.txt": "69584d60c9f5faa7cfcaa723f27d3ee5c5a4b236a47bd7c3759eabe158495796",
+        "public/learn-code/molecule-meta/page_data.py": "363834dcc27304278e95d05eae6a5e603b727a6d0c1db99acdd68a3b9b6c7b9e",
+        "public/learn-code/molecule-meta/run_world.py": "43695eec6d74746d9691fe66f2327da174c6e5f1027683a69890f1fac115da6e",
+        "public/learn-code/molecule-meta/test_flies.py": "3fe71232fc6d2528cc1e8eb43e424f4f0246550f42af86b7909730829cdd19d9",
+        "public/learn-code/molecule-meta/test_flies.stdout.txt": "40c850cde9ed50be54663227dc788548067a7b6b809abd4a586ad99cd3a27457",
+        "public/learn-code/molecule-meta/units.py": "68c9bc56c1f7742354f519f01d31f4507d943adc44e0e9ccee3337f5f47f526d",
+        "public/learn-code/molecule-meta/units.stdout.txt": "a5fb62e35721f3e42c4238f0e4add2ad0e2c4cb233f27cd84765817d6eecf358"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

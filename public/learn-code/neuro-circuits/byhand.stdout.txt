@@ -1,0 +1,32 @@
+Ohm's law, V = I x R
+  1 pA through 1 GOhm   = 1.0 mV
+  5 nA through 1 MOhm   = 5.0 mV
+  20 pA through 100 MOhm = 2.0 mV
+Two in a row add; two side by side add as reciprocals
+  1.2 MOhm then 13.3 MOhm      = 14.5 MOhm
+  100 MOhm beside 13.3 MOhm    = 11.74 MOhm
+A capacitor, Q = C x V and I = C x (change of V per second)
+  12 pF at 100 uV holds        1.2 fC
+  1 pF at 1 V holds            1 pC;  1 nA for 1 ms carries 1 pC
+  12 pF changing 100 uV per ms takes 1.2 pA
+The step through R then C: time constant R x C
+  1.2 MOhm x 12 pF = 14.4 us; corner 1/(2 pi R C) = 11052 Hz
+  share of the step reached after 1, 2, 3, 5 time constants: 63.2 %, 86.5 %, 95.0 %, 99.3 %
+  a 100 uV step stands at 63.2 uV after 14.4 us and has 95 % after 43.2 us
+12 pF frequency by frequency: 1326 MOhm at 10 Hz, 13.26 MOhm at 1 kHz (datasheet prints 1300 and 13)
+Decibels: 20 dB = 10, 6 dB = 1.995, 82 dB = 12589, 90 dB = 31623; 4000 to 1 = 72.0 dB, 80 to 1 = 38.1 dB
+k_B T_K at 37 C = 4.2821e-21 J, at 25 C = 4.1164e-21 J (datasheet prints 4.12e-21 J)
+Johnson's form (2 k_B T_K / pi) x 2 pi = 1.712833e-20 J = 4 k_B T_K = 1.712833e-20 J
+thermal constant: 0.1309 uV per sqrt(MOhm Hz) at 37 C, 0.1283 at 25 C
+  1 MOhm over 10 kHz:   13.09 uV rms at 37 C, 12.83 at 25 C
+  0.5 MOhm over 10 kHz: 9.25 uV rms at 37 C, 9.07 at 25 C
+  1 kOhm over 1 Hz: 4.14 nV rms;  10 kOhm over 1 to 40 Hz: 0.0817 uV rms
+0.4 V over 100 uV = 4000; 0.4 V over 5 mV = 80
+one count of 16 bits over +-10 mV = 0.3052 uV
+The datasheet's table: 10 % over 2.4 uV rms allows 1.0998 uV in all, 0.7777 uV per resistor
+     200 Hz  computed  183.50 kOhm  standard value below  180.0 kOhm  printed  180.0 kOhm
+     500 Hz  computed   73.40 kOhm  standard value below   68.0 kOhm  printed   68.0 kOhm
+    1000 Hz  computed   36.70 kOhm  standard value below   33.0 kOhm  printed   33.0 kOhm
+    2000 Hz  computed   18.35 kOhm  standard value below   18.0 kOhm  printed   18.0 kOhm
+    5000 Hz  computed    7.34 kOhm  standard value below    6.8 kOhm  printed    6.8 kOhm
+   10000 Hz  computed    3.67 kOhm  standard value below    3.3 kOhm  printed    3.3 kOhm

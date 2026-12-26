@@ -1,0 +1,55 @@
+rule: the careful pull
+  fitted on the medians at V = (8, 12, 16, 32)
+  E = 12.8812   A = 1.5860   alpha = 0.1481   sum of squared residuals 1.75e-06
+  SciPy least_squares on the same residuals: E = 12.8812  A = 1.5860  alpha = 0.1481  (largest gap 0.00e+00)
+    V   measured median   fitted   signed residual (fitted - measured)
+     2          19.809   14.312     -5.496   
+     3          19.962   14.229     -5.733   
+     4          15.129   14.173     -0.957   
+     5          14.467   14.131     -0.337   
+     6          14.147   14.098     -0.049   
+     8          14.047   14.047     +0.000   fitted on
+    12          13.980   13.979     -0.001   fitted on
+    16          13.932   13.933     +0.001   fitted on
+    32          13.831   13.831     -0.000   fitted on
+    64          13.806   13.738     -0.068   HELD OUT
+   256          13.757   13.579     -0.178   HELD OUT
+  held-out mean absolute error 0.123 cm; signed -0.068 at V = 64, -0.178 at V = 256
+
+rule: the list rule
+  fitted on the medians at V = (8, 12, 16, 32)
+  E = 11.9583   A = 720.6072   alpha = 2.7265   sum of squared residuals 0.00263
+  SciPy least_squares on the same residuals: E = 11.9583  A = 720.6072  alpha = 2.7265  (largest gap 0.00e+00)
+    V   measured median   fitted   signed residual (fitted - measured)
+     2          26.445   120.836    +94.391   
+     3          20.794   48.002    +27.208   
+     4          16.587   28.409    +11.822   
+     5          15.045   20.911     +5.866   
+     6          15.086   17.404     +2.318   
+     8          14.440   14.444     +0.003   fitted on
+    12          12.809   12.781     -0.028   fitted on
+    16          12.294   12.334     +0.040   fitted on
+    32          12.031   12.015     -0.016   fitted on
+    64          11.792   11.967     +0.175   HELD OUT
+   256          11.736   11.959     +0.223   HELD OUT
+  held-out mean absolute error 0.199 cm; signed +0.175 at V = 64, +0.223 at V = 256
+
+rule: two pulls
+  fitted on the medians at V = (8, 12, 16, 32)
+  E = 11.2880   A = 814.4530   alpha = 2.8748   sum of squared residuals 0.0022
+  SciPy least_squares on the same residuals: E = 11.2880  A = 814.4530  alpha = 2.8748  (largest gap 0.00e+00)
+    V   measured median   fitted   signed residual (fitted - measured)
+     2          29.680   122.327    +92.647   
+     3          20.683   45.902    +25.219   
+     4          17.696   26.426     +8.730   
+     5          13.612   19.259     +5.647   
+     6          14.996   16.007     +1.011   
+     8          13.355   13.352     -0.003   fitted on
+    12          11.907   11.931     +0.024   fitted on
+    16          11.606   11.569     -0.037   fitted on
+    32          11.311   11.326     +0.015   fitted on
+    64          11.129   11.293     +0.164   HELD OUT
+   256          11.111   11.288     +0.177   HELD OUT
+  held-out mean absolute error 0.171 cm; signed +0.164 at V = 64, +0.177 at V = 256
+
+wrote runs/fit.json

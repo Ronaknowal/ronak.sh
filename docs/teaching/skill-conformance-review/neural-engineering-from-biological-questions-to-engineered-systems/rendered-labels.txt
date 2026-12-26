@@ -1,0 +1,137 @@
+Five links in a row: 1 muscle, 2 junction, 3 forearm, 4 upper arm, 5 root. A shock at the forearm reaches the muscle twice: directly after 0.8 milliseconds, and along the chain after 3.4 milliseconds. Only the later arrival shows that the chain carried the signal.
+1 muscle
+2 junction
+3 forearm
+4 upper arm
+5 root
+one shock, here
+0
+1
+2
+3
+4
+5
+time at the muscle (ms)
+0.8 ms
+3.4 ms
+
+Five shocks on one arm and the times at which the muscle answered. The block is at the root. muscle: 1.0 ms; junction: 2.2 ms; forearm: 3.2 ms; upper arm: 0.6 ms and 4.4 ms; root: 0.6 ms.
+1 muscle
+2 junction
+3 forearm
+4 upper arm
+5 root
+0
+2
+4
+6
+time at the muscle (ms)
+
+Share of familiar cases located by each way of answering, with every one of the 20 worlds as a dot.
+tap the muscle, then stop
+.186
+always the commonest answer (floor)
+.202
+look-up, yes/no
+.871
+look-up, times
+.993
+walk the chain, yes/no *
+.857
+walk the chain, one learned cut
+.854
+walk the chain, predicted times
+.988
+line fitted to the records
+.777
+0
+.25
+.5
+.75
+1
+share of cases located
+
+As the share of shocks that also twitch the muscle directly rises from 0 to 1, look-up on yes or no falls from .989 to .577 and the walk with one learned cut falls to .714, while look-up on times and the walk with predicted times stay near .99.
+.5
+.6
+.7
+.8
+.9
+1
+0
+.2
+.35
+.5
+.8
+1
+share of shocks that also twitch
+upward: share of familiar cases located
+
+Share of cases located when the block is in the upper arm, a place the records do not hold, with every one of the 20 worlds as a dot.
+every look-up, tap, and the floor
+.000
+walk the chain, yes/no *
+.649
+walk the chain, one learned cut
+.700
+line fitted to the records
+.927
+walk the chain, predicted times
+.985
+0
+.25
+.5
+.75
+1
+share of cases located
+
+Five bars on one scale of decades. Charge, from one ion to one spike: 6.75 decades. The voltage of one spike, from 116 microvolts outside the cell to about 80 millivolts inside it: 2.84. Time, from one channel opening to a simple reaction: 2.27. Distance, from a pore to an arm: 8.90. Voltage across the membrane, 50 to 80 millivolts: 0.20, two choices of this page and not a measurement.
+charge: 6.75 decades
+one ion: 1.6 × 10⁻¹⁹ C
+one opening, heart-cell channel: 1 fC
+one spike: a floor, at least 0.9 pC
+voltage of one spike: 2.84 decades
+outside: 116 µV (64 units, 2 mice)
+inside: about 80 mV, from threshold
+time: 2.27 decades
+one opening: 1 ms (heart cell)
+a simple reaction: 185 ms
+distance: 8.90 decades
+a pore: about 1 nm
+shoulder to hand: 0.8 m
+across the membrane: 0.20 decades
+50 mV and 80 mV:
+two choices of ours, not a measurement
+
+A sphere 20 micrometres across, swinging 80 millivolts, must be given 0.905 picocoulombs. One opening at a drive of 50 millivolts passes 1 femtocoulombs, so 905 openings would carry it.
+charge needed (pC): a floor
+0.01
+0.1
+1
+10
+100
+one opening, heart-cell channel (fC)
+0.1
+1
+10
+openings to carry it: not a floor
+1
+10
+100
+1k
+10k
+100k
+
+As the spread of conduction speed between people rises from 0 to 30 per cent, the walk with predicted times falls from .987 to .664, while look-up on times stays near .99, look-up on yes or no near .90 and the walk with one learned cut near .85.
+.5
+.6
+.7
+.8
+.9
+1
+0%
+10%
+20%
+30%
+spread of speed between people
+upward: share of familiar cases located

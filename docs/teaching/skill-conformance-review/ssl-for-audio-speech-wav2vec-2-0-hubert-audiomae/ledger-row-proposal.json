@@ -1,0 +1,50 @@
+{
+  "topicId": "ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T05:43:02.572950+00:00",
+      "manuscript": "src/learn/data/topics/ssl-audio.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ssl-audio-reading-flow/SslauFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ssl-audio.jsx": "656c032accf32986277b0a8bd07530dbd21c21e86d93075ae6df92dbbcc94e53",
+        "src/learn/components/lesson-labs/ssl-audio-reading-flow/SslauShared.jsx": "a3db677c1ea38435b6c6da68280aa6e4084d2841e235bb0e7ff42a39033a0b3d",
+        "src/learn/components/lesson-labs/ssl-audio-reading-flow/SslauFigures.jsx": "f75f1641f7791d2d9d3d6e59748192e036c37862f4bcf8b7f2b9de07c6143739",
+        "src/learn/components/lesson-labs/ssl-audio-reading-flow/SslauLabs.jsx": "6a9b0d23d3c88d2ef028521be741c19e00f4e66bea206191ed5925df082eb07f",
+        "src/learn/components/lesson-labs/ssl-audio-reading-flow/sslau-reader.css": "70dac0feaf0aa8182f47e36d3a1ff3467f59f774de9188f140eb79bd38bbbedc",
+        "src/learn/data/ssl-audio-model.js": "4d03d50f2d1fdf669dc1d28162323daeb9acb571fe7260c9679433128f8de5d4",
+        "src/learn/data/ssl-audio-results.js": "f3ecc8bc3721cc001aadf350777e5189c07e526e20e3111eec2ca0401638bd72",
+        "public/learn-code/ssl-audio/README.md": "2ba9318510f4f8ccaf6a38aa7c69490f1318c977e1f1beb98534c671d50bf7eb",
+        "public/learn-code/ssl-audio/data-provenance.md": "12f293123e2b1ffd1a1fa5b1af74722e61050366bccad9d9d0d47fcf6acbb008",
+        "public/learn-code/ssl-audio/holes.py": "11c55260b783b957278e0454a5885ed7020655bba2b7a4780040e7a6b3eadd93",
+        "public/learn-code/ssl-audio/holes.stdout.txt": "2b63827f1b089d2afac296fbefa89ff39dbfa8fd50fd33dd03d0f4eb78d2bb0b",
+        "public/learn-code/ssl-audio/listen.py": "40038b76889ec3bfe6217a71d774675e2d93157e373627de758b48e6fcb51213",
+        "public/learn-code/ssl-audio/listen.stdout.txt": "cf8b4b779ef95431ae543a7b0a1d17193ea9e4cd6f00b58c19111654f06566e9",
+        "public/learn-code/ssl-audio/listener.py": "e6002480218c20e0dab3c9c4f015e6f855b5e84cff9ed20d5719b494b47b8231",
+        "public/learn-code/ssl-audio/lost.py": "4d339f59e6b3ae7bafa52a3e7665f7b5e584711d5b5b4b6e06822a54b804111d",
+        "public/learn-code/ssl-audio/names.py": "2ff6fd6a574ce30858f55ac0399ba8a1414096f066741df51e5a0691b9b42347",
+        "public/learn-code/ssl-audio/names.stdout.txt": "bf489db7a5810d2c37eef43178850a1b948c2e2b8229a2066378dd3c1276e659",
+        "public/learn-code/ssl-audio/prepare.py": "0cdbe88f7937115559b96672ac50f650214bca0253fed16909f43665c0bec78e",
+        "public/learn-code/ssl-audio/report.py": "fc16331784a8e482e7272cde1aa2f0494317a2cc4908b154c1125e668f09e3f3",
+        "public/learn-code/ssl-audio/results.stdout.txt": "f50551790ce0ffe768d856e2e1dd44326fc1c92ce4a90745f21203b277372fd0",
+        "public/learn-code/ssl-audio/runs/card-time.txt": "90c88dbc4ae5b9315d3a74530c2b6dbc6d358a36c17f96e92f4599d66e8f0c61",
+        "public/learn-code/ssl-audio/runs/losses.jsonl": "1059a2b9e840f66972723407824f0501105d74961284a012c469d9636626c1d1",
+        "public/learn-code/ssl-audio/runs/lost.jsonl": "20f0b7a52573fe57e4884868770837ed95351a0076ed55675f1927b45985b717",
+        "public/learn-code/ssl-audio/runs/scores.jsonl": "37fdf42a2bfa8fff6494c7b8f8db21e866a3c99f812a78ee85381f6a1c807887",
+        "public/learn-code/ssl-audio/settings.stdout.txt": "bfb2f0f0174385792a54b6a602d6e191c4bc6bfd920afb7fba3fccc3dc88bf72",
+        "public/learn-code/ssl-audio/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/ssl-audio/study.py": "f459f59c624b167831bbb05ecd3cb9713560ea5aaf68f5aae9cd94ffdb7aeb0f",
+        "public/learn-code/ssl-audio/tapes.py": "73eba2a2d9139ae068e1b87238315eb9316553d786df716ab93b870d75e65396",
+        "public/learn-code/ssl-audio/test_audio.py": "6aa9a1600b1f3c271c13720fdc6e106ad6cdc79ae83e580b1b43a365cc711d6d",
+        "public/learn-code/ssl-audio/worlds.stdout.txt": "10758d2013bf261e9902ef647db8efa6f3e5767537287ec3977dd06ee6962a33"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

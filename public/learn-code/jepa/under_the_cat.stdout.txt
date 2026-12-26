@@ -1,0 +1,22 @@
+TWO WAYS TO SEW IT IN
+  narrow drawing           best answer [0.0, 0.0, 0.0, 0.0], cost that remains 1.00
+  narrow count of changes  best answer [3.0], cost that remains 0.00
+  narrow one word for all  best answer [0.0], cost that remains 0.00
+  wide   drawing           best answer [0.0, 0.0, 0.0, 0.0], cost that remains 1.00
+  wide   count of changes  best answer [1.0], cost that remains 0.00
+  wide   one word for all  best answer [0.0], cost that remains 0.00
+ALL FOUR OFFSETS
+  narrow drawing           best answer [0.0, 0.0, 0.0, 0.0], cost that remains 1.00
+  narrow count of changes  best answer [3.0], cost that remains 0.00
+  narrow one word for all  best answer [0.0], cost that remains 0.00
+  wide   drawing           best answer [0.0, 0.0, 0.0, 0.0], cost that remains 1.00
+  wide   count of changes  best answer [1.5], cost that remains 0.25
+  wide   one word for all  best answer [0.0], cost that remains 0.00
+ENERGY: cost of a pair (rows: what is seen; columns: what is hidden)
+                                    narrow A  narrow B    wide A    wide B      grey
+  seen narrow  drawing                   1.00      1.00      1.00      1.00      0.00
+  seen narrow  count                     0.00      0.00      4.00      4.00      9.00
+  seen narrow  one word                  0.00      0.00      0.00      0.00      0.00
+  seen wide    drawing                   1.00      1.00      1.00      1.00      0.00
+  seen wide    count                     4.00      4.00      0.00      0.00      1.00
+  seen wide    one word                  0.00      0.00      0.00      0.00      0.00

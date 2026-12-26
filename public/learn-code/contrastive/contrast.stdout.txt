@@ -1,0 +1,5 @@
+share of designs read      5 lab. 50 lab. last loss
+raw pixels                 0.306 0.325  
+untrained encoder          0.233 0.265  
+1 stranger                 0.381 0.430  0.020
+254 strangers              0.530 0.624  0.673

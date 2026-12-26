@@ -1,0 +1,42 @@
+{
+  "topicId": "leo-cavia-latent-space-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/leo-cavia-latent-space-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T02:38:02.397162+00:00",
+      "manuscript": "src/learn/data/topics/small-codes.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/small-codes-reading-flow/ScodeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/small-codes.jsx": "036369994e004919cd9b5deddf5248548029611c830fc8d812d820f8952cd837",
+        "src/learn/components/lesson-labs/small-codes-reading-flow/ScodeShared.jsx": "d912e4d2415f2676946a5507b4254350c4bf2e197661b928bafa4b77424953c7",
+        "src/learn/components/lesson-labs/small-codes-reading-flow/ScodeFigures.jsx": "95cf03868239430e8aea9c02dbb8afbb45e54013ce3ddd85dfac70ff83242893",
+        "src/learn/components/lesson-labs/small-codes-reading-flow/ScodeLabs.jsx": "c21a8716f317287487f75aed2b05b30fd3c3f806f679d31b0c95b8a77f49c832",
+        "src/learn/components/lesson-labs/small-codes-reading-flow/scode-reader.css": "bda1d5c932769b1e0ad6b1f68ce94762c78886b23984febbe859dcead939e17b",
+        "src/learn/data/small-codes-model.js": "2d27312f87184a5197ac4d8cb5115a4f24ad7f2543434948814ebbc08752dba1",
+        "src/learn/data/small-codes-results.js": "f6b9c2e8db64b7350297e930ca6d7c3b76a4c9e413d01b0353e6a3d82ab25b47",
+        "public/learn-code/small-codes/README.md": "66a5b4768eb92cdefea9ec7c4871d1dfc147f1538a90e3915e837728e69f278f",
+        "public/learn-code/small-codes/data-provenance.md": "9d35a9d891a2ff939e6b5995439015d42e18338986b592080e383f08c92de880",
+        "public/learn-code/small-codes/dials.json": "6b93e09d8b2053df4be5fb91350b9613318335597ef717cdf1d065e09191c21a",
+        "public/learn-code/small-codes/outside.json": "f0b78868a05461589f7fbcb551ca03e564ca6fd1c8855fd633f7b74cd5369f8d",
+        "public/learn-code/small-codes/reading.json": "5e198ac60a17c9fd9e361c4a473a8365013d80d7dc2df28bec4cc0c4463a50a1",
+        "public/learn-code/small-codes/results.json": "1730d1376aa2c48d4f100b7ecf02c2206a2777df4fe6eee317c07378f516d469",
+        "public/learn-code/small-codes/results.py": "b8b768a9686ca1e49e52a3e4f687fa9fb94d177292c5e2152f39627e5ac295d9",
+        "public/learn-code/small-codes/results.stdout.txt": "b5776b8487048a9ca5eb9da4a0fe590f34c78dfd3e43e500b770f7895f8973dc",
+        "public/learn-code/small-codes/settings.json": "ea20822ff36284c6a39c53d6b0a26ac8ef166756c8ac7a43c73b41da8d02e830",
+        "public/learn-code/small-codes/shirt.py": "4d0f6e5d8a9374b21ae33ca94abe3d0161aa42c4275639370d82c20b620f8452",
+        "public/learn-code/small-codes/shirt.stdout.txt": "e1c0f0130ccd328348528f385d2646e0f135767c03874143b1919bdd8b1b6aa4",
+        "public/learn-code/small-codes/sine_tasks.py": "85df90875d1d28720cf31999053509d2a28676d5143027bba47fc9d6d54aafc2",
+        "public/learn-code/small-codes/small_codes.py": "62f9a34ab46c2165a2aea98fe0d6e1ea8806c140c5422f1f0a4386e88e4e5a3a",
+        "public/learn-code/small-codes/test_sine_tasks.py": "6283d186702eb063ac389fe71324e6e282449e9a63b946094b4d916759af212a",
+        "public/learn-code/small-codes/test_small_codes.py": "750e5093c28f2e9c7d878935aa60342e92d09088303b25378d197297c423d871"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

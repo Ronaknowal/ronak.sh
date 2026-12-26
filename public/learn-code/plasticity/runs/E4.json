@@ -1,0 +1,54 @@
+{
+ "cells": [
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "change": 1.5,
+   "allowance": 2.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "change": 1.5,
+   "allowance": 2.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "change": 1.5,
+   "allowance": 2.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "change": 1.5,
+   "allowance": 2.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "change": 1.5,
+   "allowance": 4.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "change": 1.5,
+   "allowance": 4.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "change": 1.5,
+   "allowance": 1000000000.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "change": 1.5,
+   "allowance": 1000000000.0
+  }
+ ],
+ "runs": 200,
+ "seed": 20400
+}

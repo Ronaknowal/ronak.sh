@@ -1,0 +1,5 @@
+Z_c: brentq 1.191162e+06 ohm, bisection 1.191162e+06 ohm
+thermal noise before the divider, 300-5000 Hz: quad 3.635766 uV rms, grid of 3001 points 3.635766 uV rms
+thermal noise at the input:                    quad 3.326270 uV rms, grid of 3001 points 3.326271 uV rms
+quad's own error estimate for the first integral: 1.5e-14 of its value
+quad called the electrode function 147 times; the grid called it once, for 3001 frequencies

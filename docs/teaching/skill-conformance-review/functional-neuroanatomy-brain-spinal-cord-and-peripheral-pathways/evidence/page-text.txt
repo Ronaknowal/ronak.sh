@@ -1,0 +1,425 @@
+Shut your eyes and hold your hand out, thumb and index finger a little apart. A friend hangs a ruler between them, so that its edge rests lightly on the pad of your index finger, with the zero mark at your fingers. Without warning the friend lets go. You feel the ruler slide and you pinch. It has slipped a hand’s width before you stop it.
+
+The number at your fingers is a clock, because a falling ruler covers a known distance in a known time. If it reads 175 mm, 188.9 ms passed between the ruler starting to move and your fingers stopping it. In that time a signal went from the skin of the finger up the arm to the spinal cord, up the cord to the brain, across the brain, back down the cord, out along the arm to a muscle of the hand, and the muscle pulled. This lesson asks where the time went, and what a map of that route is good for.
+
+Nothing on this page is a claim about treatment, surgery or any device. Two of our sources are clinical papers; we use only their measurements on healthy people. The page marks where each number comes from: [source] for a paper, with its conditions; [choice] for a number we picked; [ours] for our own arithmetic or simulation. We timed no catch ourselves, and nobody tried the eyes-shut catch for us: 175 mm is an example, and the reader’s own ruler replaces it.
+
+In brief, and it starts against the map. A map of the route, with a time on every stretch, is not the best way to learn how long your catch takes: timing a catch is, if the reading is then pulled towards the average of other people. In our simulation that pulled catch is off by 11.4 ms on average, the map by 18.6 ms, and “everybody takes the average time” by 18.6 ms: the map alone is no better than no information about the person. The map is also not needed to find the longest stretch of the route: measure all four stretches and compare, and you are right in 94.8% of cases with no map at all.
+
+What the map does is the one thing neither rival does: it says where to look. One stretch of the route, from the muscle’s electrical signal to its pull, is not timed by any source we may use, and the map shows that this is the stretch it knows least. One measurement there is right in 96.2% of cases, as good as four measurements combined with the map (96.3%), where a measurement at a randomly chosen stretch reaches 85.0%, but only while the stretches the map claims to know are right to within about 2 ms. If they may be further off, take two measurements: the least-known stretch and its nearest contender. And one question, how deep a point must lie to sit inside a thin sheet of brain tissue, forgives less than half a millimetre; there a measurement at the place beats the map’s single number until the measurement itself is off by about half a millimetre. The rest of the page takes these one at a time.
+
+1. A ruler as a clock
+
+A ruler let go from rest falls a distance d in a time t with
+
+d=
+2
+1
+	​
+
+gt
+2
+,t=
+g
+2d
+	​
+
+	​
+
+
+where g is the acceleration of gravity, 9.80665 m/s², a standard value that is exact by definition. The formula holds for a ruler that starts from rest and is not slowed by the air; over these distances the air changes the answer by a fraction of a millimetre. After 100 ms the ruler has fallen 49 mm, after 150 ms 110 mm, after 200 ms 196 mm [ours]. The longer it falls, the faster it goes, so late milliseconds take up more ruler than early ones.
+
+the example catch, 175 mm = 188.9 ms
+
+At the example catch of 188.9 ms the ruler is moving 1.85 mm in every millisecond. So one more millisecond of delay is 1.85 mm further down the ruler, and one millimetre of ruler is 0.54 ms. Keep that rate; section 6 sets it beside the rate at which the body turns length into time.
+
+The physics is the small error. The large ones are in the catch: your hand is not equally ready every time, and reading the ruler at the top of the pinch is good to a few millimetres at best. In the simulations below one catch of one person wobbles by a standard deviation of 18 ms [choice]. The standard deviation, SD for short, is the usual measure of how far values lie from their average. With that wobble, seeing a real difference of 5 ms between two conditions takes about 205 catches in each, 10 ms takes 52, and 20 ms takes 13 [ours]. Timing is cheap but not free.
+
+2. Stations and legs: the route with a clock on it
+
+The usual picture of the nervous system is a diagram of named parts. For the catch it reads like this. Receptors in the skin of the finger start signals in fibres of a peripheral nerve, a cable of fibres that runs up the arm. Near the shoulder the nerves of the arm pass through a junction called the brachial plexus. The fibres enter the spinal cord in the neck, through bundles called roots. The signal climbs the cord and the lower brain to the sensory cortex, the strip of the brain’s outer sheet that receives touch. The command to pinch leaves the neighbouring motor cortex, runs down the cord, leaves it through the roots at the base of the neck, and travels down a peripheral nerve to a muscle of the hand. Brain and spinal cord together are the central nervous system; everything outside them is the peripheral nervous system.
+
+That diagram is correct, and it is how the literature is indexed. It carries no sizes, so it cannot say how long anything takes. For that we need two more words. A station is a place on the route where the arrival of a signal has been timed. A leg is the stretch between two stations. The stations with their times, in order, are the ladder of the route. Neural Engineering: From Biological Questions to Engineered Systems used a chain of five places on the arm, each given a shock; a station is different, because nothing is done there except reading a clock.
+
+The way in
+
+[source] In one study, the control group of 50 healthy people (average height 170 cm) was given small electrical stimuli on the median nerve, one of the nerves of the arm, and the arrival was recorded at three stations: over the brachial plexus after 9.77 ms, over the spinal cord in the neck after 13.14 ms, and over the sensory cortex after 19.27 ms. These are group averages. People differed at the last station with an SD of 1.08 ms. The paper does not say where on the arm the stimulus was given, so we do not say it either. The study is about a disease; we use only its healthy controls.
+
+So the first leg of our ladder is “stimulus to sensory cortex, 19.27 ms”. It is not quite the way in of the catch. The catch starts at the skin of the fingertip, and the stretch from there to wherever the stimulus was given is not timed by this source. Section 5 comes back to that gap.
+
+The way out
+
+[source] A second study timed the way out in 587 people, 145 to 197 cm tall and 18 to 87 years old. A magnetic pulse over the motor cortex makes a hand muscle twitch; the delay is the time from cortex to muscle. A second pulse, with the coil over the seventh vertebra of the neck where the roots leave the spine, gives the time from roots to muscle, and the difference is the time from cortex to roots. The authors fitted each time as a straight-line formula in height, age and sex. For a person of 170 cm and 30 years, coded female, the formulas give 6.09 ms from motor cortex to roots and 13.01 ms from roots to hand muscle [ours, from their coefficients].
+
+The three timed legs of the catch, for a person of 170 cm and 30 years
+leg	time	SD between people	where the number comes from
+stimulus on the median nerve → sensory cortex	19.27 ms	1.08 ms	[source] 50 healthy controls
+motor cortex → roots in the neck	6.09 ms	0.873 ms	[source] formula fitted to 587 people
+roots → hand muscle	13.01 ms	0.954 ms	[source] formula fitted to 587 people
+the three together	38.4 ms	not stated: two studies, two groups	[ours] a sum
+
+One check on the second source. Its table gives a formula for the whole time from cortex to muscle as well, fitted separately. For our person the two parts add to 19.10 ms and the whole formula gives 19.18 ms. They agree to under a tenth of a millisecond. That check caught a fault of ours: a text copy of the table had one number in the wrong column, and the sum was off by more than 2 ms until we read the table on the page image.
+
+3. The leg nobody timed for us, and what a catch leaves over
+
+The ladder is not finished at the muscle. A muscle first shows an electrical signal and only then pulls, and the fingers then have to close. The time from a hand muscle’s electrical signal to its pull is not timed by any source we may use. We looked and found no value for a hand muscle. So on this page the fourth leg, the muscle leg, has no number. Where a number is needed we say which one we chose and mark it [choice].
+
+Whatever a catch takes beyond the legs in the ladder is the unaccounted part. It is not one thing, and it is not “the decision”. It may hold the receptor in the skin and the untimed stretch from fingertip to the first station; whatever happens in the brain between the arrival and the command, preparation of the movement included; the fingers closing the gap; and the error of reading the ruler. Plasticity, Sensory Systems & Motor Systems takes up what a sense delivers and what a muscle needs.
+
+a leg that a source timed
+not timed by any source used here
+the example catch, 188.9 ms: the mark on the axis
+
+The drawing shows the example catch with a muscle leg chosen between 10 and 60 ms [choice]. Read the table below as “if the muscle leg were this long”.
+
+An example catch of 188.9 ms, with chosen values of the muscle leg [choice for the leg and the catch; ours for the arithmetic]
+if the muscle leg were	the four legs together	unaccounted part of the catch	the longest leg would be
+10 ms	48.4 ms	140.5 ms (74% of the catch)	the way in
+20 ms	58.4 ms	130.5 ms (69% of the catch)	the muscle leg
+30 ms	68.4 ms	120.5 ms (64% of the catch)	the muscle leg
+60 ms	98.4 ms	90.5 ms (48% of the catch)	the muscle leg
+120 ms	158.4 ms	30.5 ms (16% of the catch)	the muscle leg
+
+Two things follow. First, the question “which leg is the longest” has no answer from the map: below about 19 ms it is the way in, above it the muscle leg. Second, a catch says something about the muscle leg without any source: the muscle leg and the unaccounted part together are the catch minus the three timed legs, 188.9 − 38.4 = 150.5 ms in the example. Neither part can be less than nothing, so your own catch caps your muscle leg: it is at most 150.5 ms here. A faster catch gives a tighter cap. Try your own height, age and ruler reading.
+
+a leg that a source timed
+not timed by any source used here
+the catch: the mark on the axis
+Body height (cm)
+197
+Age (years)
+87
+Coded as
+female
+male
+Ruler caught at (mm)
+300
+
+The three timed legs are 19.3 + 6.0 + 17.0 = 42.3 ms. A catch at 300 mm is 247.4 ms, and the ruler is then moving 2.43 mm per ms. That leaves 205.0 ms for the muscle leg and the unaccounted part together, so this catch says the muscle leg is at most 205.0 ms. Height and age move only the two legs on the way out; the way in is one group value.
+
+Move the height from one end to the other and watch how little the three timed legs change against the size of a catch. Section 6 puts a number on that.
+
+4. First question: how long will this person’s loop take?
+
+Suppose you need one person’s total, the whole time from the ruler moving to the fingers closing. There are two ways to get it. Add up a map: the three timed legs at this person’s height, age and sex, plus the group’s average for everything the map does not time. Or time one catch. We scored both in a simulation, together with the plainest rule there is.
+
+The simulated people, all [choice]. A person’s total is the three nerve legs, a muscle leg around 30 ms, and an unaccounted part that differs between people (half of the people below 100 ms; a bell curve on the logarithmic scale, with a geometric SD of 1.25, which means that most people lie between 100 ÷ 1.25 and 100 × 1.25 ms). One catch is the person’s total plus the wobble of section 1. A separate group of 4,000 past people, each timed twice, supplies everything that has to be learned from data. The 4,000 scored people are never used for that. The nerve legs of these people are drawn from the map itself, so the map is right about them by construction, and it is told the past group’s average of all it cannot time. This is the map’s best case.
+
+The average for everybody. The past group’s average catch, given to every person. This is the dullest rule: the score of knowing nothing about the person.
+The map. The three legs for this person’s height, age and sex, plus a constant.
+One catch, as read. The rival with no model.
+The catch pulled towards the average. A single catch is partly luck, so a very slow catch is probably a somewhat slow person on a bad day. The remedy is to move the reading part of the way towards the group’s average. How far is learned from the past group: it is the slope of their second catch on their first, 0.63 at this setting.
+The catch pulled towards the map’s value instead of the average, with the strengths learned the same way.
+
+Each bar is the mean of three seeds; the short white lines are the seeds.
+
+One person’s total: mean error over 4,000 scored people, three seeds (100, 101, 102), main setting [ours]
+way of answering	mean error	the three seeds	right side of the 90th-percentile deadline	right side of the median deadline
+the average for everybody	18.6 ms	18.5, 18.4, 18.9	90.0%	50.0%
+the map	18.6 ms	18.5, 18.4, 18.9	90.0%	50.2%
+one catch, as read	14.3 ms	14.6, 14.4, 13.9	90.6%	78.8%
+catch pulled to the average	11.4 ms	11.6, 11.4, 11.3	92.8%	78.7%
+catch pulled to the map	11.4 ms	11.6, 11.4, 11.3	92.8%	78.6%
+
+Read the error column first. The map is off by 18.6 ms, as much as giving everybody the average (18.6 ms) to a tenth of a millisecond. One catch is off by 14.3 ms. The catch pulled towards the average is off by 11.4 ms, and pulling towards the map instead changes that by less than 0.1 ms. So the map adds nothing to a total, alone or combined with a catch. A map built from group values says nearly the same number for everybody. People here differ by an SD of 24 ms, and height and age account for under 1 ms of that.
+
+The two deadline columns ask a yes/no question: will this person finish inside a deadline? The deadlines are the scored group’s own median (half finish inside it) and its 90th percentile. A rule that gives everybody one number scores 50.0% and 90.0% there by the way the deadlines are defined, and the map’s 50.2% and 90.0% are the same effect: its values differ so little that nearly all fall on one side. So those two columns cannot show that the map equals the average. The error column does. For the catch pulled to the map against the catch pulled to the average, the difference is −0.05 ± 0.31 points at the median deadline and +0.04 ± 0.18 at the other. Here ± is half of a 95% t interval over the three seeds.
+
+How much of this is our choice of setting
+
+The direction of the result depends on how much people differ, and we chose that. So here is the whole range: three medians of the unaccounted part and three spreads.
+
+One person’s total at nine settings: mean error in ms, and the share put on the right side of the 90th-percentile deadline, means of three seeds [ours]
+unaccounted part: median, geometric SD	SD between people	error: the average for everybody	error: the map	error: one catch	error: catch pulled to the average	error: catch pulled to the map	deadline: one catch	deadline: catch pulled to the average
+60 ms, 1.10	7.5 ms	6.0	5.9	14.3	5.5	5.5	69.9%	90.0%
+60 ms, 1.25	14.6 ms	11.5	11.5	14.5	9.0	9.0	83.1%	91.0%
+60 ms, 1.50	27.9 ms	21.2	21.2	14.4	12.0	12.0	92.9%	94.2%
+100 ms, 1.10	10.9 ms	8.7	8.7	14.2	7.4	7.4	77.9%	90.2%
+100 ms, 1.25 (main)	23.8 ms	18.6	18.6	14.3	11.4	11.4	90.6%	92.8%
+100 ms, 1.50	46.0 ms	35.0	35.0	14.7	13.6	13.6	95.8%	96.3%
+150 ms, 1.10	15.2 ms	12.1	12.1	14.4	9.2	9.2	83.3%	90.8%
+150 ms, 1.25	34.8 ms	27.2	27.2	14.4	12.7	12.7	94.1%	95.0%
+150 ms, 1.50	68.7 ms	52.3	52.3	14.5	14.0	14.0	97.4%	97.6%
+
+One catch as read is not always better than knowing nothing. Where people differ by less than a catch wobbles (18 ms), the average for everybody has the smaller error, and at the smallest spread the raw catch puts only 69.9 to 83.3% of people on the right side of the 90th-percentile deadline, against 90.0% for the dullest rule. The catch pulled towards the average does not have that fault. It has the smallest error of the ways that do not use the map at every setting, and pulling towards the map instead changes it by at most 0.03 ms. At the 90th-percentile deadline it is equal to the dullest rule at the lowest spread and ahead of it elsewhere; at the median deadline it is ahead everywhere: over all nine settings and three seeds it is never below by more than 0.2 point, and in these runs it was never below at all. The map alone beats the average only on the median deadline and clearly only at the smallest spread (50.9 to 53.5% against 50.0; 50.0 to 50.8% elsewhere), where height and age are a visible part of a small difference between people. Over all settings, seeds and both deadlines, pulling towards the map and pulling towards the average differ by at most 0.5 points.
+
+So the answer to the first question: time the person, and pull the reading towards the group’s average. The map is not needed for it. But a total has no parts. To know which leg is long, something has to be read inside the route.
+
+5. Second question, the centre of the lesson: which one leg to read
+
+Suppose one leg could be made 20% shorter: which one would save the most time? That is the leg that is longest for this person, so the question is: which of the four legs is the longest? We do not claim that any leg can be shortened; the question only gives “longest” a use.
+
+A reading is one measurement of one leg of one person, and it has an error. The ways of answering differ in how many readings they take and where.
+
+Named parts, no sizes. The diagram of section 2. It cannot rank anything, so it picks at random.
+The map’s order, no reading. The map’s three group values, and the middle of the range for the muscle leg.
+One reading at a random leg, map values for the other three.
+One reading at the way in. The longest leg that the map knows well.
+One reading where the map says: at the leg whose value the map knows least. That is the muscle leg, known only as a range.
+Two readings: the least-known leg and its nearest contender, the way in.
+Four readings, no map. Read every leg and compare the readings as they are. This rival needs no map at all.
+Four readings, with the map. Read every leg and pull each reading towards its map value, strongly where the map is sure and hardly at all where it is not.
+
+The simulated cases, all [choice]. The group value of the muscle leg is drawn evenly from a range; the main range is 10 to 60 ms. A person’s own muscle leg lies around that value with an SD of 15% of it. A reading has an error with an SD of 2 ms. Ties are broken at random. The three nerve legs of the cases are drawn from the map, so for them the map is right by construction. The second table below makes it wrong on purpose.
+
+uses the map
+uses no map
+names only
+
+Each bar is the mean of three seeds; the short white lines are the seeds.
+
+Which leg is the longest: share of 4,000 cases right, muscle leg between 10 and 60 ms, reading error 2 ms [ours]
+way of answering	mean of three seeds	seeds 100, 101, 102
+named parts, no sizes	25.0%	24.7, 24.5, 25.8
+the map’s order, no reading	81.0%	82.3, 79.5, 81.0
+one reading, a random leg	85.0%	86.0, 83.8, 85.2
+one reading, the way in	81.0%	82.3, 79.5, 81.0
+one reading, where the map says	96.2%	96.4, 96.2, 96.1
+two readings: muscle, way in	95.2%	95.5, 95.2, 94.9
+four readings, no map	94.8%	95.0, 94.8, 94.7
+four readings, with the map	96.3%	96.3, 96.3, 96.4
+
+Four things to read off. The diagram of named parts scores 25.0%, which is chance for four legs. The map’s order alone scores 81.0%: it always says “the muscle”, and it is wrong whenever the muscle leg happens to be short. One reading where the map says scores 96.2%, against 85.0% for a reading at a random leg. And it is level with four readings combined with the map (96.3%; the difference is −0.1 ± 0.4 points). One reading at the right place is as good as four while the map’s well-known legs are right, as they are here by construction (the next table moves them). It is not better. Over all three ranges and three reading errors the single reading lies between 1.3 points below and 0.6 above the four combined readings.
+
+The rival with no map, four raw readings, scores 94.8%: 1.4 points behind the single reading here, at four times the measuring. It falls behind because it replaces three values the map knew to within about 1 ms by readings that are off by 2 ms.
+
+Why that leg? Because it is the one the map knows least, not because it is long. Reading the way in, the longest leg that the map knows well, scores 81.0% at this setting, the same as reading nothing: the reading tells the map what it already knew.
+
+The condition: the map has to be right where it says it is sure
+
+Now make the map wrong. In the next table every true way in is longer, or shorter, than the map says, by the same amount for everybody. Everything else is as before.
+
+The map made wrong: share of cases right, muscle leg 10 to 60 ms, reading error 2 ms, means of three seeds; last column from 400,000 cases a row [ours]
+true way in, against the map	the map’s order, no reading	one reading, where the map says	two readings	four readings, no map	four readings, with the map	lead of one reading over four with no map
+3 ms shorter	86.5%	92.8%	94.2%	93.4%	94.4%	−0.6 points
+as the map says	81.0%	96.2%	95.2%	94.8%	96.3%	+1.5 points
+1 ms longer	79.2%	96.1%	95.4%	95.1%	96.1%	+0.9 points
+2 ms longer	76.0%	94.7%	95.3%	95.1%	95.1%	−0.3 points
+3 ms longer	74.3%	93.5%	95.2%	95.1%	94.2%	−1.8 points
+6 ms longer	68.6%	87.6%	95.1%	95.1%	89.8%	−7.8 points
+one reading, where the map says
+two readings: muscle and way in
+four readings, no map
+
+The single reading leads the four raw readings by 1.5 points when the map is right, by 0.3 at 1.5 ms, and it is 0.3 points behind at 2 ms, 1.8 behind at 3 ms and 7.8 behind at 6 ms. With the way in 3 ms shorter than the map says it is 0.6 points behind. Four raw readings never look at the map, so a wrong map cannot hurt them. Two readings stay between 94.2 and 95.4% across the table (94.3 to 95.4% on the large samples of the drawing), and cost 1.0 point when the map is right.
+
+So the advice has a condition, and the two belong in one sentence. Take one reading where the map says, if the map’s well-known legs can be trusted to about 2 ms. If not, take two readings: the least-known leg and its nearest contender. About 2 ms is under two SDs of that leg between people.
+
+This is not a far-off case. For your own felt catch, the way in on our map starts at a stimulus on the nerve, at a place the paper does not state, and your catch starts at the skin of the fingertip. The stretch between them is not timed by our sources. Whether it is under 2 ms is exactly the open point, and this page cannot settle it. Change the three settings below and watch which way of answering leads.
+
+Muscle leg’s range (ms)
+10 to 120
+10 to 60
+10 to 30
+Error of one reading (ms)
+1
+2
+5
+True way in, against the map (ms)
+3 shorter
+right
+1 longer
+2 longer
+3 longer
+6 longer
+
+One reading where the map says is right in 96.0% of cases; four readings with no map in 93.5%; two readings in 94.3%. The single reading leads the four raw readings by 2.5 points. Two readings are 1.7 points behind one. Highest here: one reading, where the map says, 96.0%. Means of three seeds of 4,000 cases; differences under about 1 point are within what the seeds vary by.
+
+Deeper: other ranges, other reading errors, another way to draw the unknown value, and a formula for one row. A first reading can skip to section 6.
+
+Other ranges and reading errors: share of cases right, means of three seeds, map right [ours]
+muscle leg’s range, reading error	the map’s order, no reading	one reading, a random leg	one reading, where the map says	two readings	four readings, no map	four readings, with the map
+10 to 120 ms, 2 ms	90.7%	92.5%	98.3%	97.8%	97.6%	98.3%
+10 to 60 ms, 2 ms (main)	81.0%	85.0%	96.2%	95.2%	94.8%	96.3%
+10 to 30 ms, 2 ms	51.1%	61.3%	90.9%	88.4%	87.2%	91.2%
+10 to 60 ms, 1 ms	80.4%	84.5%	97.4%	97.5%	97.4%	97.8%
+10 to 30 ms, 1 ms	51.7%	62.4%	94.4%	94.3%	94.1%	95.5%
+10 to 60 ms, 5 ms	80.4%	83.1%	92.1%	88.7%	86.6%	91.7%
+10 to 30 ms, 5 ms	50.4%	56.4%	81.1%	73.2%	68.4%	81.0%
+
+With a wider range the map’s order is right more often, because the muscle leg is then usually the longest, and a reading has less left to gain: the single reading beats a random leg by 5.8 points at 10 to 120 ms (seed by seed 6.0, 5.8, 5.6; 5.4 on 400,000 cases), by 11.3 at 10 to 60 ms and by 29.6 at 10 to 30 ms. With a coarse reading, error 5 ms, four raw readings fall 12.7 points behind the single reading at the narrow range; with a fine one, 1 ms, they are level.
+
+We drew the unknown group value evenly over its range. Drawn evenly on the logarithmic scale instead, so that short values are commoner, the map’s order falls to 63.0% at 10 to 60 ms, while the single reading keeps 94.8% and the four combined readings 94.8%. At the narrow range with that draw, a reading at the way in does help, by 8.9 points over reading nothing (48.9 against 40.0%): the map’s order is then usually wrong, and that reading corrects it. So “a reading at the way in helps nothing” is a statement about the main setting.
+
+The row “the map’s order, no reading” needs no simulation. The rule always names the muscle. If the muscle leg’s group value is G, the muscle leg of a person is longer than the way in with probability
+
+P(G)=Φ(
+1.08
+2
++(0.15G)
+2
+	​
+
+G−19.27
+	​
+
+)
+
+where Φ is the share of a bell curve that lies below a given number of SDs. The formula needs both legs to follow bell curves and to vary independently, and no third leg to be in contention; the other two legs are too short for that here. Averaged over the range it gives 91.1%, 80.5% and 51.5% for the three ranges, against 90.7%, 81.0% and 51.1% in the simulation.
+
+End of the deeper part.
+
+6. Centimetres for timing, a fraction of a millimetre for depth
+
+The legs above were forgiving: nothing depended on knowing a length to the millimetre. Here is why, and then a question that is not forgiving.
+
+[source] In the second study the time from cortex to hand muscle grows with body height: 0.059 ms per centimetre for the leg below the roots and 0.009 for the leg above, 0.068 ms per centimetre together; 87% of the effect of height lies outside the spinal cord. For a muscle of the shin the figure is 0.103 ms per centimetre, 65% of it below the roots. A rate like this, which turns one unit into another, is an exchange rate.
+
+[ours] Set it beside the ruler’s rate. The body needs 147 mm of height for one millisecond. The ruler needs 1.85 mm. The two differ by a factor of 79: one millimetre on the ruler is worth 7.9 cm of person. Height is a stand-in for the length of the route, not the length itself; nobody in that study measured an arm. 0.068 ms per centimetre is 6.8 microseconds per millimetre of body height, and it must not be read as a time per millimetre of nerve. A signal at 50 to 70 metres per second [choice, speeds for illustration] takes 14 to 20 microseconds for one millimetre of nerve. Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier explains what makes a fibre fast.
+
+To compare two kinds of precision, use one measure for both: the tolerance, the error that fills the room a question leaves. For timing, take as the room one SD of the cortex-to-muscle time between people of the same height, age and sex, 1.115 ms. That table row has a slope of 0.072 ms per centimetre, so an error in body height fills the room at 1.115 ÷ 0.072 = 15.5 cm: 155 mm [ours; the choice of room is ours].
+
+A question that forgives less than half a millimetre
+
+The outer sheet of the brain, the cortex, is a folded ribbon a few millimetres thick. Suppose a point should lie in the middle third of that ribbon, counted from the surface. This is geometry on chosen values, all [choice]: a ribbon 2.5 mm thick on average, with a spread of 0.7 mm from site to site, never under 1 mm or over 4.5 mm. No figure here is attributed to a paper, and nothing is said about any device, procedure or person. We had read values of this kind in one paper but could not read it a second time, so we print none as its finding, and we do not know whether such a spread is one between sites, between people or both.
+
+In a ribbon 2.5 mm thick the middle third is 0.83 mm wide, so a point aimed at its middle may be off by 0.42 mm: half of the middle third’s width, which is 2.5 ÷ 6. That is the tolerance: 0.42 mm of depth, against 155 mm of body height for timing. Both rooms are our choices, so the two numbers show a difference of kind, not a measured ratio.
+
+the middle third of the ribbon at that site
+a point 1.25 mm deep, inside the middle third
+the same depth, outside it
+
+The drawing shows why one depth for all sites is a poor rule: 1.25 mm is the middle of an average site and misses the middle third of a thin one. Now the same contest as before. The map’s way is one common depth for every site. The measuring way reads the thickness at the site and goes to half of it. Both are given the same placement error, an SD of 0.31 mm [choice]; the reading of the thickness has an error with an SD of 0.31 mm [choice], and in the lower rows it is also off by a fixed amount, upwards at half of the sites and downwards at the other half.
+
+A point in the middle third: share of 200,000 sites hit, means of three seeds [ours, on chosen values]
+placement error for every arm, and how far the reading is off	one depth, 1.25 mm	the best single depth	half the reading at the site	half the reading, pulled towards 2.5 mm first
+none; reading not off	79.2%	79.8% (1.19 mm)	97.5%	97.9%
+SD 0.31 mm; reading not off	64.1%	64.2% (1.26 mm)	75.3%	76.2%
+SD 0.31 mm; off by 0.3 mm	64.0%	64.1% (1.26 mm)	71.3%	73.3%
+SD 0.31 mm; off by 0.5 mm	64.2%	64.2% (1.26 mm)	64.9%	68.8%
+SD 0.31 mm; off by 0.6 mm	64.1%	64.1% (1.26 mm)	60.5%	65.5%
+SD 0.31 mm; off by 0.7 mm	64.1%	64.1% (1.26 mm)	56.0%	62.2%
+
+With equal placement error, reading the site wins: 75.3% against 64.2% for the best single depth (+11.1 ± 0.2 points). Searching for the best single depth gains almost nothing over 1.25 mm, because what costs points is the spread from site to site, and no single depth removes that. The lead of the reading shrinks as the reading itself goes wrong. It is still 0.6 point ahead when the reading is off by 0.5 mm and 3.6 points behind at 0.6 mm. Pulled towards the average thickness first, it holds on a little longer: 1.4 points ahead at 0.6 mm and 1.9 behind at 0.7 mm. So here too the measurement wins, on a condition: the reading must be right to about half a millimetre. We read the thickness at the site, not an average for the person, because we treated the spread as one between sites.
+
+The reading is off by (mm, either way)
+0.8
+Placement error, every arm
+none
+SD 0.31 mm
+
+The best single depth is 1.19 mm and puts the point in the middle third at 79.7% of sites. Half the reading at the site: 54.1%, 25.6 points behind the best single depth. Half the reading pulled towards 2.5 mm: 70.7%, 9.1 points behind it.
+
+One more caution about a single number. Take a thick site (2.7 ± 0.3 mm) and a thin one (2.2 ± 0.3 mm) [choice]. At a common depth of 1.25 mm the point is in the middle third at 99.7% of the thick sites and 86.1% of the thin ones. At 1.10 mm the two are 97.7% and 96.7%. A gap between two kinds of site can belong to the chosen depth, not to the tissue.
+
+7. The answer
+
+The opening asked where the time of a felt catch went, and what a map of the route is good for. Three legs of the route are timed by our sources: 19.27 ms in, 6.09 and 13.01 ms out, 38.4 ms together for a person of 170 cm. The muscle leg is not timed by any source we may use, and the rest of the catch is unaccounted. Of an example catch of 188.9 ms, that leaves 150.5 ms for the two together.
+
+What each way of knowing is good for, with the setting at which it was scored [ours]
+question	what the map alone gives	what measuring alone gives	what to do
+How long will this person’s loop take?	error 18.6 ms, the same as giving everybody the average (18.6 ms)	one catch as read: 14.3 ms; worse than the average where people differ by less than a catch wobbles	time a catch and pull it towards the group’s average: 11.4 ms
+Which leg is the longest?	named parts: 25.0%; the map’s order: 81.0%	four readings with no map: 94.8%, and 95.1% when the map is 3 ms wrong	one reading where the map says (96.2%), if the map’s well-known legs can be trusted to about 2 ms; if not, two readings, the least-known leg and its nearest contender (95.2%)
+Is a point at this depth in the middle third of the ribbon?	the best single depth: 64.2%	half the reading at the site: 75.3%; 60.5% if the reading is off by 0.6 mm	read the site, if the reading is right to about half a millimetre; the map gives the depth to start from and the tolerance
+How precisely must lengths be known?	timing: 155 mm of body height fills the room	depth: 0.42 mm fills it	ask for the tolerance before asking for the map
+
+The diagram of named parts is right about what connects to what, and it is how you find the papers; it carries no sizes, so it gives no time and scores chance on the second question. Timing owns the total. Four raw readings need no map and are the safer choice when the map may be wrong, at four times the measuring. The map’s part is to name the measurement worth making and the room it has to fit in.
+
+Run it yourself
+
+Everything runs on one processor thread with NumPy. ladder.py holds the arithmetic of sections 1 to 3 and 6. The three simulations are one program each, and finals.py runs all of them on the three final seeds and judges the rules written down before those seeds were opened; that takes about a minute. The README lists every file and which numbers of this page it holds.
+
+python
+ladder.py
+Copy
+Download
+python
+which_leg.py
+Copy
+Download
+python
+total.py
+Copy
+Download
+python
+ribbon.py
+Copy
+Download
+python
+finals.py
+Copy
+Download
+
+The final run ends with its six rules. “The leg the map picks” is the reading where the map says; “blended” is combined with the map.
+
+Output
+finals.txt
+Copy
+Download
+
+Rule 1 was close at the widest range, as we wrote down before the run: on 400,000 cases the margin there is 5.4 points, and a seed of 4,000 cases can fall under 5 by chance. These three did not.
+
+What the first designs got wrong
+
+The first design of this lesson used a seen catch and explained it with the ladder of a felt one, and called what was left over “a decision step”. It scored “which leg is the longest” with one fixed value for the muscle leg and reported 100%: the cases were drawn from the map, so the map’s order could not be wrong. And it compared a reading of the ribbon at the site with a fixed depth after giving the errors to one side only. A second reading of the design found all three. The cue became a felt one, the muscle leg became a range, every arm got the same errors, and the tables above carry “by construction” where it still applies. Two sources were then withdrawn before the page was written: the paper our muscle value came from, because we had reached it by a second route after a first one refused us, and the paper behind the ribbon values, because we could not read it a second time. That is why the muscle leg has no number here and the ribbon is geometry on chosen values. The design record with every earlier number is kept with the lesson’s files.
+
+Practice
+
+All four need paper and a calculator only. Each answer was worked out by a program before it was printed.
+
+1. Faster nerves?
+
+After a week of practice a colleague catches the ruler at 152 mm where it used to be 193 mm. They say their nerves got faster. Work out the change in time. Then use the hand’s exchange rate from section 6 to say how much body height would produce the same change. What does that tell you about where the change is?
+
+Hint
+
+Use the second formula of section 1 for both distances, with distances in metres.
+
+Solution
+
+193 mm is 198.40 ms and 152 mm is 176.07 ms, so the change is 22.33 ms. At 0.068 ms per centimetre that is 328 cm of body height. Nothing about the length of the route changed in a week, so the change is not in the three timed legs. It may be in the muscle leg or in the unaccounted part, and this page cannot tell those two apart.
+
+2. The tolerance for the foot
+
+For a muscle of the shin, the second study’s row for the whole time from cortex to muscle has a slope of 0.102 ms per centimetre of body height and an SD between people of 1.905 ms. Taking one SD as the room, as section 6 did for the hand, how large an error in body height fills it? Is the foot more or less forgiving than the hand?
+
+Hint
+
+Divide the room by the slope, and mind the unit of the result.
+
+Solution
+
+1.905 ÷ 0.102 = 18.7 cm, so 187 mm. That is more than the hand’s tolerance: the time grows faster with height for the foot, but the spread between people grows faster still.
+
+3. A reading is not a placement
+
+At one site the ribbon is 2.0 mm thick. How far from the middle may a point lie and still be in the middle third? If you instead read the thickness and go to half of the reading, how wrong may the reading be? Why do the two answers differ?
+
+Hint
+
+Find the width of the middle third first. Then ask what halving does to an error.
+
+Solution
+
+The middle third is 2.0 ÷ 3 = 0.67 mm wide, so the point may be off by half of that, 0.33 mm. The rule “go to half of the reading” halves the reading’s error too, so the reading may be wrong by 0.67 mm. An error in reading a size is not the same thing as an error in placing a point, and the two must not be added as if they were.
+
+4. When is no reading enough?
+
+This task uses the formula in the deeper part of section 5. Suppose the muscle leg’s group value lies between 10 and 40 ms, every value equally likely. Without any reading, how often is “the muscle leg is the longest” right? And from which group value on is that rule right for 95% of people? You will need a table of the bell curve or a calculator that has it.
+
+Hint
+
+For the first part, work the formula out at a handful of evenly spaced values of the group value and average the results. For the second, the bell curve has 95% of its area below 1.645 SDs.
+
+Solution
+
+Averaging the formula over 10 to 40 ms gives 67.5%. The rule is right for 95% of people once the group value passes 25.9 ms, where the gap to the way in equals 1.645 times the combined spread. Below that value a reading of the muscle leg is worth taking.
+
+Further learning
+Cantone and colleagues (2023), Sex-specific reference values for total, central, and peripheral latency of motor evoked potentials from a large cohort. How the way out is timed in people, and how height, age and sex enter.
+Dziadkowiak and colleagues (2021), Myasthenia Gravis: An Analysis of Multimodal Evoked Potentials. Read the methods and the control column of its third table for how the way in is timed at three stations.
+Technical references
+
+Read on 26 December 2026.
+
+Dziadkowiak, Waliszewska-Prosół, Wieczorek, Bladowska, Budrewicz and Ejma (2021), Myasthenia Gravis: An Analysis of Multimodal Evoked Potentials, Brain Sciences 11(8):1057. Methods and Table 3, control group of 50: arrival 9.77 ms at the plexus, 13.14 ms at the cervical cord, 19.27 ± 1.08 ms at the cortex, after electrical stimuli of the median nerve. The place of stimulation is not stated. Only the healthy controls are used.
+Cantone and colleagues (2023), Sex-specific reference values for total, central, and peripheral latency of motor evoked potentials from a large cohort, Frontiers in Human Neuroscience 17:1152204. Methods, and Table 1 read on the page image: the fitted coefficients for a hand muscle (first dorsal interosseous) and a shin muscle (tibialis anterior) in 587 people, 145 to 197 cm and 18 to 87 years; the time below the roots from magnetic stimulation over the seventh cervical or fourth lumbar vertebra; the time above them by subtraction.
+Standard acceleration of gravity, 9.80665 m/s²: exact by definition.
+Not used as sources: a paper on the delay between a muscle’s electrical signal and its force, which we reached only by a second route after the first refused us, and a paper on the thickness of the cortex, which we could not read a second time. Nothing on this page is attributed to either.
+Readiness and next study
+
+You can now trace a felt catch through its stations, name the three legs that are timed and the one that is not, and say what a catch leaves unaccounted and why your own catch caps your muscle leg. You can turn a ruler reading into a time. You can say which simple rival wins which question: for one person’s total, a catch pulled towards the average (11.4 ms of error against 18.6 ms for the map, which is no better than the average for everybody); for the longest leg, four readings with no map reach 94.8%, and lead when the way in is 2 ms or more longer than the map says, or 3 ms shorter; for a point in the ribbon, a reading at the site (75.3% against 64.2%) until the reading is off by about half a millimetre. And you can state the map’s own part with its condition: one reading where the map says (96.2%, as good as four combined with the map) if the map’s well-known legs can be trusted to about 2 ms; if not, two readings, the least-known leg and its nearest contender.
+
+In one line: a map of the nervous system earns its place when it tells you which one thing to measure and how exact that measurement has to be.
+
+Lessons that continue from here: Neurons, Synapses & Neural Signaling for what the signal on these legs is and what a recording of it sees; Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier for why one leg is faster than another; Plasticity, Sensory Systems & Motor Systems for the two ends of the route and for what may fill the unaccounted part; and Physical Units and Circuit Foundations for Neural Engineering for an electrode as a circuit, which this page left out on purpose.

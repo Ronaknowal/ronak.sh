@@ -1,0 +1,8 @@
+slope at the start [-6. -3.]  right answer [ 2. -1.]
+curvature [[5.0, 4.0], [4.0, 5.0]]  sharpness [1. 9.]  9 P = [[5.0, -4.0], [-4.0, 5.0]]
+plain step .2 : [4.5   2.88  1.843 1.18 ]  after ten 0.052
+matrix P      : [4.5 0. ]
+past wish [3.0, 0.0] before [-6. -3.] after [-1.333  1.333]
+past wish [0.0, 3.0] before [-3. -6.] after [ 1.333 -1.333]
+learned 9 P = [[5.0, -4.0], [-4.0, 5.0]]
+weak pump     : [     4.5      145.778   9217.405 589825.11 ]  sharpness of P H [0.111 9.   ]

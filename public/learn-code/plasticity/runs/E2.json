@@ -1,0 +1,482 @@
+{
+ "cells": [
+  {
+   "arm": "frozen",
+   "offset": 0.0,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 1,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 2,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 5,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 10,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 20,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "refit",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 40,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.0,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.2,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 1,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 2,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 5,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 10,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 20,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "refit",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 40,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.2,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 1,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 2,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 5,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 10,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 20,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 40,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "frozen",
+   "offset": 1.6,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 1,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 2,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 5,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 10,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 20,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 40
+  },
+  {
+   "arm": "refit",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 40,
+   "learn_in_block": true
+  },
+  {
+   "arm": "topup",
+   "offset": 1.6,
+   "change": 1.5,
+   "block": 40
+  }
+ ],
+ "runs": 200,
+ "seed": 20200
+}

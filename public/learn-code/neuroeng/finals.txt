@@ -1,0 +1,54 @@
+FINALS: 20 worlds, seeds 7680-7699, direct-twitch share 0.35 (hand-picked, swept separately), speed spread 0
+95% t half-widths, df=19, t=2.093
+
+-- familiar kinds --
+  no model: tap the muscle, stop                    0.186 +/-0.010   [0.145 .. 0.217]
+  always the commonest answer (the floor)           0.202 +/-0.012   [0.163 .. 0.265]
+  chain order + predicted times                     0.988 +/-0.002   [0.980 .. 0.995]
+  chain order + ONE learned cut                     0.854 +/-0.006   [0.823 .. 0.875]
+  look-up on times, 100 past                        0.993 +/-0.002   [0.983 .. 0.998]
+  look-up on times, 400 past                        0.993 +/-0.002   [0.985 .. 0.998]
+  look-up on times, 1600 past                       0.992 +/-0.001   [0.988 .. 0.998]
+  look-up on times, 6400 past                       0.993 +/-0.002   [0.983 .. 1.000]
+  look-up on yes/no only, 100 past                  0.854 +/-0.030   [0.735 .. 0.932]
+  look-up on yes/no only, 400 past                  0.871 +/-0.025   [0.760 .. 0.932]
+  look-up on yes/no only, 1600 past                 0.853 +/-0.038   [0.630 .. 0.932]
+  look-up on yes/no only, 6400 past                 0.852 +/-0.041   [0.605 .. 0.932]
+  LINE fitted to records, 100 past                  0.790 +/-0.011   [0.745 .. 0.823]
+  LINE fitted to records, 400 past                  0.777 +/-0.021   [0.645 .. 0.823]
+  LINE fitted to records, 1600 past                 0.784 +/-0.020   [0.645 .. 0.845]
+  LINE fitted to records, 6400 past                 0.784 +/-0.020   [0.645 .. 0.845]
+  share look-up refused, 100 past                   0.066 +/-0.020   [0.005 .. 0.180]
+  share look-up refused, 400 past                   0.051 +/-0.006   [0.030 .. 0.085]
+  share look-up refused, 1600 past                  0.052 +/-0.005   [0.030 .. 0.077]
+
+-- the place the records do NOT hold (link 4) --
+  no model: tap the muscle, stop                    0.000 +/-0.000   [0.000 .. 0.000]
+  always the commonest answer (the floor)           0.000 +/-0.000   [0.000 .. 0.000]
+  chain order + predicted times                     0.985 +/-0.002   [0.978 .. 0.993]
+  chain order + ONE learned cut                     0.700 +/-0.022   [0.625 .. 0.772]
+  look-up on times, 100 past                        0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on times, 400 past                        0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on times, 1600 past                       0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on times, 6400 past                       0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on yes/no only, 100 past                  0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on yes/no only, 400 past                  0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on yes/no only, 1600 past                 0.000 +/-0.000   [0.000 .. 0.000]
+  look-up on yes/no only, 6400 past                 0.000 +/-0.000   [0.000 .. 0.000]
+  LINE fitted to records, 100 past                  0.959 +/-0.033   [0.677 .. 0.995]
+  LINE fitted to records, 400 past                  0.927 +/-0.054   [0.655 .. 0.995]
+  LINE fitted to records, 1600 past                 0.932 +/-0.054   [0.655 .. 0.995]
+  LINE fitted to records, 6400 past                 0.932 +/-0.054   [0.655 .. 0.995]
+  share look-up refused, 100 past                   0.894 +/-0.111   [0.217 .. 1.000]
+  share look-up refused, 400 past                   0.946 +/-0.031   [0.797 .. 0.998]
+  share look-up refused, 1600 past                  0.870 +/-0.037   [0.715 .. 0.990]
+
+SUCCESS RULES, judged on this run
+  1. paired (model - look-up on times, 400 past), familiar cases:
+     -0.0048 +/-0.0021  ->  [-0.0068, -0.0027]   whole interval inside +/-1 point: YES
+  2. unseen place: every look-up arm at most .05 (worst 0.000) and the model at least .90 (0.985): YES
+     (the fitted line is scored OUTSIDE this rule: 0.927)
+  3. asking WHEN beats asking WHETHER, intervals apart:
+     chart 0.993+/-0.002 vs 0.871+/-0.025: YES
+
+  ALL THREE: YES

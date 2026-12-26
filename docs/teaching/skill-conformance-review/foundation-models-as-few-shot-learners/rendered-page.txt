@@ -1,0 +1,377 @@
+Tess keeps a neighbourhood tool library. When a drill or a pair of shears comes back, the borrower writes a note: their street, the day, the tool, what is wrong with it. Tess has to send the tool to the repair shelf or straight back on the shelf. One evening she labels twenty notes. She also has, on the library’s old computer, a phrase machine: a small program fed every line the library has ever written — the catalogue, the lending slips, the monthly newsletter — which learned to carry any line on. Nobody ever asked it about the repair shelf. What should she do with twenty labels and a machine that was built for something else?
+1. Twenty notes and five doors
+A model trained on a large body of text for no task in particular, and then used for many, is called a foundation model; the phrase machine is a very small one. There are five ways of using such a model, and this page calls each a door. Write a prompt: text put in front of the question, here with the labelled examples in it. Write a rule in the words the model already answers with. Fit a straight line on the model’s description of a note, the list of numbers it makes inside itself while reading one. Train a small part added inside it. Or retune the whole thing. The first two change no numbers at all; the last changes 33,088.
+Three results are worth knowing before the measurements, because a reader who meets them late will have believed something else in the meantime.
+On one of the three questions asked below, nothing that touches the machine beats a line on plain word counts by a settled margin. That line scores .743 with twenty labels, against .739 for a line on the machine’s description read at the best place, .672 for the same line when the place has to be chosen on the labels, and .489 for the best rule on the machine’s own answers.
+What you do inside a door can move the score as much as changing doors. Where a description is read moves one question by .227; shuffling the examples of one prompt moves it by up to .23.
+The two doors that train anything inside the model never earned their cost at four or twenty labels, and a prediction we made about them beforehand failed. Section 7 says so in full.
+The answer in short, earned over the rest of the page:
+Ask first how close your question is to a job the model already does. That does not lift or lower every door together: it turns their order round.
+Few labels cannot choose among many candidates. Write down the rule you believe and let a label move you off it only where it contradicts you.
+Two things make a ready-made model look better than it is: the task may already be in what it read, and the answer swings with the prompt. Only one kind of the first is caught by trying fresh items.
+Sections 1 to 9 and 11 are the route. Section 10, on published comparisons, can be left out; nothing else depends on it.
+2. The world and two ready-made models
+The tool library is invented, so that every line the phrase machine has read is known. It is not evidence about real tool libraries or about large models. There are 24 tools, six in each corner of powered or not and bladed or not, and 24 words for faults, six of each kind: electrical, edge, body and cosmetic. An electrical fault needs a powered tool and an edge fault a bladed one, which leaves 432 possible notes.
+Question A is Tess’s own policy: the repair shelf is for what a borrower cannot put right. A cosmetic fault never goes there; an electrical fault always does; an edge fault does only on a powered tool, since borrowers hone hand blades themselves; a body fault does on anything powered or bladed. Exactly half of the 432 notes go to the repair shelf, so sending everything there scores .500. That is how the world was built, not a finding.
+The 432 notes are split once into a pool of 216, from which Tess’s labels are drawn, and a judge set of 216, which is scored and never used for anything else; it plays the part of the exam in Few-Shot Learning & N-Way K-Shot Setup, as one fixed list instead of dealt episodes. No note is in both halves, though they share words. One such split together with one phrase machine trained from nothing is a world. One world, the tuning world, was used to choose settings; three more are the final worlds that every table reports, and a result counts as settled when the 95% interval of a difference over those three worlds leaves out zero. With three worlds that interval is wide (it is a t interval, as in Hypothesis Testing & Confidence Intervals), so “not settled” is said often below.
+Two ready-made models are used, because the doors ask different things of one. The phrase machine is ours: 33,088 weights, two blocks, and a record — everything it was trained on — that we wrote ourselves, so we can print something into it and take it out again. GPT-2 small (124 million weights, released 2019) is somebody else’s: we do not know what it read, and it does read examples written into its input. Every number below says which model it came from.
+The phrase machine was trained to guess the next word of the library’s writing, for 600 steps. At that length it answers both of its own questions, which shelf and which kind of fault, correctly on every note of the judge set, in the tuning world and in all three final worlds. Machines of the same shape that were never trained, one for each of those four worlds, score .185 to .556 on the shelf and .134 to .292 on the kind of fault. That control matters, because a random projection of two words can look like a representation.
+Our own machine never learned to read examples written into its input. In the two design pilots whose scores were kept, 45 readings of a clean machine with 4, 8 or 14 examples in its input lay between .189 and .565, where guessing gives .500; the files of the other pilots were not kept. In-Context Learning as Meta-Learning explains what a record and a training run must look like before that ability appears. That is the only reason this page has two models.
+3. The five doors, and what each was told
+The five doors. The counts are numbers that change when you adapt; everything else stays as it was.
+Door
+Model
+What gets new numbers
+How many
+a prompt with examples
+GPT-2 small
+nothing
+none
+a rule on the model's own answers
+phrase machine
+nothing
+none
+a line on a frozen description
+either
+one weight per number of the description, and a constant
+33
+a small added part
+phrase machine
+a rank-4 correction on each of four weight matrices
+2,560
+the whole model
+phrase machine
+every weight
+33,088
+A rank-4 correction to a weight matrix is two thin matrices multiplied together, one with 4 rows and one with 4 columns, added to the matrix while the matrix itself stays frozen. The rank is 4 because the search of section 6 chose it, and the count follows: four matrices, each joining 32 numbers to 128, give 4 × 4 × (32 + 128) = 2,560.
+What the rule door was told, which the plain rivals were not. Its candidates speak of four kinds of fault and three shelves, which is exactly what Tess’s policy is made of. That knowledge, and not the list of sentences, buys most of its lead. A straight line on the machine’s same two answers has the knowledge and no list, and it can say her policy exactly: one line on shelf and kind agrees with it on all 432 notes. With twenty labels that line reaches .907 against the rule door’s .954. So the list of sentences adds .047 on top of knowing which two answers matter (settled: +.021 to +.072), while the gap over plain words (.673) is the telling, not the searching.
+And why does Tess not simply write her policy down? Because she can judge a note in a second and has never put the rule into words. Asked for it, she says “anything electrical or broken” — right for five notes in six (.833) and wrong for the rest. This page calls that the rule she believes. It is the ordinary case, and the reason there are labels at all.
+4. A prompt with examples
+GPT-2 small is given one sentence of instruction, then the twenty labelled notes written out as Tool: drill. Fault: smoking. Sort: repair, then the note in question ending at Sort:. Whichever of repair and ready it makes more likely is the answer. Nothing is trained. It is scored on question A, on 100 notes drawn once from the judge set of the tuning world, because each note costs a pass through the model; so one score is uncertain by about .05 from the choice of notes alone. With no examples at all it scores .530 and answers repair for every single note.
+Now put the twenty examples in and shuffle them. The question this asks: how much of the score belongs to the examples, and how much to the order you happened to type them in?
+Four draws of twenty examples, three orders each: mean .649, with ranges inside a draw of .06, .23, .07, .17 (mean .133) and only .043 between the four draw means. Shuffling what you already have moved the score further than drawing different examples. Set that .133, and the widest range of .23, beside the .281 that separates the rule door from a line on plain words in section 7: the comparison is only described, not tested, because the largest of several noisy ranges is always large and 100 notes alone give about .05 for one score.
+Four examples did not help. With four examples instead of twenty the mean is .523, a shade below the .530 of no examples at all and far inside what 100 notes can tell apart; in five of the six orders the model answered one word for all the notes, or for all but one.
+A second wording showed no effect we could separate from the draws. The same question under a different instruction sentence gives .617 against .649: a difference of about .03, where orders inside one draw swing .133 on average and .23 at most. The second wording was run on two fresh draws of examples, not on the same ones, so that difference also holds whatever the draws add, and the draw means of the first wording alone differ by .043. Because the two wordings were asked on different draws, that difference cannot be told apart from the draws, and it is a difference of means, not a range of single prompts like the order’s; no wording effect large enough to show through the draws was seen. We first measured the opposite, that wording mattered as much as order. That was a fault in our program: it carried each judge note into the next one, so the sixtieth note was asked with fifty-nine others in front of it. The claim is withdrawn, the program now copies the kept states for every batch, and it ships with the test that catches the fault — a note scored alone must give the same number as the same note scored last.
+The second number in each pair is the share of notes answered repair. A prompt that leans to one word is the commonest way for a prompt to be bad. You have to fetch GPT-2’s weights yourself; this lesson ships no weights. A line on GPT-2’s own description of a note was planned and was stopped before it ran: leaving one label out on its 768 numbers costs about a hundred times what it costs on the phrase machine’s 32. It is not estimated.
+The habit this leaves: run several orders, show all of them, and never pick one by its score on the notes you are judged on. Prompt Design Fundamentals (Zero/Few-Shot, System Prompts) (planned) owns how to word a prompt; Prompt Sensitivity & Brittleness Evaluation (PromptBench) (planned) owns measuring brittleness as a benchmark in its own right.
+5. A rule on the model's own answers
+Our small machine will not read examples, but it answers two questions of its own when you write their heading: shelf gives power, garden or hand (powered tools, bladed hand tools, other hand tools), and fault gives elec, edge, body or cosm. So you can write a rule in its words: for each of the four kinds of fault, say when to write repair — never, always, only if the machine puts the tool on the power shelf, or if power or garden. That is 44 = 256 written rules, of which 96 say something different about these notes; the rest are the same rule in other words, because every electrical fault is on a powered tool, so “always”, “if power” and “if power or garden” agree there.
+This is not a prompt and the page never calls it one: nothing is put in front of the question and no examples are read. It is a table built by hand on a model’s outputs, the way a practitioner writes class names for a ready-made image model — see CLIP & Language-Supervised Visual Learning.
+Choose a rule with a few labels and the question becomes: which of the 96 do the labels actually tell apart? Start from the rule Tess believes and move one kind of fault at a time.
+labelled notes4
+20
+electrical fault: repair if power
+
+edge fault: repair if power
+
+body fault: repair if power
+
+cosmetic fault: repair if power
+
+2 of the 96 rules score 1.000 on these 20 labels; yours: .700. On all 432 notes those 2 score .917 at worst, 1.000 at best.
+The lab uses one fixed draw of labels and scores a rule on all 432 notes, with the machine’s two answers taken as correct. The table below averages forty draws in each of three worlds and scores on a judge set, so its numbers differ from the lab’s.
+At four labels, about 15 of the 96 rules tie on the labels. How the tie is broken is part of the method, and it decides the result:
+Question A at four labels, three final worlds. Forty draws of four labels in each world; a draw whose four labels all carry the same answer is set aside, which left 35, 36 and 35.
+How the tie is broken
+Mean score on the judge set
+Each of the three worlds
+the first in the list (the list begins with “never”)
+.726
+.741, .727, .712
+one of the tied at random
+.791
+.779, .806, .788
+the tied rule nearest the rule Tess believes, as the finals ran it
+.840
+.841, .847, .831
+the same, with equally near rules averaged (a replay of the same draws)
+.865
+.859, .872, .864
+the believed rule, used alone and never changed
+.833
+.833, .833, .833
+Taking the first of the tied falls below writing the rule down and stopping, by .107 (settled: −.142 to −.071), and so does a tied rule drawn at random. Starting from the believed rule beats the first of the tied by .113 (settled: +.085 to +.141). Both were predicted, and both held. But look at how little the labels then add: .840 only just beats writing the rule and stopping, .833 — a difference of .006 that is not settled (−.014 to +.026) and is negative in one world of the three.
+One fault of ours belongs here. When several tied rules were equally near the believed rule, which happened in 10, 14, 13 of the draws, the program behind the finals took the first of them in the list, although the plan was to average them so that a list’s order decides nothing. Replaying the same draws after the finals, with the equally near rules averaged and nothing chosen on the result, gives .865: .032 above the believed rule, settled (+.016 to +.047), and still a small gain for four labels. So the lesson is not “choosing wins”. It is: write down the rule you believe, and let the labels move you off it only where they contradict it. That is the pull towards a usual value taught in Meta-Learning Problem Formulation, wearing other clothes.
+The strip is not a warning about how varied prompts are: it is a picture of what choosing has to find. Most of the 96 rules are rules nobody would write. The spread a user actually meets is the one in section 4, over the order of a prompt’s examples.
+6. A fair comparison
+Before any table, here are the rules the comparison keeps, written out rather than named.
+The same labels, and 40 draws of them in each world for every door that needs no training; 8 for the two that train, which need a run each. Draws whose labels all carry one answer are set aside.
+The same judge set: all 216 notes, every door of the phrase machine. The prompt door uses another model and is scored on 100 judge notes of the tuning world, so its scores are printed beside the others and never subtracted from them.
+One search, in two stages. The step size, number of steps and rank of the two training doors, the list of penalties, the list of places a description may be read at and the list of rules were all fixed on the tuning world before any final world was opened. Inside a run, the line’s penalty and place are chosen by leaving one label out, and the rule by its plain score on the labels — the candidates are a fixed list of sentences, so leaving one out only widens the ties. Nothing is ever chosen on the judge set of a final world.
+The lists are not the same length, and saying “one setting each” would hide that. The rule door chooses among 96 rules, the line among 9 penalties × 4 places, the two training doors among settings fixed beforehand and none inside the run. A door that searches more needs more labels to search with, which is the whole of the four-label row.
+Ties are broken on purpose, by the rule of section 5, with the other ways printed beside it, including the one place where the program let a list’s order decide.
+Columns are standardised before every straight line, the same way for plain words, descriptions and the machine’s own answers.
+What each door was told is printed beside the result. The rule door was handed the four kinds and the shelves; plain words were handed exactly the two words, tool and fault, that decide every question in this world. Neither is a weak rival.
+The two training doors were searched on the tuning world, on question A with twenty labels, by the mean of three draws. Both first chose a setting at the edge of its list (the smallest rate and the fewest steps, and for the added part the highest rank too), so both lists were widened past those edges, for both doors by the same rule, before any final world was opened. The widening mattered: the added part rose from .852 to .880. The settings used are a rate of .001, 60 steps and rank 4 for the added part, and a rate of .0001 and 60 steps for the whole model, where 120 steps scored the same. Each now has a smaller and a larger value tried on every dial, though the second round was not a full grid: for the added part, 120 steps and rank 2 were never scored at the chosen rate. These settings were then used unchanged at four labels and on the other two questions.
+What was cut, all of it before a final score was seen: the two training doors were not run at sixty labels, for time; question C was run at twenty labels only and question B at twenty and sixty, as planned. Two things went wrong and are named where they matter: the tie among equally near rules (section 5) and two rows of the tossed answer page (section 9).
+7. How few labels are enough
+Three final worlds, each with its own machine and its own split. Every mark is one world; the floor is the score of always giving the commoner answer.
+a rule on its own answers
+a line on its two answers
+a line on its description, place searched
+a line on plain words
+a small added part
+the whole model
+questionA: her policy
+C: half and half
+B: the school kit
+labels4
+20
+60
+Highest mean: a rule on its own answers, .840. Next: a line on its two answers, .696. Floor: .500. Each dot is one world.
+Question A: the policy that the machine's own two answers are built for. Means over three final worlds; 40 draws of labels in each (8 for the two doors that train).
+Door or rival
+4 labels
+20 labels
+60 labels
+always the repair shelf
+.500
+.500
+.500
+the rule Tess believes, no labels
+.833
+.833
+.833
+a rule on its own answers
+.840
+.954
+.999
+a line on its two answers
+.696
+.907
+.972
+a line on its description, place searched
+.662
+.838
+.926
+a line on plain words
+.542
+.673
+.827
+a line on an untrained machine
+.517
+.632
+.778
+a small added part
+.578
+.740
+not run
+the whole model
+.585
+.760
+not run
+the best rule that exists (a limit, not a result)
+1.000
+1.000
+1.000
+Read it in three strokes. The rule door leads plain words at twenty labels by .281, settled (+.259 to +.303). A line on an untrained machine’s description is .205 behind the trained one, settled (+.038 to +.373), so the training earned the description. And the two doors that train did not earn their cost: at twenty labels the small added part reaches .740 and the whole model .760, both settled behind a rule that changes no number (+.052 to +.375 and +.107 to +.280). Against the line with its 33 numbers they are behind on average but not settled: in world 2 both were ahead of it. At four labels the rule Tess believes, used alone, leads both by .256 and .248, settled.
+We had said beforehand that the whole model would never lead the small added part. That prediction failed. The whole model has the higher mean in every cell that was run: .585 against .578 on question A at four labels, .760 against .740 at twenty, and at twenty labels .668 against .643 on question C and .548 against .508 on question B, both of which section 8 introduces. It is ahead in ten of the twelve comparisons of one world and one cell; the added part is ahead in world 2 on question A, at four labels and at twenty. None of the four differences is settled (the widest interval is −.073 to +.112). So the honest conclusion is weaker than the one we expected and is not the reverse of it either: at these label counts neither door that trains earns its cost, and neither is settled ahead of the other, although the whole model has the higher mean in every cell. Both were tuned on question A at twenty labels only, and the added part’s 60 steps were the most tried at its chosen rate. The mechanisms themselves belong to LoRA (Low-Rank Adaptation) (planned) and Adapters, Prefix Tuning, Prompt Tuning & IA3 (planned); ours is a rank-4 correction of our own, not a scaled-down copy of theirs.
+8. Three questions, and where you read
+Everything so far was one question, built out of the two answers the machine already gives. Change the question and keep everything else. Question B is the school kit: twelve of the 24 tools belong to the school and are checked before they go out again, whatever the fault. Question C is half of each: Tess’s policy for powered tools, the school kit for hand tools.
+The three questions, asked of the same notes, by the same machines, with the same draws of labels. Judge sets of the three final worlds.
+Question
+What it asks
+Floor: always the commoner answer
+Best rule in the machine’s answers (a limit)
+A
+Tess’s repair policy
+.500
+1.000
+C
+her policy for powered tools, the school kit for hand tools
+.628
+.816
+B
+the school kit: twelve tools, three from each corner
+.514
+.551
+Question B is built so that the school kit takes exactly half of every shelf and of every kind of fault. No rule written in the machine’s own two answers can beat .500 over all 432 notes — that is arranged, not measured. On a judge set of 216 notes the best such rule reaches .551 on average, and both numbers matter: quoting only the first would make a measured .52 look like a win.
+Twenty labels, the three questions side by side. Means over three final worlds, except the last row.
+Door or rival
+A
+C
+B
+floor
+.500
+.628
+.514
+a rule on its own answers
+.954
+.771
+.489
+a line on its two answers
+.907
+.739
+.487
+a line on its description, place searched
+.838
+.703
+.672
+a line on plain words
+.673
+.693
+.743
+a small added part
+.740
+.643
+.508
+the whole model
+.760
+.668
+.548
+a prompt with twenty examples (GPT-2 small, 100 notes of the tuning world)
+.649
+not run
+.497
+The order of the doors turns round. On A the rule door led plain words by .281; on B plain words lead the rule door by .254 (settled: +.224 to +.285), and the rule door sits at .489, below its own floor of .514. On C, in between, the rule door still leads plain words, by .078. The prompt door is at chance on B too: GPT-2 with twenty examples scores .497 there. And plain words lead both doors that train, by .195 and .235, settled. Closeness does not lift or lower every door together; it turns their order round.
+The frozen description has a dial of its own that is easy to miss. A note’s last word is its fault, so a description read there has seen the tool but kept little of it. On question B at twenty labels, read at the last word a line gets .511; read at the tool’s word, .739. That difference of .227 was predicted to exceed .15 and does (settled: +.193 to +.262). At sixty labels it is .538 against .955.
+question and labelsA, 20
+A, 60
+C, 20
+B, 20
+B, 60
+Best fixed place: read at the tool's word, .955. Searched on the labels: .953, which is .002 less.
+But the best-read description is a number nobody could have had in advance, because the place was named after looking. The door a reader can actually run searches the place on the labels, and at twenty labels it gets .672: .066 behind the right fixed place. Against that door as run, a line on plain words (.743) is ahead by .071: ahead in each of the three worlds, by .118, .050, .045, yet not settled by the rule of section 2 (−.030 to +.172), because one world differs so much from the other two.
+Beforehand we had said that plain words would be level with or ahead of the best-read description, meaning that the interval of the difference would lie above −.05. At twenty labels the difference is +.004 with an interval of −.050 to +.059: its lower end falls on that margin, and the saved scores, kept to four decimals, cannot place it on either side. So that claim is not settled at twenty labels. At sixty it is shown: .960 against .955, with an interval of −.0001 to +.011, well above the −.05 margin, and they lead the rule door by .483 and .478. One more rival deserves its number: the nearest labelled note on the description read at the tool’s word scored .777 at twenty labels (.965 at sixty), the highest of all, again at a place fixed after looking, and not settled against plain words (−.033 to +.100).
+Two things follow for anyone claiming that a model does not know something. The claim is about every place you could have read, so the place is a setting and is searched like any other, and the search has a price. And plain words are not a weak rival here: they are handed exactly the two words that decide every question in this world, which is said beside the number rather than left for the reader to notice.
+9. Two ways to be fooled
+The first way is the spread over orders of section 4: one prompt is one draw from something that swung by .133 on average. The second is in the record. Print an answer page into it: the judge set’s own 216 notes with their answers, under the very heading Tess asks with, as 3% of the lines. Train a machine on that record, then ask it with no labels at all. Call the notes the page held printed notes, and 200 notes of the pool, which it never held, fresh notes.
+With a clean record the machine of world 1 answers .444 on the judge notes and .440 on fresh ones, and that of world 2 .505 and .510: near chance. With the answer page in, world 1 gives .931 on the printed notes and .915 on fresh ones, and world 2 .963 and .970. The page lifted fresh notes almost as much as printed ones: by .475 against .486, and by .460 against .458. Two worlds, one machine each, so there is no interval; the lab below shows that the line and the added part with four labels rise on both kinds of note as well.
+Fresh items caught nothing, because the answer page did not teach the answers — it taught the rule. 216 notes with their answers are 216 labels, so a machine that read them is a 216-label model wearing a four-label coat. Nothing is wrong with the machine; only with a sentence that calls its score a four-label result.
+Now a second answer page, whose answers were tossed once per note, so that nothing can be read off it except by heart. A first trial with all 216 notes at 3% of the lines was not learned (the machine repeated .588 of the tossed answers, where guessing gives about a half; that trial was a design pilot and its files are not shipped). The next trial, fixed before it was run, printed 54 notes four times as often, and it was learned. Scored against the tossed answers, the machine repeats .852 of them on the 54 printed notes, where the clean machine of the same world, scored after the finals against the same tossed answers, agrees with .481. And on fresh notes, scored against the true answers, it falls from the clean machine’s .555 to .370 — below chance. A by-heart leak does not merely fail to carry to fresh items: here it harmed them.
+Where the harm sits is an observation made after the run. The 54 printed notes happened to be the first 54 of the judge list, and all of them describe body faults; on fresh notes with a body fault the score fell from .792 to .444, and on the 20 with an electrical fault from .250 to .000. The tossed answers were carried over to notes that shared their words. This is one machine in one world, the tuning world; the plan had two more worlds for it and they were not run.
+the record holdsno answer page
+page follows the rule
+tossed page
+doorno labels
+a line, 4 labels
+added part, 4 labels
+worldtuning world
+Not scored as planned for the tossed page: this door was fitted on the true answers, so nothing is shown.
+So the check a reader should carry away has two halves, and most advice gives only the first. Fresh items, truly absent from the record, catch answers learned by heart. They do not catch a record that taught the rule. That kind is caught only by counting the labels the record itself held. Benchmark Contamination & Detection Methods (planned) owns the detection methods; Meta-Overfitting & When Meta-Learning Helps owns the different case where a learner recognises the task from the question rather than reading its examples; Meta-Train / Meta-Test Split owns leaks between the tasks you train and test on, and ML Problem Formulation, Baselines & Data Leakage leakage in general.
+Two things in this part did not go as planned and are left out of the argument. For the tossed page, the line and the added part were fitted on the true answers instead of the tossed ones, so those rows measure something else; only the machine asked with no labels is used. And the line on GPT-2’s own description was never run (section 4). Neither is estimated.
+One check that found nothing is worth saying plainly: asking the same judge notes with the street and the day swapped, or with another street and another day, changed none of the machine’s own two answers in world 1 (1.000 agreement for both). Our machine is not an illustration of wording brittleness, and section 10 gives measurements on real models instead.
+10. What the published comparisons found
+This section is a deeper branch; nothing earlier depends on it. Every figure below is quoted from a paper’s running text, because the rendered page images could not be reached to check the tables, and a number quoted from a table that nobody has seen rendered is a number that has turned a sentence round before. Six figures were dropped for that reason (one of them, Kumar and colleagues’ three averages, turned out to stand in their running text as well; their summary below carries the same point), and a seventh, the share of one benchmark that the GPT-3 paper flagged and the drop in its score, because we could not establish that it stands in running text. No argument on this page rested on any of them.
+Published comparisons, each with the conditions that bound it. The rows are not comparable with one another.
+Source
+What it adds
+Conditions
+Brown and others 2020 (GPT-3)
+the framing “few-shot learner”; a search for benchmark items in the training data by 13-gram overlap, with a disclosed filtering bug on long documents
+175 billion weights; the authors read their own result as either an overestimate of contamination by their method or a small effect of it
+Liu and others 2022 (T-Few)
+parameter-efficient fine-tuning “offers better accuracy as well as dramatically lower computational costs” than few-shot in-context learning; 6% absolute above the previous best on RAFT
+T0 with 11 billion weights (the recipe was designed on T0-3B); RAFT gives 50 labelled examples per task, the other held-out tasks 20 to 70
+Tunstall and others 2022 (SetFit)
+a sentence encoder plus a logistic head, with no prompt and no verbalizer at all, reported on par with a much larger parameter-efficient method
+110 million weights; ten random label splits shared across methods
+Hu and others 2021 (LoRA)
+a rank-r product with one factor Gaussian and the other zero, scaled by alpha/r; up to 10,000 times fewer trainable weights, and no extra cost at inference
+the reduction is of trainable weights, not of the model
+Kumar and others 2022 (LP-FT)
+fine-tuning is on average 2% higher in distribution and 7% lower out of it than fitting the head only; head first, then everything, is 1% better in distribution and 10% better out of it than fine-tuning
+good pretrained features and a large shift; training sets of 20,000 upwards, so not a small-label result
+Zhao and others 2021
+permutations of the same four examples ran from 54.3% to 93.4% on one task; majority-label, recency and common-token biases
+4-shot, a 2.7-billion model; variance stays high at 16 examples
+Lu and others 2022
+some orders above 85% and others near 50%; a probing set built from the model itself picks good orders without a validation set, worth about 13% relative
+eleven tasks; more examples do not remove the variance and can increase it
+Oren and others 2023
+a contamination test needing only log-probabilities; an audit of public models found “little evidence for pervasive contamination”
+needs the benchmark to be exchangeable; tests verbatim contamination only, and cannot rule out partial forms such as a model that read a benchmark’s sources
+Li and Flanigan 2024
+data sets released before a model’s data was collected beat the majority baseline more often than those released after, over 192 model-data-set pairs; of 51 later pairs with no extractable examples, one showed a significant gain over that baseline
+chronological evidence has high recall and low precision
+Two of these disagree with each other and the page leaves them disagreeing: whether labels in a prompt matter much is measured differently by different authors, which In-Context Learning as Meta-Learning sets out; and whether contamination helps or merely adds variance is read one way by Brown and colleagues and another by Li and Flanigan.
+11. The decision table, earned
+Each row names the door with the highest mean in our three final worlds, among the doors a reader could run: the phrase machine’s doors and the plain rivals, with every setting chosen on the labels. Cells marked “not measured” were never run, and nothing is claimed for them. Two entries need their caveats beside them. At four labels on question A the believed rule “moved” by the labels is .840 against .833 for the believed rule left alone, which is not settled (section 5). And on question B at twenty labels plain words are ahead of the searched line in every world without the difference being settled (section 8). The two doors that train appear nowhere, because they led nowhere; the prompt door appears nowhere, because it was scored on another model and other notes, where it reached .649 on A and .497 on B.
+What to do first with twenty labels, and what each step can settle.
+Step
+What it costs
+What it tells you
+write the rule you believe, before looking at a label
+nothing
+a score to beat: here .833, which choosing badly among 96 candidates fell below
+score three cheap doors on your own labels, leaving one out: a rule in the model’s own answers, a line on its description, a line on a plain description
+minutes
+how close your question is to the model’s own jobs. Untested here as a procedure: we compared the doors on judge sets and did not score how often the labels alone pick the right one
+run several orders of any prompt
+one pass per order
+how much of your score is the order: here up to .23
+vary where a frozen description is read
+one fit per place
+whether “the model does not know it” is true of every place: here a swing of .227
+score items written after the model was built
+collecting them
+answers learned by heart, and not a record that taught the rule
+count the labels the record itself held
+reading the record
+the only thing that catches the second kind of leak
+Back at the tool library: with twenty labels and a machine built for something else, Tess should write down the rule she believes, check it against her twenty notes, change it only where they contradict her, and keep a line on plain word counts beside it. She should not train anything inside the machine yet: with four or twenty labels neither the small added part nor the whole model earned its cost on any of the three questions. If her question had been the school kit instead, the machine’s own answers would have had nothing to offer, and a line on plain words would have been level with the machine’s description read at its best place at sixty labels (at twenty, +.004, not settled), and ahead, in every world but not settled, of the description as a reader can run it.
+What this page does not decide: who owns the weights, what serving costs and which supplier to use. That is Build vs. Fine-Tune vs. Prompt vs. API (planned). How a model comes to read its examples at all is In-Context Learning as Meta-Learning; what computation it runs while doing so is Task Vectors & Gradient Descent in Transformers; how all of this changes with size is Meta-Learning at Scale & Scaling Laws. Whether to build such a model from many past tasks in the first place is Transfer Learning vs. Meta-Learning, and choosing settings from a logbook of past data sets is AutoML as Meta-Learning. Learning prompts from many past tasks is Meta-Learning for NLP (Cross-Lingual Transfer, Prompt Learning).
+12. Practice
+None of these is answered anywhere above. Open a hint only after an attempt.
+1. Which door first? A board-game library has 30 labelled boxes and a ready-made model that already answers “which age group” and “how many players”. Their question is “does this box need a new die?”. Name the first measurement to run, and say what each outcome would tell them.
+Hint
+You can score a rule written in the model’s own two answers using only the 30 labels. What would a high score mean, and what would a score near the floor mean?
+Solution
+Score three things on the 30 labels alone, leaving one out: the best rule writable in “age group” and “players”, a line on the model’s description, and a line on a plain description (the words on the box, say). If the rule scores well, the question is close to a job the model already does and a written rule is the cheapest good answer. If the rule sits near the floor but the line on the description does well, the model holds something its own outputs do not expose. If only the plain description does well, the model has nothing to offer here and the labels should go into the plain model.
+Missing dice are unlikely to follow from age group or player count, so the second or third outcome is the one to expect — but the measurement, not the expectation, decides.
+2. Count the numbers. A model has 60,000 weights and makes a 48-number description. You add a rank-3 correction to three weight matrices, each mapping 60 numbers to 60. Give the number of new numbers for each of the five doors.
+Hint
+A rank-r correction on a matrix from din​ to dout​ holds r(din​+dout​) numbers. A straight line on a description needs one weight per column and one constant.
+Solution
+A prompt: none. A rule on the model’s own answers: none. A line on the description: 48 + 1 = 49. The added part: 3 × 3 × (60 + 60) = 1,080. The whole model: 60,000. The added part is 1.8% of the model and about 22 times the line.
+3. Read a report. “Our prompt beats the fine-tuned baseline by 11 points on the benchmark.” Which four questions would you ask, and in which order?
+Hint
+Two of the four are about how each side was chosen, one is about the benchmark itself, and one is about a rival that is not in the report at all.
+Solution
+A sample answer. (1) How was the prompt chosen, and on what? If it was picked by its score on the benchmark, the 11 points include the picking. (2) How many orders and wordings were tried, and what was the spread? One prompt is one draw from something that swung .133 on average here. (3) Was the benchmark in the model’s training data, and how would they know? Fresh items catch one kind of leak and not the other, so ask what the record held. (4) What does a plain model trained on the same labels reach? If nobody ran it, the comparison has no floor.
+The order matters: the first two can dissolve the result without any new data.
+4. When the labels contradict you. A second tool library sorts by a policy of its own, which nobody there has written down. You start from the same believed rule, “anything electrical or broken goes for repair”. Of your 20 labelled notes, 18 agree with it; two do not — a dusty sander marked repair and a cracked pair of loppers marked ready. Give the smallest change to the rule that fits both, say which of the four conditions it moves, and say what you would do if only one note disagreed.
+Hint
+A sander is powered and has no blade; loppers are a bladed hand tool, which the machine puts on the garden shelf. The rule has one condition per kind of fault: never, always, if power, or if power or garden. Smallest means changing the answer for as few other notes as possible.
+Solution
+Dusty is a cosmetic fault, which the believed rule never sends for repair. A sander is on the power shelf, so moving cosmetic from “never” to “if power” fits the note and changes the answer for the fewest others: 72 of the 432 possible notes, against 108 for “if power or garden” and 144 for “always”. Cracked is a body fault, which the believed rule always sends for repair. Loppers are on the garden shelf, so body has to stop covering garden: “if power” does that and changes 72 notes, where “never” would change 144. Two conditions move, cosmetic and body; the other two stay where belief put them. Then score the new rule on all twenty labels before trusting it.
+With only one disagreeing note, do not move yet: a single note out of twenty is within what a mislabel can produce, and the believed rule has nineteen notes behind it. Note which note it was and look again when more labels arrive.
+5. Fresh items. Write the shortest honest check that a model’s score on a public benchmark is not the answer page coming back, and say what it cannot rule out.
+Hint
+What makes an item certainly absent from a record that was fixed before you wrote it?
+Solution
+Write items yourself, after the model’s training data was collected, in the same format and of the same difficulty, and score on those. Report both scores. It cannot rule out a record that taught the rule rather than the answers: there the score on fresh items holds up and nothing looks wrong. Only reading the record, or counting how many labelled examples it could have held, settles that.
+6. A question that cuts across. In a camera club’s lens shelf, a ready-made model already answers “wide or long” and “fast or slow”. Invent a question its own outputs cannot express, and say how you would see that from the labels alone, before fitting anything.
+Hint
+You need a question whose answer is spread evenly across every combination of the two things the model does answer.
+Solution
+A sample answer: “which lenses were bought second-hand?” If second-hand lenses are spread evenly over wide and long, fast and slow, then the model’s answers carry nothing about it. You can see this with the labels alone: cross-tabulate your labels against the model’s two answers. If every cell has about the same share of yes, the best rule writable in those answers is at the floor, and no amount of rule-writing will help. A line on the model’s description might still work, because a description can hold what the outputs do not expose — so that is the next thing to score, read at more than one place.
+7. Break the comparison. A colleague picks the line’s penalty by its score on the judge set, and the prompt by its score on the labels. Name what this does to each number, and which of the two is now unusable.
+Hint
+Ask, for each, what the reported number is an estimate of.
+Solution
+The line’s number is no longer an estimate of how it will do on new notes: it is the best of nine penalties measured on the very notes it is reported on, so it is biased upwards by an unknown amount, and that amount grows with the length of the list. It is unusable as a score, though it still has a use as a stated limit, labelled as such. The prompt’s number is honest in kind — chosen on the labels, reported on the judge set — but it is not comparable with the line’s, so the comparison is broken even though one of its halves is fine.
+The repair is to choose both on the labels and report both on the judge set, and to print the best-on-the-judge-set figure for each door separately, as a limit nobody could reach in advance.
+8. Diagnosis, two leaks. One team’s line scores .94 with four labels on the published benchmark and .93 on fresh items written last week. A second team’s line scores .94 on the benchmark and .51 on the fresh items. Name the likeliest cause in each case, say whose number is still usable and for what, and give the one thing you would ask each team to count.
+Hint
+One of these patterns is what memorising looks like; the other is what a record that taught the rule looks like. They are caught by different things.
+Solution
+The second team’s model has memorised the benchmark’s answers: it holds up where the answers were printed and collapses to chance where they were not. Their .94 is worthless as a measure of the task, and their .51 is the real estimate. Ask them to count how many of the benchmark’s items appear in the training data.
+The first team’s model is more interesting: it does just as well on items nobody printed, so nothing is memorised. The likeliest cause is that the record contained the rule — many solved examples of this kind of task — so the model is a well-taught model, not a cheat. Their .93 is a usable estimate of how the model will do on this task, but not of what four labels buy: the real label count is whatever the record held. Ask them to count the labelled examples of this task in the training data.
+Further learning
+Brown and colleagues (2020), Language Models are Few-Shot Learners. Where the phrase comes from, and a candid section on measuring and preventing memorisation of benchmarks.
+Zhao and colleagues (2021), Calibrate Before Use. The clearest short account of why a prompt’s answer swings, with three named biases and a cure that needs no labels.
+Lu and colleagues (2022), Fantastically Ordered Prompts and Where to Find Them. The order problem again, from another direction, with a way of choosing an order without a validation set.
+Tunstall and colleagues (2022), SetFit. A worked case of the door this page keeps finding strong: a frozen encoder and a small fitted head, with no prompt at all.
+SSL Augmentations, Invariance & Representation Evaluation for what a linear probe measures and how to run one honestly; Linear & Logistic Regression and K-Nearest Neighbors (KNN) for the two rivals used here.
+Technical references
+Every published figure on this page is quoted from a paper’s running text. The tables could not be checked against rendered page images, so six table-only figures were dropped rather than printed unchecked, and a seventh whose place in the text we could not establish; the provenance lists which, and why.
+Liu and colleagues (2022), Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning: the abstract’s claim and its RAFT result.
+Hu and colleagues (2021), LoRA: the mechanism in section 4 and the reduction in trainable weights. The method itself is LoRA (Low-Rank Adaptation) (planned); related families are Adapters, Prefix Tuning, Prompt Tuning & IA3 (planned) and the published P-Tuning and Soft Prompt Methods.
+Kumar and colleagues (2022), Fine-Tuning can Distort Pretrained Features: the introduction’s summary. Their remark that fine-tuning wins “once we have more than just 30 examples per class” is their own reading of Kornblith and colleagues, whose section 4.7 speaks of 47 to 800 examples in total.
+Oren and colleagues (2023) and Li and Flanigan (2024): two ways of asking whether a benchmark was in the training data, and what each can and cannot establish.
+Words and protocol: Few-Shot Learning & N-Way K-Shot Setup for shots and judge sets, Meta-Train / Meta-Test Split for what must be new at exam time, Transfer Learning & Fine-Tuning: Reuse, Adapt, and Verify for freezing and tuning, Supervised Fine-Tuning (SFT) and Causal Language Modeling (Next-Token Prediction) for how a model like the phrase machine is trained, and Transformer-Based Meta-Learners (TNP, In-Context Learners) for models built for tasks rather than text.
+The programs of this lesson and how to run them, and where every number comes from, including the settings that were tried and the runs that were stopped.
+Readiness and next study
+You can now name the five doors and say what each changes; write a prompt and a rule and score both; say what a fair comparison holds equal and what each door was told; read a score-against-labels figure and say which budget favours which door; break a tie on purpose and explain why “choosing is worse than not choosing” is usually a statement about the order of a list; say why a frozen description can be excellent for one question and useless for another on the same data, and why the place it is read at decides that; say why a line on plain words was not beaten on the question that cuts across the machine’s own jobs; say why neither door that trains earned its cost here at four or twenty labels; and run the two leak checks knowing which kind each one catches.
+Where this leads: In-Context Learning as Meta-Learning asks how a model comes to read its examples at all, and Task Vectors & Gradient Descent in Transformers what it computes while doing so. Meta-Overfitting & When Meta-Learning Helps takes up the other way a learner can look good for the wrong reason. Meta-Learning at Scale & Scaling Laws asks what changes with size. For the engineering decision this page deliberately leaves out — weights, serving cost and suppliers — see Build vs. Fine-Tune vs. Prompt vs. API (planned).

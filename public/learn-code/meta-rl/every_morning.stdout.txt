@@ -1,0 +1,5 @@
+slope check 1e-11
+no credit (1.0, 0.1) mean 2.996  runs 2.996 2.996 2.996 2.996 2.996 2.996 2.996 2.996 2.996 2.996
+credit (1.0, 0.1) mean 2.991  runs 2.974 2.987 2.989 2.989 2.990 2.993 2.994 2.998 2.998 2.998
+in turn 3.000, climb first 4.000
+processor seconds 24

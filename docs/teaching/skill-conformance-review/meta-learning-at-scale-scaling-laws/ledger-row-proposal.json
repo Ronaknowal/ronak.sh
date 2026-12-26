@@ -1,0 +1,37 @@
+{
+  "topicId": "meta-learning-at-scale-scaling-laws",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learning-at-scale-scaling-laws/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T12:30:04.402777+00:00",
+      "manuscript": "src/learn/data/topics/meta-scale.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/meta-scale-reading-flow/MscaleFigures.jsx",
+      "files": {
+        "src/learn/data/topics/meta-scale.jsx": "822a322290a09790f2fc135cfac6a7c45ab6901248e5c36f00b86f4faa01c55b",
+        "src/learn/components/lesson-labs/meta-scale-reading-flow/MscaleShared.jsx": "139b43dd7b5719202279f8224af5b1844a9173a683a53a66cad20af2cfe54bc7",
+        "src/learn/components/lesson-labs/meta-scale-reading-flow/MscaleFigures.jsx": "6265e5495c49539c75b5b8e94b48e45cd877901ef57c97faa4e8a3ea239590c8",
+        "src/learn/components/lesson-labs/meta-scale-reading-flow/MscaleLabs.jsx": "99b51ededf9909ca71d2406605f5049e225cafd8b033c9d55683f7c65aa67d8d",
+        "src/learn/components/lesson-labs/meta-scale-reading-flow/mscale-reader.css": "6deb48dcccb4640b1bc7477653d8031d9c28ff3e7f51611c08096f4daa415f86",
+        "src/learn/data/meta-scale-model.js": "8b7819e694a39594dc12bd01e56fe1a8a0254ac447da38e4d075886123527d10",
+        "src/learn/data/meta-scale-results.js": "b53989e0f9494811baa76b9cfc6449b36ee37e8bb469c0b95f76eeafce63254e",
+        "public/learn-code/meta-scale/README.md": "b2f8e3995323c023fcead1864ff20f9381817d51bf9f80de4be0969a3421140a",
+        "public/learn-code/meta-scale/data-provenance.md": "88de27a7de042356a31ff55c66007989d7b75964084f7cfb213298c170563844",
+        "public/learn-code/meta-scale/fit_power_law.py": "844b858ec3ad7b6d14b06756d29130a676fccd659c5450e70939b6b102d76bd0",
+        "public/learn-code/meta-scale/reader.py": "a24b9ed2da6fe719e39f197bb00dc3e8a6c44c815955800480a9591efd85875d",
+        "public/learn-code/meta-scale/run_scaling.py": "a4d2e7e9964f57e2e8fd2238e17194cb6a08fc0387a016df7ad69aa2a54a8fc8",
+        "public/learn-code/meta-scale/runs/fit.json": "8d87d4103a10196abd3e8aabcf1e91320110ac14316da8f277d99471b8ebab17",
+        "public/learn-code/meta-scale/runs/fit_report.txt": "fe92f0a2b4240694ca147ee40bec6d72911ddefe6e2dd97457f98a1d02acfbc6",
+        "public/learn-code/meta-scale/runs/report.txt": "f9de9c1bffa2ad169d82c76d4916376e3cf122bd8140d94d09c44ea13bd79646",
+        "public/learn-code/meta-scale/runs/results.json": "87b4ae6b499644173527f70ab9e5c4211456c06ca782958f144f4cfb482475f0",
+        "public/learn-code/meta-scale/tables.py": "2cb60fe3aac8d6311bbc19bc48105a28a2f2dec350554efaf5313499e3bedf11"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

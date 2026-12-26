@@ -1,0 +1,320 @@
+{
+ "usual": {
+  "plain distance": {
+   "5 ways, 1 example": 0.8415200114250183,
+   "20 ways, 1 example": 0.64205002784729,
+   "20 ways, 5 examples": 0.8517000079154968
+  },
+  "two bells": {
+   "5 ways, 1 example": 0.8482800126075745,
+   "20 ways, 1 example": 0.650950014591217,
+   "20 ways, 5 examples": 0.8487750291824341
+  },
+  "weights|0.001": {
+   "5 ways, 1 example": 0.8503199815750122,
+   "20 ways, 1 example": 0.6538249850273132,
+   "20 ways, 5 examples": 0.8551499843597412,
+   "seconds": 12.351264238357544
+  },
+  "weights|0.004": {
+   "5 ways, 1 example": 0.8550400137901306,
+   "20 ways, 1 example": 0.663349986076355,
+   "20 ways, 5 examples": 0.8554250001907349,
+   "seconds": 4.447188138961792
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.8551200032234192,
+   "20 ways, 1 example": 0.6643999814987183,
+   "20 ways, 5 examples": 0.8543750047683716,
+   "seconds": 4.559845685958862
+  },
+  "two-sided|0.001": {
+   "5 ways, 1 example": 0.849399983882904,
+   "20 ways, 1 example": 0.6523500084877014,
+   "20 ways, 5 examples": 0.8544999957084656,
+   "seconds": 5.585274696350098
+  },
+  "two-sided|0.004": {
+   "5 ways, 1 example": 0.8519600033760071,
+   "20 ways, 1 example": 0.6567000150680542,
+   "20 ways, 5 examples": 0.8420000076293945,
+   "seconds": 5.800267696380615
+  },
+  "two-sided|0.012": {
+   "5 ways, 1 example": 0.8515599966049194,
+   "20 ways, 1 example": 0.656624972820282,
+   "20 ways, 5 examples": 0.8431000113487244,
+   "seconds": 5.858604907989502
+  },
+  "matrix|0.001": {
+   "5 ways, 1 example": 0.8433600068092346,
+   "20 ways, 1 example": 0.6460000276565552,
+   "20 ways, 5 examples": 0.8506500124931335,
+   "seconds": 4.665918350219727
+  },
+  "matrix|0.004": {
+   "5 ways, 1 example": 0.8485599756240845,
+   "20 ways, 1 example": 0.6557000279426575,
+   "20 ways, 5 examples": 0.8518499732017517,
+   "seconds": 4.8167290687561035
+  },
+  "matrix|0.012": {
+   "5 ways, 1 example": 0.8479599952697754,
+   "20 ways, 1 example": 0.6540250182151794,
+   "20 ways, 5 examples": 0.8480749726295471,
+   "seconds": 4.4786670207977295
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.8542799949645996,
+   "20 ways, 1 example": 0.6623499989509583,
+   "20 ways, 5 examples": 0.8380500078201294,
+   "seconds": 13.538384675979614,
+   "places changed": {
+    "other answers": 0.029160000383853912,
+    "right": 0.8518400192260742
+   }
+  },
+  "helped|0.004": {
+   "5 ways, 1 example": 0.8494399785995483,
+   "20 ways, 1 example": 0.6581249833106995,
+   "20 ways, 5 examples": 0.8341749906539917,
+   "seconds": 12.8635995388031,
+   "places changed": {
+    "other answers": 0.051920000463724136,
+    "right": 0.8428400158882141
+   }
+  },
+  "helped|0.012": {
+   "5 ways, 1 example": 0.8518800139427185,
+   "20 ways, 1 example": 0.6586499810218811,
+   "20 ways, 5 examples": 0.8355500102043152,
+   "seconds": 12.771862268447876,
+   "places changed": {
+    "other answers": 0.060920000076293945,
+    "right": 0.8404399752616882
+   }
+  }
+ },
+ "wear": {
+  "plain distance": {
+   "5 ways, 1 example": 0.6211599707603455,
+   "20 ways, 1 example": 0.3607499897480011,
+   "20 ways, 5 examples": 0.4680750072002411
+  },
+  "usual wear added": {
+   "5 ways, 1 example": 0.7129999995231628,
+   "20 ways, 1 example": 0.4712750017642975,
+   "20 ways, 5 examples": 0.6296250224113464
+  },
+  "weights|0.001": {
+   "5 ways, 1 example": 0.7126799821853638,
+   "20 ways, 1 example": 0.47347500920295715,
+   "20 ways, 5 examples": 0.6568999886512756,
+   "seconds": 4.6033830642700195
+  },
+  "weights|0.004": {
+   "5 ways, 1 example": 0.7378399968147278,
+   "20 ways, 1 example": 0.5127750039100647,
+   "20 ways, 5 examples": 0.7303000092506409,
+   "seconds": 4.514323949813843
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.7403200268745422,
+   "20 ways, 1 example": 0.5198000073432922,
+   "20 ways, 5 examples": 0.7492499947547913,
+   "seconds": 4.627078533172607
+  },
+  "weights and shift|0.001": {
+   "5 ways, 1 example": 0.7207199931144714,
+   "20 ways, 1 example": 0.48407500982284546,
+   "20 ways, 5 examples": 0.6710000038146973,
+   "seconds": 4.482077598571777
+  },
+  "weights and shift|0.004": {
+   "5 ways, 1 example": 0.7434800267219543,
+   "20 ways, 1 example": 0.5186499953269958,
+   "20 ways, 5 examples": 0.7361000180244446,
+   "seconds": 4.155198097229004
+  },
+  "weights and shift|0.012": {
+   "5 ways, 1 example": 0.7466400265693665,
+   "20 ways, 1 example": 0.5268999934196472,
+   "20 ways, 5 examples": 0.7530999779701233,
+   "seconds": 4.433661937713623
+  },
+  "two-sided|0.001": {
+   "5 ways, 1 example": 0.7218800187110901,
+   "20 ways, 1 example": 0.4799000024795532,
+   "20 ways, 5 examples": 0.6511499881744385,
+   "seconds": 5.330120325088501
+  },
+  "two-sided|0.004": {
+   "5 ways, 1 example": 0.7729200124740601,
+   "20 ways, 1 example": 0.5543249845504761,
+   "20 ways, 5 examples": 0.7747750282287598,
+   "seconds": 6.812833547592163
+  },
+  "two-sided|0.012": {
+   "5 ways, 1 example": 0.7741600275039673,
+   "20 ways, 1 example": 0.5559999942779541,
+   "20 ways, 5 examples": 0.7654250264167786,
+   "seconds": 6.430311441421509
+  },
+  "matrix|0.001": {
+   "5 ways, 1 example": 0.7347999811172485,
+   "20 ways, 1 example": 0.5035250186920166,
+   "20 ways, 5 examples": 0.6976500153541565,
+   "seconds": 4.88526177406311
+  },
+  "matrix|0.004": {
+   "5 ways, 1 example": 0.7450399994850159,
+   "20 ways, 1 example": 0.5231750011444092,
+   "20 ways, 5 examples": 0.7399500012397766,
+   "seconds": 4.94710373878479
+  },
+  "matrix|0.012": {
+   "5 ways, 1 example": 0.7457600235939026,
+   "20 ways, 1 example": 0.5275499820709229,
+   "20 ways, 5 examples": 0.7524999976158142,
+   "seconds": 5.217165470123291
+  },
+  "joined|0.001": {
+   "5 ways, 1 example": 0.7222399711608887,
+   "20 ways, 1 example": 0.48227500915527344,
+   "20 ways, 5 examples": 0.6829249858856201,
+   "seconds": 12.882150888442993,
+   "places changed": {
+    "other answers": 0.4891600012779236,
+    "right": 0.44604000449180603
+   }
+  },
+  "joined|0.004": {
+   "5 ways, 1 example": 0.7437999844551086,
+   "20 ways, 1 example": 0.5083000063896179,
+   "20 ways, 5 examples": 0.7024250030517578,
+   "seconds": 12.843207359313965,
+   "places changed": {
+    "other answers": 0.5039200186729431,
+    "right": 0.4487200081348419
+   }
+  },
+  "joined|0.012": {
+   "5 ways, 1 example": 0.7494800090789795,
+   "20 ways, 1 example": 0.5179499983787537,
+   "20 ways, 5 examples": 0.7095000147819519,
+   "seconds": 11.7982656955719,
+   "places changed": {
+    "other answers": 0.5059999823570251,
+    "right": 0.45052000880241394
+   }
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.7877600193023682,
+   "20 ways, 1 example": 0.5723999738693237,
+   "20 ways, 5 examples": 0.775600016117096,
+   "seconds": 14.569159746170044,
+   "places changed": {
+    "other answers": 0.2192399948835373,
+    "right": 0.6943600177764893
+   }
+  },
+  "helped|0.004": {
+   "5 ways, 1 example": 0.7880799770355225,
+   "20 ways, 1 example": 0.5684000253677368,
+   "20 ways, 5 examples": 0.7733749747276306,
+   "seconds": 14.995989322662354,
+   "places changed": {
+    "other answers": 0.25887998938560486,
+    "right": 0.665120005607605
+   }
+  },
+  "helped|0.012": {
+   "5 ways, 1 example": 0.7852799892425537,
+   "20 ways, 1 example": 0.5672249794006348,
+   "20 ways, 5 examples": 0.7732499837875366,
+   "seconds": 13.001201391220093,
+   "places changed": {
+    "other answers": 0.2528800070285797,
+    "right": 0.6695200204849243
+   }
+  },
+  "weights and shift|0.036": {
+   "5 ways, 1 example": 0.751800000667572,
+   "20 ways, 1 example": 0.5322750210762024,
+   "20 ways, 5 examples": 0.7585999965667725,
+   "seconds": 13.918359756469727
+  },
+  "weights and shift|0.1": {
+   "5 ways, 1 example": 0.7608000040054321,
+   "20 ways, 1 example": 0.5416499972343445,
+   "20 ways, 5 examples": 0.7625250220298767,
+   "seconds": 4.881096363067627
+  },
+  "weights and shift|0.3": {
+   "5 ways, 1 example": 0.7612000107765198,
+   "20 ways, 1 example": 0.5414999723434448,
+   "20 ways, 5 examples": 0.7607250213623047,
+   "seconds": 4.831102132797241
+  }
+ },
+ "strokes": {
+  "plain distance": {
+   "5 ways, 1 example": 0.7561600208282471,
+   "20 ways, 1 example": 0.5213000178337097,
+   "20 ways, 5 examples": 0.7506750226020813
+  },
+  "two bells": {
+   "5 ways, 1 example": 0.8253999948501587,
+   "20 ways, 1 example": 0.6232249736785889,
+   "20 ways, 5 examples": 0.8419749736785889
+  },
+  "weights|0.001": {
+   "5 ways, 1 example": 0.7720800042152405,
+   "20 ways, 1 example": 0.5391499996185303,
+   "20 ways, 5 examples": 0.767799973487854,
+   "seconds": 7.380876064300537
+  },
+  "weights|0.004": {
+   "5 ways, 1 example": 0.7824000120162964,
+   "20 ways, 1 example": 0.550125002861023,
+   "20 ways, 5 examples": 0.7785249948501587,
+   "seconds": 6.603693246841431
+  },
+  "weights|0.012": {
+   "5 ways, 1 example": 0.7901999950408936,
+   "20 ways, 1 example": 0.5587249994277954,
+   "20 ways, 5 examples": 0.7839249968528748,
+   "seconds": 7.302759408950806
+  },
+  "helped|0.001": {
+   "5 ways, 1 example": 0.8335199952125549,
+   "20 ways, 1 example": 0.6298999786376953,
+   "20 ways, 5 examples": 0.7907000184059143,
+   "seconds": 33.21958923339844,
+   "places changed": {
+    "other answers": 0.1151999980211258,
+    "right": 0.8019999861717224
+   }
+  },
+  "helped|0.004": {
+   "5 ways, 1 example": 0.8309599757194519,
+   "20 ways, 1 example": 0.6248499751091003,
+   "20 ways, 5 examples": 0.7946500182151794,
+   "seconds": 32.758132219314575,
+   "places changed": {
+    "other answers": 0.15323999524116516,
+    "right": 0.7840399742126465
+   }
+  },
+  "helped|0.012": {
+   "5 ways, 1 example": 0.8297200202941895,
+   "20 ways, 1 example": 0.6254249811172485,
+   "20 ways, 5 examples": 0.7988499999046326,
+   "seconds": 34.73165774345398,
+   "places changed": {
+    "other answers": 0.15680000185966492,
+    "right": 0.7769200205802917
+   }
+  }
+ }
+}

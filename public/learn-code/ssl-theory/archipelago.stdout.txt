@@ -1,0 +1,62 @@
+partners on one island: 0.981
+
+1. shared information, and naming the island from one labelled place on each
+   a mark for every place    1.661 bits     6.0 of 12 right
+   the island only           1.428 bits    12.0 of 12 right
+   three slowest questions   1.562 bits    12.0 of 12 right
+   numberings in which one cut finds island A: 1 in 247.5
+   with the date printed on it (365 dates): 10.17 bits; three symbols for the date 1.585
+
+2. twelve places on a circle, tau 0.5
+   each photograph has only its own partner: sorted -1.1760, 5,000 random orders -1.1760 to -1.1760
+   days overlap: sorted -0.715, 5,000 random orders: mean 0.073, lowest -0.726
+   lowest of all orders with three island arcs: -0.738, order (2, 3, 1, 0, 4, 5, 7, 6, 10, 9, 11, 8)
+   three island arcs: 1 order in 1443.75
+
+3. rates: [1.    0.973 0.973 0.36  0.36  0.36  0.36  0.325 0.325 0.04  0.034 0.034]
+   spectral loss reached -2.892808, by the formula -2.892808
+question              partners disagree  average leaves   k  promised   found  places wrong
+island A?                        0.0129           0.889   3     0.040   0.002             0
+island B?                        0.0129           0.889   3     0.040   0.002             0
+island C?                        0.0129           0.889   3     0.040   0.002             0
+far side of C?                   0.1067           0.556   3     0.333   0.318             1
+every other place?               0.4800           1.000   3     1.500   1.000             6
+
+4. the pass on C nearly closed; rates: [1.    0.99  0.973 0.945 0.36  0.36  0.36  0.353 0.325 0.319 0.038 0.034]
+question              partners disagree  average leaves   k  promised   found  places wrong
+island A?                        0.0129           0.889   3     0.467   0.087             0
+island A?                        0.0129           0.889   4     0.040   0.002             0
+island B?                        0.0129           0.889   3     0.467   0.087             0
+island B?                        0.0129           0.889   4     0.040   0.002             0
+island C?                        0.0129           0.889   3     0.467   0.342             2
+island C?                        0.0129           0.889   4     0.040   0.002             0
+far side of C?                   0.0033           0.556   3     0.120   0.026             0
+far side of C?                   0.0033           0.556   4     0.010   0.000             0
+every other place?               0.4286           1.000   3    15.473   1.000             6
+every other place?               0.4286           1.000   4     1.340   1.000             6
+
+5. twelve dates printed on the photographs: rates of the pairs [1.    1.    1.    1.    1.    1.    1.    1.    1.    1.    1.    1.
+ 0.973 0.973]
+   'island A?' from all 12 date questions leaves 0.889
+
+6. slow questions from few days, 10,000 cards each; share of places wrong for 'which island'
+     12 days: 0.298
+     25 days: 0.127
+     50 days: 0.020
+    100 days: 0.000
+    200 days: 0.000
+
+7. an encoder that can only add up weighted map positions
+   island A?: promised 0.040, slowest questions leave 0.002, positions leave 0.176 and miss 0 places
+   island B?: promised 0.040, slowest questions leave 0.002, positions leave 0.578 and miss 3 places
+   island C?: promised 0.040, slowest questions leave 0.002, positions leave 0.176 and miss 0 places
+
+8. one labelled place on each island, by the size of the features
+   (with other numbers of features the cut would fall between equally slow questions)
+   open road           k =  3: sizes of the loss  12.0 of 12, all made equally large  12.0
+   open road           k =  7: sizes of the loss  11.3 of 12, all made equally large   8.5
+   open road           k = 12: sizes of the loss  12.0 of 12, all made equally large   6.0
+   pass nearly closed  k =  3: sizes of the loss  11.0 of 12, all made equally large  11.0
+   pass nearly closed  k =  4: sizes of the loss  10.0 of 12, all made equally large  10.0
+   pass nearly closed  k =  7: sizes of the loss   9.9 of 12, all made equally large   8.9
+   pass nearly closed  k = 12: sizes of the loss  10.0 of 12, all made equally large   6.0

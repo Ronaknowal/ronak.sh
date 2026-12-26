@@ -1,0 +1,270 @@
+{
+"cca ridge 0.001 directions 4": [
+0.8249,
+0.8235
+],
+"cca ridge 0.001 directions 6": [
+0.8942,
+0.9037
+],
+"cca ridge 0.001 directions 8": [
+0.9059,
+0.9094
+],
+"cca ridge 0.001 directions 12": [
+0.8758,
+0.886
+],
+"cca ridge 0.001 directions 16": [
+0.8411,
+0.8363
+],
+"cca ridge 0.001 directions 32": [
+0.7219,
+0.7356
+],
+"cca ridge 0.001 directions 64": [
+0.6553,
+0.6557
+],
+"cca ridge 0.01 directions 4": [
+0.8253,
+0.8242
+],
+"cca ridge 0.01 directions 6": [
+0.8951,
+0.9037
+],
+"cca ridge 0.01 directions 8": [
+0.9063,
+0.9097
+],
+"cca ridge 0.01 directions 12": [
+0.8769,
+0.8868
+],
+"cca ridge 0.01 directions 16": [
+0.8403,
+0.8388
+],
+"cca ridge 0.01 directions 32": [
+0.7228,
+0.7361
+],
+"cca ridge 0.01 directions 64": [
+0.6558,
+0.6551
+],
+"cca ridge 0.1 directions 4": [
+0.8273,
+0.826
+],
+"cca ridge 0.1 directions 6": [
+0.8978,
+0.9035
+],
+"cca ridge 0.1 directions 8": [
+0.9087,
+0.9114
+],
+"cca ridge 0.1 directions 12": [
+0.8842,
+0.89
+],
+"cca ridge 0.1 directions 16": [
+0.8423,
+0.8455
+],
+"cca ridge 0.1 directions 32": [
+0.7246,
+0.7304
+],
+"cca ridge 0.1 directions 64": [
+0.6555,
+0.6564
+],
+"cca ridge 1 directions 4": [
+0.8277,
+0.8303
+],
+"cca ridge 1 directions 6": [
+0.8991,
+0.9075
+],
+"cca ridge 1 directions 8": [
+0.905,
+0.9099
+],
+"cca ridge 1 directions 12": [
+0.8815,
+0.8827
+],
+"cca ridge 1 directions 16": [
+0.8306,
+0.8381
+],
+"cca ridge 1 directions 32": [
+0.724,
+0.7313
+],
+"cca ridge 1 directions 64": [
+0.6501,
+0.6529
+],
+"cca ridge 10 directions 4": [
+0.8166,
+0.8225
+],
+"cca ridge 10 directions 6": [
+0.8728,
+0.8835
+],
+"cca ridge 10 directions 8": [
+0.8729,
+0.8819
+],
+"cca ridge 10 directions 12": [
+0.8468,
+0.851
+],
+"cca ridge 10 directions 16": [
+0.8004,
+0.8096
+],
+"cca ridge 10 directions 32": [
+0.7007,
+0.7113
+],
+"cca ridge 10 directions 64": [
+0.6291,
+0.631
+],
+"labels photographs 1 rate 0.0003 steps 75": [
+0.6726,
+0.6666
+],
+"labels photographs 1 rate 0.0003 steps 150": [
+0.679,
+0.6696
+],
+"labels photographs 1 rate 0.0003 steps 300": [
+0.6794,
+0.6705
+],
+"labels photographs 1 rate 0.0003 steps 600": [
+0.6801,
+0.6726
+],
+"labels photographs 1 rate 0.001 steps 75": [
+0.6794,
+0.6715
+],
+"labels photographs 1 rate 0.001 steps 150": [
+0.6798,
+0.6706
+],
+"labels photographs 1 rate 0.001 steps 300": [
+0.6808,
+0.6708
+],
+"labels photographs 1 rate 0.001 steps 600": [
+0.6804,
+0.6702
+],
+"labels photographs 1 rate 0.003 steps 75": [
+0.6801,
+0.674
+],
+"labels photographs 1 rate 0.003 steps 150": [
+0.6804,
+0.6745
+],
+"labels photographs 1 rate 0.003 steps 300": [
+0.6801,
+0.6745
+],
+"labels photographs 1 rate 0.003 steps 600": [
+0.6807,
+0.6747
+],
+"labels photographs 1 rate 0.01 steps 75": [
+0.6613,
+0.6625
+],
+"labels photographs 1 rate 0.01 steps 150": [
+0.6613,
+0.6627
+],
+"labels photographs 1 rate 0.01 steps 300": [
+0.6624,
+0.6633
+],
+"labels photographs 1 rate 0.01 steps 600": [
+0.6634,
+0.6627
+],
+"labels photographs 8 rate 0.0003 steps 75": [
+0.7389,
+0.7568
+],
+"labels photographs 8 rate 0.0003 steps 150": [
+0.8234,
+0.853
+],
+"labels photographs 8 rate 0.0003 steps 300": [
+0.8349,
+0.867
+],
+"labels photographs 8 rate 0.0003 steps 600": [
+0.8381,
+0.8705
+],
+"labels photographs 8 rate 0.001 steps 75": [
+0.8187,
+0.8513
+],
+"labels photographs 8 rate 0.001 steps 150": [
+0.8367,
+0.8667
+],
+"labels photographs 8 rate 0.001 steps 300": [
+0.8379,
+0.8685
+],
+"labels photographs 8 rate 0.001 steps 600": [
+0.8392,
+0.8702
+],
+"labels photographs 8 rate 0.003 steps 75": [
+0.8207,
+0.8425
+],
+"labels photographs 8 rate 0.003 steps 150": [
+0.8297,
+0.8693
+],
+"labels photographs 8 rate 0.003 steps 300": [
+0.8341,
+0.8687
+],
+"labels photographs 8 rate 0.003 steps 600": [
+0.8353,
+0.8693
+],
+"labels photographs 8 rate 0.01 steps 75": [
+0.8164,
+0.8227
+],
+"labels photographs 8 rate 0.01 steps 150": [
+0.8286,
+0.8563
+],
+"labels photographs 8 rate 0.01 steps 300": [
+0.8314,
+0.8614
+],
+"labels photographs 8 rate 0.01 steps 600": [
+0.8328,
+0.8621
+]
+}

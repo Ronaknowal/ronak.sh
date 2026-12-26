@@ -1,0 +1,9 @@
+1. 20 % at 5 kHz: 1.5920 uV in all, 1.1257 per resistor, R = 15.38 kOhm, standard value below 15 kOhm
+2. n = 0.75, R_s = 20 kOhm; full 3.00 uV rms; rule 6.21 (2.07 times); cap 2.84 (0.947 times)
+3. 50 MOhm / 6 kOhm = 8333 = 78.4 dB; 120 uV per volt
+4. share 0.4286; arrives 0.60 C; scatter of the difference 0.0778 C; 7.71 times above; finer display 0.0775 C, better by 0.46 %
+5. 30 / 15 = 2.0 with no instrument at all; with the datasheet figure 1.97
+6. floor at least 7.40 uV rms; peak over rms 6.08; if 45 is peak-to-peak (peak 22.5) 3.04; peak-to-peak over peak-to-peak of noise 1.01
+7. 1 pF at 37 C: sqrt(k_B T_K / C) = 65.4 uV; 100 pF: 6.54 uV
+8. rule + amplifier 3.14; datasheet alone 2.40; cap + amplifier 5.22; full sum + amplifier with a leak 3.90 to 5.04, without 2.45 to 4.14; rows at or below 3: 1 of 24
+9. tau = 60 us; corner 2653 Hz; after 60 us 50.6 uV of 80; after 180 us 76.0 uV

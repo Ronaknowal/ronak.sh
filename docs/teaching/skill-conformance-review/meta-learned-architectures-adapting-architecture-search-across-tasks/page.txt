@@ -1,0 +1,523 @@
+Kasia sands and refinishes wooden floors. Before each job she must quote the hours, and she does it with a reckoning sheet: a small form that turns four readings of the room into a number of hours. This week she takes on a kind of job she has never done, stair landings, and her quote book holds only 14 of them. Which reckoning sheet should she use? She could fit one sheet and be done. She could search: there are 28 ways to wire a sheet, and 924 once the settings of the fitting are counted. And she has searched before, for 24 other kinds of job, and kept a record of how every sheet did. What should that record change?In brief, from the measurements on this page. Trying all 28 wirings, 28 fits, beats copying the old winner at every level of likeness between the kinds of job that we tested, as long as the new book holds 10 to 30 jobs. With exactly 10 jobs and kinds of job that are nearly alike, it was no longer clearly ahead. What the old searches buy is a shorter search: the wirings that did well before, tried first, reach the whole search’s result after 16 fits, and after 4 when the kinds of job are nearly alike. If there is time for one fit only, the old winner has a rival that needs no record at all: a sheet that keeps every candidate term and penalises them all. It was better than the old winner unless the kinds of job were nearly alike. And one list on this page shows how a search fools itself: a setting that shortens the quote book makes a longer search end worse.1. A reckoning sheet: its shape and its dialsFor every job Kasia notes four readings: the length L and width W of the room in metres, the number of obstacles K (radiators, thresholds, pipes), and the wear U of the wood from 0 to 1. Afterwards she notes the hours the job took. A reckoning sheet has two places where a term is built from the readings.The first term joins length and width in one of four ways: times, plus, the larger of the two, the smaller of the two.The second term is one of seven: none; the first term times wear; the first term times obstacles; obstacles times wear; length times wear; obstacles plus wear; length plus obstacles.The hours are then a weighted sum of five things: 1, the first term, the second term, K and U. The five weights are fitted to the jobs in the book.The choice of the two terms is the shape of the sheet: its wiring. There are 4 × 7 = 28 shapes. For a network, the same thing is called its architecture: which operations sit where, and what feeds what. AutoML & Neural Architecture Search (NAS) explains search spaces in its section 2, and candidates, operations and cells in its section 4. Our sheet is a very small relative.How small, and what follows from it. A shape here is the wiring of a formula with five fitted weights. It is not a network, and fitting it takes less than a millisecond. The whole space has 28 shapes, so it can be searched completely with 28 fits. A well-known table of network architectures, NAS-Bench-201, holds 15,625, and each of those takes hours to train. So this page can show which mechanisms exist: what a record can hand on, and how a comparison goes wrong. It cannot show how large they are for networks. For that, section 9 quotes published work. We say “shape” for our sheets and “architecture” for the papers’ networks.Two more choices belong to the fitting and not to the wiring. We call them dials.The penalty: how strongly large weights are discouraged (the ridge penalty of Regularization (L1, L2, Elastic Net, Dropout)). Eleven values from 0.0003 to 30.The recency: which share of the newest jobs the fit uses: all, 60% or 30%, and never fewer than 6 jobs. No kind of job drifts in this world, so the oldest jobs are as good as the newest. The dial is there because a careless list of settings would hold it. It is this page’s exhibit of a dial that shortens the check, and every search below is shown with it and without it.That makes 11 × 3 = 33 dial settings. A shape with its dials is a setting, and there are 28 × 33 = 924 of them. A setting has four axes: first term, second term, penalty, recency. The default dials are a penalty of 0.1 and all jobs. They were fixed before the first run that used them.A training, a check and an examOne training is one fit of one setting, together with its check score. The check score is what a search may choose by: fit the sheet without one job, quote that job, note the miss, and do so for every job in turn. (This is leave-one-out, the limiting case of the folds in Cross-Validation & Hyperparameter Tuning.) The training is the unit of cost on this whole page, because for a network it is the expensive part.The exam is 400 fresh jobs of the same kind with their true hours. Nothing is ever chosen by the exam. It only judges what was chosen.We report a lost share. Quoting the average hours of the book for every job is the plain answer that needs no sheet. The best of the 924 settings on the exam is the best this space can do. The lost share says where a chosen setting stands between them:lost share=average−bestchosen−best​Each word stands for an error on the exam: of the chosen setting, of the best of the 924, and of the plain average.Suppose that the plain average misses by 2.5 hours, the best of the 924 by 0.5 and the chosen setting by 0.8. Then the lost share is (0.8 − 0.5) / (2.5 − 0.5) = 0.15. A lost share of 0 is the best of the space, and 1 is no better than the plain average. Reaching 0 needs luck, so the level means little by itself. Differences between two ways of choosing are safe, because both are measured against the same two ends.Kinds of job, the record, and likenessOne kind of job is one task, in the sense of Meta-Learning Problem Formulation: its own true rule and its own 10 to 30 jobs in the book. All kinds of job of one sander form a family. The record is what her searches on the past kinds of job left behind: for each of 24 past kinds of job, the check score of every setting. It holds no exam score, because Kasia could never have known one. New kinds of job are never in the record (Meta-Train / Meta-Test Split says why).We made this world, and the page says so wherever a result only reads back what we built in. The true hours of a kind of job are a weight times a first term, plus a weight times a second term, plus a constant, plus noise of 0.15 to 0.60 hours. The first term is “times” for three kinds of job in four and “plus” for the rest. The second term is the family’s favourite with a fixed probability and any of the six otherwise. We call that probability the likeness ρ and use likeness ρ = 0, 0.5 and 0.9. The weight of the second term can be near zero, so for some kinds of job the second term hardly matters. One world is one family: 24 past and 20 new kinds of job. Final results are means over 20 worlds that were never used while the page was designed.2. A search on one kind of job, and the dial that fools itForget the record for a moment. Kasia has a new kind of job and tries settings at random: 1, 2, 4 and so on up to all 924. After each batch she keeps the setting with the best check score. How good is the kept setting on the exam? The figure shows it for likeness ρ = 0.5.random search over all 924 settingsthe best setting that search had tried (only the exam sees it)random search over the 308 settings fitted on all jobsall 28 shapes at default dialsLook at the grey line with squares. It falls to 0.173 at 64 trainings and then rises, to 0.243 when everything has been tried. The dotted line shows that the search had found better and better settings all along: the best one it had tried was within 0.014 of the best of the space after 128 trainings. So it found good settings and did not keep them.Why not? The white line is the same search with one change: only the 308 settings that are fitted on all jobs. It improves all the way, to 0.040 at 128 trainings. The difference is the recency dial. Two thirds of the 924 settings are fitted, and therefore checked, on 60% or 30% of the book, down to 6 jobs for 5 weights. A check score made from 6 jobs is far noisier than one made from 20. The more such settings a search tries, the more lucky ones it meets, and the best check score among them belongs more and more often to a lucky one. After 32 trainings the kept setting used a shortened book in 61% of cases, after all 924 in 69%, although on the exam it costs almost nothing to insist on all jobs (section 6).A sum shows the size of the effect. Take two settings whose true errors differ by 0.1 hours. Each check score is the true error plus noise. If the noise has a spread of 0.15 hours for both, the worse setting gets the better check score with probabilityΦ(0.152​−0.1​)=Φ(−0.471)=0.32where Φ is the share of a bell curve below a value. Now check on 6 jobs where there were 20. Noise grows roughly with one over the square root of the number of jobs, so the spread becomes 0.15 × √(20/6) = 0.27 hours, and the probability rises to 0.40. With hundreds of candidates and not two, a lucky one is nearly certain. (The sum assumes that the two noises are independent.)A longer search: lost share, mean over 20 worlds, by likeness ρ. Differences with a 95% intervalall 924 settings, 32 trainingslikeness ρ = 00.184likeness ρ = 0.50.190likeness ρ = 0.90.193all 924 settings, all 924 trainingslikeness ρ = 00.215likeness ρ = 0.50.243likeness ρ = 0.90.233all 924: at 924 minus at 32likeness ρ = 0+0.032 [+0.006, +0.057]likeness ρ = 0.5+0.053 [+0.016, +0.089]likeness ρ = 0.9+0.040 [−0.005, +0.085]kept a shortened book, at 32 / at 924likeness ρ = 061% / 72%likeness ρ = 0.561% / 69%likeness ρ = 0.961% / 68%308 all-jobs settings, 32 trainingslikeness ρ = 00.084likeness ρ = 0.50.082likeness ρ = 0.90.079308 all-jobs settings, 128 trainingslikeness ρ = 00.044likeness ρ = 0.50.040likeness ρ = 0.90.044all-jobs: at 128 minus at 32likeness ρ = 0−0.040 [−0.046, −0.034]likeness ρ = 0.5−0.042 [−0.049, −0.035]likeness ρ = 0.9−0.035 [−0.049, −0.022]all 28 shapes at default dials, 28 trainingslikeness ρ = 00.039likeness ρ = 0.50.038likeness ρ = 0.90.041A 95% interval here treats the 20 worlds as a sample and says which mean differences are compatible with it (see Hypothesis Testing & Confidence Intervals); it is a t interval over the paired world means. Where it lies wholly above 0, the longer search ended worse: at likeness ρ = 0 and 0.5. At likeness ρ = 0.9 the interval includes 0, and we say only that the search stopped improving. Without the dial, the longer search is better at every likeness.The last row is the plainest search of all. Leave the dials at their defaults and try all 28 shapes, keeping the one with the best check score. That costs 28 trainings and ends at 0.038, level with the all-jobs search at 308 trainings (−0.001 [−0.005, +0.003]). A check made from 10 to 30 jobs is good enough to choose among 28 shapes. It is not good enough to choose among dial settings that shorten the book. This whole search of the 28 shapes is the rival that everything on this page has to beat. Its dials stayed at the defaults fixed beforehand. Looking along the penalty list afterwards, a penalty of 1 would have done a little better on the final worlds: 0.033 against 0.038 at likeness ρ = 0.5. The default lies in the flat part of that curve, and we kept it.Check: Tuning the dials of a fixed shape sounds harmless. For the plain shape (times, no second term), all 33 dial settings were tried and the best check score kept. Would you expect that to be better or worse than leaving the dials at their defaults?Show the answerWorse, for the reason above: 22 of the 33 dial settings shorten the book. Tuning minus default was +0.067 [+0.053, +0.080] at likeness ρ = 0.5, worse in all 20 worlds. A plain rival should get the better of its two forms, and here that is the default.What a comparison must hold equalThe two lines of the figure differ in one thing, and that is why they can be read. Before one way of searching is called better than another, seven things must be the same for both, or the difference must be named.The space. The same settings, or a named part of them. Padding a space with a foolish dial weakens whoever searches all of it.The budget, counted in trainings, with the cost of the record added when the record was built for the purpose.The check: the same rule and the same number of rows for every candidate. The recency dial broke exactly this.The dials. Either every shape gets its dials searched alike, or none does.The exam. The same for all, and never used to choose.The start. A search with a random order is averaged over several orders; here over ten.What each one is told. Here: the record for some, nothing for others, the exam for nobody.3. One training: the old winner, and a sheet that refuses to chooseNow open the record. The simplest thing it can hand on is one setting: the winner. For every past kind of job, rank the 924 settings by check score; the winner is the setting with the best average rank. (Ranks, so that a kind of job with large errors does not outvote the others. A tie goes to the setting that comes first in the list.) Kasia fits the winner on the new kind of job as it is: one training.It has two rivals that also cost one training and need no record. The first is the plain shape: length times width, no second term, default dials. The second is less obvious. If choosing a shape is the hard part, do not choose: put every candidate term into one sheet, 18 columns in all, and let one penalty keep the weights small. We call it the even soft sheet, with its penalty set to 1 and its columns brought to a common scale. It is ridge regression on all columns, and it learns nothing from the past. (The NAS lesson builds the same idea for networks in its section 7, where an edge carries a mixture of operations. Here a sentence is enough: every column kept, one penalty.)plain shape at default dialsold winner, unchangedeven soft sheetall 28 shapes (28 trainings)One training. Each cell: median of the 20 worlds, and in brackets their mean. Lost shareplain shape, default dialslikeness ρ = 00.242 (0.249)likeness ρ = 0.50.257 (0.243)likeness ρ = 0.90.288 (0.240)old winner, unchangedlikeness ρ = 00.191 (0.191)likeness ρ = 0.50.160 (0.162)likeness ρ = 0.90.068 (0.073)even soft sheetlikeness ρ = 00.117 (0.114)likeness ρ = 0.50.117 (0.119)likeness ρ = 0.90.119 (0.118)for comparison: all 28 shapes (28 trainings)likeness ρ = 00.040 (0.039)likeness ρ = 0.50.031 (0.038)likeness ρ = 0.90.041 (0.041)old winner minus even soft sheetlikeness ρ = 0+0.076 [+0.067, +0.085]likeness ρ = 0.5+0.043 [+0.019, +0.067]likeness ρ = 0.9−0.046 [−0.066, −0.025]all 28 shapes minus old winnerlikeness ρ = 0−0.152 [−0.163, −0.140]likeness ρ = 0.5−0.124 [−0.152, −0.095]likeness ρ = 0.9−0.031 [−0.055, −0.008]all 28 shapes minus even soft sheetlikeness ρ = 0−0.075 [−0.084, −0.067]likeness ρ = 0.5−0.081 [−0.090, −0.071]likeness ρ = 0.9−0.077 [−0.092, −0.062]In the text we quote means, because the intervals are intervals of mean differences. Three things stand in the table.The whole search beats the old winner at every likeness: by −0.152 [−0.163, −0.140] at likeness ρ = 0, by −0.124 [−0.152, −0.095] at 0.5 and by −0.031 [−0.055, −0.008] at 0.9. It was better in 20 of 20, 20 of 20 and 17 of 20 worlds.The even soft sheet beats the old winner at likeness ρ = 0 and 0.5, and loses to it at 0.9. With one training and no record, it is the best answer we found. It is not a better family of sheets: the whole search of 28 shapes beats it by about 0.08 at every likeness.The old winner’s level is something we built. It goes from 0.191 to 0.073 as likeness ρ goes from 0 to 0.9, because likeness ρ is by construction the chance that a new kind of job has the same second term as the others. At likeness ρ = 0 nothing of the family carries. The winner is then “times” with a second term that is merely useful in general. It beats the plain shape, as a roomier sheet would, and the even soft sheet, which knows nothing of the family, beats it in all 20 worlds. By construction, the record of any other sander in this made-up world would name much the same.Should the winner’s dials at least be tuned to the new kind of job? No, and for the reason of section 2: keeping the winner’s shape and trying its 33 dial settings was worse than leaving the winner alone, by +0.082 [+0.059, +0.106] at likeness ρ = 0.5.Deeper: a soft sheet with a learned start. You can go on with section 4 and lose nothing.The even soft sheet treats all 18 columns alike. The published idea for networks goes one step further: learn from past tasks how strong each candidate should be at the start, and adjust that on the new task with a few steps. In our sheet, give column c a strength eac​. For any strengths the five-weight fit becomes a fit of all columns, solved exactly, so only the strengths and the penalty are searched: 19 numbers. Their score is the check score. (In the NAS lesson and in the DARTS paper these numbers are written α. Here ac​, because α is a step size elsewhere on these pages.)Even: all strengths equal. This is the even soft sheet.Learned start: one set of strengths that makes the average check score of the 24 past kinds of job as low as possible, found by 80 slope steps (a slope step moves the numbers a little downhill on the score; how it is taken here is said at the end of this part). Used unchanged on the new kind of job: one training.Adapted: from either start, 3, 10 or 30 slope steps on the new kind of job’s own check score. This is “start well” in the sense of MAML (Model-Agnostic Meta-Learning).Soft sheet, likeness ρ = 0.5, first ten final worlds. Lost share, meanSteps on the new kind of job0from even0.125from the learned start0.088learned start minus even−0.038 [−0.048, −0.027]Steps on the new kind of job3from even0.100from the learned start0.079learned start minus even−0.022 [−0.030, −0.013]Steps on the new kind of job10from even0.084from the learned start0.076learned start minus even−0.008 [−0.017, 0.000]Steps on the new kind of job30from even0.091from the learned start0.080learned start minus even−0.010 [−0.022, +0.001]Used unchanged, the learned start is better than even in all ten worlds, and better than the old winner on the same worlds (−0.075 [−0.102, −0.048]). After ten steps of adapting, the two starts are within 0.03 of each other, the margin we fixed beforehand; the learned start is still ahead, but by less than 0.01. The new kind of job’s own data has nearly caught up. Thirty steps were no better than ten from even (+0.006 [+0.001, +0.012]). And nothing here reaches the whole search of the 28 shapes: the learned start after ten steps is still +0.028 [+0.016, +0.040] behind it.What did the start learn? Averaged over the worlds, it made the column “length times width” strong and the columns built on the larger and the smaller of the two weak. We wrote that down as one rule, with no learning at all, after seeing these results: strength +3.5 for the times column, −3.5 for the six columns built on the larger or the smaller, 0 for the rest. The rule scores 0.102. That is better than even (−0.023 [−0.033, −0.013]) and not quite as good as the learned start (+0.015 [+0.002, +0.027]). So most of what the 19 learned numbers hold is one sentence about this family, and a small rest is not. The same test is applied to learned update rules in Learned Optimizers & Learning to Optimize.A slope step here is taken by trying small changes in 19 directions: 20 fits. With exact slopes a step costs about as much as two or three fits. Ten steps are then 200 fits by trying, or about as many as the whole search of 28 shapes with exact slopes, and they end behind that search. In a space of 28 shapes that settles it. In a space of 15,625 architectures the whole search is not on offer, and that is where such methods are used.End of the deeper part.4. What the record buys: a shorter searchThe record holds more than a winner. It holds, for every shape, how it did on 24 kinds of job. So the shapes can be put in an order: rank the 28 shapes at default dials on each past kind of job, and sort them by average rank. On the new kind of job, try the shapes in that order and keep the best check score. The rival is the same 28 shapes in a random order. After all 28 the two are the same search.shapes in the record’s ordershapes in random orderold winner, unchanged (one training)Shapes at default dials: the record’s order against a random order. Lost share, mean over 20 worldsrecord’s order, 4 shapeslikeness ρ = 00.138likeness ρ = 0.50.101likeness ρ = 0.90.047record’s order, 8 shapeslikeness ρ = 00.101likeness ρ = 0.50.069likeness ρ = 0.90.040record’s order, 16 shapeslikeness ρ = 00.037likeness ρ = 0.50.036likeness ρ = 0.90.040random order, 8 shapeslikeness ρ = 00.151likeness ρ = 0.50.148likeness ρ = 0.90.151random order, 16 shapeslikeness ρ = 00.096likeness ρ = 0.50.094likeness ρ = 0.90.098all 28 shapeslikeness ρ = 00.039likeness ρ = 0.50.038likeness ρ = 0.90.041at 8: record’s order minus random orderlikeness ρ = 0−0.050 [−0.070, −0.030]likeness ρ = 0.5−0.079 [−0.099, −0.059]likeness ρ = 0.9−0.111 [−0.145, −0.078]record’s order at 16 minus all 28likeness ρ = 0−0.001 [−0.004, +0.002]likeness ρ = 0.5−0.002 [−0.005, 0.000]likeness ρ = 0.9−0.001 [−0.004, +0.001]record’s order at 4 minus all 28likeness ρ = 0+0.100 [+0.081, +0.118]likeness ρ = 0.5+0.063 [+0.042, +0.084]likeness ρ = 0.9+0.006 [−0.003, +0.014]At 8 trainings the record’s order is ahead of a random order at every likeness. At 16 it is as good as the whole search: the whole interval of the difference lies inside ±0.02, the margin we fixed beforehand. At likeness ρ = 0.9 that is already true at 4. So the record buys speed, not quality: the same end result for 16 trainings where the whole search needs 28, and for 4 when the kinds of job are nearly alike. The end result itself is the whole search’s, and no record is needed to reach it.Why does an order carry over at all? Because shapes that are bad on one kind of job tend to be bad on another. A common measure of such agreement is Kendall’s tau. Take every pair of shapes and ask whether the two kinds of job put that pair in the same order. Kendall’s tau is the number of pairs in the same order, minus the number in the opposite order, divided by the number of pairs. Four shapes ranked 1, 2, 3, 4 on one kind of job and 2, 1, 3, 4 on another make six pairs, five in the same order and one opposite: (5 − 1) / 6 = 0.67. It is 1 for the same order and about 0 for unrelated orders.Kendall’s tau has a blind spot that matters here. Between two past kinds of job its median was 0.26, 0.28 and 0.35 for likeness ρ = 0, 0.5 and 0.9: a modest rise. Yet the old winner’s shape was the truly best shape of a new kind of job in 56, 83 and 224 of 400 cases: four times as often. A likely reason, which section 9 shows on published tables of networks: most pairs of shapes contain a bad shape that is bad everywhere, and those pairs fill the count. Whether the best shapes agree is a separate question, and it is the one that decides whether a winner can be copied.Rank the shapes, not the settings. One could also sort all 924 settings by average rank and try them in order. That list did worse: after 16 trainings it was +0.071 [+0.040, +0.101] behind the order of shapes at likeness ρ = 0.5. Its head is one shape repeated with neighbouring penalties (the first six entries, in the first final world), so its first tries are near-copies. AutoML as Meta-Learning meets the same fault with settings on datasets and repairs it with a list whose members cover for each other. It also owns defaults, such lists and the keeping of a record, which it calls a logbook; one fit is a try there, and the lost share is its regret taken as a share. We do not repeat them.What happens at other budgets, with a thinner or a thicker book? The lab holds every measured combination. “Record’s order” and “random order” are the shapes at default dials; “308 all-jobs” and “all 924” are the two random searches of section 2. The buttons give the likeness ρ and, after the dot, the number of jobs in every new book where it was fixed at 10 or 120. The levels of the two one-training answers stand in the key. The lab opens at 8 trainings and likeness ρ = 0.5. Move the slider to 28 and the two orders of shapes meet. Then choose “0.9 · 10” and look where the old winner stands.record’s orderrandom order308 all-jobsall 924old winner 0.162even soft sheet 0.119Trainings 924Likeness · jobs00.50.90.5 · 100.9 · 100.5 · 120At 924: record’s order 0.038, random order 0.038, all-jobs 0.039, all 924 0.243.5. If you cannot tell how alike the kinds of job areThe old winner is good when the kinds of job are nearly alike and poor when they are not. Kasia does not know which holds for stair landings. Can the record tell her? One can leave out one past kind of job, find the winner of the other 23, and ask where that winner stands on the left-out one: the share of settings with a better check score. Averaged over a world, that share was 0.18 (0.12 to 0.37) at likeness ρ = 0, 0.15 (0.08 to 0.23) at 0.5 and 0.08 (0.03 to 0.15) at 0.9; the brackets give the lowest and highest world. The averages are in order. The ranges overlap, so one world’s number does not say which likeness it has. It is a weak hint.The better advice needs no such label. Fit the winner first, then go on searching, and keep the best check score. In our runs: the winner, then random settings fitted on all jobs, 16 trainings in all.Winner first, then search: 16 trainings. Lost share, mean over 20 worlds; differences with a 95% intervalwinner first, then random all-jobs settingslikeness ρ = 00.116likeness ρ = 0.50.100likeness ρ = 0.90.052minus the old winner alonelikeness ρ = 0−0.074 [−0.082, −0.066]likeness ρ = 0.5−0.062 [−0.079, −0.045]likeness ρ = 0.9−0.021 [−0.038, −0.004]minus random all-jobs settings alone, 16likeness ρ = 0−0.011 [−0.018, −0.004]likeness ρ = 0.5−0.023 [−0.034, −0.012]likeness ρ = 0.9−0.071 [−0.092, −0.049]for comparison: shapes in the record’s order, 16likeness ρ = 00.037likeness ρ = 0.50.036likeness ρ = 0.90.040for comparison: all 28 shapes, no record, 28 trainingslikeness ρ = 00.039likeness ρ = 0.50.038likeness ρ = 0.90.041for comparison: even soft sheet, no record, 1 traininglikeness ρ = 00.114likeness ρ = 0.50.119likeness ρ = 0.90.118At every likeness the hedge is no worse than either of its parts: the upper end of every interval is below +0.02. It costs nothing to start with the winner when the record is good. The comparison rows show that the order of shapes is the stronger use of the same record: at 16 trainings it is as good as the whole search of the 28 shapes (section 4), while the hedge’s mean stays above the whole search’s at every likeness. The whole search needs no record at all, and for a single training the even soft sheet beats the old winner unless the kinds of job are nearly alike. The order of shapes is a hedge too: its first shape was the winner’s shape in 47 of the 60 worlds. A warning comes from section 7: with a record of one past kind of job the winner was so poor that starting with it did harm.6. Search the shapes again, leave the dialsA record can hand on a third thing: which axis of a setting is worth searching again. There are two ways to ask it, and they are easy to confuse.The share of the variance: how much of the spread of the scores belongs to this axis. Average the scores over the other axes, and compare the spread of those averages with the spread of all scores.The price of fixing: hold the axis at the record’s favourite value, search everything else, and see how much lost share that costs.A table with two dials, A and B, two values each and two kinds of job shows the difference. Errors in hours; the plain average misses by 11 on the first kind of job.Two dials on two kinds of job: errors in hoursfirst kind of joba1, b11a1, b22a2, b19a2, b210second kind of joba1, b13a1, b21a2, b111a2, b29On the first kind of job the mean is 5.5 and the variance 16.25. Dial A’s two averages are 1.5 and 9.5, with variance 16: a share of 16 / 16.25 = 0.985. Dial B’s averages are 5 and 6: a share of 0.015. So A “matters” and B does not? The record’s favourite, by mean over both kinds of job, is a1 with b2 (1.5). Fix A at a1: the best cell is still reachable on both kinds of job, so the price is 0. Fix B at b2: on the first kind of job the best reachable error is 2 where 1 was possible, a price of (2 − 1) / (11 − 1) = 0.1; on the second it is 0. The variance share says that a wrong A is a disaster. The price says that B’s best value moves. Only the second tells you what to search again.share of the variance (in the record)price of fixing it at the winner’s value (lost share)In the record at likeness ρ = 0.5, the first term has the largest share of the variance, 0.25, and the second term a small one, 0.08. On the exams of the new kinds of job, fixing the second term costs most, 0.098; fixing the penalty or the recency costs 0.011 and 0.005. This disagreement is built. We made the first term “times” for most kinds of job and let the second term vary, and the price of the second term falls from 0.138 at likeness ρ = 0 to 0.016 at 0.9 exactly as constructed. In published data on real datasets the two measures agreed: van Rijn and Hutter ranked the dials of three kinds of model by variance share, and their check, a search with one dial left at a default, found the highly ranked dials to be the costly ones. So take the two measures as two questions, and ask the second one before deciding what to search.Two cautions belong to the price. It must be measured in the same unit for every axis; here lost share on the exam. And when it is read off a record of noisy check scores, it flatters any axis that adds noise, because a search over more noisy candidates always finds a lower check score. The recency dial is such an axis.The decision that follows is the one this page has been making all along. Search the shapes and leave the dials at their defaults, or keep the winner’s shape and search its 33 dial settings? All 28 shapes minus the winner’s shape with tuned dials: −0.221 [−0.243, −0.198], −0.206 [−0.244, −0.169] and −0.092 [−0.125, −0.059] for likeness ρ = 0, 0.5 and 0.9. Search the shapes.7. The billThe record that mattered is small: 28 shapes at default dials on 24 past kinds of job, 24 × 28 = 672 trainings. What does it save? With the record, a new kind of job needs as many trainings as the record’s order takes to be as good as the whole search (inside ±0.02): 16 at likeness ρ = 0 and 0.5, 4 at 0.9. Without it, 28. So the saving is 12 or 24 trainings on every new kind of job, and a record built for the purpose breaks even after28−16672​=56or28−4672​=28new kinds of job. If the 24 searches had to be run anyway, because those jobs needed their own reckoning sheets, the record is free and the saving starts with the first new kind of job. And where a rival never reaches the quality of the method, no number of new tasks pays the record back; that case does not arise here, since the whole search always gets there.The lab adds up both bills for any number of future kinds of job. “Free” means that the record exists anyway.whole searchthe recordrecord’s orderFuture kinds of job 120Likeness00.50.9The recordbuilt for thisfreeWhole search 3360, with the record 480 trainings: the record is ahead.How many past kinds of job must the record hold? We cut it down to 1, 3, 6 and 12 on ten worlds and asked the question of section 4 again: eight shapes in the record’s order minus eight in random order.one worldmedian of the ten worldsUpward: lost share after eight shapes in the record’s order, minus the same after eight shapes in random order. Below 0 the record helped.Size of the record, likeness ρ = 0.5, ten worlds. Lost sharePast kinds of job1old winner, unchanged0.528record’s order at 8 minus random order at 8−0.049 [−0.097, −0.001]worlds where the record helped8 of 10Past kinds of job3old winner, unchanged0.221record’s order at 8 minus random order at 8−0.072 [−0.111, −0.033]worlds where the record helped9 of 10Past kinds of job6old winner, unchanged0.147record’s order at 8 minus random order at 8−0.082 [−0.112, −0.052]worlds where the record helped10 of 10Past kinds of job12old winner, unchanged0.155record’s order at 8 minus random order at 8−0.074 [−0.118, −0.029]worlds where the record helped9 of 10Past kinds of job24old winner, unchanged0.162record’s order at 8 minus random order at 8−0.086 [−0.117, −0.054]worlds where the record helped10 of 10The order helps from the smallest record on, though with one past kind of job the interval nearly reaches 0 and two worlds went the other way. We claim no threshold: ten worlds are too few for one, and Meta-Learning at Scale & Scaling Laws shows what a threshold claim needs. The winner is another matter. From a record of one kind of job it scored 0.528, far worse than the plain shape: in 9 of the 10 worlds that winner was a setting with a shortened book, the lucky kind of section 2. Copying a winner needs a record of some size; six past kinds of job were about enough here.8. Thin books, thick books, and what the first plan showedDoes the picture change with the size of the new book? We ran the same arms with exactly 10 jobs in every new kind of job, and with 120.Other sizes of the new book. Lost share, mean over 20 worlds; differences with a 95% intervalold winner, unchanged10 jobs, likeness ρ = 0.50.19910 jobs, likeness ρ = 0.90.078120 jobs, likeness ρ = 0.50.131even soft sheet10 jobs, likeness ρ = 0.50.17110 jobs, likeness ρ = 0.90.170120 jobs, likeness ρ = 0.50.030record’s order, 8 shapes10 jobs, likeness ρ = 0.50.10210 jobs, likeness ρ = 0.90.060120 jobs, likeness ρ = 0.50.037all 28 shapes10 jobs, likeness ρ = 0.50.07210 jobs, likeness ρ = 0.90.066120 jobs, likeness ρ = 0.50.006all 924 settings, all tried10 jobs, likeness ρ = 0.50.30710 jobs, likeness ρ = 0.90.287120 jobs, likeness ρ = 0.50.016all 28 shapes minus old winner10 jobs, likeness ρ = 0.5−0.127 [−0.162, −0.091]10 jobs, likeness ρ = 0.9−0.012 [−0.030, +0.006]120 jobs, likeness ρ = 0.5−0.125 [−0.147, −0.103]old winner minus even soft sheet10 jobs, likeness ρ = 0.5+0.028 [+0.002, +0.054]10 jobs, likeness ρ = 0.9−0.092 [−0.108, −0.077]120 jobs, likeness ρ = 0.5+0.101 [+0.078, +0.123]all 924: at 924 minus at 3210 jobs, likeness ρ = 0.5+0.037 [−0.009, +0.083]10 jobs, likeness ρ = 0.9+0.037 [−0.023, +0.098]120 jobs, likeness ρ = 0.5−0.037 [−0.043, −0.031]With 10 jobs nearly everything is worse, and the order of the arms stays, with one exception. At likeness ρ = 0.9 and 10 jobs, the whole search no longer beats the old winner: the interval includes 0. When the kinds of job are nearly alike and the new book is very thin, the old winner is not clearly worse than the whole search, and it costs one training. With 120 jobs the whole search is within 0.006 of the best of the space, the even soft sheet is close behind, and the old winner is far off. Even the search of all 924 settings now improves to the end: the shortest window is 36 jobs, and the dial has lost its teeth.What the first plan for this page comparedThe first plan compared the old winner with one rival: random search over all 924 settings, recency dial included. On the ten worlds used for designing the page, at likeness ρ = 0.5, the winner stood at 0.133 and that search at 0.209 after 16 trainings and 0.218 after 128. The plan’s conclusion was that a copied winner beats a fresh search at every budget, because the new book is too thin to choose by. Taking the recency dial out of the search showed the true cause. On the same ten worlds, the search over all-jobs settings reached 0.075 at 32 trainings and passed the winner. The final worlds say the same: old winner minus the 924-search at 16 trainings −0.060 [−0.087, −0.034], old winner minus the all-jobs search at 32 trainings +0.080 [+0.055, +0.105]. The first comparison was won against a rival that had been weakened by its own space. That is item 1 of the list in section 2, learned the slow way.What carries over, and whenWhat a record of past searches hands onYou have28 trainings or moreDo thissearch all 28 shapes at default dials; no record neededWhat we measured (lost share, likeness ρ = 0.5 unless said)0.038; beats the old winner at every likeness with 10 to 30 jobsWhat stays opena space too large to search wholeYou havea record and 8 to 16 trainingsDo thistry the shapes in the record’s orderWhat we measured (lost share, likeness ρ = 0.5 unless said)0.069 at 8 and 0.036 at 16, against 0.148 and 0.094 in random orderWhat stays opena record of fewer than six past kinds of jobYou haveone training, no recordDo thisthe even soft sheet: every column, one penaltyWhat we measured (lost share, likeness ρ = 0.5 unless said)0.119, against 0.243 for the plain shapeWhat stays openwhether keeping every candidate is affordable for a networkYou haveone training and a recordDo thisthe old winner, if the kinds of job are nearly alikeWhat we measured (lost share, likeness ρ = 0.5 unless said)0.073 at likeness ρ = 0.9, 0.162 at 0.5 and 0.191 at 0, against 0.119 for the even soft sheetWhat stays openlikeness cannot be read off one recordYou havedoubt about likenessDo thiswinner first, then search, keep the best check scoreWhat we measured (lost share, likeness ρ = 0.5 unless said)0.100 at 16 trainings; never clearly worse than either partWhat stays opena winner from a very small recordYou havea list of dial settingsDo thisdrop any dial that shortens the check; search shapes before dialsWhat we measured (lost share, likeness ρ = 0.5 unless said)searching all 924 ended at 0.243, the 308 all-jobs settings at 0.039What stays opena world in which jobs do driftBack to the stair landings. Kasia has 14 jobs in the book, 924 possible settings and a record of 24 kinds of job. If she has time for 28 fits, she tries all 28 shapes at default dials and needs no record. If she has time for fewer, she tries the shapes in the record’s order and stops after 8 or 16. If she has time for one, she fits the sheet that keeps every term, unless she knows that stair landings are much like her other work; then she copies the old winner. She does not let a search loose on dial settings that shorten her book. All of this comes from one small made-up world of five-weight sheets.9. Deeper: what the papers reportThe measurements above are ours and belong to a toy. Here is what published work on real network architectures found, each with its own conditions. We ran none of it.Copying the best architecture of other tasks lost to a modest fresh search. TransNAS-Bench-101 (Duan and colleagues, 2021) trained the same architectures on seven vision tasks. On its cell-level space, a random search of 50 architectures reached the 97.91st percentile on average. Taking, for each task, the best architecture of the other six reached the 77.17th. The authors conclude that such direct transfer does “significantly worse than random search”. Their check is a full training on a large set of images, so it is clean, and their tasks range from classifying objects to translating images. Both there and here, a modest fresh search beats copying.A transferred search policy could do harm; a transferred starting population did not help. In the same table, a policy pretrained on one task and then adapted ended at the 94.94th percentile, below the same policy trained from scratch at 98.07. An evolutionary search started from the ten best architectures of another task reached 99.02 against 99.06 from scratch. CATCH, which adds a task encoder and an evaluator to the policy, reached 98.45.Agreement over all architectures hides disagreement among the best. The same paper reports Spearman rank correlations between tasks from 0.817 down to 0.429 on one space, and says that they fall fast when only the better half of the networks is kept. NAS-Bench-201 (Dong and Yang, 2020) reports the correlation of accuracies between its datasets: 0.968 between the validation sets of CIFAR-10 and CIFAR-100 over all 15,625 architectures, and 0.587 among those above 93% accuracy; for CIFAR-10 and ImageNet-16-120, 0.827 and 0.563. This is the blind spot of section 4, measured on networks.Random sampling is a hard rival, and a seed can reorder the candidates. Yang, Esperança and Carlucci (2020) compared eight search methods on five datasets with the average of randomly sampled architectures from each method’s own space. The relative improvement ranged from −3.44% to +2.87%. They also trained 32 architectures twice with different seeds: Kendall’s tau between the two rankings was 0.48. Their conclusion for comparisons matches section 2: space and training protocol must be equal before a search method is credited.A learned start for the architecture. MetaNAS (Elsken and colleagues, 2020) proposes to learn a meta-architecture together with meta-weights across tasks and to adapt the architecture to a new task in a few steps of the task optimizer; the authors report strong results on standard few-shot benchmarks. We read its abstract only and quote no number from it. Our soft sheet with a learned start is that idea at the size of a formula.Run it yourselfThe first program holds the world, the 924 settings and every way of choosing; the second the soft sheet with a learned start. All final worlds take about three minutes of processor time, and their results lie beside the programs, so make_results.py can rebuild every table at once. The README lists the files, and this page says where each number comes from and what was tried for each way of choosing.pythonmeta_arch.pyCopyDownload"""Kasia's quote book: what a record of past searches hands on to a new kind of job.
+
+One job has four readings (length L, width W, obstacles K, wear U) and an answer in hours.
+One kind of job is one task. A SHAPE is the wiring of a reckoning sheet with two nodes:
+  first term : L and W joined by times, plus, the larger or the smaller      (4 choices)
+  second term: none, or one of six extra terms                                (7 choices)
+Hours are a weighted sum of 1, first term, second term, K and U; the five weights are
+fitted by ridge to the task's own jobs. DIALS belong to the fitting: the penalty (11
+values) and the share of the newest jobs fitted on (all, 60%, 30%; never fewer than 6).
+A SETTING is a shape with its dials: 28 x 33 = 924. One TRAINING is one fit with its
+check score (leave-one-out error on the task's own jobs). The EXAM is 400 fresh jobs with
+noise-free hours; nothing is ever chosen by it.
+
+A world is one family of kinds of job: 24 past tasks and 20 new ones. The RECORD holds the
+check score of every setting on every past task (never an exam score).
+
+Lost share = (exam error of the kept setting - lowest exam error of the 924)
+           / (exam error of quoting the task's average hours - lowest exam error of the 924).
+0 is the best of the space, 1 is the plain average.
+
+Run:  python -I -B meta_arch.py <likeness> <out-folder> <world> [<world> ...]
+Switches (environment): NEWJOBS=<n> jobs in every new task; KEEP_PAST=<n> past tasks kept.
+NumPy only, one thread.
+"""
+import json
+import os
+import sys
+import time
+
+import numpy as np
+
+FIRSTS = ["times", "plus", "larger", "smaller"]
+SECONDS = [
+    ("none", "zero", "zero", "plus"),
+    ("first x wear", "n1", "U", "times"),
+    ("first x obstacles", "n1", "K", "times"),
+    ("obstacles x wear", "K", "U", "times"),
+    ("length x wear", "L", "U", "times"),
+    ("obstacles + wear", "K", "U", "plus"),
+    ("length + obstacles", "L", "K", "plus"),
+]
+PENALTIES = [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
+RECENT = [1.0, 0.6, 0.3]
+AXES = ("first term", "second term", "penalty", "recency")
+SIZES = (len(FIRSTS), len(SECONDS), len(PENALTIES), len(RECENT))
+N_SHAPES = len(FIRSTS) * len(SECONDS)
+N_DIALS = len(PENALTIES) * len(RECENT)
+N_SETTINGS = N_SHAPES * N_DIALS
+PLAIN = (0, 0)                      # times, no second term: fixed before the first pilot
+DEFAULT_PENALTY = 5                 # 0.1
+DEFAULT_RECENT = 0                  # all jobs
+TRUE_SECONDS = list(range(1, len(SECONDS)))
+ORDERS = 10                         # random orders averaged for every search with a random order
+SOFT_PENALTIES = [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0]
+BUDGETS = [1, 2, 4, 8, 16, 28, 32, 64, 128, 256, 308, 512, 924]
+
+NEWJOBS = int(os.environ.get("NEWJOBS", "0"))
+KEEP_PAST = int(os.environ.get("KEEP_PAST", "24"))
+
+
+def apply_op(a, b, op):
+    if op == "times":
+        return a * b
+    if op == "plus":
+        return a + b
+    if op == "larger":
+        return np.maximum(a, b)
+    return np.minimum(a, b)
+
+
+def node_columns(readings, first_index, second_index):
+    L, W, K, U = readings.T
+    n1 = apply_op(L, W, FIRSTS[first_index])
+    _, left, right, op = SECONDS[second_index]
+    pool = {"n1": n1, "L": L, "W": W, "K": K, "U": U, "zero": np.zeros_like(L)}
+    n2 = apply_op(pool[left], pool[right], op)
+    return np.column_stack([np.ones_like(L), n1, n2, K, U])
+
+
+def draw_readings(rng, n):
+    return np.column_stack([rng.uniform(2.5, 9.0, n), rng.uniform(2.0, 6.0, n),
+                            rng.integers(0, 7, n).astype(float), rng.uniform(0.0, 1.0, n)])
+
+
+def draw_task(rng, likeness, favourite_second, n_override=0):
+    """One kind of job: its true rule, its jobs in the book, and its exam."""
+    main = "times" if rng.random() < 0.75 else "plus"
+    second_index = favourite_second if rng.random() < likeness else int(rng.choice(TRUE_SECONDS))
+    second = SECONDS[second_index]
+    a = rng.uniform(0.12, 0.30) if main == "times" else rng.uniform(0.5, 1.2)
+    b = rng.uniform(0.0, 1.6) * (1.0 if rng.random() < 0.8 else -1.0)
+    c = rng.uniform(0.5, 2.5)
+    noise = rng.uniform(0.15, 0.60)
+    n_jobs = int(rng.choice([10, 14, 20, 30]))
+    n_jobs = n_override or n_jobs
+
+    def truth(readings):
+        L, W, K, U = readings.T
+        pool = {"n1": apply_op(L, W, main), "L": L, "W": W, "K": K, "U": U,
+                "zero": np.zeros_like(L)}
+        _, left, right, op = second
+        return a * pool["n1"] + b * apply_op(pool[left], pool[right], op) + c
+
+    book_x = draw_readings(rng, n_jobs)
+    exam_x = draw_readings(rng, 400)
+    return {"main": main, "second_index": second_index, "n_jobs": n_jobs, "book_x": book_x,
+            "book_y": truth(book_x) + rng.normal(0.0, noise, n_jobs),
+            "exam_x": exam_x, "exam_y": truth(exam_x)}
+
+
+_PEN = np.zeros((len(PENALTIES), 5, 5))
+for _i, _lam in enumerate(PENALTIES):
+    _PEN[_i] = _lam * np.eye(5)
+    _PEN[_i, 0, 0] = 0.0
+
+
+def score_task(task):
+    """Check score and exam error of all 924 settings, shaped (first, second, penalty, recency)."""
+    check = np.empty(SIZES)
+    exam = np.empty(SIZES)
+    for j in range(len(FIRSTS)):
+        for s in range(len(SECONDS)):
+            book_cols = node_columns(task["book_x"], j, s)
+            exam_cols = node_columns(task["exam_x"], j, s)
+            for ri, share in enumerate(RECENT):
+                keep = max(6, int(round(share * task["n_jobs"])))
+                X, y = book_cols[-keep:], task["book_y"][-keep:]
+                inverse = np.linalg.inv((X.T @ X)[None] + _PEN)
+                hat = np.einsum("ij,ljk,ik->li", X, inverse, X)
+                beta = inverse @ (X.T @ y)
+                left_out = (y[None] - beta @ X.T) / np.clip(1.0 - hat, 1e-6, None)
+                check[j, s, :, ri] = np.sqrt(np.mean(left_out ** 2, axis=1))
+                exam[j, s, :, ri] = np.sqrt(np.mean((task["exam_y"][None] - beta @ exam_cols.T) ** 2, axis=1))
+    return check, exam
+
+
+# ------------------------------------------------------------------ the soft sheet
+def candidate_columns(readings):
+    """All 18 candidate columns at once: 4 first terms, 8 products, 4 other second terms, K, U."""
+    L, W, K, U = readings.T
+    firsts = [apply_op(L, W, op) for op in FIRSTS]
+    cols = list(firsts)
+    for n1 in firsts:
+        cols += [n1 * U, n1 * K]
+    cols += [K * U, L * U, K + U, L + K, K, U]
+    return np.column_stack(cols)
+
+
+_REFERENCE = candidate_columns(draw_readings(np.random.default_rng(12345), 20000))
+COLUMN_MEAN, COLUMN_SCALE = _REFERENCE.mean(axis=0), _REFERENCE.std(axis=0)
+
+
+def soft_design(readings):
+    Z = (candidate_columns(readings) - COLUMN_MEAN) / COLUMN_SCALE
+    return np.column_stack([np.ones(len(Z)), Z])
+
+
+def even_soft_sheet(task):
+    """Every column kept under one penalty. Returns exam error at penalty 1, exam error at the
+    penalty with the best check score, and the index of that penalty."""
+    X, y = soft_design(task["book_x"]), task["book_y"]
+    exam_X = soft_design(task["exam_x"])
+    checks, exams = [], []
+    for lam in SOFT_PENALTIES:
+        penalty = lam * np.eye(X.shape[1])
+        penalty[0, 0] = 0.0
+        inverse = np.linalg.inv(X.T @ X + penalty)
+        hat = np.einsum("ij,jk,ik->i", X, inverse, X)
+        beta = inverse @ (X.T @ y)
+        checks.append(float(np.sqrt(np.mean(((y - X @ beta) / np.clip(1.0 - hat, 1e-6, None)) ** 2))))
+        exams.append(float(np.sqrt(np.mean((task["exam_y"] - exam_X @ beta) ** 2))))
+    pick = int(np.argmin(checks))
+    return exams[SOFT_PENALTIES.index(1.0)], exams[pick], pick, exams
+
+
+# ------------------------------------------------------------------ helpers
+def pool_of(fixed):
+    """Flat indices of the settings that agree with `fixed` (axis -> value index)."""
+    grid = np.indices(SIZES)
+    keep = np.ones(SIZES, dtype=bool)
+    for axis, value in fixed.items():
+        keep &= grid[axis] == value
+    return np.flatnonzero(keep.reshape(-1))
+
+
+def mean_ranks(tables):
+    """Sum of ranks over tasks (rank 0 = lowest check score). Ties: the earlier index first."""
+    total = np.zeros(tables[0].size)
+    for table in tables:
+        rank = np.empty(table.size)
+        rank[np.argsort(table.reshape(-1), kind="stable")] = np.arange(table.size)
+        total += rank
+    return total
+
+
+def variance_shares(table):
+    total = table.var()
+    return np.array([table.mean(axis=tuple(i for i in range(4) if i != axis)).var() / total
+                     for axis in range(4)])
+
+
+def kendall(a, b):
+    n = len(a)
+    upper = np.triu_indices(n, 1)
+    sign = (np.sign(a[:, None] - a[None, :]) * np.sign(b[:, None] - b[None, :]))[upper]
+    return float(((sign > 0).sum() - (sign < 0).sum()) / (0.5 * n * (n - 1)))
+
+
+ALL_JOBS = pool_of({3: DEFAULT_RECENT})                                   # 308 settings
+DEFAULT_SHAPES = pool_of({2: DEFAULT_PENALTY, 3: DEFAULT_RECENT})          # 28 settings, one per shape
+PLAIN_DEFAULT = int(pool_of({0: PLAIN[0], 1: PLAIN[1], 2: DEFAULT_PENALTY, 3: DEFAULT_RECENT})[0])
+RECENCY_OF = np.indices(SIZES)[3].reshape(-1)
+
+
+def run_world(likeness, world):
+    rng = np.random.default_rng(world)
+    favourite = int(rng.choice(TRUE_SECONDS))
+    past = [draw_task(rng, likeness, favourite) for _ in range(24)]
+    new = [draw_task(rng, likeness, favourite, NEWJOBS) for _ in range(20)]
+    past = past[:KEEP_PAST]
+
+    # ---- the record: check scores only
+    record = [score_task(task)[0] for task in past]
+    rank_all = mean_ranks(record)
+    order_924 = np.argsort(rank_all, kind="stable")
+    winner = int(order_924[0])
+    winner_cell = np.unravel_index(winner, SIZES)
+    rank_all_jobs = mean_ranks([t.reshape(-1)[ALL_JOBS] for t in record])
+    good_quarter_924 = order_924[: N_SETTINGS // 4]
+    good_quarter_all_jobs = ALL_JOBS[np.argsort(rank_all_jobs, kind="stable")[: len(ALL_JOBS) // 4]]
+    rank_shapes = mean_ranks([t.reshape(-1)[DEFAULT_SHAPES] for t in record])
+    shapes_record_order = DEFAULT_SHAPES[np.argsort(rank_shapes, kind="stable")]
+    winner_shape_pool = pool_of({0: int(winner_cell[0]), 1: int(winner_cell[1])})
+    plain_pool = pool_of({0: PLAIN[0], 1: PLAIN[1]})
+    shares = np.mean([variance_shares(t) for t in record], axis=0)
+    shape_scores = [t.reshape(N_SHAPES, N_DIALS).min(axis=1) for t in record]
+    taus = [kendall(shape_scores[i], shape_scores[j])
+            for i in range(len(record)) for j in range(i + 1, len(record))]
+    # leave one past task out: where does the others' winner stand on its check? (0 = best)
+    hint = []
+    if len(record) > 1:
+        for i, table in enumerate(record):
+            others = mean_ranks([t for k, t in enumerate(record) if k != i])
+            w = int(np.argmin(others))
+            hint.append(float((table.reshape(-1) < table.reshape(-1)[w]).mean()))
+
+    arms = {}
+
+    def add(name, budget, value):
+        arms.setdefault(name, {}).setdefault(budget, []).append(value)
+
+    shortened = {b: [] for b in BUDGETS}
+    price = np.zeros(4)
+    along_penalty_default = np.zeros(len(PENALTIES))
+    soft_along = np.zeros(len(SOFT_PENALTIES))
+    soft_picks = np.zeros(len(SOFT_PENALTIES), int)
+    best_shape_hits_winner = 0
+    best_shape_hits_search = 0
+    for task_index, task in enumerate(new):
+        check, exam = score_task(task)
+        check_flat, exam_flat = check.reshape(-1), exam.reshape(-1)
+        best_of_space = float(exam_flat.min())
+        plain_average = float(np.sqrt(np.mean((task["exam_y"] - task["book_y"].mean()) ** 2)))
+        span = max(plain_average - best_of_space, 1e-9)
+
+        def lost(index):
+            return (float(exam_flat[index]) - best_of_space) / span
+
+        def keep_best(indices):
+            return int(indices[int(np.argmin(check_flat[indices]))])
+
+        # one training
+        add("winner unchanged", 1, lost(winner))
+        add("plain shape, default dials", 1, lost(PLAIN_DEFAULT))
+        soft_one, soft_tuned, soft_pick, soft_exams = even_soft_sheet(task)
+        add("even soft sheet, penalty 1", 1, (soft_one - best_of_space) / span)
+        add("even soft sheet, penalty tuned", len(SOFT_PENALTIES), (soft_tuned - best_of_space) / span)
+        soft_picks[soft_pick] += 1
+        soft_along += (np.array(soft_exams) - best_of_space) / span
+        # fixed lists
+        add("plain shape, 33 dial settings", N_DIALS, lost(keep_best(plain_pool)))
+        add("winner's shape, 33 dial settings", N_DIALS, lost(keep_best(winner_shape_pool)))
+        kept_shape = keep_best(DEFAULT_SHAPES)
+        add("all 28 shapes, default dials", N_SHAPES, lost(kept_shape))
+        true_best_shape = int(np.argmin(exam_flat[DEFAULT_SHAPES]))
+        best_shape_hits_search += int(DEFAULT_SHAPES[true_best_shape] == kept_shape)
+        best_shape_hits_winner += int(DEFAULT_SHAPES[true_best_shape] ==
+                                      pool_of({0: int(winner_cell[0]), 1: int(winner_cell[1]),
+                                               2: DEFAULT_PENALTY, 3: DEFAULT_RECENT})[0])
+        for li in range(len(PENALTIES)):
+            pool = pool_of({2: li, 3: DEFAULT_RECENT})
+            along_penalty_default[li] += lost(keep_best(pool))
+        # price of fixing each axis at the winner's value, the rest searched by the exam (same unit)
+        for axis in range(4):
+            price[axis] += (float(exam_flat[pool_of({axis: int(winner_cell[axis])})].min()) - best_of_space) / span
+
+        draw = np.random.default_rng(900_000 + world * 131 + task_index)
+        orders_924 = [draw.permutation(N_SETTINGS) for _ in range(ORDERS)]
+        orders_all = [draw.permutation(ALL_JOBS) for _ in range(ORDERS)]
+        orders_shapes = [draw.permutation(DEFAULT_SHAPES) for _ in range(ORDERS)]
+        orders_q924 = [draw.permutation(good_quarter_924) for _ in range(ORDERS)]
+        orders_qall = [draw.permutation(good_quarter_all_jobs) for _ in range(ORDERS)]
+        orders_winner_first = [np.concatenate([[winner], p[p != winner]]) for p in orders_all]
+        searches = (("random search, all 924", orders_924),
+                    ("random search, all-jobs settings", orders_all),
+                    ("shapes in random order, default dials", orders_shapes),
+                    ("random in the good quarter of the 924", orders_q924),
+                    ("random in the good quarter, all-jobs settings", orders_qall),
+                    ("winner first, then random all-jobs settings", orders_winner_first),
+                    ("ranked order of the 924", [order_924]),
+                    ("shapes in the record's order, default dials", [shapes_record_order]))
+        for budget in BUDGETS:
+            for name, orders in searches:
+                if budget > len(orders[0]):
+                    continue
+                kept = [keep_best(order[:budget]) for order in orders]
+                add(name, budget, float(np.mean([lost(k) for k in kept])))
+                if name == "random search, all 924":
+                    shortened[budget].append(float(np.mean([RECENCY_OF[k] != DEFAULT_RECENT for k in kept])))
+                    add("random search, all 924: best setting it tried (needs the exam)", budget,
+                        float(np.mean([(float(exam_flat[order[:budget]].min()) - best_of_space) / span
+                                       for order in orders])))
+
+    n_new = len(new)
+    out = {"likeness": likeness, "world": world, "new_jobs": NEWJOBS, "past_tasks": len(past),
+           "favourite_second": SECONDS[favourite][0],
+           "winner": {"first term": FIRSTS[int(winner_cell[0])], "second term": SECONDS[int(winner_cell[1])][0],
+                      "penalty": PENALTIES[int(winner_cell[2])], "recency": RECENT[int(winner_cell[3])]},
+           "first_shape_in_record_order": [int(v) for v in np.unravel_index(int(shapes_record_order[0]), SIZES)[:2]],
+           "variance_share": dict(zip(AXES, [float(v) for v in shares])),
+           "price_of_fixing": dict(zip(AXES, [float(v) for v in price / n_new])),
+           "median_kendall_between_past_tasks": float(np.median(taus)) if taus else None,
+           "leave_one_task_out_hint": float(np.mean(hint)) if hint else None,
+           "best_shape_is_winners_shape": best_shape_hits_winner,
+           "best_shape_is_kept_by_search": best_shape_hits_search, "new_tasks": n_new,
+           "shortened_book_share": {str(b): float(np.mean(v)) for b, v in shortened.items() if v},
+           "along_penalty_default_dials": dict(zip([str(p) for p in PENALTIES],
+                                                   [float(v) for v in along_penalty_default / n_new])),
+           "soft_along_penalty": dict(zip([str(p) for p in SOFT_PENALTIES], [float(v) for v in soft_along / n_new])),
+           "soft_penalty_picks": dict(zip([str(p) for p in SOFT_PENALTIES], [int(v) for v in soft_picks])),
+           "mean": {name: {str(b): float(np.mean(v)) for b, v in by.items()} for name, by in arms.items()},
+           "median": {name: {str(b): float(np.median(v)) for b, v in by.items()} for name, by in arms.items()}}
+    return out
+
+
+def file_name(likeness, world):
+    tag = f"likeness{likeness}"
+    if NEWJOBS:
+        tag += f"_jobs{NEWJOBS}"
+    if KEEP_PAST != 24:
+        tag += f"_past{KEEP_PAST}"
+    return f"{tag}_world{world}.json"
+
+
+def main():
+    begin = time.process_time()
+    likeness = float(sys.argv[1])
+    folder = sys.argv[2]
+    os.makedirs(folder, exist_ok=True)
+    for world in [int(v) for v in sys.argv[3:]]:
+        out = run_world(likeness, world)
+        out["processor_seconds"] = time.process_time() - begin
+        begin = time.process_time()
+        with open(os.path.join(folder, file_name(likeness, world)), "w", encoding="utf-8") as handle:
+            json.dump(out, handle)
+        print(f"likeness {likeness} world {world}: {out['processor_seconds']:.1f} processor seconds", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+pythonsoft_start.pyCopyDownload"""The soft sheet with a learned start: the published idea in miniature.
+
+The soft sheet keeps all 18 candidate columns at once. Column c has a strength exp(a_c);
+one more number is the log of the penalty. For any strengths the weights are solved exactly
+(ridge), so only the 19 numbers a are searched. Their score is the leave-one-out check error.
+
+  even           a = 0 (every column equally strong, penalty 1): nothing learned, 1 training
+  even + J       J slope steps on the new task's own check score, starting from a = 0
+  start          one shared a learned on the 24 past tasks (80 steps), used unchanged
+  start + J      the learned start, then J slope steps on the new task
+
+A slope is taken by differences in 19 directions: one step costs 20 fits here. With exact
+slopes a step costs about as much as two or three fits.
+
+Run:  python -I -B soft_start.py <likeness> <out-folder> <world> [<world> ...]
+"""
+import json
+import os
+import sys
+import time
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -I leaves the script folder out
+import meta_arch as base  # noqa: E402
+
+STEPS = [0, 3, 10, 30]
+RECORD_STEPS = 80
+RATE = 0.2
+N_A = 19
+SMALL = 1e-3
+
+
+def check_scores(A, Z, y):
+    """Leave-one-out mean squared error of the soft sheet for each row of strengths in A."""
+    X = np.concatenate([np.ones((len(A), len(Z), 1)), Z[None] * np.exp(0.5 * A[:, None, :18])], axis=2)
+    penalty = np.exp(A[:, 18])[:, None, None] * np.eye(N_A)[None]
+    penalty[:, 0, 0] = 0.0
+    inverse = np.linalg.inv(np.einsum("bni,bnj->bij", X, X) + penalty)
+    hat = np.einsum("bni,bij,bnj->bn", X, inverse, X)
+    beta = np.einsum("bij,bnj,n->bi", inverse, X, y)
+    residual = y[None] - np.einsum("bni,bi->bn", X, beta)
+    return np.mean((residual / np.clip(1.0 - hat, 1e-6, None)) ** 2, axis=1)
+
+
+def slope(a, tasks):
+    """Forward differences of the mean check score (each task's divided by the spread of its hours)."""
+    A = np.concatenate([a[None], a[None] + SMALL * np.eye(N_A)])
+    g = np.zeros(N_A)
+    for Z, y, spread in tasks:
+        scores = check_scores(A, Z, y)
+        g += (scores[1:] - scores[0]) / spread
+    return g / (SMALL * len(tasks))
+
+
+def descend(a, tasks, steps, marks):
+    """Adam on the check score; returns the strengths at each marked number of steps."""
+    a = a.copy()
+    m, v = np.zeros(N_A), np.zeros(N_A)
+    out = {}
+    for t in range(steps + 1):
+        if t in marks:
+            out[t] = a.copy()
+        if t == steps:
+            break
+        g = slope(a, tasks)
+        m = 0.9 * m + 0.1 * g
+        v = 0.999 * v + 0.001 * g * g
+        a = a - RATE * (m / (1 - 0.9 ** (t + 1))) / (np.sqrt(v / (1 - 0.999 ** (t + 1))) + 1e-8)
+        a = np.clip(a, -8.0, 8.0)
+    return out
+
+
+def prepared(task):
+    Z = (base.candidate_columns(task["book_x"]) - base.COLUMN_MEAN) / base.COLUMN_SCALE
+    return Z, task["book_y"], float(np.var(task["book_y"])) + 1e-9
+
+
+def exam_error(a, task):
+    def design(readings):
+        Z = (base.candidate_columns(readings) - base.COLUMN_MEAN) / base.COLUMN_SCALE
+        return np.column_stack([np.ones(len(Z)), Z * np.exp(0.5 * a[:18])])
+    X = design(task["book_x"])
+    penalty = np.exp(a[18]) * np.eye(N_A)
+    penalty[0, 0] = 0.0
+    beta = np.linalg.solve(X.T @ X + penalty, X.T @ task["book_y"])
+    return float(np.sqrt(np.mean((task["exam_y"] - design(task["exam_x"]) @ beta) ** 2)))
+
+
+def run_world(likeness, world):
+    rng = np.random.default_rng(world)
+    favourite = int(rng.choice(base.TRUE_SECONDS))
+    past = [base.draw_task(rng, likeness, favourite) for _ in range(24)]
+    new = [base.draw_task(rng, likeness, favourite) for _ in range(20)]
+    record = [prepared(t) for t in past]
+    learned = descend(np.zeros(N_A), record, RECORD_STEPS, {RECORD_STEPS})[RECORD_STEPS]
+    lost = {f"even + {j}": [] for j in STEPS}
+    lost.update({f"start + {j}": [] for j in STEPS})
+    for task in new:
+        _, exam = base.score_task(task)
+        best_of_space = float(exam.min())
+        plain_average = float(np.sqrt(np.mean((task["exam_y"] - task["book_y"].mean()) ** 2)))
+        span = max(plain_average - best_of_space, 1e-9)
+        own = [prepared(task)]
+        for name, begin in (("even", np.zeros(N_A)), ("start", learned)):
+            for j, a in descend(begin, own, max(STEPS), set(STEPS)).items():
+                lost[f"{name} + {j}"].append((exam_error(a, task) - best_of_space) / span)
+    names = [f"first term {op}" for op in base.FIRSTS]
+    for op in base.FIRSTS:
+        names += [f"{op} x wear", f"{op} x obstacles"]
+    names += ["obstacles x wear", "length x wear", "obstacles + wear", "length + obstacles",
+              "obstacles", "wear", "log penalty"]
+    return {"likeness": likeness, "world": world, "favourite_second": base.SECONDS[favourite][0],
+            "learned_start": dict(zip(names, [float(v) for v in learned])),
+            "mean": {k: float(np.mean(v)) for k, v in lost.items()},
+            "median": {k: float(np.median(v)) for k, v in lost.items()}}
+
+
+def main():
+    likeness = float(sys.argv[1])
+    folder = sys.argv[2]
+    os.makedirs(folder, exist_ok=True)
+    for world in [int(v) for v in sys.argv[3:]]:
+        begin = time.process_time()
+        out = run_world(likeness, world)
+        out["processor_seconds"] = time.process_time() - begin
+        with open(os.path.join(folder, f"soft_likeness{likeness}_world{world}.json"), "w", encoding="utf-8") as handle:
+            json.dump(out, handle)
+        print(f"soft likeness {likeness} world {world}: {out['processor_seconds']:.1f} processor seconds", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+The sums done by hand above, as a program’s output:Outputhand_cases.stdout.txtCopyDownloadThe space
+  shapes 4 x 7 = 28; dial settings 11 x 3 = 33; settings 924
+  settings fitted on all jobs 308; on a shortened book 616 = 0.667 of all
+  smallest window: 30% of 10, 14, 20, 30 jobs, never under 6 -> [6, 6, 6, 9] jobs for 5 weights
+Lost share: the plain average errs by 2.5 hours, the best of the 924 by 0.5, the kept setting by 0.8
+  (0.8 - 0.5) / (2.5 - 0.5) = 0.150
+Kendall's tau: four shapes ranked 1 2 3 4 on one kind of job and 2 1 3 4 on another
+  pairs in the same order 5, in the opposite order 1, tau = (5 - 1) / 6 = 0.667
+Keeping the worse of two settings: true errors 0.1 hours apart
+  check on 20 jobs, noise 0.150 hours: z = -0.471, chance 0.319
+  check on 6 jobs, noise 0.274 hours: z = -0.258, chance 0.398
+Two dials, two kinds of job (errors in hours; columns a1b1, a1b2, a2b1, a2b2)
+  first kind: mean 5.50, variance 16.25; share of the variance: A 0.985, B 0.015
+  mean over both kinds: [2.0, 1.5, 10.0, 9.5] -> the record's favourite is a1b2
+  price of fixing A at its favourite value: [0.0, 0.0], mean 0.000
+  price of fixing B at its favourite value: [0.1, 0.0], mean 0.050
+The bill: a record of 28 shapes at default dials on 24 past kinds of job
+  24 x 28 = 672 trainings
+  saving 12 trainings on every new kind of job: 672 / 12 = 56 new kinds of job to break even
+  saving 24 trainings on every new kind of job: 672 / 24 = 28 new kinds of job to break evenPracticeAll tasks need only paper. Task 7 has no single right answer.1. Two orders — warm-upFive shapes are ranked 1, 2, 3, 4, 5 on one kind of job and 2, 1, 4, 3, 5 on another. What is Kendall’s tau between the two orders?HintFive shapes make ten pairs. Which pairs changed places?SolutionTwo pairs changed places: the first with the second, the third with the fourth. Eight pairs kept their order. (8 − 2) / 10 = 0.6.2. Which dial do you search again?Two dials P and Q, two values each, on two kinds of job. Errors in hours, in the order p1q1, p1q2, p2q1, p2q2. First kind of job: 2, 6, 4, 8. Second: 5, 9, 1, 8. The plain average misses by 12 on both. Work out each dial’s share of the variance on the first kind of job, the record’s favourite by mean error over both, and the price of fixing each dial at its favourite value. Which dial would you search again?HintFor the share, average over the other dial first. For the price, hold one dial and take the best cell that is still reachable.SolutionFirst kind of job: mean 5, variance 5. P’s averages are 4 and 6, variance 1, share 0.20. Q’s averages are 3 and 7, variance 4, share 0.80. Means over both kinds of job: 3.5, 7.5, 2.5, 8, so the favourite is p2 with q1. Fix Q at q1: the best cell stays reachable on both kinds of job (2 on the first, 1 on the second), price 0. Fix P at p2: on the first kind of job the best reachable error is 4 where 2 was possible, (4 − 2) / (12 − 2) = 0.2; on the second, 0. Search P again, although Q has 80% of the variance. Q must be set right, but it can be set once.3. A lost share below zeroThe plain average misses by 3.0 hours, the best of the 924 settings by 1.2 and a chosen setting by 1.5. What is its lost share? A colleague reports a lost share of −0.05 for another way of quoting. Is that an error in the sums?HintWhat would have to be true of that way of quoting?Solution(1.5 − 1.2) / (3.0 − 1.2) = 0.167. A negative lost share is possible for anything that is not one of the 924 settings, such as a soft sheet with all columns: the best of the 924 is the best of that space, not the best possible quote.4. A billA record holds 28 shapes on 12 past kinds of job. With it, a new kind of job needs 10 trainings to be as good as the whole search of 28. After how many new kinds of job has the record paid for itself? What changes if the 12 searches had to be run anyway? And what if, in another space, the rival never reaches the quality of the method?HintCost of the record, divided by the saving on each new kind of job; round up.SolutionThe record costs 12 × 28 = 336 trainings and saves 28 − 10 = 18 each time: 336 / 18 = 18.7, so after 19 new kinds of job. If the searches had to be run anyway, the record is free and saves from the first one. If the rival never gets there, there is no break-even number: the record then buys quality, and the question is what that quality is worth.5. Read a claimA report says: “Our transferred architecture reaches 94.1% on the new task. Random search over our full space of 40,000 configurations, which includes the architecture, the learning rate, the number of training epochs from 5 to 200 and the share of the training set used, reaches 93.2% after 50 trainings.” List what you would ask before believing that transfer beat search.HintGo through the seven items of section 2. Two of them are answered badly by the description itself.SolutionThe space is padded with dials that weaken the check and the training (few epochs, a share of the training set): item 1, and item 3 if the validation score is taken on fewer rows for some candidates. The budget leaves out what the transferred architecture’s search cost: item 2. Then: was the transferred architecture’s own training protocol tuned while the random candidates got random protocols (item 4); is 94.1% a test score that also chose the candidate (item 5); over how many random orders and seeds (item 6); and what did each side know (item 7). The fair rival is a search over architectures alone, at the protocol the transferred one was trained with.6. Two settings and a noisy checkTwo settings differ by 0.25 hours in true error. The check noise has a spread of 0.2 hours for each, independently. With what probability does the worse one get the better check score? If the check could be averaged over several kinds of job that are exactly alike, how many would bring that probability under 5%? Which assumption makes this too kind?HintThe difference of two check scores has spread 0.2 × √2. Averaging over N kinds of job divides the spread by √N. The bell curve has 5% below −1.645.Solution0.25 / (0.2 × √2) = 0.884, and Φ(−0.884) = 0.188. With N kinds of job, 0.884 × √N must reach 1.645, so N ≥ 3.46: four. It is too kind because real kinds of job are not exactly alike: the difference between the two settings changes from one to the next, and averaging does not remove that.7. Three hundred trainingsYou may run 300 trainings in all before ten new kinds of job arrive, and you have no record yet. How would you split them between building a record and searching on the new kinds of job? Say which measured rows of this page your plan rests on and what you would check first.HintWhat does a whole search cost for ten kinds of job?SolutionOne defensible plan: no record. Ten whole searches cost 280 trainings and reach the whole search’s level on each, with 20 to spare. A record would have to come from past kinds of job that need quoting anyway; building one from scratch costs 28 trainings per past kind of job, and section 7 puts the break-even at 28 to 56 new kinds of job, more than the ten that are coming. What to check first: that no dial in the list shortens the check, and that 28 is really the whole space. This plan was not run; it only reads the tables of sections 4 and 7, which belong to one made-up world.Further learningDuan and colleagues (2021), TransNAS-Bench-101. Section 5 compares five ways of carrying a search from one task to another against random search; a good first paper on the subject.Yang, Esperança and Carlucci (2020), NAS Evaluation is Frustratingly Hard. What must be equal before a search method is credited.Elsken and colleagues (2020), Meta-Learning of Neural Architectures for Few-Shot Learning, for the method that learns a starting architecture.Technical referencesRead on 26 December 2026. The first four were read from saved copies of the arXiv releases marked v1, v2 or v3 below; tables were read from page images, the other figures from the running text.Duan, Chen, Xu, Chen, Liang, Zhang and Li (2021), TransNAS-Bench-101: Improving Transferability and Generalizability of Cross-Task Neural Architecture Search, arXiv v1. Table 4 (percentiles, cell level) from the page image; the Spearman correlations and the description of the five transfer schemes from the running text of sections 4.2 and 5.Dong and Yang (2020), NAS-Bench-201: Extending the Scope of Reproducible Neural Architecture Search, arXiv v2. Figure 4, panels A and C, from the page image: correlation coefficients of accuracies.Yang, Esperança and Carlucci (2020), NAS Evaluation is Frustratingly Hard, arXiv v3. Table 1 from the page image; Kendall’s tau of 0.48 from the running text of section 5.3.van Rijn and Hutter (2018), Hyperparameter Importance Across Datasets, arXiv v2. Running text: importance as a share of variance on 100 datasets, and the check with one dial left unoptimised.Elsken, Staffler, Metzen and Hutter (2020), Meta-Learning of Neural Architectures for Few-Shot Learning. Abstract only.Readiness and next studyYou can now name three things a record of past searches can hand on: a winning setting, an order in which to try shapes, and the knowledge of which axis to search again. You can measure each against its plain rivals at the same cost in trainings: the whole search of a small space at default dials, which won here from 28 trainings on, except for a very thin book when the kinds of job were nearly alike; and, for one training, a sheet that keeps every candidate under one penalty, which beat the copied winner unless the kinds of job were nearly alike. You can say what a comparison of searches must hold equal, spot a dial that shortens the check, tell the share of the variance from the price of fixing, and write a bill with its break-even.In one line: when the space is small enough to search whole, the past buys a shorter search and not a better result; and a search is only as good as the check it chooses by.Lessons that continue from here: AutoML as Meta-Learning for records of settings and lists that cover; Meta-Learning Evaluation, Task Shift & Adaptation Baselines for new tasks unlike the old ones; Meta-Overfitting & When Meta-Learning Helps for records that are too small; and AutoML & Neural Architecture Search (NAS), section 7, for mixtures of operations in networks.

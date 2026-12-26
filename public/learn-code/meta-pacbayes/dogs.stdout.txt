@@ -1,0 +1,28 @@
+75,582 notebooks of eight walks, 174 learners; chances sum to 1.000000
+learner (place, sharpness, trust)   support error   price   truth, 8 walks   truth, 7 walks
+(3, 4, 16)                          0.0435          2.886   0.0851           0.0909
+(3, 8, 16)                          0.0454          5.429   0.0865           0.0926
+(3, 4, 8)                           0.0460          2.691   0.0875           0.0937
+(3, 8, 0)                           0.1775          0.000   0.1775           0.1775
+(3, 1, 1)                           0.0990          0.448   0.1422           0.1509
+(3, 0, 16)                          0.0435          1.568   0.1043           0.1143
+limit 3 for every dog, exactly: 0.1775
+error for a dog with limit 1 to 6: (3, 8, 0) [0.35 0.2  0.05 0.2  0.35 0.5 ]
+error for a dog with limit 1 to 6: (3, 4, 16) [0.107 0.098 0.062 0.098 0.107 0.107]
+
+The two gaps for 100 dogs: allowed, and real
+(3, 8, 0)    gap one 0.090 (real 0.000)   gap two 0.243   promise 0.511, sharper 0.490
+(3, 1, 1)    gap one 0.190 (real 0.043)   gap two 0.243   promise 0.532, sharper 0.485
+(3, 4, 16)   gap one 0.434 (real 0.042)   gap two 0.243   promise 0.721, sharper 0.657
+
+Picked by the best promise, if the averages are exact
+          100 dogs: square root (3, 8, 0) 0.511, truth 0.178 | sharper (3, 1, 1) 0.485, truth 0.142 | promise of the best learner 0.721, 0.657
+        1,000 dogs: square root (3, 8, 0) 0.288, truth 0.178 | sharper (3, 8, 0) 0.270, truth 0.178 | promise of the best learner 0.550, 0.489
+1,000,000,000 dogs: square root (3, 8, 0) 0.178, truth 0.178 | sharper (3, 8, 0) 0.178, truth 0.178 | promise of the best learner 0.468, 0.408
+
+Check by simulation: 200,000 dogs, seed 9000
+(3, 0, 16)   simulated 0.1047, exact 0.1043, difference +2.7 standard errors
+(3, 1, 1)    simulated 0.1424, exact 0.1422, difference +1.7 standard errors
+(3, 4, 0)    simulated 0.1802, exact 0.1797, difference +1.8 standard errors
+(3, 4, 16)   simulated 0.0853, exact 0.0851, difference +1.5 standard errors
+(0, 8, 0)    simulated 0.4918, exact 0.4924, difference -1.5 standard errors

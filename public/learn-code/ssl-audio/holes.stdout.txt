@@ -1,0 +1,10 @@
+wav2vec 2.0: starts 0.065, stretches of 10: hidden 0.489, mean run 14.7 steps
+next frame has the same sound: 0.83
+stretch  start chance  mean run  neighbour knows  sounds hidden whole
+      1         0.500       2.0             0.77                 0.03
+      2         0.293       3.4             0.70                 0.08
+      4         0.159       6.3             0.58                 0.18
+      8         0.083      12.0             0.40                 0.32
+     16         0.042      23.6             0.26                 0.40
+best guess of a sound: nothing known 0.13, sound before 0.24, both neighbours 0.52
+four equal candidates beside the true one: loss at least ln 5 = 1.61

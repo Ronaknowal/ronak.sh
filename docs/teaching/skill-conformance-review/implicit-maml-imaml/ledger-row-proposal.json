@@ -1,0 +1,51 @@
+{
+  "topicId": "implicit-maml-imaml",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/implicit-maml-imaml/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T09:49:50.488812+00:00",
+      "manuscript": "src/learn/data/topics/imaml.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/imaml-reading-flow/ImamFigures.jsx",
+      "files": {
+        "src/learn/data/topics/imaml.jsx": "086cc1e2452eddb96a7db0258f4a66f5039a8dc252223f8f41822d0e32984f26",
+        "src/learn/components/lesson-labs/imaml-reading-flow/ImamShared.jsx": "a3c52d16fb046c7ed6ca07a6bc7817e7457df3eef8bd8707c2d7cb698e3c20a1",
+        "src/learn/components/lesson-labs/imaml-reading-flow/ImamFigures.jsx": "796343e1f6e2ad878ed69b193b71f5285d88cb39bbcfbe501bfe59e4166be93d",
+        "src/learn/components/lesson-labs/imaml-reading-flow/ImamLabs.jsx": "7f66ff1cfa40430919a2e958b7adb1969941aaf4327497d98d1e7ea44590acb8",
+        "src/learn/components/lesson-labs/imaml-reading-flow/imam-reader.css": "cc51ad7163ada8c41758fd66d4c219db2ec9899a150af265e3d67c737ada297f",
+        "src/learn/data/imaml-model.js": "c0b59644a0ec40ed1e9f0770c3fb8ee00cca95bc17950334ed54296d4f83e605",
+        "src/learn/data/imaml-results.js": "912fa97bcf4d25ad02fd30bf012c82ffef89f2c2e9f21af6626ac3abcb317204",
+        "public/learn-code/implicit-maml/README.md": "93a42cb3004f244fd7c83281838b28fa23445f3924e693d73a79703508ddf3b6",
+        "public/learn-code/implicit-maml/cost.py": "40279179588ebe550d5e02ac77ea529b087b7b0823e9f214082290ebe261be34",
+        "public/learn-code/implicit-maml/cost.stdout.txt": "2604ad758afe60539c5968dd0366af4fcc70ab831f865dc92d6f1229f9236494",
+        "public/learn-code/implicit-maml/creases-relu-trained.json": "6cdda42dd466661dcfd3baf430d816ec8c667d98e89fdad3379d27df2515e16a",
+        "public/learn-code/implicit-maml/creases-relu-untrained.json": "0e5db79a5766fbc8eb26457978fc454d50f0b5155e0df9c07dbed20240c69eaf",
+        "public/learn-code/implicit-maml/creases-tanh-untrained.json": "92e907b3b91c3922039dfd674ca41fc63328fa424a2d0421935a039f804ba6d3",
+        "public/learn-code/implicit-maml/creases.py": "ba2933bbaa4e49e6444b3a657ceb60e61b322a47fdaf3be80e9ed17eaa42f373",
+        "public/learn-code/implicit-maml/creases.stdout.txt": "adf18465723c3c82ef59805ad82e46b76efa209afe3bbafb10e0ffc77071ddda",
+        "public/learn-code/implicit-maml/data-provenance.md": "7edd9465b533d7785e4ed77a1f9782632dc6456a89ce558dae520afd12ab817a",
+        "public/learn-code/implicit-maml/direction.py": "dec750f87af20058deece0d1d5b4d1c5226fe0e85c4c282326d5edd0bc43e8b4",
+        "public/learn-code/implicit-maml/direction.stdout.txt": "d3a25ab55f72fd92ddfc1aaed5ff5dd982ee4e8b296d1b510c38358bacb3547f",
+        "public/learn-code/implicit-maml/end_slope.py": "46a16e42ca56b9217d14d97bf061ada6da82575acf2e3349a3b7bea66daf0679",
+        "public/learn-code/implicit-maml/end_slope.stdout.txt": "fdaacf9ca4af0ac47f8997d338cbbb2226041d27435b7c65b7575c6a17f29ac3",
+        "public/learn-code/implicit-maml/goats.py": "f8ce11f6489fa11fadd6798d5c2edd0b7566b69c206de4e497b5d2d794442ba5",
+        "public/learn-code/implicit-maml/goats.stdout.txt": "3bf3d13179c7e6216e67f192b1cb11b6339e2f1709ae7eefcade8464598f3ca7",
+        "public/learn-code/implicit-maml/linear_world.py": "b1e279141093916a2a8a7248a892adae2342291cf12c8b174a47b1849a666838",
+        "public/learn-code/implicit-maml/linear_world.stdout.txt": "d8e2f7dff4bf0bc72d2e75dbf40c9755b812e289d51e4cdb6e8fa35b0fe1021f",
+        "public/learn-code/implicit-maml/meadows.py": "52d874f3c30a3d89961620e631a358e0daac0914c949c9684b75a83767d02a56",
+        "public/learn-code/implicit-maml/meadows.stdout.txt": "037a3e3d2579efdd30adc1717da64133b9f528084163af4a8d8935d91bb19046",
+        "public/learn-code/implicit-maml/sine_net.py": "835055e8ca4842f686a34b376ee537f073b46b669db2df1062b4e97d77343d78",
+        "public/learn-code/implicit-maml/sine_tasks.py": "85df90875d1d28720cf31999053509d2a28676d5143027bba47fc9d6d54aafc2",
+        "public/learn-code/implicit-maml/test_sine_net.py": "4aa85383e18136e055265b94bf4342ff6640630c2b443accbfe3172e8712d786",
+        "public/learn-code/implicit-maml/test_sine_net.stdout.txt": "d22ae5b9ff4ffc788c62482a1a4d3968753addbb9479f38d544fb4ab444aa9b5",
+        "public/learn-code/implicit-maml/trained_starts.npy": "26634a274a3d26fd594e7e7156e9047b8a92cfcaac98664945753012971c73dd"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

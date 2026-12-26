@@ -1,0 +1,11 @@
+# Where the data and the numbers come from
+
+- **Newts and photos** are invented. `newts.py` makes them from a seed; no photo of a real animal is used. The spots of a newt never change, all newts are equally likely to be drawn, and no newt enters or leaves the pond. Real newts are harder.
+- **Albums:** run k (0 to 5) trains on its own 1,600 newts with 8 photos each, seed 8800 + k. Smaller albums are the first 100 or 400 of them. Starting weights: seed 880 + k.
+- **Settings** were chosen once, with one seed, on development newts (album seed 1, 200 newts seed 2). `runs/search.json` holds every setting that was tried. The smaller albums have a search of their own for the step size, on the same development newts: `runs/search-small.json`. Cut-offs come from the same 200 development newts.
+- **Test:** 200 newts with 6 photos each, seed 8899, made after the plan was written down. After the first scoring, one setting changed: the smaller albums had used the step size of the large one (.003). Then each got its own search, by a rule written down first and with development newts only, and was trained again. The old scores stay in `runs/` under names that begin with `step .003:`. The labs and the drawings of distances use run 0; the four newts in the first drawing are the first four development newts.
+- **S-bend:** the same newts and the same photos, with one more movement. Three sizes were fixed beforehand.
+- **Hand rule that knows the S-bend:** The rule searches bends from -6.4 to 6.4 in nine steps, because card and photo can both be bent. A search from -3.2 to 3.2 was tried on development newts and did worse.
+- **Linear map:** planned before the test newts were made. Its cleaning, ridge and number of outputs were chosen on the development newts. That choice was finished after the hand rule had been scored on the test newts, and before the map itself was.
+- **Early trials** used photos drawn in another order from the same kind of program. The page takes only single trials from them, and says so: the album with double names and two networks trained for 4,000 steps. The triplet with the very nearest stranger is a single trial on development newts with the final program, see `runs/search.json`.
+- **Numbers from papers** are cited on the page and were not reproduced here.

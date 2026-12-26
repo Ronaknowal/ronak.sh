@@ -1,0 +1,56 @@
+{
+ "raw pixels": {
+  "2 cards": 1000.0,
+  "5 cards": 30.0,
+  "10 cards": 30.0,
+  "forms": 10.0,
+  "price": 1.0,
+  "tau": 0.2,
+  "uneven": 1.0
+ },
+ "centred pixels": {
+  "2 cards": 10.0,
+  "5 cards": 10.0,
+  "10 cards": 10.0,
+  "forms": 3.0,
+  "price": 1.0,
+  "tau": 0.2,
+  "uneven": 1.0
+ },
+ "stroke directions": {
+  "2 cards": 1.0,
+  "5 cards": 1.0,
+  "10 cards": 1.0,
+  "forms": 0.3,
+  "price": 1.0,
+  "tau": 0.2,
+  "uneven": 0.3
+ },
+ "untrained encoder": {
+  "2 cards": 1.0,
+  "5 cards": 1.0,
+  "10 cards": 3.0,
+  "forms": 1.0,
+  "price": 1.5,
+  "tau": 0.3,
+  "uneven": 0.3
+ },
+ "tilt undone": {
+  "2 cards": 1000.0,
+  "5 cards": 10.0,
+  "10 cards": 10.0,
+  "forms": 3.0,
+  "price": 1.5,
+  "tau": 0.3,
+  "uneven": 0.3
+ },
+ "linear map": {
+  "2 cards": 10.0,
+  "5 cards": 10.0,
+  "10 cards": 10.0,
+  "forms": 3.0,
+  "price": 2.0,
+  "tau": 0.3,
+  "uneven": 1.0
+ }
+}

@@ -1,0 +1,145 @@
+A ruler read as a clock. After 100 milliseconds it has fallen 49 millimetres, after 150 milliseconds it has fallen 110 millimetres, after 200 milliseconds it has fallen 196 millimetres. The example catch of 175 millimetres is 188.9 milliseconds.
+time since it was let go
+100 ms
+150 ms
+200 ms
+0
+50
+100
+150
+200
+250
+300
+mm that slipped past
+
+The ladder of one felt catch of 188.9 milliseconds. Way in 19.3 milliseconds, motor cortex to the roots 6.1, roots to the hand muscle 13.0; three timed legs together 38.4. The muscle leg is not timed by any source used here; a range of 10 to 60 milliseconds is chosen. What remains of the catch is unaccounted.
+way in: stimulus to sensory cortex
+motor cortex to the roots
+roots to the hand muscle
+muscle leg: not timed (10 to 60 ms)
+unaccounted: the rest of the catch
+0
+50
+100
+150
+200
+ms after the ruler moves
+
+The ladder of one felt catch of 247.4 milliseconds. Way in 19.3 milliseconds, motor cortex to the roots 6.0, roots to the hand muscle 17.0; three timed legs together 42.3. The muscle leg and the unaccounted part together are 205.0 milliseconds.
+way in: stimulus to sensory cortex
+motor cortex to the roots
+roots to the hand muscle
+muscle leg and unaccounted part
+0
+50
+100
+150
+200
+250
+ms after the ruler moves
+
+Mean error of five ways to say one person’s total, at the main setting. the average for everybody: 18.6 ms; the map: 18.6 ms; one catch, as read: 14.3 ms; catch pulled to the average: 11.4 ms; catch pulled to the map: 11.4 ms.
+the average for everybody
+18.6 ms
+the map
+18.6 ms
+one catch, as read
+14.3 ms
+catch pulled to the average
+11.4 ms
+catch pulled to the map
+11.4 ms
+0
+5
+10
+15
+20
+mean error (ms); shorter is better
+
+Share of cases in which the longest leg is named, main setting. named parts, no sizes: 25.0 percent; the map’s order, no reading: 81.0 percent; one reading, a random leg: 85.0 percent; one reading, the way in: 81.0 percent; one reading, where the map says: 96.2 percent; two readings: muscle, way in: 95.2 percent; four readings, no map: 94.8 percent; four readings, with the map: 96.3 percent.
+named parts, no sizes
+25.0%
+the map’s order, no reading
+81.0%
+one reading, a random leg
+85.0%
+one reading, the way in
+81.0%
+one reading, where the map says
+96.2%
+two readings: muscle, way in
+95.2%
+four readings, no map
+94.8%
+four readings, with the map
+96.3%
+0
+0.25
+0.5
+0.75
+1
+share of cases right (0 to 1)
+
+How three ways of reading score as the map’s value for the way in becomes wrong. Way in 3 milliseconds shorter than the map says: one reading, where the map says 92.8 percent, two readings: muscle and way in 94.3 percent, four readings, no map 93.4 percent. Way in 2 milliseconds shorter than the map says: one reading, where the map says 94.8 percent, two readings: muscle and way in 94.9 percent, four readings, no map 94.0 percent. Way in 1 milliseconds shorter than the map says: one reading, where the map says 95.9 percent, two readings: muscle and way in 95.1 percent, four readings, no map 94.4 percent. Way in 0 milliseconds longer than the map says: one reading, where the map says 96.3 percent, two readings: muscle and way in 95.3 percent, four readings, no map 94.8 percent. Way in 1 milliseconds longer than the map says: one reading, where the map says 96.0 percent, two readings: muscle and way in 95.4 percent, four readings, no map 95.1 percent. Way in 1.5 milliseconds longer than the map says: one reading, where the map says 95.5 percent, two readings: muscle and way in 95.4 percent, four readings, no map 95.2 percent. Way in 2 milliseconds longer than the map says: one reading, where the map says 94.9 percent, two readings: muscle and way in 95.3 percent, four readings, no map 95.1 percent. Way in 2.5 milliseconds longer than the map says: one reading, where the map says 94.2 percent, two readings: muscle and way in 95.4 percent, four readings, no map 95.3 percent. Way in 3 milliseconds longer than the map says: one reading, where the map says 93.5 percent, two readings: muscle and way in 95.4 percent, four readings, no map 95.3 percent. Way in 4 milliseconds longer than the map says: one reading, where the map says 91.7 percent, two readings: muscle and way in 95.3 percent, four readings, no map 95.3 percent. Way in 6 milliseconds longer than the map says: one reading, where the map says 87.6 percent, two readings: muscle and way in 95.4 percent, four readings, no map 95.4 percent.
+86
+90
+94
+98
+−3
+0
+2
+4
+6
+way in longer than the map says (ms)
+upright scale: % of cases right
+
+Muscle leg between 10 and 120 milliseconds, reading error 5 milliseconds, way in 1 milliseconds longer than the map says. named parts, no sizes: 25.0 percent; the map’s order, no reading: 89.9 percent; one reading, a random leg: 91.5 percent; one reading, the way in: 89.9 percent; one reading, where the map says: 96.0 percent; two readings: muscle, way in: 94.3 percent; four readings, no map: 93.5 percent; four readings, with the map: 95.8 percent.
+named parts, no sizes
+25.0%
+the map’s order, no reading
+89.9%
+one reading, a random leg
+91.5%
+one reading, the way in
+89.9%
+one reading, where the map says
+96.0%
+two readings: muscle, way in
+94.3%
+four readings, no map
+93.5%
+four readings, with the map
+95.8%
+0
+0.25
+0.5
+0.75
+1
+share of cases right (0 to 1)
+
+Three sites where the ribbon is 1.5, 2.5, 3.5 millimetres thick, drawn to scale, each with its middle third shaded, and one common depth of 1.25 millimetres drawn across all three. At 1.5 millimetres the middle third runs from 0.50 to 1.00 millimetres, so the point is outside it. At 2.5 millimetres the middle third runs from 0.83 to 1.67 millimetres, so the point is inside it. At 3.5 millimetres the middle third runs from 1.17 to 2.33 millimetres, so the point is inside it.
+thickness at three sites
+1.5 mm
+2.5 mm
+3.5 mm
+0
+1
+2
+3
+depth below the surface (mm)
+
+Share of sites at which the point lies in the middle third. Reading shifted by 0.8 millimetres, placement error none. one depth, 1.25 mm: 79.1%; the best single depth: 79.7%; half the reading here: 54.1%; half the pulled reading: 70.7%.
+one depth, 1.25 mm
+79.1%
+the best single depth
+79.7%
+half the reading here
+54.1%
+half the pulled reading
+70.7%
+0
+0.25
+0.5
+0.75
+1
+share of sites hit (0 to 1)

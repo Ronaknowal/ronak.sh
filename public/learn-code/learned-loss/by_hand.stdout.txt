@@ -1,0 +1,4 @@
+p 1.00, q 1.00: advice 21.00, cost 9.00, slope in p -4.50, in q 1.50
+p 1.45, q 0.85: advice 21.75, cost 6.75, slope in p -4.50, in q 1.50
+p 1.90, q 0.70: advice 22.50, cost 4.50, slope in p -4.50, in q 1.50
+check by small changes: -4.50, 1.50

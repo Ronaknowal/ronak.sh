@@ -1,0 +1,13 @@
+cross-correlation, row = desk, column = store
+ [[ 0.8  0. ]
+ [-0.4  1. ]]
+diagonal part 0.040, off-diagonal part 0.160, loss with weight .1: 0.056
+output 2 copies output 1: every entry 0.8, loss 0.208
+directions for singular values 3 and 1: 1.75; for 2 and 2: 2.00
+agreement 0.9: best spread 1.000 with the hinge on the standard deviation, 1.000 with the hinge on the variance
+agreement 0.6: best spread 0.625 with the hinge on the standard deviation, 1.000 with the hinge on the variance
+agreement 0: best spread 0.250 with the hinge on the standard deviation, 0.000 with the hinge on the variance
+two outputs: copying colour and adding shape cost the same at weight 0.0185
+columns [[4, 0], [0, 4]] squares add to 32 | rows 32
+columns [[4, 4], [4, 4]] squares add to 64 | rows 64
+width 512, batch 128: least redundancy per output 3.03, unrelated outputs 4.02

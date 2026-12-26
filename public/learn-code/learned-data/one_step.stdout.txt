@@ -1,0 +1,5 @@
+slopes -1.0 2.0 -2.0 | judge -1.0 | products 1.0 -2.0 2.0
+weights 0.333 0.000 0.667
+phi 1.0 -> 1.500, checked loss 0.500 -> 0.125
+equal weights: phi 1.100, checked loss 0.405
+slope of the checked loss in each weight: -0.300 0.600 -0.600 = -step * product

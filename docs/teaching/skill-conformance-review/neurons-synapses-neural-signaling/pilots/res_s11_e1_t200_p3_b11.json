@@ -1,0 +1,145 @@
+{
+ "info": [
+  {
+   "n_cells": 271,
+   "sphere_um": 60.0,
+   "p": 3.0,
+   "sigma_bg": 11.360180387206137,
+   "threshold_uv": 148.85311889648438,
+   "visible_cells": 52,
+   "visible_radius_um": 36.93468857816116,
+   "crossings_per_s": 88.7,
+   "true_spikes_per_s": 430.835,
+   "snippets": 17733,
+   "hash": {
+    "n_cells": 80153.34107239559,
+    "mean_a2": 4.069024852850538,
+    "naive_rms_uv": 11.360180387206137
+   },
+   "mean_amp_visible_uv": 631.1261541059798,
+   "gain_narrow": 0.9395231008529663,
+   "gain_broad": 0.7364203333854675,
+   "visible_narrow": 15,
+   "n_narrow": 87,
+   "visible_broad": 13,
+   "n_broad": 76,
+   "proc_s": 3.0625
+  }
+ ],
+ "quality": [
+  [
+   {
+    "cluster": 0,
+    "n": 4783,
+    "purity": 0.09784653982855948,
+    "main": 61,
+    "isi_viol": 0.02342116269343371,
+    "noise_share": 0.01191720677399122,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 1,
+    "n": 1606,
+    "purity": 0.009962640099626401,
+    "main": 220,
+    "isi_viol": 0.009968847352024923,
+    "noise_share": 0.6668742216687422,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 2,
+    "n": 209,
+    "purity": 0.019138755980861243,
+    "main": 129,
+    "isi_viol": 0.004807692307692308,
+    "noise_share": 0.631578947368421,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 3,
+    "n": 2378,
+    "purity": 0.00798990748528175,
+    "main": 129,
+    "isi_viol": 0.00715187210769878,
+    "noise_share": 0.7232968881412952,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 4,
+    "n": 4446,
+    "purity": 0.10818713450292397,
+    "main": 150,
+    "isi_viol": 0.024521934758155232,
+    "noise_share": 0.19320737741790373,
+    "n_cells_over_10pct": 1
+   },
+   {
+    "cluster": 5,
+    "n": 669,
+    "purity": 0.03288490284005979,
+    "main": 190,
+    "isi_viol": 0.004491017964071856,
+    "noise_share": 0.5799701046337817,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 6,
+    "n": 211,
+    "purity": 0.014218009478672985,
+    "main": 45,
+    "isi_viol": 0.0,
+    "noise_share": 0.6872037914691943,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 7,
+    "n": 3431,
+    "purity": 0.012824249489944622,
+    "main": 190,
+    "isi_viol": 0.011078717201166181,
+    "noise_share": 0.6572427863596619,
+    "n_cells_over_10pct": 0
+   }
+  ]
+ ],
+ "n_trials": 200,
+ "n_electrodes": 1,
+ "trial_s": 1.0,
+ "seed": 11,
+ "truth_all": {
+  "r2": 0.9691438310782834,
+  "median_angle_deg": 4.284769736082428,
+  "ridge": 100.0,
+  "n_features": 271
+ },
+ "truth_vis": {
+  "r2": 0.8674865665109541,
+  "median_angle_deg": 11.135630434303977,
+  "ridge": 10.0,
+  "n_features": 52
+ },
+ "sorted": {
+  "r2": 0.32377024102176855,
+  "median_angle_deg": 45.380697252194636,
+  "ridge": 10.0,
+  "n_features": 8
+ },
+ "random_groups": {
+  "r2": 0.09411043404110164,
+  "median_angle_deg": 58.8934677093651,
+  "ridge": 10.0,
+  "n_features": 8
+ },
+ "crossings": {
+  "r2": 0.13099192668288984,
+  "median_angle_deg": 54.5721060522923,
+  "ridge": 10.0,
+  "n_features": 1
+ },
+ "rms": {
+  "r2": 0.09304597034538575,
+  "median_angle_deg": 53.784927009167674,
+  "ridge": 0.1,
+  "n_features": 1
+ }
+}

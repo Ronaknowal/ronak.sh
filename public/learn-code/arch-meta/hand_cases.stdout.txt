@@ -1,0 +1,20 @@
+The space
+  shapes 4 x 7 = 28; dial settings 11 x 3 = 33; settings 924
+  settings fitted on all jobs 308; on a shortened book 616 = 0.667 of all
+  smallest window: 30% of 10, 14, 20, 30 jobs, never under 6 -> [6, 6, 6, 9] jobs for 5 weights
+Lost share: the plain average errs by 2.5 hours, the best of the 924 by 0.5, the kept setting by 0.8
+  (0.8 - 0.5) / (2.5 - 0.5) = 0.150
+Kendall's tau: four shapes ranked 1 2 3 4 on one kind of job and 2 1 3 4 on another
+  pairs in the same order 5, in the opposite order 1, tau = (5 - 1) / 6 = 0.667
+Keeping the worse of two settings: true errors 0.1 hours apart
+  check on 20 jobs, noise 0.150 hours: z = -0.471, chance 0.319
+  check on 6 jobs, noise 0.274 hours: z = -0.258, chance 0.398
+Two dials, two kinds of job (errors in hours; columns a1b1, a1b2, a2b1, a2b2)
+  first kind: mean 5.50, variance 16.25; share of the variance: A 0.985, B 0.015
+  mean over both kinds: [2.0, 1.5, 10.0, 9.5] -> the record's favourite is a1b2
+  price of fixing A at its favourite value: [0.0, 0.0], mean 0.000
+  price of fixing B at its favourite value: [0.1, 0.0], mean 0.050
+The bill: a record of 28 shapes at default dials on 24 past kinds of job
+  24 x 28 = 672 trainings
+  saving 12 trainings on every new kind of job: 672 / 12 = 56 new kinds of job to break even
+  saving 24 trainings on every new kind of job: 672 / 24 = 28 new kinds of job to break even

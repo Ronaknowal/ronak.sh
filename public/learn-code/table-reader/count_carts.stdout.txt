@@ -1,0 +1,7 @@
+by formula, after 0, 1, 2, 6 sweet ones: [0.6, 0.7833, 0.8426, 0.8942]
+carts made up: 1,000,000. First ringing melon sweet: 600320
+of these, the second is sweet too: 0.7844
+average log score after one sweet melon, if you always say
+  0.6000: -0.5987
+  0.7833: -0.5227
+  0.9000: -0.5814

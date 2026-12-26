@@ -1,0 +1,4 @@
+                    north    east   third  fourth   fifth    hill
+north, nothing      0.014   0.217   0.217   0.217   0.217   0.118
+east, 2 fish        0.018   0.917   0.017   0.017   0.017   0.014
+the hill, 0 fish    0.476   0.131   0.131   0.131   0.131   0.001

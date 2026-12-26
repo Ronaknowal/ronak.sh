@@ -1,0 +1,71 @@
+no copies                                      238.8
+before: two dials, six kinds                   202.4
+before: two dials, all eight kinds             208.5
+before: two dials, two named kinds             186.6
+before: turn round only                        198.0
+before: one policy from 10 flocks              188.3
+before: one policy from 40 flocks              186.4
+judge of 12: two dials, six kinds              203.2
+judge of 12: two dials, all eight kinds        213.8
+judge of 12: two dials, two named kinds        192.2
+judge of 48: two dials, six kinds              196.9
+judge of 48: two dials, all eight kinds        205.3
+judge of 48: two dials, two named kinds        185.4
+judge of 200: two dials, six kinds             194.3
+judge of 200: two dials, all eight kinds       202.8
+judge of 200: two dials, two named kinds       182.6
+a random policy, six kinds                     213.1
+judge of 12: 12 dials, 1 tries                 213.1
+judge of 48: 12 dials, 1 tries                 213.1
+judge of 200: 12 dials, 1 tries                213.1
+judge of 12: 12 dials, 5 tries                 197.7
+judge of 48: 12 dials, 5 tries                 193.4
+judge of 200: 12 dials, 5 tries                191.4
+judge of 12: 12 dials, 25 tries                194.5
+judge of 48: 12 dials, 25 tries                187.8
+judge of 200: 12 dials, 25 tries               184.1
+judge of 12: 12 dials, 100 tries               193.5
+judge of 48: 12 dials, 100 tries               185.0
+judge of 200: 12 dials, 100 tries              180.9
+judge of 12: 12 dials, 1000 tries              193.7
+judge of 48: 12 dials, 1000 tries              183.3
+judge of 200: 12 dials, 1000 tries             178.0
+a random policy, all eight kinds               244.1
+judge of 12: 16 dials, 1 tries                 244.1
+judge of 48: 16 dials, 1 tries                 244.1
+judge of 200: 16 dials, 1 tries                244.1
+judge of 12: 16 dials, 5 tries                 212.8
+judge of 48: 16 dials, 5 tries                 206.8
+judge of 200: 16 dials, 5 tries                204.8
+judge of 12: 16 dials, 25 tries                201.1
+judge of 48: 16 dials, 25 tries                192.9
+judge of 200: 16 dials, 25 tries               189.8
+judge of 12: 16 dials, 100 tries               197.9
+judge of 48: 16 dials, 100 tries               188.9
+judge of 200: 16 dials, 100 tries              184.5
+judge of 12: 16 dials, 1000 tries              197.3
+judge of 48: 16 dials, 1000 tries              185.0
+judge of 200: 16 dials, 1000 tries             179.8
+six kinds, judge of 12 1: 217/213 5: 183/198 25: 167/195 100: 159/194 1000: 151/194
+six kinds, judge of 48 1: 218/213 5: 191/193 25: 180/188 100: 175/185 1000: 170/183
+six kinds, judge of 200 1: 215/213 5: 191/191 25: 181/184 100: 177/181 1000: 174/178
+all eight kinds, judge of 12 1: 251/244 5: 200/213 25: 175/201 100: 164/198 1000: 152/197
+all eight kinds, judge of 48 1: 251/244 5: 206/207 25: 187/193 100: 180/189 1000: 173/185
+all eight kinds, judge of 200 1: 249/244 5: 206/205 25: 188/190 100: 182/185 1000: 176/180
+    judge of 12: 12 dials, 25 tries minus judge of 12: two dials, six kinds (-8.658777090866593, 1.1326948449256662)
+    before: two dials, two named kinds minus before: one policy from 40 flocks (0.13686545302747397, 0.137445924055517)
+    before: two dials, two named kinds minus judge of 12: 12 dials, 25 tries (-7.979452534524971, 1.129839366814182)
+    before: two dials, six kinds minus before: one policy from 40 flocks (15.932375044016863, 0.8724918776854504)
+    judge of 12: 12 dials, 1000 tries minus judge of 12: 12 dials, 25 tries (-0.8004399314883213, 0.8746398257203535)
+    judge of 200: 12 dials, 1000 tries minus judge of 200: 12 dials, 25 tries (-6.105880915659718, 0.3821686700859594)
+    a random policy, six kinds minus judge of 12: two dials, six kinds (9.88252671159647, 1.8536633797738598)
+    a random policy, all eight kinds minus no copies (5.331593043825422, 3.3087868719854567)
+    judge of 12: promised minus arrived, 25 to 1000 tries (17.025274905405116, 1.234929147000117)
+    judge of 12: promised 17.82571483689344
+    judge of 12: arrived 0.8004399314883213
+    judge of 48: promised minus arrived, 25 to 1000 tries (5.628432801217692, 0.5996933988606591)
+    judge of 48: promised 10.08902511520275
+    judge of 48: arrived 4.46059231398506
+    judge of 200: promised minus arrived, 25 to 1000 tries (1.5089064562629964, 0.3049645554516132)
+    judge of 200: promised 7.614787371922715
+    judge of 200: arrived 6.105880915659718

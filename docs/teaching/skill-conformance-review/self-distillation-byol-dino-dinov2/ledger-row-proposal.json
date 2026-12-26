@@ -1,0 +1,56 @@
+{
+  "topicId": "self-distillation-byol-dino-dinov2",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/self-distillation-byol-dino-dinov2/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T10:06:21.447592+00:00",
+      "manuscript": "src/learn/data/topics/self-distillation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/self-distill-reading-flow/SdstFigures.jsx",
+      "files": {
+        "src/learn/data/topics/self-distillation.jsx": "170b7dcc9198b78107c213d1078cadbb5a73e431b41b4d3dca3c3bfa6eebecec",
+        "src/learn/components/lesson-labs/self-distill-reading-flow/SdstShared.jsx": "6b7b37e0b3db7029db2af999955c4e5e42ae96e26281e894c53f4d8112be8466",
+        "src/learn/components/lesson-labs/self-distill-reading-flow/SdstFigures.jsx": "f5332c033bde748aebbc5c7cb8ccf98b3887d19ce3717cbc9afd188d6e297398",
+        "src/learn/components/lesson-labs/self-distill-reading-flow/SdstLabs.jsx": "06cc3d68b32ec8d813e4bd3c38bb6997239ca924a6dc8ff08ce5161a978b7ee4",
+        "src/learn/components/lesson-labs/self-distill-reading-flow/self-distill-reader.css": "a973225934b12a327c939b24160f849dc1d080abc22cdbc6929098a7cbb08c75",
+        "src/learn/data/self-distill-model.js": "3972ed31d4506a4c646a5fb65ee8842bf55c42cfbec0c2ae63cba44e0f44d7c3",
+        "src/learn/data/self-distill-results.js": "071458c982797930d396dd34af3e52bc46c15622b42d1982ad20aaf0c540c0e7",
+        "public/learn-code/self-distillation/README.md": "d297829502236cba30124c4dff45f2cd6b1b2b8407ad59295061021b5030eae2",
+        "public/learn-code/self-distillation/choose.stdout.txt": "ba7fabc221afb1b3fe9a89325555188695ecb78afd9dd14d9e61a1d321e52aff",
+        "public/learn-code/self-distillation/chosen.json": "c64295b6e5aada09509332f71fe0afd12d921b0b77a11d4eda9ac29fbed10f94",
+        "public/learn-code/self-distillation/chosen_rivals.json": "937320c6da486bb30bce384968873e3b3a5104bf20f12bff9df3e3f0796364a1",
+        "public/learn-code/self-distillation/curves.json": "075b5d2307e4673e04b28345b811b99ee73e65cc17dcf5ff5b1a43f0fc905e44",
+        "public/learn-code/self-distillation/data-provenance.md": "bd1426d151120a1ba389765fde51068fd0909dfd976a1a4a13663c4f74526ada",
+        "public/learn-code/self-distillation/houses.py": "2816f9d61914c92dc31beb4d7eceed5bdd9c55c0f76ec814fd1ed0a66b9f32ac",
+        "public/learn-code/self-distillation/measured.json": "70bdaf7683f4be41b990f6fc4591a80688268c5ef9ba4f439513a4b0703fb950",
+        "public/learn-code/self-distillation/networks.py": "b1c6b29e6b4617d4743f7d56576154c028022fa161f38f2ff2e45aea4f3e6d2b",
+        "public/learn-code/self-distillation/pilots/p1.txt": "f4641b8fc3e4c9050222e7e1986159291ecf2e0a1e596d4066b5d92204ebafb4",
+        "public/learn-code/self-distillation/pilots/p2.txt": "cd37db15b8b2fcbcac0f351b9c1b4effe983f22beec6da45e1c0d031b6491b55",
+        "public/learn-code/self-distillation/pilots/p3.txt": "50da46a7a5a4d3769d9caa35ff32e8ce58377b40d1cedd97bb9ef65b2a45d1e5",
+        "public/learn-code/self-distillation/pilots/p4.txt": "f2f22d7c3a9e6616ae261ca688e02bc913177291eb0453685e4b164fd8f1e0d7",
+        "public/learn-code/self-distillation/pilots/p5.txt": "a47f10e5d940cbd7d02c240a4147e43d26d427b45bd50f1e649fc922aa65f9ba",
+        "public/learn-code/self-distillation/pilots/p6.txt": "7b4ea690f92790326fbcb3fe03a65e64086dedceafaf83a481680290608299fb",
+        "public/learn-code/self-distillation/processor_runs.json": "73eaa839ff49875164f83ae4bbbc64c5220eb223d29f647946da5324b54ed7c9",
+        "public/learn-code/self-distillation/rivals.py": "0314cad74fadacdfb491e0d62c26bc87c939e387d804de2717354e28f51e31b2",
+        "public/learn-code/self-distillation/rivals.stdout.txt": "7c0d234e3612e4009f8cd4321f28429830f1de120fc2bab2f9fdae342c435aa9",
+        "public/learn-code/self-distillation/score.py": "a4bba0b6f95bd9299ed58cf25a1b14f3aff067a6683383e339c374cee8196301",
+        "public/learn-code/self-distillation/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/self-distillation/tables.py": "54d0f9fb4ac0b04a330b10023c41f832c3a98a13ca7a9ede35c9e3f0daaad78f",
+        "public/learn-code/self-distillation/tables.stdout.txt": "32fcb6b72476103a42a13245d7fee3f81a479b2a1cb07ea60f19bfdc2c8683f5",
+        "public/learn-code/self-distillation/test_self_distillation.py": "4818c8efd6fe44951dd05a5529fc9fc393aeecd3e3dbe976f70dbd6634f1e4b6",
+        "public/learn-code/self-distillation/trainings.py": "801473a3293cb9b9f61edef86c09f77e767c0466d4e6a5f37945202a46e43ede",
+        "public/learn-code/self-distillation/tried_rivals.json": "a2217fbb9f0978be8d6ea43d6031e16b422e95804eb172f640dccedddf63c7d3",
+        "public/learn-code/self-distillation/two_numbers.py": "1d8a3a193a9474517d61652f5ef2a4bfdd4a22dc57b5a3e3122aec05767a6e59",
+        "public/learn-code/self-distillation/two_numbers.stdout.txt": "90672f1ffcb08a3ff849787f753ffa3bf8c1a0b6ac70f181f4d02f50ba2444b0",
+        "public/learn-code/self-distillation/your_copy.py": "9ca47e4d54ac77ebbff0ff82cedeb5182b7f4a76efa3d16207a35bae13712b11",
+        "public/learn-code/self-distillation/your_copy.stdout.txt": "faac182b67d31faac6c89d37ad631972e4748c2f946eca00328e027e6719c161"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

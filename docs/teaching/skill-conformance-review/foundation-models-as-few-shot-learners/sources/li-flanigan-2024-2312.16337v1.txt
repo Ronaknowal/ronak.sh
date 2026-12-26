@@ -1,0 +1,39 @@
+Li and Flanigan 2024, Task Contamination: Language Models May Not Be Few-Shot Anymore
+Opened once at https://arxiv.org/html/2312.16337 (HTML of arXiv 2312.16337v1) on 26 December 2026, 11:10 UTC,
+converted to plain text. Only the passages the lesson relies on are kept here,
+verbatim, each with its line number in the converted text.
+
+[line 157]
+The first three methods have high precision, but suffer from low recall. If data is found in the 
+training data for the task, then it is certain that it has seen examples. But because of data 
+formatting variations, variations in keywords used to define the task, and the size of the dataset, 
+the absence of evidence for contamination using the first three methods is not evidence of absence.
+
+[line 159]
+The fourth method, chronological analysis, is high recall, but low precision. If the performance is 
+high due to task contamination, then a chronological analysis will have a high chance of catching 
+it. But other factors could also contribute to increased performance over time, so the precision is 
+low.
+
+[line 330]
+With 12 models and 16 datasets, we have 192 model/dataset combinations. Of these combinations, 136 
+the datasets were released before the LLM training data collection date (pre-collection) and 56 the 
+dataset were release after (post-collection). For both sets, we compute the percentage of 
+model/dataset combinations for which the model beats the majority baseline, both zero-shot and 
+few-shot. The results are shown in Fig. 1. We find that for datasets released prior to the 
+creation of the LLM, it is more likely the LLM beats the majority baseline for both zero and 
+few-shot settings. Using the Mann-Whitney U test (Mann and Whitney 1947), we find the difference in 
+those above the majority baseline between pre- and post-collection populations to be statistically 
+significant at the 99% confidence level for both zero and few shot settings.
+
+[line 570]
+We find that for tasks without demonstrated possibility of task contamination, LLMs rarely show 
+statistically significant improvements over majority baselines. In Table 4, for the model/dataset 
+combinations that are post-collection and have no extracted task examples, only 1 out of 51, or , 
+demonstrate a statistically significant improvements over the majority baseline for either zero or 
+few-shot settings. This combination is davinci-001 on MTSC-RW, which shows a statistically 
+significant improvement over the majority baseline (Tables 8 and 9 in the Appendix) but does not 
+generate task examples with our prompt. This dataset is found by cross-referencing Table 4 and 
+Tables 8 and 9 in the Appendix, and looking for datasets which are post-collection and not marked 
+X in Table 4, and are bold in either Table 8 or 9.
+

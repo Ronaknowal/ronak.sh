@@ -1,0 +1,16 @@
+the family is worth K0 = 4 walks
+walks  weight  person alone  everyone  best mix
+    1   0.200        9.0000    2.2500    1.8000
+    2   0.333        4.5000    2.2500    1.5000
+    4   0.500        2.2500    2.2500    1.1250
+   12   0.750        0.7500    2.2500    0.5625
+
+typical miss for a 5 km walk after 2 walks, in minutes
+person alone  18.4
+everyone      16.8
+best mix      16.2
+
+one outer step by hand
+adapted [ 9.5 12. ] slopes -0.625 -1.25
+theta 10.25, alpha 0.55
+half the squared distance to the mean of the later walks: 0.8125, then 0.6348

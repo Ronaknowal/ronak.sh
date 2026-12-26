@@ -1,0 +1,30 @@
+share still on the slate, 60 pieces, mean of 1000 days (95% interval at most +- 0.007)
+  A  new line, in order
+  B  new line, least recent
+  C  published rule: old line, least used wiped every turn
+  D  our repair: old line, wipe in order only for a new customer
+  E  our repair: old line, wipe least recent only for a new customer
+customers lines come            A     B     C     D     E    B-A    E-D    C-B    C-D
+        5     5 even       0.703 0.627 0.857 1.000 1.000 -0.076 +0.000 +0.230 -0.143
+        5     5 favourites 0.767 0.711 0.929 1.000 1.000 -0.056 +0.000 +0.218 -0.071
+        5     5 visits     0.840 0.777 0.934 1.000 1.000 -0.063 +0.000 +0.157 -0.066
+        5     6 even       0.765 0.687 1.000 1.000 1.000 -0.078 +0.000 +0.313 +0.000
+        5     6 favourites 0.808 0.755 1.000 1.000 1.000 -0.054 +0.000 +0.245 +0.000
+        5     6 visits     0.878 0.829 1.000 1.000 1.000 -0.049 +0.000 +0.171 +0.000
+        5     8 even       0.858 0.786 1.000 1.000 1.000 -0.072 +0.000 +0.214 +0.000
+        5     8 favourites 0.870 0.825 1.000 1.000 1.000 -0.045 +0.000 +0.175 +0.000
+        5     8 visits     0.919 0.893 1.000 1.000 1.000 -0.026 +0.000 +0.107 +0.000
+       10     3 even       0.316 0.294 0.317 0.346 0.349 -0.022 +0.003 +0.023 -0.029
+       10     3 favourites 0.476 0.445 0.555 0.513 0.540 -0.031 +0.027 +0.109 +0.042
+       10     3 visits     0.675 0.602 0.639 0.813 0.878 -0.073 +0.064 +0.037 -0.174
+       10     6 even       0.530 0.476 0.612 0.667 0.666 -0.054 -0.002 +0.136 -0.055
+       10     6 favourites 0.684 0.633 0.826 0.808 0.846 -0.050 +0.037 +0.193 +0.018
+       10     6 visits     0.862 0.824 0.887 0.949 0.960 -0.038 +0.010 +0.063 -0.062
+       10     9 even       0.682 0.610 0.876 0.939 0.940 -0.071 +0.001 +0.265 -0.063
+       10     9 favourites 0.787 0.738 0.963 0.974 0.985 -0.049 +0.012 +0.225 -0.011
+       10     9 visits     0.903 0.890 0.988 0.998 0.998 -0.013 +0.001 +0.098 -0.010
+
+published rule, 10 customers, 6 lines, by the fading of the usage (strict: only the last use counts)
+  even       strict 0.612 fade .9 0.610 fade .99 0.610
+  favourites strict 0.792 fade .9 0.817 fade .99 0.825
+  visits     strict 0.942 fade .9 0.930 fade .99 0.890

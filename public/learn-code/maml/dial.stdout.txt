@@ -1,0 +1,18 @@
+start 4, step size 0.5   slope   after  slope there  factor  felt at the start
+Harbour                   3.20    2.40         0.64    0.20              0.128
+Hill                     -1.60    4.80        -1.28    0.80             -1.024
+outer slope by hand -0.448, by PyTorch -0.448; joint training 0.800
+after 1, 2, 5, 10, 20 outer steps: 4.448 4.824 5.629 6.310 6.714
+
+step size 0.5     rests at   before    after one correction
+joint                 3.20     2.88       1.498
+first-order           5.00     4.50       0.720
+maml                  6.80     9.36       0.461
+
+step size 0.7     rests at   before    after one correction
+joint                 3.20     2.88       1.203
+first-order          20.00   144.00       9.331
+maml                  7.40    11.70       0.187
+
+joint start with its own best step size 1: 1.037
+step size 0.625: MAML rests at 8.0, displeasure 0.000

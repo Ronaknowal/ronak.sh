@@ -1,0 +1,57 @@
+seeds 101-105, 400 records, 400 familiar test cases per world; mean, 95% t half-width (df 4), then the five worlds
+
+-- share --
+share 0.00   cut kept by the walking rule (ms): [0.0, 0.0, 0.0, 0.0, 0.0]
+   look-up, yes/no           0.989 +/-0.008   0.993 0.995 0.993 0.985 0.980
+   look-up, times            0.988 +/-0.009   0.990 0.995 0.993 0.985 0.978
+   walk, predicted times     0.985 +/-0.008   0.988 0.995 0.985 0.980 0.978
+   walk, one learned cut     0.989 +/-0.009   0.993 0.998 0.993 0.985 0.980
+share 0.20   cut kept by the walking rule (ms): [0.0, 0.0, 0.0, 0.0, 0.0]
+   look-up, yes/no           0.951 +/-0.009   0.958 0.940 0.958 0.950 0.953
+   look-up, times            0.993 +/-0.003   0.993 0.990 0.995 0.995 0.993
+   walk, predicted times     0.988 +/-0.005   0.985 0.993 0.983 0.988 0.990
+   walk, one learned cut     0.911 +/-0.014   0.915 0.900 0.917 0.922 0.897
+share 0.35   cut kept by the walking rule (ms): [0.0, 0.8, 0.8, 0.8, 0.8]
+   look-up, yes/no           0.893 +/-0.018   0.915 0.875 0.895 0.885 0.895
+   look-up, times            0.988 +/-0.007   0.988 0.983 0.988 0.985 0.998
+   walk, predicted times     0.987 +/-0.008   0.985 0.978 0.990 0.988 0.995
+   walk, one learned cut     0.852 +/-0.036   0.892 0.820 0.870 0.838 0.840
+share 0.50   cut kept by the walking rule (ms): [0.8, 0.8, 0.8, 0.8, 0.8]
+   look-up, yes/no           0.846 +/-0.018   0.860 0.833 0.860 0.830 0.845
+   look-up, times            0.994 +/-0.005   0.998 0.995 0.988 0.995 0.995
+   walk, predicted times     0.989 +/-0.007   0.998 0.990 0.983 0.990 0.988
+   walk, one learned cut     0.831 +/-0.015   0.848 0.835 0.835 0.818 0.823
+share 0.80   cut kept by the walking rule (ms): [0.8, 0.8, 0.8, 0.8, 0.8]
+   look-up, yes/no           0.691 +/-0.034   0.738 0.677 0.667 0.690 0.680
+   look-up, times            0.989 +/-0.009   0.988 0.978 0.993 0.995 0.995
+   walk, predicted times     0.988 +/-0.007   0.983 0.983 0.995 0.985 0.993
+   walk, one learned cut     0.786 +/-0.024   0.785 0.775 0.762 0.792 0.815
+share 1.00   cut kept by the walking rule (ms): [0.9, 0.8, 0.8, 0.8, 0.8]
+   look-up, yes/no           0.577 +/-0.048   0.585 0.635 0.580 0.550 0.535
+   look-up, times            0.994 +/-0.005   0.995 0.998 0.988 0.995 0.993
+   walk, predicted times     0.991 +/-0.007   0.993 0.993 0.988 0.983 0.998
+   walk, one learned cut     0.714 +/-0.055   0.647 0.718 0.698 0.757 0.748
+
+-- speed --
+speed 0.00   cut kept by the walking rule (ms): [0.0, 0.8, 0.8, 0.8, 0.8]
+   look-up, yes/no           0.893 +/-0.018   0.915 0.875 0.895 0.885 0.895
+   look-up, times            0.988 +/-0.007   0.988 0.983 0.988 0.985 0.998
+   walk, predicted times     0.987 +/-0.008   0.985 0.978 0.990 0.988 0.995
+   walk, one learned cut     0.852 +/-0.036   0.892 0.820 0.870 0.838 0.840
+speed 0.10   cut kept by the walking rule (ms): [0.8, 0.0, 0.8, 0.0, 0.8]
+   look-up, yes/no           0.898 +/-0.024   0.927 0.897 0.882 0.880 0.905
+   look-up, times            0.990 +/-0.002   0.993 0.990 0.988 0.990 0.990
+   walk, predicted times     0.846 +/-0.004   0.848 0.850 0.843 0.843 0.845
+   walk, one learned cut     0.848 +/-0.012   0.865 0.845 0.843 0.840 0.848
+speed 0.20   cut kept by the walking rule (ms): [0.8, 0.0, 0.8, 0.0, 0.8]
+   look-up, yes/no           0.898 +/-0.024   0.927 0.897 0.882 0.880 0.905
+   look-up, times            0.991 +/-0.002   0.993 0.990 0.993 0.990 0.990
+   walk, predicted times     0.735 +/-0.019   0.730 0.710 0.750 0.738 0.745
+   walk, one learned cut     0.848 +/-0.012   0.865 0.845 0.843 0.840 0.848
+speed 0.30   cut kept by the walking rule (ms): [0.8, 0.0, 0.8, 0.0, 0.8]
+   look-up, yes/no           0.898 +/-0.024   0.927 0.897 0.882 0.880 0.905
+   look-up, times            0.988 +/-0.003   0.988 0.988 0.990 0.985 0.990
+   walk, predicted times     0.664 +/-0.014   0.647 0.662 0.680 0.667 0.662
+   walk, one learned cut     0.848 +/-0.012   0.865 0.845 0.843 0.840 0.848
+
+processor time 45 s

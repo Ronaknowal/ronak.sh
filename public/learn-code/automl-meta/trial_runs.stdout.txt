@@ -1,0 +1,5 @@
+50 wavier datasets, logbook of 160, after 4 tries
+  past table minus covering list: -1.65 [-2.45, -0.86]
+  past table minus its double with a smooth covariance: -1.93 [-2.73, -1.13]
+200 datasets like the past, five folds, after 4 tries
+  covering list minus random among the 12 best on average: -0.30 [-0.58, -0.01]

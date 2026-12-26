@@ -1,0 +1,71 @@
+mean squared error on the 101 grid places, mean over ten runs, test tasks
+
+5 points                  0        1        5       10      100     1000   steps
+maml                  3.002    0.699    0.400    0.344    0.306    0.292
+  capped of 6000          0        0        3        1        1        1
+first                 3.602    0.817    0.437    0.386    0.344    0.332
+  capped of 6000          0        0        0        0        0        0
+joint                 2.996    2.497    2.174    2.122    1.786    1.619
+  capped of 6000          0        0        0        0        0        3
+scratch               4.288    4.111    4.117    4.118    4.832    5.977
+  capped of 6000          0        0        0        0       25      316
+average               2.980
+smooth                0.692
+curves100             0.256
+curves1000            0.025
+curves10000           0.003
+family                0.000
+maml left             0.912  capped 11
+joint left            3.810  capped 4
+smooth left           2.828
+curves1000 left       0.023
+
+10 points                  0        1        5       10      100     1000   steps
+maml                  3.002    0.387    0.141    0.111    0.089    0.085
+  capped of 6000          0        0        0        0        0        0
+first                 3.602    0.460    0.155    0.126    0.103    0.099
+  capped of 6000          0        0        0        0        0        0
+joint                 2.996    2.254    1.592    1.269    0.612    0.436
+  capped of 6000          0        1        0        0        0        0
+scratch               4.288    4.062    3.964    3.984    2.711    1.414
+  capped of 6000          0        0        0        0       32        3
+average               2.980
+smooth                0.033
+curves100             0.196
+curves1000            0.020
+curves10000           0.002
+family                0.000
+maml left             0.665  capped 2
+joint left            3.818  capped 12
+smooth left           2.631
+curves1000 left       0.016
+
+difference, 95% interval over runs, 95% interval over tasks
+maml-joint,1,5            -1.798  [-1.888, -1.709]  [-1.961, -1.636]
+maml-first,1,5            -0.118  [-0.169, -0.066]  [-0.139, -0.096]
+maml-joint,10,5           -1.778  [-1.834, -1.722]  [-1.946, -1.610]
+maml-first,10,5           -0.042  [-0.082, -0.002]  [-0.058, -0.026]
+maml-joint,100,5          -1.480  [-1.603, -1.358]  [-1.650, -1.311]
+maml-first,100,5          -0.039  [-0.082, 0.005]  [-0.054, -0.023]
+maml-joint,1000,5         -1.326  [-1.462, -1.190]  [-1.490, -1.163]
+maml-first,1000,5         -0.039  [-0.085, 0.007]  [-0.054, -0.024]
+maml-smooth,10,5          -0.349  [-0.375, -0.322]  [-0.436, -0.261]
+maml-curves100,10,5        0.088  [0.041, 0.135]  [0.061, 0.115]
+maml-curves1000,10,5       0.318  [0.294, 0.343]  [0.284, 0.353]
+maml-joint,1,10           -1.867  [-1.977, -1.757]  [-2.028, -1.707]
+maml-first,1,10           -0.073  [-0.104, -0.042]  [-0.085, -0.061]
+maml-joint,10,10          -1.158  [-1.221, -1.094]  [-1.269, -1.046]
+maml-first,10,10          -0.014  [-0.027, -0.002]  [-0.019, -0.010]
+maml-joint,100,10         -0.524  [-0.589, -0.459]  [-0.590, -0.457]
+maml-first,100,10         -0.014  [-0.026, -0.002]  [-0.018, -0.010]
+maml-joint,1000,10        -0.352  [-0.397, -0.306]  [-0.403, -0.300]
+maml-first,1000,10        -0.015  [-0.027, -0.002]  [-0.018, -0.011]
+maml-smooth,10,10          0.078  [0.070, 0.086]  [0.066, 0.091]
+maml-curves100,10,10      -0.084  [-0.115, -0.054]  [-0.097, -0.072]
+maml-curves1000,10,10      0.092  [0.084, 0.100]  [0.079, 0.104]
+
+one push at one place: share of the movement that is a curve of the family (lowest, mean, highest run)
+maml      0.76 0.80 0.83   gap to the average curve 0.13 to 0.24
+first     0.75 0.78 0.81   gap to the average curve 0.36 to 1.38
+joint     0.10 0.18 0.23   gap to the average curve 0.06 to 0.19
+scratch   0.15 0.17 0.19   gap to the average curve 0.98 to 1.30

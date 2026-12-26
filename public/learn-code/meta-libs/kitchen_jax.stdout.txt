@@ -1,0 +1,6 @@
+right                    +0.1800
+stop_gradient            -0.6000
+push by 1e-05, 32 bits   +0.2027
+push by 0.001, 32 bits   +0.1793
+push by 1e-05, 64 bits   +0.1800
+seconds 11.7

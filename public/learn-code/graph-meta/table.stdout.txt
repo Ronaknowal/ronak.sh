@@ -1,0 +1,12 @@
+all five loose pieces
+  averages [2. 7.]  squared gaps of piece 5 [9. 4.]  names H H M M M
+  averages [3.   7.75]  squared gaps of piece 5 [4.   7.56]  names H H H M M
+  averages [3.5  8.67]  squared gaps of piece 5 [ 2.25 13.44]  names H H H M M
+  names passed on, tau 4: Harbour's share for piece 5 in rounds 1, 2, 3, 40: 0.420 0.493 0.515 0.578
+  names passed on, tau 8: Harbour's share for piece 5 in rounds 1, 2, 3, 40: 0.446 0.486 0.491 0.495
+without 9 and 10
+  averages [2. 7.]  squared gaps of piece 5 [9. 4.]  names H H M
+  averages [3. 6.]  squared gaps of piece 5 [4. 1.]  names H H M
+  names passed on, tau 4: Harbour's share for piece 5 in rounds 1, 2, 3, 40: 0.419 0.494 0.518 0.589
+  names passed on, tau 8: Harbour's share for piece 5 in rounds 1, 2, 3, 40: 0.442 0.498 0.510 0.542
+piece 5 hears H, M, 3, 4, 5, 9, 10 with shares 0.064 0.224 0.224 0.475 0.000 0.011 0.001

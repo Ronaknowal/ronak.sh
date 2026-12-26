@@ -1,0 +1,33 @@
+Kumar and others 2022, Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution
+Opened once at https://arxiv.org/html/2202.10054 (HTML of arXiv 2202.10054v1) on 26 December 2026, 11:10 UTC,
+converted to plain text. Only the passages the lesson relies on are kept here,
+verbatim, each with its line number in the converted text.
+
+[line 128]
+On 10 distribution shift datasets (Breeds-Living17, Breeds-Entity30, DomainNet, CIFAR STL, 
+CIFAR10.1, FMoW, ImageNetV2, ImageNet-R, ImageNet-A, ImageNet-Sketch), fine-tuning obtains on 
+average 2% higher accuracy ID but 7% lower accuracy OOD than linear probing.
+
+[line 132]
+Empirically, LP-FT outperforms both fine-tuning and linear probing on the above datasets (1% better 
+ID, 10% better OOD than full fine-tuning).
+
+[line 188]
+As predicted by the theory, we find that: (1) fine-tuning indeed never matches the OOD accuracy of 
+linear probing throughout the course of training (if the pretrained features are good, and OOD 
+shift is large); (2) fine-tuning changes the features for ID examples more than for OOD examples, 
+leading to distortions; (3) LP-FT indeed changes both ID and OOD features less than fine-tuning 
+does; (4) fine-tuning can do better than linear probing OOD if the pretrained features are not very 
+high quality (MoCo-v1 instead of MoCo-v2) or the ID and OOD datasets are very close (e.g., CIFAR-10 
+and CIFAR-10.1); and (5) LP-FT gets the best of both worlds, better accuracies than fine-tuning and 
+linear probing, both ID and OOD (Figure 1).
+
+[line 349]
+Indeed, even in the ID setting Kornblith et al. (2019) show that linear probing can do better than 
+fine-tuning if we have very few training examples, but fine-tuning does better on all 11 of their 
+datasets once we have more than just 30 examples per class.
+
+[line 487]
+Our training datasets vary in size from 20K examples to over a million examples, so linear probing 
+does not appear to perform better than fine-tuning simply because of a small training set.
+

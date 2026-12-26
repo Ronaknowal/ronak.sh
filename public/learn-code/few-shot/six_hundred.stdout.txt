@@ -1,0 +1,7 @@
+world 203, 160 test signs, 5 ways, 1 shot, 15 queries of each sign, 600 cards
+raw pixels, nearest example: mean 0.4400, spread 0.0889, interval +/- 0.0071
+  lowest 0.160, 30th from below 0.307, 30th from above 0.600, highest 0.707
+guessing: middle 95% of cards between 9 and 22 of 75, 0.120 to 0.293; 28 of 600 cards are not above that range
+untrained encoder:           mean 0.5166, spread 0.1113, interval +/- 0.0089
+same cards:     difference +0.0767 +/- 0.0072, correlation 0.61, untrained ahead on 468, level on 29, behind on 103
+separate cards: difference +0.0733 +/- 0.0111

@@ -1,0 +1,89 @@
+EQUAL ERROR RATE on 200 test newts, all pairs of photos, six runs
+  untrained                    mean 43.8%  | 42.8 43.5 42.4 46.3 43.7 44.4
+  100 newts, own photos        mean  0.0%  |  0.0  0.0  0.0  0.0  0.0  0.0
+  100 newts, own newts         mean 12.4%  | 13.4 11.6 12.4 13.1 12.0 12.1
+  100 newts                    mean 20.4%  | 22.0 19.6 20.1 20.0 20.4 20.3
+  400 newts, own photos        mean  0.4%  |  0.4  0.6  0.3  0.6  0.3  0.3
+  400 newts, own newts         mean  6.1%  |  7.0  5.5  5.9  5.6  6.0  6.7
+  400 newts                    mean  8.2%  |  8.4  7.7  8.0  7.4  8.1  9.6
+  nearest, own photos          mean  1.8%  |  2.0  1.8  1.7  2.2  1.9  1.5
+  nearest, own newts           mean  2.8%  |  2.9  3.0  2.7  2.9  2.9  2.5
+  nearest                      mean  3.1%  |  2.9  3.0  3.1  3.4  3.1  3.0
+100 newts minus nearest: 17.3 points (16.3 to 18.3); each run: 19.2 16.5 17.0 16.6 17.4 17.3
+400 newts minus nearest: 5.1 points (4.2 to 6.1); each run: 5.6 4.6 5.0 4.0 5.0 6.6
+400 newts minus 400 x 8: 0.5 points (-0.4 to 1.3); each run: 0.1 0.1 0.1 -0.4 0.8 2.0
+100 newts minus 100 newts, own newts: 8.0 points (7.3 to 8.6); each run: 8.6 8.0 7.6 6.9 8.4 8.2
+nearest minus nearest, own newts: 0.3 points (-0.0 to 0.5); each run: -0.1 0.0 0.4 0.5 0.1 0.6
+
+3,200 photos
+  400 x 8                      mean  7.7%  |  8.3  7.5  7.9  7.8  7.2  7.7
+  400 x 8, couples             mean 14.0%  | 13.6 14.2 14.2 13.7 14.3 14.1
+  1600 x 2                     mean 13.0%  | 12.0 15.1 12.8 12.8 12.5 13.1
+400 x 8, couples minus 400 x 8: 6.3 points (5.6 to 6.9); each run: 5.2 6.7 6.3 5.9 7.1 6.5
+1600 x 2 minus 400 x 8: 5.3 points (3.9 to 6.6); each run: 3.6 7.6 4.9 5.0 5.2 5.4
+1600 x 2 minus 400 x 8, couples: -1.0 points (-2.0 to 0.0); each run: -1.6 0.9 -1.4 -0.9 -1.8 -1.0
+
+The small albums at step size .003, before they had a search of their own
+  step .003: 100 newts         mean 22.0%  | 22.5 22.4 21.0 21.9 20.7 23.6
+  step .003: 400 newts         mean  9.7%  | 10.0  9.8  9.4  9.3  9.0 10.5
+  step .003: 400 x 8           mean  8.0%  |  8.3  7.8  8.3  7.4  8.0  8.4
+  step .003: 400 x 8, couples  mean 16.7%  | 17.0 16.4 15.3 17.0 16.3 18.3
+  step .003: 1600 x 2          mean 16.3%  | 15.9 16.8 15.3 16.7 15.5 17.6
+
+SEARCH OF THE SMALL ALBUMS (development newts, one run)
+  400 x 8              step 0.001: 9.5%  step 0.003: 9.1%  step 0.01: 7.2%  step 0.03: 6.5%
+  400 x 8, couples     step 0.001: 19.5%  step 0.003: 16.2%  step 0.01: 14.5%  step 0.03: 13.1%
+  1600 x 2             step 0.001: 20.5%  step 0.003: 16.7%  step 0.01: 13.5%  step 0.03: 12.1%
+  100 newts            step 0.001: 26.0%  step 0.003: 23.3%  step 0.01: 20.2%  step 0.03: 19.3%
+  400 newts            step 0.001: 10.3%  step 0.003: 9.5%  step 0.01: 8.0%  step 0.03: 7.7%
+
+Strangers
+  separate                     mean 10.9%  | 10.2 12.0 10.7 10.4 11.7 10.1
+  all                          mean  9.1%  |  8.3  9.7  9.7  8.8  8.3  9.6
+  pushing                      mean  8.3%  |  8.2  8.8  8.8  7.4  7.8  8.5
+  nearest                      mean  3.1%  |  2.9  3.0  3.1  3.4  3.1  3.0
+all minus nearest: 6.0 points (5.3 to 6.7); each run: 5.4 6.7 6.6 5.4 5.3 6.6
+all minus pushing: 0.8 points (0.4 to 1.3); each run: 0.1 0.9 0.9 1.4 0.6 1.0
+pushing minus nearest: 5.2 points (4.5 to 5.9); each run: 5.3 5.8 5.7 4.0 4.7 5.5
+
+Other ways
+  triplet                      mean  4.9%  |  4.8  5.2  4.8  5.1  4.5  4.8
+  names                        mean 17.6%  | 20.5 19.2 13.2 21.0 14.3 17.5
+  two networks                 mean 33.0%  | 24.8 48.4 21.9 49.8 29.0 23.8
+triplet minus nearest: 1.8 points (1.5 to 2.0); each run: 2.0 2.1 1.7 1.7 1.4 1.8
+  two networks: mean distance of a photo to itself [0.17 0.5  0.16 0.5  0.22 0.17]
+
+THE SAME 400 QUESTIONS (one card, two new photos of each test newt)
+ S-bend up to 0.0 | hand rule 1.7%, pixels 42.6%, dark spots 29.8%
+  nearest                      mean  3.5%  |  3.3  4.1  3.0  3.4  3.8  3.1
+ S-bend up to 1.6 | hand rule 5.7%, pixels 42.7%, dark spots 31.0%
+  nearest, bend 1.6            mean  3.6%  |  4.0  3.3  3.4  3.7  3.6  3.5
+  nearest, never shown bend 1.6 mean  3.8%  |  3.2  4.3  4.0  3.5  4.1  3.6
+ S-bend up to 3.2 | hand rule 16.4%, pixels 43.7%, dark spots 33.7%
+  nearest, bend 3.2            mean  4.0%  |  4.7  3.8  4.0  3.6  4.0  3.8
+  nearest, never shown bend 3.2 mean  6.0%  |  5.7  6.3  5.6  5.8  6.9  5.8
+  linear map, S-bend up to 0.0    mean 16.7%  | 16.2 16.8 16.6 16.6 17.0 17.2
+  linear map, S-bend up to 1.6    mean 18.4%  | 18.2 17.9 18.2 18.8 18.1 19.1
+  linear map, S-bend up to 3.2    mean 20.3%  | 19.3 20.5 19.7 21.2 19.7 21.2
+  linear map, all pairs: mean 17.6%; right card of 20: 54.3%
+  linear map minus nearest, all pairs: 14.6 points (14.3 to 14.9)
+ hand rule that knows the S-bend, up to 3.2: 3.5%
+  untrained                    mean 43.2%  | 42.0 42.4 40.4 47.0 43.9 43.5
+  separate                     mean 10.8%  |  9.6 12.4 10.6 10.3 11.2 10.7
+
+RUN 0 WITH 4,500 STEPS (beside 1,500)
+  nearest               2.7%  ( 2.9%)
+  all                  10.9%  ( 8.3%)
+  pushing               8.4%  ( 8.2%)
+  separate              9.1%  (10.2%)
+  step .003: 400 x 8   15.8%  ( 8.3%)
+  step .003: 400 x 8, couples 18.7%  (17.0%)
+  step .003: 1600 x 2  19.8%  (15.9%)
+  step .003: 100 newts 21.9%  (22.5%)
+  400 x 8              14.1%  ( 8.3%)
+  400 x 8, couples     15.6%  (13.6%)
+  1600 x 2             16.0%  (12.0%)
+  100 newts            21.7%  (22.0%)
+network minus hand rule, S-bend up to 0.0: 1.8 points; redrawing the test newts and the run: 95% of redraws 0.4 to 3.4
+network minus hand rule, S-bend up to 1.6: -2.1 points; redrawing the test newts and the run: 95% of redraws -3.5 to -0.5
+network minus hand rule, S-bend up to 3.2: -12.4 points; redrawing the test newts and the run: 95% of redraws -15.6 to -10.3

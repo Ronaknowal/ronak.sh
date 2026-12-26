@@ -1,0 +1,4 @@
+two heaps, 90 and 10 of 100: the names remove 0.531 of the uncertainty
+50 heaps of spectra: 0.570
+50 heaps of after the hand rule: 0.655
+50 names drawn at random, without looking at the sound: 0.004

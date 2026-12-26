@@ -1,0 +1,145 @@
+The jar in section. Heat crosses the glass, worth 2, and then leaves the thermometer through the air, worth 3. A rise of 0.5 degrees inside falls to 0.30 degrees at the thermometer and to nothing in the room.
+inside the jar
+the room
+glass 2
+air 3
++0.50 °C
++0
+the thermometer reads +0.30 °C
+
+At the thermometer: the rise she looks for is 0.30 degrees, the scatter of the difference of two averages is 0.064 degrees, and the sun adds 0.48 degrees.
+what she is looking for
+0.30 °C
+scatter: averages away
+0.064 °C
+the sun on the jar: does not
+0.48 °C
+0
+0.2
+0.4
+0.6
+at the thermometer (°C)
+
+Two resistances in a row, 1.2 and 13.3 megohms, add to 14.5 megohms. Two side by side, 100 and 13.3 megohms, make 11.74 megohms, less than the smaller one.
+in a row: same current through both
+1.2 MΩ
+13.3 MΩ
+together 14.5 MΩ
+side by side: same voltage on both
+100 MΩ
+13.3 MΩ: together 11.74 MΩ
+
+A step of 100 microvolts through 1.2 megohms into 12 picofarads. The voltage on the capacitor reaches 63.2 microvolts after one time constant of 14.4 microseconds and 95 microvolts after three.
+on the capacitor (µV)
+0
+50
+100
+0.0
+14.4
+28.8
+43.2
+57.6
+72.0
+time after the step (µs)
+
+The range chart: sizes on one logarithmic axis from a tenth of a microvolt to one volt. one converter count [ours]: 0.305 microvolts; the headstage’s noise [datasheet]: 2.4 microvolts r.m.s.; 1 MΩ over 10 kHz, thermal [ours]: 13.1 microvolts r.m.s.; two published whole floors [source]: 10 to 20 microvolts, kind not stated; spike beside the electrode [source]: 100 to 1000 microvolts peak; the input’s window [datasheet]: plus or minus 5 millivolts; allowed offset [datasheet]: plus or minus 0.4 volts.
+one converter count [ours]
+the headstage’s noise [datasheet]
+1 MΩ over 10 kHz, thermal [ours]
+two published whole floors [source]
+spike beside the electrode [source]
+the input’s window [datasheet]
+allowed offset [datasheet]
+0.1 µV
+10 µV
+1 mV
+0.1 V
+volts, each tick ten times the last
+
+The electrode as a circuit. From the voltage in the tissue the path runs through the series resistance, then through the almost-capacitor with the leak beside it, to the amplifier's input. From the input a 12 picofarad capacitance leads to the reference. The electrode is the first of two things in a row and the input capacitance is the second.
+the electrode: first in the row
+series
+almost-capacitor
+the leak
+● the voltage in the tissue
+the input ●
+12 pF to the reference:
+second in the row
+
+Electrode reading 1.2 MΩ at 1 kilohertz with exponent 0.90, against an input of 12 picofarads. At 10 hertz the electrode is 75.2 MΩ and the input 1.33 GΩ; at 10 kilohertz 165 kΩ and 1.33 MΩ. The share lost is 5.3 percent at 10 hertz, 8.2 percent at 1 kilohertz and 10.2 percent at 10 kilohertz.
+impedance (Ω), ticks 100× apart
+share lost (%)
+1k
+100k
+10M
+1G
+0
+20
+10
+10
+100
+100
+1 kHz
+1 kHz
+10k
+10k
+frequency (Hz)
+
+Electrode reading 1.2 MΩ at 1 kilohertz with exponent 0.90, against an input of 12 picofarads. At 10 hertz the electrode is 75.2 MΩ and the input 1.33 GΩ; at 10 kilohertz 165 kΩ and 1.33 MΩ. The share lost is 5.3 percent at 10 hertz, 8.2 percent at 1 kilohertz and 10.2 percent at 10 kilohertz.
+impedance (Ω), ticks 100× apart
+share lost (%)
+1k
+100k
+10M
+1G
+0
+20
+10
+10
+100
+100
+1 kHz
+1 kHz
+10k
+10k
+frequency (Hz)
+
+Three squares whose areas add: the hash at the input 9.12 microvolts on a side, the electrode's thermal noise 3.33, the amplifier 2.40. Their sum as areas is a square 10.00 microvolts on a side. The spike's peak at the input is 22.8 microvolts; five times the floor is 50.0.
++
++
+=
+the spike’s peak at the input
+22.8
+5 times the floor
+50.0
+microvolts; squares: side = r.m.s.
+
+Claim A: 1.2 MΩ wire, 300–5000 Hz, 25 µV, at a hash of 10 microvolts r.m.s. A ratio of 5 is asked for. full sum: central, lowest–highest: 2.28 (2.09–2.42); peak ÷ √(hash² + datasheet²): 2.43; peak ÷ hash: 2.50; 1 kHz rule with amplifier and hash: 1.76; 1 kHz rule, bare: 2.54; the datasheet figure alone: 10.4, off the axis.
+full sum: central, lowest–highest
+2.28 (2.09–2.42)
+peak ÷ √(hash² + datasheet²)
+2.43
+peak ÷ hash
+2.50
+1 kHz rule with amplifier and hash
+1.76
+1 kHz rule, bare
+2.54
+the datasheet figure alone
+10.4, off the axis
+0
+2
+4
+6
+8
+ratio, peak over r.m.s. floor
+
+1.2 MΩ wire, 300 to 5000 hertz, exponent 0.90, no leak, hash 10.0 microvolts r.m.s., peak 25 microvolts. At the input: hash 9.12, thermal 3.33, amplifier 2.40, floor 10.00 microvolts r.m.s. Ratio 2.28.
++
++
+=
+the spike’s peak at the input
+22.8
+5 times the floor
+50.0
+microvolts; squares: side = r.m.s.

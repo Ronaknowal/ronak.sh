@@ -1,0 +1,25 @@
+k list     : [1, 3, 5, 9, 15, 25, 41, 61, 101, 161, 251]
+k chosen   : [5, 41, 3, 41, 61]
+k curve w1 : [np.float64(0.925), np.float64(0.91), np.float64(0.94), np.float64(0.94), np.float64(0.94), np.float64(0.935), np.float64(0.935), np.float64(0.94), np.float64(0.935), np.float64(0.775), np.float64(0.535)]
+margin list: [0.0, 0.3, 0.6, 0.9, 1.2, 1.8, 2.4, 3.0, 99.0]
+margin kept: [99.0, 0.6, 99.0, 0.6, 2.4]
+m curve w1 : [np.float64(0.515), np.float64(0.785), np.float64(0.81), np.float64(0.81), np.float64(0.81), np.float64(0.81), np.float64(0.81), np.float64(0.79), np.float64(0.84)]
+
+arm                               mean      sd   per-world
+muscle_only_seen                 0.185   0.008   0.175 0.188 0.180 0.195 0.185
+muscle_only_noanswer_seen        0.816   0.008   0.825 0.812 0.820 0.805 0.815
+table_seen                       0.938   0.015   0.943 0.938 0.927 0.960 0.922
+chain_believes_all_seen          0.844   0.018   0.855 0.868 0.838 0.823 0.835
+chain_tuned_seen                 0.833   0.014   0.855 0.825 0.838 0.818 0.830
+shocks_chain_seen                3.164   0.189   3.385 3.030 3.355 2.998 3.053
+muscle_only_unseen               0.000   0.000   0.000 0.000 0.000 0.000 0.000
+muscle_only_noanswer_unseen      1.000   0.000   1.000 1.000 1.000 1.000 1.000
+table_unseen                     0.000   0.000   0.000 0.000 0.000 0.000 0.000
+chain_believes_all_unseen        0.647   0.018   0.627 0.665 0.657 0.627 0.657
+chain_tuned_unseen               0.754   0.104   0.627 0.807 0.657 0.835 0.845
+shocks_chain_unseen              4.050   0.281   4.372 3.837 4.343 3.845 3.850
+
+per-class accuracy on SEEN cases, world 1 (0 none, 1 muscle, 2 junction, 3 forearm, 5 root):
+  byclass_table                {0: 0.812, 1: 0.972, 2: 1.0, 3: 0.989, 5: 0.941}
+  byclass_chain_believes_all   {0: 1.0, 1: 0.972, 2: 1.0, 3: 0.648, 5: 0.706}
+  byclass_chain_tuned          {0: 1.0, 1: 0.972, 2: 1.0, 3: 0.648, 5: 0.706}

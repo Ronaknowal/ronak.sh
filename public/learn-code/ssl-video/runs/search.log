@@ -1,0 +1,24 @@
+mode search; worlds (301, 302); input centred by mean 0.4299 spread 0.1887; probe 800 films, validation 400, test 2000
+swap partners sharing the display: {'own film': 1.0, 'same display': 0.95, 'another display': 0.0}
+16 lanes x 2000 steps
+  place by place       rate 0.001 seed 211: filling its own holes on validation films 0.2727; engine (0.547, 0.29) timetable (0.323, 0.28)
+  place by place       rate 0.001 seed 212: filling its own holes on validation films 0.2737; engine (0.593, 0.33) timetable (0.365, 0.3)
+  place by place       rate 0.002 seed 211: filling its own holes on validation films 0.2618; engine (0.652, 0.32) timetable (0.33, 0.31)
+  place by place       rate 0.002 seed 212: filling its own holes on validation films 0.2650; engine (0.61, 0.33) timetable (0.357, 0.32)
+  place by place       rate 0.004 seed 211: filling its own holes on validation films 0.3945; engine (0.47, 0.34) timetable (0.305, 0.29)
+  place by place       rate 0.004 seed 212: filling its own holes on validation films 0.2387; engine (0.647, 0.29) timetable (0.41, 0.31)
+  place by place       rate 0.008 seed 211: filling its own holes on validation films 0.2356; engine (0.64, 0.31) timetable (0.455, 0.28)
+  place by place       rate 0.008 seed 212: filling its own holes on validation films 0.2332; engine (0.672, 0.31) timetable (0.502, 0.28)
+  tube                 rate 0.001 seed 211: filling its own holes on validation films 0.7364; engine (0.608, 0.34) timetable (0.282, 0.33)
+  tube                 rate 0.001 seed 212: filling its own holes on validation films 0.7309; engine (0.54, 0.33) timetable (0.282, 0.98)
+  tube                 rate 0.002 seed 211: filling its own holes on validation films 0.7294; engine (0.682, 0.28) timetable (0.312, 0.29)
+  tube                 rate 0.002 seed 212: filling its own holes on validation films 0.7220; engine (0.725, 0.34) timetable (0.305, 0.38)
+  tube                 rate 0.004 seed 211: filling its own holes on validation films 0.7302; engine (0.565, 0.4) timetable (0.307, 0.78)
+  tube                 rate 0.004 seed 212: filling its own holes on validation films 0.7179; engine (0.703, 0.34) timetable (0.287, 0.91)
+  tube                 rate 0.008 seed 211: filling its own holes on validation films 0.7387; engine (0.318, 0.28) timetable (0.302, 0.72)
+  tube                 rate 0.008 seed 212: filling its own holes on validation films 0.7301; engine (0.492, 0.45) timetable (0.28, 1.0)
+place by place: 0.001->0.2732, 0.002->0.2634, 0.004->0.3166, 0.008->0.2344  chosen 0.008  **AT AN END OF THE LIST**
+tube: 0.001->0.7336, 0.002->0.7257, 0.004->0.7241, 0.008->0.7344  chosen 0.004
+blocks through time takes the tube's rate; it was not searched separately (said on the page)
+{"place by place": 0.008, "tube": 0.004, "blocks through time": 0.004}
+processor 174s

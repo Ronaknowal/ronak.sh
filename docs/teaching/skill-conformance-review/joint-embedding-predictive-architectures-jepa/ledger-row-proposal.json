@@ -1,0 +1,48 @@
+{
+  "topicId": "joint-embedding-predictive-architectures-jepa",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T04:35:39.917594+00:00",
+      "manuscript": "src/learn/data/topics/jepa.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/jepa-reading-flow/JepaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/jepa.jsx": "9d6fdf8c8cfad820aa961a30281723d6a6bae8e10e5d2170a56835aeef57d4cb",
+        "src/learn/components/lesson-labs/jepa-reading-flow/JepaShared.jsx": "f6df739829d9b071d1a1b271f08eba807965726f90d3e0a86848ed3fcf5f7cc6",
+        "src/learn/components/lesson-labs/jepa-reading-flow/JepaFigures.jsx": "ba58ee97903e9b70f07a363cedc97541a3df1e9741b1fb54c214b4ce34bebd09",
+        "src/learn/components/lesson-labs/jepa-reading-flow/JepaLabs.jsx": "e67eb121d25eb09484aea7f00e1d6390b87defb92c4efedac1e2c42a4feca2c3",
+        "src/learn/components/lesson-labs/jepa-reading-flow/jepa-reader.css": "9d542e2be06395f534a20bc0a64a4639d589b19197324e82359a7f41e465d005",
+        "src/learn/data/jepa-model.js": "885a21e6504dc6e553386ee3cb4126d9c4828ec8bd655723ae513eb161c67c79",
+        "src/learn/data/jepa-results.js": "ac9035ed056e8ce2e9da3fb68579930978241dfc9804ce305412518fda4654e8",
+        "public/learn-code/jepa/README.md": "cb7fac1f0fe644779ea82223b589272f78fabfacfcbb853e9cd8336975d6c6ec",
+        "public/learn-code/jepa/chosen.json": "e3737ee71c04fee10dc1686bc851fcc12bc8d5c528f92e135117bf9a00e7f092",
+        "public/learn-code/jepa/context_share.py": "1bf3392cfa8d6abfc86e6cd5e1e2db6d092a9905a0b1cd62c612817371ef4b70",
+        "public/learn-code/jepa/context_share.stdout.txt": "f18c10bfedb34656aa5208d91488ef66bc9b9538fb449dd7977fe501b7a620a9",
+        "public/learn-code/jepa/data-provenance.md": "3eb054cc5039797685c6b81468fe0b10082900ae416b19dd2e06ffdba9d16ba4",
+        "public/learn-code/jepa/holes.py": "86133eea1f5e879f77d34584a6dfabe473d9578d6627f06e6d6caddaa9c8e985",
+        "public/learn-code/jepa/holes.stdout.txt": "f3ff3a3761732025cac8e8938ce0b0703ddcbb4641a3a63971a90ffb4373d227",
+        "public/learn-code/jepa/jepa.py": "fd94a8cbff7c0912c3efe665d9d6db516ffde2f0039ea2f33a179e0dab725f0e",
+        "public/learn-code/jepa/jepa.stdout.txt": "aa4db660af247a4b8f75ea3b6b5837283e098c1a7f8a025c0d08fda4896adabf",
+        "public/learn-code/jepa/quilts.py": "1ab62d7d30f5af3b1b95a7935f0c543f949d21e707ee32a900b2fd4a6ad64bdc",
+        "public/learn-code/jepa/quilts.stdout.txt": "1492b350579b81dad979f453e4d7984268acca66a085ed3bfcb357de20268b06",
+        "public/learn-code/jepa/report.py": "53df9136290465dcfb9cb3a26008199d6b8eb6cf0c0308b1f7e776a139818382",
+        "public/learn-code/jepa/report.stdout.txt": "f0af6486c9f70b3626e3cff6f40e5b65b843caa94cf56bf3c136ad4ceeab6a82",
+        "public/learn-code/jepa/runs/results.json": "3df3ea2d8dd459db05019a37c097710fd8cfbeaea6385fe5a936a0051b2eb27b",
+        "public/learn-code/jepa/score.py": "b6f5c97a350d8c15b1b124c4dbf2b19034a3613fcdb434d8415181f3b73de21c",
+        "public/learn-code/jepa/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/jepa/study.py": "a38a5940336b6fb3ce96cc2849f61c4cbed68be47f12edf53eb900d8f878ae89",
+        "public/learn-code/jepa/test_jepa.py": "782106ef18c89d5d11bfbfe692f8a59dca14dd9c92334daff70c39e7286e8108",
+        "public/learn-code/jepa/test_ssl_eval.py": "0f729d3a915eede443efffdc235bbc7ba3013dc43173ffb728b5b87eef455ede",
+        "public/learn-code/jepa/under_the_cat.py": "eb29ba6ad71a7133900f79aef2617c2ae4f636acaa36cb429b5813048a5e5bc1",
+        "public/learn-code/jepa/under_the_cat.stdout.txt": "1326b168302ad4fb22c351cd20dbb636065239d6f02d93ba1ce02b4bc894a27e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

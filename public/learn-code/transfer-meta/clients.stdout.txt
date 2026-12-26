@@ -1,0 +1,6 @@
+past clients contradict: likes [1.0, -1.0]
+   best single like 0.00, leaves 1.00
+   one mark of 1.6 at warmth 2: pull 0.25, new like 0.753
+past clients agree: likes [1.1, 0.9]
+   best single like 1.00, leaves 0.01
+   one mark of 1.6 at warmth 2: pull 25.00, new like 0.972

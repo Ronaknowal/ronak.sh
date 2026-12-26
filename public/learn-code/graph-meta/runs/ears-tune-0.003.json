@@ -1,0 +1,52 @@
+{
+"note": "from the design pilot: an earlier version of this program with the same practice cards, start and exam cards; written down rounded to a tenth of a point",
+"seeds": [
+1,
+2
+],
+"rate open": 0.003,
+"rate deaf": 0.003,
+"steps": 1500,
+"right": {
+"1 of each": {
+"open ears": [
+0.545,
+0.557
+],
+"deaf copy": [
+0.618,
+0.64
+]
+},
+"5 of each": {
+"open ears": [
+0.697,
+0.687
+],
+"deaf copy": [
+0.684,
+0.689
+]
+},
+"10 of each": {
+"open ears": [
+0.775,
+0.704
+],
+"deaf copy": [
+0.668,
+0.673
+]
+},
+"20 of each": {
+"open ears": [
+0.802,
+0.725
+],
+"deaf copy": [
+0.665,
+0.677
+]
+}
+}
+}

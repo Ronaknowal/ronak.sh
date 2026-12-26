@@ -1,0 +1,5 @@
+Meals eaten out of 20 on fish cats, planned from measured cats
+past cats  meals used    mean  spread   lowest 5% below   worst   under UCB (13.277)
+       10         200  13.620   0.453            12.000  12.000       58 of 500
+       30         600  13.797   0.090            13.769  12.000        2 of 500
+      100        2000  13.808   0.014            13.804  13.513        0 of 500

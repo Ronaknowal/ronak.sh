@@ -1,0 +1,10 @@
+the old slip, read before writing: [1. 1. 0.]
+after rubbing out, holes 1 and 2: [0.  0.9 0.9] [0.1 0.1 0. ]
+after adding,      holes 1 and 2: [0.  0.9 1. ] [0.1 0.1 0.9]
+read with the same shares: [0.09 0.18 0.91] cut at one half: [0 0 1]
+without rubbing out: [0.9  1.   0.92] cut at one half: [1 1 1]
+
+soft choice: shares [0.124 0.338 0.413 0.124] read [0.537 0.751 0.338] loss 0.789
+slope of the loss in the four scores: [ 0.164 -0.533  0.339  0.03 ]
+after one step of size 1: shares [0.096 0.526 0.268 0.11 ] loss 0.401
+hard choice: loss 2.0 slope [0. 0. 0. 0.]

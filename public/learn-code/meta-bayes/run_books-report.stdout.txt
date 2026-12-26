@@ -1,0 +1,63 @@
+
+Two makers, 100 past clocks, mean of 10 books: cover, unclear clocks, width, score, unclear clocks
+  knows both makers                95.0% 95.0%  100.4 -4.508 -4.927
+  one answer                       48.5% 13.7%   42.9 -7.744 -12.918 | score in each book: -7.80 -7.74 -7.64 -7.97 -7.58 -7.58 -7.63 -8.00 -7.81 -7.69
+  one answer, measured width       94.1% 81.2%  123.3 -4.908 -5.538 | score in each book: -4.92 -4.91 -4.89 -4.93 -4.88 -4.89 -4.90 -4.94 -4.92 -4.90
+  five answers                     50.5% 14.5%   45.0 -7.467 -12.403 | score in each book: -7.58 -7.49 -7.33 -7.54 -7.54 -7.36 -7.33 -7.84 -7.33 -7.33
+  bell                             95.2% 83.5%  126.1 -4.887 -5.504 | score in each book: -4.89 -4.88 -4.89 -4.89 -4.89 -4.88 -4.88 -4.89 -4.89 -4.88
+  two bells                        94.4% 95.0%  100.6 -4.537 -4.962 | score in each book: -4.58 -4.52 -4.56 -4.54 -4.56 -4.51 -4.52 -4.53 -4.54 -4.53
+  the book itself                  95.6% 95.0%  105.6 -4.541 -4.965 | score in each book: -4.56 -4.53 -4.55 -4.54 -4.54 -4.53 -4.53 -4.54 -4.55 -4.55
+  particles, 100 steps, push       91.6% 91.7%  145.8 -5.095 -5.127 | score in each book: -5.14 -5.08 -5.16 -5.11 -5.12 -5.05 -5.12 -5.10 -5.03 -5.04
+  particles, 300 steps, push       91.6% 91.7%  145.7 -5.093 -5.127 | score in each book: -5.14 -5.08 -5.16 -5.10 -5.12 -5.05 -5.12 -5.10 -5.03 -5.03
+  particles, 100 steps, no push    83.4% 83.5%  130.6 -5.484 -5.501 | score in each book: -5.49 -5.41 -5.43 -5.37 -5.50 -5.43 -5.50 -5.65 -5.60 -5.46
+  particles, 300 steps, no push    83.4% 83.5%  130.6 -5.484 -5.501 | score in each book: -5.49 -5.41 -5.43 -5.37 -5.50 -5.43 -5.50 -5.65 -5.61 -5.46
+  network, one bell                92.8% 85.6%  112.1 -4.871 -5.536 | score in each book: -4.89 -4.78 -4.78 -5.04 -4.73 -4.72 -4.91 -5.12 -5.03 -4.71
+  network, two bells               92.9% 92.1%  121.4 -4.687 -5.136 | score in each book: -4.80 -4.63 -4.63 -4.79 -4.77 -4.61 -4.70 -4.64 -4.67 -4.63
+Differences with 95% t interval
+  a  unclear cover, two-bell network - bell: +0.0860 [+0.0568, +0.1151], positive in 10 of 10
+   unclear cover of the two-bell network: 0.9209 [0.8995, 0.9423]
+  b  score, two-bell network - one-bell network: +0.1839 [+0.0779, +0.2899], positive in 9 of 10
+  c  score, two-bell network - the book itself: -0.1460 [-0.1970, -0.0949], positive in 0 of 10
+     score, two bells - two-bell network: +0.1497 [+0.1040, +0.1954], positive in 10 of 10
+     score, two bells - the book itself: +0.0038 [-0.0075, +0.0150], positive in 7 of 10
+     score, the book itself - bell: +0.3458 [+0.3401, +0.3515], positive in 10 of 10
+  d  cover, push - no push, 100 steps: +0.0820 [+0.0742, +0.0898], positive in 10 of 10
+  d  cover, push - no push, 300 steps: +0.0822 [+0.0743, +0.0900], positive in 10 of 10
+   chosen steps and decay: 150/0.0 825/1.0 225/0.3 1400/3.0 1125/1.0 200/0.3 625/3.0 1400/1.0 250/1.0 175/0.3 625/1.0 525/1.0 75/1.0 600/3.0 50/0.0 200/1.0 300/3.0 75/1.0 125/1.0 1000/3.0
+
+Two makers, 1000 past clocks, mean of 10 books: cover, unclear clocks, width, score, unclear clocks
+  knows both makers                95.0% 95.0%  100.4 -4.508 -4.927
+  one answer                       49.3% 13.0%   42.9 -7.570 -12.881 | score in each book: -7.57 -7.56 -7.57 -7.58 -7.57 -7.57 -7.58 -7.57 -7.57 -7.56
+  one answer, measured width       95.2% 83.4%  125.6 -4.884 -5.505 | score in each book: -4.88 -4.88 -4.88 -4.89 -4.88 -4.88 -4.89 -4.88 -4.88 -4.88
+  five answers                     49.6% 13.1%   43.2 -7.531 -12.807 | score in each book: -7.51 -7.53 -7.47 -7.55 -7.55 -7.55 -7.54 -7.54 -7.51 -7.55
+  bell                             95.1% 83.2%  125.4 -4.883 -5.507 | score in each book: -4.88 -4.88 -4.88 -4.88 -4.88 -4.88 -4.88 -4.88 -4.88 -4.88
+  two bells                        94.8% 95.1%   99.7 -4.510 -4.930 | score in each book: -4.51 -4.51 -4.51 -4.51 -4.51 -4.51 -4.51 -4.51 -4.51 -4.51
+  the book itself                  96.0% 94.9%  105.4 -4.520 -4.942 | score in each book: -4.52 -4.52 -4.53 -4.52 -4.52 -4.52 -4.53 -4.52 -4.52 -4.52
+  particles, 100 steps, push       91.9% 92.1%  146.2 -5.070 -5.090 | score in each book: -5.07 -5.08 -5.04 -5.08 -5.08 -5.08 -5.00 -5.08 -5.09 -5.09
+  particles, 300 steps, push       91.9% 92.1%  146.2 -5.069 -5.090 | score in each book: -5.07 -5.08 -5.04 -5.08 -5.08 -5.08 -5.00 -5.08 -5.09 -5.09
+  learned starts, push             95.2% 83.7%  174.6 -4.995 -5.495 | score in each book: -4.88 -4.91 -4.93 -4.90 -5.79 -4.89 -5.01 -4.88 -4.87 -4.89
+  particles, 100 steps, no push    83.3% 83.8%  130.2 -5.443 -5.448 | score in each book: -5.42 -5.43 -5.45 -5.43 -5.45 -5.45 -5.37 -5.49 -5.48 -5.46
+  particles, 300 steps, no push    83.3% 83.8%  130.2 -5.443 -5.448 | score in each book: -5.42 -5.43 -5.45 -5.43 -5.45 -5.45 -5.37 -5.49 -5.48 -5.46
+  learned starts, no push          95.2% 84.5%  128.2 -4.896 -5.438 | score in each book: -4.89 -4.89 -4.89 -4.88 -4.88 -4.98 -4.89 -4.87 -4.88 -4.89
+  network, one bell                94.8% 91.5%  104.7 -4.678 -5.337 | score in each book: -4.64 -4.64 -4.65 -4.65 -4.78 -4.67 -4.66 -4.69 -4.64 -4.77
+  network, two bells               95.2% 95.0%  109.1 -4.528 -4.945 | score in each book: -4.52 -4.52 -4.53 -4.52 -4.59 -4.52 -4.52 -4.53 -4.52 -4.52
+Differences with 95% t interval
+  a  unclear cover, two-bell network - bell: +0.1181 [+0.1086, +0.1276], positive in 10 of 10
+   unclear cover of the two-bell network: 0.9504 [0.9431, 0.9578]
+  b  score, two-bell network - one-bell network: +0.1503 [+0.1189, +0.1816], positive in 10 of 10
+  c  score, two-bell network - the book itself: -0.0078 [-0.0236, +0.0081], positive in 3 of 10
+     score, two bells - two-bell network: +0.0178 [+0.0028, +0.0329], positive in 10 of 10
+     score, two bells - the book itself: +0.0101 [+0.0072, +0.0130], positive in 10 of 10
+     score, the book itself - bell: +0.3626 [+0.3598, +0.3654], positive in 10 of 10
+  d  cover, push - no push, 100 steps: +0.0864 [+0.0843, +0.0885], positive in 10 of 10
+  d  cover, push - no push, 300 steps: +0.0865 [+0.0844, +0.0886], positive in 10 of 10
+     score, learned starts, push - no push: -0.0989 [-0.3069, +0.1092], positive in 4 of 10
+   chosen steps and decay: 925/0.3 550/0.0 1175/0.3 1500/0.3 700/1.0 1500/0.0 725/0.0 475/0.3 650/0.0 75/0.0 225/1.0 1375/0.3 775/0.3 200/0.3 975/3.0 1325/0.3 250/1.0 250/1.0 550/1.0 875/1.0
+
+One maker: cover, width, score of the bell | averaged over spreads | the book itself
+     5 past clocks, 300 books: 86.9% (+-1.3%) 114.0 -5.255 | 93.0% (+-0.5%) 126.7 -4.973 | 69.0% (+-1.4%)  92.9 -9.423
+    10 past clocks, 300 books: 92.1% (+-0.6%) 121.4 -4.973 | 94.0% (+-0.4%) 127.3 -4.935 | 82.5% (+-0.9%) 109.2 -6.462
+    20 past clocks, 300 books: 93.6% (+-0.3%) 122.5 -4.915 | 94.4% (+-0.2%) 125.4 -4.907 | 88.9% (+-0.5%) 116.1 -5.505
+    50 past clocks, 100 books: 94.5% (+-0.2%) 124.0 -4.892 | 94.7% (+-0.2%) 125.1 -4.891 | 92.6% (+-0.4%) 121.4 -5.068
+   100 past clocks, 100 books: 94.8% (+-0.2%) 124.8 -4.887 | 94.9% (+-0.1%) 125.4 -4.887 | 93.9% (+-0.2%) 123.6 -4.967
+   400 past clocks, 100 books: 94.9% (+-0.1%) 125.0 -4.884 | 95.0% (+-0.1%) 125.1 -4.884 | 94.8% (+-0.1%) 125.0 -4.899

@@ -1,0 +1,69 @@
+/* Compositional Meta-Learning: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in CmlShared.jsx; every colour also has a printed name. */
+
+.cml-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.cml-lesson.lesson-flow ul:not([class]):not(.cml-table ul) { padding-left: 1.1em; }
+.cml-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.cml-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.cml-lesson .neural-equation .katex-display { margin: .7em 0; }
+.cml-lesson .cml-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.cml-lesson .cml-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.cml-lesson .cml-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.cml-lesson .cml-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.cml-lesson .cml-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.cml-lesson .cml-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.cml-lesson .cml-key li::before { content: none; }
+.cml-lesson .cml-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.cml-lesson .cml-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.cml-lesson .flow-controls button { min-height: 2.5rem; }
+
+.cml-lesson .cml-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.cml-lesson .cml-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.cml-lesson .cml-table .cml-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.cml-lesson .cml-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.cml-lesson .cml-table thead th { color: #b3ada2; }
+.cml-lesson .cml-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.cml-lesson .cml-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.cml-lesson .cml-table li::before { content: none; }
+.cml-lesson .cml-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.cml-lesson .cml-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.cml-lesson .cml-table dt { color: #b3ada2; }
+.cml-lesson .cml-table dt::after { content: ':'; }
+.cml-lesson .cml-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.cml-lesson .cml-more { margin: .6rem 0; line-height: 1.6; }
+.cml-lesson .cml-more button,
+.cml-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.cml-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.cml-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.cml-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.cml-lesson .cml-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.cml-lesson p.cml-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.cml-lesson .cml-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.cml-lesson .cml-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.cml-lesson .cml-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.cml-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.cml-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.cml-lesson .flow-lab :is(.flow-slider, .flow-choice, .cml-key) { font-size: min(.92rem, 4.8cqi); }
+.cml-lesson .flow-lab .flow-choice { gap: 7px; }
+.cml-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.cml-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.cml-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.cml-lesson .flow-lab .cml-key { margin: 6px 0; gap: 2px 18px; }
+.cml-lesson .cml-whole { white-space: nowrap; }
+
+/* Squares of the first lab can be pressed. */
+.cml-lesson .cml-square { cursor: pointer; outline: none; }
+.cml-lesson .cml-square:focus-visible rect { stroke: #f1ede4; stroke-width: 3px; }

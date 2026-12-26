@@ -1,0 +1,266 @@
+{
+ "heaps": {
+  "teacher, gentle 300 end": [
+   [
+    0.5200533333333334,
+    0.35467333333333334,
+    0.12527333333333332
+   ],
+   [
+    0.5872466666666667,
+    0.3456266666666667,
+    0.06712666666666667
+   ]
+  ],
+  "teacher, gentle 300 averaged": [
+   [
+    0.49162,
+    0.3603,
+    0.14808
+   ],
+   [
+    0.6073466666666667,
+    0.3212,
+    0.07145333333333333
+   ]
+  ],
+  "teacher, sharp 300 end": [
+   [
+    0.5021066666666667,
+    0.36586,
+    0.13203333333333334
+   ],
+   [
+    0.5657933333333334,
+    0.3613133333333333,
+    0.07289333333333334
+   ]
+  ],
+  "teacher, sharp 300 averaged": [
+   [
+    0.49305333333333334,
+    0.36373333333333335,
+    0.14321333333333333
+   ],
+   [
+    0.61904,
+    0.3092666666666667,
+    0.07169333333333333
+   ]
+  ],
+  "teacher, gentle 1800 end": [
+   [
+    0.6412033333333333,
+    0.29948555555555556,
+    0.05931111111111111
+   ],
+   [
+    0.6013066666666667,
+    0.3272822222222222,
+    0.0714111111111111
+   ]
+  ],
+  "teacher, gentle 1800 averaged": [
+   [
+    0.6412033333333333,
+    0.29948555555555556,
+    0.05931111111111111
+   ],
+   [
+    0.6013066666666667,
+    0.3272822222222222,
+    0.0714111111111111
+   ]
+  ],
+  "teacher, sharp 1800 end": [
+   [
+    0.6306944444444444,
+    0.3050144444444444,
+    0.0642911111111111
+   ],
+   [
+    0.7156455555555555,
+    0.2428788888888889,
+    0.04147555555555556
+   ]
+  ],
+  "teacher, sharp 1800 averaged": [
+   [
+    0.6523633333333333,
+    0.28819666666666666,
+    0.05944
+   ],
+   [
+    0.75885,
+    0.20375222222222222,
+    0.03739777777777778
+   ]
+  ]
+ },
+ "mean": {
+  "exact fit, equal": 218.88151627286322,
+  "exact fit, weight by mark": 194.29714100928658,
+  "random 300 end": 317.31420676045667,
+  "random 300 averaged": 265.7506765435797,
+  "calm first, set grows 300 end": 311.4913721885417,
+  "calm first, set grows 300 averaged": 260.82739184619345,
+  "random set grows 300 end": 320.14246625235353,
+  "random set grows 300 averaged": 272.8013981603393,
+  "end with the calm 300 end": 263.9112190180502,
+  "end with the calm 300 averaged": 239.22480605743033,
+  "random, weight by mark 300 end": 280.7441367275272,
+  "random, weight by mark 300 averaged": 251.14247534801734,
+  "both 300 end": 272.6730293336,
+  "both 300 averaged": 247.62302518860193,
+  "teacher, gentle 300 end": 300.70032134477583,
+  "teacher, gentle 300 averaged": 268.37019896017654,
+  "teacher, sharp 300 end": 301.0643494953159,
+  "teacher, sharp 300 averaged": 270.76475650543546,
+  "random 1800 end": 242.73169480781846,
+  "random 1800 averaged": 230.33033317921274,
+  "calm first, set grows 1800 end": 236.295020008915,
+  "calm first, set grows 1800 averaged": 222.09423636463674,
+  "random set grows 1800 end": 247.7305940441839,
+  "random set grows 1800 averaged": 231.75903586074705,
+  "end with the calm 1800 end": 215.33290253139538,
+  "end with the calm 1800 averaged": 203.98309261572496,
+  "random, weight by mark 1800 end": 211.17198521391077,
+  "random, weight by mark 1800 averaged": 200.32602425532284,
+  "both 1800 end": 219.30704523619377,
+  "both 1800 averaged": 206.59472465864863,
+  "teacher, gentle 1800 end": 224.1805429029581,
+  "teacher, gentle 1800 averaged": 208.2501410885939,
+  "teacher, sharp 1800 end": 226.1830129351592,
+  "teacher, sharp 1800 averaged": 220.59645700692124
+ },
+ "gaps": {
+  "300 end: calm first, set grows minus random": [
+   -5.822834571915093,
+   5.901313456414462
+  ],
+  "300 end: random set grows minus random": [
+   2.828259491896813,
+   5.85465686938802
+  ],
+  "300 end: calm first, set grows minus random set grows": [
+   -8.651094063811906,
+   4.371507051747371
+  ],
+  "300 end: end with the calm minus random": [
+   -53.40298774240655,
+   5.729372073947356
+  ],
+  "300 end: end with the calm minus teacher, gentle": [
+   -36.78910232672564,
+   4.161737734844584
+  ],
+  "300 end: end with the calm minus teacher, sharp": [
+   -37.15313047726571,
+   4.543939370677377
+  ],
+  "300 end: end with the calm minus random, weight by mark": [
+   -16.83291770947702,
+   4.306954929374394
+  ],
+  "300 end: random, weight by mark minus random": [
+   -36.570070032929536,
+   4.758412305545707
+  ],
+  "300 averaged: calm first, set grows minus random": [
+   -4.9232846973862046,
+   2.861801286791706
+  ],
+  "300 averaged: random set grows minus random": [
+   7.050721616759673,
+   2.808069684457291
+  ],
+  "300 averaged: calm first, set grows minus random set grows": [
+   -11.974006314145877,
+   2.9133200639541657
+  ],
+  "300 averaged: end with the calm minus random": [
+   -26.525870486149305,
+   3.221507154949185
+  ],
+  "300 averaged: end with the calm minus teacher, gentle": [
+   -29.14539290274623,
+   3.421367888517556
+  ],
+  "300 averaged: end with the calm minus teacher, sharp": [
+   -31.539950448005097,
+   3.613382551441579
+  ],
+  "300 averaged: end with the calm minus random, weight by mark": [
+   -11.917669290587034,
+   2.512006619043879
+  ],
+  "300 averaged: random, weight by mark minus random": [
+   -14.608201195562273,
+   2.422223839641445
+  ],
+  "1800 end: calm first, set grows minus random": [
+   -6.43667479890341,
+   2.150842105075384
+  ],
+  "1800 end: random set grows minus random": [
+   4.998899236365484,
+   2.3468121335492866
+  ],
+  "1800 end: calm first, set grows minus random set grows": [
+   -11.435574035268896,
+   2.3895693938743876
+  ],
+  "1800 end: end with the calm minus random": [
+   -27.39879227642306,
+   2.623751486244622
+  ],
+  "1800 end: end with the calm minus teacher, gentle": [
+   -8.847640371562731,
+   2.2407204405663834
+  ],
+  "1800 end: end with the calm minus teacher, sharp": [
+   -10.850110403763836,
+   2.258429777545455
+  ],
+  "1800 end: end with the calm minus random, weight by mark": [
+   4.160917317484596,
+   1.4867789778230085
+  ],
+  "1800 end: random, weight by mark minus random": [
+   -31.55970959390766,
+   2.0274066017630568
+  ],
+  "1800 averaged: calm first, set grows minus random": [
+   -8.236096814576007,
+   1.156890941950586
+  ],
+  "1800 averaged: random set grows minus random": [
+   1.428702681534309,
+   1.1510720656878586
+  ],
+  "1800 averaged: calm first, set grows minus random set grows": [
+   -9.664799496110314,
+   1.3828137606823931
+  ],
+  "1800 averaged: end with the calm minus random": [
+   -26.347240563487816,
+   2.3168150696511147
+  ],
+  "1800 averaged: end with the calm minus teacher, gentle": [
+   -4.267048472868961,
+   1.4821939544041158
+  ],
+  "1800 averaged: end with the calm minus teacher, sharp": [
+   -16.613364391196285,
+   2.0013075841315127
+  ],
+  "1800 averaged: end with the calm minus random, weight by mark": [
+   3.657068360402094,
+   1.0811291752351835
+  ],
+  "1800 averaged: random, weight by mark minus random": [
+   -30.00430892388991,
+   1.804529413183596
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+foretell, entropy bonus 0.03: minutes of 18 in 20 runs
+15.8  16.0  16.0  15.2  15.8  16.0  16.0  14.8  16.0  15.8  16.0  15.8  16.0  16.0  16.0  17.0  16.0  16.0  17.0  17.0
+mean 16.01; 17.0 in 3; first walk to the map in 3
+learned belief before the first walk, mean of the runs: 0.411 0.291 0.196 0.102

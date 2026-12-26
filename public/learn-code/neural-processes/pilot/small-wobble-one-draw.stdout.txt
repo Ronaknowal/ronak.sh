@@ -1,0 +1,6 @@
+lnp switch 1 16000 64 0 train s 460.7
+k  1 score exact -0.686 bell -1.171 net -0.877 | miss at points net 0.200 exact 0.000 | elsewhere net 1.089 exact 1.072 | brier exact 0.1159 net 0.1168
+k  3 score exact -0.439 bell -0.781 net -0.612 | miss at points net 0.314 exact 0.000 | elsewhere net 0.883 exact 0.860 | brier exact 0.0593 net 0.0623
+k  5 score exact -0.321 bell -0.593 net -0.495 | miss at points net 0.391 exact 0.000 | elsewhere net 0.787 exact 0.754 | brier exact 0.0546 net 0.0604
+k 10 score exact -0.138 bell -0.318 net -0.363 | miss at points net 0.442 exact 0.000 | elsewhere net 0.663 exact 0.590 | brier exact 0.0290 net 0.0370
+k 20 score exact -0.005 bell -0.118 net -0.288 | miss at points net 0.463 exact 0.000 | elsewhere net 0.581 exact 0.484 | brier exact 0.0082 net 0.0181

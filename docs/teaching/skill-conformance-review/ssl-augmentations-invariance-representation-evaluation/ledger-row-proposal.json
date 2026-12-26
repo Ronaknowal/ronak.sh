@@ -1,0 +1,52 @@
+{
+  "topicId": "ssl-augmentations-invariance-representation-evaluation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/ssl-augmentations-invariance-representation-evaluation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T14:17:14.218415+00:00",
+      "manuscript": "src/learn/data/topics/ssl-views.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ssl-views-reading-flow/SslvFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ssl-views.jsx": "656862c47c3cd4776415f98f040b20ebb0d0942342eec6f085edbc546a457c4e",
+        "src/learn/components/lesson-labs/ssl-views-reading-flow/SslvShared.jsx": "cfff014517451d63c1956c76aa977020363264c7ce2292cb14379abe73386b93",
+        "src/learn/components/lesson-labs/ssl-views-reading-flow/SslvFigures.jsx": "668623c08499f269de0d3d62cce4f7138613fea679b42bb43138cdc71551dec8",
+        "src/learn/components/lesson-labs/ssl-views-reading-flow/SslvLabs.jsx": "b876df5bb83a2ce6afb6adbe807727ef0b9715ba0a7aca868669ee83c2e81788",
+        "src/learn/components/lesson-labs/ssl-views-reading-flow/ssl-views-reader.css": "d57b8152c788eaf6677ee8a47b8955b91561a794b2a66fe5f2e4f194d06b9d36",
+        "src/learn/data/ssl-views-model.js": "04758e4e3fe3da3dc9b83af53a52fa11b419445dfb8bc9eed057dee60f5c6974",
+        "src/learn/data/ssl-views-results.js": "3fe80617e11bfa6db9767fb6d7ccb9c7e4766c8fc8ae2ce061c6087e19a11d7e",
+        "public/learn-code/ssl-views/README.md": "d665eb422666e938dd188d8975dbc2a4048edc86f0f694378047eedfba13eba5",
+        "public/learn-code/ssl-views/answers.npz": "1a7a2859761313f6bcaeffdcf1f7828fd9fd4ec36560bcd54dea5b75ec078ce3",
+        "public/learn-code/ssl-views/buttons.py": "afe85ae0648413bdb9086d5c0885f387c8013ef0f9d55a6a86d49d6bf2f5fe47",
+        "public/learn-code/ssl-views/by_hand.py": "33875c5bdbe54f84133bea969bf51781ed6b9e3fbd7dd433ecca82fb5ff95b0b",
+        "public/learn-code/ssl-views/by_hand.stdout.txt": "4036282d33c46748af2a5656ce45bcf5ebd96e60334ce5819f615dcec2190307",
+        "public/learn-code/ssl-views/chosen.json": "2afc9b4ccea61a22a46c12a7b06674f50f10e3b089e1eca0632308600740b30d",
+        "public/learn-code/ssl-views/data-provenance.md": "8c854b0883fd70750f97b1301cb887b998b31e9267fecf6435073b0d588f77ee",
+        "public/learn-code/ssl-views/digits.json": "ad669db7d81f703741b3637964051090ed8bfcda025cf649b4af8e64aa735489",
+        "public/learn-code/ssl-views/digits.py": "d0cf45d5e88d18207a7d0f82bf9d46e017503d8cbef7d062eb22be0fe70cfc70",
+        "public/learn-code/ssl-views/digits.stdout.txt": "aa0450c3affa43c1fd7833985c1c60d488998b8c1fb849186f1187f89f7f00c3",
+        "public/learn-code/ssl-views/encoder.py": "cdf65553eebafb3a82331b977a15d8a08ff4b44c04f7fc5cca391a623c5a1938",
+        "public/learn-code/ssl-views/keys.py": "50d7b5ee93fdfff021ab90dbd85ae3458364563584716d5e497de0a5c89933a2",
+        "public/learn-code/ssl-views/keys_start.py": "e81c7d222943328b42d2b47e1ca58d8c76315b35b3fae5f3d0e665462a5aa2bd",
+        "public/learn-code/ssl-views/keys_start.stdout.txt": "864ab494a70c2b26499d047528f801a6243f2436fa0d83a2e1bb88f890663aa5",
+        "public/learn-code/ssl-views/one_tin.py": "f629e0a76e32cef7cb5633df7b2dacfa7870c9ab1834d784889b63d3fbcbf24d",
+        "public/learn-code/ssl-views/one_tin.stdout.txt": "f60d9285d7814ec84993cd11d2438c25415d2ee453ece561d8b243f1a9fafaad",
+        "public/learn-code/ssl-views/results.json": "5497a2c85ecaf658adf41e0bb54ff842110e1514c6e89fbace9d8dd546c1ea57",
+        "public/learn-code/ssl-views/rules.py": "ee75da6854742b7d24cd9da6ed05df4365399f39eda8b5dfb746116f447d1ecf",
+        "public/learn-code/ssl-views/score.py": "d0323e0048203772b5c931cce83ae20c3286023f3478347d91d3e1dd9a9eb859",
+        "public/learn-code/ssl-views/score.stdout.txt": "cd1b5cb0d75de138d1c1b78b7020a8f77fea7b0515cc0f1ed76ecdebc9b16874",
+        "public/learn-code/ssl-views/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/ssl-views/test_ssl_eval.py": "0f729d3a915eede443efffdc235bbc7ba3013dc43173ffb728b5b87eef455ede",
+        "public/learn-code/ssl-views/test_ssl_views.py": "6916666f6329e0d2ed33f678f420469ef6f9ad19ab9a60366727d0fcae1836e6",
+        "public/learn-code/ssl-views/trainings.py": "5fe47314afceacc4b033c790e79bd0f28a13ea9d47d1e73ca4b48c3bcba832b7",
+        "public/learn-code/ssl-views/tune.stdout.txt": "4a675675a511b333b42ed1398671d65f6df1f0e97b5064ade0bc9b1c8983442d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

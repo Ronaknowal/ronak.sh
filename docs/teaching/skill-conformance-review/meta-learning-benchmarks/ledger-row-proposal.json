@@ -1,0 +1,59 @@
+{
+  "topicId": "meta-learning-benchmarks",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learning-benchmarks/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T18:04:16.728760+00:00",
+      "manuscript": "src/learn/data/topics/meta-bench.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/meta-bench-reading-flow/MbenchFigures.jsx",
+      "files": {
+        "src/learn/data/topics/meta-bench.jsx": "3f588831bc88547b250e6659d3d5e974b3f2fe5b043144c8eb1047c9a84921db",
+        "src/learn/components/lesson-labs/meta-bench-reading-flow/MbenchShared.jsx": "5d2dad56fbf88b8eb009726f2af5dc07db028cb27eee69e175c93b1d1c2fbf60",
+        "src/learn/components/lesson-labs/meta-bench-reading-flow/MbenchFigures.jsx": "1ffb67a85f9d4b24c9aca87d97647a17b07c3a06bbb0bcf71b5a0ec70c30a10d",
+        "src/learn/components/lesson-labs/meta-bench-reading-flow/MbenchLabs.jsx": "1ac94b02ff6d30987a442c0e5fe53cac933d84340b00fceb47acdbb89c92b0e4",
+        "src/learn/components/lesson-labs/meta-bench-reading-flow/mbench-reader.css": "b46311ae9bf1296db92ca91141081729d54be2c4583bed2ad6b04953cc220a73",
+        "src/learn/data/meta-bench-model.js": "a5988958bc05fbcc4a99323315e50a3981f71982db2214c88970a3a8780b3ab7",
+        "src/learn/data/meta-bench-results.js": "a8ef125c81608c396151d3e51b633329a378e55fda9cdb6ed3fe6a3d4b90403d",
+        "src/learn/data/meta-bench-signs.js": "8609590447b000f9fc519316723371097950b75ebc084f909680520093e68023",
+        "public/learn-code/meta-bench/README.md": "bfb617e0c58a0198564a1c5977bbe94250f46a2bdebf0f953ca20a3c8aa14134",
+        "public/learn-code/meta-bench/average_rank.py": "44ff211f390bd95e67c6f4c9b71f6fd25b2613ce8152c5712e1ad915c6e065e2",
+        "public/learn-code/meta-bench/average_rank.stdout.txt": "f8af4ac1e8824dbc4f2cbe0bd49dc305a00e9459e42f04974977a38cf2d6706f",
+        "public/learn-code/meta-bench/chart_line.py": "b09753a258d4dc1519e711ed8c5abc5a9ae754d209d7e6c540f5ad879901b81b",
+        "public/learn-code/meta-bench/chart_line.stdout.txt": "6c51102cefb71740893254997fc214bf34f71ae27074c772fbd733cc611bce9a",
+        "public/learn-code/meta-bench/charts.py": "6c04cec8daf5008bfd3e376b9770e91f030e22934422ccead956a95e760a2611",
+        "public/learn-code/meta-bench/data-provenance.md": "296855fb9e47f53ebafaeec0809bf767100db6db01116af0b81ba410caba5374",
+        "public/learn-code/meta-bench/exact.py": "8e940d85bd06ecff66809fb2a41848be18ae1f14bce57133745d4a849d2cc184",
+        "public/learn-code/meta-bench/eye_charts.py": "f76ddb66befd95e4b9d93fec1ab8fdfac06cfbc3f711808de0c84a4dc40463a5",
+        "public/learn-code/meta-bench/eye_charts_report.py": "e31880278e0c7740746691b7615acce3f55bc7d3cd3f9977da2be660220b4198",
+        "public/learn-code/meta-bench/eye_charts_report.stdout.txt": "0e175bacfb04d8753d383b7abe08063d7f25ed0e488761e42d294b2b75c390ed",
+        "public/learn-code/meta-bench/glyphs.py": "2c467d2e1e27a919219e31aea02ceaa37dc7673fed3e56d351da9e503e6530f1",
+        "public/learn-code/meta-bench/linear_map.py": "60a1eb5596ce5a5085b4eff8ec577b604ee7a4a2bf4f3a458e5c83901a8bd792",
+        "public/learn-code/meta-bench/net.py": "d6cc9133e9966a173927a1e21c977d3d4f0171c1903a49ddbc0ce9d2a1d2332d",
+        "public/learn-code/meta-bench/reference.npz": "eac444cf57ac13af8bf219413655ee82a211205f3bff58c1dd82cbceb32316f8",
+        "public/learn-code/meta-bench/rivals.py": "82a4d9623052786a1d160a1b0bb0725a198075915177a3c21d6ab2019cdfe10e",
+        "public/learn-code/meta-bench/runs/world-710.json": "28df360c446d5984bdb9048c1de952b6c4c26d47c1ce55e95e33374db7ad71b7",
+        "public/learn-code/meta-bench/runs/world-711.json": "e4f428c83eb365975855bf02f4479eaceea87c22b3bfeb2d0a2cb0ef1de6a453",
+        "public/learn-code/meta-bench/runs/world-712.json": "ff6dd8f29c4fe69544048065bfe102697764980ff096a79236ea8be47c0b25c5",
+        "public/learn-code/meta-bench/runs/world-713.json": "a01341c2793df45b2a80aa86624c39e42219ae404f2ae5ed804ff1b33957a8f8",
+        "public/learn-code/meta-bench/runs/world-714.json": "98c54d5a9b822d62a65572c9948aacaf43dcd508909b279b79557d9381c42619",
+        "public/learn-code/meta-bench/runs/world-715.json": "57201463195aed231f0024e9d8cc74977e455dbbf285f683e434496364e0401e",
+        "public/learn-code/meta-bench/runs/world-716.json": "81ba55eed5c997762f56e299ef8a2c09e3f3e0b077c25e9e9786fed628a98edc",
+        "public/learn-code/meta-bench/runs/world-717.json": "6f9185102026b2fb74c72cf8151619555273c423fc6b4a217756fb9f5d0a6e16",
+        "public/learn-code/meta-bench/runs/world-718.json": "0f7f3d71ed83ebaf349a5585100036c16ea12c952b49f9041274ee040680ced0",
+        "public/learn-code/meta-bench/runs/world-719.json": "d6cc16a96f1734c60c04299e88bb0823c50bca4d39bb550ba87baa6fe744e4da",
+        "public/learn-code/meta-bench/test_glyphs.py": "ce134a75ba298a5e85e905ec1419da27a58ca9f97fa2f945a486c3efb03ae77b",
+        "public/learn-code/meta-bench/test_linear_map.py": "731e28990e25c4c36c7873ae09b1d48a9caa81cddb27ef9d8ec7cdcf8faa36d9",
+        "public/learn-code/meta-bench/test_meta_bench.py": "ec57ff8004dabfa6757d09824f410e80c25fe843f79a8f66ad6486710b165f01",
+        "public/learn-code/meta-bench/two_readers.py": "80628efb5454f91f1e780ff26acded18c2a436376b512105d0fcd5a6688336e6",
+        "public/learn-code/meta-bench/two_readers.stdout.txt": "f85cb84e0320c1bbc75f37704e18497f24aa69f7d62abc19dc307dd6ae2faabe"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

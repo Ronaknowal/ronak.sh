@@ -1,0 +1,34 @@
+THE LADDER WITHOUT THE MUSCLE (170 cm, 30 y)
+   stimulus on the median nerve -> sensory cortex    19.27 ms  (SD 1.08)
+   motor cortex -> C7 roots                            6.09 ms  (SD 0.873)
+   C7 roots -> hand muscle                            13.01 ms  (SD 0.954)
+   accounted part, three legs                         38.37 ms
+   SD if the three were independent (they come from two studies): 1.68 ms
+
+THE MUSCLE LEG AS A RANGE  (spread between people [choice]: 14 % of its value)
+   example catch [choice]: 175 mm, which is 188.9 ms
+    muscle leg  accounted  unaccounted  share of catch  muscle share of variance  largest leg
+       8.50 ms    46.9 ms     142.0 ms          75.2 %                    33.3 %     afferent
+      11.00 ms    49.4 ms     139.5 ms          73.9 %                    45.5 %     afferent
+      20.00 ms    58.4 ms     130.5 ms          69.1 %                    73.4 %       muscle
+      30.00 ms    68.4 ms     120.5 ms          63.8 %                    86.1 %       muscle
+      49.73 ms    88.1 ms     100.8 ms          53.4 %                    94.5 %       muscle
+      60.00 ms    98.4 ms      90.5 ms          47.9 %                    96.1 %       muscle
+     125.00 ms   163.4 ms      25.5 ms          13.5 %                    99.1 %       muscle
+
+EXCHANGE RATES
+   hand, two legs added: 0.068 ms per cm of body height; whole-latency row: 0.072
+   = 6.8 us per mm of BODY HEIGHT (not of nerve)
+   one mm of nerve at 50 m/s takes 20.0 us
+   one mm of nerve at 70 m/s takes 14.3 us
+   ruler at 188.9 ms moves 1.853 mm per ms; one mm of ruler = 0.540 ms
+   body: one ms = 147 mm of height; ruler: one ms = 1.85 mm
+   ratio of the two = 79
+   one mm of ruler = 7.9 cm of body height
+
+TOLERANCES: how large an error fills the room
+   timing, whole-latency row: 1.115 ms / 0.072 ms per cm = 155 mm of body height
+   (two legs' SDs added, 1.293 ms / 0.06799999999999999: 190 mm; smaller leg's SD alone: 128 mm)
+   ribbon 2.5 mm: the middle third is 0.833 mm wide, so a tip aimed at its middle
+   may be off by 0.417 mm. Ratio of the tolerances: 372
+   1 mm of body height is 1/155 of the latency SD (with the old pairing .873/.068: 1/128)

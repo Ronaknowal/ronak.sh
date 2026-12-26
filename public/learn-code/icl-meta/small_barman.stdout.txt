@@ -1,0 +1,8 @@
+step   0    1024 regulars   new guest 0.11   the usual 0.13   returning regular 0.11
+step   0   16384 regulars   new guest 0.11   the usual 0.12   returning regular 0.11
+step 200    1024 regulars   new guest 0.17   the usual 0.58   returning regular 0.64
+step 200   16384 regulars   new guest 0.57   the usual 0.14   returning regular 0.53
+step 400    1024 regulars   new guest 0.14   the usual 0.92   returning regular 0.95
+step 400   16384 regulars   new guest 0.88   the usual 0.17   returning regular 0.88
+step 600    1024 regulars   new guest 0.15   the usual 0.97   returning regular 0.98
+step 600   16384 regulars   new guest 0.95   the usual 0.12   returning regular 0.96

@@ -1,0 +1,4 @@
+steady  3 readings: exact log score -1.24, inside the 95% range 95.2%; attentive log score -1.32, inside the 95% range 93.8%; one kernel log score -1.24, inside the 95% range 95.1%
+steady 10 readings: exact log score -0.42, inside the 95% range 94.7%; attentive log score -0.65, inside the 95% range 91.7%; one kernel log score -0.42, inside the 95% range 94.7%
+quick   3 readings: exact log score -1.58, inside the 95% range 94.8%; attentive log score -2.05, inside the 95% range 79.9%; one kernel log score -2.12, inside the 95% range 77.8%
+quick  10 readings: exact log score -0.99, inside the 95% range 94.9%; attentive log score -2.11, inside the 95% range 68.3%; one kernel log score -2.84, inside the 95% range 61.8%

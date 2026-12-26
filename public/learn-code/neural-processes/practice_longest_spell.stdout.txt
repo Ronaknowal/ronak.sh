@@ -1,0 +1,2 @@
+whole nights    chance of loss 0.520, longest warm spell on average 2.09 hours
+place by place  chance of loss 0.021, longest warm spell on average 1.04 hours

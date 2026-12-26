@@ -1,0 +1,5 @@
+pairs of different flies with identical fingerprints (collisions): 5
+shuffled list of 12 flies with 6 working: expected score +0.0956 (simulated +0.0956)
+shuffled list of 12 flies with 4 working: expected score +0.1275 (simulated +0.1288)
+shuffled list of 24 flies with 12 working: expected score +0.0603 (simulated +0.0606)
+all tests passed

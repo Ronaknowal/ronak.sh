@@ -1,0 +1,2 @@
+plain numbers {'Mara': 16.0, 'Ben': 1.03} -> Ben
+in usual spreads {'Mara': 2.03, 'Ben': 20.36} -> Mara

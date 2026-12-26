@@ -1,0 +1,12 @@
+world 12: own deviations 0.05, names tell 0.614, after the hand rule 0.686, shift against true throat length, exam speakers: r = 0.91
+world 101: own deviations 0.05, names tell 0.576, after the hand rule 0.644, shift against true throat length, exam speakers: r = 0.94
+world 102: own deviations 0.05, names tell 0.560, after the hand rule 0.618, shift against true throat length, exam speakers: r = 0.90
+world 103: own deviations 0.05, names tell 0.561, after the hand rule 0.630, shift against true throat length, exam speakers: r = 0.95
+world 104: own deviations 0.05, names tell 0.581, after the hand rule 0.643, shift against true throat length, exam speakers: r = 0.93
+world 105: own deviations 0.05, names tell 0.559, after the hand rule 0.626, shift against true throat length, exam speakers: r = 0.91
+world 106: own deviations 0.05, names tell 0.524, after the hand rule 0.602, shift against true throat length, exam speakers: r = 0.86
+world 107: own deviations 0.05, names tell 0.623, after the hand rule 0.691, shift against true throat length, exam speakers: r = 0.90
+world 108: own deviations 0.05, names tell 0.572, after the hand rule 0.629, shift against true throat length, exam speakers: r = 0.96
+world 121: own deviations 0.0, names tell 0.640, after the hand rule 0.714, shift against true throat length, exam speakers: r = 0.96
+world 122: own deviations 0.0, names tell 0.601, after the hand rule 0.680, shift against true throat length, exam speakers: r = 0.96
+world 123: own deviations 0.0, names tell 0.603, after the hand rule 0.682, shift against true throat length, exam speakers: r = 0.96

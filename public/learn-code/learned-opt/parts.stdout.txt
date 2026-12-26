@@ -1,0 +1,12 @@
+home       whole                0.0284  each seed 0.0253 0.0272 0.0290 0.0290 0.0320
+home       no push              0.0666  each seed 0.0639 0.0666 0.0727 0.0634 0.0666
+home       one scale per block  0.0313  each seed 0.0301 0.0288 0.0311 0.0316 0.0354
+home       neither              0.0601  each seed 0.0579 0.0617 0.0648 0.0536 0.0631
+400 turns  whole                0.0064  each seed 0.0058 0.0056 0.0068 0.0069 0.0072
+400 turns  no push              0.0142  each seed 0.0137 0.0141 0.0137 0.0147 0.0148
+400 turns  one scale per block  0.0079  each seed 0.0072 0.0062 0.0081 0.0083 0.0105
+400 turns  neither              0.0146  each seed 0.0137 0.0137 0.0151 0.0148 0.0156
+ReLU       whole                0.0600  each seed 0.0642 0.0575 0.0556 0.0681 0.0558
+ReLU       no push              0.0657  each seed 0.0641 0.0672 0.0665 0.0626 0.0684
+ReLU       one scale per block  0.0638  each seed 0.0653 0.0588 0.0679 0.0685 0.0590
+ReLU       neither              0.0635  each seed 0.0646 0.0642 0.0644 0.0586 0.0659

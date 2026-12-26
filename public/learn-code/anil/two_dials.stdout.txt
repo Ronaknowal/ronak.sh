@@ -1,0 +1,15 @@
+busier pool: start (1, 2), true pool (2, 2), 4 (tens) at hour 4
+  steps (0.25, 0): slopes -4 2 -> p 2 h 2; hours 2, 4, 10: 0.000 4.000 16.000
+  steps (0.125, 0.125): slopes -4 2 -> p 1.5 h 1.75; hours 2, 4, 10: 0.375 3.375 12.375
+  steps (0.2, 0.2): slopes -4 2 -> p 1.8 h 1.6; hours 2, 4, 10: 0.720 4.320 15.120
+  steps (0.25, 0.25): slopes -4 2 -> p 2 h 1.5; hours 2, 4, 10: 1.000 5.000 17.000
+later pool: true pool (1, 4), counts 2 at hour 6 and 6 at hour 10; best p for a fixed h
+  h 2: p 0.700, left over 0.400, at hour 3: 0.70
+  h 3: p 0.828, left over 0.138, at hour 3: 0.00
+  h 4: p 1.000, left over 0.000, at hour 3: 0.00
+one step from (2, 2), one count at hour 10; best steps for three sets of past pools
+  busier opens later    no step 5.363  common 0.732 (0.0121)  p only 0.570  neither below zero 0.570 (h: 0.0000)  free 0.080 (p 0.0184, h -0.0700)
+  busier opens earlier  no step 22.655  common 0.327 (0.0157)  p only 0.775  neither below zero 0.124 (h: 0.0371)  free 0.124 (p 0.0131, h 0.0371)
+  no link               no step 13.831  common 0.674 (0.0147)  p only 0.769  neither below zero 0.670 (h: 0.0187)  free 0.670 (p 0.0143, h 0.0187)
+  quiet pool (1, 1): slopes 56 -14; free steps give p 0.97 h 1.02
+  busier opens later, counts at hours 4 and 10: common 0.655, free 0.101 (h -0.1602)

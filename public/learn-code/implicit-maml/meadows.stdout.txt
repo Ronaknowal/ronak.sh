@@ -1,0 +1,17 @@
+Berta's end, and in brackets how far it moves when the peg moves by 1. The formula says 0.20.
+peg                   -5              -3               0               1               4
+open field          6.20 (0.20)     6.60 (0.20)     7.20 (0.20)     7.40 (0.20)     8.00 (0.20)
+ditch at 7          6.80 (0.20)     7.00 (0.00)     7.00 (0.00)     7.00 (0.00)     7.40 (0.20)
+fence at 7          6.20 (0.20)     6.60 (0.20)     7.00 (0.00)     7.00 (0.00)     7.00 (0.00)
+ditch: she ends at 7 for pegs from -4 to 2
+ditch, 500 plain steps: ends at 7.00 from peg 0 and 7.04 from peg 1; going back through the steps says 0.20
+
+two patches; downward bend on the ridge -0.50
+rope 0.25  peg 2.0  ends at 0.461  moves with the peg 0.271  formula 0.271
+rope 0.25  peg 3.9  ends at 1.123  moves with the peg 0.475  formula 0.475
+rope 0.25  peg 4.1  ends at 6.877  moves with the peg 0.475  formula 0.475
+rope 0.25  peg 6.0  ends at 7.539  moves with the peg 0.271  formula 0.271
+rope 2.00  peg 2.0  ends at 1.616  moves with the peg 0.984  formula 0.984
+rope 2.00  peg 3.9  ends at 3.867  moves with the peg 1.332  formula 1.332
+rope 2.00  peg 4.1  ends at 4.133  moves with the peg 1.332  formula 1.332
+rope 2.00  peg 6.0  ends at 6.384  moves with the peg 0.984  formula 0.984

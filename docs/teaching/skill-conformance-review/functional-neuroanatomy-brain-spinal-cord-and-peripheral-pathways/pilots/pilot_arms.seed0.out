@@ -1,0 +1,30 @@
+seed 0, 4000 simulated people
+true total: median 189.0 ms, 5-95% 155.2-235.7 ms
+deadline T* = population median = 189.0 ms
+
+Q1 PREDICT  (will this person finish inside T*?)
+   arm         correct   mean |error| ms
+   NAMES         49.5%            153.2
+   MAP           51.4%             19.2
+   MEASURE       79.0%             14.3
+   coin toss     50.0%                -
+
+Q2 DECIDE  (which of five segments, cut by 20%, saves the most?)
+   true best segment, share of people:
+      afferent             0.0%
+      central motor        0.0%
+      peripheral motor     0.0%
+      muscle               0.4%
+      decision            99.6%
+
+   arm                       correct
+   NAMES (pick at random)      19.8%
+   MAP                         99.6%
+   TRIALS (no map, n catches per candidate):
+      n=  1  (  5 catches in all)     45.2%
+      n=  2  ( 10 catches in all)     56.1%
+      n=  4  ( 20 catches in all)     69.3%
+      n=  8  ( 40 catches in all)     82.0%
+      n= 16  ( 80 catches in all)     89.5%
+      n= 32  (160 catches in all)     95.2%
+      n= 64  (320 catches in all)     97.5%

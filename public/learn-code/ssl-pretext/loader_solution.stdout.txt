@@ -1,0 +1,4 @@
+as given                       0.505 0.491
+turn, then save (the repair)   0.248 0.259
+save, then turn                0.261 0.252
+never save                     0.248 0.245

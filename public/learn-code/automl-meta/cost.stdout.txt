@@ -1,0 +1,13 @@
+dataset  0: look  193 ms, one try   96 ms, ratio 2.0
+dataset  1: look  177 ms, one try   39 ms, ratio 4.6
+dataset  2: look  163 ms, one try   42 ms, ratio 3.9
+dataset  3: look  178 ms, one try   39 ms, ratio 4.6
+dataset  4: look  189 ms, one try   40 ms, ratio 4.7
+dataset  5: look  188 ms, one try   65 ms, ratio 2.9
+dataset  6: look  245 ms, one try   60 ms, ratio 4.1
+dataset  7: look  233 ms, one try   71 ms, ratio 3.3
+dataset  8: look  177 ms, one try   39 ms, ratio 4.5
+dataset  9: look  223 ms, one try   44 ms, ratio 5.1
+dataset 10: look  177 ms, one try   51 ms, ratio 3.5
+dataset 11: look  185 ms, one try   52 ms, ratio 3.6
+look 187 ms, one try 47 ms, look in tries (median of the ratios) 4.0

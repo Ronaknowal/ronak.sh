@@ -1,0 +1,24 @@
+exam world 311: 800 labelled films of 40 displays, 400 validation films of 20 other displays, 2000 test films of 100 other displays
+rule                                         engine        timetable  columns  blank
+the whole film, raw                    0.606 (0.32)     0.399 (0.36)     1152      0
+one picture, raw                       0.591 (0.33)     0.262 (0.32)      192      0
+the two end pictures, raw              0.627 (0.34)     0.261 (0.52)      384      0
+the first two pictures, raw            0.597 (0.34)     0.286 (0.29)      384      0
+raw, minus the film's average          0.636 (0.30)     0.476 (0.30)     1152      0
+found engine: places and steps         0.471 (0.32)     0.704 (0.29)       52      0
+found engine, with its cut-out         0.622 (0.26)     0.966 (0.27)      104      0
+  (in brackets: the share of films given the most used answer; above .9 a score is not a measurement of the features)
+
+exact ceilings for the timetable exam (4 timetables, chance .25)
+  first 1 picture(s): 0.250
+  first 2 picture(s): 0.500
+  first 3 picture(s): 0.750
+  first 4 picture(s): 1.000
+  first 5 picture(s): 1.000
+  first 6 picture(s): 1.000
+  the two end pictures only: 0.250   (every timetable moves the engine 5 pixels: built in)
+
+one grey tone misses 0.0354; the dust is 0.282 of it and the grain 0.025
+  a place-by-place hole can in principle be filled to 0.975 (only the grain is unwinnable)
+  a tube cannot be filled beyond 0.692: its dust appears in no picture of that film
+processor 4.6s

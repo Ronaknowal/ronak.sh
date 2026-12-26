@@ -1,0 +1,6 @@
+sweet ringing melons cut     exact   table reader
+                       0     0.600          0.604
+                       1     0.783          0.784
+                       2     0.843          0.846
+                       6     0.894          0.887
+change after shuffling eight rows: 0e+00

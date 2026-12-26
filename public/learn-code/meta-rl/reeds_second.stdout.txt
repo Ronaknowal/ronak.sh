@@ -1,0 +1,8 @@
+settings of the first search
+  without credit     0.813 fish   near the best (above 0.975):  0 of 40   lowest 0.781
+  with credit        0.992 fish   near the best (above 0.975): 39 of 40   lowest 0.743
+  without, but sent  1.000 fish   near the best (above 0.975): 40 of 40   lowest 1.000
+settings of the wider search
+  without credit     0.816 fish   near the best (above 0.975):  0 of 40   lowest 0.788
+  with credit        0.996 fish   near the best (above 0.975): 40 of 40   lowest 0.994
+best possible        1.000; the sent arm has the same settings in both searches

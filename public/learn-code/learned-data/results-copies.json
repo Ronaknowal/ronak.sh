@@ -1,0 +1,268 @@
+{
+ "mean": {
+  "no copies": 238.7999239536485,
+  "before: two dials, six kinds": 202.3577108867792,
+  "before: two dials, all eight kinds": 208.47138550541027,
+  "before: two dials, two named kinds": 186.5622012957898,
+  "before: turn round only": 197.97746258922894,
+  "before: one policy from 10 flocks": 188.31260288389987,
+  "before: one policy from 40 flocks": 186.4253358427623,
+  "judge of 12: two dials, six kinds": 203.20043092118135,
+  "judge of 12: two dials, all eight kinds": 213.7695814363698,
+  "judge of 12: two dials, two named kinds": 192.16069396900897,
+  "judge of 48: two dials, six kinds": 196.8805825725607,
+  "judge of 48: two dials, all eight kinds": 205.30763938715683,
+  "judge of 48: two dials, two named kinds": 185.3904830593426,
+  "judge of 200: two dials, six kinds": 194.28502557189609,
+  "judge of 200: two dials, all eight kinds": 202.77472229165613,
+  "judge of 200: two dials, two named kinds": 182.62533607540703,
+  "a random policy, six kinds": 213.08295763277783,
+  "judge of 12: 12 dials, 1 tries": 213.08295763277783,
+  "judge of 48: 12 dials, 1 tries": 213.08295763277783,
+  "judge of 200: 12 dials, 1 tries": 213.08295763277783,
+  "judge of 12: 12 dials, 5 tries": 197.6930343298968,
+  "judge of 48: 12 dials, 5 tries": 193.42311136194127,
+  "judge of 200: 12 dials, 5 tries": 191.4230333192076,
+  "judge of 12: 12 dials, 25 tries": 194.54165383031474,
+  "judge of 48: 12 dials, 25 tries": 187.7804661903807,
+  "judge of 200: 12 dials, 25 tries": 184.0738799438546,
+  "judge of 12: 12 dials, 100 tries": 193.52317378784707,
+  "judge of 48: 12 dials, 100 tries": 184.98800433700077,
+  "judge of 200: 12 dials, 100 tries": 180.92461910249784,
+  "judge of 12: 12 dials, 1000 tries": 193.74121389882646,
+  "judge of 48: 12 dials, 1000 tries": 183.31987387639563,
+  "judge of 200: 12 dials, 1000 tries": 177.96799902819484,
+  "a random policy, all eight kinds": 244.1315169974739,
+  "judge of 12: 16 dials, 1 tries": 244.1315169974739,
+  "judge of 48: 16 dials, 1 tries": 244.1315169974739,
+  "judge of 200: 16 dials, 1 tries": 244.1315169974739,
+  "judge of 12: 16 dials, 5 tries": 212.84128262810881,
+  "judge of 48: 16 dials, 5 tries": 206.83020904207459,
+  "judge of 200: 16 dials, 5 tries": 204.77223152002406,
+  "judge of 12: 16 dials, 25 tries": 201.062633784708,
+  "judge of 48: 16 dials, 25 tries": 192.93149677513455,
+  "judge of 200: 16 dials, 25 tries": 189.77636980526364,
+  "judge of 12: 16 dials, 100 tries": 197.88148250124524,
+  "judge of 48: 16 dials, 100 tries": 188.90691082887403,
+  "judge of 200: 16 dials, 100 tries": 184.50447167047847,
+  "judge of 12: 16 dials, 1000 tries": 197.28800947506681,
+  "judge of 48: 16 dials, 1000 tries": 185.04193461853598,
+  "judge of 200: 16 dials, 1000 tries": 179.8414614943794
+ },
+ "curves": {
+  "six kinds, judge of 12": [
+   {
+    "tries": 1,
+    "says": 217.20513436757565,
+    "true": 213.08295763277783
+   },
+   {
+    "tries": 5,
+    "says": 182.57562834921788,
+    "true": 197.6930343298968
+   },
+   {
+    "tries": 25,
+    "says": 166.76679821269084,
+    "true": 194.54165383031474
+   },
+   {
+    "tries": 100,
+    "says": 158.93694196919395,
+    "true": 193.52317378784707
+   },
+   {
+    "tries": 1000,
+    "says": 150.61549542497036,
+    "true": 193.74121389882646
+   }
+  ],
+  "six kinds, judge of 48": [
+   {
+    "tries": 1,
+    "says": 218.4795033983094,
+    "true": 213.08295763277783
+   },
+   {
+    "tries": 5,
+    "says": 190.82154635231157,
+    "true": 193.42311136194127
+   },
+   {
+    "tries": 25,
+    "says": 180.21490110638857,
+    "true": 187.7804661903807
+   },
+   {
+    "tries": 100,
+    "says": 175.00802680784463,
+    "true": 184.98800433700077
+   },
+   {
+    "tries": 1000,
+    "says": 170.2403127277255,
+    "true": 183.31987387639563
+   }
+  ],
+  "six kinds, judge of 200": [
+   {
+    "tries": 1,
+    "says": 215.4987195324591,
+    "true": 213.08295763277783
+   },
+   {
+    "tries": 5,
+    "says": 190.6530506077217,
+    "true": 191.4230333192076
+   },
+   {
+    "tries": 25,
+    "says": 181.4352756174287,
+    "true": 184.0738799438546
+   },
+   {
+    "tries": 100,
+    "says": 177.39368579143377,
+    "true": 180.92461910249784
+   },
+   {
+    "tries": 1000,
+    "says": 173.7202650850117,
+    "true": 177.96799902819484
+   }
+  ],
+  "all eight kinds, judge of 12": [
+   {
+    "tries": 1,
+    "says": 250.9032139823267,
+    "true": 244.1315169974739
+   },
+   {
+    "tries": 5,
+    "says": 199.83585023145443,
+    "true": 212.84128262810881
+   },
+   {
+    "tries": 25,
+    "says": 174.6490085121792,
+    "true": 201.062633784708
+   },
+   {
+    "tries": 100,
+    "says": 163.92486197282824,
+    "true": 197.88148250124524
+   },
+   {
+    "tries": 1000,
+    "says": 152.1696213915255,
+    "true": 197.28800947506681
+   }
+  ],
+  "all eight kinds, judge of 48": [
+   {
+    "tries": 1,
+    "says": 250.61537551630718,
+    "true": 244.1315169974739
+   },
+   {
+    "tries": 5,
+    "says": 206.49265207089695,
+    "true": 206.83020904207459
+   },
+   {
+    "tries": 25,
+    "says": 187.4327722684567,
+    "true": 192.93149677513455
+   },
+   {
+    "tries": 100,
+    "says": 179.8497306190463,
+    "true": 188.90691082887403
+   },
+   {
+    "tries": 1000,
+    "says": 172.5892307063636,
+    "true": 185.04193461853598
+   }
+  ],
+  "all eight kinds, judge of 200": [
+   {
+    "tries": 1,
+    "says": 248.6302006982432,
+    "true": 244.1315169974739
+   },
+   {
+    "tries": 5,
+    "says": 205.54236783180562,
+    "true": 204.77223152002406
+   },
+   {
+    "tries": 25,
+    "says": 188.19550076267464,
+    "true": 189.77636980526364
+   },
+   {
+    "tries": 100,
+    "says": 181.64630578262907,
+    "true": 184.50447167047847
+   },
+   {
+    "tries": 1000,
+    "says": 175.8963964423364,
+    "true": 179.8414614943794
+   }
+  ]
+ },
+ "gaps": {
+  "judge of 12: 12 dials, 25 tries minus judge of 12: two dials, six kinds": [
+   -8.658777090866593,
+   1.1326948449256662
+  ],
+  "before: two dials, two named kinds minus before: one policy from 40 flocks": [
+   0.13686545302747397,
+   0.137445924055517
+  ],
+  "before: two dials, two named kinds minus judge of 12: 12 dials, 25 tries": [
+   -7.979452534524971,
+   1.129839366814182
+  ],
+  "before: two dials, six kinds minus before: one policy from 40 flocks": [
+   15.932375044016863,
+   0.8724918776854504
+  ],
+  "judge of 12: 12 dials, 1000 tries minus judge of 12: 12 dials, 25 tries": [
+   -0.8004399314883213,
+   0.8746398257203535
+  ],
+  "judge of 200: 12 dials, 1000 tries minus judge of 200: 12 dials, 25 tries": [
+   -6.105880915659718,
+   0.3821686700859594
+  ],
+  "a random policy, six kinds minus judge of 12: two dials, six kinds": [
+   9.88252671159647,
+   1.8536633797738598
+  ],
+  "a random policy, all eight kinds minus no copies": [
+   5.331593043825422,
+   3.3087868719854567
+  ],
+  "judge of 12: promised minus arrived, 25 to 1000 tries": [
+   17.025274905405116,
+   1.234929147000117
+  ],
+  "judge of 12: promised": 17.82571483689344,
+  "judge of 12: arrived": 0.8004399314883213,
+  "judge of 48: promised minus arrived, 25 to 1000 tries": [
+   5.628432801217692,
+   0.5996933988606591
+  ],
+  "judge of 48: promised": 10.08902511520275,
+  "judge of 48: arrived": 4.46059231398506,
+  "judge of 200: promised minus arrived, 25 to 1000 tries": [
+   1.5089064562629964,
+   0.3049645554516132
+  ],
+  "judge of 200: promised": 7.614787371922715,
+  "judge of 200: arrived": 6.105880915659718
+ }
+}

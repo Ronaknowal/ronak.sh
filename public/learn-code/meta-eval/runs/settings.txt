@@ -1,0 +1,42 @@
+parks|5|average kiosk                      width 0.2   dial 0            miss 1.984 
+parks|5|busy factor                        width 0.2   dial 70           miss 1.174 
+parks|5|own notes alone                    width 0.35  dial 10           miss 1.430 
+parks|5|fine-tuned average                 width 0.2   dial 10           miss 1.038 
+parks|5|pull to the average                width 0.2   dial 1            miss 1.025 
+parks|5|learned habit                      width 0.2   dial 0.03         miss 0.964 
+parks|5|two beliefs weighed                width 0.2   dial [1, 0.05]    miss 0.963 
+parks|10|average kiosk                     width 0.2   dial 0            miss 1.984 
+parks|10|busy factor                       width 0.2   dial 100          miss 1.072 
+parks|10|own notes alone                   width 0.35  dial 7            miss 0.941 
+parks|10|fine-tuned average                width 0.2   dial 20           miss 0.811 
+parks|10|pull to the average               width 0.2   dial 1            miss 0.805 
+parks|10|learned habit                     width 0.2   dial 0.03         miss 0.743 
+parks|10|two beliefs weighed               width 0.2   dial [10, 0.01]   miss 0.742 
+drill|5|average kiosk                      width 0.2   dial 0            miss 2.638 
+drill|5|busy factor                        width 0.2   dial 100          miss 1.808 
+drill|5|own notes alone                    width 0.35  dial 15.0         miss 1.662 
+drill|5|fine-tuned average                 width 0.15  dial 20           miss 1.303 
+drill|5|pull to the average                width 0.2   dial 2            miss 1.288 
+drill|5|learned habit                      width 0.15  dial 1            miss 1.272 
+drill|5|two beliefs weighed                width 0.15  dial [1, 0.9]     miss 1.272 END OF LIST: dial
+drill|10|average kiosk                     width 0.2   dial 0            miss 2.638 
+drill|10|busy factor                       width 0.2   dial 100          miss 1.700 
+drill|10|own notes alone                   width 0.35  dial 10           miss 1.095 
+drill|10|fine-tuned average                width 0.15  dial 30           miss 0.977 
+drill|10|pull to the average               width 0.2   dial 2            miss 0.964 
+drill|10|learned habit                     width 0.2   dial 1            miss 0.949 
+drill|10|two beliefs weighed               width 0.15  dial [1, 0.9]     miss 0.950 END OF LIST: dial
+warm drill|5|average kiosk                 width 0.2   dial 0            miss 2.632 
+warm drill|5|busy factor                   width 0.2   dial 70           miss 1.710 
+warm drill|5|own notes alone               width 0.35  dial 15.0         miss 1.887 
+warm drill|5|fine-tuned average            width 0.15  dial 30           miss 1.394 
+warm drill|5|pull to the average           width 0.15  dial 2            miss 1.379 
+warm drill|5|learned habit                 width 0.15  dial 0.7          miss 1.338 
+warm drill|5|two beliefs weighed           width 0.15  dial [1, 0.9]     miss 1.338 END OF LIST: dial
+warm drill|10|average kiosk                width 0.2   dial 0            miss 2.632 
+warm drill|10|busy factor                  width 0.2   dial 100          miss 1.594 
+warm drill|10|own notes alone              width 0.2   dial 7            miss 1.258 
+warm drill|10|fine-tuned average           width 0.15  dial 50           miss 1.063 
+warm drill|10|pull to the average          width 0.15  dial 2            miss 1.051 
+warm drill|10|learned habit                width 0.15  dial 1            miss 1.018 
+warm drill|10|two beliefs weighed          width 0.15  dial [1, 0.9]     miss 1.019 END OF LIST: dial

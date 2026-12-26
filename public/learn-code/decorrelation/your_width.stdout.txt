@@ -1,0 +1,9 @@
+office 1  untrained                    directions of z  39.5   of h  46.2   share right 0.657
+office 1  weight 0.05, strictness 3.2  directions of z  47.3   of h  25.1   share right 0.869
+office 1  weight 0.5, strictness 32    directions of z  25.9   of h  22.2   share right 0.720
+office 2  untrained                    directions of z  41.2   of h  47.3   share right 0.657
+office 2  weight 0.05, strictness 3.2  directions of z  45.8   of h  26.0   share right 0.870
+office 2  weight 0.5, strictness 32    directions of z  16.1   of h  17.1   share right 0.704
+office 3  untrained                    directions of z  38.3   of h  45.6   share right 0.670
+office 3  weight 0.05, strictness 3.2  directions of z  46.2   of h  25.4   share right 0.852
+office 3  weight 0.5, strictness 32    directions of z  13.8   of h  16.5   share right 0.713

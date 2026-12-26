@@ -1,0 +1,5 @@
+space: 28 shapes, 33 dial settings, 924 settings, 308 on all jobs: ok
+check score = leave-one-out by hand for three settings: ok
+smallest window 6 jobs for 5 weights: ok
+soft sheet: 18 columns and an intercept: ok
+world 3601 run again: largest difference from the stored file 0.0e+00: ok

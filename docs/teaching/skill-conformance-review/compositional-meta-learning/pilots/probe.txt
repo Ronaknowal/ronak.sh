@@ -1,0 +1,6 @@
+told the sum                    1.38  0.82  0.31  0.28 |  2.73  2.22  1.85  1.74
+bells: 4.49 ms per bell and round
+alone, 200 festivals: 8.91 ms a step
+40 pools of 1: 12.97 ms a step
+4 pools of 20: 5.78 ms a step
+processor s 3.7

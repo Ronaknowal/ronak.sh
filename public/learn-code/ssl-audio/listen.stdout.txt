@@ -1,0 +1,4 @@
+loss of the names in the holes: 3.99 at the start (a blind guess: 3.91), 1.80 at the end
+100 written recordings, edits per sound for new speakers:
+  only the written recordings  0.365
+  listened first               0.276

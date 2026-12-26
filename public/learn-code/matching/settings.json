@@ -1,0 +1,77 @@
+{
+ "raw pixels": {
+  "sum": [
+   5
+  ],
+  "mean": [
+   4
+  ],
+  "corrected": [
+   4,
+   5
+  ],
+  "straight": [
+   7
+  ]
+ },
+ "centred pixels": {
+  "sum": [
+   5
+  ],
+  "mean": [
+   4
+  ],
+  "corrected": [
+   4,
+   5
+  ],
+  "straight": [
+   6
+  ]
+ },
+ "stroke directions": {
+  "sum": [
+   5
+  ],
+  "mean": [
+   4
+  ],
+  "corrected": [
+   1,
+   1
+  ],
+  "straight": [
+   5
+  ]
+ },
+ "tilt undone": {
+  "sum": [
+   5
+  ],
+  "mean": [
+   3
+  ],
+  "corrected": [
+   3,
+   5
+  ],
+  "straight": [
+   6
+  ]
+ },
+ "linear map": {
+  "sum": [
+   5
+  ],
+  "mean": [
+   4
+  ],
+  "corrected": [
+   3,
+   4
+  ],
+  "straight": [
+   6
+  ]
+ }
+}

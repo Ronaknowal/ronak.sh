@@ -1,0 +1,26 @@
+one side, unlimited photographs
+   everything at 0                     0.409
+   two clumps at -1 and +1             0.109
+   a bell half as wide                 0.152
+   three islands, seen from a corner   0.155
+   the bell                            0.000
+
+share of batches above the limit; the limit is passed by 5% of as many other pure bell batches; 256 random sides for each batch
+16 outputs, batch 128, 10,000 batches: pure bell batches show 0.0083 on average, limit 0.0109
+   a pure bell cloud (false alarms)              0.053   average 0.0083
+   half the directions empty, total spread kept  1.000   average 0.0239
+   a quarter empty, total spread kept            0.941   average 0.0136
+   a quarter empty, the others keep spread 1     1.000   average 0.0221
+   three islands in two of the outputs           0.064   average 0.0084
+64 outputs, batch 128, 10,000 batches: pure bell batches show 0.0083 on average, limit 0.0097
+   a pure bell cloud (false alarms)              0.050   average 0.0083
+   half the directions empty, total spread kept  0.988   average 0.0121
+   a quarter empty, total spread kept            0.411   average 0.0095
+   a quarter empty, the others keep spread 1     1.000   average 0.0180
+   three islands in two of the outputs           0.049   average 0.0083
+64 outputs, batch 1024, 1,000 batches: pure bell batches show 0.0010 on average, limit 0.0012
+   a pure bell cloud (false alarms)              0.056   average 0.0010
+   half the directions empty, total spread kept  1.000   average 0.0049
+   a quarter empty, total spread kept            1.000   average 0.0023
+   a quarter empty, the others keep spread 1     1.000   average 0.0117
+   three islands in two of the outputs           0.059   average 0.0010

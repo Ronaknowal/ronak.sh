@@ -1,0 +1,3 @@
+the slow encoder only follows the fast one           FAULT
+the partner is not among the strangers               FAULT
+the list holds the 10 newest keys                    FAULT

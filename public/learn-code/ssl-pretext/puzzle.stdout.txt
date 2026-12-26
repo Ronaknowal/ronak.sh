@@ -1,0 +1,6 @@
+share of 4000 puzzles solved by the seam rule; guessing solves 1 in 24 = 0.042
+gap in pixels                              0       2       4       6
+no light                               0.786   0.319   0.140   0.060
+no light, tiles evened out             0.702   0.333   0.170   0.072
+light from above                       0.880   0.546   0.375   0.281
+light from above, tiles evened out     0.439   0.214   0.114   0.063

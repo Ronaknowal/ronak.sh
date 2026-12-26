@@ -1,0 +1,13 @@
+largest lead of the list over memory, in the first ten million visits, p = 0.5
+the look is sharp from the start
+      64 regulars   3.54
+     256 regulars   5.01
+    1024 regulars   6.42
+    4096 regulars   7.82
+   16384 regulars   9.21
+the look must sharpen first
+      64 regulars   0.00
+     256 regulars   0.00
+    1024 regulars   1.07
+    4096 regulars   6.29
+   16384 regulars   8.80

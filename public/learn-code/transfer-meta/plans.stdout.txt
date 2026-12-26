@@ -1,0 +1,3 @@
+one answer              1.803904   training program 1.803904
+shared plus correction  1.383626   training program 1.383626
+practise                1.852547   training program 1.852547

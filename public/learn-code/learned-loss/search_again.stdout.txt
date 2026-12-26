@@ -1,0 +1,26 @@
+300 201 stuck: {}
+300 202 stuck: {'own level': 0.003}
+300 203 stuck: {'own level': 0.006}
+300 204 stuck: {}
+300 205 stuck: {'own level': 0.024}
+300 206 stuck: {'extra + two caps': 0.019}
+300 207 stuck: {}
+300 208 stuck: {}
+processor 38.8 s
+30 201 stuck: {'rounded corner': 0.016}
+30 202 stuck: {'rounded corner': 0.004}
+30 203 stuck: {'own level': 0.011, 'extra + two caps': 0.027}
+30 204 stuck: {'rounded corner': 0.006}
+30 205 stuck: {}
+30 206 stuck: {'extra + two caps': 0.003}
+30 207 stuck: {'extra + two caps': 0.05}
+30 208 stuck: {}
+30 209 stuck: {'extra + two caps': 0.028}
+30 210 stuck: {'rounded corner': 0.005}
+30 211 stuck: {'extra + cap above': 0.02, 'extra + two caps': 0.013}
+30 212 stuck: {'own level': 0.003, 'rounded corner': 0.009, 'extra + two caps': 0.006}
+30 213 stuck: {'extra + two caps': 0.012}
+30 214 stuck: {}
+30 215 stuck: {}
+30 216 stuck: {}
+processor 51.7 s

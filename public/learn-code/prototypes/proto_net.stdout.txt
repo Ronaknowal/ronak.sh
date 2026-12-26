@@ -1,0 +1,2 @@
+world 1090, before training: 20 signs at a time, 5 examples each: 0.526
+world 1090, after training: 20 signs at a time, 5 examples each: 0.878

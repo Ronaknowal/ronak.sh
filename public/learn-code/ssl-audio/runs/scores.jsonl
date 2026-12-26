@@ -1,0 +1,441 @@
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": null, "error": 0.1997}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": null, "error": 0.2053}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": null, "error": 0.2382}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": null, "error": 0.1747}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": null, "error": 0.1731}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": null, "error": 0.2005}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": null, "error": 0.1354}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": null, "error": 0.1506}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": null, "error": 0.2106}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": null, "error": 0.1308}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": null, "error": 0.1218}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": null, "error": 0.2114}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1124}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1205}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1559}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0786}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0806}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0986}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0938}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1009}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1059}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0703}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.004, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0738}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.008, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0925}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": null, "error": 0.2447}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": null, "error": 0.2121}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": null, "error": 0.1776}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": null, "error": 0.1447}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1276}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0854}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0882}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0625}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": null, "error": 0.2435}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": null, "error": 0.2019}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": null, "error": 0.2266}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": null, "error": 0.1676}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": null, "error": 0.1624}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": null, "error": 0.1612}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": null, "error": 0.1515}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": null, "error": 0.1312}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.1422}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.1261}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0957}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0928}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0922}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0894}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.001, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0612}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.002, "steps": 4000, "exam": "v", "listened": [0.002, 6000], "error": 0.0641}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": null, "error": 0.3227}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": null, "error": 0.2907}
+{"kind": "tuned", "arm": "H", "world": 11, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": null, "error": 0.2488}
+{"kind": "tuned", "arm": "H", "world": 12, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": null, "error": 0.2143}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1602}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1057}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1149}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.0005, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0683}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.001, 2000], "error": 0.1693}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 2000], "error": 0.15}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 2000], "error": 0.1252}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.001, 2000], "error": 0.1379}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 2000], "error": 0.1002}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 2000], "error": 0.0951}
+{"kind": "tuned", "arm": "P8", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.001, 2000], "error": 0.1792}
+{"kind": "tuned", "arm": "P8", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 2000], "error": 0.1404}
+{"kind": "tuned", "arm": "P8", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 2000], "error": 0.1618}
+{"kind": "tuned", "arm": "P8", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.001, 2000], "error": 0.1366}
+{"kind": "tuned", "arm": "P8", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 2000], "error": 0.117}
+{"kind": "tuned", "arm": "P8", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 2000], "error": 0.1096}
+{"kind": "tuned", "arm": "L", "world": 11, "n": 100, "rate": 0.002, "steps": 8000, "exam": "v", "listened": null, "error": 0.1966}
+{"kind": "tuned", "arm": "L", "world": 12, "n": 100, "rate": 0.002, "steps": 8000, "exam": "v", "listened": null, "error": 0.1673}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 8000, "exam": "v", "listened": [0.002, 6000], "error": 0.1276}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 8000, "exam": "v", "listened": [0.002, 6000], "error": 0.0854}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.1124}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.0918}
+{"kind": "tuned", "arm": "P1", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.008, 6000], "error": 0.1112}
+{"kind": "tuned", "arm": "P1", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.008, 6000], "error": 0.0877}
+{"kind": "tuned", "arm": "P8", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.1236}
+{"kind": "tuned", "arm": "P8", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.1057}
+{"kind": "tuned", "arm": "P8", "world": 11, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.1376}
+{"kind": "tuned", "arm": "P8", "world": 12, "n": 100, "rate": 0.002, "steps": 2000, "exam": "v", "listened": [0.002, 6000], "error": 0.0976}
+{"kind": "tuned", "arm": "HP", "world": 11, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.0988}
+{"kind": "tuned", "arm": "HP", "world": 12, "n": 100, "rate": 0.001, "steps": 2000, "exam": "v", "listened": [0.004, 6000], "error": 0.0641}
+{"kind": "tuned", "arm": "L", "world": 101, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4175}
+{"kind": "tuned", "arm": "H", "world": 101, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.2943}
+{"kind": "tuned", "arm": "P1", "world": 101, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2585}
+{"kind": "tuned", "arm": "HP", "world": 101, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1836}
+{"kind": "tuned", "arm": "L", "world": 101, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.19}
+{"kind": "tuned", "arm": "H", "world": 101, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1487}
+{"kind": "tuned", "arm": "P1", "world": 101, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1293}
+{"kind": "tuned", "arm": "HP", "world": 101, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.122}
+{"kind": "tuned", "arm": "L", "world": 101, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1107}
+{"kind": "tuned", "arm": "H", "world": 101, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0901}
+{"kind": "tuned", "arm": "P1", "world": 101, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.071}
+{"kind": "tuned", "arm": "HP", "world": 101, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0706}
+{"kind": "tuned", "arm": "L", "world": 102, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4165}
+{"kind": "tuned", "arm": "H", "world": 102, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.3184}
+{"kind": "tuned", "arm": "P1", "world": 102, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2862}
+{"kind": "tuned", "arm": "HP", "world": 102, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2259}
+{"kind": "tuned", "arm": "L", "world": 102, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.2665}
+{"kind": "tuned", "arm": "H", "world": 102, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1958}
+{"kind": "tuned", "arm": "P1", "world": 102, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1613}
+{"kind": "tuned", "arm": "HP", "world": 102, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1559}
+{"kind": "tuned", "arm": "L", "world": 102, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1667}
+{"kind": "tuned", "arm": "H", "world": 102, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1293}
+{"kind": "tuned", "arm": "P1", "world": 102, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1053}
+{"kind": "tuned", "arm": "HP", "world": 102, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1041}
+{"kind": "tuned", "arm": "L", "world": 103, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4625}
+{"kind": "tuned", "arm": "H", "world": 103, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.3284}
+{"kind": "tuned", "arm": "P1", "world": 103, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2992}
+{"kind": "tuned", "arm": "HP", "world": 103, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2094}
+{"kind": "tuned", "arm": "L", "world": 103, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.24}
+{"kind": "tuned", "arm": "H", "world": 103, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1908}
+{"kind": "tuned", "arm": "P1", "world": 103, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1489}
+{"kind": "tuned", "arm": "HP", "world": 103, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1169}
+{"kind": "tuned", "arm": "L", "world": 103, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1337}
+{"kind": "tuned", "arm": "H", "world": 103, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1165}
+{"kind": "tuned", "arm": "P1", "world": 103, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0933}
+{"kind": "tuned", "arm": "HP", "world": 103, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.085}
+{"kind": "tuned", "arm": "L", "world": 104, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4659}
+{"kind": "tuned", "arm": "H", "world": 104, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.3397}
+{"kind": "tuned", "arm": "P1", "world": 104, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2816}
+{"kind": "tuned", "arm": "HP", "world": 104, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2033}
+{"kind": "tuned", "arm": "L", "world": 104, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.2415}
+{"kind": "tuned", "arm": "H", "world": 104, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1694}
+{"kind": "tuned", "arm": "P1", "world": 104, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1554}
+{"kind": "tuned", "arm": "HP", "world": 104, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1127}
+{"kind": "tuned", "arm": "L", "world": 104, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1473}
+{"kind": "tuned", "arm": "H", "world": 104, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0963}
+{"kind": "tuned", "arm": "P1", "world": 104, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.09}
+{"kind": "tuned", "arm": "HP", "world": 104, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0696}
+{"kind": "tuned", "arm": "L", "world": 105, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4385}
+{"kind": "tuned", "arm": "H", "world": 105, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.3103}
+{"kind": "tuned", "arm": "P1", "world": 105, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2848}
+{"kind": "tuned", "arm": "HP", "world": 105, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.208}
+{"kind": "tuned", "arm": "L", "world": 105, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.2416}
+{"kind": "tuned", "arm": "H", "world": 105, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1785}
+{"kind": "tuned", "arm": "P1", "world": 105, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1441}
+{"kind": "tuned", "arm": "HP", "world": 105, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1194}
+{"kind": "tuned", "arm": "L", "world": 105, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1179}
+{"kind": "tuned", "arm": "H", "world": 105, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0978}
+{"kind": "tuned", "arm": "P1", "world": 105, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0801}
+{"kind": "tuned", "arm": "HP", "world": 105, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0754}
+{"kind": "tuned", "arm": "L", "world": 106, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.4088}
+{"kind": "tuned", "arm": "H", "world": 106, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.3386}
+{"kind": "tuned", "arm": "P1", "world": 106, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2625}
+{"kind": "tuned", "arm": "HP", "world": 106, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.2359}
+{"kind": "tuned", "arm": "L", "world": 106, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.2361}
+{"kind": "tuned", "arm": "H", "world": 106, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.196}
+{"kind": "tuned", "arm": "P1", "world": 106, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1675}
+{"kind": "tuned", "arm": "HP", "world": 106, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1451}
+{"kind": "tuned", "arm": "L", "world": 106, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1456}
+{"kind": "tuned", "arm": "H", "world": 106, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1271}
+{"kind": "tuned", "arm": "P1", "world": 106, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1102}
+{"kind": "tuned", "arm": "HP", "world": 106, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0961}
+{"kind": "tuned", "arm": "L", "world": 107, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.368}
+{"kind": "tuned", "arm": "H", "world": 107, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.276}
+{"kind": "tuned", "arm": "P1", "world": 107, "n": 25, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.247}
+{"kind": "tuned", "arm": "HP", "world": 107, "n": 25, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1439}
+{"kind": "tuned", "arm": "L", "world": 107, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1793}
+{"kind": "tuned", "arm": "H", "world": 107, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1329}
+{"kind": "tuned", "arm": "P1", "world": 107, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1077}
+{"kind": "tuned", "arm": "HP", "world": 107, "n": 100, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0867}
+{"kind": "tuned", "arm": "L", "world": 107, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0964}
+{"kind": "tuned", "arm": "H", "world": 107, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0804}
+{"kind": "tuned", "arm": "P1", "world": 107, "n": 400, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0589}
+{"kind": "tuned", "arm": "HP", "world": 107, "n": 400, "rate": 0.001, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0578}
+{"kind": "tuned", "arm": "P8", "world": 101, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1411}
+{"kind": "tuned", "arm": "P8", "world": 102, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1958}
+{"kind": "tuned", "arm": "P8", "world": 103, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1575}
+{"kind": "tuned", "arm": "P8", "world": 104, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1604}
+{"kind": "tuned", "arm": "P8", "world": 105, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1642}
+{"kind": "tuned", "arm": "P8", "world": 106, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1848}
+{"kind": "tuned", "arm": "P8", "world": 107, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1085}
+{"kind": "tuned", "arm": "L", "world": 121, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1231}
+{"kind": "tuned", "arm": "H", "world": 121, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.0665}
+{"kind": "tuned", "arm": "P1", "world": 121, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.0622}
+{"kind": "tuned", "arm": "L", "world": 122, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1526}
+{"kind": "tuned", "arm": "H", "world": 122, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1072}
+{"kind": "tuned", "arm": "P1", "world": 122, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.101}
+{"kind": "tuned", "arm": "L", "world": 123, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1593}
+{"kind": "tuned", "arm": "H", "world": 123, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": null, "error": 0.1208}
+{"kind": "tuned", "arm": "P1", "world": 123, "n": 100, "rate": 0.002, "steps": 2000, "exam": "t", "listened": [0.002, 6000], "error": 0.1005}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.478}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.5242}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.4419}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.4727}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.4326}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.4224}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.349}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.3545}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.2952}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.3323}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.3207}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2926}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.2553}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.2298}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.2034}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.2174}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.2534}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2435}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.2088}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.214}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.2043}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.2027}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.2172}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2085}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.5093}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.6419}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.4801}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.5755}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.382}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.4037}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.3783}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.4831}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.3687}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.4251}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.2842}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2942}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.328}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.4255}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.3149}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.4171}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.2742}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2755}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.271}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.3854}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.2594}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.3548}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.205}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.2211}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.4264}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.5193}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.4252}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.428}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.3711}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.372}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.2933}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.3068}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.3203}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.3922}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.2543}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.3642}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.2003}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.2127}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.2012}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.209}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.1823}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.1929}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.1598}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.1499}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.1395}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.1505}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.1337}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.1444}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.1214}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.1286}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.1242}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.1186}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.1149}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.1112}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 0.0, "steps": 400, "exam": "v", "error": 0.0873}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 0.0, "steps": 1200, "exam": "v", "error": 0.0883}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 0.3, "steps": 400, "exam": "v", "error": 0.0909}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 0.3, "steps": 1200, "exam": "v", "error": 0.0928}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 3.0, "steps": 400, "exam": "v", "error": 0.079}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 3.0, "steps": 1200, "exam": "v", "error": 0.0799}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.4829}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.8298}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.7488}
+{"kind": "reader", "arm": "spectra", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.978}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.379}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.5869}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.6868}
+{"kind": "reader", "arm": "spectra", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9372}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.2807}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.5205}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.5708}
+{"kind": "reader", "arm": "hand rule", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9615}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.3168}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.4006}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.5827}
+{"kind": "reader", "arm": "hand rule", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9236}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.3932}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.5686}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.6491}
+{"kind": "reader", "arm": "names", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9991}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.2955}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.3957}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.6097}
+{"kind": "reader", "arm": "names", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9971}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.2891}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.3581}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.6056}
+{"kind": "reader", "arm": "names hand", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.9994}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.2385}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.2626}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.5404}
+{"kind": "reader", "arm": "names hand", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.99}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.3739}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.3593}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.4053}
+{"kind": "reader", "arm": "untrained", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.446}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.2707}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.2859}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.2772}
+{"kind": "reader", "arm": "untrained", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.2688}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.182}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.1752}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.2214}
+{"kind": "reader", "arm": "P1", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.2416}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.1428}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.137}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.1621}
+{"kind": "reader", "arm": "P1", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.1615}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.1102}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.109}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.1311}
+{"kind": "reader", "arm": "HP", "world": 11, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.1568}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 10.0, "steps": 400, "exam": "v", "error": 0.0786}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 10.0, "steps": 1200, "exam": "v", "error": 0.0815}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 30.0, "steps": 400, "exam": "v", "error": 0.0851}
+{"kind": "reader", "arm": "HP", "world": 12, "n": 100, "decay": 30.0, "steps": 1200, "exam": "v", "error": 0.096}
+{"kind": "reader", "arm": "spectra", "world": 101, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.5414}
+{"kind": "reader", "arm": "spectra", "world": 101, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3777}
+{"kind": "reader", "arm": "spectra", "world": 101, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4076}
+{"kind": "reader", "arm": "spectra", "world": 102, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.5147}
+{"kind": "reader", "arm": "spectra", "world": 102, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4153}
+{"kind": "reader", "arm": "spectra", "world": 102, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4133}
+{"kind": "reader", "arm": "spectra", "world": 103, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.5279}
+{"kind": "reader", "arm": "spectra", "world": 103, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3959}
+{"kind": "reader", "arm": "spectra", "world": 103, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3752}
+{"kind": "reader", "arm": "spectra", "world": 104, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.5928}
+{"kind": "reader", "arm": "spectra", "world": 104, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4043}
+{"kind": "reader", "arm": "spectra", "world": 104, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3565}
+{"kind": "reader", "arm": "spectra", "world": 105, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.6303}
+{"kind": "reader", "arm": "spectra", "world": 105, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4548}
+{"kind": "reader", "arm": "spectra", "world": 105, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4141}
+{"kind": "reader", "arm": "spectra", "world": 106, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.5609}
+{"kind": "reader", "arm": "spectra", "world": 106, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3892}
+{"kind": "reader", "arm": "spectra", "world": 106, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.4225}
+{"kind": "reader", "arm": "spectra", "world": 107, "n": 25, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.568}
+{"kind": "reader", "arm": "spectra", "world": 107, "n": 100, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3796}
+{"kind": "reader", "arm": "spectra", "world": 107, "n": 400, "decay": 3.0, "steps": 1200, "exam": "t", "error": 0.3445}
+{"kind": "reader", "arm": "hand rule", "world": 101, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.3491}
+{"kind": "reader", "arm": "hand rule", "world": 101, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2237}
+{"kind": "reader", "arm": "hand rule", "world": 101, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.1971}
+{"kind": "reader", "arm": "hand rule", "world": 102, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.409}
+{"kind": "reader", "arm": "hand rule", "world": 102, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2913}
+{"kind": "reader", "arm": "hand rule", "world": 102, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2707}
+{"kind": "reader", "arm": "hand rule", "world": 103, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.408}
+{"kind": "reader", "arm": "hand rule", "world": 103, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.281}
+{"kind": "reader", "arm": "hand rule", "world": 103, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2392}
+{"kind": "reader", "arm": "hand rule", "world": 104, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.4664}
+{"kind": "reader", "arm": "hand rule", "world": 104, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.3119}
+{"kind": "reader", "arm": "hand rule", "world": 104, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2579}
+{"kind": "reader", "arm": "hand rule", "world": 105, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.4793}
+{"kind": "reader", "arm": "hand rule", "world": 105, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.288}
+{"kind": "reader", "arm": "hand rule", "world": 105, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2683}
+{"kind": "reader", "arm": "hand rule", "world": 106, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.4716}
+{"kind": "reader", "arm": "hand rule", "world": 106, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2828}
+{"kind": "reader", "arm": "hand rule", "world": 106, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.3131}
+{"kind": "reader", "arm": "hand rule", "world": 107, "n": 25, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.3722}
+{"kind": "reader", "arm": "hand rule", "world": 107, "n": 100, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2669}
+{"kind": "reader", "arm": "hand rule", "world": 107, "n": 400, "decay": 0.3, "steps": 400, "exam": "t", "error": 0.2036}
+{"kind": "reader", "arm": "untrained", "world": 101, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.582}
+{"kind": "reader", "arm": "untrained", "world": 101, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3336}
+{"kind": "reader", "arm": "untrained", "world": 101, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.2567}
+{"kind": "reader", "arm": "untrained", "world": 102, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5251}
+{"kind": "reader", "arm": "untrained", "world": 102, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3875}
+{"kind": "reader", "arm": "untrained", "world": 102, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.305}
+{"kind": "reader", "arm": "untrained", "world": 103, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5478}
+{"kind": "reader", "arm": "untrained", "world": 103, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4349}
+{"kind": "reader", "arm": "untrained", "world": 103, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3102}
+{"kind": "reader", "arm": "untrained", "world": 104, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5463}
+{"kind": "reader", "arm": "untrained", "world": 104, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3815}
+{"kind": "reader", "arm": "untrained", "world": 104, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.2681}
+{"kind": "reader", "arm": "untrained", "world": 105, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5785}
+{"kind": "reader", "arm": "untrained", "world": 105, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4134}
+{"kind": "reader", "arm": "untrained", "world": 105, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3045}
+{"kind": "reader", "arm": "untrained", "world": 106, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5568}
+{"kind": "reader", "arm": "untrained", "world": 106, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.41}
+{"kind": "reader", "arm": "untrained", "world": 106, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3174}
+{"kind": "reader", "arm": "untrained", "world": 107, "n": 25, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.5133}
+{"kind": "reader", "arm": "untrained", "world": 107, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4107}
+{"kind": "reader", "arm": "untrained", "world": 107, "n": 400, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.2586}
+{"kind": "reader", "arm": "names", "world": 101, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3583}
+{"kind": "reader", "arm": "names", "world": 102, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4469}
+{"kind": "reader", "arm": "names", "world": 103, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4228}
+{"kind": "reader", "arm": "names", "world": 104, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4228}
+{"kind": "reader", "arm": "names", "world": 105, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4325}
+{"kind": "reader", "arm": "names", "world": 106, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.4544}
+{"kind": "reader", "arm": "names", "world": 107, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3702}
+{"kind": "reader", "arm": "names hand", "world": 101, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.282}
+{"kind": "reader", "arm": "names hand", "world": 102, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3531}
+{"kind": "reader", "arm": "names hand", "world": 103, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3044}
+{"kind": "reader", "arm": "names hand", "world": 104, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3235}
+{"kind": "reader", "arm": "names hand", "world": 105, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.3291}
+{"kind": "reader", "arm": "names hand", "world": 106, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.332}
+{"kind": "reader", "arm": "names hand", "world": 107, "n": 100, "decay": 3.0, "steps": 400, "exam": "t", "error": 0.2372}
+{"kind": "reader", "arm": "P1", "world": 101, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.288}
+{"kind": "reader", "arm": "P1", "world": 101, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.166}
+{"kind": "reader", "arm": "P1", "world": 101, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.152}
+{"kind": "reader", "arm": "P1", "world": 102, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.319}
+{"kind": "reader", "arm": "P1", "world": 102, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2152}
+{"kind": "reader", "arm": "P1", "world": 102, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2067}
+{"kind": "reader", "arm": "P1", "world": 103, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2921}
+{"kind": "reader", "arm": "P1", "world": 103, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1927}
+{"kind": "reader", "arm": "P1", "world": 103, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1761}
+{"kind": "reader", "arm": "P1", "world": 104, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.3455}
+{"kind": "reader", "arm": "P1", "world": 104, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2213}
+{"kind": "reader", "arm": "P1", "world": 104, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1957}
+{"kind": "reader", "arm": "P1", "world": 105, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.3351}
+{"kind": "reader", "arm": "P1", "world": 105, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2237}
+{"kind": "reader", "arm": "P1", "world": 105, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.204}
+{"kind": "reader", "arm": "P1", "world": 106, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2484}
+{"kind": "reader", "arm": "P1", "world": 106, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1965}
+{"kind": "reader", "arm": "P1", "world": 106, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1882}
+{"kind": "reader", "arm": "P1", "world": 107, "n": 25, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.2626}
+{"kind": "reader", "arm": "P1", "world": 107, "n": 100, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1481}
+{"kind": "reader", "arm": "P1", "world": 107, "n": 400, "decay": 10.0, "steps": 1200, "exam": "t", "error": 0.1249}
+{"kind": "reader", "arm": "HP", "world": 101, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1714}
+{"kind": "reader", "arm": "HP", "world": 101, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1244}
+{"kind": "reader", "arm": "HP", "world": 101, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1172}
+{"kind": "reader", "arm": "HP", "world": 102, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.2423}
+{"kind": "reader", "arm": "HP", "world": 102, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1866}
+{"kind": "reader", "arm": "HP", "world": 102, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1699}
+{"kind": "reader", "arm": "HP", "world": 103, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.2114}
+{"kind": "reader", "arm": "HP", "world": 103, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1428}
+{"kind": "reader", "arm": "HP", "world": 103, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1219}
+{"kind": "reader", "arm": "HP", "world": 104, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.2228}
+{"kind": "reader", "arm": "HP", "world": 104, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1503}
+{"kind": "reader", "arm": "HP", "world": 104, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1411}
+{"kind": "reader", "arm": "HP", "world": 105, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1987}
+{"kind": "reader", "arm": "HP", "world": 105, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1484}
+{"kind": "reader", "arm": "HP", "world": 105, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1438}
+{"kind": "reader", "arm": "HP", "world": 106, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.2058}
+{"kind": "reader", "arm": "HP", "world": 106, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1577}
+{"kind": "reader", "arm": "HP", "world": 106, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.149}
+{"kind": "reader", "arm": "HP", "world": 107, "n": 25, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1541}
+{"kind": "reader", "arm": "HP", "world": 107, "n": 100, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1153}
+{"kind": "reader", "arm": "HP", "world": 107, "n": 400, "decay": 10.0, "steps": 400, "exam": "t", "error": 0.1032}

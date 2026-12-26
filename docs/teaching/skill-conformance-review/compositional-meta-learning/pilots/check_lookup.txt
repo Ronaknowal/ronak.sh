@@ -1,0 +1,8 @@
+miss on unseen squares, 200 festivals per cell (list 98): one crew 7 9 12 15 | two crews 7 9 12 15
+seen 7: tuning on 40 festivals of list 97 (both rules mixed) [1.814 1.659 1.635 1.626 1.656 1.756] -> width 0.8  13.4 s
+   two crews, 7 seen, 100 festivals of list 98: look-up 1.982  (told sum 58.252, one bell 2.455)  11.5 s
+   one crew, 7 seen, 100 festivals of list 98: look-up 1.553  (told sum 65.973, one bell 1.497)  11.0 s
+seen 12: tuning on 40 festivals of list 97 (both rules mixed) [1.195 1.131 1.037 0.939 0.913 1.031] -> width 1.1  13.4 s
+   two crews, 12 seen, 100 festivals of list 98: look-up 1.207  (told sum 46.007, one bell 1.795)  11.2 s
+   one crew, 12 seen, 100 festivals of list 98: look-up 0.572  (told sum 36.655, one bell 0.455)  11.0 s
+processor s 72.3

@@ -1,0 +1,61 @@
+conv+attention, rate 0.01: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.753  0.758  0.751  0.752  0.755
+step  200  0.759  0.759  0.754  0.757  0.757
+step  300  0.755  0.762  0.759  0.755  0.756
+step  400  0.763  0.757  0.753  0.756  0.748
+step  500  0.758  0.758  0.753  0.757  0.754
+numbers in one network: 11,140
+gru, rate 0.015: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.498  0.506  0.495  0.497  0.497
+step  200  0.505  0.499  0.494  0.495  0.501
+step  300  0.494  0.500  0.498  0.496  0.489
+step  400  0.500  0.499  0.495  0.499  0.488
+step  500  0.501  0.504  0.499  0.499  0.494
+numbers in one network: 19,332
+gru, last cat named, rate 0.02: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.519  0.514  0.512  0.506  0.501
+step  200  0.584  0.558  0.566  0.566  0.527
+step  300  0.710  0.626  0.663  0.698  0.598
+step  400  0.754  0.747  0.744  0.757  0.672
+step  500  0.754  0.754  0.753  0.758  0.691
+numbers in one network: 19,332
+attention, rate 0.01: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.357  0.443  0.467
+step  200  0.486  0.468  0.474
+step  300  0.498  0.476  0.491
+numbers in one network: 10,052
+attention, last cat named, rate 0.01: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.435  0.473  0.454
+step  200  0.522  0.732  0.743
+step  300  0.679  0.754  0.754
+numbers in one network: 10,052
+attention, rate 0.02: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.449  0.406  0.468
+step  200  0.486  0.460  0.476
+step  300  0.494  0.489  0.480
+numbers in one network: 10,052
+attention, last cat named, rate 0.02: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.445  0.462  0.482
+step  200  0.431  0.469  0.693
+step  300  0.434  0.488  0.743
+numbers in one network: 10,052
+conv+attention, rate 0.01: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.759  0.672  0.745
+step  200  0.754  0.759  0.751
+step  300  0.757  0.758  0.755
+numbers in one network: 11,140
+conv+attention, rate 0.02: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.753  0.752  0.758
+step  200  0.756  0.758  0.752
+step  300  0.754  0.755  0.758
+numbers in one network: 11,140
+gru, rate 0.03: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.496  0.498  0.475
+step  200  0.505  0.499  0.484
+step  300  0.495  0.499  0.486
+numbers in one network: 19,332
+gru, last cat named, rate 0.04: share of meals eaten (best possible 0.757, guessing 0.333)
+step  100  0.385  0.472  0.445
+step  200  0.410  0.498  0.445
+step  300  0.433  0.504  0.439
+numbers in one network: 19,332

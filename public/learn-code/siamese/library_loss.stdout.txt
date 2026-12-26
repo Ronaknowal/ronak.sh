@@ -1,0 +1,4 @@
+same pairs   library [0.202 0.171 0.252]  ours halved [0.202 0.171 0.252]
+strangers, cosine margin 0.0 -> [0.841 0.782 0.815]  beyond distance 1.41 no push
+strangers, cosine margin 0.5 -> [0.341 0.282 0.315]  beyond distance 1.00 no push
+our push at margin 1        -> [0.19  0.116 0.153]

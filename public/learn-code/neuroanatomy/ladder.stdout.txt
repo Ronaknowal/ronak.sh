@@ -1,0 +1,48 @@
+THE RULER AS A CLOCK  [ours], d = g t^2 / 2
+   100 ms  ->    49.0 mm
+   150 ms  ->   110.3 mm
+   200 ms  ->   196.1 mm
+   250 ms  ->   306.5 mm
+   50 mm  ->   101.0 ms
+   100 mm  ->   142.8 ms
+   150 mm  ->   174.9 ms
+   175 mm  ->   188.9 ms
+   200 mm  ->   202.0 ms
+   300 mm  ->   247.4 ms
+   at 188.9 ms the ruler moves 1.853 mm per ms; one mm of ruler is 0.540 ms
+
+THE THREE TIMED LEGS  (170 cm, 30 years)
+   stations of the way in: plexus 9.77 ms, cervical cord 13.14 ms, sensory cortex 19.27 ms
+   stimulus -> sensory cortex    19.27 ms   SD 1.08
+   motor cortex -> C7 roots       6.09 ms   SD 0.873
+   C7 roots -> hand muscle       13.01 ms   SD 0.954
+   three legs together           38.37 ms
+   check, hand: two legs added 19.102 ms, whole row 19.177 ms, difference -0.075 ms
+   check, foot: two legs added 26.219 ms, whole row 26.198 ms, difference +0.021 ms
+
+THE LEG NO SOURCE OF OURS TIMES, AND WHAT IS LEFT OF AN EXAMPLE CATCH
+   example catch 175 mm = 188.9 ms; the catch caps the muscle leg at 188.9 - 38.4 = 150.5 ms
+   muscle leg    10 ms: accounted   48.4 ms, unaccounted  140.5 ms (74.4 % of the catch); longest leg: the way in
+   muscle leg    20 ms: accounted   58.4 ms, unaccounted  130.5 ms (69.1 % of the catch); longest leg: muscle
+   muscle leg    30 ms: accounted   68.4 ms, unaccounted  120.5 ms (63.8 % of the catch); longest leg: muscle
+   muscle leg    60 ms: accounted   98.4 ms, unaccounted   90.5 ms (47.9 % of the catch); longest leg: muscle
+   muscle leg   120 ms: accounted  158.4 ms, unaccounted   30.5 ms (16.2 % of the catch); longest leg: muscle
+
+EXCHANGE RATES
+   hand: 0.068 ms per cm of body height (two legs added), 87 % of it below the roots; whole row 0.072
+   foot: 0.103 ms per cm of body height, 65 % of it below the roots
+   hand: 6.8 microseconds per mm of BODY HEIGHT (not of nerve)
+   one mm of nerve at 50 to 70 m/s: 20.0 to 14.3 microseconds
+   body: 147 mm of height for one ms; ruler: 1.85 mm for one ms; ratio 79
+   one mm of ruler = 7.9 cm of body height
+
+TOLERANCES: the error that fills the room
+   timing: 1.115 ms / 0.072 ms per cm = 155 mm of body height
+   ribbon of 2.5 mm: the middle third is 0.833 mm wide; a point aimed at its middle may be off by 0.417 mm
+   a READING of the thickness may be off by 0.833 mm before half of it leaves
+
+THE PRICE OF TIMING  (two groups of catches, 95 %, power 80 %, one catch SD 18 ms)
+   to see  5 ms: 205 catches in each group
+   to see 10 ms: 52 catches in each group
+   to see 20 ms: 13 catches in each group
+   to see 40 ms: 4 catches in each group

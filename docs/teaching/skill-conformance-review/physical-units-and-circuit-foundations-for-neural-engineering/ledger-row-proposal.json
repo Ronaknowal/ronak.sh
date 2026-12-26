@@ -1,0 +1,41 @@
+{
+  "topicId": "physical-units-and-circuit-foundations-for-neural-engineering",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/physical-units-and-circuit-foundations-for-neural-engineering/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T13:01:15.539778+00:00",
+      "manuscript": "src/learn/data/topics/neuro-circuits.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurocircuits-reading-flow/NcxFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-circuits.jsx": "365836f622240d54f7357d5f2a8bf7a7406414c416ed13226c1906b65e5980fb",
+        "src/learn/components/lesson-labs/neurocircuits-reading-flow/NcxShared.jsx": "444a76ce74f10e17396cd9e27527a12306531573e3ec53b8db15690d347396dc",
+        "src/learn/components/lesson-labs/neurocircuits-reading-flow/NcxFigures.jsx": "e0719aa2828d135ee296437e7e05f97beba44d37c2840a3a57803a26ed7926d0",
+        "src/learn/components/lesson-labs/neurocircuits-reading-flow/NcxLabs.jsx": "b46f8a15ae11e0cc5669fa101f7dc25cbee46df93336babf09d034cb1296bba1",
+        "src/learn/components/lesson-labs/neurocircuits-reading-flow/ncx-reader.css": "1ec47c7c751e5920022e3fea0cb1d0895a8e0e39e7005da4a19b9af3c4bbd617",
+        "src/learn/data/neuro-circuits-model.js": "a8e4daf6b0479612235ee88c26ab08223bf6e0278d4708cb5cba4bd1bbcab674",
+        "src/learn/data/neuro-circuits-results.js": "b86cb0edc69ab1aeb232d6b22029f544df0a39f5d0cbc4b83df06cabe06e7927",
+        "public/learn-code/neuro-circuits/README.md": "db0a6af33d18c8b964a786937cc0387f19024e0376f16d73ccae73f7ee904f3f",
+        "public/learn-code/neuro-circuits/byhand.py": "46b828e8403f4aa1a5540e21cda0bc35b397bebc22641fcfbaca14efa41570b1",
+        "public/learn-code/neuro-circuits/byhand.stdout.txt": "eecaf76e25086083bcce049a48c55e516095a54835786a17a22ae11588e136d6",
+        "public/learn-code/neuro-circuits/circuits.py": "4841b1f3105931d4d493a7b916102809b61a68516c2e5b4eb0bf0af9822d5031",
+        "public/learn-code/neuro-circuits/data-provenance.md": "8f5ddf7c4946a66e7ec6c2e311521cf2345dde8456c22d732e1c604eeb4a671d",
+        "public/learn-code/neuro-circuits/finals.py": "ec88a883c15f70f4e6beaa4c2fc0155e1300c1a5af68a0fa42e62af362872e42",
+        "public/learn-code/neuro-circuits/finals.txt": "081797b0a9eaf3b50bcd326f3c058f3f3e9f3144b4708c2df1635b9277a1523d",
+        "public/learn-code/neuro-circuits/jar.py": "6ead4f4e837a685054136cd536d7e5ce34d4c90479b854ea457a0dbb47893567",
+        "public/learn-code/neuro-circuits/jar.stdout.txt": "b10c9dd28b04267e681b568b2c08f77e5f04ca88be7f3b83e06c6511101aad2b",
+        "public/learn-code/neuro-circuits/library_route.py": "e68f5f034b481369c26a05d4fb63c1a01bf31410e2287402c59795eabff5727f",
+        "public/learn-code/neuro-circuits/library_route.stdout.txt": "4cb77a40155122d2e8abfd95febd40d6ce569d800b72f6420e1fb47c9600e3d3",
+        "public/learn-code/neuro-circuits/pilot.json": "d315e04774c054873178a661464cec9ec6bc2e8d565363b5c919df6019ae0ce1",
+        "public/learn-code/neuro-circuits/pilot.txt": "58b65b3835b2b3ea2685118d7a02ba16d30e68b4541fa599a5a3db19802118f0",
+        "public/learn-code/neuro-circuits/results.json": "d315e04774c054873178a661464cec9ec6bc2e8d565363b5c919df6019ae0ce1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

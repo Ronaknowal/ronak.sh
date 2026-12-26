@@ -1,0 +1,45 @@
+Oren and others 2023, Proving Test Set Contamination in Black Box Language Models
+Opened once at https://arxiv.org/html/2310.17623 (HTML of arXiv 2310.17623v2) on 26 December 2026, 11:10 UTC,
+converted to plain text. Only the passages the lesson relies on are kept here,
+verbatim, each with its line number in the converted text.
+
+[line 107]
+We show that it is possible to provide provable guarantees of test set contamination in language 
+models without access to pretraining data or model weights. Our approach leverages the fact that 
+when there is no data contamination, all orderings of an exchangeable benchmark should be equally 
+likely. In contrast, the tendency for language models to memorize example order means that a 
+contaminated language model will find certain canonical orderings to be much more likely than 
+others. Our test flags potential contamination whenever the likelihood of a canonically ordered 
+benchmark dataset is significantly higher than the likelihood after shuffling the examples.
+
+[line 109]
+Using our test, we audit four popular publicly accessible language models for test set 
+contamination and find little evidence for pervasive contamination.
+
+[line 124]
+To achieve these guarantees, we exploit the fact that many datasets have a property known as 
+exchangeability, where the order of examples in the dataset can be shuffled without affecting its 
+joint distribution. Our key insight is that if a language model shows a preference for any 
+particular ordering of the dataset – such as a canonical ordering that appears in publicly 
+available repositories – this violates exchangeability and can only occur by observing the 
+dataset during training (Figure 1). We leverage this insight to propose a set of tests that 
+compares the language model’s log probability on the ‘canonical’ ordering (taken from public 
+repositories) to the log probability on a dataset with shuffled examples, and flag a dataset if the 
+two log probabilities have statistically significant differences.
+
+[line 517]
+Second, any application of this test in practice will likely involve taking an off-the-shelf 
+benchmark dataset , for which it will be difficult to know if the dataset is truly exchangable. 
+Heuristic negative controls such as our BioMedLM experiments can be helpful, but we cannot ever 
+prove that a dataset is exchangable without knowing its data generating process. We strongly 
+encourage future dataset creators to apply a random shuffle to their datasets (and to publicize 
+this fact), which would allow our tests to be applied.
+
+[line 519]
+Finally, our tests focus on the case of verbatim contamination where a language model ingests a 
+test set directly. Contamination can happen in many other ways, such as when a language model 
+consumes a data source used in the construction of a benchmark (e.g. Wikipedia used in SQuAD, 
+professional tests in MMLU). Verbatim memorization of a test set is not the only form of 
+contamination, and our test cannot rule out the possibility of more complex forms of partial 
+contamination.
+

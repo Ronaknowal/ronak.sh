@@ -1,0 +1,3 @@
+transformers 5.5.4
+norm_pix_loss=False: same holes True, same way back True, loss 1.18062, ours on its answers 1.18062
+norm_pix_loss=True: same holes True, same way back True, loss 0.97538, ours on its answers 0.97538

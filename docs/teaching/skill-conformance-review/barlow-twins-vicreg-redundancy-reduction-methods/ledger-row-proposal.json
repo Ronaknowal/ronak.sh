@@ -1,0 +1,52 @@
+{
+  "topicId": "barlow-twins-vicreg-redundancy-reduction-methods",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/barlow-twins-vicreg-redundancy-reduction-methods/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T00:08:43.031035+00:00",
+      "manuscript": "src/learn/data/topics/decorrelation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/decorrelation-reading-flow/SsldFigures.jsx",
+      "files": {
+        "src/learn/data/topics/decorrelation.jsx": "6c796f9cde3da06f71aecd13eb6f14c9b1663a4009d4125ef6ff80a277cac5a3",
+        "src/learn/components/lesson-labs/decorrelation-reading-flow/SsldShared.jsx": "cbc741f667b3d42d1ccc02bdec86ea50d32da138c49984b4d5f6890e1155f477",
+        "src/learn/components/lesson-labs/decorrelation-reading-flow/SsldFigures.jsx": "f7175155817c7096d1a2a49317f2b787c8b487d9f97145806986de4c45460226",
+        "src/learn/components/lesson-labs/decorrelation-reading-flow/SsldLabs.jsx": "c08f0c99c255480aceb85528cf60231e13206964bb713bc7fd350d5ce768626e",
+        "src/learn/components/lesson-labs/decorrelation-reading-flow/decorrelation-reader.css": "30519eb839c88fdcd832c8f9e5a7b0d972ad8240ea77526c42064470fe4f103c",
+        "src/learn/data/decorrelation-model.js": "7deb34259f53b8c5104503ecb94593227d0ed60498bd100c79a90a59525e95ef",
+        "src/learn/data/decorrelation-results.js": "0fa6b43ec55772dc87141c1722860bdd0c13a1295d394528795cd193fdd202f8",
+        "public/learn-code/decorrelation/README.md": "5769c2dd4b9aad4942dc35956188911debae34cb6d0aee945dde9bfdd526955f",
+        "public/learn-code/decorrelation/answers.npz": "7fa6bc462d81e27cf1f504e755e5114e60ed80b9b4a9e9633543aea45e85ea9c",
+        "public/learn-code/decorrelation/by_hand.py": "fceea4775cd500f1702f128d6b7d4044b59d94e2cb06150390b6d98f9f52847b",
+        "public/learn-code/decorrelation/by_hand.stdout.txt": "0f596e4e2babd1b80f01bdf4fc8484e23da672dd09494c4919dc743fb7e1fee6",
+        "public/learn-code/decorrelation/cases.py": "5af213b6e7708470363803b6190a1e4b4d66b4ed6741b78d06f137b751ce8c1a",
+        "public/learn-code/decorrelation/checks.stdout.txt": "4708603b548cebdbc1e0dd7d5f5f09e3add78577ea2752dfe6b55ab551ef537c",
+        "public/learn-code/decorrelation/chosen.json": "e60b9176238a0eb6179a71f59f50585475b134ce353ddbb1d2f08d2fbca0c3be",
+        "public/learn-code/decorrelation/chosen.stdout.txt": "bb933b22f90cc107ef3f7566b66439a2a5e0ada332845680abe55d37ec022b77",
+        "public/learn-code/decorrelation/data-provenance.md": "0eefe64259fc6ef0d1d8224302568cdf70bd93ba3ebcc7c5a214c9e9404c8f3a",
+        "public/learn-code/decorrelation/exact.json": "eabeabcd9a1b97e1a977d107f177e2acf6de4ab6eb717ffe045b2c9a35cde392",
+        "public/learn-code/decorrelation/exact.py": "a627a938f428614140231e8edc52f5ad917b3db9eece66913a2b4266bac16862",
+        "public/learn-code/decorrelation/exact.stdout.txt": "6755ebe03f052873b44f278f3e5891334e1e8df502d5e73cfb25c974eba0dea4",
+        "public/learn-code/decorrelation/losses.py": "929d8ebf2688c66f2221a8e1fc789cdc34f8a32bd7d08d4d0ec5cc04f784934b",
+        "public/learn-code/decorrelation/networks.py": "fd348577e232d5800f0fbcfb346ad6186470d856fbd02938d7cad418e6dbeade",
+        "public/learn-code/decorrelation/results.json": "e154a951747000acfd5969e9162914c023decd8cdafb6b59268337df935dbc72",
+        "public/learn-code/decorrelation/rivals.py": "0736709cc6a2dc3d0a5fde338b64702d7b10ba27b43e2511e51c36ad4882c148",
+        "public/learn-code/decorrelation/score.py": "50318cd8965beff00b77c5c3304389754fffc28e5b4a760bcfe63a20f7f2595b",
+        "public/learn-code/decorrelation/ssl_eval.py": "57a18bcb430e395bde2a5d240a15f7f227285c7a467fbae16ebffa2ff1d4c7a4",
+        "public/learn-code/decorrelation/tables.stdout.txt": "8e2e2c28283be6cc7ebb3006a04ad6f8ee1e818a4e1afc94696cf3e6d1d1c34b",
+        "public/learn-code/decorrelation/test_decorrelation.py": "3f0ea8a83dbdb9cb8defc527ad31f27bcc68e2b2763c6949f65d41e1bb08e125",
+        "public/learn-code/decorrelation/trainings.py": "d2cf922d3bff4d28d5c55c64ff2da230ed40a3d4b9d09d5d60ca2937eddd7041",
+        "public/learn-code/decorrelation/tuning-110.json": "115131701f9780d3e6383172e1f7e473305cbba641e466103b3d53e2fa45dadb",
+        "public/learn-code/decorrelation/tuning-111.json": "692be12286d196b56ba18e3897019330f1cb6f24763f32b69bd80c76765e6186",
+        "public/learn-code/decorrelation/your_width.py": "1cc4de05cf92e056a22becd0f00cac366e4702f771ab460730d5da81afc7fba4",
+        "public/learn-code/decorrelation/your_width.stdout.txt": "4181c55ba72c059fedc09bed643ddb24831390283d7e5082897426c3e81e5696"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

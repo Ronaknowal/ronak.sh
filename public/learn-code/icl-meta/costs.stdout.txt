@@ -1,0 +1,10 @@
+usuals fixed (c = 0) or something else one night in five (c = 0.2); p = 0.5
+c = 0:  guess 2.079   only the list 1.155   only the book 0.000   both 0.000   the list still saves 0.000
+c = 0.2:  guess 2.079   only the list 1.155   only the book 0.890   both 0.494   the list still saves 0.395
+
+the list beside a book that knows a share of the regulars and guesses for the rest (c = 0)
+share known 0.35:  the list saves 0.601
+share known  0.6:  the list saves 0.370
+share known  0.8:  the list saves 0.185
+share known 0.95:  the list saves 0.046
+share known    1:  the list saves 0.000

@@ -1,0 +1,22 @@
+three particles from 1, 2, 4, with push:    [1.101, 2.223, 3.721] [1.186, 2.309, 3.531]
+three particles from 1, 2, 4, without push: [1.224, 2.113, 3.709] [1.405, 2.194, 3.468]
+spread of the particles after 3,000 steps on that belief (its own spread is 1)
+   2 particles: with push 0.23, without 0.00
+   3 particles: with push 0.69, without 0.00
+   5 particles: with push 0.71, without 0.00
+  10 particles: with push 0.88, without 0.00
+  20 particles: with push 0.93, without 0.00
+
+Two makers, known slope, exact marks: steps, cover, cover of unclear clocks, score
+   5 particles, push       3: 91.1% 95.7% -5.223
+   5 particles, push     100: 93.3% 92.5% -4.894
+   5 particles, push     300: 93.4% 92.5% -4.893
+   5 particles, no push    3: 90.2% 95.1% -5.237
+   5 particles, no push  100: 84.3% 83.6% -5.273
+   5 particles, no push  300: 84.3% 83.6% -5.273
+  20 particles, push       3: 94.7% 97.9% -5.067
+  20 particles, push     100: 95.1% 94.9% -4.941
+  20 particles, push     300: 95.4% 95.0% -4.874
+  20 particles, no push    3: 93.6% 97.4% -5.074
+  20 particles, no push  100: 84.4% 84.5% -5.344
+  20 particles, no push  300: 83.6% 83.6% -5.399

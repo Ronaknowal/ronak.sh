@@ -1,0 +1,344 @@
+{
+ "tuned": {
+  "names": {
+   "cell": {
+    "way": "names",
+    "form": "plain",
+    "rate": 0.004,
+    "decay": 0.2,
+    "smoothing": 0.1,
+    "shifted": 2,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6568057794528172,
+   "second": {
+    "way": "names",
+    "form": "plain",
+    "rate": 0.012,
+    "decay": 0.2,
+    "smoothing": 0.1,
+    "shifted": 2,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.6561551342620361,
+   "rank_in_first_round": 1
+  },
+  "5-way": {
+   "cell": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0.2,
+    "smoothing": 0.1,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.647761964489673,
+   "second": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.108,
+    "decay": 0,
+    "smoothing": 0.1,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.6464636061617924,
+   "rank_in_first_round": 2
+  },
+  "60-way": {
+   "cell": {
+    "way": "60-way",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0.2,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6844111960352778,
+   "second": {
+    "way": "60-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0.2,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.6799521027657344,
+   "rank_in_first_round": 1
+  }
+ },
+ "bare": {
+  "names": {
+   "cell": {
+    "way": "names",
+    "form": "plain",
+    "rate": 0.004,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6053027565620196,
+   "second": {
+    "way": "names",
+    "form": "plain",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.5978221514608196,
+   "rank_in_first_round": 45
+  },
+  "5-way": {
+   "cell": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6413760520301538,
+   "second": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.6397157772057808,
+   "rank_in_first_round": 12
+  },
+  "60-way": {
+   "cell": {
+    "way": "60-way",
+    "form": "cosine",
+    "rate": 0.108,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6789469111664133,
+   "second": {
+    "way": "60-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "second_score": 0.6788184164839114,
+   "rank_in_first_round": 11
+  }
+ },
+ "side": {
+  "15-way": {
+   "cell": {
+    "way": "15-way",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6633298398698901
+  },
+  "30-way": {
+   "cell": {
+    "way": "30-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6702635129928207
+  },
+  "all pairs of the 30-way drawings": {
+   "cell": {
+    "way": "all pairs of the 30-way drawings",
+    "form": "cosine",
+    "rate": 0.324,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6777094825896552
+  },
+  "names of the 5 on the card": {
+   "cell": {
+    "way": "names of the 5 on the card",
+    "form": "plain",
+    "rate": 0.004,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.5368944807173482
+  },
+  "five shots": {
+   "cell": {
+    "way": "five shots",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6026367900608608
+  },
+  "five shots, one used": {
+   "cell": {
+    "way": "five shots, one used",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6213656438735751
+  },
+  "near signs together": {
+   "cell": {
+    "way": "near signs together",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6349668745955108
+  },
+  "near signs spread": {
+   "cell": {
+    "way": "near signs spread",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.6389082728297238
+  }
+ },
+ "five": {
+  "5-way": {
+   "cell": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.8476749956607819
+  },
+  "five shots": {
+   "cell": {
+    "way": "five shots",
+    "form": "cosine",
+    "rate": 0.012,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.8268874883651733
+  },
+  "five shots, one used": {
+   "cell": {
+    "way": "five shots, one used",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 20,
+    "steps": 1000
+   },
+   "score": 0.8328916430473328
+  }
+ },
+ "more": {
+  "names": {
+   "cell": {
+    "way": "names",
+    "form": "plain",
+    "rate": 0.004,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 100,
+    "steps": 1000
+   },
+   "score": 0.6471593428264177
+  },
+  "5-way": {
+   "cell": {
+    "way": "5-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 100,
+    "steps": 1000
+   },
+   "score": 0.6367903206913409
+  },
+  "60-way": {
+   "cell": {
+    "way": "60-way",
+    "form": "cosine",
+    "rate": 0.036,
+    "decay": 0,
+    "smoothing": 0,
+    "shifted": 0,
+    "writers": 100,
+    "steps": 1000
+   },
+   "score": 0.6907173872462599
+  }
+ }
+}

@@ -1,0 +1,8 @@
+one weight, wide list                1 flocks: 231  5 flocks: 219  10 flocks: 216  40 flocks: 214  150 flocks: 214
+sixty learned weights                1 flocks: 225  5 flocks: 218  10 flocks: 215  40 flocks: 213  150 flocks: 212
+copies: two dials, six kinds         1 flocks: 213  5 flocks: 206  10 flocks: 205  40 flocks: 203  150 flocks: 203
+copies: two dials, two named kinds   1 flocks: 199  5 flocks: 192  10 flocks: 189  40 flocks: 187  150 flocks: 187
+judge: drop, checked count 6 minus judge: one weight, sensible list: -5.0 ± 1.5
+judge: drop, checked count 6 minus judge: learned, checked count 6: -3.7 ± 1.8
+judge: learned minus before: learned: +11.8 ± 1.5
+judge: one weight, sensible list minus before: one weight: +9.3 ± 1.1

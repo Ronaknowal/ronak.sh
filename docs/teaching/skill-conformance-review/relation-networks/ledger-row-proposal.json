@@ -1,0 +1,58 @@
+{
+  "topicId": "relation-networks",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/relation-networks/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T04:11:00.726694+00:00",
+      "manuscript": "src/learn/data/topics/relation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/relation-reading-flow/RelFigures.jsx",
+      "files": {
+        "src/learn/data/topics/relation.jsx": "d95c95fe9111ffdd8917860f82bdafd2a924b5fd411e2392dd5add0c3d30fdb9",
+        "src/learn/components/lesson-labs/relation-reading-flow/RelShared.jsx": "df9e1186b06a12ec1019816a7ce5d7c9dbeb5f8110ac00754f94f35c1b42b9d2",
+        "src/learn/components/lesson-labs/relation-reading-flow/RelFigures.jsx": "6eb0c0648e0cec50ae8eb3fd1990a706eeeb0cf81a46add57cb162e8223069e5",
+        "src/learn/components/lesson-labs/relation-reading-flow/RelLabs.jsx": "c91db6d291f867f4ecaeb1bbd291f0d20910874abac3273370ca758fa3899462",
+        "src/learn/components/lesson-labs/relation-reading-flow/rel-reader.css": "a4ec26c985208ffd78ceaa8c3fadaeedc408403d6f3c5d6c60e888e8512c1785",
+        "src/learn/data/relation-model.js": "746aedd0a9a32af42d2c9af6d57b06d1111730caf5d43c521c8fcc66b8ad6bb6",
+        "src/learn/data/relation-results.js": "56fd8a744857792afe4bc7c1eecdda5625886352bec0c6a3498da38dfdbe4b0a",
+        "public/learn-code/relation/README.md": "305a49e0957e5199f7f041dd62298c9b3ad075788a24a1c1960d7f9676e05b4d",
+        "public/learn-code/relation/by_hand.py": "854c427262bbe95f74d709df2c1ae10a7ef08715ad28d05cb1b44878672af311",
+        "public/learn-code/relation/by_hand.stdout.txt": "cea3a3faef77a422313a1a6502c56deaa0d7eac4127b0983e34cf2c5d660af16",
+        "public/learn-code/relation/data-provenance.md": "c30662e796664c7ddc8f68e416692b658167e024135f8e426b2f1adb12acd5cf",
+        "public/learn-code/relation/exact.py": "8e940d85bd06ecff66809fb2a41848be18ae1f14bce57133745d4a849d2cc184",
+        "public/learn-code/relation/glyphs.py": "2c467d2e1e27a919219e31aea02ceaa37dc7673fed3e56d351da9e503e6530f1",
+        "public/learn-code/relation/linear_map.py": "60a1eb5596ce5a5085b4eff8ec577b604ee7a4a2bf4f3a458e5c83901a8bd792",
+        "public/learn-code/relation/pencils.py": "a5ec69e009a9aab76eb23f5842e5835d2767461e01d37d57f2ea17a60bc067d1",
+        "public/learn-code/relation/reference.npz": "eac444cf57ac13af8bf219413655ee82a211205f3bff58c1dd82cbceb32316f8",
+        "public/learn-code/relation/rivals.py": "82a4d9623052786a1d160a1b0bb0725a198075915177a3c21d6ab2019cdfe10e",
+        "public/learn-code/relation/rulers.py": "d3036abe9cc61c93c715148c9e8ee74ba2f16081a9fd828ef407415b7844f6d2",
+        "public/learn-code/relation/runs/pencils-11.json": "fba9bb672e71f1e21630e7ab7a4b112ce266a5b8b70d96660586259a8307885c",
+        "public/learn-code/relation/runs/pencils-12.json": "802ff809cb1d07b14ddbf78ed172f9d2fdf8c79bbed9f63fc8da56b51d836f37",
+        "public/learn-code/relation/runs/pencils-13.json": "a40855e88cecb99686d8020e84f947079eb5b740599775d11075453c5d2a49fb",
+        "public/learn-code/relation/runs/pencils-14.json": "08fe47c7a2604c4a657b77f76ba2cbec9a6b849781ef27914a78f88728a29f62",
+        "public/learn-code/relation/runs/pencils-tune-1.json": "5082619009cab0f10adfc4fa6fc312422e69bd168cdf790c479a62ba42822e74",
+        "public/learn-code/relation/runs/pilots/control-wear-1-world-1190.txt": "502cfba5612c8e02a23e98782f549daad64992cc1273b6b6ddd8e65709e73a11",
+        "public/learn-code/relation/runs/pilots/control-wear-2-world-1191.txt": "32500b26a3341e73d4cbdf5d8cab144cc7ae59776b17a57fe04b757b15280bb6",
+        "public/learn-code/relation/runs/pilots/three-times-the-steps-world-1190.txt": "64fd0da99bc765be986688da675eae5dc3f6aba3bb370f83f6e255e18fd3ed9a",
+        "public/learn-code/relation/runs/pilots/usual-and-strokes-world-1190.txt": "cdfff46931ea5d6e56bf58bea9bae2558eb5f76c848fd5dbd4b55be234acd1f1",
+        "public/learn-code/relation/runs/signs-1100.json": "4452c2b9ae34b110f5b201cbd09e35abae9d7fc44497ac753d6b434b915334b6",
+        "public/learn-code/relation/runs/signs-1101.json": "af9d1c6edecc00a7dc826dd16c1890c30e76350578aab2557b44f42625be4453",
+        "public/learn-code/relation/runs/signs-1102.json": "de2050232cc744482b386b693a6a336d42aa05f58a6a715f9c577640a0c7ab1b",
+        "public/learn-code/relation/runs/signs-1103.json": "79a231bb1925f3a4f9f7740e13d6dd90b90b5ebfbe7e26bf65b30e38b19c765f",
+        "public/learn-code/relation/runs/signs-tune-1190.json": "57d8541f5f4c58e8c47154515b8a6294c3886d75f9236f690b50b96674bdce1f",
+        "public/learn-code/relation/settings.json": "0bdcdd38871395d0a8e377ae619c62cde2b20eb786c125278c8d8c03df053664",
+        "public/learn-code/relation/signs.py": "a5c1fcdf532a13fd30a16cb9cf80f23c18795b9b1b36bfe53ac7021fec2ba929",
+        "public/learn-code/relation/test_glyphs.py": "ce134a75ba298a5e85e905ec1419da27a58ca9f97fa2f945a486c3efb03ae77b",
+        "public/learn-code/relation/test_linear_map.py": "731e28990e25c4c36c7873ae09b1d48a9caa81cddb27ef9d8ec7cdcf8faa36d9",
+        "public/learn-code/relation/test_relation.py": "ffbc06f05cfe77fa9bf5c5e4720a66a2db75732df79ec3ea2641cf7d881a616e",
+        "public/learn-code/relation/worlds.py": "8e2a642bf521334700c1b8ffabc9fea5379d45bc116e3bb2d67bbb6766771140"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

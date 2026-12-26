@@ -1,0 +1,5 @@
+two rides, step size 0.1
+  slopes (-4.00, 0.00) (-2.00, -2.00)  product 8.0
+  ride 2 after a step on ride 1: 2.00 -> 1.28, change -0.72, predicted -0.80
+  walks (5.60, 1.60) (5.80, 2.00)  mean (5.70, 1.80)  formula (5.70, 1.80)
+three lines: rests at 1 steps (3.33, -0.67), 2 steps (3.36, -0.64), 5 steps (3.42, -0.58), 200 steps (3.50, -0.50)

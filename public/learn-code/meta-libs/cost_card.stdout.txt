@@ -1,0 +1,33 @@
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 4.2e-17
+   torch.func with vmap         largest gap to the first way 6.2e-17
+   first-order, per task        largest gap to the first way 4.2e-02
+cuda tasks  4 steps 1 loop, backward at the end    ms median     81.6 (63.8 to 132.5)  peak MiB 2.3
+cuda tasks  4 steps 1 loop, backward per task      ms median     75.5 (68.1 to 112.6)  peak MiB 1.7
+cuda tasks  4 steps 1 torch.func with vmap         ms median     48.6 (24.3 to 62.3)  peak MiB 3.2
+cuda tasks  4 steps 1 first-order, per task        ms median     38.5 (33.0 to 42.0)  peak MiB 1.6
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 2.8e-17
+   torch.func with vmap         largest gap to the first way 8.3e-17
+   first-order, per task        largest gap to the first way 5.3e-02
+cuda tasks  4 steps 5 loop, backward at the end    ms median    296.5 (224.1 to 471.4)  peak MiB 5.9
+cuda tasks  4 steps 5 loop, backward per task      ms median    308.0 (277.9 to 562.2)  peak MiB 2.6
+cuda tasks  4 steps 5 torch.func with vmap         ms median    138.5 (106.8 to 203.0)  peak MiB 12.5
+cuda tasks  4 steps 5 first-order, per task        ms median    151.7 (115.8 to 182.2)  peak MiB 1.6
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 2.1e-17
+   torch.func with vmap         largest gap to the first way 2.8e-17
+   first-order, per task        largest gap to the first way 2.5e-03
+cuda tasks 32 steps 1 loop, backward at the end    ms median    496.9 (456.7 to 800.4)  peak MiB 9.8
+cuda tasks 32 steps 1 loop, backward per task      ms median    613.4 (518.0 to 899.7)  peak MiB 1.7
+cuda tasks 32 steps 1 torch.func with vmap         ms median     25.2 (22.4 to 29.0)  peak MiB 22.7
+cuda tasks 32 steps 1 first-order, per task        ms median    333.9 (298.9 to 513.1)  peak MiB 1.6
+   loop, backward at the end    largest gap to the first way 0.0e+00
+   loop, backward per task      largest gap to the first way 3.5e-17
+   torch.func with vmap         largest gap to the first way 5.6e-17
+   first-order, per task        largest gap to the first way 7.7e-02
+cuda tasks 32 steps 5 loop, backward at the end    ms median   2039.5 (1805.1 to 2615.9)  peak MiB 41.0
+cuda tasks 32 steps 5 loop, backward per task      ms median   2724.5 (2165.7 to 2878.2)  peak MiB 2.6
+cuda tasks 32 steps 5 torch.func with vmap         ms median    140.6 (92.3 to 183.9)  peak MiB 99.6
+cuda tasks 32 steps 5 first-order, per task        ms median   1038.3 (907.7 to 1453.3)  peak MiB 1.6
+seconds 92.7

@@ -1,0 +1,31 @@
+settings 34.1
+settings 97.4
+settings 116.6
+tuning_worlds.json 4 6.5
+tuning_worlds.json 5 6.6
+tuning_worlds.json 6 6.6
+tuning_worlds.json 7 6.4
+tuning_worlds.json 8 6.4
+tuning_worlds.json 9 6.3
+worlds.json 101 6.8
+worlds.json 102 6.4
+worlds.json 103 6.6
+worlds.json 104 6.4
+worlds.json 105 6.2
+worlds.json 106 6.5
+worlds.json 107 6.0
+worlds.json 108 6.2
+worlds.json 109 6.1
+worlds.json 110 6.5
+worlds.json 111 6.7
+worlds.json 112 6.6
+worlds.json 113 6.7
+worlds.json 114 6.7
+worlds.json 115 6.7
+worlds.json 116 6.5
+worlds.json 117 6.5
+worlds.json 118 6.5
+worlds.json 119 6.3
+worlds.json 120 6.6
+dial.json 32.6
+far_drill.json 19.9

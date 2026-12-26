@@ -1,0 +1,9 @@
+share with bare glass: 3 / (2 + 3) = 0.60
+share under a foam pad: 18 / (2 + 18) = 0.90
+0.5 C inside arrives as 0.30 C; the sun's 0.8 C arrives as 0.48 C
+under the pad: 0.45 C and 0.72 C; their ratio stays 0.625
+a display step of 0.1 C adds 0.029 C of spread to one reading
+difference of two averages of 20: 0.063 C from the scatter alone, 0.0639 C with the steps
+the 0.30 C stands 4.7 times above that
+with a display that steps by 0.01 C: 0.0633 C, better by 1.0 %
+after a sudden change the thermometer shows 63 % after 40 s, 78 % after 60 s, 95 % after 120 s

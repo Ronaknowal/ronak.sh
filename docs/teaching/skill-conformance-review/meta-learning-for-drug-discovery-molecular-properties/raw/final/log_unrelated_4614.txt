@@ -1,0 +1,14 @@
+own average                              share 0.0: +0.000 (known +0.000 fresh +0.000) cliff/other 2.08/0.81 set 0/1  share 0.5: +0.000 (known +0.000 fresh +0.000) cliff/other 1.90/0.75 set 0/1
+shuffled                                 share 0.0: +0.068 (known +0.145 fresh +0.106) cliff/other 2.56/1.11 set 0/1  share 0.5: +0.077 (known +0.148 fresh +0.088) cliff/other 2.54/1.15 set 0/1
+nearest                                  share 0.0: +0.171 (known +0.210 fresh +0.236) cliff/other 1.77/0.85 set 19/24  share 0.5: +0.339 (known +0.270 fresh +0.296) cliff/other 1.02/0.53 set 18/24
+smooth                                   share 0.0: +0.211 (known +0.316 fresh +0.285) cliff/other 1.95/0.76 set 2/9  share 0.5: +0.347 (known +0.291 fresh +0.321) cliff/other 1.24/0.52 set 3/9
+line                                     share 0.0: +0.206 (known +0.317 fresh +0.286) cliff/other 1.90/0.75 set 4/11  share 0.5: +0.346 (known +0.293 fresh +0.298) cliff/other 1.05/0.50 set 0/11
+past average, readings unused            share 0.0: +0.086 (known +0.135 fresh +0.108) cliff/other 2.24/0.78 set 0/1  share 0.5: +0.086 (known +0.135 fresh +0.108) cliff/other 2.24/0.78 set 0/1
+pull to the average                      share 0.0: +0.205 (known +0.325 fresh +0.277) cliff/other 1.88/0.76 set 0/9  share 0.5: +0.340 (known +0.294 fresh +0.314) cliff/other 1.04/0.50 set 0/9
+learned directions                       share 0.0: +0.214 (known +0.254 fresh +0.281) cliff/other 1.91/0.75 set 23/25  share 0.5: +0.350 (known +0.327 fresh +0.302) cliff/other 1.06/0.51 set 22/25
+directions plus fingerprint              share 0.0: +0.236 (known +0.263 fresh +0.289) cliff/other 1.88/0.73 set 7/80  share 0.5: +0.368 (known +0.327 fresh +0.284) cliff/other 1.05/0.49 set 60/80
+similar past waters                      share 0.0: +0.198 (known +0.253 fresh +0.230) cliff/other 2.07/0.75 set 3/5  share 0.5: +0.313 (known +0.318 fresh +0.283) cliff/other 1.99/0.69 set 3/5
+similar past waters plus fingerprint     share 0.0: +0.233 (known +0.308 fresh +0.292) cliff/other 1.70/0.75 set 28/48  share 0.5: +0.364 (known +0.329 fresh +0.304) cliff/other 1.37/0.53 set 26/48
+limit                                    share 0.0: +0.496 (known +0.455 fresh +0.427) cliff/other 0.24/0.24 set 0/1  share 0.5: +0.496 (known +0.455 fresh +0.427) cliff/other 0.24/0.24 set 0/1
+expected score of a shuffled list: 24 flies +0.069, known half +0.106, fresh half +0.106
+world 4614 unrelated K=16 past waters 100: processor seconds 5.1 (book 0.2; directions plus fingerprint 0.4, similar past waters plus fingerprint 0.3, learned directions 0.1, nearest 0.0, pull to the average 0.0)

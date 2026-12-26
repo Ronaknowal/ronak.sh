@@ -1,0 +1,2 @@
+{"world": "bleed", "arm": "joined", "size": 2, "width": 49, "weights": 2992, "step": 0.1, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "error": [0.005431, 0.003769, 0.004765, 0.00515, 0.006992], "seconds": 25.95}
+{"world": "bleed", "arm": "tables", "size": 8, "weights": 2974, "step": 0.04, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "hidden": 1, "width": 45, "error": [0.000989, 0.00034, 0.001002, 0.000496, 0.00063], "seconds": 21.3}

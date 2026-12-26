@@ -1,0 +1,19 @@
+Three readings alone, no book: Student curve with 2 degrees of freedom
+  mean width 277 minutes, cover 95.1%, mean log score -5.26
+  no readings, only the book: width 239 minutes, mean log score -5.53
+  belief: width 125, mean log score -4.88
+  one answer: width 43, mean log score -7.56
+Two shops, readings 2, 3, 4, one answer 67.5
+  both spreads 2: spread of the result 31.9, range 5 to 130
+  both spreads 0.2: spread of the result 3.2, range 61 to 74
+One step of 3/4 of the way: the belief before for which it is the middle (its spread, wobble 2)
+   1 readings: spread 3.46; right share for spread 2: 0.50
+   3 readings: spread 2.00; right share for spread 2: 0.75
+  10 readings: spread 1.10; right share for spread 2: 0.91
+Exact belief, cover for clocks with one given habit
+  habit 0: 97.4%
+  habit 2: 95.1%
+  habit 4: 87.6%
+  habit 6: 73.4%
+  habits beyond 4: 4.6% of the clocks
+Mean of three readings: spread over clocks 2.31

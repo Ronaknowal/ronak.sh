@@ -1,0 +1,7 @@
+world 203, raw pixels, 1 shot, 160 test signs
+ways  exact   2,000 dealt cards   inside 99% interval   if every rival were a new coin
+   2  0.6945  0.6940 +/- 0.0077   True                  0.6945
+   5  0.4386  0.4374 +/- 0.0050   True                  0.2327
+  10  0.3119  0.3106 +/- 0.0032   True                  0.0376
+  20  0.2217  0.2231 +/- 0.0020   True                  0.0010
+exact ties: 76 of 193344000 comparisons

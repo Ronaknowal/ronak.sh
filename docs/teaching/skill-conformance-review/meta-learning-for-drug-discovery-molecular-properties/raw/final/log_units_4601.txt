@@ -1,0 +1,10 @@
+world 4601: 60 waters with nothing to learn; two of eight bodies written in seconds; 16 readings with siblings, 24 exam flies
+  line, scored against the book                                        +0.209   (60 waters)
+  line fitted on the book, scored against the truth                    +0.051   (60 waters)
+  line on a clean book, scored against the truth                       +0.036   (60 waters)
+  writer only, scored against the book                                 +0.197   (60 waters)
+  shuffled list, scored against the book                               +0.077   (60 waters)
+  line after reshuffling inside each writer, scored against that book  +0.207   (60 waters)
+  expected score of a shuffled list                                    +0.059   (60 waters)
+  castings of the seconds writer whose two copies differ by exactly 1.778: 1440; castings of the others that differ at all: 0
+processor seconds 0.3

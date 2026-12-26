@@ -1,0 +1,8 @@
+One record, offset 0.8, a change of +1.5 at the start of day 11 (seed 5)
+  policy   day 1  days 2-10  day 11  days 11-20
+   never   0.120      0.100   0.625       0.547
+  frozen   0.145      0.093   0.190       0.134
+   refit   0.145      0.179   0.205       0.191
+   topup   0.145      0.091   0.205       0.111
+    slow   0.110      0.095   0.145       0.111
+the same days from world.py, one run, seed 5: identical

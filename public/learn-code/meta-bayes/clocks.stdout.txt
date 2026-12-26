@@ -1,0 +1,27 @@
+readings 2, 3, 4, after  1 days: belief   2.25 spread  2.24, range   -2.1 to    6.6 | one answer: range   -1.7 to    6.2, covers 92.0%
+readings 2, 3, 4, after  7 days: belief  15.75 spread  8.77, range   -1.4 to   32.9 | one answer: range    5.4 to   26.1, covers 76.3%
+readings 2, 3, 4, after 30 days: belief  67.50 spread 31.94, range    4.9 to  130.1 | one answer: range   46.0 to   89.0, covers 49.9%
+
+Two makers, belief after three readings
+  mean 3: shares [9.000e-04 9.991e-01], middles [-29.5  63.8], spread 18.7, range 26.9 to 100.4, off by less than 20 minutes: 1.0%
+  mean 0: shares [0.5 0.5], middles [-46.6  46.6], spread 18.7, range -77.3 to 77.3, off by less than 20 minutes: 7.7%
+
+Two makers, exact marks. Unclear clocks (mean within 0.7 of zero): 15.0%
+                                       days  cover  unclear  width   score  unclear
+  belief that knows both makers          1  95.0%  95.0%     8.5  -2.190  -2.330
+  one bell with the same two spreads     1  95.0%  91.9%     8.8  -2.224  -2.365
+  one answer                             1  92.0%  87.8%     7.8  -2.237  -2.414
+  best curve with one measured width     1  94.9%  91.3%     8.5  -2.196  -2.354
+  belief that knows both makers          7  95.0%  95.0%    30.3  -3.405  -3.767
+  one bell with the same two spreads     7  95.0%  85.8%    34.4  -3.591  -4.042
+  one answer                             7  76.1%  51.1%    20.7  -3.960  -5.201
+  best curve with one measured width     7  94.4%  81.1%    31.4  -3.498  -4.071
+  belief that knows both makers         30  95.0%  95.0%   100.4  -4.508  -4.927
+  one bell with the same two spreads    30  95.1%  83.1%   125.2  -4.883  -5.508
+  one answer                            30  49.4%  12.9%    42.9  -7.563  -12.879
+  best curve with one measured width    30  93.8%  74.0%   109.5  -4.749  -5.612
+one bell: cover at mean 0, 0.5, 1, 1.5, 2, 3: [80.4 84.5 91.8 96.6 98.8 99.8]
+
+Another maker: cover of the old belief at centre 0, 2, 4, 6, 8
+   3 readings: [95.  92.4 84.4 70.9 53.2]
+  10 readings: [95.  94.2 91.9 87.9 82.2]

@@ -1,0 +1,23 @@
+By hand: slope at the trial pot, corrected number, slope at the big pot, share that survives, felt at the wall
+  sour   -8.00   6.80  -4.80  0.60  -2.88
+  sweet   1.00   5.90   3.60  0.90   3.24
+The same function with one mistake at a time
+  right                    miss  2.2500  slope  +0.1800  number on the wall afterwards 6.00  answers shifted 1.000
+  no create_graph          miss  2.2500  slope  -0.6000  number on the wall afterwards 6.00  answers shifted 1.000
+  detached copy            miss  2.2500  slope  +0.0000  number on the wall afterwards 6.00  answers shifted 1.000
+  written into the start   miss  4.0644  slope  +0.8400  number on the wall afterwards 6.62  answers shifted 1.000
+  inner .backward()        miss  4.3300  slope  -6.7400  number on the wall afterwards 6.00  answers shifted 1.000
+  scored on the trial      miss  1.6425  slope  -1.0350  number on the wall afterwards 6.00  answers shifted 0.000
+  adapts on both           miss  2.0025  slope  -0.3150  number on the wall afterwards 6.00  answers shifted 0.640
+  sum, not mean            miss  4.5000  slope  +0.3600  number on the wall afterwards 6.00  answers shifted 2.000
+Two causes each
+  second farm starts from 6.8, factors kept: +0.3096; factors lost as well: +0.8400
+  second farm steps with both slopes: +0.2600; the trial slopes -7 added on top: -6.7400
+Where the number on the wall comes to rest, and the miss left there
+  all farms together   6.5000  miss 2.6325
+  without the factor   6.2000  miss 2.3328
+  MAML                 5.9231  miss 2.2431
+Two steps with momentum 0.9: slope at the wall
+  sour farm first   momentum fresh: +1.0368  momentum carried: -1.3427  
+  sweet farm first  momentum fresh: +1.0368  momentum carried: +1.1549  
+seconds 15.5

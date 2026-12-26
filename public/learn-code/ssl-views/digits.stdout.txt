@@ -1,0 +1,18 @@
+means over 10 trainings     3,000 labels  11 nearest  4 a digit  6 or 9, 4 each
+pixels                             0.926       0.952      0.777           0.983
+untrained                          0.878       0.930      0.715           0.969
+views: moved                       0.908       0.907      0.776           0.979
+views: moved, half turn            0.904       0.907      0.776           0.914
+
+lowest and highest of the 10 trainings, and dropped features (all labels; the draws of 4 a digit)
+pixels                    0.926 to 0.926  0.952 to 0.952  0.764 to 0.797  0.980 to 0.986   dropped 3 to 3; 7 to 16
+untrained                 0.859 to 0.889  0.918 to 0.945  0.681 to 0.745  0.954 to 0.983   dropped 0 to 0; 0 to 0
+views: moved              0.897 to 0.923  0.895 to 0.913  0.767 to 0.801  0.948 to 0.994   dropped 0 to 0; 0 to 0
+views: moved, half turn   0.890 to 0.915  0.895 to 0.915  0.750 to 0.799  0.849 to 0.977   dropped 0 to 0; 0 to 0
+
+paired differences, 95% t intervals over the 10 trainings (the test digits stay the same)
+views: moved minus pixels, all: -0.018 [-0.025, -0.012]
+views: moved minus pixels, few: -0.001 [-0.012, +0.010]
+views: moved minus untrained, few: +0.061 [+0.043, +0.078]
+views: moved, half turn minus views: moved, few: -0.000 [-0.013, +0.012]
+views: moved, half turn minus views: moved, 6 or 9: -0.064 [-0.098, -0.030]

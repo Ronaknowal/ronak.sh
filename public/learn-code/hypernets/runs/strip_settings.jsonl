@@ -1,0 +1,8 @@
+{"arm": "joined", "step": 0.005, "steps": 1500, "seeds": [200, 201, 202], "width": 47, "weights": 2964, "reader": 1544, "error": [0.069127, 0.036117, 0.04965], "seconds": 11.0}
+{"arm": "joined", "step": 0.015, "steps": 1500, "seeds": [200, 201, 202], "width": 47, "weights": 2964, "reader": 1544, "error": [0.046594, 0.023474, 0.029865], "seconds": 10.05}
+{"arm": "joined", "step": 0.04, "steps": 1500, "seeds": [200, 201, 202], "width": 47, "weights": 2964, "reader": 1544, "error": [0.03999, 0.019728, 0.026353], "seconds": 10.2}
+{"arm": "products", "step": 0.005, "steps": 1500, "seeds": [200, 201, 202], "width": 38, "weights": 2967, "reader": 1544, "error": [0.053766, 0.029461, 0.04046], "seconds": 10.78}
+{"arm": "products", "step": 0.015, "steps": 1500, "seeds": [200, 201, 202], "width": 38, "weights": 2967, "reader": 1544, "error": [0.03701, 0.019177, 0.020463], "seconds": 11.39}
+{"arm": "products", "step": 0.04, "steps": 1500, "seeds": [200, 201, 202], "width": 38, "weights": 2967, "reader": 1544, "error": [0.033806, 0.015445, 0.018062], "seconds": 10.61}
+{"arm": "first", "step": 0.015, "steps": 1500, "seeds": [200, 201, 202], "width": 31, "weights": 2964, "reader": 1544, "error": [0.041649, 0.024042, 0.029413], "seconds": 8.89}
+{"arm": "first", "step": 0.04, "steps": 1500, "seeds": [200, 201, 202], "width": 31, "weights": 2964, "reader": 1544, "error": [0.037443, 0.024308, 0.032824], "seconds": 9.03}

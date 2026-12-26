@@ -1,0 +1,12 @@
+
+=== world 0  K=16   dAP (mean over exam waters), chosen on choosing waters per support kind
+arm       setting          | sibs,known  sibs,fresh | none,known  none,fresh | rmse sibs  none | edge?
+base      None   /None     | +0.000      +0.000     | +0.000      +0.000     | 1.313  1.461 | 
+knn       9      /5        | +0.312      +0.437     | +0.231      +0.257     | 1.034  1.367 | with_s:9 
+ridge     10     /0.3      | +0.360      +0.419     | +0.281      +0.309     | 0.986  1.292 | 
+pull      30     /300      | +0.395      +0.490     | +0.359      +0.459     | 0.846  1.083 | without_s:300 
+dirs      (16, 1)/(2, 0.1) | +0.413      +0.445     | +0.397      +0.419     | 0.784  1.053 | 
+dirs+fp   (4, 10,/(4, 3, 3 | +0.416      +0.489     | +0.397      +0.410     | 0.730  1.027 | 
+exam waters skipped for one-class exam (known, fresh): [2, 4] of 30
+
+processor seconds: 20.4

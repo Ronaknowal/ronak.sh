@@ -1,0 +1,7 @@
+miss on unseen squares, 200 festivals per cell (list 98): one crew 7 9 12 15 | two crews 7 9 12 15
+slope check (np.float64(3.64022029186728e-09), np.float64(10.59008032696557))
+reader: 5.52 ms a step, 8673 weights
+alone, 200 festivals, 400 steps: 7.0 s, miss 1.46
+pooled 200, 300 steps: 3.65 ms a step
+told both rules, 200 festivals: 1.2 s, miss 1.00
+processor s 11.8

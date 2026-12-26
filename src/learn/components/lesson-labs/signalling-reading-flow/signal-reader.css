@@ -1,0 +1,65 @@
+/* Neurons, Synapses & Neural Signaling.
+   Inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in SignalShared.jsx; every colour also has a printed name. */
+
+.signal-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.signal-lesson.lesson-flow ul:not([class]):not(.signal-table ul) { padding-left: 1.1em; }
+.signal-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.signal-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.signal-lesson .neural-equation .katex-display { margin: .7em 0; }
+.signal-lesson .signal-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.signal-lesson .signal-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.signal-lesson .signal-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.signal-lesson .signal-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.signal-lesson .signal-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.signal-lesson .signal-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.signal-lesson .signal-key li::before { content: none; }
+.signal-lesson .signal-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.signal-lesson .signal-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.signal-lesson .flow-controls button { min-height: 2.5rem; }
+
+.signal-lesson .signal-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.signal-lesson .signal-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.signal-lesson .signal-table .signal-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.signal-lesson .signal-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.signal-lesson .signal-table thead th { color: #b3ada2; }
+.signal-lesson .signal-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.signal-lesson .signal-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.signal-lesson .signal-table li::before { content: none; }
+.signal-lesson .signal-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.signal-lesson .signal-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.signal-lesson .signal-table dt { color: #b3ada2; }
+.signal-lesson .signal-table dt::after { content: ':'; }
+.signal-lesson .signal-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.signal-lesson .signal-more { margin: .6rem 0; line-height: 1.6; }
+.signal-lesson .signal-more button,
+.signal-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.signal-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.signal-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.signal-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.signal-lesson .signal-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.signal-lesson p.signal-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.signal-lesson .signal-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.signal-lesson .signal-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.signal-lesson .signal-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.signal-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.signal-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.signal-lesson .flow-lab :is(.flow-slider, .flow-choice, .signal-key) { font-size: min(.92rem, 4.8cqi); }
+.signal-lesson .flow-lab .flow-choice { gap: 7px; }
+.signal-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.signal-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.signal-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.signal-lesson .flow-lab .signal-key { margin: 6px 0; gap: 2px 18px; }

@@ -1,0 +1,5 @@
+Mats: share of the grey answer's miss that blending takes away
+  hidden 25%: brightness 0.51 | evened-out patches: at full strength -0.47, weakened to its best strength (0.27 of it) 0.071
+  hidden 50%: brightness 0.49 | evened-out patches: at full strength -0.56, weakened to its best strength (0.22 of it) 0.048
+  hidden 75%: brightness 0.46 | evened-out patches: at full strength -0.67, weakened to its best strength (0.16 of it) 0.025
+  hidden 90%: brightness 0.37 | evened-out patches: at full strength -0.73, weakened to its best strength (0.11 of it) 0.012

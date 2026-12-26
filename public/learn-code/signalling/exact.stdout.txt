@@ -1,0 +1,69 @@
+1. INSIDE AGAINST OUTSIDE, by where the electrode stands  [ours, on a textbook value and an assumed law]
+   inside the cell: about 100 mV [source, textbook]
+      15 um outside: alpha 1:   200.0 uV,    500 to 1   alpha 2:   666.7 uV,    150 to 1   alpha 3:  2222.2 uV,     45 to 1
+      20 um outside: alpha 1:   150.0 uV,    667 to 1   alpha 2:   375.0 uV,    267 to 1   alpha 3:   937.5 uV,    107 to 1
+      30 um outside: alpha 1:   100.0 uV,   1000 to 1   alpha 2:   166.7 uV,    600 to 1   alpha 3:   277.8 uV,    360 to 1
+      50 um outside: alpha 1:    60.0 uV,   1667 to 1   alpha 2:    60.0 uV,   1667 to 1   alpha 3:    60.0 uV,   1667 to 1
+      60 um outside: alpha 1:    50.0 uV,   2000 to 1   alpha 2:    41.7 uV,   2400 to 1   alpha 3:    34.7 uV,   2880 to 1
+     100 um outside: alpha 1:    30.0 uV,   3333 to 1   alpha 2:    15.0 uV,   6667 to 1   alpha 3:     7.5 uV,  13333 to 1
+   The lesson's law (alpha = 2) is stopped at 15 um: no simulated cell is louder than 667 uV before the band.
+
+2. LISTENING RADIUS and the cells inside it  [ours]
+    threshold   alpha 1   alpha 2   alpha 3  cells, alpha 2  cells, alpha 3
+        90 uV      33.3      40.8      43.7            85.5           104.7
+       150 uV      20.0      31.6      36.8            39.7            62.8
+       200 uV      15.0      27.4      33.5            25.8            47.1
+       250 uV      12.0      24.5      31.1            18.5            37.7
+       300 uV      10.0      22.4      29.2            14.0            31.4
+   cells within 60 um: 271.4; within 100 um: 1257
+
+3. THE HASH: what one exponent all the way out would imply  [ours]
+   Level in uV r.m.s. before the band of every cell from 60 um to the outer radius, each firing
+   independently at 1.65 Hz; integral of the squared waveform 4.231e-4 s (the 0.6 ms waveform).
+     outer radius   alpha 1   alpha 2   alpha 3
+           140 um      43.5      23.7      14.5
+           200 um      57.6      26.3      14.9
+           400 um      89.7      29.0      15.1
+           800 um     132.3      30.2      15.1
+          1600 um     190.9      30.8      15.1
+   alpha 1, outer radius 400 um, a tenth of the cells active: 28.4 uV
+   The lesson's hash: alpha 2, outer radius 400 um: 28.95 uV before the band.
+   (With the integral of the 0.35 ms waveform, 2.4e-4 s, it would be 21.8 uV.)
+
+4. THE WAVEFORMS  [choice: the shape; ours: its measures]
+   width setting 0.35: trough to peak 0.300 ms, width at half depth 0.225 ms, depth kept by the 300-6000 Hz band 0.9399
+   width setting 0.60: trough to peak 0.600 ms, width at half depth 0.387 ms, depth kept by the 300-6000 Hz band 0.8704
+   width setting 0.90: trough to peak 0.850 ms, width at half depth 0.575 ms, depth kept by the 300-6000 Hz band 0.7363
+
+5. THE BAND'S PRICE: tissue lost for the broadest waveform, against the narrowest  [ours]
+     lower corner  kept, narrow  kept, broad  lost, alpha 2  lost, alpha 3
+           100 Hz        0.9792       0.9477           4.8%           3.2%
+           150 Hz        0.9725       0.9071           9.9%           6.7%
+           200 Hz        0.9639       0.8564          16.2%          11.1%
+           300 Hz        0.9399       0.7363          30.7%          21.7%
+           400 Hz        0.9071       0.6114          44.7%          32.6%
+           500 Hz        0.8669       0.4940          57.0%          43.0%
+           600 Hz        0.8211       0.3929          66.9%          52.1%
+   upper corner at 3000 Hz instead of 6000 (lower at 300): lost 19.3% at alpha 2
+   gentler slopes (first order) at 300 to 6000 Hz: lost 19.2% at alpha 2
+   cells with a width setting over 0.75 against cells under 0.5: predicted to be audible 0.760 times as often (alpha 2)
+
+6. THE RELAY  [ours, on Holderith's mean and range]
+   P_rel = 0.14: at least one release in  1 presses: 0.140
+   P_rel = 0.14: at least one release in  2 presses: 0.260
+   P_rel = 0.14: at least one release in  5 presses: 0.530
+   P_rel = 0.14: at least one release in 10 presses: 0.779
+   presses for an even chance: 4.60 at P_rel = 0.14
+
+7. A MERGED UNIT AND THE REFRACTORY CHECK  [ours]
+   A unit takes shares p_1, p_2, ... of its detections from different cells, each firing
+   independently, none within 2 ms of itself.  The detector drops everything under 1 ms.
+   Short intervals (1 to 2 ms) expected if the unit were one random train at its rate R:
+       n x R x 1 ms.      Observed, on average:  that number x (1 - sum of p_i squared).
+   one cell                           observed / expected = 0.00
+   two cells, equal shares            observed / expected = 0.50
+   ten cells, equal shares            observed / expected = 0.90
+   purity .9, the rest spread thin    observed / expected = 0.19
+   purity .8, the rest spread thin    observed / expected = 0.36
+   purity .5, the rest spread thin    observed / expected = 0.75
+   ten cells at 1.65 Hz each: unit rate 16.5 Hz; share of its intervals that are short: 1.48 %

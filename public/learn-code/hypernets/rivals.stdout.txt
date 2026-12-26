@@ -1,0 +1,12 @@
+bleed curve known, 12 products                 1500 papers     45 weights  mean 0.00000  worst 0.00000
+bleed curve known, 12 products                   10 papers     45 weights  mean 0.00000  worst 0.00000
+bleed curve known, powers to 3                 1500 papers    117 weights  mean 0.00000  worst 0.00000
+bleed curve known, powers to 5                 1500 papers    189 weights  mean 0.00000  worst 0.00000
+bleed curve known, powers to 5                   30 papers    189 weights  mean 0.00000  worst 0.00000
+bleed curve unknown, polynomial of degree 4    1500 papers    990 weights  mean 0.05655  worst 0.09991
+odd   curve known, 12 products                 1500 papers     45 weights  mean 0.44615  worst 0.51160
+odd   curve known, 12 products                   10 papers     45 weights  mean 0.74249  worst 0.91493
+odd   curve known, powers to 3                 1500 papers    117 weights  mean 0.01157  worst 0.01376
+odd   curve known, powers to 5                 1500 papers    189 weights  mean 0.00005  worst 0.00006
+odd   curve known, powers to 5                   30 papers    189 weights  mean 0.00052  worst 0.00297
+odd   curve unknown, polynomial of degree 4    1500 papers    990 weights  mean 0.13322  worst 0.20814

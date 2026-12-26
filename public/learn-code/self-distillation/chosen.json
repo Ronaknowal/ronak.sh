@@ -1,0 +1,18 @@
+{
+ "all parts": {
+  "rate": 0.003,
+  "m": 0.99
+ },
+ "all parts, plain start": {
+  "rate": 0.001,
+  "m": 0.996
+ },
+ "fixed random copy": {
+  "rate": 0.01,
+  "m": 1.0
+ },
+ "all parts, plain start, batch normalisation": {
+  "rate": 0.003,
+  "m": 0.99
+ }
+}

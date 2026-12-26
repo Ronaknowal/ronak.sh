@@ -1,0 +1,51 @@
+worlds [220, 221, 222, 223, 224, 225, 226, 227, 228, 229] - one training each
+nearest class mean: 5 ways, 1 shot | 5 ways, 5 shots | 20 ways, 1 shot | 20 ways, 5 shots | one script
+  three measurements   0.295 +/- 0.011 0.376 +/- 0.016 0.092 +/- 0.006 0.138 +/- 0.009 0.283 +/- 0.010
+  raw pixels           0.452 +/- 0.009 0.665 +/- 0.012 0.235 +/- 0.008 0.427 +/- 0.013 0.426 +/- 0.010
+  centred pixels       0.581 +/- 0.011 0.806 +/- 0.012 0.356 +/- 0.011 0.616 +/- 0.012 0.550 +/- 0.011
+  stroke directions    0.773 +/- 0.011 0.923 +/- 0.006 0.561 +/- 0.012 0.803 +/- 0.010 0.704 +/- 0.011
+  untrained encoder    0.509 +/- 0.012 0.713 +/- 0.012 0.267 +/- 0.009 0.474 +/- 0.012 0.477 +/- 0.010
+  trained encoder      0.835 +/- 0.009 0.949 +/- 0.006 0.630 +/- 0.013 0.851 +/- 0.010 0.752 +/- 0.015
+  linear map           0.872 +/- 0.005 0.966 +/- 0.002 0.693 +/- 0.007 0.894 +/- 0.005 0.802 +/- 0.009
+logistic regression, 5 ways, 5 shots
+  raw pixels           0.669 +/- 0.011
+    raw pixels: logistic minus class mean: +0.005 (+0.003 to +0.006), above 0 in 10 of 10 worlds
+  centred pixels       0.817 +/- 0.010
+    centred pixels: logistic minus class mean: +0.010 (+0.009 to +0.012), above 0 in 10 of 10 worlds
+  stroke directions    0.940 +/- 0.004
+    stroke directions: logistic minus class mean: +0.017 (+0.014 to +0.020), above 0 in 10 of 10 worlds
+  untrained encoder    0.750 +/- 0.012
+    untrained encoder: logistic minus class mean: +0.036 (+0.032 to +0.041), above 0 in 10 of 10 worlds
+  trained encoder      0.951 +/- 0.005
+    trained encoder: logistic minus class mean: +0.003 (+0.002 to +0.003), above 0 in 10 of 10 worlds
+differences of the same worlds and cards, nearest class mean
+  trained encoder minus stroke directions, 5 ways, 1 shot: +0.062 (+0.052 to +0.072), above 0 in 10 of 10 worlds
+  trained encoder minus stroke directions, 5 ways, 5 shots: +0.025 (+0.020 to +0.031), above 0 in 10 of 10 worlds
+  trained encoder minus stroke directions, 20 ways, 1 shot: +0.069 (+0.055 to +0.083), above 0 in 10 of 10 worlds
+  trained encoder minus stroke directions, 20 ways, 5 shots: +0.048 (+0.038 to +0.057), above 0 in 10 of 10 worlds
+  trained encoder minus stroke directions, one script: +0.047 (+0.036 to +0.058), above 0 in 10 of 10 worlds
+  linear map minus stroke directions, 5 ways, 1 shot: +0.099 (+0.091 to +0.107), above 0 in 10 of 10 worlds
+  trained encoder minus linear map, 5 ways, 1 shot: -0.037 (-0.044 to -0.030), above 0 in 0 of 10 worlds
+  linear map minus stroke directions, 5 ways, 5 shots: +0.043 (+0.038 to +0.048), above 0 in 10 of 10 worlds
+  trained encoder minus linear map, 5 ways, 5 shots: -0.017 (-0.022 to -0.013), above 0 in 0 of 10 worlds
+  linear map minus stroke directions, 20 ways, 1 shot: +0.132 (+0.124 to +0.140), above 0 in 10 of 10 worlds
+  trained encoder minus linear map, 20 ways, 1 shot: -0.063 (-0.073 to -0.053), above 0 in 0 of 10 worlds
+  linear map minus stroke directions, 20 ways, 5 shots: +0.091 (+0.084 to +0.098), above 0 in 10 of 10 worlds
+  trained encoder minus linear map, 20 ways, 5 shots: -0.043 (-0.050 to -0.035), above 0 in 0 of 10 worlds
+  linear map minus stroke directions, one script: +0.098 (+0.091 to +0.104), above 0 in 10 of 10 worlds
+  trained encoder minus linear map, one script: -0.050 (-0.059 to -0.041), above 0 in 0 of 10 worlds
+  trained encoder minus untrained encoder, 5 ways, 1 shot: +0.326 (+0.314 to +0.337), above 0 in 10 of 10 worlds
+  trained encoder minus raw pixels, 5 ways, 1 shot: +0.383 (+0.375 to +0.390), above 0 in 10 of 10 worlds
+  stroke directions minus raw pixels, 5 ways, 1 shot: +0.321 (+0.309 to +0.333), above 0 in 10 of 10 worlds
+  untrained encoder minus raw pixels, 5 ways, 1 shot: +0.057 (+0.048 to +0.067), above 0 in 10 of 10 worlds
+  centred pixels minus untrained encoder, 5 ways, 1 shot: +0.072 (+0.057 to +0.086), above 0 in 10 of 10 worlds
+  one script minus any scripts, raw pixels: -0.026 (-0.030 to -0.022), above 0 in 0 of 10 worlds
+  one script minus any scripts, stroke directions: -0.068 (-0.074 to -0.063), above 0 in 0 of 10 worlds
+  one script minus any scripts, trained encoder: -0.083 (-0.091 to -0.075), above 0 in 0 of 10 worlds
+shots, 5 ways: class mean / nearest single example
+  raw pixels           1: 0.452 / 0.452  2: 0.547 / 0.533  5: 0.665 / 0.642  10: 0.727 / 0.715
+    raw pixels: class mean minus nearest example, 5 shots: +0.023 (+0.018 to +0.029), above 0 in 10 of 10 worlds
+  stroke directions    1: 0.772 / 0.772  2: 0.863 / 0.854  5: 0.924 / 0.920  10: 0.944 / 0.946
+    stroke directions: class mean minus nearest example, 5 shots: +0.004 (+0.003 to +0.006), above 0 in 9 of 10 worlds
+  trained encoder      1: 0.835 / 0.835  2: 0.906 / 0.892  5: 0.951 / 0.935  10: 0.964 / 0.952
+    trained encoder: class mean minus nearest example, 5 shots: +0.016 (+0.015 to +0.017), above 0 in 10 of 10 worlds

@@ -1,0 +1,14 @@
+share 50%: bell middle -0.00, spread 2.00, cover in total 95.1%
+   mean of readings -9 to -2: 23.8% of the clocks, cover 99.0%
+   mean of readings -2 to  0: 26.2% of the clocks, cover 91.6%
+   mean of readings  0 to  2: 26.2% of the clocks, cover 91.6%
+   mean of readings  2 to  9: 23.8% of the clocks, cover 99.0%
+   clocks of the first maker: cover 95.1%
+   clocks of the second maker: cover 95.1%
+share 10%: bell middle -1.54, spread 1.28, cover in total 94.5%
+   mean of readings -9 to -2: 42.8% of the clocks, cover 98.8%
+   mean of readings -2 to  0: 41.8% of the clocks, cover 97.0%
+   mean of readings  0 to  2: 10.5% of the clocks, cover 71.9%
+   mean of readings  2 to  9:  4.9% of the clocks, cover 83.1%
+   clocks of the first maker: cover 97.9%
+   clocks of the second maker: cover 64.0%

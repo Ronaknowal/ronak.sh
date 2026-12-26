@@ -1,0 +1,11 @@
+looks until the cat is found, mean of 2,000 stays; exact best 2.5, then 1; no memory at all 4
+memory kept for the stay   run 1   day 1 2.48   day 2 1.00   day 3 1.00   finished 100%
+memory kept for the stay   run 2   day 1 2.45   day 2 1.00   day 3 1.00   finished 100%
+memory kept for the stay   run 3   day 1 2.47   day 2 1.00   day 3 1.00   finished 100%
+memory kept for the stay   run 4   day 1 2.49   day 2 1.00   day 3 1.00   finished 100%
+memory kept for the stay   run 5   day 1 2.51   day 2 1.00   day 3 1.00   finished 100%
+memory emptied every day   run 1   day 1 2.48   day 2 2.48   day 3 2.48   finished 100%
+memory emptied every day   run 2   day 1 2.51   day 2 2.51   day 3 2.51   finished 100%
+memory emptied every day   run 3   day 1 2.52   day 2 2.52   day 3 2.52   finished 100%
+memory emptied every day   run 4   day 1 2.52   day 2 2.52   day 3 2.52   finished 100%
+memory emptied every day   run 5   day 1 2.49   day 2 2.49   day 3 2.49   finished 100%

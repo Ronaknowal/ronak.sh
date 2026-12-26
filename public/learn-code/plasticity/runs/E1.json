@@ -1,0 +1,606 @@
+{
+ "cells": [
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.1,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.1,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.1,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.1,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.1,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.3,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.3,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.3,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.3,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.3,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 2.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 2.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 2.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 2.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 2.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 2.0,
+   "change": 3.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 2.0,
+   "change": 3.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 2.0,
+   "change": 3.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 2.0,
+   "change": 3.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 2.0,
+   "change": 3.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 1.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 1.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 1.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 1.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 1.0,
+   "change": 0.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 1.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 1.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 1.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 1.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 1.0,
+   "change": 1.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 1.0,
+   "change": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 1.0,
+   "change": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 1.0,
+   "change": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 1.0,
+   "change": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 1.0,
+   "change": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 1.0,
+   "change": 1.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 1.0,
+   "change": 1.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 1.0,
+   "change": 1.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 1.0,
+   "change": 1.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 1.0,
+   "change": 1.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 3.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 3.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 3.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 3.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 3.0,
+   "change": 1.5,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 3.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 3.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 3.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 3.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 3.0,
+   "change": 3.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 3.0,
+   "change": 3.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 3.0,
+   "change": 3.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 3.0,
+   "change": 3.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 3.0,
+   "change": 3.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 3.0,
+   "change": 3.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "frozen",
+   "allowance": 3.0,
+   "change": 3.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "topup",
+   "allowance": 3.0,
+   "change": 3.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "slow",
+   "allowance": 3.0,
+   "change": 3.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_topup",
+   "allowance": 3.0,
+   "change": 3.6,
+   "drift": 0.0
+  },
+  {
+   "arm": "detect_refit",
+   "allowance": 3.0,
+   "change": 3.6,
+   "drift": 0.0
+  }
+ ],
+ "runs": 200,
+ "seed": 20100
+}

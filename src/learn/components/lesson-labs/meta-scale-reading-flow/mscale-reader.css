@@ -1,0 +1,77 @@
+/* Meta-Learning at Scale & Scaling Laws: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in MscaleShared.jsx; every colour also has a printed name. */
+
+.mscale-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.mscale-lesson.lesson-flow ul:not([class]):not(.mscale-table ul) { padding-left: 1.1em; }
+.mscale-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.mscale-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.mscale-lesson .neural-equation .katex-display { margin: .7em 0; }
+.mscale-lesson .mscale-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.mscale-lesson .mscale-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.mscale-lesson .mscale-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.mscale-lesson .mscale-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.mscale-lesson .mscale-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.mscale-lesson .mscale-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.mscale-lesson .mscale-key li::before { content: none; }
+.mscale-lesson .mscale-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.mscale-lesson .mscale-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.mscale-lesson .flow-controls button { min-height: 2.5rem; }
+
+.mscale-lesson .mscale-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.mscale-lesson .mscale-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.mscale-lesson .mscale-table .mscale-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.mscale-lesson .mscale-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.mscale-lesson .mscale-table thead th { color: #b3ada2; }
+.mscale-lesson .mscale-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.mscale-lesson .mscale-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.mscale-lesson .mscale-table li::before { content: none; }
+.mscale-lesson .mscale-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.mscale-lesson .mscale-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.mscale-lesson .mscale-table dt { color: #b3ada2; }
+.mscale-lesson .mscale-table dt::after { content: ':'; }
+.mscale-lesson .mscale-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.mscale-lesson .mscale-more { margin: .6rem 0; line-height: 1.6; }
+.mscale-lesson .mscale-more button,
+.mscale-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.mscale-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.mscale-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.mscale-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.mscale-lesson .mscale-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.mscale-lesson p.mscale-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.mscale-lesson .mscale-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.mscale-lesson .mscale-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.mscale-lesson .mscale-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.mscale-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.mscale-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.mscale-lesson .flow-lab :is(.flow-slider, .flow-choice, .mscale-key) { font-size: min(.92rem, 4.8cqi); }
+.mscale-lesson .flow-lab .flow-choice { gap: 7px; }
+.mscale-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.mscale-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.mscale-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.mscale-lesson .flow-lab .mscale-key { margin: 6px 0; gap: 2px 18px; }
+
+/* The plan of the test: a sheet whose lines are filled one after the other. */
+.mscale-lesson .mscale-plan { margin: 1.4rem 0; border-top: 2px solid #8b857a; border-bottom: 2px solid #8b857a; padding: 0; list-style: none; counter-reset: line; }
+.mscale-lesson .mscale-plan li { counter-increment: line; margin: 0; padding: .6rem 0; border-top: 1px solid #3a3631; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 0 .4rem; line-height: 1.6; }
+.mscale-lesson .mscale-plan li:first-child { border-top: 0; }
+.mscale-lesson .mscale-plan li::before { content: counter(line) "."; color: #b3ada2; }
+.mscale-lesson .mscale-plan.mscale-plan-one li { counter-increment: none; }
+.mscale-lesson .mscale-plan.mscale-plan-one li::before { content: attr(data-line) "."; }
+.mscale-lesson .mscale-plan strong { color: #ece8df; font-weight: 600; }
+.mscale-lesson .mscale-plan .mscale-empty { color: #a9a397; }
+
+/* A reading in the first lab is a slider that can be moved with the keys; its ring is drawn in the SVG. */
+.mscale-lesson .flow-lab [role='slider'] { outline: none; }

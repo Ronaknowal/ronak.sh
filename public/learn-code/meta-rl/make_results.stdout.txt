@@ -1,0 +1,81 @@
+Fourth morning, 20 runs: mean, 95% interval, lowest, highest; first morning
+nothing                    0.364 +- 0.004  0.34 to 0.38   first 0.089
+one policy                 0.987 +- 0.009  0.96 to 1.02   first 0.663
+way learned, shares^0.0    1.330 +- 0.006  1.31 to 1.36   first 0.388
+way learned, shares^0.1    1.430 +- 0.009  1.40 to 1.47   first 0.392
+way written, shares^0.5    1.474 +- 0.008  1.43 to 1.50   first 0.420
+without                    1.426 +- 0.009  1.38 to 1.46   first 0.443
+with                       1.467 +- 0.011  1.41 to 1.52   first 0.417
+with from start step 3: 0.83 1.39 1.41 1.42 1.42 1.42 1.43 1.43 1.43 1.44 1.44 1.44 1.45 1.46 1.46 1.47 1.47 1.48 1.49 1.50
+with 3,600 steps, five runs: 1.455 1.440 1.483 1.456 1.413  the same runs at 1,200: 1.486 1.498 1.497 1.474 1.435
+with jetty, mean of the runs (six bays, hill): 0.254 0.182 0.174 0.201 0.188 0.001 0.001
+without from start step 3: 0.53 0.56 0.58 0.61 0.61 0.62 0.62 0.64 0.70 0.71 0.73 0.73 0.74 0.75 0.75 0.76 0.77 0.78 0.83 0.88
+without 3,600 steps, five runs: 1.384 1.455 1.456 1.425 1.413  the same runs at 1,200: 1.434 1.456 1.412 1.411 1.430
+without jetty, mean of the runs (six bays, hill): 0.348 0.150 0.161 0.169 0.156 0.008 0.008
+differences, run by run, 95% interval: {'with - without': [0.0410355, 0.027316443953, 0.054754556047], 'with - plain': [0.0373875, 0.02652558841, 0.04824941159], 'with - written': [-0.0066855, -0.016308997549, 0.002937997549], 'with - nothing': [1.102434, 1.090051167567, 1.114816832433]}
+
+Long stay: fish on the next morning after 0, 3, ... 36 mornings
+near maml                 0.42 1.46 1.55 1.58 1.59 1.60 1.62 1.62 1.62 1.63 1.63 1.63 1.64
+near maml, small steps    0.42 1.30 1.80 1.96 1.98 1.98 1.98 1.97 1.97 1.96 1.96 1.96 1.95
+near mix                  0.41 1.45 1.55 1.58 1.60 1.61 1.61 1.62 1.62 1.63 1.63 1.63 1.64
+near mix, small steps     0.41 1.28 1.79 1.96 1.98 1.98 1.98 1.97 1.97 1.96 1.96 1.96 1.95
+near nothing              0.09 0.36 0.71 1.02 1.27 1.44 1.53 1.58 1.62 1.64 1.66 1.67 1.68
+near even                 0.29 1.03 1.71 1.99 2.00 2.00 2.00 2.00 2.00 2.00 2.00 2.00 2.00
+near even, small steps    0.29 0.98 1.51 1.86 1.98 1.99 1.98 1.98 1.97 1.97 1.96 1.96 1.96
+near plain, small steps   0.39 1.22 1.68 1.80 1.78 1.77 1.76 1.75 1.74 1.73 1.73 1.72 1.72
+far maml                 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+far maml, small steps    0.00 0.00 0.00 0.00 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01
+far mix                  0.01 0.01 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02
+far mix, small steps     0.01 0.04 0.06 0.09 0.11 0.13 0.15 0.16 0.18 0.19 0.21 0.22 0.23
+far nothing              0.09 0.35 0.71 1.03 1.29 1.46 1.55 1.61 1.65 1.67 1.69 1.70 1.71
+far even                 0.10 0.28 0.45 0.64 0.76 0.80 0.80 0.80 0.80 0.80 0.80 0.80 0.80
+far even, small steps    0.10 0.36 0.60 0.82 0.99 1.11 1.20 1.25 1.30 1.34 1.36 1.38 1.40
+far plain, small steps   0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+from nothing passes the MAML start (own step) in 15 of 20 pairs of runs, after 14.6 to 33.6 mornings
+after 36 mornings, near lakes, from nothing minus MAML (own step), 95% interval: 0.041 0.005 0.077
+later step of the MAML start: 25 settings, tuning means 1.48 to 1.56; chosen [100.0, 1.0] (the largest step and the largest base of the list)
+
+Reed bed, 40 runs, second morning; near best = above 1.4625
+Search on the tuning runs: best mean at each training rate (0.001 to 0.3)
+without                1.3121 1.3261 1.3244 1.3214 1.3137 1.2503
+with                   1.3124 1.3837 1.4916 1.4747 1.3363 1.2563
+without, keeps trying  1.3096 1.3529 1.3749 1.3750 1.3750 1.2563
+sent                   1.4941 1.4999 1.5000 1.5000 1.5000 1.4250
+Final runs with the settings of the wider search (rates from 0.001)
+without               1.325   0 of 40 (0 to 9%), lowest 1.307, below 1.3: 0   after 3,000 steps 1.324,  0 of 40 (0 to 9%), lowest 1.308, below 1.3: 0, fell 0, rose 0; reeds first 0.08  setting [3.0, 0.003, 0.0]
+with                  1.473  36 of 40 (77 to 96%), lowest 1.312, below 1.3: 0   after 3,000 steps 1.488, 38 of 40 (83 to 99%), lowest 1.312, below 1.3: 0, fell 0, rose 2; reeds first 0.86  setting [3.0, 0.01, 0.0]
+without, keeps trying 1.322   0 of 40 (0 to 9%), lowest 0.750, below 1.3: 9   after 3,000 steps 1.135,  0 of 40 (0 to 9%), lowest 0.500, below 1.3: 20, fell 0, rose 0; reeds first 0.33  setting [1.0, 0.1, 0.1]
+sent                  1.469  37 of 40 (80 to 97%), lowest 0.750, below 1.3: 3   after 3,000 steps 1.469, 37 of 40 (80 to 97%), lowest 0.750, below 1.3: 3, fell 0, rose 0; reeds first 0.03  setting [1.0, 0.1, 0.0]
+Final runs with the settings of the first search (rates from 0.03), kept for comparison
+without               1.319   0 of 40 (0 to 9%), lowest 1.302, below 1.3: 0   after 3,000 steps 1.319,  0 of 40 (0 to 9%), lowest 1.302, below 1.3: 0, fell 0, rose 0; reeds first 0.05  setting [3.0, 0.03, 0.0]
+with                  1.464  33 of 40 (68 to 91%), lowest 1.312, below 1.3: 0   after 3,000 steps 1.315, 26 of 40 (50 to 78%), lowest 0.500, below 1.3: 8, fell 7, rose 0; reeds first 0.82  setting [1.0, 0.03, 0.0]
+without, keeps trying 1.322   0 of 40 (0 to 9%), lowest 0.750, below 1.3: 9   after 3,000 steps 1.135,  0 of 40 (0 to 9%), lowest 0.500, below 1.3: 20, fell 0, rose 0; reeds first 0.33  setting [1.0, 0.1, 0.1]
+sent                  1.469  37 of 40 (80 to 97%), lowest 0.750, below 1.3: 3   after 3,000 steps 1.469, 37 of 40 (80 to 97%), lowest 0.750, below 1.3: 3, fell 0, rose 0; reeds first 0.03  setting [1.0, 0.1, 0.0]
+first search, with credit, after 3,000 steps, the ten lowest runs: 0.50 0.75 0.75 0.75 0.75 0.75 0.75 0.75 1.31 1.31
+wider search, without credit: 33 of 40 runs row to the right bay with chance above 0.99 after a morning at the reeds; they go there first with chance 0.08 on average
+  run 2: to the reeds first with chance 0.17; after the reeds to the right bay with chance 1.00 in west lakes, 1.00 in east lakes
+
+Birds in view, 20 runs, second morning (2 = best)
+with      1.456  above 1.9: 9 of 20 (26 to 66%)   0.86 to 1.99  setting [0.3, 0.0, 0.03]
+without   1.001  above 1.9: 0 of 20 (0 to 16%)   1.00 to 1.00  setting [30.0, -0.3, 0.01]
+table     1.000  above 1.9: 0 of 20 (0 to 16%)   1.00 to 1.00  setting [0.03, -1.0, 0.1]
+hidden    1.000  above 1.9: 0 of 20 (0 to 16%)   1.00 to 1.00  setting [0.03, -1.0, 0.1]
+sent      1.119  above 1.9: 0 of 20 (0 to 16%)   0.97 to 1.25  setting [30.0, 1.0, 0.01]
+run 2 (start seed 101) by hand: step 1167, base 1.94, chance to climb 0.991
+  birds over bay 1: path to bay 1 with 1.000, to bay 1 with 1.0000; push 13.4 0.2 0.6 4.7 0.4 -19.4 ; next morning in bay 1 1.000
+  birds over bay 2: path to bay 1 with 0.993, to bay 2 with 0.0075; push -3.5 17.1 0.6 4.7 0.4 -19.4 ; next morning in bay 2 1.000
+  birds over bay 3: path to bay 1 with 0.991, to bay 3 with 0.0085; push -5.9 0.2 20.0 4.7 0.4 -19.4 ; next morning in bay 3 1.000
+  birds over bay 4: path to bay 1 with 0.995, to bay 4 with 0.0048; push 2.5 0.2 0.6 15.7 0.4 -19.4 ; next morning in bay 4 1.000
+  birds over bay 5: path to bay 1 with 0.991, to bay 5 with 0.0085; push -5.8 0.2 0.6 4.7 19.7 -19.4 ; next morning in bay 5 1.000
+
+Tries drawn at once at the jetty, exact, 10 runs: mean fish on the counted morning
+1 learned False   0.9980  (0.9977 to 0.9982)  wider search, best tuning mean 0.9998 first search 0.998
+1 learned True    0.9999  (0.9999 to 1.0000)  wider search, best tuning mean 1.0 first search 0.9999
+1 zero False      0.8148  (0.8147 to 0.8148)  wider search, best tuning mean - first search 0.8147
+1 zero True       0.8148  (0.8148 to 0.8148)  wider search, best tuning mean - first search 0.8147
+2 learned False   1.2546  (1.2542 to 1.2548)  wider search, best tuning mean 1.2348 first search 1.2552
+2 learned True    1.2666  (1.2666 to 1.2666)  wider search, best tuning mean 1.2666 first search 1.2665
+2 zero False      1.0371  (1.0371 to 1.0371)  wider search, best tuning mean - first search 1.037
+2 zero True       1.0371  (1.0371 to 1.0371)  wider search, best tuning mean - first search 1.037
+3 learned False   1.4656  (1.4653 to 1.4660)  wider search, best tuning mean - first search 1.4664
+3 learned True    1.4798  (1.4798 to 1.4798)  wider search, best tuning mean - first search 1.4794

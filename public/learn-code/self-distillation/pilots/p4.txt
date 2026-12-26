@@ -1,0 +1,74 @@
+train 36 nets 2400 66.3 s
+901 2400 lift1 full               r0.0001 loss 0.013 z spread 0.1185 rank 22.1 | h 0.459 27.3 | right 0.604
+901 2400 lift1 full m.996         r0.0001 loss 0.017 z spread 0.2640 rank 16.1 | h 0.488 29.6 | right 0.630
+901 2400 lift1 full x10           r0.0001 loss 0.047 z spread 0.6064 rank 16.7 | h 0.624 34.2 | right 0.703
+901 2400 lift1 no slow, x10       r0.0001 loss 0.042 z spread 0.5959 rank 16.3 | h 0.605 35.3 | right 0.695
+901 2400 lift1 no predictor       r0.0001 loss 0.002 z spread 0.0509 rank 21.5 | h 0.427 17.9 | right 0.643
+901 2400 lift1 no pred no slow    r0.0001 loss 0.001 z spread 0.0256 rank 26.1 | h 0.406 16.8 | right 0.591
+901 2400 lift1 full               r0.0003 loss 0.006 z spread 0.3480 rank  9.7 | h 0.487 22.3 | right 0.675
+901 2400 lift1 full m.996         r0.0003 loss 0.006 z spread 0.3062 rank 10.8 | h 0.479 23.0 | right 0.667
+901 2400 lift1 full x10           r0.0003 loss 0.027 z spread 0.6013 rank 14.5 | h 0.573 28.3 | right 0.737
+901 2400 lift1 no slow, x10       r0.0003 loss 0.025 z spread 0.7055 rank 12.6 | h 0.624 28.5 | right 0.724
+901 2400 lift1 no predictor       r0.0003 loss 0.001 z spread 0.1159 rank  8.8 | h 0.401 18.1 | right 0.660
+901 2400 lift1 no pred no slow    r0.0003 loss 0.000 z spread 0.0116 rank 25.1 | h 0.398  9.5 | right 0.597
+901 2400 lift1 full               r0.001 loss 0.002 z spread 0.3794 rank  7.1 | h 0.512 15.4 | right 0.697
+901 2400 lift1 full m.996         r0.001 loss 0.004 z spread 0.4356 rank  8.0 | h 0.538 16.4 | right 0.722
+901 2400 lift1 full x10           r0.001 loss 0.017 z spread 0.6016 rank 13.8 | h 0.540 25.0 | right 0.796
+901 2400 lift1 no slow, x10       r0.001 loss 0.008 z spread 0.3755 rank  7.2 | h 0.416 17.1 | right 0.629
+901 2400 lift1 no predictor       r0.001 loss 0.001 z spread 0.2104 rank  4.7 | h 0.456 14.3 | right 0.701
+901 2400 lift1 no pred no slow    r0.001 loss 0.000 z spread 0.0053 rank 23.2 | h 0.418  5.8 | right 0.612
+901 2400 lift2 full               r0.0001 loss 0.020 z spread 0.3633 rank 15.4 | h 0.533 31.1 | right 0.661
+901 2400 lift2 full m.996         r0.0001 loss 0.026 z spread 0.4546 rank 14.8 | h 0.588 30.3 | right 0.664
+901 2400 lift2 full x10           r0.0001 loss 0.145 z spread 0.7950 rank 20.5 | h 0.671 41.4 | right 0.727
+901 2400 lift2 no slow, x10       r0.0001 loss 0.067 z spread 0.6614 rank 18.0 | h 0.617 36.0 | right 0.697
+901 2400 lift2 no predictor       r0.0001 loss 0.013 z spread 0.4802 rank  9.1 | h 0.549 22.5 | right 0.683
+901 2400 lift2 no pred no slow    r0.0001 loss 0.003 z spread 0.0388 rank 25.6 | h 0.395 21.7 | right 0.580
+901 2400 lift2 full               r0.0003 loss 0.011 z spread 0.4172 rank 12.0 | h 0.563 24.6 | right 0.674
+901 2400 lift2 full m.996         r0.0003 loss 0.019 z spread 0.5173 rank 13.1 | h 0.573 24.8 | right 0.707
+901 2400 lift2 full x10           r0.0003 loss 0.064 z spread 0.7449 rank 18.1 | h 0.629 35.4 | right 0.785
+901 2400 lift2 no slow, x10       r0.0003 loss 0.044 z spread 0.6989 rank 16.0 | h 0.584 28.4 | right 0.761
+901 2400 lift2 no predictor       r0.0003 loss 0.009 z spread 0.7454 rank  5.8 | h 0.668 16.8 | right 0.694
+901 2400 lift2 no pred no slow    r0.0003 loss 0.001 z spread 0.0198 rank 23.8 | h 0.386 12.1 | right 0.573
+901 2400 lift2 full               r0.001 loss 0.015 z spread 0.5976 rank 13.3 | h 0.572 21.5 | right 0.800
+901 2400 lift2 full m.996         r0.001 loss 0.016 z spread 0.6312 rank 13.5 | h 0.583 22.7 | right 0.796
+901 2400 lift2 full x10           r0.001 loss 0.039 z spread 0.8165 rank 16.4 | h 0.569 28.4 | right 0.799
+901 2400 lift2 no slow, x10       r0.001 loss 0.014 z spread 0.7913 rank  9.5 | h 0.633 18.1 | right 0.743
+901 2400 lift2 no predictor       r0.001 loss 0.005 z spread 0.8217 rank  5.2 | h 0.680 14.4 | right 0.739
+901 2400 lift2 no pred no slow    r0.001 loss 0.000 z spread 0.0092 rank 22.7 | h 0.403  6.4 | right 0.554
+train 36 nets 2400 64.5 s
+902 2400 lift1 full               r0.0001 loss 0.016 z spread 0.1241 rank 22.9 | h 0.495 23.7 | right 0.573
+902 2400 lift1 full m.996         r0.0001 loss 0.020 z spread 0.1890 rank 20.1 | h 0.500 26.4 | right 0.608
+902 2400 lift1 full x10           r0.0001 loss 0.035 z spread 0.6239 rank 14.9 | h 0.618 34.1 | right 0.697
+902 2400 lift1 no slow, x10       r0.0001 loss 0.041 z spread 0.6683 rank 14.5 | h 0.594 30.8 | right 0.661
+902 2400 lift1 no predictor       r0.0001 loss 0.002 z spread 0.0370 rank 23.2 | h 0.424 19.7 | right 0.598
+902 2400 lift1 no pred no slow    r0.0001 loss 0.001 z spread 0.0269 rank 26.0 | h 0.416 19.2 | right 0.563
+902 2400 lift1 full               r0.0003 loss 0.008 z spread 0.3450 rank 10.1 | h 0.471 19.9 | right 0.658
+902 2400 lift1 full m.996         r0.0003 loss 0.007 z spread 0.3639 rank  9.5 | h 0.472 18.9 | right 0.670
+902 2400 lift1 full x10           r0.0003 loss 0.022 z spread 0.6107 rank 13.8 | h 0.589 27.8 | right 0.766
+902 2400 lift1 no slow, x10       r0.0003 loss 0.020 z spread 0.5780 rank 12.9 | h 0.521 24.8 | right 0.712
+902 2400 lift1 no predictor       r0.0003 loss 0.001 z spread 0.0599 rank 11.7 | h 0.407 15.1 | right 0.632
+902 2400 lift1 no pred no slow    r0.0003 loss 0.000 z spread 0.0122 rank 25.3 | h 0.411 11.5 | right 0.549
+902 2400 lift1 full               r0.001 loss 0.003 z spread 0.3957 rank  6.3 | h 0.460 13.6 | right 0.689
+902 2400 lift1 full m.996         r0.001 loss 0.005 z spread 0.4200 rank  8.8 | h 0.479 15.3 | right 0.737
+902 2400 lift1 full x10           r0.001 loss 0.011 z spread 0.5421 rank 13.1 | h 0.531 20.3 | right 0.818
+902 2400 lift1 no slow, x10       r0.001 loss 0.011 z spread 0.7213 rank  7.3 | h 0.564 16.6 | right 0.681
+902 2400 lift1 no predictor       r0.001 loss 0.000 z spread 0.1384 rank  5.2 | h 0.408 13.7 | right 0.677
+902 2400 lift1 no pred no slow    r0.001 loss 0.000 z spread 0.0055 rank 23.4 | h 0.438  6.7 | right 0.577
+902 2400 lift2 full               r0.0001 loss 0.027 z spread 0.3850 rank 16.2 | h 0.494 30.7 | right 0.656
+902 2400 lift2 full m.996         r0.0001 loss 0.041 z spread 0.5538 rank 16.0 | h 0.570 33.6 | right 0.677
+902 2400 lift2 full x10           r0.0001 loss 0.102 z spread 0.7521 rank 18.7 | h 0.624 38.8 | right 0.715
+902 2400 lift2 no slow, x10       r0.0001 loss 0.067 z spread 0.6819 rank 17.1 | h 0.611 35.5 | right 0.672
+902 2400 lift2 no predictor       r0.0001 loss 0.006 z spread 0.1929 rank 13.6 | h 0.438 22.7 | right 0.650
+902 2400 lift2 no pred no slow    r0.0001 loss 0.003 z spread 0.0390 rank 25.4 | h 0.410 21.5 | right 0.569
+902 2400 lift2 full               r0.0003 loss 0.019 z spread 0.6024 rank 11.7 | h 0.549 27.1 | right 0.718
+902 2400 lift2 full m.996         r0.0003 loss 0.026 z spread 0.6311 rank 13.5 | h 0.577 29.1 | right 0.765
+902 2400 lift2 full x10           r0.0003 loss 0.061 z spread 0.7674 rank 16.9 | h 0.586 34.2 | right 0.774
+902 2400 lift2 no slow, x10       r0.0003 loss 0.044 z spread 0.7064 rank 15.5 | h 0.556 30.6 | right 0.756
+902 2400 lift2 no predictor       r0.0003 loss 0.006 z spread 0.5078 rank  6.6 | h 0.507 21.6 | right 0.682
+902 2400 lift2 no pred no slow    r0.0003 loss 0.001 z spread 0.0188 rank 24.4 | h 0.400 13.3 | right 0.570
+902 2400 lift2 full               r0.001 loss 0.012 z spread 0.6074 rank 12.4 | h 0.568 23.2 | right 0.812
+902 2400 lift2 full m.996         r0.001 loss 0.014 z spread 0.6389 rank 12.5 | h 0.589 25.7 | right 0.825
+902 2400 lift2 full x10           r0.001 loss 0.041 z spread 0.7987 rank 16.2 | h 0.541 29.0 | right 0.817
+902 2400 lift2 no slow, x10       r0.001 loss 0.011 z spread 0.4984 rank 11.2 | h 0.511 24.0 | right 0.713
+902 2400 lift2 no predictor       r0.001 loss 0.003 z spread 0.7003 rank  5.5 | h 0.582 17.2 | right 0.729
+902 2400 lift2 no pred no slow    r0.001 loss 0.000 z spread 0.0091 rank 22.7 | h 0.425  6.4 | right 0.614

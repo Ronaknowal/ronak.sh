@@ -1,0 +1,36 @@
+{
+ "cells": [
+  {
+   "arm": "never",
+   "offset": 0.0,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.4,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "offset": 1.2,
+   "drift": 0.0
+  },
+  {
+   "arm": "never",
+   "offset": 1.6,
+   "drift": 0.0
+  }
+ ],
+ "runs": 200,
+ "seed": 21100
+}

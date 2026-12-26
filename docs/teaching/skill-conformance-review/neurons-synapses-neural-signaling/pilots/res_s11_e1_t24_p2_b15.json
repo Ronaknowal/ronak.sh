@@ -1,0 +1,133 @@
+{
+ "info": [
+  {
+   "n_cells": 271,
+   "sphere_um": 60.0,
+   "p": 2.0,
+   "sigma_bg": 15.0,
+   "threshold_uv": 211.7831573486328,
+   "visible_cells": 26,
+   "visible_radius_um": 26.613372959177394,
+   "crossings_per_s": 47.916666666666664,
+   "true_spikes_per_s": 432.5,
+   "snippets": 575,
+   "hash": {
+    "n_cells": 80153.34107239559,
+    "mean_a2": 14.992014210619669,
+    "naive_rms_uv": 21.805700808458973
+   },
+   "mean_amp_visible_uv": 416.7626677212399,
+   "proc_s": 0.25
+  }
+ ],
+ "quality": [
+  [
+   {
+    "cluster": 0,
+    "n": 59,
+    "purity": 0.01694915254237288,
+    "main": 10,
+    "isi_viol": 0.0,
+    "noise_share": 0.6779661016949152,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 1,
+    "n": 80,
+    "purity": 0.0375,
+    "main": 11,
+    "isi_viol": 0.0,
+    "noise_share": 0.525,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 2,
+    "n": 38,
+    "purity": 0.02631578947368421,
+    "main": 28,
+    "isi_viol": 0.0,
+    "noise_share": 0.6842105263157895,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 3,
+    "n": 22,
+    "purity": 0.045454545454545456,
+    "main": 10,
+    "isi_viol": 0.0,
+    "noise_share": 0.7727272727272727,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 4,
+    "n": 109,
+    "purity": 0.01834862385321101,
+    "main": 116,
+    "isi_viol": 0.0,
+    "noise_share": 0.7522935779816514,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 5,
+    "n": 77,
+    "purity": 0.2597402597402597,
+    "main": 190,
+    "isi_viol": 0.0,
+    "noise_share": 0.15584415584415584,
+    "n_cells_over_10pct": 1
+   },
+   {
+    "cluster": 6,
+    "n": 77,
+    "purity": 0.09090909090909091,
+    "main": 190,
+    "isi_viol": 0.0,
+    "noise_share": 0.35064935064935066,
+    "n_cells_over_10pct": 0
+   },
+   {
+    "cluster": 7,
+    "n": 113,
+    "purity": 0.017699115044247787,
+    "main": 123,
+    "isi_viol": 0.03571428571428571,
+    "noise_share": 0.6017699115044248,
+    "n_cells_over_10pct": 0
+   }
+  ]
+ ],
+ "n_trials": 24,
+ "n_electrodes": 1,
+ "trial_s": 0.5,
+ "seed": 11,
+ "truth_all": {
+  "r2": 0.6684082766625772,
+  "median_angle_deg": 7.312616743893258,
+  "ridge": 0.1,
+  "n_features": 271
+ },
+ "truth_vis": {
+  "r2": 0.36278918423929085,
+  "median_angle_deg": 37.62728167184594,
+  "ridge": 0.1,
+  "n_features": 26
+ },
+ "sorted": {
+  "r2": 0.01118916830883232,
+  "median_angle_deg": 65.6889087085655,
+  "ridge": 10.0,
+  "n_features": 8
+ },
+ "crossings": {
+  "r2": -0.10817908471296911,
+  "median_angle_deg": 50.29827756034358,
+  "ridge": 10.0,
+  "n_features": 1
+ },
+ "rms": {
+  "r2": -0.12871184146804193,
+  "median_angle_deg": 82.13604520497701,
+  "ridge": 1000.0,
+  "n_features": 1
+ }
+}

@@ -1,0 +1,57 @@
+train 14 64.3 s
+901 centre 1 tt 0.02 m0.99 r0.0003 own 0.013 all 1.799 told 1.787 top 0.257 z 0.9547 12.5 h 0.603 17.3 right 0.749
+901 centre 1 tt 0.04 m0.99 r0.0003 own 0.026 all 2.072 told 2.046 top 0.196 z 0.9598 15.4 h 0.599 17.4 right 0.774
+901 centre 1 tt 0.04 m0.996 r0.0003 own 0.072 all 2.430 told 2.358 top 0.169 z 0.9804 18.5 h 0.573 18.7 right 0.783
+901 centre 1 tt 0.10 m0.99 r0.0003 own 4.154 all 4.159 told 0.005 top 0.016 z 0.0616  7.6 h 0.294  7.8 right 0.742
+901 centre 0 tt 0.04 m0.99 r0.0003 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0156 27.0 h 0.406 11.4 right 0.572
+901 centre 0 tt 0.10 m0.99 r0.0003 own 2.879 all 2.880 told 0.001 top 0.309 z 0.0339  8.4 h 0.293  6.0 right 0.721
+901 centre 1 tt 0.04 m0 r0.0003 own 4.156 all 4.159 told 0.003 top 0.016 z 0.0208  9.2 h 0.441  2.8 right 0.577
+901 centre 1 tt 0.02 m0.99 r0.001 own 0.013 all 1.695 told 1.682 top 0.296 z 0.9290  9.6 h 0.671 12.1 right 0.744
+901 centre 1 tt 0.04 m0.99 r0.001 own 0.010 all 2.119 told 2.110 top 0.172 z 0.9702 14.4 h 0.699 16.8 right 0.770
+901 centre 1 tt 0.04 m0.996 r0.001 own 0.040 all 2.249 told 2.209 top 0.192 z 0.9696 16.1 h 0.676 15.2 right 0.773
+901 centre 1 tt 0.10 m0.99 r0.001 own 4.155 all 4.159 told 0.004 top 0.016 z 0.0465  5.9 h 0.291  5.9 right 0.717
+901 centre 0 tt 0.04 m0.99 r0.001 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0063 24.9 h 0.415  5.2 right 0.598
+901 centre 0 tt 0.10 m0.99 r0.001 own 2.917 all 2.917 told 0.000 top 0.301 z 0.0193  8.6 h 0.282  5.6 right 0.709
+901 centre 1 tt 0.04 m0 r0.001 own 4.159 all 4.159 told 0.000 top 0.016 z 0.0022  4.9 h 0.428  1.3 right 0.586
+901 labels alone rate 0.0003 steps 50 150 600: [0.641, 0.663, 0.666] 10.0 s
+901 labels alone rate 0.001 steps 50 150 600: [0.665, 0.665, 0.665] 13.4 s
+901 labels alone rate 0.003 steps 50 150 600: [0.664, 0.664, 0.665] 16.7 s
+901 untrained 0.604 pixels 0.669 hand 0.892
+train 14 58.8 s
+902 centre 1 tt 0.02 m0.99 r0.0003 own 0.006 all 1.999 told 1.993 top 0.219 z 0.9578 14.4 h 0.644 19.7 right 0.746
+902 centre 1 tt 0.04 m0.99 r0.0003 own 0.019 all 2.179 told 2.160 top 0.186 z 0.9753 16.1 h 0.653 21.1 right 0.764
+902 centre 1 tt 0.04 m0.996 r0.0003 own 0.023 all 2.260 told 2.238 top 0.180 z 0.9741 16.5 h 0.691 22.4 right 0.784
+902 centre 1 tt 0.10 m0.99 r0.0003 own 4.044 all 4.143 told 0.099 top 0.029 z 0.2941  4.9 h 0.361 10.7 right 0.733
+902 centre 0 tt 0.04 m0.99 r0.0003 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0292 24.3 h 0.345 14.8 right 0.599
+902 centre 0 tt 0.10 m0.99 r0.0003 own 3.452 all 3.459 told 0.006 top 0.119 z 0.0571  8.8 h 0.302  8.9 right 0.706
+902 centre 1 tt 0.04 m0 r0.0003 own 4.158 all 4.159 told 0.001 top 0.016 z 0.0093 12.9 h 0.459  2.3 right 0.582
+902 centre 1 tt 0.02 m0.99 r0.001 own 0.000 all 2.057 told 2.057 top 0.166 z 0.9605 12.1 h 0.713 15.2 right 0.736
+902 centre 1 tt 0.04 m0.99 r0.001 own 0.017 all 2.131 told 2.114 top 0.188 z 0.9725 14.2 h 0.719 17.7 right 0.754
+902 centre 1 tt 0.04 m0.996 r0.001 own 0.018 all 2.236 told 2.218 top 0.146 z 0.9794 14.2 h 0.725 16.3 right 0.766
+902 centre 1 tt 0.10 m0.99 r0.001 own 4.148 all 4.159 told 0.010 top 0.016 z 0.0770  5.5 h 0.290  7.4 right 0.705
+902 centre 0 tt 0.04 m0.99 r0.001 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0201 22.2 h 0.382  9.8 right 0.627
+902 centre 0 tt 0.10 m0.99 r0.001 own 3.496 all 3.500 told 0.004 top 0.081 z 0.0464  7.9 h 0.437  6.9 right 0.686
+902 centre 1 tt 0.04 m0 r0.001 own 4.159 all 4.159 told 0.000 top 0.016 z 0.0031  2.8 h 0.463  1.4 right 0.560
+902 labels alone rate 0.0003 steps 50 150 600: [0.64, 0.668, 0.671] 2.6 s
+902 labels alone rate 0.001 steps 50 150 600: [0.668, 0.669, 0.669] 5.9 s
+902 labels alone rate 0.003 steps 50 150 600: [0.672, 0.672, 0.672] 8.9 s
+902 untrained 0.58 pixels 0.671 hand 0.9
+train 14 57.0 s
+903 centre 1 tt 0.02 m0.99 r0.0003 own 0.003 all 1.564 told 1.561 top 0.287 z 0.9445 10.8 h 0.626 17.1 right 0.718
+903 centre 1 tt 0.04 m0.99 r0.0003 own 0.041 all 1.811 told 1.770 top 0.239 z 0.9607 11.3 h 0.533 15.0 right 0.735
+903 centre 1 tt 0.04 m0.996 r0.0003 own 0.055 all 1.866 told 1.811 top 0.249 z 0.9601 12.3 h 0.588 15.1 right 0.745
+903 centre 1 tt 0.10 m0.99 r0.0003 own 4.136 all 4.158 told 0.021 top 0.020 z 0.1390  4.4 h 0.303  8.5 right 0.706
+903 centre 0 tt 0.04 m0.99 r0.0003 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0114 24.6 h 0.350 12.6 right 0.623
+903 centre 0 tt 0.10 m0.99 r0.0003 own 2.875 all 2.875 told 0.000 top 0.259 z 0.0279  7.9 h 0.226  6.7 right 0.701
+903 centre 1 tt 0.04 m0 r0.0003 own 4.158 all 4.159 told 0.001 top 0.016 z 0.0116 11.3 h 0.453  2.5 right 0.584
+903 centre 1 tt 0.02 m0.99 r0.001 own 0.009 all 1.543 told 1.533 top 0.365 z 0.9358  9.1 h 0.646 11.0 right 0.729
+903 centre 1 tt 0.04 m0.99 r0.001 own 0.019 all 2.197 told 2.178 top 0.198 z 0.9798 14.2 h 0.664 14.2 right 0.788
+903 centre 1 tt 0.04 m0.996 r0.001 own 0.033 all 1.909 told 1.876 top 0.246 z 0.9645 12.9 h 0.720 15.8 right 0.776
+903 centre 1 tt 0.10 m0.99 r0.001 own 4.152 all 4.159 told 0.007 top 0.016 z 0.0723  4.4 h 0.299  5.8 right 0.716
+903 centre 0 tt 0.04 m0.99 r0.001 own 0.000 all 0.000 told 0.000 top 1.000 z 0.0063 24.7 h 0.421  7.8 right 0.618
+903 centre 0 tt 0.10 m0.99 r0.001 own 2.891 all 2.891 told 0.000 top 0.210 z 0.0201  6.8 h 0.347  5.5 right 0.694
+903 centre 1 tt 0.04 m0 r0.001 own 4.159 all 4.159 told 0.000 top 0.016 z 0.0062  4.2 h 0.448  1.9 right 0.562
+903 labels alone rate 0.0003 steps 50 150 600: [0.642, 0.669, 0.671] 2.6 s
+903 labels alone rate 0.001 steps 50 150 600: [0.671, 0.672, 0.67] 5.3 s
+903 labels alone rate 0.003 steps 50 150 600: [0.671, 0.672, 0.672] 8.7 s
+903 untrained 0.596 pixels 0.67 hand 0.875

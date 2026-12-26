@@ -1,0 +1,11 @@
+world 204: 200 sets of 5 signs, 40 deals of examples for each
+spread (standard deviation) that each cause alone gives a card with 15 queries of each sign; intervals: bootstrap over sign sets
+raw pixels         1 shot: mean 0.447 | signs 0.039 examples 0.059 queries 0.050 all 0.087 | shares 21% 46% 34% | v = 0.00154 0.00344 0.03811 | same signs, 40 deals: lowest to highest, median 0.26, largest 0.39
+raw pixels         5 shot: mean 0.666 | signs 0.060 examples 0.029 queries 0.052 all 0.084 | shares 50% 12% 38% | v = 0.00356 0.00087 0.03988 | same signs, 40 deals: lowest to highest, median 0.15, largest 0.28
+                   v_support, 1 shot minus 5 shots: 95% interval 0.00240 to 0.00274
+stroke directions  1 shot: mean 0.773 | signs 0.055 examples 0.069 queries 0.043 all 0.098 | shares 31% 50% 19% | v = 0.00299 0.00477 0.02739 | same signs, 40 deals: lowest to highest, median 0.30, largest 0.43
+stroke directions  5 shot: mean 0.919 | signs 0.034 examples 0.016 queries 0.030 all 0.049 | shares 50% 11% 39% | v = 0.00117 0.00026 0.01394 | same signs, 40 deals: lowest to highest, median 0.08, largest 0.18
+                   v_support, 1 shot minus 5 shots: 95% interval 0.00430 to 0.00473
+trained encoder    1 shot: mean 0.818 | signs 0.061 examples 0.056 queries 0.040 all 0.092 | shares 44% 37% 19% | v = 0.00376 0.00314 0.02375 | same signs, 40 deals: lowest to highest, median 0.25, largest 0.42
+trained encoder    5 shot: mean 0.935 | signs 0.035 examples 0.012 queries 0.027 all 0.046 | shares 58% 7% 35% | v = 0.00123 0.00014 0.01113 | same signs, 40 deals: lowest to highest, median 0.06, largest 0.15
+                   v_support, 1 shot minus 5 shots: 95% interval 0.00285 to 0.00316

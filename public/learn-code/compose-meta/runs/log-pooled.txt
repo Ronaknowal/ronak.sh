@@ -1,0 +1,6 @@
+one plain network for all 1,600 new festivals  1.87  1.43  1.18  1.00  2.32  2.08  1.85  1.56
+processor s 13.3
+pools of 1                                    0.60  0.98
+pools of 20                                   0.51  1.47
+one plain network for all 1,600 new festivals  1.18  1.85
+processor s 46.6

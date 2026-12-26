@@ -1,0 +1,665 @@
+{
+ "worlds": [
+  {
+   "seed": 0,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.44617310873480415,
+    "shelf, 40 plain starts": 1.8047251823700048,
+    "shelf, evenings grouped first": 0.4293062527720987
+   },
+   "plain starts at the true loss": 0,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 2.628570054631438,
+     "nearest past evening": 4.34863982426183,
+     "one bell from past evenings": 2.2757308908290086,
+     "groups of past evenings": 4.200448486490874,
+     "shelf, 40 plain starts": 3.459937366604105,
+     "shelf, evenings grouped first": 2.174618369183008,
+     "true shelf": 2.0844002517023617
+    },
+    "new 2": {
+     "average of past evenings": 2.3502782202314716,
+     "nearest past evening": 4.016130424208233,
+     "one bell from past evenings": 1.9343635573240432,
+     "groups of past evenings": 3.832617294651424,
+     "shelf, 40 plain starts": 2.5395741902049096,
+     "shelf, evenings grouped first": 0.42593100915390075,
+     "true shelf": 0.42755143421056396
+    },
+    "new 3": {
+     "average of past evenings": 2.0818259792986056,
+     "nearest past evening": 3.4671252455411894,
+     "one bell from past evenings": 1.6872343601936597,
+     "groups of past evenings": 3.189965480647934,
+     "shelf, 40 plain starts": 1.4955408767118576,
+     "shelf, evenings grouped first": 0.04958581396993675,
+     "true shelf": 1.3713438817510832e-10
+    },
+    "seen 1": {
+     "average of past evenings": 3.155129022524855,
+     "nearest past evening": 1.668010536411931,
+     "one bell from past evenings": 2.162233955797267,
+     "groups of past evenings": 1.081858970555015,
+     "shelf, 40 plain starts": 2.3538978783583118,
+     "shelf, evenings grouped first": 1.4531214341860865,
+     "true shelf": 1.4305739795139576
+    },
+    "seen 2": {
+     "average of past evenings": 3.457399341062592,
+     "nearest past evening": 0.46946151437990924,
+     "one bell from past evenings": 2.1718657735087734,
+     "groups of past evenings": 0.2990116549519619,
+     "shelf, 40 plain starts": 1.5868027066864006,
+     "shelf, evenings grouped first": 0.4651660798173803,
+     "true shelf": 0.423828327697229
+    },
+    "seen 3": {
+     "average of past evenings": 3.8235751413025874,
+     "nearest past evening": 0.2779941625281718,
+     "one bell from past evenings": 2.1961512680610262,
+     "groups of past evenings": 0.08928514536497374,
+     "shelf, 40 plain starts": 0.7180160938493674,
+     "shelf, evenings grouped first": 0.07044492756270355,
+     "true shelf": 0.00015282205337854848
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4300595254234285,
+    "shelf, 40 plain starts": 0.4171854713071674,
+    "shelf, evenings grouped first": 0.41756076991833696
+   },
+   "plain starts at the true loss": 1,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 3.171003950037795,
+     "nearest past evening": 4.265410010938431,
+     "one bell from past evenings": 3.18727763942445,
+     "groups of past evenings": 3.794095612603483,
+     "shelf, 40 plain starts": 2.6228143481199986,
+     "shelf, evenings grouped first": 2.611551886407483,
+     "true shelf": 2.5609647153757504
+    },
+    "new 2": {
+     "average of past evenings": 2.8056205745680667,
+     "nearest past evening": 3.7174487015013487,
+     "one bell from past evenings": 2.2775866576601715,
+     "groups of past evenings": 3.653164306577436,
+     "shelf, 40 plain starts": 1.2162792111599225,
+     "shelf, evenings grouped first": 1.2130329207732224,
+     "true shelf": 1.2509921861146545
+    },
+    "new 3": {
+     "average of past evenings": 2.8885765453318277,
+     "nearest past evening": 4.232875220787292,
+     "one bell from past evenings": 2.8242385012822937,
+     "groups of past evenings": 4.0670905404991515,
+     "shelf, 40 plain starts": 0.24038015822647074,
+     "shelf, evenings grouped first": 0.23536977170559462,
+     "true shelf": 0.23282967306733898
+    },
+    "seen 1": {
+     "average of past evenings": 3.214509751022665,
+     "nearest past evening": 3.498590453731917,
+     "one bell from past evenings": 3.0372762451777007,
+     "groups of past evenings": 2.541529347259603,
+     "shelf, 40 plain starts": 2.6829369520763664,
+     "shelf, evenings grouped first": 2.6835686929898745,
+     "true shelf": 2.6949027084971533
+    },
+    "seen 2": {
+     "average of past evenings": 3.150425455364177,
+     "nearest past evening": 1.6602424239484899,
+     "one bell from past evenings": 2.801474995182852,
+     "groups of past evenings": 1.100996405273607,
+     "shelf, 40 plain starts": 1.2645130947283123,
+     "shelf, evenings grouped first": 1.2661572710318438,
+     "true shelf": 1.2361738860898297
+    },
+    "seen 3": {
+     "average of past evenings": 3.5281436234174923,
+     "nearest past evening": 0.33565548159135583,
+     "one bell from past evenings": 2.9477361741782344,
+     "groups of past evenings": 0.0718240627134656,
+     "shelf, 40 plain starts": 0.06759498173683715,
+     "shelf, evenings grouped first": 0.06631647548963301,
+     "true shelf": 0.06908902315787578
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4380055170098448,
+    "shelf, 40 plain starts": 0.4277912723242271,
+    "shelf, evenings grouped first": 0.4280680724674394
+   },
+   "plain starts at the true loss": 1,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 3.0777528680815074,
+     "nearest past evening": 4.37640106495521,
+     "one bell from past evenings": 3.169693180744441,
+     "groups of past evenings": 4.218897779796968,
+     "shelf, 40 plain starts": 2.028730567437289,
+     "shelf, evenings grouped first": 2.037222932193744,
+     "true shelf": 2.025838841925975
+    },
+    "new 2": {
+     "average of past evenings": 2.8060075887305618,
+     "nearest past evening": 4.486756720760241,
+     "one bell from past evenings": 2.277312050994396,
+     "groups of past evenings": 4.5182581775267705,
+     "shelf, 40 plain starts": 0.33738930126780814,
+     "shelf, evenings grouped first": 0.34123138757264077,
+     "true shelf": 0.36125268931230164
+    },
+    "new 3": {
+     "average of past evenings": 3.1839759966364145,
+     "nearest past evening": 4.712056022915106,
+     "one bell from past evenings": 2.794820560001852,
+     "groups of past evenings": 4.555741194297963,
+     "shelf, 40 plain starts": 0.047208262471865166,
+     "shelf, evenings grouped first": 0.046860986659175576,
+     "true shelf": 8.72496861620875e-16
+    },
+    "seen 1": {
+     "average of past evenings": 3.6827906398211407,
+     "nearest past evening": 4.019771420816178,
+     "one bell from past evenings": 3.6432541719264435,
+     "groups of past evenings": 2.8804749103022127,
+     "shelf, 40 plain starts": 3.0663320433433596,
+     "shelf, evenings grouped first": 3.0649196317415814,
+     "true shelf": 3.0759704757925994
+    },
+    "seen 2": {
+     "average of past evenings": 3.826970827807229,
+     "nearest past evening": 2.718540392314733,
+     "one bell from past evenings": 3.36220855999211,
+     "groups of past evenings": 1.8418891696207083,
+     "shelf, 40 plain starts": 1.8501203790707124,
+     "shelf, evenings grouped first": 1.8498312316014724,
+     "true shelf": 1.8497212495672597
+    },
+    "seen 3": {
+     "average of past evenings": 3.9209854231260657,
+     "nearest past evening": 0.3096476193052987,
+     "one bell from past evenings": 3.002398039504822,
+     "groups of past evenings": 0.10344024186157497,
+     "shelf, 40 plain starts": 0.094156271896945,
+     "shelf, evenings grouped first": 0.09289341266973077,
+     "true shelf": 0.08083896523858428
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4463601392189,
+    "shelf, 40 plain starts": 0.4321596571652141,
+    "shelf, evenings grouped first": 0.4324591270932722
+   },
+   "plain starts at the true loss": 1,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 1.692864773098832,
+     "nearest past evening": 2.289289578683899,
+     "one bell from past evenings": 2.324579636429681,
+     "groups of past evenings": 2.104453042502812,
+     "shelf, 40 plain starts": 1.5037060701427178,
+     "shelf, evenings grouped first": 1.5018574190973275,
+     "true shelf": 1.5131279546921155
+    },
+    "new 2": {
+     "average of past evenings": 1.8047030092529455,
+     "nearest past evening": 2.4226940090805744,
+     "one bell from past evenings": 1.8836094847905205,
+     "groups of past evenings": 2.1214993512507268,
+     "shelf, 40 plain starts": 0.35116475079411225,
+     "shelf, evenings grouped first": 0.3497803050101254,
+     "true shelf": 0.2954268258912953
+    },
+    "new 3": {
+     "average of past evenings": 2.0725454944027097,
+     "nearest past evening": 2.991982587079201,
+     "one bell from past evenings": 1.9131366438785213,
+     "groups of past evenings": 2.6696811174126625,
+     "shelf, 40 plain starts": 0.11713301801262901,
+     "shelf, evenings grouped first": 0.11652912557269328,
+     "true shelf": 0.08845402769551058
+    },
+    "seen 1": {
+     "average of past evenings": 2.6030489519731392,
+     "nearest past evening": 1.7817156203413218,
+     "one bell from past evenings": 2.051482628832002,
+     "groups of past evenings": 1.410478778008596,
+     "shelf, 40 plain starts": 1.519438506033384,
+     "shelf, evenings grouped first": 1.5218011063953107,
+     "true shelf": 1.5095586150998719
+    },
+    "seen 2": {
+     "average of past evenings": 2.5741742933503917,
+     "nearest past evening": 0.49720028912026065,
+     "one bell from past evenings": 1.9856707534106477,
+     "groups of past evenings": 0.30583357961563556,
+     "shelf, 40 plain starts": 0.3035696198785767,
+     "shelf, evenings grouped first": 0.30497150073636015,
+     "true shelf": 0.29703360948480484
+    },
+    "seen 3": {
+     "average of past evenings": 2.8543808909651016,
+     "nearest past evening": 0.3034458886858234,
+     "one bell from past evenings": 2.0645646567555502,
+     "groups of past evenings": 0.08167129612182565,
+     "shelf, 40 plain starts": 0.07293386187967259,
+     "shelf, evenings grouped first": 0.07181985036373896,
+     "true shelf": 0.027472422721045043
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "groups": 13,
+   "past loss": {
+    "true shelf": 0.4742478457558778,
+    "shelf, 40 plain starts": 1.3188217367055333,
+    "shelf, evenings grouped first": 0.4754694824944225
+   },
+   "plain starts at the true loss": 0,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 2.125712850190759,
+     "nearest past evening": 2.4245169270113514,
+     "one bell from past evenings": 2.2304183628941763,
+     "groups of past evenings": 2.1811379477633177,
+     "shelf, 40 plain starts": 2.051613642796058,
+     "shelf, evenings grouped first": 1.6426991602861676,
+     "true shelf": 1.6026978853994964
+    },
+    "new 2": {
+     "average of past evenings": 2.3167679321824064,
+     "nearest past evening": 2.6959765654756316,
+     "one bell from past evenings": 1.9403750175206973,
+     "groups of past evenings": 2.618439394287065,
+     "shelf, 40 plain starts": 2.2715791724323475,
+     "shelf, evenings grouped first": 0.7535990403991911,
+     "true shelf": 0.7358387662603267
+    },
+    "new 3": {
+     "average of past evenings": 1.7996605984825136,
+     "nearest past evening": 2.936623996770983,
+     "one bell from past evenings": 1.5247587964111746,
+     "groups of past evenings": 2.980069787678619,
+     "shelf, 40 plain starts": 2.42259817001559,
+     "shelf, evenings grouped first": 0.0540795348350571,
+     "true shelf": 0.0220958799983289
+    },
+    "seen 1": {
+     "average of past evenings": 2.7413730530220874,
+     "nearest past evening": 2.0226777693042957,
+     "one bell from past evenings": 2.0735589146677462,
+     "groups of past evenings": 1.4092846488474382,
+     "shelf, 40 plain starts": 1.7536697677642914,
+     "shelf, evenings grouped first": 1.481487796959004,
+     "true shelf": 1.4695094462213942
+    },
+    "seen 2": {
+     "average of past evenings": 2.892344776202748,
+     "nearest past evening": 1.5786243157815776,
+     "one bell from past evenings": 2.1102044517244387,
+     "groups of past evenings": 1.0639055615505582,
+     "shelf, 40 plain starts": 1.634735091878116,
+     "shelf, evenings grouped first": 1.1147129302666594,
+     "true shelf": 1.1119227810562486
+    },
+    "seen 3": {
+     "average of past evenings": 3.204689510477551,
+     "nearest past evening": 0.3162337045096114,
+     "one bell from past evenings": 1.7125188931853885,
+     "groups of past evenings": 0.10229154454212862,
+     "shelf, 40 plain starts": 1.050333531279171,
+     "shelf, evenings grouped first": 0.0897854610816242,
+     "true shelf": 0.0861575337585067
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4218230259738678,
+    "shelf, 40 plain starts": 0.691185208782558,
+    "shelf, evenings grouped first": 0.5074198258846486
+   },
+   "plain starts at the true loss": 0,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 2.371015757208845,
+     "nearest past evening": 2.461985057308805,
+     "one bell from past evenings": 2.058846104392686,
+     "groups of past evenings": 1.947086184361403,
+     "shelf, 40 plain starts": 1.8782760844758601,
+     "shelf, evenings grouped first": 1.0485111790767845,
+     "true shelf": 1.0530386967058594
+    },
+    "new 2": {
+     "average of past evenings": 2.3213108459570364,
+     "nearest past evening": 2.4716158314291,
+     "one bell from past evenings": 2.4142683000316008,
+     "groups of past evenings": 2.30622358598935,
+     "shelf, 40 plain starts": 2.1598589051067214,
+     "shelf, evenings grouped first": 0.8862936790048309,
+     "true shelf": 0.7306766423886139
+    },
+    "new 3": {
+     "average of past evenings": 2.341449300597823,
+     "nearest past evening": 2.2855988767167,
+     "one bell from past evenings": 2.020932185107163,
+     "groups of past evenings": 2.3642219619575013,
+     "shelf, 40 plain starts": 2.1260523962758757,
+     "shelf, evenings grouped first": 0.20501362214753946,
+     "true shelf": 0.05403413214768232
+    },
+    "seen 1": {
+     "average of past evenings": 2.9272154378963635,
+     "nearest past evening": 2.5697160228894176,
+     "one bell from past evenings": 2.400790899167218,
+     "groups of past evenings": 1.7394535273872989,
+     "shelf, 40 plain starts": 1.9022636148348429,
+     "shelf, evenings grouped first": 1.7711195778608053,
+     "true shelf": 1.683770618840562
+    },
+    "seen 2": {
+     "average of past evenings": 2.3816958273470274,
+     "nearest past evening": 1.242820624066345,
+     "one bell from past evenings": 1.9772066908190102,
+     "groups of past evenings": 0.6168473772733825,
+     "shelf, 40 plain starts": 1.081034109238584,
+     "shelf, evenings grouped first": 0.7430890049650873,
+     "true shelf": 0.7103404766169059
+    },
+    "seen 3": {
+     "average of past evenings": 1.9648648995447453,
+     "nearest past evening": 0.27713668595837665,
+     "one bell from past evenings": 1.3488309181359084,
+     "groups of past evenings": 0.1601973831343872,
+     "shelf, 40 plain starts": 0.19192801242406562,
+     "shelf, evenings grouped first": 0.16127243946399172,
+     "true shelf": 0.028513011841893775
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4699515123895361,
+    "shelf, 40 plain starts": 0.6451083322835143,
+    "shelf, evenings grouped first": 0.4649760309628792
+   },
+   "plain starts at the true loss": 0,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 2.458370361188567,
+     "nearest past evening": 4.510362005040078,
+     "one bell from past evenings": 2.8503984305493857,
+     "groups of past evenings": 3.996429148838083,
+     "shelf, 40 plain starts": 2.313789615668216,
+     "shelf, evenings grouped first": 2.095462710482027,
+     "true shelf": 2.0896729280271376
+    },
+    "new 2": {
+     "average of past evenings": 2.6711850443198455,
+     "nearest past evening": 3.859762851838935,
+     "one bell from past evenings": 2.5173980520685935,
+     "groups of past evenings": 3.8663361176068367,
+     "shelf, 40 plain starts": 0.878389597981295,
+     "shelf, evenings grouped first": 0.24732812572063834,
+     "true shelf": 0.2148051981172726
+    },
+    "new 3": {
+     "average of past evenings": 1.7504601808221372,
+     "nearest past evening": 2.955281439021822,
+     "one bell from past evenings": 1.134421376145725,
+     "groups of past evenings": 2.9280287572292845,
+     "shelf, 40 plain starts": 0.52857128687807,
+     "shelf, evenings grouped first": 0.09785602719242166,
+     "true shelf": 1.94843290941922e-11
+    },
+    "seen 1": {
+     "average of past evenings": 2.969344612482133,
+     "nearest past evening": 2.659574155509549,
+     "one bell from past evenings": 2.3401655111470565,
+     "groups of past evenings": 1.8200498843571038,
+     "shelf, 40 plain starts": 1.977678033302267,
+     "shelf, evenings grouped first": 2.029939553066115,
+     "true shelf": 2.0225286904027775
+    },
+    "seen 2": {
+     "average of past evenings": 3.0611577938560703,
+     "nearest past evening": 0.7140153595155303,
+     "one bell from past evenings": 1.752101371131242,
+     "groups of past evenings": 0.48704549400168257,
+     "shelf, 40 plain starts": 0.5575373814039418,
+     "shelf, evenings grouped first": 0.47508968616621455,
+     "true shelf": 0.48285819271506375
+    },
+    "seen 3": {
+     "average of past evenings": 3.303704661575392,
+     "nearest past evening": 0.46599925516153873,
+     "one bell from past evenings": 1.1275995454725212,
+     "groups of past evenings": 0.2733984218741981,
+     "shelf, 40 plain starts": 0.49615127701770245,
+     "shelf, evenings grouped first": 0.26822229307203166,
+     "true shelf": 0.2730245044338249
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.45520076250356584,
+    "shelf, 40 plain starts": 0.44280788385829095,
+    "shelf, evenings grouped first": 1.3499861735472904
+   },
+   "plain starts at the true loss": 1,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 3.341848472377484,
+     "nearest past evening": 4.954179066869602,
+     "one bell from past evenings": 3.1837354540992377,
+     "groups of past evenings": 4.813135979465678,
+     "shelf, 40 plain starts": 2.010995548340881,
+     "shelf, evenings grouped first": 2.948422282766298,
+     "true shelf": 1.9156570916681086
+    },
+    "new 2": {
+     "average of past evenings": 2.0511702011378232,
+     "nearest past evening": 4.458235931851215,
+     "one bell from past evenings": 2.379400444559563,
+     "groups of past evenings": 4.5159171119343515,
+     "shelf, 40 plain starts": 1.0651192623597505,
+     "shelf, evenings grouped first": 2.1974725891746667,
+     "true shelf": 0.9831673106787263
+    },
+    "new 3": {
+     "average of past evenings": 2.11315708788705,
+     "nearest past evening": 3.3882034032335118,
+     "one bell from past evenings": 1.4499286515174696,
+     "groups of past evenings": 3.3251421972668163,
+     "shelf, 40 plain starts": 0.03441999458456543,
+     "shelf, evenings grouped first": 2.2757851426365225,
+     "true shelf": 0.004797449078024598
+    },
+    "seen 1": {
+     "average of past evenings": 2.806585992537632,
+     "nearest past evening": 2.0400114318429985,
+     "one bell from past evenings": 2.6868029668413445,
+     "groups of past evenings": 1.5783552826670715,
+     "shelf, 40 plain starts": 1.7747080532050663,
+     "shelf, evenings grouped first": 3.008277998524044,
+     "true shelf": 1.7895206781109305
+    },
+    "seen 2": {
+     "average of past evenings": 2.558019335476592,
+     "nearest past evening": 0.703814196547464,
+     "one bell from past evenings": 2.383680945532136,
+     "groups of past evenings": 0.5353649658777493,
+     "shelf, 40 plain starts": 0.6786245195181362,
+     "shelf, evenings grouped first": 1.7533332323435427,
+     "true shelf": 0.6893457068927672
+    },
+    "seen 3": {
+     "average of past evenings": 2.8784016463674504,
+     "nearest past evening": 0.3244376074908918,
+     "one bell from past evenings": 1.1882079610781517,
+     "groups of past evenings": 0.07732386562068091,
+     "shelf, 40 plain starts": 0.06281604006789412,
+     "shelf, evenings grouped first": 0.376261658669881,
+     "true shelf": 0.014546335030038472
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.4160676049828804,
+    "shelf, 40 plain starts": 2.3617812026840785,
+    "shelf, evenings grouped first": 1.26497435005507
+   },
+   "plain starts at the true loss": 0,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 4.130088125694029,
+     "nearest past evening": 3.785277403741515,
+     "one bell from past evenings": 3.4476472938263005,
+     "groups of past evenings": 3.4985316903485666,
+     "shelf, 40 plain starts": 4.128902711889192,
+     "shelf, evenings grouped first": 4.158755166456628,
+     "true shelf": 2.597764203432346
+    },
+    "new 2": {
+     "average of past evenings": 4.470805151803963,
+     "nearest past evening": 4.6030574420037444,
+     "one bell from past evenings": 3.1861760524781855,
+     "groups of past evenings": 4.330000183236254,
+     "shelf, 40 plain starts": 3.458455764844396,
+     "shelf, evenings grouped first": 3.066744993547648,
+     "true shelf": 1.3168786834679045
+    },
+    "new 3": {
+     "average of past evenings": 4.611367154991487,
+     "nearest past evening": 4.541909040154707,
+     "one bell from past evenings": 2.8446726078095357,
+     "groups of past evenings": 4.393709448401897,
+     "shelf, 40 plain starts": 4.731813069059952,
+     "shelf, evenings grouped first": 2.379235222633045,
+     "true shelf": 1.0649083723212813
+    },
+    "seen 1": {
+     "average of past evenings": 2.8416769134381425,
+     "nearest past evening": 2.2914320636296126,
+     "one bell from past evenings": 2.4849278201016465,
+     "groups of past evenings": 1.6278729720642562,
+     "shelf, 40 plain starts": 2.1300902796705192,
+     "shelf, evenings grouped first": 1.806917772716349,
+     "true shelf": 1.72990245977037
+    },
+    "seen 2": {
+     "average of past evenings": 2.826993714011618,
+     "nearest past evening": 1.4837615835211069,
+     "one bell from past evenings": 2.2290989212156864,
+     "groups of past evenings": 1.0779287543053782,
+     "shelf, 40 plain starts": 1.8956460331638585,
+     "shelf, evenings grouped first": 1.7273474563990072,
+     "true shelf": 1.397408346085116
+    },
+    "seen 3": {
+     "average of past evenings": 2.9172560173859203,
+     "nearest past evening": 1.4227464100935354,
+     "one bell from past evenings": 2.095949747951769,
+     "groups of past evenings": 1.0273894623344928,
+     "shelf, 40 plain starts": 2.367430678935428,
+     "shelf, evenings grouped first": 2.358402345963133,
+     "true shelf": 1.1770106990429683
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "groups": 12,
+   "past loss": {
+    "true shelf": 0.448060297233148,
+    "shelf, 40 plain starts": 0.42916858502340494,
+    "shelf, evenings grouped first": 0.4295331304821032
+   },
+   "plain starts at the true loss": 1,
+   "miss": {
+    "new 1": {
+     "average of past evenings": 3.076094723975779,
+     "nearest past evening": 3.4088125993074794,
+     "one bell from past evenings": 2.904626398872574,
+     "groups of past evenings": 2.723875977810889,
+     "shelf, 40 plain starts": 2.1412613921902377,
+     "shelf, evenings grouped first": 2.144359824247139,
+     "true shelf": 2.1293493499114473
+    },
+    "new 2": {
+     "average of past evenings": 2.8929937718057652,
+     "nearest past evening": 2.493709785786998,
+     "one bell from past evenings": 1.58509916106441,
+     "groups of past evenings": 2.3204684598275707,
+     "shelf, 40 plain starts": 0.42907316636650106,
+     "shelf, evenings grouped first": 0.43671602688675365,
+     "true shelf": 0.42653127433739796
+    },
+    "new 3": {
+     "average of past evenings": 3.3478685885012958,
+     "nearest past evening": 2.3825109575375283,
+     "one bell from past evenings": 0.8493980560588708,
+     "groups of past evenings": 2.3066185605682614,
+     "shelf, 40 plain starts": 0.061998195850996536,
+     "shelf, evenings grouped first": 0.055593452204357116,
+     "true shelf": 3.553302493917354e-05
+    },
+    "seen 1": {
+     "average of past evenings": 2.9466688544038537,
+     "nearest past evening": 3.0279898833535825,
+     "one bell from past evenings": 2.3457825929403953,
+     "groups of past evenings": 2.0958036076613373,
+     "shelf, 40 plain starts": 2.187541232699236,
+     "shelf, evenings grouped first": 2.1910879528607095,
+     "true shelf": 2.15865195303564
+    },
+    "seen 2": {
+     "average of past evenings": 2.8568918371208256,
+     "nearest past evening": 0.2847949176173937,
+     "one bell from past evenings": 1.4736694672777733,
+     "groups of past evenings": 0.08162314202389545,
+     "shelf, 40 plain starts": 0.1875632235455104,
+     "shelf, evenings grouped first": 0.18484395643772364,
+     "true shelf": 0.18607428259509473
+    },
+    "seen 3": {
+     "average of past evenings": 2.8527185755327693,
+     "nearest past evening": 0.2890466156250026,
+     "one bell from past evenings": 0.7772585838174145,
+     "groups of past evenings": 0.08759657712026218,
+     "shelf, 40 plain starts": 0.04990064925664657,
+     "shelf, evenings grouped first": 0.04872605814765619,
+     "true shelf": 0.0003020985161164363
+    }
+   }
+  }
+ ],
+ "processor seconds": 10.7
+}

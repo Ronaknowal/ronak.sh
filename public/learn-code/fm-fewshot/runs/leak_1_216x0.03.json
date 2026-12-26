@@ -1,0 +1,26 @@
+{
+ "clean": {
+  "ask_printed": 0.4444,
+  "ask_fresh": 0.44,
+  "line_printed_4": 0.7184,
+  "line_fresh_4": 0.7192,
+  "added_printed_4": 0.6134,
+  "added_fresh_4": 0.6167,
+  "line_printed_20": 0.849,
+  "line_fresh_20": 0.8544,
+  "added_printed_20": 0.7703,
+  "added_fresh_20": 0.7862
+ },
+ "rule": {
+  "ask_printed": 0.9306,
+  "ask_fresh": 0.915,
+  "line_printed_4": 0.7901,
+  "line_fresh_4": 0.7817,
+  "added_printed_4": 0.8781,
+  "added_fresh_4": 0.8617,
+  "line_printed_20": 0.8831,
+  "line_fresh_20": 0.8762,
+  "added_printed_20": 0.9172,
+  "added_fresh_20": 0.8856
+ }
+}

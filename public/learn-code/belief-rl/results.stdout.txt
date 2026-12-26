@@ -1,0 +1,16 @@
+runs that find the best plan (17.0 of 18), 95% interval; runs with exactly 16.0 (the list); lowest to highest; mean
+recurrent  bonus 0.3   19 of 20 (0.76 to 0.99)   exactly 16.0:  0   16.8 to 17.0   mean 16.99
+recurrent  bonus 0.03   0 of 20 (0.00 to 0.16)   exactly 16.0:  8   12.0 to 16.6   mean 15.37
+foretell   bonus 0.3   20 of 20 (0.84 to 1.00)   exactly 16.0:  0   17.0 to 17.0   mean 17.00
+foretell   bonus 0.03   3 of 20 (0.05 to 0.36)   exactly 16.0: 11   14.8 to 17.0   mean 16.01
+exact      bonus 0.3   20 of 20 (0.84 to 1.00)   exactly 16.0:  0   17.0 to 17.0   mean 17.00
+exact      bonus 0.03  13 of 20 (0.43 to 0.82)   exactly 16.0:  6   15.8 to 17.0   mean 16.64
+forgets    bonus 0.3    0 of 20 (0.00 to 0.16)   exactly 16.0:  0   15.0 to 15.0   mean 15.00
+forgets    bonus 0.03   0 of 20 (0.00 to 0.16)   exactly 16.0:  0   11.4 to 15.0   mean 12.00
+
+beliefs, door 1 before the first walk: runs in the range fixed beforehand
+all moments        within .05 of .4: 20   below .35:  0   0.384 to 0.410
+late moments only  within .05 of .4:  3   below .35: 17   0.303 to 0.362
+list, next door    within .05 of .4: 20   below .35:  0   0.390 to 0.417
+list, whole week   within .05 of .4:  0   below .35: 20   0.269 to 0.291
+all moments: largest error at most .05 in 20 of 20 runs

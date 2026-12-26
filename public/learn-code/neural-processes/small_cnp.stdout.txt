@@ -1,0 +1,2 @@
+3 readings: log score of the CNP -1.68, exact -1.26; miss at the readings themselves 0.69 degrees
+10 readings: log score of the CNP -1.43, exact -0.42; miss at the readings themselves 0.87 degrees

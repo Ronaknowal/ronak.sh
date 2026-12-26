@@ -1,0 +1,35 @@
+One photo of each packet, noise 30 g. Typical miss in grams.
+average of all scales             46.9
+the examples alone                24.5
+pull to the average, best trust   21.3   trust 0.842 (zero), 0.667 (stretch)
+
+look's share   perfect plain model   look as start, then the best trust
+   0.00             46.9                  21.3
+   0.25             40.6                  20.5
+   0.50             33.2                  19.2
+   0.75             23.5                  16.5
+   0.90             14.8                  12.4
+   1.00              0.0                   0.0
+
+A perfect plain model wins from this share of the look on:
+   1 photo(s) of each packet: 0.727 against the examples alone, 0.794 against the best pull
+   2 photo(s) of each packet: 0.864 against the examples alone, 0.883 against the best pull
+   5 photo(s) of each packet: 0.945 against the examples alone, 0.949 against the best pull
+
+Four photos of each packet of a past scale; one is the example, three are the judge.
+rule                         score in training   on new photos of past scales
+honest use, best trust            25.55                21.28
+stored mean                        7.07                12.25
+stored mean, share -1/3             0.00                18.26
+stored mean, best share with fresh photos: +0.200, miss 10.95
+
+Imagined scales of size tau: the share that training prefers for a stored mean
+  tau    zero   stretch
+ 0.00  -0.333  -0.333
+ 0.22  +0.008  -0.181
+ 0.30  +0.187  -0.075
+ 0.35  +0.287  -0.005
+ 0.60  +0.625  +0.320
+ 1.00  +0.836  +0.636
+ 2.00  +0.955  +0.886
+ 3.00  +0.979  +0.947

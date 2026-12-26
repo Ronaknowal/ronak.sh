@@ -1,0 +1,6 @@
+start          largest gap so far 1.4e-10
+T, walk        largest gap so far 1.4e-10
+T, local full  largest gap so far 1.4e-10
+step, walk     largest gap so far 1.4e-10
+step, local    largest gap so far 1.4e-10
+fixed layers unchanged by a walk: yes

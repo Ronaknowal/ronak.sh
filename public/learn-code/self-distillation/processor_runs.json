@@ -1,0 +1,83 @@
+{
+"note": "Partly finished on a processor, stopped, and run again in full on the graphics card. Used in no table.",
+"labels alone, final": {
+"town11_labels alone, 1 photograph": {
+"few": 0.6754111111111111
+},
+"town12_labels alone, 1 photograph": {
+"few": 0.6711555555555555
+},
+"town13_labels alone, 1 photograph": {
+"few": 0.6865222222222224
+},
+"town14_labels alone, 1 photograph": {
+"few": 0.6814666666666667
+}
+},
+"labels alone, search": {
+"labels photographs 1 rate 0.0003 steps 75": [
+0.6725,
+0.6666
+],
+"labels photographs 1 rate 0.0003 steps 150": [
+0.679,
+0.6696
+],
+"labels photographs 1 rate 0.0003 steps 300": [
+0.6794,
+0.6705
+],
+"labels photographs 1 rate 0.0003 steps 600": [
+0.6801,
+0.6725
+],
+"labels photographs 1 rate 0.001 steps 75": [
+0.6794,
+0.6715
+],
+"labels photographs 1 rate 0.001 steps 150": [
+0.6798,
+0.6706
+],
+"labels photographs 1 rate 0.001 steps 300": [
+0.6808,
+0.6708
+],
+"labels photographs 1 rate 0.001 steps 600": [
+0.6803,
+0.6702
+],
+"labels photographs 1 rate 0.003 steps 75": [
+0.6801,
+0.674
+],
+"labels photographs 1 rate 0.003 steps 150": [
+0.6804,
+0.6745
+],
+"labels photographs 1 rate 0.003 steps 300": [
+0.6801,
+0.6745
+],
+"labels photographs 1 rate 0.003 steps 600": [
+0.6807,
+0.6747
+],
+"labels photographs 1 rate 0.01 steps 75": [
+0.6613,
+0.6625
+],
+"labels photographs 1 rate 0.01 steps 150": [
+0.6613,
+0.6627
+],
+"labels photographs 1 rate 0.01 steps 300": [
+0.6624,
+0.6633
+],
+"labels photographs 1 rate 0.01 steps 600": [
+0.6634,
+0.6628
+]
+}
+}

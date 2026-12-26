@@ -1,0 +1,9 @@
+restarts that fit, of 40 [] annealed [np.int64(7), np.int64(0), np.int64(4), np.int64(20), np.int64(2), np.int64(16), np.int64(11), np.int64(2), np.int64(10), np.int64(26)]
+where, readings | nearest evening, list of seen pairs, bell, learned shelf, true shelf, average   (median over 12 worlds)
+seen pairs 1 [2.32 1.74 2.61 2.06 1.92 2.82] worst shelf 3.09
+seen pairs 2 [0.89 0.55 2.46 0.88 0.69 2.95] worst shelf 1.89
+seen pairs 3 [0.44 0.16 2.19 0.32 0.14 3.1 ] worst shelf 1.23
+new pairs 1 [4.38 4.07 3.05 2.33 2.08 3.02] worst shelf 4.17
+new pairs 2 [4.03 3.73 3.05 2.32 0.8  2.88] worst shelf 3.94
+new pairs 3 [4.17 4.11 3.21 1.98 0.09 2.83] worst shelf 4.53
+processor s 14.3

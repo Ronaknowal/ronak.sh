@@ -1,0 +1,6 @@
+goats, mean slope at the peg: -0.400
+network, moving the start a hair: -0.08094
+network,  1 rounds:               0.07421
+network,  2 rounds:               -0.06766
+network,  5 rounds:               -0.08149
+network, 20 rounds:               -0.08094

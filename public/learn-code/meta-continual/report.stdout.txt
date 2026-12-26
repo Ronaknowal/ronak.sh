@@ -1,0 +1,158 @@
+PART A: way of seeing fixed, at home. 8 worlds, 60 seasons each. Share right in December, chance .100
+
+  equal deliveries
+                                 steps     steps_w  unit_steps unit_steps_      replay    averages      spread         two         jar    together
+  raw bands                      0.382       0.382       0.441       0.441           -       0.497       0.857       0.555       0.595       0.724
+  raw bands, evened out          0.545       0.545       0.729       0.729           -       0.855       0.859       0.839       0.817       0.789
+  untrained network              0.280       0.280       0.443       0.443           -       0.480       0.749       0.514       0.552       0.642
+  ordinary network               0.346       0.346       0.850       0.850       0.812       0.880       0.909       0.885       0.880       0.900
+  network for averages           0.328       0.328       0.905       0.905           -       0.935       0.932       0.924       0.915       0.922
+  OML network                    0.770       0.770       0.867       0.867       0.860       0.892       0.909       0.883       0.877       0.892
+
+  unequal deliveries
+                                 steps     steps_w  unit_steps unit_steps_      replay    averages      spread         two         jar    together
+  raw bands                      0.346       0.370       0.371       0.434           -       0.491       0.843       0.545       0.573       0.684
+  raw bands, evened out          0.491       0.536       0.502       0.728           -       0.841       0.843       0.818       0.799       0.748
+  untrained network              0.231       0.257       0.382       0.427           -       0.475       0.724       0.504       0.535       0.613
+  ordinary network               0.273       0.351       0.527       0.846       0.812       0.873       0.902       0.877       0.866       0.870
+  network for averages           0.318       0.339       0.532       0.896           -       0.927       0.924       0.913       0.901       0.898
+  OML network                    0.691       0.759       0.749       0.863       0.861       0.881       0.896       0.871       0.860       0.877
+
+  two looks under one name
+                                 steps     steps_w  unit_steps unit_steps_      replay    averages      spread         two         jar    together
+  raw bands                      0.267       0.267       0.280       0.280           -       0.303       0.484       0.380       0.444       0.440
+  raw bands, evened out          0.361       0.361       0.404       0.404           -       0.455       0.486       0.731       0.699       0.460
+  untrained network              0.203       0.203       0.297       0.297           -       0.305       0.504       0.363       0.409       0.448
+  ordinary network               0.256       0.256       0.431       0.431       0.494       0.479       0.756       0.774       0.778       0.649
+  network for averages           0.246       0.246       0.445       0.445           -       0.503       0.739       0.864       0.842       0.739
+  OML network                    0.592       0.592       0.666       0.666       0.679       0.684       0.780       0.785       0.776       0.774
+
+  settings used (found on world 4190):
+    raw   equal    steps [0.03]; steps_w [0.15]; unit_steps [3e-05]; unit_steps_w [0.00015000000000000001]; averages ['unit']; spread ['asis', 0.03, 100]; two ['unit']; jar ['unit']; together ['asis', 1]
+    raw   unequal  steps [0.03]; steps_w [0.15]; unit_steps [0.03]; unit_steps_w [0.015]; averages ['unit']; spread ['asis', 0.1, 100]; two ['unit']; jar ['unit']; together ['unit', 1]
+    raw   two      steps [0.01]; steps_w [0.05]; unit_steps [0.01]; unit_steps_w [0.05]; averages ['asis']; spread ['asis', 0.03, 100]; two ['unit']; jar ['unit']; together ['asis', 1]
+    even  equal    steps [0.03]; steps_w [0.15]; unit_steps [0.001]; unit_steps_w [0.005]; averages ['asis']; spread ['asis', 3, 30]; two ['asis']; jar ['asis']; together ['asis', 0.3]
+    even  unequal  steps [0.1]; steps_w [0.15]; unit_steps [0.1]; unit_steps_w [0.00015000000000000001]; averages ['asis']; spread ['asis', 3, 10]; two ['asis']; jar ['asis']; together ['asis', 1]
+    even  two      steps [0.03]; steps_w [0.15]; unit_steps [0.01]; unit_steps_w [0.05]; averages ['asis']; spread ['asis', 3, 0]; two ['asis']; jar ['asis']; together ['asis', 0.3]
+    none  equal    steps [0.01]; steps_w [0.05]; unit_steps [0.003]; unit_steps_w [0.015]; averages ['unit']; spread ['asis', 0.01, 100]; two ['unit']; jar ['unit']; together ['unit', 1]
+    none  unequal  steps [0.03]; steps_w [0.15]; unit_steps [0.1]; unit_steps_w [0.015]; averages ['unit']; spread ['asis', 0.03, 30]; two ['unit']; jar ['unit']; together ['unit', 1]
+    none  two      steps [0.01]; steps_w [0.05]; unit_steps [0.03]; unit_steps_w [0.15]; averages ['asis']; spread ['asis', 0.003, 100]; two ['unit']; jar ['unit']; together ['unit', 1]
+    pre   equal    steps [0.003]; steps_w [0.015]; unit_steps [0.0003]; unit_steps_w [0.0014999999999999998]; replay ['unit', 0.3]; averages ['unit']; spread ['unit', 0.3, 1000]; two ['asis']; jar ['asis']; together ['asis', 1]
+    pre   unequal  steps [0.003]; steps_w [0.05]; unit_steps [0.03]; unit_steps_w [0.0014999999999999998]; replay ['unit', 0.3]; averages ['unit']; spread ['unit', 0.3, 100]; two ['asis']; jar ['asis']; together ['asis', 1]
+    pre   two      steps [0.003]; steps_w [0.015]; unit_steps [0.01]; unit_steps_w [0.05]; replay ['unit', 0.3]; averages ['unit']; spread ['unit', 0.001, 100]; two ['asis']; jar ['asis']; together ['asis', 1]
+    mean  equal    steps [0.003]; steps_w [0.015]; unit_steps [0.0003]; unit_steps_w [0.0014999999999999998]; averages ['asis']; spread ['asis', 3, 0]; two ['asis']; jar ['asis']; together ['unit', 0.3]
+    mean  unequal  steps [0.03]; steps_w [0.05]; unit_steps [0.03]; unit_steps_w [0.005]; averages ['asis']; spread ['asis', 3, 10000]; two ['asis']; jar ['asis']; together ['unit', 1]
+    mean  two      steps [0.003]; steps_w [0.015]; unit_steps [0.01]; unit_steps_w [0.05]; averages ['unit']; spread ['unit', 0.01, 100]; two ['asis']; jar ['asis']; together ['unit', 1]
+    oml   equal    steps [0.03]; steps_w [0.15]; unit_steps [0.003]; unit_steps_w [0.015]; replay ['unit', 0.3]; averages ['asis']; spread ['asis', 0.1, 100]; two ['asis']; jar ['asis']; together ['unit', 0.1]
+    oml   unequal  steps [0.1]; steps_w [0.15]; unit_steps [0.1]; unit_steps_w [0.0014999999999999998]; replay ['unit', 0.3]; averages ['unit']; spread ['unit', 0.3, 1000]; two ['unit']; jar ['unit']; together ['unit', 1]
+    oml   two      steps [0.03]; steps_w [0.15]; unit_steps [0.03]; unit_steps_w [0.15]; replay ['unit', 1]; averages ['unit']; spread ['unit', 0.01, 100]; two ['unit']; jar ['asis']; together ['unit', 1]
+
+  score tables, equal deliveries: December, right after, change
+    ordinary network   plain steps    0.346  0.598  -0.280
+    ordinary network   centred steps  0.850  0.918  -0.076
+    ordinary network   averages       0.880  0.933  -0.059
+    OML network        plain steps    0.770  0.937  -0.185
+    OML network        centred steps  0.867  0.932  -0.072
+    OML network        averages       0.892  0.939  -0.053
+
+SUCCESS LINES, part A
+  1  OML minus ordinary network, plain steps, equal
+      0.770 against 0.346: difference +0.424, interval +0.389 to +0.460 (above 0); ahead in 8 of 8 worlds
+  2  ordinary network, centred steps, minus OML plain steps, equal (needs above -.03)
+      0.850 against 0.770: difference +0.079, interval +0.028 to +0.131 (above -0.03); ahead in 7 of 8 worlds
+  3  ordinary network, unequal: centred weighted minus centred unweighted
+      0.846 against 0.527: difference +0.320, interval +0.264 to +0.375 (above 0); ahead in 8 of 8 worlds
+  3  ordinary network, centred weighted: unequal minus equal (needs above -.03)
+      0.846 against 0.850: difference -0.004, interval -0.011 to +0.004 (above -0.03); ahead in 4 of 8 worlds
+     ordinary network, centred unweighted: unequal minus equal
+      0.527 against 0.850: difference -0.323, interval -0.374 to -0.272 (below 0); ahead in 0 of 8 worlds
+  a  unequal: centred weighted (ordinary) minus OML plain steps
+      0.846 against 0.691: difference +0.155, interval +0.108 to +0.202 (above 0); ahead in 8 of 8 worlds
+  a  unequal: centred weighted (ordinary) minus OML weighted steps
+      0.846 against 0.759: difference +0.087, interval +0.031 to +0.144 (above 0); ahead in 7 of 8 worlds
+     unequal: OML weighted minus OML plain steps
+      0.759 against 0.691: difference +0.068, interval +0.057 to +0.078 (above 0); ahead in 8 of 8 worlds
+  4  OML network: averages minus plain steps, equal
+      0.892 against 0.770: difference +0.121, interval +0.107 to +0.135 (above 0); ahead in 8 of 8 worlds
+  b  equal: best learner on OML (averages with spread) minus best on the ordinary network (averages with spread), both chosen on world 4190
+      0.909 against 0.909: difference -0.000, interval -0.012 to +0.011 (holds 0); ahead in 3 of 8 worlds
+  b  two: best learner on OML (averages with spread) minus best on the ordinary network (every jar kept), both chosen on world 4190
+      0.780 against 0.778: difference +0.003, interval -0.018 to +0.023 (holds 0); ahead in 3 of 8 worlds
+  d  two looks, ordinary network: two averages minus one average
+      0.774 against 0.479: difference +0.295, interval +0.230 to +0.359 (above 0); ahead in 8 of 8 worlds
+  d  two looks, raw bands: two averages minus one average
+      0.380 against 0.303: difference +0.078, interval +0.036 to +0.119 (above 0); ahead in 7 of 8 worlds
+     two looks, ordinary network: averages with spread minus one average
+      0.756 against 0.479: difference +0.277, interval +0.211 to +0.343 (above 0); ahead in 8 of 8 worlds
+     two looks: OML plain steps minus ordinary network, one average
+      0.592 against 0.479: difference +0.113, interval +0.093 to +0.133 (above 0); ahead in 8 of 8 worlds
+     two looks: ordinary network, two averages, minus OML plain steps
+      0.774 against 0.592: difference +0.182, interval +0.118 to +0.246 (above 0); ahead in 8 of 8 worlds
+     equal: averages, ordinary network minus raw bands
+      0.880 against 0.497: difference +0.382, interval +0.358 to +0.407 (above 0); ahead in 8 of 8 worlds
+     equal: plain steps, ordinary network minus raw bands
+      0.346 against 0.382: difference -0.036, interval -0.066 to -0.006 (below 0); ahead in 1 of 8 worlds
+     equal: averages with spread, ordinary network minus raw bands
+      0.909 against 0.857: difference +0.052, interval +0.017 to +0.087 (above 0); ahead in 8 of 8 worlds
+     equal: averages, network for averages minus OML network
+      0.935 against 0.892: difference +0.044, interval +0.028 to +0.059 (above 0); ahead in 8 of 8 worlds
+     equal: averages, OML network minus ordinary network
+      0.892 against 0.880: difference +0.012, interval -0.013 to +0.037 (holds 0); ahead in 5 of 8 worlds
+
+PART B: the whole network learns, or sums on a fixed way of seeing. 8 worlds, 20 seasons each for each region
+                                               stored   home: December  after  change | abroad: December  after  change   settings home; abroad
+  plain steps                                      0         0.599  0.798  -0.221  |         0.313  0.825  -0.569   [1, 0.03]; [1, 0.03]
+  replay, 10 jars, random                        250         0.642  0.954  -0.347  |         0.531  0.931  -0.445   [40, 0.1]; [40, 0.03]
+  replay, 10 jars, dealt evenly, 150 slopes      250         0.729  0.905  -0.196  |         0.500  0.733  -0.259   [15, 0.1]; [15, 0.1]
+  replay, 10 jars, dealt evenly, best rounds     250         0.732  0.932  -0.222  |         0.622  0.866  -0.272   [40, 0.1]; [40, 0.03]
+  replay, 22 jars, dealt evenly                  550         0.795  0.919  -0.139  |         0.647  0.817  -0.189   [40, 0.1]; [40, 0.1]
+  replay on the last layer only, 10 jars         250         0.811  0.923  -0.124  |         0.591  0.803  -0.235   [15, 0.3]; [40, 1]
+  single steps with pull back, 150 slopes        250         0.735  0.899  -0.183  |         0.596  0.801  -0.228   [15, 0.03]; [15, 0.03]
+  single steps without pull, 150 slopes          250         0.730  0.927  -0.219  |         0.575  0.818  -0.271   [15, 0.03]; [15, 0.03]
+  all at once (reference)                       1250         0.847       -       -  |         0.808       -       -   0.3; 0.1
+  averages, raw bands                            250         0.502  0.663  -0.179  |         0.545  0.695  -0.167   ['unit']; ['asis']
+  averages with spread, raw bands                550         0.855  0.917  -0.069  |         0.896  0.939  -0.048   ['asis', 0.1, 100]; ['asis', 0.1, 0]
+  two averages, raw bands                        500         0.560       -       -  |         0.572       -       -   ['unit']; ['unit']
+  every jar kept, raw bands                     1250         0.593       -       -  |         0.644       -       -   ['unit']; ['asis']
+  averages, ordinary network                     650         0.878  0.931  -0.059  |         0.706  0.817  -0.124   ['asis']; ['unit']
+  averages with spread, ordinary network        2730         0.907  0.949  -0.047  |         0.884  0.933  -0.054   ['unit', 0.3, 100]; ['unit', 0.3, 0]
+  two averages, ordinary network                1300         0.882       -       -  |         0.746       -       -   ['asis']; ['unit']
+  every jar kept, ordinary network              3250         0.879       -       -  |         0.767       -       -   ['asis']; ['unit']
+
+SUCCESS LINES, part B
+  c  abroad: averages with spread on raw bands (550 numbers) minus replay with 22 jars (550)
+      0.896 against 0.647: difference +0.249, interval +0.108 to +0.391 (above 0); ahead in 8 of 8 worlds
+  5  abroad: replay with 22 jars minus averages on the ordinary network
+      0.647 against 0.706: difference -0.059, interval -0.165 to +0.047 (holds 0); ahead in 3 of 8 worlds
+  e  abroad: replay with 10 jars, dealt evenly minus random (each at its best rounds)
+      0.622 against 0.531: difference +0.091, interval +0.067 to +0.115 (above 0); ahead in 8 of 8 worlds
+  6  abroad: pull minus single steps, 150 slopes each
+      0.596 against 0.575: difference +0.021, interval -0.039 to +0.080 (holds 0); ahead in 3 of 8 worlds
+     abroad: pull minus replay dealt evenly, 150 slopes each
+      0.596 against 0.500: difference +0.096, interval +0.039 to +0.152 (above 0); ahead in 7 of 8 worlds
+     abroad: replay on the last layer only minus replay on the whole network, 10 jars, each at its best rounds
+      0.591 against 0.622: difference -0.031, interval -0.093 to +0.031 (holds 0); ahead in 2 of 8 worlds
+     abroad: averages with spread, ordinary network minus raw bands
+      0.884 against 0.896: difference -0.012, interval -0.045 to +0.022 (holds 0); ahead in 3 of 8 worlds
+     abroad: averages with spread on raw bands minus every jar kept on raw bands
+      0.896 against 0.644: difference +0.252, interval +0.218 to +0.286 (above 0); ahead in 8 of 8 worlds
+     abroad: averages with spread on raw bands minus all at once
+      0.896 against 0.808: difference +0.088, interval +0.038 to +0.138 (above 0); ahead in 8 of 8 worlds
+  c  home: averages with spread on raw bands (550 numbers) minus replay with 22 jars (550)
+      0.855 against 0.795: difference +0.060, interval +0.042 to +0.079 (above 0); ahead in 8 of 8 worlds
+  5  home: replay with 22 jars minus averages on the ordinary network
+      0.795 against 0.878: difference -0.084, interval -0.115 to -0.052 (below 0); ahead in 0 of 8 worlds
+  e  home: replay with 10 jars, dealt evenly minus random (each at its best rounds)
+      0.732 against 0.642: difference +0.089, interval +0.061 to +0.118 (above 0); ahead in 8 of 8 worlds
+  6  home: pull minus single steps, 150 slopes each
+      0.735 against 0.730: difference +0.004, interval -0.006 to +0.014 (holds 0); ahead in 5 of 8 worlds
+     home: pull minus replay dealt evenly, 150 slopes each
+      0.735 against 0.729: difference +0.006, interval -0.002 to +0.014 (holds 0); ahead in 5 of 8 worlds
+     home: replay on the last layer only minus replay on the whole network, 10 jars, each at its best rounds
+      0.811 against 0.732: difference +0.079, interval +0.060 to +0.099 (above 0); ahead in 8 of 8 worlds
+     home: averages with spread, ordinary network minus raw bands
+      0.907 against 0.855: difference +0.052, interval +0.015 to +0.088 (above 0); ahead in 8 of 8 worlds
+     home: averages with spread on raw bands minus every jar kept on raw bands
+      0.855 against 0.593: difference +0.262, interval +0.235 to +0.289 (above 0); ahead in 8 of 8 worlds
+     home: averages with spread on raw bands minus all at once
+      0.855 against 0.847: difference +0.008, interval -0.002 to +0.019 (holds 0); ahead in 7 of 8 worlds

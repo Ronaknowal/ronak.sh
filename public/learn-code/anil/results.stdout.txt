@@ -1,0 +1,132 @@
+== same clock, 600 new pools, ten runs
+               no step  one step  ten steps  head solved   (most errors above 25 in one cell: 5 of 6000)
+maml           0.547    0.272     0.205      0.855     runs, one step: 0.283 0.265 0.265 0.267 0.285 0.258 0.265 0.287 0.272 0.272   steps x0.01
+anil           0.540    0.277     0.191      0.661     runs, one step: 0.278 0.275 0.274 0.274 0.286 0.275 0.278 0.281 0.279 0.273   steps x0.03
+head           0.539    0.276     0.192      0.697     runs, one step: 0.277 0.275 0.274 0.274 0.283 0.273 0.276 0.276 0.277 0.273   steps x0.1
+block          0.546    0.264     0.200      1.160     runs, one step: 0.295 0.249 0.290 0.250 0.261 0.246 0.261 0.284 0.262 0.244   steps x0.03
+blockpos       0.547    0.265     0.198      1.093     runs, one step: 0.291 0.247 0.301 0.249 0.260 0.249 0.259 0.281 0.263 0.247   steps x0.03
+sgd            0.546    0.247     0.202      0.923     runs, one step: 0.256 0.238 0.256 0.240 0.257 0.235 0.248 0.261 0.246 0.237   steps x0.03
+  at first step .03: maml      0.275  0.228
+  at first step .03: anil      0.277  0.191
+  at first step .03: head      0.276  0.192
+  at first step .03: block     0.264  0.200
+  at first step .03: blockpos  0.265  0.198
+  at first step .03: sgd       0.247  0.202
+ridge          one solve 0.263   runs 0.253 0.260 0.270 0.251 0.300 0.268 0.250 0.280 0.247 0.252
+joint          0.546    0.437     0.362
+curves 500       0.162   runs 0.131 to 0.204
+average 500      0.532
+curves 100000    0.081   runs 0.078 to 0.086
+average 100000   0.529
+knows the rule   0.069, median 0.00000
+  one step(s): anil - head: over runs 0.001 (0.000 to 0.002), over pools 0.001 (0.000 to 0.002), runs above 0: 8 of 10
+  one step(s): head - block: over runs 0.012 (-0.001 to 0.025), over pools 0.012 (0.007 to 0.016), runs above 0: 7 of 10
+  one step(s): anil - block: over runs 0.013 (0.000 to 0.026), over pools 0.013 (0.009 to 0.017), runs above 0: 7 of 10
+  one step(s): block - sgd: over runs 0.017 (0.009 to 0.025), over pools 0.017 (0.014 to 0.020), runs above 0: 10 of 10
+  one step(s): blockpos - block: over runs 0.000 (-0.003 to 0.004), over pools 0.000 (-0.001 to 0.001), runs above 0: 4 of 10
+  one step(s): anil - maml: over runs 0.006 (0.000 to 0.011), over pools 0.006 (0.002 to 0.009), runs above 0: 8 of 10
+  one step, both at first step .03: anil - head: over runs 0.001 (0.001 to 0.002), over pools 0.001 (0.000 to 0.002), runs above 0: 10 of 10
+  one step, both at first step .03: head - block: over runs 0.011 (-0.001 to 0.024), over pools 0.011 (0.007 to 0.016), runs above 0: 7 of 10
+  one step, both at first step .03: block - sgd: over runs 0.017 (0.009 to 0.025), over pools 0.017 (0.014 to 0.020), runs above 0: 10 of 10
+  one step, both at first step .03: blockpos - block: over runs 0.000 (-0.003 to 0.004), over pools 0.000 (-0.001 to 0.001), runs above 0: 4 of 10
+  one step, both at first step .03: anil - maml: over runs 0.002 (-0.003 to 0.007), over pools 0.002 (-0.002 to 0.006), runs above 0: 7 of 10
+  ten step(s): anil - head: over runs -0.001 (-0.002 to 0.000), over pools -0.001 (-0.002 to -0.000), runs above 0: 2 of 10
+  ten step(s): head - block: over runs -0.007 (-0.019 to 0.004), over pools -0.007 (-0.011 to -0.004), runs above 0: 4 of 10
+  ten step(s): anil - block: over runs -0.008 (-0.020 to 0.004), over pools -0.008 (-0.012 to -0.005), runs above 0: 3 of 10
+  ten step(s): block - sgd: over runs -0.002 (-0.011 to 0.007), over pools -0.002 (-0.006 to 0.002), runs above 0: 3 of 10
+  ten step(s): blockpos - block: over runs -0.001 (-0.005 to 0.002), over pools -0.001 (-0.004 to 0.001), runs above 0: 5 of 10
+  ten step(s): anil - maml: over runs -0.013 (-0.018 to -0.009), over pools -0.013 (-0.016 to -0.010), runs above 0: 0 of 10
+  one step: sgd - ridge head in training: over runs -0.016 (-0.026 to -0.005), over pools -0.016 (-0.052 to 0.021), runs above 0: 1 of 10
+  one step: block - ridge head in training: over runs 0.001 (-0.015 to 0.018), over pools 0.001 (-0.035 to 0.038), runs above 0: 5 of 10
+  one step: head - ridge head in training: over runs 0.013 (0.002 to 0.024), over pools 0.013 (-0.024 to 0.050), runs above 0: 8 of 10
+  one step: maml - ridge head in training: over runs 0.009 (-0.002 to 0.019), over pools 0.009 (-0.029 to 0.046), runs above 0: 7 of 10
+  ten steps head - ridge head in training (one solve): over runs -0.071 (-0.083 to -0.059), over pools -0.071 (-0.106 to -0.036), runs above 0: 0 of 10
+  ten steps block - ridge head in training (one solve): over runs -0.064 (-0.079 to -0.049), over pools -0.064 (-0.098 to -0.029), runs above 0: 0 of 10
+  ten steps sgd - ridge head in training (one solve): over runs -0.062 (-0.072 to -0.051), over pools -0.062 (-0.097 to -0.026), runs above 0: 0 of 10
+  ridge head in training - learned curves: over runs 0.182 (0.170 to 0.194), over pools 0.182 (0.148 to 0.216), runs above 0: 10 of 10
+  one step taken apart:  start / whole / only the body's move / only the head's move / body move of another pool | similarity own, swapped | output changed by the body's move, spread of the start's output
+  maml       0.547 / 0.272 / 0.273 / 0.511 / 0.737 | 0.989, 0.989 | 0.226, 1.331
+  anil       0.540 / 0.277 / 0.540 / 0.277 / 0.277 | 1.000, 1.000 | 0.000, 1.282
+  head       0.539 / 0.276 / 0.539 / 0.276 / 0.276 | 1.000, 1.000 | 0.000, 1.289
+  block      0.546 / 0.264 / 0.271 / 0.571 / 0.852 | 0.987, 0.987 | 0.282, 1.289
+  blockpos   0.547 / 0.265 / 0.265 / 0.540 / 0.794 | 0.987, 0.987 | 0.254, 1.304
+  sgd        0.546 / 0.247 / 0.254 / 0.521 / 0.785 | 0.955, 0.955 | 0.261, 1.302
+  untrained  2.629 / 2.237 / 2.364 / 2.243 / 2.191 | 0.998, 0.998 | 0.086, 0.036
+  MAML, body frozen, steps stretched anew x10: 0.396
+  learned steps of head, mean of ten runs [runs below zero]: W1 0.000 [0]  b1 0.000 [0]  W2 0.000 [0]  b2 0.000 [0]  W3 0.111 [0]  b3 -0.005 [9]
+  learned steps of block, mean of ten runs [runs below zero]: W1 0.010 [0]  b1 0.018 [1]  W2 0.004 [6]  b2 -0.021 [9]  W3 -0.002 [6]  b3 0.013 [1]
+  learned steps of blockpos, mean of ten runs [runs below zero]: W1 0.011 [0]  b1 0.015 [0]  W2 0.003 [0]  b2 0.000 [0]  W3 0.001 [0]  b3 0.008 [0]
+  Meta-SGD, share of steps below zero: W1 0.29  b1 0.23  W2 0.09  b2 0.20  W3 0.15  b3 0.00
+  check of direction, validation pools, three runs: 4,000 -> 8,000 outer steps, one step
+    maml      0.260 -> 0.255 (runs 0.252 0.254 0.259); ten steps 0.194 -> 0.190
+    anil      0.274 -> 0.276 (runs 0.283 0.274 0.270); ten steps 0.181 -> 0.184
+    head      0.273 -> 0.276 (runs 0.282 0.274 0.270); ten steps 0.181 -> 0.186
+    block     0.246 -> 0.243 (runs 0.251 0.238 0.241); ten steps 0.192 -> 0.493
+    blockpos  0.248 -> 0.248 (runs 0.258 0.250 0.236); ten steps 0.190 -> 0.195
+    sgd       0.234 -> 0.239 (runs 0.235 0.237 0.245); ten steps 0.209 -> 0.245
+== own clock, 600 new pools, ten runs
+               no step  one step  ten steps  head solved   (most errors above 25 in one cell: 0 of 6000)
+maml           0.775    0.484     0.447      0.806     runs, one step: 0.485 0.480 0.553 0.486 0.474 0.475 0.491 0.486 0.450 0.458   steps x0.03
+anil           0.763    0.553     0.501      0.624     runs, one step: 0.548 0.570 0.573 0.555 0.548 0.558 0.559 0.546 0.524 0.547   steps x0.03
+head           0.760    0.458     0.378      0.542     runs, one step: 0.476 0.417 0.483 0.478 0.474 0.461 0.434 0.466 0.422 0.469   steps x0.1
+block          0.783    0.429     0.396      0.807     runs, one step: 0.460 0.386 0.434 0.464 0.447 0.416 0.442 0.423 0.404 0.411   steps x0.01
+blockpos       0.778    0.431     0.376      0.809     runs, one step: 0.420 0.414 0.414 0.479 0.445 0.444 0.466 0.423 0.406 0.400   steps x0.01
+sgd            0.778    0.380     0.360      0.854     runs, one step: 0.369 0.360 0.399 0.381 0.383 0.378 0.364 0.372 0.390 0.410   steps x0.03
+  at first step .03: maml      0.484  0.447
+  at first step .03: anil      0.553  0.501
+  at first step .03: head      0.484  0.414
+  at first step .03: block     0.386  0.373
+  at first step .03: blockpos  0.417  0.367
+  at first step .03: sgd       0.380  0.360
+ridge          one solve 0.286   runs 0.282 0.282 0.313 0.279 0.319 0.270 0.272 0.295 0.263 0.281
+joint          0.761    0.748     0.748
+curves 500       0.337   runs 0.327 to 0.353
+average 500      0.759
+curves 100000    0.220   runs 0.217 to 0.224
+average 100000   0.757
+knows the rule   0.010, median 0.00041
+  one step(s): anil - head: over runs 0.095 (0.076 to 0.113), over pools 0.095 (0.087 to 0.102), runs above 0: 10 of 10
+  one step(s): head - block: over runs 0.030 (0.015 to 0.044), over pools 0.030 (0.022 to 0.037), runs above 0: 9 of 10
+  one step(s): anil - block: over runs 0.124 (0.104 to 0.144), over pools 0.124 (0.115 to 0.133), runs above 0: 10 of 10
+  one step(s): block - sgd: over runs 0.048 (0.026 to 0.070), over pools 0.048 (0.044 to 0.052), runs above 0: 10 of 10
+  one step(s): blockpos - block: over runs 0.002 (-0.014 to 0.018), over pools 0.002 (-0.001 to 0.006), runs above 0: 6 of 10
+  one step(s): anil - maml: over runs 0.069 (0.055 to 0.083), over pools 0.069 (0.061 to 0.076), runs above 0: 10 of 10
+  one step, both at first step .03: anil - head: over runs 0.069 (0.060 to 0.077), over pools 0.069 (0.063 to 0.074), runs above 0: 10 of 10
+  one step, both at first step .03: head - block: over runs 0.098 (0.078 to 0.117), over pools 0.098 (0.089 to 0.106), runs above 0: 10 of 10
+  one step, both at first step .03: block - sgd: over runs 0.006 (-0.013 to 0.024), over pools 0.006 (0.003 to 0.009), runs above 0: 7 of 10
+  one step, both at first step .03: blockpos - block: over runs 0.031 (0.017 to 0.045), over pools 0.031 (0.026 to 0.035), runs above 0: 10 of 10
+  one step, both at first step .03: anil - maml: over runs 0.069 (0.055 to 0.083), over pools 0.069 (0.061 to 0.076), runs above 0: 10 of 10
+  ten step(s): anil - head: over runs 0.123 (0.100 to 0.146), over pools 0.123 (0.111 to 0.134), runs above 0: 10 of 10
+  ten step(s): head - block: over runs -0.018 (-0.037 to -0.000), over pools -0.018 (-0.026 to -0.011), runs above 0: 4 of 10
+  ten step(s): anil - block: over runs 0.104 (0.074 to 0.134), over pools 0.104 (0.095 to 0.114), runs above 0: 10 of 10
+  ten step(s): block - sgd: over runs 0.036 (0.014 to 0.059), over pools 0.036 (0.032 to 0.041), runs above 0: 8 of 10
+  ten step(s): blockpos - block: over runs -0.021 (-0.036 to -0.005), over pools -0.021 (-0.025 to -0.016), runs above 0: 2 of 10
+  ten step(s): anil - maml: over runs 0.054 (0.036 to 0.071), over pools 0.054 (0.046 to 0.061), runs above 0: 10 of 10
+  one step: sgd - ridge head in training: over runs 0.095 (0.080 to 0.110), over pools 0.095 (0.074 to 0.116), runs above 0: 10 of 10
+  one step: block - ridge head in training: over runs 0.143 (0.124 to 0.162), over pools 0.143 (0.122 to 0.164), runs above 0: 10 of 10
+  one step: head - ridge head in training: over runs 0.173 (0.158 to 0.187), over pools 0.173 (0.150 to 0.195), runs above 0: 10 of 10
+  one step: maml - ridge head in training: over runs 0.198 (0.182 to 0.215), over pools 0.198 (0.177 to 0.219), runs above 0: 10 of 10
+  ten steps head - ridge head in training (one solve): over runs 0.092 (0.079 to 0.105), over pools 0.092 (0.070 to 0.115), runs above 0: 10 of 10
+  ten steps block - ridge head in training (one solve): over runs 0.111 (0.087 to 0.135), over pools 0.111 (0.091 to 0.131), runs above 0: 10 of 10
+  ten steps sgd - ridge head in training (one solve): over runs 0.074 (0.055 to 0.094), over pools 0.074 (0.054 to 0.095), runs above 0: 10 of 10
+  ridge head in training - learned curves: over runs 0.065 (0.052 to 0.079), over pools 0.065 (0.056 to 0.075), runs above 0: 10 of 10
+  one step taken apart:  start / whole / only the body's move / only the head's move / body move of another pool | similarity own, swapped | output changed by the body's move, spread of the start's output
+  maml       0.775 / 0.484 / 0.507 / 0.700 / 0.877 | 0.987, 0.987 | 0.192, 0.080
+  anil       0.763 / 0.553 / 0.763 / 0.553 / 0.553 | 1.000, 1.000 | 0.000, 0.065
+  head       0.760 / 0.458 / 0.760 / 0.458 / 0.458 | 1.000, 1.000 | 0.000, 0.059
+  block      0.783 / 0.429 / 0.512 / 0.664 / 0.859 | 0.980, 0.980 | 0.212, 0.081
+  blockpos   0.778 / 0.431 / 0.470 / 0.682 / 0.885 | 0.976, 0.976 | 0.223, 0.072
+  sgd        0.778 / 0.380 / 0.472 / 0.710 / 1.004 | 0.989, 0.989 | 0.317, 0.092
+  untrained  1.317 / 1.016 / 1.107 / 1.049 / 1.008 | 0.998, 0.998 | 0.063, 0.036
+  MAML, body frozen, steps stretched anew x1: 0.700
+  learned steps of head, mean of ten runs [runs below zero]: W1 0.000 [0]  b1 0.000 [0]  W2 0.000 [0]  b2 0.000 [0]  W3 0.238 [0]  b3 -0.294 [10]
+  learned steps of block, mean of ten runs [runs below zero]: W1 0.049 [0]  b1 0.039 [1]  W2 -0.009 [9]  b2 -0.013 [6]  W3 0.025 [0]  b3 -0.060 [10]
+  learned steps of blockpos, mean of ten runs [runs below zero]: W1 0.051 [0]  b1 0.023 [0]  W2 0.000 [0]  b2 0.006 [0]  W3 0.023 [0]  b3 0.000 [0]
+  Meta-SGD, share of steps below zero: W1 0.19  b1 0.21  W2 0.09  b2 0.19  W3 0.10  b3 0.70
+  check of direction, validation pools, three runs: 4,000 -> 8,000 outer steps, one step
+    maml      0.506 -> 0.466 (runs 0.421 0.442 0.535); ten steps 0.470 -> 0.411
+    anil      0.551 -> 0.506 (runs 0.485 0.518 0.516); ten steps 0.489 -> 0.426
+    head      0.471 -> 0.445 (runs 0.415 0.459 0.461); ten steps 0.391 -> 0.362
+    block     0.424 -> 0.383 (runs 0.390 0.346 0.413); ten steps 0.389 -> 0.344
+    blockpos  0.449 -> 0.398 (runs 0.415 0.373 0.406); ten steps 0.394 -> 0.341
+    sgd       0.384 -> 0.340 (runs 0.317 0.342 0.360); ten steps 0.356 -> 0.326

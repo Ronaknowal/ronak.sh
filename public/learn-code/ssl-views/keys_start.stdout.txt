@@ -1,0 +1,5 @@
+loss 5.47 at the first step, 2.26 at the end
+              copy first    head  dropped
+untrained          0.067   0.695        0
+trained            0.156   0.980        0
+pixels             0.052   0.854        0

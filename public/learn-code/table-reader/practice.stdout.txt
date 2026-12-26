@@ -1,0 +1,3 @@
+question 1: weights [0.0512 0.0281] after: [0.645 0.355] next one sweet: 0.605
+question 2: best answer for squared error 0.7 for the log score 0.7 for the absolute error 0.95
+question 5: 'says nothing' wins between 0.339 and 0.661

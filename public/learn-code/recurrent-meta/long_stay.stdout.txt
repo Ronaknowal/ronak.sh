@@ -1,0 +1,6 @@
+rule                      fish cats  plain cats
+best plan                    0.7082     0.6492  
+the one-line rule            0.7065     0.5951  
+UCB, width 0.2               0.7022     0.6473  
+UCB, width 0.3               0.7027     0.6483  
+greedy                       0.6903     0.6398  

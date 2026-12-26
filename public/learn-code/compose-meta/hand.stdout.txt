@@ -1,0 +1,30 @@
+one crew (clear + build)
+[[ 5  7 10]
+ [ 7  9 12]
+ [10 12 15]]
+  musical then circus: truth 15; corner through monologue and farce 15; corner through ghost play and court play 15; average of the four seen squares that share a piece 11.0
+  check on seen squares only: 5 + 9 = 14 against 7 + 7 = 14
+two crews (the longer job)
+[[3 4 7]
+ [5 5 7]
+ [8 8 8]]
+  musical then circus: truth 8; corner through monologue and farce 12; corner through ghost play and court play 10; average of the four seen squares that share a piece 7.5
+  check on seen squares only: 3 + 5 = 8 against 4 + 5 = 9
+one crew, ghost play then circus takes 8 instead of 12
+  best sum through all eight seen squares says 13.0 for musical then circus
+  with the odd square set aside it says 15.0
+  corner through monologue and farce 15; corner through ghost play and farce 11
+4 x 4 grid, every way to choose the seen squares
+seen  ways  ways that fix every square  share  share of unseen squares fixed
+   5  4368                           0  0.000  0.204
+   6  8008                           0  0.000  0.406
+   7 11440                        4096  0.358  0.648
+   8 12870                        8424  0.655  0.809
+   9 11440                        9552  0.835  0.901
+  10  8008                        7464  0.932  0.954
+  11  4368                        4272  0.978  0.982
+  12  1820                        1812  0.996  0.996
+  13   560                         560  1.000  1.000
+trees that join 4 rows and 4 columns: 4^3 x 4^3 = 4096 of 11440 ways to choose 7
+shelf by hand: A+C [3 8 9]  A+D [ 6 11  4]  B+C [ 6  3 10]  B+D [9 6 5]
+  A+D from the three other pairs: (A+C) + (B+D) - (B+C) = [ 6 11  4]

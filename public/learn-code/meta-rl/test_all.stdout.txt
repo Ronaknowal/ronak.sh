@@ -1,0 +1,16 @@
+ok   birds: slope {}
+ok   birds: slope {'shared': False}
+ok   birds: slope {'see': False}
+ok   reeds: slope
+ok   jetty: slope
+ok   lake: slope without and with credit
+ok   lake: drawn mornings agree with the exact mean
+ok   reed bed: chances of all first mornings add up to 1
+ok   reed bed: the choice after a morning at the reeds is the one of an agent that is sent there
+ok   plans: climb is best from two mornings on
+ok   plans: the best plan is never below another
+ok   jetty: base 0, 1 tries: fish as in the formula, slope 2 times as long with credit
+ok   jetty: base 0, 2 tries: fish as in the formula, slope 3 times as long with credit
+ok   intervals
+ok   birds: the run done by hand sends every lake to its bay
+15 of 15 passed

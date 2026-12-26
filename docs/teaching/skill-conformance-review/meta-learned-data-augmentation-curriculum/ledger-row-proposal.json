@@ -1,0 +1,54 @@
+{
+  "topicId": "meta-learned-data-augmentation-curriculum",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T06:08:52.502204+00:00",
+      "manuscript": "src/learn/data/topics/learned-data.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/learned-data-reading-flow/LdatFigures.jsx",
+      "files": {
+        "src/learn/data/topics/learned-data.jsx": "130aa93e1f2d4c53ae5606634ff53f418fddd931df8956caf7f8b24886a2ed49",
+        "src/learn/components/lesson-labs/learned-data-reading-flow/LdatShared.jsx": "ecfdf66ceab3f69f501f624efec4840aeae21c6f8a4021f556adf4e5647ed1b3",
+        "src/learn/components/lesson-labs/learned-data-reading-flow/LdatFigures.jsx": "36c9bd60d1a8682a9b7ef017d6afcb23c6efd9f2fafd5e165ef834109aa66147",
+        "src/learn/components/lesson-labs/learned-data-reading-flow/LdatLabs.jsx": "70d95fe5a0b29bcbd8171b89985f45807054d11b3ea9584ddeaddee465479912",
+        "src/learn/components/lesson-labs/learned-data-reading-flow/place.js": "7c8eeb25edfbdbdb04eaf3b9f378790b379501604c2359e324df0d4cccaae501",
+        "src/learn/components/lesson-labs/learned-data-reading-flow/ldat-reader.css": "b32c01c9a207c037edcbd0bf5bbcae917f3abdb0fb319e8d73840021ad90b816",
+        "src/learn/data/learned-data-model.js": "89e498616faad63b1ac4a5a9bc98fbe2c0d7cded745b82f52d7f20365dd58d40",
+        "src/learn/data/learned-data-results.js": "cd1a8523c8db00e19f6034e0f95bf82892dd3ebae3ce80e46eead35607398521",
+        "public/learn-code/learned-data/README.md": "97217b29d9ce396e37a0682dd2279ac9083c063e5b90c9fba8ae3eaeef589d33",
+        "public/learn-code/learned-data/copies-final.stdout.txt": "c2447b2fdd245640fcc0513a1281717552023800fcc6087f413982b8ffc8b8f5",
+        "public/learn-code/learned-data/copies-practice.stdout.txt": "11ee5b7dcf722bd597967040c86c1ec6d67b993126a7ce19710b1adb965ae975",
+        "public/learn-code/learned-data/copies.py": "9e6a51be80d768eabff7d08fae4eecd65f0db15e5e5088bfba767984ac6bcffe",
+        "public/learn-code/learned-data/data-provenance.md": "6702ffb1b8bc390488b81d9d58bcec3df6659d13acdcdad5529cf770f7a42e2c",
+        "public/learn-code/learned-data/henhouse.py": "35b05dc14c78856aa0f68a60145c4834645ae2458b7500245fa4a2e6ed966789",
+        "public/learn-code/learned-data/one_step.py": "46005d29f7908c1f85d6bce313ef6b311535345c2cca47679660100e4bae10e3",
+        "public/learn-code/learned-data/one_step.stdout.txt": "92b468dc5607e5c4d57cdd1d33a1aa00fddff79b95f0608caba5bec6209494e8",
+        "public/learn-code/learned-data/order-final.stdout.txt": "d1ba7c907ece9a833d9b74018826b85423bee520d823c06b47642f9f80a3e3ae",
+        "public/learn-code/learned-data/order-practice.stdout.txt": "180fdbfd8dfc1be5427f9ba6ada1712ec94909902547ff85bcf381c3f13a3bac",
+        "public/learn-code/learned-data/order.py": "bee3783f77d26ebacd7c7d8d4edd6856fd20037b8d592591721706410bd60b61",
+        "public/learn-code/learned-data/past_flocks.py": "84a90167865a5fc3a3daaaf1f4b8889ffd2c0540ad631d2aa3f8f99a84578e10",
+        "public/learn-code/learned-data/past_flocks.stdout.txt": "d251e3f2c9b0785ef02908643483554785d7bcea6151585778d105b2330e207f",
+        "public/learn-code/learned-data/results-copies.json": "f8dd784cd753a66ca4d4f0f39ffb88c7c18a40f7df6312b9cd3f4843752c8293",
+        "public/learn-code/learned-data/results-order.json": "d1b78c063d9e8f1c07b2107c25a6b4db39809ed372c9ee8158f8f61f914ee175",
+        "public/learn-code/learned-data/results-past.json": "877341782fefee33df431ba9443f32cc665135cf58d9c3b8ba045977eece3c4b",
+        "public/learn-code/learned-data/results-weights.json": "7d49f753173dcee06975957540125e96367b3e8b7f6f50b4057a742f7791da69",
+        "public/learn-code/learned-data/scores-copies.json": "0cfcb1451fb9291679a462ac8101dc57d79e975be9fb1632b2dec1fae83185d7",
+        "public/learn-code/learned-data/scores-order.json": "060e68d95b8ced51f12568807b9430453a81c5ab71fbb2a91969fd91a12259d5",
+        "public/learn-code/learned-data/scores-weights.json": "d9d37e6dc96e827e31db759366f80044cf0f77237c277980b1a4b5d50331b93d",
+        "public/learn-code/learned-data/settings-copies.json": "54b0c596bb397aac3802ef1c73833cca920988103849514fb6fcd617b8669aaf",
+        "public/learn-code/learned-data/settings-order.json": "97417322d962ca45a4f2727dcc98e02e345b7aad18f9bbd0fac8ac98a7f52d58",
+        "public/learn-code/learned-data/settings-weights.json": "335c1657c30336749a577e9778c8d919b94e15aefd172c563083a1c44f8a8f91",
+        "public/learn-code/learned-data/weights-final.stdout.txt": "5cd383c68f77cb33991222998bbdac95c7e4487c3004082bcf0d997b29dbc676",
+        "public/learn-code/learned-data/weights-practice.stdout.txt": "debe1b654717ecb5fd00c1db5fb8a337c2c7e723aadec9d1eed47971df1b277c",
+        "public/learn-code/learned-data/weights.py": "c6e8101d582b8465534fa425d3c605ec4dbf4c8186fca7e4dbcb953e19ff9f41"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,40 @@
+CHARGE
+  one ion                        1.602e-19 C                      [source]
+  one opening, heart-cell channel 1.000e-15 C =   6242 ions      [ours] 20 pS x 50 mV x 1.0 ms
+  one spike, 20 um sphere        9.048e-13 C = 5.647e+06 ions   [ours] 0.9 uF/cm2 x area x 80 mV
+  the spike's charge is A FLOOR: at least 0.905 pC for this sphere and this swing
+  decades, one ion to one spike       6.75                        [ours]
+
+OPENINGS THAT WOULD CARRY THAT CHARGE: not a floor, it moves with the drive assumed
+  drive  20 mV   one opening 0.40 fC   openings   2262
+  drive  50 mV   one opening 1.00 fC   openings    905   <- this page's choice
+  drive  65 mV   one opening 1.30 fC   openings    696
+  drive 110 mV   one opening 2.20 fC   openings    411
+
+VOLTAGE
+  across one open channel             50.0 mV                     [choice]
+  the spike's swing                   80.0 mV                     [choice]
+  decades between those two           0.20   two choices of this page: measures nothing
+  a spike outside the cell           116.0 uV                     [source]
+  a spike inside the cell            77.58 mV, about 80 mV        [source]
+  decades, outside to inside          2.84   with 80 mV               [ours]
+                                      2.83   with 77.58 mV            [ours]
+  rest to peak, same cells           98.17 mV                     [ours]
+
+TIME
+  one channel stays open              1.00 ms  (heart cell)        [source]
+  shoulder to hand at 49 m/s         16.33 ms                     [ours]
+  signal to muscle active            185.0 ms  (simple reaction)   [source]
+  decades, opening to reaction        2.27                        [ours]
+
+DISTANCE
+  a channel pore                   1.0e-09 m                      [choice]
+  the cell body                    2.0e-05 m                      [choice]
+  shoulder to hand                 8.0e-01 m                      [choice]
+  decades, pore to arm                8.90   two choices of this page
+
+CHECKS
+  one channel current                 1.00 pA                     [ours]
+  area of the sphere             1.257e-05 cm2                    [ours]
+  capacitance of the sphere          11.31 pF                     [ours]
+  charge per cm2 per spike           72.00 nC/cm2                 [ours]

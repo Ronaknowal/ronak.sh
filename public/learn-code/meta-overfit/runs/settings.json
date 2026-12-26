@@ -1,0 +1,978 @@
+{
+ "0|10": {
+  "reader": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 10
+   },
+   "stop": 30,
+   "score": 37.96900980781052
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 1,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 24.59891281645064
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 300,
+    "decay": 0
+   },
+   "stop": 100,
+   "score": 26.822281980277317
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 1000,
+   "score": 25.81650780109088
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10
+   },
+   "stop": 10,
+   "score": 26.780724412165462
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 1,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 21.91146342513384
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.5,
+    "decay": 10
+   },
+   "stop": 300,
+   "score": 23.938975722042635
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10,
+    "share": 0
+   },
+   "stop": 10,
+   "score": 47.99290443031407
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 48.81633181146794
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.164143513972995
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.690962472404745
+  },
+  "look alone, straight": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 48.8319420360224
+  },
+  "look + trust, straight": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 21.694253400180692
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 48.81633181146794
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.164143513972995
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.690962472404745
+  },
+  "look alone, squares": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 48.91818760751975
+  },
+  "look + trust, squares": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 21.693250115458575
+  }
+ },
+ "0|40": {
+  "reader": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 24.93700437058743
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 1,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 23.945369155972745
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 100,
+    "decay": 1
+   },
+   "stop": 300,
+   "score": 23.548120491858576
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 1000,
+   "score": 23.06310051424528
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 22.428401909609576
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.6,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 22.425159283137482
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.3,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 22.597591821121803
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10,
+    "share": 0
+   },
+   "stop": 10,
+   "score": 47.36483146381909
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.45449917622936
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.22125430733805
+  },
+  "look alone, straight": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 47.47378472597191
+  },
+  "look + trust, straight": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 22.22144539549788
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.45449917622936
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.22125430733805
+  },
+  "look alone, squares": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 47.52440347964451
+  },
+  "look + trust, squares": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 22.238451460560075
+  }
+ },
+ "0|200": {
+  "reader": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 22.58685777418021
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.6,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 22.686354734531726
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 100,
+    "decay": 1
+   },
+   "stop": 300,
+   "score": 22.38293912514486
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 1000,
+   "score": 22.301359391270505
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 21.709804154176858
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 21.698313927954686
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.3,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 21.819702310589353
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10,
+    "share": 0
+   },
+   "stop": 10,
+   "score": 46.965938748316184
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 46.885091484688765
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.88251200615104
+  },
+  "look alone, straight": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 46.927397552202365
+  },
+  "look + trust, straight": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 21.87888887804728
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 46.885091484688765
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.88251200615104
+  },
+  "look alone, squares": {
+   "ridge": 1000.0,
+   "leftover": 0.0,
+   "score": 47.21451051033088
+  },
+  "look + trust, squares": {
+   "ridge": 1000.0,
+   "leftover": 1600.0,
+   "score": 21.8965974577129
+  }
+ },
+ "0.5|40": {
+  "reader": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 23.148073401895186
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.6,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 22.094800957663086
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 30,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 21.59929367531309
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 300,
+   "score": 22.540814753219692
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10
+   },
+   "stop": 300,
+   "score": 21.115114894127835
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.6,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 20.774484805895284
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.3,
+    "decay": 10
+   },
+   "stop": 300,
+   "score": 21.16313147280632
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 10,
+    "share": 0
+   },
+   "stop": 100,
+   "score": 37.199670480823045
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.15409350361258
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.25370065636556
+  },
+  "look alone, straight": {
+   "ridge": 10.0,
+   "leftover": 0.0,
+   "score": 37.73557050660753
+  },
+  "look + trust, straight": {
+   "ridge": 10.0,
+   "leftover": 800.0,
+   "score": 20.77789213123784
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.15409350361258
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.25370065636556
+  },
+  "look alone, squares": {
+   "ridge": 100.0,
+   "leftover": 0.0,
+   "score": 44.75287213881997
+  },
+  "look + trust, squares": {
+   "ridge": 100.0,
+   "leftover": 1600.0,
+   "score": 22.080924682641438
+  }
+ },
+ "1|10": {
+  "reader": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 10
+   },
+   "stop": 30,
+   "score": 29.229112593480735
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 1,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 24.675008728313212
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 30,
+    "decay": 3
+   },
+   "stop": 30,
+   "score": 25.05877912808447
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 100,
+   "score": 25.57323299288925
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 100,
+   "score": 20.44807125932302
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 1,
+    "decay": 1
+   },
+   "stop": 100,
+   "score": 19.823199977491264
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.5,
+    "decay": 1
+   },
+   "stop": 100,
+   "score": 20.10724523958517
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "share": 0
+   },
+   "stop": 100,
+   "score": 32.405976540739644
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 59.34122041688599
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.164143513972995
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.38617080712667
+  },
+  "look alone, straight": {
+   "ridge": 0.1,
+   "leftover": 0.0,
+   "score": 37.914022395344304
+  },
+  "look + trust, straight": {
+   "ridge": 0.1,
+   "leftover": 800.0,
+   "score": 20.795743515220725
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 59.34122041688599
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.164143513972995
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.38617080712667
+  },
+  "look alone, squares": {
+   "ridge": 10.0,
+   "leftover": 0.0,
+   "score": 56.48274484521801
+  },
+  "look + trust, squares": {
+   "ridge": 10.0,
+   "leftover": 1600.0,
+   "score": 22.18825930906339
+  }
+ },
+ "1|40": {
+  "reader": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 11.390828595916858
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 11.764965224965229
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 10,
+    "decay": 3
+   },
+   "stop": 300,
+   "score": 11.372068415168075
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 1,
+    "look": 0
+   },
+   "stop": 1000,
+   "score": 21.76686111474367
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 10
+   },
+   "stop": 1000,
+   "score": 11.635143242525206
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 11.597851216574332
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.3,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 10.959344587781175
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "share": 0
+   },
+   "stop": 1000,
+   "score": 11.340857619175512
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.121766202176225
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.14716773569029
+  },
+  "look alone, straight": {
+   "ridge": 1.0,
+   "leftover": 0.0,
+   "score": 9.945996412394354
+  },
+  "look + trust, straight": {
+   "ridge": 1.0,
+   "leftover": 50.0,
+   "score": 9.362875460119092
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.121766202176225
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 25.02381517387691
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 22.14716773569029
+  },
+  "look alone, squares": {
+   "ridge": 3.0,
+   "leftover": 0.0,
+   "score": 34.596223438161346
+  },
+  "look + trust, squares": {
+   "ridge": 3.0,
+   "leftover": 800.0,
+   "score": 20.022511432848958
+  }
+ },
+ "1|200": {
+  "reader": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 3000,
+   "score": 6.059097446358435
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 1
+   },
+   "stop": 3000,
+   "score": 8.759280527933527
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 3,
+    "decay": 1
+   },
+   "stop": 1000,
+   "score": 6.52847589645814
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 3,
+    "look": 0
+   },
+   "stop": 300,
+   "score": 21.760465711707447
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3
+   },
+   "stop": 1000,
+   "score": 5.554720790095983
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 1
+   },
+   "stop": 1000,
+   "score": 8.58846935545263
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.3,
+    "decay": 1
+   },
+   "stop": 1000,
+   "score": 6.661726655696091
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 3,
+    "share": 0
+   },
+   "stop": 1000,
+   "score": 5.6579689376120275
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.67440024486491
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.917426805901357
+  },
+  "look alone, straight": {
+   "ridge": 0.1,
+   "leftover": 0.0,
+   "score": 3.4927122813779383
+  },
+  "look + trust, straight": {
+   "ridge": 0.1,
+   "leftover": 0.0,
+   "score": 3.4927122813779383
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 47.67440024486491
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.917426805901357
+  },
+  "look alone, squares": {
+   "ridge": 10.0,
+   "leftover": 0.0,
+   "score": 13.157148873195528
+  },
+  "look + trust, squares": {
+   "ridge": 10.0,
+   "leftover": 100.0,
+   "score": 11.603816171427502
+  }
+ },
+ "1|200|curved": {
+  "reader": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 1
+   },
+   "stop": 3000,
+   "score": 17.504052482265774
+  },
+  "reader, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 1
+   },
+   "stop": 3000,
+   "score": 20.97570519831376
+  },
+  "reader, extra decay on the look": {
+   "setting": {
+    "rate": 0.003,
+    "look_decay": 300,
+    "decay": 0
+   },
+   "stop": 3000,
+   "score": 20.033816513883203
+  },
+  "no look": {
+   "setting": {
+    "rate": 0.001,
+    "decay": 0,
+    "look": 0
+   },
+   "stop": 1000,
+   "score": 20.199637134543117
+  },
+  "start and step": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 1
+   },
+   "stop": 1000,
+   "score": 18.284702503212536
+  },
+  "start and step, imagined scales": {
+   "setting": {
+    "rate": 0.003,
+    "tau": 0.3,
+    "decay": 1
+   },
+   "stop": 3000,
+   "score": 18.08098778708029
+  },
+  "start and step, held-out scales": {
+   "setting": {
+    "rate": 0.003,
+    "held": 0.5,
+    "decay": 1
+   },
+   "stop": 3000,
+   "score": 16.540621900851463
+  },
+  "plain network": {
+   "setting": {
+    "rate": 0.003,
+    "decay": 1,
+    "share": 0
+   },
+   "stop": 3000,
+   "score": 17.888706325276452
+  },
+  "average, straight": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 48.69090944832198
+  },
+  "examples alone, straight": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, straight": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.69397331559267
+  },
+  "look alone, straight": {
+   "ridge": 300.0,
+   "leftover": 0.0,
+   "score": 48.61388115053629
+  },
+  "look + trust, straight": {
+   "ridge": 300.0,
+   "leftover": 1600.0,
+   "score": 21.68165509021815
+  },
+  "average, squares": {
+   "ridge": Infinity,
+   "leftover": 0.0,
+   "score": 48.69090944832198
+  },
+  "examples alone, squares": {
+   "ridge": Infinity,
+   "leftover": Infinity,
+   "score": 24.69010051069238
+  },
+  "pull, squares": {
+   "ridge": Infinity,
+   "leftover": 1600.0,
+   "score": 21.69397331559267
+  },
+  "look alone, squares": {
+   "ridge": 3.0,
+   "leftover": 0.0,
+   "score": 13.514599943235652
+  },
+  "look + trust, squares": {
+   "ridge": 3.0,
+   "leftover": 100.0,
+   "score": 11.860665656701581
+  }
+ }
+}

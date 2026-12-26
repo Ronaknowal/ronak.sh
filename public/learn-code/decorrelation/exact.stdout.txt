@@ -1,0 +1,89 @@
+agreement of each function {'colour': 0.9, 'shape': 0.8, 'belt': 0.6, 'colour x shape': 0.72, 'colour x belt': 0.54, 'shape x belt': 0.48, 'colour x shape x belt': 0.432}
+from the joint table       [0.9, 0.8, 0.72, 0.6, 0.54, 0.48, 0.432]
+
+Barlow's loss: width, strictness, directions, share of the outputs spent on each function
+d  2  strictness 0.01  directions 1.8   [0.86, 0.14, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 0.03  directions 2.0   [0.63, 0.37, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 0.1   directions 2.0   [0.52, 0.48, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 0.3   directions 2.0   [0.49, 0.51, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 1     directions 2.0   [0.48, 0.52, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 3     directions 2.0   [0.47, 0.53, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  2  strictness 10    directions 2.0   [0.47, 0.53, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 0.01  directions 1.4   [0.98, 0.02, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 0.03  directions 2.0   [0.68, 0.32, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 0.1   directions 3.0   [0.46, 0.35, 0.0, 0.2, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 0.3   directions 3.9   [0.32, 0.3, 0.12, 0.25, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 1     directions 4.0   [0.25, 0.25, 0.24, 0.26, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 3     directions 4.0   [0.22, 0.24, 0.29, 0.26, 0.0, 0.0, 0.0]  starts at the best value 30
+d  4  strictness 10    directions 4.0   [0.21, 0.23, 0.3, 0.26, 0.0, 0.0, 0.0]  starts at the best value 30
+d  8  strictness 0.01  directions 1.0   [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  8  strictness 0.03  directions 2.0   [0.71, 0.29, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 30
+d  8  strictness 0.1   directions 2.9   [0.47, 0.35, 0.0, 0.19, 0.0, 0.0, 0.0]  starts at the best value 30
+d  8  strictness 0.3   directions 4.4   [0.32, 0.3, 0.12, 0.25, 0.0, 0.0, 0.0]  starts at the best value 30
+d  8  strictness 1     directions 6.6   [0.2, 0.2, 0.17, 0.2, 0.14, 0.08, 0.01]  starts at the best value 30
+d  8  strictness 3     directions 7.0   [0.14, 0.14, 0.15, 0.15, 0.15, 0.14, 0.13]  starts at the best value 30
+d  8  strictness 10    directions 7.0   [0.11, 0.12, 0.15, 0.13, 0.15, 0.17, 0.18]  starts at the best value 30
+d 16  strictness 0.01  directions 1.0   [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 12
+d 16  strictness 0.03  directions 1.9   [0.72, 0.28, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 12
+d 16  strictness 0.1   directions 2.9   [0.47, 0.35, 0.0, 0.18, 0.0, 0.0, 0.0]  starts at the best value 12
+d 16  strictness 0.3   directions 4.4   [0.32, 0.29, 0.12, 0.25, 0.01, 0.0, 0.0]  starts at the best value 12
+d 16  strictness 1     directions 6.7   [0.2, 0.2, 0.17, 0.19, 0.14, 0.09, 0.03]  starts at the best value 12
+d 16  strictness 3     directions 7.0   [0.12, 0.13, 0.15, 0.14, 0.15, 0.15, 0.15]  starts at the best value 12
+d 16  strictness 10    directions 6.9   [0.09, 0.1, 0.14, 0.12, 0.16, 0.18, 0.21]  starts at the best value 12
+d 32  strictness 0.01  directions 1.0   [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 12
+d 32  strictness 0.03  directions 1.9   [0.73, 0.27, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 12
+d 32  strictness 0.1   directions 2.9   [0.48, 0.35, 0.0, 0.18, 0.0, 0.0, 0.0]  starts at the best value 12
+d 32  strictness 0.3   directions 4.4   [0.32, 0.29, 0.12, 0.25, 0.01, 0.0, 0.0]  starts at the best value 12
+d 32  strictness 1     directions 6.8   [0.19, 0.19, 0.17, 0.19, 0.14, 0.09, 0.03]  starts at the best value 12
+d 32  strictness 3     directions 7.0   [0.12, 0.13, 0.15, 0.14, 0.15, 0.16, 0.16]  starts at the best value 12
+d 32  strictness 10    directions 6.9   [0.08, 0.1, 0.14, 0.11, 0.16, 0.19, 0.22]  starts at the best value 12
+d 64  strictness 0.01  directions 1.0   [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 6
+d 64  strictness 0.03  directions 1.9   [0.73, 0.27, 0.0, 0.0, 0.0, 0.0, 0.0]  starts at the best value 6
+d 64  strictness 0.1   directions 2.9   [0.48, 0.35, 0.0, 0.17, 0.0, 0.0, 0.0]  starts at the best value 6
+d 64  strictness 0.3   directions 4.4   [0.32, 0.29, 0.12, 0.25, 0.01, 0.0, 0.0]  starts at the best value 6
+d 64  strictness 1     directions 6.8   [0.19, 0.19, 0.16, 0.19, 0.14, 0.09, 0.04]  starts at the best value 6
+d 64  strictness 3     directions 7.0   [0.12, 0.13, 0.15, 0.13, 0.15, 0.16, 0.16]  starts at the best value 6
+d 64  strictness 10    directions 6.9   [0.08, 0.09, 0.14, 0.11, 0.16, 0.19, 0.22]  starts at the best value 6
+
+VICReg with four outputs: agreement, variance, covariance switched on (25) or off
+(0, 0, 0) loss 0.000  spread [1.35, 0.97, 1.14, 0.94]  agreement [0.68, 0.55, 0.69, 0.61]  directions 3.69
+      colour                 [0.06, -0.07, 0.32, 0.05]
+      shape                  [-0.27, 0.18, 0.65, 0.47]
+      belt                   [-0.35, -0.63, -0.31, 0.02]
+      colour x shape         [-1.16, -0.11, -0.62, -0.37]
+      colour x belt          [-0.27, -0.16, 0.21, 0.52]
+      shape x belt           [-0.06, 0.68, -0.33, 0.18]
+      colour x shape x belt  [0.45, 0.05, -0.37, -0.46]
+(0, 0, 1) loss 0.000  spread [0.72, 0.95, 0.9, 0.61]  agreement [0.59, 0.67, 0.54, 0.71]  directions 3.94
+      colour                 [-0.1, -0.35, 0.15, -0.27]
+      shape                  [-0.38, 0.48, 0.09, 0.03]
+      belt                   [0.15, 0.51, -0.54, -0.2]
+      colour x shape         [0.13, 0.22, 0.0, 0.44]
+      colour x belt          [-0.35, -0.4, -0.42, 0.23]
+      shape x belt           [-0.25, -0.05, -0.45, -0.09]
+      colour x shape x belt  [-0.38, 0.28, 0.34, -0.05]
+(0, 1, 0) loss 0.000  spread [1.35, 1.68, 1.14, 1.64]  agreement [0.68, 0.55, 0.69, 0.61]  directions 3.69
+      colour                 [0.06, -0.11, 0.32, 0.09]
+      shape                  [-0.27, 0.31, 0.65, 0.83]
+      belt                   [-0.35, -1.09, -0.31, 0.04]
+      colour x shape         [-1.16, -0.19, -0.62, -0.64]
+      colour x belt          [-0.27, -0.27, 0.21, 0.91]
+      shape x belt           [-0.06, 1.18, -0.33, 0.31]
+      colour x shape x belt  [0.45, 0.08, -0.37, -0.81]
+(0, 1, 1) loss 0.000  spread [1.02, 1.19, 1.24, 1.03]  agreement [0.66, 0.61, 0.52, 0.61]  directions 3.99
+      colour                 [0.42, -0.1, 0.08, 0.33]
+      shape                  [0.36, -0.04, -0.15, -0.25]
+      belt                   [-0.47, 0.58, -0.12, 0.18]
+      colour x shape         [-0.27, -0.81, -0.36, 0.59]
+      colour x belt          [0.65, 0.14, -0.45, 0.19]
+      shape x belt           [-0.15, 0.08, -1.07, -0.31]
+      colour x shape x belt  [0.05, 0.63, -0.12, 0.62]
+(1, 0, 0) loss 0.000  spread [0.0, 0.0, 0.0, 0.0]  agreement [0.0, 0.0, 0.0, 0.0]  directions 0
+(1, 0, 1) loss 0.000  spread [0.0, 0.0, 0.0, 0.0]  agreement [0.0, 0.0, 0.0, 0.0]  directions 0
+(1, 1, 0) loss 5.000  spread [1.0, 1.0, 1.0, 1.0]  agreement [0.9, 0.9, 0.9, 0.9]  directions 1.01
+      colour                 [-1.0, -1.0, -1.0, 1.0]
+(1, 1, 1) loss 11.490  spread [0.89, 0.62, 1.0, 1.0]  agreement [0.72, 0.6, 0.85, 0.85]  directions 3.94
+      colour                 [-0.0, -0.0, 0.71, -0.72]
+      shape                  [-0.0, 0.0, 0.7, 0.7]
+      belt                   [-0.0, -0.62, -0.0, 0.0]
+      colour x shape         [-0.89, 0.0, -0.0, -0.0]

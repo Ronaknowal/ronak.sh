@@ -1,0 +1,120 @@
+
+300 past commuters, 5 trips {'best possible': 6.121, 'own 75% point': 6.561, 'own average': 6.873, 'past average': 10.617}
+  squared              6.787   sets 6.782 to 6.792   minus free +0.588 +- 0.014
+  judged               6.400   sets 6.389 to 6.417   minus free +0.201 +- 0.018
+  own level            6.415   sets 6.395 to 6.481   minus free +0.215 +- 0.022
+  squared + extra      6.318   sets 6.307 to 6.330   minus free +0.118 +- 0.013
+  rounded corner       6.267   sets 6.254 to 6.302   minus free +0.068 +- 0.019
+  extra + cap above    6.216   sets 6.208 to 6.231   minus free +0.017 +- 0.012
+  extra + two caps     6.196   sets 6.187 to 6.222   minus free -0.003 +- 0.011
+  free loss            6.199   sets 6.178 to 6.222   minus free +0.000 +- 0.000
+  counted belief       6.123   sets 6.122 to 6.126   minus free -0.076 +- 0.014
+
+300 past commuters, 20 trips {'best possible': 5.997, 'own 75% point': 6.077, 'own average': 6.569, 'past average': 10.477}
+  squared              6.562   sets 6.562 to 6.563   minus free +0.475 +- 0.020
+  judged               6.075   sets 6.074 to 6.079   minus free -0.012 +- 0.020
+  own level            6.101   sets 6.075 to 6.252   minus free +0.014 +- 0.040
+  squared + extra      6.194   sets 6.171 to 6.233   minus free +0.106 +- 0.023
+  rounded corner       6.090   sets 6.065 to 6.133   minus free +0.002 +- 0.022
+  extra + cap above    6.158   sets 6.145 to 6.185   minus free +0.071 +- 0.019
+  extra + two caps     6.092   sets 6.070 to 6.114   minus free +0.004 +- 0.017
+  free loss            6.088   sets 6.061 to 6.128   minus free +0.000 +- 0.000
+  counted belief       5.999   sets 5.997 to 6.004   minus free -0.089 +- 0.020
+
+300 past commuters, 100 trips {'best possible': 5.761, 'own 75% point': 5.782, 'own average': 6.2, 'past average': 10.4}
+  squared              6.198   sets 6.198 to 6.198   minus free +0.325 +- 0.024
+  judged               5.781   sets 5.781 to 5.782   minus free -0.092 +- 0.024
+  own level            5.810   sets 5.781 to 5.957   minus free -0.063 +- 0.038
+  squared + extra      5.966   sets 5.921 to 6.031   minus free +0.093 +- 0.032
+  rounded corner       5.846   sets 5.808 to 5.904   minus free -0.027 +- 0.023
+  extra + cap above    5.954   sets 5.927 to 5.999   minus free +0.081 +- 0.024
+  extra + two caps     5.876   sets 5.848 to 5.910   minus free +0.003 +- 0.019
+  free loss            5.873   sets 5.838 to 5.924   minus free +0.000 +- 0.000
+  counted belief       5.763   sets 5.761 to 5.765   minus free -0.110 +- 0.024
+
+300 past commuters, chance .4 {'best possible': 9.385, 'own 75% point': 10.364, 'own average': 10.431, 'past average': 14.231}
+  squared              10.377   sets 10.374 to 10.380   minus free +0.710 +- 0.036
+  judged               10.044   sets 10.006 to 10.101   minus free +0.377 +- 0.046
+  own level            10.058   sets 10.003 to 10.120   minus free +0.392 +- 0.032
+  squared + extra      9.750   sets 9.696 to 9.799   minus free +0.083 +- 0.017
+  rounded corner       9.792   sets 9.730 to 9.936   minus free +0.126 +- 0.042
+  extra + cap above    9.642   sets 9.566 to 9.699   minus free -0.024 +- 0.021
+  extra + two caps     9.682   sets 9.615 to 9.751   minus free +0.015 +- 0.024
+  free loss            9.667   sets 9.594 to 9.730   minus free +0.000 +- 0.000
+  counted belief       9.591   sets 9.567 to 9.609   minus free -0.076 +- 0.031
+
+300 past commuters, no hold-ups {'best possible': 3.321, 'own 75% point': 3.538, 'own average': 4.106, 'past average': 7.758}
+  squared              3.997   sets 3.992 to 4.003   minus free +0.576 +- 0.034
+  judged               3.479   sets 3.469 to 3.511   minus free +0.058 +- 0.032
+  own level            3.488   sets 3.463 to 3.511   minus free +0.067 +- 0.032
+  squared + extra      3.439   sets 3.418 to 3.490   minus free +0.019 +- 0.021
+  rounded corner       3.397   sets 3.353 to 3.432   minus free -0.024 +- 0.029
+  extra + cap above    3.474   sets 3.428 to 3.542   minus free +0.053 +- 0.022
+  extra + two caps     3.442   sets 3.406 to 3.480   minus free +0.021 +- 0.032
+  free loss            3.421   sets 3.381 to 3.509   minus free +0.000 +- 0.000
+  counted belief       3.362   sets 3.355 to 3.369   minus free -0.059 +- 0.033
+
+300 past commuters, mean 20 {'best possible': 11.74, 'own 75% point': 12.637, 'own average': 12.754, 'past average': 16.37}
+  squared              12.635   sets 12.618 to 12.647   minus free +0.792 +- 0.019
+  judged               12.071   sets 12.044 to 12.115   minus free +0.228 +- 0.026
+  own level            12.086   sets 12.052 to 12.125   minus free +0.244 +- 0.023
+  squared + extra      12.232   sets 12.213 to 12.255   minus free +0.389 +- 0.017
+  rounded corner       11.955   sets 11.901 to 12.111   minus free +0.113 +- 0.059
+  extra + cap above    11.855   sets 11.845 to 11.863   minus free +0.012 +- 0.018
+  extra + two caps     11.883   sets 11.863 to 11.915   minus free +0.041 +- 0.016
+  free loss            11.843   sets 11.824 to 11.882   minus free +0.000 +- 0.000
+  counted belief       11.790   sets 11.780 to 11.802   minus free -0.053 +- 0.017
+  over exam commuters, minus free: {'squared': '+0.588 +- 0.038', 'judged': '+0.201 +- 0.026', 'own level': '+0.215 +- 0.025', 'squared + extra': '+0.118 +- 0.018', 'rounded corner': '+0.068 +- 0.020', 'extra + cap above': '+0.017 +- 0.010', 'extra + two caps': '-0.003 +- 0.009', 'counted belief': '-0.076 +- 0.011', 'best possible': '-0.078 +- 0.011', 'own 75% point': '+0.362 +- 0.043', 'own average': '+0.674 +- 0.042', 'past average': '+4.418 +- 0.238'}
+
+30 past commuters, 5 trips {'best possible': 6.121, 'own 75% point': 6.561, 'own average': 6.873, 'past average': 10.617}
+  squared              6.828   sets 6.782 to 6.965   minus free +0.405 +- 0.139
+  judged               6.450   sets 6.389 to 6.549   minus free +0.027 +- 0.144
+  own level            6.458   sets 6.389 to 6.622   minus free +0.034 +- 0.135
+  squared + extra      6.372   sets 6.306 to 6.489   minus free -0.051 +- 0.139
+  rounded corner       6.363   sets 6.256 to 6.482   minus free -0.061 +- 0.144
+  extra + cap above    6.282   sets 6.209 to 6.357   minus free -0.141 +- 0.134
+  extra + two caps     6.293   sets 6.189 to 6.604   minus free -0.130 +- 0.097
+  free loss            6.423   sets 6.241 to 7.287   minus free +0.000 +- 0.000
+  free, stopped early  6.370   sets 6.286 to 6.493   minus free -0.053 +- 0.122
+  counted belief       6.134   sets 6.124 to 6.152   minus free -0.289 +- 0.135
+
+30 past commuters, 20 trips {'best possible': 5.997, 'own 75% point': 6.077, 'own average': 6.569, 'past average': 10.477}
+  squared              6.566   sets 6.562 to 6.580   minus free +0.318 +- 0.101
+  judged               6.079   sets 6.073 to 6.085   minus free -0.168 +- 0.100
+  own level            6.139   sets 6.074 to 6.564   minus free -0.109 +- 0.113
+  squared + extra      6.261   sets 6.174 to 6.472   minus free +0.014 +- 0.104
+  rounded corner       6.138   sets 6.053 to 6.402   minus free -0.110 +- 0.103
+  extra + cap above    6.224   sets 6.149 to 6.362   minus free -0.023 +- 0.106
+  extra + two caps     6.171   sets 6.045 to 6.294   minus free -0.077 +- 0.086
+  free loss            6.247   sets 6.093 to 6.875   minus free +0.000 +- 0.000
+  free, stopped early  6.236   sets 6.151 to 6.465   minus free -0.012 +- 0.094
+  counted belief       6.005   sets 5.998 to 6.012   minus free -0.242 +- 0.101
+
+30 past commuters, 100 trips {'best possible': 5.761, 'own 75% point': 5.782, 'own average': 6.2, 'past average': 10.4}
+  squared              6.198   sets 6.196 to 6.200   minus free +0.199 +- 0.071
+  judged               5.782   sets 5.781 to 5.782   minus free -0.218 +- 0.071
+  own level            5.852   sets 5.781 to 6.357   minus free -0.147 +- 0.088
+  squared + extra      6.058   sets 5.904 to 6.380   minus free +0.059 +- 0.059
+  rounded corner       5.895   sets 5.778 to 6.258   minus free -0.104 +- 0.063
+  extra + cap above    6.031   sets 5.924 to 6.235   minus free +0.032 +- 0.062
+  extra + two caps     5.954   sets 5.785 to 6.137   minus free -0.045 +- 0.055
+  free loss            5.999   sets 5.853 to 6.225   minus free +0.000 +- 0.000
+  free, stopped early  6.029   sets 5.898 to 6.379   minus free +0.030 +- 0.046
+  counted belief       5.763   sets 5.760 to 5.768   minus free -0.236 +- 0.071
+  over exam commuters, minus free: {'squared': '+0.405 +- 0.039', 'judged': '+0.027 +- 0.027', 'own level': '+0.034 +- 0.026', 'squared + extra': '-0.051 +- 0.010', 'rounded corner': '-0.061 +- 0.019', 'extra + cap above': '-0.141 +- 0.017', 'extra + two caps': '-0.130 +- 0.014', 'free, stopped early': '-0.053 +- 0.010', 'counted belief': '-0.289 +- 0.021', 'best possible': '-0.302 +- 0.021', 'own 75% point': '+0.138 +- 0.043', 'own average': '+0.450 +- 0.043', 'past average': '+4.194 +- 0.236'}
+
+extra, cap below, cap above, pull to the average: [[1.941, 4.155, 2.754, 0.083], [1.875, 3.5, 0.72, 0.07], [1.68, 3.226, 1.112, 0.038], [2.029, 4.591, 1.569, 0.051], [1.791, 3.919, 1.079, 0.077], [1.68, 3.355, 0.657, 0.031], [1.573, 4.133, 1.806, 0.029], [1.702, 3.469, 0.858, 0.031]]
+width of the rounded corner: [7.  6.2 5.4 6.5 5.5 5.5 4.9 4.6]  extra alone: [2.1 1.9 1.8 1.9 1.6 1.6 1.5 1.7]  level: [0.82 0.75 0.76 0.74 0.74 0.76 0.72 0.71]
+counted belief: average [ 0.39 -0.06  0.35  0.27  0.24 -0.09 -0.08  0.09] spread [5.04 5.27 5.11 5.14 5.15 5.13 5.18 5.06]
+
+stairs, mean over sets: {'plain': {'5': 8.13, '10': 7.156, '20': 6.783, '50': 6.865, '1000': 6.873}, 'step': {'5': 6.787, '10': 6.861, '20': 6.873, '50': 6.873, '1000': 6.873}, 'extra': {'5': 7.284, '10': 7.233, '20': 7.983, '50': 8.49, '1000': 8.513}, 'step extra': {'5': 6.318, '10': 6.361, '20': 6.366, '50': 6.366, '1000': 6.366}, 'step extra caps': {'5': 6.2, '10': 6.229, '20': 6.243, '50': 6.256, '1000': 6.265}, 'shifted start, own step': {'5': 6.315, '10': 6.714, '20': 6.87, '50': 6.873, '1000': 6.873}, 'free loss at step .1': {'5': 6.229, '10': 6.267, '20': 6.275, '50': 6.277, '1000': 6.277}} own step [0.38 0.38 0.39 0.41 0.4  0.35 0.38 0.41]
+
+penalties {'best': 1.74, 'average_only': 5.715, 'own_trips': 6.087}
+  28 trips, 10 past {'one strength, towards 0': [2.94, 2.96], 'one strength, towards the average': [2.41, 2.54], 'seven learned': [1.99, 2.22], 'seven counted, one by one': [2.04, 2.72], 'seven counted, all together': [1.94, 2.24]} learned minus together, minus one by one: [['+0.045 +- 0.057'], ['-0.053 +- 0.169']]
+  28 trips, 30 past {'one strength, towards 0': [2.93, 2.94], 'one strength, towards the average': [2.34, 2.36], 'seven learned': [1.82, 1.86], 'seven counted, one by one': [1.81, 1.85], 'seven counted, all together': [1.81, 1.84]} learned minus together, minus one by one: [['+0.014 +- 0.025'], ['+0.015 +- 0.026']]
+  28 trips, 300 past {'one strength, towards 0': [2.93, 2.93], 'one strength, towards the average': [2.3, 2.3], 'seven learned': [1.76, 1.76], 'seven counted, one by one': [1.74, 1.74], 'seven counted, all together': [1.74, 1.74]} learned minus together, minus one by one: [['+0.015 +- 0.030'], ['+0.013 +- 0.031']]
+  12 trips, 10 past {'one strength, towards 0': [3.01, 3.16], 'one strength, towards the average': [2.5, 2.83], 'seven learned': [2.25, 2.48], 'seven counted, one by one': [2.61, 4.43], 'seven counted, all together': [2.03, 2.28]} learned minus together, minus one by one: [['+0.216 +- 0.169'], ['-0.362 +- 0.621']]
+  12 trips, 30 past {'one strength, towards 0': [2.94, 2.95], 'one strength, towards the average': [2.33, 2.39], 'seven learned': [1.91, 2.02], 'seven counted, one by one': [1.95, 2.07], 'seven counted, all together': [1.84, 1.88]} learned minus together, minus one by one: [['+0.070 +- 0.045'], ['-0.042 +- 0.088']]
+  12 trips, 300 past {'one strength, towards 0': [2.93, 2.94], 'one strength, towards the average': [2.3, 2.3], 'seven learned': [1.79, 1.8], 'seven counted, one by one': [1.77, 1.79], 'seven counted, all together': [1.75, 1.75]} learned minus together, minus one by one: [['+0.040 +- 0.172'], ['+0.016 +- 0.070']]
+
+rain model: {'squared': 6.703, 'judged': 6.224, 'own level': 6.249, 'squared + extra': 6.253, 'rounded corner': 6.154, 'extra + cap above': 6.153, 'extra + two caps': 6.109, 'free loss': 6.129} {'squared': '+0.574 +- 0.019', 'judged': '+0.095 +- 0.017', 'own level': '+0.120 +- 0.036', 'squared + extra': '+0.124 +- 0.018', 'rounded corner': '+0.025 +- 0.021', 'extra + cap above': '+0.024 +- 0.015', 'extra + two caps': '-0.020 +- 0.014'}

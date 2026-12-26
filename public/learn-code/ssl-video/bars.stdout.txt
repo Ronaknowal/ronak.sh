@@ -1,0 +1,8 @@
+world 311, 2000 test films; input centred by mean 0.4297 spread 0.1886
+  copy the nearest visible picture earlier, place by place      : relative miss 0.6177 (fills 0.3823); share of holes with a copy 0.4583
+  copy the nearest visible picture earlier, tube                : relative miss 1.0000 (fills 0.0000); share of holes with a copy 0.0000
+  copy the nearest visible picture earlier, blocks through time : relative miss 1.0000 (fills 0.0000); share of holes with a copy 0.0000
+  swap own film        : partners sharing the display 1.000; the copying rule fills 0.5060
+  swap same display    : partners sharing the display 0.950; the copying rule fills 0.4171
+  swap another display : partners sharing the display 0.000; the copying rule fills -0.3058
+processor 2s

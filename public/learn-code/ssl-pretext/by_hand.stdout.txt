@@ -1,0 +1,25 @@
+1. best score when a share q of the things looks the same after every quarter turn
+   q = 0.0: best score 1.000, lowest loss 0.000
+   q = 0.1: best score 0.925, lowest loss 0.139
+   q = 0.2: best score 0.850, lowest loss 0.277
+   q = 0.5: best score 0.625, lowest loss 0.693
+   q = 1.0: best score 0.250, lowest loss 1.386
+2. one print in four turns: scores, shares, loss
+   scores [2.  0.5 1.  0. ]  shares [0.58 0.13 0.21 0.08]  loss when 'not turned' is right 0.55
+   push on the scores, p - y: [-0.42  0.13  0.21  0.08]
+   nearly solved: loss 0.03  p - y: [-0.03  0.01  0.01  0.01]
+3. where on the lens is the patch? green is the smaller copy, by 1 part in 64
+   patch A: the other colours lie (-2, 0) pixels from green, so it sits at (-128, 0) from the centre
+   patch B: the other colours lie (1, 1) pixels from green, so it sits at (64, 64) from the centre
+4. the repair: take away the part along (-1, 2, -1)
+   green   (0, 1, 0) -> [0.33 0.33 0.33]
+   magenta (1, 0, 1) -> [0.67 0.67 0.67]
+   white   (1, 1, 1) -> [1. 1. 1.]
+   blue    (0, 0, 1) -> [-0.17  0.33  0.83]
+5. one grey picture, two paints: amber in 3 of 4 cases, blue in 1 of 4
+   the average: [0.625 0.515 0.36 ]  error of the average 0.106  error of always amber 0.142
+   as a choice: shares 0.75 and 0.25, loss 0.562
+6. best score of the paint exam when a share s of the things has its usual paint
+   s = 0.0: best score 0.250, lowest loss 1.386
+   s = 0.5: best score 0.625, lowest loss 1.074
+   s = 0.9: best score 0.925, lowest loss 0.349

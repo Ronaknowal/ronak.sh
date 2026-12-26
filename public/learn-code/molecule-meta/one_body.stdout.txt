@@ -1,0 +1,5 @@
+world 0, 30 exam waters, 12 readings, 24 exam flies; a shuffled list is expected to score +0.065
+  line                             spread over four bodies +0.185   all on one body +0.166
+  pull to the average              spread over four bodies +0.273   all on one body +0.284
+  past average, readings unused    spread over four bodies +0.256   all on one body +0.256
+  similar past waters              spread over four bodies +0.308   all on one body +0.319

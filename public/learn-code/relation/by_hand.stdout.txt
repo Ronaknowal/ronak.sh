@@ -1,0 +1,8 @@
+child   distance^2   after +2 cm   score s   r
+Ada            1            9       -1.0   0.269
+Bela          16            4        2.0   0.881
+Cleo          17           17       -0.5   0.378
+sum of the three r: 1.53
+squared errors if it is Bela's: [0.072 0.014 0.143] together 0.229
+places changed, found 15 and morning 11: s = -16.0
+a pencil held against itself: r = 0.982

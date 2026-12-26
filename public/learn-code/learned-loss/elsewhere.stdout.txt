@@ -1,0 +1,9 @@
+201 {'squared': 6.699, 'judged': 6.215, 'own level': 6.363, 'squared + extra': 6.271, 'rounded corner': 6.185, 'extra + cap above': 6.171, 'extra + two caps': 6.137, 'free loss': 6.145}
+202 {'squared': 6.696, 'judged': 6.209, 'own level': 6.211, 'squared + extra': 6.258, 'rounded corner': 6.144, 'extra + cap above': 6.15, 'extra + two caps': 6.094, 'free loss': 6.103}
+203 {'squared': 6.702, 'judged': 6.237, 'own level': 6.236, 'squared + extra': 6.27, 'rounded corner': 6.15, 'extra + cap above': 6.172, 'extra + two caps': 6.107, 'free loss': 6.159}
+204 {'squared': 6.716, 'judged': 6.231, 'own level': 6.236, 'squared + extra': 6.267, 'rounded corner': 6.168, 'extra + cap above': 6.167, 'extra + two caps': 6.122, 'free loss': 6.118}
+205 {'squared': 6.714, 'judged': 6.238, 'own level': 6.245, 'squared + extra': 6.239, 'rounded corner': 6.14, 'extra + cap above': 6.142, 'extra + two caps': 6.09, 'free loss': 6.115}
+206 {'squared': 6.683, 'judged': 6.226, 'own level': 6.225, 'squared + extra': 6.231, 'rounded corner': 6.136, 'extra + cap above': 6.138, 'extra + two caps': 6.1, 'free loss': 6.116}
+207 {'squared': 6.699, 'judged': 6.215, 'own level': 6.234, 'squared + extra': 6.234, 'rounded corner': 6.13, 'extra + cap above': 6.141, 'extra + two caps': 6.121, 'free loss': 6.146}
+208 {'squared': 6.716, 'judged': 6.218, 'own level': 6.241, 'squared + extra': 6.252, 'rounded corner': 6.175, 'extra + cap above': 6.146, 'extra + two caps': 6.102, 'free loss': 6.13}
+processor 8.7 s

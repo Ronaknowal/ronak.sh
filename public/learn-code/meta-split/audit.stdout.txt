@@ -1,0 +1,3 @@
+clean: nothing found (nearest pair 0.0124)
+shared writers: 4 of 8 exam writers are also in the past (nearest pair 0.0232)
+one drawing saved again under a new name: 1 exam pictures have a near copy in the past (nearest pair 0.0002)

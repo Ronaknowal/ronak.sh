@@ -1,0 +1,50 @@
+{
+  "topicId": "reptile",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/reptile/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T19:30:47.955675+00:00",
+      "manuscript": "src/learn/data/topics/reptile.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/reptile-reading-flow/ReptFigures.jsx",
+      "files": {
+        "src/learn/data/topics/reptile.jsx": "6ae1c633644baed8ba0aab7a212ff86e5e4b3df842fe2e58b45ce7f1e40cbe60",
+        "src/learn/components/lesson-labs/reptile-reading-flow/ReptShared.jsx": "30da8e6de8defbba139b2643415bdf6e7d4e90eb94e5885991ae1540c950f902",
+        "src/learn/components/lesson-labs/reptile-reading-flow/ReptFigures.jsx": "a9935eb21d39162b5cb05fcc5ce207b1a808473650b17ad2dcda07dbf6caf271",
+        "src/learn/components/lesson-labs/reptile-reading-flow/ReptLabs.jsx": "2a47842e7094f044b2611da20c31d298de4677987eac4cf72a59167d475aff46",
+        "src/learn/components/lesson-labs/reptile-reading-flow/rept-reader.css": "af8da0d808bdfffbf1769d242346f3d6204f51eadf270a0a3984719b8515c556",
+        "src/learn/data/reptile-model.js": "f24c2c159e9c0e6d6854a87c8636e4ffaf3f1022666e9cad72370f686d5f0bd3",
+        "src/learn/data/reptile-results.js": "ca8e488f96903131f3da52e22dbc72bd4fedfbdc544c82789345e85e510ee545",
+        "public/learn-code/reptile/README.md": "2b90d6143243868b186c515042e5006696cafdf3c64e02d5cae5c8ce3c4aa924",
+        "public/learn-code/reptile/count_cost.py": "3505bb54b111cbbe14c75bb282dfaf7137552cb1cb7a7be12772c0da123568ef",
+        "public/learn-code/reptile/count_cost.stdout.txt": "12d191e36dac899ea6ab0d012ead970d6e83e3a7a02b2cfd5cbf18c433a39424",
+        "public/learn-code/reptile/data-provenance.md": "1ef01181d9e43bfe60dded538d2b201977522523b66e4eb451aec3ea7b0db37a",
+        "public/learn-code/reptile/reptile.py": "fe0ca55d22277d29e224ef35bc9fdac4f2fb0d2dad92aa1a8d05a24355018115",
+        "public/learn-code/reptile/reptile.stdout.txt": "19a73cbee9ae17812cba028cf9ca10e8952be4e554b61cfb87e33dd4376db455",
+        "public/learn-code/reptile/results.json": "0217d67b5a9c237724d219eb04647c011d6448f98ee60b99c593f077bb8b4c66",
+        "public/learn-code/reptile/results.py": "c7961a5e39244ecef7c1f64f3ea0f74b90aa13f88dc3de6ab5e286acc3dd83ad",
+        "public/learn-code/reptile/results.stdout.txt": "cf2d3759b2e08ad33985f8ba6cb4a64a1faa1218f807f312270b56bf2c95e912",
+        "public/learn-code/reptile/seat.py": "5807cba5d20b76137fefa901d2dcb5f5417624b7065afce495f20c1c339abe1d",
+        "public/learn-code/reptile/seat.stdout.txt": "d63627c32d46ba2e075c4dcbd6a0800a456de318e8155be6a0e5241fb25b3584",
+        "public/learn-code/reptile/series.py": "e4604c980d4900987d2abc8d4f6eb5221650ae3fc1b4c0d6a6bf9ea62bf23f2c",
+        "public/learn-code/reptile/series.stdout.txt": "9a3c7807f25f3f57e0df758f2028b9ccb8177ba9b68708fa8879950170af4608",
+        "public/learn-code/reptile/series_networks.stdout.txt": "d256e9f23a592a8523e629bed8317dd1c867ee776a0638c881dc4ec75b259de6",
+        "public/learn-code/reptile/settings.json": "5eb4eb586400130718f162285ebe53bef972379bb1c6e30752e69d343cf799ca",
+        "public/learn-code/reptile/settings.stdout.txt": "f9557cb320031b3f1637c1fae5acb11cf2be1e5da4ec0244c3d58257f7b50080",
+        "public/learn-code/reptile/sine_tasks.py": "85df90875d1d28720cf31999053509d2a28676d5143027bba47fc9d6d54aafc2",
+        "public/learn-code/reptile/smaller_step.py": "a9dabaad71dac674ba577763ba136bc3f8a5a49fc59f4cab9d11450c53b4fd1e",
+        "public/learn-code/reptile/smaller_step.stdout.txt": "0b2d14a7b1897184bf47bdc768820e085dbcb3ac27da9a6c712df750bbaa7c6d",
+        "public/learn-code/reptile/test_sine_tasks.py": "6283d186702eb063ac389fe71324e6e282449e9a63b946094b4d916759af212a",
+        "public/learn-code/reptile/test_sine_tasks.stdout.txt": "841efe27ac6174f9b7943fe938a1d0682d305704fce456f1c1d26e02f838cea7",
+        "public/learn-code/reptile/test_walk.py": "b6f5ad5e6749a22e3c60891331e1bd47166a0c6c4a5696797d7b6661cf72cd2a",
+        "public/learn-code/reptile/train_walk.py": "a9b7a4efca62f5f00ebd1b422b8b77b5a6dc52e2a07dbbcb75a4507986950592"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

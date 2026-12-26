@@ -1,0 +1,9 @@
+201 cost 6.227, longer 6.238, 638 candidates, step 0.12, back 0.06, extra 2.24, cap True: +(1.1, +(min(min(4.4, u), max(u, 1.5)), 1.2))    found as +(1, +(min(min(4, u), max(u, 1)), 1))
+202 cost 6.211, longer 6.224, 636 candidates, step 0.14, back 0.04, extra 2.06, cap True: +(*(min(3.9, u), 0.87), 1.8)    found as +(*(min(4, u), 1), 2)
+203 cost 6.200, longer 6.342, 588 candidates, step 0.20, back 0.01, extra 1.36, cap True: +(+(1.1, 0.97), +(max(min(1.9, u), neg(3.5)), tanh(+(u, 0.4))))    found as +(+(1, 1), +(max(min(2, u), neg(4)), tanh(+(u, 1))))
+204 cost 6.324, longer 6.325, 638 candidates, step 0.19, back 0.07, extra 1.89, cap False: +(u, 1.9)    found as +(u, 2)
+205 cost 6.200, longer 6.223, 627 candidates, step 0.10, back 0.02, extra 1.65, cap True: min(+(max(1.7, max(0.87, u)), u), *(2, 3.5))    found as min(+(max(2, max(1, u)), u), *(2, 4))
+206 cost 6.208, longer 6.208, 642 candidates, step 0.20, back 0.17, extra 1.83, cap True: *(2.3, min(+(u, 1.8), *(2.3, 2.5)))    found as *(2, min(+(u, 2), *(2, 2)))
+207 cost 6.211, longer 6.211, 611 candidates, step 0.36, back 0.07, extra 1.7, cap True: +(1.7, min(u, 4.6))    found as +(2, min(u, 4))
+208 cost 6.208, longer 6.228, 585 candidates, step 0.11, back 0.01, extra 1.9, cap True: +(min(min(u, u), *(1.3, 2.9)), 1.9)    found as +(min(min(u, u), *(1, 2)), 2)
+processor 21.4 s

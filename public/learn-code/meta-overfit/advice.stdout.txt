@@ -1,0 +1,60 @@
+
+look tells nothing, 10 past scales
+  rule            held-out miss   on new scales
+  average                   53.2         51.6
+  examples alone            22.4         23.6
+  pull                      17.7         21.5
+  look alone                53.5         51.6
+  look + trust              17.7         20.8
+  look alone, squares       49.8         53.4
+  look + trust, squares     17.6         21.5
+  fewer than 20 past scales: take the pull to the average; its trust is 0.74 (zero), 0.65 (stretch)
+  -> use the examples; what the look tells cannot be judged yet
+
+look tells nothing, 200
+  rule            held-out miss   on new scales
+  average                   46.2         48.9
+  examples alone            27.6         25.2
+  pull                      25.1         22.0
+  look alone                46.3         49.0
+  look + trust              25.1         22.0
+  look alone, squares       46.7         48.9
+  look + trust, squares     25.2         22.0
+  take look + trust; its trust is 0.85 (zero), 0.79 (stretch)
+  -> use the examples
+
+look tells everything, 10
+  rule            held-out miss   on new scales
+  average                   35.8         46.6
+  examples alone            22.4         23.6
+  pull                      19.9         21.2
+  look alone                28.7         39.4
+  look + trust              19.1         20.3
+  look alone, squares       35.8         46.3
+  look + trust, squares     19.9         21.2
+  fewer than 20 past scales: take the pull to the average; its trust is 0.74 (zero), 0.65 (stretch)
+  -> use the examples; what the look tells cannot be judged yet
+
+look tells everything, 200
+  rule            held-out miss   on new scales
+  average                   46.8         47.9
+  examples alone            27.6         25.2
+  pull                      24.8         22.8
+  look alone                14.3          4.3
+  look + trust              14.3          4.3
+  look alone, squares       19.6         13.6
+  look + trust, squares     18.3         12.0
+  take look + trust; its trust is 0.00 (zero), 0.00 (stretch)
+  -> a plain model is enough
+
+look tells everything along a curve, 200
+  rule            held-out miss   on new scales
+  average                   48.1         48.2
+  examples alone            27.6         25.2
+  pull                      25.5         22.5
+  look alone                48.2         48.4
+  look + trust              25.5         22.4
+  look alone, squares       19.9         13.0
+  look + trust, squares     18.6         11.6
+  take look + trust, squares; its trust is 0.26 (zero), 0.19 (stretch)
+  -> use the examples

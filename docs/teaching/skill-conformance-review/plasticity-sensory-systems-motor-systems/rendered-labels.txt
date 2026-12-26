@@ -1,0 +1,145 @@
+Seven changes on one logarithmic time axis from 10 milliseconds to one month. a synapse: spikes within 20 ms, window of the cause, dish. that synapse, read 20–30 min on, lasted at least, dish. rabbit synapses: 30 min to 10 h, lasted, animal, anaesthetised. retina gain resets: 0.1–1 s, 2–17 s, happens within, species not named. salamander cells fade: 2.6–17 s, a time constant, animal retina. a person in a device: ~20 min, first seen by, person. a monkey's map: day 8 to day 19, stable after, animal.
+a synapse: spikes within 20 ms
+window of the cause · dish
+that synapse, read 20–30 min on
+lasted at least · dish
+rabbit synapses: 30 min to 10 h
+lasted · animal, anaesthetised
+retina gain resets: 0.1–1 s, 2–17 s
+happens within · species not named
+salamander cells fade: 2.6–17 s
+a time constant · animal retina
+a person in a device: ~20 min
+first seen by · person
+a monkey's map: day 8 to day 19
+stable after · animal
+10ms
+1s
+1min
+1h
+1d
+1mo
+time, each step ten times longer
+
+A pathway drawn from left to right: skin or eye, nerve, brain, nerve, muscle. The first two form the sensing end, the last two the acting end. The sensing end asks a device for many channels, for a delay that the sense has partly spent already, and for a signal that keeps changing. The acting end asks for a slow, graded command into a muscle whose response moves.
+skin, eye
+nerve
+brain
+nerve
+muscle
+the sensing end
+the acting end
+sensing asks: many channels, a delay
+partly spent, a signal that changes
+acting asks: a slow, graded command
+into a muscle whose response moves
+
+Two squares of one square centimetre each. The fingertip's square holds 241 dots and the palm's 58: the estimated number of touch-sensitive nerve fibres ending in each.
+fingertip
+241 per cm²
+palm
+58 per cm²
+each square: 1 cm by 1 cm
+
+Six published figures about seeing, on one axis from 0 to 260 milliseconds. see it, press: 213 ms: whole loop, a mean, person. one person, trial to trial: SD 40 ms: a spread, not a time, person. "detection": 131 ms, or 120: a subtraction, person. first visual area: 89 ms: a model's quarter-point, person. a flash "to reach the brain": 30–100: a review's sentence, not stated. a retinal cell fires: ~60 ms: a figure caption, animal (rabbit). They are different kinds of figure and no line joins them.
+see it, press: 213 ms
+whole loop, a mean · person
+one person, trial to trial: SD 40 ms
+a spread, not a time · person
+"detection": 131 ms, or 120
+a subtraction · person
+first visual area: 89 ms
+a model's quarter-point · person
+a flash "to reach the brain": 30–100
+a review's sentence · not stated
+a retinal cell fires: ~60 ms
+a figure caption · animal (rabbit)
+0
+50
+100
+150
+200
+250
+milliseconds after the event
+
+One trial of the toy loop. The error e equals the standing offset p, minus the user's correction u, minus the device's correction w, plus noise. Both the user and the device see that same error. The user sets u to rho times u plus eta-u times e. The device sets w to w plus eta-w times e.
+one trial, one error
+e = p − u − w + noise
+sees e
+sees e
+the user
+u ← ρ·u + ηu·e
+the device
+w ← w + ηw·e
+what is left over is the mismatch
+m = p − u − w
+
+A square with the user's rate across and the device's rate up, each from 0 to 2.2. Two slanted lines mark where the two rates sum to 1 and to 2. Points mark the pairs that were run: 7 pairs with a shared error and nothing forgotten, all below the sum of 2; 3 pairs with independent readings; the pair 1.5 and 0.45, which sums to less than 2 and still passes one million when the user forgets a tenth each trial; and the pair 0.9 and 1.3, which sums to more than 2 and swings at a size the allowance sets.
+0
+1
+2
+0
+1
+2
+device’s rate ηw (up)
+user’s rate ηu
+
+The error of each of 300 trials, with the user's rate 1.60 and the device's rate 2.40, and a change of 3.00 key-widths at trial 100. grows without limit: the device’s rate alone has passed 2. Share of wrong letters after the change: none counted. 35 errors lie beyond the edge of the drawing; the largest error is over a million key-widths.
+error e (key-widths)
+−3
+0
+3
+0
+100
+200
+300
+trial (the change comes at 100)
+
+Share of wrong letters against the standing offset of a device that was never fitted, on day 1 and on day 2 of the toy loop. Offset 0: .099 on day 1, .100 on day 2. Offset 0.2: .102 on day 1, .100 on day 2. Offset 0.4: .114 on day 1, .102 on day 2. Offset 0.8: .152 on day 1, .105 on day 2. Offset 1.2: .188 on day 1, .111 on day 2. Offset 1.6: .219 on day 1, .118 on day 2.
+0.0
+0.4
+0.8
+1.2
+1.6
+.100
+.150
+.200
+share of wrong letters
+standing offset (key-widths)
+
+Share of wrong letters over days 11 to 20 against the size of one change, with the user's allowance set to 2 key-widths. The frozen device rises slowly to .142 at a change of 2, then steeply to .949 at a change of 3. Daily top-up stays near .110, the slow nudge between .104 and .126, and the detector with a refit near .111.
+0.5
+1.5
+2.5
+3.5
+0
+.5
+1
+wrong letters, days 11 to 20
+size of the change (key-widths)
+
+Share of wrong letters on each of 20 days for the detector with a top-up in place, with one change of 3.5 key-widths at the start of day 11 and the user's allowance at 2. Days 2 to 10: .100. Days 11 to 20: .124. Day 1: .101; Day 2: .100; Day 3: .100; Day 4: .100; Day 5: .101; Day 6: .100; Day 7: .097; Day 8: .100; Day 9: .101; Day 10: .101; Day 11: .239; Day 12: .120; Day 13: .113; Day 14: .114; Day 15: .112; Day 16: .110; Day 17: .112; Day 18: .109; Day 19: .108; Day 20: .107.
+share of wrong letters
+0
+.5
+1
+1
+5
+10
+15
+20
+day (the change comes on day 11)
+
+What a refit at the start of every day costs, in wrong letters above a top-up with the same block, against the length of the block from 1 to 40 trials. With the user not learning during the block the cost follows the formula of the bill: at a device carrying 0.8 key-widths and a block of 20 it is .073 against the formula's .075. With the user learning during the block, the refit minus the frozen device is .014.
+1
+2
+5
+10
+20
+40
+.000
+.050
+.100
+.150
+extra wrong letters a day
+block length (trials of 200)

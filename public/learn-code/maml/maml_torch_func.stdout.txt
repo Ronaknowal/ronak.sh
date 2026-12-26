@@ -1,0 +1,2 @@
+25 tasks, 10 + 10 points, 1,761 weights
+largest difference between the two outer slopes is below 1e-12: True

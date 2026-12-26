@@ -1,0 +1,248 @@
+line  1: PASSED  shuffled arm within .02 of the exact expectation (24 flies, known half, fresh half)
+         mean differences -0.0083, -0.0015, -0.0091
+line  2: PASSED  with siblings minus without, for nearest, smooth, line and forest: median at least +.05, interval above 0
+         nearest +0.163 [+0.139, +0.186] (median +0.154); smooth +0.161 [+0.135, +0.187] (median +0.157); line +0.161 [+0.131, +0.191] (median +0.147); forest +0.158 [+0.132, +0.184] (median +0.159)
+line  3: PASSED  best practised arm minus best rule of the own outing, without siblings: interval above 0
+         without +0.117 [+0.092, +0.143] (median +0.110); with +0.060 [+0.037, +0.083] (median +0.069); growth +0.057 [+0.024, +0.090] (median +0.059) -> 'the gain grows without siblings' may be written
+line  4: PASSED  similar past waters against directions plus fingerprint, both supports (printed; no sign promised)
+         with -0.034 [-0.050, -0.019] (median -0.030); without +0.007 [-0.018, +0.032] (median +0.005)
+line  5: PASSED  known half: line on a fly's past outcomes against directions plus fingerprint (printed); fresh half equal to the own average
+         known, with -0.003 [-0.031, +0.024] (median +0.003); without +0.022 [+0.004, +0.041] (median +0.034); largest fresh-half difference 0.00e+00
+line  6: PASSED  unrelated waters: interval of the gain of directions plus fingerprint over the line contains 0 under both supports, upper end below the main worlds' median gain without siblings
+         with +0.008 [-0.001, +0.018] (median +0.005); without +0.042 [-0.006, +0.089] (median +0.041); main median gain without siblings +0.119
+line  7: PASSED  shared average only: the directions do not lead without siblings (pull and past average with readings unused against directions plus fingerprint)
+         pull minus directions+fp: with +0.006 [-0.021, +0.033] (median -0.002), without +0.026 [-0.017, +0.069] (median +0.034); readings unused minus directions+fp: with -0.089 [-0.153, -0.025] (median -0.098), without +0.028 [-0.033, +0.089] (median +0.027)
+line  8: FAILED  miss on cliff flies with siblings, directions plus fingerprint minus line: main worlds below -.2, far-cliff worlds within ±.15
+         main -0.213 [-0.265, -0.161] (median -0.230); far cliffs -0.211 [-0.328, -0.093] (median -0.183)
+line  9: PASSED  nearest, smooth, line without siblings on cliff flies: median miss within .15 of the own average's
+         nearest -0.098 [-0.179, -0.017] (median -0.061); smooth -0.072 [-0.092, -0.052] (median -0.073); line -0.083 [-0.109, -0.058] (median -0.080)
+line 10: PASSED  label rows for line and directions plus fingerprint, with intervals (printed)
+         line: with +0.038 [+0.030, +0.047] (median +0.040), without +0.036 [+0.022, +0.051] (median +0.036); directions+fp: with +0.035 [+0.016, +0.054] (median +0.023), without +0.028 [+0.006, +0.050] (median +0.024)
+line 11: PASSED  units: writer-only rule within .03 of the line's score against the book; score against the truth within .02 of the expected score of a shuffled list
+         book +0.213, writer only +0.196, truth +0.066, shuffled expectation +0.058
+line 12: PASSED  network: chosen ridge not at an end of its list in any world (spread over three starts: tuning world 0, see data-provenance.md)
+         network on parts: 0 of 20 choices at an end; network on fingerprint: 0 of 20 choices at an end
+line 13: PASSED  choosing score along every list printed on the tuning worlds and widened before world 4601
+         see data-provenance.md and raw/tuning
+choices at an end of the list, of 20 (arm: count): smooth: 6, line: 3, line on labels: 2, pull to the average: 6, nearest by learned directions: 3, line on the fly's past outcomes: 2, directions on parts: 2
+
+Main worlds, 16 readings, score over 24 exam flies, median of 10 worlds (with / without siblings), known and fresh halves
+expected score of a shuffled list: 24 flies +0.062, known half +0.100, fresh half +0.094
+  own average                              +0.000 / +0.000   known +0.000 / +0.000   fresh +0.000 / +0.000   cliff miss 1.49 / 1.60  other 0.93 / 1.08   lost +0.000 [+0.000, +0.000] (median +0.000)
+  shuffled                                 +0.051 / +0.058   known +0.098 / +0.090   fresh +0.084 / +0.089   cliff miss 2.12 / 2.03  other 1.31 / 1.30   lost -0.003 [-0.018, +0.011] (median -0.007)
+  nearest                                  +0.322 / +0.158   known +0.313 / +0.171   fresh +0.279 / +0.182   cliff miss 1.10 / 1.50  other 0.72 / 1.16   lost +0.163 [+0.139, +0.186] (median +0.154)
+  smooth                                   +0.346 / +0.164   known +0.327 / +0.212   fresh +0.303 / +0.207   cliff miss 1.09 / 1.51  other 0.70 / 1.06   lost +0.161 [+0.135, +0.187] (median +0.157)
+  line                                     +0.348 / +0.172   known +0.336 / +0.206   fresh +0.309 / +0.227   cliff miss 1.02 / 1.47  other 0.67 / 1.07   lost +0.161 [+0.131, +0.191] (median +0.147)
+  line on labels                           +0.310 / +0.153   known +0.299 / +0.176   fresh +0.295 / +0.194   cliff miss 2.12 / 2.23  other 0.95 / 1.04   lost +0.159 [+0.125, +0.193] (median +0.157)
+  line on parts                            +0.311 / +0.170   known +0.294 / +0.180   fresh +0.294 / +0.200   cliff miss 1.05 / 1.61  other 0.71 / 1.10   lost +0.150 [+0.124, +0.176] (median +0.155)
+  past average, readings unused            +0.184 / +0.184   known +0.221 / +0.221   fresh +0.196 / +0.196   cliff miss 1.53 / 1.53  other 1.02 / 1.02   lost +0.000 [+0.000, +0.000] (median +0.000)
+  pull to the average                      +0.355 / +0.211   known +0.362 / +0.237   fresh +0.324 / +0.231   cliff miss 0.90 / 1.31  other 0.62 / 0.99   lost +0.130 [+0.107, +0.153] (median +0.129)
+  learned directions                       +0.356 / +0.289   known +0.364 / +0.330   fresh +0.324 / +0.251   cliff miss 0.90 / 1.14  other 0.66 / 0.88   lost +0.062 [+0.036, +0.089] (median +0.064)
+  nearest by learned directions            +0.354 / +0.247   known +0.372 / +0.333   fresh +0.310 / +0.244   cliff miss 1.24 / 1.36  other 0.75 / 0.92   lost +0.093 [+0.044, +0.142] (median +0.102)
+  directions plus fingerprint              +0.392 / +0.294   known +0.388 / +0.326   fresh +0.367 / +0.275   cliff miss 0.78 / 1.11  other 0.58 / 0.89   lost +0.096 [+0.069, +0.123] (median +0.112)
+  directions plus fingerprint on labels    +0.361 / +0.269   known +0.358 / +0.307   fresh +0.340 / +0.250   cliff miss 2.09 / 2.12  other 0.94 / 1.02   lost +0.089 [+0.056, +0.122] (median +0.082)
+  similar past waters                      +0.359 / +0.307   known +0.380 / +0.331   fresh +0.351 / +0.288   cliff miss 1.09 / 1.24  other 0.83 / 0.91   lost +0.055 [+0.033, +0.076] (median +0.056)
+  similar past waters plus fingerprint     +0.404 / +0.311   known +0.405 / +0.330   fresh +0.366 / +0.288   cliff miss 0.72 / 1.04  other 0.55 / 0.85   lost +0.101 [+0.079, +0.122] (median +0.104)
+  line on the fly's past outcomes          +0.298 / +0.245   known +0.386 / +0.363   fresh +0.000 / +0.000   cliff miss 1.22 / 1.42  other 0.74 / 0.96   lost +0.032 [+0.017, +0.047] (median +0.030)
+  directions on parts                      +0.335 / +0.252   known +0.331 / +0.287   fresh +0.292 / +0.246   cliff miss 1.01 / 1.33  other 0.70 / 0.95   lost +0.060 [+0.023, +0.097] (median +0.066)
+  forest                                   +0.318 / +0.159   known +0.297 / +0.179   fresh +0.260 / +0.167   cliff miss 1.14 / 1.56  other 0.72 / 1.04   lost +0.158 [+0.132, +0.184] (median +0.159)
+  network on parts                         +0.405 / +0.324   known +0.408 / +0.385   fresh +0.355 / +0.291   cliff miss 0.74 / 0.92  other 0.53 / 0.78   lost +0.069 [+0.049, +0.089] (median +0.066)
+  network on fingerprint                   +0.371 / +0.337   known +0.392 / +0.397   fresh +0.304 / +0.281   cliff miss 0.82 / 0.97  other 0.62 / 0.77   lost +0.034 [+0.013, +0.056] (median +0.035)
+  limit                                    +0.496 / +0.496   known +0.484 / +0.484   fresh +0.456 / +0.456   cliff miss 0.24 / 0.24  other 0.24 / 0.24   lost +0.000 [+0.000, +0.000] (median +0.000)
+
+Control world 'unrelated' (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000   cliff miss 1.70 / 1.73
+  shuffled                                 +0.058 / +0.070   cliff miss 2.13 / 2.22
+  nearest                                  +0.344 / +0.171   cliff miss 1.10 / 1.65
+  smooth                                   +0.364 / +0.178   cliff miss 1.21 / 1.72
+  line                                     +0.367 / +0.177   cliff miss 1.09 / 1.70
+  past average, readings unused            +0.079 / +0.079   cliff miss 1.97 / 1.97
+  pull to the average                      +0.343 / +0.179   cliff miss 1.08 / 1.68
+  learned directions                       +0.350 / +0.201   cliff miss 1.08 / 1.64
+  directions plus fingerprint              +0.372 / +0.236   cliff miss 1.09 / 1.64
+  similar past waters                      +0.313 / +0.198   cliff miss 1.78 / 1.79
+  similar past waters plus fingerprint     +0.379 / +0.228   cliff miss 1.12 / 1.63
+  limit                                    +0.496 / +0.496   cliff miss 0.24 / 0.24
+    directions+fp minus line, with                          +0.008 [-0.001, +0.018] (median +0.005)
+    similar minus line, with                                -0.042 [-0.062, -0.022] (median -0.043)
+    pull minus directions+fp, with                          -0.018 [-0.030, -0.007] (median -0.016)
+    past average unused minus directions+fp, with           -0.311 [-0.361, -0.261] (median -0.325)
+    past average unused minus line, with                    -0.303 [-0.355, -0.250] (median -0.320)
+    cliff miss: directions+fp minus line, with              -0.015 [-0.137, +0.106] (median +0.000)
+    directions+fp minus line, without                       +0.042 [-0.006, +0.089] (median +0.041)
+    similar minus line, without                             +0.013 [-0.007, +0.032] (median +0.013)
+    pull minus directions+fp, without                       -0.057 [-0.090, -0.025] (median -0.054)
+    past average unused minus directions+fp, without        -0.154 [-0.218, -0.090] (median -0.150)
+    past average unused minus line, without                 -0.112 [-0.140, -0.085] (median -0.120)
+    cliff miss: directions+fp minus line, without           -0.088 [-0.151, -0.025] (median -0.101)
+
+Control world 'farcliff' (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000   cliff miss 1.80 / 2.10
+  shuffled                                 +0.072 / +0.049   cliff miss 2.18 / 2.21
+  nearest                                  +0.313 / +0.185   cliff miss 1.52 / 2.11
+  smooth                                   +0.326 / +0.196   cliff miss 1.42 / 2.10
+  line                                     +0.326 / +0.195   cliff miss 1.45 / 2.11
+  past average, readings unused            +0.175 / +0.175   cliff miss 1.94 / 1.94
+  pull to the average                      +0.325 / +0.227   cliff miss 1.35 / 2.03
+  learned directions                       +0.323 / +0.279   cliff miss 1.23 / 2.02
+  directions plus fingerprint              +0.345 / +0.314   cliff miss 1.19 / 1.79
+  similar past waters                      +0.368 / +0.313   cliff miss 1.52 / 1.67
+  similar past waters plus fingerprint     +0.347 / +0.316   cliff miss 1.10 / 1.70
+  network on parts                         +0.392 / +0.340   cliff miss 0.75 / 1.16
+  limit                                    +0.476 / +0.476   cliff miss 0.27 / 0.27
+    directions+fp minus line, with                          +0.026 [-0.027, +0.078] (median +0.048)
+    similar minus line, with                                +0.010 [-0.064, +0.084] (median +0.030)
+    pull minus directions+fp, with                          -0.016 [-0.066, +0.035] (median -0.025)
+    past average unused minus directions+fp, with           -0.176 [-0.249, -0.103] (median -0.197)
+    past average unused minus line, with                    -0.150 [-0.208, -0.092] (median -0.170)
+    cliff miss: directions+fp minus line, with              -0.211 [-0.328, -0.093] (median -0.183)
+    cliff miss: network on parts minus line, with           -0.658 [-0.941, -0.376] (median -0.690)
+    network on parts minus directions+fp, with              +0.051 [-0.005, +0.106] (median +0.040)
+    directions+fp minus line, without                       +0.097 [+0.024, +0.169] (median +0.103)
+    similar minus line, without                             +0.104 [+0.059, +0.149] (median +0.093)
+    pull minus directions+fp, without                       -0.074 [-0.163, +0.016] (median -0.091)
+    past average unused minus directions+fp, without        -0.104 [-0.215, +0.007] (median -0.139)
+    past average unused minus line, without                 -0.007 [-0.054, +0.039] (median -0.014)
+    cliff miss: directions+fp minus line, without           -0.232 [-0.464, -0.001] (median -0.242)
+    cliff miss: network on parts minus line, without        -0.597 [-1.206, +0.013] (median -0.711)
+    network on parts minus directions+fp, without           +0.057 [+0.001, +0.113] (median +0.053)
+
+Control world 'meanonly' (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000   cliff miss 1.68 / 1.85
+  shuffled                                 +0.060 / +0.078   cliff miss 2.06 / 2.06
+  nearest                                  +0.341 / +0.146   cliff miss 1.24 / 1.78
+  smooth                                   +0.340 / +0.157   cliff miss 1.16 / 1.70
+  line                                     +0.333 / +0.156   cliff miss 1.12 / 1.68
+  past average, readings unused            +0.331 / +0.331   cliff miss 1.09 / 1.09
+  pull to the average                      +0.381 / +0.298   cliff miss 0.70 / 1.17
+  learned directions                       +0.324 / +0.204   cliff miss 0.95 / 1.62
+  directions plus fingerprint              +0.373 / +0.245   cliff miss 0.89 / 1.25
+  similar past waters                      +0.309 / +0.331   cliff miss 0.99 / 1.10
+  similar past waters plus fingerprint     +0.370 / +0.283   cliff miss 0.75 / 1.18
+  limit                                    +0.482 / +0.482   cliff miss 0.24 / 0.24
+    directions+fp minus line, with                          +0.048 [+0.013, +0.082] (median +0.036)
+    similar minus line, with                                +0.008 [-0.042, +0.059] (median -0.004)
+    pull minus directions+fp, with                          +0.006 [-0.021, +0.033] (median -0.002)
+    past average unused minus directions+fp, with           -0.089 [-0.153, -0.025] (median -0.098)
+    past average unused minus line, with                    -0.041 [-0.104, +0.021] (median -0.048)
+    cliff miss: directions+fp minus line, with              -0.267 [-0.438, -0.097] (median -0.233)
+    directions+fp minus line, without                       +0.097 [+0.043, +0.151] (median +0.098)
+    similar minus line, without                             +0.128 [+0.045, +0.210] (median +0.103)
+    pull minus directions+fp, without                       +0.026 [-0.017, +0.069] (median +0.034)
+    past average unused minus directions+fp, without        +0.028 [-0.033, +0.089] (median +0.027)
+    past average unused minus line, without                 +0.125 [+0.047, +0.202] (median +0.103)
+    cliff miss: directions+fp minus line, without           -0.460 [-0.706, -0.213] (median -0.407)
+
+8 readings (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000
+  shuffled                                 +0.051 / +0.069
+  nearest                                  +0.254 / +0.135
+  smooth                                   +0.253 / +0.152
+  line                                     +0.255 / +0.153
+  past average, readings unused            +0.173 / +0.173
+  pull to the average                      +0.300 / +0.195
+  learned directions                       +0.296 / +0.249
+  directions plus fingerprint              +0.316 / +0.258
+  similar past waters                      +0.299 / +0.263
+  similar past waters plus fingerprint     +0.370 / +0.261
+  limit                                    +0.515 / +0.515
+
+32 readings (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000
+  shuffled                                 +0.051 / +0.069
+  nearest                                  +0.362 / +0.141
+  smooth                                   +0.391 / +0.184
+  line                                     +0.391 / +0.175
+  past average, readings unused            +0.173 / +0.173
+  pull to the average                      +0.416 / +0.212
+  learned directions                       +0.387 / +0.279
+  directions plus fingerprint              +0.418 / +0.284
+  similar past waters                      +0.342 / +0.269
+  similar past waters plus fingerprint     +0.436 / +0.269
+  limit                                    +0.515 / +0.515
+
+10 past waters (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000
+  shuffled                                 +0.051 / +0.069
+  nearest                                  +0.322 / +0.150
+  smooth                                   +0.344 / +0.165
+  line                                     +0.345 / +0.167
+  past average, readings unused            +0.142 / +0.142
+  pull to the average                      +0.356 / +0.206
+  learned directions                       +0.285 / +0.222
+  directions plus fingerprint              +0.374 / +0.240
+  similar past waters                      +0.244 / +0.245
+  similar past waters plus fingerprint     +0.365 / +0.254
+  network on parts                         +0.308 / +0.204
+  limit                                    +0.515 / +0.515
+
+30 past waters (5 worlds), median with / without siblings
+  own average                              +0.000 / +0.000
+  shuffled                                 +0.051 / +0.069
+  nearest                                  +0.322 / +0.150
+  smooth                                   +0.344 / +0.165
+  line                                     +0.345 / +0.167
+  past average, readings unused            +0.166 / +0.166
+  pull to the average                      +0.349 / +0.198
+  learned directions                       +0.349 / +0.248
+  directions plus fingerprint              +0.382 / +0.248
+  similar past waters                      +0.308 / +0.276
+  similar past waters plus fingerprint     +0.395 / +0.276
+  network on parts                         +0.347 / +0.255
+  limit                                    +0.515 / +0.515
+
+Named differences (mean [95% t interval] over worlds)
+  similar minus directions+fp, with                            -0.034 [-0.050, -0.019] (median -0.030)
+  similar+fp minus directions+fp, with                         +0.011 [+0.001, +0.021] (median +0.007)
+  directions+fp minus line, with                               +0.050 [+0.029, +0.072] (median +0.042)
+  similar minus line, with                                     +0.016 [-0.011, +0.043] (median +0.001)
+  past average unused minus line, with                         -0.138 [-0.181, -0.095] (median -0.133)
+  past outcomes minus directions+fp, known half, with          -0.003 [-0.031, +0.024] (median +0.003)
+  past outcomes minus own average, fresh half, with            +0.000 [+0.000, +0.000] (median +0.000)
+  line: readings minus labels, with                            +0.038 [+0.030, +0.047] (median +0.040)
+  directions+fp: readings minus labels, with                   +0.035 [+0.016, +0.054] (median +0.023)
+  line on parts minus line, with                               -0.031 [-0.042, -0.020] (median -0.034)
+  directions on parts minus directions, with                   -0.035 [-0.063, -0.007] (median -0.022)
+  network on parts minus directions+fp, with                   +0.001 [-0.023, +0.026] (median +0.003)
+  network on parts minus similar, with                         +0.036 [+0.019, +0.052] (median +0.041)
+  network on parts minus line, with                            +0.052 [+0.029, +0.074] (median +0.049)
+  network on fingerprint minus directions+fp, with             -0.030 [-0.045, -0.015] (median -0.034)
+  network on fingerprint minus similar, with                   +0.005 [-0.013, +0.022] (median +0.008)
+  network on fingerprint minus line, with                      +0.020 [+0.002, +0.039] (median +0.017)
+  cliff miss: directions+fp minus line, with                   -0.213 [-0.265, -0.161] (median -0.230)
+  cliff miss: nearest minus own average, with                  -0.392 [-0.527, -0.258] (median -0.398)
+  cliff miss: smooth minus own average, with                   -0.409 [-0.501, -0.317] (median -0.418)
+  cliff miss: line minus own average, with                     -0.473 [-0.576, -0.371] (median -0.472)
+  similar minus directions+fp, without                         +0.007 [-0.018, +0.032] (median +0.005)
+  similar+fp minus directions+fp, without                      +0.006 [-0.017, +0.030] (median +0.007)
+  directions+fp minus line, without                            +0.115 [+0.086, +0.144] (median +0.119)
+  similar minus line, without                                  +0.122 [+0.091, +0.153] (median +0.110)
+  past average unused minus line, without                      +0.023 [-0.011, +0.056] (median +0.027)
+  past outcomes minus directions+fp, known half, without       +0.022 [+0.004, +0.041] (median +0.034)
+  past outcomes minus own average, fresh half, without         +0.000 [+0.000, +0.000] (median +0.000)
+  line: readings minus labels, without                         +0.036 [+0.022, +0.051] (median +0.036)
+  directions+fp: readings minus labels, without                +0.028 [+0.006, +0.050] (median +0.024)
+  line on parts minus line, without                            -0.020 [-0.047, +0.006] (median -0.033)
+  directions on parts minus directions, without                -0.032 [-0.073, +0.008] (median -0.037)
+  network on parts minus directions+fp, without                +0.028 [+0.004, +0.052] (median +0.031)
+  network on parts minus similar, without                      +0.021 [-0.003, +0.046] (median +0.024)
+  network on parts minus line, without                         +0.143 [+0.114, +0.173] (median +0.151)
+  network on fingerprint minus directions+fp, without          +0.032 [+0.014, +0.049] (median +0.039)
+  network on fingerprint minus similar, without                +0.025 [+0.000, +0.050] (median +0.042)
+  network on fingerprint minus line, without                   +0.147 [+0.112, +0.182] (median +0.159)
+  cliff miss: directions+fp minus line, without                -0.345 [-0.444, -0.246] (median -0.317)
+  cliff miss: nearest minus own average, without               -0.098 [-0.179, -0.017] (median -0.061)
+  cliff miss: smooth minus own average, without                -0.072 [-0.092, -0.052] (median -0.073)
+  cliff miss: line minus own average, without                  -0.083 [-0.109, -0.058] (median -0.080)
+  shuffled minus expectation, all                              -0.008 [-0.018, +0.001] (median -0.010)
+  shuffled minus expectation, known                            -0.002 [-0.021, +0.018] (median -0.004)
+  shuffled minus expectation, fresh                            -0.009 [-0.027, +0.009] (median -0.006)
+
+Units (3 worlds of 60 waters with nothing to learn)
+  line, scored against the book                                          +0.213
+  line fitted on the book, scored against the truth                      +0.066
+  line on a clean book, scored against the truth                         +0.056
+  writer only, scored against the book                                   +0.196
+  shuffled list, scored against the book                                 +0.062
+  line after reshuffling inside each writer, scored against that book    +0.196
+  expected score of a shuffled list                                      +0.058

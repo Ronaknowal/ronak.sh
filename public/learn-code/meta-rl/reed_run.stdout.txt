@@ -1,0 +1,7 @@
+                          1,000 steps: fish, near the best    3,000 steps: fish, near the best, below 1.3
+without credit            1.325    0 of 40                  1.324    0 of 40    0
+without, keeps trying     1.322    0 of 40                  1.135    0 of 40   20
+with credit               1.473   36 of 40                  1.488   38 of 40    0
+without, but sent         1.469   37 of 40                  1.469   37 of 40    3
+with credit, rate 0.03    1.464   33 of 40                  1.315   26 of 40    8
+best possible             1.500

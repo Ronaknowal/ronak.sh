@@ -1,0 +1,15 @@
+world 1190 steps 1000 wear 1.0 described 50.1s
+map     plain               5w1s 0.754  20w1s 0.533  20w5s 0.716  0.0s
+map     diagonal 0.001      5w1s 0.775  20w1s 0.556  20w5s 0.760  9.4s
+map     diagonal 0.004      5w1s 0.775  20w1s 0.560  20w5s 0.774  4.3s
+map     matrix 0.001        5w1s 0.790  20w1s 0.566  20w5s 0.780  4.6s
+map     matrix 0.004        5w1s 0.790  20w1s 0.571  20w5s 0.785  4.4s
+map     map 0.001           5w1s 0.750  20w1s 0.504  20w5s 0.679  7.4s
+map     map 0.004           5w1s 0.754  20w1s 0.505  20w5s 0.693  7.4s
+map     joined 0.001        5w1s 0.772  20w1s 0.537  20w5s 0.729  11.3s
+map     joined 0.004        5w1s 0.786  20w1s 0.555  20w5s 0.745  11.2s
+map     help 0.001          5w1s 0.815  20w1s 0.600  20w5s 0.797  13.3s
+map     help 0.004          5w1s 0.814  20w1s 0.596  20w5s 0.787  13.2s
+map     both 0.001          5w1s 0.803  20w1s 0.583  20w5s 0.789  12.8s
+map     both 0.004          5w1s 0.788  20w1s 0.564  20w5s 0.762  11.8s
+signs.py 1190 1000 1: 180 s processor, peak 1476 MB

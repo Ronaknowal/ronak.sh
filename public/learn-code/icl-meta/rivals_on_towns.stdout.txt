@@ -1,0 +1,4 @@
+limit 0.55; ten towns, 1024 evenings for each reading; average (lowest town to highest town)
+copy new 1.000 (0.998 to 1.000)   usual 0.129 (0.109 to 0.147)   returning 1.000 (1.000 to 1.000)   empty 0.125 (0.125 to 0.125)   tonight 1.000 (0.999 to 1.000)   habit 0.000 (0.000 to 0.000)
+book new 0.126 (0.112 to 0.139)   usual 0.999 (0.998 to 1.000)   returning 1.000 (0.997 to 1.000)   empty 0.999 (0.998 to 1.000)   tonight 0.000 (0.000 to 0.001)   habit 1.000 (0.999 to 1.000)
+both new 0.996 (0.994 to 0.998)   usual 0.996 (0.993 to 0.998)   returning 1.000 (0.999 to 1.000)   empty 0.999 (0.998 to 1.000)   tonight 0.998 (0.996 to 1.000)   habit 0.002 (0.000 to 0.004)

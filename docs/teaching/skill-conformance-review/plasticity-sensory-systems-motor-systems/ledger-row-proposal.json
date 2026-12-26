@@ -1,0 +1,56 @@
+{
+  "topicId": "plasticity-sensory-systems-motor-systems",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/plasticity-sensory-systems-motor-systems/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T12:50:13.993743+00:00",
+      "manuscript": "src/learn/data/topics/plasticity.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/plasticity-reading-flow/PlasticityFigures.jsx",
+      "files": {
+        "src/learn/data/topics/plasticity.jsx": "360412f47336a42f6f56da20789fbebc6175c07d1ad7eff6e9e9a48a5a59d90f",
+        "src/learn/components/lesson-labs/plasticity-reading-flow/PlasticityShared.jsx": "7b703db898498059b7faba17970df4a3744877ac14351b7006e4c7c35e24f044",
+        "src/learn/components/lesson-labs/plasticity-reading-flow/PlasticityFigures.jsx": "2a596bce77ee75419a7b7abcced0d0187e4ed7c02749d747a1569868326a3fc0",
+        "src/learn/components/lesson-labs/plasticity-reading-flow/PlasticityLabs.jsx": "3402c8a52050520644f787d4462277a05527e6660ffddef8542624772f43190a",
+        "src/learn/components/lesson-labs/plasticity-reading-flow/plast-reader.css": "fd4b46eaffb96dc20ece8723950d333f508204c03397a90bbac7e7f513688f6c",
+        "src/learn/data/plasticity-sources.js": "6355f95e3d304c9f1d4f7ce93ad873901ee385cfd901cd439ce6fa723e55c153",
+        "src/learn/data/plasticity-results.js": "bf1b99250a16baa49a090d9778e9d262f769d83ae934a5f733ea2cfe04e3aa14",
+        "public/learn-code/plasticity/README.md": "13b9167d38c907a998a6be2a3889723a89e6759c117cd4e8319a48c0242f7d6f",
+        "public/learn-code/plasticity/data-provenance.md": "58700f398a7c312a94db2e2c64f950fbca507317e4fe47190257b4df4820e98a",
+        "public/learn-code/plasticity/finals.py": "217090491c5eb6dc187fd9e616bd01f8dfebdc1017f1e4366bc0fff333d6c10d",
+        "public/learn-code/plasticity/judge.py": "c5e4b1e09930c607b96fa81423b8a309369f5f9ff0e7070662b754d6d2754d9c",
+        "public/learn-code/plasticity/judge.stdout.txt": "adb319721ed77ed12186460dcb512084278b9a9c2bca15d03979b6ffe75b1d3c",
+        "public/learn-code/plasticity/loop.py": "27d953eb9613471ba44483504f9cb29c7b914ab0f1a453a190eaf63d5aa084a6",
+        "public/learn-code/plasticity/loop.stdout.txt": "a5a6463002ad8e8d7a4776025d05494a32b62edf92e2d04871d670882be589e0",
+        "public/learn-code/plasticity/runs/E1.json": "e6b996976ae15e2db11f92369f4a277d988bb6a1152c376e9230f7118242b815",
+        "public/learn-code/plasticity/runs/E1.npz": "9d9b20eab35cdaab8e6fe6a3406be0c3d94ce63bc06adc949a1d949e2d1f7731",
+        "public/learn-code/plasticity/runs/E10-slope.json": "a4fdda71d47c67a0f76ad23aa88e62fb61f451f4efe5d480992ce849f63dac34",
+        "public/learn-code/plasticity/runs/E10-slope.npz": "f2bec9197b13b1e2c10f49adea5940dc7e9a75d49b979769427a07cf0030fd39",
+        "public/learn-code/plasticity/runs/E10.json": "4f1fa9967ce22fc5b21b48fcc265817bd003f649773a00dd234b372043289098",
+        "public/learn-code/plasticity/runs/E10.npz": "dbae116be2532c3b6049366a050c3d61cb0e4c830c893c6469df5b5b86d2676e",
+        "public/learn-code/plasticity/runs/E11.json": "5e298589610fb608ffabe7dd98316cbea74dafeafa712ca5328b1c4e1c19d42d",
+        "public/learn-code/plasticity/runs/E11.npz": "6ad6201cef56c82a872e8be39d60448e710917926e2016b4894ead6340a73e07",
+        "public/learn-code/plasticity/runs/E2.json": "1b8c4076a97f5677d2cb49f2330aa258489413347f78e37abe4e2aba9274e085",
+        "public/learn-code/plasticity/runs/E2.npz": "617c2d0a6ed989677b6633e6655bd349c291c4db1b0135cb25e03754ac5c78d6",
+        "public/learn-code/plasticity/runs/E3.json": "9ec82cbedb745e6af821b80b77c5bae11a13ef94b0cdc8ef327358cd98a85f23",
+        "public/learn-code/plasticity/runs/E4.json": "dd8d6807affdfe4b4f7624afc01997c8998f5143af74447c3fd9f7beda2a2d7c",
+        "public/learn-code/plasticity/runs/E4.npz": "792f7b08f1006dfd4bef9643e1656bf27da57b4fe57792db61b42ad6e09bb8b2",
+        "public/learn-code/plasticity/runs/E6-choosing.json": "5e0c0dc43fe1370825465d7fff25a2dbc0f23e60da8acb283e0f76379a9b5466",
+        "public/learn-code/plasticity/runs/E6-choosing.npz": "c9181334f3635cfcd7a6583469b6a663355168327c770405664b81091beec50c",
+        "public/learn-code/plasticity/runs/E6.json": "17ef27c2e4786492d3a647c86be2faf377884348d599b840350678625c9e608e",
+        "public/learn-code/plasticity/runs/E6.npz": "45bf0005846a2cd5f2aa425fc9e16755474cb9eb6cca4393b23e7e5d8a6cca7f",
+        "public/learn-code/plasticity/runs/E7.json": "adebf00d7cf7b868a5e54e65d8356d0ea4e159809f6b97d30b006e2283e9bbac",
+        "public/learn-code/plasticity/runs/E7.npz": "9d50143463fe8897ff8f4bcf55ca10b78974edc87bf0125c7ee8ec902f1c5437",
+        "public/learn-code/plasticity/runs/E8.json": "696244e94f4db4477ae535aa7ec5b8c63b3c895d83f20ec27419392be882bcc6",
+        "public/learn-code/plasticity/runs/E8.npz": "fe5f101763f2a960a45d4120c127e5201956d01b0f253bb534ac7d3636853ab6",
+        "public/learn-code/plasticity/world.py": "ae36f93f11bf77c916d0e990a49e05203b01ace08af1f1ec388c5f264d20ece8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

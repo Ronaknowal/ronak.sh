@@ -1,0 +1,8 @@
+Grid of 14 x 14: a hidden patch has no visible neighbour with chance
+  15% hidden: 0.1%, 40% hidden: 3.5%, 50% hidden: 7.8%, 60% hidden: 15.3%, 75% hidden: 34.2%, 90% hidden: 66.8%
+600 mats, the lamp given
+  25% hidden: weave named 1.000, part of the weave still missed 0.003
+  50% hidden: weave named 1.000, part of the weave still missed 0.004
+  75% hidden: weave named 1.000, part of the weave still missed 0.007
+  90% hidden: weave named 1.000, part of the weave still missed 0.020
+  from a single patch: weave named 0.520 (guessing 0.125)

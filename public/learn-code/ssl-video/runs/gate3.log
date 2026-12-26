@@ -1,0 +1,8 @@
+capability films 4000 (pretraining world, labels used only here); exam test 2000 films of displays 60 to 159
+capability check, 4,000 films, 750 steps timetable 0.540 (most used answer 0.27, loss 0.766, 12s)
+capability check, 4,000 films, 1500 steps timetable 0.970 (most used answer 0.26, loss 0.006, 12s)
+capability check, 4,000 films, 2500 steps timetable 0.987 (most used answer 0.26, loss 0.001, 22s)
+rival on the probe's 800 films     timetable 0.370 (most used answer 0.28, loss 0.001, 13s)
+
+GATE, second half: best capability 0.987 against 0.70 -> pass
+processor 60s

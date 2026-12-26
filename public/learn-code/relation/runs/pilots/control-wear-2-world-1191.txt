@@ -1,0 +1,20 @@
+world 1191 a described 45.7s, peak 743 MB
+wear 0.0 plain                         5w1s 0.859  20w1s 0.678  20w5s 0.882  0.0s
+wear 0.0 two bells                     5w1s 0.873  20w1s 0.695  20w5s 0.884  0.0s
+wear 0.0 two-sided line-up 1000 0.004  5w1s 0.880  20w1s 0.704  20w5s 0.891  8.1s
+wear 0.0 diagonal line-up 1000 0.004   5w1s 0.881  20w1s 0.704  20w5s 0.891  2.7s
+wear 0.0 matrix line-up 1000 0.001     5w1s 0.872  20w1s 0.693  20w5s 0.888  2.8s
+wear 0.0 map line-up 1000 0.001        5w1s 0.836  20w1s 0.624  20w5s 0.818  5.2s
+wear 0.0 help line-up 1000 0.001       5w1s 0.879  20w1s 0.706  20w5s 0.878  7.8s
+   other answer when question and example change places: 0.028; right then 0.877
+wear 2.0 plain                         5w1s 0.647  20w1s 0.384  20w5s 0.510  0.0s
+wear 2.0 two bells                     5w1s 0.602  20w1s 0.334  20w5s 0.434  0.0s
+wear 2.0 two-sided line-up 1000 0.004  5w1s 0.792  20w1s 0.584  20w5s 0.796  3.7s
+wear 2.0 matrix line-up 1000 0.001     5w1s 0.756  20w1s 0.529  20w5s 0.720  3.1s
+wear 2.0 map line-up 1000 0.001        5w1s 0.718  20w1s 0.469  20w5s 0.667  5.5s
+wear 2.0 joined line-up 1000 0.001     5w1s 0.748  20w1s 0.513  20w5s 0.713  6.3s
+   other answer when question and example change places: 0.474; right then 0.488
+wear 2.0 help line-up 1000 0.001       5w1s 0.797  20w1s 0.600  20w5s 0.807  7.2s
+   other answer when question and example change places: 0.193; right then 0.735
+peak 743 MB
+signs2.py 1191 a: 110 s processor, peak 743 MB

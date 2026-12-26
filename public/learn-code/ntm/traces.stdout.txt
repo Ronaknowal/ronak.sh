@@ -1,0 +1,12 @@
+solved 10 right 10 of 10 wrong ticks 0
+solved 20 right 20 of 20 wrong ticks 0
+solved 30 right 22 of 30 wrong ticks 14
+lost 10 right 0 of 10 wrong ticks 22
+lost 20 right 1 of 20 wrong ticks 48
+lost 30 right 1 of 30 wrong ticks 68
+half 10 right 3 of 10 wrong ticks 22
+half 20 right 3 of 20 wrong ticks 40
+half 30 right 2 of 30 wrong ticks 91
+empty 10 right 7 of 10 wrong ticks 8
+empty 20 right 14 of 20 wrong ticks 11
+empty 30 right 1 of 30 wrong ticks 80

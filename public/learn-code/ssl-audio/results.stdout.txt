@@ -1,0 +1,70 @@
+Edits per sound, exam speakers. Mean, then every world.
+
+1 written minute
+  written minutes only      0.425   0.417 0.416 0.463 0.466 0.439 0.409 0.368
+  hand rule                 0.315   0.294 0.318 0.328 0.340 0.310 0.339 0.276
+  listener                  0.274   0.259 0.286 0.299 0.282 0.285 0.263 0.247
+  hand rule + listener      0.201   0.184 0.226 0.209 0.203 0.208 0.236 0.144
+  straight reader: spectra     0.562   0.541 0.515 0.528 0.593 0.630 0.561 0.568
+  straight reader: hand rule   0.422   0.349 0.409 0.408 0.466 0.479 0.472 0.372
+  straight reader: untrained   0.550   0.582 0.525 0.548 0.546 0.579 0.557 0.513
+  straight reader: P1          0.299   0.288 0.319 0.292 0.345 0.335 0.248 0.263
+  straight reader: HP          0.201   0.171 0.242 0.211 0.223 0.199 0.206 0.154
+
+4 written minutes
+  written minutes only      0.228   0.190 0.267 0.240 0.241 0.242 0.236 0.179
+  hand rule                 0.173   0.149 0.196 0.191 0.169 0.178 0.196 0.133
+  listener                  0.145   0.129 0.161 0.149 0.155 0.144 0.168 0.108
+  hand rule + listener      0.123   0.122 0.156 0.117 0.113 0.119 0.145 0.087
+  listener, stretches of 8  0.159   0.141 0.196 0.158 0.160 0.164 0.185 0.108
+  straight reader: spectra     0.402   0.378 0.415 0.396 0.404 0.455 0.389 0.380
+  straight reader: hand rule   0.278   0.224 0.291 0.281 0.312 0.288 0.283 0.267
+  straight reader: names       0.415   0.358 0.447 0.423 0.423 0.432 0.454 0.370
+  straight reader: names hand  0.309   0.282 0.353 0.304 0.324 0.329 0.332 0.237
+  straight reader: untrained   0.396   0.334 0.388 0.435 0.382 0.413 0.410 0.411
+  straight reader: P1          0.195   0.166 0.215 0.193 0.221 0.224 0.197 0.148
+  straight reader: HP          0.146   0.124 0.187 0.143 0.150 0.148 0.158 0.115
+
+16 written minutes
+  written minutes only      0.131   0.111 0.167 0.134 0.147 0.118 0.146 0.096
+  hand rule                 0.105   0.090 0.129 0.117 0.096 0.098 0.127 0.080
+  listener                  0.087   0.071 0.105 0.093 0.090 0.080 0.110 0.059
+  hand rule + listener      0.080   0.071 0.104 0.085 0.070 0.075 0.096 0.058
+  straight reader: spectra     0.391   0.408 0.413 0.375 0.356 0.414 0.422 0.344
+  straight reader: hand rule   0.250   0.197 0.271 0.239 0.258 0.268 0.313 0.204
+  straight reader: untrained   0.289   0.257 0.305 0.310 0.268 0.304 0.317 0.259
+  straight reader: P1          0.178   0.152 0.207 0.176 0.196 0.204 0.188 0.125
+  straight reader: HP          0.135   0.117 0.170 0.122 0.141 0.144 0.149 0.103
+
+Differences between two ways in the same worlds, mean and 95% t interval (below 0: the first makes fewer edits)
+  listener - written minutes only, 1 min: -0.151 (-0.171 to -0.132)
+  listener - written minutes only, 4 min: -0.083 (-0.098 to -0.068)
+  listener - written minutes only, 16 min: -0.044 (-0.054 to -0.034)
+  hand rule - written minutes only, 1 min: -0.110 (-0.132 to -0.088)
+  hand rule - written minutes only, 4 min: -0.055 (-0.067 to -0.042)
+  hand rule - written minutes only, 16 min: -0.026 (-0.038 to -0.014)
+  listener - hand rule, 1 min: -0.041 (-0.058 to -0.023)
+  listener - hand rule, 4 min: -0.028 (-0.037 to -0.019)
+  listener - hand rule, 16 min: -0.018 (-0.024 to -0.013)
+  hand rule + listener - listener, 1 min: -0.073 (-0.095 to -0.050)
+  hand rule + listener - listener, 4 min: -0.022 (-0.034 to -0.010)
+  hand rule + listener - listener, 16 min: -0.007 (-0.014 to -0.000)
+  hand rule + listener - hand rule, 1 min: -0.114 (-0.129 to -0.099)
+  hand rule + listener - hand rule, 4 min: -0.050 (-0.064 to -0.037)
+  hand rule + listener - hand rule, 16 min: -0.026 (-0.030 to -0.021)
+  listener at 4 min - written minutes only at 16: +0.014 (+0.004 to +0.023)
+  listener at 4 min - hand rule at 16: +0.040 (+0.030 to +0.049)
+  hand rule + listener at 4 min - hand rule at 16: +0.017 (+0.007 to +0.027)
+  stretches of 8 - single frames, 4 min: +0.014 (+0.004 to +0.024)
+
+A lost sound named rightly
+  untrained         0.251   0.272 0.223 0.233 0.268 0.238 0.259 0.265
+  P1                0.363   0.377 0.321 0.329 0.377 0.321 0.418 0.399
+  P8                0.471   0.466 0.437 0.453 0.478 0.403 0.517 0.541
+  neighbours known  0.517   0.490 0.529 0.492 0.545 0.524 0.512 0.527
+  stretches of 8 - single frames: +0.107 (+0.088 to +0.127)
+
+Control worlds: speakers without own deviations, 4 written minutes
+  written minutes only      0.145   0.123 0.153 0.159
+  hand rule                 0.098   0.067 0.107 0.121
+  listener                  0.088   0.062 0.101 0.101

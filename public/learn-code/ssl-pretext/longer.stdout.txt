@@ -1,0 +1,13 @@
+seed  training                 20 labels  100 labels
+300   exam, 1000 steps             0.575       0.788
+300   exam, 5000 steps             0.612       0.831
+300   edge directions              0.826       0.911
+300   labels alone                             0.917
+301   exam, 1000 steps             0.613       0.811
+301   exam, 5000 steps             0.618       0.836
+301   edge directions              0.843       0.917
+301   labels alone                             0.921
+302   exam, 1000 steps             0.575       0.781
+302   exam, 5000 steps             0.598       0.801
+302   edge directions              0.835       0.917
+302   labels alone                             0.936

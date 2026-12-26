@@ -1,0 +1,78 @@
+/* Theoretical Foundations of SSL: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in SsltShared.jsx; every colour also has a printed name. */
+
+.sslt-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.sslt-lesson.lesson-flow ul:not([class]):not(.sslt-table ul) { padding-left: 1.1em; }
+.sslt-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.sslt-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.sslt-lesson .neural-equation .katex-display { margin: .7em 0; }
+.sslt-lesson .sslt-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.sslt-lesson .sslt-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.sslt-lesson .sslt-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.sslt-lesson .sslt-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.sslt-lesson .sslt-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.sslt-lesson .sslt-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.sslt-lesson .sslt-key li::before { content: none; }
+.sslt-lesson .sslt-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.sslt-lesson .sslt-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.sslt-lesson .flow-controls button { min-height: 2.5rem; }
+
+.sslt-lesson .sslt-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.sslt-lesson .sslt-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.sslt-lesson .sslt-table .sslt-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.sslt-lesson .sslt-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.sslt-lesson .sslt-table thead th { color: #b3ada2; }
+.sslt-lesson .sslt-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.sslt-lesson .sslt-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.sslt-lesson .sslt-table li::before { content: none; }
+.sslt-lesson .sslt-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.sslt-lesson .sslt-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.sslt-lesson .sslt-table dt { color: #b3ada2; }
+.sslt-lesson .sslt-table dt:not(.sslt-asks)::after { content: ':'; }
+.sslt-lesson .sslt-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.sslt-lesson .sslt-more { margin: .6rem 0; line-height: 1.6; }
+.sslt-lesson .sslt-more button,
+.sslt-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.sslt-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.sslt-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.sslt-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.sslt-lesson .sslt-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.sslt-lesson p.sslt-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.sslt-lesson .sslt-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.sslt-lesson .sslt-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.sslt-lesson .sslt-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.sslt-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.sslt-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.sslt-lesson .flow-lab :is(.flow-slider, .flow-choice, .sslt-key) { font-size: min(.92rem, 4.8cqi); }
+.sslt-lesson .flow-lab .flow-choice { gap: 7px; }
+.sslt-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.sslt-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.sslt-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.sslt-lesson .flow-lab .sslt-key { margin: 6px 0; gap: 2px 18px; }
+
+/* A result with its conditions. */
+.sslt-lesson .sslt-theorem { margin: 1.4rem 0; border: 1px solid #4a4640; border-radius: 6px; padding: .8rem 1rem; line-height: 1.65; min-width: 0; }
+.sslt-lesson .sslt-theorem-name { margin: 0 0 .5rem; font-weight: 600; color: #f1ede4; }
+.sslt-lesson .sslt-theorem dl { margin: 0; display: grid; gap: .5rem; min-width: 0; }
+.sslt-lesson .sslt-theorem dt { color: #b3ada2; font-size: .92rem; }
+.sslt-lesson .sslt-theorem dd { margin: 0; min-width: 0; }
+
+/* Twelve places as switches, one row for each island. */
+.sslt-lesson .sslt-places { display: grid; gap: 6px; flex: 1 1 100%; font-size: min(.92rem, 4.8cqi); }
+.sslt-lesson .sslt-places > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sslt-lesson .sslt-places button { min-width: 2.6em; padding-inline: 4px; }
+
+.sslt-lesson .sslt-canvas svg .sslt-on text { stroke: none; font-weight: 700; }

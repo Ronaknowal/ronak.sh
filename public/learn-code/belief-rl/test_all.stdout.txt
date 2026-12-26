@@ -1,0 +1,14 @@
+ok   plans: held, drawn weeks agree with the exact mean 22.30 +- 0.06
+ok   plans: dropped, drawn weeks agree with the exact mean 27.44 +- 0.02
+ok   plans: list, drawn weeks agree with the exact mean 28.00 +- 0.02
+ok   plans: no simple plan beats the best one 
+ok   plans: the best plan is the better of map first and the list, in all these worlds 
+ok   plans: list worth 2.67 after door 1 was empty 
+ok   belief: crossing out is the same in both programs 
+ok   belief: the order of the empty doors does not matter 
+ok   belief: run 100 trained again gives the saved start 
+ok   trap: no nearby belief has a lower score 
+ok   stuck door: Bayes by hand 
+ok   fifth door: free just below 1 in 11, not above 
+ok   interval: 19 of 20 
+13 of 13 passed

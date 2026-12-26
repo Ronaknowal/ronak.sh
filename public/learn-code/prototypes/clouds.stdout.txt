@@ -1,0 +1,3 @@
+untrained  spread along the line 0.260, directions in use 25.9, 20 signs at a time, 5 examples 0.481
+5 ways     spread along the line 0.127, directions in use 42.5, 20 signs at a time, 5 examples 0.878
+60 ways    spread along the line 0.122, directions in use 45.6, 20 signs at a time, 5 examples 0.896

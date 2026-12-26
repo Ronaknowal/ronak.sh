@@ -1,0 +1,118 @@
+{
+ "arms": {
+  "relu 1.5": {
+   "agreement": [
+    0.01,
+    0.01
+   ],
+   "agreement+covariance": [
+    0.01,
+    0.2
+   ],
+   "agreement+variance": [
+    0.01,
+    25.0
+   ],
+   "variance+covariance": [
+    0.0001,
+    125.0
+   ],
+   "vicreg": [
+    0.001,
+    5.0
+   ],
+   "barlow": [
+    0.001,
+    0.05
+   ],
+   "barlow-diagonal": [
+    0.003,
+    0.0001
+   ],
+   "barlow-rest": [
+    0.01,
+    1e-05
+   ],
+   "infonce": [
+    0.0003,
+    0.1
+   ]
+  },
+  "leaky 1.5": {
+   "agreement": [
+    0.01,
+    0.001
+   ],
+   "agreement+covariance": [
+    0.01,
+    0.04
+   ],
+   "agreement+variance": [
+    0.01,
+    125.0
+   ],
+   "variance+covariance": [
+    0.001,
+    125.0
+   ],
+   "vicreg": [
+    0.003,
+    5.0
+   ],
+   "barlow": [
+    0.001,
+    0.02
+   ],
+   "barlow-diagonal": [
+    0.001,
+    0.0
+   ],
+   "barlow-rest": [
+    0.003,
+    0.01
+   ],
+   "infonce": [
+    0.001,
+    0.1
+   ]
+  },
+  "relu 3": {
+   "vicreg": [
+    0.003,
+    1.0
+   ],
+   "barlow": [
+    0.001,
+    0.05
+   ]
+  }
+ },
+ "rivals": {
+  "relu 1.5": {
+   "pca": [
+    16
+   ],
+   "cca": [
+    1,
+    6
+   ],
+   "labels": [
+    0.003,
+    1200
+   ]
+  },
+  "relu 3": {
+   "pca": [
+    6
+   ],
+   "cca": [
+    0.1,
+    6
+   ],
+   "labels": [
+    0.003,
+    1200
+   ]
+  }
+ }
+}

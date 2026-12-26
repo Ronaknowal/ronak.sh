@@ -1,0 +1,27 @@
+miss in minutes: one crew at 7 9 12 15 seen squares, then two crews
+always 10 minutes                             3.31  3.27  3.24  3.27  2.75  2.72  2.85  2.81
+nearest seen                                  2.33  2.14  2.13  1.87  2.35  2.02  2.14  1.89
+told the sum                                  1.46  0.79  0.39  0.29  2.30  2.03  1.94  1.48
+told both rules (sampled)                     1.58  0.78  0.42  0.29  1.91  1.31  1.04  0.52
+one bell, past 201                            1.57  0.95  0.53  0.33  2.09  1.81  1.85  1.46
+bells 2, past 201                             1.52  0.80  0.39  0.29  2.08  1.78  1.82  1.49
+bells 16, past 201                            1.56  0.82  0.39  0.29  1.93  1.57  1.47  1.19
+bells 64, past 201                            1.57  0.82  0.41  0.32  1.87  1.53  1.35  0.98
+   size chosen on the held-back past festivals: 64 {2: -29.605, 16: -26.696, 64: -26.049}
+reader, past 201                              1.63  1.10  0.60  0.51  1.87  1.45  1.26  0.74
+one bell, past 202                            1.58  0.96  0.54  0.34  2.09  1.81  1.85  1.46
+bells 2, past 202                             1.53  0.81  0.40  0.29  2.08  1.77  1.82  1.47
+bells 16, past 202                            1.56  0.82  0.40  0.29  1.87  1.53  1.45  1.12
+bells 64, past 202                            1.55  0.82  0.36  0.31  1.82  1.42  1.23  0.95
+   size chosen on the held-back past festivals: 64 {2: -29.193, 16: -26.601, 64: -25.821}
+reader, past 202                              1.62  1.11  0.60  0.46  1.86  1.44  1.24  0.80
+one bell, past 203                            1.58  0.97  0.54  0.34  2.09  1.81  1.85  1.46
+bells 2, past 203                             1.53  0.81  0.39  0.29  2.08  1.77  1.82  1.47
+bells 16, past 203                            1.56  0.83  0.39  0.28  1.94  1.56  1.42  1.12
+bells 64, past 203                            1.57  0.83  0.39  0.30  1.84  1.42  1.29  1.01
+   size chosen on the held-back past festivals: 64 {2: -28.873, 16: -26.362, 64: -25.616}
+reader, past 203                              1.59  1.05  0.56  0.43  1.87  1.41  1.22  0.77
+reader practised on sums, past 201            1.49  0.88  0.42  0.31  2.22  2.00  1.94  1.48
+reader practised on spread, past 201          1.64  1.13  0.71  0.66  1.90  1.50  1.37  0.90
+untrained reader                              3.36  3.27  3.31  3.41  2.78  2.78  2.88  3.00
+processor s 14.4

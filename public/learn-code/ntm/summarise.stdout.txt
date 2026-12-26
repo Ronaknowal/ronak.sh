@@ -1,0 +1,132 @@
+settings
+  copy         attention-ordinary    rate 0.001 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         attention-ordinary    rate 0.003 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         attention-restart-32  rate 0.001 steps 2500 weights  17478
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [199, 192, 200]
+  copy         attention-restart-32  rate 0.003 steps 2500 weights  17478
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [197, 200, 200] at 40: [200, 200, 200]
+  copy         attention-restart-48  rate 0.001 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [199, 199, 200]
+  copy         attention-restart-48  rate 0.003 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [200, 200, 200]
+  copy         attention-rotary      rate 0.001 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         attention-rotary      rate 0.003 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         lstm-192              rate 0.003 steps 2500 weights 159366
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 7.49%
+      nights right of 200 at 10: [2, 1, 1] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         lstm-192              rate 0.01  steps 2500 weights 159366
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 4.48%
+      nights right of 200 at 10: [10, 19, 4] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         lstm-96               rate 0.003 steps 2500 weights  42822
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 18.34%
+      nights right of 200 at 10: [0, 0, 0] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         lstm-96               rate 0.01  steps 2500 weights  42822
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 9.96%
+      nights right of 200 at 10: [1, 0, 0] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  copy         ntm                   rate 0.003 steps 2500 weights   6026
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 199] at 40: [200, 200, 200]
+  copy         ntm                   rate 0.01  steps 2500 weights   6026
+      solved at 10:  2 of  3 [0.21, 0.94]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  2 of  3 [0.21, 0.94]   wrong ticks at 10: 0.15%
+      nights right of 200 at 10: [200, 200, 197] at 20: [200, 200, 192] at 40: [193, 200, 188]
+  copy         ntm-learned           rate 0.003 steps 2500 weights   6038
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [199, 200, 200]
+  copy         ntm-learned           rate 0.01  steps 2500 weights   6038
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  2 of  3 [0.21, 0.94]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [183, 200, 200]
+  copy         tape                  rate 0.003 steps 2500 weights   6026
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [199, 200, 200] at 40: [200, 200, 200]
+  copy         tape                  rate 0.01  steps 2500 weights   6026
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  1 of  3 [0.06, 0.79]   to 40:  1 of  3 [0.06, 0.79]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [82, 200, 175] at 40: [0, 200, 2]
+  copy         tape-learned          rate 0.003 steps 2500 weights   6038
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [196, 200, 200]
+  copy         tape-learned          rate 0.01  steps 2500 weights   6038
+      solved at 10:  2 of  3 [0.21, 0.94]   carries to 20:  2 of  3 [0.21, 0.94]   to 40:  1 of  3 [0.06, 0.79]   wrong ticks at 10: 16.59%
+      nights right of 200 at 10: [200, 0, 200] at 20: [200, 0, 200] at 40: [182, 0, 200]
+      steps without a finite slope (seed, steps): [(101, 634)]
+  lookup       attention-none        rate 0.001 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [200, 200, 200]
+  lookup       attention-none        rate 0.003 steps 2500 weights  38502
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  3 of  3 [0.44, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [200, 200, 200] at 40: [200, 200, 200]
+  lookup       dnc                   rate 0.003 steps 2500 weights   6546
+      solved at 10:  2 of  3 [0.21, 0.94]   carries to 20:  2 of  3 [0.21, 0.94]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.04%
+      nights right of 200 at 10: [192, 198, 200] at 20: [180, 193, 196] at 40: [81, 62, 61]
+  lookup       dnc                   rate 0.01  steps 2500 weights   6546
+      solved at 10:  3 of  3 [0.44, 1.00]   carries to 20:  3 of  3 [0.44, 1.00]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200] at 20: [198, 200, 199] at 40: [185, 168, 165]
+  lookup       ntm                   rate 0.003 steps 2500 weights   6026
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 38.30%
+      nights right of 200 at 10: [0, 0, 0] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  lookup       ntm                   rate 0.01  steps 2500 weights   6026
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 38.05%
+      nights right of 200 at 10: [0, 0, 0] at 20: [0, 0, 0] at 40: [0, 0, 0]
+  lookup       ntm-both-starts       rate 0.003 steps 2500 weights   6026
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 25.39%
+      nights right of 200 at 10: [0, 189, 0] at 20: [0, 187, 0] at 40: [0, 32, 0]
+  lookup       ntm-both-starts       rate 0.01  steps 2500 weights   6026
+      solved at 10:  1 of  3 [0.06, 0.79]   carries to 20:  2 of  3 [0.21, 0.94]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 12.69%
+      nights right of 200 at 10: [0, 200, 194] at 20: [0, 197, 194] at 40: [0, 72, 108]
+  lookup       tape-open-reading     rate 0.003 steps 2500 weights   6026
+      solved at 10:  0 of  3 [0.00, 0.56]   carries to 20:  0 of  3 [0.00, 0.56]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 25.40%
+      nights right of 200 at 10: [0, 196, 0] at 20: [0, 184, 0] at 40: [0, 1, 0]
+  lookup       tape-open-reading     rate 0.01  steps 2500 weights   6026
+      solved at 10:  1 of  3 [0.06, 0.79]   carries to 20:  1 of  3 [0.06, 0.79]   to 40:  0 of  3 [0.00, 0.56]   wrong ticks at 10: 12.61%
+      nights right of 200 at 10: [198, 195, 0] at 20: [195, 184, 0] at 40: [0, 0, 0]
+final
+  copy         attention-ordinary    rate 0.001 steps 2500 weights  38502
+      solved at 10:  6 of  6 [0.61, 1.00]   carries to 20:  0 of  6 [0.00, 0.39]   to 40:  0 of  6 [0.00, 0.39]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200, 200, 200, 200] at 20: [0, 0, 0, 0, 0, 0] at 40: [0, 0, 0, 0, 0, 0]
+  copy         attention-restart-32  rate 0.001 steps 2500 weights  17478
+      solved at 10: 10 of 10 [0.72, 1.00]   carries to 20: 10 of 10 [0.72, 1.00]   to 40:  9 of 10 [0.60, 0.98]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200] at 20: [200, 200, 200, 200, 200, 200, 200, 199, 199, 200] at 40: [200, 199, 199, 199, 200, 199, 198, 195, 185, 200]
+  copy         attention-rotary      rate 0.001 steps 2500 weights  38502
+      solved at 10:  6 of  6 [0.61, 1.00]   carries to 20:  0 of  6 [0.00, 0.39]   to 40:  0 of  6 [0.00, 0.39]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200, 200, 200, 200] at 20: [0, 0, 0, 0, 0, 0] at 40: [0, 0, 0, 0, 0, 0]
+  copy         lstm-192              rate 0.01  steps 2500 weights 159366
+      solved at 10:  0 of 10 [0.00, 0.28]   carries to 20:  0 of 10 [0.00, 0.28]   to 40:  0 of 10 [0.00, 0.28]   wrong ticks at 10: 5.41%
+      nights right of 200 at 10: [0, 4, 6, 3, 4, 3, 1, 6, 18, 20] at 20: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] at 40: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  copy         lstm-192              rate 0.01  steps 7500 weights 159366
+      solved at 10:  8 of 10 [0.49, 0.94]   carries to 20:  0 of 10 [0.00, 0.28]   to 40:  0 of 10 [0.00, 0.28]   wrong ticks at 10: 0.22%
+      nights right of 200 at 10: [89, 200, 101, 199, 200, 200, 200, 200, 200, 199] at 20: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] at 40: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  copy         ntm                   rate 0.003 steps 2500 weights   6026
+      solved at 10: 17 of 20 [0.64, 0.95]   carries to 20: 18 of 20 [0.70, 0.97]   to 40: 17 of 20 [0.64, 0.95]   wrong ticks at 10: 3.32%
+      nights right of 200 at 10: [200, 0, 197, 200, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200] at 20: [199, 0, 197, 200, 0, 200, 200, 200, 200, 200, 200, 200, 199, 200, 200, 200, 200, 200, 200, 200] at 40: [200, 0, 197, 200, 0, 200, 200, 200, 200, 200, 199, 200, 188, 200, 200, 200, 200, 200, 200, 200]
+  copy         tape                  rate 0.003 steps 2500 weights   6026
+      solved at 10: 10 of 10 [0.72, 1.00]   carries to 20:  8 of 10 [0.49, 0.94]   to 40:  8 of 10 [0.49, 0.94]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200] at 20: [200, 200, 96, 200, 200, 200, 200, 200, 200, 173] at 40: [200, 200, 16, 200, 199, 200, 200, 200, 200, 137]
+  copy_no_line ntm                   rate 0.003 steps 2500 weights   6026
+      solved at 10:  9 of 20 [0.26, 0.66]   carries to 20:  8 of 20 [0.22, 0.61]   to 40:  5 of 20 [0.11, 0.47]   wrong ticks at 10: 1.74%
+      nights right of 200 at 10: [172, 200, 200, 198, 172, 197, 168, 200, 199, 199, 200, 170, 172, 172, 198, 200, 197, 172, 172, 176] at 20: [153, 200, 200, 196, 153, 189, 146, 199, 187, 197, 199, 150, 153, 153, 196, 181, 193, 153, 153, 179] at 40: [108, 198, 199, 178, 81, 168, 109, 197, 170, 187, 193, 101, 63, 100, 181, 137, 195, 113, 113, 180]
+  lookup       attention-none        rate 0.001 steps 2500 weights  38502
+      solved at 10:  6 of  6 [0.61, 1.00]   carries to 20:  6 of  6 [0.61, 1.00]   to 40:  6 of  6 [0.61, 1.00]   wrong ticks at 10: 0.00%
+      nights right of 200 at 10: [200, 200, 200, 200, 200, 200] at 20: [200, 200, 200, 200, 200, 200] at 40: [200, 200, 200, 200, 200, 200]
+  lookup       dnc                   rate 0.01  steps 2500 weights   6546
+      solved at 10:  3 of  6 [0.19, 0.81]   carries to 20:  3 of  6 [0.19, 0.81]   to 40:  3 of  6 [0.19, 0.81]   wrong ticks at 10: 5.12%
+      nights right of 200 at 10: [200, 173, 200, 0, 196, 200] at 20: [200, 75, 200, 0, 173, 200] at 40: [200, 0, 199, 0, 76, 199]
+  lookup       ntm                   rate 0.01  steps 2500 weights   6026
+      solved at 10:  0 of 10 [0.00, 0.28]   carries to 20:  0 of 10 [0.00, 0.28]   to 40:  0 of 10 [0.00, 0.28]   wrong ticks at 10: 37.96%
+      nights right of 200 at 10: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] at 20: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] at 40: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  lookup       ntm-both-starts       rate 0.01  steps 2500 weights   6026
+      solved at 10:  3 of 10 [0.11, 0.60]   carries to 20:  2 of 10 [0.06, 0.51]   to 40:  0 of 10 [0.00, 0.28]   wrong ticks at 10: 26.58%
+      nights right of 200 at 10: [0, 0, 200, 0, 0, 0, 0, 0, 198, 199] at 20: [0, 0, 192, 0, 0, 0, 0, 0, 189, 197] at 40: [0, 0, 52, 0, 0, 0, 0, 0, 147, 138]
+  lookup       tape-open-reading     rate 0.01  steps 2500 weights   6026
+      solved at 10:  1 of  6 [0.03, 0.56]   carries to 20:  2 of  6 [0.10, 0.70]   to 40:  0 of  6 [0.00, 0.39]   wrong ticks at 10: 19.06%
+      nights right of 200 at 10: [192, 0, 196, 0, 0, 198] at 20: [184, 0, 193, 0, 0, 193] at 40: [0, 0, 1, 0, 0, 0]

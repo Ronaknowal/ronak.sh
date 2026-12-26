@@ -1,0 +1,105 @@
+Experiment A, towns 11 to 20, 4800 steps. Spread and directions of the student's z; h: spread and blank units of 64; share right
+
+all parts                                      z 0.754 (0.693 to 0.837), 16.1 directions | h 0.61, blank  6.1 | 8 + 8 labels 0.866 | 1500 labels 0.978 | loss 0.0091
+no slow copy                                   z 0.251 (0.005 to 0.748),  6.0 directions | h 0.43, blank 28.7 | 8 + 8 labels 0.650 | 1500 labels 0.786 | loss 0.0012
+no forecast                                    z 0.728 (0.480 to 0.866),  4.6 directions | h 0.67, blank  8.7 | 8 + 8 labels 0.790 | 1500 labels 0.928 | loss 0.0003
+no forecast, faster copy                       z 0.149 (0.006 to 0.431),  5.5 directions | h 0.41, blank 19.3 | 8 + 8 labels 0.688 | 1500 labels 0.862 | loss 0.0000
+both sides corrected                           z 0.003 (0.003 to 0.004), 21.8 directions | h 0.41, blank 27.9 | 8 + 8 labels 0.542 | 1500 labels 0.657 | loss 0.0000
+neither part                                   z 0.003 (0.002 to 0.003), 22.4 directions | h 0.42, blank 24.7 | 8 + 8 labels 0.626 | 1500 labels 0.799 | loss 0.0000
+fixed random copy                              z 0.878 (0.853 to 0.904), 12.9 directions | h 0.75, blank 19.4 | 8 + 8 labels 0.830 | 1500 labels 0.948 | loss 1.4299
+fixed random copy, same photograph             z 0.954 (0.945 to 0.963), 28.0 directions | h 0.69, blank  8.2 | 8 + 8 labels 0.622 | 1500 labels 0.809 | loss 0.2329
+all parts, plain start                         z 0.307 (0.191 to 0.446),  5.2 directions | h 0.43, blank 24.0 | 8 + 8 labels 0.721 | 1500 labels 0.897 | loss 0.0012
+all parts, plain start, batch normalisation    z 0.961 (0.949 to 0.976), 17.4 directions | h 0.62, blank 19.6 | 8 + 8 labels 0.900 | 1500 labels 0.986 | loss 0.0138
+hand rule                                      8 + 8 labels 0.886 | 1500 labels 0.955
+linear CCA                                     8 + 8 labels 0.913 | 1500 labels 0.957
+labels alone, 1 photograph                     8 + 8 labels 0.678 | 1500 labels nan
+pixels                                         8 + 8 labels 0.685 | 1500 labels 0.969
+untrained                                      8 + 8 labels 0.598 | 1500 labels 0.786
+untrained, rescaled start                      8 + 8 labels 0.600 | 1500 labels 0.781
+
+Spread of z above .3: {'all parts': '10 of 10 (0.72 to 1.00)', 'no slow copy': '3 of 10 (0.11 to 0.60)', 'no forecast': '10 of 10 (0.72 to 1.00)', 'no forecast, faster copy': '2 of 10 (0.06 to 0.51)', 'both sides corrected': '0 of 10 (0.00 to 0.28)', 'neither part': '0 of 10 (0.00 to 0.28)', 'fixed random copy': '10 of 10 (0.72 to 1.00)', 'fixed random copy, same photograph': '10 of 10 (0.72 to 1.00)', 'all parts, plain start': '5 of 10 (0.24 to 0.76)', 'all parts, plain start, batch normalisation': '10 of 10 (0.72 to 1.00)'}
+Spread of z below .05: {'all parts': '0 of 10 (0.00 to 0.28)', 'no slow copy': '3 of 10 (0.11 to 0.60)', 'no forecast': '0 of 10 (0.00 to 0.28)', 'no forecast, faster copy': '5 of 10 (0.24 to 0.76)', 'both sides corrected': '10 of 10 (0.72 to 1.00)', 'neither part': '10 of 10 (0.72 to 1.00)', 'fixed random copy': '0 of 10 (0.00 to 0.28)', 'fixed random copy, same photograph': '0 of 10 (0.00 to 0.28)', 'all parts, plain start': '0 of 10 (0.00 to 0.28)', 'all parts, plain start, batch normalisation': '0 of 10 (0.00 to 0.28)'} 
+
+Differences, 95% t interval over the ten towns
+all parts minus untrained, 8 + 8 labels                                     +0.268 (+0.258 to +0.277)
+all parts minus untrained, 1500 labels                                      +0.192 (+0.180 to +0.204)
+all parts minus pixels, 8 + 8 labels                                        +0.181 (+0.175 to +0.187)
+all parts minus pixels, 1500 labels                                         +0.009 (+0.005 to +0.012)
+all parts minus no slow copy, 8 + 8 labels                                  +0.215 (+0.167 to +0.264)
+all parts minus no slow copy, 1500 labels                                   +0.192 (+0.139 to +0.244)
+all parts minus no forecast, 8 + 8 labels                                   +0.076 (+0.058 to +0.094)
+all parts minus no forecast, 1500 labels                                    +0.050 (+0.044 to +0.055)
+all parts minus no forecast, faster copy, 8 + 8 labels                      +0.178 (+0.165 to +0.191)
+all parts minus no forecast, faster copy, 1500 labels                       +0.115 (+0.103 to +0.128)
+all parts minus both sides corrected, 8 + 8 labels                          +0.324 (+0.315 to +0.333)
+all parts minus both sides corrected, 1500 labels                           +0.321 (+0.302 to +0.340)
+all parts minus neither part, 8 + 8 labels                                  +0.239 (+0.223 to +0.256)
+all parts minus neither part, 1500 labels                                   +0.179 (+0.158 to +0.200)
+all parts minus fixed random copy, 8 + 8 labels                             +0.036 (+0.025 to +0.047)
+all parts minus fixed random copy, 1500 labels                              +0.030 (+0.025 to +0.035)
+all parts minus all parts, plain start, 8 + 8 labels                        +0.145 (+0.115 to +0.174)
+all parts minus all parts, plain start, 1500 labels                         +0.080 (+0.069 to +0.092)
+all parts minus all parts, plain start, batch normalisation, 8 + 8 labels   -0.034 (-0.045 to -0.023)
+all parts minus all parts, plain start, batch normalisation, 1500 labels    -0.008 (-0.014 to -0.002)
+all parts minus hand rule, 8 + 8 labels                                     -0.020 (-0.025 to -0.015)
+all parts minus hand rule, 1500 labels                                      +0.023 (+0.019 to +0.026)
+all parts minus linear CCA, 8 + 8 labels                                    -0.047 (-0.052 to -0.043)
+all parts minus linear CCA, 1500 labels                                     +0.020 (+0.017 to +0.024)
+all parts minus labels alone, 1 photograph, 8 + 8 labels                    +0.188 (+0.182 to +0.193)
+rescaled minus plain start, spread of z                                     +0.447 (+0.400 to +0.493)
+fixed copy: another minus the same photograph, 8 + 8 labels                 +0.208 (+0.200 to +0.216)
+fixed random copy minus untrained, 8 + 8 labels                             +0.232 (+0.224 to +0.240)
+fixed random copy, same photograph minus untrained, 8 + 8 labels            +0.024 (+0.018 to +0.030)
+no slow copy minus untrained, 8 + 8 labels                                  +0.052 (+0.011 to +0.094)
+no forecast minus untrained, 8 + 8 labels                                   +0.192 (+0.169 to +0.215)
+both sides corrected minus untrained, 8 + 8 labels                          -0.057 (-0.068 to -0.045)
+neither part minus untrained, 8 + 8 labels                                  +0.028 (+0.013 to +0.043)
+all parts, plain start minus untrained, 8 + 8 labels                        +0.123 (+0.096 to +0.150)
+linear CCA minus hand rule, 8 + 8 labels                                    +0.027 (+0.023 to +0.032)
+linear CCA minus hand rule, 1500 labels                                     +0.002 (+0.001 to +0.003)
+
+Experiment R: rounds of 2400 steps, each with a new student
+round 1: 8 + 8 labels 0.828, 1500 labels 0.934, spread of z 0.884
+round 2: 8 + 8 labels 0.860, 1500 labels 0.957, spread of z 0.851
+round 2 minus one round of 4800 steps, 8 + 8 labels                         +0.029 (+0.016 to +0.042)
+round 2 minus one round of 4800 steps, 1500 labels                          +0.010 (+0.003 to +0.016)
+round 2 minus round 1, 8 + 8 labels                                         +0.032 (+0.023 to +0.040)
+round 2 minus all parts, 8 + 8 labels                                       -0.006 (-0.020 to +0.008)
+round 2 minus all parts, 1500 labels                                        -0.020 (-0.027 to -0.014)
+round 2 minus hand rule, 8 + 8 labels                                       -0.026 (-0.038 to -0.014)
+round 2 minus hand rule, 1500 labels                                        +0.002 (-0.005 to +0.009)
+round 2 minus linear CCA, 8 + 8 labels                                      -0.053 (-0.064 to -0.043)
+round 2 minus linear CCA, 1500 labels                                       -0.000 (-0.007 to +0.007)
+
+Experiment B, sorting, 2400 steps, 64 drawers (ln 64 = 4.159). H_own, H_all, told: older self, last step; spread: student
+First weights as drawn (the plan)
+centred and sharp                    H_own 0.023 (0.005 to 0.047) H_all 2.003 (1.698 to 2.298) told 1.980 (1.685 to 2.263) spread 0.963 (0.945 to 0.978) | 8 + 8 0.762 | 1500 0.883 | told above 1: 10 of 10 (0.72 to 1.00), below .1: 0 of 10 (0.00 to 0.28), H_all below .1: 0, H_own above 4: 0
+sharp only                           H_own 0.000 (0.000 to 0.000) H_all 0.049 (0.000 to 0.494) told 0.049 (0.000 to 0.494) spread 0.063 (0.007 to 0.508) | 8 + 8 0.619 | 1500 0.787 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 9 of 10 (0.60 to 0.98), H_all below .1: 9, H_own above 4: 0
+centred only                         H_own 4.154 (4.150 to 4.158) H_all 4.159 (4.159 to 4.159) told 0.004 (0.001 to 0.009) spread 0.049 (0.025 to 0.075) | 8 + 8 0.729 | 1500 0.865 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 10 of 10 (0.72 to 1.00), H_all below .1: 0, H_own above 4: 10
+neither push                         H_own 2.982 (1.994 to 3.416) H_all 2.982 (1.994 to 3.416) told 0.001 (0.000 to 0.003) spread 0.024 (0.008 to 0.044) | 8 + 8 0.682 | 1500 0.779 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 10 of 10 (0.72 to 1.00), H_all below .1: 0, H_own above 4: 0
+no slow copy                         H_own 4.159 (4.158 to 4.159) H_all 4.159 (4.159 to 4.159) told 0.000 (0.000 to 0.001) spread 0.003 (0.001 to 0.007) | 8 + 8 0.555 | 1500 0.643 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 10 of 10 (0.72 to 1.00), H_all below .1: 0, H_own above 4: 10
+First weights rescaled (run by mistake before the planned one)
+centred and sharp, rescaled start    H_own 0.012 (0.004 to 0.022) H_all 1.862 (1.677 to 2.137) told 1.850 (1.670 to 2.130) spread 0.954 (0.915 to 0.978) | 8 + 8 0.747 | 1500 0.890 | told above 1: 10 of 10 (0.72 to 1.00), below .1: 0 of 10 (0.00 to 0.28), H_all below .1: 0, H_own above 4: 0
+sharp only, rescaled start           H_own 0.001 (0.000 to 0.005) H_all 1.176 (0.662 to 1.541) told 1.175 (0.662 to 1.541) spread 0.795 (0.703 to 0.860) | 8 + 8 0.701 | 1500 0.856 | told above 1: 7 of 10 (0.40 to 0.89), below .1: 0 of 10 (0.00 to 0.28), H_all below .1: 0, H_own above 4: 0
+centred only, rescaled start         H_own 4.072 (3.904 to 4.156) H_all 4.150 (4.120 to 4.159) told 0.078 (0.003 to 0.216) spread 0.211 (0.043 to 0.398) | 8 + 8 0.690 | 1500 0.861 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 7 of 10 (0.40 to 0.89), H_all below .1: 0, H_own above 4: 8
+neither push, rescaled start         H_own 3.816 (3.655 to 3.950) H_all 3.854 (3.677 to 3.957) told 0.037 (0.002 to 0.102) spread 0.136 (0.035 to 0.248) | 8 + 8 0.685 | 1500 0.848 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 9 of 10 (0.60 to 0.98), H_all below .1: 0, H_own above 4: 0
+no slow copy, rescaled start         H_own 4.158 (4.157 to 4.158) H_all 4.159 (4.159 to 4.159) told 0.001 (0.001 to 0.002) spread 0.012 (0.010 to 0.016) | 8 + 8 0.564 | 1500 0.739 | told above 1: 0 of 10 (0.00 to 0.28), below .1: 10 of 10 (0.72 to 1.00), H_all below .1: 0, H_own above 4: 10
+centred and sharp minus untrained, 8 + 8 labels                             +0.163 (+0.143 to +0.183)
+centred only minus untrained, 8 + 8 labels                                  +0.131 (+0.120 to +0.141)
+centred only minus pixels, 8 + 8 labels                                     +0.044 (+0.028 to +0.061)
+sharp only minus untrained, 8 + 8 labels                                    +0.021 (-0.022 to +0.063)
+sharp only minus pixels, 8 + 8 labels                                       -0.066 (-0.106 to -0.026)
+centred and sharp minus hand rule, 8 + 8 labels                             -0.124 (-0.145 to -0.103)
+centred and sharp minus linear CCA, 8 + 8 labels                            -0.151 (-0.171 to -0.132)
+
+What the drawer tells about each property, percent of ln 2 (brick, gable, shutters, balcony, door left, awning)
+11 [93, 19, 2, 57, 83, 1] drawers used 10 sum in nats 1.77, told 2.13
+12 [95, 1, 2, 68, 61, 4] drawers used 10 sum in nats 1.59, told 1.99
+13 [98, 1, 1, 69, 18, 1] drawers used 7 sum in nats 1.30, told 1.74
+14 [100, 4, 1, 91, 87, 5] drawers used 11 sum in nats 2.00, told 2.26
+15 [99, 1, 1, 84, 63, 0] drawers used 8 sum in nats 1.72, told 1.83
+16 [94, 8, 1, 87, 80, 1] drawers used 11 sum in nats 1.88, told 2.23
+17 [81, 21, 1, 28, 100, 2] drawers used 8 sum in nats 1.62, told 1.96
+18 [97, 4, 0, 35, 29, 1] drawers used 6 sum in nats 1.15, told 1.69
+19 [95, 21, 1, 79, 45, 3] drawers used 9 sum in nats 1.69, told 2.03
+20 [82, 1, 1, 40, 100, 4] drawers used 8 sum in nats 1.58, told 1.95

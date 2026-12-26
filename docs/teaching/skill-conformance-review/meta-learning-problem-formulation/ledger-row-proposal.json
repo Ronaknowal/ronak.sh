@@ -1,0 +1,49 @@
+{
+  "topicId": "meta-learning-problem-formulation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-learning-problem-formulation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T11:34:35.857299+00:00",
+      "manuscript": "src/learn/data/topics/meta-problem.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/meta-problem-reading-flow/MprobFigures.jsx",
+      "files": {
+        "src/learn/data/topics/meta-problem.jsx": "c0c4f6491a7e2348d0d8ddddc99d0606021146112723a689f06c5bf415ef04c4",
+        "src/learn/components/lesson-labs/meta-problem-reading-flow/MprobShared.jsx": "1b2d64251b157d6d611b399e55ddf82c49de176a8c5ebc8b55493f92ec5eb63d",
+        "src/learn/components/lesson-labs/meta-problem-reading-flow/MprobFigures.jsx": "bd29142ebfa3c761ecdeaa17bcd12674c8703bb2563c9eb961e1c35d850f589f",
+        "src/learn/components/lesson-labs/meta-problem-reading-flow/MprobLabs.jsx": "74ff3178f7a062f121159b6b4af18e4abad77edda24701a302c2e49a0437ed3b",
+        "src/learn/components/lesson-labs/meta-problem-reading-flow/mprob-reader.css": "d2d54b9f42968c12bb5157f11ca3658bf669865419d2882dcb5420dc954a0d95",
+        "src/learn/data/meta-problem-model.js": "a842066d0f1504aa8523573a81dd2a3eb4654be3bdf8e6a9dd5cdcf88301419d",
+        "src/learn/data/meta-problem-results.js": "721328204d8ae07557814029695fef07b809a59be398d42cc64b955f1c3f704c",
+        "public/learn-code/meta-problem/README.md": "97723c049bcb6ace5197bf1f7cb2309cc28cd93b26a4486b47181265a9f64bf1",
+        "public/learn-code/meta-problem/beyond_a_line.py": "95127374a895908445a62bf8787be09d1b75e9d4cf1ff01f71a7f7bc9e7acd36",
+        "public/learn-code/meta-problem/beyond_a_line.stdout.txt": "421cf95990aead9b217349542afd94438bdc14a94a2e61164b0abd46a64a7058",
+        "public/learn-code/meta-problem/data-provenance.md": "f577cb3ca8def438b760cea7c29c260d4dffe3448f5c5a9016f05bb76c087cc7",
+        "public/learn-code/meta-problem/how_many_tasks.py": "7187c842bdcdfc631825c7951714bb6377a76d39557997996c5de59a4b69a85d",
+        "public/learn-code/meta-problem/how_many_tasks.stdout.txt": "e907ccf2b3221272f5525fa6058c5077f666fd61606751729d2a0ddcbc15cb7c",
+        "public/learn-code/meta-problem/library_routes.py": "2af81e9ca8023736ff622dd2267da6c2545e4170cd0120aeb06f948acc143dda",
+        "public/learn-code/meta-problem/library_routes.stdout.txt": "e1209d03cdb4ff0220f934e4396548a150d087580c2f3fd57c6dd7772362c0ae",
+        "public/learn-code/meta-problem/nino12.csv": "bf606489a24f7f4e430868ccc6654cc2186f8e1350ece6dad6c6bd7a75d74bd1",
+        "public/learn-code/meta-problem/runs/runners-100.json": "707616715a7035fa9e2a8eb003b55fb27ce1a162a1082b840ae70f0d6f606de0",
+        "public/learn-code/meta-problem/runs/runners-1000.json": "69894321769df2df8d0d2c98328711dd0c2fda354fe6cff18275f0159de0b55c",
+        "public/learn-code/meta-problem/runs/runners-20.json": "bbd07894b301d5231d4d79fa7882740b47f3091998ae86287b785406347fb944",
+        "public/learn-code/meta-problem/runs/walkers-1000.json": "914592218c27a2e75d360053f3d634222678e43c2e82b3d315eb173e93fc56af",
+        "public/learn-code/meta-problem/sea.py": "dcc83dc2a4efeb4592bf4206d9d7bc6b5641eb8321c1d13d2c83143acd74e25a",
+        "public/learn-code/meta-problem/sea.stdout.txt": "7ff4a4870f8e3dc785119fb04adaa4ff9bc0660b8ec017db700110f930776588",
+        "public/learn-code/meta-problem/test_meta_problem.py": "57e5373a58ca0071d9dab7f0e70058ba75878083da38f0f93f35b240ce2d2c68",
+        "public/learn-code/meta-problem/two_loops.py": "00565144f7e1e869b74c2f916fbf2e8a40e49d156c545c28cda43fb63830e572",
+        "public/learn-code/meta-problem/two_loops.stdout.txt": "7e227ed725fe2e8f0f5f6d357780b68325c55a79fc18908bb173922c5161342d",
+        "public/learn-code/meta-problem/walkers.py": "10d505eaa4a61d025a431d04775282b19b820c812e44471c32fff2d2762765c1",
+        "public/learn-code/meta-problem/walkers.stdout.txt": "0bffaef9a45e2f677f69b8477e71acbf21491f5c80f6e76309bd04d94176093d",
+        "public/learn-code/meta-problem/whose_walk.py": "f556f575a4fbaff140f2c2d6473e9ef3e82112352c7481b730ca229bb2228ad2",
+        "public/learn-code/meta-problem/whose_walk.stdout.txt": "f7b3d6e0dec2acea3de721649792047258dc9bf047f86d88e3cd7ac1792dc2bc"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

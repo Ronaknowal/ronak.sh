@@ -1,0 +1,87 @@
+untrained 0.5943703703703704 pixels 0.6635185185185185 hand 0.8846666666666668
+train 42 nets 28.5 s
+901 full          bn0 r0.0003 loss 0.001 z spread 0.0447 rank  9.5 | h 0.343  6.6 | right 0.591
+901 no predictor  bn0 r0.0003 loss 0.000 z spread 0.0302 rank 11.2 | h 0.346  9.5 | right 0.724
+901 no stop       bn0 r0.0003 loss 0.000 z spread 0.0201 rank 24.4 | h 0.231 15.0 | right 0.568
+901 m=0           bn0 r0.0003 loss 0.003 z spread 0.0538 rank  8.4 | h 0.369  6.6 | right 0.589
+901 m=0 quick10   bn0 r0.0003 loss 0.007 z spread 0.2614 rank  7.9 | h 0.422 10.7 | right 0.620
+901 fixed         bn0 r0.0003 loss 0.029 z spread 0.0817 rank 11.7 | h 0.362 10.1 | right 0.713
+901 neither       bn0 r0.0003 loss 0.000 z spread 0.0040 rank 14.2 | h 0.210  6.1 | right 0.587
+901 full          bn1 r0.0003 loss 0.214 z spread 0.8883 rank 12.8 | h 0.618 16.8 | right 0.695
+901 no predictor  bn1 r0.0003 loss 0.007 z spread 0.3934 rank 11.0 | h 0.597 14.0 | right 0.691
+901 no stop       bn1 r0.0003 loss 0.004 z spread 0.5337 rank  4.3 | h 0.700 10.0 | right 0.611
+901 m=0           bn1 r0.0003 loss 0.111 z spread 0.9058 rank 10.5 | h 0.634 14.7 | right 0.668
+901 m=0 quick10   bn1 r0.0003 loss 0.062 z spread 0.8567 rank 16.8 | h 0.632 26.2 | right 0.784
+901 fixed         bn1 r0.0003 loss 0.645 z spread 0.8216 rank 15.6 | h 0.673 18.9 | right 0.706
+901 neither       bn1 r0.0003 loss 0.002 z spread 0.1431 rank 15.3 | h 0.595  9.6 | right 0.659
+901 full          bn0 r0.001 loss 0.001 z spread 0.0509 rank  6.7 | h 0.365  4.8 | right 0.582
+901 no predictor  bn0 r0.001 loss 0.000 z spread 0.0175 rank  9.3 | h 0.283  6.5 | right 0.727
+901 no stop       bn0 r0.001 loss 0.000 z spread 0.0078 rank 23.8 | h 0.269  7.7 | right 0.567
+901 m=0           bn0 r0.001 loss 0.000 z spread 0.0170 rank  8.9 | h 0.403  3.4 | right 0.562
+901 m=0 quick10   bn0 r0.001 loss 0.005 z spread 0.0739 rank  5.8 | h 0.443  3.9 | right 0.600
+901 fixed         bn0 r0.001 loss 0.028 z spread 0.1165 rank  9.1 | h 0.393  8.0 | right 0.723
+901 neither       bn0 r0.001 loss 0.000 z spread 0.0022 rank 12.2 | h 0.265  3.1 | right 0.557
+901 full          bn1 r0.001 loss 0.056 z spread 0.9061 rank 11.8 | h 0.552 14.7 | right 0.774
+901 no predictor  bn1 r0.001 loss 0.003 z spread 0.4334 rank  7.7 | h 0.590 12.5 | right 0.713
+901 no stop       bn1 r0.001 loss 0.001 z spread 0.0631 rank 11.4 | h 0.581  4.3 | right 0.595
+901 m=0           bn1 r0.001 loss 0.040 z spread 0.9176 rank 11.0 | h 0.581 15.8 | right 0.712
+901 m=0 quick10   bn1 r0.001 loss 0.026 z spread 0.9141 rank 12.1 | h 0.576 16.6 | right 0.758
+901 fixed         bn1 r0.001 loss 0.633 z spread 0.8413 rank 14.4 | h 0.546 16.0 | right 0.755
+901 neither       bn1 r0.001 loss 0.000 z spread 0.0230 rank 26.3 | h 0.577  5.7 | right 0.649
+901 full          bn0 r0.003 loss 0.000 z spread 0.0536 rank  5.4 | h 0.409  4.1 | right 0.597
+901 no predictor  bn0 r0.003 loss 0.000 z spread 0.0096 rank  9.0 | h 0.387  2.6 | right 0.646
+901 no stop       bn0 r0.003 loss 0.000 z spread 0.0036 rank 22.7 | h 0.364  4.5 | right 0.606
+901 m=0           bn0 r0.003 loss 0.000 z spread 0.0080 rank  7.6 | h 0.427  2.3 | right 0.565
+901 m=0 quick10   bn0 r0.003 loss 0.000 z spread 0.0107 rank  7.6 | h 0.455  2.0 | right 0.553
+901 fixed         bn0 r0.003 loss 0.028 z spread 0.2070 rank  5.9 | h 0.429  6.1 | right 0.701
+901 neither       bn0 r0.003 loss 0.000 z spread 0.0015 rank 12.2 | h 0.426  1.7 | right 0.615
+901 full          bn1 r0.003 loss 0.022 z spread 0.9267 rank  9.6 | h 0.539 12.4 | right 0.728
+901 no predictor  bn1 r0.003 loss 0.002 z spread 0.4580 rank  5.7 | h 0.601 13.4 | right 0.717
+901 no stop       bn1 r0.003 loss 0.000 z spread 0.0070 rank 24.8 | h 0.559  2.7 | right 0.538
+901 m=0           bn1 r0.003 loss 0.010 z spread 0.9556 rank  6.2 | h 0.578 11.4 | right 0.673
+901 m=0 quick10   bn1 r0.003 loss 0.009 z spread 0.9652 rank  5.6 | h 0.636  9.8 | right 0.676
+901 fixed         bn1 r0.003 loss 0.634 z spread 0.8235 rank 13.4 | h 0.480 14.5 | right 0.811
+901 neither       bn1 r0.003 loss 0.000 z spread 0.0065 rank 27.7 | h 0.566  4.9 | right 0.654
+train 42 nets 27.4 s
+902 full          bn0 r0.0003 loss 0.001 z spread 0.0334 rank 11.1 | h 0.332  8.2 | right 0.581
+902 no predictor  bn0 r0.0003 loss 0.001 z spread 0.0703 rank 10.8 | h 0.364 14.9 | right 0.702
+902 no stop       bn0 r0.0003 loss 0.000 z spread 0.0147 rank 24.7 | h 0.308  8.4 | right 0.572
+902 m=0           bn0 r0.0003 loss 0.001 z spread 0.0318 rank 13.0 | h 0.359  7.4 | right 0.569
+902 m=0 quick10   bn0 r0.0003 loss 0.002 z spread 0.0772 rank 11.5 | h 0.392 10.0 | right 0.625
+902 fixed         bn0 r0.0003 loss 0.053 z spread 0.1040 rank  9.3 | h 0.374  9.6 | right 0.675
+902 neither       bn0 r0.0003 loss 0.000 z spread 0.0072 rank 16.8 | h 0.194  8.3 | right 0.582
+902 full          bn1 r0.0003 loss 0.093 z spread 0.9141 rank 11.8 | h 0.655 17.5 | right 0.664
+902 no predictor  bn1 r0.0003 loss 0.008 z spread 0.4436 rank  9.3 | h 0.599 14.5 | right 0.667
+902 no stop       bn1 r0.0003 loss 0.006 z spread 0.2475 rank 11.4 | h 0.650 11.0 | right 0.656
+902 m=0           bn1 r0.0003 loss 0.097 z spread 0.9282 rank 11.5 | h 0.634 17.4 | right 0.676
+902 m=0 quick10   bn1 r0.0003 loss 0.064 z spread 0.9077 rank 17.2 | h 0.592 26.5 | right 0.802
+902 fixed         bn1 r0.0003 loss 0.689 z spread 0.8587 rank 15.7 | h 0.656 18.2 | right 0.725
+902 neither       bn1 r0.0003 loss 0.003 z spread 0.0622 rank 23.1 | h 0.603  7.3 | right 0.631
+902 full          bn0 r0.001 loss 0.001 z spread 0.0888 rank  5.0 | h 0.406  5.5 | right 0.603
+902 no predictor  bn0 r0.001 loss 0.000 z spread 0.0428 rank  8.2 | h 0.272  7.0 | right 0.691
+902 no stop       bn0 r0.001 loss 0.000 z spread 0.0063 rank 24.0 | h 0.311  5.3 | right 0.558
+902 m=0           bn0 r0.001 loss 0.001 z spread 0.0369 rank  7.0 | h 0.428  4.0 | right 0.580
+902 m=0 quick10   bn0 r0.001 loss 0.000 z spread 0.0204 rank  6.7 | h 0.484  2.7 | right 0.587
+902 fixed         bn0 r0.001 loss 0.053 z spread 0.1467 rank  6.5 | h 0.407  7.5 | right 0.681
+902 neither       bn0 r0.001 loss 0.000 z spread 0.0029 rank 13.5 | h 0.347  2.5 | right 0.550
+902 full          bn1 r0.001 loss 0.048 z spread 0.9334 rank 11.1 | h 0.593 17.4 | right 0.716
+902 no predictor  bn1 r0.001 loss 0.003 z spread 0.4683 rank  7.0 | h 0.577 14.7 | right 0.697
+902 no stop       bn1 r0.001 loss 0.001 z spread 0.0431 rank 16.6 | h 0.616  5.4 | right 0.604
+902 m=0           bn1 r0.001 loss 0.029 z spread 0.9403 rank  9.8 | h 0.625 16.7 | right 0.701
+902 m=0 quick10   bn1 r0.001 loss 0.031 z spread 0.9485 rank 11.3 | h 0.603 15.8 | right 0.712
+902 fixed         bn1 r0.001 loss 0.681 z spread 0.8681 rank 15.0 | h 0.546 19.1 | right 0.763
+902 neither       bn1 r0.001 loss 0.000 z spread 0.0147 rank 27.3 | h 0.608  5.9 | right 0.653
+902 full          bn0 r0.003 loss 0.000 z spread 0.0215 rank  5.7 | h 0.437  3.4 | right 0.592
+902 no predictor  bn0 r0.003 loss 0.000 z spread 0.0168 rank  9.2 | h 0.429  4.6 | right 0.642
+902 no stop       bn0 r0.003 loss 0.000 z spread 0.0028 rank 22.0 | h 0.416  3.1 | right 0.562
+902 m=0           bn0 r0.003 loss 0.000 z spread 0.0068 rank  5.2 | h 0.461  2.0 | right 0.561
+902 m=0 quick10   bn0 r0.003 loss 0.000 z spread 0.0155 rank  5.8 | h 0.491  2.2 | right 0.530
+902 fixed         bn0 r0.003 loss 0.053 z spread 0.2778 rank  4.3 | h 0.432  6.9 | right 0.688
+902 neither       bn0 r0.003 loss 0.000 z spread 0.0018 rank 22.0 | h 0.496  2.3 | right 0.628
+902 full          bn1 r0.003 loss 0.020 z spread 0.9080 rank  7.7 | h 0.590 14.0 | right 0.686
+902 no predictor  bn1 r0.003 loss 0.002 z spread 0.4607 rank  5.4 | h 0.582 12.7 | right 0.726
+902 no stop       bn1 r0.003 loss 0.000 z spread 0.0146 rank 21.4 | h 0.588  4.4 | right 0.610
+902 m=0           bn1 r0.003 loss 0.012 z spread 0.9561 rank  6.0 | h 0.637 12.2 | right 0.682
+902 m=0 quick10   bn1 r0.003 loss 0.025 z spread 0.9451 rank  7.6 | h 0.715 12.3 | right 0.716
+902 fixed         bn1 r0.003 loss 0.679 z spread 0.8251 rank 13.7 | h 0.560 17.9 | right 0.781
+902 neither       bn1 r0.003 loss 0.000 z spread 0.0055 rank 27.2 | h 0.595  3.7 | right 0.622

@@ -1,0 +1,9 @@
+The first eight settings of the ranked list (world 3601, likeness 0.5)
+  1. first term times, second term length + obstacles, penalty 0.01, share of jobs 1.0
+  2. first term times, second term length + obstacles, penalty 0.003, share of jobs 1.0
+  3. first term times, second term length + obstacles, penalty 0.001, share of jobs 1.0
+  4. first term times, second term length + obstacles, penalty 0.03, share of jobs 1.0
+  5. first term times, second term length + obstacles, penalty 0.0003, share of jobs 1.0
+  6. first term times, second term length + obstacles, penalty 0.1, share of jobs 1.0
+  7. first term times, second term length x wear, penalty 0.03, share of jobs 1.0
+  8. first term times, second term length x wear, penalty 0.1, share of jobs 1.0

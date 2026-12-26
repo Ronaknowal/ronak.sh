@@ -1,0 +1,20 @@
+Stand-in a for the numbers 1, 2, 9
+  squared distance  best at 4.00, cost 38.00
+  plain distance    best at 2.00, cost 8.00
+  largest distance  best at 5.00, cost 4.00
+  squared distance at 2: 50 = 38 + 3 * (4 - 2)^2
+
+Two knitters: redness, lightness
+  Nora  average [8. 2.], weights [16.  4.], bias -68: score 48, squared distance 13
+  Tom   average [2. 8.], weights [ 4. 16.], bias -68: score 36, squared distance 25
+
+Cosine: the snippets (6, 0) and (0, 1)
+  average first, then scale    direction  9.5 degrees, sum of cosines 1.151
+  scale first, average, scale  direction 45.0 degrees, sum of cosines 1.414
+
+The club knits red (9, 4) and white (1, 10); Uma knits pink
+  the club's own red snippet: squared distance to the club's average 25.0 to Uma 20.0
+
+Two recipes, 90% and 50% red wool
+  KL(example, stand-in): best at 70.0% red, cost 0.2035
+  KL(stand-in, example): best at 75.0% red, cost 0.2231

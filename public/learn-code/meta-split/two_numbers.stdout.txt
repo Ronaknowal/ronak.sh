@@ -1,0 +1,5 @@
+average squared deviations in the past signs: [4. 1.]
+Bo draws sign A, plain: to A 16, to B 10 -> B
+Bo draws sign A, ruler: to A 4, to B 9.25 -> A
+Di draws sign A, plain: to A 16, to B 10 -> B
+Di draws sign A, ruler: to A 16, to B 3.25 -> B

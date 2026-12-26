@@ -1,0 +1,2 @@
+relu slope, bend product, walk, slope of the walk and solver: all agree
+tanh slope, bend product, walk, slope of the walk and solver: all agree

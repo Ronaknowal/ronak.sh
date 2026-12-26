@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "width_ms": 0.35,
+   "depth_uv": 300.0,
+   "detections": 1601,
+   "events": 1601,
+   "owned_trough_window": 1.0,
+   "owned_crossing_window": 1.0
+  },
+  {
+   "width_ms": 0.35,
+   "depth_uv": 600.0,
+   "detections": 1631,
+   "events": 1631,
+   "owned_trough_window": 1.0,
+   "owned_crossing_window": 1.0
+  },
+  {
+   "width_ms": 0.6,
+   "depth_uv": 300.0,
+   "detections": 1528,
+   "events": 1528,
+   "owned_trough_window": 1.0,
+   "owned_crossing_window": 1.0
+  },
+  {
+   "width_ms": 0.6,
+   "depth_uv": 600.0,
+   "detections": 1534,
+   "events": 1534,
+   "owned_trough_window": 1.0,
+   "owned_crossing_window": 0.9941329856584094
+  },
+  {
+   "width_ms": 0.9,
+   "depth_uv": 300.0,
+   "detections": 1619,
+   "events": 1619,
+   "owned_trough_window": 1.0,
+   "owned_crossing_window": 0.8647313156269302
+  },
+  {
+   "width_ms": 0.9,
+   "depth_uv": 600.0,
+   "detections": 1883,
+   "events": 1631,
+   "owned_trough_window": 0.8661710037174721,
+   "owned_crossing_window": 0.0
+  }
+ ]
+}

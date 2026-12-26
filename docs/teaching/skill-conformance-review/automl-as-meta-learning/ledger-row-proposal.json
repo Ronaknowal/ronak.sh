@@ -1,0 +1,59 @@
+{
+  "topicId": "automl-as-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/automl-as-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T01:47:07.864909+00:00",
+      "manuscript": "src/learn/data/topics/automl-meta.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/automl-meta-reading-flow/AmetFigures.jsx",
+      "files": {
+        "src/learn/data/topics/automl-meta.jsx": "7f5a41e8f7834175dedfe82e0eab74e4d6a0a75ca7cd2b84d9fe687e480ccc05",
+        "src/learn/components/lesson-labs/automl-meta-reading-flow/AmetShared.jsx": "6345a255cdd2a5abf4cc28ee0ed3893a42e559ac86d878fa6817ce60ad97e833",
+        "src/learn/components/lesson-labs/automl-meta-reading-flow/AmetFigures.jsx": "c2d4216711828d4b66d7afef22dfd430daebde02d57f092e4f1e7dbc70093c7c",
+        "src/learn/components/lesson-labs/automl-meta-reading-flow/AmetLabs.jsx": "b2beed2acd944292876b6d838a8b3eef643df0b52e1682d5cd649a5769fc294e",
+        "src/learn/components/lesson-labs/automl-meta-reading-flow/amet-reader.css": "78bc7b24467ea055a280214e969c08a0cb0336cdefea16b7d989d009ffade174",
+        "src/learn/data/automl-meta-model.js": "bbb84db56858980e61d63fb92abe11301d62d61c75269f91aff84a8bc5a356c4",
+        "src/learn/data/automl-meta-results.js": "3b3eb948acdb675b5ae3edffa9c345644fd7fdedb6bdb6907ac8cc434287e8d9",
+        "public/learn-code/automl-meta/README.md": "68d37824135c0203f4058b46acebd2d32aacdec5e163b90078bae15e2d2ac8d5",
+        "public/learn-code/automl-meta/afterwards.py": "8ae46090ae590907d03b552917d178e6da4f6d64f01fb8040407a9b8c1da27fb",
+        "public/learn-code/automl-meta/afterwards.stdout.txt": "63cb86130dae19966d027ee4fd5e6b2b2155d848fcea946e414cf876c4bd8a37",
+        "public/learn-code/automl-meta/compare_starts.py": "518e137a2cc16038fbf8b56452a7d4cb5e7a4bddb8f5c68ccee0b35612d7cdb8",
+        "public/learn-code/automl-meta/compare_starts.stdout.txt": "b22cc72e8980467e01f754e6bbde479d3d6b33a98d46c87ad240f1be7249e589",
+        "public/learn-code/automl-meta/cost.py": "774c7b93856bd3febdea175899f91838e467826e3c2387aa5fd3d5a10ef30f3b",
+        "public/learn-code/automl-meta/cost.stdout.txt": "88636dfb147517d2719ad9567b45b889cf7a714e49b5697b6fd9c0f5da255752",
+        "public/learn-code/automl-meta/data-provenance.md": "18c7e0c53737772efd4b7e5f28683fc6b1cbccd32921d66a7cc22fcbb97e199c",
+        "public/learn-code/automl-meta/hand_tables.py": "2a892cb9203b6e91b9de75f512bc35add0202b6fa7dbca11aba433da45be38cd",
+        "public/learn-code/automl-meta/hand_tables.stdout.txt": "cf30504eba4f9ef7a96273ad5f107214e9b3726808d0f774c6dd3e6d6fbf3623",
+        "public/learn-code/automl-meta/make_tables.py": "47a424598e8753ebecf61b2189a7357548eaf9db93cab0fe989705647dd7b6df",
+        "public/learn-code/automl-meta/practice_list.py": "e812e6b6149cfa2da5a7aa3abec77776f864169314c5280bf2c06cd7da9ca61c",
+        "public/learn-code/automl-meta/practice_list.stdout.txt": "a4a4b1955e71c5883357d612defe6e9e4fcbb411a533691b79675bb3e24d423f",
+        "public/learn-code/automl-meta/real_questions.py": "993b4bbf3494dcff48d995e74d4ff1cf02659a2bf1ba2095c8c2d5befa697b49",
+        "public/learn-code/automl-meta/results.json": "ab2d3412c8d5c0f618518d4052eb124be1570e02502608709d72d41b30f6c5d7",
+        "public/learn-code/automl-meta/starts.py": "244450cf2497b4f57c255326de86e2996b310e9da19f356b3d4e53e68198ae0f",
+        "public/learn-code/automl-meta/tables/like-000-040.npz": "80a0a609c6120f3289c00cd8828f99937f2ea39500cc4a3a2d41e1cdc189eacd",
+        "public/learn-code/automl-meta/tables/like-040-080.npz": "5442f5eb0342b36907c1687ab4aa0476fa12e3382e3ba1e5ceaa8be6f08a0e48",
+        "public/learn-code/automl-meta/tables/like-080-120.npz": "a232d63d6e6ea1d01456316b3091958b0d80d9630009a533187a3a7742dbc2c4",
+        "public/learn-code/automl-meta/tables/like-120-160.npz": "814de327de0debcc735f6e841a9e04729d7ae4ff0321a2693d48ae20fc6d8c85",
+        "public/learn-code/automl-meta/tables/real-0-of-2.npz": "39de6ce492c27bebd218c5116f5dd1fe2471a6ed5cd06eeaaa0faf93da397fb4",
+        "public/learn-code/automl-meta/tables/real-1-of-2.npz": "cb00904bf8347cddca59879beaf2ae09eac65ad2ebf780c2b3f7cd7764898b08",
+        "public/learn-code/automl-meta/tables/relative-000-040.npz": "65157f7c93bb305a6fca4179ad32053ddcdde3eb46fcdc6c5adbc76d2f15faff",
+        "public/learn-code/automl-meta/tables/straight-000-025.npz": "8b856fa11cbc2eb60c7628a908ba9cef8f79ddb66df2756414d69159d77efe4e",
+        "public/learn-code/automl-meta/tables/trial-like-000-200.npz": "9e0bf14a04e2a17fddd17b218bfee88069163d563f14fafa557a02081941551b",
+        "public/learn-code/automl-meta/tables/trial-wavy-000-050.npz": "cacf5ff82a7eb181039bd93cb024e9c8251cee2c680e59ec2982f9e303f54958",
+        "public/learn-code/automl-meta/tables/wavy-000-050.npz": "da0d2dee19dd746c5944f50bda445c90b9e23df00014f84ddeff028d6f718f5f",
+        "public/learn-code/automl-meta/test_automl_meta.py": "421c12975d2be807b25a94d6a846b6b1520bfaca4d95880fedbb3aec9543f70a",
+        "public/learn-code/automl-meta/test_automl_meta.stdout.txt": "841efe27ac6174f9b7943fe938a1d0682d305704fce456f1c1d26e02f838cea7",
+        "public/learn-code/automl-meta/trial_runs.py": "15ec827bf640cae0d8ed55f95210049cca744150b33e596095a27af96706664f",
+        "public/learn-code/automl-meta/trial_runs.stdout.txt": "703a81cf74ca6a164443d0f5fda983113a6eda69842b14de1f5ba2bd24920cd8",
+        "public/learn-code/automl-meta/worlds.py": "fd98b172170b220577cd3f158f3f406c93b47fd1b2f36a4cb86cbe2e1a5a0df7"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

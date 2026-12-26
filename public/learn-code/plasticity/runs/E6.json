@@ -1,0 +1,605 @@
+{
+ "cells": [
+  {
+   "arm": "none",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "limit",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_topup",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "block": 1,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "eta_w": 0.02,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_topup",
+   "threshold": 0.4,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  }
+ ],
+ "runs": 200,
+ "seed": 20600,
+ "chosen": {
+  "refit": {
+   "arm": "refit",
+   "block": 1,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  "topup": {
+   "arm": "topup",
+   "block": 5,
+   "share": 1.0,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  "slow": {
+   "arm": "slow",
+   "eta_w": 0.02,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  "detect_topup": {
+   "arm": "detect_topup",
+   "threshold": 0.4,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  "detect_refit_20": {
+   "arm": "detect_refit",
+   "block": 20,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  },
+  "detect_refit_2": {
+   "arm": "detect_refit",
+   "block": 2,
+   "threshold": 0.25,
+   "offset": 0.8,
+   "change": 1.5
+  }
+ },
+ "lists": {
+  "refit": [
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 1,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11244736842105263
+   },
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 2,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11246052631578948
+   },
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.12222105263157897
+   },
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 10,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.14163815789473685
+   },
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 20,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1821355263157895
+   },
+   {
+    "cell": {
+     "arm": "refit",
+     "block": 40,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.26375789473684214
+   }
+  ],
+  "topup": [
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11025657894736841
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 0.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10606184210526315
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 0.75,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10614473684210526
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 1.0,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10893552631578948
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 1.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1136078947368421
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 1,
+     "share": 1.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11971710526315789
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11028157894736842
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 0.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10511973684210528
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 0.75,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10388552631578948
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 1.0,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10501315789473685
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 1.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10802763157894736
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 2,
+     "share": 1.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1123421052631579
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1115
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 0.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10542763157894736
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 0.75,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10317894736842105
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 1.0,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10311052631578949
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 1.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10480789473684211
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 5,
+     "share": 1.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10774736842105263
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11901842105263158
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 0.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10975394736842105
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 0.75,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1059421052631579
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 1.0,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10506315789473686
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 1.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10626973684210526
+   },
+   {
+    "cell": {
+     "arm": "topup",
+     "block": 20,
+     "share": 1.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10876447368421052
+   }
+  ],
+  "slow": [
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.002,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.12030131578947369
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.005,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11292894736842107
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.01,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10897894736842105
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.02,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10680263157894739
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.05,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10740657894736844
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.1,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1111328947368421
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.2,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.12049078947368422
+   },
+   {
+    "cell": {
+     "arm": "slow",
+     "eta_w": 0.5,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.15675921052631578
+   }
+  ],
+  "detect_topup": [
+   {
+    "cell": {
+     "arm": "detect_topup",
+     "threshold": 0.15,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10796052631578949
+   },
+   {
+    "cell": {
+     "arm": "detect_topup",
+     "threshold": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1071828947368421
+   },
+   {
+    "cell": {
+     "arm": "detect_topup",
+     "threshold": 0.4,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10702500000000001
+   }
+  ],
+  "detect_refit_20": [
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 20,
+     "threshold": 0.15,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1547355263157895
+   },
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 20,
+     "threshold": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10919736842105263
+   },
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 20,
+     "threshold": 0.4,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10943157894736842
+   }
+  ],
+  "detect_refit_2": [
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 2,
+     "threshold": 0.15,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.11569078947368422
+   },
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 2,
+     "threshold": 0.25,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.1047842105263158
+   },
+   {
+    "cell": {
+     "arm": "detect_refit",
+     "block": 2,
+     "threshold": 0.4,
+     "offset": 0.8,
+     "change": 1.5
+    },
+    "days2to20": 0.10563947368421052
+   }
+  ]
+ },
+ "common": 10
+}

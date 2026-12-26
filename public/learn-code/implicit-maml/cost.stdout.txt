@@ -1,0 +1,36 @@
+
+10 examples, 20 steps; the walk alone takes 47 ms
+  backpropagation         34 copies      78 ms   same slope
+  keep every place        24 copies     109 ms   same slope
+  keep every tenth        16 copies     141 ms   same slope
+  end point                6 copies      47 ms
+
+10 examples, 100 steps; the walk alone takes 156 ms
+  backpropagation        164 copies     359 ms   same slope
+  keep every place       104 copies     500 ms   same slope
+  keep every tenth        24 copies     656 ms   same slope
+  end point                6 copies     219 ms
+
+10 examples, 400 steps; the walk alone takes 656 ms
+  backpropagation        653 copies    1484 ms   same slope
+  keep every place       404 copies    1672 ms   same slope
+  keep every tenth        54 copies    2656 ms   same slope
+  end point                6 copies     703 ms
+
+1000 examples, 20 steps; the walk alone takes 47 ms
+  backpropagation       1464 copies     141 ms   same slope
+  keep every place        94 copies     203 ms   same slope
+  keep every tenth        86 copies     234 ms   same slope
+  end point               76 copies      94 ms
+
+1000 examples, 100 steps; the walk alone takes 344 ms
+  backpropagation       7126 copies     875 ms   same slope
+  keep every place       174 copies    1047 ms   same slope
+  keep every tenth        94 copies    1406 ms   same slope
+  end point               76 copies     391 ms
+
+1000 examples, 400 steps; the walk alone takes 1250 ms
+  backpropagation      28359 copies    3469 ms   same slope
+  keep every place       474 copies    4297 ms   same slope
+  keep every tenth       124 copies    5578 ms   same slope
+  end point               76 copies    1281 ms

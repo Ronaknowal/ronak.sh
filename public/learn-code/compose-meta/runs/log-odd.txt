@@ -1,0 +1,5 @@
+one crew no exception {'told the sum': 0.358, 'told the sum, most surprising square set aside': 0.358, 'nearest seen': 1.974} right square set aside 0.000, a wrong one 0.000, none 1.000
+one crew exception {'told the sum': 1.272, 'told the sum, most surprising square set aside': 0.977, 'nearest seen': 2.031} right square set aside 0.903, a wrong one 0.087, none 0.010
+two crews no exception {'told the sum': 1.919, 'told the sum, most surprising square set aside': 2.168, 'nearest seen': 2.086} right square set aside 0.053, a wrong one 0.740, none 0.207
+two crews exception {'told the sum': 2.302, 'told the sum, most surprising square set aside': 2.509, 'nearest seen': 2.175} right square set aside 0.477, a wrong one 0.507, none 0.017
+processor s 0.6

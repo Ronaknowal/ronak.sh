@@ -1,0 +1,7 @@
+{"world": 101, "exam": "t", "holes": 1200, "right": {"untrained": 0.2717, "P1": 0.3767, "P8": 0.4658, "neighbours known": 0.49}}
+{"world": 102, "exam": "t", "holes": 1200, "right": {"untrained": 0.2225, "P1": 0.3208, "P8": 0.4367, "neighbours known": 0.5292}}
+{"world": 103, "exam": "t", "holes": 1200, "right": {"untrained": 0.2325, "P1": 0.3292, "P8": 0.4533, "neighbours known": 0.4925}}
+{"world": 104, "exam": "t", "holes": 1200, "right": {"untrained": 0.2675, "P1": 0.3767, "P8": 0.4783, "neighbours known": 0.545}}
+{"world": 105, "exam": "t", "holes": 1200, "right": {"untrained": 0.2383, "P1": 0.3208, "P8": 0.4025, "neighbours known": 0.5242}}
+{"world": 106, "exam": "t", "holes": 1200, "right": {"untrained": 0.2592, "P1": 0.4183, "P8": 0.5167, "neighbours known": 0.5117}}
+{"world": 107, "exam": "t", "holes": 1200, "right": {"untrained": 0.265, "P1": 0.3992, "P8": 0.5408, "neighbours known": 0.5275}}

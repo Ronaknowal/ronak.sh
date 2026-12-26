@@ -1,0 +1,131 @@
+{
+ "c": 0.2,
+ "random 300 end": [
+  1.6,
+  0.01
+ ],
+ "random 300 averaged": [
+  1.6,
+  0.003
+ ],
+ "calm first, set grows 300 end": [
+  1.9,
+  0.03
+ ],
+ "calm first, set grows 300 averaged": [
+  1.9,
+  0.003
+ ],
+ "random set grows 300 end": [
+  1.9,
+  0.03
+ ],
+ "random set grows 300 averaged": [
+  1.6,
+  0.003
+ ],
+ "end with the calm 300 end": [
+  1.9,
+  0.01
+ ],
+ "end with the calm 300 averaged": [
+  1.9,
+  0.003
+ ],
+ "random, weight by mark 300 end": [
+  1.9,
+  0.01
+ ],
+ "random, weight by mark 300 averaged": [
+  1.9,
+  0.003
+ ],
+ "both 300 end": [
+  1.9,
+  0.01
+ ],
+ "both 300 averaged": [
+  1.6,
+  0.003
+ ],
+ "teacher, gentle 300 end": [
+  1.6,
+  0.01
+ ],
+ "teacher, gentle 300 averaged": [
+  1.6,
+  0
+ ],
+ "teacher, sharp 300 end": [
+  1.9,
+  0.01
+ ],
+ "teacher, sharp 300 averaged": [
+  1.6,
+  0
+ ],
+ "random 1800 end": [
+  1.6,
+  0.01
+ ],
+ "random 1800 averaged": [
+  1.2,
+  0.003
+ ],
+ "calm first, set grows 1800 end": [
+  1.9,
+  0.01
+ ],
+ "calm first, set grows 1800 averaged": [
+  1.6,
+  0.003
+ ],
+ "random set grows 1800 end": [
+  1.9,
+  0.01
+ ],
+ "random set grows 1800 averaged": [
+  0.7,
+  0
+ ],
+ "end with the calm 1800 end": [
+  1.9,
+  0.01
+ ],
+ "end with the calm 1800 averaged": [
+  1.9,
+  0.003
+ ],
+ "random, weight by mark 1800 end": [
+  1.9,
+  0.01
+ ],
+ "random, weight by mark 1800 averaged": [
+  1.9,
+  0.003
+ ],
+ "both 1800 end": [
+  1.9,
+  0.01
+ ],
+ "both 1800 averaged": [
+  1.6,
+  0.003
+ ],
+ "teacher, gentle 1800 end": [
+  1.6,
+  0.003
+ ],
+ "teacher, gentle 1800 averaged": [
+  1.6,
+  0.003
+ ],
+ "teacher, sharp 1800 end": [
+  1.6,
+  0.003
+ ],
+ "teacher, sharp 1800 averaged": [
+  0.7,
+  0
+ ]
+}

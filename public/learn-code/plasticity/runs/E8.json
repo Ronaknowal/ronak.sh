@@ -1,0 +1,384 @@
+{
+ "cells": [
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.4,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 0.67,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.5,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 0.85,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "never",
+   "offset": 0.2,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "frozen",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8,
+   "keep_session": 1.0,
+   "keep_night": 1.0,
+   "change": 1.5
+  }
+ ],
+ "runs": 200,
+ "seed": 20800
+}

@@ -1,0 +1,55 @@
+{
+ "cells": [
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "block": 40
+  },
+  {
+   "arm": "never",
+   "offset": 0.8
+  },
+  {
+   "arm": "slow",
+   "offset": 0.8
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "block": 10
+  },
+  {
+   "arm": "topup",
+   "offset": 0.8,
+   "block": 40
+  }
+ ],
+ "runs": 200,
+ "seed": 21050,
+ "slope": 0.1
+}

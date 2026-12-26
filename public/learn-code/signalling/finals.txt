@@ -1,0 +1,187 @@
+THE FINALS.  Everything here is a simulation; no recording is used.
+Spread worlds 3010 to 3017, 16 electrodes each; aligned and opposed worlds 3010 to 3013, 8 electrodes each.
+Settings frozen beforehand on worlds 3001 and 3002 (frozen.json).  R^2 of the dial; one value per world,
+the median over that world's groups of electrodes.
+
+SPREAD, 1 electrode(s): one row per reading, one column per world, then the median over worlds
+  limit_all       0.966  0.962  0.966  0.968  0.966  0.967  0.969  0.968   | 0.967
+  limit_audible   0.629  0.667  0.668  0.656  0.702  0.706  0.698  0.688   | 0.678
+  units           0.314  0.506  0.458  0.465  0.463  0.432  0.377  0.411   | 0.445
+  depth_split     0.224  0.297  0.328  0.305  0.275  0.286  0.216  0.305   | 0.292
+  bands+level     0.261  0.384  0.370  0.330  0.315  0.418  0.329  0.386   | 0.350
+  bands           0.231  0.388  0.285  0.314  0.285  0.327  0.222  0.371   | 0.300
+  crossings       0.054  0.130  0.150  0.155  0.134  0.093  0.056  0.107   | 0.118
+  level           0.082  0.151  0.191  0.098  0.189  0.173  0.102  0.114   | 0.132
+  random_split    0.062  0.013  0.055  0.055  0.015  0.054  0.003  0.003   | 0.034
+
+SPREAD, 2 electrode(s): one row per reading, one column per world, then the median over worlds
+  limit_all       0.981  0.981  0.982  0.983  0.982  0.983  0.983  0.984   | 0.983
+  limit_audible   0.779  0.809  0.825  0.802  0.791  0.806  0.789  0.797   | 0.800
+  units           0.527  0.628  0.667  0.621  0.626  0.634  0.552  0.610   | 0.623
+  depth_split     0.430  0.466  0.492  0.559  0.441  0.462  0.402  0.478   | 0.464
+  bands+level     0.467  0.615  0.534  0.629  0.529  0.545  0.457  0.546   | 0.539
+  bands           0.428  0.585  0.507  0.589  0.498  0.480  0.352  0.533   | 0.502
+  crossings       0.198  0.325  0.286  0.302  0.229  0.174  0.101  0.219   | 0.224
+  level           0.176  0.288  0.348  0.287  0.340  0.268  0.151  0.218   | 0.278
+  random_split    0.101  0.105  0.143  0.189  0.142  0.183  0.068  0.150   | 0.143
+
+SPREAD, 4 electrode(s): one row per reading, one column per world, then the median over worlds
+  limit_all       0.979  0.989  0.977  0.979  0.978  0.977  0.991  0.991   | 0.979
+  limit_audible   0.865  0.895  0.901  0.895  0.887  0.892  0.899  0.879   | 0.893
+  units           0.678  0.785  0.812  0.795  0.783  0.780  0.743  0.784   | 0.783
+  depth_split     0.528  0.645  0.609  0.626  0.582  0.677  0.600  0.625   | 0.617
+  bands+level     0.593  0.730  0.702  0.734  0.687  0.742  0.601  0.669   | 0.695
+  bands           0.573  0.716  0.652  0.717  0.656  0.712  0.571  0.631   | 0.654
+  crossings       0.297  0.499  0.350  0.524  0.426  0.341  0.254  0.419   | 0.384
+  level           0.399  0.505  0.625  0.503  0.472  0.460  0.395  0.398   | 0.466
+  random_split    0.220  0.219  0.389  0.355  0.219  0.294  0.140  0.289   | 0.254
+
+SPREAD, 8 electrode(s): one row per reading, one column per world, then the median over worlds
+  limit_all       0.988  0.987  0.988  0.989  0.987  0.988  0.990  0.990   | 0.988
+  limit_audible   0.928  0.940  0.945  0.942  0.946  0.940  0.945  0.939   | 0.941
+  units           0.817  0.868  0.891  0.882  0.864  0.883  0.851  0.865   | 0.866
+  depth_split     0.709  0.775  0.784  0.779  0.755  0.791  0.642  0.756   | 0.766
+  bands+level     0.722  0.841  0.812  0.828  0.795  0.822  0.766  0.805   | 0.808
+  bands           0.689  0.814  0.779  0.809  0.763  0.800  0.727  0.766   | 0.773
+  crossings       0.466  0.723  0.588  0.712  0.530  0.601  0.429  0.661   | 0.595
+  level           0.561  0.691  0.716  0.705  0.667  0.640  0.590  0.652   | 0.660
+  random_split    0.384  0.355  0.508  0.494  0.369  0.517  0.307  0.443   | 0.413
+
+SPREAD, 16 electrode(s): one row per reading, one column per world, then the median over worlds
+  limit_all       0.993  0.992  0.993  0.994  0.992  0.993  0.994  0.994   | 0.993
+  limit_audible   0.962  0.969  0.971  0.969  0.969  0.965  0.971  0.965   | 0.969
+  units           0.900  0.932  0.938  0.934  0.931  0.941  0.916  0.920   | 0.931
+  depth_split     0.812  0.879  0.890  0.893  0.865  0.897  0.846  0.876   | 0.878
+  bands+level     0.856  0.922  0.901  0.921  0.896  0.915  0.864  0.891   | 0.899
+  bands           0.846  0.915  0.885  0.907  0.869  0.897  0.839  0.876   | 0.881
+  crossings       0.681  0.835  0.800  0.853  0.718  0.771  0.759  0.720   | 0.765
+  level           0.701  0.810  0.847  0.876  0.823  0.821  0.770  0.769   | 0.816
+  random_split    0.547  0.484  0.725  0.673  0.580  0.644  0.551  0.569   | 0.575
+
+COSINE AXIS ALONE, aligned, 1 electrode(s), worlds 3010 to 3013
+  limit_all       0.959  0.961  0.961  0.960   | 0.961
+  limit_audible   0.786  0.843  0.794  0.825   | 0.809
+  units           0.753  0.852  0.791  0.810   | 0.801
+  depth_split     0.745  0.849  0.825  0.777   | 0.801
+  bands+level     0.946  0.955  0.922  0.922   | 0.934
+  bands           0.839  0.908  0.859  0.858   | 0.859
+  crossings       0.818  0.882  0.787  0.836   | 0.827
+  level           0.914  0.913  0.884  0.908   | 0.911
+  random_split    0.492  0.700  0.598  0.564   | 0.581
+
+COSINE AXIS ALONE, spread, 1 electrode(s), worlds 3010 to 3013
+  limit_all       0.968  0.961  0.964  0.968   | 0.966
+  limit_audible   0.637  0.720  0.673  0.660   | 0.667
+  units           0.353  0.384  0.463  0.444   | 0.414
+  depth_split     0.234  0.198  0.211  0.143   | 0.204
+  bands+level     0.324  0.435  0.272  0.234   | 0.298
+  bands           0.303  0.321  0.223  0.213   | 0.263
+  crossings       0.024 -0.018 -0.027  0.013   | -0.003
+  level           0.117  0.197 -0.008  0.018   | 0.068
+  random_split    0.036 -0.004  0.001  0.035   | 0.018
+
+COSINE AXIS ALONE, opposed, 1 electrode(s), worlds 3010 to 3013
+  limit_all       0.960  0.964  0.963  0.959   | 0.962
+  limit_audible   0.778  0.828  0.800  0.816   | 0.808
+  units           0.559  0.690  0.575  0.575   | 0.575
+  depth_split     0.453  0.372  0.609  0.397   | 0.425
+  bands+level     0.648  0.512  0.605  0.505   | 0.558
+  bands           0.642  0.474  0.601  0.416   | 0.538
+  crossings       0.243  0.059  0.169  0.167   | 0.168
+  level           0.177  0.064  0.397  0.224   | 0.200
+  random_split    0.210 -0.053  0.331  0.069   | 0.139
+
+COSINE AXIS ALONE, aligned, 8 electrode(s), worlds 3010 to 3013
+  limit_all       0.957  0.998  0.963  0.997   | 0.980
+  limit_audible   0.890  0.985  0.917  0.926   | 0.921
+  units           0.969  0.926  0.926  0.921   | 0.926
+  depth_split     0.961  0.978  0.964  0.972   | 0.968
+  bands+level     0.983  0.922  0.980  0.981   | 0.981
+  bands           0.967  0.979  0.971  0.970   | 0.971
+  crossings       0.929  0.946  0.919  0.924   | 0.927
+  level           0.975  0.976  0.970  0.968   | 0.973
+  random_split    0.740  0.930  0.910  0.932   | 0.920
+
+COSINE AXIS ALONE, spread, 8 electrode(s), worlds 3010 to 3013
+  limit_all       0.987  0.984  0.987  0.988   | 0.987
+  limit_audible   0.922  0.947  0.957  0.942   | 0.945
+  units           0.810  0.831  0.883  0.883   | 0.857
+  depth_split     0.694  0.686  0.680  0.810   | 0.690
+  bands+level     0.778  0.812  0.719  0.847   | 0.795
+  bands           0.746  0.766  0.670  0.837   | 0.756
+  crossings       0.408  0.596  0.398  0.676   | 0.502
+  level           0.632  0.716  0.664  0.745   | 0.690
+  random_split    0.335  0.490  0.412  0.556   | 0.451
+
+COSINE AXIS ALONE, opposed, 8 electrode(s), worlds 3010 to 3013
+  limit_all       0.998  0.997  0.997  0.996   | 0.997
+  limit_audible   0.975  0.927  0.979  0.966   | 0.970
+  units           0.946  0.948  0.949  0.915   | 0.947
+  depth_split     0.915  0.702  0.941  0.836   | 0.876
+  bands+level     0.789  0.713  0.917  0.902   | 0.846
+  bands           0.758  0.911  0.904  0.882   | 0.893
+  crossings       0.752  0.707  0.907  0.666   | 0.730
+  level           0.832  0.857  0.907  0.821   | 0.845
+  random_split    0.843  0.758  0.840  0.594   | 0.799
+
+SUCCESS LINES, as frozen in research.md before these worlds were opened
+  1.  16 electrodes: units minus bands+level: +0.032 (mean +0.031, 95% t interval +0.019 to +0.043, worlds +0.010 to +0.052)
+      median at most .06: HOLDS.  Upper end of the interval over .10 (sorting pays at 16): no
+  1b. the level at 16 electrodes, as a share of the units' score: 0.779 to 0.938 over worlds
+      unexplained variance, level over units: 1.88 to 3.06 times (median 2.76)
+      unexplained variance, bands+level over units: 1.15 to 1.62 times (median 1.44)
+      the level with 16 electrodes scores like units with: 3.8 to 7.6 electrodes (median 5.1)
+  2.  one electrode: units minus level: +0.275 (mean +0.291, 95% t interval +0.252 to +0.330, worlds +0.233 to +0.367)
+      units ahead of the level on 124 of 128 electrodes, of the crossing count on 126, of the best no-sorting reading on 88
+      median at least .20 and ahead on at least 90 %: HOLDS
+      units minus the best no-sorting reading, one electrode: +0.071 (mean +0.079, 95% t interval +0.036 to +0.122, worlds +0.014 to +0.148)
+  3.  one electrode: units minus depth split: +0.153 (mean +0.149, 95% t interval +0.116 to +0.182, worlds +0.091 to +0.209)
+      median at most .10: FAILS
+      depth split minus level, one electrode: +0.140 (mean +0.142, 95% t interval +0.108 to +0.176, worlds +0.086 to +0.207)
+      share of the units' lead over the level that the depth split does not reach: 0.36 to 0.69 (median 0.53)
+      at 16 electrodes: units minus depth split +0.050 (mean +0.057, 95% t interval +0.043 to +0.070, worlds +0.040 to +0.088)
+  4a. crossing count, one electrode, cosine axis: aligned minus spread: +0.818 (mean +0.833, 95% t interval +0.759 to +0.907, worlds +0.794 to +0.901)
+      at least .20: HOLDS
+  4b. the same: opposed minus spread: +0.176 (mean +0.162, 95% t interval +0.063 to +0.261, worlds +0.077 to +0.219)
+      differ by less than .10: FAILS
+      aligned world, one electrode: level minus units +0.095 (mean +0.103, 95% t interval +0.037 to +0.170, worlds +0.062 to +0.161)
+      opposed world, one electrode: level minus units -0.367 (mean -0.384, 95% t interval -0.677 to -0.091, worlds -0.625 to -0.177)
+  5.  refractory check at K = 16: 1985 units; 981 impure (purity under .5), 352 nearly pure (.8 or more);
+      5 or more short intervals expected by chance: 57 units (25 impure, 18 nearly pure)
+      median observed/expected, impure minus nearly pure, over the 7 worlds that have both: +0.513 (mean +0.449, 95% t interval +0.068 to +0.830, worlds -0.193 to +0.900)
+      at least .40: HOLDS
+      pooled observed/expected: impure 0.71 to 0.86 (median 0.78); nearly pure 0.16 to 0.34 (median 0.19); difference +0.557 (mean +0.567, 95% t interval +0.533 to +0.601, worlds +0.518 to +0.639)
+      under 1 % of intervals short: 99 % of impure units, 100 % of nearly pure ones
+      mean purity 0.537; an audible cell is spread over 2.28 units on average
+        world 3010: 249 units,  4 with 5 or more expected (2 impure, 1 nearly pure); medians   0.85   0.00; pooled   0.82   0.21
+        world 3011: 251 units, 11 with 5 or more expected (5 impure, 4 nearly pure); medians   0.94   0.22; pooled   0.74   0.18
+        world 3012: 240 units,  9 with 5 or more expected (2 impure, 6 nearly pure); medians   0.42   0.18; pooled   0.75   0.20
+        world 3013: 245 units,  7 with 5 or more expected (3 impure, 3 nearly pure); medians   0.90   0.00; pooled   0.71   0.16
+        world 3014: 249 units,  4 with 5 or more expected (1 impure, 1 nearly pure); medians   0.15   0.34; pooled   0.86   0.34
+        world 3015: 248 units, 10 with 5 or more expected (5 impure, 2 nearly pure); medians   0.32   0.21; pooled   0.73   0.17
+        world 3016: 252 units,  5 with 5 or more expected (3 impure, 1 nearly pure); medians   0.68   0.17; pooled   0.81   0.17
+        world 3017: 251 units,  7 with 5 or more expected (4 impure, 0 nearly pure); medians   0.72    -  ; pooled   0.85   0.31
+  5.  refractory check at K = 8: 1020 units; 537 impure (purity under .5), 142 nearly pure (.8 or more);
+      5 or more short intervals expected by chance: 245 units (141 impure, 35 nearly pure)
+      median observed/expected, impure minus nearly pure, over the 8 worlds that have both: +0.603 (mean +0.585, 95% t interval +0.493 to +0.676, worlds +0.379 to +0.728)
+      at least .40: HOLDS
+      pooled observed/expected: impure 0.76 to 0.92 (median 0.82); nearly pure 0.18 to 0.27 (median 0.21); difference +0.591 (mean +0.611, 95% t interval +0.558 to +0.664, worlds +0.545 to +0.708)
+      under 1 % of intervals short: 98 % of impure units, 100 % of nearly pure ones
+      mean purity 0.509; an audible cell is spread over 1.76 units on average
+        world 3010: 128 units, 17 with 5 or more expected (10 impure, 3 nearly pure); medians   0.72   0.23; pooled   0.83   0.27
+        world 3011: 128 units, 39 with 5 or more expected (20 impure, 7 nearly pure); medians   0.80   0.18; pooled   0.76   0.20
+        world 3012: 126 units, 28 with 5 or more expected (14 impure, 7 nearly pure); medians   0.52   0.14; pooled   0.77   0.18
+        world 3013: 127 units, 28 with 5 or more expected (17 impure, 3 nearly pure); medians   0.86   0.13; pooled   0.77   0.22
+        world 3014: 128 units, 33 with 5 or more expected (20 impure, 3 nearly pure); medians   0.87   0.18; pooled   0.90   0.20
+        world 3015: 127 units, 34 with 5 or more expected (21 impure, 5 nearly pure); medians   0.85   0.29; pooled   0.81   0.21
+        world 3016: 128 units, 32 with 5 or more expected (21 impure, 4 nearly pure); medians   0.88   0.29; pooled   0.91   0.27
+        world 3017: 128 units, 34 with 5 or more expected (18 impure, 3 nearly pure); medians   0.81   0.19; pooled   0.92   0.21
+  6.  audible cells per electrode, 128 electrodes: median 18.0, 9 to 26; per world +18.000 (mean +18.000, 95% t interval +17.613 to +18.387, worlds +17.000 to +18.500)
+      share of the audible cells' spikes caught: +0.902 (mean +0.900, 95% t interval +0.894 to +0.906, worlds +0.884 to +0.907)
+      share of detections owned by cells outside the audible set: +0.151 (mean +0.150, 95% t interval +0.141 to +0.159, worlds +0.135 to +0.168)
+      15 to 30 cells, at least 80 % caught, 10 to 25 % from outside: HOLDS
+      threshold 218.8 uV after the band (201 to 243 over electrodes); listening radius 26.2 um;
+      crossings 30.2 a second of 437 true events a second in the sphere, 28.5 of them from audible cells
+      level 60.5 uV r.m.s. after the band (46 to 80 over electrodes); largest spike 626 uV after the band
+  F6. audible among broad cells (width setting over 0.75): 543 of 9413; among narrow (under 0.5): 694 of 9493;
+      ratio of the two shares 0.789; the gains predict 0.760

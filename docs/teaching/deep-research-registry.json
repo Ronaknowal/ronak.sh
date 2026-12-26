@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-26",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1950,6 +1950,405 @@
       "completedOn": "2026-12-25",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/learning-from-comparisons-reward-models-kl-control-over-optimization/review.md"
+    },
+    "meta-learning-problem-formulation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-problem-formulation/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-problem-formulation/review.md"
+    },
+    "maml-model-agnostic-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/maml-model-agnostic-meta-learning/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/maml-model-agnostic-meta-learning/review.md"
+    },
+    "ssl-augmentations-invariance-representation-evaluation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ssl-augmentations-invariance-representation-evaluation/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ssl-augmentations-invariance-representation-evaluation/review.md"
+    },
+    "few-shot-learning-n-way-k-shot-setup": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/few-shot-learning-n-way-k-shot-setup/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/few-shot-learning-n-way-k-shot-setup/review.md"
+    },
+    "theoretical-foundations-of-ssl-lejepa-information-theory": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/theoretical-foundations-of-ssl-lejepa-information-theory/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/theoretical-foundations-of-ssl-lejepa-information-theory/review.md"
+    },
+    "pac-bayes-bounds-for-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/pac-bayes-bounds-for-meta-learning/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/pac-bayes-bounds-for-meta-learning/review.md"
+    },
+    "fast-weight-programmers": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/fast-weight-programmers/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/fast-weight-programmers/review.md"
+    },
+    "meta-learning-benchmarks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-benchmarks/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-benchmarks/review.md"
+    },
+    "contrastive-learning-simclr-moco-infonce-loss": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/contrastive-learning-simclr-moco-infonce-loss/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/contrastive-learning-simclr-moco-infonce-loss/review.md"
+    },
+    "reptile": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/reptile/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/reptile/review.md"
+    },
+    "neural-turing-machines-differentiable-memory": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-turing-machines-differentiable-memory/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-turing-machines-differentiable-memory/review.md"
+    },
+    "meta-train-meta-test-split": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-train-meta-test-split/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-train-meta-test-split/review.md"
+    },
+    "bayesian-meta-learning-bmaml-versa": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/bayesian-meta-learning-bmaml-versa/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/bayesian-meta-learning-bmaml-versa/review.md"
+    },
+    "prototypical-networks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/prototypical-networks/research.md",
+      "completedOn": "2026-12-25",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/prototypical-networks/review.md"
+    },
+    "episodic-training": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/episodic-training/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/episodic-training/review.md"
+    },
+    "masked-autoencoders-mae-beit-data2vec": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/masked-autoencoders-mae-beit-data2vec/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/masked-autoencoders-mae-beit-data2vec/review.md"
+    },
+    "barlow-twins-vicreg-redundancy-reduction-methods": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/barlow-twins-vicreg-redundancy-reduction-methods/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/barlow-twins-vicreg-redundancy-reduction-methods/review.md"
+    },
+    "ssl-pretext-tasks-historical-methods-jigsaw-rotation-colorization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ssl-pretext-tasks-historical-methods-jigsaw-rotation-colorization/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ssl-pretext-tasks-historical-methods-jigsaw-rotation-colorization/review.md"
+    },
+    "recurrent-meta-learners-rl-snail": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/recurrent-meta-learners-rl-snail/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/recurrent-meta-learners-rl-snail/review.md"
+    },
+    "siamese-networks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/siamese-networks/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/siamese-networks/review.md"
+    },
+    "conditional-neural-processes-cnp-neural-processes": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/conditional-neural-processes-cnp-neural-processes/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/conditional-neural-processes-cnp-neural-processes/review.md"
+    },
+    "matching-networks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/matching-networks/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/matching-networks/review.md"
+    },
+    "automl-as-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/automl-as-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/automl-as-meta-learning/review.md"
+    },
+    "memory-augmented-neural-networks-mann": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/memory-augmented-neural-networks-mann/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/memory-augmented-neural-networks-mann/review.md"
+    },
+    "anil-almost-no-inner-loop-meta-sgd": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/anil-almost-no-inner-loop-meta-sgd/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/anil-almost-no-inner-loop-meta-sgd/review.md"
+    },
+    "transfer-learning-vs-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/transfer-learning-vs-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/transfer-learning-vs-meta-learning/review.md"
+    },
+    "graph-neural-network-based-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/graph-neural-network-based-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/graph-neural-network-based-meta-learning/review.md"
+    },
+    "meta-learning-libraries": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-libraries/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-libraries/review.md"
+    },
+    "meta-networks-metanet-hypernetworks-for-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-networks-metanet-hypernetworks-for-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-networks-metanet-hypernetworks-for-meta-learning/review.md"
+    },
+    "learned-optimizers-learning-to-optimize": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/learned-optimizers-learning-to-optimize/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/learned-optimizers-learning-to-optimize/review.md"
+    },
+    "warped-gradient-descent-task-specific-parameterization": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/warped-gradient-descent-task-specific-parameterization/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/warped-gradient-descent-task-specific-parameterization/review.md"
+    },
+    "meta-rl-pearl-varibad-context-based-adaptation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-rl-pearl-varibad-context-based-adaptation/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-rl-pearl-varibad-context-based-adaptation/review.md"
+    },
+    "joint-embedding-predictive-architectures-jepa": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md"
+    },
+    "relation-networks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/relation-networks/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/relation-networks/review.md"
+    },
+    "meta-learning-evaluation-task-shift-adaptation-baselines": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-evaluation-task-shift-adaptation-baselines/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-evaluation-task-shift-adaptation-baselines/review.md"
+    },
+    "meta-learned-loss-functions-regularizers": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learned-loss-functions-regularizers/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learned-loss-functions-regularizers/review.md"
+    },
+    "transformer-based-meta-learners-tnp-in-context-learners": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/transformer-based-meta-learners-tnp-in-context-learners/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/transformer-based-meta-learners-tnp-in-context-learners/review.md"
+    },
+    "ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae/review.md"
+    },
+    "meta-learned-data-augmentation-curriculum": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md"
+    },
+    "leo-cavia-latent-space-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/leo-cavia-latent-space-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/leo-cavia-latent-space-meta-learning/review.md"
+    },
+    "implicit-maml-imaml": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/implicit-maml-imaml/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/implicit-maml-imaml/review.md"
+    },
+    "meta-reinforcement-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-reinforcement-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-reinforcement-learning/review.md"
+    },
+    "self-distillation-byol-dino-dinov2": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/self-distillation-byol-dino-dinov2/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/self-distillation-byol-dino-dinov2/review.md"
+    },
+    "meta-learning-at-scale-scaling-laws": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-at-scale-scaling-laws/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-at-scale-scaling-laws/review.md"
+    },
+    "meta-learning-for-continual-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-for-continual-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-for-continual-learning/review.md"
+    },
+    "foundation-models-as-few-shot-learners": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/foundation-models-as-few-shot-learners/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/foundation-models-as-few-shot-learners/review.md"
+    },
+    "meta-overfitting-when-meta-learning-helps": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-overfitting-when-meta-learning-helps/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-overfitting-when-meta-learning-helps/review.md"
+    },
+    "in-context-learning-as-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/in-context-learning-as-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/in-context-learning-as-meta-learning/review.md"
+    },
+    "plasticity-sensory-systems-motor-systems": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/plasticity-sensory-systems-motor-systems/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/plasticity-sensory-systems-motor-systems/review.md"
+    },
+    "compositional-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/compositional-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/compositional-meta-learning/review.md"
+    },
+    "functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/review.md"
+    },
+    "neural-engineering-from-biological-questions-to-engineered-systems": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/review.md"
+    },
+    "neurons-synapses-neural-signaling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neurons-synapses-neural-signaling/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neurons-synapses-neural-signaling/review.md"
+    },
+    "physical-units-and-circuit-foundations-for-neural-engineering": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/physical-units-and-circuit-foundations-for-neural-engineering/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/physical-units-and-circuit-foundations-for-neural-engineering/review.md"
+    },
+    "meta-learned-architectures-adapting-architecture-search-across-tasks": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learned-architectures-adapting-architecture-search-across-tasks/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learned-architectures-adapting-architecture-search-across-tasks/review.md"
+    },
+    "self-supervised-learning-for-video-videomae-v-jepa-2": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/self-supervised-learning-for-video-videomae-v-jepa-2/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/self-supervised-learning-for-video-videomae-v-jepa-2/review.md"
+    },
+    "meta-learning-for-drug-discovery-molecular-properties": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-for-drug-discovery-molecular-properties/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-for-drug-discovery-molecular-properties/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

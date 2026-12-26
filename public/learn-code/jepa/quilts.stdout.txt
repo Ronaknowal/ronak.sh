@@ -1,0 +1,2 @@
+quilts: variance 0.0150 (stripes 0.005 + grain 0.010); the plain answer costs 0.430 (exact 0.430)
+uncut cloth: variance 0.0150 (stripes 0.005 + grain 0.010); the plain answer costs 0.430 (exact 0.430)

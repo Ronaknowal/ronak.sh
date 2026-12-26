@@ -1,0 +1,15 @@
+mornings  favourite  in turn  climb first  best plan
+       1      0.667    0.667        0.000      0.667  first: bay 1
+       2      1.333    1.667        2.000      2.000  first: climb
+       3      2.000    3.000        4.000      4.000  first: climb
+       4      2.667    4.667        6.000      6.000  first: climb
+       5      3.333    6.667        8.000      8.000  first: climb
+       6      4.000    8.667       10.000     10.000  first: climb
+       7      4.667   10.667       12.000     12.000  first: climb
+       8      5.333   12.667       14.000     14.000  first: climb
+shares 5:1:1:1:1, four mornings, best plan first: bay 1
+after 1, 2, 3 tries from the list, near lakes: 1.000 1.333 1.667
+free mornings 1, tries drawn at once: at most 1.000 (any start does)
+free mornings 2, tries drawn at once: at most 1.267 (north share 0.2)
+free mornings 3, tries drawn at once: at most 1.480 (north share 0.2)
+reed bed: always west 0.75  stay after fish, else change 1.3125  reeds, then the bay they name 1.5

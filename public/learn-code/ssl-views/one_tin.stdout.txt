@@ -1,0 +1,6 @@
+                                  holes  colour   twin  dropped
+untrained                         0.509   0.984  0.058        0
+colour turned by up to 0          0.514   1.000  0.264        0
+colour turned by up to 60         0.860   1.000  0.113        0
+pixels                            0.499   1.000  0.059        0
+hand-made ring                    0.920   0.492  0.057        0

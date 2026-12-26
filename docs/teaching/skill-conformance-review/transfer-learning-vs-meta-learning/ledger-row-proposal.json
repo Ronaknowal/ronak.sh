@@ -1,0 +1,52 @@
+{
+  "topicId": "transfer-learning-vs-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/transfer-learning-vs-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T03:24:23.074686+00:00",
+      "manuscript": "src/learn/data/topics/transfer-meta.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/transfer-meta-reading-flow/TransferMetaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/transfer-meta.jsx": "f83145897ca3ac7f1dccdac2af0cbc768c9b2d888cfd9de40201158a74bc7a2c",
+        "src/learn/components/lesson-labs/transfer-meta-reading-flow/TransferMetaShared.jsx": "01c4237be2e7ef2d2237f0a0d9be19c6c83cfbeaabd3b5f343fc2c53a6286386",
+        "src/learn/components/lesson-labs/transfer-meta-reading-flow/TransferMetaFigures.jsx": "ef3aca20060835c54182353b7082b93ec8c1dc3fd986a9ff4a18fd61ee7ab775",
+        "src/learn/components/lesson-labs/transfer-meta-reading-flow/TransferMetaLabs.jsx": "7e6fb6d93dc429d2e2279aec7f52728144d7e5241acc4fcee760c1098d83053e",
+        "src/learn/components/lesson-labs/transfer-meta-reading-flow/tmeta-reader.css": "0bdc10abf7dc98662577afde98ee67d73c26005a1077bd0511cefd41897dadb3",
+        "src/learn/data/transfer-meta-model.js": "af57ca7b419f333258b9511d90b716ecb5cb5e1534488d9108e52e817a14fa3a",
+        "src/learn/data/transfer-meta-results.js": "12f3dc4432028cb936bef6614b564d91e3004cd065426f3e2d4665607764d3cd",
+        "public/learn-code/transfer-meta/README.md": "69ef7b2d66e43bebe0943887e72bcfe597cb0b6fcd50d424b13a3dbbeba9d0f8",
+        "public/learn-code/transfer-meta/choose.py": "1abf3ca4aac56007f9578a649264bf6e696fcfa61a34c56be7a330893f069724",
+        "public/learn-code/transfer-meta/clients.py": "62837cf28924e9f5dc42aa338f9f2f1e5d81b8fc6a8a2b329219750aaa4da0f2",
+        "public/learn-code/transfer-meta/clients.stdout.txt": "79831cef36e88ba9709d35bb0bf1f1f18f913eb0f0ba376efc3e509af80f59ad",
+        "public/learn-code/transfer-meta/data-provenance.md": "ca617b3fcc1b7e41599a2a2172f4afa164064a8c012a6dd867646db2216786e0",
+        "public/learn-code/transfer-meta/painter.py": "d928577a7f8c9a8dcd901b263ea6164e26b6bea5942c9af26effc850a5020907",
+        "public/learn-code/transfer-meta/plans.py": "8a5cef0ccc866b9873ba88fefd12f40f2dd82770c5b6be3423f8b4fb77cb2827",
+        "public/learn-code/transfer-meta/plans.stdout.txt": "a314ce7ed7357b8809db96715b778d91e5e438f612a8d634242253e04c1ebbf3",
+        "public/learn-code/transfer-meta/results.py": "d598939ef5748bcddfb32465961f45ad6c2b5b27ed64e13cbd03fb37914dd59d",
+        "public/learn-code/transfer-meta/results.stdout.txt": "7823c1c5bf46d5cb5dd2cd1476ae63efec853ee25606e6178638400506651d6e",
+        "public/learn-code/transfer-meta/runs.py": "aed7283c7b93889cb1e0e1daa798516bfd95ce63128bb8cef3d727de09e0f674",
+        "public/learn-code/transfer-meta/runs/again.jsonl": "a6e7685597d8a17f7c71e1c36d0d1d73c60a80387339d48d81af49cb569adc54",
+        "public/learn-code/transfer-meta/runs/chosen.stdout.txt": "8dea0474ebe7b933a82ae37b7dc640c4817511d418acebb76f9b38af37082223",
+        "public/learn-code/transfer-meta/runs/control.jsonl": "68c98a87955d9fff3faa99283849e57cb2254aa90b0a00278a1c66a4d3cf2c82",
+        "public/learn-code/transfer-meta/runs/earlier-trials.txt": "42500ff8c7d7ac5f57c7b385839046c028ec9e6a1834c027df20e547aa6110c7",
+        "public/learn-code/transfer-meta/runs/final.jsonl": "afe7c5863a3646606c562d8848956f817651bd0f49323fd098206ebe5e5706bf",
+        "public/learn-code/transfer-meta/runs/gloss.jsonl": "368aa5e763d3b36b979106b7444de61a94cd0d984ce164bfa99557b2852594eb",
+        "public/learn-code/transfer-meta/runs/grid.jsonl": "ae4f98311698fd2256cf193e0caa71d0d0e4d5ab4f2bc88dedcc33bb9aa5a443",
+        "public/learn-code/transfer-meta/runs/more.jsonl": "ae856b097db4168e20c17ca25fb3e687cc72e6ccce92a024a15725572ce84d3b",
+        "public/learn-code/transfer-meta/runs/ready.jsonl": "7295c6517516d62e7d209eef380a239c863270078e4b04f122fd0d536a393175",
+        "public/learn-code/transfer-meta/runs/seconds.txt": "98a693bdee961fb30bc59580bfdebc9a52c68238943e6953c8846f5e8c5b478d",
+        "public/learn-code/transfer-meta/runs/settings-first.json": "db23dc2df7a98291d856c6363670025216c35676b061013b076ff04c85b916d3",
+        "public/learn-code/transfer-meta/settings.json": "32f3ef86047fa56b247a93c5b13117213b597b80b349bcb6530420565d896821",
+        "public/learn-code/transfer-meta/test_painter.py": "5cb473ab66f1aa23a0014e1a3c83e54cf1a10a06c9fccb398e4013c73b651678",
+        "public/learn-code/transfer-meta/test_painter.stdout.txt": "9f25c9d128d150b5cc8f090f1ac7aa15e998c45a52a29d8cb4ca6d561d0b4513"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

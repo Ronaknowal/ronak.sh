@@ -1,0 +1,4 @@
+{"world": "bleed", "arm": "joined", "size": 2, "width": 49, "weights": 2992, "step": 0.1, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "error": [0.005431, 0.003769, 0.004765, 0.00515, 0.006992], "seconds": 25.95}
+{"world": "bleed", "arm": "tables", "size": 18, "width": 8, "weights": 2921, "step": 0.04, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "error": [0.003336, 0.003279, 0.002747, 0.002493, 0.005708], "seconds": 15.67}
+{"world": "odd", "arm": "first", "size": 20, "width": 22, "weights": 2943, "step": 0.04, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "error": [0.001812, 0.001206, 0.00195, 0.001501, 0.001764], "seconds": 19.77}
+{"world": "odd", "arm": "tables", "size": 18, "width": 8, "weights": 2921, "step": 0.015, "steps": 4500, "seeds": [0, 1, 2, 3, 4], "past": null, "decay": 0.0, "error": [0.00568, 0.009374, 0.005453, 0.007016, 0.007959], "seconds": 17.3}

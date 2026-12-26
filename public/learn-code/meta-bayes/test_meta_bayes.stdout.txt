@@ -1,0 +1,7 @@
+passed: beliefs against a grid
+passed: marks against drawn clocks
+passed: closed forms
+passed: books
+passed: averaging against a grid
+passed: particles
+passed: network score

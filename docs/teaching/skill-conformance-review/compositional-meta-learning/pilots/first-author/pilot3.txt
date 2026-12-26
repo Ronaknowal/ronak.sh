@@ -1,0 +1,10 @@
+past and new together, decay 0.0, step 3000       3.01/ 2.96  2.48/ 2.68  2.14/ 2.62  1.75/ 2.23  1.66/ 2.00 on seen 0.13
+past and new together, decay 0.0, step 6000       3.05/ 2.99  2.50/ 2.72  2.17/ 2.67  1.77/ 2.26  1.71/ 2.04 on seen 0.06
+   processor s 22.3
+past and new together, decay 0.03, step 3000      2.66/ 2.71  2.11/ 2.47  1.86/ 2.29  1.42/ 1.89  1.24/ 1.64 on seen 0.13
+past and new together, decay 0.03, step 6000      2.64/ 2.69  2.09/ 2.48  1.86/ 2.31  1.41/ 1.86  1.23/ 1.60 on seen 0.08
+   processor s 21.0
+new only, decay 0.03, step 3000                   2.46/ 2.28  1.96/ 2.24  1.94/ 2.00  1.35/ 1.95  1.37/ 1.56 on seen 0.05
+new only, decay 0.03, step 6000                   2.41/ 2.26  1.90/ 2.21  1.86/ 2.01  1.28/ 1.86  1.37/ 1.53 on seen 0.01
+   processor s 21.2
+total 65.1 peak MB 50

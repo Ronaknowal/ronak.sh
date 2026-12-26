@@ -1,0 +1,6 @@
+cnp 1 15000 128 s 147.2
+K 5 mse 0.182 run-aways 0 mean stated sd 0.37 inside 95%: 0.947
+K 10 mse 0.095 run-aways 0 mean stated sd 0.37 inside 95%: 0.984
+acnp 1 15000 128 s 282.3
+K 5 mse 0.107 run-aways 0 mean stated sd 0.27 inside 95%: 0.957
+K 10 mse 0.039 run-aways 0 mean stated sd 0.22 inside 95%: 0.984

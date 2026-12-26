@@ -1,0 +1,7 @@
+a tall customer reports only the sleeve: 4 cm too short
+steps   each part alone    two sizes
+    1   sleeve 2.00 back 0   sleeve 1.60 back 2.40
+    2   sleeve 3.00 back 0   sleeve 2.56 back 3.84
+    5   sleeve 3.88 back 0   sleeve 3.69 back 5.53
+   60   sleeve 4.00 back 0   sleeve 4.00 back 6.00
+one long arm, all four parts reported: tall 0.62, sleeve 1.23, back 1.85

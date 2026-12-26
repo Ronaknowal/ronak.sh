@@ -1,0 +1,19 @@
+noticed in ... of 10 starts                  push    twice    moved    order  company    shift   shift, smallest and largest
+plain, right                                    0        0        0        0        0        0   2.0000 2.0000
+plain, no create_graph                         10        0        0        0        0        0   2.0000 2.0000
+plain, detached copy                           10        0        0        0        0        0   2.0000 2.0000
+plain, written into the start                  10       10       10       10        0        0   2.0000 2.0000
+plain, inner .backward()                       10        0        0       10        0        0   2.0000 2.0000
+plain, scored on the trial                      0        0        0        0        0       10   0.0000 0.0000
+plain, adapts on both                           0        0        0        0       10       10   0.4808 0.8653
+plain, momentum fresh                           0        0        0        0        0        0   2.0000 2.0000
+plain, momentum carried                         0        0        0       10        0        0   2.0000 2.0000
+plain, momentum kept for ever                   0       10        0       10        0        0   2.0000 2.0000
+plain, sum, not mean                            0        0        0        0        0       10   16.0000 16.0000
+drop, right                                    10       10        0       10       10       10   -0.0697 6.2114
+drop, fixed seed                                0        0        0       10        0        0   2.0000 2.0000
+norm, right                                     0        0        0        0       10        0   2.0000 2.0000
+norm, shared averages                           0        0       10        0       10        0   2.0000 2.0000
+norm, evaluation mode                          10        0        0        0        0        0   2.0000 2.0000
+norm, evaluation mode, shared averages         10       10       10       10        0        0   2.0000 2.0000
+seconds 82.4

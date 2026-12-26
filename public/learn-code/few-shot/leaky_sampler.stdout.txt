@@ -1,0 +1,2 @@
+as found - queries that are also examples: 0.250, nearest example 0.714, class mean 0.734
+repaired - queries that are also examples: 0.000, nearest example 0.619, class mean 0.649

@@ -1,0 +1,30 @@
+{
+ "pencils": {
+  "weights|squared": 0.003,
+  "weights and shift|squared": 0.01,
+  "matrix|squared": 0.003,
+  "two-sided|squared": 1.0,
+  "each alone|squared": 0.01,
+  "two maps|squared": 0.01,
+  "gap only|squared": 0.01,
+  "joined|squared": 0.03,
+  "helped|squared": 0.01,
+  "joined|yes-no": 0.03,
+  "joined|line-up": 0.03,
+  "gap only|line-up": 0.03
+ },
+ "signs": {
+  "usual|weights": 0.012,
+  "usual|two-sided": 0.001,
+  "usual|matrix": 0.004,
+  "usual|helped": 0.001,
+  "strokes|weights": 0.012,
+  "strokes|helped": 0.001,
+  "wear|weights": 0.012,
+  "wear|weights and shift": 0.1,
+  "wear|two-sided": 0.004,
+  "wear|matrix": 0.012,
+  "wear|joined": 0.012,
+  "wear|helped": 0.001
+ }
+}

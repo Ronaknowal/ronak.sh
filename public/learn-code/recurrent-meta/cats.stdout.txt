@@ -1,0 +1,30 @@
+Expected meals eaten out of 20 (exact)
+rule                                         fish cats  plain cats
+best plan for its own family                    13.810      12.431
+fish while eaten at least as often as refused    13.810      11.784
+UCB, best width (0.15 and 0.2)                  13.277      12.421
+greedy                                          13.207      12.365
+Thompson sampling                               12.461      11.932
+best rule that remembers one meal               13.111      11.704
+always dry                                      12.000      10.000
+
+First bowl of the best plan, fish cats, by length of the stay
+  stay of 1: dry   0.600 eaten
+  stay of 2: dry   1.200 eaten
+  stay of 3: dry   1.800 eaten
+  stay of 4: fish  2.451 eaten
+  stay of 5: fish  3.156 eaten
+
+Planned with a discount, scored over the whole stay (fish cats)
+  discount 0     12.000
+  discount 0.5   12.000
+  discount 0.7   12.000
+  discount 0.72  13.810
+  discount 0.9   13.810
+  discount 0.99  13.810
+  discount 1     13.810
+
+Best plan of one family used on the other
+  fish plan on plain cats  11.784
+  plain plan on fish cats  13.154  (ties to dry)
+  plain plan on fish cats  13.422  (ties to fish)

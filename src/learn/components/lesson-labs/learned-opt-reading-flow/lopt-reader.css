@@ -1,0 +1,64 @@
+/* Learned Optimizers & Learning to Optimize: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in AmetShared.jsx; every colour also has a printed name. */
+
+.lopt-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.lopt-lesson.lesson-flow ul:not([class]):not(.lopt-table ul) { padding-left: 1.1em; }
+.lopt-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.lopt-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.lopt-lesson .neural-equation .katex-display { margin: .7em 0; }
+.lopt-lesson .lopt-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.lopt-lesson .lopt-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.lopt-lesson .lopt-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.lopt-lesson .lopt-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.lopt-lesson .lopt-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.lopt-lesson .lopt-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.lopt-lesson .lopt-key li::before { content: none; }
+.lopt-lesson .lopt-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.lopt-lesson .lopt-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.lopt-lesson .flow-controls button { min-height: 2.5rem; }
+
+.lopt-lesson .lopt-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.lopt-lesson .lopt-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.lopt-lesson .lopt-table .lopt-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.lopt-lesson .lopt-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.lopt-lesson .lopt-table thead th { color: #b3ada2; }
+.lopt-lesson .lopt-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.lopt-lesson .lopt-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.lopt-lesson .lopt-table li::before { content: none; }
+.lopt-lesson .lopt-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.lopt-lesson .lopt-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.lopt-lesson .lopt-table dt { color: #b3ada2; }
+.lopt-lesson .lopt-table dt::after { content: ':'; }
+.lopt-lesson .lopt-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.lopt-lesson .lopt-more { margin: .6rem 0; line-height: 1.6; }
+.lopt-lesson .lopt-more button,
+.lopt-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.lopt-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.lopt-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.lopt-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.lopt-lesson .lopt-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.lopt-lesson p.lopt-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.lopt-lesson .lopt-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.lopt-lesson .lopt-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.lopt-lesson .lopt-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.lopt-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.lopt-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.lopt-lesson .flow-lab :is(.flow-slider, .flow-choice, .lopt-key) { font-size: min(.92rem, 4.8cqi); }
+.lopt-lesson .flow-lab .flow-choice { gap: 7px; }
+.lopt-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.lopt-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.lopt-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.lopt-lesson .flow-lab .lopt-key { margin: 6px 0; gap: 2px 18px; }

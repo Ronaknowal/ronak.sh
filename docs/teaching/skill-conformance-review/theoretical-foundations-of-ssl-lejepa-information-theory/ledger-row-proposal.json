@@ -1,0 +1,36 @@
+{
+  "topicId": "theoretical-foundations-of-ssl-lejepa-information-theory",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/theoretical-foundations-of-ssl-lejepa-information-theory/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T16:51:46.111446+00:00",
+      "manuscript": "src/learn/data/topics/ssl-theory.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ssl-theory-reading-flow/SsltFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ssl-theory.jsx": "e0069a5c9129bc496c92d2cf92ebfccfb237d6689fe201d1ad8db8b6188e1a2c",
+        "src/learn/components/lesson-labs/ssl-theory-reading-flow/SsltShared.jsx": "515fc9dd7d0a6ed848be938e2c5ce52c73937b7470121adcd13f2f248a44cf42",
+        "src/learn/components/lesson-labs/ssl-theory-reading-flow/SsltFigures.jsx": "b425ac0dcf31b9a07a7c5f0398563472cbfdcaa29bbdfefeef8b5248e3205c52",
+        "src/learn/components/lesson-labs/ssl-theory-reading-flow/SsltLabs.jsx": "6e1a74fe4ae95f87fe139daa035c1e7cb2d71c06bbb7319ac24fec387b93ff98",
+        "src/learn/components/lesson-labs/ssl-theory-reading-flow/sslt-reader.css": "32696a363f1fa30f2af961ed3839076c85d2c7ea06eff20a55e2d56cc02dd298",
+        "src/learn/data/ssl-theory-model.js": "8545f13997d8ff31f8c648c58241cad8d27e5d11e9013b322ee3d80f794c51a4",
+        "src/learn/data/ssl-theory-results.js": "7ce8edabf262fc493c0b9f9f4bf2815059e0a142a5cac14c5a32a01cf061708a",
+        "public/learn-code/ssl-theory/README.md": "a34f51d2c2896895d42d8f127fa14e79c8cadc1a22945922d38807fff9b28543",
+        "public/learn-code/ssl-theory/archipelago.py": "2d9a76f640e5b38d360e13084e487c2905d05ec9c9da26d49c8b9b1e3b8acdd4",
+        "public/learn-code/ssl-theory/archipelago.stdout.txt": "6d1599507cc253e8a7053b0dbc1ac650d4e049273a9b669e218eca3da9fb91ab",
+        "public/learn-code/ssl-theory/bell_test.py": "e4af8254cf9bdadc402de922719071a3bbf364b71918705973e7ea99170fe131",
+        "public/learn-code/ssl-theory/bell_test.stdout.txt": "095cd2af857117aa5dda35f916ef0652205426ab7788bb2b0e29d73cd4f4d8bb",
+        "public/learn-code/ssl-theory/data-provenance.md": "cb4a7de4c913d056f88e0b802036e7880eeed266d614a25f8d16c6af6f240dea",
+        "public/learn-code/ssl-theory/test_ssl_theory.py": "0e9ea6fc8b946e4aa7ff8db7baf5bace42947660c7e9ae4084a9e0f629670a94",
+        "public/learn-code/ssl-theory/two_rates.py": "8d31e639abe256724a7d004328c2286ca957ae530f737f972167465f4855f147",
+        "public/learn-code/ssl-theory/two_rates.stdout.txt": "08c5566026b941f8a9e237c341663cf6e18dfe1d73a0016834fa9cbe2b72476a"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

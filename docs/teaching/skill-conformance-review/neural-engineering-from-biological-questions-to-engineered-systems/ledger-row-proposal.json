@@ -1,0 +1,44 @@
+{
+  "topicId": "neural-engineering-from-biological-questions-to-engineered-systems",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T12:59:11.536446+00:00",
+      "manuscript": "src/learn/data/topics/neural-engineering-questions.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neural-engineering-questions.jsx": "3a6cdd5411bffb96efd88c273a2c550cbd302b0462117cc79485a8943050f20d",
+        "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx": "b38bba067a45e44182178e830bd12c393b09a7371082cb7a524b512b4f7716ac",
+        "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx": "02faf780c0ad57be29887aa3076dfd2701b877d8dd4ad2d0f4b9fd4e5f9d7e15",
+        "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroLabs.jsx": "f5c0836f95c3a1c198561ba11d11bf057ba494af2021b3182d510cefd158b1db",
+        "src/learn/components/lesson-labs/neuroeng-reading-flow/neuro-reader.css": "d55d81e51b1234ab1a671d786b81a60a5e5a4e29e75c14a1db7bd721b3bd67ee",
+        "src/learn/data/neuroeng-results.js": "b0338a1473ad1a67eb6b0c81e9e1d77347af2f35cc62814dae3582bfee261a4f",
+        "src/learn/data/neuroeng-scales.js": "df0e6ca853a38bcd2b51448144fcb99fd7f76552ac66ee9a61467749f9b57bd8",
+        "public/learn-code/neuroeng/README.md": "2f2bc1394663e26cdbb44a641dfb363aed8dfb4d817cb977d193989f8017aac2",
+        "public/learn-code/neuroeng/clinic.py": "82122f858b9ae97923cb012dcf1619a32e4f0c82b18bf17e00fae60f54ae7e1d",
+        "public/learn-code/neuroeng/clinic2.py": "fb3dc999f39eaf97c92e5ad8442b8b882704e4d1abd5867e13b342742329dea8",
+        "public/learn-code/neuroeng/final_run.py": "2672707df03c3ba27dc44a4ccf401ed48f5bb59e7e2a677f2dd02a57f74a93c4",
+        "public/learn-code/neuroeng/finals.txt": "0590a12fc9d18d457cf3b8e69073f0b4a05d57a85413ce27aa043513d96c21ea",
+        "public/learn-code/neuroeng/ladder.py": "c460b138dcdf71116f12bbfb2a777667ae6fcab65dc8376dc313bac8b6ffb0b7",
+        "public/learn-code/neuroeng/ladder.stdout.txt": "2ff46ec745aee1465cc1e7aa62123d3a21dd743d90dae443f6161c7f079698e0",
+        "public/learn-code/neuroeng/pilot_chain.py": "81bde93d4ab2cfe78bd9fb6b1489758ddb80fd9e4f431e8e87dba089a9b4c43c",
+        "public/learn-code/neuroeng/pilot_chain.stdout.txt": "f06df8ae61bace3758305e056b6967fd0e176fe7ca430a66665841d4ef3ba57b",
+        "public/learn-code/neuroeng/sweeps.json": "c5fb810356381c4dab7a02926e0af57158a9a04c14e2913d58cc3881a0c7ad90",
+        "public/learn-code/neuroeng/sweeps.py": "d5cceac51b99572c6f5b09e8bb052a5882ef68a0dc507a05a7c31760b2bd26fe",
+        "public/learn-code/neuroeng/sweeps.stdout.txt": "e4e9ba57b792c4300a9cf6fa1a5414b8bd4edf1596058b33a9d377d052d4c7ed",
+        "public/learn-code/neuroeng/worlds.json": "eb3fa24a4c53a7bef4460e22c06f03f9e9c298e33768c5d3a5dcad3d83fe2ebc",
+        "public/learn-code/neuroeng/worlds.py": "d1a74e02093f8734374dd57b06b437464f4dbe21b616ae5560f55766e06dbe61",
+        "public/learn-code/neuroeng/worlds.stdout.txt": "69ee6dba94bf52c16fb2ca511a102e9897c0a2023fb70e96744e2cfdf588bef0",
+        "public/learn-code/neuroeng/wrong_world_round3.py": "3a0872d4fc4d77e15ec714a77a90971417e4005f8212432843863fdbf572521d",
+        "public/learn-code/neuroeng/wrong_world_round3.stdout.txt": "118a7c4b557166fbf5d569ef44401fbc719f49ce918931aee163b61cb0273535"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

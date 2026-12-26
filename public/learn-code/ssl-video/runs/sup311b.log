@@ -1,0 +1,9 @@
+mode supervised; worlds (310, 311); input centred by mean 0.4297 spread 0.1886; probe 800 films, validation 400, test 2000
+swap partners sharing the display: {'own film': 1.0, 'same display': 0.95, 'another display': 0.0}
+  supervised rival, rate 0.008 seed 3001: timetable 0.3360 (most used answer 0.29)
+  supervised rival, rate 0.008 seed 3002: timetable 0.3370 (most used answer 0.28)
+  supervised rival, rate 0.008 seed 3003: timetable 0.4110 (most used answer 0.28)
+  supervised rival, rate 0.016 seed 3001: timetable 0.2655 (most used answer 0.35)
+  supervised rival, rate 0.016 seed 3002: timetable 0.3020 (most used answer 0.31)
+  supervised rival, rate 0.016 seed 3003: timetable 0.3495 (most used answer 0.32)
+processor 82s

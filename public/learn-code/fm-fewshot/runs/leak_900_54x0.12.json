@@ -1,0 +1,26 @@
+{
+ "clean": {
+  "ask_printed": 0.5602,
+  "ask_fresh": 0.555,
+  "line_printed_4": 0.6263,
+  "line_fresh_4": 0.6164,
+  "added_printed_4": 0.6885,
+  "added_fresh_4": 0.6836,
+  "line_printed_20": 0.8594,
+  "line_fresh_20": 0.8775,
+  "added_printed_20": 0.8547,
+  "added_fresh_20": 0.8369
+ },
+ "tossed": {
+  "ask_printed": 0.8519,
+  "ask_fresh": 0.37,
+  "line_printed_4": 0.4312,
+  "line_fresh_4": 0.6771,
+  "added_printed_4": 0.6164,
+  "added_fresh_4": 0.5464,
+  "line_printed_20": 0.412,
+  "line_fresh_20": 0.7975,
+  "added_printed_20": 0.6319,
+  "added_fresh_20": 0.625
+ }
+}

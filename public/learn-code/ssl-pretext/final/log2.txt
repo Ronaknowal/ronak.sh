@@ -1,0 +1,12 @@
+plain, covered units of the head that still react, of 64: [38, 27, 38, 27, 32, 44, 36, 32, 28, 38]
+plain, covered on cuda 41 s
+light 0.2 units of the head that still react, of 64: [50, 48, 49, 43, 54, 50, 47, 41, 42, 42]
+light 0.2 on cuda 41 s
+light 0.1 units of the head that still react, of 64: [51, 49, 50, 41, 56, 48, 46, 43, 43, 47]
+light 0.1 on cuda 44 s
+last digit [32, 29, 32, 33, 24, 25, 15, 22, 31, 25]
+last digit on cuda 33 s
+colour 0 [35, 42, 52, 32, 47, 45, 39, 47, 31, 47]
+colour 0.5 [51, 38, 48, 37, 51, 46, 48, 51, 43, 47]
+colour 0.9 [46, 52, 49, 40, 46, 49, 46, 52, 48, 53]
+colours on cuda 58 s

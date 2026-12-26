@@ -1,0 +1,36 @@
+seed 1, 200000 sites per row; entries: % of sites with the point in the middle third
+   reading SD  placement SD  shift | fixed 1.25  best fixed (depth)  half reading  half pulled  pull
+      0.25 mm       0.00 mm   0.00 |       79.2        79.8 (1.19)          99.0         99.0  0.87
+      0.31 mm       0.00 mm   0.00 |       79.2        79.8 (1.19)          97.5         97.9  0.82
+      0.25 mm       0.31 mm   0.00 |       64.1        64.1 (1.27)          76.8         77.2  0.87
+      0.31 mm       0.31 mm   0.00 |       64.2        64.2 (1.27)          75.4         76.4  0.82
+      0.31 mm       0.31 mm   0.30 |       64.1        64.0 (1.27)          71.3         73.3  0.82
+      0.31 mm       0.31 mm   0.60 |       64.2        64.2 (1.27)          60.6         65.6  0.82
+      0.31 mm       0.00 mm   0.60 |       79.0        79.6 (1.19)          73.4         84.3  0.82
+
+where it turns round: reading SD 0.31, placement SD 0.31 for all, shift b either way
+    shift mm  best fixed  half reading  half pulled
+        0.00        64.3          75.3         76.2
+        0.10        64.3          74.8         75.8
+        0.20        64.4          73.7         75.0
+        0.30        64.1          71.2         73.3
+        0.40        64.1          68.3         71.3
+        0.50        64.3          64.8         68.9
+        0.60        64.3          60.5         65.6
+        0.70        64.2          55.9         62.2
+        0.80        64.4          51.0         58.3
+
+crown (2.7 +/- 0.3) and fundus (2.2 +/- 0.3), one common depth, no errors
+    depth mm   crown  fundus  difference
+        1.00    84.1    98.7       -14.6
+        1.10    97.7    96.6         1.1
+        1.20    99.7    90.8         8.9
+        1.25    99.7    86.1        13.6
+        1.35    98.8    72.0        26.8
+
+the room: half-width of the middle third, by thickness
+   ribbon 1.5 mm: a point aimed at the middle may be off by 0.250 mm; a READING of the thickness may be off by 0.500 mm before half of it leaves
+   ribbon 2.2 mm: a point aimed at the middle may be off by 0.367 mm; a READING of the thickness may be off by 0.733 mm before half of it leaves
+   ribbon 2.5 mm: a point aimed at the middle may be off by 0.417 mm; a READING of the thickness may be off by 0.833 mm before half of it leaves
+   ribbon 2.7 mm: a point aimed at the middle may be off by 0.450 mm; a READING of the thickness may be off by 0.900 mm before half of it leaves
+   ribbon 3.5 mm: a point aimed at the middle may be off by 0.583 mm; a READING of the thickness may be off by 1.167 mm before half of it leaves

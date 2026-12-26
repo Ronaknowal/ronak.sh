@@ -1,0 +1,28 @@
+seed 1, 4000 people
+true total: median 188.7 ms, 5-95% 156.5-235.0 ms
+
+Q1 PREDICT: will this person finish inside the deadline?
+   arm          T*=median   T*=90th pct  mean |err| ms
+   NAMES            50.0%         38.0%          157.3
+   MAP              51.3%         90.0%           18.8
+   MEASURE          79.8%         91.1%           14.1
+   always-in        50.0%         90.0%              -   (the dullest rule)
+
+Q2 DECIDE: which of the four reachable segments, cut by 20%, saves the most?
+      true best = afferent             0.0% of people
+      true best = central motor        0.0% of people
+      true best = peripheral motor     0.0% of people
+      true best = muscle             100.0% of people
+
+   arm           correct   ms lost vs the best cut
+   L0 NAMES        24.0%                     5.60
+   L1 ORDER       100.0%                     0.00
+   L2 OOM         100.0%                     0.00
+   L3 FULL        100.0%                     0.00
+   L4 PERSON      100.0%                     0.00
+   TRIALS (no map, n catches per candidate; noise SD 18.0 ms):
+      n=   1 (    4 catches)    35.9%                     4.58
+      n=   4 (   16 catches)    49.3%                     3.56
+      n=  16 (   64 catches)    72.9%                     1.80
+      n=  64 (  256 catches)    94.3%                     0.31
+      n= 256 ( 1024 catches)    99.7%                     0.01

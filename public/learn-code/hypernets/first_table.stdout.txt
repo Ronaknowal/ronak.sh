@@ -1,0 +1,2 @@
+largest difference over 100 days below 1e-12: True
+weights before the hidden layer: 126

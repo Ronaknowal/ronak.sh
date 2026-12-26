@@ -1,0 +1,16 @@
+Which setting is the default? Errors in percent, one row per dataset
+  mean error               P 17.333  Q 16.000  R 21.000  T 17.667   lowest: Q
+  mean rank                P 2.000  Q 3.000  R 2.667  T 2.333   lowest: P
+  mean normalised regret   P 0.417  Q 0.667  R 0.600  T 0.350   lowest: T
+  mean error               P 17.333  Q 16.000  R 21.000  T 17.667  U 39.000   lowest: Q
+  mean rank                P 2.000  Q 3.333  R 3.333  T 2.333  U 4.000   lowest: P
+  mean normalised regret   P 0.184  Q 0.356  R 0.600  T 0.272  U 0.750   lowest: P
+A list that covers: mean over the datasets of the lowest error in the list
+  greedy R 15.0
+  greedy RQ 11.75
+  greedy RQP 9.5
+  best pair PQ 9.5
+  gain over a fixed worst score of 30: greedy pair 18.25, best pair 20.5, share 0.89
+One try changes the others: means 20, 22, 21; variance 25; P with Q +20, P with R -10; P scores 28
+  Q: expected 28.4, spread 3.0
+  R: expected 17.8, spread 4.6

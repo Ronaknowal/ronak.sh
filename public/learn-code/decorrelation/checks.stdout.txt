@@ -1,0 +1,22 @@
+agreement              800 steps     8+8 labels 0.654 0.662   directions of z 1.2 1.5   of h 2.3 2.1   moving units 4 3
+agreement             2400 steps     8+8 labels 0.679 0.649   directions of z 0.0 0.0   of h 2.4 2.0   moving units 4 3
+agreement+covariance   800 steps     8+8 labels 0.661 0.688   directions of z 1.7 0.0   of h 2.2 2.6   moving units 4 3
+agreement+covariance  2400 steps     8+8 labels 0.642 0.682   directions of z 0.0 0.0   of h 1.6 2.4   moving units 3 3
+agreement+variance     800 steps     8+8 labels 0.744 0.751   directions of z 2.3 1.9   of h 6.2 7.8   moving units 21 24
+agreement+variance    2400 steps     8+8 labels 0.637 0.717   directions of z 1.1 1.1   of h 1.4 3.1   moving units 4 10
+variance+covariance    800 steps     8+8 labels 0.715 0.716   directions of z 26.0 26.6   of h 28.1 30.3   moving units 55 61
+variance+covariance   2400 steps     8+8 labels 0.713 0.724   directions of z 30.3 30.4   of h 29.1 30.3   moving units 56 60
+vicreg                 800 steps     8+8 labels 0.877 0.869   directions of z 24.5 23.9   of h 24.9 25.7   moving units 50 55
+vicreg                2400 steps     8+8 labels 0.869 0.874   directions of z 26.0 25.2   of h 26.8 26.4   moving units 50 54
+barlow                 800 steps     8+8 labels 0.866 0.857   directions of z 26.9 26.7   of h 20.7 19.1   moving units 39 44
+barlow                2400 steps     8+8 labels 0.879 0.863   directions of z 31.6 31.6   of h 20.6 21.5   moving units 45 46
+barlow-diagonal        800 steps     8+8 labels 0.702 0.700   directions of z 2.2 2.6   of h 7.5 8.8   moving units 36 35
+barlow-diagonal       2400 steps     8+8 labels 0.689 0.690   directions of z 2.0 2.1   of h 8.4 8.8   moving units 39 35
+barlow-rest            800 steps     8+8 labels 0.686 0.665   directions of z 1.4 1.8   of h 3.6 5.9   moving units 21 31
+barlow-rest           2400 steps     8+8 labels 0.680 0.564   directions of z 1.2 1.6   of h 2.5 4.4   moving units 17 32
+infonce                800 steps     8+8 labels 0.850 0.852   directions of z 23.1 22.7   of h 24.7 26.5   moving units 47 55
+infonce               2400 steps     8+8 labels 0.870 0.848   directions of z 27.9 27.3   of h 25.8 26.3   moving units 51 51
+untrained                            8+8 labels 0.653 0.662   directions of z 23.4 24.1   of h 40.3 44.9   moving units 61 63
+barlow d 512 weight .5 rate 0.0003   8+8 labels 0.571 0.553   directions of z 10.8 11.6   of h 5.4 6.5   moving units 12 23
+barlow d 512 weight .5 rate 0.001    8+8 labels 0.603 0.602   directions of z 4.7 9.1   of h 7.9 11.1   moving units 35 36
+barlow d 512 weight .5 rate 0.003    8+8 labels 0.560 0.583   directions of z 2.7 3.1   of h 6.2 7.2   moving units 31 37

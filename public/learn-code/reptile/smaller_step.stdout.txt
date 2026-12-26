@@ -1,0 +1,7 @@
+validation error, mean of three runs, each number with the best of the seven step sizes; training step 0.01 and 0.005
+reptile5  outer 0.01    5 points    1 steps: 0.767 -> 0.770   10 steps: 0.315 -> 0.249
+reptile5  outer 0.01   10 points    1 steps: 0.468 -> 0.475   10 steps: 0.092 -> 0.076
+maml      outer 0.003   5 points    1 steps: 0.671 -> 0.646   10 steps: 0.325 -> 0.288
+maml      outer 0.003  10 points    1 steps: 0.406 -> 0.398   10 steps: 0.120 -> 0.117
+first     outer 0.01    5 points    1 steps: 0.767 -> 0.747   10 steps: 0.348 -> 0.320
+first     outer 0.01   10 points    1 steps: 0.482 -> 0.465   10 steps: 0.126 -> 0.125

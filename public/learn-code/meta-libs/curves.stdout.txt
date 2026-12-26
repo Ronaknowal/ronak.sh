@@ -1,0 +1,17 @@
+50 fixed farms; before and after 100 outer steps
+  start 21  right                own loss  6.780 ->  2.787   right loss  6.780 ->  2.787   (30 s)
+  start 21  no create_graph      own loss  6.780 ->  2.747   right loss  6.780 ->  2.747   (34 s)
+  start 21  scored on the trial  own loss  3.771 ->  1.384   right loss  6.780 ->  2.876   (40 s)
+  start 21  inner .backward()    own loss 638.935 -> 25.362   right loss  6.780 ->  2.942   (46 s)
+  start 21  momentum carried     own loss 18.808 ->  8.076   right loss  6.780 ->  6.218   (52 s)
+  start 22  right                own loss  5.739 ->  2.629   right loss  5.739 ->  2.629   (57 s)
+  start 22  no create_graph      own loss  5.739 ->  3.567   right loss  5.739 ->  3.567   (61 s)
+  start 22  scored on the trial  own loss  5.090 ->  1.744   right loss  5.739 ->  2.543   (66 s)
+  start 22  inner .backward()    own loss 1181.060 -> 11.749   right loss  5.739 ->  2.943   (72 s)
+  start 22  momentum carried     own loss 36.445 -> 14.396   right loss  5.739 ->  6.405   (78 s)
+  start 23  right                own loss  7.060 ->  3.498   right loss  7.060 ->  3.498   (84 s)
+  start 23  no create_graph      own loss  7.060 ->  3.918   right loss  7.060 ->  3.918   (87 s)
+  start 23  scored on the trial  own loss  3.956 ->  1.289   right loss  7.060 ->  3.415   (92 s)
+  start 23  inner .backward()    own loss 511.466 -> 16.326   right loss  7.060 ->  3.978   (98 s)
+  start 23  momentum carried     own loss 22.413 -> 10.076   right loss  7.060 ->  6.019   (104 s)
+seconds 103.6

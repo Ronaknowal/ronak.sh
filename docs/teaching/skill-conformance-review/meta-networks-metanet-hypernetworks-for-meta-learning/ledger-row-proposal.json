@@ -1,0 +1,61 @@
+{
+  "topicId": "meta-networks-metanet-hypernetworks-for-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/meta-networks-metanet-hypernetworks-for-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T03:44:56.096300+00:00",
+      "manuscript": "src/learn/data/topics/hypernets.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/hypernets-reading-flow/HynFigures.jsx",
+      "files": {
+        "src/learn/data/topics/hypernets.jsx": "bba4184828f1a6ec907db49a3c70ad0b5a6347516b50de007cd3213908c1c764",
+        "src/learn/components/lesson-labs/hypernets-reading-flow/HynShared.jsx": "baf2394602bc5e036f0b0211813a062b54081ea58f4b0ec3fae5ea922a78c13f",
+        "src/learn/components/lesson-labs/hypernets-reading-flow/HynFigures.jsx": "fafc4be1d57bcebac153e5660ea91d5d48b3b7cb4e4512647ca708cba7ae0ac9",
+        "src/learn/components/lesson-labs/hypernets-reading-flow/HynLabs.jsx": "04d13f81e4b78d02d52c89e324c864294435114c8cd8483dc358f6e32da41289",
+        "src/learn/components/lesson-labs/hypernets-reading-flow/hypernets-reader.css": "cbef9f2861fcd07a32baa6dcb274264a81bc7202e81d8bbf6039b79ab2545fed",
+        "src/learn/data/hypernets-model.js": "61ea26113eb16da6c426ccd7cdef6764e599c9ecbae55f8a8756606041554147",
+        "src/learn/data/hypernets-results.js": "fc68e90b775a4a8e8a5fe41c41e0777bfeee4cb9fa1b05abef648a683f10a1a8",
+        "public/learn-code/hypernets/README.md": "bac2b45cccacec0bc20158925c2c728876d8524381b03e8e9e65a0ab94ee83c3",
+        "public/learn-code/hypernets/data-provenance.md": "8b5fabb905c2d8d2fc43fa59521e9d462735478f2742942ceeaf8b964b2c0a0e",
+        "public/learn-code/hypernets/finals.py": "a23bbc09a747c9469c7cc328351b3ef77b8920ff23d3663c93e47eebf4f5bc63",
+        "public/learn-code/hypernets/first_table.py": "f4948c56ed988eec5be118d7a865e22d19316b2e45ebe4a907ae9f4378d9821b",
+        "public/learn-code/hypernets/first_table.stdout.txt": "e4bb0a7076a08381d520a83435a3c3c1d977b8f1882fa5f9491a1d3e2c5d434d",
+        "public/learn-code/hypernets/hand.py": "3619afa782cb38ab1df26ecd0bead10b56e1d375c07e698fbeba6948208d3098",
+        "public/learn-code/hypernets/hand.stdout.txt": "7f15ef486532e5d88ebf4855311464fa49094a302e1c5d8cdee498d330e35721",
+        "public/learn-code/hypernets/nets.py": "ca3318e91ffcd0a368fb7b2ec55009261edc6dab9a15097b0a5a418db34b640d",
+        "public/learn-code/hypernets/results.json": "d614c0f30cad5ea0e0145fdb031c09c629a8071aa2fc51d1d55a8cedd5f5e203",
+        "public/learn-code/hypernets/rivals.py": "960442637f5a48f51bbd35031f2fb77fa8390e1eb18791b6850522efa05d2f64",
+        "public/learn-code/hypernets/rivals.stdout.txt": "db1be012fc85c8ca598e501fa1f6ce4720d83afaff9e808ff03ec8ec9ce872b1",
+        "public/learn-code/hypernets/runs/few.jsonl": "f8529131578342777d4b9cfffd4585779c31a1b0cb2263a9b1eeb828354df31b",
+        "public/learn-code/hypernets/runs/few_round1.jsonl": "4aab0a1a734501540bb3232167750daa8e4a357026640c6efe785b0ef3b41dc9",
+        "public/learn-code/hypernets/runs/few_settings.jsonl": "b6f0ac38df8b869312bc7dd2bcc8b9ce2006be0e08c868ad453e098ba6f8989f",
+        "public/learn-code/hypernets/runs/final.jsonl": "66abfa7f1ba7f06e2b6fc137f8f073497b979c4783c4d26e1c64339b43791033",
+        "public/learn-code/hypernets/runs/final_not_used.jsonl": "cd712a2940505de3220bdb584fb94ec8e947e0d313c2d111a1496efdb0ba3508",
+        "public/learn-code/hypernets/runs/final_round1.jsonl": "d92c3f838ed3d880f5b7137fc7587295a01a1c0c1d75a0eae33e701d01c8f9f3",
+        "public/learn-code/hypernets/runs/long.jsonl": "060be7a014ed0666204b134d07c94fef7c479aa8140a2066eca1fc9c30c8761c",
+        "public/learn-code/hypernets/runs/long_round1.jsonl": "fab52e76957f943770f128e8090113b8521ebde398851505a406a80a64e921ad",
+        "public/learn-code/hypernets/runs/rivals.json": "d82673eff202b801b37a1030a8ca67195c73a6e4051dc495104ee72c3f2c1ef5",
+        "public/learn-code/hypernets/runs/settings.jsonl": "3f76da0fc66fa74b1f5acb42352845358b58614e093a990a9b6213ff465d12bb",
+        "public/learn-code/hypernets/runs/settings_more_shops.jsonl": "0373e2ae6112893a593f09116cfda161c90f6c067ead213d30ed7b551bd15a87",
+        "public/learn-code/hypernets/runs/small.jsonl": "b4a3497cb70d66221f2acd9f3eab6171ba612dd2bd81b95c634f6e31e4e6b5e4",
+        "public/learn-code/hypernets/runs/starts.jsonl": "8bf50b1e64de83d85f583ad5dc44409833d8c8866988b4b2b1d5a58082fa10fd",
+        "public/learn-code/hypernets/runs/strip_final.jsonl": "d6ea4e44ba9c83ac4f2687f1b204d7dedf6f27f0f4005d7e82f2b639f5bc20b7",
+        "public/learn-code/hypernets/runs/strip_rivals.jsonl": "1b8e9638832669274699d75717fdd9a9de6896892b47d5c0e07788ad057e62da",
+        "public/learn-code/hypernets/runs/strip_settings.jsonl": "52f182d3cb55ada6311ffd7212a8eafe1a824af901caae286d0367a37554f4a8",
+        "public/learn-code/hypernets/settings.py": "7b33320e14b90a3e1fc3d859be5d201c95520f4b0d670026ff8edaa513fe5b19",
+        "public/learn-code/hypernets/shop.py": "b6116eb0922a2ef3f2c920df4dc8c39b16ef4a34dc0032187e309393678724d8",
+        "public/learn-code/hypernets/start_size.py": "577e185a6b2c4ae3f5a90b3cf966d9bb3f5f759973cadd48c2512fdfb1778ce0",
+        "public/learn-code/hypernets/start_size.stdout.txt": "e516df7a25f28f1008d2943d6eda32c95f0c13d63749251f9c80402e187bcd6e",
+        "public/learn-code/hypernets/strip.py": "04a920eef61a5bdd6b546f65a68dcb5a93d11dfa8af6a6ac85e2d8b8177b41c0",
+        "public/learn-code/hypernets/test_hypernets.py": "3553b196c11c845915fdd1d4c1367cb69cf9c39eec6adf44c6c1e6335d73d351",
+        "public/learn-code/hypernets/train.py": "2759fef0be9a1db33322d3b25d7ebdd4c55dfa80417a195507981923b8af0c8b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

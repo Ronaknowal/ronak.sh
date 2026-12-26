@@ -1,0 +1,10 @@
+omega 0, 10 scales: held-out judge 23.2 g, seen judge 43.5 g
+omega 0, 40 scales: held-out judge 22.0 g, seen judge 22.3 g
+omega 0, 200 scales: held-out judge 21.6 g, seen judge 21.7 g
+omega 0.5, 10 scales: held-out judge 23.1 g, seen judge 40.5 g
+omega 0.5, 40 scales: held-out judge 20.9 g, seen judge 22.3 g
+omega 0.5, 200 scales: held-out judge 19.7 g, seen judge 19.9 g
+omega 1, 10 scales: held-out judge 20.5 g, seen judge 28.6 g
+omega 1, 40 scales: held-out judge 8.3 g, seen judge 8.4 g
+omega 1, 200 scales: held-out judge 3.3 g, seen judge 3.2 g
+processor seconds 15.4

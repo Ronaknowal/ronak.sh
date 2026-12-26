@@ -1,0 +1,22 @@
+sum of the two correlations between partners, r1 = 0.9
+   height 0.9: truth 1.800, square 1.710, fold 1.342
+   height 0.5: truth 1.400, square 1.710, fold 1.199
+   height 0.2: truth 1.100, square 1.710, fold 1.150
+   parts of the fold: distance 0.687, side 0.713
+
+rate of height below which the fold beats the truth
+   north 0.5: never
+   north 0.7: never
+   north 0.8: 0.087
+   north 0.9: 0.256
+   north 0.95: 0.404
+   north 0.99: 0.654
+
+a fold without a jump: steep ramp instead of the two sides, everything nearer than the floor treated alike (r1 = 0.9, r2 = 0.2)
+   ramp 0.0, floor 0.0: agreement 1.150, bell test 0.00000
+   ramp 0.05, floor 0.0: agreement 1.162, bell test 0.00009
+   ramp 0.05, floor 0.005: agreement 1.165, bell test 0.00012
+   ramp 0.2, floor 0.02: agreement 1.203, bell test 0.00151
+
+reading north from the fold with a straight line: explained 0.405
+bell test of north and its square: 0.091

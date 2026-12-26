@@ -1,0 +1,1 @@
+reader sums 201 3000 steps, 8673 weights; processor s 18.2

@@ -1,0 +1,24 @@
+notes in the world 432 repair share 0.5
+  elec: 72 notes, repair share 1.000
+  edge: 72 notes, repair share 0.500
+  body: 144 notes, repair share 0.750
+  cosm: 144 notes, repair share 0.000
+
+256 written rules, of which 96 say different things
+  best 1.0  worst 0.1667  median 0.5833
+  share of the different rules at or below .5: 0.4583  at or above .8: 0.1146
+  written rules that reach the best score: 3 ['always / if power / if power or garden / never', 'if power / if power / if power or garden / never', 'if power or garden / if power / if power or garden / never']
+
+rules written without a single label
+  anything electrical or broken: 0.8333
+  anything but a dirty tool: 0.8333
+  anything on the power shelf: 0.7500
+  only what is broken: 0.6667
+
+one line on shelf (2, 1, 0) and kind (0, -1.5, -.5, -3) agrees with the policy on 432 of 432 notes
+world 900: question B, kit share in every cell of shelf and kind [0.5] | best of any function of the two answers 0.5 | question C: trivial 0.625 best written rule 0.7917
+world 1: question B, kit share in every cell of shelf and kind [0.5] | best of any function of the two answers 0.5 | question C: trivial 0.625 best written rule 0.7917
+world 2: question B, kit share in every cell of shelf and kind [0.5] | best of any function of the two answers 0.5 | question C: trivial 0.625 best written rule 0.7917
+world 3: question B, kit share in every cell of shelf and kind [0.5] | best of any function of the two answers 0.5 | question C: trivial 0.625 best written rule 0.7917
+
+wrote runs/exact.json

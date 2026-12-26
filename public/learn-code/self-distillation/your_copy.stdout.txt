@@ -1,0 +1,6 @@
+town 1  m 0.5    spread of z 0.011  directions 21.7  share right, 8 + 8 labels 0.610
+town 1  m 0.999  spread of z 0.859  directions  9.4  share right, 8 + 8 labels 0.820
+town 2  m 0.5    spread of z 0.010  directions 22.2  share right, 8 + 8 labels 0.625
+town 2  m 0.999  spread of z 0.931  directions 10.2  share right, 8 + 8 labels 0.839
+town 3  m 0.5    spread of z 0.010  directions 22.7  share right, 8 + 8 labels 0.614
+town 3  m 0.999  spread of z 0.848  directions 11.0  share right, 8 + 8 labels 0.822

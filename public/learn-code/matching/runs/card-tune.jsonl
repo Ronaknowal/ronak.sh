@@ -1,0 +1,77 @@
+{"where": "built", "seed": 1, "K": 1, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.7131733333333333, "weighted by the card's spread": 0.7925066666666667, "told which two count": 0.8146266666666667}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.16105000741779804, "right": 0.83822, "weights": 21745, "right with the summary of another card": 0.83838, "seconds": 12}
+{"where": "built", "seed": 1, "K": 1, "arm": "card", "steps": 2500, "rate": 0.012, "test": false, "loss": 0.42577230364084245, "right": 0.8077733333333333, "weights": 11305, "right with the summary of another card": 0.3951866666666667, "seconds": 31}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.12917944088578223, "right": 0.82428, "weights": 21745, "seconds": 14}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.13237196169793605, "right": 0.81382, "weights": 21745, "right with the summary of another card": 0.814, "seconds": 17}
+{"where": "built", "seed": 1, "K": 1, "arm": "alone", "steps": 2500, "rate": 0.012, "test": false, "loss": 0.5163260880112648, "right": 0.7680933333333333, "weights": 11305, "seconds": 42}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.12351678017526865, "right": 0.81906, "weights": 21745, "seconds": 16}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.2228039040416479, "right": 0.84914, "weights": 21745, "right with the summary of another card": 0.84922, "seconds": 15}
+{"where": "built", "seed": 1, "K": 1, "arm": "card", "steps": 2500, "rate": 0.004, "test": false, "loss": 0.4303642585873604, "right": 0.8057866666666667, "weights": 11305, "right with the summary of another card": 0.44684, "seconds": 37}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.20068348154425622, "right": 0.84524, "weights": 21745, "seconds": 18}
+{"where": "built", "seed": 1, "K": 1, "arm": "alone", "steps": 2500, "rate": 0.004, "test": false, "loss": 0.5214936181902885, "right": 0.7670933333333333, "weights": 11305, "seconds": 45}
+{"where": "990", "seed": 990, "K": 5, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.06292638752609492, "right": 0.93814, "weights": 21745, "right with the summary of another card": 0.93786, "seconds": 19}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.21925703808665276, "right": 0.7745, "weights": 21745, "right with the summary of another card": 0.77416, "seconds": 17}
+{"where": "990", "seed": 990, "K": 5, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.055991705134510995, "right": 0.93586, "weights": 21745, "seconds": 20}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.17641205653548242, "right": 0.7598, "weights": 21745, "seconds": 17}
+{"where": "990", "seed": 990, "K": 5, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.059106464963406324, "right": 0.93296, "weights": 21745, "right with the summary of another card": 0.93294, "seconds": 21}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.18292546771466733, "right": 0.74234, "weights": 21745, "right with the summary of another card": 0.74238, "seconds": 18}
+{"where": "990", "seed": 990, "K": 5, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.05408915460109711, "right": 0.93114, "weights": 21745, "seconds": 21}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.17521338306367398, "right": 0.74524, "weights": 21745, "seconds": 16}
+{"where": "990", "seed": 990, "K": 5, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.07538130331784487, "right": 0.94108, "weights": 21745, "right with the summary of another card": 0.94096, "seconds": 20}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.30322210416197776, "right": 0.78312, "weights": 21745, "right with the summary of another card": 0.78294, "seconds": 18}
+{"where": "990", "seed": 990, "K": 5, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.07054314514622093, "right": 0.9411, "weights": 21745, "seconds": 24}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.2757373498380184, "right": 0.78122, "weights": 21745, "seconds": 17}
+{"where": "991", "seed": 991, "K": 5, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.09018966984003782, "right": 0.90528, "weights": 21745, "right with the summary of another card": 0.9053, "seconds": 21}
+{"where": "991", "seed": 991, "K": 5, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.07783035540953279, "right": 0.9022, "weights": 21745, "seconds": 31}
+{"where": "991", "seed": 991, "K": 5, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.08358413264155388, "right": 0.895, "weights": 21745, "right with the summary of another card": 0.89544, "seconds": 24}
+{"where": "991", "seed": 991, "K": 5, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.07556632120162249, "right": 0.89564, "weights": 21745, "seconds": 25}
+{"where": "991", "seed": 991, "K": 5, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.11270286723971366, "right": 0.91126, "weights": 21745, "right with the summary of another card": 0.91114, "seconds": 23}
+{"where": "991", "seed": 991, "K": 5, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.10508722268044948, "right": 0.91148, "weights": 21745, "seconds": 25}
+{"where": "990", "seed": 990, "K": 1, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.83572, "corrected vote": 0.83568}
+{"where": "990", "seed": 990, "K": 5, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.94564, "corrected vote": 0.95046}
+{"where": "991", "seed": 991, "K": 1, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.76182, "corrected vote": 0.7621}
+{"where": "991", "seed": 991, "K": 5, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.913, "corrected vote": 0.91932}
+{"where": "992", "seed": 992, "K": 1, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.84974, "corrected vote": 0.85008}
+{"where": "992", "seed": 992, "K": 5, "arm": "fixed", "steps": 0, "rate": 0.0, "test": false, "plain vote": 0.95664, "corrected vote": 0.96148}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.13302157450467347, "right": 0.85012, "weights": 21745, "right with the summary of another card": 0.84974, "seconds": 16}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.1089281902834773, "right": 0.84346, "weights": 21745, "seconds": 18}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.2469816905260086, "right": 0.85062, "weights": 21745, "right with the summary of another card": 0.85082, "seconds": 16}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.1097152642533183, "right": 0.82622, "weights": 21745, "right with the summary of another card": 0.82624, "seconds": 21}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.23644354730844497, "right": 0.85046, "weights": 21745, "seconds": 20}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.10644517283886672, "right": 0.82486, "weights": 21745, "seconds": 18}
+{"where": "990", "seed": 990, "K": 5, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.08154292024672032, "right": 0.9429, "weights": 21745, "right with the summary of another card": 0.94274, "seconds": 19}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.18236724697053433, "right": 0.8599, "weights": 21745, "right with the summary of another card": 0.8594, "seconds": 15}
+{"where": "990", "seed": 990, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.07901553742587566, "right": 0.94264, "weights": 21745, "seconds": 21}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.16461898118257523, "right": 0.8598, "weights": 21745, "seconds": 17}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.33590284556150435, "right": 0.78576, "weights": 21745, "right with the summary of another card": 0.78584, "seconds": 16}
+{"where": "992", "seed": 992, "K": 5, "arm": "card", "steps": 800, "rate": 0.004, "test": false, "loss": 0.04549016347154975, "right": 0.95224, "weights": 21745, "right with the summary of another card": 0.95184, "seconds": 19}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.3234578904509544, "right": 0.78486, "weights": 21745, "seconds": 15}
+{"where": "992", "seed": 992, "K": 5, "arm": "alone", "steps": 800, "rate": 0.004, "test": false, "loss": 0.04083903238177299, "right": 0.95074, "weights": 21745, "seconds": 20}
+{"where": "991", "seed": 991, "K": 5, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.12300065401941537, "right": 0.91202, "weights": 21745, "right with the summary of another card": 0.91202, "seconds": 23}
+{"where": "992", "seed": 992, "K": 5, "arm": "card", "steps": 800, "rate": 0.012, "test": false, "loss": 0.04476815020665526, "right": 0.94822, "weights": 21745, "right with the summary of another card": 0.94844, "seconds": 21}
+{"where": "991", "seed": 991, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.1197168142348528, "right": 0.9118, "weights": 21745, "seconds": 22}
+{"where": "992", "seed": 992, "K": 5, "arm": "alone", "steps": 800, "rate": 0.012, "test": false, "loss": 0.04092529417015612, "right": 0.9426, "weights": 21745, "seconds": 23}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.20464855387806893, "right": 0.86058, "weights": 21745, "right with the summary of another card": 0.86036, "seconds": 18}
+{"where": "992", "seed": 992, "K": 5, "arm": "card", "steps": 800, "rate": 0.001, "test": false, "loss": 0.058305325396358965, "right": 0.9546, "weights": 21745, "right with the summary of another card": 0.95454, "seconds": 21}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.1965444252640009, "right": 0.86178, "weights": 21745, "seconds": 19}
+{"where": "992", "seed": 992, "K": 5, "arm": "alone", "steps": 800, "rate": 0.001, "test": false, "loss": 0.053215961111709474, "right": 0.95554, "weights": 21745, "seconds": 23}
+{"where": "992", "seed": 992, "K": 5, "arm": "card", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.06493993049487472, "right": 0.95522, "weights": 21745, "right with the summary of another card": 0.95522, "seconds": 24}
+{"where": "992", "seed": 992, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0003, "test": false, "loss": 0.06175635650753975, "right": 0.95536, "weights": 21745, "seconds": 24}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.25809216395020484, "right": 0.8504, "weights": 21745, "right with the summary of another card": 0.85008, "seconds": 16}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.2552355936169624, "right": 0.85008, "weights": 21745, "seconds": 19}
+{"where": "990", "seed": 990, "K": 5, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.08536633808165789, "right": 0.94256, "weights": 21745, "right with the summary of another card": 0.94264, "seconds": 26}
+{"where": "990", "seed": 990, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.08456705678254366, "right": 0.94192, "weights": 21745, "seconds": 24}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.35110123932361603, "right": 0.78654, "weights": 21745, "right with the summary of another card": 0.78658, "seconds": 23}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.3479774610698223, "right": 0.78568, "weights": 21745, "seconds": 21}
+{"where": "991", "seed": 991, "K": 5, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.1285324177891016, "right": 0.9114, "weights": 21745, "right with the summary of another card": 0.91134, "seconds": 32}
+{"where": "991", "seed": 991, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.1291191504523158, "right": 0.91064, "weights": 21745, "seconds": 21}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.21655778251588345, "right": 0.85918, "weights": 21745, "right with the summary of another card": 0.8593, "seconds": 15}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.21453296773135663, "right": 0.85926, "weights": 21745, "seconds": 15}
+{"where": "992", "seed": 992, "K": 5, "arm": "card", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.06868884630501271, "right": 0.9547, "weights": 21745, "right with the summary of another card": 0.95492, "seconds": 18}
+{"where": "992", "seed": 992, "K": 5, "arm": "alone", "steps": 800, "rate": 0.0001, "test": false, "loss": 0.06738056585192681, "right": 0.95422, "weights": 21745, "seconds": 16}
+{"where": "990", "seed": 990, "K": 1, "arm": "card", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.21348603054881096, "right": 0.84948, "weights": 21745, "right with the summary of another card": 0.8492, "seconds": 42}
+{"where": "990", "seed": 990, "K": 1, "arm": "alone", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.18981323771178724, "right": 0.84718, "weights": 21745, "seconds": 44}
+{"where": "991", "seed": 991, "K": 1, "arm": "card", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.3021174222230911, "right": 0.78492, "weights": 21745, "right with the summary of another card": 0.78496, "seconds": 41}
+{"where": "991", "seed": 991, "K": 1, "arm": "alone", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.2716132389008999, "right": 0.7835, "weights": 21745, "seconds": 44}
+{"where": "992", "seed": 992, "K": 1, "arm": "card", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.19181835062801839, "right": 0.85906, "weights": 21745, "right with the summary of another card": 0.8587, "seconds": 51}
+{"where": "992", "seed": 992, "K": 1, "arm": "alone", "steps": 2400, "rate": 0.0003, "test": false, "loss": 0.17088669203221798, "right": 0.85994, "weights": 21745, "seconds": 55}

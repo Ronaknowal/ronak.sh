@@ -1,0 +1,63 @@
+{
+  "topicId": "episodic-training",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/episodic-training/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-25T23:08:53.397076+00:00",
+      "manuscript": "src/learn/data/topics/episodic.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/episodic-reading-flow/EpiFigures.jsx",
+      "files": {
+        "src/learn/data/topics/episodic.jsx": "21403f1186daf91e0606466eff519a4fda65e5d6cd707aced4763954a6ccfdba",
+        "src/learn/components/lesson-labs/episodic-reading-flow/EpiShared.jsx": "3e8a48bf64f5defc9725b82f59afbe322062fcf09c9f25e0c56efc13a6dfb49b",
+        "src/learn/components/lesson-labs/episodic-reading-flow/EpiFigures.jsx": "a942c6bddd597a8120c2e80238f61a6833728f5545ebd07f520e76fa0822b333",
+        "src/learn/components/lesson-labs/episodic-reading-flow/EpiLabs.jsx": "fed23d6aaaeb1ff4c5d0430062fc4cfdaa32f5f7936d398ae26fe99424ca1284",
+        "src/learn/components/lesson-labs/episodic-reading-flow/epi-reader.css": "e4123fbae5ffed6dd61b2e4c027819c71598b8745103ce64a921dab274ba4145",
+        "src/learn/data/episodic-model.js": "dabbeccae48c9bf72d8ed09bded8bc78f0c93b90aa65575a6c90009772471fb7",
+        "src/learn/data/episodic-results.js": "31b29c39fdeb6453a867df96f18b29c4aea79cfd99d5ac4bef968d2d34d6d266",
+        "src/learn/data/episodic-signs.js": "56e0ccba2943983b23ced5363a9b0a3d9bbae1f81a078e1b366a62ea009f4136",
+        "public/learn-code/episodic/README.md": "aa22b63fad86c22c7b7653f39f7004f99a715b50373f8c064ba4db77839e16b2",
+        "public/learn-code/episodic/data-provenance.md": "fa84d8b7e9f2aff4e7a02390c5d96aa1cb956b46a99910bc39ab0e8780bfda5e",
+        "public/learn-code/episodic/deal.py": "ac29363b9b9877826a18ced9db04e7a2af2c618f1e4f09908bce84f199e4b827",
+        "public/learn-code/episodic/deal.stdout.txt": "ace44e582912fab3056faf7cb3fdaee3cad4892b275ccca0075e9ee1db112f7e",
+        "public/learn-code/episodic/exact.py": "8e940d85bd06ecff66809fb2a41848be18ae1f14bce57133745d4a849d2cc184",
+        "public/learn-code/episodic/glyphs.py": "2c467d2e1e27a919219e31aea02ceaa37dc7673fed3e56d351da9e503e6530f1",
+        "public/learn-code/episodic/linear_map.py": "60a1eb5596ce5a5085b4eff8ec577b604ee7a4a2bf4f3a458e5c83901a8bd792",
+        "public/learn-code/episodic/near.py": "ac128e332aae089593e84a9e299574cb2c5cbe3dbdc31b5f59851574f80309a0",
+        "public/learn-code/episodic/net.py": "d6cc9133e9966a173927a1e21c977d3d4f0171c1903a49ddbc0ce9d2a1d2332d",
+        "public/learn-code/episodic/reference.npz": "eac444cf57ac13af8bf219413655ee82a211205f3bff58c1dd82cbceb32316f8",
+        "public/learn-code/episodic/rivals.py": "82a4d9623052786a1d160a1b0bb0725a198075915177a3c21d6ab2019cdfe10e",
+        "public/learn-code/episodic/runs.py": "c081433b7b7ad751c3fdee8ecdae2329d5520326f3eb142780f26f21a99f62ce",
+        "public/learn-code/episodic/runs/again.jsonl": "56843666589b7f1dfb2702f42e61f53b8d7054aa28fa34fa231dd2f2853019a8",
+        "public/learn-code/episodic/runs/final-bare.jsonl": "807bec945302d6eead2d3df835913fd53d9cacd4b80af1c6acfb365a68c63494",
+        "public/learn-code/episodic/runs/final-five.jsonl": "d876df837e57aca8bedb2ce79531c0c61634e0c664571fc2ca42e26b67a9071f",
+        "public/learn-code/episodic/runs/final-long.jsonl": "9caad08eeb3c44721e9badcb14f9117943a271661b0193ff0d7238f23e72b87a",
+        "public/learn-code/episodic/runs/final-more.jsonl": "2ce195b8347175ba4ce7d04fb91cccb0e243fbe64c175bfe83b246bcda4f1ac2",
+        "public/learn-code/episodic/runs/final-side.jsonl": "b27c3dbacca4d395078ccb81097b23b589481b0e93ce9eec152baf5e2f5db0f3",
+        "public/learn-code/episodic/runs/final-tuned.jsonl": "fac857768711917d390b2080f360808205333ca0dc182c1d8c33d3691fff385e",
+        "public/learn-code/episodic/runs/floors.jsonl": "93df307b0690ca2705e97abadeef6782ea7c7e6ba64227206757259104f4e87e",
+        "public/learn-code/episodic/runs/more.jsonl": "96150e36cee2288172f540d868572c2104729cc9725dce8c8e2bccd4a74af91c",
+        "public/learn-code/episodic/runs/search.jsonl": "ca508d2363df345489308358431de9c1ea24195519091783da18f6fea5768d23",
+        "public/learn-code/episodic/runs/side.jsonl": "40b6af5425a3e4909fecd1b268e7fe35d6d0576d48f2a84b9d31bad1242e07ea",
+        "public/learn-code/episodic/score.py": "37d050d98750826e24a774414b621e70056ee5a9aed5c1d66f233b1898d321cd",
+        "public/learn-code/episodic/settings.json": "b29540d5c2f8b68c48a6eb81aefbd0f3b5de55359653724b69a5ed65631c42c5",
+        "public/learn-code/episodic/slow.py": "467a29002989ee58ed0d702f4c37a36d1e027cb8c4f0b29399fee5793d3ab2d2",
+        "public/learn-code/episodic/spice.py": "7bb2275bf83a56418a89bcb7ee2f3bcf7b81b9a9e7623b97394a6034ce2004a9",
+        "public/learn-code/episodic/spice.stdout.txt": "729ce4259950dd6e4afd95ebabe15524f46291510a0476176480bfbebb09d95d",
+        "public/learn-code/episodic/test_episodic.py": "94f1787df253dae97e6c7208ecf9b7f7bb45d76c2e60788e04a358cecfe61463",
+        "public/learn-code/episodic/test_episodic.stdout.txt": "d334f42e5e92edf2f04bef2fc53fababe9c7266f378947883f23df9c9218f9c7",
+        "public/learn-code/episodic/test_glyphs.py": "ce134a75ba298a5e85e905ec1419da27a58ca9f97fa2f945a486c3efb03ae77b",
+        "public/learn-code/episodic/test_linear_map.py": "731e28990e25c4c36c7873ae09b1d48a9caa81cddb27ef9d8ec7cdcf8faa36d9",
+        "public/learn-code/episodic/train.py": "a9f36c14214725acd37d27d9a34f997b102879376766306d345f3973e57548b4",
+        "public/learn-code/episodic/two_ways.py": "0156c79cc15b1c824ea2d199b75798e25487bf096b13852f7fa89b7bef3bea07",
+        "public/learn-code/episodic/two_ways.stdout.txt": "00915f29b80965a1d56e30942191462cbe41fff7a7ea25b2b64df30e22aaab7a"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

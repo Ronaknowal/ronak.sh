@@ -1,0 +1,33 @@
+world 301, 300 films, 6 pictures of 16x12, 12 places of 4x4, dust 0.1, grain 0.03
+pixels that really change between two pictures: 0.0169 (the engine's move alone); the engine covers 0.0417 of a picture
+
+way of hiding        asked  hidden | share of holes with the same place visible:  1 earlier  any earlier  any time   coins | fills:  1 earlier  nearest earlier  sideways  no grain
+place by place        0.25   0.250 |                                             0.630        0.779     0.999   0.999 |              0.873            0.859    -0.180     0.975
+place by place        0.50   0.500 |                                             0.430        0.694     0.980   0.969 |              0.878            0.861    -0.356     0.975
+place by place        0.75   0.750 |                                             0.209        0.456     0.776   0.763 |              0.871            0.838    -0.433     0.975
+place by place        0.90   0.903 |                                             0.082        0.213     0.407   0.410 |              0.878            0.837    -0.261     0.975
+place by place        0.95   0.944 |                                             0.047        0.133     0.256   0.226 |              0.877            0.841    -0.163     0.975
+
+tube                  0.25   0.250 |                                             0.000        0.000     0.000       - |                  -                -    -0.117     0.975
+tube                  0.50   0.500 |                                             0.000        0.000     0.000       - |                  -                -    -0.354     0.975
+tube                  0.75   0.750 |                                             0.000        0.000     0.000       - |                  -                -    -0.521     0.975
+tube                  0.90   0.917 |                                             0.000        0.000     0.000       - |                  -                -    -0.291     0.975
+tube                  0.95   0.917 |                                             0.000        0.000     0.000       - |                  -                -    -0.297     0.975
+
+whole pictures        0.25   0.333 |                                             0.662        0.775     1.000       - |              0.874            0.869     0.000     0.975
+whole pictures        0.50   0.500 |                                             0.518        0.769     1.000       - |              0.875            0.860     0.000     0.975
+whole pictures        0.75   0.667 |                                             0.319        0.653     1.000       - |              0.877            0.850     0.000     0.975
+whole pictures        0.90   0.833 |                                             0.174        0.520     1.000       - |              0.877            0.834     0.000     0.975
+whole pictures        0.95   0.833 |                                             0.173        0.505     1.000       - |              0.871            0.830     0.000     0.975
+
+blocks through time   0.25   0.250 |                                             0.000        0.000     0.000       - |                  -                -    -0.196     0.974
+blocks through time   0.50   0.500 |                                             0.000        0.000     0.000       - |                  -                -    -0.484     0.975
+blocks through time   0.75   0.750 |                                             0.000        0.000     0.000       - |                  -                -    -0.482     0.975
+blocks through time   0.90   0.917 |                                             0.000        0.000     0.000       - |                  -                -    -0.325     0.975
+blocks through time   0.95   0.917 |                                             0.000        0.000     0.000       - |                  -                -    -0.313     0.975
+
+A tube hides a place in every picture, so the same place is visible at no other time: 0 at every share, by construction.
+asked, hidden: a tube hides whole places and a hidden picture hides 12 places at once, so the share really hidden is the nearest whole number of them. Whole pictures: at most five of the six, so 0.90 and 0.95 both hide five.
+coins: 1 - share^(F-1), the chance of a copy at some other time when every place of every picture is hidden by its own coin. It belongs to place by place only.
+-: no hole of that row has such a copy, or the formula does not apply, so there is nothing to score. Sideways 0.000 under whole pictures: a hidden picture has no visible place beside any hole, so that rule paints one grey tone.
+processor 0.9s

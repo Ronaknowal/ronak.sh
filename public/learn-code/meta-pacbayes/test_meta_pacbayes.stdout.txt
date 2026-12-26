@@ -1,0 +1,7 @@
+passed test_true_errors_follow_from_the_walks
+passed test_largest_error_against_a_root_finder
+passed test_lemma_sum
+passed test_change_of_measure
+passed test_one_task_promise_holds_for_every_choice_of_shares
+passed test_table_for_three_walks_by_brute_force
+passed test_promises

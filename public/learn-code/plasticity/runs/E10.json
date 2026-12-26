@@ -1,0 +1,78 @@
+{
+ "cells": [
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 2.0,
+   "block": 40
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 1
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 2
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 5
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 10
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 20
+  },
+  {
+   "arm": "refit",
+   "offset": 0.8,
+   "allowance": 0.25,
+   "block": 40
+  }
+ ],
+ "runs": 200,
+ "seed": 21000
+}

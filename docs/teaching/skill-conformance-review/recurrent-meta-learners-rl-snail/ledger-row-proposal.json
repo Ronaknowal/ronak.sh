@@ -1,0 +1,53 @@
+{
+  "topicId": "recurrent-meta-learners-rl-snail",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/recurrent-meta-learners-rl-snail/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T01:10:56.713856+00:00",
+      "manuscript": "src/learn/data/topics/recurrent-meta.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/recurrent-meta-reading-flow/RcmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/recurrent-meta.jsx": "32955014cf7ba5eb94863b0323b453f4f4b7c17fb93d0d25756de0a73d87e911",
+        "src/learn/components/lesson-labs/recurrent-meta-reading-flow/RcmShared.jsx": "fd0bccbf0ea8019e49adbd39fd0485d7aebc0e4e976f116b0a5722cdfd432a57",
+        "src/learn/components/lesson-labs/recurrent-meta-reading-flow/RcmFigures.jsx": "12bbd5e881e3e96a5aef1c40cf1d44d77c691231829d94f9f780e4c4f78d85bf",
+        "src/learn/components/lesson-labs/recurrent-meta-reading-flow/RcmLabs.jsx": "81a8dcde6f0743b9dbcaac0a83960ee2185b2124b09bda33c4b115090662ac60",
+        "src/learn/components/lesson-labs/recurrent-meta-reading-flow/recurrent-meta-reader.css": "876328e22df18bf2ab5863e514ebddd90675084b9be1228b30cc36937c27efd7",
+        "src/learn/data/recurrent-meta-model.js": "507ffe9868a6283a9519c139b4e50849a61701608f0e550eab786c6304280eee",
+        "src/learn/data/recurrent-meta-results.js": "b469999a52e957345c2437889a41e5144d5f751ae22cbaa360ce795267bba778",
+        "src/learn/data/recurrent-meta-network.js": "751a0987df860dcb6346b06ce63ff1c981731c41b8652517b91319829adc0721",
+        "public/learn-code/recurrent-meta/README.md": "e116c0f396976550d038631ae2ea6b6a6705063bca2d1575313229ad9709618a",
+        "public/learn-code/recurrent-meta/another_town.py": "a63ccb38d00cb3b9efb347b2bd2246d061b43b1503d3574ca31643a7c7484125",
+        "public/learn-code/recurrent-meta/another_town.stdout.txt": "708e8d751976613e3e7714cd6a1fe0c80d3224ee01dbfac69e905da08b811a5a",
+        "public/learn-code/recurrent-meta/boarding.py": "8716b8284943dd994c46856e3bce9bd394449c2840ba0f9030924d044fb9060a",
+        "public/learn-code/recurrent-meta/boarding.stdout.txt": "f9d2547126c6da0d1b7dba9531bb6adf4b1c6f65523a7ee77bdedef71ca07cf1",
+        "public/learn-code/recurrent-meta/cats.py": "3f4d26bc830968fbc5bb7b3d821d1e722946f3ca2e2b00a92128a77b0693a121",
+        "public/learn-code/recurrent-meta/cats.stdout.txt": "e42ea68eb306b0f1c15ee83f7bc443f6bc2fa629a5af884cab9729e8019b9d55",
+        "public/learn-code/recurrent-meta/compare.py": "62624d01136d64cacaf459f4e468666ba1a012ddf88fcab51aeeaaafbe55d499",
+        "public/learn-code/recurrent-meta/compare.stdout.txt": "0b076f6117beacb0b2a5bcd98529715b2236faf2c5fba2dc3fd7816d5cfe6324",
+        "public/learn-code/recurrent-meta/data-provenance.md": "ab4a360d7fb5ef6736c8fbf6c4c29a58b868fea9b10db3eae069c09d0e9a60f8",
+        "public/learn-code/recurrent-meta/hiding_cat.py": "e36b4b5f6b2d422dd3d1ed60f50d845bc6b4a4aa7df0b8d500e272fbb19f346e",
+        "public/learn-code/recurrent-meta/hiding_cat.stdout.txt": "659df3eb096b5d02b92d8107c594fafa1278a922f98eca3fd2e898a689e26079",
+        "public/learn-code/recurrent-meta/long_stay.py": "8aadd2d357dea1f9bd4bbd2747d55faf61bcb507224d9a12b6a4e0ecb16ce3c4",
+        "public/learn-code/recurrent-meta/long_stay.stdout.txt": "bd82cb2e0c7786b07e1e55b9ebc0e6990d18ad4f0ed9d58ba009d1208ee98b36",
+        "public/learn-code/recurrent-meta/measure_cats.py": "f360cb3996f6a60e29b92011ccf0d4e3c9f4427f0c0124241411a883263bb69d",
+        "public/learn-code/recurrent-meta/measure_cats.stdout.txt": "6dd0ee95caffd658c7e902ef9cf68e7257dda6864bc45385becf42c970c2ec27",
+        "public/learn-code/recurrent-meta/pilot-runs.json": "b9909450da3d9d6cd7a22a1d4e52d255c0c3cb0fdb2ea0481f0b0f43701ea02f",
+        "public/learn-code/recurrent-meta/results.json": "36a3491de1155ce6ef8ad9ebdbfe5680e875ed179288864ba7408bcf5c59adfc",
+        "public/learn-code/recurrent-meta/sitter.py": "312dc922e643a9c478422788e9b2fda674c01dbdb039e92607fddbde2875e906",
+        "public/learn-code/recurrent-meta/test_all.py": "a85ea0ab3ac0417832db6be59eedc59c7c5d2041f904b53aabfd9c68ddc9fd25",
+        "public/learn-code/recurrent-meta/train_sitter-by-meal.stdout.txt": "00b648c40ec96da33d60beb8532386d37ccb4cdc63b2eb9da1957364cad69eb2",
+        "public/learn-code/recurrent-meta/train_sitter-fish.stdout.txt": "83628b6a792b8144f2cf37099c7b4942a2e6d4275a34cc88163896115ee04982",
+        "public/learn-code/recurrent-meta/train_sitter-no-action.stdout.txt": "e508d5e67271edec5b47d52bb00d558aa9de628215c66dcc56e6c4bb1bf561d0",
+        "public/learn-code/recurrent-meta/train_sitter-plain.stdout.txt": "962b1ea6250cbdeaef7779726c23391d5bed8c8bbd110681539331735e066beb",
+        "public/learn-code/recurrent-meta/train_sitter.py": "e3b14141916782aa52e3e38b2239f30bd72afc90e11e1bf96b3a6c87bfad883b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

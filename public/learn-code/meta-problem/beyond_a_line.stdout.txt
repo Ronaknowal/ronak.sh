@@ -1,0 +1,40 @@
+
+walkers, 1000 past people: best rule 1.500, best line 1.500 (slope 0.333), person alone 4.500
+  start_well median  1.506, from  1.500 to  1.519, worse than alone in 0 of 20
+  remember   median  1.533, from  1.510 to  1.619, worse than alone in 0 of 20
+  look_up    median  1.525, from  1.512 to  1.556, worse than alone in 0 of 20
+  untrained  median  2.484, from  1.818 to  5.892, worse than alone in 3 of 20
+  everyone   median  2.251, from  2.250 to  2.274, worse than alone in 0 of 20
+  start_well minus remember: median -0.023 [-0.052, -0.016], remember ahead in 0 of 20
+  start_well minus look_up: median -0.020 [-0.026, -0.015], look_up ahead in 0 of 20
+  network: step sizes chosen {0.003: 6, 0.01: 7, 0.03: 7} steps 25 to 1175 ; widths {0.4: 1, 0.6: 2, 0.9: 17}
+
+runners, 20 past people: best rule 2.930, best line 3.214 (slope 0.714), person alone 4.500
+  start_well median  3.543, from  3.216 to  6.121, worse than alone in 2 of 20
+  remember   median  5.005, from  3.374 to 23.959, worse than alone in 11 of 20
+  look_up    median  3.843, from  3.387 to 10.372, worse than alone in 5 of 20
+  untrained  median 11.856, from  7.374 to 24.744, worse than alone in 20 of 20
+  everyone   median 11.404, from 11.251 to 12.839, worse than alone in 20 of 20
+  start_well minus remember: median -0.850 [-2.112, -0.567], remember ahead in 2 of 20
+  start_well minus look_up: median -0.198 [-0.526, -0.011], look_up ahead in 6 of 20
+  network: step sizes chosen {0.003: 8, 0.01: 6, 0.03: 6} steps 25 to 1875 ; widths {0.15: 1, 0.6: 1, 0.9: 4, 1.3: 2, 2.0: 10, 3.0: 2}
+
+runners, 100 past people: best rule 2.930, best line 3.214 (slope 0.714), person alone 4.500
+  start_well median  3.328, from  3.223 to  4.284, worse than alone in 0 of 20
+  remember   median  3.336, from  3.035 to  9.032, worse than alone in 1 of 20
+  look_up    median  3.252, from  3.001 to  3.875, worse than alone in 0 of 20
+  untrained  median 11.864, from  7.542 to 25.171, worse than alone in 20 of 20
+  everyone   median 11.295, from 11.250 to 11.781, worse than alone in 20 of 20
+  start_well minus remember: median 0.071 [-0.125, 0.172], remember ahead in 11 of 20
+  start_well minus look_up: median 0.068 [-0.026, 0.171], look_up ahead in 12 of 20
+  network: step sizes chosen {0.003: 11, 0.01: 5, 0.03: 4} steps 25 to 2000 ; widths {0.25: 2, 0.6: 1, 0.9: 2, 1.3: 14, 2.0: 1}
+
+runners, 1000 past people: best rule 2.930, best line 3.214 (slope 0.714), person alone 4.500
+  start_well median  3.221, from  3.215 to  3.260, worse than alone in 0 of 20
+  remember   median  2.997, from  2.962 to  3.198, worse than alone in 0 of 20
+  look_up    median  2.971, from  2.949 to  3.021, worse than alone in 0 of 20
+  untrained  median 12.044, from  7.850 to 24.899, worse than alone in 20 of 20
+  everyone   median 11.258, from 11.250 to 11.294, worse than alone in 20 of 20
+  start_well minus remember: median 0.227 [0.168, 0.246], remember ahead in 20 of 20
+  start_well minus look_up: median 0.248 [0.245, 0.263], look_up ahead in 20 of 20
+  network: step sizes chosen {0.003: 2, 0.01: 7, 0.03: 11} steps 25 to 2000 ; widths {0.6: 7, 0.9: 13}

@@ -1,0 +1,235 @@
+================ THE SPREAD WORLD (worlds 3001 and 3002, 16 electrodes) ================
+
+UNITS, first lists: mean over the electrode counts
+                             K=4     K=8    K=16    K=26    K=40
+crossing, 2 components     0.614   0.670   0.676   0.683   0.667
+crossing, 3 components     0.612   0.664   0.691   0.687   0.669
+crossing, 5 components     0.624   0.673   0.679   0.680   0.668
+trough, 2 components       0.623   0.690   0.698   0.689   0.682
+trough, 3 components       0.609   0.686   0.692   0.687   0.679
+trough, 5 components       0.617   0.683   0.706   0.697   0.685
+-> trough alignment, 5 components: the end of the list of components, widened below
+
+UNITS, widened list of components (trough alignment; k-means started afresh, so the 5-component row is not the row above)
+                             K=8    K=16    K=26
+trough, 5 components       0.693   0.704   0.697
+trough, 8 components       0.689   0.705   0.697
+trough, 12 components      0.695   0.691   0.686
+-> more components gain +0.001 at most, which is within the tie width: 5 kept
+
+UNITS (K groups)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  K = 4                          0.270   0.496   0.666   0.775   0.879   0.617
+  K = 8                          0.381   0.580   0.708   0.835   0.910   0.683
+  K = 16                         0.433   0.584   0.742   0.855   0.918   0.706
+  K = 26                         0.398   0.579   0.744   0.851   0.910   0.697
+  K = 40                         0.386   0.563   0.739   0.840   0.894   0.685
+  -> 1 el: K = 16, 2 el: K = 16, 4 el: K = 16, 8 el: K = 16, 16 el: K = 16
+
+DEPTH SPLIT, groups of equal size (K groups)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  K = 4                          0.247   0.489   0.631   0.747   0.859   0.595
+  K = 8                          0.294   0.489   0.636   0.763   0.860   0.608
+  K = 16                         0.247   0.428   0.614   0.747   0.846   0.576
+  K = 26                         0.222   0.403   0.581   0.717   0.820   0.548
+  K = 40                         0.231   0.413   0.555   0.699   0.799   0.539
+  -> 1 el: K = 8, 2 el: K = 8, 4 el: K = 8, 8 el: K = 8, 16 el: K = 8
+
+DEPTH SPLIT, groups by k-means on depth (K groups)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  K = 4                          0.271   0.490   0.641   0.737   0.851   0.598
+  K = 8                          0.277   0.494   0.639   0.767   0.859   0.607
+  K = 16                         0.233   0.447   0.612   0.742   0.841   0.575
+  K = 26                         0.250   0.430   0.597   0.725   0.822   0.565
+  K = 40                         0.230   0.406   0.561   0.689   0.791   0.535
+  -> 1 el: K = 8, 2 el: K = 8, 4 el: K = 8, 8 el: K = 8, 16 el: K = 8
+
+-> depth split: equal
+
+RANDOM SPLIT (K groups; a control, it gets the units' K)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  K = 4                          0.091   0.193   0.411   0.511   0.697   0.381
+  K = 8                          0.054   0.159   0.328   0.459   0.669   0.334
+  K = 16                         0.039   0.159   0.310   0.419   0.601   0.306
+  K = 26                         0.007   0.080   0.256   0.347   0.512   0.240
+  K = 40                         0.002   0.029   0.169   0.262   0.433   0.179
+  -> 1 el: K = 4, 2 el: K = 4, 4 el: K = 4, 8 el: K = 4, 16 el: K = 4
+
+DEPTH BANDS (edges in multiples of MAD)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  6,9,14                         0.262   0.449   0.632   0.745   0.846   0.587
+  4,6,9,14                       0.278   0.471   0.657   0.755   0.865   0.605
+  3.5,5,7,10,14,20               0.303   0.492   0.660   0.771   0.872   0.619
+  4,5,6,7.5,9,11,14,20           0.298   0.491   0.661   0.772   0.866   0.618
+  -> 1 el: 3.5,5,7,10,14,20, 2 el: 3.5,5,7,10,14,20, 4 el: 3.5,5,7,10,14,20, 8 el: 3.5,5,7,10,14,20, 16 el: 3.5,5,7,10,14,20
+
+CROSSING COUNT (threshold in multiples of MAD)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  4                              0.063   0.177   0.319   0.490   0.693   0.349
+  5                              0.107   0.225   0.403   0.557   0.755   0.410
+  6                              0.116   0.242   0.454   0.568   0.771   0.430
+  8                              0.117   0.219   0.455   0.605   0.815   0.442
+  10                             0.114   0.254   0.450   0.626   0.807   0.450
+  12                             0.107   0.235   0.468   0.618   0.783   0.442
+  16                             0.046   0.119   0.200   0.365   0.522   0.250
+  -> 1 el: 10, 2 el: 10, 4 el: 12, 8 el: 10, 16 el: 8
+
+LEVEL (r.m.s., or its square)
+                                  1 el    2 el    4 el    8 el   16 el    mean
+  rms                            0.155   0.261   0.488   0.625   0.797   0.465
+  power                          0.151   0.259   0.482   0.619   0.794   0.461
+  -> 1 el: rms, 2 el: rms, 4 el: rms, 8 el: rms, 16 el: rms
+
+THE BEST NO-SORTING READING: the bands alone, or the bands with the level
+   1 el: bands alone 0.303, with the level 0.334 -> bands+level
+   2 el: bands alone 0.492, with the level 0.524 -> bands+level
+   4 el: bands alone 0.660, with the level 0.678 -> bands+level
+   8 el: bands alone 0.771, with the level 0.794 -> bands+level
+  16 el: bands alone 0.872, with the level 0.886 -> bands+level
+
+RIDGE STRENGTHS chosen inside the fitting half (count over all arms, groups and worlds):
+  0.01: 42  0.1: 47  1: 416  10: 1861  100: 1574  1000: 59  10000: 31
+
+AT THE END OF A LIST: none
+
+
+================ THE ALIGNED WORLD (world 3001, 8 electrodes, cosine axis) ================
+
+UNITS (K groups)
+                                  1 el    8 el    mean
+  K = 4                          0.701   0.936   0.819
+  K = 8                          0.736   0.958   0.847
+  K = 16                         0.757   0.959   0.858
+  K = 26                         0.762   0.966   0.864
+  K = 40                         0.758   0.907   0.832
+  -> 1 el: K = 26, 8 el: K = 26
+
+DEPTH SPLIT, groups of equal size (K groups)
+                                  1 el    8 el    mean
+  K = 4                          0.628   0.922   0.775
+  K = 8                          0.702   0.940   0.821
+  K = 16                         0.690   0.940   0.815
+  K = 26                         0.701   0.940   0.821
+  K = 40                         0.695   0.938   0.816
+  -> 1 el: K = 8, 8 el: K = 8
+
+RANDOM SPLIT (K groups; a control, it gets the units' K)
+                                  1 el    8 el    mean
+  K = 4                          0.510   0.850   0.680
+  K = 8                          0.491   0.816   0.653
+  K = 16                         0.463   0.825   0.644
+  K = 26                         0.437   0.808   0.623
+  K = 40                         0.433   0.791   0.612
+  -> 1 el: K = 4, 8 el: K = 4
+
+DEPTH BANDS (edges in multiples of MAD)
+                                  1 el    8 el    mean
+  6,9,14                         0.658   0.912   0.785
+  4,6,9,14                       0.792   0.954   0.873
+  3.5,5,7,10,14,20               0.828   0.962   0.895
+  4,5,6,7.5,9,11,14,20           0.807   0.966   0.886
+  3.5,4.25,5,6,7,8.5,10,12,14,20   0.809   0.862   0.835
+  3,3.5,4.25,5,6,7,8.5,10,12,14,17,20   0.820   0.886   0.853
+  -> 1 el: 3.5,5,7,10,14,20, 8 el: 3.5,5,7,10,14,20
+
+CROSSING COUNT (threshold in multiples of MAD)
+                                  1 el    8 el    mean
+  2                              0.826   0.920   0.873
+  3                              0.822   0.919   0.871
+  4                              0.751   0.888   0.819
+  5                              0.635   0.866   0.751
+  6                              0.527   0.854   0.690
+  8                              0.188   0.792   0.490
+  10                             0.140   0.817   0.479
+  12                             0.183   0.682   0.433
+  16                             0.232   0.635   0.434
+  -> 1 el: 3, 8 el: 3
+
+LEVEL (r.m.s., or its square)
+                                  1 el    8 el    mean
+  rms                            0.902   0.979   0.941
+  power                          0.896   0.965   0.931
+  -> 1 el: rms, 8 el: rms
+
+THE BEST NO-SORTING READING: the bands alone, or the bands with the level
+   1 el: bands alone 0.828, with the level 0.920 -> bands+level
+   8 el: bands alone 0.962, with the level 0.977 -> bands+level
+
+RIDGE STRENGTHS chosen inside the fitting half (count over all arms, groups and worlds):
+  0.01: 19  0.1: 18  1: 41  10: 122  100: 128  1000: 11  10000: 3
+
+AT THE END OF A LIST: none
+
+
+================ THE OPPOSED WORLD (world 3001, 8 electrodes, cosine axis) ================
+
+UNITS (K groups)
+                                  1 el    8 el    mean
+  K = 4                          0.435   0.864   0.650
+  K = 8                          0.526   0.885   0.706
+  K = 16                         0.502   0.860   0.681
+  K = 26                         0.515   0.859   0.687
+  K = 40                         0.484   0.712   0.598
+  -> 1 el: K = 8, 8 el: K = 8
+
+DEPTH SPLIT, groups of equal size (K groups)
+                                  1 el    8 el    mean
+  K = 4                          0.326   0.796   0.561
+  K = 8                          0.358   0.834   0.596
+  K = 16                         0.368   0.851   0.609
+  K = 26                         0.362   0.866   0.614
+  K = 40                         0.355   0.840   0.597
+  -> 1 el: K = 16, 8 el: K = 26
+
+RANDOM SPLIT (K groups; a control, it gets the units' K)
+                                  1 el    8 el    mean
+  K = 4                          0.203   0.646   0.424
+  K = 8                          0.178   0.571   0.374
+  K = 16                         0.084   0.545   0.314
+  K = 26                         0.052   0.296   0.174
+  K = 40                         0.021   0.224   0.123
+  -> 1 el: K = 4, 8 el: K = 4
+
+DEPTH BANDS (edges in multiples of MAD)
+                                  1 el    8 el    mean
+  6,9,14                         0.386   0.824   0.605
+  4,6,9,14                       0.483   0.859   0.671
+  3.5,5,7,10,14,20               0.477   0.878   0.677
+  4,5,6,7.5,9,11,14,20           0.467   0.883   0.675
+  3.5,4.25,5,6,7,8.5,10,12,14,20   0.498   0.892   0.695
+  3,3.5,4.25,5,6,7,8.5,10,12,14,17,20   0.470   0.899   0.685
+  -> 1 el: 3.5,4.25,5,6,7,8.5,10,12,14,20, 8 el: 3,3.5,4.25,5,6,7,8.5,10,12,14,17,20
+
+CROSSING COUNT (threshold in multiples of MAD)
+                                  1 el    8 el    mean
+  2                              0.125   0.499   0.312
+  3                              0.305   0.684   0.495
+  4                              0.303   0.759   0.531
+  5                              0.275   0.779   0.527
+  6                              0.231   0.651   0.441
+  8                              0.161   0.667   0.414
+  10                             0.134   0.841   0.487
+  12                             0.127   0.862   0.494
+  16                            -0.006   0.489   0.241
+  -> 1 el: 4, 8 el: 12
+
+LEVEL (r.m.s., or its square)
+                                  1 el    8 el    mean
+  rms                            0.416   0.862   0.639
+  power                          0.409   0.862   0.635
+  -> 1 el: rms, 8 el: rms
+
+THE BEST NO-SORTING READING: the bands alone, or the bands with the level
+   1 el: bands alone 0.498, with the level 0.542 -> bands+level
+   8 el: bands alone 0.899, with the level 0.919 -> bands+level
+
+RIDGE STRENGTHS chosen inside the fitting half (count over all arms, groups and worlds):
+  0.01: 5  0.1: 4  1: 42  10: 134  100: 120  1000: 23  10000: 14
+
+AT THE END OF A LIST: depth bands at 8 electrode(s): 3,3.5,4.25,5,6,7,8.5,10,12,14,17,20
+
+
+frozen.json written:
+  spread {"align": "trough", "pcs": 5, "k": {"1": 16, "2": 16, "4": 16, "8": 16, "16": 16}, "depth": "equal", "kd": {"1": 8, "2": 8, "4": 8, "8": 8, "16": 8}, "bands": {"1": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0], "2": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0], "4": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0], "8": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0], "16": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0]}, "cross": {"1": 10.0, "2": 10.0, "4": 12.0, "8": 10.0, "16": 8.0}, "level": {"1": "rms", "2": "rms", "4": "rms", "8": "rms", "16": "rms"}, "pair": {"1": "bands+level", "2": "bands+level", "4": "bands+level", "8": "bands+level", "16": "bands+level"}}
+  aligned {"align": "trough", "pcs": 5, "k": {"1": 26, "8": 26}, "depth": "equal", "kd": {"1": 8, "8": 8}, "bands": {"1": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0], "8": [3.5, 5.0, 7.0, 10.0, 14.0, 20.0]}, "cross": {"1": 3.0, "8": 3.0}, "level": {"1": "rms", "8": "rms"}, "pair": {"1": "bands+level", "8": "bands+level"}}
+  opposed {"align": "trough", "pcs": 5, "k": {"1": 8, "8": 8}, "depth": "equal", "kd": {"1": 16, "8": 26}, "bands": {"1": [3.5, 4.25, 5.0, 6.0, 7.0, 8.5, 10.0, 12.0, 14.0, 20.0], "8": [3.0, 3.5, 4.25, 5.0, 6.0, 7.0, 8.5, 10.0, 12.0, 14.0, 17.0, 20.0]}, "cross": {"1": 4.0, "8": 12.0}, "level": {"1": "rms", "8": "rms"}, "pair": {"1": "bands+level", "8": "bands+level"}}

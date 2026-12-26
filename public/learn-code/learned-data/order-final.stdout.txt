@@ -1,0 +1,74 @@
+exact fit, equal                               218.9
+exact fit, weight by mark                      194.3
+random 300 end                                 317.3
+random 300 averaged                            265.8
+calm first, set grows 300 end                  311.5
+calm first, set grows 300 averaged             260.8
+random set grows 300 end                       320.1
+random set grows 300 averaged                  272.8
+end with the calm 300 end                      263.9
+end with the calm 300 averaged                 239.2
+random, weight by mark 300 end                 280.7
+random, weight by mark 300 averaged            251.1
+both 300 end                                   272.7
+both 300 averaged                              247.6
+teacher, gentle 300 end                        300.7
+teacher, gentle 300 averaged                   268.4
+teacher, sharp 300 end                         301.1
+teacher, sharp 300 averaged                    270.8
+random 1800 end                                242.7
+random 1800 averaged                           230.3
+calm first, set grows 1800 end                 236.3
+calm first, set grows 1800 averaged            222.1
+random set grows 1800 end                      247.7
+random set grows 1800 averaged                 231.8
+end with the calm 1800 end                     215.3
+end with the calm 1800 averaged                204.0
+random, weight by mark 1800 end                211.2
+random, weight by mark 1800 averaged           200.3
+both 1800 end                                  219.3
+both 1800 averaged                             206.6
+teacher, gentle 1800 end                       224.2
+teacher, gentle 1800 averaged                  208.3
+teacher, sharp 1800 end                        226.2
+teacher, sharp 1800 averaged                   220.6
+   300 end: calm first, set grows minus random                                      -5.8 ± 5.9
+   300 end: random set grows minus random                                           +2.8 ± 5.9
+   300 end: calm first, set grows minus random set grows                            -8.7 ± 4.4
+   300 end: end with the calm minus random                                          -53.4 ± 5.7
+   300 end: end with the calm minus teacher, gentle                                 -36.8 ± 4.2
+   300 end: end with the calm minus teacher, sharp                                  -37.2 ± 4.5
+   300 end: end with the calm minus random, weight by mark                          -16.8 ± 4.3
+   300 end: random, weight by mark minus random                                     -36.6 ± 4.8
+   300 averaged: calm first, set grows minus random                                 -4.9 ± 2.9
+   300 averaged: random set grows minus random                                      +7.1 ± 2.8
+   300 averaged: calm first, set grows minus random set grows                       -12.0 ± 2.9
+   300 averaged: end with the calm minus random                                     -26.5 ± 3.2
+   300 averaged: end with the calm minus teacher, gentle                            -29.1 ± 3.4
+   300 averaged: end with the calm minus teacher, sharp                             -31.5 ± 3.6
+   300 averaged: end with the calm minus random, weight by mark                     -11.9 ± 2.5
+   300 averaged: random, weight by mark minus random                                -14.6 ± 2.4
+   1800 end: calm first, set grows minus random                                     -6.4 ± 2.2
+   1800 end: random set grows minus random                                          +5.0 ± 2.3
+   1800 end: calm first, set grows minus random set grows                           -11.4 ± 2.4
+   1800 end: end with the calm minus random                                         -27.4 ± 2.6
+   1800 end: end with the calm minus teacher, gentle                                -8.8 ± 2.2
+   1800 end: end with the calm minus teacher, sharp                                 -10.9 ± 2.3
+   1800 end: end with the calm minus random, weight by mark                         +4.2 ± 1.5
+   1800 end: random, weight by mark minus random                                    -31.6 ± 2.0
+   1800 averaged: calm first, set grows minus random                                -8.2 ± 1.2
+   1800 averaged: random set grows minus random                                     +1.4 ± 1.2
+   1800 averaged: calm first, set grows minus random set grows                      -9.7 ± 1.4
+   1800 averaged: end with the calm minus random                                    -26.3 ± 2.3
+   1800 averaged: end with the calm minus teacher, gentle                           -4.3 ± 1.5
+   1800 averaged: end with the calm minus teacher, sharp                            -16.6 ± 2.0
+   1800 averaged: end with the calm minus random, weight by mark                    +3.7 ± 1.1
+   1800 averaged: random, weight by mark minus random                               -30.0 ± 1.8
+teacher, gentle 300 end [[0.52, 0.35, 0.13], [0.59, 0.35, 0.07]]
+teacher, gentle 300 averaged [[0.49, 0.36, 0.15], [0.61, 0.32, 0.07]]
+teacher, sharp 300 end [[0.5, 0.37, 0.13], [0.57, 0.36, 0.07]]
+teacher, sharp 300 averaged [[0.49, 0.36, 0.14], [0.62, 0.31, 0.07]]
+teacher, gentle 1800 end [[0.64, 0.3, 0.06], [0.6, 0.33, 0.07]]
+teacher, gentle 1800 averaged [[0.64, 0.3, 0.06], [0.6, 0.33, 0.07]]
+teacher, sharp 1800 end [[0.63, 0.31, 0.06], [0.72, 0.24, 0.04]]
+teacher, sharp 1800 averaged [[0.65, 0.29, 0.06], [0.76, 0.2, 0.04]]
