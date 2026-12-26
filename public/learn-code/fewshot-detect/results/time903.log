@@ -1,0 +1,29 @@
+clean    last       + last  AP 0.490 (every kind 0.533) | found strict 0.900 in 10 0.956 | named given found 0.761, from true boxes 0.763 | AP old 0.804
+clean    all        + all   AP 0.632 (every kind 0.681) | found strict 0.887 in 10 0.987 | named given found 0.802, from true boxes 0.856 | AP old 0.759
+clean    tpl        + tpl   AP 0.852 (every kind 0.888) | found strict 0.943 in 10 0.989 | named given found 0.878, from true boxes 0.944 | AP old 0.708
+clean    tpl0       + tpl0  AP 0.719 (every kind 0.801) | found strict 0.928 in 10 0.996 | named given found 0.762, from true boxes 0.912 | AP old 0.619
+clean    untouched  + near  AP 0.682 (every kind 0.824) | found strict 0.751 in 10 0.938 | named given found 0.778, from true boxes 0.842 | AP old 0.805
+clean    untouched  + mean  AP 0.279 (every kind 0.474) | found strict 0.751 in 10 0.938 | named given found 0.438, from true boxes 0.721 | AP old 0.548
+clean    untouched  + epi   AP 0.408 (every kind 0.505) | found strict 0.751 in 10 0.938 | named given found 0.567, from true boxes 0.577 | AP old 0.663
+clean    blob       + near  AP 0.773 (every kind 0.843) | found strict 0.780 in 10 0.951 | named given found 0.863, from true boxes 0.842 | AP old 0.784
+clean    blob       + tpl   AP 0.568 (every kind 0.627) | found strict 0.780 in 10 0.951 | named given found 0.711, from true boxes 0.944 | AP old 0.405
+overlap  last       + last  AP 0.532 (every kind 0.575) | found strict 0.858 in 10 0.967 | named given found 0.750, from true boxes 0.781 | AP old 0.821
+overlap  all        + all   AP 0.643 (every kind 0.677) | found strict 0.877 in 10 0.983 | named given found 0.806, from true boxes 0.823 | AP old 0.795
+overlap  tpl        + tpl   AP 0.852 (every kind 0.888) | found strict 0.943 in 10 0.989 | named given found 0.878, from true boxes 0.944 | AP old 0.708
+overlap  tpl0       + tpl0  AP 0.719 (every kind 0.801) | found strict 0.928 in 10 0.996 | named given found 0.762, from true boxes 0.912 | AP old 0.619
+overlap  untouched  + near  AP 0.582 (every kind 0.726) | found strict 0.571 in 10 0.880 | named given found 0.743, from true boxes 0.842 | AP old 0.843
+overlap  untouched  + mean  AP 0.326 (every kind 0.462) | found strict 0.571 in 10 0.880 | named given found 0.550, from true boxes 0.730 | AP old 0.596
+overlap  untouched  + epi   AP 0.389 (every kind 0.494) | found strict 0.571 in 10 0.880 | named given found 0.581, from true boxes 0.577 | AP old 0.654
+overlap  blob       + near  AP 0.702 (every kind 0.831) | found strict 0.780 in 10 0.951 | named given found 0.789, from true boxes 0.842 | AP old 0.777
+overlap  blob       + tpl   AP 0.568 (every kind 0.627) | found strict 0.780 in 10 0.951 | named given found 0.711, from true boxes 0.944 | AP old 0.405
+make world + exam windows            10.7 s
+episodic encoder                      1.6 s
+base detector + hidden numbers       10.5 s
+five examples                         1.9 s
+fine-tune last (1000)                 0.6 s
+fine-tune all (3000)                  8.5 s
+template banks                        0.4 s
+boxes of 6 finders                   15.0 s
+scoring 0 pairs                       6.9 s
+scorings 56 | total process time 56.1 s
+exit 0

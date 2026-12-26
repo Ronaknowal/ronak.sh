@@ -1,0 +1,64 @@
+V-JEPA extensions: the claw machine, final seeds 9101 to 9110, lamp placed between
+
+L0  encoder tests passed in 20 of 20 runs (largest gap inside one description 1.60e-04; largest gap to D8's prediction 0.09%)
+    true simulator minus floor, draught: median 0.0280; untouched, smallest miss 5.209; 256 x 5 minus 64 x 3 on 9101 to 9103: -0.0005, -0.0024, +0.0007  -> PASS
+L1  draught, best size 2 minus hand-made: median +0.581, mean +0.678 [+0.496, +0.860]; claw readout median 0.0099, below 0.1 in 10 of 10  -> PASS
+L1b local search from 20 random starts ends without the claw: draught 82 of 200, calm 68 of 200; paired difference of shares +0.070 [+0.028, +0.112]: settled
+L2  (size 2 minus hand-made) draught minus calm: +0.668 [+0.487, +0.849]; calm alone +0.0097 [+0.0083, +0.0111]; calm claw readout median 0.9998, above 0.9 in 10 of 10  -> PASS
+L2b draught, lamp above: claw readout above 0.9 in 10 of 10 (median 0.9998); lamp below: in 0 of 10 (median 0.0100)  -> PASS
+L3  draught: last promise minus seen afterwards, median size 2 -0.0068, all whitened -0.0194; paired difference last +0.0132 [+0.0118, +0.0146], first +0.0110 [+0.0068, +0.0152]  -> FAIL
+         first promise minus seen, medians: size 2 -0.0490, all whitened -0.0577; per play, mean size of the gap (last promise): size 2 0.101, all whitened 0.106
+L3  calm: last promise minus seen afterwards, median size 2 -0.0009, all whitened -0.0088; paired difference last +0.0067 [-0.0003, +0.0137], first +0.0445 [+0.0198, +0.0693]  -> FAIL
+         first promise minus seen, medians: size 2 +0.0201, all whitened -0.0306; per play, mean size of the gap (last promise): size 2 0.001, all whitened 0.101
+L4  draught hand-made minus true simulator                          median +0.0193  mean +0.0180 [+0.0152, +0.0207]  settled, the same (within +/- 0.03)
+L4  draught hand-made (cost on the claw) minus true simulator       median +0.0028  mean +0.0006 [-0.0033, +0.0045]  not settled, the same (within +/- 0.03)
+L4  draught raw minus hand-made                                     median -0.0007  mean -0.0006 [-0.0023, +0.0011]  not settled, the same (within +/- 0.03)
+L4  draught raw scaled minus raw                                    median +0.0171  mean +0.0146 [+0.0094, +0.0198]  settled, the same (within +/- 0.03)
+L4  draught polished reflex minus hand-made                         median +0.0132  mean +0.0131 [+0.0101, +0.0160]  settled, the same (within +/- 0.03)
+L4  draught polished reflex minus true simulator                    median +0.0307  mean +0.0310 [+0.0260, +0.0361]  settled
+L4  draught push-towards reflex minus best size 2                   median -0.4226  mean -0.5076 [-0.6907, -0.3245]  settled
+L4  draught all whitened minus raw                                  median +0.0617  mean +0.1268 [+0.0429, +0.2107]  settled
+L4  draught all whitened in the cells' units minus all whitened     median -0.0640  mean -0.1255 [-0.2083, -0.0427]  settled
+L4  draught all whitened in the cells' units minus raw              median +0.0018  mean +0.0013 [-0.0008, +0.0034]  not settled, the same (within +/- 0.03)
+L4  draught local search's other ending minus hand-made             median +0.0353  mean +0.0358 [+0.0304, +0.0412]  settled
+L4  draught best size 2 minus local search's other ending           median +0.5514  mean +0.6421 [+0.4615, +0.8226]  settled
+L4  draught best size 2 minus best size 1                           median +0.2251  mean +0.3237 [+0.1484, +0.4989]  settled
+L4  draught encoder chosen without the push minus best size 2       median +0.0142  mean +0.0763 [-0.1710, +0.3236]  not settled
+L4  calm    hand-made minus true simulator                          median +0.0177  mean +0.0177 [+0.0171, +0.0183]  settled, the same (within +/- 0.03)
+L4  calm    hand-made (cost on the claw) minus true simulator       median +0.0200  mean +0.0201 [+0.0194, +0.0207]  settled, the same (within +/- 0.03)
+L4  calm    raw minus hand-made                                     median -0.0002  mean +0.0000 [-0.0005, +0.0006]  not settled, the same (within +/- 0.03)
+L4  calm    polished reflex minus hand-made                         median -0.0058  mean -0.0059 [-0.0065, -0.0052]  settled, the same (within +/- 0.03)
+L4  calm    polished reflex minus true simulator                    median +0.0119  mean +0.0119 [+0.0115, +0.0122]  settled, the same (within +/- 0.03)
+L4  calm    push-towards reflex minus best size 2                   median +0.1862  mean +0.1859 [+0.1834, +0.1884]  settled
+L4  calm    all whitened minus raw                                  median +0.1231  mean +0.1791 [+0.0633, +0.2949]  settled
+L4  calm    all whitened in the cells' units minus all whitened     median -0.1223  mean -0.1789 [-0.2946, -0.0633]  settled
+L4  calm    all whitened in the cells' units minus raw              median +0.0003  mean +0.0001 [-0.0004, +0.0007]  not settled, the same (within +/- 0.03)
+L4  calm    local search's other ending minus hand-made             median +0.9226  mean +1.0332 [+0.7585, +1.3078]  settled
+L4  calm    best size 2 minus local search's other ending           median -0.9106  mean -1.0235 [-1.2978, -0.7491]  settled
+L4  calm    best size 2 minus best size 1                           median -0.4393  mean -0.4395 [-0.4546, -0.4243]  settled
+L4  calm    encoder chosen without the push minus best size 2       median +0.7744  mean +0.7789 [+0.6134, +0.9444]  settled
+L4c draught: size 2 minus size 2 with the lamp row cut +0.322 [+0.142, +0.502]; cut minus size 1 +0.0019 [-0.0166, +0.0204]  -> PASS
+    controls: distance in the cells' units minus size 1 +0.036 [+0.010, +0.062]; goal with the lamp as at the drop minus size 1 +0.115 [+0.065, +0.164]
+
+root mean square miss, median over the ten seeds (smallest, largest); floor draught 0.1509
+  hand-made, distance to goal                              | draught 0.194 (0.185, 0.206) | calm 0.018 (0.016, 0.019)
+  objective's best, size 2                                 | draught 0.777 (0.664, 1.445) | calm 0.028 (0.025, 0.031)
+  true simulator                                           | draught 0.179 (0.166, 0.187) | calm 0.000 (0.000, 0.000)
+  true simulator, 256 tries x 5 rounds                     | draught 0.172 (0.168, 0.179) | calm -
+  hand-made, cost on the claw                              | draught 0.175 (0.161, 0.191) | calm 0.020 (0.019, 0.022)
+  raw readings, as they are                                | draught 0.193 (0.185, 0.205) | calm 0.018 (0.017, 0.020)
+  raw readings, each cell scaled to spread 1               | draught 0.208 (0.191, 0.227) | calm -
+  objective's best, size 1                                 | draught 0.552 (0.479, 0.577) | calm 0.467 (0.435, 0.508)
+  size 2, encoder chosen without the push                  | draught 0.936 (0.651, 1.494) | calm 0.801 (0.448, 1.244)
+  all whitened directions                                  | draught 0.255 (0.228, 0.550) | calm 0.140 (0.051, 0.513)
+  all whitened directions, distance in the cells' units    | draught 0.195 (0.186, 0.205) | calm 0.018 (0.017, 0.019)
+  local search's other ending                              | draught 0.231 (0.216, 0.244) | calm 0.940 (0.623, 1.915)
+  size 2, lamp row cut free                                | draught 0.562 (0.514, 0.600) | calm -
+  size 2, distance in the cells' units                     | draught 0.590 (0.518, 0.626) | calm -
+  size 2, goal photographed with the lamp as at the drop   | draught 0.664 (0.544, 0.784) | calm -
+  reflex: push towards the goal                            | draught 0.365 (0.353, 0.373) | calm 0.215 (0.207, 0.219)
+  reflex, four dials, polished                             | draught 0.208 (0.194, 0.221) | calm 0.012 (0.011, 0.013)
+  joystick untouched                                       | draught 5.398 (5.213, 5.623) | calm 5.398 (5.209, 5.628)
+  random pushes                                            | draught 5.858 (5.522, 6.218) | calm 5.846 (5.461, 6.227)
+
+success lines: {'L0': True, 'L1': True, 'L2': True, 'L4c': True, 'L2b': True, 'L3 draught': False}

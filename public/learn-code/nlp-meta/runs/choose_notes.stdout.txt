@@ -1,0 +1,166 @@
+one answer | layer refitted on bags and self-labelled notes [68] | K=0: chosen (0.1, 30.0, 3) score 0.9349 (3 tied)
+      list 0: 0.0001:0.934 0.001:0.934 0.01:0.934 0.1:0.935 1:0.929 10:0.915 100:0.909 1000:0.907 10000:0.909
+      list 1: 0.1:0.912 0.3:0.915 1:0.923 3:0.929 10:0.934 30:0.935 100:0.934 1000:0.934 10000:0.934 100000:0.934
+      list 2: 1:0.929 3:0.935
+one answer | layer refitted on bags and self-labelled notes [68] | K=2: chosen (10.0, 1000.0, 10) score 0.9367 (2 tied)
+      list 0: 0.0001:0.758 0.001:0.758 0.01:0.779 0.1:0.833 1:0.905 10:0.937 100:0.919 1000:0.904 10000:0.903
+      list 1: 1000:0.937 100000:0.934
+      list 2: 1:0.929 3:0.935 10:0.937 30:0.937
+one answer | layer refitted on bags and self-labelled notes [68] | K=5: chosen (1000.0, 100000.0, 3) score 0.9335 (1 tied)
+      list 0: 0.0001:0.674 0.001:0.682 0.01:0.704 0.1:0.830 1:0.918 10:0.930 100:0.933 1000:0.934 10000:0.923
+      list 1: 0.1:0.910 0.3:0.910 1:0.910 3:0.909 10:0.908 30:0.907 100:0.908 1000:0.912 10000:0.923 100000:0.934   <-- END OF LIST
+      list 2: 1:0.929 3:0.934 10:0.933 30:0.933
+one answer | layer refitted on bags and self-labelled notes [68] | K=10: chosen (10.0, 10000.0, 3) score 0.9355 (1 tied)
+      list 0: 0.0001:0.828 0.001:0.863 0.01:0.875 0.1:0.888 1:0.925 10:0.935 100:0.932 1000:0.923 10000:0.912
+      list 1: 0.1:0.910 0.3:0.908 1:0.909 3:0.911 10:0.913 30:0.918 100:0.925 1000:0.935 10000:0.935 100000:0.935
+      list 2: 1:0.929 3:0.935
+one answer | layer refitted on bags and self-labelled notes [68] | K=20: chosen (0.01, 1.0, 3) score 0.9447 (1 tied)
+      list 0: 0.0001:0.895 0.001:0.944 0.01:0.945 0.1:0.931 1:0.913 10:0.911 100:0.909 1000:0.910 10000:0.910
+      list 1: 0.1:0.938 0.3:0.943 1:0.945 3:0.944 10:0.944 30:0.943 100:0.943 1000:0.943 10000:0.943 100000:0.943
+      list 2: 1:0.939 3:0.945
+one answer | layer refitted on bags and self-labelled notes [68] | K=50: chosen (0.001, 1.0, 3) score 0.9565 (1 tied)
+      list 0: 0.0001:0.953 0.001:0.956 0.01:0.955 0.1:0.939 1:0.918 10:0.913 100:0.910 1000:0.910 10000:0.910
+      list 1: 0.1:0.952 0.3:0.956 1:0.956 3:0.956 10:0.955 30:0.955 100:0.955 1000:0.955 10000:0.955 100000:0.955
+      list 2: 1:0.956 3:0.956
+one answer | layer refitted on bags and self-labelled notes [68] | K=100: chosen (0.001, 1.0, 1) score 0.9631 (1 tied)
+      list 0: 0.0001:0.962 0.001:0.963 0.01:0.961 0.1:0.948 1:0.926 10:0.916 100:0.912 1000:0.911 10000:0.910
+      list 1: 0.1:0.962 0.3:0.963 1:0.963 3:0.962 10:0.961 30:0.960 100:0.960 1000:0.960 10000:0.960 100000:0.960
+      list 2: 1:0.963 3:0.962   <-- END OF LIST
+layer each | layer refitted on bags and self-labelled notes [68] | K=0: chosen (10000.0, 100000.0, 3) score 0.9517 (10 tied)
+      list 0: 0.0001:0.948 0.001:0.948 0.01:0.948 0.1:0.948 1:0.948 10:0.948 100:0.948 1000:0.949 10000:0.952   <-- END OF LIST
+      list 1: 0.1:0.905 0.3:0.905 1:0.905 3:0.905 10:0.903 30:0.897 100:0.886 1000:0.917 10000:0.944 100000:0.952   <-- END OF LIST
+      list 2: 1:0.939 3:0.952 10:0.951 30:0.951
+layer each | layer refitted on bags and self-labelled notes [68] | K=2: chosen (100.0, 100000.0, 10) score 0.9534 (1 tied)
+      list 0: 0.0001:0.546 0.001:0.545 0.01:0.549 0.1:0.582 1:0.741 10:0.945 100:0.953 1000:0.951 10000:0.951
+      list 1: 1000:0.952 100000:0.953   <-- END OF LIST
+      list 2: 1:0.937 3:0.950 10:0.953 30:0.953
+layer each | layer refitted on bags and self-labelled notes [68] | K=5: chosen (100.0, 1000.0, 10) score 0.9566 (2 tied)
+      list 0: 0.0001:0.685 0.001:0.687 0.01:0.712 0.1:0.762 1:0.825 10:0.925 100:0.957 1000:0.943 10000:0.885
+      list 1: 1000:0.957 100000:0.955
+      list 2: 1:0.939 3:0.954 10:0.957 30:0.957
+layer each | layer refitted on bags and self-labelled notes [68] | K=10: chosen (100.0, 100000.0, 10) score 0.9591 (2 tied)
+      list 0: 0.0001:0.835 0.001:0.863 0.01:0.885 0.1:0.896 1:0.903 10:0.927 100:0.959 1000:0.951 10000:0.951
+      list 1: 1000:0.957 100000:0.959   <-- END OF LIST
+      list 2: 1:0.938 3:0.955 10:0.959 30:0.959
+layer each | layer refitted on bags and self-labelled notes [68] | K=20: chosen (0.1, 1.0, 3) score 0.9737 (1 tied)
+      list 0: 0.0001:0.910 0.001:0.955 0.01:0.972 0.1:0.974 1:0.957 10:0.916 100:0.895 1000:0.903 10000:0.905
+      list 1: 0.1:0.968 0.3:0.971 1:0.974 3:0.974 10:0.973 30:0.973 100:0.973 1000:0.973 10000:0.973 100000:0.973
+      list 2: 1:0.969 3:0.974
+layer each | layer refitted on bags and self-labelled notes [68] | K=50: chosen (0.01, 1.0, 3) score 0.9794 (1 tied)
+      list 0: 0.0001:0.978 0.001:0.979 0.01:0.979 0.1:0.978 1:0.967 10:0.934 100:0.906 1000:0.905 10000:0.905
+      list 1: 0.1:0.978 0.3:0.979 1:0.979 3:0.978 10:0.978 30:0.978 100:0.978 1000:0.978 10000:0.978 100000:0.978
+      list 2: 1:0.979 3:0.979
+layer each | layer refitted on bags and self-labelled notes [68] | K=100: chosen (0.001, 1.0, 3) score 0.9815 (1 tied)
+      list 0: 0.0001:0.981 0.001:0.981 0.01:0.981 0.1:0.981 1:0.973 10:0.950 100:0.915 1000:0.905 10000:0.906
+      list 1: 0.1:0.978 0.3:0.981 1:0.981 3:0.981 10:0.979 30:0.979 100:0.979 1000:0.978 10000:0.978 100000:0.978
+      list 2: 1:0.980 3:0.981
+practise layer | layer refitted on bags and self-labelled notes [68] | K=0: chosen (1000.0, 100000.0, 30) score 0.9553 (2 tied)
+      list 0: 0.0001:0.949 0.001:0.949 0.01:0.949 0.1:0.949 1:0.949 10:0.949 100:0.950 1000:0.955 10000:0.945
+      list 1: 1000:0.899 100000:0.955   <-- END OF LIST
+      list 2: 1:0.944 3:0.952 10:0.955 30:0.955   <-- END OF LIST
+practise layer | layer refitted on bags and self-labelled notes [68] | K=2: chosen (100.0, 100000.0, 10) score 0.9555 (1 tied)
+      list 0: 0.0001:0.681 0.001:0.686 0.01:0.708 0.1:0.776 1:0.872 10:0.946 100:0.955 1000:0.954 10000:0.945
+      list 1: 1000:0.948 100000:0.955   <-- END OF LIST
+      list 2: 1:0.944 3:0.954 10:0.955 30:0.955
+practise layer | layer refitted on bags and self-labelled notes [68] | K=5: chosen (100.0, 100000.0, 10) score 0.9562 (2 tied)
+      list 0: 0.0001:0.672 0.001:0.688 0.01:0.717 0.1:0.820 1:0.907 10:0.947 100:0.956 1000:0.954 10000:0.945
+      list 1: 1000:0.949 100000:0.956   <-- END OF LIST
+      list 2: 1:0.945 3:0.954 10:0.956 30:0.956
+practise layer | layer refitted on bags and self-labelled notes [68] | K=10: chosen (100.0, 10000.0, 3) score 0.9564 (1 tied)
+      list 0: 0.0001:0.856 0.001:0.878 0.01:0.893 0.1:0.913 1:0.926 10:0.945 100:0.956 1000:0.946 10000:0.928
+      list 1: 0.1:0.914 0.3:0.914 1:0.909 3:0.908 10:0.911 30:0.919 100:0.930 1000:0.949 10000:0.956 100000:0.955
+      list 2: 1:0.947 3:0.956
+practise layer | layer refitted on bags and self-labelled notes [68] | K=20: chosen (0.001, 0.3, 3) score 0.9660 (1 tied)
+      list 0: 0.0001:0.941 0.001:0.966 0.01:0.965 0.1:0.948 1:0.926 10:0.916 100:0.915 1000:0.915 10000:0.915
+      list 1: 0.1:0.963 0.3:0.966 1:0.965 3:0.965 10:0.964 30:0.964 100:0.964 1000:0.964 10000:0.964 100000:0.964
+      list 2: 1:0.955 3:0.966
+practise layer | layer refitted on bags and self-labelled notes [68] | K=50: chosen (0.001, 1.0, 3) score 0.9768 (1 tied)
+      list 0: 0.0001:0.976 0.001:0.977 0.01:0.976 0.1:0.966 1:0.939 10:0.921 100:0.915 1000:0.914 10000:0.915
+      list 1: 0.1:0.971 0.3:0.975 1:0.977 3:0.977 10:0.975 30:0.975 100:0.975 1000:0.975 10000:0.975 100000:0.975
+      list 2: 1:0.975 3:0.977
+practise layer | layer refitted on bags and self-labelled notes [68] | K=100: chosen (0.001, 1.0, 3) score 0.9800 (1 tied)
+      list 0: 0.0001:0.980 0.001:0.980 0.01:0.980 0.1:0.971 1:0.947 10:0.927 100:0.916 1000:0.914 10000:0.915
+      list 1: 0.1:0.976 0.3:0.978 1:0.980 3:0.979 10:0.979 30:0.978 100:0.978 1000:0.978 10000:0.978 100000:0.978
+      list 2: 1:0.979 3:0.980
+code each | layer refitted on bags and self-labelled notes [68] | K=0: chosen (1000.0, 100000.0, 30) score 0.9494 (2 tied)
+      list 0: 0.0001:0.945 0.001:0.945 0.01:0.945 0.1:0.945 1:0.945 10:0.944 100:0.944 1000:0.949 10000:0.936
+      list 1: 1000:0.920 100000:0.949   <-- END OF LIST
+      list 2: 1:0.940 3:0.946 10:0.948 30:0.949   <-- END OF LIST
+code each | layer refitted on bags and self-labelled notes [68] | K=2: chosen (1000.0, 100000.0, 30) score 0.9496 (1 tied)
+      list 0: 0.0001:0.761 0.001:0.762 0.01:0.790 0.1:0.862 1:0.908 10:0.941 100:0.945 1000:0.950 10000:0.936
+      list 1: 1000:0.920 100000:0.950   <-- END OF LIST
+      list 2: 1:0.940 3:0.946 10:0.948 30:0.950   <-- END OF LIST
+code each | layer refitted on bags and self-labelled notes [68] | K=5: chosen (1000.0, 100000.0, 30) score 0.9499 (1 tied)
+      list 0: 0.0001:0.683 0.001:0.703 0.01:0.755 0.1:0.887 1:0.925 10:0.944 100:0.949 1000:0.950 10000:0.936
+      list 1: 1000:0.920 100000:0.950   <-- END OF LIST
+      list 2: 1:0.940 3:0.946 10:0.949 30:0.950   <-- END OF LIST
+code each | layer refitted on bags and self-labelled notes [68] | K=10: chosen (1000.0, 100000.0, 30) score 0.9503 (1 tied)
+      list 0: 0.0001:0.862 0.001:0.886 0.01:0.891 0.1:0.924 1:0.935 10:0.937 100:0.945 1000:0.950 10000:0.936
+      list 1: 1000:0.919 100000:0.950   <-- END OF LIST
+      list 2: 1:0.941 3:0.947 10:0.949 30:0.950   <-- END OF LIST
+code each | layer refitted on bags and self-labelled notes [68] | K=20: chosen (0.01, 30.0, 3) score 0.9585 (2 tied)
+      list 0: 0.0001:0.928 0.001:0.954 0.01:0.958 0.1:0.952 1:0.946 10:0.931 100:0.919 1000:0.915 10000:0.916
+      list 1: 0.1:0.954 0.3:0.958 1:0.958 3:0.958 10:0.958 30:0.958 100:0.958 1000:0.958 10000:0.958 100000:0.958
+      list 2: 1:0.954 3:0.958
+code each | layer refitted on bags and self-labelled notes [68] | K=50: chosen (0.01, 1.0, 3) score 0.9674 (1 tied)
+      list 0: 0.0001:0.964 0.001:0.966 0.01:0.967 0.1:0.956 1:0.930 10:0.922 100:0.919 1000:0.917 10000:0.916
+      list 1: 0.1:0.963 0.3:0.966 1:0.967 3:0.966 10:0.966 30:0.966 100:0.965 1000:0.965 10000:0.965 100000:0.965
+      list 2: 1:0.966 3:0.967
+code each | layer refitted on bags and self-labelled notes [68] | K=100: chosen (0.01, 1.0, 1) score 0.9734 (1 tied)
+      list 0: 0.0001:0.972 0.001:0.972 0.01:0.973 0.1:0.964 1:0.939 10:0.924 100:0.919 1000:0.917 10000:0.916
+      list 1: 0.1:0.971 0.3:0.972 1:0.973 3:0.971 10:0.971 30:0.970 100:0.970 1000:0.970 10000:0.970 100000:0.970
+      list 2: 1:0.973 3:0.972   <-- END OF LIST
+practise code | layer refitted on bags and self-labelled notes [68] | K=0: chosen (0.1, 100000.0, 10) score 0.9517 (12 tied)
+      list 0: 0.0001:0.952 0.001:0.952 0.01:0.952 0.1:0.952 1:0.952 10:0.952 100:0.951 1000:0.951 10000:0.939
+      list 1: 1000:0.952 100000:0.952   <-- END OF LIST
+      list 2: 1:0.947 3:0.951 10:0.952 30:0.952
+practise code | layer refitted on bags and self-labelled notes [68] | K=2: chosen (1000.0, 100000.0, 10) score 0.9507 (2 tied)
+      list 0: 0.0001:0.678 0.001:0.683 0.01:0.720 0.1:0.797 1:0.869 10:0.947 100:0.950 1000:0.951 10000:0.939
+      list 1: 1000:0.926 100000:0.951   <-- END OF LIST
+      list 2: 1:0.946 3:0.950 10:0.951 30:0.951
+practise code | layer refitted on bags and self-labelled notes [68] | K=5: chosen (1000.0, 100000.0, 10) score 0.9504 (2 tied)
+      list 0: 0.0001:0.684 0.001:0.693 0.01:0.750 0.1:0.867 1:0.907 10:0.947 100:0.950 1000:0.950 10000:0.939
+      list 1: 1000:0.926 100000:0.950   <-- END OF LIST
+      list 2: 1:0.946 3:0.950 10:0.950 30:0.950
+practise code | layer refitted on bags and self-labelled notes [68] | K=10: chosen (1000.0, 100000.0, 10) score 0.9504 (2 tied)
+      list 0: 0.0001:0.855 0.001:0.881 0.01:0.887 0.1:0.914 1:0.925 10:0.936 100:0.949 1000:0.950 10000:0.939
+      list 1: 1000:0.926 100000:0.950   <-- END OF LIST
+      list 2: 1:0.946 3:0.950 10:0.950 30:0.950
+practise code | layer refitted on bags and self-labelled notes [68] | K=20: chosen (0.01, 1.0, 3) score 0.9553 (1 tied)
+      list 0: 0.0001:0.928 0.001:0.947 0.01:0.955 0.1:0.938 1:0.923 10:0.915 100:0.923 1000:0.925 10000:0.925
+      list 1: 0.1:0.949 0.3:0.953 1:0.955 3:0.954 10:0.954 30:0.954 100:0.953 1000:0.953 10000:0.953 100000:0.953
+      list 2: 1:0.950 3:0.955
+practise code | layer refitted on bags and self-labelled notes [68] | K=50: chosen (0.01, 1.0, 3) score 0.9613 (2 tied)
+      list 0: 0.0001:0.960 0.001:0.961 0.01:0.961 0.1:0.946 1:0.928 10:0.920 100:0.924 1000:0.926 10000:0.925
+      list 1: 0.1:0.958 0.3:0.960 1:0.961 3:0.961 10:0.960 30:0.959 100:0.959 1000:0.959 10000:0.959 100000:0.959
+      list 2: 1:0.960 3:0.961
+practise code | layer refitted on bags and self-labelled notes [68] | K=100: chosen (0.001, 1.0, 3) score 0.9684 (1 tied)
+      list 0: 0.0001:0.968 0.001:0.968 0.01:0.968 0.1:0.955 1:0.935 10:0.927 100:0.926 1000:0.925 10000:0.925
+      list 1: 0.1:0.965 0.3:0.967 1:0.968 3:0.966 10:0.963 30:0.963 100:0.962 1000:0.962 10000:0.962 100000:0.962
+      list 2: 1:0.968 3:0.968
+
+Best value at an end of a list (arm, K, which list, value, gain over the next value inwards):
+   ('one answer | layer refitted on bags and self-labelled notes [68]', '5', 1, 100000.0, 0.010763888888888906)
+   ('one answer | layer refitted on bags and self-labelled notes [68]', '100', 2, 1, 0.0015972222222222499)
+   ('layer each | layer refitted on bags and self-labelled notes [68]', '0', 0, 10000.0, 0.0022222222222223476)
+   ('layer each | layer refitted on bags and self-labelled notes [68]', '0', 1, 100000.0, 0.007291666666666807)
+   ('layer each | layer refitted on bags and self-labelled notes [68]', '2', 1, 100000.0, nan)
+   ('layer each | layer refitted on bags and self-labelled notes [68]', '10', 1, 100000.0, nan)
+   ('practise layer | layer refitted on bags and self-labelled notes [68]', '0', 1, 100000.0, nan)
+   ('practise layer | layer refitted on bags and self-labelled notes [68]', '0', 2, 30, 0.00041666666666650976)
+   ('practise layer | layer refitted on bags and self-labelled notes [68]', '2', 1, 100000.0, nan)
+   ('practise layer | layer refitted on bags and self-labelled notes [68]', '5', 1, 100000.0, nan)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '0', 1, 100000.0, nan)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '0', 2, 30, 0.0013194444444444287)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '2', 1, 100000.0, nan)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '2', 2, 30, 0.0013194444444444287)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '5', 1, 100000.0, nan)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '5', 2, 30, 0.0013194444444444287)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '10', 1, 100000.0, nan)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '10', 2, 30, 0.001180555555555518)
+   ('code each | layer refitted on bags and self-labelled notes [68]', '100', 2, 1, 0.0011111111111110628)
+   ('practise code | layer refitted on bags and self-labelled notes [68]', '0', 1, 100000.0, nan)
+   ('practise code | layer refitted on bags and self-labelled notes [68]', '2', 1, 100000.0, nan)
+   ('practise code | layer refitted on bags and self-labelled notes [68]', '5', 1, 100000.0, nan)
+   ('practise code | layer refitted on bags and self-labelled notes [68]', '10', 1, 100000.0, nan)
+written out/s2_chosen_notes.json

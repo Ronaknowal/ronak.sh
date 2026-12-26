@@ -189,3 +189,261 @@ Evidence: `scratchpad/closure/tnp/` — `attack.py`, `round2.py`, `hashes.py`, `
 ## After round 2 (editor)
 
 I hardened the bounds sweep rather than leave the four evasions recorded, since this file is the one other lessons will copy. bound() now registers the sentence WITH its number, and the sweep accepts a bound only when a registered sentence stands within 160 characters of it, so a registered number can no longer carry a different unchecked claim. It also matches decimals with no leading zero, covers "never differs by more than", "stays below", "no worse than" and "to within", and reads TrdLabs.jsx and TrdShared.jsx as well as the page and figures. 41 sentences still check true. (My first attempt shadowed the results dictionary with the loop variable and broke an unrelated assertion; renamed.)
+
+## Re-review on Opus 5.5 (round 1)
+
+26 December 2026, independent closure re-review, done as a fresh round 1. **NOT ACCEPTED: five blocking items.** All of them are about wording, one quoted table and the checker. No number on the page that I recomputed is wrong. Copy `dist-rr-tnp` on port 7747, build started 20:02:33. The 41 files of the ledger row hash as proposed and match the ledger; the newest is 10:46. I edited nothing but this section, made no git write and ran no build. No command was refused. Processor time was about 1.5 minutes (small.sh) plus six browser calls.
+
+### Blocking
+
+1. **A tie is worded as an equality.** Paired 95% intervals from `runs/scores-*.npz` (mean of the five networks, per cart):
+   - Network against the Gaussian process on slopes: +.0018 (−.0045, .0081) at 12, +.0013 (−.0034, .0059) at 24, −.0017 (−.0054, .0021) at 40.
+   - Against logistic regression on slopes: −.0010 (−.0064, .0043) at 24, −.0033 (−.0077, .0011) at 40.
+   - Against the 1,000-rule list on slopes: not settled at any of the five sizes.
+
+   The page calls these "as good" (opening, answer bullet 1, closing table row 3 "as good as our network here") and "level" (section 5, twice; Readiness). Replacements are given under item 2.
+2. **The full list on slopes is softened.** The network minus the full list on slopes is −.0058 (−.0098, −.0017) at 24 and −.0066 (−.0102, −.0031) at 40, so the list leads, settled. At 6 and 12 the difference is not settled. At 3 it is −.0026 with an upper end of −.00003, which the float16 storage cannot separate from zero, so I count it as not settled. The page says "at least as good", "at least level" and "no better than it". Required text:
+   - Opening: "On one of them, once a dozen melons are cut, the race with an ordinary method is not settled, and a plain list of rules is ahead with 24 and 40 melons (not settled with fewer). On the other a plain list is better still."
+   - Section 3: "the list wins on step fields, and on slope fields it is ahead with 24 and 40 melons and not settled with fewer"
+   - Section 5: "There the race between a Gaussian process and the network is not settled, and from 24 melons on the same holds for logistic regression." and "On slopes the race between the short list and the network is not settled at any size; the full list is ahead with 24 and 40 melons (by 0.006 and 0.007)."
+   - Answer bullet 1: "On smooth fields, from twelve melons on, the race with a Gaussian process is not settled, and from 24 on the race with logistic regression is not settled either."
+   - Answer bullet 2: "it is better on steps, even with only 1,000 of the rules; on slopes the full list is ahead with 24 and 40 melons, and the 1,000-rule list is not settled against the network."
+   - Closing table, row 1: "it is the exact share; here it beat the network on steps, and on slopes with 24 and 40 rows (fewer: not settled)". Row 3: "against our network here not settled, and nothing to train beforehand".
+   - Readiness: "not settled against a Gaussian process and logistic regression on smooth fields with enough rows; behind the full list of rules on step fields, and on smooth fields with 24 and 40 rows".
+   - Change the checker sentences to match. The "level" test `abs(a) < b` stays, under the new words.
+3. **The quoted TNP table leaves out the winner of its own warning column.** I looked at a picture of Table 1 at arxiv.org/html/2207.04179v2 (`tnp-table-0.png`). The table also has NP (0.27 / 0.07 / −1.15) and BNP (0.38 / 0.18 / **−0.96**, bold in the paper as the best periodic score). The printed rows are right (TNP-D, ND, A, CNP, and BANP as "best of three with attention"; five seeds). But the sentence "on repeating curves … the simplest one is ahead of all three" hides that every neural process without attention is ahead, and that the best of them is BNP. Required:
+   - Add this row after CNP: `['neural processes without attention: best of three (CNP, NP, BNP), column by column', 'apart or together', '0.38', '0.18', '−0.96']`.
+   - Change the sentence to: "on repeating curves, which none of them had practised on, every neural process without attention is ahead of all three, the best of them at −0.96."
+   - Rename the column "Version" to "Variant". In practice 7, change "This is the version that goes one after another" to "This is the variant that goes one after another".
+4. **The slopes-only interval is misprinted as touching zero.** Slopes-only networks minus the Gaussian process on steps:
+   - 12 melons: −.0035 (−.0107, .0037), not settled.
+   - 24 melons: −.0050 (−.0097, −.0002), settled.
+   - 40 melons: −.0037 (−.0069, −.0004), settled.
+
+   The page prints "(−0.007 to 0.000)" and "not ahead", so a reader sees a tie where the Gaussian process leads. Required: "these networks are <strong>not ahead</strong> of the Gaussian process, and from 24 melons on they are behind it: by 0.003 with 12 melons (interval −0.011 to 0.004, not settled), and by 0.005 and 0.004 with 24 and 40 (intervals −0.010 to −0.0002 and −0.0069 to −0.0004)". Update the `says` line to match.
+5. **`check_claims.py` leaves hand numbers unchecked.** I patched copies of the page in memory (`mutate.py`, `mutate.out`). Each of these changes still gets "41 sentences checked, all true":
+   - 78.4% → 78.5%
+   - 600,320 → 600,420
+   - 0.783 → 0.785
+   - after six 0.894 → 0.899
+   - −0.599 → −0.590
+   - 0.573 → 0.575
+   - 6/7 = 0.857 → 0.867
+   - 320,000 carts → 420,000
+   - TNP-A 1.63 → 1.73
+
+   The numbers it does check are tied to their sentences: six other mutations are refused. Its comparison sentences "better on slopes by 0.008 and 0.011", "0.015 / 0.013 / 0.003", "ahead of them by 0.009", "by 0.023 and 0.015" and "it stays" test the size of the difference but not that it is settled. All of them are settled (lower ends .0035, .0080; .0103, .0077, .0003; −.0047; .0147, .0073; .0105, .0134). Required:
+   - Add `says` lines that compute the hand numbers of sections 2 and 4 and the deeper part (exact Bayes, the log scores, together/apart, the 3:1 and blank-row shares, 0.2 and 0.714).
+   - Read 600,320, 78.4% and 320,000 from the programs' output and settings.
+   - Add the interval condition to every "ahead/behind/better/stays" sentence.
+   - Check quoted table figures against a stored transcription of the paper's table.
+
+### Minors (exact text where relevant)
+
+1. Section 6 says "one of our five networks, running in your browser". It is the seed-11 network with weights rounded to one byte, within .007. Write: "a copy of one of our five networks, with its weights rounded to one byte each (forecasts within 0.007 of the original), running in your browser".
+2. Real tables: "the Gaussian process is level with them or a little ahead (by 0.002 to 0.013 …)". It is ahead on all four tables on average, and three sets of cuts settle nothing. Write: "the Gaussian process is a little ahead on the average of the three sets on all four tables (by 0.002 to 0.013); three sets are too few to settle it".
+3. The credit-study figures (0.7644 against CatBoost 0.7496; first TabPFN 0.7031, among the weakest) are right. I looked at Table B.1 at arxiv.org/html/2605.18147 (`credit-table-0.png`). But the reference says "section 5.1". Write "section 5.1 and Table B.1".
+4. Some drawings have no y-axis name inside the drawing:
+   - the two score panels of the home figure and the ring figure: add "average log score";
+   - the wrong-list figure: add "average log score per melon";
+   - the cart figure names its vertical axis only in the text below: add "large patch" at the top and "small patch" at the bottom.
+   - The four maps of lab 3 name no axes ("knock →", "patch ↑").
+5. Practice 7 asks for what the deeper part of section 5 already teaches (one after another, TNP-A seeing earlier answers, dependence on order). It is not a numeric leak, but it is recall rather than transfer. Suggested: ask instead what goes wrong when a guessed answer that is wrong is fed back.
+6. Lab 2 leaves an empty band of about 100 px between the attention bars and the "answer" row at 1280/16 and 390/32. It looks like space kept free for rows that are hidden.
+7. `wrong_list.stdout.txt` contains 0.355 as a score; this is a coincidence with practice 1. `practice.py` holds the answers of practices 1, 2 and 5 (already recorded).
+
+### What holds (my own runs)
+
+- **Every printed comparison, from the raw scores** (`recompute.py`, `recompute.out`):
+  - On steps the network leads the Gaussian process at every size (12: .0275, interval .0205 to .0344; 40: .0335, .0286 to .0384) and the five processes (.0204, .0154), both settled.
+  - The worst of the five networks beats every fitted method at all five sizes.
+  - The lists beat the network on steps at all sizes, settled.
+  - Rings: −.5536 / −.5228 / −.4887 at 40, Gaussian process and near neighbours ahead at all sizes, settled. Rings among the carts give −.429, ahead of both everywhere, settled.
+  - Gaps to the network's own program: steps at most .02919, slopes .00665, rings .0722 ≤ the printed .08.
+  - The cost of adding rings, the slopes-only gains and the 3/6-melon leads are all settled.
+- **Hand numbers** recomputed: .7833, .8426, .8942, −.599 / −.523 / −.581, .573 / .057 / .010, .75 / .857 / .947, .2 / .714. Practices 1 (.605), 2 and 5 (.339 / .661) solved.
+- **Ledger**: 41 / 41 hashes match the proposal and the ledger row. `check_claims.py` passes 41 on its own and fails when a checked sentence is changed. The CSS braces balance (47 / 47). `find-jsx-comma-text` is silent. There are no JSX line-break run-ons.
+- **Shipped files**: no local path, user name or process word in the code folder, logs, npz names or lesson components. "Version" appears on the page only as product releases, apart from item 3. No green or olive: the map hues are 40–42°, amber.
+- **Browser** (looked at, one size per call):
+  - 390/32: no sideways scroll, smallest label 14.77 px, no label outside its drawing; the only line-over-label hit is the "?" inside its own ring.
+  - 768/32: smallest label 28.8 px, same result.
+  - 1280/16: same result.
+  - No console errors at any size.
+  - Lab sweep at 390/32: 159 states, no practice number, no error, controls at most 363 px from what they change.
+- **Sources**: Table 1 of Nguyen & Grover and Table B.1 of the credit study, each checked on a picture of the table.
+- **Borders**: In-Context Learning, Conditional Neural Processes and Task Vectors are linked or absent, with no overlap taught.
+
+### Not checked
+
+- TabPFN sources other than the credit study; Müller 2022/2025 and Nagler (taken from round 1).
+- The 768 and 1280 lab sweeps state by state.
+- Program reruns: only `check_claims.py` was run.
+
+Evidence: `scratchpad/closure/rr-tnp/`: `recompute.py` / `.out`, `mutate.py` / `.out`, `layout.cjs` with `w390-32`, `w768-32` and `w1280-16` (JSON and pictures, `sheet768.png`, `sheet1280.png`), `sweep2.cjs` with `sweep390-32.json`, `source.cjs` with `tnp-table-0.png` and `credit-table-0.png`.
+
+## Corrections (re-review round 1)
+
+26 December 2026, repair author. Every number below was first checked against the saved runs (the reviewer's `recompute.out` and my own recomputation inside `check_claims.py`, from `runs/scores-*.npz`). No reviewer number was wrong. No training run; processor time about 0.5 minutes through small.sh (checker runs, `practice.py`) plus one 10-second `check_model.py` run through heavy.sh (it imports PyTorch, so it does not belong in small.sh) to confirm the byte-rounding figure of minor 1. Built `dist-tnp-fix` on port 7752 (5.5 s, 448 MB), three browser calls, server stopped by its pid, dist deleted. No git write.
+
+### Blocking
+
+1. **Ties.** "as good", "level", "at least as good/level" and "no better than it" are gone from the opening, section 3, section 5 (both sentences), answer bullets 1 and 2, closing-table rows 1 and 3 and Readiness, replaced by the reviewer's words: "not settled", with logistic regression from 24 melons (it is ahead of logistic regression, settled, at 12: +.015, .0036 to .0264). The answer's lead sentence also said "about as well as if it had been fitted to it, sometimes better"; it now reads "compete with methods fitted to it: ahead of them on some fields, not settled against them on others, behind on fields that nobody made up".
+2. **The full list on slopes.** The reviewer's text is in the opening, section 3, section 5 ("by 0.006 and 0.007": −.0058 and −.0066), answer bullet 2, closing-table row 1 and Readiness. The 3-melon interval (−.0053, −.00003) is counted as not settled, and the checker states the rule: scores are stored as float16, so an interval end closer to zero than 0.0001 is not clear of zero (`RES`). The same rule is applied to every "settled" claim, and all of them clear it (the closest is the slopes-only network behind the Gaussian process at 24, upper end −.0002).
+3. **Quoted TNP table.** Checked against `tnp-table-0.png` only. Row added after CNP (NP/BNP best of three: 0.38 / 0.18 / −0.96, columnwise maximum of CNP, NP, BNP); the sentence now says every neural process without attention is ahead of all three, the best at −0.96; column "Version" → "Variant"; the caption names the added rows. The reference line "section 3 for the three versions" also said "versions" of the TNP variants: now "variants". Practice 7 was rewritten (minor 5), so its "version" sentence is gone.
+4. **Slopes-only interval.** Section 5 now has the reviewer's sentence: behind by 0.003 at 12 (−0.011 to 0.004, not settled), by 0.005 and 0.004 at 24 and 40 (−0.010 to −0.0002 and −0.0069 to −0.0004). The checker sentence was updated with the intervals and the settled/not-settled conditions.
+5. **`check_claims.py`.** It now checks 84 sentences (was 41). Added:
+   - computed checks for section 2: the three-kind table against `carts.tiny_table()`, the three weights in the equation, "Together 0.6", 0.783, 0.843, 0.894, the log scores −0.599 / −0.581 / −0.523 (also the drawing's label), and the exact column of `small_reader.stdout.txt`;
+   - section 4 by hand: 3/4 and 1/4 → 0.5 in both orders, 0.2 and 0.714 with place numbers, 0.783 / 0.894, 3/4, 6/7 = 0.857, 18/19 = 0.947;
+   - the deeper part of section 5: 0.783³ = 0.481, 0.573, 0.057 and 0.010 from the small program, and the chain 0.7833 × 0.8426 × 0.8679 in `together.stdout.txt`;
+   - 600,320 and 78.4% parsed from `count_carts.stdout.txt` (which the checker regenerates by rerunning `count_carts.py`), "a million" from the same output; 320,000 = 64 carts per step (parsed from `train.py`) × 5,000 steps (the last step in `runs/log-finals.txt`); "0 to 40" from `sizes.integers(0, 41)`; "the last 500 steps"; "30 settings" from `runs/tuning-rivals.json`; 400 carts from the score array;
+   - paired 95% intervals recomputed from the raw per-cart scores, cross-checked against every interval in `results.json`, and a settled/not-settled condition on every ahead / behind / better / beats / stays / passes / worse sentence (including "but it stays", "(−0.580, a little worse even)", "ahead of them by 0.009", "0.015 / 0.013 / 0.003", "sharp cuts: there our network was ahead", "on rings both beat…", "It beats the fitted methods on step fields");
+   - the quoted table against a stored transcription of Table 1 (all nine rows), including the two best-of-three rows, the heading "Variant", and the two sentences that read the table;
+   - a plain NumPy re-implementation of the page's `readTable`, checked against the page's own JavaScript (within 1e-4), to bound minor 1's "within 0.007".
+
+   `check_claims_mutations.py` (in this folder) runs the checker on altered copies in memory: all nine of the reviewer's mutations are caught, and so are twelve further page mutations (an equation weight, 0.714, 18/19, 0.057, a quoted-table figure, a dropped table row, "Variant" → "Version", an interval end, "by 0.006", "within 0.007", "0 to 40", "30 settings") and seven data mutations with the page unchanged (an interval made to include zero or exclude it in six comparisons, and one stored table figure). 28 of 28 caught; the unaltered page passes.
+
+### Minors
+
+1. Section 6 now says "a copy of one of our five networks, with its weights rounded to one byte each (forecasts within 0.007 of the network with full weights), running in your browser". I wrote "of the network with full weights" instead of "of the original", because "original" is on the list of process words. The figure is tight: on the checker's 15 tables the largest difference is 0.00686 (my NumPy port and `check_model.py` with PyTorch agree on 0.006857), not 0.0047 as round 1 recorded. 0.007 holds unrounded, and `bound()` registers it with no tolerance.
+2. Real tables: the reviewer's sentence; the checker now also requires the Gaussian process to be ahead on average on all four tables.
+3. Reference: "section 5.1 and Table B.1".
+4. Axis names inside the drawings: "average log score" under the title of the two home panels and the ring figure, "average log score per melon" in the wrong-list figure, "small patch" and "large patch" read upwards along the left edge of the cart figure, and "knock →, patch ↑" under each of the four maps of lab 3 (its label for screen readers names both directions too).
+5. Practice 7 is now a transfer task with numbers: plum trees of two kinds (six in ten ripe with 0.85, the others 0.2); a careless reader rounds its first forecast (0.59) to "ripe", writes it in and says 0.762 for the second; with the true "not ripe" it should have said 0.343; the solution explains how a correct one-after-another forecast uses each written-in answer only as a weighted branch (0.59 × 0.762 ≈ 0.4495 = 0.6 · 0.85² + 0.4 · 0.2²). The practice note now says tasks 1, 2, 5 and 7 need paper. Leak check: 0.590, 0.762 and 0.343 appear nowhere in the body, drawings, labs (`check_leaks.mjs`, 5,485 states; browser sweep, 159 states) or program outputs.
+6. Lab 2's drawing now ends one row below the last attention row: its height follows the number of rows, so the empty band is gone at 1280/16 and 390/32 (looked at).
+7. Practice 1 now uses 0.3 instead of 0.25 (weights 0.0512 and 0.0378, shares 0.575 / 0.425, answer 0.588), so 0.355 no longer coincides with `wrong_list.stdout.txt`; `practice.py` was rerun and `practice.stdout.txt` rewritten from its output. It still computes the answers of tasks 1, 2 and 5, as recorded before; task 7 is not in it. One remaining coincidence: the saved forecasts of the small blank-row networks with zero melons contain 0.588; that row is not shown on the page.
+
+### Checks after the changes
+
+- `check_claims.py`: 84 sentences, all true. `check_leaks.mjs`: 0 leaks. `find-jsx-comma-text`: silent. No JSX line-break run-ons. Process words: only "version" for TabPFN releases.
+- Browser (one size per call): 390/32 page width 390, smallest label 14.77 px, nothing outside its drawing, the only line-over-label hit is the "?" inside its own ring, no console error; lab sweep at 390/32: 159 states, no practice number, worst control gap 363 px; 1280/16 the same, smallest label 14.4 px. Looked at the cart figure, lab 2, the home, ring and wrong-list figures, lab 3 and the TNP table.
+- `npm run check:content` passed.
+
+Evidence: this folder's `check_claims.py`, `check_claims_mutations.py`, `check_leaks.mjs`; browser results and pictures in the repair author's scratchpad `br-tnp/out/` (`w390-32.json`, `w1280-16.json`, `sweep390-32.json`, `w390-32-n0/n5/n7/n10/n11/n13.png`, `w1280-16-n5/n9/n10.png`).
+
+`ledger-row-proposal.json`: revision 2, the current ledger row kept unchanged in `previousRevisions`; six files changed (page, three lesson components, `practice.py`, `practice.stdout.txt`).
+
+## Re-review recheck (round 2)
+
+26 December 2026, the same re-reviewer. **NOT ACCEPTED: one blocking item, and it is new text.** All five round-1 items are closed and the seven minors are done. Review copy on port 7756, build started 20:36:48; the newest source is 20:30:27. All 41 files in `row/content/files` of the revision-2 proposal hash as proposed. I appended only this section, made no git write, ran no build and stopped no process. Processor time was about 0.5 minutes, plus three browser calls.
+
+### Blocking
+
+1. **"Forecasts within 0.007 of the network with full weights" (section 6) is false in general.** The checker and `check_model.py` test it on only 15 tables, where the largest difference is 0.00686. I used the checker's own NumPy `forward` (`bytebound.py`), the shipped one-byte weights and the full seed-11 weights from `weights-finals.npz`. On fresh tables of each kind, with 1, 6, 12, 24 and 40 known rows and 30 asked points each:
+   - 120 tables: largest difference 0.017.
+   - 600 tables: largest difference 0.0259 (steps 0.0218, slopes 0.0259, rings 0.0163). 22% of tables exceed 0.007.
+
+   The lab's "another field" button reaches such tables. Required:
+   - Page: "a copy of one of our five networks, with its weights rounded to one byte each (on 600 test tables its forecasts differ from those of the network with full weights by at most 0.026, on most of them by less than 0.007), running in your browser". Use the author's own figure from a run of at least 600 seeded tables.
+   - `check_claims.py`: run `bound()` over those tables.
+   - `check_model.py`: change its limit to match.
+   - `data-provenance.md`: change "On 15 test carts … at most 0.007" in the same way.
+
+### Round-1 items: all closed
+
+1. **Ties.**
+   - "as good", "level", "at least as good" and "no better than it" are gone. The opening, section 3, both section-5 sentences, answer bullets 1 and 2, closing-table rows 1 and 3 and Readiness now say "not settled", with logistic regression from 24 melons.
+   - The interval at 12 melons, +.015 (.0036 to .0264), is settled, so "from 24" is right.
+   - The new lead sentence of the answer ("compete with methods fitted to it: ahead of them on some fields, not settled against them on others, behind on fields that nobody made up") matches my `recompute.out` and answers the opening question.
+2. **The full list on slopes.** It is ahead at 24 and 40 (by 0.006 and 0.007) and not settled with fewer melons, everywhere the rival is named.
+3. **TNP table.** The NP/BNP best-of-three row (0.38 / 0.18 / −0.96) matches my picture of Table 1. The sentence says every neural process without attention is ahead. The column is now "Variant", and the reference says "variants".
+4. **Slopes-only interval.** The sentence prints −0.010 to −0.0002 and −0.0069 to −0.0004, which agree with my figures (−.0097 / −.0002 and −.0069 / −.0004).
+5. **Checker.**
+   - `check_claims.py`: 84 sentences, all true.
+   - `check_claims_mutations.py <folder>`: 28 of 28 changes caught. Its usage line needs the folder argument.
+   - My own `mutate.py`: all 14 page mutations whose pattern still exists are refused, including all nine hand numbers that passed in round 1.
+   - Intervals are recomputed from the raw per-cart scores, and every ahead / behind / better / stays / passes sentence carries a settled condition.
+
+### Questions put to me
+
+- **The float16 rule** (an interval end within 0.0001 of zero is not counted as settled) is defensible, and conservative:
+  - Rounding to nearest float16 is unbiased. Spacing is about 2.4e-4 to 4.9e-4 for scores between −0.25 and −1, so a 400-cart mean moves by about 1e-5, well under 1e-4.
+  - It decides only the 3-melon slope case (upper end −0.00003). The page there just says "not settled with fewer", which needs no explanation. The rule stands in the checker (`RES`).
+  - Minor: add one clause to the "Intervals" bullet of `data-provenance.md`: "An interval end closer to zero than 0.0001 is not counted as clear of zero, because the per-cart scores are stored as 16-bit numbers."
+- **Byte bound**: see blocking item 1.
+- **Practice 1** (0.3): weights 0.0512 and 0.0378, total 0.089; shares 0.575 / 0.425; next one good 0.5876 → 0.588. Correct. `practice.py` reproduces `practice.stdout.txt` exactly.
+- **Practice 7** (plums):
+  - First plum: 0.59, so the guess is "ripe".
+  - Second, after a written-in ripe plum: 0.4495 / 0.59 = 0.762.
+  - Right forecast after a plum that is not ripe: 0.1405 / 0.41 = 0.343.
+  - The difference, 0.419, is "more than 0.4". The joint chances 0.4495 and 0.1405 are correct.
+  - It is now a transfer task, and it does not repeat the deeper part.
+- **Leak check**:
+  - 0.588, 0.575, 0.425, 0.0378, 0.59, 0.762, 0.343, 0.4495 and 0.1405 appear nowhere in the body before the practice section, in any drawing label or in any shown output. The only hit, 0.575 in `TrdFigures.jsx`, is an axis limit that is never displayed.
+  - Lab sweep at 390/32 with these numbers as leak strings: 159 states, no leak, no error, worst control gap 363 px.
+  - `practice.stdout.txt` contains the practice-1 answers, as recorded before.
+- **Axis names (looked at, 390/32 and 1280/16)**:
+  - "large patch" and "small patch" run up the left edge of the cart figure.
+  - "average log score" appears under the titles of the home and ring panels, and "average log score per melon" in the wrong-list figure.
+  - "knock →, patch ↑" stands under each of the four maps of lab 3.
+  - None of them is clipped or crossed by a line; the only overlap hit is the "?" inside its own ring.
+  - Lab 2 no longer has the empty band.
+  - Layout at 390/32 and 1280/16: page width exact, smallest label 14.77 and 14.4 px, nothing outside its drawing, no console errors.
+
+### Minors
+
+1. The `data-provenance.md` clause on the float16 rule (exact text above).
+2. Since the cart figure now names its vertical axis, its line "Higher in the picture means a larger yellow patch." repeats the drawing. It may stay; it does no harm.
+
+### Not checked
+
+- The 768-pixel width this round.
+- Lab sweep at 1280/16.
+- Sources other than the TNP and credit-study tables.
+
+Evidence: `scratchpad/closure/rr-tnp/`:
+- `bytebound.py`
+- `mutate.py`
+- `r2-w390-32.json` with its pictures and `r2-sheet390.png`
+- `r2-w1280-16.json` with `r2-sheet1280.png`
+- `r2-sweep390-32.json`
+
+## Corrections (re-review round 2)
+
+26 December 2026, repair author. No training run. Processor time about 0.5 minutes through small.sh (the 600-table run took 5.2 processor seconds; checker and mutation runs), plus one `check_model.py` run through heavy.sh.
+
+### Blocking
+
+1. **The one-byte bound.** The reviewer is right: 0.007 held only on the 15 tables. My own run used the checker's NumPy `forward` on 600 fresh tables, seeded 2027: steps, slopes and rings; 1, 6, 12, 24 and 40 known rows; 40 tables in each cell; 30 asked points each. The largest difference was 0.0314 (steps 0.0314, slopes 0.0178, rings 0.0148), and 23.8% of the tables exceed 0.007. My largest difference is higher than the reviewer's 0.0259 on other seeds, so I print my own figure, rounded up so that it still bounds the unrounded value.
+   - Page (section 6), in the reviewer's sentence shape: "with its weights rounded to one byte each (on 600 test tables its forecasts differ from those of the network with full weights by at most 0.032, on most of them by less than 0.007), running in your browser".
+   - `check_claims.py`:
+     - `byte_gaps(2027, 40)` runs the 600 tables.
+     - `bound("by at most 0.032, on most of them", "0.032", ...)` checks the bound unrounded, with no tolerance.
+     - "on most of them by less than 0.007" is checked as a share (76.2% below 0.007).
+     - The 15-table comparison stays, as a test that the NumPy port matches the page's JavaScript.
+     - The final line now prints the 600-table figures.
+   - `check_model.py`: limit .032 (it still measures 0.006857 on its 15 tables).
+   - `data-provenance.md`: "On 600 test tables (steps, slopes and rings, 1 to 40 known rows, 30 asked points each) its forecasts differ from those of the full network by at most 0.032, on most of them by less than 0.007."
+
+### Minors
+
+1. The float16 clause was added to the "Intervals" bullet of `data-provenance.md`, in the reviewer's words.
+2. "Higher in the picture means a larger yellow patch." stays; the reviewer said it does no harm.
+
+### Checks
+
+- `check_claims.py`: 86 sentences, all true. The largest difference is 0.0314 on 600 tables, 23.8% above 0.007.
+- `check_claims_mutations.py <folder>`: 29 of 29 caught; the unaltered page passes. Two mutations were added or changed: "at most 0.032" → "0.022", and "less than 0.007" → "0.003". The harness computes the 600 tables once and reuses them for the altered copies.
+- Build `dist-tnp-fix` on 7752 (4.5 s, 462 MB). One browser call at 390/32: the root font is 32 px, the page is 390 px wide, there are no console errors, and the new sentence renders whole. The server was stopped by its pid, the port is free, and the dist is deleted.
+- `npm run check:content` passed.
+- `ledger-row-proposal.json` was regenerated. It is still revision 2, with the current ledger row unchanged in `previousRevisions`. `data-provenance.md` is now among the changed files.
+
+## Re-review recheck (round 3)
+
+26 December 2026, the same re-reviewer. **ACCEPT.** The round-2 item is fixed. I read the page source and ran no browser.
+
+- **Section 6** now says: "on 600 test tables its forecasts differ from those of the network with full weights by at most 0.032, on most of them by less than 0.007". I reran my `bytebound.py` on 600 tables for each set of seeds:
+
+  | Seeds | Largest difference | Share of tables above 0.007 |
+  | --- | --- | --- |
+  | 6001 and 6002 | 0.0259 | 21.7% |
+  | 5001 and 5002 | 0.0177 | 20.8% |
+  | 2027 (the author's) | 0.03138 | 23.8% |
+
+  The sentence holds on all three sets. My seed-2027 run reproduces the author's 0.0314.
+- **`check_claims.py`:** 86 sentences, all true. The figure 0.032 goes through `bound()`, which compares the unrounded maximum and allows no tolerance (`max(values) <= float(printed)`). "On most of them" is checked as a share above one half (0.762) on the same 600 tables. The old 15-table check is kept only as a test of the re-implementation (< .007). `check_model.py` uses the limit .032.
+- **`data-provenance.md`:**
+  - The network line now says "On 600 test tables (steps, slopes and rings, 1 to 40 known rows, 30 asked points each) … at most 0.032, on most of them by less than 0.007".
+  - The "Intervals" bullet now has the float16 clause, word for word as I asked.
+- **Ledger proposal:** revision 2; all 41 files hash as proposed.
+
+Processor time about 0.3 minutes through small.sh. I edited nothing else.

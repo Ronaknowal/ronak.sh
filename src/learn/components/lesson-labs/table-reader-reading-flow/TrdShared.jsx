@@ -70,6 +70,11 @@ export function T({ x, y, a = 'middle', c = ink.neutral, b = false, children }) 
   const k = useScale();
   return <text x={k(x)} y={k(y)} textAnchor={a} style={{ fill: c, fontWeight: b ? 700 : undefined }}>{children}</text>;
 }
+/** A label that reads upwards; (x, y) is the start of its baseline when a="start". */
+export function Tv({ x, y, a = 'middle', c = ink.neutral, children }) {
+  const k = useScale();
+  return <text x={0} y={0} transform={`translate(${k(x)} ${k(y)}) rotate(-90)`} textAnchor={a} style={{ fill: c }}>{children}</text>;
+}
 /** A label kept inside [lo, hi] (units): its width is estimated from the monospace advance. */
 export function Tc({ x, y, a = 'middle', c, b, lo = 2, hi, children }) {
   const w = String(children).length * 6.2;

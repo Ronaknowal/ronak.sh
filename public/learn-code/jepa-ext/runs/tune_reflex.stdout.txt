@@ -1,0 +1,11 @@
+draught  seed 901: best random setting [ 3.63  8.22  0.37 -3.87] misses 0.2125; polished [ 3.17  9.21  0.31 -4.61] misses 0.1992; inside the ranges: True
+draught  seed 902: best random setting [ 3.86 14.44  1.6  -6.86] misses 0.2152; polished [ 3.86 14.44  1.6  -6.86] misses 0.2132; inside the ranges: True
+draught  seed 903: best random setting [ 5.46 13.51  1.59 -7.82] misses 0.2068; polished [ 5.53 13.39  1.61 -7.75] misses 0.1993; inside the ranges: True
+draught  seed 904: best random setting [ 3.12 10.41  0.93 -5.16] misses 0.2054; polished [ 3.2  10.23  0.8  -5.28] misses 0.2006; inside the ranges: True
+draught  dials for the final runs (medians): [ 3.534 11.813  1.2   -6.07 ]
+calm     seed 901: best random setting [ 3.1  11.25  2.22 -6.57] misses 0.0038; polished [ 2.95 10.41  1.91 -6.03] misses 0.0020; inside the ranges: True
+calm     seed 902: best random setting [ 2.54  5.16  0.32 -2.24] misses 0.0402; polished [ 1.91  6.33  1.15 -3.21] misses 0.0000; inside the ranges: True
+calm     seed 903: best random setting [ 3.44  8.83  1.81 -5.66] misses 0.0228; polished [ 3.23 10.4   1.46 -6.03] misses 0.0023; inside the ranges: True
+calm     seed 904: best random setting [ 3.12 10.41  0.93 -5.16] misses 0.0166; polished [ 3.26  9.36  0.96 -5.4 ] misses 0.0025; inside the ranges: True
+calm     dials for the final runs (medians): [ 3.089  9.881  1.307 -5.714]
+processor seconds 10.1

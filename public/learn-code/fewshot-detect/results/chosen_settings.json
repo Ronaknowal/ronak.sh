@@ -1,0 +1,8 @@
+{
+ "last layer": "plain decay 0.01, 1000 steps",
+ "all layers": "rate 0.003, 1000 steps",
+ "templates": "square + 8 turned copies, wider, beta 640, nothing at 0.8",
+ "nearest example": "tau 3, nothing at 0.125",
+ "episodic class mean": "tau 3, nothing at 1",
+ "class mean": "tau 3, nothing at 1"
+}

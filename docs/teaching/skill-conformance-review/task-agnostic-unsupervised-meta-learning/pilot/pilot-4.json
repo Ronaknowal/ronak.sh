@@ -1,0 +1,427 @@
+{
+ "raw readings": [
+  0.31296,
+  0.35604,
+  0.75232
+ ],
+ "whitened 10, power 1": [
+  0.58872,
+  0.50104,
+  0.54228
+ ],
+ "whitened 10, power 1.5": [
+  0.64672,
+  0.51044,
+  0.46968
+ ],
+ "copies (stain), formula, dial 0": [
+  0.65408,
+  0.67528,
+  0.213
+ ],
+ "copies (stain), formula, dial 0.1": [
+  0.68444,
+  0.7026,
+  0.23732
+ ],
+ "300 named pots, formula, dial 0 keep 10 power 1": [
+  0.91292,
+  0.86784,
+  0.28132
+ ],
+ "300 named pots, formula, dial 0 keep 10 power 2": [
+  0.927,
+  0.93012,
+  0.20512
+ ],
+ "300 named pots, formula, dial 0 keep 10 power 4": [
+  0.87428,
+  0.88652,
+  0.19656
+ ],
+ "300 named pots, formula, dial 0 keep 8 power 1": [
+  0.92016,
+  0.8762,
+  0.27104
+ ],
+ "300 named pots, formula, dial 0 keep 7 power 1": [
+  0.92404,
+  0.92476,
+  0.21688
+ ],
+ "300 named pots, formula, dial 0 keep 6 power 1": [
+  0.92736,
+  0.92832,
+  0.20904
+ ],
+ "300 named pots, formula, dial 0 keep 5 power 1": [
+  0.93392,
+  0.93908,
+  0.19516
+ ],
+ "300 named pots, formula, dial 0 keep 4 power 1": [
+  0.9074,
+  0.9156,
+  0.19504
+ ],
+ "300 named pots, formula, dial 0.03 keep 6 power 1": [
+  0.9238,
+  0.92296,
+  0.21284
+ ],
+ "300 named pots, formula, dial 0.03 keep 5 power 1": [
+  0.93356,
+  0.9384,
+  0.19672
+ ],
+ "300 named pots, formula, dial 0 keep 6 power 2": [
+  0.92748,
+  0.93268,
+  0.19604
+ ],
+ "300 named pots, formula, dial 0 keep 5 power 2": [
+  0.9278,
+  0.93244,
+  0.19448
+ ],
+ "strongest 2 dropped, next 8 whitened": [
+  0.659,
+  0.52164,
+  0.4326
+ ],
+ "2 strongest directions, unscaled": [
+  0.22032,
+  0.20584,
+  0.76672
+ ],
+ "3 strongest directions, unscaled": [
+  0.23488,
+  0.23876,
+  0.74036
+ ],
+ "4 strongest directions, unscaled": [
+  0.24152,
+  0.24392,
+  0.72328
+ ],
+ "same group: same pot, same patch": [
+  0.00280905737805027,
+  0.7227826766652825
+ ],
+ "6 groups as what to ignore, dial 0.03": [
+  0.72696,
+  0.70532,
+  0.25672
+ ],
+ "6 groups as what to ignore, dial 0.1": [
+  0.72208,
+  0.65208,
+  0.32484
+ ],
+ "6 groups as what to ignore, dial 0 keep 7": [
+  0.68744,
+  0.68084,
+  0.20348
+ ],
+ "6 groups as what to ignore, dial 0.01 keep 7": [
+  0.72504,
+  0.72588,
+  0.20404
+ ],
+ "6 groups as what to ignore, dial 0.03 keep 7": [
+  0.72896,
+  0.72748,
+  0.20624
+ ],
+ "6 groups as what to ignore, dial 0.03 keep 8": [
+  0.72752,
+  0.70616,
+  0.25236
+ ],
+ "12 groups as what to ignore, dial .1": [
+  0.75436,
+  0.68004,
+  0.32212
+ ],
+ "patch known, ignored, dial .03": [
+  0.71064,
+  0.71612,
+  0.22176
+ ],
+ "copies (stain), formula, dial 0 keep 10": [
+  0.65408,
+  0.67528,
+  0.213
+ ],
+ "copies (stain), formula, dial 0 keep 7": [
+  0.65756,
+  0.676,
+  0.19604
+ ],
+ "copies (stain), formula, dial 0 keep 5": [
+  0.592,
+  0.61668,
+  0.19352
+ ],
+ "copies (stain), formula, dial 0.1 keep 7": [
+  0.69392,
+  0.71004,
+  0.19796
+ ],
+ "copies (stain, part), formula, dial 0.01 keep 10": [
+  0.91276,
+  0.92724,
+  0.2278
+ ],
+ "copies (stain, part), formula, dial 0.01 keep 6": [
+  0.91864,
+  0.93796,
+  0.20116
+ ],
+ "copies (stain, part), formula, dial 0 keep 5": [
+  0.93268,
+  0.93888,
+  0.19472
+ ],
+ "copies (stain, part), formula, dial 0.01 keep 5": [
+  0.93292,
+  0.93856,
+  0.19464
+ ],
+ "copies (stain told as .5), formula, dial 0.1": [
+  0.54548,
+  0.549,
+  0.49204
+ ],
+ "copies (stain told as .5), formula, dial 0.3": [
+  0.57444,
+  0.53504,
+  0.50936
+ ],
+ "copies (stain told as .5), formula, dial 1": [
+  0.58528,
+  0.51784,
+  0.52764
+ ],
+ "1 named pots alone .03 mean": [
+  0.7469700000000001,
+  0.68794,
+  0.311285
+ ],
+ "1 named pots alone .03 worst": [
+  0.67884,
+  0.56988,
+  0.2546
+ ],
+ "1 named pots + copies .1 mean": [
+  0.8309200000000001,
+  0.846115,
+  0.24535500000000002
+ ],
+ "1 named pots + copies .1 worst": [
+  0.7926,
+  0.80708,
+  0.23816
+ ],
+ "1 named pots + patches ignored .1 mean": [
+  0.85345,
+  0.858035,
+  0.20611000000000002
+ ],
+ "1 named pots + patches ignored .1 worst": [
+  0.81684,
+  0.82156,
+  0.20412
+ ],
+ "1 named pots alone .03 keep 5 mean": [
+  0.7277999999999999,
+  0.679765,
+  0.28624
+ ],
+ "1 named pots alone .03 keep 5 worst": [
+  0.6466,
+  0.54752,
+  0.22636
+ ],
+ "5 named pots alone .03 mean": [
+  0.8705249999999999,
+  0.8100149999999999,
+  0.30415
+ ],
+ "5 named pots alone .03 worst": [
+  0.85432,
+  0.77956,
+  0.2892
+ ],
+ "5 named pots + copies .1 mean": [
+  0.8652899999999999,
+  0.87205,
+  0.2516
+ ],
+ "5 named pots + copies .1 worst": [
+  0.85532,
+  0.86112,
+  0.24404
+ ],
+ "5 named pots + patches ignored .1 mean": [
+  0.8885599999999999,
+  0.8923350000000001,
+  0.20780500000000002
+ ],
+ "5 named pots + patches ignored .1 worst": [
+  0.87916,
+  0.88232,
+  0.20588
+ ],
+ "5 named pots alone .03 keep 5 mean": [
+  0.89256,
+  0.882605,
+  0.21393500000000004
+ ],
+ "5 named pots alone .03 keep 5 worst": [
+  0.84872,
+  0.84068,
+  0.20396
+ ],
+ "6 groups as classes, cards, rate .003": [
+  0.22704,
+  0.22444,
+  0.9252
+ ],
+ "copies (stain), cards, rate .003": [
+  0.72512,
+  0.74568,
+  0.2464
+ ],
+ "copies (stain told as .5), cards, rate .003": [
+  0.46744,
+  0.52812,
+  0.53616
+ ],
+ "copies (stain, part), cards, rate .003": [
+  0.88892,
+  0.90964,
+  0.24956
+ ],
+ "300 named pots, cards, rate .003": [
+  0.9324,
+  0.93232,
+  0.20752
+ ],
+ "300 named pots, cards, rate .01": [
+  0.93236,
+  0.9352,
+  0.20056
+ ],
+ "300 named pots, cards, rate .03": [
+  0.93284,
+  0.93728,
+  0.19936
+ ],
+ "6 groups as classes, constant rate .003, 50 steps": [
+  0.46084,
+  0.43236,
+  0.65132
+ ],
+ "6 groups as classes, constant rate .003, 150 steps": [
+  0.27592,
+  0.29004,
+  0.86092
+ ],
+ "6 groups as classes, constant rate .003, 500 steps": [
+  0.23556,
+  0.23416,
+  0.92484
+ ],
+ "6 groups as classes, constant rate .003, 1500 steps": [
+  0.22076,
+  0.21952,
+  0.91012
+ ],
+ "NO PART EFFECT: raw readings": [
+  0.32572,
+  0.36984,
+  0.80496
+ ],
+ "NO PART EFFECT: whitened 10, power 1": [
+  0.60116,
+  0.49824,
+  0.54272
+ ],
+ "NO PART EFFECT: whitened 10, power 1.5": [
+  0.54288,
+  0.4456,
+  0.4216
+ ],
+ "NO PART EFFECT: copies (stain), formula, dial 0": [
+  0.90832,
+  0.92008,
+  0.22432
+ ],
+ "NO PART EFFECT: copies (stain), formula, dial 0.1": [
+  0.86468,
+  0.88472,
+  0.25188
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 1": [
+  0.91896,
+  0.87252,
+  0.28052
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 2": [
+  0.93428,
+  0.93832,
+  0.20496
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 4": [
+  0.88872,
+  0.89784,
+  0.19684
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 8 power 1": [
+  0.92508,
+  0.8824,
+  0.27024
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 7 power 1": [
+  0.92908,
+  0.92328,
+  0.22628
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 6 power 1": [
+  0.9336,
+  0.933,
+  0.21492
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 5 power 1": [
+  0.93908,
+  0.94384,
+  0.1968
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 4 power 1": [
+  0.9142,
+  0.9194,
+  0.19564
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0.03 keep 6 power 1": [
+  0.92976,
+  0.92748,
+  0.22052
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0.03 keep 5 power 1": [
+  0.93908,
+  0.9432,
+  0.19716
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 6 power 2": [
+  0.93428,
+  0.9404,
+  0.19768
+ ],
+ "NO PART EFFECT: 300 named pots, formula, dial 0 keep 5 power 2": [
+  0.934,
+  0.94028,
+  0.19556
+ ],
+ "processor seconds": 16.6875
+}

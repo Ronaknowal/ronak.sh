@@ -1,7 +1,7 @@
-// node check_leaks.mjs : do labs, drawings, tables or shown programs give away a practice answer (0.605, 0.645, 0.355, 0.661, 0.339)?
+// node check_leaks.mjs : do labs, drawings, tables or shown programs give away a practice answer (task 1: 0.588, 0.575, 0.425; task 5: 0.661, 0.339; task 7: 0.590, 0.762, 0.343)?
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..'), at = p => path.join(root, p);
-const asked = ['0.605', '0.645', '0.355', '0.661', '0.339'], page = fs.readFileSync(at('src/learn/data/topics/table-reader.jsx'), 'utf8');
+const asked = ['0.588', '0.575', '0.425', '0.661', '0.339', '0.590', '0.762', '0.343'], page = fs.readFileSync(at('src/learn/data/topics/table-reader.jsx'), 'utf8');
 const { tinyShare } = await import(pathToFileURL(at('src/learn/data/table-reader-model.js')).href), results = (await import(pathToFileURL(at('src/learn/data/table-reader-results.js')).href)).default;
 let states = 0, found = 0; const hit = (where, text) => { found++; console.log(where, 'shows', text); };
 const walk = cut => { states++; const { weights, share } = tinyShare(cut); for (const v of [share, ...weights]) for (const a of asked) if (Math.abs(v - Number(a)) < 0.0005) hit(`first lab ${JSON.stringify(cut)} (printed with two decimals only: ${v.toFixed(2)})`, a); if (cut.length < 6) for (const s of [[1, 1], [1, 0], [0, 1], [0, 0]]) walk([...cut, s]); };

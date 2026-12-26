@@ -1,0 +1,13 @@
+B. capacitance added at the node without channels (load x k), node 1 um
+ tau x1 load x10: 10um {150: np.float64(20.5), 400: np.float64(29.3), 1150: np.float64(36.5), 2500: np.float64(34.4)}
+      mouse {200: np.float64(9.61), 329: np.float64(10.5), 479: np.float64(10.71), 700: np.float64(10.38), 1000: np.float64(9.53)} v329/v479=0.981 v329/v700=1.012 v329/v1000=1.103
+      cpu 13.7s
+ tau x1 load x40: 10um {150: np.float64(5.9), 400: np.float64(8.8), 1150: np.float64(12.3), 2500: np.float64(13.6)}
+      mouse {200: np.float64(2.95), 329: np.float64(3.41), 479: np.float64(3.7), 700: np.float64(3.88), 1000: np.float64(3.87)} v329/v479=0.922 v329/v700=0.880 v329/v1000=0.881
+      cpu 42.6s
+ tau x8 load x10: 10um {150: np.float64(13.3), 400: np.float64(18.8), 1150: np.float64(25.5), 2500: np.float64(26.7)}
+      mouse {200: np.float64(6.39), 329: np.float64(7.33), 479: np.float64(7.83), 700: np.float64(8.0), 1000: np.float64(7.73)} v329/v479=0.936 v329/v700=0.916 v329/v1000=0.948
+      cpu 54.3s
+ tau x8 load x40: 10um {150: np.float64(4.6), 400: np.float64(6.9), 1150: np.float64(10.2), 2500: np.float64(11.8)}
+      mouse {200: np.float64(2.38), 329: np.float64(2.84), 479: np.float64(3.15), 700: np.float64(3.38), 1000: np.float64(3.45)} v329/v479=0.901 v329/v700=0.840 v329/v1000=0.824
+      cpu 89.4s

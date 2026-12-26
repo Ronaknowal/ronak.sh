@@ -1,0 +1,17 @@
+share of day-one audible cells left by a TOTAL dead zone (20 arrays x 32 electrodes pooled, seeds 5100-5119)
+ alpha 2 spread 0.00: audible per electrode 55.1; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.000; by a 100 um zone 0.00000
+ alpha 2 spread 0.15: audible per electrode 56.2; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.096; by a 100 um zone 0.00000
+ alpha 2 spread 0.30: audible per electrode 60.7; left by a 50 um zone 0.0046 (0.28 per electrode); by a 35.4 um zone 0.219; by a 100 um zone 0.00000
+ alpha 2 spread 0.45: audible per electrode 68.9; left by a 50 um zone 0.0546 (3.76 per electrode); by a 35.4 um zone 0.350; by a 100 um zone 0.00002
+ alpha 2 spread 0.60: audible per electrode 82.4; left by a 50 um zone 0.1662 (13.69 per electrode); by a 35.4 um zone 0.482; by a 100 um zone 0.00106
+ alpha 1 spread 0.00: audible per electrode 19.2; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.000; by a 100 um zone 0.00000
+ alpha 1 spread 0.15: audible per electrode 21.3; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.005; by a 100 um zone 0.00000
+ alpha 1 spread 0.30: audible per electrode 28.8; left by a 50 um zone 0.0224 (0.65 per electrode); by a 35.4 um zone 0.163; by a 100 um zone 0.00005
+ alpha 1 spread 0.45: audible per electrode 48.1; left by a 50 um zone 0.2258 (10.86 per electrode); by a 35.4 um zone 0.467; by a 100 um zone 0.01328
+ alpha 1 spread 0.60: audible per electrode 92.8; left by a 50 um zone 0.5177 (48.06 per electrode); by a 35.4 um zone 0.715; by a 100 um zone 0.12232
+ alpha 3 spread 0.00: audible per electrode 78.0; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.291; by a 100 um zone 0.00000
+ alpha 3 spread 0.15: audible per electrode 78.9; left by a 50 um zone 0.0000 (0.00 per electrode); by a 35.4 um zone 0.299; by a 100 um zone 0.00000
+ alpha 3 spread 0.30: audible per electrode 81.5; left by a 50 um zone 0.0021 (0.17 per electrode); by a 35.4 um zone 0.333; by a 100 um zone 0.00000
+ alpha 3 spread 0.45: audible per electrode 86.1; left by a 50 um zone 0.0259 (2.23 per electrode); by a 35.4 um zone 0.389; by a 100 um zone 0.00000
+ alpha 3 spread 0.60: audible per electrode 93.2; left by a 50 um zone 0.0828 (7.72 per electrode); by a 35.4 um zone 0.455; by a 100 um zone 0.00002
+[cpu 6.3s]

@@ -17,7 +17,8 @@ export function StepLab() {
       {E => { const x = scale(14, 32, 14, E - 14); return <g><L plain c={ink.line} p={[[8, 44], [E - 8, 44]]} />
         {[18, 26].map(v => <g key={v}><Mark x={x(v)} y={44} size={4} c={ink.neutral} hollow /><T x={x(v)} y={62}>{v}</T></g>)}
         <L c={ink.free} sw={2.2} p={Math.abs(r.advice - 20) > 0.3 ? [[x(20), 30], [x(r.advice), 30]] : [[x(20), 27], [x(20), 38]]} /><T x={x(r.advice)} y={22} c={ink.free} b>{short(r.advice)}</T>
-        <L c={ink.judged} p={[[x(later), 74], [x(later), 49]]} /><T x={Math.min(x(later), E - 34)} y={83} c={ink.judged}>later trip</T></g>; }}
+        {/* where the later trip falls on a past trip, the arrow stops below that trip's number */}
+        <L c={ink.judged} p={[[x(later), 74], [x(later), [18, 26].some(v => Math.abs(x(later) - x(v)) < 9) ? 66 : 49]]} /><T x={Math.min(x(later), E - 34)} y={83} c={ink.judged}>later trip</T></g>; }}
     </Canvas>
     <FlowControls>
       <FlowSlider name="p, trips above" value={p} min={0} max={3} step={0.05} onChange={setP} format={short} />

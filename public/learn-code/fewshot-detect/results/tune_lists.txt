@@ -1,0 +1,159 @@
+tuning worlds [901, 902, 903] | rows 1035
+
+last layer   (mean AP, one name per box | every kind listed | per world)
+  plain decay 0, 300 steps                             0.554 | 0.600 | 0.485 0.630 0.548
+  plain decay 0, 1000 steps                            0.532 | 0.577 | 0.461 0.584 0.550
+  plain decay 0, 3000 steps                            0.487 | 0.517 | 0.431 0.544 0.485
+  plain decay 0.01, 300 steps                          0.599 | 0.660 | 0.538 0.678 0.582
+  plain decay 0.01, 1000 steps                         0.626 | 0.682 | 0.658 0.628 0.592
+  plain decay 0.01, 3000 steps                         0.593 | 0.659 | 0.629 0.643 0.509
+  cosine decay 0, 300 steps                            0.476 | 0.526 | 0.418 0.571 0.439
+  cosine decay 0, 1000 steps                           0.471 | 0.520 | 0.404 0.549 0.461
+  cosine decay 0, 3000 steps                           0.445 | 0.481 | 0.343 0.556 0.436
+  -> chosen: plain decay 0.01, 1000 steps
+
+all layers   (mean AP, one name per box | every kind listed | per world)
+  rate 0.001, 1000 steps                               0.625 | 0.658 | 0.557 0.721 0.597
+  rate 0.001, 3000 steps                               0.634 | 0.663 | 0.588 0.674 0.640
+  rate 0.003, 1000 steps                               0.662 | 0.689 | 0.605 0.712 0.668
+  rate 0.003, 3000 steps                               0.635 | 0.660 | 0.605 0.645 0.654
+  -> chosen: rate 0.003, 1000 steps
+
+templates   (mean AP, one name per box | every kind listed | per world)
+  tight, beta 40, no dial                              0.612 | 0.688 | 0.609 0.564 0.664
+  tight, beta 160, no dial                             0.641 | 0.713 | 0.645 0.599 0.680
+  tight, beta 640, no dial                             0.644 | 0.710 | 0.648 0.607 0.677
+  tight, beta winner, no dial                          0.643 | 0.650 | 0.648 0.606 0.675
+  tight, beta 160, nothing at 0.3                      0.641 | 0.713 | 0.645 0.599 0.680
+  tight, beta 160, nothing at 0.5                      0.641 | 0.713 | 0.645 0.599 0.680
+  tight, beta 160, nothing at 0.7                      0.643 | 0.743 | 0.646 0.602 0.681
+  tight + turned copies, beta 40, no dial              0.684 | 0.743 | 0.654 0.639 0.758
+  tight + turned copies, beta 160, no dial             0.717 | 0.774 | 0.690 0.685 0.776
+  tight + turned copies, beta 640, no dial             0.723 | 0.775 | 0.699 0.693 0.777
+  tight + turned copies, beta winner, no dial          0.723 | 0.729 | 0.701 0.695 0.775
+  tight + turned copies, beta 160, nothing at 0.3      0.717 | 0.774 | 0.690 0.685 0.776
+  tight + turned copies, beta 160, nothing at 0.5      0.717 | 0.774 | 0.690 0.685 0.776
+  tight + turned copies, beta 160, nothing at 0.7      0.720 | 0.790 | 0.693 0.688 0.778
+  square, beta 40, no dial                             0.637 | 0.704 | 0.635 0.583 0.693
+  square, beta 160, no dial                            0.673 | 0.737 | 0.686 0.617 0.716
+  square, beta 640, no dial                            0.679 | 0.738 | 0.693 0.628 0.716
+  square, beta winner, no dial                         0.680 | 0.686 | 0.694 0.629 0.717
+  square, beta 160, nothing at 0.3                     0.673 | 0.737 | 0.686 0.617 0.716
+  square, beta 160, nothing at 0.5                     0.673 | 0.737 | 0.686 0.617 0.716
+  square, beta 160, nothing at 0.7                     0.677 | 0.765 | 0.688 0.621 0.721
+  square + turned copies, beta 40, no dial             0.695 | 0.748 | 0.678 0.638 0.769
+  square + turned copies, beta 160, no dial            0.737 | 0.787 | 0.728 0.691 0.792
+  square + turned copies, beta 640, no dial            0.741 | 0.787 | 0.730 0.699 0.794
+  square + turned copies, beta winner, no dial         0.742 | 0.747 | 0.730 0.701 0.795
+  square + turned copies, beta 160, nothing at 0.3     0.737 | 0.787 | 0.728 0.691 0.792
+  square + turned copies, beta 160, nothing at 0.5     0.737 | 0.787 | 0.728 0.691 0.792
+  square + turned copies, beta 160, nothing at 0.7     0.739 | 0.802 | 0.728 0.693 0.796
+  grid, beta 40, no dial                               0.620 | 0.679 | 0.629 0.566 0.664
+  grid, beta 160, no dial                              0.650 | 0.706 | 0.664 0.623 0.663
+  grid, beta 640, no dial                              0.654 | 0.704 | 0.669 0.629 0.665
+  grid, beta winner, no dial                           0.654 | 0.660 | 0.667 0.630 0.665
+  grid, beta 160, nothing at 0.3                       0.650 | 0.706 | 0.664 0.623 0.663
+  grid, beta 160, nothing at 0.5                       0.650 | 0.706 | 0.664 0.623 0.663
+  grid, beta 160, nothing at 0.7                       0.651 | 0.714 | 0.665 0.624 0.665
+  -> chosen: square + turned copies, beta winner, no dial
+
+nearest example   (mean AP, one name per box | every kind listed | per world)
+  tau 1, no dial                                       0.580 | 0.631 | 0.519 0.662 0.558
+  tau 3, no dial                                       0.582 | 0.691 | 0.519 0.672 0.554
+  tau 10, no dial                                      0.568 | 0.655 | 0.505 0.666 0.534
+  tau 3, nothing at 0.125                              0.612 | 0.740 | 0.563 0.692 0.581
+  tau 3, nothing at 0.25                               0.612 | 0.741 | 0.562 0.692 0.581
+  tau 3, nothing at 0.5                                0.610 | 0.739 | 0.555 0.693 0.583
+  tau 3, nothing at 1                                  0.598 | 0.718 | 0.537 0.682 0.574
+  tau 3, nothing at 2                                  0.583 | 0.695 | 0.520 0.673 0.557
+  tau 3, no dial, examples cut as true boxes           0.338 | 0.423 | 0.314 0.377 0.323
+  -> chosen: tau 3, nothing at 0.125
+
+class mean   (mean AP, one name per box | every kind listed | per world)
+  tau 1, no dial                                       0.393 | 0.502 | 0.393 0.418 0.369
+  tau 3, no dial                                       0.395 | 0.539 | 0.392 0.431 0.362
+  tau 10, no dial                                      0.381 | 0.484 | 0.367 0.434 0.343
+  tau 3, nothing at 0.125                              0.369 | 0.446 | 0.363 0.404 0.338
+  tau 3, nothing at 0.25                               0.374 | 0.462 | 0.372 0.408 0.341
+  tau 3, nothing at 0.5                                0.385 | 0.498 | 0.387 0.419 0.350
+  tau 3, nothing at 1                                  0.401 | 0.545 | 0.405 0.434 0.364
+  tau 3, nothing at 2                                  0.400 | 0.547 | 0.397 0.434 0.369
+  tau 3, no dial, examples cut as true boxes           0.340 | 0.418 | 0.354 0.349 0.316
+  -> chosen: tau 3, nothing at 1
+
+episodic class mean   (mean AP, one name per box | every kind listed | per world)
+  tau 1, no dial                                       0.393 | 0.496 | 0.364 0.418 0.398
+  tau 3, no dial                                       0.399 | 0.553 | 0.372 0.431 0.395
+  tau 10, no dial                                      0.410 | 0.541 | 0.369 0.448 0.414
+  tau 3, nothing at 0.125                              0.412 | 0.460 | 0.382 0.441 0.414
+  tau 3, nothing at 0.25                               0.415 | 0.475 | 0.386 0.445 0.415
+  tau 3, nothing at 0.5                                0.425 | 0.512 | 0.395 0.454 0.425
+  tau 3, nothing at 1                                  0.439 | 0.576 | 0.412 0.470 0.435
+  tau 3, nothing at 2                                  0.438 | 0.604 | 0.416 0.449 0.448
+  tau 3, no dial, examples cut as true boxes           0.366 | 0.498 | 0.321 0.373 0.403
+  -> chosen: tau 3, nothing at 1
+
+
+WIDENED LISTS (tune2.py), tuning worlds [901, 902, 903] | rows 504
+
+last layer   (mean AP, one name per box | every kind listed | per world)
+  plain decay 0.01, 300 steps                                  0.622 | 0.678 | 0.521 0.703 0.643
+  plain decay 0.01, 1000 steps                                 0.633 | 0.695 | 0.642 0.636 0.622
+  plain decay 0.01, 3000 steps                                 0.609 | 0.680 | 0.618 0.654 0.554
+  plain decay 0.03, 300 steps                                  0.626 | 0.697 | 0.566 0.661 0.652
+  plain decay 0.03, 1000 steps                                 0.615 | 0.690 | 0.683 0.568 0.593
+  plain decay 0.03, 3000 steps                                 0.569 | 0.681 | 0.603 0.580 0.525
+  plain decay 0.1, 300 steps                                   0.577 | 0.704 | 0.564 0.589 0.578
+  plain decay 0.1, 1000 steps                                  0.537 | 0.655 | 0.649 0.465 0.497
+  plain decay 0.1, 3000 steps                                  0.486 | 0.684 | 0.551 0.449 0.459
+  -> chosen: plain decay 0.01, 1000 steps
+
+all layers   (mean AP, one name per box | every kind listed | per world)
+  rate 0.003, 300 steps                                        0.573 | 0.610 | 0.469 0.652 0.597
+  rate 0.003, 1000 steps                                       0.676 | 0.702 | 0.586 0.718 0.724
+  rate 0.01, 300 steps                                         0.450 | 0.497 | 0.335 0.577 0.437
+  rate 0.01, 1000 steps                                        0.405 | 0.442 | 0.333 0.532 0.351
+  -> chosen: rate 0.003, 1000 steps
+
+templates   (mean AP, one name per box | every kind listed | per world)
+  square + turned copies, beta winner, no dial                 0.742 | 0.747 | 0.719 0.702 0.804
+  square + turned copies, beta winner, nothing at 0.7          0.742 | 0.747 | 0.719 0.702 0.804
+  square + turned copies, beta winner, nothing at 0.8          0.710 | 0.716 | 0.696 0.695 0.739
+  square + turned copies, beta winner, nothing at 0.9          0.365 | 0.376 | 0.274 0.482 0.338
+  square + turned copies, beta 640, no dial                    0.741 | 0.791 | 0.719 0.701 0.804
+  square + turned copies, beta 640, nothing at 0.7             0.741 | 0.807 | 0.719 0.701 0.804
+  square + turned copies, beta 640, nothing at 0.8             0.742 | 0.838 | 0.719 0.702 0.804
+  square + turned copies, beta 640, nothing at 0.9             0.742 | 0.817 | 0.719 0.702 0.804
+  square + 8 turned copies, wider, beta winner, no dial        0.755 | 0.760 | 0.729 0.715 0.821
+  square + 8 turned copies, wider, beta winner, nothing at 0.7 0.755 | 0.760 | 0.729 0.715 0.821
+  square + 8 turned copies, wider, beta winner, nothing at 0.8 0.731 | 0.736 | 0.709 0.708 0.774
+  square + 8 turned copies, wider, beta winner, nothing at 0.9 0.389 | 0.400 | 0.294 0.493 0.379
+  square + 8 turned copies, wider, beta 640, no dial           0.754 | 0.803 | 0.729 0.712 0.821
+  square + 8 turned copies, wider, beta 640, nothing at 0.7    0.755 | 0.818 | 0.729 0.713 0.821
+  square + 8 turned copies, wider, beta 640, nothing at 0.8    0.755 | 0.848 | 0.729 0.716 0.821
+  square + 8 turned copies, wider, beta 640, nothing at 0.9    0.755 | 0.829 | 0.729 0.715 0.821
+  -> chosen: square + 8 turned copies, wider, beta 640, nothing at 0.8
+
+nearest example   (mean AP, one name per box | every kind listed | per world)
+  tau 3, nothing at 0.125                                      0.594 | 0.733 | 0.541 0.650 0.591
+  tau 3, nothing at 0.06                                       0.594 | 0.732 | 0.540 0.650 0.592
+  tau 3, nothing at 0.03                                       0.593 | 0.731 | 0.539 0.649 0.591
+  tau 3, nothing at 0.015                                      0.594 | 0.731 | 0.540 0.650 0.591
+  -> chosen: tau 3, nothing at 0.125
+
+episodic class mean   (mean AP, one name per box | every kind listed | per world)
+  tau 3, nothing at 1                                          0.428 | 0.576 | 0.406 0.429 0.450
+  tau 10, nothing at 1                                         0.405 | 0.520 | 0.379 0.413 0.423
+  tau 30, nothing at 1                                         0.397 | 0.495 | 0.370 0.412 0.411
+  -> chosen: tau 3, nothing at 1
+
+MASK TABLE, PILOT (tuning world 903, 40 exam sheets, draw 0)
+  clean     prototype under the mask                       where 0.232 | which 0.208 | mean IoU over new kinds 0.089
+  clean     nearest example pixel                          where 0.477 | which 0.572 | mean IoU over new kinds 0.254
+  clean     brightness cut, then nearest kind prototype    where 0.637 | which 0.213 | mean IoU over new kinds 0.121
+  overlap   prototype under the mask                       where 0.221 | which 0.196 | mean IoU over new kinds 0.086
+  overlap   nearest example pixel                          where 0.468 | which 0.578 | mean IoU over new kinds 0.248
+  overlap   brightness cut, then nearest kind prototype    where 0.637 | which 0.204 | mean IoU over new kinds 0.118
+  untrained prototype under the mask                       where 0.185 | which 0.095 | mean IoU over new kinds 0.021
+  untrained nearest example pixel                          where 0.342 | which 0.468 | mean IoU over new kinds 0.167
+  untrained brightness cut, then nearest kind prototype    where 0.637 | which 0.085 | mean IoU over new kinds 0.044

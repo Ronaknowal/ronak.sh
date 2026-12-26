@@ -1,0 +1,46 @@
+{
+  "topicId": "task-vectors-gradient-descent-in-transformers",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/task-vectors-gradient-descent-in-transformers/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T13:48:26.058374+00:00",
+      "manuscript": "src/learn/data/topics/task-vectors.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/task-vectors-reading-flow/TvFigures.jsx",
+      "files": {
+        "src/learn/data/topics/task-vectors.jsx": "efcad5499316157c044c40db108d078eb513e6dbba1ae0f600def28dd5c7f082",
+        "src/learn/components/lesson-labs/task-vectors-reading-flow/TvShared.jsx": "d0867ceda209ca79b40f9ca9a79e2bedf5bd8c90498e8e55106478b1a456c278",
+        "src/learn/components/lesson-labs/task-vectors-reading-flow/TvFigures.jsx": "59948ce12051024d9e43b8b673c0f6d5cb4648156368ec1b5fea70fff167a32b",
+        "src/learn/components/lesson-labs/task-vectors-reading-flow/TvLabs.jsx": "1ad194bfb35c459983fa92be70dbbf0aea5341879a9f74021735afd541d9471b",
+        "src/learn/components/lesson-labs/task-vectors-reading-flow/task-vectors.css": "645e45c81900d6408eef6baa6089c2d8b5158fcd19e9704a51d6c32d58854de1",
+        "src/learn/data/task-vectors-model.js": "7c2300f21285459a3dc44299343437247ca4b6457224aa6c925134dcb11056d4",
+        "src/learn/data/task-vectors-results.js": "5e8ee27842e168053b4b850f6cda8ec0e8574e2e3d3c02dccf0898f644e0a6b8",
+        "public/learn-code/task-vectors/README.md": "477d9d768e3fe3155e11824c9fa7d6898075e2ab7720fffdfd94447132d922b3",
+        "public/learn-code/task-vectors/analyze.py": "b1f08700566d0c0432a953743546c8af550bc3b79308421b266826bbe235c826",
+        "public/learn-code/task-vectors/analyze.stdout.txt": "fa48ec0b1a4df9e374c63eaa833a1ac1b8911e20379aedc558cf698ff021c201",
+        "public/learn-code/task-vectors/data-provenance.md": "040b379091312cccabca5d98bd03de84640fcf33612edf47fbdc8f8053ef0786",
+        "public/learn-code/task-vectors/exact_checks.py": "45d1dfbeb56746bc25e0731d738a47ce8d46163f7e9a310c69dfc7ce36b6cf09",
+        "public/learn-code/task-vectors/exact_checks.stdout.txt": "701e65293a54ab210d13617ae005105663e19341cb3bc0f7957505980db0612d",
+        "public/learn-code/task-vectors/networks.py": "9766c1593fb566745af548a9da554bc9c3f0124220bee6e0261f9161b51f7017",
+        "public/learn-code/task-vectors/one_layer.py": "4a78c3cbaedbcebc160cb0397849fc45d37361d5d415cbf1ed8576ec2feb9122",
+        "public/learn-code/task-vectors/one_layer.stdout.txt": "0370e3064aa0dcb483c0c8211be0933e430cff686932ecfe3fafb40437731a50",
+        "public/learn-code/task-vectors/results.json": "b373c5f41057204463fe953275d42350ab645df776450c6c3a09de43bab5f67c",
+        "public/learn-code/task-vectors/rivals.py": "545fb8c0fa6160ab02bc542cee8f84e2506a251072855f1bcf08380226e184eb",
+        "public/learn-code/task-vectors/rivals.stdout.txt": "a8a1f2edf3ef9f569b943180f9be77c875398e6b5a52211e984392bbfa279ebf",
+        "public/learn-code/task-vectors/runs/exact.json": "30646f3c004da3cf88356502ab582d9b6b83a16bc5e16f5f8270db6047c442e4",
+        "public/learn-code/task-vectors/runs/measured_N4000.json": "80f8294d3819cd51d712573828215d469b276cea3e5f60e925027ff83ea8fdbe",
+        "public/learn-code/task-vectors/runs/measured_seed41_N8000.json": "8c65461cf0048f7cde6974fc517b714fa235dc0aed32f2785c3cc8e85980b29d",
+        "public/learn-code/task-vectors/runs/one_layer.json": "7696718eb61820ff7a70afb1bf190c9e28a9d08abe0223a30e2a18b4eabdffcd",
+        "public/learn-code/task-vectors/runs/rivals.json": "30703c2d9f94b24ff23ce4a5b0f79748fe00d3d7e380e9b1d4a42e99af201f3b",
+        "public/learn-code/task-vectors/runs/search.json": "6dccebf8f4e2ba1408c019e4a3c04e955e7c4918cf55dff8537062cb12eb3ab4",
+        "public/learn-code/task-vectors/taxi.py": "9c3dc38a532a0c276209d0932b024cce40e74af5656ac98835362f9f1d14a767"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,26 @@
+counted table | started from all past, self-labelled notes (weight, rounds) | K=0: chosen (1.0, 5) score 0.9987 (2 tied)
+      list 0: 0.1:0.984 0.3:0.992 1:0.999 3:0.998
+      list 1: 1:0.991 2:0.997 5:0.999 10:0.999
+counted table | started from all past, self-labelled notes (weight, rounds) | K=2: chosen (1.0, 5) score 0.9985 (2 tied)
+      list 0: 0.1:0.996 0.3:0.998 1:0.999 3:0.998
+      list 1: 1:0.996 2:0.998 5:0.999 10:0.999
+counted table | started from all past, self-labelled notes (weight, rounds) | K=5: chosen (1.0, 5) score 0.9985 (2 tied)
+      list 0: 0.1:0.989 0.3:0.991 1:0.999 3:0.998
+      list 1: 1:0.995 2:0.998 5:0.999 10:0.999
+counted table | started from all past, self-labelled notes (weight, rounds) | K=10: chosen (1.0, 5) score 0.9988 (2 tied)
+      list 0: 0.1:0.989 0.3:0.992 1:0.999 3:0.998
+      list 1: 1:0.990 2:0.997 5:0.999 10:0.999
+counted table | started from all past, self-labelled notes (weight, rounds) | K=20: chosen (1.0, 10) score 0.9988 (1 tied)
+      list 0: 0.1:0.994 0.3:0.998 1:0.999 3:0.999
+      list 1: 1:0.997 2:0.999 5:0.999 10:0.999   <-- END OF LIST
+counted table | started from all past, self-labelled notes (weight, rounds) | K=50: chosen (1.0, 5) score 0.9987 (3 tied)
+      list 0: 0.1:0.997 0.3:0.998 1:0.999 3:0.999
+      list 1: 1:0.998 2:0.999 5:0.999 10:0.999
+counted table | started from all past, self-labelled notes (weight, rounds) | K=100: chosen (1.0, 1) score 0.9991 (4 tied)
+      list 0: 0.1:0.998 0.3:0.999 1:0.999 3:0.999
+      list 1: 1:0.999 2:0.999 5:0.999 10:0.999   <-- END OF LIST
+
+Best value at an end of a list (arm, K, which list, value, gain over the next value inwards):
+   ('counted table | started from all past, self-labelled notes (weight, rounds)', '20', 1, 10, 6.944444444456632e-05)
+   ('counted table | started from all past, self-labelled notes (weight, rounds)', '100', 1, 1, 0.0)
+written out/s2_chosen_second.json

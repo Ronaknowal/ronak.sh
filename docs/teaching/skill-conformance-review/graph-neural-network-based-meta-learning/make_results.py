@@ -30,7 +30,7 @@ def tidy(x):
 
 
 def card():
-    """One card of shaded puzzles for the drawing (a tuning seed): places, true names, names by three rules."""
+    """One card of shaded puzzles for the drawing, from a seed of its own ([500, 20]; neither a tuning nor a final seed): places, true names, names by three rules."""
     import puzzles as p
     import rules as r
     X, Q, y = p.bands(np.random.default_rng([500, 20]), p.same_of_each(200, 3, 20))
@@ -56,12 +56,14 @@ def build():
              "renewed: 15 minus 1": interval(np.subtract(one["15 of each"]["renewed"], one["15 of each"]["average"]), np.subtract(one["1 of each"]["renewed"], one["1 of each"]["average"])),
              "one to one - equal only": interval(one["1 of each"]["one to one"], one["1 of each"]["equal only"]),
              **{f"renewed - spread, {e}": interval(one[e]["renewed"], one[e]["spread"]) for e in exams},
-             **{f"careful - spread, {e}": interval(one[e]["careful"], one[e]["spread"]) for e in exams}}
+             **{f"careful - spread, {e}": interval(one[e]["careful"], one[e]["spread"]) for e in exams},
+             **{f"one to one - {k}": interval(one["1 of each"]["one to one"], one["1 of each"][k]) for k in ("told", "renewed", "careful", "spread", "counted")}}
     s = load("settings.json")["1 named"]["renewed"]
     tied = [{"tau": c["tau"], "weight": c["weight"], **{e: float(np.mean(get("1 named", e, key))) for e in ("15 of each", "uneven", "one kind")}}
             for c, key in [(s["usual"], "renewed | usual")] + [(c, f"renewed | tau {c['tau']}, weight {c['weight']}") for c in s["tied with it"]]]
     whose = {k: [run["whose"][k] for run in runs] for k in runs[0]["whose"]}
     whose_d = {k: interval(v, whose["average"]) for k, v in whose.items() if k != "average"}
+    whose_d.update({f"other drawings - questions | {k}": interval(whose[f"other drawings of the same signs | {k}"], whose[f"the questions | {k}"]) for k in ("usual", "mixed")})
     floors = {k: [load(f"runs/floors-{w}.json")["one question, 1 named, 5 classes"][k] for w in WORLDS] for k in ("raw pixels", "centred pixels", "stroke directions", "linear map")}
     puzzle = load("runs/puzzle-final.json")["right"]
     out = {"worlds": len(runs), "exams": exams, "right": right, "gain": d, "extra": extra, "tied": tied, "whose": whose, "whose gain": whose_d, "floors": floors,

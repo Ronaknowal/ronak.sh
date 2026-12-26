@@ -1,0 +1,11 @@
+Final build, 26 December 2026: check_page.mjs, one size a call, every lab control swept, details opened.
+390-16 root 16px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",607],["jext-draught-lab",362]] | control reach [["jext-keep-lab",287,844],["jext-draught-lab",62,844]]
+390-32 root 32px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",1353],["jext-draught-lab",935]] | control reach [["jext-keep-lab",302,844],["jext-draught-lab",115,844]]
+1280-16 root 16px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",474],["jext-draught-lab",309]] | control reach [["jext-keep-lab",287,844],["jext-draught-lab",62,844]]
+
+Corrections round 1, 26 December 2026: check_page.mjs, one size a call, every lab control swept, details opened, changed drawings screenshotted and looked at.
+390-32 root 32px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",1513],["jext-draught-lab",935]] | control reach [["jext-keep-lab",302,844],["jext-draught-lab",115,844]]
+768-32 root 32px | opening ["Root mean square miss of e: outside \"miss at the drop (log scale)\""] | swept [] | errors [] | lab heights [["jext-keep-lab",1078],["jext-draught-lab",694]] | control reach [["jext-keep-lab",423,844],["jext-draught-lab",76,844]]
+(fixed: results figure bottom room; rebuilt)
+1280-32 root 32px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",1024],["jext-draught-lab",641]] | control reach [["jext-keep-lab",423,844],["jext-draught-lab",76,844]]
+768-32 root 32px | opening [] | swept [] | errors [] | lab heights [["jext-keep-lab",1078],["jext-draught-lab",694]] | control reach [["jext-keep-lab",423,844],["jext-draught-lab",76,844]]

@@ -1,0 +1,8 @@
+one answer      rate 0.001  decay 0.001  steps 3600  score 0.8737   K=0 0.865  K=5 0.865  K=20 0.891   [9.4 s]
+peak memory 185 MB   processor time 9.8 s
+layer each      rate 0.003  decay 0.001  steps 3600  score 0.8975   K=0 0.873  K=5 0.873  K=20 0.947   [10.0 s]
+peak memory 186 MB   processor time 10.4 s
+practise layer  rate 0.0003 decay 0.001  steps 3600  score 0.9028   K=0 0.889  K=5 0.890  K=20 0.930   [7.3 s]
+code each       rate 0.0003 decay 0.001  steps 3600  score 0.8844   K=0 0.874  K=5 0.885  K=20 0.895   [8.1 s]
+practise code   rate 0.0003 decay 0.001  steps 3600  score 0.8844   K=0 0.881  K=5 0.882  K=20 0.890   [11.4 s]
+peak memory 186 MB   processor time 27.1 s

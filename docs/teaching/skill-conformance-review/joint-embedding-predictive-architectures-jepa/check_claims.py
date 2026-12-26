@@ -1,5 +1,6 @@
 """python -B check_claims.py [page.txt] : lab models against the Python programs; saved outputs; with the page's text also every measured number.
-Take the text from a wide window (check_page.mjs with 1280 16): on a phone the tables become cards. --slow also repeats context_share.py.
+Take the text from a wide window (check_page.mjs with 1280 16): on a phone the tables become cards, so take narrow text only with the card headings (dt) removed.
+Every number is keyed with the words around it, and page_numbers.py checks the verdict words against the unrounded intervals. --slow also repeats context_share.py.
 Reads the repository and writes nothing in it."""
 import json, re, subprocess, sys
 from pathlib import Path

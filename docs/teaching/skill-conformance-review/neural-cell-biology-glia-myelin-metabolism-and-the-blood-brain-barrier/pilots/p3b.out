@@ -1,0 +1,30 @@
+<scratchpad>\gliamyelin\chain.py:94: RuntimeWarning: overflow encountered in exp
+  m_inf = 1.0 / (1.0 + np.exp(-(vn - V_HALF) / K_M))
+node load x1: C_node = 0.314 pF, predicted best spacing C_node/c = 244 um
+   cannot reach 87 m/s at any node time (fastest nan m/s); sweep run at the fastest node, 0.01 us
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500
+     v    :  156.27  162.58  163.43  154.98  141.17     nan     nan     nan     nan     nan     nan
+   simulated best spacing 250 um (163.43 m/s); within 10 % of best from 100 to 400 um
+   mouse-sized (d_in 2.6 um, g 0.62), L = 200 329 479 700 1000 um:    nan    nan    nan    nan    nan ; v(329)/v(479) = nan
+   [cpu 1.6 s]
+
+node load x4: C_node = 1.257 pF, predicted best spacing C_node/c = 976 um
+   cannot reach 87 m/s at any node time (fastest nan m/s); sweep run at the fastest node, 0.01 us
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500
+     v    :   49.90   56.65   65.10   71.02   73.25     nan     nan     nan     nan     nan     nan
+   simulated best spacing 600 um (73.25 m/s); within 10 % of best from 400 to 600 um
+   mouse-sized (d_in 2.6 um, g 0.62), L = 200 329 479 700 1000 um:    nan    nan    nan    nan    nan ; v(329)/v(479) = nan
+   [cpu 5.9 s]
+
+node load x8: C_node = 2.513 pF, predicted best spacing C_node/c = 1953 um
+   cannot reach 87 m/s at any node time (fastest nan m/s); sweep run at the fastest node, 0.01 us
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500
+     v    :   26.12   30.26   36.09   41.29   44.83     nan     nan     nan     nan     nan     nan
+   simulated best spacing 600 um (44.83 m/s); within 10 % of best from 400 to 600 um
+   mouse-sized (d_in 2.6 um, g 0.62), L = 200 329 479 700 1000 um:    nan    nan    nan    nan    nan ; v(329)/v(479) = nan
+   [cpu 13.6 s]
+
+
+real	3m0.319s
+user	0m0.533s
+sys	0m1.106s

@@ -1,0 +1,38 @@
+{
+  "topicId": "neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T14:03:10.057128+00:00",
+      "manuscript": "src/learn/data/topics/glia-myelin.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/glia-reading-flow/GliaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/glia-myelin.jsx": "55c0b38520fcf2450acd1b2a238d91cf45639708e7cc9df72d5dc52682e0c427",
+        "src/learn/components/lesson-labs/glia-reading-flow/GliaShared.jsx": "0e52e0a5a233e4843a522230de0497ee7045fed4af48ab19338fc5412c87b72b",
+        "src/learn/components/lesson-labs/glia-reading-flow/GliaFigures.jsx": "51e5affa27cd5e910b5616681e9d4b560f646a3b0e95417cf6884a0a41ace2a7",
+        "src/learn/components/lesson-labs/glia-reading-flow/GliaLabs.jsx": "03cc4c325e455ace7f5e989e603e5c7a6063feb28d06d904eba80d7fca624fca",
+        "src/learn/components/lesson-labs/glia-reading-flow/glia-reader.css": "fe25686e6aadfa5f949213585ff392a7c6d935381af220668ff08496ad426dea",
+        "src/learn/data/glia-results.js": "a72c1095a3facead8971a02e85ac47dff2ee27eab2df23aa6b02ad1a1336e486",
+        "src/learn/data/glia-models.js": "f0fd5faa4a29b00979a7e8aaa7b69a87b602d18f57ad94de013918dd94295a7d",
+        "public/learn-code/glia-myelin/README.md": "65ace124f055a34bdeda5083718d6133145ca055998584862d904e1ad45d8d3a",
+        "public/learn-code/glia-myelin/audible.py": "ce7873c991156b8eb602c4c6f49e1f4ea65dc21a2bbcf591fff3ddba25b56540",
+        "public/learn-code/glia-myelin/audible.stdout.txt": "fe82d7e70905b0d8192c84d5b5f763065f8165e236c648227c917a7618dc4d69",
+        "public/learn-code/glia-myelin/audible_results.json": "14e4ce6be22897873008029919c0695afab24b5e180d5b7e52ce5f53224369bc",
+        "public/learn-code/glia-myelin/budget.py": "a02ce055546d9a84c1e377d05ad3b3a8baf3928e8e4d5635a372448599587c1e",
+        "public/learn-code/glia-myelin/budget.stdout.txt": "d7bfc463e7e94f4abbae37efb8e94908c1513eff7b5eb08234f84fb38136f344",
+        "public/learn-code/glia-myelin/budget_results.json": "6277755a20e12942aef02f2f8844c6a6e0a3c94fec855b7decd2e5a2129925ae",
+        "public/learn-code/glia-myelin/data-provenance.md": "52c78644f8ba886b264c803420886804208a788840b84a6a5f916b4d3c9b58c9",
+        "public/learn-code/glia-myelin/fibre.py": "b6c1d3e4cc1aa58c1466cb257db739a006cd8f225708633015138f7a82f5db8f",
+        "public/learn-code/glia-myelin/fibre.stdout.txt": "0c368f850ddef98d10bb425406a39ea1b0288c30ced4fb728ee36e82c8575f7e",
+        "public/learn-code/glia-myelin/fibre_speeds.json": "fe8d6969203eb4cf783c15dc8d9da37dacb0fbedec6e5e3e77937725f66720e9"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

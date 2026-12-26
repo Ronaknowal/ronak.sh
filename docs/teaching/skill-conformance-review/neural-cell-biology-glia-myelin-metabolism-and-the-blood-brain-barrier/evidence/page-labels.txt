@@ -1,0 +1,132 @@
+Time per hop, spacing divided by speed, for three kinds of mouse nerve. mutant (ΔPDZ-Prx), 3 weeks: 328.7 µm, 8.5 m/s: 38.7 µs; periaxin-null, 3 weeks: 302.7 µm, 12.6 m/s: 24.0 µs; mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s: 11.5 µs.
+mutant (ΔPDZ-Prx), 3 weeks: 328.7 µm, 8.5 m/s
+38.7 µs
+periaxin-null, 3 weeks: 302.7 µm, 12.6 m/s
+24.0 µs
+mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s
+11.5 µs
+0
+10
+20
+30
+40
+time per hop (µs)
+
+The fibre model's speed at a spacing of 329 micrometres divided by its speed at a longer spacing. Above 1 the shorter spacing is the faster one. bare node: 329 against 479 µm: 1.12; bare node: 329 against 600 µm: 1.22; bare node: 329 against 700 µm: 1.31; bare node: 329 against 1,000 µm: 1.61; node loaded × 10: 329 against 479 µm: 0.98; node loaded × 10: 329 against 600 µm: 0.99; node loaded × 10: 329 against 700 µm: 1.01; node loaded × 10: 329 against 1,000 µm: 1.10; node loaded × 40: 329 against 479 µm: 0.92; node loaded × 40: 329 against 600 µm: 0.89; node loaded × 40: 329 against 700 µm: 0.88; node loaded × 40: 329 against 1,000 µm: 0.88.
+bare node: 329 against 479 µm
+1.12
+bare node: 329 against 600 µm
+1.22
+bare node: 329 against 700 µm
+1.31
+bare node: 329 against 1,000 µm
+1.61
+node loaded × 10: 329 against 479 µm
+0.98
+node loaded × 10: 329 against 600 µm
+0.99
+node loaded × 10: 329 against 700 µm
+1.01
+node loaded × 10: 329 against 1,000 µm
+1.10
+node loaded × 40: 329 against 479 µm
+0.92
+node loaded × 40: 329 against 600 µm
+0.89
+node loaded × 40: 329 against 700 µm
+0.88
+node loaded × 40: 329 against 1,000 µm
+0.88
+0.8
+1
+1.2
+1.4
+1.6
+speed at 329 µm ÷ speed at the longer spacing
+
+Computed temperature rise per milliwatt against the radius of a sphere, at the middle blood flow. Radius 0.05 millimetres: conduction only 3.01 kelvin, conduction and blood 2.97 kelvin, blood only 48400 kelvin. Radius 0.1 millimetres: conduction only 1.51 kelvin, conduction and blood 1.47 kelvin, blood only 6050 kelvin. Radius 0.25 millimetres: conduction only 0.603 kelvin, conduction and blood 0.564 kelvin, blood only 387 kelvin. Radius 0.5 millimetres: conduction only 0.301 kelvin, conduction and blood 0.265 kelvin, blood only 48.4 kelvin. Radius 1 millimetres: conduction only 0.151 kelvin, conduction and blood 0.118 kelvin, blood only 6.05 kelvin. Radius 2.5 millimetres: conduction only 0.0603 kelvin, conduction and blood 0.0358 kelvin, blood only 0.387 kelvin. Radius 5 millimetres: conduction only 0.0301 kelvin, conduction and blood 0.0127 kelvin, blood only 0.0484 kelvin. Radius 10 millimetres: conduction only 0.0151 kelvin, conduction and blood 0.00404 kelvin, blood only 0.00605 kelvin. Radius 25 millimetres: conduction only 0.00603 kelvin, conduction and blood 0.000769 kelvin, blood only 0.000387 kelvin. Radius 50 millimetres: conduction only 0.00301 kelvin, conduction and blood 0.000205 kelvin, blood only 0.0000484 kelvin.
+0.1
+1
+10
+10⁻⁵
+10⁻³
+0.1
+10
+radius of the sphere (mm)
+upwards: rise for 1 mW (K)
+
+Computed temperature rise at the surface of a sphere of radius 50.1 millimetres giving off 1 milliwatts. conduction and blood together: 1.6 × 10⁻⁴ K; conduction only: 0.00301 K; blood only: 3.0 × 10⁻⁵ K.
+conduction and blood together
+1.6 × 10⁻⁴ K
+conduction only
+0.00301 K
+blood only
+3.0 × 10⁻⁵ K
+10⁻⁷
+10⁻⁴
+0.1
+100
+10⁵
+computed rise (K), logarithmic
+
+Share of a molecule taken up from blood in one pass. sucrose, mannitol (low end), 10⁻⁸ cm/s: 0.011 to 0.022 %; sucrose, mannitol (high end), 10⁻⁷ cm/s: 0.11 to 0.22 %; morphine, 1.1 × 10⁻⁶ cm/s: 1.2 to 2.4 %; D-glucose, 10⁻⁵ cm/s: 11 to 20 %; small fat-soluble (high end), 10⁻⁴ cm/s: 68 to 89 %. The bar ends at a wall area of 200 square centimetres per gram, the mark stands at 100.
+sucrose, mannitol (low end), 10⁻⁸ cm/s
+0.011 to 0.022 %
+sucrose, mannitol (high end), 10⁻⁷ cm/s
+0.11 to 0.22 %
+morphine, 1.1 × 10⁻⁶ cm/s
+1.2 to 2.4 %
+D-glucose, 10⁻⁵ cm/s
+11 to 20 %
+small fat-soluble (high end), 10⁻⁴ cm/s
+68 to 89 %
+0.001
+0.01
+0.1
+1
+10
+100
+share taken up in one pass (%), logarithmic
+
+Share taken up in one pass at a permeability of 10⁻⁴ centimetres per second and a wall area of 200 square centimetres per gram: 89.5 percent.
+taken up in one pass
+89.5 %
+0.001
+0.01
+0.1
+1
+10
+100
+share taken up in one pass (%), logarithmic
+
+Median spike size of the audible set divided by the threshold; marks show the smallest and largest of 20 arrays. day one: 1.58, from 1.54 to 1.62; a dead zone: 1.13, from 1.10 to 1.15; a thinned zone inside 50 µm: 1.57, from 1.48 to 1.69; weaker spikes: 1.57, from 1.46 to 1.65; a higher floor: 1.57, from 1.46 to 1.65; random loss: 1.62, from 1.50 to 1.76.
+day one
+1.58
+a dead zone
+1.13
+a thinned zone inside 50 µm
+1.57
+weaker spikes
+1.57
+a higher floor
+1.57
+random loss
+1.62
+1
+1.4
+1.8
+2.2
+2.6
+median spike ÷ threshold
+
+Median spike size of the audible set divided by the threshold; marks show the smallest and largest of 20 arrays. day one: 1.99, from 1.77 to 2.18; a higher floor: 2.01, from 1.56 to 2.63.
+day one
+1.99
+a higher floor
+2.01
+1
+1.4
+1.8
+2.2
+2.6
+median spike ÷ threshold

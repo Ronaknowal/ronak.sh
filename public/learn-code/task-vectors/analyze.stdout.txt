@@ -1,0 +1,197 @@
+Free and read-first networks, seeds [41, 42, 43, 44, 45], 4000 steps at step size 0.001; 20,000 exam prompts for each number of receipts
+
+Share of the fare difference still missing (mean over prompts); networks: median over the five seeds [lowest to highest]
+receipts K                                        1        2        3        4        6        8       12       16
+say 0                                         1.000    1.000    1.000    1.000    1.000    1.000    1.000    1.000
+nearest receipt                               2.088    1.359    1.081    0.898    0.729    0.623    0.505    0.442
+mean of the k nearest                         2.088    1.359    1.081    0.878    0.656    0.551    0.430    0.367
+one step                                      0.805    0.684    0.592    0.509    0.411    0.343    0.266    0.216
+one step, one size for every K                1.237    0.753    0.603    0.510    0.430    0.395    0.363    0.346
+two steps of one size                         0.769    0.615    0.491    0.406    0.284    0.212    0.132    0.097
+four steps of one size                        0.745    0.570    0.415    0.329    0.196    0.132    0.068    0.042
+four steps, each its own size                 0.720    0.536    0.361    0.268    0.143    0.090    0.045    0.028
+four steps, one set of sizes for every K      0.874    0.548    0.404    0.320    0.220    0.172    0.123    0.096
+conjugate gradient, 2 steps                   0.707    0.478    0.318    0.228    0.128    0.084    0.045    0.031
+conjugate gradient, 3 steps                   0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+least squares                                 0.735    1.480    43744    1.354    0.125    0.063    0.032    0.021
+ridge, strength searched                      0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+ridge, known noise (the limit)                0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+free network, median of 5                     0.749    0.546    0.387    0.289    0.179    0.129    0.089    0.076
+   lowest                                     0.739    0.543    0.383    0.274    0.166    0.118    0.074    0.057
+   highest                                    0.758    0.563    0.405    0.306    0.195    0.148    0.100    0.087
+read-first network, median of 5               0.748    0.557    0.411    0.318    0.219    0.171    0.131    0.110
+   lowest                                     0.733    0.546    0.407    0.308    0.200    0.149    0.103    0.088
+   highest                                    0.757    0.576    0.432    0.350    0.241    0.197    0.149    0.134
+
+Free network minus each method, 8 receipts: mean of five paired differences, 95% t interval, verdict for the network
+  say 0                                      -0.869  [-0.882, -0.856]  lower
+  nearest receipt                            -0.492  [-0.505, -0.479]  lower
+  mean of the k nearest                      -0.420  [-0.433, -0.407]  lower
+  one step                                   -0.212  [-0.225, -0.198]  lower
+  one step, one size for every K             -0.265  [-0.278, -0.251]  lower
+  two steps of one size                      -0.081  [-0.095, -0.068]  lower
+  four steps of one size                     -0.001  [-0.014, +0.012]  not separated
+  four steps, each its own size              +0.040  [+0.027, +0.054]  higher
+  four steps, one set of sizes for every K   -0.041  [-0.054, -0.027]  lower
+  conjugate gradient, 2 steps                +0.047  [+0.034, +0.060]  higher
+  conjugate gradient, 3 steps                +0.075  [+0.061, +0.088]  higher
+  least squares                              +0.068  [+0.055, +0.081]  higher
+  ridge, strength searched                   +0.075  [+0.061, +0.088]  higher
+  ridge, known noise (the limit)             +0.075  [+0.061, +0.088]  higher
+
+Read-first minus free, paired:
+  K =  1: -0.0029  [-0.0115, +0.0057]
+  K =  2: +0.0095  [-0.0002, +0.0193]
+  K =  3: +0.0244  [+0.0181, +0.0308]
+  K =  4: +0.0361  [+0.0240, +0.0482]
+  K =  6: +0.0407  [+0.0264, +0.0551]
+  K =  8: +0.0404  [+0.0236, +0.0573]
+  K = 12: +0.0411  [+0.0185, +0.0636]
+  K = 16: +0.0385  [+0.0118, +0.0653]
+
+The read-first network at its own best step size 0.0003 (seed 40 chose it; it is the smallest size tried): median share, and paired difference to the free network
+  K =  1: 0.740   minus free -0.0085  [-0.0203, +0.0032]
+  K =  2: 0.557   minus free +0.0112  [+0.0066, +0.0159]
+  K =  3: 0.419   minus free +0.0311  [+0.0233, +0.0390]
+  K =  4: 0.325   minus free +0.0424  [+0.0282, +0.0566]
+  K =  6: 0.217   minus free +0.0445  [+0.0285, +0.0604]
+  K =  8: 0.167   minus free +0.0420  [+0.0272, +0.0568]
+  K = 12: 0.115   minus free +0.0356  [+0.0178, +0.0534]
+  K = 16: 0.094   minus free +0.0273  [+0.0056, +0.0490]
+
+Free network along its own training, 8 receipts: share missing, and the cosine of its departure from ridge with each method's departure (median of 5)
+  step  missing                one step  four steps of one size  four steps, each its o  four steps, one set of      ridge made smaller           least squares         nearest receipt                 made-up
+     0    1.039                    0.56                    0.61                    0.19                    0.40                    0.98                   -0.63                    0.53                    0.02
+   250    0.805                    0.58                    0.61                    0.21                    0.43                    0.86                   -0.61                    0.50                    0.02
+   500    0.421                    0.66                    0.66                    0.28                    0.58                    0.64                   -0.62                    0.49                    0.02
+  1000    0.248                    0.59                    0.59                    0.31                    0.59                    0.49                   -0.55                    0.47                    0.02
+  2000    0.154                    0.41                    0.45                    0.33                    0.49                    0.11                   -0.40                    0.28                    0.02
+  4000    0.129                    0.40                    0.50                    0.35                    0.46                    0.39                   -0.49                    0.33                    0.02
+squared cosine with one step, step 250 minus step 4000: +0.174 [+0.070, +0.278]
+
+Order of the receipts changed: change of the fares as a share of the fare variance
+  step 0: free 0.0071  read-first 0.0016
+  step 4000: free 0.0121  read-first 0.0029
+
+Swap tests at step 4000 (2,000 pairs; median over five networks [range]); block 0 = after the embedding
+  free: arrow | no receipts
+     after block 0: tariff 0.00 [0.00, 0.01]  fare -0.00 [-0.01, 0.00]  r2 -0.46 [-1.66, -0.02]  size 0.02 [0.01, 0.02]
+     after block 1: tariff -0.00 [-0.00, 0.01]  fare -0.00 [-0.01, 0.01]  r2 -0.90 [-1.65, -0.01]  size 0.02 [0.01, 0.03]
+     after block 2: tariff 0.00 [-0.04, 0.01]  fare 0.42 [0.36, 0.56]  r2 0.58 [0.21, 0.76]  size 0.30 [0.22, 0.54]
+     after block 3: tariff 0.00 [-0.01, 0.01]  fare 0.74 [0.61, 0.98]  r2 0.92 [0.80, 0.96]  size 0.61 [0.44, 0.96]
+     after block 4: tariff -0.00 [-0.00, 0.00]  fare 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.95, 0.99]
+  free: arrow | town B
+     after block 0: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 1: tariff -0.01 [-0.01, 0.01]  nothing 0.48 [0.03, 0.69]  fare 0.01 [0.00, 0.01]  other 0.49 [0.23, 0.96]  r2 0.93 [0.88, 0.99]  size 0.49 [0.48, 0.89]
+     after block 2: tariff -0.00 [-0.02, 0.02]  nothing 0.43 [0.01, 0.62]  fare 0.48 [0.29, 0.50]  other 0.19 [-0.00, 0.47]  r2 0.66 [0.47, 0.74]  size 0.65 [0.51, 0.96]
+     after block 3: tariff -0.01 [-0.01, 0.00]  nothing 0.05 [-0.01, 0.41]  fare 0.92 [0.57, 1.01]  other 0.02 [0.00, 0.10]  r2 0.89 [0.79, 0.96]  size 0.86 [0.57, 1.04]
+     after block 4: tariff 0.00 [-0.00, 0.00]  nothing -0.00 [-0.00, 0.00]  fare 1.00 [1.00, 1.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.95, 0.99]
+  free: asked ride | town B
+     after block 0: tariff -0.00 [-0.00, 0.00]  nothing -0.00 [-0.00, 0.00]  fare 0.00 [-0.00, 0.00]  other 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.95, 0.97]
+     after block 1: tariff 0.00 [-0.02, 0.01]  nothing 0.48 [0.26, 0.97]  fare 0.04 [-0.00, 0.49]  other 0.29 [0.02, 0.44]  r2 0.87 [0.55, 1.00]  size 0.46 [0.39, 0.92]
+     after block 2: tariff -0.00 [-0.03, 0.01]  nothing 0.57 [0.29, 0.99]  fare 0.30 [-0.00, 0.67]  other 0.03 [0.00, 0.12]  r2 0.79 [0.50, 1.00]  size 0.91 [0.52, 1.03]
+     after block 3: tariff 0.00 [-0.00, 0.00]  nothing 0.92 [0.57, 1.01]  fare 0.06 [-0.01, 0.40]  other -0.00 [-0.00, 0.00]  r2 0.96 [0.82, 1.00]  size 0.84 [0.55, 0.98]
+     after block 4: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+  free: control: own state back | town B
+     after block 0: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 1: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 2: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 3: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 4: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+  free: control: third town | town B
+     after block 0: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 1: tariff 0.01 [0.00, 0.01]  nothing 0.47 [-0.00, 0.66]  fare 0.02 [0.01, 0.03]  other -0.02 [-0.03, -0.00]  r2 0.43 [0.00, 0.76]  size 0.48 [0.46, 0.88]
+     after block 2: tariff 0.01 [0.00, 0.02]  nothing 0.41 [-0.01, 0.64]  fare 0.02 [-0.02, 0.03]  other -0.01 [-0.03, 0.02]  r2 0.27 [-0.01, 0.39]  size 0.72 [0.50, 0.97]
+     after block 3: tariff 0.00 [-0.01, 0.02]  nothing 0.07 [-0.01, 0.42]  fare -0.02 [-0.02, -0.00]  other 0.00 [-0.00, 0.01]  r2 -0.00 [-0.01, 0.28]  size 0.86 [0.57, 1.02]
+     after block 4: tariff 0.01 [-0.01, 0.02]  nothing 0.01 [-0.00, 0.03]  fare -0.02 [-0.02, -0.01]  other -0.00 [-0.00, 0.00]  r2 -0.01 [-0.02, -0.00]  size 0.94 [0.92, 0.96]
+  free: control: town A, other receipts | town B
+     after block 0: tariff -0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.96 [0.95, 0.97]
+     after block 1: tariff -0.00 [-0.01, 0.00]  nothing 0.48 [0.02, 0.69]  fare 0.01 [0.00, 0.01]  other 0.49 [0.25, 0.96]  r2 0.93 [0.88, 0.99]  size 0.49 [0.48, 0.89]
+     after block 2: tariff 0.00 [-0.01, 0.01]  nothing 0.40 [-0.01, 0.60]  fare 0.40 [0.29, 0.47]  other 0.23 [-0.01, 0.50]  r2 0.54 [0.45, 0.67]  size 0.72 [0.52, 0.94]
+     after block 3: tariff -0.01 [-0.02, -0.00]  nothing 0.04 [-0.02, 0.39]  fare 0.84 [0.52, 0.91]  other 0.01 [0.01, 0.09]  r2 0.74 [0.66, 0.76]  size 0.90 [0.57, 1.05]
+     after block 4: tariff -0.01 [-0.01, 0.00]  nothing -0.01 [-0.01, 0.00]  fare 0.90 [0.88, 0.90]  other 0.01 [-0.00, 0.01]  r2 0.79 [0.77, 0.80]  size 0.99 [0.96, 1.00]
+  free: control: random numbers | town B
+     after block 0: tariff 0.01 [-0.01, 0.03]  nothing 0.57 [0.26, 0.87]  fare 0.00 [-0.01, 0.01]  other -0.00 [-0.02, 0.01]  r2 0.58 [0.08, 0.78]  size 0.77 [0.45, 0.96]
+     after block 1: tariff 0.01 [-0.03, 0.05]  nothing 0.20 [0.05, 0.44]  fare -0.01 [-0.02, 0.06]  other 0.01 [-0.04, 0.02]  r2 0.05 [-0.03, 0.11]  size 1.37 [0.82, 1.94]
+     after block 2: tariff 0.02 [0.01, 0.05]  nothing 0.19 [-0.07, 0.35]  fare -0.02 [-0.06, 0.02]  other -0.02 [-0.06, 0.03]  r2 0.01 [-0.02, 0.04]  size 1.91 [1.20, 2.08]
+     after block 3: tariff 0.02 [-0.00, 0.05]  nothing 0.06 [-0.02, 0.16]  fare -0.01 [-0.03, 0.02]  other -0.01 [-0.03, 0.05]  r2 0.00 [-0.01, 0.02]  size 0.82 [0.64, 1.18]
+     after block 4: tariff -0.00 [-0.01, 0.02]  nothing 0.01 [-0.04, 0.02]  fare -0.01 [-0.04, 0.02]  other -0.01 [-0.04, 0.00]  r2 0.00 [0.00, 0.00]  size 0.52 [0.43, 0.58]
+  free: largest tariff weight, block chosen on other pairs, arrow | no receipts: median 0.006 [0.001, 0.010]  blocks [1, 2, 3, 2, 0]  R2 [-0.32, 0.55, 0.92, 0.65, -0.41]
+  free: largest tariff weight, block chosen on other pairs, arrow | town B: median -0.002 [-0.007, 0.001]  blocks [4, 2, 1, 2, 2]  R2 [1.0, 0.71, 0.91, 0.66, 0.74]
+  read_first: arrow | no receipts
+     after block 0: tariff 0.01 [-0.01, 0.01]  fare 0.00 [-0.01, 0.01]  r2 -0.38 [-0.98, -0.02]  size 0.02 [0.00, 0.03]
+     after block 1: tariff 0.88 [0.76, 1.00]  fare 0.01 [-0.00, 0.02]  r2 0.84 [0.72, 0.88]  size 0.92 [0.80, 1.14]
+     after block 2: tariff 1.00 [1.00, 1.00]  fare -0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 1.00 [1.00, 1.00]
+     after block 3: tariff 0.25 [0.09, 0.41]  fare 0.66 [0.55, 0.87]  r2 0.92 [0.91, 0.94]  size 0.53 [0.50, 0.80]
+     after block 4: tariff -0.00 [-0.00, 0.00]  fare 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.99 [0.95, 1.01]
+  read_first: arrow | town B
+     after block 0: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 1: tariff 0.75 [0.50, 0.76]  nothing 0.42 [0.35, 0.68]  fare 0.01 [-0.03, 0.03]  other 0.00 [-0.02, 0.01]  r2 0.61 [0.61, 0.65]  size 1.15 [1.09, 1.26]
+     after block 2: tariff 1.00 [1.00, 1.00]  nothing -0.00 [-0.00, 0.00]  fare 0.00 [-0.00, 0.00]  other -0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 1.00 [1.00, 1.00]
+     after block 3: tariff 0.25 [0.09, 0.41]  nothing -0.00 [-0.02, 0.00]  fare 0.66 [0.55, 0.87]  other 0.00 [-0.01, 0.02]  r2 0.92 [0.91, 0.94]  size 0.53 [0.50, 0.80]
+     after block 4: tariff -0.00 [-0.00, 0.00]  nothing -0.00 [-0.00, 0.00]  fare 1.00 [1.00, 1.00]  other -0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.99 [0.95, 1.01]
+  read_first: asked ride | town B
+     after block 0: tariff 0.00 [-0.00, 0.00]  nothing 0.00 [-0.00, 0.00]  fare -0.00 [-0.00, 0.00]  other 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.92, 0.99]
+     after block 1: tariff 0.00 [-0.00, 0.00]  nothing 0.00 [-0.00, 0.00]  fare -0.00 [-0.00, 0.00]  other 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.92, 0.99]
+     after block 2: tariff 0.00 [-0.00, 0.00]  nothing 0.00 [-0.00, 0.00]  fare -0.00 [-0.00, 0.00]  other 1.00 [1.00, 1.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.92, 0.99]
+     after block 3: tariff -0.01 [-0.01, 0.00]  nothing 0.66 [0.56, 0.87]  fare 0.00 [-0.00, 0.02]  other 0.25 [0.10, 0.42]  r2 0.92 [0.91, 0.94]  size 0.51 [0.49, 0.79]
+     after block 4: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+  read_first: control: own state back | town B
+     after block 0: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 1: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 2: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 3: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 4: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+  read_first: control: third town | town B
+     after block 0: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 1: tariff 0.06 [0.02, 0.09]  nothing 0.45 [0.36, 0.70]  fare 0.03 [-0.00, 0.05]  other -0.04 [-0.06, -0.01]  r2 0.15 [0.12, 0.42]  size 1.08 [0.98, 1.16]
+     after block 2: tariff 0.06 [0.03, 0.08]  nothing 0.03 [0.03, 0.06]  fare 0.02 [0.01, 0.04]  other -0.03 [-0.05, -0.00]  r2 0.00 [-0.02, 0.00]  size 0.91 [0.88, 0.94]
+     after block 3: tariff 0.02 [0.01, 0.05]  nothing 0.03 [0.02, 0.07]  fare -0.01 [-0.02, 0.01]  other -0.00 [-0.02, 0.02]  r2 -0.00 [-0.05, 0.01]  size 0.50 [0.47, 0.81]
+     after block 4: tariff 0.00 [-0.01, 0.05]  nothing 0.03 [0.01, 0.07]  fare -0.03 [-0.04, 0.02]  other 0.01 [-0.00, 0.03]  r2 -0.00 [-0.06, 0.00]  size 0.95 [0.91, 1.00]
+  read_first: control: town A, other receipts | town B
+     after block 0: tariff 0.00 [-0.00, 0.00]  nothing 1.00 [1.00, 1.00]  fare 0.00 [-0.00, 0.00]  other 0.00 [-0.00, 0.00]  r2 1.00 [1.00, 1.00]  size 0.97 [0.94, 0.99]
+     after block 1: tariff 0.66 [0.45, 0.68]  nothing 0.45 [0.37, 0.71]  fare 0.01 [-0.02, 0.01]  other -0.01 [-0.02, 0.01]  r2 0.53 [0.49, 0.57]  size 1.23 [1.14, 1.31]
+     after block 2: tariff 0.88 [0.86, 0.89]  nothing 0.01 [0.01, 0.02]  fare 0.01 [0.00, 0.01]  other -0.00 [-0.01, 0.01]  r2 0.77 [0.75, 0.79]  size 1.00 [0.99, 1.01]
+     after block 3: tariff 0.23 [0.09, 0.37]  nothing -0.01 [-0.03, 0.00]  fare 0.59 [0.49, 0.75]  other 0.02 [-0.00, 0.02]  r2 0.70 [0.66, 0.71]  size 0.56 [0.52, 0.81]
+     after block 4: tariff 0.00 [-0.01, 0.01]  nothing -0.01 [-0.02, -0.01]  fare 0.88 [0.85, 0.89]  other 0.01 [0.00, 0.01]  r2 0.76 [0.73, 0.79]  size 1.00 [0.94, 1.02]
+  read_first: control: random numbers | town B
+     after block 0: tariff 0.02 [-0.01, 0.03]  nothing 0.46 [0.39, 0.53]  fare 0.01 [-0.00, 0.02]  other -0.00 [-0.01, 0.01]  r2 0.37 [0.27, 0.55]  size 0.49 [0.36, 0.71]
+     after block 1: tariff 0.01 [-0.02, 0.02]  nothing 0.18 [0.16, 0.22]  fare 0.01 [-0.02, 0.06]  other 0.01 [0.01, 0.03]  r2 -0.00 [-0.44, 0.17]  size 0.51 [0.19, 0.62]
+     after block 2: tariff 0.02 [-0.01, 0.09]  nothing 0.01 [-0.01, 0.06]  fare -0.01 [-0.02, 0.08]  other 0.01 [-0.02, 0.10]  r2 -0.11 [-1.00, -0.02]  size 0.51 [0.20, 0.94]
+     after block 3: tariff 0.03 [0.00, 0.04]  nothing 0.01 [-0.02, 0.03]  fare 0.02 [-0.02, 0.04]  other 0.01 [-0.01, 0.02]  r2 -0.03 [-0.06, 0.00]  size 0.61 [0.32, 0.65]
+     after block 4: tariff 0.00 [-0.03, 0.01]  nothing 0.01 [-0.01, 0.02]  fare -0.00 [-0.03, 0.05]  other -0.02 [-0.05, 0.04]  r2 0.00 [-0.01, 0.01]  size 0.53 [0.50, 0.62]
+  read_first: largest tariff weight, block chosen on other pairs, arrow | no receipts: median 1.000 [1.000, 1.000]  blocks [2, 2, 2, 2, 2]  R2 [1.0, 1.0, 1.0, 1.0, 1.0]
+  read_first: largest tariff weight, block chosen on other pairs, arrow | town B: median 1.000 [1.000, 1.000]  blocks [2, 2, 2, 2, 2]  R2 [1.0, 1.0, 1.0, 1.0, 1.0]
+
+Price notes of the read-first networks at step 4000
+  readout_ridge              median 0.896 [0.883, 0.904]
+  readout_true               median 0.847 [0.835, 0.856]
+  readout_ridge_untrained    median 0.544 [0.526, 0.596]
+  one_minus_average          mean +0.055 [+0.049, +0.061]
+  one_note                   median 0.175 [0.149, 0.190]
+  averaged                   median 0.113 [0.096, 0.137]
+  sixteen                    median 0.109 [0.089, 0.130]
+  doubled_slope              median 1.052 [1.010, 1.169]
+  one_note_slope             median 0.816 [0.774, 0.908]
+  added                      median 0.384 [0.358, 0.687]
+  one_against_sum            median 0.601 [0.587, 0.605]
+  half_each                  median 0.307 [0.233, 0.424]
+  spread_in_3                median 0.772 [0.763, 0.802]
+  spread_in_6                median 0.947 [0.929, 0.950]
+  reference lines: {'ridge_tariff_from_one_step_prices': 0.693, 'true_tariff_from_ridge_tariff': 0.944}
+
+The pair of seed 41 at 8000 steps: share missing free / read-first
+  K =  1: 0.743 / 0.731
+  K =  2: 0.535 / 0.542
+  K =  3: 0.383 / 0.406
+  K =  4: 0.286 / 0.319
+  K =  6: 0.173 / 0.208
+  K =  8: 0.125 / 0.158
+  K = 12: 0.075 / 0.109
+  K = 16: 0.055 / 0.084
+  swap, free: {'arrow | no receipts': {'block': 1, 'tariff': -0.00025427568471059203, 'r2': -0.047641754150390625}, 'arrow | town B': {'block': 1, 'tariff': 0.004979732912033796, 'r2': 0.8821088671684265}}
+  departure, free: {'size': 0.07, 'one step': 0.58, 'four steps of one size': 0.65, 'four steps, each its own size': 0.39, 'four steps, one set of sizes for every K': 0.59, 'ridge made smaller': 0.53, 'least squares': -0.63, 'nearest receipt': 0.46}
+
+One layer without softmax
+  plain: distance median 0.0047 [0.0018, 0.0069]; layer minus its step +0.0045 [+0.0019, +0.0071]; went on to 9,000: []
+  traffic: distance median 0.0041 [0.0023, 0.0101]; layer minus its step +0.0051 [+0.0003, +0.0099]; went on to 9,000: []

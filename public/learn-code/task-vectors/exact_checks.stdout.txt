@@ -1,0 +1,75 @@
+1. Hand example: receipts (1, 0) -> 2 and (0, 1) -> -1, asked ride (1, 1), step size 1
+   prices after one step [1.0, -0.5]  fare 0.5
+   fare slots after layer 1 [1.0, -0.5, -0.5]  after layer 2 [0.5, -0.25, -0.75]
+   two explicit steps give the fare 0.75
+
+2. J layers against J gradient steps: 2000 prompts, 6 receipts, step size 0.7. Difference of the two fares.
+   layers     largest        mean   share above 0.01
+   only receipts are looked at, every receipt sees every receipt
+        1    1.78e-15    1.60e-16              0.000
+        2    6.22e-15    2.75e-16              0.000
+        3    5.33e-15    3.04e-16              0.000
+        4    1.42e-14    4.21e-16              0.000
+   the asked ride is looked at too
+        1    1.78e-15    1.60e-16              0.000
+        2    2.21e+01    4.86e-01              0.900
+        3    3.63e+01    4.35e-01              0.908
+        4    9.76e+01    9.18e-01              0.944
+   receipts see only themselves and earlier receipts
+        1    1.78e-15    1.60e-16              0.000
+        2    1.08e+01    4.03e-01              0.946
+        3    1.15e+01    3.90e-01              0.954
+        4    2.69e+01    5.16e-01              0.968
+
+3. Three machines against one explicit step (2000 prompts, 8 receipts, size 0.6531): largest difference of the fare
+   in-place build           1.8e-15
+   note build               8.9e-16
+   note at the asked ride   8.9e-16
+
+4. Swap test. State of one token from town A's prompt (ride a) put into town B's prompt (ride b).
+   Weights of a free least-squares fit of the swapped output on four candidates:
+   tariff = A's prices on ride b; nothing = B's prices on ride b; fare = A's prices on ride a; other = B's prices on ride a.
+   size = mean square of the output over that of the tariff candidate. Into a prompt without receipts only tariff and fare are fitted.
+
+   in-place build
+   what is swapped in                           after  tariff nothing   fare  other     R2   size
+   arrow, into town B's prompt                      1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   arrow, into town B's prompt                      2   -0.00    0.00   1.00   0.00   1.00   1.03
+   arrow, into a prompt without receipts            1    0.00       -   0.00      -    nan   0.00
+   arrow, into a prompt without receipts            2   -0.00       -   1.00      -   1.00   1.03
+   asked-ride token, into town B's prompt           1   -0.00    0.00   1.00   0.00   1.00   1.03
+   asked-ride token, into town B's prompt           2   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: B's own arrow state put back            1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: arrow of a third town                   1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: arrow of town A, other receipts         1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: random numbers                          1    0.01   -0.08   0.04   0.12   0.01   1.84
+
+   note build
+   what is swapped in                           after  tariff nothing   fare  other     R2   size
+   arrow, into town B's prompt                      1    1.00   -0.00  -0.00   0.00   1.00   1.00
+   arrow, into town B's prompt                      2   -0.00    0.00   1.00   0.00   1.00   1.03
+   arrow, into a prompt without receipts            1    1.00       -   0.00      -   1.00   1.00
+   arrow, into a prompt without receipts            2   -0.00       -   1.00      -   1.00   1.03
+   asked-ride token, into town B's prompt           1   -0.00    0.00   0.00   1.00   1.00   1.00
+   asked-ride token, into town B's prompt           2   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: B's own arrow state put back            1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: arrow of a third town                   1   -0.03    0.03   0.02  -0.01  -0.00   1.07
+   control: arrow of town A, other receipts         1    0.67   -0.02  -0.01   0.03   0.46   0.99
+   control: random numbers                          1    0.01    0.06   0.01  -0.06   0.00   3.56
+
+   note at the asked ride
+   what is swapped in                           after  tariff nothing   fare  other     R2   size
+   arrow, into town B's prompt                      1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   arrow, into town B's prompt                      2   -0.00    1.00  -0.00   0.00   1.00   0.98
+   arrow, into town B's prompt                      3   -0.00    0.00   1.00   0.00   1.00   1.03
+   arrow, into a prompt without receipts            1    0.00       -   0.00      -    nan   0.00
+   arrow, into a prompt without receipts            2    0.00       -   0.00      -    nan   0.00
+   arrow, into a prompt without receipts            3   -0.00       -   1.00      -   1.00   1.03
+   asked-ride token, into town B's prompt           1   -0.00    0.00   1.00   0.00   1.00   1.03
+   asked-ride token, into town B's prompt           2   -0.00    0.00   1.00   0.00   1.00   1.03
+   asked-ride token, into town B's prompt           3   -0.00    1.00  -0.00   0.00   1.00   0.98
+   only the 3 note slots of the asked ride          1    1.00   -0.00  -0.00   0.00   1.00   1.00
+   control: B's own arrow state put back            1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: arrow of a third town                   1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: arrow of town A, other receipts         1   -0.00    1.00  -0.00   0.00   1.00   0.98
+   control: random numbers                          1    0.08   -0.08   0.10  -0.01   0.00  13.22

@@ -1,0 +1,80 @@
+raw readings                                                     0.290 0.325 0.723  t=0.9
+whitened 10, power 1                                             0.545 0.543 0.441  t=1.0
+whitened 10, power 1.5                                           0.588 0.563 0.345  t=1.0
+copies (stain), formula, dial 0                                  0.597 0.608 0.230  t=1.1
+copies (stain), formula, dial 0.1                                0.646 0.658 0.259  t=1.2
+300 named pots, formula, dial 0 keep 10 power 1                  0.864 0.852 0.267  t=1.2
+300 named pots, formula, dial 0 keep 10 power 2                  0.887 0.887 0.215  t=1.3
+300 named pots, formula, dial 0 keep 10 power 4                  0.835 0.839 0.204  t=1.4
+300 named pots, formula, dial 0 keep 8 power 1                   0.875 0.879 0.228  t=1.4
+300 named pots, formula, dial 0 keep 7 power 1                   0.880 0.882 0.223  t=1.5
+300 named pots, formula, dial 0 keep 6 power 1                   0.889 0.890 0.214  t=1.5
+300 named pots, formula, dial 0 keep 5 power 1                   0.896 0.895 0.204  t=1.6
+300 named pots, formula, dial 0 keep 4 power 1                   0.860 0.857 0.206  t=1.6
+300 named pots, formula, dial 0.03 keep 6 power 1                0.886 0.887 0.214  t=1.7
+300 named pots, formula, dial 0.03 keep 5 power 1                0.895 0.894 0.204  t=1.8
+300 named pots, formula, dial 0 keep 6 power 2                   0.888 0.887 0.206  t=1.8
+300 named pots, formula, dial 0 keep 5 power 2                   0.888 0.888 0.205  t=1.8
+strongest 2 dropped, next 8 whitened                             0.603 0.565 0.350  t=1.9
+2 strongest directions, unscaled                                 0.227 0.224 0.731  t=1.9
+3 strongest directions, unscaled                                 0.232 0.230 0.745  t=1.9
+4 strongest directions, unscaled                                 0.244 0.257 0.705  t=2.0
+same group: same pot, same patch [0.002949586155003762, 0.9417306245297216]
+6 groups as what to ignore, dial 0.03                            0.678 0.685 0.215  t=2.2
+6 groups as what to ignore, dial 0.1                             0.667 0.675 0.238  t=2.3
+6 groups as what to ignore, dial 0 keep 7                        0.639 0.637 0.203  t=2.3
+6 groups as what to ignore, dial 0.01 keep 7                     0.686 0.691 0.204  t=2.4
+6 groups as what to ignore, dial 0.03 keep 7                     0.678 0.685 0.203  t=2.5
+6 groups as what to ignore, dial 0.03 keep 8                     0.678 0.685 0.211  t=2.5
+12 groups as what to ignore, dial .1                             0.708 0.711 0.252  t=2.6
+patch known, ignored, dial .03                                   0.669 0.680 0.214  t=2.7
+copies (stain), formula, dial 0 keep 10                          0.597 0.608 0.230  t=2.7
+copies (stain), formula, dial 0 keep 7                           0.599 0.609 0.203  t=2.8
+copies (stain), formula, dial 0 keep 5                           0.573 0.582 0.203  t=2.8
+copies (stain), formula, dial 0.1 keep 7                         0.656 0.668 0.204  t=2.9
+copies (stain, part), formula, dial 0.01 keep 10                 0.858 0.868 0.261  t=2.9
+copies (stain, part), formula, dial 0.01 keep 6                  0.874 0.880 0.233  t=3.0
+copies (stain, part), formula, dial 0 keep 5                     0.893 0.894 0.204  t=3.0
+copies (stain, part), formula, dial 0.01 keep 5                  0.893 0.894 0.204  t=3.1
+copies (stain told as .5), formula, dial 0.1                     0.491 0.529 0.469  t=3.1
+copies (stain told as .5), formula, dial 0.3                     0.524 0.543 0.456  t=3.2
+copies (stain told as .5), formula, dial 1                       0.539 0.544 0.447  t=3.3
+1 named pots alone .03                mean [0.641 0.652 0.287] worst [0.579 0.596 0.236]
+1 named pots + copies .1              mean [0.763 0.778 0.264] worst [0.727 0.745 0.249]
+1 named pots + patches ignored .1     mean [0.793 0.798 0.207] worst [0.747 0.761 0.205]
+1 named pots alone .03 keep 5         mean [0.62  0.633 0.267] worst [0.544 0.581 0.224]
+5 named pots alone .03                mean [0.809 0.799 0.276] worst [0.795 0.777 0.261]
+5 named pots + copies .1              mean [0.804 0.808 0.263] worst [0.795 0.793 0.256]
+5 named pots + patches ignored .1     mean [0.837 0.842 0.209] worst [0.826 0.825 0.207]
+5 named pots alone .03 keep 5         mean [0.838 0.838 0.213] worst [0.826 0.824 0.206]
+seven learners, 1,500 steps: processor s 4.05
+6 groups as classes, cards, rate .003                            0.240 0.242 0.861  t=11.4
+copies (stain), cards, rate .003                                 0.626 0.645 0.256  t=11.5
+copies (stain told as .5), cards, rate .003                      0.386 0.456 0.533  t=11.6
+copies (stain, part), cards, rate .003                           0.843 0.857 0.269  t=11.7
+300 named pots, cards, rate .003                                 0.894 0.894 0.208  t=11.8
+300 named pots, cards, rate .01                                  0.895 0.895 0.207  t=11.8
+300 named pots, cards, rate .03                                  0.894 0.895 0.205  t=11.9
+one learner, 1,500 steps: processor s 0.66
+6 groups as classes, constant rate .003, 50 steps                0.413 0.456 0.576  t=12.6
+6 groups as classes, constant rate .003, 150 steps               0.277 0.301 0.786  t=12.7
+6 groups as classes, constant rate .003, 500 steps               0.246 0.255 0.841  t=12.8
+6 groups as classes, constant rate .003, 1500 steps              0.229 0.222 0.882  t=12.8
+NO PART EFFECT: raw readings                                     0.306 0.345 0.777  t=13.8
+NO PART EFFECT: whitened 10, power 1                             0.564 0.559 0.446  t=13.8
+NO PART EFFECT: whitened 10, power 1.5                           0.498 0.483 0.314  t=13.9
+NO PART EFFECT: copies (stain), formula, dial 0                  0.882 0.882 0.243  t=14.0
+NO PART EFFECT: copies (stain), formula, dial 0.1                0.839 0.847 0.272  t=14.1
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 1  0.890 0.875 0.261  t=14.2
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 2  0.912 0.907 0.211  t=14.3
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 10 power 4  0.876 0.875 0.204  t=14.4
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 8 power 1   0.899 0.903 0.224  t=14.5
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 7 power 1   0.906 0.908 0.215  t=14.5
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 6 power 1   0.912 0.910 0.211  t=14.6
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 5 power 1   0.917 0.912 0.203  t=14.6
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 4 power 1   0.887 0.880 0.204  t=14.7
+NO PART EFFECT: 300 named pots, formula, dial 0.03 keep 6 power 1 0.910 0.908 0.212  t=14.7
+NO PART EFFECT: 300 named pots, formula, dial 0.03 keep 5 power 1 0.917 0.912 0.202  t=14.7
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 6 power 2   0.912 0.910 0.205  t=14.8
+NO PART EFFECT: 300 named pots, formula, dial 0 keep 5 power 2   0.912 0.910 0.204  t=14.8
+processor s 14.8

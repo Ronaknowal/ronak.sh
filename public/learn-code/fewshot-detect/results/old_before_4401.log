@@ -1,0 +1,2 @@
+world 4401 clean past, detector before fine-tuning: AP over the old kinds 0.847 (over the new kinds 0.000) | process time 10.6
+exit 0

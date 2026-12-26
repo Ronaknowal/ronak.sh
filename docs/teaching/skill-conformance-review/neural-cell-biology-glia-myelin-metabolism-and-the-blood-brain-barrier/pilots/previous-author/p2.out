@@ -1,0 +1,124 @@
+
+------------------------------------------------------------------------
+1. The power budget, in watts and watts per kilogram
+------------------------------------------------------------------------
+[lit]  brain power                 15 to 20 W
+[ours] divided by 1.4 kg          10.7 to 14.3 W/kg
+[lit]  quoted directly             11 W/kg
+[lit]  whole body                  1.3 W/kg
+[ours] brain / body                8.5 times
+
+the same quantity as it enters the heat equation:
+[lit]  Hong 2021    Q_met =   10383 W/m^3 -> [ours]  9.97 W/kg
+[lit]  Front 2020   Q_met =   13698 W/m^3 -> [ours] 13.16 W/kg
+
+per cubic millimetre of cortex (1 mm^3 = 1.041 mg):
+[ours] Hong 2021     0.010 mW per mm^3
+[ours] Front 2020    0.014 mW per mm^3
+
+------------------------------------------------------------------------
+2. The hive, for comparison (the lesson's world)
+------------------------------------------------------------------------
+[lit]  glucose, heat of combustion  15558.74 J/g
+[lit]  honey, total sugars          68.1 to 81.5 % of mass
+[ours] honey, energy                10.6 to 12.7 kJ/g
+[ours]   26 g/day (mean - 1 sd) ->  3.19 to  3.81 W
+[ours]   39 g/day (mean       ) ->  4.78 to  5.72 W
+[ours]   52 g/day (mean + 1 sd) ->  6.38 to  7.63 W
+[ours] at  0.5 kg of bees            10.51 W/kg
+[ours] at  1.0 kg of bees             5.25 W/kg
+[ours] at  1.5 kg of bees             3.50 W/kg
+[ours] at  2.0 kg of bees             2.63 W/kg
+
+------------------------------------------------------------------------
+3. Heat: how much power a shape may spend before 1 K
+------------------------------------------------------------------------
+[ours] perfusion length Lp at omega = 0.0154 1/s : 2.90 mm
+[ours] perfusion length Lp at omega = 0.003 1/s : 6.58 mm
+
+3a. the published shank: 50 um x 100 um x 8 mm, budget 4.5 mW for 1 K
+    [lit] Raducanu 2017 Sensors 17:2388 (COMSOL), limit 1 K [std]
+    [ours] equivalent radius of the cross-section: 39.9 um
+    [ours] fast perfusion  dT = 0.75 K   (their simulation: 1 K)
+    [ours] slow perfusion  dT = 0.89 K   (their simulation: 1 K)
+    [ours] with NO perfusion a line source has no steady state at all:
+           dT grows as ln(R_outer/a); the passive-conductor picture
+           cannot even give a number here.
+
+3b. the published base: 11.9 mm x 13.5 mm x 50 um, budget 45 mW for 1 K
+    [ours] disc of equal area, radius 7.15 mm
+    [ours] its capacitance radius 2R/pi = 4.55 mm
+    [ours] fast perfusion  dT = 0.58 K   (their simulation: 1 K)
+    [ours] slow perfusion  dT = 0.88 K   (their simulation: 1 K)
+    [ours] no perfusion            dT = 1.49 K   -> the passive picture is high by
+           2.6 times at fast perfusion
+
+3c. a sphere, for the reader to carry away: P for a 1 K rise
+    radius/mm   P for 1 K (mW), fast perf.   slow perf.   no perfusion
+        0.25             1.80           1.72           1.66
+        0.50             3.89           3.57           3.32
+        1.00             8.92           7.64           6.64
+        2.50            30.88          22.89          16.59
+        5.00            90.33          58.40          33.18
+       10.00           294.97         167.25          66.35
+
+3d. the per-gram guideline needs the mass it is per
+    [std] 1.6 mW/g, industry guideline quoted by Miziev 2024 Front Neurosci 17:1320441 (after Wolf 2008)
+    [ours] the shank's own volume   0.040 mm^3, mass 0.0000 g
+    [ours] 4.5 mW per that mass     108 mW/g  -> 67 times over the guideline
+    [ours] 4.5 mW at 1.6 mW/g needs 2.81 g of tissue, i.e. a sphere of radius 8.64 mm
+    [ours] so the two guidelines agree only once the heated volume is named
+
+3e. the implant against the tissue's own heat, in the same volume
+    sphere radius/mm   tissue's own power (mW)   P for 1 K (mW)   ratio
+              0.25                 0.0007            1.80    2651.2
+              0.50                 0.0054            3.89     715.4
+              1.00                 0.0435            8.92     205.1
+              2.50                 0.6796           30.88      45.4
+              5.00                 5.4365           90.33      16.6
+
+------------------------------------------------------------------------
+4. The barrier as a filter: permeability times area
+------------------------------------------------------------------------
+[lit]  microvessel area 100 to 200 cm^2/g
+[ours] for 1.4 kg: 14.0 to 28.0 m^2  ([lit] quoted as 15 to 25 m^2)
+[ours] blood flow at 50 mL/(100 g min) = 700 mL/min
+
+   molecule        P (cm/s)   PS (mL/min)   extraction 1-exp(-PS/F)
+   sucrose/mannitol  1.0e-08         0.13                 0.0002
+   small polar       1.0e-07         1.26                 0.0018
+   glucose (GLUT1)   1.0e-05       126.00                 0.1647
+   caffeine          4.2e-05       529.20                 0.5305
+   ethanol           1.1e-04      1386.00                 0.8619
+
+[ours] ratio of ethanol to sucrose, per pass: 4789 times
+[ours] a 1 mg dose at sucrose permeability delivers 0.180 ug to brain per pass
+
+------------------------------------------------------------------------
+5. What the tissue response does to a recording
+------------------------------------------------------------------------
+[lit] Freire 2011 PLoS ONE 6:e27554, 32 tungsten microwires 35 um,
+      rat cortex: 72+-21 units/session at 1 month, 39+-11 at 3, 11+-3.2 at 6
+
+if units are counted in a sphere of radius r at uniform density,
+N proportional to r^3, and a point source gives amplitude V ~ 1/r:
+   month 3: N/N1 = 0.542 -> r/r1 = 0.815 -> amplitude at the old radius must fall to 0.815, i.e. by 1.8 dB
+   month 6: N/N1 = 0.153 -> r/r1 = 0.535 -> amplitude at the old radius must fall to 0.535, i.e. by 5.4 dB
+
+[lit] Campbell & Wu 2018 Micromachines 9:430 (review): neurons within
+      50 um of the shank have died by two weeks; astrocytes occupy
+      50 to 150 um; GFAP up within 100 um at four weeks
+
+[ours] if the nearest surviving neuron moves out from r0 to r1:
+    10 um ->  50 um : amplitude x 0.20  (14.0 dB down)
+    20 um ->  50 um : amplitude x 0.40  (8.0 dB down)
+    20 um -> 100 um : amplitude x 0.20  (14.0 dB down)
+    50 um -> 100 um : amplitude x 0.50  (6.0 dB down)
+
+[ours] so losing 85 % of units needs only a 1.9-fold amplitude change;
+       the homogeneous-resistor picture gives that sensitivity, and
+       says nothing about which of r, sigma or the noise moved.
+
+real	2m2.181s
+user	0m1.248s
+sys	0m1.811s

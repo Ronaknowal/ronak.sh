@@ -10,7 +10,7 @@ Python 3 with NumPy and SciPy. Only `ears.py` needs PyTorch, and a graphics card
 | `signs.py` | all exams with the made-up signs | about a minute to describe a world, 15 seconds to score it |
 | `puzzles.py` | shaded puzzles: three long bands of pieces, all untrained rules | half a minute |
 | `ears.py` | the graph network with open ears and its deaf copy | a minute or two for each call, on a graphics card |
-| `test_rules.py` | rules against slow versions, and the special cases of section 3 | a few seconds |
+| `test_rules.py` | rules against slow, plain forms of themselves, and the special cases of section 3 | a few seconds |
 
 The first lines of each program show its commands. The order of our runs was: `signs.py describe` and `tune` for worlds 1290 and 1291, `signs.py choose`, `puzzles.py tune`, then `final` once for each world, `signs.py vote`, `puzzles.py final`, and last `ears.py`.
 

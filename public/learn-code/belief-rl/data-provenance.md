@@ -12,12 +12,12 @@
 | Four learners, bonus 0.3 and 0.03 (section 7) | 20 each | one stream from seed 100 for each arm; all arms begin with the same numbers | rate 0.03, 100 steps of 64 weeks, memory of 24, bonus falling to 0 |
 | Lab 3 | one run each | 100 | as above |
 
-**The search for the learners' settings** (seeds 0 to 4, five runs each, all in `pilots.txt`): rate 0.003 (first version only), 0.01, 0.03, 0.1 and bonus 0.03, 0.1, 0.3, 1; not every pair. Rate 0.03 with bonus 0.3 was best or level for every learner and lies inside both lists. Bonus 0.03 was kept on purpose as the case of little pushing; no other rate was searched for it in the final version. That is why the lesson gives no order of the learners there.
+**The search for the learners' settings** (seeds 0 to 4, five runs each, all in `pilots.txt`): rate 0.003 (first build only), 0.01, 0.03, 0.1 and bonus 0.03, 0.1, 0.3, 1; not every pair. Rate 0.03 with bonus 0.3 was best or level for every learner and lies inside both lists. Bonus 0.03 was kept on purpose as the case of little pushing; no other rate was searched for it in the final runs. That is why the lesson gives no order of the learners there.
 
 **What was changed on the way**
 
-1. First version of the learners: at the start of a break the network still saw its last walk and what came of it. The learner without memory got 16.90 on average (rate 0.03, bonus 0.3; two of five runs at 17.0, the best plan). The control had failed, so the world was changed: the network reads the last result at the bell, then every break begins with an empty view.
-2. Second version: the foretelling learner was scored on all doors tried in the whole week. Which doors are tried late depends on what was found, so this teaches a wrong belief at the start (`target.py`: 0.278, 0.290, 0.268, 0.164). Now it is scored on what the next walk shows. The lesson tells this as the trap of section 5. The numbers of the wrong version are not used.
+1. First build of the learners: at the start of a break the network still saw its last walk and what came of it. The learner without memory got 16.90 on average (rate 0.03, bonus 0.3; two of five runs at 17.0, the best plan). The control had failed, so the world was changed: the network reads the last result at the bell, then every break begins with an empty view.
+2. Second build: the foretelling learner was scored on all doors tried in the whole week. Which doors are tried late depends on what was found, so this teaches a wrong belief at the start (`target.py`: 0.278, 0.290, 0.268, 0.164). Now it is scored on what the next walk shows. The lesson tells this as the trap of section 5. The numbers of the wrong build are not used.
 3. A fifth learner, trained by reward and by foretelling together, was in the search and was left out of the final runs. It did as well as the others at bonus 0.3.
 4. While `foretell.py` was being written, a drawn moment after the find was at first moved back to the find. This also made the question depend on the answer (start 0.729 for door 1). Such moments are left out now.
 

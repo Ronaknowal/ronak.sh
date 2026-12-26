@@ -9,7 +9,7 @@ Python with NumPy, one processor thread, no graphics card. Run every program fro
 | `beliefs.py` | the belief counted from past trips | – |
 | `losses.py` | all losses as pulls, their place of rest, the search for dials, the free loss with its slopes | – |
 | `main_run.py 300 201 … 208`, `main_run.py 30 201 … 216` | learn or tune everything, score it on the exam lists 301 to 306; writes `runs/`. Its first results lie in `runs/first/` | 171, 212 |
-| `search_again.py 300`, `search_again.py 30` | the repaired search for dials; reads `runs/first/`, writes `runs/` | 39, 52 |
+| `search_again.py 300`, `search_again.py 30` | the search for dials with three starts; reads `runs/first/`, writes `runs/` | 39, 52 |
 | `stairs.py 201 … 208` | five training steps: distance, extra, caps | 43 |
 | `penalties.py 201 … 208` | seven strengths: learned, counted, one for all | 41 |
 | `formulas.py 201 … 208` | the search for formulas | 21 |

@@ -1,0 +1,15 @@
+one answer      rate 0.001  decay 0.001  steps 1200  score 0.9206   K=0 0.920  K=5 0.920  K=20 0.922   [3.0 s]
+one answer      rate 0.003  decay 0.001  steps 1200  score 0.9102   K=0 0.909  K=5 0.910  K=20 0.912   [3.3 s]
+peak memory 185 MB   processor time 6.6 s
+layer each      rate 0.003  decay 0.001  steps 1200  score 0.9235   K=0 0.912  K=5 0.912  K=20 0.946   [3.2 s]
+layer each      rate 0.01   decay 0.001  steps 1200  score 0.9220   K=0 0.909  K=5 0.912  K=20 0.945   [3.2 s]
+peak memory 187 MB   processor time 6.8 s
+practise layer  rate 0.001  decay 0.001  steps 1200  score 0.9321   K=0 0.927  K=5 0.929  K=20 0.940   [3.3 s]
+practise layer  rate 0.0003 decay 0.001  steps 1200  score 0.9444   K=0 0.943  K=5 0.943  K=20 0.948   [3.1 s]
+peak memory 184 MB   processor time 6.9 s
+code each       rate 0.0003 decay 0.001  steps 1200  score 0.9324   K=0 0.932  K=5 0.932  K=20 0.933   [2.4 s]
+code each       rate 0.03   decay 0.001  steps 1200  score 0.9219   K=0 0.912  K=5 0.921  K=20 0.932   [2.7 s]
+peak memory 186 MB   processor time 5.4 s
+practise code   rate 0.0003 decay 0.001  steps 1200  score 0.9365   K=0 0.936  K=5 0.936  K=20 0.938   [3.5 s]
+practise code   rate 0.01   decay 0.001  steps 1200  score 0.9169   K=0 0.911  K=5 0.915  K=20 0.924   [3.6 s]
+peak memory 184 MB   processor time 7.4 s

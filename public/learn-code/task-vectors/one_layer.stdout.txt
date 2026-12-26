@@ -1,0 +1,27 @@
+One layer without softmax after training, 8 receipts, 20,000 exam prompts: share of the fare difference still missing
+towns    seed  steps   layer  one step  matrix step  ridge  distance to step  to matrix step
+plain      41   3000   0.347     0.343            -  0.056            0.0037               -
+plain      42   3000   0.350     0.343            -  0.056            0.0063               -
+plain      43   3000   0.347     0.343            -  0.056            0.0047               -
+plain      44   3000   0.348     0.343            -  0.056            0.0069               -
+plain      45   3000   0.344     0.343            -  0.056            0.0018               -
+traffic    41   3000   0.315     0.346        0.314  0.050            0.0349           0.003
+traffic    42   3000   0.318     0.346        0.314  0.050            0.0372           0.004
+traffic    43   3000   0.320     0.346        0.314  0.050            0.0413           0.006
+traffic    44   3000   0.325     0.346        0.314  0.050            0.0365           0.010
+traffic    45   3000   0.316     0.346        0.314  0.050            0.0299           0.002
+layers that were more than 0.05 above their step after 3,000 steps and went on to 9,000: none
+
+Learned matrix in front of the step (searched size of one step on plain towns: 0.65)
+plain seed 41
+[[ 0.614  0.013  0.021]
+ [ 0.006  0.654  0.013]
+ [-0.002  0.013  0.633]]
+traffic seed 41
+[[ 0.921 -0.507  0.019]
+ [-0.504  0.925 -0.015]
+ [-0.009 -0.014  0.662]]
+best matrix for traffic towns by least squares
+[[ 1.011 -0.588  0.006]
+ [-0.585  0.976 -0.004]
+ [-0.022  0.027  0.649]]

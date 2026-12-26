@@ -1,0 +1,126 @@
+pass  jepa-ext-results.js is exactly what make_results.py writes from the runs
+pass  on the page: (median miss 0.194 against 0.179 in the draught)
+pass  hand-made minus true simulator: whole interval below 0.03 (unrounded)
+pass  on the page: plan as well as those two numbers (0.193)
+pass  raw minus hand-made within +/- 0.03
+pass  on the page: is level with them (0.208, within 0.03)
+pass  reflex minus hand-made within +/- 0.03
+pass  on the page: misses by <strong>0.777</strong>
+pass  on the page: that one plans at 0.231
+pass  every draughty seed's other ending keeps trolley and claw
+pass  on the page: miss by a median of 0.175 in the draught; the same numbers with the energy as distance to the goal’s two numbe
+pass  on the page: (unexplained ten steps ahead 0.00008)
+pass  on the page: misses by 0.577 in the draught and 0.482 in the calm hall
+pass  on the page: its error one step ahead is small (0.00113 in the draught, 0.00050 in the calm hall
+pass  on the page: ten steps ahead it leaves 0.41 unexplained, and its plans miss by 1.948 and 1.744
+pass  lab 1: every kept set with the claw has a 10-step error under 0.05 only if it also has the trolley
+pass  on the page: lay within <strong>0.09%</strong> of this prediction
+pass  on the page: '0.00085 to 0.00098'
+pass  on the page: '0.0111 to 0.0119'
+pass  on the page: '0.0025 to 0.0030', '0.0025 to 0.0030'
+pass  on the page: ['trolley', '0.00001', '0.00002']
+pass  draught: best size 2 keeps trolley and lamp in 10 of 10; calm: trolley and claw in 10 of 10
+pass  on the page: (claw readout median 0.0099, below 0.1 in all ten)
+pass  claw readout below 0.1 in all ten draughty seeds (unrounded)
+pass  on the page: <strong>trolley and claw in 10 of 10 calm seeds</strong> (claw readout 0.9998)
+pass  on the page: with the lamp above, the claw was kept in 10 of 10; with the lamp below, in 0 of 10
+pass  on the page: <strong>82 of 200</strong> starts in the draught and <strong>68 of 200</strong>
+pass  on the page: is +0.070 [+0.028, +0.112] (the mean over the ten seeds
+pass  on the page: “settled” means the interval leaves out 0), so the draught moves a local search a little, and settled
+pass  L1b interval excludes 0
+pass  on the page: (0.0013 to 0.0015 for trolley and lamp against 0.0056 to 0.0060 for trolley and claw in the draught)
+pass  calm: encoder chosen without the push keeps trolley and lamp in 10 of 10
+pass  on the page: (10 of 10) and misses by 0.801 there
+pass  on the page: ['true simulator', 'the state and the equations', '0.179 (0.166, 0.187)', '0.000']
+pass  table row hand-made pair, cost on the claw: 0.175 (0.161, 0.191) | 0.020 (0.019, 0.022)
+pass  table row hand-made pair, distance to the goal’s two numbers: 0.194 (0.185, 0.206) | 0.018 (0.016, 0.019)
+pass  table row raw readings, as they are: 0.193 (0.185, 0.205) | 0.018 (0.017, 0.020)
+pass  table row tuned reflex, four dials: 0.208 (0.194, 0.221) | 0.012 (0.011, 0.013)
+pass  table row push-towards reflex (gain 0.2): 0.365 (0.353, 0.373) | 0.215 (0.207, 0.219)
+pass  table row objective’s best, size 1 (the trolley): 0.552 (0.479, 0.577) | 0.467 (0.435, 0.508)
+pass  table row objective’s best, size 2: 0.777 (0.664, 1.445) | 0.028 (0.025, 0.031)
+pass  table row local search’s other ending, size 2: 0.231 (0.216, 0.244) | 0.940 (0.623, 1.915)
+pass  table row size 2, encoder chosen without the push: 0.936 (0.651, 1.494) | 0.801 (0.448, 1.244)
+pass  table row all whitened directions, nothing chosen: 0.255 (0.228, 0.550) | 0.140 (0.051, 0.513)
+pass  table row the same, distance in the cells’ units: 0.195 (0.186, 0.205) | 0.018 (0.017, 0.019)
+pass  on the page: '0.208 (0.191, 0.227)'
+pass  on the page: '0.1509', '0'
+pass  on the page: ['joystick untouched', '—', '5.398', '5.398']
+pass  on the page: median +0.581, mean +0.678 [+0.496, +0.860], above +0.20 on every seed
+pass  L1 above 0.20 on every seed (unrounded)
+pass  push-towards reflex ahead of the best size 2 on every seed
+pass  on the page: on every seed (by a median of 0.423)
+pass  on the page: in the calm hall is +0.0097 [+0.0083, +0.0111], and draught minus calm is +0.668 [+0.487, +0.849]
+pass  on the page: The hand-made pair is 0.018 [+0.015, +0.021] behind the true simulator
+pass  on the page: it is level, +0.0006 [−0.0033, +0.0045])
+pass  on the page: (−0.0006 [−0.0023, +0.0011], within ±0.03)
+pass  on the page: the tuned reflex is 0.013 [+0.010, +0.016] behind the pair
+pass  on the page: and 0.031 [+0.026, +0.036] behind the true simulator
+pass  reflex minus true simulator: interval NOT within 0.03, so 'level with the true simulator' is never written
+pass  on the page: (−0.0059 [−0.0065, −0.0052])
+pass  on the page: The true simulator stands 0.028 above the floor (median)
+pass  on the page: moved it by −0.0005, −0.0024 and +0.0007 on three seeds
+pass  on the page: its plans miss by 0.231, 0.036 [+0.030, +0.041] behind the hand-made pair and 0.642 [+0.461, +0.823] ahead
+pass  other ending's loss is about four times the best (4.11)
+pass  on the page: (+0.127 [+0.043, +0.211] behind them)
+pass  on the page: level with the raw readings (+0.0013 [−0.0008, +0.0034])
+pass  on the page: and plans worse: +0.324 [+0.148, +0.499]
+pass  on the page: The cut lowers the miss by 0.322 [+0.142, +0.502]
+pass  on the page: level with the trolley alone (+0.0019 [−0.0166, +0.0204])
+pass  L4c: both parts hold
+pass  on the page: (+0.036 [+0.010, +0.062] behind size 1)
+pass  on the page: (+0.115 [+0.065, +0.164])
+pass  lamp terms on the speed between 0.007 and 0.095 (0.0079 to 0.0948); on the push at most 0.009 (0.0081)
+pass  with opposite signs on the trolley's two places in every seed
+pass  on the page: ['own forecast error, one step ahead (average alone: 1)', '0.00141', '0.00489']
+pass  on the page: ['own forecast error, ten steps ahead', '0.0108', '0.0528']
+pass  on the page: '−0.0068', '−0.0194'
+pass  on the page: '−0.049', '−0.058'
+pass  on the page: '0.0099', '0.9998'
+pass  on the page: ['miss measured on the real claw', '0.777', '0.255']
+pass  on the page: differ by −0.0068, against −0.0194 for all three directions
+pass  on the page: the paired difference is +0.013 [+0.012, +0.015] under the last promise and +0.011 [+0.007, +0.015] under the 
+pass  L3 failed as printed: the paired differences exclude 0
+pass  gap within a single play about 0.10 for both (0.101, 0.106)
+pass  first promise off by about 0.05 for both
+pass  pull-back: claw readout at most 0.0214 (0.02140)
+pass  pull-back: size 2 keeps trolley and lamp at every strength
+pass  on the page: 0.00008 to 0.00012 without the pull, 0.0017 to 0.0023 at strength 0.05, and 0.015 to 0.021 at strength 0.2
+pass  on the page: one step ahead only 0.00002 to 0.00012
+pass  on the page: '0.191 / 0.179 / 0.170'
+pass  on the page: '0.219 / 0.213 / 0.204'
+pass  on the page: '1.961 / 7.612 / 12.459'
+pass  on the page: '4.943 / 5.140 / 3.801'
+pass  on the page: '2.231 / 4.480 / 2.871'
+pass  on the page: '4.044 / 4.435 / 3.244'
+pass  on the page: '5.332 / 5.608 / 5.407'
+pass  sharp: 28 whitened directions on every seed
+pass  sharp: claw readout below 0.03 (0.0262)
+pass  on the page: (readout below 0.03)
+pass  on the page: missed by 3.2 to 4.4, against 5.3 to 5.6 for not touching
+pass  on the page: it became 0.0444, far above the lamp’s 0.0027
+pass  on the page: (trolley and lamp; claw readout 0.0122)
+pass  practice 6's answer appears only in its answer
+pass  on the page: so the floor is 0.08 × √(1 + 1.6²) = 0.151
+pass  floor factors are 1 and 1.6
+pass  on the page: 1, 1.6, 1.71 and 1.376. The floor is the square root of the sum of their squares, 2.894 times the gust’s sprea
+pass  test_claw.stdout.txt prints the same dead-joystick floor
+pass  on the page: mean ± 2.262 × spread / √10
+pass  t(0.975, 9) rounds to 2.262
+pass  on the page: the line failed too under the first plan’s promise (+0.045 [+0.020, +0.069])
+pass  calm L3 fails, first promise interval excludes 0
+pass  on the page: missed by 0.231 against 0.777 for the objective’s best, 0.036 behind the hand-made pair
+pass  on the page: planned 0.036 behind the hand-made pair and far ahead
+pass  on the page: the worse-loss description that keeps the claw planned at 0.231
+pass  the page's data file no longer carries practice 6's shares
+pass  'about four times as much' (4.01)
+pass  the page avoids listed word 1
+pass  the page avoids listed word 2
+pass  the page avoids listed word 3
+pass  the page avoids listed word 4
+pass  the page avoids listed word 5
+pass  the page avoids listed word 6
+pass  the page avoids listed word 7
+pass  the page avoids listed word 8
+
+all claims hold

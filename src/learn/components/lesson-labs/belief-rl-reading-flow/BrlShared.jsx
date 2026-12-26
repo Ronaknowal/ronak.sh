@@ -7,12 +7,12 @@ import './belief-rl-reader.css';
  * and painted in CSS pixels, so labels keep a readable size at every column width.
  * A drawing that fits in 236 units fits every column.
  *
- * Fixed meaning on the whole page: the belief is blue, tea (seen for certain) is green, a guess and what follows from it is amber, the wall map is violet, the exact answer or a school that is known is grey.
+ * Fixed meaning on the whole page: the belief is blue, tea (seen for certain) is cream, a guess and what follows from it is amber, the wall map is violet, the exact answer or a school that is known is grey.
  * Every colour also has a printed name or a shape.
  */
 
 export const ink = {
-  belief: '#8ab4f8', tea: '#86c98f', guess: '#e4b752', map: '#c3a6f5',
+  belief: '#8ab4f8', tea: '#efe3c2', guess: '#e4b752', map: '#c3a6f5',
   text: '#f1ede4', neutral: '#cfc9bd', muted: '#a9a397', line: '#8b857a', axis: '#6e675c', fill: '#141311', ground: '#0a0a0a',
 };
 

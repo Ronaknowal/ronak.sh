@@ -27,6 +27,6 @@ for (x, y, q), g in zip(jobs, got["out"]):
         note("exact " + name, g[name], C.exact_share(*C.rule_table(program), x, y, q)[0])
 for name, value in worst.items():
     print(f"{name:40s} largest difference {value:.6f}")
-    assert value < (.007 if name.startswith("network") else 2.5e-6), name
+    assert value < (.032 if name.startswith("network") else 2.5e-6), name  # .032: the bound on 600 tables in check_claims.py
 assert np.allclose(got["tiny"], [.6, .47 / .6, .8426, .8942], atol=1e-4)
 print("drawn carts, share sweet and mean chance:", [[k, round(a, 3), round(b, 3)] for k, a, b in got["carts"]])

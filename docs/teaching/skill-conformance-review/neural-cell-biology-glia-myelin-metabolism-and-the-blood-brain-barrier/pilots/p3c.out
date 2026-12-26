@@ -1,0 +1,40 @@
+node length 1 um: C_node = 0.314 pF, predicted best spacing C_node/c = 244 um
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500    6400
+     v    :   90.29   92.71   97.12   99.07   97.43   94.06   87.04   78.17   66.44   54.78   42.58   30.07
+   simulated best spacing 400 um (99.07 m/s); within 10 % of best from 100 to 800 um (8.0-fold)
+   mouse-sized (d_in 2.6 um, g 0.62; C_node/c = 87 um)
+     L/um :     200     329     479     700    1000    1500
+     v    :   29.60   27.43   24.58   20.89   17.08   12.74   v(329)/v(479) = 1.116
+   [cpu 7.6 s]
+
+node length 2 um: C_node = 0.628 pF, predicted best spacing C_node/c = 488 um
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500    6400
+     v    :   64.63   72.66   83.02   90.34   93.20   92.68   88.29   80.96   69.72   57.81   44.98   31.73
+   simulated best spacing 600 um (93.20 m/s); within 10 % of best from 400 to 1150 um (2.9-fold)
+   mouse-sized (d_in 2.6 um, g 0.62; C_node/c = 174 um)
+     L/um :     200     329     479     700    1000    1500
+     v    :   27.91   26.98   24.74   21.33   17.54   13.04   v(329)/v(479) = 1.091
+   [cpu 14.3 s]
+
+node length 4 um: C_node = 1.257 pF, predicted best spacing C_node/c = 976 um
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500    6400
+     v    :   46.92   55.02   65.78   74.77   80.14   81.65   79.87   74.46   65.18   54.43   42.19   28.97
+   simulated best spacing 800 um (81.65 m/s); within 10 % of best from 400 to 1600 um (4.0-fold)
+   mouse-sized (d_in 2.6 um, g 0.62; C_node/c = 349 um)
+     L/um :     200     329     479     700    1000    1500
+     v    :   23.59   23.68   22.14   19.40   16.05   11.82   v(329)/v(479) = 1.070
+   [cpu 22.6 s]
+
+node length 8 um: C_node = 2.513 pF, predicted best spacing C_node/c = 1953 um
+     L/um :     100     150     250     400     600     800    1150    1600    2300    3200    4500    6400
+     v    :   33.73   40.10   48.89   56.77   62.06   64.04   63.77   60.29   53.34   44.56   33.69   20.29
+   simulated best spacing 800 um (64.04 m/s); within 10 % of best from 600 to 1600 um (2.7-fold)
+   mouse-sized (d_in 2.6 um, g 0.62; C_node/c = 698 um)
+     L/um :     200     329     479     700    1000    1500
+     v    :   17.91   18.30   17.35   15.35   12.66    8.89   v(329)/v(479) = 1.055
+   [cpu 33.4 s]
+
+
+real	1m1.143s
+user	0m0.323s
+sys	0m0.445s

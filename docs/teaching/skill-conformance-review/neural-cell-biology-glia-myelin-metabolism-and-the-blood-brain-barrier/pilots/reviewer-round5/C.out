@@ -1,0 +1,6 @@
+C. sheath ratio at outer 14.5 um, L=100 d_in, load x1 and x20
+ load x1: {0.4: np.float64(99.7), 0.5: np.float64(103.6), 0.6: np.float64(100.0), 0.7: np.float64(88.8), 0.77: np.float64(76.1)}
+ load x20: {0.4: np.float64(14.3), 0.5: np.float64(17.4), 0.6: np.float64(20.0), 0.7: np.float64(21.8), 0.77: np.float64(22.3)}
+ tau x8, no load, mouse:
+   {200: np.float64(16.01), 329: np.float64(15.81), 479: np.float64(15.19), 700: np.float64(14.1)} v329/v479=1.041
+ cpu 11.7s

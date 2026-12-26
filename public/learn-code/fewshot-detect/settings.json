@@ -1,0 +1,9 @@
+{
+ "chosen_on": "tuning worlds 901, 902, 903 (tune.py, then tune2.py); mean AP over the new kinds, one name per box, over both pasts and 3 draws",
+ "last": {"cosine": false, "decay": 0.01, "steps": 1000, "lr": 0.01},
+ "all": {"lr": 0.003, "steps": 1000},
+ "templates": {"cut": "square", "turns": 9, "beta": 640, "nothing": 0.8},
+ "nearest": {"tau": 3, "nothing": 0.125},
+ "mean": {"tau": 3, "nothing": 1},
+ "episodic": {"tau": 3, "nothing": 1, "episodes": 1500}
+}

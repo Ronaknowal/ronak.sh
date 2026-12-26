@@ -25,7 +25,7 @@ So the forms got more tries than the free loss, but no slopes. Each past commute
 
 ## A repeated step
 
-In the first staircase, the richer setting with caps came out exactly like the one without them in 4 of 8 sets. The search for dials had got stuck. A form that contains another one can not have a worse best score on the past commuters, so the fault could be seen without the exam. "Stuck" was then defined in writing: the kept setting is more than .003 above the lowest past-commuter score that the repaired search finds. The repair was the same for every form with more than one dial: three searches in place of one. All sets were run again, also those without the fault. With 300 past commuters the sentence was stuck in 1 of 8 sets, with 30 in 7 of 16. Means before and after, 5 trips:
+In the first staircase, the richer setting with caps came out exactly like the one without them in 4 of 8 sets. The search for dials had got stuck. A form that contains another one can not have a worse best score on the past commuters, so the fault could be seen without the exam. "Stuck" was then defined in writing: the kept setting is more than .003 above the lowest past-commuter score that the search with three starts finds. The repair was the same for every form with more than one dial: three searches in place of one. All sets were run again, also those without the fault. With 300 past commuters the sentence was stuck in 1 of 8 sets, with 30 in 7 of 16. Means before and after, 5 trips:
 
 | | 300 past | 30 past |
 |---|---|---|

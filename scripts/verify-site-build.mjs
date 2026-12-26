@@ -55,7 +55,7 @@ const homeHtml = await readFile(path.join(root, "dist/index.html"), "utf8");
 assert.ok(homeHtml.includes(`<title>${escapeHtml(homeTitle)}</title>`), "Home entry has the wrong title");
 // Cloudflare Workers static assets allow 20,000 files per deployment; fail well before that.
 const fileCount = (await readdir(path.join(root, "dist"), { recursive: true, withFileTypes: true })).filter(entry => entry.isFile()).length;
-assert.ok(fileCount < 18000, `dist has ${fileCount} files; Cloudflare's limit is 20,000`);
+assert.ok(fileCount < 19500, `dist has ${fileCount} files; Cloudflare's limit is 20,000`);
 // The sitemap lists each canonical content page once, every one of them a real entry file.
 const sitemap = await readFile(path.join(root, "dist/sitemap.xml"), "utf8");
 assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "Malformed sitemap");

@@ -168,3 +168,177 @@ Nothing is left open. The lesson is accepted.
 ## After round 2 (editor)
 
 I took the reviewer improvement rather than leave the weakness recorded: the line-through-label test now keeps a hit only when document.elementFromPoint at that point is the line itself, so a stroke painted behind a filled box is not a hit and the formula-tree drawing needs no exemption. The prefix match on the drawing description is gone, which also means a future drawing cannot inherit the exemption by being described the same way. Verified by the reviewer in their own run: with this rule the fixed page reports nothing and the round 1 geometry still reports the line through the advice label.
+
+
+## Re-review on Opus 5.5 (round 1)
+
+26 December 2026, independent closure re-review, done as a fresh round 1. **NOT ACCEPTED: seven blocking defects.** Six are wording (a tie written as an equality, or a simple rival's settled lead softened) together with the checker that let them through. One is a drawing fault in the first lab that earlier rounds missed because they never set the later trip to 18 or 26.
+
+Built copy `dist-rr-lossfn`, port 7748, build started 2026-12-26 20:03:23. Every topic source is older (latest 10:47:16). My scripts and evidence are in `scratchpad/closure/rr-lossfn/`: `recompute.py` and `recompute.out` (every comparison from `runs/*.json` with paired t intervals over sets), `cc_mut.py` and the mutation runs, `rr.mjs` and logs `o390-32.log`, `o768-32.log` and `o1280-16.log`, and pictures in `o/`, `o768/` and `o1280/`.
+
+### Blocking
+
+**B1. The step lab draws a line through a trip label.** File: `MlossLabs.jsx`, `StepLab`. The later-trip arrow `<L c={ink.judged} p={[[x(later), 74], [x(later), 49]]} />` runs through the label "18" when the later trip is 18, and through "26" when it is 26. It does this for every p and q, at 390/32, 768/32 and 1280/16. The detector puts the stroke topmost at the crossing, and the pictures `o/390-32-mloss-step-lab-p1q1t18.png` and `...t26.png` show it plainly. These are the two values a learner is most likely to try. Fix: stop the arrow below the number whenever it would cross it, for example `p={[[x(later), 74], [x(later), Math.abs(later - 18) < 1.5 || Math.abs(later - 26) < 1.5 ? 66 : 49]]}`. Then sweep every later trip from 16 to 30.
+
+**B2. A tie is written as an equality: the sentence against the free loss, with 300 past commuters.** The difference is −.003 ± .011, so the interval holds 0 and the result is not settled. The page writes it as an equality in four places. Replace:
+- Opening: "That sentence, written as a formula with four dials, does as well." becomes "That sentence, written as a formula with four dials, cannot be told apart from the free loss here: the difference is not settled."
+- Section 4, after the interval: add "The interval holds 0, so the difference is not settled."
+- Closing table: "with 300 past commuters both alike, with 30 the sentence ahead" becomes "with 300 past commuters not settled (−.003 ± .011), with 30 the sentence ahead".
+- Readiness: "a sentence with four dials did as well as the free loss" becomes "a sentence with four dials could not be told apart from the free loss (not settled)".
+`check_claims.py` line 43 currently encodes "does as well" as |mean| + half-width < .04. Change it to test "not settled" (|mean| < half-width) and tie it to the new sentence.
+
+**B3. "Wins against every learned loss" at 100 trips overclaims.** The judged score against the judged score with its own lopsidedness, which is a learned 2-dial row of the table, gives −.029 ± .050: not settled (7 of 8 sets). Every other learned row is settled behind. Replace:
+- Opening: "With a hundred trips of one’s own, training on the judged score wins against every learned loss." becomes "With a hundred trips of one’s own, training on the judged score beats every learned loss except its own lopsided form, against which it is not settled."
+- Section 8: "At 100 it is ahead of all of them, by … against the free loss." becomes "At 100 it is ahead of all of them except the judged score with its own lopsidedness (not settled, .03 ± .05), by … against the free loss."
+- Closing table: "ahead of every learned loss at 100 trips" becomes "ahead of every learned loss at 100 trips but its own lopsided form (not settled)".
+- Readiness: "with a hundred examples the judged score itself did better, too" becomes "with a hundred examples the judged score itself did better than every learned loss but its own lopsided form".
+`check_claims.py` line 46 compares means only and leaves "own level" out. It must use intervals over all learned rows.
+
+**B4. At 20 trips the judged score's settled lead is softened.** Section 8 says "At 20 trips, the learned losses have lost their lead over the judged score." Against the sentence the judged score is settled ahead, −.017 ± .013 (7 of 8). It is also ahead of the extra alone and of extra + cap above. It is not settled against the free loss (−.012 ± .020), the rounded corner (−.014 ± .020) and its own lopsided form. The 75% point of one's own trips, with no past at all, is also settled ahead of the sentence (−.015 ± .013) and not settled against the free loss (−.010 ± .020). Replace with: "At 20 trips the judged score is ahead of the sentence (by .017 ± .014) and of the forms with an extra or one cap; against the free loss and the rounded corner it is not settled. Even the 75% point of one’s own trips, with no past at all, is ahead of the sentence." `check_claims.py` line 47 tests means only.
+
+**B5. "No better than" is used for a tie, with 30 past commuters.** The judged score against the free loss is +.027 ± .144, not settled. Meanwhile the free loss stopped early is settled ahead of the judged score, −.080 ± .049 (12 of 16 sets). The page never says so, and this is a rival comparison it omits. Replace:
+- Section 8: "The free loss is now no better than the judged score with one dial." becomes "Against the judged score with one dial, the free loss is not settled (.03 ± .14 in its favour); stopped early, it is ahead of it (.08 ± .05)."
+- Closing table, third row: "free loss no better than the judged score" becomes "free loss against the judged score not settled; stopped early, ahead of it".
+
+**B6. "Counting does as well" with long records.** Counted from all together minus learned, at 28 trips: −.045 ± .057 with 10 past and −.014 ± .025 with 30 past. Both are not settled. Replace:
+- Section 6: "Counting does as well with long records, and better with short ones, but only if done with care." becomes "With long records, counting and learning are not settled apart; with short ones counting is better, but only if done with care."
+- Closing table: "as good as learned with long records, better with short ones" becomes "against learned not settled with long records, better with short ones".
+Add a `check_claims.py` test that both 28-trip intervals hold 0 and both 12-trip intervals exclude it.
+
+**B7. "As good as an extra" in section 5 is a tie written as an equality.** The shifted start against the extra with its own step after five steps is −.0026 ± .0065, not settled. Replace "After five steps that is as good as an extra; later the walk forgets its start." with "After five steps it cannot be told apart from an extra with its own step (6.315 against 6.318, not settled); later the walk forgets its start." Add a test.
+
+**Checker (part of B2 to B7).** `check_claims.py` can fail, and it ties several hand-typed figures to their phrases. On a copy pointed at a mutated page copy, changing ".09 ± .06" to ".08 ± .06" or "15 of 16" to "14 of 16" failed. These mutations all passed with 0 faults:
+- "the sentence stays ahead (" changed to "the sentence falls behind (";
+- "Counting does as well with long records" changed to "Counting is far better with long records";
+- the closing-table penalty cell changed to "far better than learned";
+- "as good as an extra" changed to "far worse than an extra";
+- an added "It also loses to the extra alone.";
+- "1.5 for each unit" changed to "2.5".
+Each sentence that B2 to B7 changes needs a `need()` whose condition is the interval for that sentence.
+
+Process word (rulings: "No … process words (… version …) in any shipped file or on the page"). Technical references: "version 4", "version 5", "version 3" and "version 3". The links already pin the arXiv revision. Replace ", version 4, sections" with ", sections", and likewise for the other three.
+
+### Minors
+
+1. Section 8, "this was best in every test above in which we ran it": at 100 trips the counted belief against the judged score with its own lopsidedness is −.047 ± .050, not settled. Write: "this was best in every test above in which we ran it, settled everywhere but against the lopsided judged score at 100 trips". `check_claims.py` line 62 compares means only.
+2. Bundle: `README.md` "the repaired search for dials" and the `search_again.py` docstring "the repaired search for the dials" are revision words. Write "the search for dials with three starts". The docstring change alters a hashed file, and the ledger must be regenerated.
+3. Section 3's hand numbers (1.5, .5, 1.45, .85, 21.75, 6.75) are right (I recomputed them), but no check reads them from the sentence (skill item 13).
+4. First drawing at 390: four of the five trips overlap as hollow circles and read as three. A small vertical jitter, or "four trips near 30" in the caption, would help.
+
+### What holds
+
+- **Every printed comparison, recomputed with paired t intervals.**
+  - 300 past, five trips: free minus squared +.588 ± .015, minus judged +.201 ± .018, minus extra +.119 ± .013, minus rounded corner +.068 ± .019. All are settled, as written.
+  - Counted belief against free −.076 ± .014, against the sentence −.073 ± .010, against the best possible +.002.
+  - Gap closed .883 ("almost nine tenths").
+  - 30 past: sentence minus free −.130 ± .097 in 15 of 16 sets; without set 203 −.093 ± .061; stopped early minus sentence +.076 ± .053. These match ".13 ± .10", ".09 ± .06" and "± .05".
+  - Other routes: the lead over squared error is settled in every world.
+  - Stairs: 8.13, 6.79, 6.32, 6.20 and floor 6.12. Distance first 1.34, .47, .12; extra first .85, .97, .12. Distance is largest in 8 of 8 sets. Gain 1.90. Extra at the common step 5.76 to 7.11. Steps .352 to .409.
+  - Dials: extra 1.78, caps 1.32 above and 3.79 below.
+  - Formulas: 7 of 8 with extra and cap, 585 to 642 candidates, set 207 `+(2, min(u, 4))`, set 204 `u + 2`.
+  - Penalties: all 20 cells and the worst sets. 1.74, 5.72, 6.09, 4.43. Seven against one strength settled everywhere; counting better with 12 trips (−.216 ± .170 and −.070 ± .045).
+  - Practice 1 to 7 all recompute, including 6.222/6.226, 6.189/6.186, 6.199/6.195, f from 46 to 93, and 3.41, 3.37, 3.13, 3.20, −.4. No answer appears in the body, in any lab state or picture label, or in shown output.
+- **Sources, opened at the venue.** The table figures were seen on page images.
+  - AdaLFL table 2 (arXiv HTML v3): CIFAR-10 + VGG-16 1.50 / 1.85 ML3 / 5.56 AdaLFL.
+  - EvoMAL table IV (HTML v3): on AlexNet and VGG-16 the baseline is best and every learned loss is worse.
+  - MetaReg table 4 (NeurIPS PDF page 8): Baseline 79.9, Default L1 79.7, Weighted L1 83.7.
+  - From running text: GLO 0.9899 / 0.9933 / 0.9947, 2,000-step candidate training and minimum near 0.71; TaylorGLO §6.2 11,120 / 448 / 0.9951.
+- **Layout.** These checks were direct loads at 390/32, 768/32 and 1280/16, run as separate calls.
+  - No page overflow, no table, drawing or equation scrolling, no clipped text, no mid-word splits, no sub-12 px label, no raw TeX or NaN, no console error.
+  - No green or olive: the computed colours in the whole lesson were hue-checked, and the palette is blue, salmon, violet, amber and warm greys.
+  - Tables are cards at 390, with at most 11 rows.
+  - Control gaps are at most 235, 303 and 146 px against viewports of 844, 1024 and 900.
+  - I looked at all nine drawings and the three labs at each size.
+- **Labs.** I drove 1,227 lab states per size with a detector that counts a crossing only where the stroke is topmost (`elementFromPoint`).
+  - Step lab: every later trip from 16 to 30 with six p and q corners.
+  - Shape lab: every extra value at four cap corners, and every cap value at both extra and opposite-cap ends, for all four commuters.
+  - Penalty lab: all 30 states.
+  - B1 is the only fault found.
+- **Ledger.** All 70 hashes in `ledger-row-proposal.json` and all 71 in the ledger row match the raw bytes, and no topic file is missing. Appending this section changes the hash of `review.md`.
+- **Other checks.** CSS braces balance at 46/46, the JSX comma-text scan is clean, and there are no JSX line-break run-ons. No local path or user name appears in any shipped file. `check_claims.py`: 0 faults on the current page.
+
+### Not checked
+
+- I did not rerun the experiment programs, and `summarise.py` would rewrite results. Instead I recomputed from `runs/`.
+- I did not sweep the full p × q grid of the step lab: its labels depend only on the advice, which stays inside 18.5 to 24.5. I also did not sweep the full cap × cap grid of the shape lab at every extra.
+- I did not see MetaReg's sentence naming art painting and ResNet-18 on an image: the PDF viewer would not leave page 8. The table values themselves were seen.
+- I did not open Barron, ML3 or the TaylorGLO theory paper.
+
+## Corrections (re-review round 1)
+
+26 December 2026. No experiment program was run again and no saved result changed. Every interval below was recomputed from `runs/*.json` (paired t intervals over past sets) before any sentence was written; all of the reviewer's numbers held except one half-width, noted under B4. Evidence in `scratchpad/closure/lossfn-fix/`: `rc.py` and `rc.out`, `mut.py` and `mut.out`, `cc1.out` and `cc_page.out` (checker without and with the built page), `look.mjs` with `o390.log` and `o1280.log`, and pictures in `o390/` and `o1280/`.
+
+### Blocking
+
+- **B1.** `MlossLabs.jsx`, `StepLab`: the later-trip arrow now stops at y = 66, below the trip number, whenever the later trip lies within 9 drawing units of 18 or 26 (`[18, 26].some(v => Math.abs(x(later) - x(v)) < 9)`). The test is in drawing units, not minutes, so it holds at every width. One minute is at least 11.6 units and a two-digit label is about 12 units wide, so only 18 and 26 trigger it. Every later trip from 16 to 30 was swept with six p and q corners, at 390/32 and 1280/16: no line through any label. I looked at the pictures at 18, 24 and 26. At 18 and 26 the arrow points up to the number.
+- **B2.** I used the reviewer's wording in the opening, section 4 (new sentence "The interval holds 0, so the difference is not settled."), the closing table and Readiness. The closing-table cell prints the interval from the data, "not settled (−0.003 ± 0.011)", in the same format as section 4. I also checked the sentence "So the free loss did not win": it agrees with the tie and is now tested.
+- **B3.** I used the reviewer's wording in the opening, the closing table and Readiness. Section 8 now reads "At 100 trips it is ahead of every learned loss except the judged score with its own lopsidedness (not settled, .03 ± .05), by 0.09 against the free loss". Judged minus own lopsidedness is −.0286 ± .0502. Every other learned row is settled behind.
+- **B4.** Section 8 now reads: "At 20 trips the judged score is ahead of the sentence (by .017 ± .013) and of the forms with an extra or one cap; against the free loss, the rounded corner and its own lopsided form it is not settled. Even the 75% point of one’s own trips, with no past at all, is ahead of the sentence." **One reviewer number was wrong.** The proposed text said ".017 ± .014", but the unrounded half-width is .01346, so the page prints .013, as the reviewer's own finding did. I added its own lopsided form to the not-settled list (−.026 ± .052). The other figures: ahead of extra alone −.118 ± .018 and of extra + cap above −.083 ± .011; not settled against the free loss (−.012 ± .020) and the rounded corner (−.014 ± .020). The 75% point against the sentence is −.0148 ± .0130.
+- **B5.** I used the reviewer's wording in section 8 and the closing table, with the numbers from the runs: free minus judged −.0267 ± .1443; stopped early minus judged −.0802 ± .0488, in 12 of 16 sets.
+- **B6.** I used the reviewer's wording in section 6 and the closing table. All four intervals were recomputed from `runs/penalties.json`: at 28 trips −.045 ± .057 (10 past) and −.014 ± .025 (30 past), both not settled; at 12 trips −.216 ± .169 and −.070 ± .045, both settled.
+- **B7.** Section 5 now reads "After five steps it cannot be told apart from an extra with its own step (6.315 against 6.318, not settled); later the walk forgets its start." Both means are rendered from the stairs data, not typed. The difference is −.0026 ± .0065.
+- **Checker.** Every changed sentence has its own `need()`. Its condition is that sentence's interval: "not settled" when the interval holds 0, "ahead" only when the whole interval lies on one side. Where a sentence prints numbers, the checker formats them from the raw runs into the needed text, so a changed digit fails. Added beyond the list:
+  - "the sentence stays ahead (…)", with its condition;
+  - "Here the sentence beats the free loss";
+  - "It also beats training on the judged score itself";
+  - "which is better still";
+  - "Only the counted belief … remains slightly better";
+  - "The lead over the judged score shrinks where there are no hold-ups";
+  - "Seven strengths help a lot";
+  - two checks on the built page: section 5's two means against `runs/stairs.json`, and the closing table's printed interval.
+
+  A new check also catches comparisons added later. Every comparison word in the body and Readiness (ahead, behind, beats, better, worse, loses, wins, alike, as well as, as good as, no better, settled, lead, equal, tie and similar) must lie inside a checked sentence or in a short verbatim list of sentences that compare nothing measured here. That list holds published results, hypotheticals and the FlowCheck question. A comparison sentence added anywhere therefore fails. The old line 43 ("does as well") and the mean-only lines 46, 47 and 62 are gone.
+- **Mutation test.** A copy of the checker read a mutated copy of the page (`mut.py`). Unmutated, it gives 0 faults. All 24 mutations were caught:
+  - The reviewer's six: "stays ahead" turned to "falls behind"; "far better" in section 6 (on the new sentence, since the old one is gone); the penalty cell turned to "far better than learned"; "far worse than an extra" (also on the new sentence); "It also loses to the extra alone." added; 1.5 changed to 2.5.
+  - 18 new ones: the opening says "settled"; section 4's sentence deleted; .013 changed to .014; .05 to .04 at 100 trips; .03 to .13 at 30 past; "ahead of it" turned to "level with it"; the Readiness equality restored; the closing-table exception dropped; minor 1's exception dropped; 21.75, 6.75, 1.45 and the q slope .5 changed; the 75% point reversed; the 20-trip ties turned to leads; a "wins at 5 trips" sentence added; the old 30-past table cell restored; the old 100-trip opening restored.
+- **Process word.** ", version N" is removed from all four technical references. The links still pin v4, v5, v3 and v3.
+
+### Minors
+
+1. I used the reviewer's wording. The check finds the comparisons that are not settled, across both past sizes, every list and every arm, and requires that set to be exactly {300 past, 100 trips, own lopsidedness} (−.0470 ± .0502), with every mean below its rival.
+2. `README.md` and the `search_again.py` docstring now say "the search for dials with three starts". The same phrase replaces "the repaired search" in `data-provenance.md`. The docstring is a string constant only: no logic changed, and no test or verifier pins this file. The ledger proposal was regenerated after these edits.
+3. A new check reads section 3's hand numbers from their sentences: the start, the trips, the pulls −2 and +6, the mean pull 2, step .5, the new advice 21, the later trip 24, 3 minutes late, cost 9, 3 points a minute, .5 · 6 / 2 = 1.5, .5 · 2 / 2 = .5, the outer step .1, p = 1.45, q = 0.85, the repeat from 20, 21.75, and 9 to 6.75. It recomputes them with `by_hand.step`. Mutating 1.5, .5, 1.45, 21.75 or 6.75 fails.
+4. Jitter. Trips that would overlap are stacked 9 units above or below the line, with the smallest shift that clears every circle already placed. At 390/32 four circles near 30 are now separately visible. At 1280 the shift applies only where circles touch. The text alternative still lists all five values.
+
+### Checks after the corrections
+
+- Build: `node scripts/build-one-lesson.mjs dist-lossfn-fix 7754 meta-learned-loss-functions-regularizers`. Its server was stopped by its pid afterwards, the port is free, and `dist-lossfn-fix` is deleted.
+- Browser: direct loads at 390/32 and at 1280/16, one size per call through the queue, with the re-review's detector (`look.mjs` is a copy of `rr.mjs` that also saves page text and links). Both sizes gave the same results:
+  - 1,227 lab states, with no issue in any of them;
+  - no page overflow, mid-word split, scrolling table or equation, sub-12 px label, raw TeX, NaN or green;
+  - no console error;
+  - control gaps of at most 235 px of 844 at 390, and 146 px of 900 at 1280.
+
+  The only process-word hit is "users", a subject word ("past users").
+- `check_claims.py`: 0 faults, 96 lines, without a folder. With the built page's text and links, 0 faults and 120 lines.
+- `find-jsx-comma-text.mjs` is clean on the three changed JSX files, and they contain no control bytes. `npm run check:content` passed.
+- 768 px was not checked in this round.
+- Processor use is about 1.3 of the 2 approved minutes, through `small.sh`.
+
+CORRECTIONS DONE
+
+## Re-review recheck (round 2)
+
+26 December 2026. **ACCEPT.** All seven blocking items, the process word and the four minors are closed, and I found no regression. Fresh copy on port 7759, build started 2026-12-26 20:49:40. Every topic source and the ledger proposal (20:48:09) are older. Evidence: `scratchpad/closure/rr-lossfn/` (`cc_mut2.py`, `r2-390-32.log`, `r2-1280-16.log`, `r2o390/`, `r2o1280/`).
+
+- **B1.** The later-trip arrow now stops at y = 66 near 18 and 26. I looked at 18, 24 and 26 at 390/32 and at 1280/16. At 18 and 26 the arrow ends below the number and points up at it; at 24 it runs to the axis as before. My detector swept 1,227 lab states at each size, including every later trip from 16 to 30, and found no line through any label.
+- **B2 and B3.** I read every replaced sentence in the opening, section 4, section 8, the closing table and Readiness. Each says "not settled" where the interval holds 0. The new section 8 figure ".03 ± .05" matches −.0286 ± .0502.
+- **B4.** I accept ".017 ± .013". My round-1 finding was −.0166 ± .0135, and .01346 rounds to .013. My proposed ".014" rounded the wrong way. The added "its own lopsided form not settled" matches −.0259 ± .0516 in my run; the record writes it as −.026 ± .052.
+- **B5, B6 and B7.** The figures are as I recomputed them: .03 ± .14 and .08 ± .05; at 28 trips −.045 ± .057 and −.014 ± .025; 6.315 against 6.318, rendered from the data.
+- **Process word.** No "version" remains in the references. No bundle file says "repaired" any more.
+- **First drawing.** The trips are now stacked, and all five circles are separately visible at 390/32 and at 1280/16.
+- **Checker.** `check_claims.py` gives 0 faults on the current page. I tried ten mutations of my own on a copy:
+  - Nine were caught. The new coverage rule (every comparison word in a checked sentence) caught two of them on its own: an added "the free loss stopped early is far ahead of the sentence", and "Seven strengths … which wins at 30 past".
+  - The one it missed is minor 1 below.
+- **Ledger proposal revision 2.** All 70 raw-byte hashes match, and no topic file is missing.
+- **Layout at 390/32 and 1280/16.** No overflow or sideways scrolling, no mid-word split, no clipped text, no label under 12 px, no green, no console error. Tables become cards at 390. Control gaps are at most 235 of 844 px and 146 of 900 px.
+
+### Minors (not blocking)
+
+1. The opening's "aim about two minutes later" is not read by any check. Changing it to "four" passes with 0 faults. The extra (1.78) is checked only through section 4's "about 1.8 minutes". Add `need("aim about two minutes later", round(m[0]) == 2)` next to the existing extra check.
+2. Section 8: after "Even the 75% point of one’s own trips … is ahead of the sentence.", the next sentence, "At 100 trips it is ahead of every learned loss…", now reads as if "it" were the 75% point. The claim happens to hold for both: −.0914 and −.0918 both print as .09. For clarity, replace "At 100 trips it is ahead" with "At 100 trips the judged score is ahead".
+
+Not checked in this round: 768 px, Python budget about 20 s.
+
+## After re-review round 2 (editor)
+Both round-2 minors applied: section 8 "At 100 trips the judged score is ahead"; check_claims.py now needs "aim about two minutes later" with round(m[0]) == 2. 0 faults. Accepted (revision 2).

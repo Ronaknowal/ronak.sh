@@ -4,18 +4,18 @@
 
 **Speakers never met.** Tray A, the hour: 1,500 recordings of 40 speakers; the first 25, 100 and 400 are the written minutes (1, 4, 16). Tray V: 150 recordings of 10 other speakers, used to choose settings. Tray T: 300 recordings of 20 other speakers, opened once, for the finals.
 
-**Worlds.** One seed is one language with its own people. 1 to 3: first version. 11 and 12: settings (13 was only looked at). 101 to 107: the results on the page (108 was prepared and not used, to save time on the card; this was decided before any final network was trained). 121 to 123: control worlds, in which speakers have no personal way of saying single sounds. `worlds.stdout.txt` has the numbers of section 3 for each world.
+**Worlds.** One seed is one language with its own people. 1 to 3: the first form of the language. 11 and 12: settings (13 was only looked at). 101 to 107: the results on the page (108 was prepared and not used, to save time on the card; this was decided before any final network was trained). 121 to 123: control worlds, in which speakers have no personal way of saying single sounds. `worlds.stdout.txt` has the numbers of section 3 for each world.
 
-**The language was changed once.** Version 1 had 80 words, noise .12, glides of 25 ms and no personal ways. Edits per sound with a straight reader (tray V, worlds 1, 2, 3):
+**The language was changed once.** The first form had 80 words, noise .12, glides of 25 ms and no personal ways. Edits per sound with a straight reader (tray V, worlds 1, 2, 3):
 
 | | 1 written minute | 4 written minutes |
 |---|---|---|
 | spectra after the hand rule, nine frames | .198 .221 .217 | .146 .169 .098 |
 | frozen listener (stretches of eight, 2,000 steps, last layer) | .246 .260 .396 | .189 .200 .279 |
 
-The rule won. Version 2 has 60 words, noise .2, glides of 45 ms, and every speaker says every sound with an own deviation (.05 in log frequency). That weakens the rule. The control worlds take the deviations out again and keep everything else.
+The rule won. The present form has 60 words, noise .2, glides of 45 ms, and every speaker says every sound with an own deviation (.05 in log frequency). That weakens the rule. The control worlds take the deviations out again and keep everything else.
 
-**The hand rule** sorts the frames of the first written minute into 50 heaps, shifts each recording by -3 to 3 bands in steps of a half until it lies closest to those heaps, and repeats this four times. It uses no writing and nothing from the rest of the hour.
+**The hand rule** sorts the frames of the first written minute into 50 heaps, shifts each recording by -3 to 3 bands in steps of a half until it lies closest to those heaps, and repeats this four times. It uses no writing and nothing from the rest of the hour. A reference built from more written minutes, or from the hour, was not tried in the runs on this page.
 
 **Settings.** All were chosen on tray V of worlds 11 and 12 with four written minutes. Numbers are the mean edits per sound of the two worlds; `settings.stdout.txt` has every score.
 
@@ -32,7 +32,7 @@ Longer training did not help: with 4,000 steps the best values are .185, .146, .
 
 Step size while listening. After a short run of 2,000 steps the listener with single frames made .154, .125, .110 for 1e-3, 2e-3, 4e-3, and the one with stretches .158, .129, .136. The best value of the first stood at the edge, so we checked at the real length of 6,000 steps: single frames .096, .102, .099 for 2e-3, 4e-3, 8e-3; stretches .118, .115 for 2e-3, 4e-3; hand rule and listener .075, .081. Nothing was better by .01, so all listeners use 2e-3. At equal steps single frames are ahead of stretches in both lists of 6,000.
 
-Straight readers: penalty 0, .3, 3, 10, 30 with 400 and 1,200 steps, each kind its own best. We first tried 0 to 3; the best stood at the edge for most kinds, so we added 10 and 30 for all. That was after the tuned networks had been marked on tray T, but before any straight reader was marked there; it can only help the rivals and the two frozen listeners. Chosen: spectra 3 and 1,200; hand rule .3 and 400; names, names after the rule and untrained network 3 and 400; frozen listener 10 and 1,200; frozen hand rule and listener 10 and 400. One setting serves every number of minutes.
+Straight readers: penalty 0, .3, 3, 10, 30 with 400 and 1,200 steps, each kind its own best. We first tried 0 to 3; the best stood at the edge for most kinds, so we added 10 and 30 for all. That was after the tuned networks had been marked on tray T, but before any straight reader was marked there; it can only help the rivals and the two frozen listeners. Chosen: spectra 3 and 1,200; hand rule .3 and 400; names, names after the rule and untrained network 3 and 400; frozen listener 10 and 1,200; frozen hand rule and listener 10 and 400. One setting serves every number of minutes. Five kinds chose 400 steps, the shorter of the two; shorter runs were not tried. Every chosen penalty lies inside its list.
 
 The settings were chosen at four minutes. At one and sixteen minutes other steps may be better, for every way alike.
 

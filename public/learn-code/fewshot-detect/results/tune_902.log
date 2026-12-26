@@ -1,0 +1,8 @@
+clean 0 process time 32.9
+clean 1 process time 54.0
+clean 2 process time 75.1
+overlap 0 process time 101.0
+overlap 1 process time 117.8
+overlap 2 process time 136.0
+world 902 total process time 136.0
+exit 0

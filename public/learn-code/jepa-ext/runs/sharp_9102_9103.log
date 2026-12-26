@@ -1,0 +1,18 @@
+seed 9102, draught, sharp picture (28 whitened directions), 100 plays
+  true simulator                 rms miss 0.179  grabs 1.00
+  a person's two numbers         rms miss 0.213  grabs 1.00
+  learned, size 2                rms miss 7.612  grabs 0.09  loss 0.00107  claw offset readout 0.004  10 steps ahead 0.098
+  learned, size 3                rms miss 5.140  grabs 0.12  loss 0.00311  claw offset readout 0.013  10 steps ahead 0.311
+  learned, size 4                rms miss 4.480  grabs 0.34  loss 0.00187  claw offset readout 0.023  10 steps ahead 0.241
+  straight line on the pixels    rms miss 4.435  grabs 0.41
+  joystick untouched             rms miss 5.608  grabs 0.00
+  processor seconds so far 19.6
+seed 9103, draught, sharp picture (28 whitened directions), 100 plays
+  true simulator                 rms miss 0.170  grabs 1.00
+  a person's two numbers         rms miss 0.204  grabs 1.00
+  learned, size 2                rms miss 12.459  grabs 0.00  loss 0.00059  claw offset readout 0.000  10 steps ahead 0.039
+  learned, size 3                rms miss 3.801  grabs 0.40  loss 0.00144  claw offset readout 0.021  10 steps ahead 0.145
+  learned, size 4                rms miss 2.871  grabs 0.44  loss 0.00178  claw offset readout 0.026  10 steps ahead 0.240
+  straight line on the pixels    rms miss 3.244  grabs 0.45
+  joystick untouched             rms miss 5.407  grabs 0.00
+  processor seconds so far 38.8

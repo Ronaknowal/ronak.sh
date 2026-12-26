@@ -1,0 +1,204 @@
+
+copies (stain), formula: best 0.711 at dial 3, keep 7
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.686 0.695 0.711 0.668 0.585 0.595 0.498 0.444 0.468
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.711 0.708 0.700 0.687 0.673 0.665 0.661 0.660
+
+copies (part), formula: best 0.598 at dial 3, keep 8
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.589 0.598 0.595 0.592 0.567 0.478 0.380 0.236 0.230
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.598 0.597 0.593 0.568 0.519 0.477 0.450 0.430
+
+copies (glaze), formula: best 0.444 at dial 3, keep 10
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.444 0.334 0.284 0.240 0.201 0.201 0.200 0.202 0.203
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.444 0.354 0.275 0.239 0.223 0.216 0.213 0.212
+
+copies (stain+part), formula: best 0.933 at dial 0, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.924 0.926 0.927 0.929 0.933 0.918 0.868 0.758 0.576
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.909 0.913 0.922 0.929 0.932 0.932 0.933 0.933
+
+copies (stain+glaze), formula: best 0.515 at dial 3, keep 10
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.515 0.505 0.444 0.384 0.328 0.262 0.241 0.201 0.203
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.515 0.438 0.349 0.304 0.282 0.275 0.272 0.270
+
+copies (part+glaze), formula: best 0.468 at dial 3, keep 10
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.468 0.350 0.296 0.249 0.241 0.233 0.201 0.200 0.200
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.468 0.393 0.313 0.267 0.241 0.231 0.226 0.224
+
+copies (stain+part+glaze), formula: best 0.574 at dial 3, keep 8
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.565 0.574 0.518 0.453 0.377 0.329 0.264 0.251 0.257
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.574 0.556 0.540 0.531 0.529 0.527 0.527 0.527
+
+copies (stain told as .5), formula: best 0.581 at dial 3, keep 8
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.572 0.581 0.519 0.508 0.475 0.470 0.390 0.353 0.340
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.581 0.581 0.579 0.573 0.561 0.553 0.549 0.546
+
+patch of each piece known, ignored: best 0.711 at dial 3, keep 7
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.705 0.705 0.711 0.643 0.585 0.534 0.508 0.431 0.328
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.711 0.711 0.711 0.710 0.707 0.699 0.680 0.585
+
+1 named pots, formula: best 0.709 at dial 0.1, keep 6
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.704 0.707 0.706 0.709 0.697 0.683 0.611 0.502 0.362
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.686 0.691 0.701 0.709 0.704 0.680 0.650 0.611
+
+2 named pots, formula: best 0.801 at dial 0.1, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.778 0.780 0.782 0.788 0.801 0.769 0.711 0.605 0.442
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.788 0.791 0.797 0.801 0.795 0.778 0.760 0.743
+
+3 named pots, formula: best 0.823 at dial 0.03, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.804 0.809 0.811 0.820 0.823 0.805 0.756 0.649 0.480
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.803 0.807 0.815 0.822 0.823 0.818 0.814 0.811
+
+5 named pots, formula: best 0.878 at dial 0.03, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.846 0.853 0.857 0.864 0.878 0.864 0.799 0.694 0.490
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.861 0.862 0.870 0.877 0.878 0.876 0.875 0.874
+
+10 named pots, formula: best 0.902 at dial 0.01, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.860 0.869 0.877 0.887 0.902 0.887 0.830 0.728 0.519
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.880 0.882 0.891 0.898 0.902 0.902 0.902 0.902
+
+20 named pots, formula: best 0.919 at dial 0, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.871 0.887 0.897 0.907 0.919 0.904 0.854 0.746 0.549
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.895 0.897 0.906 0.914 0.918 0.919 0.919 0.919
+
+300 named pots, formula: best 0.931 at dial 0, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.878 0.900 0.914 0.922 0.931 0.917 0.867 0.756 0.574
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.908 0.910 0.919 0.926 0.929 0.930 0.930 0.931
+
+no part effect: copies (stain), formula: best 0.931 at dial 0.01, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.908 0.911 0.916 0.924 0.931 0.919 0.869 0.760 0.578
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.909 0.910 0.918 0.926 0.930 0.931 0.931 0.931
+
+no part effect: 300 named pots, formula: best 0.934 at dial 0, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.881 0.909 0.917 0.922 0.934 0.919 0.870 0.759 0.576
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.911 0.913 0.922 0.928 0.932 0.934 0.934 0.934
+
+patches named, formula: best 0.893 at dial 0.003, keep 3
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.843 0.853 0.858 0.863 0.871 0.881 0.893 0.851 0.563
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.844 0.845 0.848 0.871 0.886 0.891 0.893 0.893
+
+groups as what to ignore, k=3: best 0.600 at dial 0.003, keep 10
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.600 0.600 0.573 0.546 0.495 0.478 0.423 0.360 0.372
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.600 0.600 0.600 0.600 0.600 0.600 0.600 0.600
+
+groups as what to ignore, k=6: best 0.696 at dial 0.03, keep 7
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.696 0.696 0.696 0.668 0.655 0.607 0.555 0.551 0.399
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.677 0.680 0.686 0.693 0.696 0.696 0.691 0.655
+
+groups as what to ignore, k=12: best 0.775 at dial 0.03, keep 7
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.768 0.772 0.775 0.766 0.765 0.760 0.678 0.535 0.353
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.760 0.760 0.760 0.760 0.775 0.761 0.715 0.555
+
+groups as what to ignore, k=30: best 0.798 at dial 3, keep 4
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.720 0.730 0.739 0.746 0.757 0.798 0.687 0.545 0.364
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.798 0.794 0.783 0.761 0.731 0.712 0.700 0.694
+
+groups as what to ignore, k=100: best 0.680 at dial 1, keep 6
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.624 0.644 0.657 0.680 0.625 0.648 0.549 0.518 0.350
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.678 0.680 0.679 0.673 0.663 0.659 0.657 0.656
+
+groups as what to ignore: k = 30
+
+groups as classes, formula, raw, k=6: best 0.827 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.789 0.804 0.807 0.814 0.815 0.825 0.813 0.827 0.582
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.817 0.818 0.819 0.822 0.826 0.826 0.827 0.827
+
+groups as classes, formula, raw, k=100: best 0.764 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.699 0.703 0.674 0.679 0.652 0.665 0.690 0.764 0.522
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.755 0.756 0.757 0.759 0.761 0.763 0.764 0.764
+
+groups as classes, formula, raw, k=800: best 0.715 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.669 0.660 0.628 0.630 0.622 0.629 0.652 0.715 0.500
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.704 0.705 0.706 0.707 0.710 0.713 0.715 0.715
+
+groups as classes, formula, raw, k=1600: best 0.693 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.659 0.642 0.612 0.614 0.616 0.620 0.637 0.693 0.508
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.680 0.681 0.682 0.684 0.687 0.690 0.692 0.693
+
+groups as classes, formula, whitened, k=6: best 0.595 at dial 0, keep 10
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.595 0.589 0.582 0.583 0.589 0.587 0.542 0.589 0.439
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.585 0.587 0.589 0.589 0.593 0.595 0.595 0.595
+
+groups as classes, formula, whitened, k=100: best 0.606 at dial 3, keep 5
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.565 0.577 0.582 0.589 0.606 0.499 0.453 0.547 0.436
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.606 0.605 0.603 0.600 0.598 0.597 0.596 0.596
+
+groups as classes, formula, whitened, k=800: best 0.597 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.569 0.581 0.590 0.582 0.551 0.517 0.562 0.597 0.488
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.593 0.593 0.594 0.595 0.596 0.596 0.596 0.597
+
+groups as classes, formula, whitened, k=1600: best 0.630 at dial 0, keep 2
+   best over dials, by keep (10, 8, 7, 6, 5, 4, 3, 2, 1): 0.567 0.574 0.519 0.513 0.528 0.537 0.557 0.630 0.510
+   best over keeps, by dial 3 1 .3 .1 .03 .01 .003 0: 0.626 0.626 0.626 0.627 0.628 0.629 0.630 0.630
+1 named pots + stain copies, weight 0.2: 0.815 at [0.03, 6]
+1 named pots + stain copies, weight 1: 0.841 at [0, 6]
+1 named pots + stain copies, weight 5: 0.803 at [0, 7]
+1 named pots + stain copies, weight 25: 0.722 at [0, 7]
+1 named pots + 6 groups ignored, weight 0.2: 0.761 at [0.03, 6]
+1 named pots + 6 groups ignored, weight 1: 0.815 at [0.3, 5]
+1 named pots + 6 groups ignored, weight 5: 0.818 at [0.3, 5]
+1 named pots + 6 groups ignored, weight 25: 0.805 at [0.3, 5]
+1 named pots + patches ignored, weight 0.2: 0.764 at [0.03, 6]
+1 named pots + patches ignored, weight 1: 0.819 at [0.1, 5]
+1 named pots + patches ignored, weight 5: 0.834 at [0.3, 5]
+1 named pots + patches ignored, weight 25: 0.830 at [1, 5]
+5 named pots + stain copies, weight 0.2: 0.902 at [0.03, 5]
+5 named pots + stain copies, weight 1: 0.910 at [0.01, 5]
+5 named pots + stain copies, weight 5: 0.875 at [0, 4]
+5 named pots + stain copies, weight 25: 0.735 at [0, 7]
+5 named pots + 6 groups ignored, weight 0.2: 0.887 at [0.1, 5]
+5 named pots + 6 groups ignored, weight 1: 0.892 at [0.1, 5]
+5 named pots + 6 groups ignored, weight 5: 0.878 at [0.03, 5]
+5 named pots + 6 groups ignored, weight 25: 0.862 at [0.03, 5]
+5 named pots + patches ignored, weight 0.2: 0.889 at [0.03, 5]
+5 named pots + patches ignored, weight 1: 0.901 at [0.1, 5]
+5 named pots + patches ignored, weight 5: 0.904 at [0.1, 5]
+5 named pots + patches ignored, weight 25: 0.900 at [0.1, 5]
+
+directions of the pile, for pots: best 0.584 at (lo, hi, power) (2, 10, 0.5); three exams [0.644 0.524 0.391]
+   next best: [((2, 10, 0.5), 0.584), ((2, 11, 0.5), 0.58), ((2, 10, 1), 0.579), ((2, 12, 0.5), 0.577), ((2, 10, 0), 0.575), ((2, 12, 0), 0.575), ((2, 11, 0), 0.575), ((2, 9, 0.5), 0.573)]
+
+directions of the pile, for patches: best 0.645 at (lo, hi, power) (0, 2, 0); three exams [0.231 0.225 0.645]
+   next best: [((0, 2, 0), 0.645), ((0, 2, 0.5), 0.638), ((0, 11, 0), 0.633), ((0, 10, 0), 0.633), ((0, 12, 0), 0.632), ((0, 20, 0), 0.631), ((0, 2, 1), 0.63), ((0, 9, 0), 0.625)]
+   raw readings: [0.39  0.389 0.631]
+   whitened start: [0.607 0.486 0.526]
+   strongest 2 dropped, next 8 whitened: [0.648 0.51  0.422]
+   three strongest, unscaled: [0.271 0.267 0.609]
+no part effect, directions for pots: (2, 8, 0) [0.823 0.632 0.372]
+
+copies (stain), cards: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.637 0.683 0.697 0.694 0.664   -> rate 0.003
+copies (stain), line-up of 80: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.681 0.703 0.693 0.671 0.669   -> rate 0.001
+copies (stain+part), cards: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.728 0.853 0.906 0.919 0.921   -> rate 0.03
+300 named pots, cards: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.805 0.899 0.927 0.930 0.930   -> rate 0.03
+   usable groups: [6, 6] groups as classes, cards, raw, k=6: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.733 0.781 0.788 0.793 0.794   -> rate 0.03
+   usable groups: [100, 100] groups as classes, cards, raw, k=100: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.622 0.660 0.657 0.641 0.636   -> rate 0.001
+   usable groups: [592, 582] groups as classes, cards, raw, k=800: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.576 0.602 0.616 0.610 0.605   -> rate 0.003
+   usable groups: [580, 575] groups as classes, cards, raw, k=1600: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.564 0.581 0.594 0.593 0.586   -> rate 0.003
+   usable groups: [6, 6] groups as classes, cards, whitened, k=6: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.610 0.613 0.598 0.585 0.583   -> rate 0.001
+   usable groups: [100, 100] groups as classes, cards, whitened, k=100: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.542 0.542 0.538 0.541 0.543   -> rate 0.03
+   usable groups: [633, 627] groups as classes, cards, whitened, k=800: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.540 0.535 0.534 0.535 0.536   -> rate 0.0003
+   usable groups: [613, 589] groups as classes, cards, whitened, k=1600: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.539 0.532 0.530 0.534 0.538   -> rate 0.0003
+groups as classes, cards, chosen for patches: {'rate': 0.03, 'search score': 0.79355, 'three exams': [0.21844999999999998, 0.21789999999999998, 0.79355], 'k': 6, 'space': 'raw'}
+groups as classes, cards, raw, k=6: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.333 0.281 0.247 0.227 0.218   -> rate 0.0003
+groups as classes, cards, raw, k=100: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.405 0.354 0.337 0.334 0.334   -> rate 0.0003
+groups as classes, cards, raw, k=800: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.458 0.411 0.385 0.378 0.377   -> rate 0.0003
+groups as classes, cards, raw, k=1600: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.481 0.439 0.409 0.395 0.395   -> rate 0.0003
+groups as classes, cards, whitened, k=6: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.350 0.281 0.240 0.226 0.224   -> rate 0.0003
+groups as classes, cards, whitened, k=100: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.495 0.482 0.477 0.474 0.474   -> rate 0.0003
+groups as classes, cards, whitened, k=800: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.516 0.508 0.505 0.501 0.493   -> rate 0.0003
+groups as classes, cards, whitened, k=1600: by rate (0.0003, 0.001, 0.003, 0.01, 0.03): 0.528 0.527 0.526 0.520 0.516   -> rate 0.0003
+groups as classes, cards, chosen for pots: {'rate': 0.0003, 'search score': 0.527825, 'three exams': [0.5803499999999999, 0.4753, 0.5391], 'k': 1600, 'space': 'whitened'}
+
+card alone, by penalty (rows) and exam A, B, C, A5, B5:
+[[0.405 0.389 0.483 0.692 0.684]
+ [0.405 0.389 0.485 0.746 0.739]
+ [0.405 0.389 0.488 0.787 0.788]
+ [0.403 0.389 0.497 0.814 0.814]
+ [0.401 0.389 0.515 0.813 0.81 ]
+ [0.395 0.388 0.534 0.778 0.767]
+ [0.389 0.382 0.548 0.719 0.706]
+ [0.384 0.376 0.553 0.646 0.64 ]
+ [0.381 0.373 0.554 0.606 0.597]
+ [0.38  0.371 0.554 0.584 0.579]
+ [0.38  0.371 0.554 0.578 0.573]
+ [0.38  0.37  0.554 0.576 0.571]]
+
+settings.json written; processor seconds of the searches: [46.1, 45.4, 19.8, 20.5]

@@ -1,7 +1,7 @@
 """Numbers for the practice questions. Try them by hand first."""
 import numpy as np
 
-share, sweet = np.array([.4, .6]), np.array([.8, .25])
+share, sweet = np.array([.4, .6]), np.array([.8, .3])
 weight = share * sweet ** 2 * (1 - sweet)
 print("question 1: weights", weight.round(4), "after:", (weight / weight.sum()).round(3), "next one sweet:", round(weight @ sweet / weight.sum(), 3))
 

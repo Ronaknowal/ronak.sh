@@ -14,8 +14,11 @@ export const personCost = v => cost(v - 30, data.lab.who[PERSON]);
 export function WayFigure() {
   const rows = [['squared', 'average', ink.squared], ['judged', 'judged score', ink.judged], ['best', 'best, if all were known', ink.best]];
   return <Figure id="way"><Canvas label={`Five trips of one commuter: ${person.trips.map(v => fixed(v, 1)).join(', ')} minutes. ${rows.map(([k, n]) => `${n}: ${fixed(person[k], 1)}`).join('. ')}.`} height={164} max={330}>
-    {E => { const x = scale(26, 61, 12, E - 12); return <g>
-      <T x={4} y={12} a="start">five trips</T><L plain c={ink.line} p={[[8, 34], [E - 8, 34]]} />{person.trips.map((v, i) => <Mark key={i} x={x(v)} y={34} size={4} c={ink.neutral} hollow />)}
+    {E => { const x = scale(26, 61, 12, E - 12), placed = [];
+      /* trips that lie close together are stacked a little above and below the line, so that each circle stays visible */
+      const lift = [...person.trips].sort((a, b) => a - b).map(v => { const dy = [0, -9, 9].find(d => placed.every(([u, e]) => Math.hypot(x(v) - x(u), d - e) >= 9)) ?? 0; placed.push([v, dy]); return [v, dy]; });
+      return <g>
+      <T x={4} y={12} a="start">five trips</T><L plain c={ink.line} p={[[8, 34], [E - 8, 34]]} />{lift.map(([v, dy], i) => <Mark key={i} x={x(v)} y={34 + dy} size={4} c={ink.neutral} hollow />)}
       <Tc x={x(person.trips[0])} y={24} hi={E - 2}>barrier down</Tc>
       {rows.map(([k, name, c], i) => { const y = 64 + i * 26; return <g key={k}><L plain c={ink.axis} sw={0.7} p={[[12, y], [E - 12, y]]} /><Mark x={x(person[k])} y={y} shape="diamond" size={4.4} c={c} /><T x={x(person[k]) + 10} y={y - 4} a="start" c={c}>{`${fixed(person[k], 1)} ${name}`}</T></g>; })}
       {[30, 40, 50, 60].map(v => <T key={v} x={x(v)} y={146}>{v}</T>)}<T x={E / 2} y={160}>minutes</T></g>; }}

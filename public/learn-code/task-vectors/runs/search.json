@@ -1,0 +1,65 @@
+{
+ "N": 4000,
+ "rows": [
+  {
+   "kind": "free",
+   "rate": 0.0003,
+   "loss_last_tenth": 1.2915623188018799,
+   "missing_at_8_receipts_on_search_prompts": 0.15436245590789302
+  },
+  {
+   "kind": "read-first",
+   "rate": 0.0003,
+   "loss_last_tenth": 1.2556835412979126,
+   "missing_at_8_receipts_on_search_prompts": 0.14813070266199696
+  },
+  {
+   "kind": "free",
+   "rate": 0.001,
+   "loss_last_tenth": 1.2354443073272705,
+   "missing_at_8_receipts_on_search_prompts": 0.13263078595876363
+  },
+  {
+   "kind": "read-first",
+   "rate": 0.001,
+   "loss_last_tenth": 1.268710970878601,
+   "missing_at_8_receipts_on_search_prompts": 0.1608055806264265
+  },
+  {
+   "kind": "free",
+   "rate": 0.003,
+   "loss_last_tenth": 1.2936484813690186,
+   "missing_at_8_receipts_on_search_prompts": 0.16333779551711305
+  },
+  {
+   "kind": "read-first",
+   "rate": 0.003,
+   "loss_last_tenth": 1.3414199352264404,
+   "missing_at_8_receipts_on_search_prompts": 0.16682208488235611
+  },
+  {
+   "kind": "free",
+   "rate": 0.01,
+   "loss_last_tenth": 3.0834898948669434,
+   "missing_at_8_receipts_on_search_prompts": 0.9049051911049412
+  },
+  {
+   "kind": "read-first",
+   "rate": 0.01,
+   "loss_last_tenth": 2.821218252182007,
+   "missing_at_8_receipts_on_search_prompts": 0.8320592929980206
+  }
+ ],
+ "common": 0.001,
+ "own": {
+  "free": 0.001,
+  "read-first": 0.0003
+ },
+ "rates": [
+  0.0003,
+  0.001,
+  0.003,
+  0.01
+ ],
+ "seconds": 282.25836420059204
+}

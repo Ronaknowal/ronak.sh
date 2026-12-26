@@ -1,0 +1,112 @@
+worlds [4401, 4402, 4403, 4404, 4405, 4406, 4407, 4408] | new-kind moths per world [206, 224, 225, 211, 200, 195, 218, 226] | processor seconds [108, 87, 68, 46, 52, 38, 53, 38] sum 8.2 min
+
+MAIN ROWS (mean over worlds of the world values; draws 0 and 1)
+  clean    last       AP 0.649 (median 0.609; every kind 0.716; 101 points 0.648) | found strict 0.884 in 10 0.972 | named given found 0.798, from true boxes 0.892 | AP old kinds 0.784 | repairs: names 0.812, no empty 0.747, no part 0.663
+  clean    all        AP 0.671 (median 0.638; every kind 0.701; 101 points 0.669) | found strict 0.799 in 10 0.953 | named given found 0.830, from true boxes 0.936 | AP old kinds 0.713 | repairs: names 0.798, no empty 0.755, no part 0.690
+  clean    templates  AP 0.765 (median 0.764; every kind 0.845; 101 points 0.763) | found strict 0.890 in 10 0.969 | named given found 0.813, from true boxes 0.965 | AP old kinds 0.705 | repairs: names 0.950, no empty 0.774, no part 0.766
+  clean    nearest    AP 0.677 (median 0.676; every kind 0.797; 101 points 0.675) | found strict 0.806 in 10 0.939 | named given found 0.769, from true boxes 0.874 | AP old kinds 0.802 | repairs: names 0.892, no empty 0.698, no part 0.688
+  clean    episodic   AP 0.492 (median 0.495; every kind 0.637; 101 points 0.492) | found strict 0.806 in 10 0.939 | named given found 0.609, from true boxes 0.813 | AP old kinds 0.702 | repairs: names 0.844, no empty 0.534, no part 0.499
+  clean    blob       AP 0.692 (median 0.674; every kind 0.739; 101 points 0.691) | found strict 0.753 in 10 0.936 | named given found 0.833, from true boxes 0.874 | AP old kinds 0.704 | repairs: names 0.853, no empty 0.724, no part 0.714
+  overlap  last       AP 0.636 (median 0.617; every kind 0.699; 101 points 0.635) | found strict 0.826 in 10 0.967 | named given found 0.792, from true boxes 0.887 | AP old kinds 0.795 | repairs: names 0.800, no empty 0.733, no part 0.650
+  overlap  all        AP 0.675 (median 0.631; every kind 0.707; 101 points 0.674) | found strict 0.769 in 10 0.950 | named given found 0.832, from true boxes 0.941 | AP old kinds 0.707 | repairs: names 0.795, no empty 0.760, no part 0.693
+  overlap  templates  AP 0.765 (median 0.764; every kind 0.845; 101 points 0.763) | found strict 0.890 in 10 0.969 | named given found 0.813, from true boxes 0.965 | AP old kinds 0.705 | repairs: names 0.950, no empty 0.774, no part 0.766
+  overlap  nearest    AP 0.542 (median 0.547; every kind 0.669; 101 points 0.542) | found strict 0.548 in 10 0.850 | named given found 0.699, from true boxes 0.893 | AP old kinds 0.798 | repairs: names 0.793, no empty 0.563, no part 0.558
+  overlap  episodic   AP 0.377 (median 0.398; every kind 0.513; 101 points 0.378) | found strict 0.548 in 10 0.850 | named given found 0.541, from true boxes 0.813 | AP old kinds 0.684 | repairs: names 0.752, no empty 0.416, no part 0.386
+  overlap  blob       AP 0.705 (median 0.687; every kind 0.744; 101 points 0.703) | found strict 0.753 in 10 0.936 | named given found 0.845, from true boxes 0.893 | AP old kinds 0.705 | repairs: names 0.853, no empty 0.737, no part 0.727
+
+DRAW-0 ROWS
+  clean    mean         AP 0.457 (every kind 0.596) | found strict 0.806 | named given found 0.590, from true boxes 0.891
+  clean    nodial       AP 0.644 (every kind 0.753) | found strict 0.806 | named given found 0.775, from true boxes 0.872
+  clean    untrained    AP 0.440 (every kind 0.575) | found strict 0.806 | named given found 0.571, from true boxes 0.637
+  clean    randomnames  AP 0.012 (every kind 0.034) | found strict 0.806 | named given found 0.075, from true boxes 0.062
+  clean    randomboxes  AP 0.063 (every kind 0.079) | found strict 0.044 | named given found 0.619, from true boxes 0.872
+  clean    truecut      AP 0.406 (every kind 0.519) | found strict 0.806 | named given found 0.527, from true boxes 0.919
+  clean    tplfirst     AP 0.607 (every kind 0.669) | found strict 0.884 | named given found 0.739, from true boxes 0.934
+  clean    tplgrid      AP 0.728 (every kind 0.801) | found strict 0.891 | named given found 0.783, from true boxes 0.849
+  overlap  mean         AP 0.341 (every kind 0.472) | found strict 0.548 | named given found 0.494, from true boxes 0.897
+  overlap  nodial       AP 0.495 (every kind 0.604) | found strict 0.548 | named given found 0.693, from true boxes 0.891
+  overlap  untrained    AP 0.329 (every kind 0.446) | found strict 0.548 | named given found 0.512, from true boxes 0.637
+  overlap  randomnames  AP 0.007 (every kind 0.025) | found strict 0.548 | named given found 0.063, from true boxes 0.062
+  overlap  randomboxes  AP 0.063 (every kind 0.075) | found strict 0.044 | named given found 0.648, from true boxes 0.891
+  overlap  truecut      AP 0.265 (every kind 0.371) | found strict 0.548 | named given found 0.418, from true boxes 0.934
+  overlap  tplfirst     AP 0.607 (every kind 0.669) | found strict 0.884 | named given found 0.739, from true boxes 0.934
+  overlap  tplgrid      AP 0.728 (every kind 0.801) | found strict 0.891 | named given found 0.783, from true boxes 0.849
+
+FINDERS (draw 0), found strict / in 10 boxes
+  clean: untouched 0.806 / 0.939; last 0.898 / 0.975; templates 0.890 / 0.965; dark blob 0.753 / 0.936; random 0.044 / 0.137
+  overlap: untouched 0.548 / 0.850; last 0.838 / 0.972; templates 0.890 / 0.965; dark blob 0.753 / 0.936
+  objectness of the untouched finder on true boxes: clean new 0.903 old 0.995; overlap new 0.570 old 0.991
+
+L3 unboxed past lowers the untouched finder (clean minus overlap): strict median 0.275, mean 0.258, interval 0.225 to 0.291 (ahead, n = 8) | in 10: median 0.092, mean 0.089, interval 0.069 to 0.109 (ahead, n = 8) | objectness new median 0.336, mean 0.334, interval 0.284 to 0.383 (ahead, n = 8) | old median 0.003, mean 0.004, interval 0.001 to 0.006 (ahead, n = 8)
+   dark blob minus untouched, overlap: strict median 0.221, mean 0.204, interval 0.149 to 0.260 (ahead, n = 8) | in 10: median 0.082, mean 0.086, interval 0.045 to 0.127 (ahead, n = 8)
+L4 last layer minus untouched, overlap: strict median 0.300, mean 0.290, interval 0.252 to 0.328 (ahead, n = 8) | in 10: median 0.132, mean 0.122, interval 0.090 to 0.155 (ahead, n = 8)
+   last layer minus dark blob, overlap: strict median 0.070, mean 0.086, interval 0.046 to 0.126 (ahead, n = 8) | last layer clean minus overlap: strict median 0.060, mean 0.059, interval 0.045 to 0.073 (ahead, n = 8)
+L5 untouched minus dark blob, clean: strict median 0.035, mean 0.054, interval 0.001 to 0.106 (ahead, n = 8) | in 10: median 0.001, mean 0.004, interval -0.033 to 0.040 (not settled, n = 8)
+L6 median range over 10 draws 0.138 against median gap between neighbouring arm means 0.022: PASSES | sd over draws {'last': [0.116, 0.089], 'all': [0.067, 0.052], 'templates': [0.029, 0.046], 'nearest': [0.02, 0.018]} | sd over worlds {'last': 0.099, 'all': 0.137, 'templates': 0.063, 'nearest': 0.067} | reversals {'last|all': '12 of 20; 5 of 16', 'last|templates': '3 of 20; 1 of 16', 'last|nearest': '8 of 20; 6 of 16', 'all|templates': '1 of 20; 4 of 16', 'all|nearest': '7 of 20; 8 of 16', 'templates|nearest': '0 of 20; 0 of 16'}
+L7 pairs within .02 AP and over .10 apart in a part: 12
+    {'a': {'arm': 'last', 'past': 'overlap', 'world': 4404, 'ap': 0.5829734589841207, 'found_m': 0.8475418341667483, 'named_found': 0.7364575399847677}, 'b': {'arm': 'blob', 'past': 'overlap', 'world': 4404, 'ap': 0.5865034791094519, 'found_m': 0.680949929731673, 'named_found': 0.8210526315789474}}
+    {'a': {'arm': 'last', 'past': 'clean', 'world': 4406, 'ap': 0.7496730505454453, 'found_m': 0.9590909090909091, 'named_found': 0.8893602960613269}, 'b': {'arm': 'nearest', 'past': 'clean', 'world': 4406, 'ap': 0.7340353468417673, 'found_m': 0.7984848484848485, 'named_found': 0.819672131147541}}
+    {'a': {'arm': 'last', 'past': 'clean', 'world': 4406, 'ap': 0.7496730505454453, 'found_m': 0.9590909090909091, 'named_found': 0.8893602960613269}, 'b': {'arm': 'templates', 'past': 'clean', 'world': 4406, 'ap': 0.7654164911716914, 'found_m': 0.7993844696969696, 'named_found': 0.8378941645523741}}
+L8 pairs (first minus second), AP one name per box | every kind listed
+  clean    last|all             median -0.043, mean -0.022, interval -0.110 to 0.067 (not settled, n = 8) | every kind: median -0.001, mean 0.015, interval -0.059 to 0.089 (not settled, n = 8) -> not settled
+  clean    last|templates       median -0.111, mean -0.116, interval -0.167 to -0.065 (behind, n = 8) | every kind: median -0.130, mean -0.129, interval -0.179 to -0.079 (behind, n = 8) -> behind
+  clean    last|nearest         median -0.024, mean -0.027, interval -0.075 to 0.020 (not settled, n = 8) | every kind: median -0.070, mean -0.082, interval -0.130 to -0.034 (behind, n = 8) -> not settled
+  clean    last|episodic        median 0.168, mean 0.157, interval 0.100 to 0.215 (ahead, n = 8) | every kind: median 0.102, mean 0.078, interval 0.009 to 0.148 (ahead, n = 8) -> ahead
+  clean    last|blob            median -0.043, mean -0.043, interval -0.116 to 0.029 (not settled, n = 8) | every kind: median -0.026, mean -0.024, interval -0.080 to 0.033 (not settled, n = 8) -> not settled
+  clean    all|templates        median -0.123, mean -0.094, interval -0.179 to -0.009 (behind, n = 8) | every kind: median -0.159, mean -0.144, interval -0.232 to -0.056 (behind, n = 8) -> behind
+  clean    all|nearest          median 0.014, mean -0.006, interval -0.084 to 0.073 (not settled, n = 8) | every kind: median -0.070, mean -0.096, interval -0.173 to -0.019 (behind, n = 8) -> not settled
+  clean    all|episodic         median 0.222, mean 0.179, interval 0.074 to 0.285 (ahead, n = 8) | every kind: median 0.099, mean 0.064, interval -0.021 to 0.149 (not settled, n = 8) -> not settled
+  clean    all|blob             median -0.014, mean -0.021, interval -0.084 to 0.042 (not settled, n = 8) | every kind: median -0.024, mean -0.038, interval -0.091 to 0.015 (not settled, n = 8) -> not settled
+  clean    templates|nearest    median 0.104, mean 0.088, interval 0.049 to 0.128 (ahead, n = 8) | every kind: median 0.059, mean 0.047, interval 0.007 to 0.088 (ahead, n = 8) -> ahead
+  clean    templates|episodic   median 0.271, mean 0.273, interval 0.204 to 0.342 (ahead, n = 8) | every kind: median 0.219, mean 0.207, interval 0.132 to 0.283 (ahead, n = 8) -> ahead
+  clean    templates|blob       median 0.092, mean 0.073, interval 0.022 to 0.123 (ahead, n = 8) | every kind: median 0.103, mean 0.105, interval 0.050 to 0.160 (ahead, n = 8) -> ahead
+  clean    nearest|episodic     median 0.184, mean 0.185, interval 0.129 to 0.241 (ahead, n = 8) | every kind: median 0.152, mean 0.160, interval 0.110 to 0.210 (ahead, n = 8) -> ahead
+  clean    nearest|blob         median -0.032, mean -0.016, interval -0.069 to 0.037 (not settled, n = 8) | every kind: median 0.038, mean 0.058, interval -0.001 to 0.117 (not settled, n = 8) -> not settled
+  clean    episodic|blob        median -0.219, mean -0.201, interval -0.281 to -0.120 (behind, n = 8) | every kind: median -0.097, mean -0.102, interval -0.181 to -0.024 (behind, n = 8) -> behind
+  overlap  last|all             median -0.035, mean -0.039, interval -0.104 to 0.025 (not settled, n = 8) | every kind: median -0.011, mean -0.008, interval -0.063 to 0.046 (not settled, n = 8) -> not settled
+  overlap  last|templates       median -0.112, mean -0.129, interval -0.208 to -0.050 (behind, n = 8) | every kind: median -0.147, mean -0.146, interval -0.220 to -0.072 (behind, n = 8) -> behind
+  overlap  last|nearest         median 0.109, mean 0.094, interval 0.007 to 0.182 (ahead, n = 8) | every kind: median 0.040, mean 0.030, interval -0.048 to 0.108 (not settled, n = 8) -> not settled
+  overlap  last|episodic        median 0.228, mean 0.259, interval 0.177 to 0.342 (ahead, n = 8) | every kind: median 0.167, mean 0.185, interval 0.103 to 0.267 (ahead, n = 8) -> ahead
+  overlap  last|blob            median -0.036, mean -0.069, interval -0.153 to 0.015 (not settled, n = 8) | every kind: median -0.042, mean -0.045, interval -0.115 to 0.024 (not settled, n = 8) -> not settled
+  overlap  all|templates        median -0.110, mean -0.090, interval -0.153 to -0.027 (behind, n = 8) | every kind: median -0.148, mean -0.138, interval -0.207 to -0.069 (behind, n = 8) -> behind
+  overlap  all|nearest          median 0.123, mean 0.134, interval 0.083 to 0.184 (ahead, n = 8) | every kind: median 0.034, mean 0.038, interval -0.016 to 0.093 (not settled, n = 8) -> not settled
+  overlap  all|episodic         median 0.303, mean 0.299, interval 0.227 to 0.370 (ahead, n = 8) | every kind: median 0.202, mean 0.193, interval 0.125 to 0.262 (ahead, n = 8) -> ahead
+  overlap  all|blob             median -0.060, mean -0.030, interval -0.081 to 0.022 (not settled, n = 8) | every kind: median -0.059, mean -0.037, interval -0.085 to 0.011 (not settled, n = 8) -> not settled
+  overlap  templates|nearest    median 0.219, mean 0.223, interval 0.175 to 0.272 (ahead, n = 8) | every kind: median 0.191, mean 0.176, interval 0.123 to 0.230 (ahead, n = 8) -> ahead
+  overlap  templates|episodic   median 0.373, mean 0.388, interval 0.341 to 0.435 (ahead, n = 8) | every kind: median 0.328, mean 0.331, interval 0.267 to 0.395 (ahead, n = 8) -> ahead
+  overlap  templates|blob       median 0.074, mean 0.060, interval 0.008 to 0.112 (ahead, n = 8) | every kind: median 0.099, mean 0.101, interval 0.041 to 0.161 (ahead, n = 8) -> ahead
+  overlap  nearest|episodic     median 0.169, mean 0.165, interval 0.124 to 0.206 (ahead, n = 8) | every kind: median 0.164, mean 0.155, interval 0.128 to 0.182 (ahead, n = 8) -> ahead
+  overlap  nearest|blob         median -0.158, mean -0.163, interval -0.208 to -0.118 (behind, n = 8) | every kind: median -0.070, mean -0.075, interval -0.129 to -0.022 (behind, n = 8) -> behind
+  overlap  episodic|blob        median -0.357, mean -0.328, interval -0.388 to -0.268 (behind, n = 8) | every kind: median -0.225, mean -0.231, interval -0.295 to -0.166 (behind, n = 8) -> behind
+L9 the join (named from true boxes minus named given found)
+  last       clean: median 0.090, mean 0.093, interval 0.055 to 0.131 (ahead, n = 8) | overlap: median 0.065, mean 0.095, interval 0.045 to 0.145 (ahead, n = 8)
+  all        clean: median 0.096, mean 0.106, interval 0.040 to 0.173 (ahead, n = 8) | overlap: median 0.118, mean 0.109, interval 0.065 to 0.153 (ahead, n = 8)
+  templates  clean: median 0.167, mean 0.152, interval 0.107 to 0.196 (ahead, n = 8) | overlap: median 0.167, mean 0.152, interval 0.107 to 0.196 (ahead, n = 8)
+  nearest    clean: median 0.104, mean 0.106, interval 0.068 to 0.144 (ahead, n = 8) | overlap: median 0.209, mean 0.195, interval 0.161 to 0.229 (ahead, n = 8)
+  episodic   clean: median 0.204, mean 0.204, interval 0.146 to 0.262 (ahead, n = 8) | overlap: median 0.273, mean 0.272, interval 0.205 to 0.339 (ahead, n = 8)
+  blob       clean: median 0.033, mean 0.042, interval 0.016 to 0.067 (ahead, n = 8) | overlap: median 0.050, mean 0.048, interval 0.025 to 0.072 (ahead, n = 8)
+  truecut    clean: median 0.388, mean 0.392, interval 0.308 to 0.476 (ahead, n = 8) | overlap: median 0.520, mean 0.515, interval 0.454 to 0.576 (ahead, n = 8)
+  nearest0   clean: median 0.094, mean 0.097, interval 0.067 to 0.127 (ahead, n = 8) | overlap: median 0.215, mean 0.198, interval 0.158 to 0.238 (ahead, n = 8)
+  tplgrid    clean: median 0.076, mean 0.066, interval 0.005 to 0.127 (ahead, n = 8)
+  templates0 clean: median 0.167, mean 0.154, interval 0.112 to 0.197 (ahead, n = 8)
+L10 all layers minus last layer
+  clean: ap median 0.043, mean 0.022, interval -0.067 to 0.110 (not settled, n = 8) | ap_every median 0.001, mean -0.015, interval -0.089 to 0.059 (not settled, n = 8) | ap_old median -0.060, mean -0.071, interval -0.117 to -0.026 (behind, n = 8) | found_m median -0.088, mean -0.084, interval -0.115 to -0.054 (behind, n = 8) | named_found median 0.028, mean 0.031, interval -0.053 to 0.116 (not settled, n = 8)
+  overlap: ap median 0.035, mean 0.039, interval -0.025 to 0.104 (not settled, n = 8) | ap_every median 0.011, mean 0.008, interval -0.046 to 0.063 (not settled, n = 8) | ap_old median -0.081, mean -0.088, interval -0.117 to -0.059 (behind, n = 8) | found_m median -0.064, mean -0.057, interval -0.089 to -0.025 (behind, n = 8) | named_found median 0.043, mean 0.040, interval -0.017 to 0.097 (not settled, n = 8)
+overlap cost per arm (clean minus overlap), AP:
+  last       median 0.005, mean 0.013, interval -0.027 to 0.053 (not settled, n = 8) | strict found median 0.058, mean 0.057, interval 0.042 to 0.072 (ahead, n = 8)
+  all        median -0.001, mean -0.004, interval -0.038 to 0.030 (not settled, n = 8) | strict found median 0.026, mean 0.030, interval -0.006 to 0.065 (not settled, n = 8)
+  templates  median 0.000, mean 0.000, interval 0.000 to 0.000 (not settled, n = 8) | strict found median 0.000, mean 0.000, interval 0.000 to 0.000 (not settled, n = 8)
+  nearest    median 0.138, mean 0.135, interval 0.099 to 0.172 (ahead, n = 8) | strict found median 0.275, mean 0.258, interval 0.225 to 0.291 (ahead, n = 8)
+  episodic   median 0.101, mean 0.115, interval 0.069 to 0.162 (ahead, n = 8) | strict found median 0.275, mean 0.258, interval 0.225 to 0.291 (ahead, n = 8)
+  blob       median -0.013, mean -0.012, interval -0.020 to -0.005 (behind, n = 8) | strict found median 0.000, mean 0.000, interval 0.000 to 0.000 (not settled, n = 8)
+controls: nearest example (draw 0) minus control, AP
+  mean         clean: median 0.223, mean 0.222, interval 0.179 to 0.265 (ahead, n = 8) | overlap: median 0.176, mean 0.193, interval 0.144 to 0.242 (ahead, n = 8)
+  nodial       clean: median 0.032, mean 0.034, interval 0.010 to 0.058 (ahead, n = 8) | overlap: median 0.038, mean 0.040, interval 0.022 to 0.057 (ahead, n = 8)
+  untrained    clean: median 0.235, mean 0.238, interval 0.192 to 0.285 (ahead, n = 8) | overlap: median 0.190, mean 0.205, interval 0.150 to 0.259 (ahead, n = 8)
+  randomnames  clean: median 0.669, mean 0.666, interval 0.609 to 0.723 (ahead, n = 8) | overlap: median 0.517, mean 0.527, interval 0.460 to 0.595 (ahead, n = 8)
+  truecut      clean: median 0.257, mean 0.273, interval 0.196 to 0.349 (ahead, n = 8) | overlap: median 0.263, mean 0.269, interval 0.225 to 0.314 (ahead, n = 8)
+  tplfirst     clean: median 0.136, mean 0.153, interval 0.107 to 0.199 (ahead, n = 8)
+  tplgrid      clean: median 0.035, mean 0.032, interval -0.023 to 0.088 (not settled, n = 8)
+episodic mean minus class mean (draw 0): {'clean': 'median 0.034, mean 0.032, interval -0.037 to 0.101 (not settled, n = 8)', 'overlap': 'median 0.053, mean 0.039, interval -0.014 to 0.092 (not settled, n = 8)'}
+
+EXTRAS: {'ceiling': [{'world': 4401, 'ap': 0.8873577298507129, 'ap_every': 0.9010172155053264, 'ap_101': 0.8836909446708904, 'ap_old': 0.9003853847643928, 'found_m': 0.8915777960076565, 'found10': 0.9741876310272537, 'found_m_pooled': 0.9029126213592233, 'found10_pooled': 0.9757281553398058, 'named_found': 0.9601990049751243, 'named_true': 0.9854368932038835, 'ap_names_right': 0.9182342905341895, 'ap_no_empty': 0.9288640116319112, 'ap_no_part': 0.8924188099232588, 'on_per_sheet': 2.09, 'part_per_sheet': 0.955, 'empty_per_sheet': 6.955}], 'last3': '...', 'all3': '...', 'episodic3': '...', 'weak': '...', 'old_before': '...', 'tuning': '...', 'tune': '...'}

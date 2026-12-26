@@ -12,4 +12,4 @@ You need Python 3.10 or later with NumPy; `learners.py` also needs PyTorch (proc
 | `make_results.py` | Collects the runs in `results.json` and prints the tables | seconds |
 | `test_all.py` | Thirteen checks | seconds |
 
-The files ending in `.stdout.txt` hold what the programs printed. `foretell-runs.json` and `runs-*.json` hold every final run. `pilots.txt` holds every run made before the final plan was written, failed versions too. `data-provenance.md` says where each number of the lesson comes from.
+The files ending in `.stdout.txt` hold what the programs printed. `foretell-runs.json` and `runs-*.json` hold every final run. `pilots.txt` holds every run made before the final plan was written, failed builds too. `data-provenance.md` says where each number of the lesson comes from.

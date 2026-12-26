@@ -1,4 +1,4 @@
-import { C, Canvas, Figure, Key, L, Mark, R, T, fixed, ink } from './TrdShared.jsx';
+import { C, Canvas, Figure, Key, L, Mark, R, T, Tv, fixed, ink } from './TrdShared.jsx';
 import results from '../../../data/table-reader-results.js';
 
 /* Drawings of the lesson Transformer-Based Meta-Learners. */
@@ -12,11 +12,12 @@ export const melonKey = [{ name: 'cut: sweet', shape: 'circle', c: ink.sweet }, 
 export function CartFigure() {
   const { known, asked } = results.opening;
   return <Figure id="trd-cart">
-    <Canvas label={`Twelve cut melons on a map: how deep the knock sounds across, how large the yellow patch is upwards. ${known.filter(m => m[1]).length} were sweet. The thirteenth, still closed, is marked with a question mark.`} height={196} max={330}>
+    <Canvas label={`Twelve cut melons on a map: how deep the knock sounds across, from high to deep, and how large the yellow patch is upwards, from small to large. ${known.filter(m => m[1]).length} were sweet. The thirteenth, still closed, is marked with a question mark.`} height={196} max={330}>
       {E => { const w = Math.min(E - 40, 250), h = 160, x0 = (E - w) / 2 + 8, X = v => x0 + (v + 1) / 2 * w, Y = v => 12 + (1 - v) / 2 * h; return <g>
         <R x={x0 - 6} y={6} w={w + 12} h={h + 12} c={ink.axis} />
         {known.map(([[a, b], sweet], i) => <Melon key={i} x={X(a)} y={Y(b)} sweet={sweet} size={5} />)}
         <C x={X(asked[0])} y={Y(asked[1])} r={8.5} c={ink.text} fill={ink.ground} sw={2} /><T x={X(asked[0])} y={Y(asked[1]) + 3.6} c={ink.text} b>?</T>
+        <Tv x={x0 - 10} y={h + 18} a="start">small patch</Tv><Tv x={x0 - 10} y={6} a="end">large patch</Tv>
         <T x={x0 - 4} y={192} a="start">high knock</T><T x={x0 + w + 4} y={192} a="end">deep knock</T></g>; }}
     </Canvas>
     <Key items={melonKey} />
@@ -54,10 +55,11 @@ export function RowsFigure() {
 }
 
 /** Score against the number of cut melons. lines: [name, colour, shape, values, dash] */
-function Scores({ title, label, sizes, lines, lo, hi, ticks, height = 176, digits = 1 }) {
+function Scores({ title, label, sizes, lines, lo, hi, ticks, height: plot = 176, digits = 1, yName = 'average log score' }) {
+  const height = plot + 13;
   return <Canvas label={label} height={height} max={330}>
-    {E => { const x0 = 40, w = E - x0 - 12, X = i => x0 + 8 + i / (sizes.length - 1) * (w - 8), Y = v => 22 + (hi - v) / (hi - lo) * (height - 62); return <g>
-      <T x={2} y={11} a="start" c={ink.text}>{title}</T>
+    {E => { const x0 = 40, w = E - x0 - 12, X = i => x0 + 8 + i / (sizes.length - 1) * (w - 8), Y = v => 35 + (hi - v) / (hi - lo) * (plot - 62); return <g>
+      <T x={2} y={11} a="start" c={ink.text}>{title}</T><T x={2} y={24} a="start">{yName}</T>
       {ticks.map(v => <g key={v}><L plain c="#3a3631" p={[[x0, Y(v)], [E - 4, Y(v)]]} /><T x={x0 - 5} y={Y(v) + 3.5} a="end">{fixed(v, digits)}</T></g>)}
       {lines.map(([name, c, shape, values, dash]) => <g key={name}><L plain c={c} sw={2} dash={dash} p={values.map((v, i) => [X(i), Y(v)])} />{values.map((v, i) => <Mark key={i} x={X(i)} y={Y(v)} shape={shape} c={c} size={3.4} hollow={shape === 'diamond'} />)}</g>)}
       {sizes.map((n, i) => <T key={n} x={X(i)} y={height - 24}>{n}</T>)}<T x={E - 4} y={height - 9} a="end">melons cut</T></g>; }}
@@ -85,6 +87,6 @@ export function WrongListFigure() {
   const { n, list, count, best } = results.wrong;
   return <Figure id="trd-wrong"><Scores title="ringing sweet 8 times in 10" sizes={n} lo={-0.575} hi={-0.49} ticks={[-0.5, -0.52, -0.54, -0.56]} height={170}
     label={`A field that is not in the list. Average log score after ${n.join(', ')} cut melons: the list ${list.map(v => fixed(v, 3)).join(', ')}; a plain count ${count.map(v => fixed(v, 3)).join(', ')}; best possible ${fixed(best, 3)}.`}
-    lines={[['list', ink.exact, 'diamond', list], ['count', ink.sweet, 'triangle', count]]} digits={2} />
+    lines={[['list', ink.exact, 'diamond', list], ['count', ink.sweet, 'triangle', count]]} digits={2} yName="average log score per melon" />
     <Key items={[{ name: 'share from the list (.9, .1 or .5)', shape: 'diamond', c: ink.exact, hollow: true }, { name: 'plain count of sweet ones', shape: 'triangle', c: ink.sweet }]} /></Figure>;
 }

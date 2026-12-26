@@ -84,12 +84,13 @@ export function GainsFigure() {
 const mixes = [['15 of each', [15, 15, 15, 15, 15]], ['uneven', results.mixture.uneven], ['very uneven', results.mixture['very uneven']], ['one kind', [15]]];
 export function MixtureFigure() {
   const shown = ['average', 'renewed', 'careful', 'spread', 'told'], v = results.right['1 named'];
-  return <Figure id="mixture"><Canvas label={mixes.map(([e]) => `${e}: ${shown.map(r => `${rules[r].name} ${percent(mean(v[e][r]), 1)}`).join(', ')}`).join('. ')} height={236} max={330}>
-    {E => { const b = plot({ x0: 12, x1: E - 14, y0: 0, y1: 1, xs: [0, 1], ys: [0, 1] }); return <g>{mixes.map(([e, m], i) => { const y = 12 + i * 52, all = m.reduce((s, x) => s + x, 0); let at = E - 102; return <g key={e}><T x={12} y={y} a="start" b c={ink.text}>{e}</T>
+  return <Figure id="mixture"><Canvas label={mixes.map(([e]) => `${e}: ${shown.map(r => `${rules[r].name} ${percent(mean(v[e][r]), 1)}`).join(', ')}`).join('. ')} height={308} max={330}>
+    {E => { const b = plot({ x0: 12, x1: E - 14, y0: 0, y1: 1, xs: [0, 1], ys: [0, 1] }); return <g>{mixes.map(([e, m], i) => { const y = 12 + i * 68, all = m.reduce((s, x) => s + x, 0); let at = E - 102; return <g key={e}><T x={12} y={y} a="start" b c={ink.text}>{e}</T>
       {m.map((x, k) => { const w = 88 * x / all, left = at; at += w; return <R key={k} x={left} y={y - 8} w={Math.max(1, w - 1.5)} h={8} r={0} c={ink.muted} fill={k % 2 ? ink.fill : ink.muted} sw={1} />; })}
-      <L plain c={ink.axis} p={[[12, y + 22], [E - 14, y + 22]]} />{[0, 0.5, 1].map(q => <L key={q} plain c={ink.axis} p={[[b.x(q), y + 19], [b.x(q), y + 25]]} />)}
-      {shown.map((r, k) => <Mark key={r} x={b.x(mean(v[e][r]))} y={y + 22 + [-7, 0, 7, 12, -7][k] * (r === 'told' ? 0 : 1)} size={3.8} {...rules[r]} />)}</g>; })}
-      {[0, 0.5, 1].map(q => <T key={q} x={b.x(q)} y={214} a={['start', 'middle', 'end'][q * 2]}>{percent(q)}</T>)}<T x={E / 2} y={230}>right answers</T></g>; }}
+      <L plain c={ink.axis} p={[[12, y + 30], [E - 14, y + 30]]} />{[0, 0.5, 1].map(q => <L key={q} plain c={ink.axis} p={[[b.x(q), y + 27], [b.x(q), y + 33]]} />)}
+      {/* Each rule has a lane of its own, so no mark can hide another. */}
+      {shown.map((r, k) => <Mark key={r} x={b.x(mean(v[e][r]))} y={y + 30 + (k - 2) * 9} size={3.4} {...rules[r]} />)}</g>; })}
+      {[0, 0.5, 1].map(q => <T key={q} x={b.x(q)} y={286} a={['start', 'middle', 'end'][q * 2]}>{percent(q)}</T>)}<T x={E / 2} y={302}>right answers</T></g>; }}
   </Canvas><Key items={[...shown.map(r => rules[r]), { name: 'the bar: how the unnamed drawings are divided among the five signs (typical division)', shape: 'square', c: ink.muted }]} /></Figure>;
 }
 

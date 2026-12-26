@@ -1,0 +1,13 @@
+practise (ridge solved on the support bags, judged on the query bags)
+  at support Z       largest difference 8.093e-11   relative 8.92e-10
+  at query Z         largest difference 4.266e-11   relative 1.67e-09
+  at the stored layer largest difference 4.271e-11   relative 4.40e-10
+  at log pull        largest difference 7.910e-12   relative 9.29e-10
+plain squared error
+  at Z               largest difference 2.013e-10   relative 1.11e-09
+  at the layer       largest difference 1.497e-10   relative 2.95e-10
+the shared reader table
+  at E               largest difference 7.521e-11   relative 2.46e-09
+
+worst relative difference 2.46e-09
+all slopes agree with finite differences

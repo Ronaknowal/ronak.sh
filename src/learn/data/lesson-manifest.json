@@ -401,6 +401,7 @@
   "trees-binary-search-trees": "./topics/trees-binary-search-trees.jsx",
   "trpo-trust-region-policy-optimization": "./topics/trpo.jsx",
   "typed-decision-models-calibrated-neural-decision-systems": "./topics/typed-decision-models-calibrated-neural-decision-systems.jsx",
+  "v-jepa-extensions-cross-modal-jepa": "./topics/jepa-ext.jsx",
   "vae-elbo": "./topics/vae-elbo.jsx",
   "value-iteration-policy-iteration": "./topics/value-iteration.jsx",
   "variational-inference": "./topics/variational-inference.jsx",
@@ -424,7 +425,12 @@
   "plasticity-sensory-systems-motor-systems": "./topics/plasticity.jsx",
   "neurons-synapses-neural-signaling": "./topics/signalling.jsx",
   "physical-units-and-circuit-foundations-for-neural-engineering": "./topics/neuro-circuits.jsx",
+  "task-agnostic-unsupervised-meta-learning": "./topics/unsup-meta.jsx",
   "compositional-meta-learning": "./topics/compose-meta.jsx",
+  "neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier": "./topics/glia-myelin.jsx",
   "meta-learned-architectures-adapting-architecture-search-across-tasks": "./topics/arch-meta.jsx",
-  "meta-learning-for-drug-discovery-molecular-properties": "./topics/molecule-meta.jsx"
+  "few-shot-object-detection-segmentation": "./topics/fewshot-detect.jsx",
+  "meta-learning-for-drug-discovery-molecular-properties": "./topics/molecule-meta.jsx",
+  "task-vectors-gradient-descent-in-transformers": "./topics/task-vectors.jsx",
+  "meta-learning-for-nlp-cross-lingual-transfer-prompt-learning": "./topics/nlp-meta.jsx"
 }

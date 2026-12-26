@@ -1,0 +1,6 @@
+clean draw 0 | process time 19.7
+clean draw 1 | process time 24.7
+overlap draw 0 | process time 34.5
+overlap draw 1 | process time 38.3
+world 4406 rows 70 total process time 38.3
+exit 0

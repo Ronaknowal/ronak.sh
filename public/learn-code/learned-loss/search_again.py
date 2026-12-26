@@ -1,4 +1,4 @@
-"""python search_again.py 300 : the repaired search for the dials (three searches, best on the past commuters) for the sets of runs/first/main_300.json. Writes runs/main_300.json."""
+"""python search_again.py 300 : the search for dials with three starts (three searches, best on the past commuters) for the sets of runs/first/main_300.json. Writes runs/main_300.json."""
 import json, sys, time
 from losses import *; from commuters import *
 N = int(sys.argv[1]); S = json.load(open('runs/first/main_%d.json' % N)); lists = list(next(iter(S.values()))['scores'])

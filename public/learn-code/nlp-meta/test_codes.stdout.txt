@@ -1,0 +1,17 @@
+practise code (ridge solve of m numbers on the support bags, judged on the query bags)
+  at support Z           largest difference 1.464e-10   relative 9.65e-09
+  at query Z             largest difference 1.007e-10   relative 9.92e-10
+  at the ways R          largest difference 1.822e-10   relative 4.08e-10
+  at the starting code   largest difference 2.773e-11   relative 1.55e-09
+  at log pull            largest difference 4.087e-11   relative 7.48e-08
+code each
+  at Z                   largest difference 2.173e-10   relative 1.51e-09
+  at the ways R          largest difference 2.274e-10   relative 3.34e-10
+  at the codes           largest difference 1.731e-10   relative 2.40e-10
+layer each
+  at Z                   largest difference 1.805e-10   relative 1.20e-09
+  at the shared layer    largest difference 1.641e-10   relative 2.75e-10
+  at the corrections     largest difference 1.532e-10   relative 4.25e-10
+
+worst relative difference 7.48e-08
+all slopes agree with finite differences

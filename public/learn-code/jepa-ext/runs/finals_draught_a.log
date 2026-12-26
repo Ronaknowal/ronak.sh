@@ -1,0 +1,63 @@
+seed 9101 draught, lamp between: best size 2 keeps trolley+lamp (claw readout 0.007), loss 0.00135
+  hand-made, distance to goal                                rms miss 0.203  grabs 1.00  trolley 0.033
+  objective's best, size 2                                   rms miss 1.080  grabs 0.42  trolley 0.439
+  true simulator                                             rms miss 0.180  grabs 1.00  trolley 0.672
+  true simulator, 256 tries x 5 rounds                       rms miss 0.179  grabs 1.00  trolley 0.672
+  hand-made, cost on the claw                                rms miss 0.188  grabs 1.00  trolley 0.711
+  raw readings, as they are                                  rms miss 0.198  grabs 1.00  trolley 0.033
+  raw readings, each cell scaled to spread 1                 rms miss 0.216  grabs 1.00  trolley 0.048
+  objective's best, size 1                                   rms miss 0.564  grabs 0.81  trolley 0.018
+  size 2, encoder chosen without the push                    rms miss 1.110  grabs 0.38  trolley 0.404
+  all whitened directions                                    rms miss 0.509  grabs 0.86  trolley 0.462
+  all whitened directions, distance in the cells' units      rms miss 0.205  grabs 1.00  trolley 0.033
+  local search's other ending                                rms miss 0.238  grabs 1.00  trolley 0.166
+  size 2, lamp row cut free                                  rms miss 0.568  grabs 0.82  trolley 0.017
+  size 2, distance in the cells' units                       rms miss 0.518  grabs 0.88  trolley 0.018
+  size 2, goal photographed with the lamp as at the drop     rms miss 0.544  grabs 0.82  trolley 0.023
+  reflex: push towards the goal                              rms miss 0.365  grabs 0.96  trolley 0.167
+  reflex, four dials, polished                               rms miss 0.221  grabs 1.00  trolley 0.125
+  joystick untouched                                         rms miss 5.213  grabs 0.00  trolley 5.212
+  random pushes                                              rms miss 5.720  grabs 0.06  trolley 5.630
+processor seconds 40.0; peak memory 251 MB
+seed 9102 draught, lamp between: best size 2 keeps trolley+lamp (claw readout 0.010), loss 0.00150
+  hand-made, distance to goal                                rms miss 0.186  grabs 1.00  trolley 0.030
+  objective's best, size 2                                   rms miss 0.786  grabs 0.66  trolley 0.158
+  true simulator                                             rms miss 0.174  grabs 1.00  trolley 0.781
+  true simulator, 256 tries x 5 rounds                       rms miss 0.172  grabs 1.00  trolley 0.759
+  hand-made, cost on the claw                                rms miss 0.174  grabs 1.00  trolley 0.763
+  raw readings, as they are                                  rms miss 0.188  grabs 1.00  trolley 0.030
+  raw readings, each cell scaled to spread 1                 rms miss 0.191  grabs 1.00  trolley 0.041
+  objective's best, size 1                                   rms miss 0.560  grabs 0.81  trolley 0.017
+  size 2, encoder chosen without the push                    rms miss 0.785  grabs 0.61  trolley 0.408
+  all whitened directions                                    rms miss 0.254  grabs 1.00  trolley 0.210
+  all whitened directions, distance in the cells' units      rms miss 0.186  grabs 1.00  trolley 0.027
+  local search's other ending                                rms miss 0.216  grabs 1.00  trolley 0.159
+  size 2, lamp row cut free                                  rms miss 0.527  grabs 0.84  trolley 0.017
+  size 2, distance in the cells' units                       rms miss 0.580  grabs 0.82  trolley 0.017
+  size 2, goal photographed with the lamp as at the drop     rms miss 0.684  grabs 0.71  trolley 0.019
+  reflex: push towards the goal                              rms miss 0.356  grabs 0.98  trolley 0.178
+  reflex, four dials, polished                               rms miss 0.194  grabs 1.00  trolley 0.133
+  joystick untouched                                         rms miss 5.623  grabs 0.00  trolley 5.629
+  random pushes                                              rms miss 5.893  grabs 0.04  trolley 5.817
+processor seconds 39.9; peak memory 251 MB
+seed 9103 draught, lamp between: best size 2 keeps trolley+lamp (claw readout 0.011), loss 0.00135
+  hand-made, distance to goal                                rms miss 0.188  grabs 1.00  trolley 0.031
+  objective's best, size 2                                   rms miss 0.685  grabs 0.71  trolley 0.288
+  true simulator                                             rms miss 0.167  grabs 1.00  trolley 0.728
+  true simulator, 256 tries x 5 rounds                       rms miss 0.168  grabs 1.00  trolley 0.730
+  hand-made, cost on the claw                                rms miss 0.161  grabs 1.00  trolley 0.728
+  raw readings, as they are                                  rms miss 0.186  grabs 1.00  trolley 0.031
+  raw readings, each cell scaled to spread 1                 rms miss 0.199  grabs 1.00  trolley 0.049
+  objective's best, size 1                                   rms miss 0.479  grabs 0.91  trolley 0.017
+  size 2, encoder chosen without the push                    rms miss 0.941  grabs 0.51  trolley 0.469
+  all whitened directions                                    rms miss 0.375  grabs 0.95  trolley 0.328
+  all whitened directions, distance in the cells' units      rms miss 0.190  grabs 1.00  trolley 0.030
+  local search's other ending                                rms miss 0.232  grabs 1.00  trolley 0.175
+  size 2, lamp row cut free                                  rms miss 0.514  grabs 0.85  trolley 0.016
+  size 2, distance in the cells' units                       rms miss 0.537  grabs 0.84  trolley 0.016
+  size 2, goal photographed with the lamp as at the drop     rms miss 0.610  grabs 0.76  trolley 0.018
+  reflex: push towards the goal                              rms miss 0.364  grabs 0.98  trolley 0.172
+  reflex, four dials, polished                               rms miss 0.201  grabs 1.00  trolley 0.125
+  joystick untouched                                         rms miss 5.453  grabs 0.00  trolley 5.446
+  random pushes                                              rms miss 5.740  grabs 0.01  trolley 5.725
+processor seconds 42.5; peak memory 251 MB

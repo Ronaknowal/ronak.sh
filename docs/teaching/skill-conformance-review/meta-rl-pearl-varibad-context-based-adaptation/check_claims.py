@@ -73,7 +73,29 @@ say('the best plan gets 17 of 18 minutes and the list 16', week('best', 3) == 17
 say('7 of the 20 runs that were <em>given</em> the exact belief still did not find', T['exact 0.03']['best'] == 13)
 say('Six of them stopped at the list', T['exact 0.03']['list'] == 6)
 say('6,400', 64 * 100 == 6400)
-say('the learner without memory got 16.9 minutes on average in five runs with a strong push', 'none 0.03 0.3 mean 16.90' in read('pilots.txt').split('second version')[0])
+pil = read('pilots.txt')
+say('When we first built the learners, the one without memory got 16.9 minutes on average in five runs with a strong push', 'none 0.03 0.3 mean 16.90' in pil.split('=== Learners, second build')[0].split('=== Learners, FIRST BUILD')[1])
+
+
+def block(head):
+    """Mean of five runs for every 'arm rate bonus' line in the pilots block that starts with `head`."""
+    part = pil.split('=== ' + head)[1].split('\n===')[0]
+    return {tuple(ln.split()[:3]): float(ln.split()[4]) for ln in part.splitlines() if ' mean ' in ln}
+
+
+second = block('Learners, second build')
+tried = {(r, b) for _, r, b in second}
+grid = {('0.03', b) for b in ('0.03', '0.1', '0.3', '1.0')} | {(r, '0.3') for r in ('0.01', '0.1')}
+level = all(second[(a, '0.03', '0.3')] >= max(v for (x, _, _), v in second.items() if x == a) for a in ('rl', 'foretell', 'exact', 'none'))
+say('With 0.03 and 0.3 every learner did as well as with any other setting tried (bonus 0.03, 0.1, 0.3 and 1 at rate 0.03; rate 0.01 and 0.1 at bonus 0.3).', tried == grid and level, sorted(tried))
+fix = block("Learner 'foretell' with the corrected target")
+top = max(fix.values())
+ceiling = float(week('best', 3))
+part = pil.split("=== Learner 'foretell' with the corrected target")[1].split('\n===')[0]
+fives = [float(v) for v in part.split('foretell 0.03 0.3 mean ')[1].split('[')[1].split(']')[0].split(',')]
+say('0.3 was again best, with 17.0 in all five runs, the most there is, so no larger bonus was needed.', set(fix) == {('foretell', '0.03', b) for b in ('0.03', '0.1', '0.3')} and fix[('foretell', '0.03', '0.3')] == top == ceiling and fives == [ceiling] * 5, (fix, ceiling))
+weak = [json.loads(read(f'runs-{n}-0.03-seed100.json'))['push'] for n in ('recurrent', 'foretell', 'exact', 'forgets')]
+say('The other differences in the weak columns were measured at one setting that was not searched for each learner', weak == [0.03] * 4)
 for a in ('4 3 2 1 of 10', '7 1 1 1 of 10'):
     for stuck, text in ((F(1, 5), '1 break of 5'), (F(2, 5), '2 breaks of 5')):
         x, y = (wb.mean(wb.SHARES[a], stuck, k) for k in (stuck, F(0)))

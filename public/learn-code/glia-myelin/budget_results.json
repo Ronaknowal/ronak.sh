@@ -1,0 +1,288 @@
+{
+ "hop": [
+  {
+   "who": "mutant (\u0394PDZ-Prx), 3 weeks",
+   "spacing_um": 328.7,
+   "speed_m_s": 8.5,
+   "hop_us": 38.67058823529412
+  },
+  {
+   "who": "periaxin-null, 3 weeks",
+   "spacing_um": 302.7,
+   "speed_m_s": 12.6,
+   "hop_us": 24.023809523809522
+  },
+  {
+   "who": "mutant (\u0394PDZ-Prx), 16 weeks",
+   "spacing_um": 479.0,
+   "speed_m_s": 41.6,
+   "hop_us": 11.514423076923077
+  }
+ ],
+ "multiplier_within_10_percent": [
+  0.8264462809917354,
+  1.2100000000000002
+ ],
+ "power_w_per_kg": [
+  10.0,
+  13.333333333333334
+ ],
+ "flows_per_s": {
+  "slow": 0.003,
+  "middle": 0.0097,
+  "fast": 0.0154
+ },
+ "marblestone_flow_per_s": 0.0096813,
+ "marblestone_sink_own_numbers": 0.0380835,
+ "heat": {
+  "slow": {
+   "sink_mw_g_k": 11.730259365994238,
+   "blood_length_mm": 6.575636373058643,
+   "own_rise_k": 0.988895440251572,
+   "conduction_only_within_10_percent_below_mm": 0.6575636373058643,
+   "base_4p55mm_too_hot_factor": 1.691948237685713
+  },
+  "middle": {
+   "sink_mw_g_k": 37.9278386167147,
+   "blood_length_mm": 3.656895493829607,
+   "own_rise_k": 0.30584395059326974,
+   "conduction_only_within_10_percent_below_mm": 0.3656895493829607,
+   "base_4p55mm_too_hot_factor": 2.244224782380945
+  },
+  "fast": {
+   "sink_mw_g_k": 60.21533141210375,
+   "blood_length_mm": 2.902271626328575,
+   "own_rise_k": 0.1926419688801764,
+   "conduction_only_within_10_percent_below_mm": 0.2902271626328575,
+   "base_4p55mm_too_hot_factor": 2.567737478023665
+  }
+ },
+ "size_scale": [
+  {
+   "radius_mm": 0.05,
+   "conduction_only": 3.0142981646192295,
+   "both": {
+    "slow": 2.991550929524378,
+    "middle": 2.9736401777723285,
+    "fast": 2.9632476762810716
+   },
+   "blood_only": {
+    "slow": 156402.2632585449,
+    "middle": 48371.833997488124,
+    "fast": 30467.973362054207
+   }
+  },
+  {
+   "radius_mm": 0.1,
+   "conduction_only": 1.5071490823096148,
+   "both": {
+    "slow": 1.4845722222458742,
+    "middle": 1.4670322069590764,
+    "fast": 1.456948791666603
+   },
+   "blood_only": {
+    "slow": 19550.282907318113,
+    "middle": 6046.4792496860155,
+    "fast": 3808.496670256776
+   }
+  },
+  {
+   "radius_mm": 0.25,
+   "conduction_only": 0.6028596329238459,
+   "both": {
+    "slow": 0.580778921325167,
+    "middle": 0.5642829910686966,
+    "fast": 0.5550481096489631
+   },
+   "blood_only": {
+    "slow": 1251.2181060683595,
+    "middle": 386.97467197990505,
+    "fast": 243.74378689643368
+   }
+  },
+  {
+   "radius_mm": 0.5,
+   "conduction_only": 0.30142981646192296,
+   "both": {
+    "slow": 0.28012927184874487,
+    "middle": 0.26517321379902736,
+    "fast": 0.2571314991069388
+   },
+   "blood_only": {
+    "slow": 156.40226325854493,
+    "middle": 48.37183399748813,
+    "fast": 30.46797336205421
+   }
+  },
+  {
+   "radius_mm": 1,
+   "conduction_only": 0.15071490823096148,
+   "both": {
+    "slow": 0.13082022205423957,
+    "middle": 0.11835109237323849,
+    "fast": 0.11209255626189557
+   },
+   "blood_only": {
+    "slow": 19.550282907318117,
+    "middle": 6.0464792496860165,
+    "fast": 3.808496670256776
+   }
+  },
+  {
+   "radius_mm": 2.5,
+   "conduction_only": 0.0602859632923846,
+   "both": {
+    "slow": 0.04367942441888321,
+    "middle": 0.0358069205049917,
+    "fast": 0.032387531177931944
+   },
+   "blood_only": {
+    "slow": 1.2512181060683594,
+    "middle": 0.386974671979905,
+    "fast": 0.24374378689643364
+   }
+  },
+  {
+   "radius_mm": 5,
+   "conduction_only": 0.0301429816461923,
+   "both": {
+    "slow": 0.017122971050339594,
+    "middle": 0.012733171358152336,
+    "fast": 0.011070629371080212
+   },
+   "blood_only": {
+    "slow": 0.15640226325854492,
+    "middle": 0.04837183399748812,
+    "fast": 0.030467973362054205
+   }
+  },
+  {
+   "radius_mm": 10,
+   "conduction_only": 0.01507149082309615,
+   "both": {
+    "slow": 0.0059789344446317125,
+    "middle": 0.0040356805030232765,
+    "fast": 0.0033902216174928257
+   },
+   "blood_only": {
+    "slow": 0.019550282907318115,
+    "middle": 0.006046479249686015,
+    "fast": 0.0038084966702567756
+   }
+  },
+  {
+   "radius_mm": 25,
+   "conduction_only": 0.006028596329238459,
+   "both": {
+    "slow": 0.001255457113600787,
+    "middle": 0.000769306876080026,
+    "fast": 0.000627068086328411
+   },
+   "blood_only": {
+    "slow": 0.0012512181060683593,
+    "middle": 0.00038697467197990504,
+    "fast": 0.00024374378689643366
+   }
+  },
+  {
+   "radius_mm": 50,
+   "conduction_only": 0.0030142981646192296,
+   "both": {
+    "slow": 0.0003503438921979648,
+    "middle": 0.00020543442317721354,
+    "fast": 0.00016536741745726478
+   },
+   "blood_only": {
+    "slow": 0.0001564022632585449,
+    "middle": 4.837183399748813e-05,
+    "fast": 3.0467973362054208e-05
+   }
+  }
+ ],
+ "hong": {
+  "k_per_mw": 1.732,
+  "equivalent_radius_um": 87.0178453989385,
+  "our_blood_effect_percent": [
+   1.3060537519397686,
+   2.9109875849076206
+  ],
+  "their_change_percent": 0.8650519031141812
+ },
+ "barrier": {
+  "flow_ml_g_min": 0.5333333333333333,
+  "rows": [
+   {
+    "name": "sucrose, mannitol (low end)",
+    "permeability_cm_s": 1e-08,
+    "share": [
+     0.00011249367211230155,
+     0.00022497468939830512
+    ]
+   },
+   {
+    "name": "sucrose, mannitol (high end)",
+    "permeability_cm_s": 1e-07,
+    "share": [
+     0.001124367424737982,
+     0.0022474706473700756
+    ]
+   },
+   {
+    "name": "morphine",
+    "permeability_cm_s": 1.1e-06,
+    "share": [
+     0.012298744565283792,
+     0.02444623001268542
+    ]
+   },
+   {
+    "name": "D-glucose",
+    "permeability_cm_s": 1e-05,
+    "share": [
+     0.10640265289148432,
+     0.20148378124062294
+    ]
+   },
+   {
+    "name": "small fat-soluble (high end)",
+    "permeability_cm_s": 0.0001,
+    "share": [
+     0.6753475326416503,
+     0.8946007754381357
+    ]
+   }
+  ]
+ },
+ "vessels": {
+  "mm_per_mm3": 500.0,
+  "per_mm2_of_plane": 250.0,
+  "broad_face": 200.0,
+  "whole_surface": 301.25,
+  "surface_mm2": 2.41,
+  "parallel_40um_per_mm2": 625.0
+ },
+ "brook": {
+  "speeds_m_s": {
+   "0.4": 0.5,
+   "0.6": 0.7499999999999999,
+   "0.8": 1.0,
+   "1.0": 1.25
+  },
+  "water_w_per_k": 209.3,
+  "surface_w_per_k": 60.0,
+  "rise_k": {
+   "60": {
+    "brook": 0.22279985146676567,
+    "still pool": 1.0
+   },
+   "300": {
+    "brook": 1.1139992573338284,
+    "still pool": 5.0
+   }
+  },
+  "settle_h": {
+   "brook": 12.953335808887239,
+   "still pool": 58.138888888888886
+  }
+ }
+}

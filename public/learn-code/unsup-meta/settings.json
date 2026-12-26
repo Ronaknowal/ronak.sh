@@ -1,0 +1,442 @@
+{
+ "copies (stain), formula": {
+  "setting": [
+   3,
+   7
+  ],
+  "search score": 0.7114,
+  "three exams": [
+   0.716,
+   0.7068,
+   0.19774999999999998
+  ]
+ },
+ "copies (part), formula": {
+  "setting": [
+   3,
+   8
+  ],
+  "search score": 0.5976,
+  "three exams": [
+   0.6667000000000001,
+   0.5285,
+   0.55825
+  ]
+ },
+ "copies (glaze), formula": {
+  "setting": [
+   3,
+   10
+  ],
+  "search score": 0.44425000000000003,
+  "three exams": [
+   0.48875,
+   0.39975,
+   0.57655
+  ]
+ },
+ "copies (stain+part), formula": {
+  "setting": [
+   0,
+   5
+  ],
+  "search score": 0.93335,
+  "three exams": [
+   0.9346,
+   0.9321,
+   0.2003
+  ]
+ },
+ "copies (stain+glaze), formula": {
+  "setting": [
+   3,
+   10
+  ],
+  "search score": 0.5150250000000001,
+  "three exams": [
+   0.5426500000000001,
+   0.48740000000000006,
+   0.4465
+  ]
+ },
+ "copies (part+glaze), formula": {
+  "setting": [
+   3,
+   10
+  ],
+  "search score": 0.468175,
+  "three exams": [
+   0.51435,
+   0.422,
+   0.6033
+  ]
+ },
+ "copies (stain+part+glaze), formula": {
+  "setting": [
+   3,
+   8
+  ],
+  "search score": 0.57375,
+  "three exams": [
+   0.5690500000000001,
+   0.57845,
+   0.31545
+  ]
+ },
+ "copies (stain told as .5), formula": {
+  "setting": [
+   3,
+   8
+  ],
+  "search score": 0.5814250000000001,
+  "three exams": [
+   0.59765,
+   0.5652,
+   0.3794
+  ]
+ },
+ "patch of each piece known, ignored": {
+  "setting": [
+   3,
+   7
+  ],
+  "search score": 0.711225,
+  "three exams": [
+   0.7162,
+   0.70625,
+   0.20145
+  ]
+ },
+ "1 named pots, formula": {
+  "setting": [
+   0.1,
+   6
+  ],
+  "search score": 0.709225,
+  "three exams": [
+   0.7497625,
+   0.6686875,
+   0.3070125
+  ]
+ },
+ "2 named pots, formula": {
+  "setting": [
+   0.1,
+   5
+  ],
+  "search score": 0.8008,
+  "three exams": [
+   0.8321000000000001,
+   0.7695,
+   0.25035
+  ]
+ },
+ "3 named pots, formula": {
+  "setting": [
+   0.03,
+   5
+  ],
+  "search score": 0.82265,
+  "three exams": [
+   0.850425,
+   0.794875,
+   0.23691249999999997
+  ]
+ },
+ "5 named pots, formula": {
+  "setting": [
+   0.03,
+   5
+  ],
+  "search score": 0.8780999999999999,
+  "three exams": [
+   0.8901499999999999,
+   0.86605,
+   0.216575
+  ]
+ },
+ "10 named pots, formula": {
+  "setting": [
+   0.01,
+   5
+  ],
+  "search score": 0.9023625,
+  "three exams": [
+   0.9110875,
+   0.8936375,
+   0.210575
+  ]
+ },
+ "20 named pots, formula": {
+  "setting": [
+   0,
+   5
+  ],
+  "search score": 0.9191875,
+  "three exams": [
+   0.9246500000000001,
+   0.913725,
+   0.2073375
+  ]
+ },
+ "300 named pots, formula": {
+  "setting": [
+   0,
+   5
+  ],
+  "search score": 0.9307,
+  "three exams": [
+   0.93275,
+   0.92865,
+   0.20274999999999999
+  ]
+ },
+ "no part effect: copies (stain), formula": {
+  "setting": [
+   0.01,
+   5
+  ],
+  "search score": 0.9312,
+  "three exams": [
+   0.9351499999999999,
+   0.92725,
+   0.2015
+  ]
+ },
+ "no part effect: 300 named pots, formula": {
+  "setting": [
+   0,
+   5
+  ],
+  "search score": 0.9343,
+  "three exams": [
+   0.93665,
+   0.9319500000000001,
+   0.2016
+  ]
+ },
+ "patches named, formula": {
+  "setting": [
+   0.003,
+   3
+  ],
+  "search score": 0.8929,
+  "three exams": [
+   0.19905,
+   0.20425,
+   0.8929
+  ]
+ },
+ "groups as what to ignore": {
+  "setting": [
+   3,
+   4
+  ],
+  "search score": 0.798125,
+  "three exams": [
+   0.7968999999999999,
+   0.79935,
+   0.20595
+  ],
+  "k": 30
+ },
+ "6 groups as what to ignore": {
+  "setting": [
+   0.03,
+   7
+  ],
+  "search score": 0.6961999999999999,
+  "three exams": [
+   0.7224999999999999,
+   0.6698999999999999,
+   0.2507
+  ]
+ },
+ "groups as classes, formula": {
+  "setting": [
+   0,
+   2
+  ],
+  "search score": 0.82745,
+  "three exams": [
+   0.2067,
+   0.20784999999999998,
+   0.82745
+  ],
+  "k": 6,
+  "space": "raw"
+ },
+ "1 named pots + stain copies": {
+  "setting": [
+   0,
+   6
+  ],
+  "search score": 0.8411125,
+  "three exams": [
+   0.842775,
+   0.83945,
+   0.20303749999999998
+  ],
+  "weight": 1
+ },
+ "1 named pots + 6 groups ignored": {
+  "setting": [
+   0.3,
+   5
+  ],
+  "search score": 0.81785625,
+  "three exams": [
+   0.8368875,
+   0.798825,
+   0.22354999999999997
+  ],
+  "weight": 5
+ },
+ "1 named pots + patches ignored": {
+  "setting": [
+   0.3,
+   5
+  ],
+  "search score": 0.8338062500000001,
+  "three exams": [
+   0.8387625000000001,
+   0.8288500000000001,
+   0.2032
+  ],
+  "weight": 5
+ },
+ "5 named pots + stain copies": {
+  "setting": [
+   0.01,
+   5
+  ],
+  "search score": 0.91043125,
+  "three exams": [
+   0.9114125000000001,
+   0.90945,
+   0.2013125
+  ],
+  "weight": 1
+ },
+ "5 named pots + 6 groups ignored": {
+  "setting": [
+   0.1,
+   5
+  ],
+  "search score": 0.89205625,
+  "three exams": [
+   0.8967999999999999,
+   0.8873125,
+   0.20797500000000002
+  ],
+  "weight": 1
+ },
+ "5 named pots + patches ignored": {
+  "setting": [
+   0.1,
+   5
+  ],
+  "search score": 0.90414375,
+  "three exams": [
+   0.9042,
+   0.9040875,
+   0.202575
+  ],
+  "weight": 5
+ },
+ "directions of the pile": {
+  "pots": [
+   2,
+   10,
+   0.5
+  ],
+  "patches": [
+   0,
+   2,
+   0
+  ]
+ },
+ "no part effect: directions of the pile": {
+  "pots": [
+   2,
+   8,
+   0
+  ]
+ },
+ "copies (stain), cards": {
+  "rate": 0.003,
+  "search score": 0.697375,
+  "three exams": [
+   0.7042999999999999,
+   0.69045,
+   0.23945
+  ]
+ },
+ "copies (stain), line-up of 80": {
+  "rate": 0.001,
+  "search score": 0.70305,
+  "three exams": [
+   0.7097,
+   0.6963999999999999,
+   0.2399
+  ]
+ },
+ "copies (stain+part), cards": {
+  "rate": 0.03,
+  "search score": 0.920875,
+  "three exams": [
+   0.9190499999999999,
+   0.9227000000000001,
+   0.21575
+  ]
+ },
+ "300 named pots, cards": {
+  "rate": 0.03,
+  "search score": 0.9302250000000001,
+  "three exams": [
+   0.931,
+   0.92945,
+   0.20429999999999998
+  ]
+ },
+ "groups as classes, cards": {
+  "patches": {
+   "rate": 0.03,
+   "search score": 0.79355,
+   "three exams": [
+    0.21844999999999998,
+    0.21789999999999998,
+    0.79355
+   ],
+   "k": 6,
+   "space": "raw"
+  },
+  "pots": {
+   "rate": 0.0003,
+   "search score": 0.527825,
+   "three exams": [
+    0.5803499999999999,
+    0.4753,
+    0.5391
+   ],
+   "k": 1600,
+   "space": "whitened"
+  }
+ },
+ "card alone": {
+  "penalties": [
+   0.01,
+   0.03,
+   1000,
+   0.1,
+   0.1
+  ],
+  "search score": [
+   0.4052500000000002,
+   0.38949999999999996,
+   0.5540499999999999,
+   0.8144666666666667,
+   0.8144000000000001
+  ]
+ }
+}

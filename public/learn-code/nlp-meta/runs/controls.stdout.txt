@@ -1,0 +1,18 @@
+code each | code fitted [6]          mean over shops at K = 0, 5, 20: 0.9697 0.9706 0.9740
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9644 0.9637 0.9293
+one-style world 4501: processor time 6.0 s
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9684 0.9689 0.9337
+layer each | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9655 0.9654 0.9392
+no-false-friends world 4501: processor time 6.4 s
+code each | code fitted [6]          mean over shops at K = 0, 5, 20: 0.9541 0.9543 0.9570
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9396 0.9396 0.9252
+one-style world 4502: processor time 8.4 s
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9326 0.9340 0.9035
+layer each | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9126 0.9126 0.9023
+no-false-friends world 4502: processor time 8.4 s
+code each | code fitted [6]          mean over shops at K = 0, 5, 20: 0.9750 0.9750 0.9766
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9692 0.9698 0.9715
+one-style world 4503: processor time 6.8 s
+one answer | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9527 0.9533 0.9677
+layer each | layer refitted [68]     mean over shops at K = 0, 5, 20: 0.9450 0.9452 0.9706
+no-false-friends world 4503: processor time 6.8 s

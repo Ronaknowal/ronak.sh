@@ -1,0 +1,5 @@
+scikit-learn 1.7.2 | exams: pots in the pile's patches, pots in new patches, which patch
+whitening, 10 directions   own: 0.590 0.501 0.548   PCA(n_components=10, whiten=True): 0.590 0.501 0.548
+6 groups: share of a group's pieces that lie in its commonest patch   own: 0.857   KMeans: 0.933
+300 named pots, 5 directions   own formula (dial 0, keep 5): 0.937 0.937 0.197   LinearDiscriminantAnalysis(n_components=5): 0.937 0.936 0.197
+processor seconds 0.8

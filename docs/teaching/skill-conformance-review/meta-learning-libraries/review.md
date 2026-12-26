@@ -249,3 +249,91 @@ reader, no real phone, no real learner.
 ## After round 1 (editor)
 
 All seven minors are done: "Every own loss falls", the inner-loss clause in the section 5 row, "the second farm step", "detached copy of the corrected number", the README sentence about the stderr warning, the dead CSS rule, and the sharpest result now stands in the opening and in section 8 as well as section 4 and Readiness.
+
+## Re-review on Opus 5.5 (round 1)
+
+Fresh closure review of 26 December 2026, as if round 1, against `dist-rr-metalibs` on port 7738 (build started 19:39:25; every topic source is older, newest `meta-libs.jsx` and `mlib-reader.css` at 09:52). The rendered page carries the current wording, including the three sentences below. Not read because they are not on disk: `closure-brief.md`, `closure-bar-addendum.md`, `fix-brief.md`. Worked from the launch brief, the rulings, the batch notes, the terms file and the skill.
+
+**Verdict: not accepted. Three blocking defects**, all in sentences about the training table. Most of them came in with the minor-2 fix after the first closure.
+
+### Blocking
+
+B1. **Section 8, "In short": false sentence.** It says "One of our wrong programs halved its own loss in all three runs while the right loss grew, and judged on trial fruit it matched the right program every time." From `curves.json`, memory carried: the right loss changed by −0.56, +0.67 and −1.04, so it grew in **1 of 3** runs, not in all three. The sentence also fuses two programs into one "it" (memory carried, and judged on the trial). "Matched" is a no-difference claim (see B3). Replace with: "In short: a falling loss clears nothing. One of our wrong programs, the one that carried its memory over, more than halved its own loss in all three runs, while the right loss improved far less than the right program's and in one run grew. Another, judged on the trial fruit, ended within 0.09 of the right program in every run, ahead in two of three; three runs do not settle which is better."
+
+B2. **Opening, second paragraph: two programs fused into one.** It says "a wrong version of this program can halve the loss it prints while the thing you actually care about gets worse, and it looks as good as the right one on held-out fruit." No single program does both: memory carried ends at 6.22, 6.40 and 6.02 against 2.79, 2.63 and 3.50, which is settled worse (+3.24, 95% t interval +1.63 to +4.85). "Looks as good as" is also a no-difference claim. Replace with: "Worse, the nephew cannot tell from his own screen. In our runs one wrong version more than halved the loss it prints while the loss you care about barely moved, and in one run got worse. Another ended within 0.09 of the right one on held-out fruit, so its printed loss gave no warning either."
+
+B3. **Section 4, "But do not conclude …": a no-difference claim the runs do not settle.** It says "found starts about as good as the right program's, in all three runs". Paired with the right program, the right loss after training differs by +0.090, −0.086 and −0.083: mean −0.026, 95% t interval −0.276 to +0.223. That is not settled, and the rulings forbid "no difference" wording. Replace with: "The one judged on the trial examples ended within 0.09 of the right program in all three runs, ahead in two; with three runs the difference is not settled either way." Rule wording, same fix: section 5's "With 4 tasks no difference could be seen on the processor" should read "With 4 tasks the processor times overlapped, so no gain is claimed there."
+
+Also required: `check_claims.py` passes with all three sentences wrong, because it ties no sentence of the opening, section 4's "But do not …" paragraph or section 8 to `curves.json`. Add asserts that read those sentences and recompute "in all three", "in one run grew", "within 0.09" and "ahead in two". Add "less than half" (worst ratio 250.6/519.0 = 0.483) and "about tenfold or more" (smallest end ratio 1805.1/183.9 = 9.82) as well. A mutation test (0.87 changed to 0.88) showed that the checker can fail.
+
+### Minor (exact text)
+
+m1. Section 1: the pot sizes appear only in the drawing, and the prose's "4 · (6 − 8)" does not say where the 4 comes from. Read: "The sour farm’s trial pot holds 2 kilos, so <M>x^2=4</M> and its slope is 4 · (6 − 8) = −8, so the corrected number is 6.8. Its big pot holds 2 kilos too: there the slope is 4 · (6.8 − 8) = −4.8."
+m2. Section 6, higher: "For MAML it has to be <code>False</code>, as the documentation says." The documentation only says this is useful for MAML. Read: "For MAML it has to be <code>False</code>: otherwise the start gets no slope. The documentation points to this setting for MAML."
+m3. Section 6, learn2learn: "buffer" is used before it is taught. Read: "The documentation says that parameters and buffers (stored numbers that are not trained, such as running averages; see <a href={pytorch}>PyTorch</a>) are cloned."
+m4. Links lab against the section 3 table: the lab prints −1.03 and −0.32 where the table says −1.035 and −0.315. Floating rounding goes one way for the first and the other way for the second. Add a sentence under the table: "The lab rounds to two decimals."
+
+### What holds (recomputed here)
+
+- Hand numbers: +0.18, −0.60, miss 2.25, and practice 1 (0.405, 1.35, −0.495, 2.16), practice 2 (−21, −21, −19.65) and practice 3 (1.000; silent at 8 tasks) all re-derived by hand.
+- All section 3 fingerprints and both two-cause numbers match `kitchen.stdout.txt` (0.3096, 0.26, −6.74, 6.62, 5.9231/2.2431, 6.2/2.3328), and so do the momentum pairs. The rows of `slopes_as_functions` and JAX (0.2027, 0.1793) also match.
+- `checks.json` was recounted with my own reader: every count is 0 or 10 and equals the stdout and the grid drawing. Shift ranges: 0.4808 to 0.8653, 16 and 0.
+- Labs: I enumerated all 126 + 40 states from my own re-implementation of the closed form. Walks stay inside their axes; at 0.9 the memory lab gives 1.0368, −1.3427 and 1.1549. Of the slider values, only 6 lies between the zeros (5.923 and 6.200). Leaks: none. 1.35, 2.16 and 1.00 occur only as values that are not answers.
+- Cost: on the processor the ranges do not touch, worst ratio 0.483. On the card the end ratio is 9.82. Memory 2.6, 41 and 100 MiB.
+- Library claims, each opened once at its source: learn2learn v0.2.0 `clone_module` clones a buffer only if `requires_grad`, against its "parameters/buffers/submodules" docstring. learn2learn 0.2.0 is on PyPI as an sdist only, 3 Jun 2023, with no `requires_python`. higher `patch.py` `buffer_sync` copies buffers with `clone().detach()`; `optim.py` copies the optimiser state; its docs say `copy_initial_weights=True` and "not part of the gradient tape". TorchOpt v0.7.3 `detach_buffers=True` uses `clone_detach_`, so "a separate copy" is right. The torch.func 2.16 page says "currently in beta" and names MAML's inner loop. On PyPI, torch is 2.16.0 with `>=3.11`.
+- Ledger: all 34 raw-byte hashes match. Appending this section changes the hash of review.md (it was `cef62388…`).
+- Shipped files contain no local paths, user names or process words. The CSS braces balance (46/46).
+- Browser, one size per call through browser.sh, Edge with a persistent-profile default font:
+  - 390/32: page width 390, all six tables as cards, no page error.
+  - 1280/16: page width 1280, all six tables as tables.
+  - At both sizes every drawing and both labs (each program and memory choice, slider at both ends) were checked with elementFromPoint and a line-crossing check. No overlap, no label outside its drawing, no line through a label. The only covers were the sticky site header over a lab taller than the window, not a page fault.
+  - I looked at the wall, shift, grid, cost and both labs at both sizes; they agree with the model.
+
+### Not checked
+
+The 768 px width. The full maintenance table, beyond the learn2learn and torch PyPI pages. The archive banner of higher. The three papers. Re-running the PyTorch programs (memory rule; the first closure reran them). The memory-lab arrow directions only by eye. Screen reader, real phone.
+
+## Corrections (re-review round 1)
+
+26 December 2026, repair author. Every number below was recomputed from `curves.json`, `cost.stdout.txt`, `cost_card.stdout.txt` and the closed-form model before the wording went in. No training was run; no processor job was needed.
+
+**Numbers checked.** All reviewer numbers hold. Memory carried over: right loss changed by −0.562, +0.665, −1.041 (grew in 1 of 3); own loss after/before 0.429, 0.395, 0.450 (more than halved in all three); the right program improved by 3.99, 3.11, 3.56, so the largest memory-carried change is 0.29 of the paired right improvement. Judged on the trial examples, paired right loss after training: +0.0896, −0.0862, −0.0825 (all unrounded below 0.09; lower in two); mean −0.026, 95% t interval −0.276 to +0.223, not settled. Memory carried over against right at the end: +3.24 (+1.63 to +4.85). Processor, 32 tasks: worst batched-high over loop-low 250.6/519.0 = 0.483 (steps 5; steps 1 gives 0.470). Card, 32 tasks: smallest loop-low over batched-high 1805.1/183.9 = 9.82 (steps 1 gives 15.7). Processor, 4 tasks: every loop range meets the batched range at 1 and 5 steps. The lab's `toFixed(2)` gives −1.03 for −1.035 and −0.32 for −0.31500000000000017, as the reviewer said.
+
+- **B1** Section 8 "In short": replaced with the reviewer's text as worded (memory-carried program more than halved its own loss in all three runs, right loss improved far less and in one run grew; trial-judged program within 0.09 in every run, ahead in two of three, three runs do not settle it).
+- **B2** Opening, second paragraph: replaced with the reviewer's text as worded. The two programs are now separate sentences.
+- **B3** Section 4 "But do not conclude …": "ended within 0.09 of the right program in all three runs, ahead in two; with three runs the difference is not settled either way." Section 5: "With 4 tasks the processor times overlapped, so no gain is claimed there."
+- **check_claims.py** extended (61 → 80 statements). It now finds the opening sentence, the section 4 paragraph, section 8's "In short" and the cost paragraph, and recomputes from the raw files: "more than halved … in all three", "in one run grew / got worse", "improved far less / barely moved" (each change under a third of the paired right improvement), "within 0.09" (bound = max unrounded gap rounded up, gap checked strictly below it), "ahead in two", "not settled" (t interval holds 0), "less than half" (0.483 < 0.5), "about tenfold or more" (9.82 > 9.5) and "processor times overlapped". It also checks the m1 sentence against the model's pot sizes and the m4 note. An optional argument checks another copy of the page. It fails on each of nine changed copies (0.09→0.08, two→three twice, one run→all three, "more than halved"→"halved", "less than half"→"less than a third", "tenfold"→"twentyfold", "in one run got worse" dropped, 2 kilos→3 kilos) and on copies with the old opening or the old section 8 put back. It passes on the page.
+- **m1** Section 1: reviewer's sentence as worded (2-kilo trial pot, <M>x²=4</M>, 2-kilo big pot).
+- **m2** Section 6, higher: "For MAML it has to be False: otherwise the start gets no slope. The documentation points to this setting for MAML."
+- **m3** Section 6, learn2learn: "buffers (stored numbers that are not trained, such as running averages; see PyTorch)" with the link to the PyTorch lesson.
+- **m4** "The lab rounds to two decimals." added under the section 3 table.
+
+**Departures.** None from the reviewer's wording. Note: B2's "one wrong version" keeps the word "version" in the sense of a variant of the program, as the page used before; it is not process wording.
+
+**Checks.** `python -B check_claims.py`: 80 statements agree. `node scripts/find-jsx-comma-text.mjs` on the page: clean. One-lesson build `dist-metalibs-fix` on 7741 (459 MB peak); one browser call at 390 px with a 32 px default font through browser.sh: page 390 of 390, all changed sentences render as written (KaTeX x² = 4 renders), 4 figures and 154 lab states with no small, outside, overlapping or crossed label, no literal undefined/NaN, 0 page errors; control gaps 237 and 143 px against an 844 px window. The only "scrolls" lines are code blocks (pre), as before. `npm run check:content` passed. Server stopped by its pid, port free, dist deleted. `ledger-row-proposal.json` regenerated: revision 2, the ledger's revision-1 row kept in previousRevisions; of 33 hashed files only `meta-libs.jsx` changed.
+
+**Not checked.** 768 and 1280 px (one browser call was allowed); the rest as in the re-review.
+
+## Re-review recheck (round 2)
+
+26 December 2026, against `dist-rr2-metalibs` on port 7744 (build started 20:00:02). The newest source is `meta-libs.jsx` at 19:54:21, so it is older than the build, and the built chunk carries the new wording.
+
+**ACCEPT.** B1 to B3 and m1 to m4 stand on the page as asked. I found no regression and nothing wrong for a learner.
+
+- **B1, B2, B3** (section 8, opening, section 4, and section 5's "overlapped"): they now match `curves.json` as I recomputed it in round 1: grew in 1 of 3 runs; within 0.09 (largest unrounded gap 0.0896); ahead in 2 of 3; interval holds 0, so not settled. The two programs are now in separate sentences everywhere.
+- **m1 to m4**: in place. The m1 math is built as `x^2=4`. The m2 and m3 wording is as given; the m4 note sits under the table.
+- **`check_claims.py`**: 80 statements agree. I made five changed copies of my own, different from the author's nine: "in one run grew" → "in two runs grew", "two of three" → "three of three", "got worse" dropped, 0.09 → 0.05, "overlapped" → "differed". Each one fails, so the checker can fail and is tied to these sentences.
+- **Ledger proposal**: revision 2, with `previousRevisions` kept (1 entry). All 33 raw-byte hashes match the files on disk.
+- **Browser, 390/32, one call through browser.sh**:
+  - Page width 390, all six tables as cards, no page error. The old sentences are gone from the rendered text.
+  - Every drawing and both labs (each choice, slider at both ends): no label is overlapped, outside its drawing or crossed by a line. The only covered labels sit under the sticky site header.
+  - I looked at the wall drawing.
+
+**Minors, not blocking.** Both come from my own round 1 wording:
+1. Section 1. Replace "Read the sour farm from top to bottom. The sour farm’s trial pot holds 2 kilos, so <M>x^2=4</M> and its slope is 4 · (6 − 8) = −8, so the corrected number is 6.8." with "Read the sour farm from top to bottom. Its trial pot holds 2 kilos, so <M>x^2=4</M> and the slope is 4 · (6 − 8) = −8; the corrected number is 6.8." Then change "Its big pot holds 2 kilos too" to "The big pot holds 2 kilos too".
+2. Section 6, higher: "gets no slope" now stands twice. Replace "For MAML it has to be <code>False</code>: otherwise the start gets no slope. The documentation points to this setting for MAML." with "For MAML it has to be <code>False</code>, the setting the documentation points to for MAML."
+
+**Not checked in this round:** 768 and 1280 px.
+
+## After re-review round 2 (editor)
+Both round-2 minors applied in section 1 and section 6; check_claims.py lines 34-35 updated to the new sentences; 80 statements agree. Accepted (revision 2).

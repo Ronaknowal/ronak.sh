@@ -1,0 +1,8 @@
+A. reproduction, node 1 um, no extra load, tau 2.125 us
+ 10um L: [100, 150, 250, 400, 600, 800, 1150, 1600, 2500, 4000]
+      v: [np.float64(90.37), np.float64(92.78), np.float64(97.2), np.float64(99.18), np.float64(97.54), np.float64(94.16), np.float64(87.13), np.float64(78.25), np.float64(63.59), np.float64(46.82)]
+ mouse node 1um L: [200, 329, 479, 700] [np.float64(29.63), np.float64(27.46), np.float64(24.6), np.float64(20.91)] v329/v479=1.116 v329/v700=1.313
+ mouse node 8um L: [200, 329, 479, 700] [np.float64(17.94), np.float64(18.35), np.float64(17.43), np.float64(15.41)] v329/v479=1.053 v329/v700=1.191
+ similarity d=1: v=9.36, hop 10.69 us
+ similarity d=20: v=179.78, hop 11.12 us
+ cpu 12.8s

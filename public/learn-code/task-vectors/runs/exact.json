@@ -1,0 +1,441 @@
+{
+ "hand": {
+  "prices_after_one_step": [
+   1.0,
+   -0.5
+  ],
+  "fare_one_step": 0.5,
+  "slots_after_layer_1": [
+   1.0,
+   -0.5,
+   -0.5
+  ],
+  "slots_after_layer_2": [
+   0.5,
+   -0.25,
+   -0.75
+  ],
+  "fare_two_steps": 0.75,
+  "fare_true_tariff": 1.0,
+  "asked_slot_starts_at_3_after_layer_1": 2.5
+ },
+ "stack": {
+  "only receipts are looked at, every receipt sees every receipt": [
+   {
+    "layers": 1,
+    "largest": 1.7763568394002505e-15,
+    "mean": 1.5980416317486202e-16,
+    "share_above": 0.0
+   },
+   {
+    "layers": 2,
+    "largest": 6.217248937900877e-15,
+    "mean": 2.747147127835081e-16,
+    "share_above": 0.0
+   },
+   {
+    "layers": 3,
+    "largest": 5.329070518200751e-15,
+    "mean": 3.0381860222084e-16,
+    "share_above": 0.0
+   },
+   {
+    "layers": 4,
+    "largest": 1.4210854715202004e-14,
+    "mean": 4.212784635027056e-16,
+    "share_above": 0.0
+   }
+  ],
+  "the asked ride is looked at too": [
+   {
+    "layers": 1,
+    "largest": 1.7763568394002505e-15,
+    "mean": 1.5980416317486202e-16,
+    "share_above": 0.0
+   },
+   {
+    "layers": 2,
+    "largest": 22.117073794729404,
+    "mean": 0.48623973161551653,
+    "share_above": 0.9005
+   },
+   {
+    "layers": 3,
+    "largest": 36.25155192188767,
+    "mean": 0.43527247325025953,
+    "share_above": 0.9085
+   },
+   {
+    "layers": 4,
+    "largest": 97.62821278298304,
+    "mean": 0.9183578588515917,
+    "share_above": 0.944
+   }
+  ],
+  "receipts see only themselves and earlier receipts": [
+   {
+    "layers": 1,
+    "largest": 1.7763568394002505e-15,
+    "mean": 1.5980416317486202e-16,
+    "share_above": 0.0
+   },
+   {
+    "layers": 2,
+    "largest": 10.833287516534911,
+    "mean": 0.40306627177603677,
+    "share_above": 0.946
+   },
+   {
+    "layers": 3,
+    "largest": 11.540231441849947,
+    "mean": 0.38955446107699526,
+    "share_above": 0.9535
+   },
+   {
+    "layers": 4,
+    "largest": 26.94696404455131,
+    "mean": 0.5163535936136449,
+    "share_above": 0.968
+   }
+  ]
+ },
+ "equal_fares": {
+  "in-place build": 1.7763568394002505e-15,
+  "note build": 8.881784197001252e-16,
+  "note at the asked ride": 8.881784197001252e-16
+ },
+ "swap": {
+  "in-place build": [
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691772,
+    "tariff": -2.671342170182636e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -5.858746327948914e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 1,
+    "r2": NaN,
+    "size": 0.0,
+    "tariff": 0.0,
+    "fare": 0.0
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 2,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -1.425488431863283e-16,
+    "fare": 1.0
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -5.858746327948914e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 0.9799346147691772,
+    "tariff": -2.671342170182636e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: B's own arrow state put back",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691772,
+    "tariff": -2.671342170182636e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: arrow of a third town",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691772,
+    "tariff": -2.671342170182636e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: arrow of town A, other receipts",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691772,
+    "tariff": -2.671342170182636e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: random numbers",
+    "after": 1,
+    "r2": 0.012081577329108528,
+    "size": 1.8418003574169073,
+    "tariff": 0.00978018374225311,
+    "nothing": -0.08125589797932657,
+    "fare": 0.04333026383147597,
+    "other": 0.11776291847835646
+   }
+  ],
+  "note build": [
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0,
+    "tariff": 1.0,
+    "nothing": -1.7932955051811998e-16,
+    "fare": -4.1760876889584107e-16,
+    "other": 1.1052691910129185e-16
+   },
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -6.967041241332415e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0,
+    "tariff": 0.9999999999999998,
+    "fare": 3.9727661440460885e-17
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 2,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -1.425488431863283e-16,
+    "fare": 1.0
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0010738343563002,
+    "tariff": -1.6652792111135843e-16,
+    "nothing": 3.3306690738754696e-16,
+    "fare": 5.551115123125783e-17,
+    "other": 0.9999999999999996
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: B's own arrow state put back",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: arrow of a third town",
+    "after": 1,
+    "r2": -0.0002711923316218723,
+    "size": 1.0663421138233888,
+    "tariff": -0.031269942542402646,
+    "nothing": 0.02601462754980714,
+    "fare": 0.015505171306903306,
+    "other": -0.012431312150286589
+   },
+   {
+    "what": "control: arrow of town A, other receipts",
+    "after": 1,
+    "r2": 0.459907604885172,
+    "size": 0.9872866632624804,
+    "tariff": 0.6729647489100827,
+    "nothing": -0.018515493031397382,
+    "fare": -0.011898682953383172,
+    "other": 0.027267257559679202
+   },
+   {
+    "what": "control: random numbers",
+    "after": 1,
+    "r2": 0.0019327426385903346,
+    "size": 3.5630791759106204,
+    "tariff": 0.009660639383147665,
+    "nothing": 0.06317419448709374,
+    "fare": 0.006405744208977111,
+    "other": -0.058405728359060605
+   }
+  ],
+  "note at the asked ride": [
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "arrow, into town B's prompt",
+    "after": 3,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -6.967041241332415e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 1,
+    "r2": NaN,
+    "size": 0.0,
+    "tariff": 0.0,
+    "fare": 0.0
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 2,
+    "r2": NaN,
+    "size": 0.0,
+    "tariff": 0.0,
+    "fare": 0.0
+   },
+   {
+    "what": "arrow, into a prompt without receipts",
+    "after": 3,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -1.425488431863283e-16,
+    "fare": 1.0
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -6.967041241332415e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 2,
+    "r2": 1.0,
+    "size": 1.0283177543851258,
+    "tariff": -6.967041241332415e-16,
+    "nothing": 1.1102230246251565e-16,
+    "fare": 0.9999999999999993,
+    "other": 2.220446049250313e-16
+   },
+   {
+    "what": "asked-ride token, into town B's prompt",
+    "after": 3,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "only the 3 note slots of the asked ride",
+    "after": 1,
+    "r2": 1.0,
+    "size": 1.0,
+    "tariff": 1.0,
+    "nothing": -1.7932955051811998e-16,
+    "fare": -4.1760876889584107e-16,
+    "other": 1.1052691910129185e-16
+   },
+   {
+    "what": "control: B's own arrow state put back",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: arrow of a third town",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: arrow of town A, other receipts",
+    "after": 1,
+    "r2": 1.0,
+    "size": 0.9799346147691771,
+    "tariff": -2.6615827978522067e-16,
+    "nothing": 1.0000000000000002,
+    "fare": -3.3306690738754696e-16,
+    "other": 0.0
+   },
+   {
+    "what": "control: random numbers",
+    "after": 1,
+    "r2": 0.001337558728487842,
+    "size": 13.219503402662344,
+    "tariff": 0.08081485994511041,
+    "nothing": -0.08391516196017598,
+    "fare": 0.0952781961132513,
+    "other": -0.006471543440210007
+   }
+  ]
+ }
+}

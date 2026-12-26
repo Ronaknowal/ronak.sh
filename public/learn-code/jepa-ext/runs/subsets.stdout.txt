@@ -1,0 +1,17 @@
+seed 9101, draught, 100 plays
+  trolley              rms miss 0.577  grabs 0.81  unexplained 1 step 0.00002  10 steps 0.00008  claw readout 0.007  promised 0.0000  seen 0.0000
+  claw                 rms miss 1.948  grabs 0.29  unexplained 1 step 0.00113  10 steps 0.41394  claw readout 0.092  promised 0.3256  seen 0.3184
+  lamp                 rms miss 14.870  grabs 0.01  unexplained 1 step 0.00290  10 steps 0.01995  claw readout -0.000  promised 1.9325  seen 1.9707
+  trolley+claw         rms miss 0.183  grabs 1.00  unexplained 1 step 0.00034  10 steps 0.00331  claw readout 1.000  promised 0.0025  seen 0.0028
+  trolley+lamp         rms miss 1.074  grabs 0.36  unexplained 1 step 0.00146  10 steps 0.01001  claw readout 0.007  promised 1.9330  seen 1.9707
+  claw+lamp            rms miss 2.377  grabs 0.25  unexplained 1 step 0.00202  10 steps 0.21968  claw readout 0.091  promised 2.4609  seen 2.4452
+  trolley+claw+lamp    rms miss 0.197  grabs 1.00  unexplained 1 step 0.00119  10 steps 0.00884  claw readout 1.000  promised 1.9336  seen 1.9741
+seed 9101, calm, 100 plays
+  trolley              rms miss 0.482  grabs 0.88  unexplained 1 step 0.00002  10 steps 0.00008  claw readout 0.007  promised 0.0000  seen 0.0000
+  claw                 rms miss 1.744  grabs 0.31  unexplained 1 step 0.00050  10 steps 0.39739  claw readout 0.085  promised 0.2765  seen 0.2558
+  lamp                 rms miss 14.888  grabs 0.01  unexplained 1 step 0.00290  10 steps 0.01995  claw readout -0.000  promised 1.9325  seen 1.9707
+  trolley+claw         rms miss 0.018  grabs 1.00  unexplained 1 step 0.00002  10 steps 0.00008  claw readout 1.000  promised 0.0001  seen 0.0001
+  trolley+lamp         rms miss 1.042  grabs 0.37  unexplained 1 step 0.00146  10 steps 0.01001  claw readout 0.007  promised 1.9330  seen 1.9707
+  claw+lamp            rms miss 2.125  grabs 0.27  unexplained 1 step 0.00170  10 steps 0.21102  claw readout 0.085  promised 2.3496  seen 2.3504
+  trolley+claw+lamp    rms miss 0.050  grabs 1.00  unexplained 1 step 0.00098  10 steps 0.00669  claw readout 1.000  promised 1.9302  seen 1.9710
+processor seconds 5.5

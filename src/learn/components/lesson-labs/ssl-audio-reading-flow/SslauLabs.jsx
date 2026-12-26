@@ -51,7 +51,7 @@ export function NamesLab() {
     <FlowControls>
       <FlowSlider name="Frames of a in heap 1" value={one} min={0} max={100} step={10} onChange={setOne} />
       <FlowSlider name="Frames of a in heap 2" value={two} min={0} max={100} step={10} onChange={setTwo} />
-      <FlowChoice label="Heaps" value={split} onChange={setSplit} options={[[false, 'as they are'], [true, 'each split at random']]} />
+      <FlowChoice label="Heaps" value={split} onChange={setSplit} options={[[false, 'as they are'], [true, 'each split in half']]} />
     </FlowControls>
     <FlowReadout>{v.before === 0 ? 'Only one sound is left, so there is nothing to tell.' : <>The names take away <strong>{fixed(v.told, 3)}</strong> of the doubt. It falls from {fixed(v.before, 3)} to {fixed(v.after, 3)} nats.</>}{split ? ' Four names instead of two, and nothing gained.' : ''}</FlowReadout>
   </FlowLab>;

@@ -1,0 +1,12 @@
+pass  hand trace from rest at 9 with three pushes of +1: [(9.25, 9.0), (9.675, 9.1), (10.2225, 9.3925)]
+pass  a push does not move the claw in the same step
+pass  one step later it moves the claw by 0.10 a unit
+pass  floor at gust spread 0.08: 0.1509 (1.887 x 0.08)
+      practice 2, joystick dead for the last three steps: gust factors 1.0000, 1.6000, 1.7100, 1.3760; floor 2.8944 x the gust's spread
+pass  simulated miss with one unbounded push two steps before the drop: 0.1509 (floor 0.1509)
+pass  the hand-made pair reads trolley and claw back from the cells exactly
+pass  the mean of a band's four cells is 0.5 wherever the trolley stands
+pass  three directions remain after whitening: 3
+pass  loss from moments 0.001466 equals the fitted forecaster's 0.001466
+pass  loss within 2% of the mean of the two lowest shares (0.001464)
+all passed

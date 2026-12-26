@@ -35,6 +35,6 @@ Intervals are 95% intervals of the mean difference on the same flocks.
 ## Good to know
 
 - Rows "set before" were set by the exact score on 900 practice flocks (300 for orders). `past_flocks.py` shows what happens if only the checked hens of past flocks may choose: ten flocks come within 3 g.
-- The first version of the study had one fault only, the basket. The second was added after a look at first results. The page prints both.
+- The study began with one fault only, the basket. The second was added after a look at first results. The page prints both.
 - `past_flocks.py` was written after the other results were known.
 - Program output for the orders and copies shows some numbers in NumPy's own notation.

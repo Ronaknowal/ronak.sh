@@ -1,0 +1,11 @@
+set B smoothing 0.01 n0 300.0: from all past 0.943   self-labelled 0.999   per shop 0.998 1.000 0.998 1.000 0.999 1.000
+set B smoothing 0.1 n0 3.0: from all past 0.943   self-labelled 0.999   per shop 0.996 1.000 1.000 1.000 0.999 1.000
+set B smoothing 0.1 n0 30.0: from all past 0.967   self-labelled 0.999   per shop 0.996 1.000 0.999 1.000 1.000 1.000
+set B smoothing 0.003 n0 30.0: from all past 0.952   self-labelled 0.999   per shop 0.998 0.998 0.999 1.000 0.999 1.000
+set N smoothing 0.01 n0 300.0: from all past 0.842   self-labelled 0.998   per shop 1.000 0.996 1.000 1.000 0.996 0.994
+set N smoothing 0.1 n0 3.0: from all past 0.800   self-labelled 0.999   per shop 1.000 1.000 1.000 1.000 0.996 0.996
+set N smoothing 0.1 n0 30.0: from all past 0.845   self-labelled 0.998   per shop 0.999 1.000 1.000 1.000 0.995 0.996
+set N smoothing 0.003 n0 30.0: from all past 0.848   self-labelled 0.998   per shop 1.000 0.999 1.000 1.000 0.995 0.995
+closest by shared writing: tradition 6/6, style 2/6;  by standing together: tradition 6/6, style 4/6
+peak memory 107 MB
+processor time 1.1 s

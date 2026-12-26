@@ -1,0 +1,27 @@
+== python fibre.py S
+axon   0.5 um, spacing     50 um: time per hop 10.343 us
+axon   1.0 um, spacing    100 um: time per hop 10.687 us
+axon   2.0 um, spacing    200 um: time per hop 10.883 us
+axon   5.0 um, spacing    500 um: time per hop 11.025 us
+axon  10.0 um, spacing   1000 um: time per hop 11.087 us
+axon  20.0 um, spacing   2000 um: time per hop 11.124 us
+[processor time 1.1 s]
+== python fibre.py M
+switch x1 load x1 : speed(329)/speed(L), L = 479 600 700 1000: 1.116 1.221 1.313 1.606
+switch x1 load x10: speed(329)/speed(L), L = 479 600 700 1000: 0.981 0.993 1.012 1.103
+switch x1 load x40: speed(329)/speed(L), L = 479 600 700 1000: 0.922 0.892 0.880 0.881
+switch x8 load x1 : speed(329)/speed(L), L = 479 600 700 1000: 1.041 1.082 1.121 1.259
+switch x8 load x10: speed(329)/speed(L), L = 479 600 700 1000: 0.936 0.918 0.916 0.948
+switch x8 load x40: speed(329)/speed(L), L = 479 600 700 1000: 0.901 0.860 0.840 0.824
+[processor time 84.6 s]
+== python fibre.py R
+load x1  seg 8 dt 20 ns: 1.1192 1.2270 1.3211 1.6227
+load x1  seg 4 dt 10 ns: 1.1162 1.2212 1.3127 1.6059
+load x10 seg 8 dt 20 ns: 0.9812 0.9936 1.0138 1.1059
+load x10 seg 4 dt 10 ns: 0.9807 0.9926 1.0124 1.1027
+load x40 seg 8 dt 20 ns: 0.9221 0.8925 0.8802 0.8813
+load x40 seg 4 dt 10 ns: 0.9221 0.8924 0.8801 0.8810
+[processor time 104.0 s]
+== python fibre.py B
+10 um fibre, load x1: best spacing on the grid [150, 250, 400, 600, 800, 1150] is 400 um
+10 um fibre, load x10: best spacing on the grid [400, 600, 800, 1150, 1600, 2500] is 1600 um

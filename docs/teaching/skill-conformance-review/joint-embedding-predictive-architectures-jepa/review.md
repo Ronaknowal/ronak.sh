@@ -99,7 +99,7 @@ Served build: `dist-review-jepa` on port 7668, build started 2026-12-26 08:44:23
 
 Housekeeping: running `test_jepa.py` from the bundle folder left a `public/learn-code/jepa/.pytest_cache/` behind, which `verify-repository-files.mjs` rightly refused. I removed that folder (mine, created 09:12) and re-ran the check: it passes, and the 28 ledger hashes still match. Anyone rerunning those tests should run pytest from elsewhere, or add `-p no:cacheprovider`.
 
-Evidence: `C:/Users/ronak/AppData/Local/Temp/claude/ac4861d101058b57/701e4fc4-ad79-4ae0-8fb2-6895880c08a5/scratchpad/closure/jepa/` — `recompute2.py` and `g2.py` (the intervals above), `model.mjs` (lab maths), `look.cjs` with `out/look-<width>-<root>.json` (six passes, every lab state), `ctrl.cjs` with `shots/ctrl-*.json` (control gaps) and `shots/*.png` (drawings and labs), `words.cjs` (mid-word splits), `prog3.cjs` (the four programmes loading).
+Evidence: `<scratchpad>/closure/jepa/` — `recompute2.py` and `g2.py` (the intervals above), `model.mjs` (lab maths), `look.cjs` with `out/look-<width>-<root>.json` (six passes, every lab state), `ctrl.cjs` with `shots/ctrl-*.json` (control gaps) and `shots/*.png` (drawings and labs), `words.cjs` (mid-word splits), `prog3.cjs` (the four programmes loading).
 
 ## Corrections after round 1 (author)
 
@@ -168,3 +168,115 @@ The second row is a second **visible** readout, which the hand-over named only o
 ## After round 2 (editor)
 
 Accepted with no further edits. The reviewer upheld all three places where the author declined my instruction, and corrected my own note on the five-digit results file: nine displayed numbers moved, not one, each to the correct single rounding of the saved runs.
+
+## Re-review on Opus 5.5 (round 1)
+
+26 December 2026, a fresh full closure review, done as if it were round 1. Served build: `dist-rr-jepa` on port 7739, build started 19:40. The newest topic source is 09:29:10, so nothing is newer than the build. All 28 raw-byte SHA-256 hashes in the ledger row (`content.files`) match the files, and so does `ledger-row-proposal.json`. `implementation.reviewedFiles` also hashes this `review.md`, so this section changes that one hash.
+
+**Verdict: NOT ACCEPTED.** Every number on the page is right. Three items block, and each one is an edit that needs no new runs.
+
+### Blocking
+
+1. **The hand-made rule is not in its best form on quilts. Section 3, the paragraph after the closing table in section 8, and Readiness.** The page says the rule "is slightly behind brightness on scattered holes, by 0.03 (0.01 to 0.05)". That uses the plain form. The blurred form won the nine-form search on quilts as well (validation .853 against .846, `data-provenance.md`). On the final seeds it beats the plain form by +0.011 (+0.006 to +0.017), which is settled. Against brightness with scattered holes, the blurred form is −0.017 (−0.037 to +0.003): **not settled**. Against the slow copy it is −0.004 (−0.095 to +0.087) with blocks and −0.013 (−0.119 to +0.092) with scattered holes. So the one verdict that puts the simple rival behind exists only because the weaker form was used. The provenance sentence "On quilts it is as good as the plain form" is also false on the final seeds. *Fix:* in all three places, give both forms. Suggested section 3 text: "It is slightly behind brightness on scattered holes in its plain form, by 0.03 (0.01 to 0.05). In the improved form of section 7 the gap is 0.02 (0.00 to 0.04), not settled." In the closing paragraph and in Readiness, replace "only slightly behind those pixels" and "0.03 behind Ana with scattered holes" with "level with Ana's scattered holes in its improved form (behind by 0.03 in the plain form we planned)". In provenance, write "On the final quilts it is 0.01 better than the plain form (0.006 to 0.017)."
+2. **`check_claims.py` does not tie numbers to their sentences.** It can FAIL: a mutation test with 12 edited figures caught 8, among them every interval, `0.68`, `from 0.79 to 0.87` and `with 0.72`. But 25 of its 46 single entries are bare two-digit values that are only searched for somewhere on the page, and they occur 2 to 19 times. Changing "it reached 0.86 with blocks", "from 0.19 to 0.66", "loss stays high, at 0.53" or "0.40 with two labels" is not caught. Several printed numbers are not checked at all: 0.40, 0.43 / 0.91 / 0.08 in the first FlowCheck, 70 / 31 / 59 %, and "practically 0 after 500 steps". *Fix:* key each value with the words around it (for example `reached 0.86 with blocks`, `goes from 0.19 to 0.66`, `at 0.53`, `(0.40 with two labels)`) and add the missing ones. No page change. I recomputed all of these figures myself and they are correct.
+3. **A process word in a shipped file.** `public/learn-code/jepa/data-provenance.md`, under Seeds: "205: a check by the reviewer of the design." *Fix:* "205: one extra check before the final runs." Then rehash.
+
+### Minor
+
+- The two step sizes leave the best value at the end of the list for all six arms, including the beaten arm (brightness with blocks, .186 → .200). The page discloses this in section 3 and adds "at the step sizes we tried" in the answer and Readiness. With no card time left, I accept the disclosure. Note that the wave targets ran at 0.001 without a search.
+- First lab, "changes; first thread": the answers print a hyphen-minus ("1; -1"). The rest of the page uses "−".
+- `jepa.py` was not rerun here. The earlier closure found it byte-identical.
+- The S9 terms block (written after this lesson) asks for "forecast" and not "foretell" beside it. This page uses "foretell" 13 times. That is a note for consistency across the module, not a fault of this page.
+
+### What holds
+
+- **Numbers.** I recomputed every comparison from `runs/results.json` with my own program (paired 95% t intervals, t(9) = 2.2622), independently of `report.py` and `page_numbers.py`: E1 +0.8208 (+0.8134, +0.8281); E2 +0.6324 (+0.5530, +0.7119), and with 10 labels +0.3173; E3 −0.0036 (−0.1170, +0.1099), and with 10 labels −0.0310 (−0.0658, +0.0037); at 1,500 steps +0.2442 (+0.0813, +0.4071); blocks minus scattered for the slow copy −0.0094; never moving minus slow copy −0.2056 (−0.3140, −0.0972), and above its own start +0.4728; plain rule minus slow copy −0.0154; plain rule minus scattered brightness −0.0283 (−0.0491, −0.0076); waves minus rule +0.1479; seams −0.5193 and +0.0232; difference of gains +0.5425 (+0.4563, +0.6286), highest arm 0.8638; slow copy minus brightness on uncut cloth +0.0900 (+0.0144, +0.1655); blurred rule minus slow copy on uncut cloth +0.0996 (+0.0766, +0.1226); brightness ahead at 500 steps on uncut cloth +0.14, settled. The six search means are 0.1865/0.2004, 0.4048/0.7100, 0.7926/0.8749, 0.8289/0.9277, 0.5137/0.6220 and 0.5334/0.6397. The share of cloth is 0.0036 at 750 steps and 0.934 at 2,500; never moving stays at 0.002; the waves target holds 0.105. The guard table matches, along with the counts below start (7 and 10 of 10, 10 of 10, 9 of 10), the climbing seed at 0.400, and spreads 0.0043, 0.147 and 0.135 (0.113 to 0.237). Every cell of the three quilt tables matches, and so does every rounded figure in the prose. "Settled" and "not settled" are used correctly throughout.
+- **Sources, checked against page images.** I took screenshots of the arXiv HTML pages: I-JEPA v3 tables 1, 4, 6, 7, 11 and 15, and C-JEPA table 1 (72.9 against 73.7, ViT-B/16, 600 epochs). Every figure and condition on the page matches. "Essential", "conjecture", the unit-aspect context of 0.85 to 1.0, the 4 blocks of (0.15, 0.2) × (0.75, 1.5), the slow copy at 0.996 → 1.0 and "the energy landscape is flat" are all in the paper's text. Littwin's figure 5 caption ("dictated by ρ for the JEPA objective, and λ for the MAE objective"), theorems 4.2, 4.5 and 4.7, corollary 4.8 and the balanced start all match. Sobal's abstract matches: changing noise on par or better, fixed noise fails, a NeurIPS 2022 workshop.
+- **Practices.** Recomputed: 0.6 and 0.64; 16 of 16, 4 of 16, 0; 256, about 51, 306, about 26, about 280, and the impossible arrangement; table 11 (67.3, 56.1) appears only in solution 6. Leak check against the body, figure labels, all 136 lab states at two sizes, and the bundle outputs, README and programmes found only unrelated coincidences: the blocks lab can show "16 of 16" and "4 of 16" on its 8 × 8 grid; "a quarter" is I-JEPA's share shown; "256" is a batch size in the context-share output.
+- **Labs.** Every reachable state was swept at 390/32, 768/32 and 1280/16: the first lab in all 16 states, the blocks lab in all 90 (2 × 5 × 9), and the log lab in all 24. At each I recorded readouts and spoken labels and checked geometry: no label outside its drawing, overlapping another or crossed by a stroke (stroke samples every 1.5 px, plus `elementFromPoint` at each label centre), and no sideways scroll. I looked at the extreme states: cat lab wide, all four, changes plus first thread (0.63); blocks lab 5 × 20 % (36 of 51, "Only 13 patches are left to show"); log lab, all four arms at 250 and 1,500. Control gaps at 768/32 are at most 252 px against 1,024. The earlier 212 px at 390/32 is within 844.
+- **Drawings.** I looked at all nine at 390/32 and at 1280/16, and at 768/32 for the network and share-of-cloth figures. Labels are clear and readable. The row names of the energy drawing sit above their own bars. The masks drawing's shown shares agree with table 6 (0.25, 0.38, 0.25, about 0.4). No green or olive. The only width reports are the hidden KaTeX MathML copy and the python code block (a known shared issue). All eight tables become cards at 390 px. There are no console errors, failed requests or mid-word splits.
+- **Programmes and checks.** `check_claims.py` with the 1280/16 page text: 12 lab states equal `under_the_cat.py`, 30 energy costs equal, the blocks lab is within 0.027 of `holes.py`, four stdout files equal fresh runs, `jepa-results.js` equals the runs, and 51 entries are found. The code excerpt in section 8 equals `jepa.py`. `find-jsx-comma-text.mjs` is clean, the CSS braces balance (42/42), and no shipped file contains a local path or user name.
+- **Borders.** V-JEPA Extensions and SSL for Video both list as prerequisites what this page teaches: description as target, told where, energy, guards, context and target blocks, and the slow copy. Readiness describes both correctly. Nothing is taught twice.
+
+### Not checked
+
+- Van Assel's corollary 4.5 and the De Melo Costa wording. I did not reopen them; the earlier closure read them.
+- `context_share.py --slow`, `test_jepa.py` and `test_ssl_eval.py`. I did not rerun them; the earlier closure ran them.
+- The card runs `study.py` and `score.py`.
+
+Evidence: `<scratchpad>/` — `rr_jepa.py` (intervals), `rr_mut.py` and `rr_tie.py` (the checker test), `rr_leak.py`, `rrlook.cjs`, with `rr/` (390/32), `rr768/` and `rrj/` (1280/16) holding screenshots, reports and page text.
+
+## Corrections (re-review round 1)
+
+26 December 2026, author. No new runs; every number below recomputed from `runs/results.json` (paired 95% t intervals, ten seeds) before it was written. The reviewer's figures were all right.
+
+### Blocking
+
+1. **Hand-made rule in both forms on quilts.** Recomputed: improved (blurred) form minus plain +0.0114 (+0.0056 to +0.0172), settled; scattered brightness minus improved +0.0169 (−0.0027 to +0.0366), not settled; improved minus slow copy −0.0040 (−0.0946 to +0.0867) with blocks, −0.0134 (−0.1186 to +0.0918) scattered. Changes, in the reviewer's wording:
+   - Section 3: "It is slightly behind brightness on scattered holes in its plain form, by 0.03 (0.01 to 0.05). In the improved form of section 7 the gap is 0.02 (0.00 to 0.04), not settled."
+   - Paragraph after the closing table and Readiness: "level with Ana's scattered holes in its improved form (behind by 0.03 in the plain form we planned)", replacing "0.03 behind Ana with scattered holes" and "only slightly behind those pixels".
+   - `data-provenance.md`: "On the final quilts, with two labels, it is .01 better than the plain form (.006 to .017)", replacing "as good as"; the next sentence now says the page gives the blurred form beside the plain one wherever the rule is compared with the networks.
+   - Checked for the same weaker-form comparison elsewhere. The opening compares the rule only with the slow copy ("as good as"), and that holds for both forms, so it is unchanged. **Closing table:** a row "the same rule, improved form (section 7) | 0 | 0.86 | 0.99" was added under the plain one, so the table shows both forms. **Section 7:** "(On cut quilts the improvement hardly matters: 0.86 instead of 0.85.)" became "the improvement is small but settled: 0.86 instead of 0.85, a gain of 0.01 (0.01 to 0.02)". It said the same thing as the false provenance sentence.
+2. **`check_claims.py` keys every number with the words around it.** `page_numbers.py` was rewritten: all 42 entries are now whole phrases (for example `it reached 0.86 with blocks and 0.87 with scattered holes, a difference of −0.01 (−0.11 to 0.10).`), plus the three table-row entries. The unchecked numbers were added, all worked out from saved data: 0.40 (the climbing seed, max over seeds), 0.08 / 0.43 / 0.43 / 0.91 in the first FlowCheck (losses and plain answers at 2,500 steps), 70 / 31 / 59 % (parsed from `holes.stdout.txt`, which the checker compares with a fresh run), "practically 0 after 500 steps" (unrounded max 0.0007 < 0.001), the step count 750 (worked out from the share of cloth), the guard table caption and the second sentences of the guards section. The verdict words are also asserted against the unrounded intervals: settled leads, level, behind, not settled, the improvement on quilts, the plain-answer loss for brightness, and "below the start". **Mutation test** on a copy of the page text: the reviewer's twelve edits are caught 12 of 12, and 20 more edits to the added and changed numbers are caught 20 of 20. The unchanged copy has none missing.
+3. **Process word.** Seeds: "205: one extra check before the final runs."
+
+### Minor
+
+- **"changes; first thread" hyphen-minus: no change needed; the reviewer's reading was wrong.** The drawing marks are "1; −1" and "2; −1" with U+2212 (`num()` in `JepaShared.jsx` replaces the sign). I checked the rendered SVG text at 390/32: no hyphen-minus, U+2212 present. The reviewer's 1280/16 text dump already shows `\u22121`. In the monospace drawing font the minus only looks short.
+- "Foretell" left as is, as instructed. Step-size disclosure, `jepa.py` not rerun: nothing to do.
+
+### Other changes
+
+- Section 4: "The spread falls to 0.004 in all ten runs" became "below 0.005 in all ten runs". One run is 0.00479, which rounds to 0.005, so the old sentence was false for that run. It is now keyed and asserted unrounded (max < 0.005).
+
+### Checks
+
+- `check_claims.py` with the new page text: 12 lab states, 30 energy costs, blocks lab within 0.027, four stdout files equal fresh runs, `jepa-results.js` equals the runs, 42 entries, none missing, all verdict assertions pass. The text is from 390/32 with the card headings (`dt`) removed. Card cells then come out in the same order as table cells; the docstring says so. `--slow` was not run (context_share unchanged).
+- Built `dist-jepa-fix` on 7742. One browser call at 390/32: opening state and 13 lab states, no overflow, no label outside its drawing or on another label, no console error. The smallest drawing label is 14.8 px by my measure (drawings unchanged). I looked at the closing table with its new row (cards). Server stopped by its pid, port free, dist deleted.
+- `find-jsx-comma-text.mjs` is clean. `npm run check:content` passes. Edited files have LF endings and no control bytes. No process words in the bundle or the page.
+- `ledger-row-proposal.json` regenerated as revision 2, with the current row in `previousRevisions`. Two hashes changed: `jepa.jsx` and `data-provenance.md`.
+
+## Re-review recheck (round 2)
+
+26 December 2026. Served build: `dist` on port 7750, build started 20:10:51. The newest sources are `jepa.jsx` (20:00:59), `data-provenance.md` (19:57:48) and `page_numbers.py` (20:06:48), all older than the build. Revision 2 of `ledger-row-proposal.json`: all 28 content hashes match, and so do its reviewed-file hashes. This section changes `review.md` again.
+
+**Verdict: ACCEPT.** All three blocking items are closed, there is no regression, and I found nothing that is plainly wrong for a learner.
+
+### The round 1 items
+
+1. **Both forms of the rule: closed.** Each new figure checks against my round 1 recomputation:
+   - Section 3, improved form: "0.02 (0.00 to 0.04), not settled". Brightness on scattered holes minus the blurred rule is +0.0169 (−0.0027, +0.0366).
+   - The paragraph after the closing table and Readiness now read "level with Ana's scattered holes in its improved form (behind by 0.03 in the plain form we planned)". That is correct.
+   - The new closing-table row "the same rule, improved form (section 7) | 0 | 0.86 | 0.99" is correct (0.8599 and 0.9917). It is right to have it, because the paragraph below the table now names the improved form.
+   - Section 7's "small but settled: 0.86 instead of 0.85, a gain of 0.01 (0.01 to 0.02)" is correct: +0.0114 (+0.0056, +0.0172). It also removes the old "hardly matters", which contradicted provenance.
+   - I agree with leaving the opening unchanged. It compares the rule only with the slow copy ("as good as"), and both forms are not settled there: −0.015 for the plain form and −0.004 for the improved one.
+2. **The checker is keyed by phrases: closed.** With my own mutations on the fresh 390/32 page text (card headings removed, as the docstring says), 33 of 34 edits are caught:
+   - my twelve from round 1;
+   - twenty new ones: the improved-form interval, the gain, "below 0.005", 70 %, 31 %, "practically 0 after 500 steps", 0.43, 0.91, 0.08, 750, 0.93, 0.10, 0.15, "level with Ana's…" (caught in both places), 0.17, 0.19 → 0.20, 0.41 / 0.27, 0.25, and the new closing row.
+   
+   The real `check_claims.py` on the same text finds 42 entries with none missing; labs and outputs are equal.
+3. **Process word: closed.** Provenance says "205: one extra check before the final runs." No process words, paths or user names in the bundle or on the page.
+
+### The author's other points
+
+- **Hyphen-minus: the author is right, and my minor was wrong.** The spoken label of the drawing carries U+2212 ("1; −1"). In the monospace drawing font the minus only looks short.
+- **Section 4, "below 0.005 in all ten runs": right and needed.** The largest spread is 0.0048, so "0.004 in all ten" was false for one run.
+
+### Regressions
+
+None. One browser call at 390/32 swept every reachable state: 16, 90 and 24 lab states, plus the opening with every `<details>` open.
+- No label outside its drawing, overlapping another or crossed by a stroke.
+- No sideways scroll beyond the known KaTeX copy and code block.
+- All eight tables become cards.
+- No mid-word split, no console error.
+- Control gaps are at most 212 px against 844.
+
+### Minor (does not block)
+
+- Provenance overstates where the improved form appears. It says the blurred form is given "beside it wherever the rule is compared with the networks". The section 3 table, the quilt seeds figure and section 3's slow-copy sentence give the plain form only. Replace that clause with: "and the blurred one beside it where the rule is compared with brightness on scattered holes, in the closing table and in Readiness".
+- The verdict words "small but settled" are not part of a checked phrase: changing them to "small and not settled" goes unnoticed. The numbers beside them are checked. If you key them, use the phrase `the improvement is small but settled: 0.86 instead of 0.85, a gain of 0.01 (0.01 to 0.02)`.
+
+Evidence: `<scratchpad>/` — `rr2/` (390/32 report, screenshots, page text), `rr_mut2.py` and `rr_mut3.py`.
+
+## After re-review round 2 (editor)
+Both round-2 minors applied: data-provenance.md now says where the blurred form is shown; page_numbers.py keys "the improvement is small but settled: ..." (checker passes, 42 entries; fails when the verdict words are changed). Accepted (revision 2).

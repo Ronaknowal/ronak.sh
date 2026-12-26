@@ -81,7 +81,7 @@ export function ChoiceFigure() {
           {then.map((line, j) => <T key={line} x={52} y={y + 7 + 13 * j} a="start">{line}</T>)}<T x={52} y={y + 7 + 13 * then.length} a="start" c={ink.text}>{sum}</T>
           <R x={E - 34} y={y - 8} w={32} h={28} c={ink.tea} fill={ink.tea} o={0.2} /><T x={E - 18} y={y + 9.5} c={ink.text} b>{value}</T></g>; })}</g>}
     </Canvas>
-    <p className="brl-caption-note">In the green boxes: minutes with tea in the first break, on average. From the second break on, both ways know the door and get 6 minutes.</p>
+    <p className="brl-caption-note">In the outlined boxes on the right: minutes with tea in the first break, on average. From the second break on, both ways know the door and get 6 minutes.</p>
   </Figure>;
 }
 

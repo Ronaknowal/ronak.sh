@@ -2137,14 +2137,14 @@
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/graph-neural-network-based-meta-learning/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/graph-neural-network-based-meta-learning/review.md"
     },
     "meta-learning-libraries": {
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/meta-learning-libraries/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-libraries/review.md"
     },
     "meta-networks-metanet-hypernetworks-for-meta-learning": {
@@ -2172,14 +2172,14 @@
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/meta-rl-pearl-varibad-context-based-adaptation/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/meta-rl-pearl-varibad-context-based-adaptation/review.md"
     },
     "joint-embedding-predictive-architectures-jepa": {
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/joint-embedding-predictive-architectures-jepa/review.md"
     },
     "relation-networks": {
@@ -2200,28 +2200,28 @@
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/meta-learned-loss-functions-regularizers/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/meta-learned-loss-functions-regularizers/review.md"
     },
     "transformer-based-meta-learners-tnp-in-context-learners": {
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/transformer-based-meta-learners-tnp-in-context-learners/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/transformer-based-meta-learners-tnp-in-context-learners/review.md"
     },
     "ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae": {
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/ssl-for-audio-speech-wav2vec-2-0-hubert-audiomae/review.md"
     },
     "meta-learned-data-augmentation-curriculum": {
       "basis": "full rewrite with research record and claim ledger",
       "record": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/research.md",
       "completedOn": "2026-12-26",
-      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/meta-learned-data-augmentation-curriculum/review.md"
     },
     "leo-cavia-latent-space-meta-learning": {
@@ -2349,6 +2349,48 @@
       "completedOn": "2026-12-26",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-for-drug-discovery-molecular-properties/review.md"
+    },
+    "v-jepa-extensions-cross-modal-jepa": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/v-jepa-extensions-cross-modal-jepa/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/v-jepa-extensions-cross-modal-jepa/review.md"
+    },
+    "task-agnostic-unsupervised-meta-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/task-agnostic-unsupervised-meta-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/task-agnostic-unsupervised-meta-learning/review.md"
+    },
+    "meta-learning-for-nlp-cross-lingual-transfer-prompt-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/meta-learning-for-nlp-cross-lingual-transfer-prompt-learning/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/meta-learning-for-nlp-cross-lingual-transfer-prompt-learning/review.md"
+    },
+    "task-vectors-gradient-descent-in-transformers": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/task-vectors-gradient-descent-in-transformers/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/task-vectors-gradient-descent-in-transformers/review.md"
+    },
+    "neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier/review.md"
+    },
+    "few-shot-object-detection-segmentation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/few-shot-object-detection-segmentation/research.md",
+      "completedOn": "2026-12-26",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/few-shot-object-detection-segmentation/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

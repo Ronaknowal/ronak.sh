@@ -1,0 +1,60 @@
+{
+  "topicId": "task-agnostic-unsupervised-meta-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/task-agnostic-unsupervised-meta-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-26T13:42:03.830555+00:00",
+      "manuscript": "src/learn/data/topics/unsup-meta.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/unsup-meta-reading-flow/UnsmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/unsup-meta.jsx": "5e12c262877663ab337f899ba2ec3d448d8341a18fc0e412fa00251995b2f21d",
+        "src/learn/components/lesson-labs/unsup-meta-reading-flow/UnsmShared.jsx": "e7b8546417c98f8f9428dd133a965d114f3a6ddfe9294da5248b628f746c25fb",
+        "src/learn/components/lesson-labs/unsup-meta-reading-flow/UnsmFigures.jsx": "be6bf0c1f14588e077e9ad3082d9cbae136d61f21a7849ef3d9664a23daf9507",
+        "src/learn/components/lesson-labs/unsup-meta-reading-flow/UnsmLabs.jsx": "2926c6e8275f0727ad61f65089cbe8b50669acec26a7d5e6c23137d6d87e80ba",
+        "src/learn/components/lesson-labs/unsup-meta-reading-flow/unsm-reader.css": "b93f99563245e5d9b4ed264592b3e010166c89d34566b75e8d75d90257d940f0",
+        "src/learn/data/unsup-meta-model.js": "d35299fa5daf6aed3bdc50b049a9744529ec2ff1cc0701756a4c400cecd27f0a",
+        "src/learn/data/unsup-meta-results.js": "29fed0a3e0ddb059b5b6fedd0075547537c6a1e806a9ae75a4a7c0e2d5b6f532",
+        "public/learn-code/unsup-meta/README.md": "55a6e0263d77e55aa66bcd94e22bca76d77403ac625a1ce9b0cda59df12c4819",
+        "public/learn-code/unsup-meta/cards.py": "3e38a66bdb081633425cd24e50534cf4bbd46afd52a360b138cbaba5e80fc5e2",
+        "public/learn-code/unsup-meta/choose.py": "915057df52c6b28dc52e1fcd9c85d93c0177bce380a2e8d46c5cb9fe55c4ad27",
+        "public/learn-code/unsup-meta/choose.stdout.txt": "9f6721f5012f132995e7c2b58a71dbb1bcacdbb7240870c24180c92b2e577360",
+        "public/learn-code/unsup-meta/crockery.py": "dcf09de61f88fbf7550c8054127497fb5dc1875bbbf04d6ffdf531f5d2ea83ef",
+        "public/learn-code/unsup-meta/data-provenance.md": "e3046530a55b2556da040daab7ccd54876a9cea82cdcc5615448ad0e1d54dc79",
+        "public/learn-code/unsup-meta/formula.py": "1eb62642a1152583079fd7075891e2d4bb298a5300d57dd3d7c146d791533d0a",
+        "public/learn-code/unsup-meta/hand.py": "20ccd581bed1d50ac5c1538e7cb53651797b698b68c80f5e40a9f8e06fd5073e",
+        "public/learn-code/unsup-meta/hand.stdout.txt": "d34ccbcd6f28b7ae8cdcc049155c0dbeebec129faaf26b6cb33d7792e3f33000",
+        "public/learn-code/unsup-meta/library.py": "a945c82fcab8d3551fa3af7d57d9967589c5be973bb820c9c8c0f83ea307a6d7",
+        "public/learn-code/unsup-meta/library.stdout.txt": "1cec7702a452b7a925a308f66bc13b7fa3c39036d73dfb8ff1d4a2f07ed991d7",
+        "public/learn-code/unsup-meta/report.py": "c399161c5dc2603204e034ad404ca35c4bf53eda1a23f5897aaf210e9498112b",
+        "public/learn-code/unsup-meta/report.stdout.txt": "ec05eea8a91666e7fdd09468cc20e636e3517f888db22505f024526c4d406755",
+        "public/learn-code/unsup-meta/results.json": "a66efa58ef3fd599deaba7f104e8c1c72fb9b2ab4aa43d42ec9bc29e0edf8b98",
+        "public/learn-code/unsup-meta/run.py": "f68f3858a719b92b03c34ae3273cc5997046d1e6c8c11bb8fe719f27ef0166e2",
+        "public/learn-code/unsup-meta/runs/final-101.json": "0f865a1e980c4005cc408b7776c9772dbd9039d6d887cf9b150fefd084e776b3",
+        "public/learn-code/unsup-meta/runs/final-102.json": "df2c9bb5909a2adfd2db456399bf99e8263521ceb7afd04dc46f45c339f2f500",
+        "public/learn-code/unsup-meta/runs/final-103.json": "dcc23e703f06c5f37e88794ba3238650cc0e18b9b08ec2d6765a315d09f4938d",
+        "public/learn-code/unsup-meta/runs/final-104.json": "1976a6873e38e8dbfb598dfff296f88a5b04349820b48e90d70cda8879ba7ff3",
+        "public/learn-code/unsup-meta/runs/final-105.json": "4faa956249d7bf92139338143c6f3575643b0d269358139c3a82bf208f6982ad",
+        "public/learn-code/unsup-meta/runs/final-106.json": "9d9936bd7a12e8194649d0a78c12de050c61543a70b65ef21a45510ea87be344",
+        "public/learn-code/unsup-meta/runs/final-107.json": "821ebb066571ba196d492db0d670a133857e98283fa0715eb1f26ea550808faf",
+        "public/learn-code/unsup-meta/runs/final-108.json": "8ee45ecb8f64e74108eaca6ab9bbb8808bcb4ae76482effce6c091b91d78d735",
+        "public/learn-code/unsup-meta/runs/final-109.json": "d7788ced23688b2af966b7d9a0829bd0fd3152387cc670fb9f6701af07cd2090",
+        "public/learn-code/unsup-meta/runs/final-110.json": "def5bade00a3b72393a9f0cc19d54221a6de2d2f3d5093b625cf163a05afb3d0",
+        "public/learn-code/unsup-meta/runs/final-111.json": "cb0689b44cfd801bc1339000e6c70326206d8c3281802fba112da99c8e843394",
+        "public/learn-code/unsup-meta/runs/final-112.json": "3b92cea48bbc6bd2d462e9de3cca7d6d061d9bcf20b025a2128da537cb937d96",
+        "public/learn-code/unsup-meta/runs/search-21.json": "0fbb7a50b45ff12cecfeece27b924ef7213c5c39062a196254361f0b87225333",
+        "public/learn-code/unsup-meta/runs/search-22.json": "9832555cab199e677812bc001bd8dbcc6db8b2861048f25b3574a0bb35136e7f",
+        "public/learn-code/unsup-meta/runs/search-more-21.json": "6a43cb60b272ca00d1e7dc9b9b8177dc4bf6e445ba1526c7e930405413bfb80c",
+        "public/learn-code/unsup-meta/runs/search-more-22.json": "b9fa6cbdb5c09753c790b2c2eb61f69415ef696a35a9e1d89c1cf5e390d2093c",
+        "public/learn-code/unsup-meta/settings.json": "e60de50ce863ba85a0f38d8f557a361e8268c3672a04ff160221e402df448b9a",
+        "public/learn-code/unsup-meta/test_unsup_meta.py": "956e51010dcd55e4a6a508d06e3df2f2e71dd0210ef40109bb946e988ead8300"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

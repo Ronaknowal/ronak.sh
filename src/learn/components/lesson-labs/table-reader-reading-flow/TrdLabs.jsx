@@ -41,13 +41,13 @@ export function LookLab() {
   const pair = [{ name: 'melon A', fit: 3, says: 1 }, { name: 'melon B', fit: 1, says: -1 }], order = swapped ? [pair[1], pair[0]] : pair;
   const known = copies === 1 ? order : Array.from({ length: copies }, () => pair[0]);
   const rows = [...known.map((r, i) => ({ ...r, fit: r.fit * (places ? i + 1 : 1) })), ...(extra === 'none' ? [] : [{ name: extra === 'blank' ? 'blank row' : 'itself', fit: 1, says: 0 }])];
-  const total = rows.reduce((sum, r) => sum + r.fit, 0), answer = rows.reduce((sum, r) => sum + r.fit / total * r.says, 0);
+  const total = rows.reduce((sum, r) => sum + r.fit, 0), answer = rows.reduce((sum, r) => sum + r.fit / total * r.says, 0), low = 17 + 16 * rows.length + 8;
   return <FlowLab id="trd-look-lab" label="What changes the answer, and what does not?">
-    <Canvas label={`${rows.map(r => `${r.name}: share ${fixed(r.fit / total, 3)}`).join('; ')}. Answer ${fixed(answer, 3)}.`} height={146} fit max={330}>
+    <Canvas label={`${rows.map(r => `${r.name}: share ${fixed(r.fit / total, 3)}`).join('; ')}. Answer ${fixed(answer, 3)}.`} height={low + 14} fit max={330}>
       {E => <g><T x={2} y={10} a="start">row</T><T x={86} y={10}>says</T><T x={E - 2} y={10} a="end">share of attention</T>
         {rows.map((r, i) => { const y = 17 + 16 * i; return <g key={i}><T x={2} y={y + 9.5} a="start" c={ink.text}>{r.name}</T><T x={86} y={y + 9.5} c={r.says > 0 ? ink.sweet : r.says ? ink.not : ink.neutral}>{r.says > 0 ? '+1' : r.says ? '−1' : '0'}</T>
           <R x={108} y={y} w={E - 152} h={11} c={ink.axis} r={0} /><R x={108} y={y} w={(E - 152) * r.fit / total} h={11} c="none" r={0} fill={ink.net} /><T x={E - 2} y={y + 9.5} a="end">{fixed(r.fit / total, 2)}</T></g>; })}
-        <T x={2} y={142} a="start" c={ink.text} b>answer</T><L plain c={ink.axis} p={[[108, 138], [E - 44, 138]]} /><L plain c={ink.line} p={[[108 + (E - 152) / 2, 133], [108 + (E - 152) / 2, 143]]} /><R x={108 + (E - 152) * (answer + 1) / 2 - 2.5} y={132} w={5} h={12} c="none" fill={ink.text} /><T x={E - 2} y={142} a="end" c={ink.text} b>{fixed(answer, 2)}</T></g>}
+        <T x={2} y={low + 10} a="start" c={ink.text} b>answer</T><L plain c={ink.axis} p={[[108, low + 6], [E - 44, low + 6]]} /><L plain c={ink.line} p={[[108 + (E - 152) / 2, low + 1], [108 + (E - 152) / 2, low + 11]]} /><R x={108 + (E - 152) * (answer + 1) / 2 - 2.5} y={low} w={5} h={12} c="none" fill={ink.text} /><T x={E - 2} y={low + 10} a="end" c={ink.text} b>{fixed(answer, 2)}</T></g>}
     </Canvas>
     <FlowControls>
       <FlowChoice label="Known rows" options={[[1, 'A and B'], [2, 'A twice'], [6, 'A six times']]} value={copies} onChange={setCopies} />
@@ -71,7 +71,7 @@ function Chances({ x, y, size, values, melons, name }) {
   return <g><T x={x + 1} y={y - 4} a="start" c={ink.text}>{name}</T>
     {bands.map(([c, r, n, fill]) => <R key={`${c}-${r}`} x={x + s * c} y={y + s * r} w={s * n + 0.3} h={s + 0.3} r={0} c="none" fill={fill} />)}
     {melons.map(([[a, b], sweet], i) => <Melon key={i} x={x + (a + 1) / 2 * size} y={y + (1 - b) / 2 * size} sweet={sweet} size={2.4} />)}
-    <R x={x} y={y} w={size} h={size} c={ink.axis} r={0} /></g>;
+    <R x={x} y={y} w={size} h={size} c={ink.axis} r={0} /><T x={x + 1} y={y + size + 11} a="start">knock →, patch ↑</T></g>;
 }
 const mapSide = E => (E > 380 ? (E - 18) / 4 : Math.min(104, (E - 8) / 2));
 const fields = { ring: 'a ring', step: 'a step', slope: 'a slope' }, programs = { both: 'steps and slopes', slopes: 'slopes only', all: 'rings too' };
@@ -85,8 +85,8 @@ export function ReadLab() {
   const score = said => fixed(expectedScore(truth, said), 2);
   const maps = [['the real field', truth], ['near neighbours', near], ['list of rules', list], ['network', net]];
   return <FlowLab id="trd-read-lab" label="What do a list of rules, the network and near neighbours make of the same cut melons?">
-    <Canvas label={`Four maps of the chance of sweet for ${fields[kind]} field with ${cut} melons cut: the real field, near neighbours, the list of rules made for ${programs[program]}, and the network.`} height={E => (E > 380 ? 16 + mapSide(E) : 2 * mapSide(E) + 34)} fit={false} max={560}>
-      {E => { const wide = E > 380, size = mapSide(E), x0 = wide ? 0 : (E - 2 * size - 6) / 2; return <g>{maps.map(([name, values], i) => <Chances key={name} name={name} values={values} melons={i ? known : []} size={size} x={x0 + (wide ? i : i % 2) * (size + 6)} y={wide ? 14 : 14 + Math.floor(i / 2) * (size + 17)} />)}</g>; }}
+    <Canvas label={`Four maps of the chance of sweet for ${fields[kind]} field with ${cut} melons cut, knock from high to deep across and patch from small to large upwards: the real field, near neighbours, the list of rules made for ${programs[program]}, and the network.`} height={E => (E > 380 ? 29 + mapSide(E) : 2 * mapSide(E) + 60)} fit={false} max={560}>
+      {E => { const wide = E > 380, size = mapSide(E), x0 = wide ? 0 : (E - 2 * size - 6) / 2; return <g>{maps.map(([name, values], i) => <Chances key={name} name={name} values={values} melons={i ? known : []} size={size} x={x0 + (wide ? i : i % 2) * (size + 6)} y={wide ? 14 : 14 + Math.floor(i / 2) * (size + 30)} />)}</g>; }}
     </Canvas>
     <Key items={[{ name: 'probably sweet', shape: 'square', c: ink.sweet }, { name: 'probably not', shape: 'square', c: ink.not }, ...melonKey]} />
     <FlowControls>

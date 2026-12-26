@@ -1,0 +1,142 @@
+final worlds [4501, 4502, 4503, 4504, 4505, 4506, 4507, 4508]; median over worlds of the mean accuracy over six new shops
+
+Set B                                                              K=0    K=2    K=5    K=10   K=20   K=50   K=100   first K at .99
+one answer | layer refitted [68]                                   0.918 0.918 0.919 0.919 0.919 0.959 0.969   None
+one answer | layer refitted on bags and self-labelled notes [68]   0.950 0.959 0.948 0.955 0.950 0.967 0.971   None
+layer each | layer refitted [68]                                   0.907 0.908 0.907 0.907 0.950 0.968 0.981   None
+layer each | layer refitted on bags and self-labelled notes [68]   0.967 0.967 0.969 0.967 0.976 0.981 0.985   None
+practise layer | layer refitted [68]                               0.944 0.944 0.944 0.945 0.953 0.974 0.983   None
+practise layer | layer refitted on bags and self-labelled notes [6 0.982 0.980 0.980 0.980 0.964 0.983 0.984   None
+code each | layer refitted [68]                                    0.933 0.933 0.934 0.933 0.935 0.964 0.976   None
+code each | layer refitted on bags and self-labelled notes [68]    0.965 0.965 0.965 0.965 0.963 0.976 0.979   None
+code each | code fitted [6]                                        0.933 0.935 0.934 0.931 0.936 0.938 0.937   None
+code each | past code looked up [0]                                0.933 0.933 0.933 0.933 0.934 0.934 0.934   None
+practise code | layer refitted [68]                                0.941 0.942 0.941 0.942 0.940 0.961 0.971   None
+practise code | layer refitted on bags and self-labelled notes [68 0.962 0.961 0.961 0.961 0.964 0.971 0.974   None
+practise code | code fitted [6]                                    0.941 0.942 0.943 0.943 0.942 0.945 0.945   None
+counted table | own bags only                                        -   0.562 0.840 0.938 0.973 0.996 0.999   50
+counted table | started from all past                              0.965 0.960 0.968 0.983 0.994 0.998 0.999   20
+counted table | started from the closest writing                   0.864 0.922 0.953 0.978 0.994 0.998 0.999   20
+counted table | started from all past shops with close writing     0.976 0.976 0.977 0.987 0.994 0.998 1.000   20
+counted table | started from all past, self-labelled notes         0.999 0.999 0.999 0.999 0.999 0.999 0.999   0
+ridge on words | own bags only                                       -   0.413 0.703 0.811 0.935 0.985 0.994   100
+ridge on words | all past pooled, refitted                         0.952 0.952 0.952 0.957 0.978 0.990 0.994   50
+ridge on words | closest writing, refitted                         0.869 0.870 0.871 0.937 0.969 0.988 0.994   100
+layer each (common setting) | layer refitted [68]                  0.935 0.936 0.935 0.936 0.941 0.975 0.979   None
+code each (random ways) | code fitted [6]                          0.937 0.938 0.935 0.929 0.934 0.942 0.941   None
+limits: {'commonest': 0.2669, 'best_exam': 0.9997, 'best_world': 0.9997}
+
+Set N                                                              K=0    K=2    K=5    K=10   K=20   K=50   K=100   first K at .99
+one answer | layer refitted [68]                                   0.914 0.914 0.914 0.914 0.924 0.956 0.966   None
+one answer | layer refitted on bags and self-labelled notes [68]   0.952 0.949 0.953 0.953 0.960 0.969 0.971   None
+layer each | layer refitted [68]                                   0.886 0.886 0.886 0.887 0.953 0.978 0.984   None
+layer each | layer refitted on bags and self-labelled notes [68]   0.958 0.971 0.972 0.970 0.979 0.986 0.986   None
+practise layer | layer refitted [68]                               0.904 0.904 0.904 0.903 0.949 0.975 0.982   None
+practise layer | layer refitted on bags and self-labelled notes [6 0.967 0.963 0.964 0.958 0.978 0.982 0.984   None
+code each | layer refitted [68]                                    0.921 0.921 0.920 0.921 0.937 0.969 0.975   None
+code each | layer refitted on bags and self-labelled notes [68]    0.958 0.958 0.958 0.958 0.956 0.979 0.977   None
+code each | code fitted [6]                                        0.921 0.919 0.920 0.924 0.924 0.925 0.929   None
+code each | past code looked up [0]                                0.922 0.922 0.922 0.922 0.921 0.921 0.922   None
+practise code | layer refitted [68]                                0.930 0.930 0.930 0.930 0.929 0.961 0.972   None
+practise code | layer refitted on bags and self-labelled notes [68 0.961 0.964 0.964 0.964 0.948 0.972 0.973   None
+practise code | code fitted [6]                                    0.930 0.931 0.931 0.931 0.931 0.933 0.934   None
+counted table | own bags only                                        -   0.574 0.822 0.925 0.972 0.996 0.998   50
+counted table | started from all past                              0.877 0.922 0.951 0.976 0.989 0.998 0.999   50
+counted table | started from the closest writing                   0.863 0.916 0.946 0.974 0.992 0.998 0.999   20
+counted table | started from all past shops with close writing     0.915 0.931 0.961 0.980 0.991 0.998 0.999   20
+counted table | started from all past, self-labelled notes         0.999 0.999 0.999 0.999 0.999 0.999 0.999   0
+ridge on words | own bags only                                       -   0.422 0.646 0.813 0.923 0.983 0.991   100
+ridge on words | all past pooled, refitted                         0.938 0.938 0.938 0.946 0.965 0.987 0.992   100
+ridge on words | closest writing, refitted                         0.863 0.871 0.864 0.920 0.961 0.986 0.992   100
+layer each (common setting) | layer refitted [68]                  0.906 0.906 0.906 0.907 0.915 0.976 0.974   None
+code each (random ways) | code fitted [6]                          0.904 0.900 0.900 0.894 0.898 0.902 0.906   None
+limits: {'commonest': 0.2699, 'best_exam': 0.9997, 'best_world': 0.9997}
+
+Paired differences: mean over worlds, * = 95% t interval excludes 0, then worlds with a positive sign
+best without notes per K: {'0': 'counted table | started from all past shops with close writing', '2': 'counted table | started from all past shops with close writing', '5': 'counted table | started from all past shops with close writing', '10': 'counted table | started from all past shops with close writing', '20': 'counted table | started from all past shops with close writing', '50': 'counted table | started from all past', '100': 'counted table | started from all past'}
+best network per K: {'0': 'practise code | layer refitted [68]', '2': 'practise code | layer refitted [68]', '5': 'practise code | code fitted [6]', '10': 'practise code | code fitted [6]', '20': 'layer each | layer refitted [68]', '50': 'layer each | layer refitted [68]', '100': 'layer each | layer refitted [68]'}
+--- set B
+S1 self-labelled table - best arm without notes            +0.026*8 +0.024*8 +0.023*8 +0.013*8 +0.005*8 +0.001*8 +0.001*8
+   self-labelled table - one answer with notes             +0.059*8 +0.057*8 +0.060*8 +0.060*8 +0.056*8 +0.033*8 +0.029*8
+   self-labelled table - layer each with notes             +0.038*8 +0.034*8 +0.037*8 +0.040*8 +0.035*8 +0.017*8 +0.015*8
+   self-labelled table - practise layer with notes         +0.019*8 +0.021*8 +0.020*8 +0.023*8 +0.039*8 +0.018*8 +0.015*8
+   self-labelled table - code each with notes              +0.033*8 +0.033*8 +0.033*8 +0.033*8 +0.045*8 +0.022*8 +0.020*8
+   self-labelled table - practise code with notes          +0.041*8 +0.040*8 +0.039*8 +0.040*8 +0.046*8 +0.026*8 +0.024*8
+S2a counted from all past - best network                   +0.026*8 +0.028*8 +0.038*8 +0.048*8 +0.050*8 +0.025*8 +0.017*8
+S2b counted from all past - pooled ridge                   +0.012*8 +0.014*8 +0.024*8 +0.023*8 +0.017*8 +0.009*8 +0.004*8
+S2c pooled ridge - best network                            +0.014*8 +0.014*8 +0.014*8 +0.025*8 +0.032*8 +0.016*8 +0.013*8
+S3 practise code - code each (code fitted)                 +0.011*8 +0.010*8 +0.010*8 +0.011*8 +0.007*7 +0.008*8 +0.007*7
+S3 practise layer - layer each (own best)                  +0.037*8 +0.037*8 +0.037*8 +0.037*8 +0.005 5 +0.002 5 +0.001 5
+S3 practise layer - layer each (common setting)            +0.015*8 +0.015*8 +0.015*8 +0.015*8 +0.015*8 -0.001 5 +0.007*8
+S4 layer [68] - code [6], practised-code reader            +0.000 0 +0.000 4 +0.000 3 -0.000 4 +0.000 5 +0.027*8 +0.034*8
+S4 code each - code each with random ways                  -0.004*2 -0.003*1 -0.002 2 +0.005 5 +0.000 2 -0.002 2 -0.002*2
+   code each - one answer                                  +0.015*8 +0.016*8 +0.015*8 +0.014*8 +0.009 4 -0.028*0 -0.036*0
+   random ways - one answer                                +0.019*8 +0.019*8 +0.017*7 +0.008*6 +0.008 4 -0.026*0 -0.034*0
+   first K with layer ahead per world: [2, 2, 2, 20, 5, 2, 50, 20]  code at K=100: {'median': 0.945, 'low': 0.883, 'high': 0.959}  gain 20->100 median 0.0049
+S5 counted: closest writing - all past                     -0.085*0 -0.049*0 -0.019*1 -0.005 3 +0.000 4 -0.000 2 +0.001*7
+S5 counted: close writing - all past                       +0.014*7 +0.014*8 +0.005*8 +0.004*7 +0.000 3 -0.000 1 +0.001*8
+S5 ridge: closest writing - all past                       -0.076*0 -0.072*0 -0.076*0 -0.030*1 -0.011*0 -0.002*1 -0.000*0
+--- set N
+S1 self-labelled table - best arm without notes            +0.086*8 +0.065*8 +0.040*8 +0.019*8 +0.007*8 +0.002*8 +0.001*7
+   self-labelled table - one answer with notes             +0.052*8 +0.053*8 +0.054*8 +0.052*8 +0.053*8 +0.034*8 +0.030*8
+   self-labelled table - layer each with notes             +0.048*8 +0.043*8 +0.040*8 +0.045*8 +0.026*8 +0.013*8 +0.013*8
+   self-labelled table - practise layer with notes         +0.040*8 +0.041*8 +0.040*8 +0.044*8 +0.030*8 +0.017*8 +0.016*8
+   self-labelled table - code each with notes              +0.041*8 +0.041*8 +0.041*8 +0.041*8 +0.044*8 +0.024*8 +0.024*8
+   self-labelled table - practise code with notes          +0.040*8 +0.041*8 +0.041*8 +0.041*8 +0.050*8 +0.029*8 +0.026*8
+S2a counted from all past - best network                   -0.047*0 -0.001 3 +0.026*8 +0.049*8 +0.035*8 +0.020*8 +0.015*8
+S2b counted from all past - pooled ridge                   -0.056*0 -0.009*0 +0.017*7 +0.029*8 +0.022*8 +0.011*8 +0.006*8
+S2c pooled ridge - best network                            +0.009*7 +0.008*7 +0.008*7 +0.020*8 +0.013*7 +0.009*7 +0.009*8
+S3 practise code - code each (code fitted)                 +0.010*8 +0.010*8 +0.009*8 +0.007*8 +0.008*8 +0.007*8 +0.007*8
+S3 practise layer - layer each (own best)                  +0.014*7 +0.014*7 +0.014*7 +0.013*7 -0.013*0 -0.003 1 -0.002 1
+S3 practise layer - layer each (common setting)            -0.002 2 -0.002 2 -0.002 2 -0.003 2 +0.024*8 -0.001 3 +0.007*8
+S4 layer [68] - code [6], practised-code reader            +0.000 0 +0.000 5 -0.000 2 -0.001 2 -0.000 4 +0.030*8 +0.039*8
+S4 code each - code each with random ways                  +0.015*8 +0.016*8 +0.019*8 +0.025*8 +0.023*8 +0.020*8 +0.019*8
+   code each - one answer                                  +0.006*8 +0.006*8 +0.007*8 +0.009*8 +0.001 5 -0.031*0 -0.041*0
+   random ways - one answer                                -0.009*0 -0.010*0 -0.012*0 -0.016*0 -0.022 2 -0.051*0 -0.060*0
+   first K with layer ahead per world: [20, 2, 2, 2, 2, 20, 20, 2]  code at K=100: {'median': 0.934, 'low': 0.879, 'high': 0.977}  gain 20->100 median 0.0022
+S5 counted: closest writing - all past                     -0.011*0 -0.005 2 -0.001 3 -0.000 4 +0.002 6 +0.000 4 +0.000*5
+S5 counted: close writing - all past                       +0.035*8 +0.009*6 +0.008*8 +0.004*8 +0.003*7 +0.000 5 +0.000 4
+S5 ridge: closest writing - all past                       -0.073*0 -0.068*0 -0.072*0 -0.029*0 -0.010*0 -0.000 4 +0.000 6
+
+S1 level at K=0: {'B': (0.9993, 0.9979, 0.9998), 'N': (0.9992, 0.9983, 0.9998)}
+S5 zero bags, counted table from one past shop: same tradition 0.885 other 0.334 difference {'mean': 0.548, 'ci': [0.5158134351424575, 0.5806383877742094], 'positive': 8}
+S5 hits of 48 : {'writing_tradition': 48, 'writing_style': 13, 'together_tradition': 48, 'together_style': 46, 'agreement_style': 35, 'n': 48} {'writing_tradition': [0.926, 1.0], 'writing_style': [0.166, 0.41], 'together_tradition': [0.926, 1.0], 'together_style': [0.86, 0.988], 'agreement_style': [0.59, 0.834]}
+E4 world 4501: trained on one past shop, zero bags: same tradition {'mean': 0.8955208333333333, 'low': 0.66375, 'high': 0.99875}, other {'mean': 0.291328125, 'low': 0.035, 'high': 0.79}
+   closest-writing source {'0': 0.9022916666666667, '5': 0.901875, '20': 0.8547916666666667}  best source by the exam (a limit) {'0': 0.9939583333333334, '5': 0.9943750000000001, '20': 0.8995833333333333}  all twelve, one answer {'0': 0.9366666666666669, '5': 0.9352083333333335, '20': 0.8649999999999999}
+S6 set B, zero sorted bags, unsorted notes [0, 10, 20, 50, 200]: median [0.9666, 0.9771, 0.9883, 0.9967, 0.9993]  200 minus 0: 0.0363 [0.0244, 0.0482] 8
+S6 set N, zero sorted bags, unsorted notes [0, 10, 20, 50, 200]: median [0.873, 0.9035, 0.9481, 0.9959, 0.9992]  200 minus 0: 0.1287 [0.0883, 0.1691] 8
+S6 amount (rows bags 2000, 240, 60; columns rho .25 .55 .90), median: [[0.75, 0.938, 0.994], [0.658, 0.894, 0.989], [0.517, 0.804, 0.949]]
+   2000 minus 60 at each rho: [(0.2285, [0.202, 0.255], 8), (0.1486, [0.1224, 0.1749], 8), (0.0549, [0.0362, 0.0737], 8)]
+   rho .90 minus .25 at each amount: [(0.2395, [0.2109, 0.2681]), (0.3301, [0.2907, 0.3694]), (0.4131, [0.3815, 0.4447])]
+S6 rank correlations, median over worlds: {'counted~rho': 0.98, 'counted~closeness': 0.97, 'counted~covered': 0.41, 'network~rho': 0.98, 'network~closeness': 0.96, 'network~covered': 0.4, 'self~rho': 0.43, 'self~closeness': 0.43, 'rho~closeness': 0.99, 'rho~covered': 0.45, 'closeness~covered': 0.44}
+S6 tradition taken out (counted, zero bags): with 0.886 without 0.335
+
+Scrambled shops, worlds [4501, 4502], 12 shops each; mean over all shops
+one answer | layer refitted [68]                                   0.254 0.254 0.254 0.255 0.946 0.963 0.969
+one answer | layer refitted on bags and self-labelled notes [68]   0.247 0.248 0.247 0.249 0.965 0.970 0.973
+layer each | layer refitted [68]                                   0.263 0.263 0.263 0.263 0.970 0.977 0.986
+layer each | layer refitted on bags and self-labelled notes [68]   0.248 0.248 0.251 0.248 0.985 0.987 0.989
+practise layer | layer refitted [68]                               0.257 0.257 0.257 0.257 0.966 0.978 0.985
+practise layer | layer refitted on bags and self-labelled notes [6 0.248 0.249 0.249 0.248 0.980 0.985 0.988
+code each | layer refitted [68]                                    0.252 0.252 0.252 0.252 0.946 0.964 0.973
+code each | layer refitted on bags and self-labelled notes [68]    0.249 0.249 0.249 0.249 0.966 0.971 0.975
+code each | code fitted [6]                                        0.252 0.267 0.293 0.427 0.464 0.504 0.502
+code each | past code looked up [0]                                0.253 0.253 0.253 0.253 0.253 0.253 0.254
+practise code | layer refitted [68]                                0.252 0.252 0.252 0.252 0.947 0.962 0.968
+practise code | layer refitted on bags and self-labelled notes [68 0.247 0.247 0.247 0.247 0.967 0.969 0.972
+practise code | code fitted [6]                                    0.252 0.253 0.256 0.254 0.407 0.498 0.501
+counted table | own bags only                                        -   0.566 0.822 0.942 0.983 0.997 0.999
+counted table | started from all past                              0.259 0.418 0.653 0.878 0.958 0.995 0.999
+counted table | started from the closest writing                   0.295 0.475 0.610 0.818 0.962 0.991 0.998
+counted table | started from all past shops with close writing     0.274 0.308 0.616 0.840 0.967 0.993 0.998
+counted table | started from all past, self-labelled notes         0.238 0.249 0.403 0.979 0.979 0.999 0.999
+ridge on words | own bags only                                       -   0.435 0.670 0.867 0.958 0.985 0.993
+ridge on words | all past pooled, refitted                         0.250 0.251 0.251 0.562 0.784 0.976 0.991
+ridge on words | closest writing, refitted                         0.295 0.297 0.295 0.759 0.858 0.974 0.993
+layer each (common setting) | layer refitted [68]                  0.256 0.256 0.256 0.255 0.951 0.981 0.981
+code each (random ways) | code fitted [6]                          0.255 0.260 0.261 0.368 0.391 0.472 0.462
+counted from all past minus own bags, per world: {'2': [-0.148, -0.149], '5': [-0.175, -0.162], '10': [-0.084, -0.043], '20': [-0.022, -0.027], '50': [-0.001, -0.002], '100': [-0.0, 0.0]}
+control one-style, worlds [4501, 4502, 4503]: code each | code fitted [6] minus one answer | layer refitted [68] at K [0, 5, 20]: [(0.0085, [-0.0042, 0.0213], [0.0053, 0.0145, 0.0058]), (0.0089, [-0.0036, 0.0215], [0.0069, 0.0147, 0.0052]), (0.0272, [-0.023, 0.0773], [0.0447, 0.0318, 0.0051])]
+control no-false-friends, worlds [4501, 4502, 4503]: one answer | layer refitted [68] minus layer each | layer refitted [68] at K [0, 5, 20]: [(0.0102, [-0.0117, 0.0321], [0.0029, 0.02, 0.0077]), (0.011, [-0.0121, 0.0341], [0.0034, 0.0214, 0.0081]), (-0.0024, [-0.0107, 0.006], [-0.0054, 0.0012, -0.0029])]
+pulls learned by practising: {'practise layer': 0.858, 'practise code': 0.787}
+processor seconds per final world: {'4501': 34.4, '4502': 30.9, '4503': 30.1, '4504': 33.4, '4505': 29.5, '4506': 29.6, '4507': 44.2, '4508': 35.3}

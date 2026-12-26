@@ -28,9 +28,9 @@ export function StripFigure() {
   const { low, high, sounds } = results.pair, n = sounds.length;
   return <Figure id="strip"><Canvas max={360} height={196} label={`Two spectrograms of 1.2 seconds. Both speakers say the same row of sounds, ${runs(sounds).map(([s]) => LETTERS[s]).join(' ')}, at the same tempo. The bright bands of the second speaker lie higher. Nothing in the picture marks where a sound ends.`}>
     {E => { const w = (E - 4) / n; return <g>{[['a speaker with a long throat', low, 14], ['a speaker with a short throat', high, 94]].map(([name, src, y]) => <g key={name}><T x={2} y={y - 4} a="start" c={ink.text}>{name}</T><Picture x={2} y={y} w={E - 4} h={62} src={pictureAddress(unpack(src), n, 24)} /></g>)}
-      {runs(sounds).map(([s, t, k], i) => <g key={t}><R x={2 + t * w} y={163} w={k * w} h={15} c="none" fill={i % 2 ? '#3a362f' : '#5a5348'} sw={0} r={0} />{k * w > 7 && <T x={2 + (t + k / 2) * w} y={174} c={ink.text}>{LETTERS[s]}</T>}</g>)}
+      {runs(sounds).map(([s, t, k], i) => <g key={t}><R x={2 + t * w} y={163} w={k * w} h={15} c="none" fill={i % 2 ? '#3a362f' : '#5a5348'} sw={0} r={0} />{k * w > 9.5 && <T x={2 + (t + k / 2) * w} y={174} c={ink.text}>{LETTERS[s]}</T>}</g>)}
       <T x={2} y={192} a="start" c={ink.muted}>true sounds, known only to us</T></g>; }}
-  </Canvas><Note>Drawn by <code>tapes.py</code>. Time runs to the right, high bands are at the top, and bright means strong. One column is one frame, 20 ms.</Note></Figure>;
+  </Canvas><Note>Drawn by <code>tapes.py</code>. Time runs to the right, high bands are at the top, and bright means strong. One column is one frame, 20 ms. A cell without a letter at the right edge is a sound cut off by the end of the strip.</Note></Figure>;
 }
 
 /* ------------------------------------------------ from a hole to a loss */

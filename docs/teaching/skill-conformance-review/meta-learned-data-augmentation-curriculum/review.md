@@ -42,7 +42,7 @@ centre of the lesson is sound and replicates on flocks it never used.
 
 Checked against `dist-review-learneddata` on port 7667 (built 10:03; the newest topic source,
 `LdatLabs.jsx`, is 08:52, so no source is newer than the build). Scripts and pictures:
-`C:/Users/ronak/AppData/Local/Temp/claude/ac4861d101058b57/701e4fc4-ad79-4ae0-8fb2-6895880c08a5/scratchpad/closure/ldat/`
+`<scratchpad>/closure/ldat/`
 (`ldcheck.cjs`, `ldgeom.cjs`, `ldshot2.cjs`, `own.py`, `shots2/`, `w2.log`).
 
 ### Blocking
@@ -193,7 +193,7 @@ a. Both ends named, 0.3 in 207 flocks and 300 in 55. b. 216 and 215 printed besi
 
 Checked against the build of 11:39:27 (`dist-review-learneddata`, bundle `learned-data-Vt2ggVLh.js`
 of 11:39; the newest topic source, `place.js`, is 11:18). Scripts and pictures:
-`C:/Users/ronak/AppData/Local/Temp/claude/ac4861d101058b57/701e4fc4-ad79-4ae0-8fb2-6895880c08a5/scratchpad/closure/ldat/`
+`<scratchpad>/closure/ldat/`
 (`r2.cjs`, `places2.mjs`, `r2out/`, `r2b/`).
 
 ### The blocker, and the approach
@@ -308,3 +308,271 @@ round 1 did that. About 3 processor minutes used.
 ## After round 2 (editor)
 
 Accepted with no further edits. The reviewer judged the placement routine better than the fixed position I had asked for, and measured it their own way: exact distance from the rendered label box to the stroke geometry, smallest clearance 1.00 px across 858 settings at three widths. Three things they noticed now are recorded and not acted on: a diamond reaching 0.1 px into a label bounding box while the letter band stays clear, an amber circle covering the left tip of a blue diamond at one extreme of lab 1, and two different 48-hen numbers in consecutive sentences of section 3. Their suggestion that check_strokes.mjs should also test fills is passed to the next lesson that copies it.
+
+## Re-review on Opus 5.5 (round 1)
+
+26 December 2026, independent reviewer, fresh closure review of the accepted lesson. **NOT ACCEPTED.**
+The centre of the lesson is right and every success line I recomputed holds. What blocks is wording:
+several results whose paired interval holds 0 (or is not saved) are written as equalities, one settled
+difference is called "the same", the Readiness line says something the first table contradicts, two
+runs are merged in one pair of sentences, a forbidden process word ships, and the paper table figures
+were never checked on a page image.
+
+Built copy: `dist-rr-augcur` on port 7746, bundle `learned-data-BiYP18Sp.js` of 20:01:52; build start
+20:01:43; the newest topic source (`place.js`) is 11:18, so nothing is newer than the build. Evidence:
+`<scratchpad>/rr/` (`pairs.py`, `pw.cjs`,
+`out390.log`, `out768.log`, `out1280.log`, screenshots in `out/390-32`, `out/768-32`, `out/1280-16`,
+`out/page.txt`, `out/states.txt`, mutation test in `mut/`).
+
+### Blocking
+
+B1. **Ties written as equalities, and one settled gap called "the same".** Recomputed with my own paired
+95% t intervals from `scores-weights.json`, `scores-copies.json`, `scores-order.json` (1,000 flocks each):
+
+| Place | Page says | Paired difference | Replace with |
+|---|---|---|---|
+| Opening | "a sentence about hens on a perch does as well as twelve searched dials" | sentence − one policy from 40 past flocks +0.14 ± 0.14 (not settled); sentence − twelve dials by 12 hens −8.0 ± 1.1 (settled) | "a sentence about hens on a perch beats twelve dials chosen by the twelve hens, and is not settled apart from twelve dials searched on 40 past flocks" |
+| Section 3, second bullet heading | "One dial does the same." | learned − one dial −1.5 ± 0.5, −0.5 ± 0.3, −3.5 ± 0.7: settled in all three columns | "One dial comes close." |
+| Section 3, third bullet | "Dropping the slips with the largest miss is level as well" | learned − drop −0.7 ± 1.0 (not settled), −0.4 ± 0.3, −3.6 ± 0.8 (settled) | "Dropping the slips with the largest miss comes as close as the one dial (at 40% not settled apart from the learned weights, 0.4 and 3.6 g behind them in the other two columns)" |
+| Section 3, after second table | "With a sensible list, one dial does as well as sixty learned weights: at 40% the two differ by 1.0 ± 1.3 g" | +1.0 ± 1.3, not settled | "With a sensible list, the one dial and the sixty learned weights are not settled apart at 40%: they differ by 1.0 ± 1.3 g" |
+| Section 3, 20% wrong | "each of the six choices by the twelve hens was worse, from 201 to 214 g" | drop − choose nothing +0.9 ± 1.3, not settled; the other five +4.9 to +13.2, settled | "five of the six choices by the twelve hens were worse, from 205 to 214 g; dropping, at 201 g, is not settled apart from it" |
+| Section 3, larger judge | "the one dial and the learned weights again end level, at 204 and 187 g" | means 204.0/204.0 and 187.4/186.9; the 500-flock "judge size" run saved means only, so no interval can be formed | "the one dial and the learned weights end within half a gram of each other, at 204 and 187 g (this side run kept means only, so no interval is given)" |
+| Section 5, after the drawing | "The true miss moves by 1 g." | 25 → 1,000 tries, true miss −0.8 ± 0.9, not settled | "The true miss moves by 0.8 ± 0.9 g, which is not settled." |
+| Section 5, third bullet | heading "A sentence does as well as the twelve dials." and "186.4 g, which is the same within the noise" | +0.14 ± 0.14, not settled | heading "A sentence is not settled apart from twelve dials learned from past flocks."; "gives 186.4 g; the difference, 0.1 ± 0.1 g, is not settled" |
+| Section 6, Deeper part | "Averaged, it gains nothing over random order there." | teacher − random, 300 steps averaged +2.6 ± 3.8, not settled | "Averaged, its difference from random order there, 2.6 ± 3.8 g, is not settled." |
+| Readiness, "In one line" | "One sensible dial, or one true sentence about the data, did as well here as sixty learned weights or twelve searched dials." | set before, the dial is 0.5 to 3.5 g behind the learned weights, settled in every column | "One sensible dial came within 4 g of sixty learned weights, and one true sentence about the data was not settled apart from twelve dials learned from 40 past flocks." |
+
+B2. **Two runs merged in section 3.** "a rule fitted on just 48 checked hens, with no slip at all, already
+misses by only 194 g. With 48 fixed hens the miss falls to 186 g, and creeps up only a little afterwards."
+The 194 is "checked hens only" in the "judge size" run; the 186 is the sixty learned weights with a fixed
+judge of 48 in the "new judge" run. The second sentence names no method, so it reads as the same rule.
+Replace the second sentence with: "The sixty learned weights with a fixed judge of 48 hens fall to 186 g
+and creep up only a little afterwards."
+
+B3. **A forbidden process word in a shipped file.** `public/learn-code/learned-data/data-provenance.md`:
+"The first version of the study had one fault only, the basket." Replace with: "The study began with one
+fault only, the basket." On the page, Technical references: "When Do Curricula Work?, version 3, sections
+3 to 5." Replace ", version 3," with " (arXiv v3),". (The bundle carries the same string.)
+
+B4. **Paper table figures never checked on a page image.** `research.md` marks Ren table 1 and
+RandAugment table 6 as read "in the papers' text [T]" (text taken from the PDF); round 1 of the closure
+checked them "against the saved text". No page image is recorded. I opened arXiv once: the embedded PDF
+viewer stayed on page 7 of Ren et al. (table 2, which the page does not use) and would not move by
+scrolling, page links or keys, so I could not see table 1 either. Under the batch gate the table-only
+figures go, or someone checks them on a page image. Affected: section 2 (67.97%, 86.92 ± 0.19%,
+86.55 ± 0.24%, 61.34 ± 2.06%, 58.54 ± 0.52%), section 4 (86.8%, 87.4%, 87.7%, 97.3, 97.4, 97.4%), and
+AutoAugment's 2.6% unless it is in running text. If they go, section 2's second paragraph becomes:
+"The authors ran such rivals too: plain training, and random weights followed by some training on the
+1,000 clean pictures, beside their learned weights on CIFAR-10 and CIFAR-100 with 40% of the labels
+changed at random. Their figures are in table 1 of their paper; we could not check them on the printed
+page, so we do not repeat them. Their networks have millions of numbers and ours has nine: read our
+results as a test of the idea, not of their system." Remove the four strings from `check_claims.py`'s
+presence checks.
+
+### Minors
+
+m1. Section 1: "Every slip has a slope g_i: the direction in which it would like to change φ" has the
+sign backwards: a step moves φ against the slope (section 2 and drawing 3 move it the other way, correctly).
+Replace with: "Every slip has a slope g_i, the slope of its own loss in φ; one step moves φ against it."
+
+m2. Drawing 5 (tries): the judge's line is the root of the mean squared score pooled over flocks
+(`copies.py`, `grams(best[c].mean())`); the true line is the mean of each flock's typical miss, as in the
+tables. Per-flock means of the saved judge scores are 150 and 132 g, not 167 and 151. The conclusion stands
+either way. Add to the note: "The judge's line is the root of its mean squared miss over all flocks."
+
+m3. Drawing 4 (judge): the step axis is a square-root scale (ticks 0, 10, 40, 150 unevenly spaced) and
+nothing says so. Add to the note: "Learning steps on a square-root scale."
+
+m4. Opening: "Sixty learned weights beat 'all slips count the same' by 39 grams" leaves out that simply
+adding the twelve hens to the fit takes 20 of those 39 g. Add after it: "Simply adding the twelve hens to
+the slips already saves 20 of those grams."
+
+m5. `check_claims.py` ties numbers to their sentences and can fail: on a copy, three edited sentences
+("1.6 ± 0.5", "from 202 to 214", "After 30 steps") gave three faults and exit 1; the clean copy gave 0.
+But it never tests the tie or "worse" claims of B1 against an interval, "187" in the closing table is
+not tested (`row(...)[:2]` checks only 213 and 194), and the section 2 worked numbers (1.5, 0.125, 1.1,
+0.405) are covered only through `one_step.stdout.txt`, not tied to the prose. After B1, add a need(...)
+for each "not settled" sentence that checks that the interval holds 0, and for "were worse" that it does not.
+
+m6. Drawing 8 (orders): the row label is broken into "rest-" and "less". Replace with one word,
+"restless", or "wild" if it does not fit.
+
+### What holds
+
+- **Success lines and comparisons**, recomputed by `pairs.py` from the per-flock scores: equal 251,
+  one dial 213, learned 212, both-once 231; learned − equal −39.2 ± 1.9; learned − both −19.3 ± 1.3;
+  shift 211 in the basket column (−6.9 ± 2.0 against the dial), and worse than everything with two causes;
+  wide − sensible list +10.8, +11.9, +13.2; drop-and-count-six best at 40% (−5.0 ± 1.5 and −3.7 ± 1.8);
+  at 60% the dial 6.0 ± 1.6 ahead; walk learned 243 against equal 252 and random 255 (both settled),
+  both-once 231 ahead of the walk; copies: random six kinds −25.7 ± 2.5 against none, eight kinds
+  +5.3 ± 3.3, twelve dials by twelve hens −8.7 ± 1.1 against two dials, 200 hens and 1,000 tries 178
+  (settled ahead of everything), ten past flocks 188.3 (+1.8 ± 0.3 behind the sentence); orders: calm first
+  −5.8 ± 5.9 at 300 end (not settled, said), −4.9, −6.4, −8.2 elsewhere (settled), end calm −26 to −53,
+  weight-by-mark 4.2 and 3.7 g better than end calm on the long walk, teacher 301 against 317 and 264.
+  Every printed mean matches.
+- **Rivals.** Every arm sees the same practice flocks or the same twelve hens; the strongest simple rival
+  (one dial) is in the opening, section 3, the answer, the closing table and Readiness; "add the checked
+  hens and choose nothing" wins at 20% and 0% and is said in section 3 and the closing table.
+- **check_claims.py** runs on a plain console, writes nothing, 0 faults, and fails on mutation (m5 aside).
+- **Ledger.** All 34 raw-byte SHA-256 in `ledger-row-proposal.json` recomputed and equal; the ledger row
+  in `lesson-delivery-progress.json` has the same files and hashes; no file of the two shipped folders is
+  missing from the list.
+- **Practice.** All seven re-solved or checked against `practice_checks.py` (task 1: 0, 1/3, 2/3, 2.67,
+  0.056, 2.33, 0.222; task 3: 248,832; the others as round 1 records). Leaks: none of the answers is in the
+  visible page text or labels; across 627 lab states per size, 0.056 and 0.222 appear only as lab losses of
+  other settings (the lab cannot be set to task 1's slips or judge), and 112, 196, 288 only as unrelated
+  grams. No graded gate.
+- **Drawings and labs**, looked at at 390/32, 768/32 and 1280/16 (one size per call): all eight drawings
+  and the three labs open, lab 1 at its four corners, lab 2 at 100 steps with each judge, lab 3 at both
+  ends. Probe at each size: `elementsFromPoint` on a 11 × 13 grid over every label's letter band plus an
+  exact segment-against-box crossing test, over the opening state and 627 lab states (all 429 settings of
+  lab 1 at three step sizes, lab 2 at 0, 1, 30, 99, 100 steps for each judge and flock, lab 3 at every flock
+  and the ends of its sliders). A line injected through "slip 3" is caught by both tests; no real fault at
+  any size. No label under 12 px, no direct-load overflow, no drawing or table scrolling sideways (code
+  blocks aside, shared), no console error. Lab maths spot-checked by hand (slip 3 = 0, φ = 3, α = 0.6:
+  products 1, 10, 3, φ → −1.71, loss 6.898, equal 1.620).
+- **Colour.** Amber, coral, blue, violet, pink, white and warm greys only; no green or olive; fills are
+  full amber. CSS braces 46/46; `find-jsx-comma-text.mjs` clean; no JSX run-ons.
+- **Paths and process words.** No user name or local path in any shipped file or in the bundle; B3's
+  word is the only one I found.
+
+### Not checked
+
+- The paper tables on a page image (B4): the arXiv viewer would not leave page 7.
+- `weights.py`, `copies.py`, `order.py final` were not rerun (they overwrite lesson files); results were
+  recomputed from the saved per-flock scores instead.
+- Wu, Dyer and Neyshabur, TrivialAugment, Graves, Bengio and Meta-Weight-Net were not reopened.
+- `check:content`, `check:repository` and the site build. Processor time: under one minute through
+  `small.sh`; the browser passes ran through `browser.sh`.
+
+## Corrections (re-review round 1)
+
+26 December 2026, repair author. Every number below was first recomputed from the saved per-flock scores
+(`scores-weights.json`, `scores-copies.json`, `scores-order.json`) with a copy of the reviewer's `pairs.py`
+and with `henhouse.gap` (the checker's own interval, 1.96). All of the reviewer's numbers held; none had to
+be corrected. `weights.py`, `copies.py` and `order.py` were not rerun.
+
+**B1, ties and the settled gap.** All ten rows applied with the reviewer's wording, with one change: in
+section 5 the reviewer's "0.1 ± 0.1 g" rounds the mean and the half-width to the same digit (0.1369 and
+0.1374), so the page gives "0.14 g with an interval from −0.001 to 0.27 g, is not settled". The closing
+table's 20% cell said the same thing as the section 3 sentence and now reads "200 against 205 to 214, and
+dropping 201, not settled apart". Checked: learned − one dial −1.49 ± 0.51, −0.46 ± 0.30, −3.51 ± 0.74
+(all settled); learned − drop −0.71 ± 0.96 (not), −0.38 ± 0.26, −3.57 ± 0.76; judge learned − dial +1.00
+± 1.32 (not); 20%: drop − nothing +0.92 ± 1.33 (not), the other five +4.89 to +13.18 (settled, means 205.3
+to 213.6); none wrong: all six settled worse; judge-size run (500 flocks, means only) differences 0.04 g
+at 24 hens and 0.49 g at 48; 1,000 − 25 tries true −0.80 ± 0.87; sentence − policy from 40 flocks +0.137
+± 0.137; sentence − twelve dials by twelve hens −7.98 ± 1.13 (25 tries) and settled at 1,000 tries too;
+teacher − random, 300 averaged +2.62 ± 3.80; largest one dial − learned gap 3.51 g (< 4).
+
+**B2.** The second sentence now names the method: "The sixty learned weights with a fixed judge of 48 hens
+fall to 186 g and creep up only a little afterwards."
+
+**B3.** `data-provenance.md`: "The study began with one fault only, the basket." Technical references:
+"When Do Curricula Work? (arXiv v3)". No other "version" in the topic files; "version" added to the
+checker's forbidden words.
+
+**B4, paper table figures: all seen on a page image, none dropped.** Each PDF was fetched once from
+arxiv.org (1803.09050, 1909.13719, 1805.09501; no bot check, no refusal) and its pages rendered with
+PyMuPDF. Page crops kept beside this record:
+- Ren et al. table 1 (PDF page 6), `paper-ren-2018-p6-table1.png`: CIFAR-10 baseline 67.97 ± 0.62,
+  Random +FT 86.55 ± 0.24, ours 86.92 ± 0.19; CIFAR-100 Random +FT 58.54 ± 0.52, ours 61.34 ± 2.06.
+  Seen; all five page figures match (the page gives 67.97% without its ± 0.62).
+- RandAugment table 6 (PDF page 8), `paper-randaugment-2020-p8-table6.png`: Wide-ResNet-28-10, reduced
+  CIFAR-10 (4K) RA 86.8, 1st-order 87.4, AA 87.7; CIFAR-10 RA 97.3, 1st-order 97.4, AA 97.4. Seen; match.
+- AutoAugment 2.6%: table 2 (PDF page 6, Wide-ResNet-28-10, 2.6 ± 0.1),
+  `paper-autoaugment-2019-p6-table2.png`, and in running text of section 5.1 (PDF page 8, "2.6% ± 0.1%
+  vs. 3.0% ± 0.1%"; 3.0% for randomised frequencies and strengths, 3.1% for wholly random policies),
+  `paper-autoaugment-2019-p8-sec5-1.png`. Seen; match.
+The figures stay on the page; their presence checks stay in `check_claims.py`, with the two RandAugment
+full-data figures and the AutoAugment sentence added.
+
+**m1.** "Every slip has a slope g_i, the slope of its own loss in φ; one step moves φ against it."
+
+**m2.** Tries drawing note: "The true line is the mean of each flock's typical miss. The judge's line is
+the root of its mean squared miss over all flocks." Recomputed: per-flock means of the judge's scores
+150.3 and 132.5 g; root of the mean square 167.1 and 151.4 g (curve 166.8 and 150.6). The checker now tests
+that the curve is the root of the mean square.
+
+**m3.** Judge drawing note: "Learning steps on a square-root scale."
+
+**m4.** Added after the 39 grams, reworded because the reviewer's "Simply adding the twelve …" is a phrase
+the checker forbids: "Adding the twelve hens to the slips, with nothing learned, already saves 20 of those
+grams." (251.1 − 231.2 = 20.0.) The next sentence now says "within 2 grams of the learned weights" so that
+"them" is not ambiguous.
+
+**m5.** `check_claims.py`: every "not settled" sentence checks that its interval holds 0 (40% drop, 40%
+judge dial, 20% drop, 1,000 tries, sentence against policy, opening, Readiness, teacher averaged, and the
+5.8 ± 5.9 curriculum gap); every "worse", "ahead", "behind", "beats" checks that its interval excludes 0
+with the right sign; "within half a gram" is checked unrounded; the closing table's 187 is tested; the
+section 2 worked numbers (slopes, judge, products, 1/3, 0, 2/3, −5/3, 1.5, 0.5 → 0.125, 1.1, 0.405) are
+tied to their sentences from `one_step.one_step`. It takes `--page copy.jsx` to check a copy. Clean run:
+0 faults, 134 checks (with the rendered text, links and 627 lab states from the 390/32 pass). Mutation
+test (`tools/mutate.py` in the scratch folder): ten edited page copies (for example "0.8 ± 0.7", "from 201
+to 214", "each of the six", "a tenth of a gram", "186; a random", "came within 3 g", "One dial does the
+same") each gave exit 1 with the matching fault; four score shifts in copies of the checker (dropping at 20%
++3 g, teacher −5 g, policy +0.5 g, a fifth of the 1,000-try scores −4 g) each failed the interval check of
+its sentence. The clean copy gave 0.
+
+**m6.** Orders drawing: one word, "restless"; the label column widened from 40 to 54 units so that it fits
+at the narrowest column.
+
+**Checks.** Built with `build-one-lesson.mjs` (dist-augcur-fix, port 7757, peak 467 MB), stopped by its
+pid and deleted. Browser, one size per call through `browser.sh`, with the reviewer's probe (pw.cjs on my
+port): 390/32 and 1280/16, 11 drawings and 627 lab states each, 0 label faults (positive control caught),
+smallest label 15.2 px, no overflow, no sideways scrolling, no console error. Looked at the orders, tries
+and judge drawings at both sizes: "restless" whole and clear of the first panel, notes readable.
+`find-jsx-comma-text.mjs` clean; no control bytes; `npm run check:content` passed. Processor time well
+under the 2 minutes allowed (all small.sh calls under 1 s user time). `ledger-row-proposal.json` is
+revision 2 with the current row unchanged in `previousRevisions`.
+
+## Re-review recheck (round 2)
+
+26 December 2026, independent reviewer. **ACCEPT.** All four blocking items and all six minors of my
+round 1 are closed; no regression; two small minors below, neither blocking.
+
+Built copy: `dist-rr2-augcur` on port 7760, bundle `learned-data-Domt5nfN.js` of 21:03:19, build start
+21:03:12; newest topic sources (`learned-data.jsx`, `data-provenance.md` 20:48:09, `LdatFigures.jsx`
+20:48:24) are older. Evidence: `<scratchpad>/rr/`
+(`r2-390.log`, `r2-1280.log`, `out2/`, `mut2/`).
+
+- **B1.** All ten sentences read on the source diff and the rendered page. The departures are fine:
+  "0.14 g with an interval from −0.001 to 0.27 g, is not settled" is exact for +0.1369 ± 0.1374 (lower end
+  −0.0005) and better than my "0.1 ± 0.1"; the closing table's 20% cell ("200 against 205 to 214, and
+  dropping 201, not settled apart") now agrees with section 3. The opening, section 3, section 5, section
+  6 and Readiness no longer call a tie an equality, and "comes close" replaces "does the same".
+- **B2.** The 186 g sentence names the learned weights with a fixed judge of 48.
+- **B3.** "version" is gone from `data-provenance.md`, the page and the bundle (0 hits); "(arXiv v3)".
+- **B4.** I looked at the four crops myself. Ren table 1: 67.97 ± 0.62, Random +FT 86.55 ± 0.24 and
+  58.54 ± 0.52, Ours 86.92 ± 0.19 and 61.34 ± 2.06, all as printed. RandAugment table 6, Wide-ResNet-28-10:
+  reduced 87.7 / 86.8 / 87.4, full 97.4 / 97.3 / 97.4, as printed. AutoAugment table 2: 2.6 ± 0.1; section
+  5.1 running text: wholly random policies 3.1%, "2.6% ± 0.1% vs. 3.0% ± 0.1%". All match.
+- **m1–m6.** Slope sentence corrected; tries note explains both averages (my 150/132 against the curve's
+  167/151 is now stated, not hidden); judge note names the square-root scale; m4's rewording ("Adding the
+  twelve hens to the slips, with nothing learned, already saves 20 of those grams", 251.1 − 231.2 = 20.0)
+  is accepted, and "19 g against simply adding the hens" in section 3 is consistent with it (39.2 =
+  20.0 + 19.3); "restless" is one word, clear of the first panel at 390/32 and 1280/16 (looked at).
+- **check_claims.py.** Clean: 0 faults. Eight mutations of my own, different from the author's ("within a
+  tenth of a gram", "which is settled", "saves 25", "2.6 ± 1.8", "2.6 g behind", "from 0.001", "within
+  1 g", "dropping 203"): each exit 1 with the fault on its own sentence.
+- **Ledger.** Proposal revision 2; all 34 raw-byte SHA-256 recomputed and equal; no shipped file unlisted.
+- **Browser**, one size per call: 390/32 and 1280/16, 11 drawings and 627 lab states each, elementsFromPoint
+  grid plus exact line crossing, injected-line control caught at both sizes, 0 faults, smallest label
+  15.2 px, no overflow, no sideways scrolling, no console error. Looked at the orders, tries and judge
+  drawings at both sizes.
+- **Leaks.** The new numbers (205, 0.14, 0.27, 2.6, 0.8) are not practice answers; 205 also ends task 6's
+  solution ("restless third dropped 205 g"), but in an unrelated quantity that gives nothing of the task away.
+
+### Minors (no block)
+
+- Section 5, bullet heading "A sentence is not settled apart from twelve dials learned from past flocks."
+  The ten-flock policy in the same bullet (188 g) is settled behind the sentence (+1.75 ± 0.26). Replace
+  with "A sentence is not settled apart from twelve dials learned from 40 past flocks."
+- `paper-autoaugment-2019-p8-sec5-1.png` shows the 3.1% for wholly random policies and the "3.0%" of the
+  comparison, but not the earlier sentence that gives 3.0% for randomised probabilities and magnitudes,
+  which the page states. A crop that includes the paragraph above would complete the record.
+
+Not checked this round: 768/32 (not asked), the study programs (not rerun), Wu et al. and the other
+text-only sources. Processor time through `small.sh`: under 1 s user time.
+
+## After re-review round 2 (editor)
+Minor 1 applied (section 5 heading names 40 past flocks). Minor 2 (fuller AutoAugment crop) left: the 3.0% figure was read in the running text on the page image by the author; record only. Accepted (revision 2).

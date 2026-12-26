@@ -1,0 +1,33 @@
+9101 draught, lamp below : shares trolley 0.00002 claw 0.01161 lamp 0.00073 | best keeps trolley+lamp  claw readout 0.0076 | loss 0.00038, predicted 0.00038
+9101 draught, lamp above : shares trolley 0.00002 claw 0.01161 lamp 0.02007 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00583, predicted 0.00582
+9102 draught, lamp below : shares trolley 0.00002 claw 0.01152 lamp 0.00080 | best keeps trolley+lamp  claw readout 0.0100 | loss 0.00041, predicted 0.00041
+9102 draught, lamp above : shares trolley 0.00002 claw 0.01152 lamp 0.02115 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00578, predicted 0.00577
+9103 draught, lamp below : shares trolley 0.00002 claw 0.01109 lamp 0.00071 | best keeps trolley+lamp  claw readout 0.0114 | loss 0.00037, predicted 0.00037
+9103 draught, lamp above : shares trolley 0.00002 claw 0.01108 lamp 0.02011 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00557, predicted 0.00555
+9104 draught, lamp below : shares trolley 0.00002 claw 0.01157 lamp 0.00078 | best keeps trolley+lamp  claw readout 0.0099 | loss 0.00040, predicted 0.00040
+9104 draught, lamp above : shares trolley 0.00002 claw 0.01157 lamp 0.02069 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00581, predicted 0.00580
+9105 draught, lamp below : shares trolley 0.00002 claw 0.01139 lamp 0.00078 | best keeps trolley+lamp  claw readout 0.0131 | loss 0.00040, predicted 0.00040
+9105 draught, lamp above : shares trolley 0.00002 claw 0.01139 lamp 0.02251 | best keeps trolley+claw  claw readout 0.9997 | loss 0.00572, predicted 0.00571
+9106 draught, lamp below : shares trolley 0.00002 claw 0.01182 lamp 0.00069 | best keeps trolley+lamp  claw readout 0.0090 | loss 0.00036, predicted 0.00035
+9106 draught, lamp above : shares trolley 0.00002 claw 0.01181 lamp 0.02038 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00593, predicted 0.00591
+9107 draught, lamp below : shares trolley 0.00002 claw 0.01192 lamp 0.00078 | best keeps trolley+lamp  claw readout 0.0095 | loss 0.00040, predicted 0.00040
+9107 draught, lamp above : shares trolley 0.00002 claw 0.01192 lamp 0.02322 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00598, predicted 0.00597
+9108 draught, lamp below : shares trolley 0.00002 claw 0.01189 lamp 0.00070 | best keeps trolley+lamp  claw readout 0.0158 | loss 0.00036, predicted 0.00036
+9108 draught, lamp above : shares trolley 0.00002 claw 0.01189 lamp 0.01821 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00597, predicted 0.00596
+9109 draught, lamp below : shares trolley 0.00002 claw 0.01120 lamp 0.00076 | best keeps trolley+lamp  claw readout 0.0113 | loss 0.00039, predicted 0.00039
+9109 draught, lamp above : shares trolley 0.00002 claw 0.01119 lamp 0.02062 | best keeps trolley+claw  claw readout 0.9997 | loss 0.00562, predicted 0.00561
+9110 draught, lamp below : shares trolley 0.00002 claw 0.01177 lamp 0.00077 | best keeps trolley+lamp  claw readout 0.0081 | loss 0.00040, predicted 0.00040
+9110 draught, lamp above : shares trolley 0.00002 claw 0.01176 lamp 0.02009 | best keeps trolley+claw  claw readout 0.9998 | loss 0.00591, predicted 0.00589
+processor seconds 59.7
+9101 pull-back 0.0 : size 2 keeps trolley+lamp  (claw readout 0.0075); trolley alone, unexplained 1 step ahead 0.00002, 10 steps ahead 0.00008; size 2, 1 step 0.00147, 10 steps 0.01002
+9101 pull-back 0.05: size 2 keeps trolley+lamp  (claw readout 0.0111); trolley alone, unexplained 1 step ahead 0.00004, 10 steps ahead 0.00174; size 2, 1 step 0.00148, 10 steps 0.01087
+9101 pull-back 0.2 : size 2 keeps trolley+lamp  (claw readout 0.0154); trolley alone, unexplained 1 step ahead 0.00012, 10 steps ahead 0.01481; size 2, 1 step 0.00153, 10 steps 0.01759
+9102 pull-back 0.0 : size 2 keeps trolley+lamp  (claw readout 0.0100); trolley alone, unexplained 1 step ahead 0.00002, 10 steps ahead 0.00009; size 2, 1 step 0.00153, 10 steps 0.00909
+9102 pull-back 0.05: size 2 keeps trolley+lamp  (claw readout 0.0128); trolley alone, unexplained 1 step ahead 0.00003, 10 steps ahead 0.00191; size 2, 1 step 0.00154, 10 steps 0.00999
+9102 pull-back 0.2 : size 2 keeps trolley+lamp  (claw readout 0.0178); trolley alone, unexplained 1 step ahead 0.00012, 10 steps ahead 0.01733; size 2, 1 step 0.00158, 10 steps 0.01766
+9103 pull-back 0.0 : size 2 keeps trolley+lamp  (claw readout 0.0113); trolley alone, unexplained 1 step ahead 0.00003, 10 steps ahead 0.00012; size 2, 1 step 0.00140, 10 steps 0.01174
+9103 pull-back 0.05: size 2 keeps trolley+lamp  (claw readout 0.0145); trolley alone, unexplained 1 step ahead 0.00004, 10 steps ahead 0.00232; size 2, 1 step 0.00140, 10 steps 0.01278
+9103 pull-back 0.2 : size 2 keeps trolley+lamp  (claw readout 0.0214); trolley alone, unexplained 1 step ahead 0.00011, 10 steps ahead 0.02071; size 2, 1 step 0.00144, 10 steps 0.02191
+processor seconds 31.6
+9101 calm, claw cells ten times grainier: shares trolley 0.00003 claw 0.04440 lamp 0.00268 | best keeps trolley+lamp (claw readout 0.0122)
+processor seconds 3.0

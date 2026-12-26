@@ -1,0 +1,63 @@
+Share of the fare difference still missing: MEAN over 20,000 exam prompts (saying 0 scores 1 in the mean)
+receipts K                                        1        2        3        4        6        8       12       16
+say 0                                         1.000    1.000    1.000    1.000    1.000    1.000    1.000    1.000
+nearest receipt                               2.088    1.359    1.081    0.898    0.729    0.623    0.505    0.442
+mean of the k nearest                         2.088    1.359    1.081    0.878    0.656    0.551    0.430    0.367
+one step                                      0.805    0.684    0.592    0.509    0.411    0.343    0.266    0.216
+one step, one size for every K                1.237    0.753    0.603    0.510    0.430    0.395    0.363    0.346
+two steps of one size                         0.769    0.615    0.491    0.406    0.284    0.212    0.132    0.097
+four steps of one size                        0.745    0.570    0.415    0.329    0.196    0.132    0.068    0.042
+four steps, each its own size                 0.720    0.536    0.361    0.268    0.143    0.090    0.045    0.028
+four steps, one set of sizes for every K      0.874    0.548    0.404    0.320    0.220    0.172    0.123    0.096
+conjugate gradient, 2 steps                   0.707    0.478    0.318    0.228    0.128    0.084    0.045    0.031
+conjugate gradient, 3 steps                   0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+least squares                                 0.735    1.480    43744    1.354    0.125    0.063    0.032    0.021
+ridge, strength searched                      0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+ridge, known noise (the limit)                0.707    0.478    0.290    0.181    0.088    0.056    0.030    0.021
+
+The same, MEDIAN over 20,000 exam prompts (saying 0 scores 1 in the mean)
+receipts K                                        1        2        3        4        6        8       12       16
+say 0                                         0.304    0.286    0.296    0.286    0.302    0.294    0.295    0.298
+nearest receipt                               0.649    0.419    0.335    0.288    0.237    0.197    0.161    0.146
+mean of the k nearest                         0.649    0.419    0.335    0.249    0.192    0.154    0.119    0.105
+one step                                      0.229    0.176    0.152    0.132    0.097    0.081    0.060    0.048
+one step, one size for every K                0.280    0.185    0.152    0.132    0.104    0.098    0.088    0.085
+two steps of one size                         0.213    0.150    0.116    0.090    0.056    0.041    0.025    0.017
+four steps of one size                        0.208    0.133    0.091    0.070    0.036    0.024    0.013    0.008
+four steps, each its own size                 0.197    0.121    0.081    0.055    0.029    0.019    0.010    0.006
+four steps, one set of sizes for every K      0.221    0.133    0.092    0.075    0.046    0.036    0.025    0.020
+conjugate gradient, 2 steps                   0.192    0.108    0.067    0.046    0.025    0.018    0.010    0.007
+conjugate gradient, 3 steps                   0.192    0.108    0.060    0.038    0.019    0.013    0.008    0.006
+least squares                                 0.198    0.135    0.181    0.057    0.021    0.014    0.008    0.006
+ridge, strength searched                      0.192    0.108    0.060    0.038    0.019    0.013    0.008    0.006
+ridge, known noise (the limit)                0.192    0.108    0.060    0.038    0.019    0.013    0.008    0.006
+
+Chosen on the search prompts
+k of the nearest                                  1        1        1        2        2        2        2        2
+size of one step                                0.2      0.3      0.4      0.5      0.6     0.65     0.75      0.8
+size of two steps                              0.15     0.25     0.35     0.45     0.55      0.6      0.7     0.75
+size of four steps                              0.1      0.2      0.3     0.35     0.45      0.5      0.6      0.7
+strength, conjugate gradient 2                 0.25     0.25     0.25     0.25      0.1      0.1      0.1      0.1
+strength, conjugate gradient 3                 0.25     0.25     0.25     0.25     0.25     0.25     0.25     0.25
+ridge strength                                 0.25     0.25     0.25     0.25     0.25     0.25     0.25     0.25
+four steps, own sizes at K = 8: weights on v, Sv, S²v, S³v: 3.213 -3.111 1.122 -0.132
+one set for every K: 1.441 -0.526 0.059 -0.002   one size of one step for every K: 0.475
+settings at an end of their list: none
+
+One step: law 1 - K/(K + d + 1 + noise) against 200,000 drawn prompts (best size worked out exactly on them)
+  K  law: share   drawn  law: size   drawn
+  2       0.680   0.683      0.320   0.320
+  4       0.515   0.514      0.485   0.485
+  8       0.347   0.344      0.653   0.658
+ 16       0.210   0.212      0.790   0.789
+
+Least squares on four more batches of 20,000: mean / median
+  K = 3: 1.57e+03 / 0.175   3.79e+03 / 0.176   2.72e+03 / 0.181   1.68e+04 / 0.173
+  K = 4: 1.44 / 0.057   1.07 / 0.057   4.03 / 0.056   2.08 / 0.058
+  K = 8: 0.0631 / 0.014   0.0622 / 0.014   0.063 / 0.014   0.061 / 0.014
+
+Traffic towns, 8 receipts: one step (size 0.45) 0.346; step with the best matrix 0.314; ridge 0.050
+best matrix:
+[[ 1.011 -0.588  0.006]
+ [-0.585  0.976 -0.004]
+ [-0.022  0.027  0.649]]

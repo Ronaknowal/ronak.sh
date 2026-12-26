@@ -1,0 +1,4 @@
+clean process time 40.1
+overlap process time 65.5
+world 901 total process time 65.6
+exit 0

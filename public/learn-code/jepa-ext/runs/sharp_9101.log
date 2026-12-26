@@ -1,0 +1,9 @@
+seed 9101, draught, sharp picture (28 whitened directions), 100 plays
+  true simulator                 rms miss 0.191  grabs 1.00
+  a person's two numbers         rms miss 0.219  grabs 1.00
+  learned, size 2                rms miss 1.961  grabs 0.56  loss 0.00329  claw offset readout 0.017  10 steps ahead 0.527
+  learned, size 3                rms miss 4.943  grabs 0.42  loss 0.00138  claw offset readout 0.016  10 steps ahead 0.117
+  learned, size 4                rms miss 2.231  grabs 0.27  loss 0.00155  claw offset readout 0.021  10 steps ahead 0.244
+  straight line on the pixels    rms miss 4.044  grabs 0.51
+  joystick untouched             rms miss 5.332  grabs 0.00
+  processor seconds so far 19.1

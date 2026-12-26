@@ -1,0 +1,15 @@
+1. One word, two house styles that swap two destinations
+   style 1: 0.8 for a, 0.2 for b   style 2: 0.2 for a, 0.8 for b
+   one table for both styles: 0.5 for a, 0.5 for b: the word says nothing
+
+2. A counted table started from the past: the word 'mend'
+   past books: 0.06 of the words on repair-bench bags are 'mend', 0.01 on shop-floor bags
+   new shop:   0 of 20 words on repair-bench bags, 6 of 30 on shop-floor bags
+   past worth   10 words: repair bench 0.0200, shop floor 0.1525   'mend' now points to the shop floor
+   past worth  100 words: repair bench 0.0500, shop floor 0.0538   'mend' now points to the shop floor
+   past worth 1000 words: repair bench 0.0588, shop floor 0.0155   'mend' now points to the repair bench
+
+3. Fitting a code of two numbers on three sorted bags
+   A = Phi'Phi + pull I = [[2.1, 1.0], [1.0, 2.1]],  b = Phi'r = [1.1, 0.9]
+   determinant 3.41
+   code z = (0.4135, 0.2317);  left unexplained after the fit: [-0.0135, 0.0548, -0.0317]

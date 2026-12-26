@@ -1,0 +1,13 @@
+clean process time 38.2
+overlap process time 65.5
+clean     draw 0 prototype under the mask                       where (mask IoU, moth or not) 0.232 | which (right kind among found new-kind pixels) 0.208 | mean IoU over new kinds 0.089
+clean     draw 0 nearest example pixel                          where (mask IoU, moth or not) 0.477 | which (right kind among found new-kind pixels) 0.572 | mean IoU over new kinds 0.254
+clean     draw 0 brightness cut, then nearest kind prototype    where (mask IoU, moth or not) 0.637 | which (right kind among found new-kind pixels) 0.213 | mean IoU over new kinds 0.121
+overlap   draw 0 prototype under the mask                       where (mask IoU, moth or not) 0.221 | which (right kind among found new-kind pixels) 0.196 | mean IoU over new kinds 0.086
+overlap   draw 0 nearest example pixel                          where (mask IoU, moth or not) 0.468 | which (right kind among found new-kind pixels) 0.578 | mean IoU over new kinds 0.248
+overlap   draw 0 brightness cut, then nearest kind prototype    where (mask IoU, moth or not) 0.637 | which (right kind among found new-kind pixels) 0.204 | mean IoU over new kinds 0.118
+untrained draw 0 prototype under the mask                       where (mask IoU, moth or not) 0.185 | which (right kind among found new-kind pixels) 0.095 | mean IoU over new kinds 0.021
+untrained draw 0 nearest example pixel                          where (mask IoU, moth or not) 0.342 | which (right kind among found new-kind pixels) 0.468 | mean IoU over new kinds 0.167
+untrained draw 0 brightness cut, then nearest kind prototype    where (mask IoU, moth or not) 0.637 | which (right kind among found new-kind pixels) 0.085 | mean IoU over new kinds 0.044
+world 903 total process time 81.4
+exit 0

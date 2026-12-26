@@ -1,0 +1,49 @@
+fitted node time TAU = 2.125 us -> 87.04 m/s (target 87)
+[cpu 2.6 s]
+
+S. same proportions, different sizes (L = 100 d_in, g = 0.69)
+   d_in/um  D_out/um   L/um   v (m/s)  time per internode (us)
+      0.5      0.72     50      4.83        10.36
+      1.0      1.45    100      9.35        10.70
+      2.0      2.90    200     18.35        10.90
+      5.0      7.25    500     45.30        11.04
+     10.0     14.49   1000     90.09        11.10
+     20.0     28.99   2000    179.54        11.14
+   time per internode: min 10.36, max 11.14 us, spread 7.5 %
+[cpu 3.8 s]
+
+L and N. spacing alone, d_in = 10 um, g = 0.69, three node times
+  node time x1  (2.13 us)
+     L/um :     100     150     250     400     600     800    1150    1600    2500    4000    6000
+     v    :   90.29   92.71   97.12   99.07   97.43   94.06   87.04   78.17   63.54   46.78   32.37
+     simulated best spacing 400 um at 99.07 m/s; within 10 % of best from 100 to 800 um (a 8.0-fold range)
+     closed form delay = t_n + a L + b L^2: t_n = 1.78 us, a = 3.832 us/mm... (a*1mm = 3.83 us), b*(1mm)^2 = 4.43 us; worst misfit 98.9 %
+     closed-form best spacing sqrt(t_n/b) = 633 um, closed-form top speed 105.88 m/s
+  node time x4  (8.50 us)
+     L/um :     100     150     250     400     600     800    1150    1600    2500    4000    6000
+     v    :   75.62   69.16   66.00   66.36   66.51   65.67   63.19   59.41   51.78   40.74   29.44
+     simulated best spacing 100 um at 75.62 m/s; within 10 % of best from 100 to 150 um (a 1.5-fold range)
+     closed form delay = t_n + a L + b L^2: t_n = 2.12 us, a = 7.672 us/mm... (a*1mm = 7.67 us), b*(1mm)^2 = 4.29 us; worst misfit 121.9 %
+     closed-form best spacing sqrt(t_n/b) = 704 um, closed-form top speed 72.95 m/s
+  node time x16 (34.00 us)
+     L/um :     100     150     250     400     600     800    1150    1600    2500    4000    6000
+     v    :   73.71   62.47   48.98   42.42   40.66   40.32   39.57   38.23   35.22   30.04   23.30
+     simulated best spacing 100 um at 73.71 m/s; within 10 % of best from 100 to 100 um (a 1.0-fold range)
+     closed form delay = t_n + a L + b L^2: t_n = 1.59 us, a = 17.225 us/mm... (a*1mm = 17.22 us), b*(1mm)^2 = 4.19 us; worst misfit 147.2 %
+     closed-form best spacing sqrt(t_n/b) = 616 um, closed-form top speed 44.67 m/s
+[cpu 22.9 s]
+
+passive numbers at d_in = 10 um: r_a = 8.913e+09 ohm/m, c = 1.287e-09 F/m, node capacitance 3.142e-13 F
+   r_a c (1 mm)^2 = 11.47 us ; r_a C_node (1 mm) = 2.800 us
+
+M. mouse-sized fibre, d_in = 2.6 um, g = 0.62
+   node time     L/um:   200     329     479     700    1000    1500
+   x1                  29.60   27.43   24.56   20.89   17.08   12.74    v(329)/v(479) = 1.117
+   x4                  20.24   19.68   18.57   16.77   14.48   11.37    v(329)/v(479) = 1.060
+   x16                 12.29   12.27   11.95   11.32   10.36    8.77    v(329)/v(479) = 1.026
+
+[total cpu 29.9 s]
+
+real	1m2.164s
+user	0m0.399s
+sys	0m0.505s

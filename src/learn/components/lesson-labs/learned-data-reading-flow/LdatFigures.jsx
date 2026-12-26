@@ -67,7 +67,7 @@ export function JudgeFigure() {
       {[0, 10, 40, 150].map(v => <T key={v} x={v === 150 ? E - 14 : x(v)} y={163}>{v}</T>)}<T x={(E + 24) / 2} y={178}>learning steps</T>
       {lines.map(([k, f, name, c, dash]) => <L key={name} plain c={c} sw={f === 'true' ? 2.6 : 2.2} dash={dash} p={J[k].map(r => [x(r.step), y(r[f])])} />)}</g>; }}
   </Canvas><Key items={lines.map(([, , name, c, dash]) => ({ name, c, dash, line: true }))} />
-  <Note>Typical miss in grams, mean of 500 flocks. The rule is fitted on the slips alone. The blue broken line is what the judge says. All others show the true miss on new hens.</Note></Figure>;
+  <Note>Typical miss in grams, mean of 500 flocks. Learning steps on a square-root scale. The rule is fitted on the slips alone. The blue broken line is what the judge says. All others show the true miss on new hens.</Note></Figure>;
 }
 
 const shifted = (v, d) => v.map((_, j) => v[j - d] ?? 0.02), KINDS = [
@@ -100,14 +100,14 @@ export function TriesFigure() {
         <T x={x0 + w / 2 - 2} y={11} c={ink.judge}>{n} hens</T><L plain c={ink.judge} sw={2.2} dash="5 4" p={c(n).map(r => [x(r.tries), y(r.says)])} /><L plain c={ink.truth} sw={2.6} p={c(n).map(r => [x(r.tries), y(r.true)])} />
         <T x={x(1) + 4} y={126}>1</T><T x={x(1000) - 13} y={126}>1000</T></g>; })}<T x={E / 2 + 12} y={144}>tries</T></g>; }}
   </Canvas><Key items={[{ name: 'what the judge says about its favourite', c: ink.judge, dash: '5 4', line: true }, { name: 'its true miss', c: ink.truth, line: true }]} />
-  <Note>Typical miss in grams, mean of 1,000 flocks, twelve dials.</Note></Figure>;
+  <Note>Typical miss in grams over 1,000 flocks, twelve dials. The true line is the mean of each flock’s typical miss. The judge’s line is the root of its mean squared miss over all flocks.</Note></Figure>;
 }
 
 export function OrderFigure() {
   const rows = [['random', () => 1], ['calm first', t => Math.min(1, 0.2 + 1.6 * t)], ['end calm', t => Math.max(0.2, 1 - 0.8 * t)]], ts = Array.from({ length: 21 }, (_, i) => i / 20);
   return <Figure id="order"><Canvas label="Which slips may be drawn as time goes on. Random: always all. Calm first: at the start only the calmest fifth, from the middle on all. End with the calm: at the start all, at the end only the calmest fifth." height={122} max={320}>
-    {E => { const w = (E - 40) / 3; return <g><T x={2} y={26} a="start">rest-</T><T x={2} y={39} a="start">less</T><T x={2} y={96} a="start">calm</T>
-      {rows.map(([name, f], i) => { const x = scale(0, 1, 40 + i * w, 40 + i * w + w - 8), y = scale(0, 1, 98, 18); return <g key={name}><R x={x(0)} y={18} w={w - 8} h={80} c={ink.axis} r={0} sw={1} />
+    {E => { const left = 54, w = (E - left) / 3; return <g><T x={2} y={26} a="start">restless</T><T x={2} y={96} a="start">calm</T>
+      {rows.map(([name, f], i) => { const x = scale(0, 1, left + i * w, left + i * w + w - 8), y = scale(0, 1, 98, 18); return <g key={name}><R x={x(0)} y={18} w={w - 8} h={80} c={ink.axis} r={0} sw={1} />
         <L plain close c={ink.slip} fill={ink.slip} o={1} sw={1.6} p={[[x(0), y(0)], ...ts.map(t => [x(t), y(f(t))]), [x(1), y(0)]]} /><T x={(x(0) + x(1)) / 2} y={11} c={ink.text}>{name}</T></g>; })}
       <L c={ink.line} p={[[E / 2 - 10, 110], [E / 2 + 50, 110]]} /><T x={E / 2 - 16} y={113.5} a="end">time</T></g>; }}
   </Canvas></Figure>;

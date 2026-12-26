@@ -1,0 +1,131 @@
+sink (Marblestone's three) 38.084 mW/g/K ; 11.6 mW/g -> 0.3046 K
+omega 0.0154: blood length 2.902 mm ; sink from Hong's inputs 60.2 mW/g/K ; own heat rise 0.166 K (Hong Q) / 0.193 K (11.6 mW/g) ; 1 K = 5.19 x own power
+   a=0.10 mm: 0.686 mW/K with blood, 0.664 without; rival temp too high x1.034; power low by 3.3 %
+   a=0.50 mm: 3.889 mW/K with blood, 3.318 without; rival temp too high x1.172; power low by 14.7 %
+   a=10.00 mm: 294.966 mW/K with blood, 66.350 without; rival temp too high x4.446; power low by 77.5 %
+   a=4.55 mm: 77.519 mW/K with blood, 30.189 without; rival temp too high x2.568; power low by 61.1 %
+   rival temp within 10 %: a < 0.290 mm ; rival power within 10 %: a < 0.322 mm ; within 20 % temp: a < 0.58 mm
+   flat face 40 mW/cm2 one side: 2.20 K
+omega 0.003: blood length 6.576 mm ; sink from Hong's inputs 11.7 mW/g/K ; own heat rise 0.850 K (Hong Q) / 0.989 K (11.6 mW/g) ; 1 K = 1.01 x own power
+   a=0.10 mm: 0.674 mW/K with blood, 0.664 without; rival temp too high x1.015; power low by 1.5 %
+   a=0.50 mm: 3.570 mW/K with blood, 3.318 without; rival temp too high x1.076; power low by 7.1 %
+   a=10.00 mm: 167.254 mW/K with blood, 66.350 without; rival temp too high x2.521; power low by 60.3 %
+   a=4.55 mm: 51.079 mW/K with blood, 30.189 without; rival temp too high x1.692; power low by 40.9 %
+   rival temp within 10 %: a < 0.658 mm ; rival power within 10 %: a < 0.731 mm ; within 20 % temp: a < 1.32 mm
+   flat face 40 mW/cm2 one side: 4.98 K
+Marblestone flow as omega 0.00968 1/s -> blood length 3.66 mm, sink 37.9 mW/g/K
+P=1.0e-08: E = 0.0112 % to 0.0225 %
+P=1.0e-07: E = 0.1124 % to 0.2247 %
+P=1.1e-06: E = 1.2299 % to 2.4446 %
+P=1.0e-05: E = 10.6403 % to 20.1484 %
+P=1.0e-04: E = 67.5348 % to 89.4601 %
+LV 500 mm/mm3; broad face 0.8 mm2 -> 200; whole shank surface 2.41 mm2 -> LV*S/4 = 301; 40 um lattice -> 625 per mm2 if parallel
+[cpu 0.00s]
+
+world alpha=2 sigma=0.3: listening radius 35.4 um; dials dead zone 0.03736, thinned 50um 0.8475, weaker 0.2901, floor 3.448, random 0.155
+  32 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.583 [1.539,1.616]    189.9   1.000 [1.000,1.000]   120
+   dead zone     0.154 [0.141,0.172]  1.129 [1.101,1.148]    135.4   0.070 [0.062,0.088]   120
+   thinned 50um  0.159 [0.141,0.175]  1.569 [1.479,1.693]    188.3   0.402 [0.264,0.495]   120
+   weaker        0.152 [0.136,0.171]  1.569 [1.457,1.650]    188.3   0.290 [0.290,0.290]   120
+   floor         0.152 [0.136,0.171]  1.569 [1.457,1.650]    649.2   1.000 [1.000,1.000]   414
+   random        0.154 [0.138,0.164]  1.615 [1.500,1.755]    193.8   0.376 [0.213,0.558]   120
+   dead zone has the lowest median/threshold in 20 of 20 arrays (gap between worst cases +0.310); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold -0.052 [-0.089,-0.016] ; largest ratio -0.087 [-0.129,-0.044]
+   paired weaker minus thinned 50um: median/threshold -0.006 [-0.040,+0.029] ; largest ratio -0.096 [-0.129,-0.062]
+   paired dead zone minus weaker: median/threshold -0.436 [-0.459,-0.413] ; largest ratio -0.220 [-0.224,-0.217]
+  4 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.579 [1.487,1.691]    189.5   1.000 [1.000,1.000]   120
+   dead zone     0.158 [0.124,0.211]  1.118 [1.073,1.181]    134.2   0.078 [0.048,0.142]   120
+   thinned 50um  0.155 [0.125,0.194]  1.534 [1.332,1.734]    184.0   0.346 [0.153,0.711]   120
+   weaker        0.161 [0.112,0.186]  1.541 [1.358,1.821]    184.9   0.290 [0.290,0.290]   120
+   floor         0.161 [0.112,0.186]  1.541 [1.358,1.821]    637.5   1.000 [1.000,1.000]   414
+   random        0.155 [0.107,0.199]  1.575 [1.358,2.117]    189.0   0.367 [0.234,0.847]   120
+   dead zone has the lowest median/threshold in 20 of 20 arrays (gap between worst cases +0.152); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold -0.014 [-0.119,+0.090] ; largest ratio -0.148 [-0.233,-0.063]
+   paired weaker minus thinned 50um: median/threshold +0.050 [-0.010,+0.111] ; largest ratio -0.082 [-0.148,-0.016]
+   paired dead zone minus weaker: median/threshold -0.452 [-0.507,-0.396] ; largest ratio -0.212 [-0.222,-0.202]
+  [cpu 1.6s]
+
+world alpha=2 sigma=0.6: listening radius 35.4 um; dials dead zone 0.05085, thinned 50um 1, weaker 0.2876, floor 3.478, random 0.1549
+  32 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.586 [1.542,1.633]    190.3   1.000 [1.000,1.000]   120
+   dead zone     0.154 [0.139,0.165]  1.195 [1.168,1.233]    143.4   0.071 [0.062,0.107]   120
+   thinned 50um  0.166 [0.151,0.177]  1.198 [1.178,1.239]    143.8   0.074 [0.063,0.110]   120
+   weaker        0.149 [0.130,0.158]  1.606 [1.486,1.737]    192.7   0.288 [0.288,0.288]   120
+   floor         0.149 [0.130,0.158]  1.606 [1.486,1.737]    670.3   1.000 [1.000,1.000]   417
+   random        0.155 [0.136,0.165]  1.584 [1.497,1.720]    190.1   0.350 [0.192,0.557]   120
+   dead zone has the lowest median/threshold in 16 of 20 arrays (gap between worst cases -0.054); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold +0.008 [-0.028,+0.044] ; largest ratio -0.071 [-0.117,-0.024]
+   paired weaker minus thinned 50um: median/threshold +0.399 [+0.374,+0.423] ; largest ratio +0.211 [+0.206,+0.216]
+   paired dead zone minus weaker: median/threshold -0.402 [-0.426,-0.378] ; largest ratio -0.213 [-0.218,-0.208]
+  4 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.563 [1.460,1.680]    187.6   1.000 [1.000,1.000]   120
+   dead zone     0.157 [0.125,0.195]  1.199 [1.134,1.272]    143.9   0.083 [0.048,0.134]   120
+   thinned 50um  0.164 [0.130,0.214]  1.202 [1.155,1.297]    144.2   0.086 [0.054,0.149]   120
+   weaker        0.152 [0.125,0.189]  1.584 [1.304,1.862]    190.0   0.288 [0.288,0.288]   120
+   floor         0.152 [0.125,0.189]  1.584 [1.304,1.862]    660.9   1.000 [1.000,1.000]   417
+   random        0.163 [0.129,0.204]  1.504 [1.379,1.828]    180.4   0.376 [0.139,0.832]   120
+   dead zone has the lowest median/threshold in 10 of 20 arrays (gap between worst cases -0.117); lowest largest spike in 9 of 20
+   paired weaker minus random: median/threshold +0.070 [-0.003,+0.143] ; largest ratio -0.118 [-0.201,-0.034]
+   paired weaker minus thinned 50um: median/threshold +0.408 [+0.340,+0.476] ; largest ratio +0.198 [+0.186,+0.210]
+   paired dead zone minus weaker: median/threshold -0.412 [-0.482,-0.342] ; largest ratio -0.201 [-0.212,-0.191]
+  [cpu 3.3s]
+
+world alpha=1 sigma=0.3: listening radius 25.0 um; dials dead zone 0.03614, thinned 50um 0.8684, weaker 0.5389, floor 1.855, random 0.1553
+  32 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.254 [1.230,1.275]    150.5   1.000 [1.000,1.000]   120
+   dead zone     0.151 [0.131,0.168]  1.091 [1.075,1.110]    130.9   0.356 [0.336,0.421]   120
+   thinned 50um  0.156 [0.141,0.174]  1.197 [1.163,1.262]    143.7   0.573 [0.467,0.666]   120
+   weaker        0.152 [0.127,0.166]  1.246 [1.196,1.330]    149.5   0.539 [0.539,0.558]   120
+   floor         0.152 [0.127,0.166]  1.246 [1.196,1.330]    277.3   1.000 [1.000,1.036]   223
+   random        0.156 [0.136,0.175]  1.263 [1.156,1.314]    151.6   0.578 [0.460,0.715]   120
+   dead zone has the lowest median/threshold in 20 of 20 arrays (gap between worst cases +0.046); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold -0.013 [-0.038,+0.012] ; largest ratio -0.040 [-0.071,-0.008]
+   paired weaker minus thinned 50um: median/threshold +0.042 [+0.021,+0.063] ; largest ratio -0.017 [-0.043,+0.010]
+   paired dead zone minus weaker: median/threshold -0.152 [-0.168,-0.137] ; largest ratio -0.182 [-0.193,-0.172]
+  4 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.268 [1.198,1.342]    152.2   1.000 [1.000,1.000]   120
+   dead zone     0.146 [0.064,0.207]  1.087 [1.073,1.178]    130.5   0.376 [0.282,0.470]   120
+   thinned 50um  0.145 [0.085,0.183]  1.239 [1.099,1.694]    148.7   0.567 [0.369,0.857]   120
+   weaker        0.155 [0.117,0.216]  1.229 [1.108,1.394]    147.5   0.539 [0.539,0.539]   120
+   floor         0.155 [0.117,0.216]  1.229 [1.108,1.394]    273.7   1.000 [1.000,1.000]   223
+   random        0.161 [0.100,0.267]  1.256 [1.117,1.555]    150.7   0.598 [0.397,0.849]   120
+   dead zone has the lowest median/threshold in 19 of 20 arrays (gap between worst cases -0.079); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold -0.047 [-0.105,+0.012] ; largest ratio -0.071 [-0.125,-0.018]
+   paired weaker minus thinned 50um: median/threshold -0.054 [-0.134,+0.025] ; largest ratio -0.042 [-0.104,+0.020]
+   paired dead zone minus weaker: median/threshold -0.135 [-0.178,-0.091] ; largest ratio -0.161 [-0.188,-0.135]
+  [cpu 4.8s]
+
+world alpha=3 sigma=0.3: listening radius 39.7 um; dials dead zone 0.03927, thinned 50um 0.8477, weaker 0.1551, floor 6.448, random 0.1545
+  32 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  2.002 [1.934,2.050]    240.2   1.000 [1.000,1.000]   120
+   dead zone     0.155 [0.144,0.166]  1.159 [1.145,1.180]    139.1   0.011 [0.010,0.015]   120
+   thinned 50um  0.155 [0.136,0.168]  1.972 [1.824,2.106]    236.6   0.298 [0.140,0.413]   120
+   weaker        0.150 [0.139,0.167]  1.994 [1.818,2.252]    239.2   0.155 [0.155,0.155]   120
+   floor         0.150 [0.139,0.167]  1.994 [1.818,2.252]   1542.4   1.000 [1.000,1.000]   774
+   random        0.156 [0.134,0.166]  2.025 [1.900,2.204]    243.0   0.265 [0.102,0.483]   120
+   dead zone has the lowest median/threshold in 20 of 20 arrays (gap between worst cases +0.638); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold -0.030 [-0.096,+0.035] ; largest ratio -0.118 [-0.165,-0.071]
+   paired weaker minus thinned 50um: median/threshold +0.018 [-0.058,+0.094] ; largest ratio -0.126 [-0.165,-0.087]
+   paired dead zone minus weaker: median/threshold -0.836 [-0.884,-0.788] ; largest ratio -0.144 [-0.145,-0.143]
+  4 electrodes, 20 fresh arrays: MEDIAN over arrays [min, max]
+   mechanism      kept share        median/threshold     median uV   largest/day-one largest   threshold uV
+   day one       1.000 [1.000,1.000]  1.991 [1.771,2.185]    239.0   1.000 [1.000,1.000]   120
+   dead zone     0.160 [0.127,0.205]  1.170 [1.088,1.249]    140.4   0.013 [0.007,0.041]   120
+   thinned 50um  0.143 [0.118,0.190]  1.953 [1.604,2.315]    234.3   0.221 [0.067,0.640]   120
+   weaker        0.153 [0.113,0.187]  2.008 [1.557,2.625]    241.0   0.155 [0.155,0.155]   120
+   floor         0.153 [0.113,0.187]  2.008 [1.557,2.625]   1553.7   1.000 [1.000,1.000]   774
+   random        0.163 [0.116,0.196]  1.934 [1.550,2.645]    232.1   0.249 [0.120,0.889]   120
+   dead zone has the lowest median/threshold in 20 of 20 arrays (gap between worst cases +0.301); lowest largest spike in 20 of 20
+   paired weaker minus random: median/threshold +0.061 [-0.139,+0.261] ; largest ratio -0.199 [-0.306,-0.093]
+   paired weaker minus thinned 50um: median/threshold +0.071 [-0.113,+0.255] ; largest ratio -0.093 [-0.161,-0.024]
+   paired dead zone minus weaker: median/threshold -0.867 [-1.012,-0.721] ; largest ratio -0.141 [-0.144,-0.137]
+  [cpu 6.5s]

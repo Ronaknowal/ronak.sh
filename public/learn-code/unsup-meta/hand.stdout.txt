@@ -1,0 +1,18 @@
+groups: [0 0 0 1 1 1] centres: [[1.33, 5.0], [8.67, 5.0]]
+groups as classes: spread inside (stain, glaze) [0.333, 6.5], trust [3.0, 0.154], distance to D 108.2, to E 3.8 -> E
+true pots: spread inside (stain, glaze) [27.0, 0.333], trust [0.037, 3.0], distance to D 4.3, to E 75.0 -> D
+copies (stain changed by about 4, glaze wobbles by 0.5): spread inside [16.0, 0.25], trust [0.0625, 4.0], distance to D 6.2, to E 100.0 -> D
+groups as what to ignore: spread between the group averages [13.444, 0.0], trust 1 / (spread + .5) [0.072, 2.0], distance to D 4.6, to E 50.0 -> D
+
+six pieces, three pots: two different 0.8  three different 0.4
+pile of 300 pots x 8 pieces, card of 5: all different 0.971; pairs on the card 10, of which from one pot on average 0.03
+pile of 300 pots x 8 pieces, card of 20: all different 0.567; pairs on the card 190, of which from one pot on average 0.55
+pile of 300 pots x 8 pieces, card of 80: all different 0.000; pairs on the card 3160, of which from one pot on average 9.22
+UMTRA's two cases: 1,200 classes of 20, N = 5: 0.9921;  64 classes of 600, N = 5: 0.8523
+
+TAML: weight, start, loss before (cup, crock), after (cup, crock), average after, Theil index before
+    0  6.000   4.0, 64.0   1.00, 16.00   4.00   0.832
+    3  7.550   12.6, 41.6   3.15, 10.40   4.60   0.161
+  100  8.868   23.7, 26.3   5.92, 6.58   6.06   0.001
+Theil index of a start at -100: 0.0029
+start 9 beats start 6 once the share of crocks passes 0.350
