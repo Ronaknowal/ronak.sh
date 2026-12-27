@@ -1,0 +1,10 @@
+squid: rest -65.00 mV, peak 38.22 mV, width at -20 mV 1.600 ms, Q_Na 1402.6 nC/cm2, C(peak-rest) 103.2, ratio 13.59, efficiency 7.4 %, Na entry while K on 0.92, knee None
+squid18: rest -65.00 mV, peak 26.21 mV, width at -20 mV 0.420 ms, Q_Na 428.3 nC/cm2, C(peak-rest) 91.2, ratio 4.70, efficiency 21.3 %, Na entry while K on 0.80, knee None
+interneuron: rest -64.02 mV, peak 23.50 mV, width at -20 mV 0.580 ms, Q_Na 123.1 nC/cm2, C(peak-rest) 87.5, ratio 1.41, efficiency 71.1 %, Na entry while K on 0.36, knee {'current': 0.16008628758768406, 'voltage': -59.96756490963473}
+threshold (current, charge): [(0.1, 65.151, 6.515), (0.5, 13.28, 6.64), (1.0, 6.922, 6.922), (5.0, 2.352, 11.759), (20.0, 2.241, 44.822), (50.0, 2.241, 112.055)]
+second pulse squid: [(3.0, None), (4.0, None), (5.0, None), (6.0, 26.75), (8.0, 9.75), (10.0, 5.0), (12.0, 3.0), (15.0, 1.5), (20.0, 1.0), (25.0, 1.0), (30.0, 1.25)]
+second pulse squid18: [(3.0, 4.25), (4.0, 2.25), (5.0, 1.5), (6.0, 1.0), (8.0, 1.0), (10.0, 1.0), (12.0, 1.25), (15.0, 1.0), (20.0, 1.25), (25.0, 1.0), (30.0, 1.25)]
+squid onset: steps from rest fire from 6.30 uA/cm2; stepped down from firing at 10 it keeps firing from 6.30
+alpha_m at -40 mV: naive nan, with the limit 1.0
+adaptation at 2 uA/cm2: plain 87.66666666666667 Hz, adapting 59.0 Hz; first intervals adapting: [12.0, 12.59, 13.16, 13.71, 14.21]
+processor time 240.3 s

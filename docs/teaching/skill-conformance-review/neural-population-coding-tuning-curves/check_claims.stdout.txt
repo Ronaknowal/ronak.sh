@@ -1,0 +1,77 @@
+The runs are complete and the data module and printouts are what they give
+  ok    ten final runs on disk
+  ok    results module equals a fresh judge.py run
+  ok    judge.stdout.txt equals a fresh judge.py run
+  ok    one_trial.stdout.txt equals a fresh run
+  ok    the page shows one_trial.py's output verbatim
+
+The drawings' trial is the program's trial
+  ok    TRIAL counts match one_trial.py
+  ok    TRIAL brightest meter answer matches
+  ok    TRIAL vector sum answer matches
+  ok    TRIAL likelihood readout answer matches
+  ok    TRIAL fitted line answer matches
+
+The JavaScript model computes what world.py computes
+  ok    facing directions of an uneven ring agree (1e-6 rad)
+  ok    likelihood peak on the drawings' trial agrees
+  ok    rate agrees
+  ok    one meter's J agrees
+  ok    lab bound (360 directions) within 0.5% of the runs' bound at 32 meters
+
+Numbers typed by hand on the page
+  ok    one meter's J peaks at 64.1 deg (nu 1)
+  ok    peak at 37.0 deg for nu 4
+  ok    peak at 19.1 deg for nu 16
+  ok    one_trial: J = 14.89 and 14.8 deg
+  ok    1/sqrt(3000-1)*sqrt(2/pi) recorded in the runs
+  ok    practice output holds 'P likelihood 6.2  vector sum 93.2'
+  ok    practice output holds 'Q likelihood 10.7  vector sum 10.8'
+  ok    practice output holds 'P likelihood 4.8  vector sum 25.1'
+  ok    practice output holds 'Q likelihood 10.6  vector sum 10.6'
+  ok    practice output holds 'best offset 38.8'
+  ok    practice output holds 'angle 20.3'
+  ok    practice output holds 'angle 25.4'
+  ok    practice output holds '= 0.0178'
+  ok    practice output holds 'J = 64.50'
+  ok    practice output holds '7.13 deg'
+  ok    practice solution prints 'P 6.2° and Q 10.7°'
+  ok    practice solution prints 'P 93.2° and Q 10.8°'
+  ok    practice solution prints 'P 4.8° and Q 10.6°'
+  ok    practice solution prints '25.1° against Q’s 10.6°'
+  ok    practice solution prints '38.8°'
+  ok    practice solution prints '20.3°'
+  ok    practice solution prints '25.4°'
+  ok    practice solution prints '= 0.0178'
+  ok    practice solution prints '64.5 rad⁻²'
+  ok    practice solution prints '7.1°'
+
+Practice answers do not appear outside their solutions
+  ok    '64.5' not in the body
+  ok    '38.8' not in the body
+  ok    '93.2' not in the body
+  ok    '25.4°' not in the body
+  ok    '20.3°' not in the body
+  ok    '0.0178' not in the body
+
+Success lines
+    L1    held
+    L2    held
+    L3    held
+    L4    held
+    L5    held
+    L6    held
+    L7    held
+    L8    held
+    L9    held
+    L10   held
+    L11   held
+    L12   FAILED
+    L12b  held
+    L13   held
+    L14   held
+    L15   FAILED
+    L16   held
+  ok    every line has a result
+
+47 of 47 checks hold

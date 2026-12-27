@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { CeilingFigure, p3, ShanksFigure, TreeFigure } from '../../components/lesson-labs/expdesign-reading-flow/ExpdesignFigures.jsx';
+import { BootstrapFigure, CeilingFigure, p3, PlanFigure, PowerFigure, WeightsFigure, RatsFigure, ShanksFigure, TrapSpaceFigure, TreeFigure, UnitsFigure } from '../../components/lesson-labs/expdesign-reading-flow/ExpdesignFigures.jsx';
 import { NestedLab, PlannerLab, TrapLab } from '../../components/lesson-labs/expdesign-reading-flow/ExpdesignLabs.jsx';
 import { Table } from '../../components/lesson-labs/expdesign-reading-flow/ExpdesignShared.jsx';
 import { results as X } from '../expdesign-results.js';
@@ -88,11 +88,21 @@ export default {
   ['a stimulus or none on each trial, by a coin, within one session', 'the stimulus, per trial', 'the trial, for a claim about this animal; the animal, for a claim about animals', 'spikes in the trial'],
 ]} />
 
+<UnitsFigure />
+
+<Prose>The drawings put four designs side by side. In each, find what the coin touched: the bottle on one cage, the single probe in each rat, one of two shanks in the same rat, one trial in a row of trials. That is the line marked “assigned”; everything listed under “measured” is a reading inside it. The shank row adds a block: both arms sit inside one rat, which section 5 puts to use.</Prose>
+
 <Prose>The last row shows that the question decides too. Randomizing trials makes trials the unit for a statement about the animal recorded; a statement about animals in general still needs several animals. And the third and fourth rows are not rare: of 200 animal studies (2011 to 2016) in which a parent was treated and the offspring measured, Lazic and colleagues found that 22% (95% interval 17 to 29%) replicated the right entity, 46% (38 to 53%) had pseudoreplication, and 32% (26 to 39%) gave too little information to judge [source]. In a survey of 314 papers from five journals, Aarts and colleagues (2014) found that 53% “included this type of data”, several observations from one research object [source, abstract]. Lazic (2010) found in one issue of a neuroscience journal that 12% of papers had pseudoreplication and a further 36% were suspected of it [source, abstract only]. <a href={cells}>Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier</a> meets the same gap in a real paper: twenty-four rats were used, and whether the spread of three counts was over animals or over sessions is not stated.</Prose>
 
 <H2>{"2. Why cells of one rat do not add up"}</H2>
 
-<Prose>Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery. Write the amplitude of cell <em>c</em> in rat <em>j</em> as a level shared by the rat plus the cell’s own departure:</Prose>
+<Prose>Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery.</Prose>
+
+<RatsFigure />
+
+<Prose>In the top row each rat’s cells scatter around that rat’s own average, the short grey bar. The cells of the low coated rat do not scatter on their own: they sit low together because their rat does. The bottom row is what a test that counts cells sees, the same cells in two piles with the rats forgotten, so one low rat becomes many low readings. The model writes the top row down.</Prose>
+
+<Prose>Write the amplitude of cell <em>c</em> in rat <em>j</em> as a level shared by the rat plus the cell’s own departure:</Prose>
 
 <Equation>{'y_{jc} = \\mu + \\Delta_c \\cdot \\text{coated}_j + a_j + e_{jc},'}</Equation>
 
@@ -134,6 +144,10 @@ nothing 'significant' in about 55% of such studies (hand rule)`}</Output>
 <li>the <strong>hierarchical bootstrap</strong> of Saravanan, Berman and Sober (2020): rats are resampled with replacement within each arm, then cells within each chosen rat, and a difference is “significant” when the share of resampled differences at or above zero is below .025 or above .975 [source].</li>
 </ul>
 
+<BootstrapFigure />
+
+<Prose>The drawing follows one draw in one arm. The rats are drawn first, with replacement, so a draw can repeat rat 2 and leave out rat 1; then cells are drawn within each chosen rat. Because the rats are drawn, the spread between rats enters every resampled difference, which is what a bootstrap of cells alone would miss.</Prose>
+
 <Prose>Saravanan and colleagues report that traditional tests on such data can give “a false positive rate of over 45%”, that summarizing each subject first “greatly reduces the statistical power”, and that their bootstrap “keeps the Type-I error rate within the intended bound and retains more statistical power than summarizing methods” [source, abstract]. Their own figure of small numbers of subjects adds a condition: with few subjects, both the bootstrap and the mixed model gave false positives above 5%, the mixed model {'“16 ± 1%”'} with one subject per group [source, running text]. We put that condition to the test.</Prose>
 
 <Table caption="False-positive rate when the coating does nothing, five analyses [ours: 1,000 simulated studies per row]" headings={['rats per arm, cells per rat, ICC', 'cell-level test', 'animal-means test', 'mixed model, normal curve', 'mixed model, t on rats', 'hierarchical bootstrap']} rows={X.F1.map(r => [cellName(r), pc(r.cells_t), pc(r.means_t), pc(r.lmm_z), pc(r.lmm_t), pc(r.hboot)])} limit={18} />
@@ -158,6 +172,10 @@ nothing 'significant' in about 55% of such studies (hand rule)`}</Output>
 
 <Prose>Real recordings rarely give the same number of cells per rat. Then the rat averages are not equally precise, and a mixed model can weight them by their precision where the plain average cannot. We drew between 2 and 80 cells per rat at random and ran the animal-means test and the mixed model on 1,000 studies without and 1,000 with an effect per setting [ours]. The mixed model was read against t with 2<em>n</em><sub>A</sub> − 2 degrees of freedom, the between-animal count, which we chose because the coating is assigned per animal; other approximations of the degrees of freedom exist and were not run.</Prose>
 
+<WeightsFigure />
+
+<Prose>The drawing shows what that weighting does for one arm of four rats. The plain average gives each rat a quarter, the rat with 3 cells as much as the rat with 80. The mixed model gives the rat with 3 cells less, because its average is the least precise; but the rats with 40 and 80 cells get nearly the same share, because each rat’s own level varies however many cells it gives.</Prose>
+
 <Table caption="Unequal cells per rat (2 to 80): false positives and power [ours: 1,000 studies each way]" headings={['rats per arm, ICC', 'cell-level test: false positives', 'animal-means test: false positives, power', 'mixed model, t on rats: false positives, power', 'mixed model minus animal means, power (95% interval)']} rows={F5rows.map(r => [`${r.n_a}, ${String(r.icc).replace('0.', '.')}`, pc(r.size_cells_t), `${pc(r.size_means_t)}, ${p3(r.power_means_t)}`, `${pc(r.size_lmm_t)}, ${p3(r.power_lmm_t)}`, `${iv(r.diff_lmm_t_minus_means_t)} (${settled(r.diff_lmm_t_minus_means_t)})`])} />
 
 <Prose>{f5Lead.length ? <>The mixed model, with between-animal degrees of freedom, led the animal-means test with an interval clear of zero in {f5Lead.length} of {F5rows.length} settings: {f5Lead.map(r => `${r.n_a} rats per arm at ICC ${String(r.icc).replace('0.', '.')} (${iv(r.diff_lmm_t_minus_means_t)})`).join('; ')}, while holding its false-positive rate there at {f5Lead.map(r => pc(r.size_lmm_t)).join(', ')}. In the other settings the difference was not settled. </> : <>The difference was not settled in any setting. </>}This is the one place on the page where the heavier analysis bought something, and only where rats differed little (ICC .05). The weighting gives rats with many cells more say, so one would expect the gain to grow with how unequal the counts are; we did not vary that, so it is an expectation, not a result. The mixed model read against a normal curve was again above 5% (up to {pc(Math.max(...F5rows.map(r => r.size_lmm_z)))}).</Prose>
@@ -173,6 +191,10 @@ nothing 'significant' in about 55% of such studies (hand rule)`}</Output>
 <Equation>{'\\delta = \\frac{\\Delta_c}{\\sqrt{2\\,(\\sigma_A^2 + \\sigma_C^2/n_C)/n_A}},'}</Equation>
 
 <Prose>and power is the chance that it passes the usual line in either direction. The <a href={testing}>hypothesis-testing lesson</a> and <a href={powerLesson}>Power Analysis for Model Evaluation</a> use the normal approximation; with four degrees of freedom that approximation is too kind, so here the exact distribution is used. Let <M>{'n_C'}</M> grow without end and δ rises only to <M>{'\\Delta_c/\\sqrt{2\\sigma_A^2/n_A}'}</M>: <strong>the ceiling</strong>.</Prose>
+
+<PowerFigure power={p3(atCells(3, 20))} />
+
+<Prose>The drawing shows what “power” means here. The grey curve is the t statistic when the coating does nothing; its two small tails past the dashed lines are the 5% of studies that pass by chance. The blue curve is the same statistic with the coating; it sits to the right by about δ, and the shaded part past the line is the power. More cells push the blue curve right, but only up to the ceiling.</Prose>
 
 <CeilingFigure />
 
@@ -198,6 +220,10 @@ nothing 'significant' in about 55% of such studies (hand rule)`}</Output>
 
 <Prose>“Mean amplitude of the recorded cells” sounds like a property of cells. It is also a property of the threshold. <a href={signalling}>Neurons, Synapses &amp; Neural Signaling</a> calls a cell audible when its filtered peak clears a threshold of six times the noise level, the noise level being the median absolute deviation of the filtered trace scaled to a standard deviation (divided by 0.6745). A coating that lowers the noise floor, and changes no cell at all, lets smaller cells cross the threshold. At the club, better flights miss the board less often; darts that would have missed now land near its edge, and the mean distance of the darts on the board gets worse.</Prose>
 
+<TrapSpaceFigure refMean={trapRef.mean.toFixed(1)} nowMean={trapNow.mean.toFixed(1)} />
+
+<Prose>In the drawing no cell moves. With the floor at 12 µV only the cells inside the inner ring clear the threshold; lower the floor to 9 µV and the threshold reaches the dashed ring, and the cells it adds are the far, small ones. The lab puts the same change in numbers.</Prose>
+
 <TrapLab />
 
 <Prose>Lower the floor from 12 to 9 µV and the share of cells detected rises from {p3(trapRef.share)} to {p3(trapNow.share)}, while the mean amplitude of detected cells falls from {trapRef.mean.toFixed(1)} to {trapNow.mean.toFixed(1)} µV [ours, exact for amplitudes spread as a lognormal with median 60 µV, which we chose]. A coating that improves the recording would be reported as shrinking the spikes. The outcome was decided by the arm. Choose outcomes that the arm cannot filter: the count of audible cells per shank at a threshold fixed in µV beforehand, the floor itself, or the amplitude of cells identified before the change, and fix the choice before the data are seen.</Prose>
@@ -213,6 +239,10 @@ nothing 'significant' in about 55% of such studies (hand rule)`}</Output>
 <li>the analysis: the animal-means test or a mixed model read against t on the animals, and what is done if cells per animal are very unequal;</li>
 <li>when collection stops, and which animals may be excluded and why, before any outcome is seen.</li>
 </ul>
+
+<PlanFigure />
+
+<Prose>The timeline puts each of those decisions in its place: the plan is dated first, the coin and the implant follow, and data exist only below the salmon line, from the recording on. The fork at the bottom is the next distinction.</Prose>
 
 <Prose>What follows the plan is <strong>confirmatory</strong>; anything found by looking at the data afterwards is <strong>exploratory</strong>, and is reported as such, as a question for the next study. A recording offers many places to look: 32 channels, several time windows and three outcomes are almost 300 comparisons, and the smallest of 300 p values tells nothing on its own (<a href={multiple}>Multiple Comparisons (Bonferroni, Holm-Bonferroni, Benjamini-Hochberg FDR)</a>). A result that is not significant is not evidence of no effect; how to tell the two apart is the subject of <a href={testing}>Hypothesis Testing &amp; Confidence Intervals</a>, section 5. Button and colleagues (2013) put the cost of small studies in one line: low power “reduces the likelihood that a statistically significant result reflects a true effect”, and the significant results that do appear give “overestimates of effect size” [source, abstract]. How published studies add up into a literature, and what goes missing from it, belongs to <a href={responsible}>Responsible Animal, Human-Tissue and Preclinical Neural Research</a>.</Prose>
 

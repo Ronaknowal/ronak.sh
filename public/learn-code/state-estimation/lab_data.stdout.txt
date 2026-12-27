@@ -1,0 +1,2 @@
+lag lab: neuron 20; error by lag: 0 0.0672, 1 0.0516, 2 0.0475, 3 0.0468, 5 0.0464, 8 0.0463, 12 0.0463, 20 0.0463, all 0.0463
+surprise trace: mean 29.28 before the re-frosting, 40.32 after

@@ -1,0 +1,13 @@
+seed 31 N 32 world 0: vector sum 14.81  vector sum / own peak 8.76  likelihood 7.80  fitted line 7.94   ratio vs/lik 1.899   vector-sum max |bias| 18.05   1/sqrtJ 7.72
+seed 31 N 32 world 1: vector sum 15.23  vector sum / own peak 8.16  likelihood 6.82  fitted line 7.00   ratio vs/lik 2.234   vector-sum max |bias| 21.94   1/sqrtJ 6.72
+seed 31 N 32 world 2: vector sum 12.81  vector sum / own peak 8.41  likelihood 7.37  fitted line 7.59   ratio vs/lik 1.737   vector-sum max |bias| 17.64   1/sqrtJ 7.24
+seed 31 N 128 world 0: vector sum 5.58  vector sum / own peak 4.30  likelihood 3.80  fitted line 3.90   ratio vs/lik 1.470   vector-sum max |bias| 6.72   1/sqrtJ 3.77
+seed 31 N 128 world 1: vector sum 4.34  vector sum / own peak 4.41  likelihood 3.69  fitted line 3.82   ratio vs/lik 1.175   vector-sum max |bias| 3.95   1/sqrtJ 3.66
+seed 31 N 128 world 2: vector sum 6.04  vector sum / own peak 4.38  likelihood 3.76  fitted line 3.89   ratio vs/lik 1.605   vector-sum max |bias| 7.43   1/sqrtJ 3.73
+seed 32 N 32 world 0: vector sum 13.19  vector sum / own peak 8.52  likelihood 7.28  fitted line 7.43   ratio vs/lik 1.812   vector-sum max |bias| 16.17   1/sqrtJ 7.18
+seed 32 N 32 world 1: vector sum 11.28  vector sum / own peak 8.70  likelihood 7.40  fitted line 7.53   ratio vs/lik 1.524   vector-sum max |bias| 13.44   1/sqrtJ 7.26
+seed 32 N 32 world 2: vector sum 9.30  vector sum / own peak 8.28  likelihood 7.11  fitted line 7.22   ratio vs/lik 1.309   vector-sum max |bias| 10.03   1/sqrtJ 7.03
+seed 32 N 128 world 0: vector sum 4.97  vector sum / own peak 4.62  likelihood 3.80  fitted line 3.96   ratio vs/lik 1.308   vector-sum max |bias| 5.17   1/sqrtJ 3.78
+seed 32 N 128 world 1: vector sum 4.50  vector sum / own peak 4.25  likelihood 3.63  fitted line 3.75   ratio vs/lik 1.238   vector-sum max |bias| 3.92   1/sqrtJ 3.61
+seed 32 N 128 world 2: vector sum 4.61  vector sum / own peak 4.57  likelihood 3.81  fitted line 3.93   ratio vs/lik 1.209   vector-sum max |bias| 4.49   1/sqrtJ 3.77
+processor s 5.3

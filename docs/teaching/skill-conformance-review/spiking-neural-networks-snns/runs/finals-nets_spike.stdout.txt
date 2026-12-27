@@ -1,0 +1,13 @@
+SNN (surrogate) spike tau_syn 1.0 tau_m 5.0 lr 0.03 k_psi 1.0 3000 steps
+  world 3001: test accuracy 0.9160, hidden spikes per cell per trial 0.574
+  world 3002: test accuracy 0.9055, hidden spikes per cell per trial 0.685
+  world 3003: test accuracy 0.9255, hidden spikes per cell per trial 0.614
+  world 3004: test accuracy 0.9105, hidden spikes per cell per trial 0.685
+  world 3005: test accuracy 0.9185, hidden spikes per cell per trial 0.570
+  world 3006: test accuracy 0.9010, hidden spikes per cell per trial 0.499
+  world 3007: test accuracy 0.9100, hidden spikes per cell per trial 0.530
+  world 3008: test accuracy 0.9140, hidden spikes per cell per trial 0.756
+  world 3009: test accuracy 0.9145, hidden spikes per cell per trial 0.686
+  world 3010: test accuracy 0.9070, hidden spikes per cell per trial 0.609
+  at dt 0.5 ms: 0.7650 0.7120 0.7665 0.7675 0.7835 0.7380 0.8040 0.7300 0.7290 0.7810
+processor seconds 372.6

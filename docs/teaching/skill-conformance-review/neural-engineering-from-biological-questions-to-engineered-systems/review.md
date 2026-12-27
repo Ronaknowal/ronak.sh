@@ -207,3 +207,125 @@ Independent recheck, 26 December 2026. Review build on port 7710 (`dist-review-n
 - **Browser:** `check_page.mjs` at 390 px with a 32 px root, one call: programs loaded, 161 lab states, 0 new faults, no console error, no overflow; drawing top to end of result 807 px and 791 px of 844 px. I looked at the decade chart, the score boards and the closing-table cards. No regression.
 
 **Not checked:** other browser sizes (not changed and not in scope). Under 1 processor minute used.
+
+## Diagrams added (27 December 2026)
+
+Owner's request: draw the objects the lesson explains, and let the prose walk through each drawing. All new drawings are in `NeuroFigures.jsx`, original SVG on the lesson's own primitives and ink meanings (blue: what travels the chain, a real reply, a rule that walks it; salmon: a faked reply; neutral: the body and measured quantities). Numbers are read from `neuroeng-scales.js` and `neuroeng-results.js`; anatomy says "schematic, not to scale".
+
+- **ArmFigure** (`arm`), §1 after the paragraph that names the five links (audit item 1): schematic cord, arm and forearm muscle; the nerve with links 5 to 1 numbered as on the page; one shock at link 3 and a recording on the muscle; the real reply along the nerve 3 → 2 → 1 (blue, the page's colour for a real reply, not the audit's amber, which this page reserves for the chart); the faked reply as dashed current through the tissue; a cross at link 4, behind the shock; link 2 enlarged as a nerve ending on a muscle fibre. ChainFigure's timeline stays where it was, after the two replies are explained. A walk-through paragraph follows.
+- Extra **WalkFigure** (`walk`), §1 before the clinic lab: one arm with its block at the root, random error left out; a row per shock with the window around each predicted time (1.0 to 5.8 ms, ± 0.45) and the reply; the root's window empty and its faked reply at 0.8 ms; the walk on predicted times names the root, the walk on yes/no names nothing. A walk-through paragraph follows.
+- **SphereFigure** (`sphere`), §4 after "Then five numbers we chose" (audit item 3): the bare 20 µm sphere with its membrane shell, 11.3 pF and an 80 mV swing, Q = C·ΔV = 0.905 pC marked "a floor"; one open channel as a pore through the membrane, 20 pS for 1.0 ms at a 50 mV drive, 1.00 pA, 1.00 fC, about 6,242 ions; openings ≈ 905 marked "a count, not a floor". The next paragraph's first sentence now points at the drawing.
+- **CochleaFigure** (`cochlea`), §6 under the cochlear implant's first paragraph (audit item 2a): the cochlea unrolled base to apex, high to low frequency, an array of contacts (the count drawn is not a device's), one active contact whose field reaches its neighbours; caption with the page's Berg 2019 wording. A walk-through paragraph follows.
+- **SkinStimFigure** (`skinstim`), §6 under muscle stimulation's first paragraph (audit item 2b): a pad on the skin, current fields, motor units of two sizes on thin and thick nerve branches, "which first? still uncertain". One walk-through sentence pair follows.
+- **DbsFigure** (`dbs`), §6 under deep brain stimulation's first paragraph (audit item 2c): a lead with contacts in a nucleus, input and output arrows, the dotted passage through the nucleus and "proposed: it “dissociates inputs and outputs”". One walk-through sentence pair follows.
+
+Prose: walk-through passages after the arm, the walk, the cochlea, the skin and the DBS drawings, and "The rest is arithmetic [ours]; the drawing above holds the sphere and channel parts of it." No number, claim, source mark, condition or link was changed; no practice, result or program output was touched.
+
+Checks on the build `dist-diag-neq` (`scripts/build-one-lesson.mjs`):
+- `check_page.mjs` at 1280/16, 390/32, 768/32 and 390/16: opening state with no fault, 161 lab states with no new fault, no console errors. The first 768/32 run found the DBS "output" label touching the proposal line; both were moved and 768/32 rerun clean. I looked at every new figure at 390/32, 768/32 and 1280/16.
+- `rendered-page.txt`, `rendered-labels.txt` and `rendered-links.json` re-rendered at 1280/16; the page text differs from the old one only by the new captions, keys and walk-through sentences. `check_claims.py`: 121 of 121, including the practice answers against the new labels. The checker was not changed.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Build `dist-drev-neq` (`scripts/build-one-lesson.mjs`, port 7761); read the page in order and looked at all six new figures at 390/32, 768/32 and 1280/16. `git diff` of `neural-engineering-questions.jsx`, `NeuroFigures.jsx` and the rendered evidence: the one changed line, "The rest is arithmetic [ours]", only gained the clause pointing to the drawing; everything else is insertions. No claim, number, condition, source mark, link, practice or program output changed. `check_claims.py`: 121 of 121. No practice answer is visible. Practice 1's answer is link 4 in a *leg* with different numbers, and the WalkFigure shows the method at the root of the arm. Practice 3 already states 905. Practice 4's 7.0 ms is not drawn.
+
+Per figure:
+- **ArmFigure**: the anatomy and logic are right. Links 5 to 1 run in the page's order from the cord. The shock is at link 3, with the recording on the muscle. The real reply runs 3 → 2 → 1 along the nerve, the faked reply runs through the tissue, the block at 4 sits behind the shock, and the link 2 inset shows a nerve ending on a muscle fibre. See change 1.
+- **WalkFigure**: right and clear. The windows are 1.0 to 5.8 ms ± 0.45 (`world`). The root's window is empty and its faked reply falls at 0.8 ms. The verdicts of both walks match section 1's prose.
+- **SphereFigure**: right. It shows 20 µm, 11.3 pF, 80 mV, Q = 0.905 pC "a floor", and 20 pS for 1.0 ms at 50 mV giving 1.00 pA, 1.00 fC and ≈ 6,242 ions. Openings ≈ 905 is marked "a count, not a floor". The heart-cell source and the chosen drive are marked in the caption, and the inward arrow fits a sodium channel.
+- **CochleaFigure**: right. Base is high frequency and apex is low. The active field spans about a third of the array, which matches the Berg 2019 wording. The contact count is disclaimed.
+- **SkinStimFigure**: the content is right, and "still uncertain" is the quoted wording. See change 2.
+- **DbsFigure**: right. The lead ends in the nucleus, with input and output arrows. The dotted passage carries the quoted proposal, and nothing is drawn about what remains after the pulses stop.
+
+Verdict: **REQUIRED CHANGES**:
+1. **ArmFigure**: the part the figure exists to show is too small. Links 3, 2 and 1, the shock, the real-reply arrow and the faked-reply stub all sit in about 50 of the 236 units, while links 5 and 4 take 110. The faked reply is a dotted stub of about 15 px, hard to see at 1280/16 and at 390/32. The labels "2 junction" and "3 forearm" float above and below, nearer each other's node than their own, so the 3/2/1 nodes are hard to assign. Fix: shorten the upper arm and spread links 3, 2 and 1 and the muscle over the right half. Draw the faked reply as a visibly longer dashed arc from the shock through the tissue to the muscle at the recording. Add short leader lines from each "j name" label to its node.
+2. **SkinStimFigure**: no muscle is drawn or named. The "motor units" hang between the skin line and a "nerve" line, so a reader cannot see that the pad's current goes into a muscle or what a unit is. Fix: add a muscle outline (or a shaded band) around the fibres labelled "muscle". Optionally, label one unit "motor unit: nerve branch + its fibres".
+
+Still only in words, not required for this pass:
+- Section 3's central point: look-up can only return a kind written in its records, while a line told "the links lie in order" reaches the unseen block at link 4. A drawing of the records' kinds and a new arm would carry it.
+- Section 3's caution that one cut for all five links cannot keep the muscle's real reply at 1.0 ms and drop a faked one at 0.8 ms, given 0.15 ms of error on each. This calls for a small timeline.
+- "Deeper: a chart that may refuse": the 95% nearest-neighbour distance rule.
+- Section 4's "same event, different size depending on where you stand": an electrode inside the cell reading ~80 mV against one outside reading ~100 µV.
+
+## Diagram changes after the diagram review (27 December 2026)
+
+The two required changes:
+1. **ArmFigure** redrawn. The upper arm is short: root at 30 and the upper-arm link at 58 units. Links 3, 2 and 1 and the muscle now spread over the right half: the forearm link at 110, the junction at 160 and the muscle at 204, with the muscle spindle 150–226. The faked reply is a longer dashed salmon arc from the shock down through the forearm to the muscle beside the recording. Each "j name" label has a leader line to its node. The walk-through now names "the blue arrow" and "the dashed arc".
+2. **SkinStimFigure**: the muscle is drawn as a shaded band labelled "muscle" around the fibres. One large unit is boxed and labelled "motor unit", and the caption says a motor unit is one nerve branch and the fibres it drives. The current fields were reduced to two arcs so that the label stays clear. The walk-through now names the muscle and the boxed unit.
+
+The reviewer's "still only in words" items are now drawn:
+- **LookupFigure** (`lookup`), §3 after the paragraph on the fitted line. The five record kinds (none, 1, 2, 3, 5) with a dashed "4" that no record holds, and "look-up has no 4 to give". Below, the fitted line with the record kinds on it, and the new arm at 4 on the line between 3 and 5. The axis note reads "6: nothing blocked", the page's coding; practice 4's answer is not shown. One walk-through paragraph follows.
+- **CutFigure** (`cut`), §3 after the caution about one cut. The faked replies at 0.8 ms and the muscle's real replies at 1.0 ms as two overlapping spreads of 0.15 ms, one cut between them, and the shaded parts it keeps wrongly or drops wrongly.
+- **RefuseFigure** (`refuse`), in "Deeper: a chart that may refuse". Records drawn in two dimensions (the caption says they have more), one nearest-neighbour pair joined, and the radius r set so that 95 % of records lie closer to their nearest neighbour. A familiar arm with a record within r is answered; a new kind with none within r is refused.
+- **InsideOutsideFigure** (`insideout`), §4 after "say where you measured". One electrode inside a cell (about 80 mV, the page's chosen swing) and one outside it (about 116 µV, the measured peak-to-peak), each trace with its own scale bar. One walk-through sentence follows.
+
+Checks on the build `dist-diag-multi`:
+- `check_page.mjs` at 1280/16, 390/32, 390/16 and 768/32: no fault in the opening state, 161 lab states with no new fault, no console errors. A first 768/32 run found the look-up drawing's axis note outside the drawing; the drawing was made taller and 768/32 was rerun clean. 390/32 and 390/16 ran on the build before two caption-only edits (a "1.0" in the cut caption and that height change); 1280/16 and 768/32 ran on the final build.
+- I looked at the changed and new figures at 390/32, 768/32 and 1280/16.
+- `rendered-page.txt`, `rendered-labels.txt` and `rendered-links.json` were re-rendered at 1280/16. `check_claims.py`: 121 of 121, including the practice answers against the new labels. The checker was not changed.
+
+## Diagram recheck (27 December 2026)
+
+Same reviewer. Build `dist-drev-neq`, port 7761. `check_page.mjs` at 390/32, 390/16, 768/32 and 1280/16 (text) on the final build, which closes the gap noted above: no fault in the opening state, 161 lab states with no new fault at each size, no console errors.
+
+Page text and labels were rendered fresh at 1280/16. They are identical to `rendered-page.txt` and `rendered-labels.txt`. `check_claims.py`, run against the fresh files through a wrapper that redirects its two reads (the checker itself is unchanged): 121 of 121.
+
+Both required changes are done:
+1. **ArmFigure** is now readable at every size. Links 3, 2 and 1 are spread out, each label has a leader line, and the faked reply is a visible dashed arc to the muscle.
+2. **SkinStimFigure** now draws a muscle band labelled "muscle", and a boxed motor unit with its caption.
+
+New figures:
+- **InsideOutsideFigure**: right.
+  - About 80 mV inside [choice] and about 116 µV outside [source], each trace with its own scale bar and each trace's amplitude matching its bar.
+  - The outside spike is drawn negative-first.
+- **CutFigure**: right. Two spreads at 0.8 and 1.0 ms with σ 0.15 ms and a cut at 0.9 ms. The shading marks the faked replies kept and the real ones dropped.
+- **LookupFigure**: the top half is right. See change 2 for the line.
+- **RefuseFigure**: wrong geometry. See change 1.
+
+Verdict: **REQUIRED CHANGES**:
+1. **RefuseFigure** contradicts its own rule.
+   - r is drawn as 16 units. The fourteen drawn records' nearest-neighbour distances are 14.4–18.4, and ten of the fourteen exceed 16. So r is not the distance that 95 % of records lie within.
+   - The joined pair, (120,34)–(132,48) at 18.4, is visibly longer than r.
+   - The "familiar" arm at (100,64) has its nearest record at 17.1, outside its ring. So the drawing shows no record within r, under the label "a record within r → answer".
+   - Fix: make r about 19, just above the largest nearest-neighbour distance, or tighten the clusters. Move the familiar arm so that a record lies clearly inside its ring, e.g. at (108,62), which is 8.9 from (116,58). Keep the new kind's ring empty.
+2. **LookupFigure**: the fitted line has no input.
+   - The page fits the line "from that count", the number of links answering late, "to the number of the blocked link". The drawing puts the blocked link on the horizontal axis and gives the vertical position no meaning.
+   - Fix: give the line its input. Use a vertical axis "links answering late (count)", 0–5, with each record kind at (count j − 1, link j) and nothing blocked at (5, 6). Then the new arm with 3 late lands at 4, as the prose sentence says ("three links answering late and two not means the fourth").
+3. **CutFigure and RefuseFigure**: no sentence walks through them.
+   - Fix: add one sentence each, by their labels. For example: "the shaded parts are the faked replies the cut keeps and the real ones it drops". And: "the familiar arm has a record inside its ring and is answered; the new kind has none and is refused".
+   - Re-run `check_claims.py`.
+
+Nothing else the lesson explains is left only in words.
+
+## Diagram changes after the diagram recheck (27 December 2026)
+
+1. **RefuseFigure.**
+   - r is now 19 units, above the largest drawn nearest-neighbour distance (18.4, the joined pair). So the joined pair now lies within r.
+   - The familiar arm moved to (108,62). Its nearest record, (116,58), is 8.9 away, inside its ring. The new kind's ring at (196,112) stays empty.
+   - The two rule lines moved down to make room. Height went from 160 to 168.
+2. **LookupFigure, bottom panel.**
+   - The vertical axis is now "links answering late", marked 0 and 5. Each record kind sits at (count j − 1, link j), with nothing blocked at (5, 6).
+   - The hollow point is labelled "3 late → link 4". The aria description and the caption now say the line is fed the number of links answering late.
+   - The walk-through paragraph now says that a new arm with three links late lands at the fourth.
+3. **Walk-through sentences.**
+   - After CutFigure: "In the drawing the shaded parts are the faked replies the cut keeps and the real ones it drops; moving the cut only trades one for the other."
+   - After RefuseFigure: "In the drawing the familiar arm has a record inside its ring and is answered; the new kind has none inside its ring and is refused."
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 161 lab states with 0 new faults at each size; no console errors.
+- check_claims.py on freshly rendered text: 121 of 121.
+- integrate touch done.
+
+## Diagram recheck 2 (27 December 2026)
+
+Same reviewer. Build `dist-drev-neq`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 161 lab states with no new fault, no errors. `check_claims.py` on text and labels rendered fresh at 1280/16, read through the redirect wrapper: 121 of 121. The lesson diff is still insertions only, plus the one "The rest is arithmetic" clause.
+
+1. **RefuseFigure**: fixed. r is now 19, above every drawn nearest-neighbour distance (the largest is 18.4), so the joined pair lies within r. The familiar arm at (108,62) has (116,58) at 8.9, and a second record, inside its ring. The new kind's ring is empty.
+2. **LookupFigure**: fixed. The vertical axis reads "links answering late", 0 and 5. The kinds sit at (j − 1, j), and the hollow point is labelled "3 late → link 4". The caption and the walk-through now say what the line is fed.
+3. **Walk-through sentences**: present after CutFigure and after RefuseFigure.
+
+No regression in the other figures at 390/32 or 768/32.
+
+Verdict: **ACCEPT**.

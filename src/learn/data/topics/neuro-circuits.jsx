@@ -2,7 +2,7 @@ import { Prose, H2, H3 } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { ClaimFigure, ElectrodeFigure, JarBars, JarFigure, ohms, RangeChart, RowSideFigure, SpectrumFigure, SquaresFigure, StepFigure } from '../../components/lesson-labs/neurocircuits-reading-flow/NcxFigures.jsx';
+import { ClaimFigure, ElectrodeFigure, JarBars, JarFigure, ohms, PairFigure, RangeChart, RealPartFigure, RowSideFigure, SetupFigure, SpectrumFigure, SquaresFigure, StepFigure, TipFigure } from '../../components/lesson-labs/neurocircuits-reading-flow/NcxFigures.jsx';
 import { BudgetLab, ImpedanceLab } from '../../components/lesson-labs/neurocircuits-reading-flow/NcxLabs.jsx';
 import { Table } from '../../components/lesson-labs/neurocircuits-reading-flow/NcxShared.jsx';
 import { budget, byhand, claims, electrode, grid, jar, scalp, share, thermal } from '../neuro-circuits-results.js';
@@ -101,6 +101,10 @@ const lessonDefinition = {
 
 <Prose>Her degrees now become volts. Four rules carry almost every calculation in this field, and all four can be done on paper. A <strong>voltage</strong> (unit volt, V) is always a difference between two places, as a temperature rise is; a recording is the voltage between an electrode and a second, reference electrode. A <strong>current</strong> (ampere, A) is charge flowing per second. A <strong>resistance</strong> (ohm, Ω) says how much voltage it takes to push a current through something.</Prose>
 
+<SetupFigure />
+
+<Prose>Follow the drawing from the tissue to the computer. The recording is the voltage between the electrode and the reference. Four things reach it: the spike of the cell beside the tip and the hash of all the others, both in the tissue; the electrode’s own noise; and the amplifier’s noise, added in the headstage. The rest of the page weighs them against one another, and the four rules below are all it takes.</Prose>
+
 <H3>{"Ohm’s law, and the prefixes"}</H3>
 
 <Equation>{"V = I \\times R, \\qquad P = V \\times I"}</Equation>
@@ -178,9 +182,13 @@ const lessonDefinition = {
 
 <Prose>The microvolts of section 3 have to get from the tissue into a wire, and what stands in between is not a wire. Where metal meets salt water, charge cannot simply cross. It piles up on both sides of the surface, which makes the surface behave almost like a capacitor, and a little of it does cross, which is a leak beside that capacitor. Before the surface, the current has to squeeze through the liquid around the tip, which is a plain resistance. So an electrode is three parts, and unlike Ines’s glass, it changes with frequency.</Prose>
 
+<TipFigure />
+
+<Prose>Look at the tip first. The insulation leaves only the very end of the wire bare. Current from the neuron crosses the liquid around the tip, then meets the double layer on the metal, where most of the charge is stored and a little crosses. Each of those becomes one part of the circuit below.</Prose>
+
 <ElectrodeFigure />
 
-<Prose>The drawing shows them in order. From the tissue the path runs through the <strong>series resistance</strong> <M>{"R_s"}</M>, then through the <strong>almost-capacitor</strong> with the <strong>leak</strong> <M>{"R_{ct}"}</M> side by side with it, and arrives at the amplifier’s input. From there the input’s 12 pF lead to the reference. This is section 2’s row: the electrode is the first thing in it, the input’s capacitance the second.</Prose>
+<Prose>The circuit shows them in order. From the tissue the path runs through the <strong>series resistance</strong> <M>{"R_s"}</M>, then through the <strong>almost-capacitor</strong> with the <strong>leak</strong> <M>{"R_{ct}"}</M> side by side with it, and arrives at the amplifier’s input. From there the input’s 12 pF lead to the reference. This is section 2’s row: the electrode is the first thing in it, the input’s capacitance the second.</Prose>
 
 <Prose>Why “almost”? An ideal capacitor’s impedance falls in proportion to 1/<M>{"f"}</M>. A real electrode surface falls a little more slowly, as 1/<M>{"f^{\\,n}"}</M> with an exponent <M>{"n"}</M> just under 1. On paper with logarithmic axes that is a straight line of slope −<M>{"n"}</M>. One paper that fitted this circuit to its electrodes reports <M>{"n"}</M> between 1 and 0.88 and leaks of 0.7 and 0.98 MΩ on flexible sites against 97 MΩ on a rigid one [source: measured, in salt solution, on sites reading 44 to 67 kΩ at 1 kHz, under a 500 mV bias]. We know of no such fit for a 1.2 MΩ wire or a 5 MΩ tip, so wherever this page puts those exponents and leaks on larger electrodes, that is a [choice], and we widen it: <M>{"n"}</M> from 0.80 to 1, leaks from 12 MΩ to none. The source fits two such stages in a row; we use one.</Prose>
 
@@ -262,6 +270,10 @@ const lessonDefinition = {
 <Table caption={`The same electrodes, 1–300 Hz [ours]. The 1 kHz rule gives ${d2(thermal.rule.low)} for every cell.`} headings={['exponent n', ...LEAK_NAMES.map(([, name]) => name)]} rows={thermalRows('low')} />
 
 <Prose>Now the rule is too <em>small</em>, by a factor of {down(1 / low.ruleOverLeak.high, 1)} to {up(1 / low.ruleOverLeak.low, 1)}, for every electrode with a leak, and for those without one up to <M>{"n"}</M> = 0.95. Only one corner goes the other way: an ideal capacitor with no leak (<M>{"n"}</M> = 1) makes just the noise of its 50 kΩ series resistance, {d2(cellOf('low', '1.00', 'none'))} µV, and there the rule is {up(low.ruleOverNoLeak.high, 1)} times too large. No fit we read has that corner; every one has a leak. Notice also that the narrow band is not quieter than the wide one. The real part of the impedance climbs as the frequency falls, and takes back what the narrower band gave.</Prose>
+
+<RealPartFigure />
+
+<Prose>The drawing shows why the rule errs both ways. The rule is the flat line at the electrode’s size at one frequency. The noise follows the dashed real part, which lies under that line across the spike band and climbs over it in the slow band.</Prose>
 
 <Prose>Which unknown matters most? Starting from <M>{"n"}</M> = 0.90 with a 100 MΩ leak ({d2(thermal.oneAtATime.base)} µV in the 300–5000 Hz band), one change at a time:</Prose>
 
@@ -364,6 +376,10 @@ const lessonDefinition = {
 <Equation>{"\\frac{V_{\\text{diff}}}{V_{\\text{cm}}} \\approx \\frac{|\\Delta Z|}{|Z_{\\text{in}}|}"}</Equation>
 
 <Prose>This holds when both electrodes are small beside the input impedance, and when “input impedance” means from each input to the reference, which a specification does not always mean. We call two such electrodes <strong>an unequal pair</strong>.</Prose>
+
+<PairFigure />
+
+<Prose>In the drawing the mains reaches both electrodes alike. Each electrode and its input form a divider; with Z + ΔZ on one side the two inputs receive slightly different shares, and the amplifier, which subtracts them, passes the difference into the recording.</Prose>
 
 <Table caption="An unequal pair against an input impedance of 10 MΩ, the document’s stated minimum [ours]" headings={['difference between the two electrodes', 'the pair lets through what an amplifier of this rejection would', 'left in the recording per volt of common voltage']}
   rows={scalp.pairs.slice(1).map(p => [ohms(p.difference), `${d1(p.dB)} dB`, `${p.uVperVolt.toFixed(0)} µV`])} />

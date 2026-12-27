@@ -32,6 +32,10 @@ One more thing about the thermometer: it lags. After a sudden change it has cove
 
 Her degrees now become volts. Four rules carry almost every calculation in this field, and all four can be done on paper. A voltage (unit volt, V) is always a difference between two places, as a temperature rise is; a recording is the voltage between an electrode and a second, reference electrode. A current (ampere, A) is charge flowing per second. A resistance (ohm, Ω) says how much voltage it takes to push a current through something.
 
+Schematic, not to scale. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.
+
+Follow the drawing from the tissue to the computer. The recording is the voltage between the electrode and the reference. Four things reach it: the spike of the cell beside the tip and the hash of all the others, both in the tissue; the electrode’s own noise; and the amplifier’s noise, added in the headstage. The rest of the page weighs them against one another, and the four rules below are all it takes.
+
 Ohm’s law, and the prefixes
 V=I×R,P=V×I
 
@@ -184,7 +188,11 @@ R.m.s. needs one sentence. A noise has no single height; its root-mean-square va
 
 The microvolts of section 3 have to get from the tissue into a wire, and what stands in between is not a wire. Where metal meets salt water, charge cannot simply cross. It piles up on both sides of the surface, which makes the surface behave almost like a capacitor, and a little of it does cross, which is a leak beside that capacitor. Before the surface, the current has to squeeze through the liquid around the tip, which is a plain resistance. So an electrode is three parts, and unlike Ines’s glass, it changes with frequency.
 
-The drawing shows them in order. From the tissue the path runs through the series resistance R
+Schematic, not to scale. Only the bare end of the wire touches the liquid. Each labelled part becomes one piece of the circuit drawn next, in the same order: liquid, then the surface with its leak, then the input.
+
+Look at the tip first. The insulation leaves only the very end of the wire bare. Current from the neuron crosses the liquid around the tip, then meets the double layer on the metal, where most of the charge is stored and a little crosses. Each of those becomes one part of the circuit below.
+
+The circuit shows them in order. From the tissue the path runs through the series resistance R
 s
 	​
 
@@ -501,6 +509,14 @@ exponent n	no leak	1000 MΩ	100 MΩ	12 MΩ
 
 Now the rule is too small, by a factor of 1.7 to 2.3, for every electrode with a leak, and for those without one up to n = 0.95. Only one corner goes the other way: an ideal capacitor with no leak (n = 1) makes just the noise of its 50 kΩ series resistance, 0.51 µV, and there the rule is 4.9 times too large. No fit we read has that corner; every one has a leak. Notice also that the narrow band is not quieter than the wide one. The real part of the impedance climbs as the frequency falls, and takes back what the narrower band gave.
 
+the electrode’s size
+its real part: what makes thermal noise
+the 1 kHz rule: its size at 1 kHz, flat
+
+The central electrode of the one-at-a-time table, with its leak [choice]. The rule draws a flat line at the electrode’s size at one frequency. The noise follows the dashed real part instead: under the line across the spike band, above it in the slow band.
+
+The drawing shows why the rule errs both ways. The rule is the flat line at the electrode’s size at one frequency. The noise follows the dashed real part, which lies under that line across the spike band and climbs over it in the slow band.
+
 Which unknown matters most? Starting from n = 0.90 with a 100 MΩ leak (3.73 µV in the 300–5000 Hz band), one change at a time:
 
 One change at a time to an electrode reading 1.2 MΩ at 1 kHz: thermal noise in 300–5000 Hz [ours]
@@ -766,6 +782,10 @@ in
 
 
 This holds when both electrodes are small beside the input impedance, and when “input impedance” means from each input to the reference, which a specification does not always mean. We call two such electrodes an unequal pair.
+
+Schematic. Each electrode and its input form a divider, the row of section 2. Equal electrodes give equal shares and the subtraction removes the common voltage; an unequal pair gives unequal shares, and their difference is what stays in the recording.
+
+In the drawing the mains reaches both electrodes alike. Each electrode and its input form a divider; with Z + ΔZ on one side the two inputs receive slightly different shares, and the amplifier, which subtracts them, passes the difference into the recording.
 
 An unequal pair against an input impedance of 10 MΩ, the document’s stated minimum [ours]
 difference between the two electrodes	the pair lets through what an amplifier of this rejection would	left in the recording per volt of common voltage

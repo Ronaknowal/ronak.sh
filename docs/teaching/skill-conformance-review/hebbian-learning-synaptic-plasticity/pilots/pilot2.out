@@ -1,0 +1,22 @@
+(a) e1(C) groups [0.42, 0.271, 0.002, -0.0] eigs [3.295 1.915 1.204]
+    multiplicative (Oja, centred): [0.418, 0.275, 0.027, -0.001] cos e1 0.9992
+    subtractive (sum fixed, bounds 0..0.75, sum 3): [0.747, 0.002, 0.004, 0.0] cos e1 0.842
+(b) n, best eta (tuning seeds 101-110), median angle: Oja | counted rule (seeds 201-220)
+    n=   50 eta=0.01 tune=[np.float64(36.6), np.float64(35.7), np.float64(33.1), np.float64(26.3), np.float64(19.1), np.float64(23.9), np.float64(46.3), np.float64(90.0)]  Oja  17.86  counted  17.90  Oja worse in 10/20
+    n=  200 eta=0.01 tune=[np.float64(35.1), np.float64(31.6), np.float64(21.3), np.float64(17.6), np.float64(16.7), np.float64(20.0), np.float64(90.0), np.float64(90.0)]  Oja  16.72  counted   8.69  Oja worse in 18/20
+    n= 1000 eta=0.003 tune=[np.float64(28.8), np.float64(18.4), np.float64(11.1), np.float64(7.9), np.float64(10.8), np.float64(20.4), np.float64(90.0), np.float64(90.0)]  Oja   8.57  counted   3.17  Oja worse in 19/20
+    n= 5000 eta=0.001 tune=[np.float64(11.8), np.float64(5.2), np.float64(3.5), np.float64(6.3), np.float64(12.5), np.float64(22.8), np.float64(90.0), np.float64(90.0)]  Oja   4.03  counted   1.57  Oja worse in 19/20
+(c) responses to the 4 songs and selectivity (1 = answers one song only, 0 = all equal)
+    BCM seed 1 (array([0.66, 0.62, 0.52, 3.66]), 0.836) theta 3.7
+    BCM seed 2 (array([0.47, 0.47, 3.28, 0.47]), 0.857) theta 3.55
+    BCM seed 3 (array([0.6 , 0.6 , 0.5 , 3.43]), 0.835) theta 3.09
+    BCM seed 4 (array([0.49, 0.49, 0.49, 3.43]), 0.857) theta 3.98
+    BCM seed 5 (array([0.71, 0.72, 3.81, 0.55]), 0.827) theta 3.12
+    imprint of song 0 (weights = one bar of it, no learning) (array([63.07, 28.28, 34.74, 38.18]), 0.465)
+    imprint of song 1 (weights = one bar of it, no learning) (array([27.93, 65.01, 38.96, 35.61]), 0.474)
+    imprint of song 2 (weights = one bar of it, no learning) (array([34.29, 39.51, 65.06, 17.62]), 0.532)
+    imprint of song 3 (weights = one bar of it, no learning) (array([35.37, 32.54, 20.67, 60.99]), 0.516)
+    BCM with fixed threshold 2.0 max weight 0.00015415050839046073 (array([0., 0., 0., 0.]), 0.0)
+    BCM with fixed threshold 4.0 max weight 6.653431468482043e-07 (array([0., 0., 0., 0.]), 0.0)
+    Oja raw (array([5.94, 6.65, 6.5 , 5.96]), 0.077)
+cpu s 12.3

@@ -9,7 +9,7 @@ model hull, 1:20
 
 The grip of the paint on the water is the same on every square metre, whatever the size. The wave the bow pushes up grows with the hull, by a scaling rule that boatbuilders know. And a model built from another yard’s plans follows that yard’s rule, not this one. A single model in a single tank cannot tell these three apart. Two models of different size can tell “the same” from “scaled”, and a model from the other yard tells this yard’s rule from theirs. When the real boat can be tried on real water, that beats every model. (The tank is an analogy; it carries no numbers.)
 
-A mouse is a model hull. It is small, it is a rodent, and some of what it does is the same as in any mammal. Here is the question of this lesson, in the form an engineer meets it. A small device catches a stumble in mice: it senses the slip and stimulates the leg muscle before the mouse’s own fastest reflex would. How fast must it be in a 70 kg mammal, and which numbers from the mouse can be carried there, and how? We answer for a 70 kg mammal by published scaling rules. For a person, the step that settles it is to measure people, as the lesson Functional Neuroanatomy did when it timed a route through the body of healthy volunteers.
+A mouse is a model hull. It is small, it is a rodent, and some of what it does is the same as in any mammal. Here is the question of this lesson, in the form an engineer meets it. A small device catches a stumble in mice: it senses the slip and stimulates the leg muscle before the mouse’s own fastest reflex would. How fast must it be in a 70 kg mammal, and which numbers from the mouse can be carried there, and how? We answer for a 70 kg mammal by published scaling rules. For a person, the step that settles it is to measure people, as Functional Neuroanatomy did when it used published timings of a route through the bodies of healthy volunteers.
 
 The answer, in short. First ask whether the quantity can be measured in people without harm, because what is peculiar to people cannot be learned from any other species. Otherwise, carry a number by its kind. Some quantities are the same in every mammal; some are set by size and carry by a rule; some are set by lineage, so that the rule of one group of species misleads another. The device replaces only part of the reflex: that part takes 3.05 ms at 25 g and 20.26 ms at 70 kg by the published rules, a factor of 6.64, where the whole reflex grows by a factor of 5.07. Simple rivals win more often than one might hope. On our simulated bench, carrying the number of the measured species nearest in size, scaled by a fixed textbook exponent, is within a few hundredths of the best fitted rule on quantities set by size. For a quantity that is the same everywhere, the plain average of the measured species is the best animal rule at every scatter we tried (×1.10 at ζ = 0.05, against ×1.13 for carrying the mouse’s number without change), and at the smallest scatter it even beats one measurement of the person. Carrying the mouse’s number is off by a factor of about 7.27 for a quantity set by size. And where species scatter widely around any rule, the fixed exponent carried from a relative shows no settled difference from the best fitted rule. The convenient pair of species, a mouse and a rat, gives a line that swings wildly at a large body.
 
@@ -47,14 +47,79 @@ human tissue	86 billion	−	−	−	“High relevance to disease”
 macaque	6.4 billion	+	+	−	“~92% genetic conservation to humans”
 mouse	70 million	+	+++	−	“Highly established protocols”
 zebrafish	10 million	++	+++	++	“transparent in the embryonic and larval stages”
+worm (C. elegans)
+302 or 385 · all wiring traced
+fly
+~100,000 · wiring of a reflex
+zebrafish, larva
+10 million · see-through larva
+mouse
+70 million · cell-type tools
+macaque
+6.4 billion · skilled arm use
+human tissue
+86 billion · human cells
+Not to scale. Counts are of neurons in the adult [source, as above; for the zebrafish the adult count, though the larva is the one that is transparent; for human tissue the count of the whole brain the tissue comes from]. The second phrase is what the paragraph below asks of each.
 
-So the question decides the model. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can ask. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.
+So the question decides the model, and the drawing pairs each one with its question. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can ask. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.
 
 Choosing a model is also an ethical choice. The United Kingdom’s national organisation for the 3Rs states three principles: replacement, “avoiding or replacing the use of animals”; reduction, “minimising the number of animals used”; and refinement, “minimising the pain, suffering, distress or lasting harm” [source: NC3Rs, the 3Rs page, read 27 December 2026, which also gives updated wordings]. A question that can be answered by measuring people, by tissue in a dish, or by fewer animals of a better-chosen species should be answered that way. The rules and their reasoning are the subject of Responsible Animal, Human-Tissue and Preclinical Neural Research; this page uses only the three words.
 
 2. One reflex, many sizes: what is set by size
 
 More and Donelan (2018) asked how the fastest reflex of a leg, the stretch reflex of a calf muscle, scales with body size across land mammals from shrews to elephants. They split it into six parts, from the stretch to the muscle’s peak force, and gave each part as a × Mb milliseconds, with M the body mass in kilograms [source: their Table 1, read on the page image]. Three parts they treated, in their word “preliminarily”, as the same at every size: sensing 0.6 ms, the synapse in the spinal cord 0.7 ms and the junction between nerve and muscle 0.9 ms. Three grow with size: nerve conduction 5.3 M0.30, the muscle’s electromechanical delay 4.3 M0.21, and force generation 17.6 M0.20.
+
+spinal
+cord
+calf muscle
+1 spindle
+2 sensory fibre
+2 motor axon
+3 synapse
+4 junction
+5
+6
+device
+part
+25 g
+70 kg
+power
+device replaces
+3.05
+20.26
+1 sensing
+0.60
+0.60
+0
+2 conduction
+1.75
+18.96
+0.30
+3 synapse
+0.70
+0.70
+0
+still waits for
+11.30
+52.56
+4 junction
+0.90
+0.90
+0
+5 muscle delay
+1.98
+10.49
+0.21
+6 force
+8.42
+41.17
+0.20
+whole reflex (ms)
+14.35
+72.82
+Schematic, not to scale. The numbers 1 to 6 follow the signal in the paper’s order: from the spindle in the muscle up the sensory fibre (2), across the synapse in the spinal cord (3), down the motor axon (2 again) to the junction (4), and into the muscle (5) until it pulls (6). Times in ms by More and Donelan’s rules [source; ours: the arithmetic]; the last column is the exponent b of body mass M in each part’s rule, and 0 means the same at every size. The device (violet) senses the stumble and stimulates the motor nerve near the muscle, so it takes the place of parts 1 to 3 and still waits for 4 to 6.
+
+Follow the numbers in the drawing: the stretch is sensed in the spindle (1), the signal runs up the sensory fibre (2), crosses one synapse in the spinal cord (3), runs back down the motor axon (2 again), crosses the junction (4), and the muscle takes time to start (5) and to build its force (6). The table under the loop gives each part at the two sizes of this lesson; parts 2, 5 and 6 are the ones that grow.
 
 Why does nerve conduction grow? The authors had found in a previous study that the speed of the fastest nerve fibres “remains nearly constant across the full size range” of land mammals, so the time grows with the length of the fibre, and a larger animal has longer legs [source: More and Donelan, 2018, on their 2010 work]. Speed in a fibre is set by its diameter and its myelin, the subject of Neural Cell Biology. Summed, their rules give a shrew-sized mammal of 5 g a reflex of 10.8 ms and an elephant-sized one of 5000 kg 192.8 ms [ours, on their table]; their own words are “just 10 ms” and “about 180 ms”.
 
@@ -381,6 +446,22 @@ End of the deeper part.
 6. Dish, animal, person: the preparation shift
 
 Measuring people is not always possible, but human tissue is sometimes available: pieces of cortex removed in surgery can be kept alive in a dish for hours. Such tissue carries the person’s own departure from every animal rule, which no animal can. It brings another problem: a dish is not a body. Temperature, the missing blood supply and the cut itself can shift what is measured. Call that the preparation shift. Where the same quantity can be measured in an animal both in its body and in a dish, the animal’s shift can be subtracted from the human dish value.
+
+mouse
+person
+in the body
+in the body
+own departure
+slice
+surgery
+in a dish
+in a dish
+shift: measured
+shift: assumed
+the mouse’s
+The mouse can be measured in both places, so its preparation shift is known. The person can be measured only in the dish; the value wanted is the body’s. The correction subtracts the mouse’s shift from the person’s dish value, which is right only if the two share the shift. The four places are the four points of the next drawing.
+
+The second drawing puts the same four places on one scale: the mouse’s body and dish on the left, the person’s dish and the estimate made from it on the right, beside the person’s true value.
 
 log of the quantity
 mouse

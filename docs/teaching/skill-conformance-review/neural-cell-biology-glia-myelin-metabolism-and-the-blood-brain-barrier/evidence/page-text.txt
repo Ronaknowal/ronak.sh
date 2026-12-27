@@ -17,6 +17,10 @@ Astrocytes stand between neurons and blood vessels. A review describes how they 
 The cells of the vessel wall. The smallest blood vessels of the brain are lined by endothelial cells joined by tight seams, with further cells called pericytes wrapped around them. Together with the astrocytes’ end-feet they form the blood-brain barrier. Section 4.
 Microglia are the tissue’s own guard cells. They react within minutes to an injury, and astrocytes follow. Section 5.
 
+The drawing puts the four in one neighbourhood. Follow the amber tags from the top: the oligodendrocyte’s wrapping hands over the speed, the end-foot on the capillary wall the share, the blood in the capillary the heat, and the microglia beside the electrode the count.
+
+Schematic, not to scale. In amber, the number each job hands an engineer. Oligodendrocytes in the brain and spinal cord, and Schwann cells in the nerves of the arm and leg (the strip below the dashed line), wrap axons in myelin and set the speed. Astrocytes and the vessels supply the tissue’s power, and the blood carries its heat away. The vessel wall, with the pericytes and the astrocytes’ end-feet, decides what share of a substance in the blood gets through. Microglia gather around an electrode, and what the tissue does there affects how many cells a recording still hears.
+
 The simplest picture an engineer can hold of all this is that tissue is uniform passive material: salty jelly with a resistance and a heat conductivity, and nothing in it that answers back. We call this the no-cells picture. It takes a different form for each number, and each form gets its own name below, after what it computes. The lesson is not that the picture is wrong. It is that each form has a range where it is good enough, and that the range can be stated.
 
 2. Speed: a hop takes a time
@@ -33,6 +37,9 @@ v
 L
 	​
 
+Schematic. Above, one wrapped axon from the side: each Schwann cell is one internode, and the middle one is cut away at its left end to show the turns of membrane. The event is rebuilt at each bare node and spreads passively under the sheath to the next, so one hop covers the spacing L in the time L ÷ v. The spacings 302.7 to 479 µm are those of the table below [source: measured]. Below, the same fibre cut across, with the sheath ratio drawn at the fibre model’s 0.62 [choice]; the review gives 0.6 to 0.7 [source]. Internode length is not drawn to scale against diameter: drawn to scale, an internode of 479 µm around an axon of 2.6 µm (the fibre model’s size) would be about 180 times as long as the axon is wide [ours].
+
+In the drawing, start at node n: the event is rebuilt there (amber tick), spreads under the sheath along the dashed arrow, and is rebuilt at node n+1. That is one hop, and the arrow beneath it measures L.
 
 A micrometre divided by a metre per second is a microsecond, so spacing in µm over speed in m/s gives the time in µs directly. In the brook this is the stepping stones: stones 0.8 m apart at 0.8 s a hop are a crossing at 1.00 m/s, and the same hops on stones 0.4 m apart are 0.50 m/s [choice].
 
@@ -53,7 +60,7 @@ The second row matters as much. At 3 weeks the two mouse lines with short intern
 
 Who sets it
 
-The wrapping cells do. A Schwann cell’s length is the spacing; the number of turns it winds sets how well the stretch is insulated. The usual measure of the wrapping is the sheath ratio: the diameter of the axon divided by the outer diameter of the fibre, wrapping included. (Papers call it the g-ratio.) A thin sheath gives a ratio near 1. One review gives 0.6 to 0.7 as both the measured average and the predicted best value in peripheral nerve, and “slightly above” in the brain’s white matter [source: Ronzano and colleagues 2020]. The same review gives typical spacings: most internodes over 500 µm in peripheral nerve, and “on average 50 μm in gray matter and 150 μm in white matter” in the brain. A device chooses none of these. It can only be placed where fibres of a given kind already are, which is why Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways works from measured arrival times.
+The wrapping cells do. A Schwann cell’s length is the spacing; the number of turns it winds sets how well the stretch is insulated. The usual measure of the wrapping is the sheath ratio: the diameter of the axon divided by the outer diameter of the fibre, wrapping included (Dₐ ÷ D in the cross-section above). (Papers call it the g-ratio.) A thin sheath gives a ratio near 1. One review gives 0.6 to 0.7 as both the measured average and the predicted best value in peripheral nerve, and “slightly above” in the brain’s white matter [source: Ronzano and colleagues 2020]. The same review gives typical spacings: most internodes over 500 µm in peripheral nerve, and “on average 50 μm in gray matter and 150 μm in white matter” in the brain. A device chooses none of these. It can only be placed where fibres of a given kind already are, which is why Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways works from measured arrival times.
 
 Why are thick fibres fast? The usual argument goes through three quantities. The resistance along the inside of the axon, per unit length, falls with the square of the axon’s diameter D
 a
@@ -106,6 +113,10 @@ Where our own description stops
 
 We asked the fibre model the question the paper asked. Take a fibre of the mutant’s size (axon 2.6 µm, sheath ratio 0.62) and compare its speed at a spacing of 329 µm with its speed at longer spacings. The answer depends on one number in the model that nobody measured for us: how much capacitance sits at the node. Our node is one micrometre of bare membrane. Real nodes have more membrane close by, under the ends of the sheath. So we ran the model three times: with the bare node, and with the node’s capacitance multiplied by 10 and by 40 with no extra channels [choice].
 
+Our fibre model [ours], drawn as a circuit along the axon. Each node is a switch that opens when the voltage reaches it (its time, 2.125 µs, is a [choice]); between nodes the wrapped stretch only conducts and charges. The capacitor at a node is the one number nobody measured for us: bare, or loaded 10 or 40 times [choice]. The model compares speeds at L = 329 µm with longer spacings.
+
+The capacitor drawn at one node is that load. The bars below give, for each load, the speed at L = 329 µm divided by the speed at a longer L.
+
 dashed line at 1: equal speeds; a bar to its right means the model makes the shorter spacing faster, to its left slower
 The fibre model: speed at 329 µm ÷ speed at a longer spacing, mouse-sized fibre [ours; simulated]
 form of the node	329 against 479 µm	329 against 600 µm	329 against 700 µm	329 against 1,000 µm
@@ -113,7 +124,7 @@ bare node	1.12	1.22	1.31	1.61
 node loaded × 10	0.98	0.99	1.01	1.10
 node loaded × 40	0.92	0.89	0.88	0.88
 
-With the bare node the model makes the shorter spacing faster, by 12% against 479 µm. With the node loaded 40 times it makes it slower, by 8%. With a load of 10 it does not decide (0.98 to 1.10). No form comes near the paper’s report of less than half the speed: over every form we ran, a switch eight times slower included, the lowest ratio is 0.82. So this is where our description stops: a model of this kind gives either direction according to a number we do not have, and neither direction at the reported size. We offer no reason for the gap. Why short internodes conduct slowly belongs to Cable Theory and Multicompartment Neuron Models and to Hodgkin-Huxley & Leaky Integrate-and-Fire Models.
+With the bare node the model makes the shorter spacing faster, by 12% against 479 µm. With the node loaded 40 times it makes it slower, by 8%. With a load of 10 it does not decide (0.98 to 1.10). No form comes near the paper’s report of less than half the speed: over every form we ran, a switch eight times slower included, the lowest ratio is 0.82. So this is where our description stops: a model of this kind gives either direction according to a number we do not have, and neither direction at the reported size. We offer no reason for the gap. Cable Theory and Multicompartment Neuron Models derives how long one wrapped stretch takes to charge; why short internodes conduct slowly is taken up in Action Potential Propagation and Myelinated Axon Conduction.
 
 About the model. The switch’s time, 2.125 µs, is a [choice], far shorter than any real gate; no fit was made, and absolute speeds from this model are not offered: only ratios are printed. One of our own checks failed and is printed as failed: we had fixed that every ratio should move by under 1% when the model is refined. With eight compartments per wrapped stretch instead of four, the bare node’s ratio at 1,000 µm moves by 1.03% (from 1.61 to 1.62); every other ratio moves by under 0.7%. The ratios are therefore printed to two decimals and no more.
 
@@ -203,7 +214,7 @@ K
 b
 	​
 
- is the blood length: how far heat conducts before blood has carried it off. With κ = 0.528 W per metre per kelvin (an input of Hong and colleagues’ simulation) it is 2.90 mm at the fast flow, 3.66 mm at the middle one and 6.58 mm at the slow one [ours]. Conduction only is the same formula without the bracket, so its temperature is too high by the factor 1 + a/ℓ_b. Blood only is the power divided by the sink and by the mass of tissue inside the sphere.
+ is the blood length: how far heat conducts before blood has carried it off. With κ = 0.528 W per metre per kelvin (an input of Hong and colleagues’ simulation) it is 2.90 mm at the fast flow, 3.66 mm at the middle one and 6.58 mm at the slow one [ours]. Conduction only is the same formula without the bracket, so its temperature is too high by the factor 1 + a/ℓb. Blood only is the power divided by the sink and by the mass of tissue inside the sphere.
 
 The conditions are many, and all but the first are [choice]: the inputs are those of other groups’ models; the source is a sphere, which no device is, and “size” means its radius; the tissue is uniform and unbounded, which fails near the skull; the state is steady; blood arrives at one temperature; the flow does not change when the tissue warms; and one paper’s flow is paired with another’s conductivity. The formula is a scale for comparing sizes. It is not a design tool.
 
@@ -211,6 +222,7 @@ conduction and blood together
 conduction only
 blood only
 the blood length at this flow, 3.66 mm
+Above, the picture behind the formula, not to scale: a sphere of radius a gives off the power P; heat conducts outwards through the tissue (blue, like the conduction-only curve) and the blood in the capillaries around it carries heat off (red, like the blood-only curve). The dashed ring marks the blood length ℓb, 2.9 to 6.6 mm at the page’s flows [ours]; it is drawn for a source smaller than ℓb. Below, the computed rise for each size of sphere.
 The size scale: computed temperature rise for 1 mW given off by a sphere, at the middle flow of 0.0097 per second [ours; computed, not measured]
 radius of the sphere	conduction and blood together	conduction only	blood only
 0.1 mm	1.47 K	1.51 K	6050 K
@@ -219,7 +231,7 @@ radius of the sphere	conduction and blood together	conduction only	blood only
 10 mm	0.00404 K	0.0151 K	0.00605 K
 50 mm	0.000205 K	0.00301 K	0.0000484 K
 
-Both axes of the drawing are logarithmic: each step along an axis is a factor of ten. Read the three curves from left to right. For a radius far below the blood length, conduction only lies on the full curve and blood only is absurdly high: a small source loses its heat to its surroundings long before blood matters. Stated exactly, the temperature that conduction only gives is within 10% of the full formula for a radius under 0.290 mm at the fast flow and under 0.658 mm at the slow flow. For a part the size of a fingernail, taken as a sphere of radius 4.55 mm, conduction only is 2.57 times too hot at the fast flow and 1.69 times at the slow flow. Far above the blood length the roles are exchanged: at a radius of 50 mm blood only is within a factor of 4.2 of the full formula and conduction only is 15 times too high.
+The sketch at the top shows the two ways heat leaves the sphere: outwards by conduction (blue), and into blood that carries it off within about ℓb (red). Both axes of the plot below it are logarithmic: each step along an axis is a factor of ten. Read the three curves from left to right. For a radius far below the blood length, conduction only lies on the full curve and blood only is absurdly high: a small source loses its heat to its surroundings long before blood matters. Stated exactly, the temperature that conduction only gives is within 10% of the full formula for a radius under 0.290 mm at the fast flow and under 0.658 mm at the slow flow. For a part the size of a fingernail, taken as a sphere of radius 4.55 mm, conduction only is 2.57 times too hot at the fast flow and 1.69 times at the slow flow. Far above the blood length the roles are exchanged: at a radius of 50 mm blood only is within a factor of 4.2 of the full formula and conduction only is 15 times too high.
 
 [source: model] Two published simulations can be set beside this scale. Hong and colleagues simulated heat released at the tip of an optical fibre 1.4 mm deep in brain tissue and report “1.732 ± 0.026 °C/mW”; changing the blood flow over their whole range moved it from 1.734 to 1.719 °C, under 1%. On our scale that source behaves like a sphere of radius 87 µm, where blood changes our answer by 1.3 to 2.9% [ours]: both say that for a source this small, blood hardly matters. Raducanu and colleagues simulated their own probe, skull and blood circulation included, and report that 4.5 mW in its implanted shank (50 µm × 100 µm × 8 mm) or 45 mW in its base (11.9 mm × 13.5 mm) would produce a rise of 1 °C in their model. Those are the results of their model for their probe; we set no device against them.
 
@@ -241,6 +253,10 @@ The number, its unit and its kind
 
 In most of the body the walls of the smallest vessels leak: small molecules pass between the cells of the wall. In the brain the seams between those cells are tight. A review puts it this way: the tight junctions “prevent paracellular transport of most molecules and severely restrict transport of small ions” [source: Wong and colleagues 2013]. What crosses must go through the cells of the wall, either by dissolving in their membranes or by being carried by a transport protein, as glucose is. This is the grille of the brook.
 
+Schematic, not to scale. Above, a capillary of the brain cut across: the endothelial cells meet at tight junctions (the white seams), the pericyte lies within the basement membrane, and the astrocytes’ end-feet sit outside it. Middle, the brain’s wall from the side, with the three routes of the text: a small fat-soluble molecule dissolves through the cells, the seam between cells blocks a water-loving one, and glucose is carried through by a transport protein. Below, a capillary elsewhere in the body, whose wall leaks between the cells.
+
+In the middle strip of the drawing, follow each arrow from the blood side. Only the routes through the cells reach the brain; the one between the cells ends at the tight seam. In the strip below it, the same arrow passes the gap of an ordinary vessel.
+
 The property that decides is the wall’s permeability to the molecule, written Π and measured in cm/s: the amount crossing per area of wall, per second, per unit of concentration difference. The same review gives values measured in vessel models [source: measured, as collected by Wong and colleagues 2013]: for small water-loving molecules “such as mannitol and sucrose” typically 10⁻⁸ to 10⁻⁷ cm/s; for morphine 1.1 × 10⁻⁶ cm/s; for D-glucose, which is carried, about 10⁻⁵ cm/s; for small fat-soluble drugs (the review names antidepressants and antipsychotics) 10⁻⁵ to 10⁻⁴ cm/s. Four powers of ten in all.
 
 What an engineer needs is the share that gets through. Follow blood along one vessel. Per gram of tissue, the wall has an area S and the blood flows at F. If nothing comes back out and no carrier is saturated, the concentration falls along the vessel in proportion to itself, and the one-pass share, the share of the molecule taken up in one passage, is
@@ -250,12 +266,17 @@ E=1−e
 
 The review gives a wall area of “100–200 cm2 g−1 tissue” and a flow to the brain of “about 800 mL min−1”, which over 1,500 g is 0.533 mL per gram per minute [ours].
 
+The drawing follows the blood along one vessel. It enters at the flow F with concentration 1; each stretch of wall takes a share of what is left, so the curve falls fastest near the inlet, and what reaches the outlet is the 1 − E that one pass did not give up.
+
+Schematic. Blood enters at the flow F, 0.533 mL per gram per minute [ours, from the review’s figures]. All along the vessel the molecule leaves through the wall, whose area per gram is S, 100 to 200 cm² [source]; the shading and the arrows through the wall fall with the concentration left in the blood. Drawn for the small fat-soluble molecule at the top of its range, 10⁻⁴ cm/s, at 200 cm² per gram: one pass gives up 89% [ours on source]. For sucrose the curve would stay almost flat at 1.
+
 The axis is logarithmic. One pass of blood gives up 0.011 to 0.022% of a molecule at the low end for sucrose, 1.2 to 2.4% of morphine, 11 to 20% of glucose and 68 to 89% of a small fat-soluble molecule at the top of its range [ours on source]. The conditions: one pass only, nothing returning, the same permeability along the vessel, and for a carried molecule a permeability that holds only near the concentration at which it was measured.
 
 Who sets it
 
 The cells of the vessel wall set it, with the astrocytes, which “participate in the formation of the BBB by enhancing tight junction formation” in the review’s words. The designer of a molecule sets its permeability only through the molecule’s own properties; the designer of a device does not set it at all. But a device that is pushed into tissue goes through the grille by lifting it. A second review describes what insertion does to vessels: “these vessels are ruptured, severed, and pulled” [source: Campbell and Wu 2018]. How many? The first review gives “a total microvessel length of about 600 km in the adult human brain” in about 1,200 cm³, which is 500 mm of vessel in every cubic millimetre [ours]. Lines of that total length, pointing in every direction, cross a flat surface 250 times per mm². A shank 100 µm wide and 8 mm long has a broad face of 0.8 mm², which meets about 200 vessels; counting its whole surface of 2.41 mm² the other way (length × surface ÷ 4) gives about 301 [ours]. So: 200 to 300 vessels in the path, by two ways of counting, with a human brain’s vessel length applied to a probe that is built for animals, and with no preferred direction assumed, which the cortex does not strictly satisfy. It is an order of magnitude.
 
+Schematic, not to scale (the real face is 80 times longer than it is wide, and the vessels far denser). Amber dots mark the vessels the face meets: each is one the shank ruptures, severs or pulls on its way in. The two counts are our arithmetic on the review’s vessel length [ours on source], an order of magnitude.
 Where the simple pictures are good enough, and where they stop
 Arrives with the blood. The no-cells picture: whatever is in the blood is in the tissue. For a small fat-soluble molecule at the top of the range it is nearly right, 68 to 89% in one pass. For sucrose it is wrong by a factor of several thousand.
 The size rule. The review quotes the rule of thumb that molecules which cross passively “have a MW < 500 Da”, that is, are small. Beside it, the same review states: “Almost no large molecules and 98% of all small molecules do not cross the BBB.” So being small is close to necessary and far from enough. Sucrose is small.
@@ -283,11 +304,17 @@ The electrical side of that last row, the electrode as a circuit, belongs to Phy
 
 [source: measured] One study followed that count. In rats with 32 tungsten wires of 35 µm in the motor cortex, the units per recording session were 72 ± 21 at 1 month, 39 ± 11 at 3 months and 11 ± 3.2 at 6 months (mean ± standard deviation; at most 4 units were sorted per wire) [Freire and colleagues 2011]. Twenty-four rats were used. How many rats stand behind each of the three counts, whether they are the same animals, and whether the spread is over animals or over sessions is not stated in what we read. The same study reports on the tissue: “limited neuronal loss and glial activation were observed on the implanted sites”. And it reports that the slow signal that many cells make together “is very robust and changes little over months”. These are two observations of one study: the count of units fell, and the tissue around the wires looked largely preserved.
 
+The drawing sets the review’s order of events around one electrode beside the study’s unit counts. Read the panels from left to right and top to bottom, then the counts.
+
+microglia (amber), gathering towards the electrode
+a neuron cell body
+the electrode, at the centre of each panel
+Schematic, not to scale, drawn from the review’s words [source: Campbell and Wu 2018]; the positions are ours. The pale band from 50 µm out is the astrocyte shell the review reports at two weeks, drawn narrower when the layers become “more compact and localized”. Fewer neuron cell bodies are drawn inside 50 µm from two weeks on. The bars are the study’s units per session [source: Freire and colleagues 2011, mean]; the study found the tissue largely preserved, so the drawing does not say the response caused the fall.
 Who sets it
 
 The tissue’s response does, in part, and the review above describes that part. But the study just quoted shows that a count can fall without much visible response, so the response is one possible reason, not the established one. A count is a blunt reading. To see how blunt, we simulated five different things that could happen around an electrode and set each to produce the same fall.
 
-[ours; simulated; every number of the world is a [choice], taken from the simulation of Neurons, Synapses & Neural Signaling] Cells lie at 300,000 per mm³ between 5 µm and 150 µm from each of 32 electrodes. A cell’s spike measures 60 µV at 50 µm and falls with the square of the distance; cells also differ in loudness among themselves (a spread of 0.3: the standard deviation of the natural logarithm of spike size). A cell is audible if its spike reaches the threshold of 120 µV, and the threshold is set from the noise level, as in practice. There is no sorter in this simulation: it counts the audible set, not units. On day one it holds 58 to 64 audible cells per electrode, where the study sorted at most 4 units per wire. The step from audible cells to units is not modelled here.
+[ours; simulated; every number of the world is a [choice]. The density, the 60 µV at 50 µm and the fall with the square of the distance are those of the simulation of Neurons, Synapses & Neural Signaling. The fixed threshold, the inner cut-off of 5 µm and the spread in loudness are new on this page, so this world hears more cells than that one: its detector, set at 6 × the scaled MAD after a 300 to 6,000 Hz band, came to about 219 µV and a median of 18 audible cells per electrode.] Cells lie at 300,000 per mm³ between 5 µm and 150 µm from each of 32 electrodes. A cell’s spike measures 60 µV at 50 µm and falls with the square of the distance; cells also differ in loudness among themselves (a spread of 0.3: the standard deviation of the natural logarithm of spike size). A cell is audible if its spike reaches the threshold of 120 µV, and the threshold is set from the noise level, as in practice. There is no sorter in this simulation: it counts the audible set, not units. On day one it holds 58 to 64 audible cells per electrode, where the study sorted at most 4 units per wire. The step from audible cells to units is not modelled here.
 
 A dead zone: every cell nearer than a certain distance is lost.
 A thinned zone: a share of the cells within 50 µm is lost. This is the review’s “decreased number”, not a dead zone.
@@ -297,6 +324,14 @@ Random loss: each cell, near or far, is lost with the same chance.
 
 Each has one dial. The dials were set on five simulated arrays so that 11 of every 72 audible cells are left, and the readings below are from twenty other arrays (numbers 5100 to 5119). The dials came out at a dead zone of 37.4 µm, 85% of the cells within 50 µm lost, every spike × 0.29, the threshold × 3.45, and each cell kept with a chance of 0.155.
 
+Seen from above, with one electrode in the middle, each dial does something different to the cells around it. Compare each panel with day one: which cells are gone, and how far out a cell is still heard.
+
+the electrode
+a cell whose spike reaches the threshold
+a cell too quiet to be heard
+a lost cell
+how far a cell of average loudness is heard: 35.4 µm on day one, 19.0 µm with weaker spikes or a higher floor
+Seen from above, not a picture of tissue: 70 cells drawn at random in a slice 60 µm in radius, each with its own loudness, and the five dials of the text [ours]. A dead zone empties the middle, so only farther, quieter cells are left; a thinned zone leaves a few near ones; weaker spikes and a higher floor shrink the same ring and lose no cell; random loss takes cells near and far alike. In the full simulation each dial was set so that the same share of the audible set is left; the panels of this one slice need not agree in their counts.
 Five ways to lose the same share of the audible set: medians over 20 simulated arrays of 32 electrodes [ours; simulated]
 what happened	share of the audible set left	threshold, against day one’s	median spike ÷ threshold	largest spike, against day one’s
 day one	100.0%	unchanged	1.58	1.00
@@ -414,11 +449,11 @@ Take a blood flow of 0.006 per second, which none of the three choices of the he
 
 Hint
 
-Use the formula for the blood length with κ = 0.528 W per metre per kelvin, blood 1,060 kg/m³ and 3,840 J per kg per kelvin. Conduction only is too high by the factor 1 + a/ℓ_b.
+Use the formula for the blood length with κ = 0.528 W per metre per kelvin, blood 1,060 kg/m³ and 3,840 J per kg per kelvin. Conduction only is too high by the factor 1 + a/ℓb.
 
 Solution
 
-ℓ_b = √(0.528 ÷ (1,060 × 3,840 × 0.006)) m = 4.65 mm. Conduction only is 50% too hot where a/ℓ_b = 0.5, so at a radius of 2.32 mm. Both numbers are computed on other groups’ model inputs, for a sphere in uniform tissue; neither is measured.
+ℓb = √(0.528 ÷ (1,060 × 3,840 × 0.006)) m = 4.65 mm. Conduction only is 50% too hot where a/ℓb = 0.5, so at a radius of 2.32 mm. Both numbers are computed on other groups’ model inputs, for a sphere in uniform tissue; neither is measured.
 
 3. A wider wall
 
@@ -498,4 +533,4 @@ Readiness and next study
 
 Readiness. You are ready to go on if you can say, without looking back: why spacing in µm over speed in m/s is a time in µs; which two rows of the mouse table are the same animal, and what the third row forbids you to conclude; where a fixed multiplier is within 10%; why conduction only works for a source of 0.1 mm radius and blood only for the whole organ; why no figure in section 3 is called a limit; what one pass of blood gives up of sucrose and of a fat-soluble molecule; and which of five causes the level alone names, which one spike sizes add, and which three stay together.
 
-Lessons that continue from here: Cable Theory and Multicompartment Neuron Models for why a wrapped stretch charges as it does; Wireless Neural Telemetry, Power Budgets and Thermal Constraints for heat from a device, with the standards in hand; Electrode-Tissue Interfaces, Impedance and Electrochemistry for the electrode as a circuit in tissue; and Spike Sorting, Unit Quality, Drift and Ground-Truth Validation for naming the cause of a falling count in a real recording.
+Lessons that continue from here: Cable Theory and Multicompartment Neuron Models for why a wrapped stretch charges as it does, and Action Potential Propagation and Myelinated Axon Conduction for why short internodes conduct slowly; Wireless Neural Telemetry, Power Budgets and Thermal Constraints for heat from a device, with the standards in hand; Electrode-Tissue Interfaces, Impedance and Electrochemistry for the electrode as a circuit in tissue; and Spike Sorting, Unit Quality, Drift and Ground-Truth Validation for naming the cause of a falling count in a real recording.

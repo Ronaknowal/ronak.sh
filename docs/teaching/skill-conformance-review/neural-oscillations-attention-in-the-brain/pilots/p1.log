@@ -1,0 +1,32 @@
+I_E 0.8 sig 0.1 re(lam) +53.4/s f_lin 44.7 Hz
+   WC  f 24 Q 4.00 ratio 1810.8 envCV 0.222 burst 35.5 ms (0.85 cyc) | AR2 f 30 Q 4.29 ratio 2057.4 envCV 0.532 burst 58.0
+   WC  f 24 Q 4.80 ratio 1640.9 envCV 0.214 burst 35.0 ms (0.84 cyc) | AR2 f 30 Q 6.00 ratio 2740.9 envCV 0.512 burst 60.0
+   WC  f 24 Q 4.80 ratio 1984.7 envCV 0.212 burst 35.0 ms (0.84 cyc) | AR2 f 29 Q 5.80 ratio 3053.2 envCV 0.508 burst 61.0
+I_E 0.8 sig 0.3 re(lam) +53.4/s f_lin 44.7 Hz
+   WC  f 29 Q 1.53 ratio 135.6 envCV 0.399 burst 39.0 ms (1.13 cyc) | AR2 f 32 Q 2.29 ratio 269.7 envCV 0.531 burst 47.0
+   WC  f 28 Q 1.56 ratio 124.2 envCV 0.394 burst 38.0 ms (1.06 cyc) | AR2 f 33 Q 2.20 ratio 255.6 envCV 0.525 burst 49.0
+   WC  f 27 Q 1.23 ratio 128.2 envCV 0.377 burst 36.5 ms (0.99 cyc) | AR2 f 31 Q 1.94 ratio 262.2 envCV 0.507 burst 43.0
+I_E 0.95 sig 0.1 re(lam) +13.5/s f_lin 52.4 Hz
+   WC  f 34 Q 6.80 ratio 878.4 envCV 0.371 burst 42.0 ms (1.43 cyc) | AR2 f 34 Q 6.80 ratio 1968.4 envCV 0.509 burst 57.5
+   WC  f 35 Q 5.00 ratio 659.0 envCV 0.352 burst 41.0 ms (1.44 cyc) | AR2 f 35 Q 7.00 ratio 2045.0 envCV 0.537 burst 58.5
+   WC  f 35 Q 5.00 ratio 695.0 envCV 0.334 burst 42.0 ms (1.47 cyc) | AR2 f 34 Q 5.67 ratio 1987.0 envCV 0.504 burst 56.0
+I_E 0.95 sig 0.3 re(lam) +13.5/s f_lin 52.4 Hz
+   WC  f 34 Q 1.89 ratio 118.2 envCV 0.387 burst 38.0 ms (1.29 cyc) | AR2 f 35 Q 2.33 ratio 239.4 envCV 0.527 burst 49.0
+   WC  f 29 Q 1.45 ratio 94.7 envCV 0.388 burst 37.0 ms (1.07 cyc) | AR2 f 35 Q 2.50 ratio 250.6 envCV 0.526 burst 50.0
+   WC  f 32 Q 1.78 ratio 114.2 envCV 0.373 burst 38.0 ms (1.22 cyc) | AR2 f 36 Q 2.40 ratio 252.1 envCV 0.522 burst 49.0
+I_E 1.05 sig 0.1 re(lam) -14.1/s f_lin 55.0 Hz
+   WC  f 42 Q 3.23 ratio 181.8 envCV 0.521 burst 48.0 ms (2.02 cyc) | AR2 f 39 Q 5.57 ratio 791.9 envCV 0.535 burst 54.0
+   WC  f 41 Q 2.93 ratio 171.9 envCV 0.564 burst 49.5 ms (2.03 cyc) | AR2 f 39 Q 6.50 ratio 847.0 envCV 0.513 burst 57.0
+   WC  f 39 Q 2.79 ratio 183.6 envCV 0.600 burst 53.0 ms (2.07 cyc) | AR2 f 40 Q 5.71 ratio 929.3 envCV 0.515 burst 62.0
+I_E 1.05 sig 0.3 re(lam) -14.1/s f_lin 55.0 Hz
+   WC  f 34 Q 2.12 ratio 101.8 envCV 0.402 burst 37.0 ms (1.26 cyc) | AR2 f 35 Q 3.18 ratio 211.8 envCV 0.530 burst 49.0
+   WC  f 36 Q 1.89 ratio 88.8 envCV 0.412 burst 42.0 ms (1.51 cyc) | AR2 f 35 Q 2.92 ratio 215.5 envCV 0.525 burst 47.0
+   WC  f 34 Q 2.27 ratio 103.5 envCV 0.408 burst 38.0 ms (1.29 cyc) | AR2 f 37 Q 2.47 ratio 228.2 envCV 0.524 burst 49.0
+I_E 1.2 sig 0.1 re(lam) -55.8/s f_lin 56.6 Hz
+   WC  f 51 Q 3.00 ratio 40.3 envCV 0.603 burst 46.0 ms (2.35 cyc) | AR2 f 50 Q 4.55 ratio 123.7 envCV 0.531 burst 49.0
+   WC  f 49 Q 3.06 ratio 33.7 envCV 0.619 burst 48.0 ms (2.35 cyc) | AR2 f 52 Q 4.73 ratio 106.3 envCV 0.528 burst 46.0
+   WC  f 49 Q 2.88 ratio 39.3 envCV 0.610 burst 49.0 ms (2.40 cyc) | AR2 f 49 Q 4.90 ratio 115.3 envCV 0.514 burst 45.5
+I_E 1.2 sig 0.3 re(lam) -55.8/s f_lin 56.6 Hz
+   WC  f 40 Q 1.74 ratio 69.7 envCV 0.457 burst 43.0 ms (1.72 cyc) | AR2 f 41 Q 2.73 ratio 148.6 envCV 0.525 burst 46.0
+   WC  f 36 Q 1.80 ratio 66.8 envCV 0.486 burst 41.0 ms (1.48 cyc) | AR2 f 37 Q 2.31 ratio 148.9 envCV 0.523 burst 48.0
+   WC  f 39 Q 1.39 ratio 63.4 envCV 0.468 burst 42.0 ms (1.64 cyc) | AR2 f 40 Q 2.86 ratio 170.6 envCV 0.516 burst 48.0

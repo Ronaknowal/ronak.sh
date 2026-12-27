@@ -1,0 +1,5 @@
+output rate 0.71
+leaders  STDP drift per input per s +0.194   rate rule (cov of 50 ms counts) +0.0120   rate Hz 10.0
+echoes   STDP drift per input per s -0.037   rate rule (cov of 50 ms counts) +0.0041   rate Hz 10.1
+alone    STDP drift per input per s +0.016   rate rule (cov of 50 ms counts) +0.0018   rate Hz 10.0
+cpu s 21.8

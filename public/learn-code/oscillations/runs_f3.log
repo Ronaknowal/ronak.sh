@@ -1,0 +1,23 @@
+run 1: noise 4: PPC base 0.0242, rate 0.0199, power 0.0306; SFC base 0.0199 rate 0.0192; processor s 3
+run 2: noise 4: PPC base 0.0179, rate 0.0165, power 0.0216; SFC base 0.0135 rate 0.0178; processor s 6
+run 3: noise 4: PPC base 0.0187, rate 0.0183, power 0.0225; SFC base 0.0194 rate 0.0226; processor s 10
+run 4: noise 4: PPC base 0.0205, rate 0.0217, power 0.0247; SFC base 0.0275 rate 0.0318; processor s 13
+run 5: noise 4: PPC base 0.0160, rate 0.0162, power 0.0194; SFC base 0.0177 rate 0.0203; processor s 16
+run 6: noise 4: PPC base 0.0196, rate 0.0195, power 0.0242; SFC base 0.0180 rate 0.0232; processor s 20
+run 7: noise 4: PPC base 0.0214, rate 0.0205, power 0.0267; SFC base 0.0270 rate 0.0276; processor s 23
+run 8: noise 4: PPC base 0.0111, rate 0.0112, power 0.0143; SFC base 0.0101 rate 0.0130; processor s 26
+run 9: noise 4: PPC base 0.0144, rate 0.0132, power 0.0176; SFC base 0.0160 rate 0.0192; processor s 30
+run 10: noise 4: PPC base 0.0140, rate 0.0149, power 0.0176; SFC base 0.0139 rate 0.0163; processor s 34
+run 11: noise 4: PPC base 0.0158, rate 0.0155, power 0.0191; SFC base 0.0127 rate 0.0161; processor s 38
+run 12: noise 4: PPC base 0.0170, rate 0.0188, power 0.0221; SFC base 0.0174 rate 0.0218; processor s 42
+run 13: noise 4: PPC base 0.0169, rate 0.0170, power 0.0203; SFC base 0.0153 rate 0.0177; processor s 46
+run 14: noise 4: PPC base 0.0132, rate 0.0140, power 0.0164; SFC base 0.0124 rate 0.0188; processor s 50
+run 15: noise 4: PPC base 0.0215, rate 0.0215, power 0.0258; SFC base 0.0261 rate 0.0314; processor s 55
+run 16: noise 4: PPC base 0.0206, rate 0.0215, power 0.0247; SFC base 0.0203 rate 0.0264; processor s 58
+run 17: noise 4: PPC base 0.0187, rate 0.0163, power 0.0248; SFC base 0.0204 rate 0.0216; processor s 63
+run 18: noise 4: PPC base 0.0140, rate 0.0118, power 0.0178; SFC base 0.0110 rate 0.0129; processor s 67
+run 19: noise 4: PPC base 0.0242, rate 0.0216, power 0.0292; SFC base 0.0211 rate 0.0251; processor s 72
+run 20: noise 4: PPC base 0.0161, rate 0.0151, power 0.0220; SFC base 0.0175 rate 0.0183; processor s 76
+true PPC for nu 0.5 and 0.6: 0.0588 0.0825
+wrote runs/f3_confounds_runs20.json; processor s 76
+EXIT 0

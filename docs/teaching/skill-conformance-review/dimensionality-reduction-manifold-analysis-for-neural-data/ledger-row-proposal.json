@@ -1,0 +1,40 @@
+{
+  "topicId": "dimensionality-reduction-manifold-analysis-for-neural-data",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/dimensionality-reduction-manifold-analysis-for-neural-data/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:41:22.247072+00:00",
+      "manuscript": "src/learn/data/topics/neuro-manifolds.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuro-manifolds-reading-flow/DrFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-manifolds.jsx": "d33e8ef9a97a5b673e920edcd897f023f7e115c46a7e6c5ff7dfe6b300b9f087",
+        "src/learn/components/lesson-labs/neuro-manifolds-reading-flow/DrShared.jsx": "47dfdbb510b7fa952c6ac07118c54186b79961b99e583d8703b4a08fd8976f40",
+        "src/learn/components/lesson-labs/neuro-manifolds-reading-flow/DrFigures.jsx": "429d069885f9d9b56cd726942293dc007b4253840f47252b124fe96d5bb4ab25",
+        "src/learn/components/lesson-labs/neuro-manifolds-reading-flow/DrLabs.jsx": "4a79704b25f3be24627ed7acb6693f05f088981673fa1ecbf40b86fa27c8b040",
+        "src/learn/components/lesson-labs/neuro-manifolds-reading-flow/dr-reader.css": "8d9b82a701d18ad546f66da7a079dba83849996934402451b0d60600d410c10a",
+        "src/learn/data/neuro-manifolds-model.js": "0db7d9a216951f2bb16a183d3ad7b1db105f1f9d2c43a15a98a3e3c845b14279",
+        "src/learn/data/neuro-manifolds-results.js": "d746a6d2d92bed3bf2f67462f33c378a6cdf484f6e0f4fc5c1c2b7719609fad4",
+        "public/learn-code/neuro-manifolds/README.md": "ef11cf05491825cfa21d41f6c7425bf2fbc399328be2630fd60ab26fb5b9ea61",
+        "public/learn-code/neuro-manifolds/data-provenance.md": "d72935c9c805ae22bb8075857b78bfd5c6f81a22de621559d69b14bf9913f403",
+        "public/learn-code/neuro-manifolds/field.py": "ed30dac47627d67a93523ad6a970f4b6f94d6222d4a01460f2961e9474992764",
+        "public/learn-code/neuro-manifolds/finals_a.py": "e51e83329b440daa193da865c63c2f8f55d03dbe581f627a0e489dbe7ee5a743",
+        "public/learn-code/neuro-manifolds/finals_b.py": "c29a93310aa1333bce1e4180799c30ee9cb59801fb54542eaf06b1a0b3894c98",
+        "public/learn-code/neuro-manifolds/finals_c.py": "180d20f2bfd1c7627fb6d8f4f3578838245bbe5c6a0c6d8819a6badd65078d13",
+        "public/learn-code/neuro-manifolds/judge.py": "f7bead3d992888a7e9cd4c0702ed04c4c9e801a614f425d910a2694a85f2e213",
+        "public/learn-code/neuro-manifolds/judge.stdout.txt": "8cc4c9ded2f9ebbf470b886300c43d8d85f36507c54ddb128072d673c9ed467f",
+        "public/learn-code/neuro-manifolds/one_field.py": "5dab2d2cb63ce62cd4b561b0c60d787704d7beb0b041864403b2dd4c5e347e22",
+        "public/learn-code/neuro-manifolds/one_field.stdout.txt": "e4d4442e3873265ef2795f5c625a64d2d9a745517f1528f5f5dfb533ea162d2c",
+        "public/learn-code/neuro-manifolds/reversal.py": "0f403ea7fd6ab56fcb24645d15c95fb722749e9b91205d30021f46d7c8dfbfc6",
+        "public/learn-code/neuro-manifolds/rules.py": "3407337e42eb118985fe42a6c18964e8e574e0bfa4148e3ef7cab87b4ca2c9d1",
+        "public/learn-code/neuro-manifolds/runs.json": "25e61bee0726da59831fb992023be0b9c9f8981dd1cd8cd25109f9444c9cd059"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

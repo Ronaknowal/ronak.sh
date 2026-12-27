@@ -1,0 +1,7 @@
+drive 0.8: fixed point R_E 0.570, R_I 0.271; ratemodel says 'oscillate'; eigenvalue real part +53.4 per s, frequency 44.7 Hz
+drive 1.05: fixed point R_E 0.675, R_I 0.381; ratemodel says 'ring'; eigenvalue real part -14.1 per s, frequency 55.0 Hz
+
+drive 0.8: peak 24 Hz, envelope CV 0.219, share above 6 x median 0.000, cycles kept 2.0
+   linear resonator fitted to it: pole radius 0.9845, peak 29 Hz, envelope CV 0.511, share above 6 x median 0.013
+drive 1.05: peak 39 Hz, envelope CV 0.607, share above 6 x median 0.047, cycles kept 1.8
+   linear resonator fitted to it: pole radius 0.9792, peak 40 Hz, envelope CV 0.530, share above 6 x median 0.014

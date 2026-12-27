@@ -1,0 +1,434 @@
+The school dining hall at lunch. Amber dots are talking children; arrows between them mean that loud talk makes neighbours talk louder. Blue figures are supervisors; an arrow from the children to a supervisor means that noise brings a hush, and a blunt-ended line from a supervisor to the children is the hush itself. Two supervisors bump into each other. A coffee cup beside each supervisor is the extra drive. Two counters at the bottom: loud words per minute and hushes per minute.
+the hall = a small network
+children:
+talk spreads
+supervisors
+noise
+hush
+coffee
+loud words/min = RE
+hushes/min = RI
+coffee = drive to I
+
+From spikes to a population rate. Twelve unconnected cells, each row one cell's spikes between 450 and 650 milliseconds; the mean input steps up at 500 ms. The time axis is cut into 10 ms bins. Under the raster each bin's count of spikes over all twelve cells, and the rate per bin, count divided by 12 cells times 0.01 second. The highlighted bin holds 3 spikes, a rate of 25 hertz.
+12 cells
+dashed = input step
+count
+1
+1
+1
+1
+3
+2
+1
+4
+3
+1
+rate (Hz)
+60
+time (ms), 450 to 650; bins 10 ms
+
+The rate curve of one excitatory integrator (tau m 20 ms, threshold 20 mV above rest, reset 10, refractory 2 ms) against the mean input mu, for input noise 0, 2 and 4 mV. With no noise the cell is silent below 20 mV; with noise it fires below threshold. Dots: simulated unconnected cells at noise 4 mV.
+0
+10
+20
+30
+0
+40
+80
+input mean μ (mV above rest)
+R∞ (Hz)
+θ
+
+The rate equation as a chain. The input mean mu of t enters on the left, goes through the rate curve R infinity, which gives the rate the population is pulled towards, then through a leaky box with time constant tau, which makes the rate R of t follow that target with a lag. Under the chain a step in mu and the lagging rise of R are sketched.
+μ(t)
+R∞(μ)
+rate curve
+lag τ
+leak
+R(t)
+target
+target jumps
+R follows within about τ
+
+The same twenty unconnected cells after the same step in mean input at 500 milliseconds, at two noise levels. Top, noise 4 millivolts: the cells were already firing at random times, and the population rate below steps up within a few milliseconds. Bottom, noise 1.5 millivolts: the cells were silent and start together; the population rate climbs, overshoots to 27 hertz in a 2 ms bin and then settles near 16 hertz.
+noise 4 mV: already firing
+40
+0
+rate (Hz), 1,000 cells
+noise 1.5 mV: start from silence
+40
+0
+rate (Hz), 1,000 cells
+time 450 to 650 ms; step at 500
+
+Population rate of 3,000 unconnected cells, five runs averaged, after the mean input steps from 16 to 20 mV at noise 5.0 mV, with three rate equations: no lag, a lag of tau m = 20 ms, and the lag fitted on this step, 3.5 ms.
+−50
+0
+50
+100
+150
+0
+20
+40
+time from the step (ms)
+rate (Hz)
+
+Population rate after the input steps from 16 to 20 mV at noise 5.0 mV, and the rate equation with tau 20 ms: rms error over the first 100 ms 3.74 Hz.
+−50
+0
+50
+100
+150
+0
+20
+40
+time from the step (ms)
+rate (Hz)
+
+Two populations wired together. An amber disc is the excitatory pool of 800 cells, a blue disc the inhibitory pool of 200. Arrows: w EE from E back onto E, w IE from E to I, a blunt line w EI from I onto E and a blunt loop w II from I onto I. Each arrow is made of k inputs per cell of a jump of Delta V millivolts, after a 1.5 millisecond delay. Outside drives mu ext,E and mu ext,I with their noise enter from above.
+E
+800
+cells
+I
+200
+cells
+wIE
+wEI
+wEE
+wII
+μext,E + noise
+μext,I + noise
+each arrow: k inputs × ΔV, 1.5 ms late
+
+One excitatory cell. 80 amber ticks around its body are its excitatory inputs, 20 blue ticks its inhibitory inputs. Each spike arriving at an amber input adds a jump that decays in 3 milliseconds; at a blue input it subtracts a jump that decays in 6 milliseconds. On the right the summed input splits into an excitatory part above zero, an inhibitory part below, and their sum; the cell's voltage integrates the sum.
+V
+kE = 80
+kI = 20
+excitation
+inhibition
+white: sum
+
+What the two programs hold. Left, the spiking network: one array per state variable with 1,000 entries (V, the excitatory and inhibitory input currents, and the refractory hold), and the delay as a ring of 15 spike vectors: a spike enters at one slot and is delivered 15 steps, 1.5 milliseconds, later. Right, the rate model holds just two numbers, R E and R I.
+spiking: 1,000 cells
+V
+xE
+xI
+hold
+800 E, then 200 I
+delay ring: 15 steps
+of dt = 0.1 ms
+● spikes in now
+rate model
+RE (Hz)
+RI (Hz)
+two numbers
+
+The phase plane of the two-rate model at dV EE 0.15 mV, dV IE 0.6 mV, mu ext,E 19 mV. Horizontal axis R E, vertical R I, both in hertz. The amber curve is the E-nullcline, where R E stops changing; the blue curve the I-nullcline. They cross once, at R E 2.9 and R I 9.2 hertz: the fixed point. The white path starts at R E 25, R I 2 and runs into it.
+0
+10
+20
+30
+0
+20
+40
+RE (Hz)
+RI (Hz)
+
+The same reading with a sigmoid rate curve in no units (Wilson and Cowan's form, Neuromatch's default numbers). The nullclines cross three times: ring, run away, settle from low to high activity.
+0.0
+0.5
+1.0
+0
+1
+E activity (no unit)
+I activity
+
+Excitatory cells alone, outside drive 12 mV, below threshold. For a rate R, the cells receive the outside drive plus w EE times R and fire at the rate the curve gives. Where a curve meets the diagonal the rate is self-consistent: a fixed point, marked with a ring. Crossings: dV EE 0.1 mV: 1.0 hertz; dV EE 0.2 mV: 1.2, 26.2, 169.1 hertz; dV EE 0.3 mV: 1.6, 7.2, 287.0 hertz. First the full range, then the first 40 hertz enlarged, where each curve stops at the top of the frame.
+0
+250
+500
+0
+250
+500
+assumed rate R (Hz)
+rate the cells give (Hz)
+
+The first 40 hertz of the same drawing, enlarged: the low crossings of all three loops and the middle crossings of the two stronger ones.
+0
+20
+40
+0
+20
+40
+assumed rate R (Hz), first 40
+rate the cells give (Hz)
+
+Linearising the two-rate model in three steps, each a 2 by 2 table with rows for E and I and columns for E and I. First the couplings with their signs: from E plus, from I minus. Second, the leak: minus one on each population's own entry. Third, the Jacobian: slope times coupling, minus one on the diagonal, divided by the population's time constant; its E to E entry, Gamma E minus 1 over tau E, is negative below the flip and positive above it.
+from E
+from I
+1. couplings with their signs
++wEE
+−wEI
++wIE
+−wII
+E
+I
+2. the leak of each population
+−1
+0
+0
+−1
+E
+I
+3. the Jacobian 𝒥
+(ΓE − 1)/τE
+−sE wEI/τE
+sI wIE/τI
+−(sI wII+1)/τI
+E
+I
+
+The trace and determinant of the Jacobian decide the kind of fixed point. Horizontal axis the trace, vertical the determinant; the dashed parabola is trace squared equals four times the determinant. Region 1, above the axis, left, inside the parabola: stable spiral. Region 2, right, inside: unstable spiral, an oscillation. Region 3, left, outside the parabola: stable node. Region 4, right, outside: unstable node. Region 5, below the horizontal axis: saddle. The upper half of the vertical axis is where a spiral changes from stable to unstable.
+trace
+determinant
+1
+2
+3
+4
+5
+
+Why slow inhibition makes a rhythm. Four steps go round a loop: E rises; I follows only after its slow synapse, tau I; by then E is high, so I overshoots and pushes E down; E falls, I follows down late, and E rises again. Below, two traces against time: amber E leads, blue I lags by a quarter of a cycle.
+E up
+I up
+late
+E down
+I down
+late
+time
+E
+I lags
+
+Phase plane at dV EE 0.30 mV, inhibitory synapse 6 ms, extra drive to I 0.00 mV. Fixed point at R E 5.6, R I 10.5 Hz; the model rings as it settles (stable spiral).
+0
+20
+40
+0
+20
+40
+RE (Hz)
+RI (Hz)
+
+The same path against time: R E and R I over 150 ms, axis up to 20 Hz.
+0
+50
+100
+150
+0
+20
+time (ms)
+rate (Hz)
+
+Spread of the excitatory population rate (1 ms bins) over its Poisson spread, against the inhibitory synapse's decay time, for dV EE 0.35 and 0.45 mV, two seeds each. The dashed line at 4 is the rule fixed beforehand for "oscillating". Filled marks are settings where the rate model's fixed point is unstable; hollow marks, stable.
+0
+10
+20
+30
+0
+4
+8
+12
+τsyn,I (ms)
+SD ÷ Poisson SD
+
+Two populations wired together. An amber disc is the excitatory pool of 800 cells, a blue disc the inhibitory pool of 200. Arrows: w EE from E back onto E, w IE from E to I, a blunt line w EI from I onto E and a blunt loop w II from I onto I. Each arrow is made of k inputs per cell of a jump of Delta V millivolts, after a 1.5 millisecond delay. Outside drives mu ext,E and mu ext,I with their noise enter from above. A light adds a steady drive to the inhibitory pool only.
+E
+800
+cells
+I
+200
+cells
+wIE
+wEI
+wEE
+wII
+μext,E + noise
+μext,I + light
+each arrow: k inputs × ΔV, 1.5 ms late
+
+loop gain below 1: dV EE 0.15 mV, dV IE 0.6 mV, mu ext,E 22 mV (Gamma E 0.39), near the fixed point. The amber E-nullcline does not move when the inhibitory cells get 1 mV more drive; the blue I-nullcline moves from solid to dashed. The fixed point slides along the E-nullcline from R I 11.26 to 11.86 hertz, up.
+0
+11
+6
+17
+RE (Hz); loop gain below 1
+RI (Hz)
+
+loop gain above 1: dV EE 0.45 mV, dV IE 0.6 mV, mu ext,E 22 mV (Gamma E 1.64), near the fixed point. The amber E-nullcline does not move when the inhibitory cells get 1 mV more drive; the blue I-nullcline moves from solid to dashed. The fixed point slides along the E-nullcline from R I 15.86 to 15.01 hertz, down.
+6
+17
+10
+21
+RE (Hz); loop gain above 1
+RI (Hz)
+
+The experiment's timeline. A run starts, the first 0.3 seconds are discarded while the network settles, then rates are counted for 2 seconds. Each setting is run twice with the same seed, so the same wiring and the same noise: once without and once with 1 mV more drive to the inhibitory cells. The steady response is the difference of the two counts.
+without
+with +1 mV to I
+0.3 s discarded, then 2 s counted
+same seed: same wiring, same noise
+
+Averaged over four seeds, dV EE 0.45, dV IE 0.6, mu ext,E 19 mV: the drive to the inhibitory cells is switched on at 1000 ms within one run. Their rate in 5 ms bins first rises, then settles lower: 8.05 hertz before, 7.78 hertz averaged over 1200 to 1600 ms.
+800
+1000
+1200
+1400
+1600
+0
+10
+20
+time (ms), drive on at 1000
+rate (Hz)
+
+Change of the inhibitory rate after 1 mV more drive to the I cells, against dV EE, at dV IE 0.6 mV and mu ext,E 19 mV. Network: means with 95% t intervals over four paired seeds. Marks: the rate model with the network's own noise, with outside noise only, and the weights-only rule (hollow where it leaves the frame at the bottom). The hand rule is off the top everywhere. Along the top, each dV EE's total loop gain Gamma E.
+0.15
+0.25
+0.35
+0.45
+−2
+−1
+0
+1
+ΔVEE (mV); ΔVIE 0.6, μext,E 19
+ΔRI (Hz)
+0.27
+0.49
+0.77
+1.15
+
+Change of the inhibitory rate after 1 mV more drive to the I cells, against dV EE, at dV IE 0.6 mV and mu ext,E 22 mV. Network: means with 95% t intervals over four paired seeds. Marks: the rate model with the network's own noise, with outside noise only, and the weights-only rule (hollow where it leaves the frame at the bottom). The hand rule is off the top everywhere. Along the top, each dV EE's total loop gain Gamma E.
+0.15
+0.25
+0.35
+0.45
+−2
+−1
+0
+1
+ΔVEE (mV); ΔVIE 0.6, μext,E 22
+ΔRI (Hz)
+0.39
+0.72
+1.12
+1.64
+
+Change of the inhibitory rate after 1 mV more drive to the I cells, against dV EE, at dV IE 0.9 mV and mu ext,E 19 mV. Network: means with 95% t intervals over four paired seeds. Marks: the rate model with the network's own noise, with outside noise only, and the weights-only rule (hollow where it leaves the frame at the bottom). The hand rule is off the top everywhere. Along the top, each dV EE's total loop gain Gamma E.
+0.15
+0.25
+0.35
+0.45
+−2
+−1
+0
+1
+ΔVEE (mV); ΔVIE 0.9, μext,E 19
+ΔRI (Hz)
+0.22
+0.40
+0.61
+0.86
+
+Change of the inhibitory rate after 1 mV more drive to the I cells, against dV EE, at dV IE 0.9 mV and mu ext,E 22 mV. Network: means with 95% t intervals over four paired seeds. Marks: the rate model with the network's own noise, with outside noise only, and the weights-only rule (hollow where it leaves the frame at the bottom). The hand rule is off the top everywhere. Along the top, each dV EE's total loop gain Gamma E.
+0.15
+0.25
+0.35
+0.45
+−2
+−1
+0
+1
+ΔVEE (mV); ΔVIE 0.9, μext,E 22
+ΔRI (Hz)
+0.32
+0.57
+0.86
+1.21
+
+Mean inputs onto one excitatory cell in three networks with 4, 16 and 64 times the inputs per cell, each input weaker by the square root. Up: outside drive plus recurrent excitation, 20, 40, 79 mV. Down: inhibition, 11, 32, 102 mV. The ruler on the left is the 20 mV from rest to threshold. The excitatory rate stays near 4.5 hertz throughout.
+20 mV
+20
+11
+×4
+40
+32
+×16
+79
+102
+×64
+grey: outside drive
+amber: recurrent excitation
+blue (down): inhibition
+
+One population feeding back on itself with loop gain Gamma E, in its linear range. Three lines show what a held rate does once the input pulse is over: with Gamma E below 1 the arrows point back to zero and the rate fades with tau eff equal to tau over 1 minus Gamma E; at exactly 1 there are no arrows and any rate stays; above 1 the arrows point away and the rate grows.
+E
+loop gain ΓE
+a pulse sets R, then goes
+0
+ΓE < 1: fades
+0
+ΓE = 1: stays
+0
+ΓE > 1: grows
+τeff = τ / (1 − ΓE)
+
+Left: the model ring of 32 rate units. Each unit excites near neighbours and inhibits far ones: the coupling w 0 plus w 1 times the cosine of the angle between them is drawn from one unit, amber near, blue far. A bump of activity, the tallest bars, sits where the cue pointed; after the cue goes, in darkness, the recurrent coupling keeps it there. Right: a schematic of the fly's ellipsoid body, a ring of neurons in which one bump of activity marks the heading; schematic, not to scale.
+bump
+arrows from one unit:
+near +
+far −
+model ring, 32 units
+fly ring
+schematic
+
+A schematic of why a ring drifts. Draw the bump's position along the ring as a ball on a track. With even units the track is flat: the ball stays wherever it is put, and only noise kicks it, a slow random walk. With uneven units the track has dips: the ball rolls into the nearest dip and stays there, so the held angle slides to a preferred place. Schematic: the dips' shapes are not measured.
+even units: flat, noise kicks it
+uneven units: rolls to a dip
+angle along the ring →
+
+Median absolute drift of the held angle after 10 seconds of darkness over 20 seeds, against the unevenness of the units' gains, for input noise 0, 0.05 and 0.1. With even units the drift is under 0.3 degrees at noise 0.05; with 2 percent unevenness and no noise the median is 1.7 degrees.
+0
+1
+2
+5
+0
+30
+60
+unevenness (% SD of gains)
+|drift| at 10 s (°)
+
+Angle of the bump, relative to the cue, over 10 seconds of darkness, unevenness 2.0 percent, noise 0.05: 0.3 degrees at the end.
+0
+5
+10
+−90
+0
+90
+time in the dark (s)
+angle (°)
+
+The engineer's decision chain. A question about a recurrent network first meets a test: is the firing steady and asynchronous? If yes, the rate model with the network's own noise answers the sign of the response to extra drive, whether a fixed point loses stability, and the excitatory rate. If the question is about the frequency of a large rhythm, a fast transient, synchronous firing or the inhibitory rate, which the model put well off in our runs, run the network or the experiment.
+a question about the network
+steady and
+asynchronous?
+yes
+no
+rate model
+own noise:
+sign of ΔRI,
+onset,
+the E rate
+try it:
+frequency,
+transients,
+synchrony,
+the I rate

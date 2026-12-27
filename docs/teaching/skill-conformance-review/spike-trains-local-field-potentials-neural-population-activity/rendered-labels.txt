@@ -1,0 +1,315 @@
+The coffee cart by a bus stop: each sale prints a time on the till roll and nothing else; a pavement sensor beside the cart feels every walker, buyer or not, for the seconds each is on it.
+cart
+bus stop: groups arrive
+till roll: one printed time per sale
+0
+30
+60
+90
+minutes after 7:30
+pavement sensor: every walker presses
+
+Schematic: an electrode tip among cells. A near cell fires a brief spike current; an input axon makes slow synaptic current loops in the cells it reaches, even a silent one; a far group of aligned cells adds a slow contribution from far away.
+electrode
+fires: ~1 ms
+30 µm away
+out: ms-long
+80 µm, silent
+input axon
+in
+far group, aligned
+field reach: a few hundred µm
+to several mm [source]
+
+From voltage to counts over 100 ms: the wide-band trace, the spike band with a threshold, 4 detection times, counts per 20 ms bin 1, 2, 0, 1, 0, and the field band as a separate signal.
+1. wide band (µV)
+2. spike band, threshold dashed
+3. keep only the times
+4. count K per bin, Δt = 20 ms
+1
+2
+0
+1
+0
+5. field band, same electrode
+0
+20
+40
+60
+80
+100
+time (ms)
+
+A raster of 20 trials, the counts per 100 ms bin added over trials, and the bars of count divided by trials and bin width in Hz, with the true rate.
+1. one row per trial
+1
+20
+2. spikes per bin, all trials
+13
+14
+23
+67
+39
+24
+23
+40
+30
+24
+23
+23
+3. ÷ (trials × Δt): Hz
+0
+400
+800
+1200
+time from stimulus (ms)
+0
+30
+Hz
+bin 200–300 ms: 23 spikes
+÷ (20 × 0.1 s) = 11.5 Hz
+
+Each spike replaced by a Gaussian bump, the bumps added into a curve; below, the expected estimate after a step in the rate for a causal exponential kernel of 30 ms, which lags, and a centred Gaussian of 30 ms, which rises before the step.
+1. a bump per spike, then add
+sum of bumps
+2. after a step in the rate
+half way at +20.8 ms
+0
+100
+200
+300
+ms
+
+The same 20 trials smoothed with Gaussian kernels of 5, 20 and 80 ms, each against the true rate; error divided by the best width's error 3.52, 1.00, 2.72.
+σ = 5 ms: error 3.52 × the best
+0
+50
+σ = 20 ms: error 1.00 × the best
+0
+50
+σ = 80 ms: error 2.72 × the best
+0
+50
+0
+400
+800
+1200
+ms; rate in Hz
+
+20 trials of a poisson train and its rate estimate with a Gaussian kernel of 20 ms, against the true rate. Error 1.00 times that of the best width.
+1
+20
+0
+40
+80
+0
+400
+800
+1200
+ms; rate in Hz
+
+Example trains of five kinds at a mean of 20 spikes per second over 600 ms, each with the shape of its interval histogram, CV and LV from long simulated recordings.
+Poisson
+nobody waits for anyone
+CV 1.00, LV 1.00
+dead time 2 ms
+one barista pauses
+CV 0.96, LV 0.87
+regular, shape 4
+a long queue: even gaps
+CV 0.50, LV 0.33
+bursty, shape 0.5
+a bus unloads a group
+CV 1.41, LV 1.49
+gain per trial
+a sunny, a rainy morning
+CV 1.09, LV 1.00
+0 to 600 ms
+ISI 0–150 ms
+
+Fano factor of the count against the window, from 1 ms to 1 s, for five kinds of train at 20 spikes per second: every kind starts near 1 in short windows; regular and bursty trains approach the square of their CV, 0.25 and 2, drawn as dotted lines; a trial gain lifts only long windows.
+0
+1
+2
+3
+CV² = 0.25 (regular)
+CV² = 2 (bursty)
+1
+10
+100
+1000
+window Δt (ms)
+Fano factor FF(Δt)
+
+One train whose rate changes slowly, quiet then busy then quiet. CV pools all 21 intervals, short ones from the busy stretch and long ones from the quiet stretches, so their spread is wide: CV 1.11. LV compares each interval only with the next, which lies in the same stretch; one pair worked: 12 and 18 ms give ((12 − 18) ÷ (12 + 18))² = 0.04. LV of all pairs: 0.74.
+1. a train, quiet → busy → quiet
+slow rate change
+each segment is one interval
+2. CV pools every interval
+busy: short
+quiet: long
+0
+100
+200 ms
+wide spread: CV = 1.11, above 1
+3. LV pairs each with the next
+12 ms
+18 ms
+((12 − 18) ÷ (12 + 18))² = 0.04
+same stretch: LV of all pairs 0.74
+
+Interval histogram of a simulated poisson train, 200 s, rate change depth 0: CV 1.03, LV 1.01; with the exponential a Poisson train of the same mean rate would give, and the Fano factor against the window.
+0
+100
+200
+interval between spikes (ms)
+37 beyond 250 ms
+0
+1
+2
+3
+Fano factor against window
+1
+10
+100
+1000
+
+Pairs of spikes closer than a kernel's reach, for three trials of a regular and of a bursty train: within-trial pairs are rare in the regular train and common in the bursty one; the Poisson-based cost counts all pairs, the cross-trial cost only pairs from different trials.
+regular: few pairs in one trial
+1
+2
+3
+bursty: many pairs in one trial
+1
+2
+3
+pairs closer than 22 ms joined
+
+The experiment: two settings worlds fit the hand widths; ten final worlds each hold five kinds of train (Poisson, dead time, regular, bursty, trial gain) at 5, 20 and 80 trials, 40 data sets each; every data set is simulated from −0.5 to 1.7 s and scored on 0 to 1.2 s; each rule picks one width from the list, and its error is divided by the error at the best width.
+worlds 1, 2: fit hand widths only
+worlds 1801–1810: scored once
+each world: 5 kinds × 3 trial counts
+trials:
+5
+20
+80
+Poisson
+dead time
+regular
+bursty
+trial gain
+each cell: 40 data sets
+−0.5
+0
+1.2
+1.7 s
+scored window
+each rule picks one width
+
+Error divided by the oracle width's error against the number of trials, one panel per kind of train, for four ways of choosing the width (Gaussian kernel); lines join medians, dots are single worlds.
+Poisson
+1.0
+1.4
+dead time 2 ms
+1.0
+1.4
+regular, shape 4
+1.0
+1.4
+bursty, shape 0.5
+1.0
+1.4
+gain per trial
+1.0
+1.4
+5 trials
+20 trials
+80 trials
+
+Schematic. Top: aligned cells with input on their upper dendrites; every current loop points the same way and the loops add at the electrode. Middle: dendrites arranged around one centre; their loops point every way and largely cancel at a distance. Bottom: a pavement sensor only adds weight, where currents can cancel.
+aligned cells: currents add
+loops all point down:
+a large field
+around a centre: cancel
+loops point every way:
+little reaches far
+where the cart's sensor stops
+walkers press: weight only adds;
+currents in and out of cells cancel
+
+The demonstration's wiring: excitatory input from afar and inhibitory input from local cells reach 200 model cells; each cell fires by a rectified-linear rule; two read-outs are taken, the summed synaptic currents and the population rate.
+excitatory input
+from afar
+local inhibitory
+cells
+Σ|I|: every synaptic current
+population rate
+200 model cells fire when
+excitation − inhibition is high
+inhibition in scenario B: × 1.85
+a model built to show the idea
+
+Scenario B: the field read-out as a share of its value before the change, and the population rate, over 3 s; the change runs from 1 to 2 s. A model built to show the idea, not evidence about tissue.
+Σ|I| (field)
+0×
+1×
+2×
+rate (Hz)
+0
+30
+0
+1
+2
+3
+s; rate in Hz
+
+A raster of 40 cells over 1.2 s, rows grouped as volley cells, slow-rise cells and the rest, with a grid of 100 ms bins, and the cells-by-bins matrix of counts at 10 ms and at 100 ms bins. The volleys stand out as thin columns at 10 ms and blur at 100 ms; the slow rise shows better at 100 ms.
+cells × time: the raster
+volley
+slow
+rest
+counts, Δt = 10 ms: 120 bins
+volley
+slow
+rest
+counts, Δt = 100 ms: 12 bins
+volley
+slow
+rest
+0
+400
+800
+1200
+ms; brighter = more spikes
+
+Twelve of 30 trials, each stepping from 5 to 40 Hz at its own time between 300 and 800 ms (marked), and below the average over the 30 trials, which rises as a ramp that no single trial has.
+single trials: one step each
+average of 30 trials
+0
+20
+40
+0
+400
+800
+1200
+ms; rate in Hz
+
+Timescales of the page on one logarithmic axis from 0.1 ms to 10 s, each band named by its kind of time.
+one spike: trough to peak
+event width: 0.30–0.85 ms [choice]
+dead time after a spike
+pause after each event: 2 ms
+gap between spikes at 20 Hz
+typical interval: 50 ms
+a change of the rate
+rate time constant: 20–150 ms
+synaptic currents of the field
+current decay: 3–8 ms [choice]
+one trial
+scored window: 1.2 s
+0.1 ms
+1
+10
+100
+1 s
+10 s

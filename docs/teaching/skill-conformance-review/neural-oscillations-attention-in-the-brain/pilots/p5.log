@@ -1,0 +1,14 @@
+drive 0.8 [{'R_E': 0.570418805349472, 'R_I': 0.2706087654549361, 'kind': 'oscillate', 're_per_s': 53.441853647099066, 'f_lin': 44.70291625960301}]
+drive 0.95 [{'R_E': 0.6386078408448805, 'R_I': 0.3413993153748812, 'kind': 'oscillate', 're_per_s': 13.547563697147488, 'f_lin': 52.43137676325995}]
+drive 1.05 [{'R_E': 0.6745336054973746, 'R_I': 0.3809427700658774, 'kind': 'ring', 're_per_s': -14.116738373578727, 'f_lin': 54.98449702966627}]
+drive 1.2 [{'R_E': 0.7202284616731397, 'R_I': 0.43270558902828044, 'kind': 'ring', 're_per_s': -55.808777715937374, 'f_lin': 56.586835514089664}]
+simulate 8 sites x 20 s: 24.2 processor s
+drive 0.8 seed 1: f_peak 24.000 peak_ratio 1591.662 env_cv 0.227 share6 0.000 cycles_kept 1.128 | AR2 envCV 0.551 share6 0.0201 radius 0.9845
+drive 0.8 seed 2: f_peak 23.000 peak_ratio 1647.594 env_cv 0.224 share6 0.000 cycles_kept 1.242 | AR2 envCV 0.520 share6 0.0102 radius 0.9847
+drive 0.95 seed 1: f_peak 35.000 peak_ratio 505.992 env_cv 0.397 share6 0.000 cycles_kept 1.365 | AR2 envCV 0.507 share6 0.0065 radius 0.9848
+drive 0.95 seed 2: f_peak 34.000 peak_ratio 706.352 env_cv 0.383 share6 0.000 cycles_kept 1.428 | AR2 envCV 0.557 share6 0.0384 radius 0.9852
+drive 1.05 seed 1: f_peak 40.000 peak_ratio 212.106 env_cv 0.642 share6 0.073 cycles_kept 1.040 | AR2 envCV 0.530 share6 0.0203 radius 0.9781
+drive 1.05 seed 2: f_peak 42.000 peak_ratio 176.186 env_cv 0.538 share6 0.000 cycles_kept 1.260 | AR2 envCV 0.512 share6 0.0172 radius 0.9799
+drive 1.2 seed 1: f_peak 51.000 peak_ratio 49.444 env_cv 0.583 share6 0.039 cycles_kept 0.765 | AR2 envCV 0.546 share6 0.0246 radius 0.9613
+drive 1.2 seed 2: f_peak 48.000 peak_ratio 34.813 env_cv 0.582 share6 0.037 cycles_kept 0.720 | AR2 envCV 0.504 share6 0.0085 radius 0.9633
+total 24.8 processor s

@@ -1,0 +1,5 @@
+scikit-learn 1.7.2
+angle numpy vs scikit-learn: 0.000000 degrees
+angle to the true PC1: counted rule 2.48 degrees
+Oja's rule, one pass over the same bars, constant step 0.003: 5.91 degrees
+share of variance on PC1 (scikit-learn): 0.332

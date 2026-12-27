@@ -1,0 +1,7 @@
+dt 0.10 exact: rates [5.465 5.434 5.542] Hz, CV [0.51  0.49  0.495], cpu 3s
+dt 0.10 euler: rates [5.66 5.44 5.56] Hz, CV [0.5   0.494 0.501], cpu 6s
+dt 1.00 exact: rates [5.512 5.404 5.529] Hz, CV [0.512 0.504 0.49 ], cpu 7s
+dt 1.00 euler: rates [5.595 5.645 5.711] Hz, CV [0.5   0.5   0.495], cpu 8s
+dt 0.50 exact: rates [5.673 5.438 5.59 ] Hz, CV [0.495 0.502 0.494], cpu 9s
+dt 0.20 exact: rates [5.535 5.436 5.514] Hz, CV [0.511 0.504 0.508], cpu 10s
+dt 0.05 exact: rates [5.533 5.537 5.611] Hz, CV [0.51  0.484 0.505], cpu 16s

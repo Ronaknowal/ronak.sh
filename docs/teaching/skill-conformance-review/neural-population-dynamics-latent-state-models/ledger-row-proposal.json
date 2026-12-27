@@ -1,0 +1,39 @@
+{
+  "topicId": "neural-population-dynamics-latent-state-models",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-population-dynamics-latent-state-models/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T12:44:33.782462+00:00",
+      "manuscript": "src/learn/data/topics/neuro-popdyn.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuro-popdyn-reading-flow/PdFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-popdyn.jsx": "b90f2264db816caf3ec97e1f30896c24a596be96da21855f1e4d10296c8bc65c",
+        "src/learn/components/lesson-labs/neuro-popdyn-reading-flow/PdShared.jsx": "cf2201673156fa73ec5ae211d59aa548237bf8e013420ce8b62bc1240af987e6",
+        "src/learn/components/lesson-labs/neuro-popdyn-reading-flow/PdFigures.jsx": "0101ff32587a2ce07c6196806385eb1d18292d471e0d3e7bb3d26a05371c7c3a",
+        "src/learn/components/lesson-labs/neuro-popdyn-reading-flow/PdLabs.jsx": "0bbd96b28559e2941e64c969f7c3a740bb850fcd034daf1d51f80863df6a9cd8",
+        "src/learn/components/lesson-labs/neuro-popdyn-reading-flow/pd-reader.css": "54b0a2692c85c320bb4ada380e8bd562ba474f0e9c4647c2ef378bda8bb9dde2",
+        "src/learn/data/neuro-popdyn-model.js": "64228bcac4582b91cfccad8b3643c43547b5cd1ce811f2bfa7df5ea447b64939",
+        "src/learn/data/neuro-popdyn-results.js": "0a5d900eee8bab18378cf284610f567aadf03170add8e77bbe8b32b38791878c",
+        "public/learn-code/neuro-popdyn/README.md": "12d0af7ca6576037b690a4d81e48352b08402c5fdb9c2339afdcff3701c7f9d1",
+        "public/learn-code/neuro-popdyn/data-provenance.md": "88c5768a0e581501163a50b2c01f60d4b1ff3100701981aadf37db5562affcf5",
+        "public/learn-code/neuro-popdyn/exp_a.py": "c93556d1a2986d18517054d82d75994fb161d755a4bbd10e252d16f94dad27a8",
+        "public/learn-code/neuro-popdyn/exp_b.py": "bd841890c5c68af33e835d374bba0dd45138692c026f1d1ff4ba6c2ee6356f62",
+        "public/learn-code/neuro-popdyn/exp_c.py": "93b6e1109b6ace85e0f70f61e0a55cab2d382978b5eadd3fab91cd0dc6c31788",
+        "public/learn-code/neuro-popdyn/judge.py": "bb54c7d34d98050aa92d15f3c0ac84f49bdc1d86360e3e7edb008f0b3cc8e86c",
+        "public/learn-code/neuro-popdyn/judge.stdout.txt": "4a1f27a3711d25af015dd133c22e102994485846b0a324d1b851542e2889587f",
+        "public/learn-code/neuro-popdyn/lds.py": "3bd4e4a15e55bb56133bd9f86257027c8d0469e5ab6b6d8df8034e305e9163cc",
+        "public/learn-code/neuro-popdyn/popdyn.py": "2f94458e2045a9942f128a53e4729a17bdcbe968135ae2079e89247db0189d3b",
+        "public/learn-code/neuro-popdyn/runs.json": "3cec44cfb4dafdb27d6f55c47e59896c638f33bcfcda4108706857f75b844278",
+        "public/learn-code/neuro-popdyn/test_popdyn.py": "3ed2a9e6141a7596a123ef480e60243eccda627dadc75e1a497814aa313f7209",
+        "public/learn-code/neuro-popdyn/test_popdyn.stdout.txt": "60082eb9a40011d297607ca65da188fc741035233c67fea309e59ede74a800de"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

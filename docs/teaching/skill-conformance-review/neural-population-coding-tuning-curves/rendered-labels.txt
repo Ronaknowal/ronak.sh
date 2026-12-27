@@ -1,0 +1,276 @@
+Our schematic of a reaching experiment, not the 1982 apparatus: eight directions 45 degrees apart, an electrode in motor cortex, and one invented cell's spikes on one trial per direction, with the counting window marked
+8 directions
+our sketch, not the
+1982 apparatus
+motor cortex
+electrode
+schematic,
+not to scale
+one trial per direction: spikes
+0°
+6
+45°
+7
+90°
+10
+135°
+6
+180°
+4
+225°
+4
+270°
+2
+315°
+3
+0
+0.25
+0.5
+time in trial (s)
+shaded: the window, 0.25 s
+count
+
+Counts of one meter on 40 trials at each of eight lantern directions, their means joined into the tuning curve, and a band of one standard deviation
+0
+5
+10
+15
+20
+clicks in 0.25 s
+−180
+−90
+0
+90
+180
+lantern minus facing (deg)
+preferred
+still
+answers here
+
+A pole with eight light meters facing outwards, each in its own colour, a lantern at 30 degrees; below, the eight tuning curves on one axis, cut by a line at the lantern's direction
+lantern 30°
+pole seen from above
+8 meters face out
+0
+4
+8
+12
+expected clicks in 0.25 s
+−180
+−90
+0
+90
+180
+lantern direction (deg)
+
+One trial's clicks of the eight meters plotted against the way each meter faces, with the expected hill and a second trial for the same lantern
+0
+4
+8
+12
+clicks in 0.25 s
+−180
+−90
+0
+90
+180
+facing direction of the meter (deg)
+
+Four panels on the same trial: the brightest meter picks the tallest bar; the vector sum adds arrows along the facing directions; the likelihood readout scores every candidate direction; the fitted line weighs the counts with weights learned from past trials
+a. brightest meter
+a tie: 10 and 10
+square: one of the two, at random
+b. vector sum
+each meter: an arrow along its face,
+as long as its clicks − 0.5
+head to tail: sum points to 2.0°
+c. likelihood readout
+peak at 2.0°
+log posterior over −180° to 180°
+(top 30 units; triangle: lantern)
+d. fitted line
+3
+2
+5
+10
+10
+5
+3
+2
+these 8 counts × learned weights
+→ a cosine and a sine → 1.1°
+weights from 2,000 past trials
+
+Trial 1: 32 meters, width nu 1, window 0.25 s, unevenness 0. Lantern at 132 degrees; brightest meter 118, vector sum 132, likelihood readout 131 degrees.
+32 meters; ticks grow with clicks
+clicks in 0.25 s, by facing direction
+15
+0
+−180°
+0°
+180°
+log posterior (top 12 units)
+
+Error of each readout against the number of meters, both on log scales; final runs, even ring, window 0.25 seconds, own noise
+1
+3
+10
+30
+100
+4
+16
+64
+256
+RMS error (deg), log scale
+number of meters N, log scale
+
+Two rings. Left: 16 meters bunched towards 0 degrees, lantern at 135 degrees; the plain vector sum of expected counts points to 72 degrees, with crowding weights to 122. Right: 8 even meters, the one facing 67.5 degrees three times as loud, lantern at 30 degrees; plain 49, divided by each meter's peak 30
+bunched meters
+72° → 122°
+one loud meter
+49° → 30°
+
+Ring of 32 meters bunched towards 0 degrees; for eight lantern directions the mean answer of the vector sum is pulled towards the bunch, the likelihood readout's sits on the lantern; final runs
+bunch
+
+Count distributions of one meter for two lantern directions 10 degrees apart, at its peak (they overlap almost entirely) and on its flank (they are shifted apart), with a 2.5 second window
+at the preferred direction (0° and 10°)
+66
+104
+142
+clicks in 2.5 s; means 105.0 and 103.5
+on the flank (64° and 74°)
+25
+58
+91
+clicks in 2.5 s; means 62.0 and 53.5
+
+One meter's tuning curve and its Fisher information on the same axis: information is zero at the preferred direction and largest 64.0 degrees either side
+0
+4
+8
+12
+clicks in 0.25 s
+−180
+−90
+0
+90
+180
+
+0
+1
+2
+3
+4
+5
+J (rad⁻²), window 0.25 s
+−180
+−90
+0
+90
+180
+lantern minus facing (deg)
+−64.0°
+64.0°
+
+Sixteen narrow meters leave gaps; a lantern in a gap with a 0.05 second window gives a posterior with several equal peaks, while broader meters give one peak
+16 narrow meters (ν = 64)
+lantern in a gap
+posterior, ν = 64, 0.05 s
+clicks this trial: 2; peak at −175°
+posterior, ν = 4, 0.05 s
+clicks this trial: 8; peak at 12°
+
+Real error of the likelihood readout and the bound 1/sqrt(J) against tuning width nu, for 16 meters with a 0.05 second window and 64 meters with a 0.25 second window; final runs
+1
+3
+10
+30
+0.5
+2
+8
+32
+RMS error (deg), log scale
+tuning concentration ν (narrower →)
+share of answers more than 45° off
+0.0
+0.1
+0.2
+0.3
+0.5
+2
+8
+32
+ν
+
+Where the three kinds of noise enter: the pole's sway turns every meter's view by the same angle, the mist dims every ray together, each meter's own clicks are random on their own. Below, two meters' counts on 300 trials for each kind, with the arrow of a 5 degree turn of the lantern
+lantern
+sway
+mist
+own clicks
+sway: every view turns by one angle
+mist: all rays dimmed together
+own: each meter's clicks on its own
+own noise
+mist
+sway
+across: clicks of the meter facing 0°
+up: clicks of the meter facing 60°
+white arrow: a 5° turn (× 2)
+
+Error of the likelihood readout against the number of meters for own noise, mist and sway; sway stops falling near 3 degrees, while shuffled sway trials keep falling; final runs
+1
+2
+3
+5
+10
+16
+64
+256
+1024
+RMS error (deg), log scale
+number of meters N, log scale
+
+Shuffling: the second meter's counts are taken from other trials of the same lantern direction; the stretched sway cloud becomes round
+trial
+0°
+60°
+60° shuffled
+1
+350
+392
+322
+2
+297
+391
+374
+3
+316
+393
+354
+4
+331
+398
+358
+5
+417
+323
+353
+6
+331
+431
+393
+real trials
+shuffled
+
+sway, size 10; left: two meters' counts in a 10 second window; right: error against the number of meters, 1024 marked, 10.09 degrees
+240–490 clicks
+10 s window; across:
+meter at 0°, up: at 60°
+1°
+3°
+10°
+16
+1024
+meters
+RMS error

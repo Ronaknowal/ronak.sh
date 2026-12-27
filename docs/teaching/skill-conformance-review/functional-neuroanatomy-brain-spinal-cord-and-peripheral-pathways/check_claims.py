@@ -335,6 +335,10 @@ claim("A person’s total is the three nerve legs", f"around {total.G_MUS:.0f} m
 claim("A separate group of", f"{R['cases']:,} past people")
 claim("scored people are never used", f"The {R['cases']:,} scored")
 claim("it is the slope of their second catch", f"{mean(R['total'][S]['pull']):.2f} at this setting")
+# walk-through sentences beside the drawings (added with the diagrams, 27 December 2026)
+claim("the pulled reading keeps", f"{mean(R['total'][S]['pull']):.2f} of the gap")
+claim("is caught at the example’s", literal=["175 mm"])
+claim("both tips are", literal=["1.25 mm", "3.5 mm", "1.5 mm"])
 claim("One person’s total: mean error over", f"{R['cases']:,} scored people", "(100, 101, 102)")
 NAMES = [("average", "the average for everybody"), ("map", "the map"), ("catch", "one catch, as read"),
          ("catch_to_avg", "catch pulled to the average"), ("catch_to_map", "catch pulled to the map")]

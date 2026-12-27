@@ -1,0 +1,3 @@
+lick-only: R2 s 0.062, L 0.260, both 0.282; unique s 0.023, unique L 0.220, shared 0.040; coef s with L -0.54; s-effect after regressing out L -0.27; s coef with pupil only +0.65 (R2 0.192); lick share on s=1 0.80, s=0 0.10
+stimulus : R2 s 0.153, L 0.171, both 0.192; unique s 0.021, unique L 0.039, shared 0.132; coef s with L +0.50; s-effect after regressing out L +0.26; s coef with pupil only +0.97 (R2 0.253); lick share on s=1 0.80, s=0 0.11
+decision : R2 s 0.182, L 0.535, both 0.571; unique s 0.036, unique L 0.389, shared 0.145; coef s with L +0.49; s-effect after regressing out L +0.44; s coef with pupil only +1.05 (R2 0.273); lick share on s=1 0.54, s=0 0.21

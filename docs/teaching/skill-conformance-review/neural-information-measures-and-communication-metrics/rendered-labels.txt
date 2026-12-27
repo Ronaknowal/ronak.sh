@@ -1,0 +1,518 @@
+Schematic experiment: one of eight stimuli is shown, an electrode records one cell, and its spikes are counted in a window; here 7 spikes fall in the window. The same is repeated for many trials of every stimulus.
+stimulus set (8)
+1
+2
+3
+4
+5
+6
+7
+8
+shown: stimulus 5
+electrode
+one cell
+schematic
+one trial: the recorded spikes
+0
+0.1
+0.2
+0.3
+0.4
+time after the stimulus (s)
+window Δt: count K = 7
+repeated: N_tr trials of each of
+the 8 stimuli, in random order
+→ one count per trial, one table
+
+Two sleeper compartments and the partition between them. The sender knocks signal 5, 7 knocks in the window; 2 are drowned by the wheels, and the rattle adds 2. The listener hears 7.
+sender
+listener
+signal 5:
+a set speed
+×
+×
+× drowned
+wheels: rattle adds knocks
+2 s window
+heard: 7
+signal
+stimulus
+knocks heard
+spike count K
+practice tries
+trials
+rattle
+trial-to-trial noise
+
+Before the count: eight equal chances, 3 bits. The chance of hearing 7 knocks under each signal. After hearing 7: the posterior over the signals, 2.56 bits left.
+before: 8 equal signals
+3 bits
+1
+2
+3
+4
+5
+6
+7
+8
+chance of 7 knocks, per signal
+
+1
+2
+3
+4
+5
+6
+7
+8
+after hearing 7
+2.56 bits left
+1
+2
+3
+4
+5
+6
+7
+8
+signal (1 slowest … 8 fastest)
+
+The exact table of the knocks: eight signals in rows, counts 0 to 20 and above in columns, darker for more probable; the column sums at the bottom and the row sums, one eighth each, at the right.
+signal
+1
+1/8
+2
+1/8
+3
+1/8
+4
+1/8
+5
+1/8
+6
+1/8
+7
+1/8
+8
+1/8
+0
+5
+10
+15
+20+
+knocks heard K
+P(K)
+P(S)
+
+The channel from signal to count to guess. Two circles: the uncertainty of the signal, 3 bits, and of the count, 4.04 bits; their overlap is the mutual information, 0.86 bits; 2.14 bits of the signal stay unknown after a count.
+S
+noise
+K
+reader
+Ŝ
+signal
+count
+guess
+H(S|K)
+2.14
+MI
+0.86
+H(K|S)
+3.18
+H(S) = 3 bits
+H(K) = 4.04 bits
+
+Top: one signal's true chances of each count and the shares counted from 20 tries; 8 of 21 values were seen. Bottom: two signals whose true chances are equal; counted from 20 tries each, their rows differ by chance.
+one signal: 8 of 21 values seen
+0
+5
+10
+15
+20+
+two signals with equal true rows
+0
+5
+10
+15
+20+
+knocks heard K
+
+Three repairs drawn as procedures. Relabelling: the signal labels are given out again at random, so every row becomes a draw from the column totals. Extrapolation: the plug-in at all 160 tries (1.24 bits), at half (1.50) and a quarter (1.90), a parabola through them read at no shortage of tries (0.93; the exact value is 0.86). Occupied values: each row's seen values are counted for the first-order correction.
+(a) relabel: labels dealt again
+A
+B
+C
+A
+B
+C
+rows become alike: the excess
+with nothing to find, subtracted
+(b) extrapolate in 1/N
+all
+half
+quarter
+exact 0.86
+◆ read at 0: 0.93
+plug-in (bits)
+1/N: fewer tries →
+(c) count the values each row used
+N_occ(s) = 7 of 21 values
+
+Mean minus the exact value, in bits, against tries per signal, for five estimates; top the informative world, bottom the uninformative world (every signal 6 knocks, exact MI 0); 21 count values; means over ten final runs.
+informative world: exact 0.863 bits
+−0.5
+0.0
+0.5
+1.0
+5
+10
+20
+40
+80
+160
+640
+tries per signal (log scale)
+uninformative world: exact 0.000 bits
+−0.5
+0.0
+0.5
+1.0
+5
+10
+20
+40
+80
+160
+640
+tries per signal (log scale)
+
+uninformative world, 8 count values, 640 tries per signal. Exact value 0.000 bits. Medians minus the exact value: plug-in 0.01, first-order correction 0.00, relabelled subtraction 0.00, extrapolation 0.00, confusion-table MI 0.00.
+counted table, 640 tries per signal
+1
+2
+3
+4
+5
+6
+7
+8
+knocks heard 0 … 7+
+500 repeats: estimate − exact (bits)
+−1.0
+−0.5
+0.0
+0.5
+1.0
+1.5
+amber line: the exact value
+
+The decoder: at a count of 7 it compares the eight Poisson curves and picks the highest, signal 5. Doing so for every count fills the 8 by 8 confusion table; its exact accuracy is 0.37, and its MI is 0.83 bits against 0.86 in the counts.
+heard 7
+0
+5
+10
+15
+knocks heard
+chance of the count, per signal
+highest at 7: signal 5 → Ŝ
+confusion table (exact)
+1
+2
+3
+4
+5
+6
+7
+8
+decoded Ŝ
+S
+accuracy 0.37
+table MI 0.83
+counts 0.86
+errors fall on
+neighbours
+
+A spike train in the window cut into 8 bins becomes the word 00101001; its count is 3. With at most one spike per bin there are 9 possible counts but 256 possible words, drawn as blocks of squares.
+one window, cut into 8 bins
+0
+0
+1
+0
+1
+0
+0
+1
+word 00101001
+count 3
+9 counts
+256 words
+a square:
+one column
+of the table
+
+Schematic after the description in Strong and colleagues' paper, not their figure: a fly held still before a screen of vertical stripes that moves on a random walk, an electrode at the motion-sensitive cell H1, and the spikes on repeats of the same movie. Words read down one moment across repeats measure the noise entropy; words read along the record measure the total entropy.
+random walk
+electrode at H1
+fly held still
+schematic
+repeats of one movie
+1
+2
+3
+4
+5
+6
+down one moment: noise entropy
+along the record: total entropy
+information = total − noise
+
+The bin model keeps one spike probability per bin and signal. Two signals with the same total: one ramps up, one down. The word 00100110 scores 0.0050 under the rising signal and 0.0018 under the falling one: the late spikes favour the rising one. A third signal with even bins is what the rate world uses.
+rising:
+0.0050
+falling:
+0.0018
+even:
+0.0035
+0
+0
+1
+0
+0
+1
+1
+0
+word
+
+Top: the timing extra (words minus count) by the plug-in and the extrapolation in the rate world, where the exact extra is zero, and by the plug-in in the timing world, where it is 0.232 bits. Bottom: share of studies in which the bin model decoded better than the count decoder, in the three worlds.
+timing extra (bits)
+0.0
+0.5
+1.0
+1.5
+exact: 0.232
+10
+20
+40
+80
+160
+640
+tries per signal (log scale)
+share of studies: bins decoded better
+0.0
+0.5
+1.0
+timing
+rate
+dead time
+10
+20
+40
+80
+160
+640
+tries per signal (log scale)
+
+The speller: a 4 by 7 grid of 27 letters and space and a backspace key. One selection: a pause of 2.0 s, then 4 repetitions of 1.2 s; after each repetition the intended key's mean score rises above the others, and the highest key is chosen at the end. Keys in the intended key's row and column light up with it in the neighbour-error world.
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+_
+⌫
+amber: intended (J)
+blue: its row and column
+⌫ backspace
+_ space
+one selection
+pause
+1
+2
+3
+4
+t_sel = 2.0 + 1.2 × 4 = 6.8 s
+mean score (noise SDs)
+0
+1.5
+J
+grey: other keys
+highest at the end: chosen
+
+Two confusion tables of the speller with nearly the same accuracy. Even errors, 3 repetitions: accuracy 0.701, the formula gives 2.50 bits per selection and the table holds 2.52. Neighbour errors, 8 repetitions: accuracy 0.707, the formula gives 2.54 and the table holds 3.00; its errors lie in the intended key's row and column.
+even errors
+accuracy 0.701
+formula 2.50, table 2.52
+neighbour errors
+accuracy 0.707
+formula 2.54, table 3.00
+
+Copy-typing TRAIN, eight selections in two strips. Top, cost 1: a wrong selection moves progress down by one, whatever was intended, and a right one moves it up by one. Bottom, cost 2: a wrong letter takes two right selections to clear, backspace and confirm, so a wrong selection costs two steps of progress.
+cost 1: backspace only
+meant
+chosen
+text
+progress
+T
+T
+T
+1
+R
+R
+TR
+2
+A
+E
+TRE
+1
+⌫
+⌫
+TR
+2
+A
+A
+TRA
+3
+I
+⌫
+TR
+2
+A
+A
+TRA
+3
+I
+I
+TRAI
+4
+cost 2: backspace, then confirm
+meant
+chosen
+text
+progress
+T
+T
+T
+1
+R
+R
+TR
+2
+A
+E
+TRE
+0
+⌫
+⌫
+TR·
+1
+✓
+✓
+TR
+2
+A
+A
+TRA
+3
+I
+I
+TRAI
+4
+N
+N
+TRAIN
+5
+per selection, on average:
+cost 1: +p − (1 − p) = 2p − 1
+cost k: +p − k(1 − p)
+        = 1 − (k + 1)(1 − p)
+
+Bits per minute against repetitions per selection, for the formula's rate, the confusion table's MI per minute, the backspace walk's formula and simulated copy-typing; top even errors, bottom neighbour errors; accuracy printed under each repetition count.
+even errors (bits/min)
+0
+10
+20
+30
+1
+2
+3
+4
+5
+6
+8
+10
+15
+0.33
+0.81
+0.98
+1.00
+repetitions; accuracy below
+neighbour errors (bits/min)
+0
+10
+20
+30
+1
+2
+3
+4
+5
+6
+8
+10
+15
+0.22
+0.50
+0.71
+0.89
+repetitions; accuracy below
+
+15 repetitions, neighbour errors, correction cost 2: accuracy 0.888, 20.0 s per selection; formula 11.3, confusion-table MI 11.8, walk formula 9.5 bits per minute.
+confusion table
+accuracy 0.888
+20.0 s per selection
+bits per minute
+formula’s rate 11.3
+confusion-table MI 11.8
+walk formula, cost 2 9.5
+one minute: 3 selections
+progress: 3 letters
+
+One block of 30 calibration selections at 4 repetitions: 25 right. Accuracy 0.83, Wilson 95 % interval 0.66 to 0.93; the formula's rate 29.7 bits per minute, from 20.2 to 36.0 over that interval.
+30 calibration selections
+25 right → accuracy 0.83
+95 % interval 0.66 to 0.93
+formula's rate 29.7 bits/min
+interval: 20.2 to 36.0 bits/min
+true accuracy 0.815: 28.5 bits/min
+
+Histogram of the formula's rate estimated from 20,000 blocks of 30 selections at 4 repetitions; the value at the true accuracy is 28.5 bits per minute; the central 95 % of blocks lie from 20.3 to 36.5.
+0
+12
+24
+36
+48
+true accuracy
+2.5 %
+97.5 %
+rate from one block (bits/min)

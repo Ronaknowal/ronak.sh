@@ -1,0 +1,1 @@
+F1 main 149.9 + extras 32.2 + lab 1.3 + check 0.0; F2 5.3; F3 2.5; F4 43.3 (8 rows); timing and identity checks about 4; total about 239 processor seconds of 1,500 (25 min)

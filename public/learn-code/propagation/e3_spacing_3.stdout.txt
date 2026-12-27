@@ -1,0 +1,5 @@
+node without potassium (20 C, x25, load x3)    v (m/s): 2.76 3.75 5.00 5.67 6.37 7.02 7.56 7.95 8.11 8.00 7.57 6.75 5.21 | steepest slope 0.444 | best spacing 800 um (x1)
+fast-sodium node (20 C, x25, load x3)          v (m/s): 6.52 8.72 11.27 12.54 13.72 14.68 15.30 15.53 15.32 14.66 13.54 11.96 9.80 | steepest slope 0.420 | best spacing 566 um (x1)
+node without potassium (20 C, x25, load x10)   v (m/s): 1.59 2.19 2.99 3.47 3.99 4.53 5.05 5.52 5.87 6.02 5.90 5.38 3.90 | steepest slope 0.465 | best spacing 1131 um (x1)
+fast-sodium node (20 C, x25, load x10)         v (m/s): 2.96 4.07 5.53 6.38 7.29 8.21 9.06 9.77 10.23 10.34 10.00 9.14 7.56 | steepest slope 0.460 | best spacing 1131 um (x1)
+processor time 41.8 s

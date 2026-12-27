@@ -1,0 +1,21 @@
+PASS stationary spread solves S = A S A' + Q
+PASS Woodbury filter equals the plain filter: means 5.6e-16, covariances 3.8e-16, log-likelihood 7.3e-12
+PASS missing readings handled alike in both forms
+PASS a gap grows the uncertainty
+PASS NaN readings equal leaving those neurons out
+PASS smoother ends on the filter
+PASS the smoother is at least as sure as the filter
+PASS lag 0 is the filter and a full lag is the smoother
+PASS EM log-likelihood never falls: from -25677.67 to -25528.29
+PASS EM recovers the turn and the fading: modulus 0.9788, angle 0.6273
+PASS scalar_A keeps A a multiple of the identity
+PASS a zero input changes nothing
+PASS telling the filter the input raises the likelihood: -95673.1 against -96018.2
+PASS EM with an input recovers C B (coordinate-free): relative error 0.066
+PASS EM with an input never falls
+PASS batched filter equals the filter run trial by trial: means/covariances 4.4e-16, log-likelihood 0.0e+00
+PASS batched smoother equals the smoother run trial by trial: 4.4e-16
+PASS em_trials on one trial equals em: parameters 8.0e-15, log-likelihood 1.1e-11
+PASS em_trials log-likelihood never falls: from -46227.78 to -46012.58
+PASS em_trials with an input never falls
+all checks passed

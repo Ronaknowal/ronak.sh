@@ -1,0 +1,1 @@
+{"row": "walk", "cfg": {"kind": "walk", "tau": null}, "sets": 1000, "rates": {"naive": 0.919, "n_eff": 0.034, "shift": 0.05, "session": 0.046}, "hand_rule": null, "examples": [], "cpu_seconds": 5.375}

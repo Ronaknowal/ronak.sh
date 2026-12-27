@@ -65,7 +65,7 @@ export function StaircaseLab() {
       { name: 'a reversal', shape: 'circle', c: ink.line, hollow: true },
       { name: 'below 0.25 g/L, drawn at the floor', shape: 'triangle', c: ink.muted },
     ]} />
-    <Canvas label={`One run of the ${RULES[rule].label} staircase, ${trials} trials from ${spoons} spoons, her criterion ${fixed(c, 1)}, lapse share ${fixed(lapse, 2)}. It aims at ${aim >= 0.25 ? aim.toFixed(3) + ' g/L' : 'a level below 0.25 g/L, under the drawing'}. ${run.levels.filter(x => x < 0.25).length} trials lie below 0.25 g/L and are drawn at the floor. ${run.reversals.length} reversals; estimate ${run.estimate === null ? 'none: too few reversals' : run.estimate.toFixed(3) + ' g/L'}.`} height={176} fit max={330}>
+    <Canvas label={`One run of the ${RULES[rule].label} staircase, ${trials} trials from ${spoons} spoons, her criterion ${fixed(c, 1)}, lapse share ${fixed(lapse, 2)}. After one wrong answer the pinch goes up; after ${RULES[rule].down} right in a row it goes down. It aims at ${aim >= 0.25 ? aim.toFixed(3) + ' g/L' : 'a level below 0.25 g/L, under the drawing'}. ${run.levels.filter(x => x < 0.25).length} trials lie below 0.25 g/L and are drawn at the floor. ${run.reversals.length} reversals; estimate ${run.estimate === null ? 'none: too few reversals' : run.estimate.toFixed(3) + ' g/L'}.`} height={176} fit max={330}>
       {E => {
         const out = [], left = 34, right = E - 10, top = 22, bottom = 140, lo = Math.log10(0.25), hi = Math.log10(2.5);
         const px = t => left + (right - left) * t / Math.max(1, trials - 1), py = x => bottom - (bottom - top) * (Math.log10(Math.max(0.25, Math.min(2.5, x))) - lo) / (hi - lo);
@@ -88,6 +88,7 @@ export function StaircaseLab() {
           out.push(<Tc key={`xt${i}`} x={px(t)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{String(t + 1)}</Tc>);
         });
         out.push(<T key="xl" x={right} y={bottom + 28} a="end" c={ink.muted}>trial</T>);
+        out.push(<T key="rule" x={4} y={bottom + 28} a="start" c={ink.text}>{`one wrong: up; ${RULES[rule].down} right: down`}</T>);
         return out;
       }}
     </Canvas>

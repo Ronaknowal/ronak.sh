@@ -1,0 +1,19 @@
+S27 dendrite 300 um tau 0.6: d_lambda soma -1.9641% local +0.0564%; cpu 0.8 s
+S27 dendrite 300 um tau 2.4: d_lambda soma -1.2295% local -0.6105%; cpu 1.6 s
+S27 dendrite 700 um tau 0.6: d_lambda soma +1.1040% local -0.0800%; cpu 2.4 s
+S27 dendrite 700 um tau 2.4: d_lambda soma +0.8184% local -0.9779%; cpu 3.3 s
+S27 dendrite 1000 um tau 0.6: d_lambda soma -0.1969% local +2.6787%; cpu 4.3 s
+S27 dendrite 1000 um tau 2.4: d_lambda soma -0.1892% local +1.7974%; cpu 5.4 s
+S10 dendrite 300 um tau 0.6: d_lambda soma -2.3066% local +0.0357%; cpu 6.3 s
+S10 dendrite 300 um tau 2.4: d_lambda soma -1.6975% local -0.5187%; cpu 7.2 s
+S10 dendrite 700 um tau 0.6: d_lambda soma +2.4350% local -0.0917%; cpu 8.2 s
+S10 dendrite 700 um tau 2.4: d_lambda soma +1.8089% local -0.8298%; cpu 9.0 s
+S10 dendrite 1000 um tau 0.6: d_lambda soma -0.5166% local +2.6218%; cpu 9.9 s
+S10 dendrite 1000 um tau 2.4: d_lambda soma -0.4890% local +1.9413%; cpu 10.8 s
+T27 dendrite 300 um tau 0.6: d_lambda soma -0.1132% local -0.0854%; cpu 11.6 s
+T27 dendrite 300 um tau 2.4: d_lambda soma -0.0897% local -0.1120%; cpu 12.5 s
+T27 tip a 200 um tau 0.6: d_lambda soma +0.2467% local +0.0466%; cpu 13.6 s
+T27 tip a 200 um tau 2.4: d_lambda soma +0.2081% local +0.1321%; cpu 14.6 s
+T27 tip a 375 um tau 0.6: d_lambda soma +0.3005% local -4.5145%; cpu 16.1 s
+T27 tip a 375 um tau 2.4: d_lambda soma +0.2646% local -3.0079%; cpu 17.1 s
+explicit Euler limit 0.0009 ms; done, cpu 18.9 s

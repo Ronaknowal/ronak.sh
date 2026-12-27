@@ -1,0 +1,28 @@
+{
+ "world": 3091,
+ "nets": [
+  {
+   "cfg": {
+    "tau_syn": 0.25,
+    "tau_m": 1.25,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.867,
+   "spikes_per_cell": 2.5431875
+  },
+  {
+   "cfg": {
+    "tau_syn": 0.25,
+    "tau_m": 1.25,
+    "lr": 0.03,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.871,
+   "spikes_per_cell": 2.456875
+  }
+ ],
+ "cpu_s": 104.015625
+}

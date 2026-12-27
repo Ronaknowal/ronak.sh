@@ -1,0 +1,88 @@
+{
+ "S27|0.0|shape lookup, wrong cell|all": 0.058424484733208826,
+ "S27|0.0|fitted readout|all": 0.03591989372593085,
+ "S27|0.0|shape lookup, wrong cell, no scale|all": 1.2443343220389997,
+ "S27|0.02|shape lookup, wrong cell|all": 0.1656479429700599,
+ "S27|0.02|shape lookup, wrong cell|below 4": 0.3165301033009267,
+ "S27|0.02|shape lookup, wrong cell|4 to 20": 0.1554138787924737,
+ "S27|0.02|shape lookup, wrong cell|above 20": 0.14172303905800643,
+ "S27|0.02|fitted readout|all": 0.25162591446685345,
+ "S27|0.02|fitted readout|below 4": 0.24093294247114638,
+ "S27|0.02|fitted readout|4 to 20": 0.2643394929314723,
+ "S27|0.02|fitted readout|above 20": 0.2166540321420476,
+ "S27|0.02|shape lookup, wrong cell, no scale|all": 1.2478841804252445,
+ "S27|0.02|shape lookup, wrong cell, no scale|below 4": 1.6433610512236325,
+ "S27|0.02|shape lookup, wrong cell, no scale|4 to 20": 1.2634183525183984,
+ "S27|0.02|shape lookup, wrong cell, no scale|above 20": 1.1294399822925216,
+ "S27|0.05|shape lookup, wrong cell|all": 0.2758207937935925,
+ "S27|0.05|shape lookup, wrong cell|below 4": 0.4028018242043627,
+ "S27|0.05|shape lookup, wrong cell|4 to 20": 0.1903859778935303,
+ "S27|0.05|shape lookup, wrong cell|above 20": 0.12763731805117073,
+ "S27|0.05|fitted readout|all": 0.33311101429467416,
+ "S27|0.05|fitted readout|below 4": 0.3092224150592864,
+ "S27|0.05|fitted readout|4 to 20": 0.36837868134161567,
+ "S27|0.05|fitted readout|above 20": 0.24836303509719193,
+ "S27|0.05|shape lookup, wrong cell, no scale|all": 1.5174122627945126,
+ "S27|0.05|shape lookup, wrong cell, no scale|below 4": 2.0624026807888165,
+ "S27|0.05|shape lookup, wrong cell, no scale|4 to 20": 1.2178761010586598,
+ "S27|0.05|shape lookup, wrong cell, no scale|above 20": 0.8776687186523309,
+ "T27|0.0|shape lookup, wrong cell|all": 0.04084305816308742,
+ "T27|0.0|fitted readout|all": 0.03049840284967964,
+ "T27|0.0|shape lookup, wrong cell, no scale|all": 0.1603849807302955,
+ "T27|0.02|shape lookup, wrong cell|all": 0.1306559292047511,
+ "T27|0.02|shape lookup, wrong cell|below 4": 0.3044343793587061,
+ "T27|0.02|shape lookup, wrong cell|4 to 20": 0.14331933833097887,
+ "T27|0.02|shape lookup, wrong cell|above 20": 0.0722733622521019,
+ "T27|0.02|fitted readout|all": 0.20534121056796473,
+ "T27|0.02|fitted readout|below 4": 0.21677025936796634,
+ "T27|0.02|fitted readout|4 to 20": 0.20857906238104906,
+ "T27|0.02|fitted readout|above 20": 0.19701433510500532,
+ "T27|0.02|shape lookup, wrong cell, no scale|all": 0.2939964465420314,
+ "T27|0.02|shape lookup, wrong cell, no scale|below 4": 0.761481847070814,
+ "T27|0.02|shape lookup, wrong cell, no scale|4 to 20": 0.310834190257542,
+ "T27|0.02|shape lookup, wrong cell, no scale|above 20": 0.1776926958782029,
+ "T27|0.05|shape lookup, wrong cell|all": 0.2581235503235817,
+ "T27|0.05|shape lookup, wrong cell|below 4": 0.35507930945028265,
+ "T27|0.05|shape lookup, wrong cell|4 to 20": 0.17922999928514116,
+ "T27|0.05|shape lookup, wrong cell|above 20": 0.15867120505419774,
+ "T27|0.05|fitted readout|all": 0.28985451371531346,
+ "T27|0.05|fitted readout|below 4": 0.2879006602654193,
+ "T27|0.05|fitted readout|4 to 20": 0.3141270621495892,
+ "T27|0.05|fitted readout|above 20": 0.2888425308370476,
+ "T27|0.05|shape lookup, wrong cell, no scale|all": 0.634835817067707,
+ "T27|0.05|shape lookup, wrong cell, no scale|below 4": 1.0969574134345337,
+ "T27|0.05|shape lookup, wrong cell, no scale|4 to 20": 0.427136339459008,
+ "T27|0.05|shape lookup, wrong cell, no scale|above 20": 0.2405339549676393,
+ "pairs": {
+  "S27|0.0|shape lookup, wrong cell - area read at the soma": [
+   -0.062268481865036064,
+   -0.06946839454525737,
+   -0.05506856918481476
+  ],
+  "S27|0.02|shape lookup, wrong cell - area read at the soma": [
+   -0.04313196742706145,
+   -0.05560935293466532,
+   -0.03065458191945758
+  ],
+  "S27|0.05|shape lookup, wrong cell - area read at the soma": [
+   -0.04178607582188949,
+   -0.06498433229918328,
+   -0.018587819344595708
+  ],
+  "T27|0.0|shape lookup, wrong cell - area read at the soma": [
+   -0.0873808330972077,
+   -0.09327910122204061,
+   -0.0814825649723748
+  ],
+  "T27|0.02|shape lookup, wrong cell - area read at the soma": [
+   -0.054253131340116466,
+   -0.05991295035300074,
+   -0.04859331232723219
+  ],
+  "T27|0.05|shape lookup, wrong cell - area read at the soma": [
+   -0.023151997164085957,
+   -0.04002209404343118,
+   -0.0062819002847407275
+  ]
+ }
+}

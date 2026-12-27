@@ -1,0 +1,264 @@
+The vault. Sixteen keyholes in a row; holes 1 to 4 are wired to bolt A, holes 5 to 8 to bolt B, the others to neither. Each bolt is pushed by a spring-loaded rod and must slide past a mark to throw. Below, one day's log: every key-holder turned twice; three of holes 1 to 4 turned within a second, and bolt A threw.
+16 keyholes, each turned twice a day
+bolt A
+bolt B
+mark
+one day: holes 1–4 amber, 5–8 blue
+three within a second: A throws
+
+Two cells. Cell 1's spike travels along its axon, after a delay, to a synapse on cell 2. The synapse adds its weight w j to cell 2's synaptic current I syn, which decays with time constant tau syn and flows into cell 2's membrane: a capacitor and a leak, as in the integrate-and-fire circuit. Cell 2 compares its voltage V with the threshold theta and resets after a spike.
+cell 1
+spike, delayed
+wj
+cell 2
+V vs θ
+Isyn
+jump wj, decay τsyn
+time
+
+One input spike at 0 ms, weight 1 millivolt per millisecond, tau syn 5 and tau m 10 milliseconds. The voltage rises to a peak of 2.50 millivolts at 6.9 milliseconds and decays.
+0
+20
+40
+60
+0
+1
+2
+3
+peak 2.50 mV at t* = 6.9 ms
+time after the input spike (ms)
+V (mV from rest)
+
+Three input spikes at 10.0, 11.0, 12.0 milliseconds, each of weight 3.60 millivolts per millisecond, tau syn 5 milliseconds. The voltage trace of the cell against the threshold of 20 millivolts; the cell fires 1 times.
+20
+0
+inputs, one spike each
+0–60 ms
+
+A model idea, no species: two input lines enter a row of five coincidence cells from opposite ends. Each cell is reached by both lines after different path lengths, so each cell fires when the two inputs arrive with one particular lag: the lag that the extra length on one side cancels.
+input 1 enters here
+input 2 enters here
+1
+2
+3
+4
+5
+cell k: both arrive together
+
+One input, a brightness that is high, written as events four ways. Rate: many spikes on one channel. Latency: one spike, early. Synchrony: three channels fire together once. Change: one event when the brightness goes up and one when it comes down.
+rate
+latency
+synchrony
+change
+up
+down
+time (ms), 0 to 100
+
+Two test trials, class A on the left and class B on the right. Rows are the 16 channels, time runs left to right over 100 milliseconds. Every channel has exactly two spikes in both trials, so the count bars beside each raster are equal. The outlined spikes are the volley: three of channels 0 to 3 together in A, at 72.8 ms; three of channels 4 to 7 in B, at 78.4 ms.
+class A
+0
+15
+2 each
+0–100 ms
+class B
+0
+15
+2 each
+0–100 ms
+
+Spikes per channel per 1 millisecond step on channels 0 to 3, class A's group, averaged over 20,000 trials of each class, smoothed over 5 steps. In the reflected world both classes lie on the same flat line near 0.02. In the first, clipped world the class A line rises in the middle and falls at the edges while the class B line stays flat, a difference a linear read-out of bins could see.
+the world used
+.02
+the first, clipped world
+.02
+time in the trial (ms)
+
+How the coincidence table is made. Two channels' spikes on two time lines; spike pairs closer than delta t c, here 3 milliseconds, are joined and counted: here one pair, 1.5 milliseconds apart. The count goes into one cell of a triangle with one cell for every pair of the 16 channels, 120 cells in all; logistic regression then weighs the 120 counts.
+ch 1
+ch 2
+1.5 ms apart: counted
+others: more than 3 ms
+120 pairs
+→ logistic regression
+
+The network: 16 input channels on the left (channels 0 to 3 amber, 4 to 7 blue, 8 to 15 grey) connect through the weights W in to 32 hidden integrate-and-fire cells, which connect through W out to two readout cells, A and B. The readout cells never spike; the decision is the readout with the larger voltage at any moment of the trial. A dashed recurrent arrow on the hidden layer marks connections that are possible but not in this network.
+A
+B
+16 inputs
+32 hidden (12 drawn)
+readout
+Win
+Wout
+dashed loop: not in this network
+
+The network's state in one step, drawn as arrays: one row each for the synaptic currents, the voltages and the spikes of the hidden cells (one column per cell, the first six or eight drawn as width allows; here only the third cell is above threshold), and a row for the two readout voltages. Four numbered jobs move it to the next step: 1, spikes where V is above threshold; 2, readout currents and voltages move; 3, input spikes add W in to the synaptic currents; 4, voltages move and cells that spiked are reset.
+Isyn
+1.2
+0.4
+2.1
+0.8
+0
+1.6
+0.3
+1.9
+Vi
+3
+12
+21
+8
+0
+17
+5
+19
+Si
+0
+0
+1
+0
+0
+0
+0
+0
+Vout
+A
+B
+1 spike if V > θ (20 mV)
+2 readout moves
+3 inputs add Win
+4 V moves; reset if spiked
+
+The network unrolled over three steps. In each step the synaptic current I syn feeds the voltage V, the voltage decides the spike S, the spike feeds the readout voltage V out. Arrows to the right carry each state to the next step. A dashed edge from S to the next V is the reset. The loss reads the largest V out over the trial.
+Isyn
+Vi
+Si
+Vout
+step 0
+step 1
+step 2
+
+What reaches one synapse under each kind of learning. Left, a local rule: only the time of the presynaptic spike and the time of the postsynaptic spike. Right, surrogate backpropagation through time: in addition, an error computed at the readout from the label, carried back through the readout weights and through time to this synapse.
+local rule
+pre spike
+post spike
+no label
+surrogate BPTT
+pre spike
+post spike
+error from
+the label
+
+Left: the spike as a function of V minus theta, a step from 0 to 1 at zero. Its derivative is zero everywhere except at zero, where it is not defined. Right: surrogate derivatives used in the backward pass: SuperSpike's fast sigmoid for steepness k psi 0.2, 1 and 5 per millivolt, each 1 at zero and falling away on both sides.
+spike S
+V = θ
+derivatives
+V − θ, ±10 mV
+
+The same unrolled graph with the backward pass. Errors flow from the loss back to the readout voltages, to the spikes, through a surrogate psi at each spike node into the voltages, and back through time to the synaptic currents and the input weights. The reset edges are cut: detached. With the true derivative of the step, every path through a spike node carries zero.
+Isyn
+Vi
+Si
+Vout
+step 0
+ψ
+step 1
+ψ
+step 2
+ψ
+
+One training step: draw 128 trials; run the network forward over 100 steps of 1 millisecond, recording I syn, V and S; take the largest readout voltage of each class and the cross-entropy loss; run backward through the 100 steps with the surrogate, giving gradients for W in and W out; one Adam step. 3000 such steps.
+128 trials
+128 × 100 steps × 16
+forward, 100 steps
+store Isyn, V, S
+largest Vout; loss
+cross-entropy
+backward, 100 steps
+ψ in place of dS/dV
+Adam step
+Win, Wout
+
+The surrogate psi for steepness 1 per millivolt, against V minus theta from minus 10 to 10 millivolts, and the validation accuracy reached on settings world 3091 with it, for four pairs of time constants.
+ψ, kψ = 1
+V − θ (mV)
+accuracy
+0.8
+0.9
+τ 0.5/2.5 ms
+τ 1/5 ms
+τ 2/5 ms
+τ 5/10 ms
+
+Conversion. Left: a ReLU unit's output is its input a when a is positive. Right: a non-leaky integrate-and-fire unit adds a in every step; when its voltage reaches 1 it spikes. With reset by subtraction the overshoot is kept and the rate approaches a; with reset to rest the overshoot is lost.
+ReLU(a)
+a
+1
+V of the unit, a = 0.73
+steps 0 to 12
+
+Input 0.40 per step, 100 steps. The voltage of the unit over the first 30 steps with reset by subtraction and with reset to rest; rates 0.400 and 0.330 against ReLU 0.40.
+1
+first 30 steps
+
+Left: a spiking cell, whose output S is a step of V minus theta, with a reset of V after every spike. Right: its non-spiking twin with the same synaptic current and the same leaky voltage, whose output is a smooth sigmoid of V minus theta, of width s tw, and which has no reset.
+spiking cell
+Isyn, τsyn
+V, τm
+step S
+reset V to 0
+non-spiking twin
+Isyn, τsyn
+V, τm
+smooth, width stw
+no reset
+
+The experiment. On settings world 3091 (and 3092 for the rivals) every arm searches its own list on a validation set; the settings are then frozen. Ten final worlds, 3001 to 3010, each with 6000 training trials and 2000 test trials, are run once with the frozen settings. Eight arms: count reader, linear bins, MLP on bins, coincidence table, fixed hidden layer, SNN, non-spiking twin, and the hand-wired limit, which is told the groups and is not ranked.
+settings
+worlds: search
+10 final
+worlds: frozen
+count reader
+linear bins
+MLP on bins
+coincidence table
+fixed hidden layer
+SNN (surrogate)
+non-spiking twin
+hand-wired limit
+only the limit is told the groups
+
+Test accuracy of each arm on each of the ten final worlds, one mark per world, each world at its own height within the row, accuracy from 0.4 to 1. The count reader and the linear bins sit at 0.5; the MLP on bins and the fixed hidden layer lie between; the SNN, the twin and the coincidence table lie near 0.9 and above. The dashed line is the hand-wired limit's mean.
+0.4
+0.6
+0.8
+1
+limit
+count reader
+linear bins
+MLP on bins
+fixed hidden
+SNN (surrogate)
+non-spiking twin
+coincidence table
+worlds 3001–3010, top to bottom
+
+The trained input weights of the SNN on world 3001: rows are the 16 input channels, columns the 32 hidden cells, sorted by the share of their weight on channels 0 to 7. Amber cells are positive weights, blue cells negative, brighter for larger size. The strongest weights sit in rows 0 to 7.
+ch 0
+ch 4
+ch 8
+ch 12
+32 hidden cells, sorted
+
+Test trial 1 of world 3001, true class B. Top: the 16 input channels over 100 milliseconds, with the volley outlined. Middle: the activity of the 32 hidden cells of the SNN, as spikes. Bottom: the two readout voltages; the network decides B.
+inputs
+hidden
+readout
+0–100 ms
+
+Two ways to update a layer. Clocked: in every step every cell is updated and every weight of every input is read, whether or not anything happened. Event-driven: only when an input spike arrives are the weights of that one input added to their targets, one addition per target; between events nothing but the decays is computed.
+clocked
+every step:
+16 multiply-adds
+event-driven
+one spike:
+4 additions
+counts of operations, not energy

@@ -1,0 +1,6 @@
+tau   0 bins (phi 0.000), n 1000, 300 pairs: naive 0.070; bartlett 0.070; shift 0.057
+tau   5 bins (phi 0.819), n 1000, 300 pairs: naive 0.437; bartlett 0.053; shift 0.030
+tau  20 bins (phi 0.951), n 1000, 300 pairs: naive 0.637; bartlett 0.070; shift 0.043
+tau 100 bins (phi 0.990), n 1000, 300 pairs: naive 0.823; bartlett 0.033; shift 0.047
+-- both series drift down over every session (independent otherwise), tau 20 --
+100 sets: naive 0.950; bartlett 0.350; shift 0.040; session perm 0.050

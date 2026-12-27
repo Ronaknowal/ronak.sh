@@ -157,3 +157,77 @@ Checks after the fixes:
   - Page at 390/32: no overflow, 0 console errors.
 
 Not rechecked: the other sizes, because round 1 accepted them and only text and the hash-0 squares changed. Evidence: `<scratchpad>/closure/neurocirc/claims2.out`, `r2.log`, `r2/`.
+
+## Diagrams added (27 December 2026)
+
+Owner's request: draw the objects the lesson explains, and let the prose walk through each drawing. New drawings are in `NcxFigures.jsx`, original SVG on the lesson's primitives and ink meanings (amber: from the tissue and the electrode; blue: the amplifier; warn: what does not go away). Captions carry no numbers of their own, so the page's number register is unchanged.
+
+- **SetupFigure** (`ncx-setup`), §2 after the paragraph that says a voltage is a difference between two places (audit item 2): tissue with the target cell (spike) and other cells (hash), the electrode with its own noise, a reference electrode, the headstage adding its own noise, ground and the cable to the computer. A walk-through paragraph follows.
+- **StepFigure** quick fix (`ncx-step`): the step source, 1.2 MΩ in a row and 12 pF to the reference drawn above the curve. Curve and key unchanged.
+- **TipFigure** (`ncx-tip`), §4 after "Where metal meets salt water…", before the circuit (audit item 1): insulated wire with a bare tip, the double layer (almost-capacitor, n), charge crossing (the leak), the liquid (series resistance), a nearby neuron, and the wire to the input (12 pF to the reference), each with a leader. A walk-through paragraph follows. The next paragraph now begins "The circuit shows them in order".
+- **PairFigure** (`ncx-pair`), §9 after the paragraph that names the unequal pair (audit item 3): mains on both electrodes, Z and Z + ΔZ, two inputs with Z in to the reference, the differential amplifier, and "≈ ΔZ ÷ Z in of it gets through". A walk-through sentence follows.
+
+Nothing else in the lesson exists only in words: the jar, the row and side-by-side resistances, the range chart, the spectrum, the squares and the claims are drawn already.
+
+Prose: three walk-through passages plus "The circuit shows them in order". No number, claim, source mark, condition or link was changed; no practice, result or program output was touched.
+
+Checks on the build `dist-diag-ncx`:
+- `check_page.mjs` at 1280/16, 390/32, 768/32 and 390/16: no fault in the opening state, 74 lab states with no new fault, no console errors. The first 1280/16 run found two labels of the set-up drawing crossed by a wire; both were moved before these runs. I looked at the new figures at 390/32, 768/32 and 1280/16.
+- `rendered-page.txt`, `rendered-labels.txt` and `rendered-links.txt` re-rendered at 1280/16. `check_claims.py`: 229 passed, 0 failed, including the register of every number on the page and the practice answers against the new labels. The checker was not changed.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Build `dist-drev-ncx`, port 7761. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 74 lab states with no new fault, no console errors. I looked at SetupFigure, StepFigure, TipFigure and PairFigure at all three sizes.
+
+`git diff` of `neuro-circuits.jsx`: insertions only, plus "The drawing shows them in order" becoming "The circuit shows them in order". No claim, number, condition, mark, link, practice or program output changed.
+
+Page text, labels and links were rendered fresh at 1280/16. They are identical to the saved `rendered-*.txt` files, apart from one trailing newline in the links. `check_claims.py`, run against the fresh files through a wrapper that redirects its reads (the checker itself is unchanged): 229 passed, 0 failed.
+
+Per figure:
+- **SetupFigure**: right. The electrode tip sits by the target cell (spike) among the other cells (hash). It shows the electrode's own noise, the reference, the headstage with its noise, ground and the computer. The walk-through follows.
+- **StepFigure**: right. A step source drives 1.2 MΩ in a row with 12 pF to the reference, above the unchanged curve.
+- **TipFigure**: right. Insulated wire, bare tip, double layer, the leak and the liquid each have a leader. The labels are in the circuit's order, and the walk-through follows.
+- **PairFigure**: the dividers and the labels are right ("≈ ΔZ ÷ Z in" matches the equation). One wiring fault: see change 1.
+
+Verdict: **REQUIRED CHANGES**:
+1. **PairFigure**: the amplifier's output is wired into the reference.
+   - The output arrow, labelled "left in", runs straight down from the triangle and ends on the reference line, just above the ground symbol. A reader sees the amplifier's output wired into the reference node.
+   - Fix: take the output out sideways or below, clear of the Z in–reference return. End it at a label such as "recording: what is left in". Keep the bottom line joining only the two Z in resistors to the reference.
+
+Still only in words:
+- Section 6, "An electrode is not a resistance". The central point there is only in prose and tables, with no figure anywhere in section 6: thermal noise follows the real part of Z, and the 1 kHz rule wrongly treats |Z| at 1 kHz as a flat resistance. The record's claim that "nothing else in the lesson exists only in words" therefore does not hold.
+- A drawing would help: |Z| and Re Z of the slide's 1.2 MΩ electrode across frequency, with the 1 kHz rule as a flat line at |Z(1 kHz)| and the 300–5000 Hz and 1–300 Hz bands shaded, all values from the page's data.
+- Minor, not required: the capacitor's two plates holding Q = C·V (section 2).
+
+## Diagram changes after the diagram review (27 December 2026)
+
+1. **PairFigure.**
+   - The amplifier's output now ends in an arrow at a "recording" label. The bottom line joins only the two Z in resistors to the reference and ground.
+   - The aria description now says the difference goes "into the recording, its output". The walk-through ends "passes the difference into the recording".
+2. **New figure: RealPartFigure (section 6, "An electrode is not a resistance").**
+   - It draws the central electrode of the one-at-a-time table on log axes from 1 Hz to 10 kHz: 1.2 MΩ at 1 kHz, n 0.9, R_s 50 kΩ, leak 100 MΩ. Its size |Z| and its real part Re Z are computed with the page's own model (`elementFor`, `electrode`).
+   - The 1 kHz rule is a flat dashed line at |Z(1 kHz)|. The 1–300 Hz and 300–5000 Hz bands are shaded.
+   - The real part lies under the rule across the spike band and climbs over it in the slow band. That matches the thermal-noise results the page already states.
+   - The caption has no digits, because of the REGISTERED list. A walk-through sentence follows it.
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 74 lab states with 0 new faults; console errors 0.
+- check_claims.py on freshly rendered text: 229 passed, 0 failed.
+- integrate touch done.
+
+## Diagram recheck (27 December 2026)
+
+Same reviewer. Build `dist-drev-ncx`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 74 lab states with no new fault, no console errors. `check_claims.py` on text, labels and links rendered fresh at 1280/16, read through the redirect wrapper: 229 passed, 0 failed. The lesson diff is still insertions only, plus "The circuit shows them in order".
+
+1. **PairFigure**: fixed. The amplifier's output ends in an arrow at "recording". The bottom line joins only the two Z in resistors to the reference and ground.
+2. **RealPartFigure** (new, section 6): right.
+   - The electrode is the one-at-a-time table's central one: 1.2 MΩ at 1 kHz, n 0.9, R_s 50 kΩ, leak 100 MΩ [choice]. Both curves come from the page's own model.
+   - |Z| falls with frequency and crosses the dashed 1 kHz rule at about 1 kHz. Re Z sits near 100 MΩ in the slow band and falls below the rule from a few hundred hertz across 300–5000 Hz.
+   - This matches the page's stated results: the rule is too large in the spike band and too small in the slow band.
+   - The caption has no digits and the walk-through follows. It is legible at all three sizes.
+
+No regression in the other figures.
+
+Verdict: **ACCEPT**.

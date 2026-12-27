@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { acc, BillFigure, CliffFigure, DensityFigure, EndsFigure, LoopFigure, OneDayFigure, RatesFigure, SeenFigure } from '../../components/lesson-labs/plasticity-reading-flow/PlasticityFigures.jsx';
+import { acc, BillFigure, CliffFigure, DensityFigure, KeptFigure, KeyGeometryFigure, LoopFigure, MeasurementFigure, MotorUnitFigure, OneDayFigure, PathwayFigure, RatesFigure, ScheduleFigure, SeenFigure, SmoothingFigure, TwoScoresFigure } from '../../components/lesson-labs/plasticity-reading-flow/PlasticityFigures.jsx';
 import { ClockLab, LoopLab, PolicyLab } from '../../components/lesson-labs/plasticity-reading-flow/PlasticityLabs.jsx';
 import { Table } from '../../components/lesson-labs/plasticity-reading-flow/PlasticityShared.jsx';
 import { bill, chosen, cliff, lines, lists, offsets, oneDay, policies, policyDiffs, rates, retention, sine, stops, tolerances, world } from '../plasticity-results.js';
@@ -84,6 +84,10 @@ export default {
 <li><strong>in what</strong>: a dish, an animal or a person, with the conditions.</li>
 </ul>
 
+<Prose>The drawing below is one such measurement, the first row of the table that follows, with each part at its place: the two cells and the connection between them, the pairing of their spikes, and the recorded response before and after.</Prose>
+
+<MeasurementFigure />
+
 <Table caption="Nine published changes, each with its five parts [source]" headings={['what changed', 'by how much', 'the time, and how long it lasted', 'in what', 'source']} rows={[
   ['strength of a connection between two cells after their spikes were paired', `+${S.biPoo.up} ± ${S.biPoo.upSem}% (standard error, ${S.biPoo.upN} pairs) when the receiving cell fired just after the sending one; −${Math.abs(S.biPoo.down).toFixed(1)} ± ${S.biPoo.downSem}% (standard error, ${S.biPoo.downN} pairs) for the reverse order`, `the two spikes had to fall within ${S.biPoo.windowMs} ms of each other; the change was read 20 to 30 min later`, 'dish: cells from the hippocampus of rat embryos, 8 to 14 days in culture, at room temperature', 'Bi and Poo 1998'],
   ['the same, where the receiving cell was an inhibitory one', '−0.3 ± 3.4% (5 pairs) and −1.7 ± 2.0% (4 pairs), standard errors: no change', 'same pairing', 'same cultures', 'Bi and Poo 1998'],
@@ -124,7 +128,9 @@ export default {
 
 <Prose>A device meets the nervous system at two places. At <strong>the sensing end</strong> it stands where a sense delivers its signals. At <strong>the acting end</strong> it stands where a muscle takes its command. Each end asks different things of the device.</Prose>
 
-<EndsFigure />
+<PathwayFigure />
+
+<Prose>Follow the drawing clockwise from the receptors. The sensing end is where the many sensory fibres leave the skin or eye; the acting end is where the motor axon reaches its junction with the muscle fibres. Each end’s demands are listed beside it and taken in turn below.</Prose>
 
 <Prose><strong>Many channels.</strong> Johansson and Vallbo (1979) recorded {S.johansson.recorded} single touch-sensitive nerve fibres in the hands of conscious people, one fibre at a time, and estimated from counts of fibres how densely they end in the skin: as many as {S.johansson.fingertip} per square centimetre at the fingertip and {S.johansson.palm} in the palm [source, abstract; person]. The paper calls them units; they are single nerve fibres, not the sorted units of section 1.</Prose>
 
@@ -164,11 +170,27 @@ export default {
 
 <Prose>One term is needed. A <strong>motor unit</strong> is one motor nerve cell together with the muscle fibres it drives. It has nothing to do with the sorted units of section 1. Force is built from motor units, so it comes in steps, and a command to a muscle is a graded thing: more units, or the same units driven faster.</Prose>
 
+<MotorUnitFigure />
+
+<Prose>In the drawing, the three fibres of unit 1 and the five of unit 2 lie mixed through the muscle. The force below rises one step when unit 1 joins, a larger step when unit 2 joins, and again when both are driven faster.</Prose>
+
 <Prose><strong>A slow command into something that moves.</strong> Mannard and Stein (1973) drove the nerve of a cat’s calf muscle with pulses at random times and measured the force. They report that the muscle’s response was “closely approximated” by a simple second-order system near critical damping, that it was “much less responsive” to the fast components of single spikes, and that a longer muscle or a higher rate of pulses gave “increased damping and lower natural frequency” [source, abstract; animal, anaesthetised]. In plain words: the muscle smooths its command, and how it smooths depends on its length and on how hard it is driven. The abstract gives no frequency in hertz, so we print none. The sensing end is fast and resets itself; the acting end is slow and shifts with use.</Prose>
+
+<SmoothingFigure />
+
+<Prose>The drawing shows what “smooths” means here: sharp pulses go in at the nerve, and a slow curve of force comes out.</Prose>
 
 <Prose><strong>A good fit off line has to be checked in the loop.</strong> Krasoulis and colleagues (2019) trained a decoder from muscle signals to finger positions, scored how well it reproduced recorded movements, and then let {S.krasoulis.n} people use it to match postures. They report “a very weak, non-significant (p = {S.krasoulis.p}, n = {S.krasoulis.n}) negative correlation” between the two scores, and conclude that “it is not possible to predict the performance of real-time finger position control” from the score off line [source; person]. That conclusion is theirs. The paper names a correlation coefficient and a fitted line, without saying which coefficient, and prints no value in its text. If it is the ordinary one, p = {S.krasoulis.p} with twelve people corresponds to a correlation of about {signed(-leftOpen.r, 2)}, and a <a href={intervals}>95% interval</a> from about {signed(leftOpen.low, 2)} to {signed(leftOpen.high, 2)} [ours]. So twelve people found no clear relation, and they cannot rule out a moderate one in either direction.</Prose>
 
+<TwoScoresFigure />
+
+<Prose>In the drawing, the top row is the score off line and the bottom row the score in the loop. Only the bottom row has the person in it, and the arrow back from the hand: that loop is what a score off line cannot see.</Prose>
+
 <Prose><strong>What the user has learned stays in the user.</strong> In the same study the decoder was trained once, before the control task; the text describes no later change to it. Scores rose all the same, and the authors put that down to the users changing how they used their muscles. Two more findings point the same way. When Avraham and colleagues took the disturbance away, their volunteers’ reaches stayed re-aimed: the after-effect was {S.avraham.ratio1} of the late learning in the first block (interval as printed, {S.avraham.ratio1Lo.toFixed(2)} to {S.avraham.ratio1Hi.toFixed(2)}) and {S.avraham.ratio2} in the second ({S.avraham.ratio2Lo.toFixed(2)} to {S.avraham.ratio2Hi.toFixed(2)}) [source; person, 16 volunteers]. And when Ganguly and Carmena replaced a learned decoder with a newly trained one, performance dropped, and the animal “could rapidly resume accurate” control once the old decoder was put back [source; animal, two monkeys].</Prose>
+
+<KeptFigure />
+
+<Prose>Read the top of the drawing from the left: the monkey’s control settles with the learned decoder, falls when a newly trained one is swapped in, and comes back when the old one returns. Below it, the volunteers’ correction outlasts the disturbance that caused it. In both, what was learned stayed with the user.</Prose>
 
 <Table caption="The acting end against the four obligations [source], with what we do not have" headings={['obligation', 'at the acting end', 'in what, and what is missing']} rows={[
   ['1. What the dial really does', 'a device sets a command; the muscle smooths it, like a second-order system near critical damping', 'cat, anaesthetised, one muscle, an abstract. No figure in hertz, none for a person'],
@@ -188,6 +210,10 @@ export default {
 <li><M>{"u"}</M>, the <strong>user’s correction</strong>: how far the thumb now aims off on purpose.</li>
 <li><M>{"w"}</M>, the <strong>device’s correction</strong>: how far the keyboard has moved its idea of the key’s centre.</li>
 </ul>
+
+<Prose>The first drawing lays the three numbers out along a row of keys. Start at the key centre: the thumb aims off it by u (amber), lands p further on, and the device has moved its idea of the centre by w (blue). What is left between the device’s centre and the thumb is the mismatch m, and the letter is right while m stays inside the tolerance. The second drawing is one trial of the loop that updates u and w.</Prose>
+
+<KeyGeometryFigure />
 
 <LoopFigure />
 
@@ -296,6 +322,10 @@ export default {
 <H3>{"One table of policies"}</H3>
 
 <Prose>The worked case again: offset 0.8, drift {world.drift} a day, a change of +1.5 on day 11, allowance {world.allowance}. Beside the two rivals stand the plain things. <strong>The top-up</strong>: the same daily block with the device left on, the mean error of the block added to what is there. <strong>The slow nudge</strong>: the device moves by {world.eta_w} of the error on every trial. <strong>The detector</strong>: the device watches the mean of its last 20 errors (a window of 20 that we fixed and did not search; only the threshold was searched) and acts only when that mean passes ±{world.threshold} key-widths, either with a fresh fit or by adding that mean in place. No policy sees <M>{"p"}</M>, <M>{"u"}</M>, the allowance or the day of the change. One arm does, <strong>the limit</strong>, which reads <M>{"p"}</M> and cancels it before every trial; no device can do that, and it is there to show how much is left to win.</Prose>
+
+<ScheduleFigure />
+
+<Prose>The drawing sets the policies side by side over four days. Where a block switches the device off (red), the user meets the whole mismatch for its {world.block} trials; the top-up’s block leaves the device on (blue); the slow nudge never stops and never blocks.</Prose>
 
 <Table caption={`Share of wrong letters in the worked case, ${world.runs} runs [ours]. Detector fires are counted over the 20 days`} headings={['policy', 'day 1', 'days 2 to 10', 'day 11', 'days 11 to 20, mean (median)', 'times the detector fired']} rows={policyRows} limit={14} />
 
@@ -422,9 +452,9 @@ the same days from world.py, one run, seed 5: identical`}</Output>
 
 <div className="lesson-exercise" data-lesson-exercise="">
 <H3>{"6. A figure without its parts"}</H3>
-<Prose>Someone writes: “Synapses learn within 20 milliseconds.” Restore the five parts that this page gives for the figure. Then name the words of the sentence that do not survive them.</Prose>
-<details><summary>Hint</summary><Prose>Ask of “20 milliseconds” which kind of time it is, and of “synapses” which ones.</Prose></details>
-<details><summary>Solution</summary><Prose>What changed: the strength of a connection between two cells. By how much: +48.4 ± 9.9% (standard error, 14 pairs) for one order of the two spikes and −18.0 ± 3.2% (12 pairs) for the other. Over what time: the two spikes had to fall within 20 ms of each other; that is the window of the cause. How long it lasted: it was read 20 to 30 minutes later. In what: cells from rat embryos, 8 to 14 days in a dish, at room temperature; no change where the receiving cell was inhibitory. “Within 20 milliseconds” does not survive: the 20 ms is how close the spikes must be, not how long the change takes. “Synapses” does not survive: it was one kind of connection in a dish, and not the inhibitory ones. “Learn” is loose: a strength changed after spikes that an experimenter placed.</Prose></details>
+<Prose>Someone writes: “Connections strengthen in ten seconds and stay that way.” The figure behind it is the rabbit row of the table in section 1. Restore the five parts that the page gives for that row, as the drawing in section 1 does for the first row. Then name the words of the sentence that do not survive them.</Prose>
+<details><summary>Hint</summary><Prose>Ask of “ten seconds” which kind of time of section 2 it is, of “stay that way” when the change was last looked at, and of “connections” what was actually measured.</Prose></details>
+<details><summary>Solution</summary><Prose>What changed: the response of a population of cells after a train of pulses. By how much: the response came sooner in 57% of experiments and was larger in 40 to 43%, depending on the measure. Over what time: trains of 10 to 15 s, or of 3 to 4 s at a higher rate; that is how long the cause lasted, not how long the change took. How long it lasted: 30 min to 10 h. In what: a whole animal, rabbits anaesthetised with urethane, with the input driven through an electrode; the page read the abstract only. “In ten seconds” does not survive: the 10 to 15 s is the length of the train. “Stay that way” does not survive: the change lasted 30 min to 10 h, and the page gives no later reading. “Connections” is loose: a population response was measured, not one connection. And “strengthen” is too sure: the response was larger in only 40 to 43% of experiments.</Prose></details>
 </div>
 
 <div className="lesson-exercise" data-lesson-exercise="">

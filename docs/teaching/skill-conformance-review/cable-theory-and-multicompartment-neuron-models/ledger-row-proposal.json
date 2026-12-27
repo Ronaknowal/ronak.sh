@@ -1,0 +1,60 @@
+{
+  "topicId": "cable-theory-and-multicompartment-neuron-models",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/cable-theory-and-multicompartment-neuron-models/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:58:34.638339+00:00",
+      "manuscript": "src/learn/data/topics/cable.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/cable-reading-flow/CblFigures.jsx",
+      "files": {
+        "src/learn/data/topics/cable.jsx": "738a8052adcd1619635ab42bab0f067de3897522ccbe8a7ced3a53612a55001b",
+        "src/learn/components/lesson-labs/cable-reading-flow/CblShared.jsx": "4b6d11997655fbe20623a179f35d7931a0cdafe1461e5ec14953b3ea16328836",
+        "src/learn/components/lesson-labs/cable-reading-flow/CblFigures.jsx": "3a1b908a2556861f0290e12b438e2e0aab05860018b1aef96d8f742c47ae3a09",
+        "src/learn/components/lesson-labs/cable-reading-flow/CblLabs.jsx": "b8e040c71c86e752da2a4e18bf19e225b10eebf2b9ffdbb889173d11869d1205",
+        "src/learn/components/lesson-labs/cable-reading-flow/cbl-reader.css": "aa203ec9cbd086bb33fb67d028927f5bf75bd539840fa4177683c8d80a9d0c5d",
+        "src/learn/data/cable-model.js": "35666893d42bbe94997adf71549311bf18cf6703d504d8137e246ca88e9affe4",
+        "src/learn/data/cable-results.js": "db613d9ba940363150b3f6ce9a7fd17aaabb075c4888f336ad0b09ffaf0672cb",
+        "public/learn-code/cable/README.md": "181a07153086ef18c6bc5d9a0cca231bc8c9a85fbf964d70841cfadf7e02040e",
+        "public/learn-code/cable/branches.json": "ceba179004766e5c00b0602942f68d960626c969dd17c16b0c3ccbc387936117",
+        "public/learn-code/cable/branches.py": "6582103986d78871bb6a2457457ace1dc65c22ddc27ac29a7b54dcdf1e00bdb8",
+        "public/learn-code/cable/branches.stdout.txt": "53922d26d32b70b8cd45d9158a9811fe8a8218b03bfe8200767d939d2afb60a4",
+        "public/learn-code/cable/byhand.json": "99d464a35c9864204dc20a60f74c80070c2699279075823477a7a2fc1c5c1ad5",
+        "public/learn-code/cable/byhand.py": "ff92d17e9d2d3328dc61d793cf59ac5d06fbb5171190862fa6e85745e7acf679",
+        "public/learn-code/cable/byhand.stdout.txt": "3281561eee30fdf7092e4bdffdb8cd28795f454156d567de30f0c4c42b083e2d",
+        "public/learn-code/cable/cablesim.py": "4e42c00ce2f086aab3bba074c0e6b2c71609003937041b397665531744f7c787",
+        "public/learn-code/cable/cells.py": "3243c97418be46f2593d3313882bf1cfd2c28d5fc7f6a1000bb1efbe3d3c2162",
+        "public/learn-code/cable/convergence.json": "730fddcc6ffa3330b9dab2c93a17641c79cf2dfc7206828b9658ecbe53a6d888",
+        "public/learn-code/cable/convergence.py": "5a5456afef2f6326abc00f3e42ae9a30826e9cc76b26b4c3bedfbfe5c90c8da6",
+        "public/learn-code/cable/convergence.stdout.txt": "cdffe74440cbdf958d05abe68e18de21ca371f0a4602b0187dd50daaca719132",
+        "public/learn-code/cable/data-provenance.md": "89ade39ece574311e7a6259a09ff1f69d49a649a95f866f65aac432604f5a46f",
+        "public/learn-code/cable/forward.json": "46ba58d918d11d952ff4600a58990b53d965ace05915662115b5676a6a4ee020",
+        "public/learn-code/cable/forward.py": "406fb062880278e6c174f3d35976ae8f267bff9b42612c56b4277bf26cd9015b",
+        "public/learn-code/cable/forward.stdout.txt": "0e71d9db202bd37d65f08ab9573d05184834d816f981d8e767b041a9a4125fba",
+        "public/learn-code/cable/grid.json": "4fc23f0e1dc4d796c1818f7f005ec1f7958f1762243429e6778eb3614dcd1343",
+        "public/learn-code/cable/grid.py": "3f0fb0ee004a056f7cfbf0b20dfa824ba6dba473d25865bdc50cf8ca76ceca43",
+        "public/learn-code/cable/grid.stdout.txt": "2a3d2b63e39ce25ba719235e77d27c4fe2a6fc569541ecfef63cbdd71b5b5a47",
+        "public/learn-code/cable/inverse-S27.json": "c63293cd8f19309ff236858474dfd7dae78d3f7815e19a57ca682161c2ac1ef5",
+        "public/learn-code/cable/inverse-S27.stdout.txt": "b9fe8e6fa1cb69631303dc0beaf9701cd041e3225726c2ae67c82fb61e07f4f4",
+        "public/learn-code/cable/inverse-T27.json": "042e36e7daa731e54b291cd43b0ccb7dc872f56f08c2ba26a7a3c5bb3af14439",
+        "public/learn-code/cable/inverse-T27.stdout.txt": "6441d110ccd9e31e5f9b6e591a4333110d75d118a20f3c4991a31afaf4d70d2e",
+        "public/learn-code/cable/inverse-exam2.json": "d96c857ff8444056e2302b67ceaddefe22871097559900988e6fe3f27eb36249",
+        "public/learn-code/cable/inverse-exam2.stdout.txt": "fdb4b2fc2c75d626f8585e53bac31a40e353401669343632cdf49f5922baf653",
+        "public/learn-code/cable/inverse-first-tuning.json": "1cdd9dc16e6a87b114f688babb52195097a300bd390e0f45cd254160552de8ca",
+        "public/learn-code/cable/inverse.py": "e13bb5c0f14eb9232f8aa686447541404ecf1642e4b395ecfb1e99912d897cca",
+        "public/learn-code/cable/judge.json": "13e4688a337c342fb96eebde8cd67645b163fa9f712943ae8f13efe9695e6ec1",
+        "public/learn-code/cable/judge.py": "ee301ef360b5d60cccf8d7e2732a73955c4f416f371d9d42752168de4b214f31",
+        "public/learn-code/cable/judge.stdout.txt": "aa22336e537d8a9016089cceb77baa21d44645c48f14e3c92c3df8e99e10a904",
+        "public/learn-code/cable/library_route.py": "554a473d5709c0defe2bcd6083421d39c508c533fa5e66ed6a83dc0986496edd",
+        "public/learn-code/cable/library_route.stdout.txt": "7272675c1dceb7262146f56a784495024761886d6012d45b58c9d550789c823c",
+        "public/learn-code/cable/neuron_route.py": "8f375623139ecf343a30972ed8a859fd4fa1fecfa352797909d9fc4cdd7118a4"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

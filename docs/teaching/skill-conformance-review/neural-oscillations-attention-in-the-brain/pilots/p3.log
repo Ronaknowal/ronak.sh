@@ -1,0 +1,9 @@
+(a) spike-field; locking kappa fixed at 0.5; 100 trials of 1 s
+  base: 10 Hz, rhythm rms 1      N 983 PLV 0.222 PPC 0.0482 SFC 0.0230 | N 1019 PLV 0.156 PPC 0.0235 SFC 0.0083 | N 982 PLV 0.197 PPC 0.0377 SFC 0.0635
+  rate +20%                      N 1199 PLV 0.200 PPC 0.0392 SFC 0.0206 | N 1193 PLV 0.160 PPC 0.0246 SFC 0.0227 | N 1195 PLV 0.193 PPC 0.0365 SFC 0.0731
+  rhythm power +69% (rms 1.3)    N 983 PLV 0.227 PPC 0.0506 SFC 0.0238 | N 1019 PLV 0.161 PPC 0.0249 SFC 0.0091 | N 982 PLV 0.200 PPC 0.0392 SFC 0.0619
+  few spikes: 2 Hz               N 203 PLV 0.283 PPC 0.0755 SFC 0.0256 | N 213 PLV 0.142 PPC 0.0156 SFC 0.0110 | N 189 PLV 0.231 PPC 0.0483 SFC 0.0008
+  true PPC of the locking (no phase error) = (I1/I0)^2 at kappa .5: 0.0588
+(b) field-field; link g = 0.4 fixed
+  sender rhythm rms 1      coh 0.229 gain 0.425 | coh 0.131 gain 0.313 | coh 0.160 gain 0.375
+  sender rhythm rms 1.3    coh 0.325 gain 0.418 | coh 0.221 gain 0.331 | coh 0.248 gain 0.381

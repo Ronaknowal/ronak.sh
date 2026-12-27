@@ -1,0 +1,2 @@
+interneuron (Wang-Buzsaki), half: rest -64.018 mV, slope conductance 0.0674 mS/cm2, noise 0.0000 uA/cm2
+  saved finals-W-half.json; processor time 91.5 s

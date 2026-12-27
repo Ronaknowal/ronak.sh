@@ -1,0 +1,1108 @@
+A patch of cortex holds excitatory cells that excite each other and inhibitory cells that excite no one and are themselves driven by the excitatory cells. Recording inside cells of cat primary visual cortex, Ozeki and colleagues found that during surround suppression “the inhibition that cells receive is reduced, not increased” [source: Ozeki et al. 2009, abstract]: the cells were quieter, and yet inhibition fell. Their explanation is a network in which “excitatory recurrence alone is strong enough to destabilize visual responses” and “feedback inhibition maintains stability” [source: same abstract].
+
+So here is the engineer’s question. A light will add a steady depolarisation to the inhibitory cells of a small network, and to them only. Will their rate go up, as one expects, or down? Will the network settle, ring, oscillate or run away? A network of a thousand spiking cells answers each question only when it is run; it cannot be read. Can two equations, one rate for each population, tell before the experiment, and where do they mislead about the spiking cells they stand for?
+
+Nothing on this page is a claim about a patient, a treatment or the safety of any device. The light is a steady added current in a model. Every number carries one of three marks: [source] read in a document, with its conditions; [choice] picked by us; [ours] our own arithmetic or simulation. The “network” is a simulated one of ours, never tissue.
+
+In brief. We gave the inhibitory cells of our spiking network 1 mV more drive at 16 settings never used for development. Their steady rate fell at 5 and rose at 11; every change was settled by its 95% interval [ours]. The rate model with the network’s own noise had the sign right at 14 of 16, the rate model with outside noise only at 15; the outside-noise model was also closer in size (0.17 against 0.25 Hz root mean square) [ours]. The simple rules, named plainly: the hand rule, “push I and I rises”, was wrong at every fall; the weights-only rule, rates from the wiring alone, said “falls” everywhere and was wrong at every rise, with sizes up to 5.0 Hz; “no change at all” was off by 0.49 Hz, nearly as close as carrying a number measured on a similar network (0.51). The flip comes where the excitatory cells alone would run away, but in the spiking network it came a little earlier than the rate model puts it; at one setting near the flip a 1 mV push was also too large for the model’s own first-order sign (seen after the final runs). The rate model’s steady rates themselves were not good: with the network’s own noise the inhibitory rate was 36.9 % off (median), and the outside-noise model’s excitatory rate 21.5 % off; line L3 failed. A rate model told us correctly whether a slower inhibitory synapse would make the network oscillate (both at 14 ms), not how fast: 32.1 Hz from the model against about 13 Hz in the network. With noisy cells the population follows a change of input within about 3.5 ms, so a rate equation with the membrane’s 20 ms is worse than one with no lag at all. Balanced inputs are large: with 64 times the inputs per cell, each weaker, about 79 mV of excitation met 102 mV of inhibition. A ring of 32 rate units held an angle in the dark to within 0.27° (median over 20) when its units were even; uneven units let it slide.
+
+One picture to carry along, a school dining hall at lunch [every number in it is a choice]. Follow the drawing from the left. The amber dots are children talking; an arrow from one to another means that when it is loud a child talks louder to be heard: loud talk spreads, the excitatory cells exciting each other. The blue figures on the right are the supervisors. The amber arrow marked “noise” runs to them: the louder the hall, the more often they hush a table, inhibition driven by excitation. The blunt blue line marked “hush” runs back: a hushed table goes quiet for a while. The two supervisors also get in each other’s way (the short blunt line between them). Count loud words per minute and hushes per minute: those are RE and RI. A cup of coffee for the supervisors is the light: extra drive to the inhibitory side only.
+
+With coffee they hush more, the hall gets quieter, and so there is less to hush. If the children would calm down by themselves without supervisors, the quieter hall still needs more hushes than before. But if loud talk would whip itself into a roar without supervisors, the supervisors are holding back a runaway; with coffee the hall settles so much quieter that they end up hushing less than before. The coffee’s effect on the supervisors’ own count depends on the children, not on the coffee. Late supervisors give waves of noise; too few give a roar; a big hall where everyone is pushed hard both ways is set by the balance between them. Where the hall stops: children choose, cells add currents; and the hall remembers nothing, so section 8 leaves it.
+
+1. From spikes to a population rate
+
+To reason about a network we need something smaller than a thousand voltages. Start with cells that are not connected at all, each the leaky integrate-and-fire cell of Hodgkin-Huxley & Leaky Integrate-and-Fire Models (threshold θ 20 mV above rest, reset 10 mV, refractory period 2 ms, τm 20 ms for excitatory cells [choice]), each given the same input mean plus its own noise.
+
+Read the drawing from the top. Each row is one cell; each tick one spike. The dashed line marks the moment the input mean steps up. The time axis is cut into 10 ms bins; under the raster stands each bin’s count over all twelve cells, and under that the population rate: count ÷ (cells × bin width), in hertz. The highlighted bin shows one such division. This is the third rate of Spike Trains, Local Field Potentials & Neural Population Activity: all cells at one moment, not one cell over time. It is a count over cells, not a forecast of any one cell’s spike times. A rate model approximates the population, never the spikes of a single neuron.
+
+How fast do these cells fire for a given steady input? Without noise the integrator lesson gave the answer, a formula: nothing until the input mean reaches θ, then a rate that rises steeply. Noise changes that, because a cell whose mean voltage sits below threshold still crosses it now and then.
+
+no noise
+σin 2 mV
+σin 4 mV
+simulated cells, σin 4 mV
+
+The dashed white curve is the noise-free rate of the integrator lesson, zero up to θ (the dashed red line). The two amber curves add input noise σin of 2 and 4 mV: the cell fires below θ, and the sharp corner becomes a smooth bend. This is the rate curve of a noisy integrator, R∞(μ, σin), the steady rate for input mean μ and white noise σin (in the convention τm dV/dt = −V + μ + σin√τm ξ, with ξ white noise). It is the standard first-passage result, with the limits a and b the reset and the threshold measured in units of the noise:
+
+R
+∞
+	​
+
+1
+	​
+
+=t
+ref
+	​
+
++τ
+m
+	​
+
+π
+	​
+
+∫
+a
+b
+	​
+
+e
+u
+2
+(1+erfu)du
+a=
+σ
+in
+	​
+
+V
+reset
+	​
+
+−μ
+	​
+
+,b=
+σ
+in
+	​
+
+θ−μ
+	​
+
+
+The hollow dots are simulated unconnected cells at σin 4 mV, our program with a time step of 0.1 ms. They sit 2.6 to 19.9 % below the formula across excitatory and inhibitory cells, most at the lowest rates; halving the step brings them closer [ours]. A step-based simulation finds a threshold crossing late, a little; section 6 keeps that in mind.
+
+2. The rate equation, and how fast a population follows
+
+The curve gives the steady answer. When the input changes, how fast does the rate follow? The simplest dynamic description is a chain of two parts.
+
+On the left the input mean μ(t) enters the rate curve, which gives the rate the population is pulled towards, its target. The second box, a leak with time constant τ, makes the rate R(t) follow that target with a lag, as sketched below: the target jumps, R rises within about τ. In symbols, the rate equation:
+
+τ
+dt
+dR
+	​
+
+=−R+R
+∞
+	​
+
+(μ(t))
+
+What is τ? A tempting answer is the membrane’s τm, 20 ms: Gerstner and colleagues’ textbook writes the simplest rate model with the membrane time constant and itself points out that such a model responds slowly to a step [source: Neuronal Dynamics, chapter 15.3, read in fragments]. Before trusting either, look at what the cells do.
+
+The same twenty cells receive the same step at two noise levels. At 4 mV (top) the cells were already firing at scattered times, and the population rate below (1,000 cells, 2 ms bins) steps up within a few milliseconds: the cells are out of step, asynchronous. At 1.5 mV (bottom) they were silent before the step, so they all start charging from the same place at the same moment: their first spikes come close together. The population rate climbs, overshoots to 27 Hz in one bin and only then settles near 16 Hz [ours]. That shared start is a first trace of synchrony, cells firing in step; with less noise or identical cells it becomes repeated volleys. A first-order rate equation rises without overshoot and has no volleys at all: the first place the replacement fails.
+
+spiking population
+no lag
+lag τm = 20 ms
+lag fitted, 3.5 ms
+
+Now the asynchronous case, measured: 3,000 unconnected cells, five runs averaged, the input mean stepped from 16 to 20 mV at noise 5 mV [ours]. Over the first 100 ms after the step, a rate equation with no lag misses by 2.11 Hz root mean square, the one with τ = τm by 3.74, and the best τ on this step is 3.5 ms (1.10 Hz). Fitted on the up-step and scored on the step back down, that τ misses by 1.02 Hz, against 1.83 for no lag and 3.60 for τm. At 2.5 mV the best τ was 4.5 ms. Line L5, fixed beforehand (at 5 mV, no lag beats τm both ways and the fitted τ is under 10 ms), passed. So: with noisy cells the population answers in a few milliseconds, and the membrane’s 20 ms is the wrong lag. That is the second failure, fast transients, of the form that uses τm.
+
+In a network the input does not arrive as a clean step: it comes through synapses whose currents decay over a few milliseconds. So in the rest of the page the rate equations use the synaptic decay times as their lags, τE = τsyn,E (3 ms) and τI = τsyn,I (6 ms) [choice; an assumption tested in section 5]. The third failure needs no experiment: a rate is a mean over cells. A hundred cells at 2 Hz give two spikes per 10 ms bin on average, mostly a count of 0, 1 or 2; at low rates and with few cells there is a count, not a rate.
+
+Try it: choose the noise and the lag, and watch the miss over the first 100 ms.
+
+spiking population (3,000 cells, 5 runs)
+rate equation
+Input noise
+2.5 mV
+5.0 mV
+τ of the rate equation (ms; 0 = no lag)
+20.0
+
+Over the first 100 ms after the step the rate equation misses by 3.74 Hz rms (steady rates 11.8 → 26.2 Hz).
+
+At either noise level, the miss is smallest for a lag of a few milliseconds and grows steadily towards 20 ms and beyond.
+
+3. Two populations wired together
+
+Now connect cells: 800 excitatory and 200 inhibitory, the proportions of the network in Brian2, Nengo & Neural Simulation Workflows at a quarter of its size [choice].
+
+Follow the drawing. The amber disc is the excitatory pool, the blue disc the inhibitory pool. Four arrows connect them: E back onto E, E onto I, a blunt line from I onto E and a blunt loop from I onto I. Each arrow is made of many synapses: every cell receives kE = 80 inputs from excitatory cells and kI = 20 from inhibitory cells, drawn at random [choice], and a spike of a cell in population b moves the voltage of a cell in population a by a jump ΔVab (mV), arriving 1.5 ms late. The subscripts read target first: ΔVEI is the jump an inhibitory spike causes in an excitatory cell. Outside drives μext,E and μext,I, each with noise σext = 4 mV, enter from above.
+
+One excitatory cell, close up: 80 amber ticks around its body, 20 blue. Each arriving excitatory spike adds a jump that decays over 3 ms, each inhibitory one subtracts a jump that decays over 6 ms; on the right, the excitatory part (above zero), the inhibitory part (below) and their sum, which the voltage integrates. The mean of that sum is what a rate model needs. A train at rate R through one synapse adds, on average, ΔV × τm × R to the input (τm in seconds, R in hertz); k such synapses add k times that. So the coupling from population b onto a is
+
+w
+ab
+	​
+
+=τ
+m,a
+	​
+
+ΔV
+ab
+	​
+
+k
+b
+	​
+
+(mV per Hz)
+μ
+E
+	​
+
+=μ
+ext,E
+	​
+
++w
+EE
+	​
+
+R
+E
+	​
+
+−w
+EI
+	​
+
+R
+I
+	​
+
+μ
+I
+	​
+
+=μ
+ext,I
+	​
+
++w
+IE
+	​
+
+R
+E
+	​
+
+−w
+II
+	​
+
+R
+I
+	​
+
+
+(Couplings are written as positive numbers; the minus sign of inhibition is in μ.) With ΔVEE 0.5 mV, for instance, wEE = 0.02 × 0.5 × 80 = 0.8 mV per Hz: each extra hertz of excitatory firing raises every excitatory cell’s mean input by 0.8 mV. The two-rate model puts this mean into each population’s rate curve:
+
+τ
+E
+	​
+
+dt
+dR
+E
+	​
+
+	​
+
+=−R
+E
+	​
+
++R
+∞,E
+	​
+
+(μ
+E
+	​
+
+,σ
+in,E
+	​
+
+)
+τ
+I
+	​
+
+dt
+dR
+I
+	​
+
+	​
+
+=−R
+I
+	​
+
++R
+∞,I
+	​
+
+(μ
+I
+	​
+
+,σ
+in,I
+	​
+
+)
+
+This is the form Wilson and Cowan introduced for “spatially localized populations containing both excitatory and inhibitory model neurons” [source: Wilson and Cowan 1972, abstract]. Their rate curve was a sigmoid, and teaching notebooks such as Neuromatch Academy’s use a sigmoid with no units; here the curve is the noisy integrator’s, in hertz and millivolts. The equation is the same; only the curve differs.
+
+One more ingredient decides whether the model is any good. The noise a cell sees is not only the outside noise: hundreds of random input spikes are noise too. For independent inputs their variance adds (in the limit of instant synapses, which slightly overstates it for our decaying ones):
+
+σ
+in,a
+2
+	​
+
+=σ
+ext
+2
+	​
+
++τ
+m,a
+	​
+
+ΔV
+aE
+2
+	​
+
+k
+E
+	​
+
+R
+E
+	​
+
++τ
+m,a
+	​
+
+ΔV
+aI
+2
+	​
+
+k
+I
+	​
+
+R
+I
+	​
+
+
+We call the model with this term the rate model with the network’s own noise, and the one with σext alone the rate model with outside noise. Both are compared with the network throughout.
+
+What the two programs hold, side by side. The spiking network keeps one array per state variable with an entry for every cell (voltage, the two input currents, a refractory counter; the wiring is a list of targets for each cell, as drawn in the simulation workflows lesson) and one new part: the delay, a ring of 15 spike vectors, so a spike entering now is delivered 15 steps of 0.1 ms later. The rate model holds two numbers. Everything below asks what those two numbers can predict about the thousand.
+
+python
+lifcurve.py
+Copy
+Download
+4. Nullclines and fixed points
+
+Where does the two-rate model settle? Draw its phase plane (reminded from Dynamical Systems Theory & Chaos): every point is a pair (RE, RI), and the equations say which way it moves.
+
+E-nullcline: RE stops changing
+I-nullcline: RI stops changing
+a path from (25, 2)
+fixed point
+stable fixed point
+saddle
+
+In the first plane, the amber curve is the E-nullcline: the pairs where RE stops changing, R∞,E(μE) = RE. The blue curve is the I-nullcline, where RI stops changing. Where they cross, both stop: a fixed point, here at RE 2.90 and RI 9.18 Hz. The white path starts far from it and runs in. The second plane is the same reading with Wilson and Cowan’s sigmoid at Neuromatch’s default numbers: three crossings, of which the outer two are stable and the middle one a saddle [ours, through the same program]. Whatever the curve, nullclines, crossings and their kinds are read the same way.
+
+R = R (diagonal)
+ΔVEE 0.1 mV
+ΔVEE 0.2 mV
+ΔVEE 0.3 mV
+a crossing: self-consistent rate
+
+Why can there be three crossings? Look at excitatory cells alone. Assume they fire at a rate R; then they receive μext,E + wEER and fire at the rate the curve gives. A rate is self-consistent where a curve meets the diagonal. Here the outside drive is 12 mV, below threshold, so without the loop the cells fire only now and then. With a weak loop (ΔVEE 0.1 mV) there is one crossing, at 1.0 Hz. With stronger loops there are three: at ΔVEE 0.2 mV 1.2, 26.2, 169.1 Hz, at 0.3 mV 1.6, 7.2, 287.0 Hz [ours] (the enlarged panel shows the two low ones). Low and high are stable, the middle one is not: a little above it the loop gives more than it was assumed, a little below it less. The high one sits near 1/tref, the ceiling of 500 Hz, a model’s ceiling, not a cortical rate. This is runaway in a model with a ceiling: a jump from the low state to the high one, or a switch between them.
+
+5. Stability from the Jacobian
+
+A crossing is a rest point. Is it one the network stays at? Linearise around it: a small change of the rates (δRE, δRI) grows or shrinks according to the Jacobian, which the dynamical-systems lesson defines (its linear solutions are those of Ordinary Differential Equations & Linear Systems). Here it is built in three steps.
+
+sa is the slope of population a’s rate curve; rows are the population that changes, columns the population that causes it.
+
+stable spiral: rings, then settles
+unstable spiral: oscillates
+stable node: settles
+unstable node: runs away
+saddle: runs away
+
+Each table has a row for the population that changes and a column for the population that causes the change. The first holds the couplings with their signs: arrows from E push both populations up (+wEE, +wIE), arrows from I push both down (−wEI, −wII). Each is multiplied by the slope of the receiving population’s rate curve, sa = dR∞,a/dμ. The second table is the leak, a −1 on each population’s own entry: each rate decays towards its target by itself. The third is the Jacobian 𝒥: slope × coupling, minus one on the diagonal, divided by the population’s time constant.
+
+J=(
+(s
+E
+	​
+
+w
+EE
+	​
+
+−1)/τ
+E
+	​
+
+s
+I
+	​
+
+w
+IE
+	​
+
+/τ
+I
+	​
+
+	​
+
+−s
+E
+	​
+
+w
+EI
+	​
+
+/τ
+E
+	​
+
+(−s
+I
+	​
+
+w
+II
+	​
+
+−1)/τ
+I
+	​
+
+	​
+
+)
+
+With the network’s own noise the slope × coupling entries are total derivatives; the top-left entry is (ΓE − 1)/τE, where ΓE is the excitatory loop gain: how many hertz the excitatory rate curve gives back for one extra hertz of excitatory firing. With the network’s own noise, ΓE counts both paths, through the mean (sEwEE) and through the noise the extra firing adds; our programs compute it as the total derivative. If inhibition were frozen, the excitatory cells alone would have the one-number Jacobian (ΓE − 1)/τE: they would run away exactly when ΓE > 1. A network that is stable even so, held by its inhibition, is called inhibition-stabilised.
+
+For a 2 × 2 Jacobian two numbers decide everything: its trace (the sum of the diagonal) and its determinant. The eigenvalues solve λ² − (tr 𝒥)λ + det 𝒥 = 0, so:
+
+— det 𝒥 < 0: one eigenvalue positive, one negative, a saddle: the network runs away along one direction.
+— det 𝒥 > 0 and tr 𝒥 < 0: stable; a spiral if tr² < 4 det (the rates ring as they settle), a node otherwise.
+— det 𝒥 > 0 and tr 𝒥 > 0: unstable; a spiral grows into an oscillation (a limit cycle past a Hopf point, both named in the dynamical-systems lesson).
+— tr 𝒥 = 0 with det 𝒥 > 0 is the line on which a spiral changes from stable to unstable.
+
+The map under the tables is that rule drawn out: trace across, determinant up, the dashed parabola tr² = 4 det separating spirals (inside it) from nodes (outside), and the five numbered regions named in the list below it.
+
+What moves a fixed point across the vertical axis? Slow inhibition, by the loop drawn here. Excitation rises; inhibition follows only after its slow synapse; by then excitation is high, so inhibition overshoots and pushes it down; inhibition then falls late, and excitation rises again. In the Jacobian, a large τI shrinks the inhibitory leak −1/τI, which pushes the trace up towards positive. Try it in the model:
+
+E-nullcline / RE
+I-nullcline / RI
+fixed point now
+without extra drive
+path leaves the plane
+ΔVEE (mV)
+0.30
+Inhibitory synapse τsyn,I (ms)
+6
+Extra drive to I (mV)
+0.00
+
+The model rings as it settles (stable spiral): eigenvalues −232 ± 300i per second; loop gain ΓE = 0.81. Add drive to I to see where the fixed point moves.
+
+Start at ΔVEE 0.30 and slide the inhibitory synapse up: the path’s spiral loosens and, for strong enough excitation, the fixed point turns unstable and the path circles. Then add drive to I and watch which way the fixed point moves, and how that depends on ΓE: the next section is about exactly that. At ΔVEE 0.35 and 0.45 the readout also gives the spiking network’s result at the same setting.
+
+Does the model’s verdict hold for the spiking network? We slowed the network’s inhibitory synapse through 4, 8, 10, 14, 20 and 28 ms at ΔVEE 0.35 and 0.45 mV (ΔVIE 0.5, μext,E 20 mV), two seeds each [ours]. The rule for “oscillating”, fixed beforehand: the excitatory population rate in 1 ms bins varies more than 4 times as much as it would for independent Poisson spikes, in both seeds.
+
+ΔVEE 0.35 mV
+ΔVEE 0.45 mV
+filled: model unstable
+hollow: model stable
+rule: 4
+
+The grid of decay times was 4, 8, 10, 14, 20, 28 ms.
+
+At ΔVEE 0.35 nothing crossed: the model stayed stable at every decay time and the network’s spread stayed between 1.24 and 2.00. At 0.45 the model’s fixed point first turned unstable at 14 ms (largest real part +2.7 per second) and the network first crossed the rule at 14 ms (spread 4.10 and 4.41). Line L4 (the model’s first unstable setting within one grid step of the network’s) passed. The frequency is another matter. At that first unstable setting the model’s eigenvalues turn 32.1 times per second; the network’s spectral peak is at 13.0 and 13.0 Hz. Why so far apart? One reason we could test: the rate model has no 1.5 ms delay. Put the network’s delay on every coupling of the linearisation and the frequency at that setting drops from 32.1 Hz to 24.8 Hz (and to 20.5 Hz with 3 ms) [ours; seen after the final runs, with after_check.py]. The delay explains part of the gap, not all of it. A second likely reason, that a full rhythm is large and a linearisation describes only small changes near a fixed point, we did not test. The model says whether, not how fast; Neural Oscillations & Attention in the Brain takes up rhythms.
+
+6. The paradox: push the inhibitory cells, and their rate may fall
+
+Back to the light on the inhibitory cells. In the two-rate model, extra drive to I changes only the I equation.
+
+E-nullcline (unchanged)
+I-nullcline, before
+I-nullcline, +1 mV to I
+fixed point before
+after
+
+Both planes are zoomed onto the fixed point, at ΔVIE 0.6 and μext,E 22 mV, computed in the page by the same arithmetic as our programs. The amber E-nullcline does not move: the drive is not in its equation. The blue I-nullcline moves (solid to dashed), so the fixed point must slide along the E-nullcline. If the E-nullcline falls there (top, ΓE below 1), the new point has more inhibition. If it rises (bottom, ΓE above 1), sliding to less excitation means sliding to less inhibition. Worked out by hand at a stable fixed point, to first order:
+
+∂μ
+ext,I
+	​
+
+∂R
+I
+	​
+
+	​
+
+=
+det(1−S)
+s
+I
+	​
+
+(1−Γ
+E
+	​
+
+)
+	​
+
+∂μ
+ext,I
+	​
+
+∂R
+E
+	​
+
+	​
+
+=
+det(1−S)
+−s
+E
+	​
+
+s
+I
+	​
+
+w
+EI
+	​
+
+	​
+
+det(1−S)=τ
+E
+	​
+
+τ
+I
+	​
+
+detJ>0
+
+Here S is the matrix of slope × coupling, the first table of section 5 with each entry multiplied by its slope. The excitatory rate always falls; the inhibitory rate falls exactly when ΓE > 1: the excitatory cells alone would run away [ours: derived here]. That is the coffee in the dining hall, now in symbols. Our test program checks the sign rule on a model where it can be worked out exactly.
+
+E population
+I population
+drive on
+
+The experiment, drawn as a timeline: each run discards its first 0.3 s, then counts for 2 s; each setting runs twice with the same seed (the same wiring and the same noise), once without and once with 1 mV more drive to I; the steady response is the difference [choice]. The plot below shows why the steady window matters. Switched on inside one run (four seeds averaged), the drive first lifts the inhibitory rate, 8.75 Hz over the first 25 ms against 8.05 before, and then the network settles at 7.78 Hz from 1200 to 1600 ms [ours]. A short pulse and a steady push can show opposite signs.
+
+The settings, fixed before any run: ΔVEE 0.15, 0.25, 0.35 or 0.45 mV, ΔVIE 0.6 or 0.9 mV, μext,E 19 or 22 mV (16 settings; ΔVEI = ΔVII = 3 mV, μext,I 16 mV), four paired seeds each. Development used other settings (ΔVIE 0.5, μext,E 20). Each prediction is told different things:
+
+— the hand rule: “push I, I rises”, by the slope of the I curve × 1 mV (told the I curve only);
+— the weights-only rule: the rates that make every mean input independent of the curves, R = −W⁻¹μext, with W the signed matrix of couplings (told the wiring only);
+— the rate model with outside noise and with the network’s own noise: their fixed points with and without the extra 1 mV (told the wiring and the cell);
+— the carried number: the change measured on the development network with the nearest ΔVEE (told one similar run; a tie goes to the larger ΔVEE);
+— try it: run the network, or on tissue the experiment; the limit, never ranked.
+
+network, 95% t interval
+model, network noise
+model, outside noise
+weights-only (hollow: off the frame)
+numbers along the top: ΓE (red above 1)
+
+Each panel is one pair of ΔVIE and μext,E; white dots with bars are the network with its 95% t interval over four paired seeds (the interval is explained in Hypothesis Testing & Confidence Intervals; most bars are shorter than the dot); the numbers along the top are the rate model’s ΓE, red where it exceeds 1. The hand rule is off the top of every panel (3.46 to 4.14 Hz).
+
+Change of the inhibitory rate (Hz) after 1 mV more drive to I: network mean [95% t interval] and each prediction, with the network-noise model’s loop gain [ours]
+
+ΔVEE / ΔVIE / μext,E (mV)
+0.15 / 0.6 / 19
+network ΔRI
++0.66 [+0.62, +0.70]
+model, own noise
++0.87
+model, outside noise
++0.63
+weights-only
+−0.56
+hand rule
++3.46
+carried
++0.45
+ΓE (own noise)
+0.27
+ΔVEE / ΔVIE / μext,E (mV)
+0.15 / 0.6 / 22
+network ΔRI
++0.36 [+0.35, +0.38]
+model, own noise
++0.61
+model, outside noise
++0.29
+weights-only
+−0.56
+hand rule
++3.72
+carried
++0.45
+ΓE (own noise)
+0.39
+ΔVEE / ΔVIE / μext,E (mV)
+0.15 / 0.9 / 19
+network ΔRI
++0.57 [+0.54, +0.59]
+model, own noise
++0.79
+model, outside noise
++0.57
+weights-only
+−0.33
+hand rule
++3.51
+carried
++0.45
+ΓE (own noise)
+0.22
+ΔVEE / ΔVIE / μext,E (mV)
+0.15 / 0.9 / 22
+network ΔRI
++0.38 [+0.34, +0.41]
+model, own noise
++0.56
+model, outside noise
++0.28
+weights-only
+−0.33
+hand rule
++3.77
+carried
++0.45
+ΓE (own noise)
+0.32
+ΔVEE / ΔVIE / μext,E (mV)
+0.25 / 0.6 / 19
+network ΔRI
++0.50 [+0.48, +0.53]
+model, own noise
++0.72
+model, outside noise
++0.52
+weights-only
+−1.19
+hand rule
++3.51
+carried
++0.18
+ΓE (own noise)
+0.49
+ΔVEE / ΔVIE / μext,E (mV)
+0.25 / 0.6 / 22
+network ΔRI
++0.15 [+0.13, +0.17]
+model, own noise
++0.36
+model, outside noise
++0.02
+weights-only
+−1.19
+hand rule
++3.81
+carried
++0.18
+ΓE (own noise)
+0.72
+ΔVEE / ΔVIE / μext,E (mV)
+0.25 / 0.9 / 19
+network ΔRI
++0.47 [+0.41, +0.53]
+model, own noise
++0.68
+model, outside noise
++0.49
+weights-only
+−0.64
+hand rule
++3.55
+carried
++0.18
+ΓE (own noise)
+0.40
+ΔVEE / ΔVIE / μext,E (mV)
+0.25 / 0.9 / 22
+network ΔRI
++0.19 [+0.14, +0.24]
+model, own noise
++0.40
+model, outside noise
++0.12
+weights-only
+−0.64
+hand rule
++3.83
+carried
++0.18
+ΓE (own noise)
+0.57
+ΔVEE / ΔVIE / μext,E (mV)
+0.35 / 0.6 / 19
+network ΔRI
++0.25 [+0.19, +0.31]
+model, own noise
++0.47
+model, outside noise
++0.35
+weights-only
+−2.33
+hand rule
++3.58
+carried
+−0.70
+ΓE (own noise)
+0.77
+ΔVEE / ΔVIE / μext,E (mV)
+0.35 / 0.6 / 22
+network ΔRI
+−0.30 [−0.34, −0.26]
+model, own noise
+−0.04
+model, outside noise
+−0.51
+weights-only
+−2.33
+hand rule
++3.94
+carried
+−0.70
+ΓE (own noise)
+1.12
+ΔVEE / ΔVIE / μext,E (mV)
+0.35 / 0.9 / 19
+network ΔRI
++0.33 [+0.26, +0.41]
+model, own noise
++0.53
+model, outside noise
++0.38
+weights-only
+−1.06
+hand rule
++3.60
+carried
+−0.70
+ΓE (own noise)
+0.61
+ΔVEE / ΔVIE / μext,E (mV)
+0.35 / 0.9 / 22
+network ΔRI
+−0.08 [−0.12, −0.04]
+model, own noise
++0.19
+model, outside noise
+−0.12
+weights-only
+−1.06
+hand rule
++3.90
+carried
+−0.70
+ΓE (own noise)
+0.86
+ΔVEE / ΔVIE / μext,E (mV)
+0.45 / 0.6 / 19
+network ΔRI
+−0.27 [−0.33, −0.21]
+model, own noise
++0.00
+model, outside noise
++0.02
+weights-only
+−5.00
+hand rule
++3.69
+carried
+−0.70
+ΓE (own noise)
+1.15
+ΔVEE / ΔVIE / μext,E (mV)
+0.45 / 0.6 / 22
+network ΔRI
+−1.31 [−1.38, −1.23]
+model, own noise
+−0.85
+model, outside noise
+−1.81
+weights-only
+−5.00
+hand rule
++4.14
+carried
+−0.70
+ΓE (own noise)
+1.64
+ΔVEE / ΔVIE / μext,E (mV)
+0.45 / 0.9 / 19
+network ΔRI
++0.13 [+0.11, +0.15]
+model, own noise
++0.30
+model, outside noise
++0.23
+weights-only
+−1.67
+hand rule
++3.66
+carried
+−0.70
+ΓE (own noise)
+0.86
+ΔVEE / ΔVIE / μext,E (mV)
+0.45 / 0.9 / 22
+network ΔRI
+−0.41 [−0.49, −0.34]
+model, own noise
+−0.13
+model, outside noise
+−0.49
+weights-only
+−1.67
+hand rule
++4.00
+carried
+−0.70
+ΓE (own noise)
+1.21
+How each prediction did over the 16 settings (all 16 network changes settled) [ours]
+prediction	sign right	rms error of ΔRI (Hz)
+rate model, network’s own noise	14 of 16	0.249
+rate model, outside noise only	15 of 16	0.167
+the carried number	13 of 16	0.506
+no change (ΔRI = 0)	no sign	0.488
+the weights-only rule	5 of 16 (by construction: never a rise)	2.011
+the hand rule	11 of 16 (by construction: never a fall)	3.685
+
+All 16 network changes were settled: 5 falls, 11 rises. The rate model with the network’s own noise had the sign right at 14 of 16. It missed at ΔVEE 0.35, ΔVIE 0.9, μext,E 22 mV (+0.188 against −0.077 Hz) and at ΔVEE 0.45, ΔVIE 0.6, μext,E 19 mV (+0.004 against −0.274 Hz). The two misses are not the same kind [seen after the final runs, with after_check.py]. At ΔVEE 0.35, ΔVIE 0.9, μext,E 22 mV (ΓE 0.862) the model’s own first-order response is +0.125 Hz per mV, up, while the network fell: there the network flips earlier than the model. At ΔVEE 0.45, ΔVIE 0.6, μext,E 19 mV (ΓE 1.152) the model’s first-order response is −0.270 Hz per mV, the network’s sign; but 1 mV is not a small push there, and the change per mV goes −0.242 (0.1 mV), −0.201 (0.25 mV), −0.132 (0.5 mV), +0.004 (1.0 mV): a finite push near the flip can reverse the model’s first-order sign. Line L1 (right sign at every settled setting) failed. The rate model with outside noise had 15 right (its miss at ΔVEE 0.45, ΔVIE 0.6, μext,E 19 mV) and was closer in size, 0.167 against 0.249 Hz: line L2 (the network-noise model closest) failed, as the development runs had already suggested. The carried number reached 0.506 Hz, no better than predicting no change at all (0.488).
+
+Where the flip is. Every setting with ΓE of at least 0.862 fell. Below 1 the network was ahead of the model: it fell at ΓE 0.862 (ΔVEE 0.35, ΔVIE 0.9, μext,E 22 mV) and still rose at 0.861 (ΔVEE 0.45, ΔVIE 0.9, μext,E 19 mV). So in the spiking network the paradox starts a little before the model’s ΓE reaches 1. The first-order rule is exact for the model and a small push; for our network the model’s ΓE is an estimate, not the network’s own loop gain.
+
+The steady rates themselves. The model with the network’s own noise put the excitatory rate within 6.6 % (median over 16) but the inhibitory rate 36.9 % off, too high everywhere; the outside-noise model was 21.5 % and 16.8 % off; the development networks’ mean rates, carried over unchanged, were 41.1 % and 13.6 % off. Line L3 (the noise term within 20 % on both and better in at least 12 settings) failed: it was better in 2. The noise term fixes the excitatory level and overstates the inhibitory rate. A likely reason is the instant-synapse noise formula, which is too large for filtered synapses, but we did not test that with a separate run.
+
+For the engineer: before driving inhibitory cells, ask whether the excitatory cells alone would run away. If they would, expect the steady inhibitory rate to fall, and read that fall as evidence of the regime, not as a failed stimulation; expect it a little before a rate model’s estimate says so. Read the steady window, not the first tens of milliseconds.
+
+7. Balance: large inputs that cancel
+
+Why would real cortex sit in the regime where the excitatory cells alone would run away? Because its inputs are many and strong. van Vreeswijk and Sompolinsky showed that in large networks of excitatory and inhibitory cells a balance “emerges naturally”, the network “exhibits a linear response, despite the highly nonlinear dynamics of single neurons”, and its dynamics are “strongly chaotic” [source: van Vreeswijk and Sompolinsky 1996, abstract].
+
+The argument fits in a line. Give each cell k inputs, each of size proportional to 1/√k. The excitation onto a cell then grows like √k, and so does the inhibition, while their random fluctuations stay of fixed size. A cell can fire at a moderate rate only if the difference stays finite: for large k the rates must make W R + μext nearly zero, which is the weights-only rule R = −W⁻¹μext. Both rates come out positive only if μext,E/μext,I > wEI/wII > wEE/wIE, with the couplings entered as positive numbers [ours: derived here from those two equations]. The weights-only rule is the limit of large inputs, which is why it got every rise wrong in section 6: our network there is not in that limit.
+
+Three networks of 4,000 excitatory and 1,000 inhibitory cells with 4, 16 and 64 times the inputs (kE 200, 800, 3200), each input weaker by the square root, fast synapses (1 ms), one seed each [ours]. Read the bars against the 20 mV ruler from rest to threshold. Outside drive plus recurrent excitation onto an excitatory cell: 19.9, 40.2, 79.4 mV; inhibition: 11.1, 32.1, 102.2 mV. Each side grows to several times the distance to threshold; the excitatory rate stays at 4.50, 4.89, 5.27 Hz; the inhibitory rate approached and passed the weights-only value (5.06, 7.60, 13.07 Hz against 10); the median coefficient of variation of the intervals was 0.18, 0.72, 0.69, irregular firing at the larger sizes. At ×64 the two sides still leave a net −22.8 mV, about as far below rest as threshold is above it, so the cancellation is loose; with the mean input that far below threshold, the cells fire only on the fluctuations around it. Balance does not mean weak inputs: it means large inputs that largely cancel. The model of Spike Trains that raised excitation and inhibition together, leaving the rate put while the field rose, was a small case of this.
+
+8. Attractors: holding a value after the input is gone
+
+So far every network forgets its input once the input stops. Some circuits do not. In the fruit fly, a ring of neurons in the central complex carries a representation of the animal’s orientation that “is maintained in this network through persistent activity”, using landmarks when they are visible and self-motion in darkness [source: Seelig and Jayaraman 2015, abstract]. Kim and colleagues showed that it “can sustain a bump-like activity pattern”, and that an artificial bump written in with light “was then maintained by the circuit with naturalistic dynamics” [source: Kim et al. 2017, abstract]. In the vertebrate brainstem, the circuit that holds the eyes still after a movement has persistent activity forming “an attractive line of fixed points”, which needs “learning mechanisms that precisely tune positive feedback” [source: Seung 1996, abstract].
+
+Start with one population feeding back on itself, in the linear part of its curve. A pulse sets a rate; then, by the rate equation, τ dR/dt = −R + ΓER, the rate changes as e−(1−ΓE)t/τ. Read the three lines of the drawing. With ΓE below 1 the arrows point back to zero and the held rate fades with
+
+τ
+eff
+	​
+
+=
+1−Γ
+E
+	​
+
+τ
+	​
+
+
+At exactly 1 there are no arrows: any rate stays, a line of fixed points. Above 1 the rate grows. With τ 20 ms, ΓE 0.9 gives τeff 200 ms and 0.98 gives 1000 ms; our program measured 199.99 and 999.99 ms [ours]. To hold a value for seconds with a 20 ms cell, the loop must be tuned to within a few thousandths of 1, and noise at ΓE = 1 is never pushed back: the held value wanders like a random walk. A network that holds a value is not a perfect integrator.
+
+The ring holds an angle instead of a single number. On the left, 32 rate units on a circle; each excites near neighbours and inhibits far ones, the coupling w0 + w1 cos(angle between them) with w0 −2 and w1 6 [choice], drawn from one unit (amber near, blue far). A cue (an input peaked at one angle) is given for 0.5 s; then darkness, background input only. The coupling keeps a bump of activity where the cue left it; the ring has a line of fixed points bent into a circle, one for every angle. On the right, the fly’s ellipsoid body drawn as a schematic, not to scale: one bump on a ring.
+
+Two things move a held bump, drawn here as a ball on a track (a schematic: the shapes of the dips are not measured). With even units the track is flat: the ball stays where it is put, and only noise kicks it about. With uneven units, here each unit’s gain off by a random share (unevenness, % standard deviation of the gains), the track has dips: the ball rolls into the nearest one and stays.
+
+noise 0
+noise 0.05
+noise 0.1
+
+Twenty seeds per cell, 10 s of darkness [ours]. With even units and noise 0.05 the median drift was 0.27° (largest 1.1°); with noise 0.1, 1.63°. With 2 % unevenness and no noise the median was 1.66°, but the largest slide 48.9°: most draws had a dip near the cue, some had the nearest dip far away. At 5 % the median was 11.4°. Noise and unevenness together did most damage: 2 % with noise 0.1 gave 22.2°. Without recurrence the bump was gone 0.2 s after the cue (its height 0.0000 of its cue-end value). Line L6 (even units under 2°, 2 % unevenness over 10°, the rival gone) failed: the unevenness half failed. Our development runs had used five seeds, three of which slid far; over 20 seeds the typical slide at 2 % was small and the spread large.
+
+Unevenness (% SD of gains)
+2.0
+Input noise
+0.05
+Draw of gains and noise
+one
+two
+three
+four
+
+After 10 s in the dark the bump sits 0.3° one way from where the cue left it. This is one draw; the table above gives medians over 20.
+
+Try one draw at a time: at 2 % and no noise most draws barely move, some slide tens of degrees; add noise and the bump wanders more. A single bistable population (section 4’s two stable states) is the opposite design: it holds only one bit, but no small noise or unevenness moves it.
+
+9. What the engineer does differently
+
+Follow the chain from the top. A question about a recurrent network first meets the test of section 2: is the firing steady and asynchronous? If it is, a rate model can be asked about steady rates, the sign of the response to extra drive and whether a fixed point loses stability, with the caveats measured here. If the question is the frequency of a large rhythm, a fast response or anything synchronous, run the network or do the experiment.
+
+Ways to predict what a recurrent E/I network will do, from our runs [ours]
+
+way
+try it (run the network, or the experiment)
+needs
+the network or the tissue
+enough where
+everywhere: it is the answer
+misleads where
+nowhere; it costs a run each time
+way
+rate model, network’s own noise
+needs
+wiring, cell, outside drive
+enough where
+the sign of ΔRI away from the flip (14 of 16); the excitatory rate (6.6 % median); onset of oscillation (both at 14 ms)
+misleads where
+near the flip (once the network flipped earlier; once a 1 mV push reversed the model’s first-order sign, seen after the final runs); the inhibitory rate (36.9 % off); the frequency (32 against 13 Hz)
+way
+rate model, outside noise only
+needs
+wiring, cell, outside drive
+enough where
+the size of ΔRI (0.17 Hz rms; best here); the sign at 15 of 16
+misleads where
+the excitatory rate (21.5 % off)
+way
+the loop-gain test, ΓE > 1
+needs
+a rate model
+enough where
+every setting with ΓE at least 0.862 fell
+misleads where
+below 1 the network had already flipped (at 0.862), and still rose once at 0.861
+way
+the carried number
+needs
+one similar network measured
+enough where
+only where the setting really is similar
+misleads where
+no better than “no change” (0.51 against 0.49 Hz)
+way
+the weights-only rule
+needs
+the wiring
+enough where
+the direction in the limit of many strong inputs
+misleads where
+every rise here; sizes up to 5.0 Hz
+way
+the hand rule (“push I, I rises”)
+needs
+the I curve
+enough where
+networks whose excitatory cells would settle alone
+misleads where
+every fall; sizes about 3.5 to 4.1 Hz, ignoring the loop
+way
+rate equation with τ = τm
+needs
+one cell’s τm
+enough where
+nowhere we looked, for noisy cells
+misleads where
+fast changes: 3.74 against 2.11 Hz for no lag
+10. Where the description stops
+
+Our cells are current-based integrators: a synapse adds a current, it does not open a conductance, so the shunting of the integrator lesson is absent. One cell type per population, wiring drawn uniformly at random, no adaptation (the integrator lesson’s add-on would add a slow variable to each rate), one delay of 1.5 ms. The rate model is a model of our model, not of tissue, and our network is not a cortex.
+
+Balance needs fast inhibition here. In our development runs the network with 64 times the inputs fell silent when the inhibitory synapse decayed over 6 ms (excitatory 0 Hz, inhibitory 13.3 Hz), fired in swings at about 1.1 Hz with 3 ms, and settled near 4.8 Hz only with 1 ms [ours, development runs, one seed each; not repeated in the final runs to stay within the budget]. A balanced state is a fixed point too, and a fixed point can be unstable.
+
+11. The answer
+
+Will pushing the inhibitory cells raise their rate? In our network, it lowered it at 5 of 16 settings and raised it at 11. It falls where the excitatory cells alone would run away: every setting with a model loop gain of at least 0.862 fell, and the network flipped slightly before the rate model’s estimate of that loop gain reached 1 (one further miss came from the size of the push, seen after the final runs). Two equations told the sign right at 14 (network’s own noise) and 15 (outside noise) of 16; the plain outside-noise model was also the closest in size. The hand rule was wrong at every fall, the weights-only rule at every rise, and carrying a number from a similar network did no better than predicting no change. Will the network settle or oscillate? The rate model put the onset where the network had it (L4 passed), not its frequency. The replacement of a thousand cells by two rates gives signs, onsets and lags of a few milliseconds for steady, asynchronous firing, but not good steady rates: the inhibitory rate was 36.9 % off with the network’s own noise and the excitatory rate 21.5 % off with outside noise only (L3 failed); it fails for synchronous firing, for fast responses if the membrane’s τ is used, and at low counts. Balanced inputs are large and cancel. A ring holds an angle in the dark, and drifts with unevenness and noise.
+
+Run it yourself
+
+Everything runs with Python, NumPy and SciPy on one processor thread. ratemodel.py is the two-rate model with the rate curve passed in; test_ratemodel.py checks it. netlib.py is the spiking network; lifcurve.py (shown in section 3) the rate curve and the couplings. finals_par.py is the experiment of section 6, finals_osc.py section 5’s, finals_step.py section 2’s, finals_bal.py section 7’s, finals_ring.py section 8’s, finals_half.py the half-step check, demos.py the data of the drawings; judge.py scores every line. after_check.py holds two checks made after the final runs (sections 5 and 6).
+
+python
+ratemodel.py
+Copy
+Download
+python
+test_ratemodel.py
+Copy
+Download
+text
+test_ratemodel.stdout.txt
+Copy
+Download
+python
+netlib.py
+Copy
+Download
+python
+finals_par.py
+Copy
+Download
+python
+finals_osc.py
+Copy
+Download
+python
+finals_ring.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+text
+judge.stdout.txt
+Copy
+Download
+python
+after_check.py
+Copy
+Download
+text
+after-check.stdout.txt
+Copy
+Download
+
+The lines, as judged: L1 (sign of the network-noise model right everywhere) failed; L2 (that model closest in size) failed; L3 (its steady rates within 20 %) failed; L4 (onset of oscillation) passed; L5 (how fast a population follows) passed; L6 (the ring) failed; L7 (half the time step changes no sign and moves steady rates by less than 8 %; at most 4.15 %) passed. Two more statements are true by construction and were checked: the hand rule is wrong at every fall, the weights-only rule at every rise.
+
+What the plan said and what was run
+
+The plan allowed 20 processor minutes with a stop to ask at 17. Before the runs the projection was 17.3 minutes, so the balance demonstration was cut to one seed per size; later, before it started, its two slow-synapse rows were dropped too (section 10 quotes the development runs instead). The final runs and the drawings used 15.8 processor minutes, including a rerun of the self-consistency drawing and the 5.7 s of after_check.py, both after the final runs. The world was not changed after any result.
+
+Practice
+
+Each answer below was worked out with this lesson’s programs before it was printed, except the open design task 6.
+
+1. Fit a lag, then predict the step back
+
+Take 3,000 unconnected cells of section 1 at input noise 3.0 mV. Step the input mean from 14 to 18 mV, fit the lag τ of the rate equation on the first 100 ms, then predict the step back from 18 to 14 mV with that τ. Report the rms error of your prediction and of “no lag”, and where the prediction misses.
+
+Hint
+
+Use finals_step.py with other numbers: mean_trace(3.0, 14.0, 18.0) and the reverse, three seeds are enough. Fit τ on a grid of 0.5 ms.
+
+Solution
+
+The rate goes from 0.72 to 11.88 Hz. Fitted on the step up, τ = 11.0 ms (1.220 Hz rms; no lag 3.106, τm 1.823): with less noise and a start near silence the population is slower to follow than in section 2. Predicting the step back with that τ misses by 1.436 Hz rms, slightly worse than no lag (1.406) and better than τm (2.478). The largest miss is −5.12 Hz, 5 ms after the step: going down, the population drops much faster than the lag fitted going up. One time constant cannot serve both directions here; the lag of a noisy population depends on where it starts and which way it goes [ours, three seeds].
+
+2. Three settings, predicted then simulated
+
+Change the network to ΔVIE 0.7 mV and μext,E 21 mV (other settings as section 6). For ΔVEE 0.2, 0.4 and 0.5 mV: with ratemodel.py and the network’s own noise, find the fixed point, the Jacobian’s trace and determinant and ΓE; say whether it settles, rings or oscillates and whether 1 mV more drive to I raises or lowers RI. Then run the network (one paired seed) and compare.
+
+Hint
+
+Section 5 gives the classification from trace and determinant; section 6 the sign rule through ΓE, and where the network departs from it.
+
+Solution
+
+With the network’s own noise the model puts the three fixed points at (4.48, 11.05), (6.47, 12.86) and (8.56, 14.75) Hz. Traces −587, −390 and −255 per second, determinants about 217,000, 175,000 and 147,000 per second squared: all stable spirals (they ring as they settle), with ΓE 0.456, 1.116 and 1.585. The sign rule predicts a rise, then falls; the model’s changes are +0.575, −0.024 and −0.708 Hz. The network (seed 2401) fired at (4.22, 8.04), (6.43, 9.69) and (8.84, 11.68) Hz and changed by +0.380, −0.280 and −1.090 Hz: the signs agree, the model’s inhibitory rates are again too high, and near the flip (ΓE 1.116) the model’s change is far smaller than the network’s, as in section 6 [ours].
+
+3. By hand
+
+At a fixed point the slopes times couplings are S = [[1.3, −0.9], [0.8, −0.4]] and τE = 2 ms, τI = 4 ms. Write the Jacobian, its trace and determinant, and classify the fixed point. Does extra drive to I raise or lower RI?
+
+Hint
+
+Subtract 1 on the diagonal, then divide each row by its time constant. The sign rule needs only ΓE, the top-left entry of S.
+
+Solution
+
+𝒥 = [[(1.3 − 1)/2, −0.9/2], [0.8/4, (−0.4 − 1)/4]] = [[0.15, −0.45], [0.20, −0.35]] per ms. Trace −0.20 per ms, determinant 0.15 × (−0.35) + 0.45 × 0.20 = 0.0375 per ms². The determinant is positive and the trace negative: stable; tr² − 4 det = −0.11 < 0, so a spiral (eigenvalues −0.10 ± 0.166i per ms): it rings as it settles. ΓE = 1.3 > 1, so extra drive to I lowers RI.
+
+4. Hold for five seconds
+
+One population with τ 20 ms and loop gain ΓE 0.97, in its linear range. What is the half-life of a held rate? How close to 1 must ΓE be for 90 % of the held rate to remain after 5 s?
+
+Hint
+
+The held rate decays as e−t/τeff with τeff = τ/(1 − ΓE).
+
+Solution
+
+τeff = 20/(1 − 0.97) = 666.7 ms, so the half-life is 666.7 × ln 2 = 462 ms. Keeping 90 % for 5 s needs e−5000/τeff ≥ 0.9, so τeff ≥ 47,460 ms and 1 − ΓE ≤ 20 × 0.105/5000 = 4.2 × 10−4: tuned to four parts in ten thousand.
+
+5. When the weights-only rule gives a negative rate
+
+Take the balance network of section 7 at 16 times the inputs, but with μext,I raised from 22 to 30 mV (μext,E stays 32). Check section 7’s positivity condition, compute what the weights-only rule predicts, then run the network (one seed) and report what it does.
+
+Hint
+
+The weights for that network are in finals_bal.py; the condition compares μext,E/μext,I with wEI/wII.
+
+Solution
+
+μext,E/μext,I = 32/30 = 1.07 is below wEI/wII = 1.25, so the condition fails. The weights-only rule gives RE = −6.11 Hz and RI = 5.56 Hz: a negative rate, which no network can have. The network (one seed) silences its excitatory cells almost completely, 0.24 Hz, and its inhibitory cells fire at 5.28 Hz on their outside drive: the balanced state does not exist there [ours].
+
+6. Design: tell an inhibition-stabilised network from one that is not
+
+You can add a steady drive to one cell type and record both populations’ rates. Design the test: what to drive, what to record, when to read (transient or steady), what control run you need and what result would tell the two regimes apart. Name one way your test could mislead.
+
+Hint
+
+Section 6: the sign rule, the transient and the pairing of runs.
+
+Solution
+
+Drive the inhibitory cells only, with a steady push, and record both rates. Compare a steady window long after the push starts with the same window in a control run without the push (in a model: the same seed; in tissue: interleaved trials). In both regimes the excitatory rate falls; the inhibitory rate falls in an inhibition-stabilised network and rises otherwise. Reading the first tens of milliseconds can give the opposite sign, because the push first lifts the inhibitory rate before the network settles. It can mislead if the push also reaches excitatory cells, if the recorded “inhibitory” cells are a different subtype from those driven, or, as here, near the flip, where a model’s loop gain is not the network’s and the change is small. (An open task; no program run.)
+
+7. Uneven or noisy?
+
+In section 8’s ring at 3 % unevenness and noise 0.05, which helps a held angle more: halving the unevenness to 1.5 %, or switching the noise off? Predict from the landscape drawing, then run 20 seeds of each and compare median drifts after 10 s.
+
+Hint
+
+Use finals_ring.run(uneven, noise, seed) with seeds 2401 to 2420.
+
+Solution
+
+Twenty seeds each [ours]: at 3 % and noise 0.05 the median drift after 10 s was 12.97°; halving the unevenness to 1.5 % gave 1.41°; switching the noise off gave 2.57°. Here both help a great deal, and halving the unevenness helps more; but the largest slides stay large either way (57.7° and 58.2°), because a draw whose nearest dip is far away still slides there.
+
+Further learning
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, chapter 15.3: rate models, their time constants and their limits, free online.
+Neuromatch Academy, Dynamical systems, tutorial 2: the Wilson–Cowan model with a sigmoid, its nullclines and fixed points, as a notebook.
+Technical references
+
+Read on 27 December 2026.
+
+Gerstner and colleagues, Neuronal Dynamics, online chapter 15.3: rate models with the membrane time constant and their slow response to a step. Read in fragments.
+Neuromatch Academy, W2D5 tutorial 2: the Wilson–Cowan equations, the shifted sigmoid and its default numbers.
+Wilson and Cowan (1972), Excitatory and inhibitory interactions in localized populations of model neurons, Biophysical Journal 12:1–24. Abstract.
+Ozeki, Finn, Schaffer, Miller and Ferster (2009), Inhibitory stabilization of the cortical network underlies visual surround suppression, Neuron 62:578–592. Abstract.
+van Vreeswijk and Sompolinsky (1996), Chaos in neuronal networks with balanced excitatory and inhibitory activity, Science 274:1724–1726. Abstract.
+Seelig and Jayaraman (2015), Neural dynamics for landmark orientation and angular path integration, Nature 521:186–191. Abstract.
+Kim, Rouault, Druckmann and Jayaraman (2017), Ring attractor dynamics in the Drosophila central brain, Science 356:849–853. Abstract.
+Seung (1996), How the brain keeps the eyes still, PNAS 93:13339–13344. Abstract.
+Readiness and next study
+
+You can now turn a population of spiking cells into a population rate, write the noisy integrator’s rate curve and a rate equation, and say when the replacement holds (signs and onsets for steady, asynchronous firing, lags of a few milliseconds) and where it fails (synchrony, fast responses with the membrane’s τ, low counts, and the steady rates themselves: in our runs the inhibitory rate 36.9 % off, L3 failed). You can wire two populations into a two-rate model, draw its nullclines, find its fixed points, build its Jacobian from couplings, slopes and leak, and classify a fixed point from trace and determinant. You can predict the sign of the inhibitory response to extra drive from the loop gain, and know from our runs that the spiking network flipped a little earlier than the rate model, that the plain outside-noise model predicted sizes best, and that the hand rule, the weights-only rule and a carried number were each wrong somewhere (11, 5 and 13 signs right of 16). You know that balanced inputs are large, and why a held value drifts.
+
+Next: Neural Population Dynamics & Latent-State Models fits such dynamics, fixed points and rotations to recorded populations; Neural Oscillations & Attention in the Brain takes the E/I loop to rhythms; Spiking Neural Networks (SNNs) uses spiking networks to compute; Modern Hopfield Networks treats memories as attractors; Hebbian Learning & Synaptic Plasticity asks how a loop could tune itself; Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation is about driving one cell type; Neural Population Coding & Tuning Curves reads an angle such as the ring’s from noisy cells.

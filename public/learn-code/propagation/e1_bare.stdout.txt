@@ -1,0 +1,41 @@
+rest: ours -65.000 mV, hhlib -65.000 mV
+passive, D 2 um: lambda_m 686.2 um; peak at 5 lambda_m = 0.00000 of the start; spike reaches 70 %: False
+ 6.3 C  D    0.5 um  v   0.3973 m/s  v/sqrt(D) 0.56192
+ 6.3 C  D    1.0 um  v   0.5619 m/s  v/sqrt(D) 0.56192
+ 6.3 C  D    2.0 um  v   0.7947 m/s  v/sqrt(D) 0.56192
+ 6.3 C  D   10.0 um  v   1.7770 m/s  v/sqrt(D) 0.56192
+ 6.3 C  D  500.0 um  v  12.5650 m/s  v/sqrt(D) 0.56192
+18.5 C  D    0.5 um  v   0.6012 m/s  v/sqrt(D) 0.85028
+18.5 C  D    1.0 um  v   0.8503 m/s  v/sqrt(D) 0.85028
+18.5 C  D    2.0 um  v   1.2025 m/s  v/sqrt(D) 0.85028
+18.5 C  D   10.0 um  v   2.6888 m/s  v/sqrt(D) 0.85028
+18.5 C  D  500.0 um  v  19.0128 m/s  v/sqrt(D) 0.85028
+D 500 um, 18.5 C: grid  500.9 um, dt 0.01 ms: v 19.0128 m/s
+D 500 um, 18.5 C: grid  250.4 um, dt 0.01 ms: v 19.0395 m/s
+D 500 um, 18.5 C: grid  125.2 um, dt 0.01 ms: v 19.0457 m/s
+D 500 um, 18.5 C: grid  250.4 um, dt 0.005 ms: v 19.1173 m/s
+D 500 um, 18.5 C: grid  250.4 um, dt 0.0025 ms: v 19.1541 m/s
+D 500 um, 18.5 C: grid  250.4 um, dt 0.00125 ms: v 19.1719 m/s
+  6.3 C  factor   1.00  v 12.609 m/s  peak at the middle 38.0 mV
+  8.3 C  factor   1.25  v 13.607 m/s  peak at the middle 36.7 mV
+ 10.3 C  factor   1.55  v 14.644 m/s  peak at the middle 35.2 mV
+ 12.3 C  factor   1.93  v 15.713 m/s  peak at the middle 33.4 mV
+ 14.3 C  factor   2.41  v 16.810 m/s  peak at the middle 31.3 mV
+ 16.3 C  factor   3.00  v 17.924 m/s  peak at the middle 28.7 mV
+ 18.3 C  factor   3.74  v 19.043 m/s  peak at the middle 25.8 mV
+ 20.3 C  factor   4.66  v 20.146 m/s  peak at the middle 22.3 mV
+ 22.3 C  factor   5.80  v 21.208 m/s  peak at the middle 18.3 mV
+ 24.3 C  factor   7.22  v 22.186 m/s  peak at the middle 13.7 mV
+ 26.3 C  factor   9.00  v 23.020 m/s  peak at the middle 8.4 mV
+ 28.3 C  factor  11.21  v 23.608 m/s  peak at the middle 2.3 mV
+ 30.0 C  factor  13.51  v 23.777 m/s  peak at the middle -3.6 mV
+ 31.0 C  factor  15.08  v 23.636 m/s  peak at the middle -7.6 mV
+ 32.0 C  factor  16.83  v 23.185 m/s  peak at the middle -12.2 mV
+ 32.5 C  factor  17.79  v 22.755 m/s  peak at the middle -14.9 mV
+ 33.0 C  factor  18.79  v 22.040 m/s  peak at the middle -18.1 mV
+ 33.5 C  factor  19.85  v none  peak at the middle -22.8 mV
+ 34.0 C  factor  20.97  v none  peak at the middle -52.6 mV
+ 35.0 C  factor  23.41  v none  peak at the middle -65.0 mV
+ 36.0 C  factor  26.12  v none  peak at the middle -65.0 mV
+D 2 um, 18.5 C: v 1.2025 m/s, time above -20 mV 0.460 ms, so the part above -20 mV spans 0.55 mm
+processor time 11.3 s

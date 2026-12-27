@@ -1,0 +1,22 @@
+cortical (Gerstner Table 2.1)
+  I   0.3: max  -60.86 min  -60.86 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   0.5: max   17.61 min  -62.22 mV, crossings of -20 mV in 300 ms: 4 -> 13 Hz
+  I   1.0: max   15.53 min  -59.96 mV, crossings of -20 mV in 300 ms: 6 -> 20 Hz
+  I   2.0: max    4.39 min  -51.96 mV, crossings of -20 mV in 300 ms: 11 -> 37 Hz
+  I   2.7: max  -24.02 min  -37.92 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   3.0: max  -31.55 min  -32.04 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   5.0: max  -29.30 min  -29.30 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I  10.0: max  -22.63 min  -22.63 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I  20.0: max   -8.56 min   -8.56 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I  40.0: max   -3.24 min   -3.24 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+squid (shifted to rest -65 mV)
+  I   0.3: max  -64.75 min  -64.75 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   0.5: max  -64.59 min  -64.59 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   1.0: max  -64.20 min  -64.20 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   2.0: max  -63.49 min  -63.49 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   2.7: max  -63.03 min  -63.03 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   3.0: max  -62.85 min  -62.85 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I   5.0: max  -61.73 min  -61.73 mV, crossings of -20 mV in 300 ms: 0 -> 0 Hz
+  I  10.0: max   30.43 min  -74.90 mV, crossings of -20 mV in 300 ms: 20 -> 67 Hz
+  I  20.0: max   25.12 min  -73.61 mV, crossings of -20 mV in 300 ms: 26 -> 87 Hz
+  I  40.0: max   13.38 min  -70.85 mV, crossings of -20 mV in 300 ms: 32 -> 107 Hz

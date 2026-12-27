@@ -1,0 +1,1303 @@
+{
+ "dt_ms": 0.025,
+ "taus_ms": [
+  0.6,
+  2.4
+ ],
+ "cases": [
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 15.073234705223168,
+    "local_peak": 22.75912454772294,
+    "t_peak": 3.45
+   },
+   "reference_nseg": [
+    478
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": -0.3570143625749135,
+     "local_err": -0.47154886699179777,
+     "t_peak_err_ms": 3.125
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 300.0,
+     "soma_err": -7.748767195436823e-05,
+     "local_err": -0.0034882712635911917,
+     "t_peak_err_ms": 0.025000000000000355
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 310.3448275862069,
+     "soma_err": -0.01964060666030243,
+     "local_err": 0.0005636440313327995,
+     "t_peak_err_ms": 0.07500000000000018
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 300.0,
+     "soma_err": -7.396390439118328e-06,
+     "local_err": -0.00031148708084260956,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 301.1494252873563,
+     "soma_err": -0.00221523883243524,
+     "local_err": 9.509090462134218e-05,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 11.036291413615231,
+    "local_peak": 12.267754879481117,
+    "t_peak": 8.700000000000001
+   },
+   "reference_nseg": [
+    478
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": -0.22319507123226245,
+     "local_err": -0.22027420179904988,
+     "t_peak_err_ms": 3.4499999999999993
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 300.0,
+     "soma_err": 0.0004372271155679286,
+     "local_err": -0.0009883425294423542,
+     "t_peak_err_ms": 0.025000000000000355
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 310.3448275862069,
+     "soma_err": -0.012294972460386577,
+     "local_err": -0.006105138699256107,
+     "t_peak_err_ms": 0.125
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 300.0,
+     "soma_err": 4.8846333828400645e-05,
+     "local_err": -0.00010663421557366437,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 301.1494252873563,
+     "soma_err": -0.0013858552941825586,
+     "local_err": -0.0006862185476266269,
+     "t_peak_err_ms": 0.025000000000000355
+    }
+   }
+  },
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 700.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 8.642653728357331,
+    "local_peak": 23.047328896957023,
+    "t_peak": 8.200000000000001
+   },
+   "reference_nseg": [
+    474
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.12140017749362553,
+     "local_err": -0.4781570911192692,
+     "t_peak_err_ms": -1.6250000000000009
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 660.0,
+     "soma_err": 0.027665483690096027,
+     "local_err": -0.002817263292350769,
+     "t_peak_err_ms": -0.6500000000000004
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 682.7586206896552,
+     "soma_err": 0.01103983570945588,
+     "local_err": -0.0007997356344425777,
+     "t_peak_err_ms": -0.25
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 700.0,
+     "soma_err": 4.097885716536354e-06,
+     "local_err": -3.154992652310007e-05,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      87
+     ],
+     "landed_um": 696.551724137931,
+     "soma_err": 0.0021168730930927193,
+     "local_err": -0.0001723850677259886,
+     "t_peak_err_ms": -0.05000000000000071
+    }
+   }
+  },
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 700.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 7.8928165555732,
+    "local_peak": 12.294426570371451,
+    "t_peak": 13.725000000000001
+   },
+   "reference_nseg": [
+    474
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.08618330415393438,
+     "local_err": -0.22196574921281476,
+     "t_peak_err_ms": -1.575000000000001
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 660.0,
+     "soma_err": 0.01991408432779518,
+     "local_err": -0.021604695423963594,
+     "t_peak_err_ms": -0.4750000000000014
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 682.7586206896552,
+     "soma_err": 0.00818412059171747,
+     "local_err": -0.009779023394159703,
+     "t_peak_err_ms": -0.20000000000000107
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 700.0,
+     "soma_err": 2.9754733987807924e-06,
+     "local_err": -6.848753788113449e-05,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      87
+     ],
+     "landed_um": 696.551724137931,
+     "soma_err": 0.0015940294445619951,
+     "local_err": -0.0020283069006217236,
+     "t_peak_err_ms": -0.05000000000000071
+    }
+   }
+  },
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 1000.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 7.846682019012836,
+    "local_peak": 28.407062830396256,
+    "t_peak": 10.75
+   },
+   "reference_nseg": [
+    477
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.235155623932771,
+     "local_err": -0.5766163779294458,
+     "t_peak_err_ms": -4.175
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 1020.0,
+     "soma_err": -0.0033145681737453137,
+     "local_err": 0.038120610257849075,
+     "t_peak_err_ms": 0.10000000000000142
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 1013.7931034482759,
+     "soma_err": -0.00196893873496351,
+     "local_err": 0.026787228568505128,
+     "t_peak_err_ms": 0.05000000000000071
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      27
+     ],
+     "landed_um": 1000.0,
+     "soma_err": -8.27223466458582e-05,
+     "local_err": -0.0001070413700855477,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 999.9999999999999,
+     "soma_err": -8.855390700723831e-07,
+     "local_err": -1.014592778902923e-06,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S27",
+   "section": "dendrite",
+   "x_um": 1000.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 7.2551154906260065,
+    "local_peak": 16.490991804826894,
+    "t_peak": 15.850000000000001
+   },
+   "reference_nseg": [
+    477
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.1816552853624731,
+     "local_err": -0.4199569632472191,
+     "t_peak_err_ms": -3.700000000000001
+    },
+    "ten per length constant": {
+     "nseg": [
+      10
+     ],
+     "landed_um": 1020.0,
+     "soma_err": -0.0029570049130448472,
+     "local_err": 0.025060162565056388,
+     "t_peak_err_ms": 0.07499999999999929
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 1013.7931034482759,
+     "soma_err": -0.0018924206228750906,
+     "local_err": 0.01797425109816997,
+     "t_peak_err_ms": 0.05000000000000071
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      27
+     ],
+     "landed_um": 1000.0,
+     "soma_err": -4.196360683395017e-05,
+     "local_err": -0.00018598448078221974,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 999.9999999999999,
+     "soma_err": -4.494119392184359e-07,
+     "local_err": -2.029447372708937e-06,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 13.15907747032583,
+    "local_peak": 22.172269006390078,
+    "t_peak": 3.1000000000000005
+   },
+   "reference_nseg": [
+    478
+   ],
+   "tripling_runs": 4,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": -0.4427674360963644,
+     "local_err": -0.5103732622386334,
+     "t_peak_err_ms": 1.8499999999999996
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 317.64705882352945,
+     "soma_err": -0.03907165110877908,
+     "local_err": -0.00018717107620136453,
+     "t_peak_err_ms": 0.07499999999999929
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 310.3448275862069,
+     "soma_err": -0.023066434347238873,
+     "local_err": 0.00035689863114707343,
+     "t_peak_err_ms": 0.04999999999999982
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 300.0,
+     "soma_err": -7.065116677429373e-05,
+     "local_err": -0.000555773326595399,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      783
+     ],
+     "landed_um": 299.6168582375479,
+     "soma_err": 0.0008619532666782614,
+     "local_err": -3.655152546300222e-05,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 8.58201097925302,
+    "local_peak": 10.791880594046091,
+    "t_peak": 7.275000000000001
+   },
+   "reference_nseg": [
+    478
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": -0.3309128159865289,
+     "local_err": -0.31715522445544764,
+     "t_peak_err_ms": 2.1499999999999995
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 317.64705882352945,
+     "soma_err": -0.028721857049816113,
+     "local_err": -0.009098789321700718,
+     "t_peak_err_ms": 0.12499999999999911
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 310.3448275862069,
+     "soma_err": -0.016974847690712225,
+     "local_err": -0.005186878845010567,
+     "t_peak_err_ms": 0.0749999999999984
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 300.0,
+     "soma_err": 6.623518670201278e-06,
+     "local_err": -0.00037433974412548476,
+     "t_peak_err_ms": -8.881784197001252e-16
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 301.1494252873563,
+     "soma_err": -0.0019074469381213932,
+     "local_err": -0.0005544422336684063,
+     "t_peak_err_ms": -8.881784197001252e-16
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 700.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 6.097264335815147,
+    "local_peak": 22.43377334952625,
+    "t_peak": 5.775
+   },
+   "reference_nseg": [
+    474
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.20261580826082404,
+     "local_err": -0.5160807068332315,
+     "t_peak_err_ms": -0.8250000000000002
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 670.5882352941177,
+     "soma_err": 0.042672052072905364,
+     "local_err": -0.00194624420928724,
+     "t_peak_err_ms": -0.27500000000000036
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 682.7586206896552,
+     "soma_err": 0.024349647036988387,
+     "local_err": -0.0009168371624002081,
+     "t_peak_err_ms": -0.15000000000000036
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 700.0,
+     "soma_err": 1.4736918160673795e-05,
+     "local_err": -0.00027723694360137774,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 701.1494252873563,
+     "soma_err": -0.0015571774322529208,
+     "local_err": 4.4099286487853107e-05,
+     "t_peak_err_ms": 0.025000000000000355
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 700.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 4.911815596875545,
+    "local_peak": 10.852866919709118,
+    "t_peak": 10.450000000000001
+   },
+   "reference_nseg": [
+    474
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.1690409474927581,
+     "local_err": -0.3209923851031129,
+     "t_peak_err_ms": -1.0250000000000004
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 670.5882352941177,
+     "soma_err": 0.03153287026752771,
+     "local_err": -0.013953723293445797,
+     "t_peak_err_ms": -0.25
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 682.7586206896552,
+     "soma_err": 0.018088955153427344,
+     "local_err": -0.008297861286952979,
+     "t_peak_err_ms": -0.15000000000000036
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      30
+     ],
+     "landed_um": 700.0,
+     "soma_err": 4.213209087011727e-05,
+     "local_err": -0.0002682095490759151,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 701.1494252873563,
+     "soma_err": -0.0011679499654557723,
+     "local_err": 0.0005639065722260472,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 1000.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 4.778165034076124,
+    "local_peak": 27.184488979965636,
+    "t_peak": 7.925000000000001
+   },
+   "reference_nseg": [
+    477
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.5346197599083198,
+     "local_err": -0.6006496296337606,
+     "t_peak_err_ms": -2.9750000000000005
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 1023.529411764706,
+     "soma_err": -0.008649197762975569,
+     "local_err": 0.04565936227810674,
+     "t_peak_err_ms": 0.07499999999999929
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 1013.7931034482759,
+     "soma_err": -0.005165755248126014,
+     "local_err": 0.026217597887199684,
+     "t_peak_err_ms": 0.049999999999998934
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      27
+     ],
+     "landed_um": 1000.0,
+     "soma_err": -8.569839237604349e-05,
+     "local_err": -0.00033618557371084545,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 999.9999999999999,
+     "soma_err": -9.19766634521757e-07,
+     "local_err": -3.619702812374115e-06,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "S10",
+   "section": "dendrite",
+   "x_um": 1000.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 4.00094460048627,
+    "local_peak": 14.469710281112748,
+    "t_peak": 12.275
+   },
+   "reference_nseg": [
+    477
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1
+     ],
+     "landed_um": 600.0,
+     "soma_err": 0.4351894696525429,
+     "local_err": -0.4907168741613318,
+     "t_peak_err_ms": -2.8499999999999996
+    },
+    "ten per length constant": {
+     "nseg": [
+      17
+     ],
+     "landed_um": 1023.529411764706,
+     "soma_err": -0.008097954566778087,
+     "local_err": 0.03316219895989336,
+     "t_peak_err_ms": 0.07500000000000107
+    },
+    "d_lambda": {
+     "nseg": [
+      29
+     ],
+     "landed_um": 1013.7931034482759,
+     "soma_err": -0.0048897568999785035,
+     "local_err": 0.01941254562809336,
+     "t_peak_err_ms": 0.05000000000000071
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      27
+     ],
+     "landed_um": 1000.0,
+     "soma_err": 1.4854847886214273e-05,
+     "local_err": -0.0004358817209006993,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      261
+     ],
+     "landed_um": 999.9999999999999,
+     "soma_err": 1.5759938931658724e-07,
+     "local_err": -4.669137646851063e-06,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 14.164226121266868,
+    "local_peak": 23.188215935940455,
+    "t_peak": 4.125
+   },
+   "reference_nseg": [
+    239,
+    160,
+    160,
+    80
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.014498315694357777,
+     "local_err": -0.21736635908282798,
+     "t_peak_err_ms": 0.3000000000000007
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.0035295449378137667,
+     "local_err": -0.004527736693397455,
+     "t_peak_err_ms": 0.0
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.001132489399766401,
+     "local_err": -0.0008538922535308302,
+     "t_peak_err_ms": 0.0
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.001132489399766401,
+     "local_err": -0.0008538922535308302,
+     "t_peak_err_ms": 0.0
+    },
+    "tripling check": {
+     "nseg": [
+      45,
+      51,
+      51,
+      21
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.0003639726654356412,
+     "local_err": -0.0002355985477079381,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "dendrite",
+   "x_um": 300.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 11.484867078983388,
+    "local_peak": 13.219669360209846,
+    "t_peak": 10.0
+   },
+   "reference_nseg": [
+    239,
+    160,
+    160,
+    80
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.0040853059809226044,
+     "local_err": -0.05321063454775343,
+     "t_peak_err_ms": 0.1750000000000007
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.002679468251222006,
+     "local_err": -0.004308892079941895,
+     "t_peak_err_ms": 0.025000000000000355
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.0008969694996632249,
+     "local_err": -0.0011198495982498446,
+     "t_peak_err_ms": 0.025000000000000355
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.0008969694996632249,
+     "local_err": -0.0011198495982498446,
+     "t_peak_err_ms": 0.025000000000000355
+    },
+    "tripling check": {
+     "nseg": [
+      45,
+      51,
+      51,
+      21
+     ],
+     "landed_um": 300.0,
+     "soma_err": -0.00029391774905973556,
+     "local_err": -0.0003392441525795764,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "tip a",
+   "x_um": 200.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 9.11707635059026,
+    "local_peak": 112.1653552953871,
+    "t_peak": 10.925
+   },
+   "reference_nseg": [
+    240,
+    159,
+    160,
+    80
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.014350689206884759,
+     "local_err": -0.2525891031724844,
+     "t_peak_err_ms": -0.375
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 233.33333333333337,
+     "soma_err": -0.006585015279553241,
+     "local_err": 0.06137711905958532,
+     "t_peak_err_ms": 0.25
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.0024672087808377263,
+     "local_err": 0.00046582902374647794,
+     "t_peak_err_ms": -0.025000000000000355
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.0024672087808377263,
+     "local_err": 0.00046582902374647794,
+     "t_peak_err_ms": -0.025000000000000355
+    },
+    "tripling check": {
+     "nseg": [
+      45,
+      51,
+      51,
+      21
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.0008113462017342865,
+     "local_err": 0.0001676969243564752,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "tip a",
+   "x_um": 200.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 8.485763600265157,
+    "local_peak": 54.68335629610906,
+    "t_peak": 15.949999999999998
+   },
+   "reference_nseg": [
+    240,
+    159,
+    160,
+    80
+   ],
+   "tripling_runs": 2,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.015149530421013413,
+     "local_err": -0.10088821585586139,
+     "t_peak_err_ms": -0.3999999999999968
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 233.33333333333337,
+     "soma_err": -0.006867965215474281,
+     "local_err": 0.12156590543827317,
+     "t_peak_err_ms": 0.2250000000000032
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.00208142209609119,
+     "local_err": 0.0013205431453551242,
+     "t_peak_err_ms": -0.024999999999996803
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.00208142209609119,
+     "local_err": 0.0013205431453551242,
+     "t_peak_err_ms": -0.024999999999996803
+    },
+    "tripling check": {
+     "nseg": [
+      45,
+      51,
+      51,
+      21
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.0006804892874574531,
+     "local_err": 0.00048390271557297027,
+     "t_peak_err_ms": 1.7763568394002505e-15
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "tip a",
+   "x_um": 375.0,
+   "tau_ms": 0.6,
+   "reference": {
+    "soma_peak": 8.748387055459117,
+    "local_peak": 197.77760365907665,
+    "t_peak": 12.05
+   },
+   "reference_nseg": [
+    240,
+    152,
+    160,
+    80
+   ],
+   "tripling_runs": 4,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.05709916824064054,
+     "local_err": -0.5761218295535011,
+     "t_peak_err_ms": -1.5
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 366.66666666666674,
+     "soma_err": 0.007388157473407819,
+     "local_err": -0.039024001810225584,
+     "t_peak_err_ms": -0.125
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 364.7058823529412,
+     "soma_err": 0.003004846273279904,
+     "local_err": -0.04514548973724486,
+     "t_peak_err_ms": -0.05000000000000071
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      24,
+      17,
+      7
+     ],
+     "landed_um": 375.0,
+     "soma_err": 0.0025140172430215824,
+     "local_err": -0.00011005099602001689,
+     "t_peak_err_ms": -0.05000000000000071
+    },
+    "tripling check": {
+     "nseg": [
+      405,
+      459,
+      459,
+      189
+     ],
+     "landed_um": 375.16339869281046,
+     "soma_err": 4.653249650132807e-05,
+     "local_err": 0.0007353817486204228,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  },
+  {
+   "cell": "T27",
+   "section": "tip a",
+   "x_um": 375.0,
+   "tau_ms": 2.4,
+   "reference": {
+    "soma_peak": 8.152526900451614,
+    "local_peak": 95.2018853462487,
+    "t_peak": 17.025000000000002
+   },
+   "reference_nseg": [
+    240,
+    152,
+    160,
+    80
+   ],
+   "tripling_runs": 3,
+   "arms": {
+    "one per section": {
+     "nseg": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "landed_um": 200.0,
+     "soma_err": 0.05664403678271901,
+     "local_err": -0.4835559205202067,
+     "t_peak_err_ms": -1.4750000000000014
+    },
+    "ten per length constant": {
+     "nseg": [
+      5,
+      6,
+      6,
+      3
+     ],
+     "landed_um": 366.66666666666674,
+     "soma_err": 0.006478463834263426,
+     "local_err": -0.025546661699236473,
+     "t_peak_err_ms": -0.125
+    },
+    "d_lambda": {
+     "nseg": [
+      15,
+      17,
+      17,
+      7
+     ],
+     "landed_um": 364.7058823529412,
+     "soma_err": 0.002646285402669868,
+     "local_err": -0.030079023900433377,
+     "t_peak_err_ms": -0.05000000000000071
+    },
+    "d_lambda, place made a centre": {
+     "nseg": [
+      15,
+      24,
+      17,
+      7
+     ],
+     "landed_um": 375.0,
+     "soma_err": 0.0021383875025315913,
+     "local_err": 0.0002817030231829776,
+     "t_peak_err_ms": -0.05000000000000071
+    },
+    "tripling check": {
+     "nseg": [
+      135,
+      153,
+      153,
+      63
+     ],
+     "landed_um": 375.16339869281046,
+     "soma_err": 0.0001959691016057974,
+     "local_err": 0.0005240001343309597,
+     "t_peak_err_ms": 0.0
+    }
+   }
+  }
+ ],
+ "time_step": {
+  "nseg": [
+   477
+  ],
+  "reference_dt_ms": 0.00625,
+  "runs": [
+   {
+    "dt_ms": 0.2,
+    "method": "Crank-Nicolson",
+    "soma_err": -0.009153509062227005,
+    "local_err": -0.01000373474790528
+   },
+   {
+    "dt_ms": 0.2,
+    "method": "backward Euler",
+    "soma_err": -0.019800832925798595,
+    "local_err": -0.008737164817262943
+   },
+   {
+    "dt_ms": 0.1,
+    "method": "Crank-Nicolson",
+    "soma_err": -0.002298420790708522,
+    "local_err": -0.002639023536797347
+   },
+   {
+    "dt_ms": 0.1,
+    "method": "backward Euler",
+    "soma_err": -0.007713344139341438,
+    "local_err": -0.0024282600085462347
+   },
+   {
+    "dt_ms": 0.05,
+    "method": "Crank-Nicolson",
+    "soma_err": -0.0005668075171745279,
+    "local_err": -0.000593819259955386
+   },
+   {
+    "dt_ms": 0.05,
+    "method": "backward Euler",
+    "soma_err": -0.003297310902602102,
+    "local_err": -0.0008020504476557999
+   },
+   {
+    "dt_ms": 0.025,
+    "method": "Crank-Nicolson",
+    "soma_err": -0.0001353156671185518,
+    "local_err": -0.00015530721391510127
+   },
+   {
+    "dt_ms": 0.025,
+    "method": "backward Euler",
+    "soma_err": -0.0015047121232274474,
+    "local_err": -0.0002694159216213299
+   },
+   {
+    "dt_ms": 0.0125,
+    "method": "Crank-Nicolson",
+    "soma_err": -2.7009045770798323e-05,
+    "local_err": -2.712175423558172e-05
+   },
+   {
+    "dt_ms": 0.0125,
+    "method": "backward Euler",
+    "soma_err": -0.0007124592886270653,
+    "local_err": -0.00010692975289383622
+   }
+  ]
+ },
+ "explicit_limit_ms": 0.0008994232348590301,
+ "cpu_s": 18.90625
+}

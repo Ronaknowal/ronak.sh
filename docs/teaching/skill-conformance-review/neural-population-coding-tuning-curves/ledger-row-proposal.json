@@ -1,0 +1,45 @@
+{
+  "topicId": "neural-population-coding-tuning-curves",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-population-coding-tuning-curves/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:46:06.448972+00:00",
+      "manuscript": "src/learn/data/topics/population-coding.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/population-coding-reading-flow/PopFigures.jsx",
+      "files": {
+        "src/learn/data/topics/population-coding.jsx": "857c02a8f5fb2835ebfdb0d68e816ea6b6da7f76db26ea9d7ef337d53dc980cb",
+        "src/learn/components/lesson-labs/population-coding-reading-flow/PopShared.jsx": "690af3c1caee0a71cd7a657cb8b1265fe24f6a2ace82e02eada546f7e682e8f5",
+        "src/learn/components/lesson-labs/population-coding-reading-flow/PopFigures.jsx": "0d6be06c39e7bcbdbcbee42b8db8843b754dfaa33149d1781abab5bee9c6a040",
+        "src/learn/components/lesson-labs/population-coding-reading-flow/PopLabs.jsx": "120ae61111fb010e1431c67dd93de42edc1595212210ea2db789b3c418ca496f",
+        "src/learn/components/lesson-labs/population-coding-reading-flow/pop-reader.css": "6d7612f958be97800aa42470076ecdb16862dda193084f5a9a257c39a057b5fe",
+        "src/learn/data/population-coding-model.js": "0f1e11cfd5f9ba7e12df57d8b2889c5bf75ca245ddda97e1cbb0a80e2868bd2c",
+        "src/learn/data/population-coding-results.js": "32f5831726f7eeeaf67288fc96e3c50a0ba9ce114ccd2c274de92141e1071eb2",
+        "public/learn-code/population-coding/README.md": "fff6e5d082554e2c65ae88b44e21c9cf6cdaed7d19dc78a1f2336a3a368ca084",
+        "public/learn-code/population-coding/data-provenance.md": "7571889389fdef14723f6c5e902ea32c55b1562bd648b533a1c2f35ac75568ff",
+        "public/learn-code/population-coding/finals.py": "bbd380699313ffebd663550c8ff03769d51e48f43234437dcdce80e0f8454a3b",
+        "public/learn-code/population-coding/judge.py": "ee1304da3d50eb858819ee234ea21b70af566061f3ef5abaad0e1899c51b4788",
+        "public/learn-code/population-coding/judge.stdout.txt": "b8e09979d17b4aba1f4828e5a97dcfe720246b74cf6bf633bd777d36f29a347c",
+        "public/learn-code/population-coding/one_trial.py": "1b407f787b5c63952534fb1f097259780f40f4664148d0148679f5129d6a488a",
+        "public/learn-code/population-coding/one_trial.stdout.txt": "9987ebf3322d183af79c0d324206f343a2d77eaf683d7da00bd761866f32b2f6",
+        "public/learn-code/population-coding/runs/seed_1900.json": "0a6733a519b275afb0ed0c091967bf1327a8b3ad77ad7673010d9907016a526d",
+        "public/learn-code/population-coding/runs/seed_1901.json": "0751b543dc3a135fedd5ed2d30f41afc7e0e8e245817050ea83955141deb31f7",
+        "public/learn-code/population-coding/runs/seed_1902.json": "a0e7b36f7b471f1efe1722c4887befe0ac514e9201473f8c67758d3770d9a233",
+        "public/learn-code/population-coding/runs/seed_1903.json": "6b6aeb6eb5905bbc12c4ff4d99287f313acc3a04493594164257577cca5d7ffe",
+        "public/learn-code/population-coding/runs/seed_1904.json": "2a8b5016b13844253cb8811d296db8a1216a154129a19df22d08f8c3f38ebc02",
+        "public/learn-code/population-coding/runs/seed_1905.json": "491c28ec75b0fe708f601cf462289e3f0d7f80994f81905b67d6a01982650151",
+        "public/learn-code/population-coding/runs/seed_1906.json": "2d0b22db1c0b858810d5663737b8ca5b016bbd1b04b3b7afdae3e54b6325748d",
+        "public/learn-code/population-coding/runs/seed_1907.json": "5ce14ddf2f7120437ff7a06f44a188e484e22acce7e59ca55e600368670f87d1",
+        "public/learn-code/population-coding/runs/seed_1908.json": "d57df70e202eadc34497765caaca0249008062c59d702acb1eb46724084d5742",
+        "public/learn-code/population-coding/runs/seed_1909.json": "0873487d19a1ca13ca98888a618bce559bd12357a209de87b8b79ebff5beef36",
+        "public/learn-code/population-coding/world.py": "2b09f35b7c2849587f2290c9fe5a99a55b07e169bd9bb05205002ff7c41233bf"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

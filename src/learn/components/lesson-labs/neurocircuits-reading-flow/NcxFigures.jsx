@@ -138,15 +138,35 @@ export function RowSideFigure() {
   </Figure>;
 }
 
+/** The circuit of the step drawing: step source, 1.2 MΩ in a row, 12 pF to the reference. */
+function stepCircuit(E) {
+  const y = 20, x0 = 14, xr = 70, xc = Math.min(E - 40, 170), low = 44;
+  return [
+    <C key="sc" x={x0} y={(y + low) / 2} r={8} c={ink.shared} fill={ink.fill} sw={1.6} />,
+    <L key="sg" plain c={ink.shared} sw={1.4} p={[[x0 - 4, (y + low) / 2 + 3], [x0, (y + low) / 2 + 3], [x0, (y + low) / 2 - 3], [x0 + 4, (y + low) / 2 - 3]]} />,
+    <L key="sw1" plain c={ink.line} p={[[x0, (y + low) / 2 - 8], [x0, y], [xr - 18, y]]} />,
+    <Resistor key="sr" x1={xr - 18} x2={xr + 18} y={y} c={ink.shared} />,
+    <T key="srl" x={xr} y={y - 9} c={ink.shared}>1.2 MΩ</T>,
+    <L key="sw2" plain c={ink.line} p={[[xr + 18, y], [xc, y], [xc, low - 15]]} />,
+    <L key="cp1" plain c={ink.adapted} sw={2.2} p={[[xc - 8, low - 15], [xc + 8, low - 15]]} />,
+    <L key="cp2" plain c={ink.adapted} sw={2.2} p={[[xc - 8, low - 10], [xc + 8, low - 10]]} />,
+    <T key="cpl" x={xc + 12} y={low - 8} a="start" c={ink.adapted}>12 pF</T>,
+    <L key="sw3" plain c={ink.line} p={[[xc, low - 10], [xc, low], [x0, low], [x0, (y + low) / 2 + 8]]} />,
+    <T key="stl" x={x0 + 14} y={low - 6} a="start" c={ink.shared}>step</T>,
+  ];
+}
+
 export function StepFigure() {
   const tau = byhand.rc.tau_us, end = 5 * tau;
   return <Figure id="ncx-step">
-    <Canvas max={320} height={160} label={`A step of 100 microvolts through 1.2 megohms into 12 picofarads. The voltage on the capacitor reaches ${f1(byhand.rc.step_uV_at_tau)} microvolts after one time constant of ${f1(tau)} microseconds and 95 microvolts after three.`}>
+    <Canvas max={320} height={214} label={`A step of 100 microvolts through 1.2 megohms into 12 picofarads, drawn as a circuit above the curve: a step source, the resistance in a row with the capacitor, and the capacitor to the reference. The voltage on the capacitor reaches ${f1(byhand.rc.step_uV_at_tau)} microvolts after one time constant of ${f1(tau)} microseconds and 95 microvolts after three.`}>
       {E => {
-        const left = 30, right = E - 8, top = 22, bottom = 112, x = t => left + (right - left) * t / end, y = v => bottom - (bottom - top) * v / 100;
+        const pre = stepCircuit(E);
+        const left = 30, right = E - 8, top = 76, bottom = 166, x = t => left + (right - left) * t / end, y = v => bottom - (bottom - top) * v / 100;
         const curve = Array.from({ length: 81 }, (_, i) => { const t = end * i / 80; return [x(t), y(100 * (1 - Math.exp(-t / tau)))]; });
         const out = [
-          <T key="yt" x={2} y={11} a="start" c={ink.muted}>on the capacitor (µV)</T>,
+          ...pre,
+          <T key="yt" x={2} y={65} a="start" c={ink.muted}>on the capacitor (µV)</T>,
           <L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />,
           <L key="in" plain c={ink.shared} sw={1.6} dash="5 3" p={[[left, bottom], [left, y(100)], [right, y(100)]]} />,
           <L key="cv" plain c={ink.adapted} sw={2.2} p={curve} />,
@@ -353,4 +373,161 @@ export function ClaimFigure({ name }) {
   const rows = claimRows(name);
   return <Figure id={`ncx-claim-${name}`}><Bars rows={rows} max={8} ticks={[0, 2, 4, 6, 8]} mark={5} below axis="ratio, peak over r.m.s. floor"
     label={`Claim ${CLAIM_NAMES[name]}, at a hash of 10 microvolts r.m.s. A ratio of 5 is asked for. ${rows.map(r => `${r.name}: ${r.text}`).join('; ')}.`} /></Figure>;
+}
+
+/* ---------------------------------------------------------------- drawings of the objects
+ * Schematic, not to scale.  Colours keep the page's meanings: amber for what comes from the
+ * tissue and the electrode, blue for the amplifier, warn for what does not go away. */
+
+const oval = (cx, cy, rx, ry, n = 28) => Array.from({ length: n + 1 }, (_, i) => [cx + rx * Math.cos(2 * Math.PI * i / n), cy + ry * Math.sin(2 * Math.PI * i / n)]);
+const ground = (x, y, key, c = ink.neutral) => [
+  <L key={`${key}g1`} plain c={c} sw={2} p={[[x - 10, y], [x + 10, y]]} />,
+  <L key={`${key}g2`} plain c={c} sw={1.6} p={[[x - 6, y + 4], [x + 6, y + 4]]} />,
+  <L key={`${key}g3`} plain c={c} sw={1.2} p={[[x - 2.5, y + 8], [x + 2.5, y + 8]]} />,
+];
+/** A resistor standing upright, centred on x, from y1 to y2. */
+const UpRes = ({ x, y1, y2, c }) => <R x={x - 5} y={y1} w={10} h={y2 - y1} c={c} fill={ink.fill} sw={1.8} r={1} />;
+
+/** The whole recording: tissue, electrode, reference, ground, headstage, cable, and where each part of the floor enters. */
+export function SetupFigure() {
+  return <Figure id="ncx-setup">
+    <Canvas max={236} height={196} label="A recording set-up, schematic and not to scale. An electrode's tip sits in the tissue beside one cell, whose spike is the signal; the other cells around it make the hash. A reference electrode sits in the tissue further away. Both run to the headstage, an amplifier that records the voltage between them and adds its own noise, and a cable takes the result to a computer. The headstage is tied to ground. The electrode adds its own thermal noise.">
+      {E => {
+        const out = [];
+        out.push(<L key="tis" plain close c={ink.axis} sw={1} fill={ink.neutral} o={0.06} p={[[4, 96], [130, 96], [130, 190], [4, 190]]} />);
+        out.push(<T key="tl" x={10} y={184} a="start" c={ink.muted}>tissue</T>);
+        // the target cell and the others
+        out.push(<L key="soma" plain close c={ink.shared} sw={1.6} fill={ink.shared} o={0.35} p={oval(32, 128, 7, 6)} />);
+        out.push(<L key="den1" plain c={ink.shared} sw={1.2} p={[[26, 124], [14, 104]]} />);
+        out.push(<L key="den2" plain c={ink.shared} sw={1.2} p={[[36, 133], [42, 152]]} />);
+        [[80, 104], [92, 120], [72, 150], [96, 172], [18, 162]].forEach(([x, y], i) => out.push(<C key={`h${i}`} x={x} y={y} r={3} c={ink.shared} fill={ink.fill} sw={1.2} />));
+        out.push(<T key="sp" x={48} y={180} a="start" c={ink.shared}>spike</T>);
+        out.push(<L key="spl" plain c={ink.axis} sw={1} p={[[46, 176], [36, 136]]} />);
+        out.push(<T key="hl" x={58} y={136} a="start" c={ink.shared}>hash</T>);
+        // electrode and reference
+        out.push(<L key="el" plain c={ink.shared} sw={2.2} p={[[50, 116], [50, 40], [150, 40]]} />);
+        out.push(<T key="ell" x={54} y={64} a="start" c={ink.shared}>electrode</T>);
+        out.push(<T key="eln" x={54} y={78} a="start" c={ink.shared}>+ noise</T>);
+        out.push(<L key="rf" plain c={ink.neutral} sw={2.2} p={[[118, 166], [118, 62], [150, 62]]} />);
+        out.push(<T key="rfl" x={134} y={172} a="start" c={ink.neutral}>reference</T>);
+        // the headstage
+        out.push(<L key="amp" plain close c={ink.adapted} sw={1.8} fill={ink.adapted} o={0.12} p={[[150, 32], [150, 70], [184, 51]]} />);
+        out.push(<T key="hs" x={167} y={12} c={ink.adapted}>headstage</T>);
+        out.push(<T key="an" x={167} y={26} c={ink.adapted}>+ amplifier noise</T>);
+        out.push(<L key="gw" plain c={ink.line} sw={1.3} p={[[164, 60], [164, 140]]} />);
+        out.push(...ground(164, 140, 'g'));
+        out.push(<T key="gl" x={178} y={150} a="start" c={ink.neutral}>ground</T>);
+        out.push(<L key="cab" c={ink.line} sw={1.6} p={[[184, 51], [212, 51]]} />);
+        out.push(<R key="pc" x={214} y={42} w={18} h={18} c={ink.neutral} fill={ink.fill} sw={1.4} r={2} />);
+        out.push(<T key="pcl" x={232} y={80} a="end" c={ink.neutral}>computer</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="ncx-caption-note">Schematic, not to scale. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.</p>
+  </Figure>;
+}
+
+/** The tip of an electrode in salt water, each part pointed at the piece of the circuit it becomes. */
+export function TipFigure() {
+  return <Figure id="ncx-tip">
+    <Canvas max={236} height={204} label="The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.">
+      {E => {
+        const out = [], x = 60;
+        out.push(<L key="ins" plain close c={ink.line} sw={1.2} fill={ink.neutral} o={0.2} p={[[x - 8, 6], [x + 8, 6], [x + 8, 128], [x + 4, 132], [x - 4, 132], [x - 8, 128]]} />);
+        out.push(<L key="core" plain c={ink.text} sw={2.4} p={[[x, 4], [x, 132]]} />);
+        out.push(<L key="tip" plain close c={ink.text} sw={1.2} fill={ink.text} o={0.85} p={[[x - 4, 132], [x + 4, 132], [x, 162]]} />);
+        out.push(<L key="dl1" plain c={ink.shared} sw={1.4} dash="2 2" p={[[x - 7, 132], [x - 1, 168], [x + 1, 168], [x + 7, 132]]} />);
+        out.push(<L key="dl2" plain c={ink.shared} sw={1.4} dash="2 2" p={[[x - 10, 132], [x - 2, 174], [x + 2, 174], [x + 10, 132]]} />);
+        out.push(<L key="soma" plain close c={ink.shared} sw={1.4} fill={ink.shared} o={0.3} p={oval(22, 178, 9, 7)} />);
+        out.push(<L key="den" plain c={ink.shared} sw={1.2} p={[[14, 172], [6, 156]]} />);
+        out.push(<L key="cur" c={ink.shared} sw={1.8} p={[[32, 174], [50, 164]]} />);
+        out.push(<T key="nl" x={4} y={200} a="start" c={ink.shared}>a neuron</T>);
+        const tag = (key, from, to, y, lines, c = ink.neutral) => {
+          out.push(<L key={`${key}l`} plain c={ink.axis} sw={1} p={[from, to]} />);
+          lines.forEach((s, i) => out.push(<T key={`${key}${i}`} x={to[0] + 4} y={y + 14 * i} a="start" c={c}>{s}</T>));
+        };
+        tag('in', [x + 2, 8], [96, 10], 14, ['wire to the input:', '12 pF to reference'], ink.adapted);
+        tag('is', [x + 8, 56], [96, 52], 56, ['insulation']);
+        tag('cp', [x + 8, 140], [96, 108], 112, ['double layer:', 'almost-capacitor, n'], ink.shared);
+        tag('lk', [x + 4, 152], [96, 146], 150, ['charge crossing:', 'the leak'], ink.shared);
+        tag('rs', [x + 12, 174], [96, 182], 186, ['liquid: series', 'resistance'], ink.shared);
+        return out;
+      }}
+    </Canvas>
+    <p className="ncx-caption-note">Schematic, not to scale. Only the bare end of the wire touches the liquid. Each labelled part becomes one piece of the circuit drawn next, in the same order: liquid, then the surface with its leak, then the input.</p>
+  </Figure>;
+}
+
+/** An unequal pair on the scalp: one common voltage, two electrodes that differ by ΔZ, two inputs, one subtraction. */
+export function PairFigure() {
+  return <Figure id="ncx-pair">
+    <Canvas max={236} height={192} label="An unequal pair, schematic. Mains pickup puts the same voltage on both scalp electrodes. One electrode has impedance Z, the other Z plus delta Z. Each feeds one input of a differential amplifier, and each input has an impedance Z in to the reference, so each electrode and its input form a divider. Because the two dividers differ, the two inputs receive slightly different shares of the common voltage, and the amplifier, which subtracts them, puts a part of about delta Z over Z in into the recording, its output.">
+      {E => {
+        const out = [], a = 60, b = 176, mx = 118;
+        const wave = Array.from({ length: 13 }, (_, i) => [mx - 6 + i, 16 - 4 * Math.sin(Math.PI * i / 6)]);
+        out.push(<C key="ms" x={mx} y={16} r={10} c={ink.warn} fill={ink.fill} sw={1.6} />);
+        out.push(<L key="wv" plain c={ink.warn} sw={1.4} p={wave} />);
+        out.push(<T key="msl" x={134} y={20} a="start" c={ink.warn}>mains</T>);
+        out.push(<L key="ca" c={ink.warn} sw={1.4} dash="3 3" p={[[mx - 9, 22], [a + 4, 42]]} />);
+        out.push(<L key="cb" c={ink.warn} sw={1.4} dash="3 3" p={[[mx + 9, 22], [b - 4, 42]]} />);
+        out.push(<T key="same" x={mx} y={62} c={ink.warn}>same on both</T>);
+        out.push(<UpRes key="za" x={a} y1={46} y2={74} c={ink.shared} />);
+        out.push(<UpRes key="zb" x={b} y1={46} y2={74} c={ink.shared} />);
+        out.push(<T key="zal" x={a - 10} y={64} a="end" c={ink.shared}>Z</T>);
+        out.push(<T key="zbl" x={b + 10} y={64} a="start" c={ink.shared}>Z + ΔZ</T>);
+        out.push(<L key="wa" plain c={ink.line} sw={1.3} p={[[a, 74], [a, 106]]} />);
+        out.push(<L key="wb" plain c={ink.line} sw={1.3} p={[[b, 74], [b, 106]]} />);
+        out.push(<L key="ia" plain c={ink.line} sw={1.3} p={[[a, 90], [104, 90]]} />);
+        out.push(<L key="ib" plain c={ink.line} sw={1.3} p={[[b, 90], [132, 90]]} />);
+        out.push(<L key="amp" plain close c={ink.adapted} sw={1.8} fill={ink.adapted} o={0.12} p={[[100, 82], [136, 82], [118, 110]]} />);
+        out.push(<UpRes key="ra" x={a} y1={106} y2={134} c={ink.adapted} />);
+        out.push(<UpRes key="rb" x={b} y1={106} y2={134} c={ink.adapted} />);
+        out.push(<T key="ral" x={a - 10} y={124} a="end" c={ink.adapted}>Z in</T>);
+        out.push(<T key="rbl" x={b + 10} y={124} a="start" c={ink.adapted}>Z in</T>);
+        out.push(<L key="ra2" plain c={ink.line} sw={1.3} p={[[a, 134], [a, 150], [b, 150], [b, 134]]} />);
+        out.push(...ground(mx, 150, 'g'));
+        out.push(<T key="refl" x={136} y={166} a="start" c={ink.neutral}>reference</T>);
+        out.push(<L key="out" c={ink.text} sw={1.8} p={[[mx, 110], [mx, 124]]} />);
+        out.push(<T key="ol" x={mx} y={138} c={ink.text}>recording</T>);
+        out.push(<T key="sv" x={mx} y={186} c={ink.text}>≈ ΔZ ÷ Z in of it gets through</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="ncx-caption-note">Schematic. Each electrode and its input form a divider, the row of section 2. Equal electrodes give equal shares and the subtraction removes the common voltage; an unequal pair gives unequal shares, and their difference is what stays in the recording.</p>
+  </Figure>;
+}
+
+/** Section 6: thermal noise follows the real part of the electrode; the 1 kHz rule takes the size at 1 kHz as a flat resistance. */
+export function RealPartFigure({ z1k = 1.2e6, rS = 50e3, n = 0.9, leak = 100e6 }) {
+  const zC = elementFor(z1k, rS, n, leak);
+  const freqs = Array.from({ length: 81 }, (_, i) => 10 ** (4 * i / 80));
+  const pts = freqs.map(f => { const z = electrode(f, rS, zC, n, leak); return { f, mag: magnitude(z), re: Math.max(z.re, 1) }; });
+  return <Figure id="ncx-realpart">
+    <Canvas max={236} height={196} label={`An electrode reading ${ohms(z1k)} at 1 kilohertz, exponent ${n}, series resistance ${ohms(rS)}, leak ${ohms(leak)}, from 1 hertz to 10 kilohertz on logarithmic axes. Its size falls with frequency. Its real part, the part that makes thermal noise, lies well below the size across 300 to 5000 hertz and climbs above ${ohms(z1k)} in the slow band below a few hundred hertz. The 1 kilohertz rule takes ${ohms(z1k)} as a flat resistance at every frequency: too large in the spike band, too small in the slow band.`}>
+      {E => {
+        const out = [], left = 30, right = E - 6, top = 22, bottom = 140;
+        const x = f => left + (right - left) * Math.log10(f) / 4;
+        const y = z => bottom - (bottom - top) * (Math.log10(Math.min(1e9, Math.max(1e4, z))) - 4) / 5;
+        out.push(<L key="b1" plain close c="none" sw={0} fill={ink.neutral} o={0.1} p={[[x(1), top], [x(300), top], [x(300), bottom], [x(1), bottom]]} />);
+        out.push(<L key="b2" plain close c="none" sw={0} fill={ink.shared} o={0.1} p={[[x(300), top], [x(5000), top], [x(5000), bottom], [x(300), bottom]]} />);
+        out.push(<T key="b1l" x={x(17)} y={152} c={ink.muted}>1–300 Hz</T>);
+        out.push(<T key="b2l" x={x(1225)} y={152} c={ink.shared}>300–5000 Hz</T>);
+        out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />);
+        out.push(<L key="rule" plain c={ink.warn} sw={1.6} dash="5 3" p={[[left, y(z1k)], [right, y(z1k)]]} />);
+        out.push(<L key="mag" plain c={ink.shared} sw={2} p={pts.map(p => [x(p.f), y(p.mag)])} />);
+        out.push(<L key="re" plain c={ink.shared} sw={1.6} dash="4 3" p={pts.map(p => [x(p.f), y(p.re)])} />);
+        [[1e4, '10k'], [1e6, '1M'], [1e8, '100M']].forEach(([z, name]) => { out.push(<L key={`y${z}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(z)], [left, y(z)]]} />); out.push(<T key={`yl${z}`} x={left - 5} y={y(z) + 3.5} a="end" c={ink.axis}>{name}</T>); });
+        [[1, '1'], [100, '100'], [1e4, '10k']].forEach(([f, name]) => out.push(<Tc key={`x${f}`} x={x(f)} y={166} c={ink.axis} lo={1} hi={E - 1}>{name}</Tc>));
+        out.push(<T key="xt" x={right} y={180} a="end" c={ink.muted}>frequency (Hz)</T>);
+        out.push(<T key="yt" x={2} y={11} a="start" c={ink.muted}>ohms, ticks 100× apart</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'the electrode’s size', line: true, c: ink.shared },
+      { name: 'its real part: what makes thermal noise', line: true, c: ink.shared, dash: '4 3' },
+      { name: 'the 1 kHz rule: its size at 1 kHz, flat', line: true, c: ink.warn, dash: '5 3' },
+    ]} />
+    <p className="ncx-caption-note">The central electrode of the one-at-a-time table, with its leak [choice]. The rule draws a flat line at the electrode’s size at one frequency. The noise follows the dashed real part instead: under the line across the spike band, above it in the slow band.</p>
+  </Figure>;
 }

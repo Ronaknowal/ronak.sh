@@ -1,0 +1,4 @@
+task 6: peak 1.0: shuffle line keeps 6; floor (median of the last 10 axis variances) 0.046
+task 6: peak 4.0: shuffle line keeps 6; floor (median of the last 10 axis variances) 0.067
+task 7: square-root counts: first axis share 0.182; held-out gain 0.206 (best q 3)
+task 7: bin-to-bin changes: first axis share 0.026; held-out gain 0.000 (best q 0)

@@ -1,0 +1,4 @@
+dv/dt = (El - v)/tau: left side (volt, second) powers (1, -1), right side (1, -1) -> accepted
+dv/dt = El - v      : left side (volt, second) powers (1, -1), right side (1, 0) -> stopped
+tau typed 20: program 99.99 Hz, formula with tau = 20 ms 99.99 Hz -> agrees
+tau typed 0.02: program 199.80 Hz, formula with tau = 20 ms 99.99 Hz -> DISAGREES

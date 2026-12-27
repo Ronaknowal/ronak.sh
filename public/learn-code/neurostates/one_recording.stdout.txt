@@ -1,0 +1,12 @@
+cell 0, grating A, 298 showings: counts from 0 to 10 spikes, mean 2.04, variance 3.34
+variance / mean (the Fano factor of a 1 s count): 1.64; Poisson spiking alone gives 1
+
+held-out share of single-trial variation explained, 80 cells pooled:
+  running split           0.087
+  pupil                   0.106
+  camera readings         0.198
+  population total        0.220
+  peer reading            0.503
+  camera + peers          0.502
+  linear on true states   0.461
+  limit                   0.624

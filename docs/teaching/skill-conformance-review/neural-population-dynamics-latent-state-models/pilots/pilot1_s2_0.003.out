@@ -1,0 +1,1 @@
+cos_trial_avg 0.076;cos_smooth_fa 0.0753;cos_smooth_fa_wd (3, 4);cos_fa_raw 0.2612;cos_lds 0.0513;lds_d 4;fc_flat 1.0;fc_trial_avg 0.0659;fc_persist 2.2088;fc_lds 0.0658;fc_pca_var 0.1591;pca_var_wd (2, 6);trial_avg_width 3;fc_avg_plus_resid 0.031;fc_limit 0.0006;cpu_s 13.1;peak_mb 147;

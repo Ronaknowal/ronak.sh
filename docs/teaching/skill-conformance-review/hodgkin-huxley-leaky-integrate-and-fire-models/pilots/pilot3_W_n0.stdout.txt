@@ -1,0 +1,9 @@
+interneuron (Wang-Buzsaki, Brian 2 example), noise sigma 0.000 uA/cm2: rest -64.02 mV, g0 0.0674 mS/cm2, tau0 14.85 ms, I_rh 0.2, theta -61.05, LIF g 0.035 th -58.57 vr -73.45 tref 2.53 (fit rms 0.34 Hz)
+ shunt 0.5 gL: best subtract 0.208 (rms 1.32 Hz), divide current 1.130 (6.34), divide rate 1.085 (6.92); implied subtract/gc = 4.2 mV
+   rules rms Hz: ignore 9.77, divide current by (g0+gc)/g0 23.54, divide rate by (g0+gc)/g0 30.90, subtract gc(theta-E) 3.08, subtract gc(mean V-E) 10.72, LIF fitted 8.04
+ shunt 1.0 gL: best subtract 0.470 (rms 2.58 Hz), divide current 1.345 (12.56), divide rate 1.230 (13.77); implied subtract/gc = 4.7 mV
+   rules rms Hz: ignore 21.27, divide current by (g0+gc)/g0 30.20, divide rate by (g0+gc)/g0 38.27, subtract gc(theta-E) 8.33, subtract gc(mean V-E) 21.43, LIF fitted 15.80
+ shunt 2.0 gL: best subtract 1.180 (rms 5.41 Hz), divide current 2.440 (20.90), divide rate 1.960 (23.23); implied subtract/gc = 5.9 mV
+   rules rms Hz: ignore 48.52, divide current by (g0+gc)/g0 26.17, divide rate by (g0+gc)/g0 32.27, subtract gc(theta-E) 24.86, subtract gc(mean V-E) 40.38, LIF fitted 34.49
+  mean V during firing at 25/50/100% of grid: [-57.44, -55.24, -51.9]
+cpu s 35.5

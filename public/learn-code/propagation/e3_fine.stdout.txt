@@ -1,0 +1,5 @@
+12 C, channels x50, load x20                   steepest slope 0.473 (coarse 0.473); largest change of any slope 0.0019
+12 C, channels x15, load x5                    steepest slope 0.444 (coarse 0.444); largest change of any slope 0.0037
+28 C, channels x50, load x20                   steepest slope 0.468 (coarse 0.468); largest change of any slope 0.0015
+node without potassium (20 C, x25, load x3)    steepest slope 0.443 (coarse 0.444); largest change of any slope 0.0025
+processor time 161.8 s

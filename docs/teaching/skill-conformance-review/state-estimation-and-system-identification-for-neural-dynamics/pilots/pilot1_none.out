@@ -1,0 +1,10 @@
+None 300 1 last reading:1.354/2.280 smoother:0.742/0.225 PCA then smoother:0.712/0.121 AR(2) per neuron:0.850/nan window regression:0.757/nan two-step model:0.766/0.169 fitted model (EM):0.710/0.106 true model (limit):0.690/0.050
+None 300 2 last reading:1.434/2.752 smoother:0.780/0.238 PCA then smoother:0.814/0.359 AR(2) per neuron:0.924/nan window regression:0.843/nan two-step model:0.877/0.435 fitted model (EM):0.793/0.254 true model (limit):0.735/0.052
+None 300 3 last reading:1.264/1.944 smoother:0.698/0.186 PCA then smoother:0.665/0.083 AR(2) per neuron:0.795/nan window regression:0.711/nan two-step model:0.695/0.125 fitted model (EM):0.669/0.089 true model (limit):0.653/0.043
+None 1000 1 last reading:1.368/2.116 smoother:0.749/0.207 PCA then smoother:0.702/0.052 AR(2) per neuron:0.829/nan window regression:0.717/nan two-step model:0.718/0.094 fitted model (EM):0.702/0.051 true model (limit):0.700/0.045
+None 1000 2 last reading:1.332/2.470 smoother:0.726/0.197 PCA then smoother:0.688/0.058 AR(2) per neuron:0.821/nan window regression:0.704/nan two-step model:0.712/0.112 fitted model (EM):0.687/0.057 true model (limit):0.684/0.043
+None 1000 3 last reading:1.420/2.945 smoother:0.777/0.267 PCA then smoother:0.734/0.075 AR(2) per neuron:0.863/nan window regression:0.751/nan two-step model:0.757/0.129 fitted model (EM):0.733/0.072 true model (limit):0.730/0.058
+None 3000 1 last reading:1.422/2.692 smoother:0.777/0.244 PCA then smoother:0.731/0.060 AR(2) per neuron:0.853/nan window regression:0.739/nan two-step model:0.750/0.108 fitted model (EM):0.730/0.058 true model (limit):0.729/0.054
+None 3000 2 last reading:1.378/2.621 smoother:0.765/0.269 PCA then smoother:0.712/0.064 AR(2) per neuron:0.836/nan window regression:0.719/nan two-step model:0.727/0.107 fitted model (EM):0.711/0.062 true model (limit):0.711/0.060
+None 3000 3 last reading:1.331/2.351 smoother:0.733/0.232 PCA then smoother:0.687/0.057 AR(2) per neuron:0.808/nan window regression:0.694/nan two-step model:0.701/0.102 fitted model (EM):0.686/0.056 true model (limit):0.686/0.054
+cpu s 174.5

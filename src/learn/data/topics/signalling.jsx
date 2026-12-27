@@ -1,7 +1,7 @@
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { BandFigure, EarshotFigure, EventFigure, KindsFigure, RefractoryFigure, SweepFigure, TwoPicturesFigure, two } from '../../components/lesson-labs/signalling-reading-flow/SignalFigures.jsx';
+import { BandFigure, EarshotFigure, ElectrodesFigure, EventFigure, KindsFigure, NeuronFigure, RefractoryFigure, SortingFigure, SweepFigure, SynapseFigure, TwoPicturesFigure, BudgetFigure, ReadingsFigure, BenchFigure, NeighbourhoodsFigure, MergeEventFigure, two } from '../../components/lesson-labs/signalling-reading-flow/SignalFigures.jsx';
 import { MergeLab, MicrophoneLab, ReadingLab, RelayLab } from '../../components/lesson-labs/signalling-reading-flow/SignalLabs.jsx';
 import { num, Table } from '../../components/lesson-labs/signalling-reading-flow/SignalShared.jsx';
 import results from '../../data/signalling-results.js';
@@ -16,6 +16,7 @@ const topic = id => `/learn/topic/${id}`;
 const opening = topic('neural-engineering-from-biological-questions-to-engineered-systems');
 const anatomy = topic('functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways');
 const cellBiology = topic('neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier');
+const propagation = topic('action-potential-propagation-and-myelinated-axon-conduction');
 const plasticity = topic('plasticity-sensory-systems-motor-systems');
 const membrane = topic('membrane-biophysics-ion-gradients-reversal-potentials-and-conductance');
 const hh = topic('hodgkin-huxley-leaky-integrate-and-fire-models');
@@ -62,6 +63,10 @@ export default {
 
 <Prose>On the left is the event a textbook draws: seen from inside the cell, a swing of about 100 mV lasting a millisecond or two [source: Gerstner and colleagues, a textbook value]. On the right is what an electrode standing 50 µm outside that cell would write down for it under one published modelling assumption: a dip of about 60 µV [source, assumed there: Pedreira and colleagues]. One bar is in millivolts and the other in microvolts. The same event is more than a thousand times smaller on the right, it points the other way, and on a real electrode it would be mixed with every other cell nearby.</Prose>
 
+<Prose>Where the two electrodes stand is drawn next: the glass pipette’s tip is inside the cell body, the thin tip stands in the fluid beside it, and both are read against a reference far away.</Prose>
+
+<ElectrodesFigure />
+
 <Prose>So there are two pictures. In the <strong>event picture</strong> a spike is a thing that happens at a time and belongs to a cell. In the <strong>trace picture</strong> there is only a voltage against time, owned by nobody. This lesson asks three questions: what travels, what an electrode sees of it, and which picture an engineer should build on.</Prose>
 
 <Prose>The short answer, so that nothing later comes as a surprise. What travels is an event whose <em>trigger</em> is all-or-nothing and whose <em>waveform</em> is the cell’s own. What an electrode sees is a filtered, distance-weighted sum in which, in our simulation, about {A.median} cells of the {Math.round(exact.cells60)} within 60 µm are loud enough to be picked out [ours]. And the choice of picture depends on the question. In our simulation, reading the traces by sorted <strong>units</strong> wins clearly on one electrode ({two(s1.units.median)} against {two(s1.level.median)} for a bare level). Against the best reading that sorts nothing, the depth bands with the level, the lead is smaller: {two(LN['2'].minusBest.median)} ({two(s1['bands+level'].median)}), and units were ahead on {LN['2'].aheadBest[0]} of {LN['2'].aheadBest[1]} electrodes. But with sixteen electrodes, a reading that sorts nothing, <strong>the depth bands with the level</strong>, trails the units by only {two(LN['1'].diff.median)} ({two(s16['bands+level'].median)} against {two(s16.units.median)}). And where the neighbourhood moves together, <strong>the level alone</strong> beats units on a single electrode ({two(al.level.median)} against {two(al.units.median)}); there the depth bands with the level do better still ({two(al['bands+level'].median)}), and the crossing count is level with units ({two(al.crossings.median)}). Those plain readings come back in every section that compares anything.</Prose>
@@ -87,9 +92,17 @@ export default {
 
 <Prose>One published energy budget for neocortex puts numbers on this. Of the energy spent on signalling, it assigns <strong>20% to keeping resting potentials</strong> and <strong>21% to action potentials</strong>, with 50% going to the receiving side of synapses, 5% to release and 4% to recycling transmitter [source: Howarth, Gleeson and Attwell 2012; a calculated budget, not a measurement, for an assumed average rate of 4 spikes a second per cell]. On that accounting, being ready to fire costs about as much as firing. Why the balance sits where it does is the subject of <a href={membrane}>Membrane Biophysics</a>, and the total power this budget is a share of, and the heat it becomes, are in <a href={cellBiology}>Neural Cell Biology</a>.</Prose>
 
+<BudgetFigure />
+
 <H2>{"3. The event: a trigger, a shape, a pause"}</H2>
 
 <Prose>Picture a block of flats. At each door there is a button. Press it hard enough and the contact closes and that flat’s buzzer sounds; press it too lightly and nothing happens. Once the contact closes, the buzz is as loud as that buzzer is built to be. Pressing harder changes nothing. And for a moment after each buzz the button is dead.</Prose>
+
+<Prose>In a neuron the flats are cells, and the button is drawn where textbook drawings usually place it, where the axon leaves the cell body. The drawing follows one spike from left to right.</Prose>
+
+<NeuronFigure />
+
+<Prose>Start at the left. Inputs arrive on the dendrites and push the soma’s voltage up from rest. At the trigger zone that push meets the threshold. If it is reached, a spike sets off along the axon: the amber band. The salmon stretch behind it is the dead time, the third property below, and the spike reaches the terminals at the right. The next drawing shows the same event as one point of the membrane sees it, a voltage against time: the push that stays under the threshold, the one that reaches it, and the dead time after.</Prose>
 
 <EventFigure />
 
@@ -99,7 +112,7 @@ export default {
 
 <Prose><strong>The waveform is the cell’s.</strong> The textbook adds that the form of the spike carries no information, because for one cell it is always the same [source]. That is a statement about one sender. Between senders the waveforms differ, in width and in size at any given place, just as buzzers differ. So this page says <em>the trigger is all-or-nothing</em> and never <em>the spike is all-or-nothing</em>. Where the shape comes from is the business of <a href={hh}>Hodgkin-Huxley &amp; Leaky Integrate-and-Fire Models</a>.</Prose>
 
-<Prose><strong>There is a dead time.</strong> For a short while after an event the same cell cannot fire again, the <strong>refractory period</strong>. In our simulation it is 2 ms [choice]. Because the stretch of membrane just behind a travelling event is in its dead time, the event rebuilds itself only ahead and travels one way at full size. How it travels is in <a href={cable}>Cable Theory</a>; how fast, in <a href={cellBiology}>Neural Cell Biology</a>; how long a volley takes between two places in the body, in <a href={anatomy}>Functional Neuroanatomy</a>.</Prose>
+<Prose><strong>There is a dead time.</strong> For a short while after an event the same cell cannot fire again, the <strong>refractory period</strong>. In our simulation it is 2 ms [choice]. Because the stretch of membrane just behind a travelling event is in its dead time, the event rebuilds itself only ahead and travels one way at full size. How it travels and how fast is in <a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a>, which builds on the passive spread of <a href={cable}>Cable Theory</a>; how long a volley takes between two places in the body is in <a href={anatomy}>Functional Neuroanatomy</a>.</Prose>
 
 <Prose>So what travels along one cell is easy to say: a time, and nothing else. All a spike tells the next cell is <em>when</em>. Now follow it across the gap to that next cell.</Prose>
 
@@ -107,7 +120,11 @@ export default {
 
 <Prose>In the block of flats, the button does not ring the buzzer directly. It goes through an old relay that passes a press only sometimes, and a beat late. In tissue that relay is the <strong>synapse</strong>, one link of the chain from <a href={opening}>the opening lesson</a>: the arriving spike makes the sending terminal release a packet of transmitter, with some probability, and the transmitter opens channels on the receiving cell.</Prose>
 
-<Prose>That probability has been measured terminal by terminal. At 43 terminals in slices of rat hippocampus, the <strong>release probability</strong>, written P<sub>rel</sub>, had a mean of <strong>0.14</strong> with a standard deviation of 0.14, and ran from 0 to 0.53 [source: Holderith and colleagues 2012; rats 14 to 17 days old, slices 300 µm thick, at 24 °C, which is well below body temperature]. The spread is as large as the mean, so the mean describes no particular terminal.</Prose>
+<SynapseFigure />
+
+<Prose>Read the drawing from the top. The spike arrives in the sending terminal, whose vesicles each hold a packet of transmitter; the amber one lies against the face of the cleft. Then the arrow splits, at that vesicle, inside the sending terminal. Straight down, the packet is released: transmitter crosses the cleft, the receptors’ channels open and a small, slow current flows in the receiving cell. To the right nothing happens, and the spike is lost. How often the downward branch is taken has been measured terminal by terminal.</Prose>
+
+<Prose>At 43 terminals in slices of rat hippocampus, the <strong>release probability</strong>, written P<sub>rel</sub>, had a mean of <strong>0.14</strong> with a standard deviation of 0.14, and ran from 0 to 0.53 [source: Holderith and colleagues 2012; rats 14 to 17 days old, slices 300 µm thick, at 24 °C, which is well below body temperature]. The spread is as large as the mean, so the mean describes no particular terminal.</Prose>
 
 <Prose>In the lab below, the grey bar is the chance of no buzz at all and the amber bars the chances of one, two and more. The strip under them is the measured range of P<sub>rel</sub>, with a diamond at its mean and a triangle at the value you choose.</Prose>
 
@@ -161,11 +178,19 @@ export default {
 
 <Prose>Everything so far was physics. The next step is a guess. The caretaker hears a buzz and says “that was flat 3”, from its loudness and its tone. On an electrode this guess is called <strong>spike sorting</strong>: detections are grouped by the shape of their waveform, and each group is called a <strong>unit</strong>. A unit is a group of detections that a sorter proposes came from one cell. It is a hypothesis about a sender, never a cell. The methods, and the measures of how good a unit is, belong to <a href={sorting}>Spike Sorting, Unit Quality, Drift and Ground-Truth Validation</a>; here is only why the word hypothesis is earned.</Prose>
 
+<SortingFigure />
+
+<Prose>The drawing runs the guess in three steps. In step 1 the trace dips below the threshold six times; the shapes under the dips say which cell really made each one. In step 2 a snippet is cut round each crossing and the snippets are laid over each other: cell A’s are deep and narrow, cell B’s and cell C’s shallower, broad and alike. In step 3 each snippet becomes a point, its depth across and its width up, and the sorter draws a group round each cloud. Unit 1 holds one cell. Unit 2 holds two, a merge, and nothing in the snippets alone says so.</Prose>
+
 <Prose>In a simulation we can do what no recording allows: look up which cell really made each detection. Call the share of a unit’s detections that come from its commonest true cell the unit’s <strong>purity</strong> (the same idea as cluster purity in <a href={clusterEval}>Clustering Evaluation</a>, with the same warning: cut the detections into more groups and purity rises by itself). Our simulated sorter is deliberately plain: it takes each detection’s waveform, keeps 5 summary numbers, and groups them into 16 units per electrode by <a href={kmeans}>k-means</a> [choice; settings searched beforehand]. With about {A.median} audible cells per electrode it had a mean purity of {two(q16.meanPurity)}, and each audible cell was spread over {num(q16.split, 1)} units on average; with 8 units per electrode the figures are {two(q8.meanPurity)} and {num(q8.split, 1)} [ours]. A real sorter is better than this one. But these units are wrong in the two ways real units can be wrong, merged and split, and that is enough for the next point.</Prose>
 
 <H3>{"A clean pause is not proof, until it is set against chance"}</H3>
 
 <Prose>One check on a unit needs no ground truth. A single cell cannot fire twice within its dead time, so a unit from one cell should show no two detections closer than 2 ms. People often report the share of such short intervals, and call a unit clean if it is under 1%.</Prose>
+
+<MergeEventFigure />
+
+<Prose>In the drawing each cell keeps its distance: no two of cell 1’s spikes, and no two of cell 2’s, are closer than 2 ms. Merged into one unit, cell 1’s spike at 11 ms and cell 2’s at 12.2 ms sit 1.2 ms apart, the kind of interval the check counts.</Prose>
 
 <Prose>In our simulation that test passes nearly everything. Among units whose purity was under .5, <strong>{pct(q8.under1Impure)}</strong> showed under 1% short intervals; among nearly pure units, {pct(q8.under1Pure)} did [ours, 8 units per electrode]. The reason is arithmetic. A unit with <em>R</em> detections a second would show short intervals in a share of about <em>R</em> × 1 ms of its intervals even if it were pure chance (our detector cannot see two detections under 1 ms apart, which leaves 1 ms of the 2). At 5 a second that is 0.5%. A slow unit passes a percentage test whoever its detections belong to.</Prose>
 
@@ -193,7 +218,13 @@ export default {
 
 <Prose>We need some question to put to the trace. Ours is a dial with eight settings, turned to a new setting for each one-second trial. Each simulated cell’s firing rate follows the dial: it is highest at the cell’s own preferred setting and lowest at the opposite one [choice]. This is borrowed from <a href={tuning}>Neural Population Coding &amp; Tuning Curves</a>, which owns the idea; here it is only a test bench. Each reading turns a trial’s trace into a few numbers, a plain linear fit learns on 100 trials to tell the dial’s position from them, and R² on 100 other trials is the score: 1 is perfect, 0 is no better than always guessing the average.</Prose>
 
-<Prose>The readings, each named for what it computes:</Prose>
+<BenchFigure />
+
+<Prose>Read the bench from the dial. Each trial turns it to a setting; each cell’s rate follows its curve on the right, highest at its own preferred setting, so at setting 3 the three cells fire at the three dotted heights. A reading turns the trial’s trace into numbers, the fit learns from the blue trials and is scored on the others.</Prose>
+
+<Prose>The readings, each named for what it computes. The drawing takes the trace of section 6 and shows what the plain ones take from it:</Prose>
+
+<ReadingsFigure />
 
 <Table caption="What each reading takes from one second of one electrode’s trace" headings={['reading', 'what it computes', 'does it name senders?']} rows={[
   ['units', '16 numbers: detections in each of 16 groups, grouped by waveform shape', 'yes: each group is a guess at a sender'],
@@ -235,6 +266,8 @@ export default {
 <H3>{"Three kinds of neighbourhood"}</H3>
 
 <Prose>One number per electrode adds every audible cell together. Whether that helps depends on whether the cells pull the same way. So we built three kinds of neighbourhood from the same cells, changing only their preferences [choice]: <strong>spread</strong>, as above; <strong>aligned</strong>, where every cell prefers the same setting, so the neighbourhood simply gets busier and quieter; and <strong>opposed</strong>, where each cell prefers that setting or its opposite, by the toss of a coin. Aligned and opposed cells can only report one axis of the dial, so all three are scored on that axis alone. Each kind had its settings searched on its own separate world.</Prose>
+
+<NeighbourhoodsFigure />
 
 <KindsFigure />
 
@@ -344,7 +377,7 @@ export default {
 <Prose>You can now say what travels (a time, set off by an all-or-nothing trigger, wearing the sender’s own waveform) and what does not; give the inside-to-outside ratio as a range with the place of the electrode attached; explain why one terminal passes about one spike in seven and why that is no fact about a connection; work out a listening radius and say what the audible set and the hash are; state the price of a filter’s lower corner; and test a unit by counting short intervals against chance, knowing when the count is too small to speak.</Prose>
 <Prose>And you can name the plain readings and where each stands in our simulation: with sixteen electrodes the depth bands with the level trail sorted units by {two(LN['1'].diff.median)} ({two(s16['bands+level'].median)} against {two(s16.units.median)}); on one electrode units lead clearly ({two(s1.units.median)} against {two(s1['bands+level'].median)} for the bands with the level, {two(s1.level.median)} for the level and {two(s1.crossings.median)} for the crossing count); and where a neighbourhood moves together the level alone beats units on one electrode ({two(al.level.median)} against {two(al.units.median)}), and there the depth bands with the level do better still ({two(al['bands+level'].median)}) while the crossing count is level with units ({two(al.crossings.median)}).</Prose>
 <Prose>In one line: build on the event when the question names a cell, and on the trace when it does not.</Prose>
-<Prose>Lessons that continue from here: <a href={cellBiology}>Neural Cell Biology</a> for conduction speed and the tissue’s total power; <a href={plasticity}>Plasticity, Sensory Systems &amp; Motor Systems</a> for how a change is stated and measured; <a href={membrane}>Membrane Biophysics</a> and <a href={hh}>Hodgkin-Huxley &amp; Leaky Integrate-and-Fire Models</a> for the resting balance and the waveform; <a href={systems}>Signals and Systems for Neuroengineering</a> for the band and for a relay whose chance falls with use; <a href={trains}>Spike Trains, Local Field Potentials &amp; Neural Population Activity</a> for the statistics of trains and the slow signal under the spike band; and <a href={sorting}>Spike Sorting, Unit Quality, Drift and Ground-Truth Validation</a> for the methods this page only judged from outside.</Prose>
+<Prose>Lessons that continue from here: <a href={cellBiology}>Neural Cell Biology</a> for myelin and the tissue’s total power; <a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a> for conduction speed; <a href={plasticity}>Plasticity, Sensory Systems &amp; Motor Systems</a> for how a change is stated and measured; <a href={membrane}>Membrane Biophysics</a> and <a href={hh}>Hodgkin-Huxley &amp; Leaky Integrate-and-Fire Models</a> for the resting balance and the waveform; <a href={systems}>Signals and Systems for Neuroengineering</a> for the band and for a relay whose chance falls with use; <a href={trains}>Spike Trains, Local Field Potentials &amp; Neural Population Activity</a> for the statistics of trains and the slow signal under the spike band; and <a href={sorting}>Spike Sorting, Unit Quality, Drift and Ground-Truth Validation</a> for the methods this page only judged from outside.</Prose>
 </section>
 </div>,
 };

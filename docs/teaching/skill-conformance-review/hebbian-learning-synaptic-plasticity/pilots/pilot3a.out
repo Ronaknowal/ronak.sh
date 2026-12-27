@@ -1,0 +1,4 @@
+no plasticity, w=0.075: rates [51.6, 50.6] cpu 3.0
+w0 0.04 rate 0.3
+w0 0.06 rate 28.1
+cpu s 5.9

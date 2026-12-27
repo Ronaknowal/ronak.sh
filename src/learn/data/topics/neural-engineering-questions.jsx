@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { acc, rounded, ChainFigure, DecadeFigure, ScoreFigure, SweepFigure } from '../../components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx';
+import { acc, rounded, ArmFigure, ChainFigure, CochleaFigure, CutFigure, DbsFigure, DecadeFigure, InsideOutsideFigure, LookupFigure, RefuseFigure, ScoreFigure, SkinStimFigure, SphereFigure, SweepFigure, WalkFigure } from '../../components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx';
 import { ClinicLab, DecadeLab } from '../../components/lesson-labs/neuroeng-reading-flow/NeuroLabs.jsx';
 import { Table } from '../../components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx';
 import { arms, diffs, kept, sweep, world } from '../neuroeng-results.js';
@@ -76,6 +76,10 @@ export default {
 
 <Prose>Between a shock and the mug stand five <strong>links</strong>, numbered <M>{"j"}</M> from the hand outwards: 1 the muscle, 2 the junction where nerve meets muscle, 3 the nerve in the forearm, 4 the nerve in the upper arm, 5 the root where the nerve leaves the spine. Together they are <strong>the chain</strong>. In an arm of our clinic at most one link is <strong>blocked</strong>: it passes at most {percent(world.blockPasses)} of what arrives. A test is one shock at one link, and what we record is when the muscle answers.</Prose>
 
+<ArmFigure />
+
+<Prose>Follow the drawing from the spinal cord outwards: the nerve leaves at the root, link 5, runs through the upper arm and the forearm, and ends on the muscle at the junction, shown enlarged below it. The shock here is at link 3. It can reach the muscle along the nerve, through links 2 and 1 (the blue arrow), or straight through the tissue of the forearm (the dashed arc). And it tests only the links between it and the muscle: the block marked at link 4 lies behind it.</Prose>
+
 <Prose>A signal that starts at link <M>{"j"}</M> has to pass every link between there and the muscle. In our clinic it arrives after</Prose>
 
 <Equation>{`t_j = ${world.baseLatency.toFixed(1)} + ${world.stepLatency}\\,(j - 1)\\ \\text{ms}`}</Equation>
@@ -89,6 +93,10 @@ export default {
 <Prose>The full rules of the clinic, all [choice]. A reply is seen if its size, after random variation (log-normal, {world.amplitudeNoise} on the log scale), is at least {world.threshold} of the size of an unblocked reply. Every time carries {world.latencyNoise} ms of random error. A shock at the forearm, the upper arm or the root also twitches the muscle directly with probability {world.directShare}. <strong>That {world.directShare} was picked by hand</strong>; section 2 shows what happens at other values. The records hold {world.records} past arms of five kinds in equal shares: nothing blocked, or a block at the muscle, the junction, the forearm or the root. They hold no arm with a block in the upper arm. Section 3 uses that gap.</Prose>
 
 <Prose>Below is one arm at a time, drawn with those rules. Two rules read it. Both walk out from the muscle and name the first link that failed. The first counts any reply. The second counts a reply only inside the window around its predicted time.</Prose>
+
+<WalkFigure />
+
+<Prose>The drawing shows one such arm with its block at the root, read by both rules. Each row is one shock. Shocks at links 1 to 4 give a reply inside their windows. The shock at the root gives only the faked reply, far too early, and its window stays empty: the walk on predicted times stops there and names the root, while the walk on yes/no counts the early twitch as a reply and names nothing.</Prose>
 
 <ClinicLab />
 
@@ -147,6 +155,10 @@ export default {
 
 <Prose>That .000 is true of look-up only. Take the <strong>line fitted to the same records</strong>. It has never seen a block in the upper arm either, but it was told that the links lie in order, so three links answering late and two not means the fourth. It reaches <strong>{pm(U.rival_line_400)}</strong>. The walk on predicted times reaches <strong>{pm(U.rule_predicted)}</strong>.</Prose>
 
+<LookupFigure />
+
+<Prose>The drawing puts the two side by side. The records hold five kinds, and look-up can only hand one of them back. The fitted line reads the number of links answering late and knows only that the links come in order, so a new arm with three links late lands at the fourth.</Prose>
+
 <Prose>So what reaches a case nobody has recorded is <strong>one assumption about structure, not a model</strong> as such. A line fitted to records carries that assumption most of the way. If you hear that everything built on past cases fails on a new kind of case, the careful statement is: look-up fails; a fitted rule that is told something true about structure need not.</Prose>
 
 <Prose>What the model adds is narrow and exact: <strong>steadiness across both kinds of case</strong>. The walk on predicted times scores {acc(S.rule_predicted.mean)} on familiar arms and {acc(U.rule_predicted.mean)} at the new place, and its worlds stay within {range(U.rule_predicted)} there. The line scores {acc(S.rival_line_400.mean)} on familiar arms, {points(diffs.walkMinusLineSeen.mean)} points below the model. At the new place its worlds run from {acc(U.rival_line_400.lo)} to {acc(U.rival_line_400.hi)}, and the paired difference to the model is {diff(diffs.walkMinusLineUnseen)}.</Prose>
@@ -155,9 +167,17 @@ export default {
 
 <Prose>One more caution about the two plain rivals that use a cut. Each has one cut for all five links. In this clinic the muscle’s own real reply comes at {predicted(1)} ms and a faked reply at {world.directLatency} ms, with {world.latencyNoise} ms of error on each, so one cut cannot keep the first and drop the second. That may be why the walk with a learned cut ({acc(S.rival_cut.mean)}) is no better than the walk on yes/no ({acc(S.walk_whether.mean)}), and in {cutZero} of {world.worlds} worlds its search kept a cut of 0, which <em>is</em> the yes/no rule. We did not test that explanation, and we did not give either rival a cut for each link. An independent check, which wrote these two rivals separately on another generator, reported .991 and .988 for the cut and .973 and .978 for the line, on familiar arms and at the new place. So read “steadiness” as a statement about the forms we ran.</Prose>
 
+<CutFigure />
+
+<Prose>In the drawing the shaded parts are the faked replies the cut keeps and the real ones it drops; moving the cut only trades one for the other.</Prose>
+
 <H3>{"Deeper: a chart that may refuse"}</H3>
 
 <Prose>A chart could at least say “I have nothing like this”. Ours refuses when the nearest record is further away than 95% of the records are from their own nearest neighbour. That rule was fixed before the finals, and it needs no example of a new kind of arm.</Prose>
+
+<RefuseFigure />
+
+<Prose>In the drawing the familiar arm has a record inside its ring and is answered; the new kind has none inside its ring and is refused.</Prose>
 
 <Prose>With {world.records} records the chart then refuses <strong>{pm(U.refused_400)}</strong> of the arms with a block in the upper arm, at the cost of also refusing <strong>{pm(S.refused_400)}</strong> of familiar arms. With 100 records it refuses {pm(U.refused_100)} and {pm(S.refused_100)}; with 1,600, {pm(U.refused_1600)} and {pm(S.refused_1600)}. A refusal is still not an answer: the share located stays .000. And the figure depends on the rule. The same independent check, with a stricter rule (refuse what lies further than 99% of familiar validation arms) on other worlds, found 45% ± 18 refused at a cost of 1.4%. A right to refuse is set by the cost you allow on familiar cases.</Prose>
 
@@ -171,7 +191,9 @@ export default {
 
 <Prose>Then five numbers we chose [choice]: a driving force of {whole(choices.drive.value, 1e3)} mV across one open channel; a cell body taken as a bare sphere {whole(choices.diameter.value, 1e6)} µm across; a spike that swings the membrane by {whole(choices.swing.value, 1e3)} mV; {choices.armLength.value} m from shoulder to hand; and about 1 nm for a pore. The 80 mV is the first measured spike above, to one digit.</Prose>
 
-<Prose>The rest is arithmetic [ours]. One open channel passes {(L.current * 1e12).toFixed(2)} pA, so one opening moves {(L.perOpening * 1e15).toFixed(2)} fC, about {Math.round(L.ionsPerOpening).toLocaleString('en-US')} ions. The sphere has {(L.capacitance * 1e12).toFixed(1)} pF of capacitance, so swinging it by {whole(choices.swing.value, 1e3)} mV takes <strong>{pC} pC</strong>, about {(L.ionsPerSpike / 1e6).toFixed(2)} million ions. From shoulder to hand at {constants.conductionFloor.value} m/s takes {(armTime * 1e3).toFixed(1)} ms.</Prose>
+<SphereFigure />
+
+<Prose>The rest is arithmetic [ours]; the drawing above holds the sphere and channel parts of it. One open channel passes {(L.current * 1e12).toFixed(2)} pA, so one opening moves {(L.perOpening * 1e15).toFixed(2)} fC, about {Math.round(L.ionsPerOpening).toLocaleString('en-US')} ions. The sphere has {(L.capacitance * 1e12).toFixed(1)} pF of capacitance, so swinging it by {whole(choices.swing.value, 1e3)} mV takes <strong>{pC} pC</strong>, about {(L.ionsPerSpike / 1e6).toFixed(2)} million ions. From shoulder to hand at {constants.conductionFloor.value} m/s takes {(armTime * 1e3).toFixed(1)} ms.</Prose>
 
 <DecadeLab />
 
@@ -184,6 +206,10 @@ export default {
 <Prose>So the sentence to keep is: at least {pC} pC, which is roughly a thousand openings at the drive chosen here. The word floor belongs to the charge and never to the count of {openings}.</Prose>
 
 <Prose>The chart supports one inference, and it is about the voltage of a spike. Inside the cell it is about {whole(choices.swing.value, 1e3)} mV. Outside, it is about a hundred microvolts. Those are the same event, {decades.whereYouStand.toFixed(2)} decades apart. <strong>The same event has a different size depending on where you stand, so say where you measured.</strong> <a href={signalling}>Neurons, Synapses &amp; Neural Signaling</a> explains why. Note also where the charge bar ends: at one spike. Nothing here adds up the charge of a movement.</Prose>
+
+<InsideOutsideFigure />
+
+<Prose>In the drawing one electrode sits inside the cell and one just outside it, and each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.</Prose>
 
 <H3>{"Deeper: what the voltage bar cannot say"}</H3>
 
@@ -220,6 +246,10 @@ export default {
 
 <Prose>The dial is current on one electrode inside the cochlea. The reading is what the listener reports hearing. <strong>Assumed:</strong> the cochlea is laid out by frequency, so each electrode can carry its own band of sound, one channel per electrode.</Prose>
 
+<CochleaFigure />
+
+<Prose>In the drawing the cochlea is unrolled: its base answers high frequencies, its apex low ones, and the contacts of the array lie along it. The assumption is that each contact acts on the band beside it. The cloud around the one active contact shows what the measurements below are about: its current reaches its neighbours’ bands as well.</Prose>
+
 <Prose><strong>Measured.</strong> Berg and colleagues (2019) write that 5 to 10 independent channels “may be available” to recipients who have up to 12 to 22 electrodes. They attribute that to studies of 1997 to 2005, and add that the interaction between channels has been shown to span a third or more of the array. Their own listening study reports judged sound quality for music still improving up to 10 active electrodes, cites another group that found 22 active electrodes better than 12, and notes that recipients with pre-curved arrays may have more independent channels.</Prose>
 
 <Prose><strong>Still open:</strong> how many independent channels a present device gives a particular listener. This device turns on obligation 1: the channels of neighbouring electrodes interact, so one electrode did not act on one band alone.</Prose>
@@ -228,6 +258,10 @@ export default {
 
 <Prose>The dial is the amplitude and width of a pulse at an electrode on the skin. The reading is force and movement. <strong>Assumed</strong>, for the sake of the question: that a shock calls up the units of a muscle in the order a voluntary effort does.</Prose>
 
+<SkinStimFigure />
+
+<Prose>In the drawing the pad sits on the skin above the muscle, which holds units of two sizes. A motor unit, boxed in the drawing, is one branch of the nerve and the fibres it drives: small units on thin branches, large ones on thick branches. The assumption is about which of them the current calls up first.</Prose>
+
 <Prose><strong>Measured.</strong> Arpin and colleagues (2019) state that the order under such stimulation is “still uncertain”. They set out two readings from earlier work: that the order is random or not selective, and that larger units, which give more force, come first, the reverse of a voluntary contraction. That paper did not itself measure the order.</Prose>
 
 <Prose><strong>Still open:</strong> the order. It belongs to <a href={recruitment}>Electrical Neural Stimulation: Recruitment, Charge and Model Limits</a>. The open question is again of the first kind: what the dial really does.</Prose>
@@ -235,6 +269,10 @@ export default {
 <H3>{"Deep brain stimulation"}</H3>
 
 <Prose>The dial is a train of pulses at high frequency on an electrode in a chosen nucleus. The reading is the movement signs by which the device is set. <strong>Assumed.</strong> Chiken and Nambu (2014) record that such stimulation “was originally considered to inhibit local neuronal elements”, and that the reason was a resemblance: stimulating a nucleus and making a lesion in it had been found to act alike.</Prose>
+
+<DbsFigure />
+
+<Prose>In the drawing the lead ends inside the nucleus. Signals come in on one side and leave on the other, and the older reading above and the proposal below differ on what the pulses do to that passage.</Prose>
 
 <Prose><strong>Measured, and proposed.</strong> The same authors propose something else: that stimulation “dissociates inputs and outputs” of the nucleus, so that signals no longer pass through it. They add that this may explain why stimulation and a lesion resemble each other. So the mechanism is under argument, with a definite proposal on the table.</Prose>
 

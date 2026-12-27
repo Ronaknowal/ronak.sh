@@ -1,0 +1,11 @@
+# Where the numbers of this lesson come from
+
+Every simulated number on the page comes from the programs in this folder. Nothing is measured in an animal or a person, and no data set is downloaded.
+
+- **The rate model.** The equations are those of `ratemodel.py`, published with *Firing-Rate Models and Recurrent Network Dynamics* and copied here unchanged (`test_ratemodel_copy.py` checks it). The rate curve is that file's shifted sigmoid with gains 1.2 (E) and 1.0 (I) and thresholds 2.8 and 4.0; the couplings are w_EE 6.4, w_EI 4.8, w_IE 6.0, w_II 1.2. These numbers are the oscillatory set of the Neuromatch Academy tutorial on the Wilson–Cowan model (W2D5 Tutorial 3). Rates and drive have no unit.
+- **Our choices.** τ_E = 2 ms, τ_I = 4 ms (and 3, 5, 6 ms in the τ_I sweep); input noise an Ornstein–Uhlenbeck process with a 2 ms time constant and SD 0.05 to 0.3; drives μ_ext,E from 0.75 to 1.4; time step 0.1 ms with the fourth-order Runge–Kutta rule of `ratemodel.simulate`, noise held fixed within a step; traces kept at 1 kHz.
+- **Sites and links (section 5).** Drives 0.90 (A), 0.95 (B), 0.92 (hidden source S); delays 5 ms (link), 2 and 7 ms or 4 and 4 ms (source); weights set on a tuning run (seed 27300) so that the phase-locking value is 0.80; pulses of +3.0 for 2 ms every 250 to 450 ms.
+- **Spikes and fields (section 6).** A 40 Hz rhythm from an AR(2) process (pole radius 0.97, scaled to rms 1), white noise of rms 1 or 4, Poisson spikes at 10 or 12 Hz locked to the rhythm's true phase with concentration 0.5 or 0.6; 300 trials of 1 s; multitaper spectra (5 tapers, half-bandwidth 3 Hz). Field-to-field: link gain 0.4 or 0.5, delay 8 ms, 60 s.
+- **Behaviour (section 7).** 12 people, 50 delays from 100 to 1,080 ms, 30 trials per delay; log-odds 0.4 plus each person's AR(1) course (SD 0.6) plus, in some rows, a 6 Hz rhythm; 400 experiments per row, 300 null draws.
+- **Seeds.** Final runs: 27000 + 100 × part + run for the network parts (F1 parts 1 and 2, F2 part 3), 27400 + run for F3, 27500 + 1000 × row + experiment for F4. Shown programs: 27601, 27602, 27701, 27702.
+- **Sources quoted on the page** are listed under Technical references there; every quotation comes from an abstract or running text.

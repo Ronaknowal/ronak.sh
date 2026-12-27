@@ -1,0 +1,49 @@
+exact rates 10.28 to 115.65 Hz
+euler-grid    dt 0.010: median |err|   0.014%  mean   +0.002%  max |err|   0.069%  min spikes 61
+euler-grid    dt 0.025: median |err|   0.040%  mean   +0.001%  max |err|   0.228%  min spikes 61
+euler-grid    dt 0.050: median |err|   0.077%  mean   +0.000%  max |err|   0.464%  min spikes 61
+euler-grid    dt 0.100: median |err|   0.160%  mean   +0.002%  max |err|   0.988%  min spikes 61
+euler-grid    dt 0.200: median |err|   0.265%  mean   +0.042%  max |err|   1.952%  min spikes 61
+euler-grid    dt 0.500: median |err|   0.789%  mean   +0.127%  max |err|   4.134%  min spikes 62
+euler-grid    dt 1.000: median |err|   1.581%  mean   +0.212%  max |err|   7.960%  min spikes 63
+exact-grid    dt 0.010: median |err|   0.010%  mean   -0.018%  max |err|   0.110%  min spikes 61
+exact-grid    dt 0.025: median |err|   0.032%  mean   -0.049%  max |err|   0.228%  min spikes 61
+exact-grid    dt 0.050: median |err|   0.060%  mean   -0.104%  max |err|   0.498%  min spikes 61
+exact-grid    dt 0.100: median |err|   0.138%  mean   -0.217%  max |err|   1.033%  min spikes 61
+exact-grid    dt 0.200: median |err|   0.220%  mean   -0.429%  max |err|   2.086%  min spikes 61
+exact-grid    dt 0.500: median |err|   0.485%  mean   -0.987%  max |err|   5.157%  min spikes 61
+exact-grid    dt 1.000: median |err|   1.073%  mean   -1.797%  max |err|   9.899%  min spikes 61
+rk4-grid      dt 0.010: median |err|   0.010%  mean   -0.018%  max |err|   0.110%  min spikes 61
+rk4-grid      dt 0.025: median |err|   0.032%  mean   -0.049%  max |err|   0.228%  min spikes 61
+rk4-grid      dt 0.050: median |err|   0.060%  mean   -0.104%  max |err|   0.498%  min spikes 61
+rk4-grid      dt 0.100: median |err|   0.138%  mean   -0.217%  max |err|   1.033%  min spikes 61
+rk4-grid      dt 0.200: median |err|   0.220%  mean   -0.429%  max |err|   2.086%  min spikes 61
+rk4-grid      dt 0.500: median |err|   0.485%  mean   -0.987%  max |err|   5.157%  min spikes 61
+rk4-grid      dt 1.000: median |err|   1.073%  mean   -1.797%  max |err|   9.899%  min spikes 61
+C:\Personal Projects and files\Portfolio\Portfolio\docs\teaching\skill-conformance-review\brian2-nengo-neural-simulation-workflows\pilots\simlib.py:82: RuntimeWarning: invalid value encountered in multiply
+  s_after = np.where(spk, frac * dt_free, 0.0)
+euler-interp  dt 0.010: median |err|   0.022%  mean   +0.020%  max |err|   0.024%  min spikes 61
+euler-interp  dt 0.025: median |err|   0.055%  mean   +0.051%  max |err|   0.059%  min spikes 61
+euler-interp  dt 0.050: median |err|   0.109%  mean   +0.101%  max |err|   0.119%  min spikes 61
+euler-interp  dt 0.100: median |err|   0.218%  mean   +0.202%  max |err|   0.238%  min spikes 61
+euler-interp  dt 0.200: median |err|   0.438%  mean   +0.405%  max |err|   0.477%  min spikes 62
+euler-interp  dt 0.500: median |err|   1.101%  mean   +1.017%  max |err|   1.203%  min spikes 62
+euler-interp  dt 1.000: median |err|   2.224%  mean   +2.048%  max |err|   2.440%  min spikes 63
+exact-sub     dt 0.010: median |err|   0.000%  mean   -0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 0.025: median |err|   0.000%  mean   -0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 0.050: median |err|   0.000%  mean   +0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 0.100: median |err|   0.000%  mean   -0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 0.200: median |err|   0.000%  mean   -0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 0.500: median |err|   0.000%  mean   +0.000%  max |err|   0.000%  min spikes 61
+exact-sub     dt 1.000: median |err|   0.000%  mean   -0.000%  max |err|   0.000%  min spikes 61
+
+halving check (estimate 2*(r(dt)-r(dt/2)) against true error r(dt)-exact)
+euler-grid  dt 0.1: est/true median 0.97, share est < half of true 0.35, share wrong sign 0.33, true err range -1.097..0.094 Hz
+euler-grid  dt 1.0: est/true median 1.09, share est < half of true 0.41, share wrong sign 0.41, true err range -8.649..0.851 Hz
+euler-grid  dt 0.05: est/true median 0.94, share est < half of true 0.36, share wrong sign 0.28, true err range -0.493..0.047 Hz
+euler-grid  dt 0.2: est/true median 0.89, share est < half of true 0.42, share wrong sign 0.28, true err range -2.212..0.212 Hz
+exact-grid  dt 0.1: est/true median 1.06, share est < half of true 0.41, share wrong sign 0.35, true err range -1.122..-0.001 Hz
+exact-grid  dt 1.0: est/true median 0.00, share est < half of true 0.59, share wrong sign 0.59, true err range -10.987..-0.001 Hz
+exact-grid  dt 0.05: est/true median 1.05, share est < half of true 0.44, share wrong sign 0.20, true err range -0.541..-0.000 Hz
+exact-grid  dt 0.2: est/true median 0.00, share est < half of true 0.52, share wrong sign 0.52, true err range -2.291..-0.001 Hz
+cpu s 148.6

@@ -1,0 +1,2 @@
+field noise rms 4: read locking L^2 = 0.0175; mean PLV of 30 phases 0.2017; root mean square 0.2246; formula 0.2242
+field noise rms 1: read locking L^2 = 0.032; mean PLV of 30 phases 0.2307; root mean square 0.2536; formula 0.2535

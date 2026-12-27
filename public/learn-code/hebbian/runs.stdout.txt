@@ -1,0 +1,145 @@
+===== e1_brakes
+Choir with sections apart: top eigenvalue of Q_x 145.201, of C_x 2.6809 (second 1.9154)
+  PC1 by group: {'altos': 0.5, 'tenors': -0.002, 'soloist': 0.003, 'drone': 0.0}
+  mean-rate direction by group: {'altos': 0.167, 'tenors': 0.167, 'soloist': 0.172, 'drone': 0.499}
+  hebb      eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 20/20, below 1e-2 x start in 0/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  cov       eta 0.001: alive 20/20, |w| beyond 1e6 x start in 20/20, below 1e-2 x start in 0/20; cos with PC1 median 0.9906, with mean-rate direction 0.3218
+  clip      eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 0/20; cos with PC1 median 0.5763, with mean-rate direction 0.8677; weights at the top: [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+  oja       eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 0/20; cos with PC1 median 0.3414, with mean-rate direction 0.9997
+  oja_c     eta 0.001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 0/20; cos with PC1 median 0.9960, with mean-rate direction 0.3260
+  leak0.9   eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 20/20, below 1e-2 x start in 0/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  leak0.98  eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 0/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  leak1.0   eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 0/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  leak1.02  eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 20/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  leak1.1   eta 0.0001: alive 20/20, |w| beyond 1e6 x start in 0/20, below 1e-2 x start in 20/20; cos with PC1 median 0.3412, with mean-rate direction 0.9997
+  hebb after 1,000 bars: |w| median 2.751e+05; cos with PC1 median 0.3424, min 0.3212; with mean-rate direction median 0.9997, min 0.9995
+  cov after 1,000 bars: |w| median 3.478; cos with PC1 median 0.5814, min 0.0187; with mean-rate direction median 0.2395, min 0.1004
+Choir 'cross' {'cross': 0.25}: PC1 altos 0.420 tenors 0.271 (ratio 0.645)
+  Oja centred: tenor/alto ratio median 0.629 (range 0.538 to 0.704); cos with PC1 min 0.9950
+  Subtractive: altos all at the top in 9/20, tenors all at the top in 1/20; tenors' mean below 5% of w_max in 14/20, altos' in 1/20
+Choir 'equal' {'rho_alto': 0.6, 'rho_tenor': 0.6, 'cross': 0.25}: PC1 altos 0.354 tenors 0.354 (ratio 1.000)
+  Oja centred: tenor/alto ratio median 0.983 (range 0.816 to 1.207); cos with PC1 min 0.9944
+  Subtractive: altos all at the top in 4/20, tenors all at the top in 9/20; tenors' mean below 5% of w_max in 8/20, altos' in 12/20
+The counted rule against Oja's rule (centred on a running mean, one pass), angle to PC1 in degrees
+  n=   50: Oja constant step (eta 0.01, t0 None), median  17.39; counted rule median  14.99; counted - Oja mean -1.74 [-5.71, +2.24] -> not settled; Oja worse in 12/20; Oja with the true mean median  15.61
+      constant: best eta 0.01 t0 None tuning median 19.11, widened 0 times, grid 0.0001..0.3
+      falling: best eta 0.03 t0 50 tuning median 19.88, widened 0 times, grid 0.0001..0.3
+  n=  200: Oja falling step (eta 0.03, t0 66.66666666666667), median  15.20; counted rule median   7.80; counted - Oja mean -7.25 [-13.16, -1.33] -> better; Oja worse in 18/20; Oja with the true mean median  11.17
+      constant: best eta 0.01 t0 None tuning median 16.71, widened 0 times, grid 0.0001..0.3
+      falling: best eta 0.03 t0 66.66666666666667 tuning median 15.97, widened 0 times, grid 0.0001..0.3
+  n= 1000: Oja falling step (eta 0.01, t0 333.3333333333333), median  11.07; counted rule median   3.69; counted - Oja mean -5.88 [-7.98, -3.78] -> better; Oja worse in 19/20; Oja with the true mean median   7.36
+      constant: best eta 0.003 t0 None tuning median 7.92, widened 0 times, grid 0.0001..0.3
+      falling: best eta 0.01 t0 333.3333333333333 tuning median 7.50, widened 0 times, grid 0.0001..0.3
+  n= 5000: Oja falling step (eta 0.003, t0 1666.6666666666667), median   2.70; counted rule median   1.69; counted - Oja mean -1.17 [-1.78, -0.57] -> better; Oja worse in 17/20; Oja with the true mean median   2.75
+      constant: best eta 0.001 t0 None tuning median 3.54, widened 0 times, grid 0.0001..0.3
+      falling: best eta 0.003 t0 1666.6666666666667 tuning median 2.90, widened 0 times, grid 0.0001..0.3
+
+===== e2_songs
+Sliding threshold (tau_M 50 bars): selectivity median 0.852, min 0.830, max 0.857; at least .7 in 20/20
+  winning song per choir: [2, 2, 3, 3, 3, 3, 2, 3, 2, 2, 3, 2, 2, 3, 3, 3, 2, 3, 3, 2]  counts: [0, 0, 9, 11]
+  summed notes of each song (all voices): [21.0, 21.0, 21.0, 21.0]
+Oja's rule on raw notes: selectivity median 0.097, max 0.146
+Subtractive normalisation (sum 3, bounds 0..0.75): selectivity median 0.638, min 0.569, max 0.641
+The imprint (weights = the first bar heard): selectivity median 0.516, min 0.400, max 0.584
+Threshold fixed at 0.25: weights died in 0/20, ran away in 20/20, selectivity at least .7 in 0/20
+Threshold fixed at 0.5: weights died in 0/20, ran away in 20/20, selectivity at least .7 in 0/20
+Threshold fixed at 1.0: weights died in 3/20, ran away in 14/20, selectivity at least .7 in 0/20
+Threshold fixed at 2.0: weights died in 20/20, ran away in 0/20, selectivity at least .7 in 0/20
+Threshold fixed at 4.0: weights died in 20/20, ran away in 0/20, selectivity at least .7 in 0/20
+Threshold time constant 5 bars: ran away in 0/20, weights died in 0/20; selectivity median 0.843; at least .7 in 20/20
+Threshold time constant 50 bars: ran away in 0/20, weights died in 0/20; selectivity median 0.852; at least .7 in 20/20
+Threshold time constant 500 bars: ran away in 6/20, weights died in 14/20; selectivity median 0.000; at least .7 in 0/20
+Threshold time constant 5000 bars: ran away in 20/20, weights died in 0/20; selectivity median none (every run ran away); at least .7 in 0/20
+
+===== e3_section
+choir 2901: section mean w/w_max 0.993, the rest 0.521; within 10% of a bound 0.870; singer 68.9 Hz over the run, 76.1 Hz in the last 50 s
+choir 2902: section mean w/w_max 0.994, the rest 0.526; within 10% of a bound 0.905; singer 71.2 Hz over the run, 78.2 Hz in the last 50 s
+choir 2903: section mean w/w_max 0.993, the rest 0.520; within 10% of a bound 0.915; singer 70.5 Hz over the run, 76.0 Hz in the last 50 s
+choir 2904: section mean w/w_max 0.991, the rest 0.552; within 10% of a bound 0.895; singer 72.5 Hz over the run, 81.2 Hz in the last 50 s
+choir 2905: section mean w/w_max 0.994, the rest 0.523; within 10% of a bound 0.875; singer 68.3 Hz over the run, 76.6 Hz in the last 50 s
+choir 2906: section mean w/w_max 0.993, the rest 0.514; within 10% of a bound 0.890; singer 69.2 Hz over the run, 75.4 Hz in the last 50 s
+choir 2907: section mean w/w_max 0.989, the rest 0.532; within 10% of a bound 0.915; singer 70.6 Hz over the run, 78.0 Hz in the last 50 s
+choir 2908: section mean w/w_max 0.993, the rest 0.496; within 10% of a bound 0.875; singer 66.5 Hz over the run, 73.8 Hz in the last 50 s
+choir 2909: section mean w/w_max 0.990, the rest 0.534; within 10% of a bound 0.850; singer 70.7 Hz over the run, 78.5 Hz in the last 50 s
+choir 2910: section mean w/w_max 0.993, the rest 0.517; within 10% of a bound 0.885; singer 70.0 Hz over the run, 76.8 Hz in the last 50 s
+processor seconds 224.9
+
+===== e3_rate
+choir 2901 voices at 10 Hz: singer 11.2 Hz with weights held at the start, 79.4 Hz over the last 300 s with the rule on; mean w/w_max 0.642
+choir 2902 voices at 10 Hz: singer 10.9 Hz with weights held at the start, 80.1 Hz over the last 300 s with the rule on; mean w/w_max 0.654
+choir 2903 voices at 10 Hz: singer 10.7 Hz with weights held at the start, 77.7 Hz over the last 300 s with the rule on; mean w/w_max 0.636
+choir 2904 voices at 10 Hz: singer 11.2 Hz with weights held at the start, 79.6 Hz over the last 300 s with the rule on; mean w/w_max 0.648
+choir 2905 voices at 10 Hz: singer 10.7 Hz with weights held at the start, 78.4 Hz over the last 300 s with the rule on; mean w/w_max 0.642
+choir 2901 voices at 20 Hz: singer 85.0 Hz with weights held at the start, 78.7 Hz over the last 300 s with the rule on; mean w/w_max 0.324
+choir 2902 voices at 20 Hz: singer 85.2 Hz with weights held at the start, 76.5 Hz over the last 300 s with the rule on; mean w/w_max 0.320
+choir 2903 voices at 20 Hz: singer 84.9 Hz with weights held at the start, 79.7 Hz over the last 300 s with the rule on; mean w/w_max 0.323
+choir 2904 voices at 20 Hz: singer 84.7 Hz with weights held at the start, 80.4 Hz over the last 300 s with the rule on; mean w/w_max 0.323
+choir 2905 voices at 20 Hz: singer 84.8 Hz with weights held at the start, 77.0 Hz over the last 300 s with the rule on; mean w/w_max 0.318
+20 Hz / 10 Hz: settled 0.993, weights held 7.769
+processor seconds 217.1
+
+===== e3_drift
+echo delay 5 ms: singer 6.3 Hz (median of 10 choirs)
+  leaders  STDP drift +0.867 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0021 (positive in 10/10)  10 ms +0.0066 (positive in 10/10)  20 ms +0.0171 (positive in 10/10)  50 ms +0.0497 (positive in 10/10)  100 ms +0.1028 (positive in 10/10)
+  echoes   STDP drift -0.326 A+ per voice per s (positive in 0/10); voice rate 10.6 Hz; rate rule: 5 ms +0.0002 (positive in 10/10)  10 ms +0.0039 (positive in 10/10)  20 ms +0.0118 (positive in 10/10)  50 ms +0.0340 (positive in 10/10)  100 ms +0.0756 (positive in 10/10)
+  alone    STDP drift +0.163 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0010 (positive in 10/10)  20 ms +0.0032 (positive in 10/10)  50 ms +0.0117 (positive in 10/10)  100 ms +0.0273 (positive in 10/10)
+echo delay 10 ms: singer 6.4 Hz (median of 10 choirs)
+  leaders  STDP drift +0.903 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0022 (positive in 10/10)  10 ms +0.0067 (positive in 10/10)  20 ms +0.0172 (positive in 10/10)  50 ms +0.0514 (positive in 10/10)  100 ms +0.1071 (positive in 10/10)
+  echoes   STDP drift -0.196 A+ per voice per s (positive in 0/10); voice rate 10.6 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0008 (positive in 10/10)  20 ms +0.0087 (positive in 10/10)  50 ms +0.0321 (positive in 10/10)  100 ms +0.0743 (positive in 10/10)
+  alone    STDP drift +0.165 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0010 (positive in 10/10)  20 ms +0.0033 (positive in 10/10)  50 ms +0.0115 (positive in 10/10)  100 ms +0.0272 (positive in 10/10)
+echo delay 20 ms: singer 6.7 Hz (median of 10 choirs)
+  leaders  STDP drift +0.890 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0021 (positive in 10/10)  10 ms +0.0065 (positive in 10/10)  20 ms +0.0172 (positive in 10/10)  50 ms +0.0508 (positive in 10/10)  100 ms +0.1093 (positive in 10/10)
+  echoes   STDP drift +0.030 A+ per voice per s (positive in 6/10); voice rate 10.7 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0011 (positive in 10/10)  20 ms +0.0033 (positive in 10/10)  50 ms +0.0292 (positive in 10/10)  100 ms +0.0745 (positive in 10/10)
+  alone    STDP drift +0.170 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0010 (positive in 10/10)  20 ms +0.0034 (positive in 10/10)  50 ms +0.0123 (positive in 10/10)  100 ms +0.0291 (positive in 10/10)
+echo delay 40 ms: singer 6.9 Hz (median of 10 choirs)
+  leaders  STDP drift +0.868 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0022 (positive in 10/10)  10 ms +0.0065 (positive in 10/10)  20 ms +0.0170 (positive in 10/10)  50 ms +0.0484 (positive in 10/10)  100 ms +0.1097 (positive in 10/10)
+  echoes   STDP drift +0.177 A+ per voice per s (positive in 10/10); voice rate 10.7 Hz; rate rule: 5 ms +0.0006 (positive in 10/10)  10 ms +0.0018 (positive in 10/10)  20 ms +0.0049 (positive in 10/10)  50 ms +0.0197 (positive in 10/10)  100 ms +0.0654 (positive in 10/10)
+  alone    STDP drift +0.173 A+ per voice per s (positive in 10/10); voice rate 10.0 Hz; rate rule: 5 ms +0.0003 (positive in 10/10)  10 ms +0.0010 (positive in 10/10)  20 ms +0.0035 (positive in 10/10)  50 ms +0.0125 (positive in 10/10)  100 ms +0.0285 (positive in 10/10)
+processor seconds 55.8
+
+===== e3_echoes
+choir 2901: leaders 0.991, echoes 0.515, alone 0.600 of w_max; singer 75.1 Hz
+choir 2902: leaders 0.990, echoes 0.498, alone 0.594 of w_max; singer 77.4 Hz
+choir 2903: leaders 0.990, echoes 0.450, alone 0.642 of w_max; singer 74.9 Hz
+choir 2904: leaders 0.989, echoes 0.524, alone 0.568 of w_max; singer 79.3 Hz
+choir 2905: leaders 0.994, echoes 0.200, alone 0.632 of w_max; singer 57.6 Hz
+choir 2906: leaders 0.990, echoes 0.498, alone 0.573 of w_max; singer 76.2 Hz
+choir 2907: leaders 0.993, echoes 0.502, alone 0.570 of w_max; singer 79.7 Hz
+choir 2908: leaders 0.990, echoes 0.470, alone 0.606 of w_max; singer 75.8 Hz
+choir 2909: leaders 0.988, echoes 0.501, alone 0.576 of w_max; singer 75.9 Hz
+choir 2910: leaders 0.991, echoes 0.549, alone 0.546 of w_max; singer 81.6 Hz
+processor seconds 257.0
+
+===== e3_balance
+ratio 0.95 choir 2901: section 0.995, rest 0.995 of w_max (rest above 90%: 1.00); singer 113.4 Hz
+ratio 0.95 choir 2902: section 0.996, rest 0.996 of w_max (rest above 90%: 1.00); singer 113.6 Hz
+ratio 1.00 choir 2901: section 0.994, rest 0.990 of w_max (rest above 90%: 1.00); singer 102.5 Hz
+ratio 1.00 choir 2902: section 0.995, rest 0.991 of w_max (rest above 90%: 1.00); singer 102.6 Hz
+ratio 1.05 choir 2901: section 0.991, rest 0.476 of w_max (rest above 90%: 0.17); singer 57.6 Hz
+ratio 1.05 choir 2902: section 0.992, rest 0.502 of w_max (rest above 90%: 0.17); singer 60.4 Hz
+ratio 1.10 choir 2901: section 0.995, rest 0.173 of w_max (rest above 90%: 0.01); singer 27.6 Hz
+ratio 1.10 choir 2902: section 0.994, rest 0.184 of w_max (rest above 90%: 0.02); singer 29.7 Hz
+processor seconds 70.7
+
+===== e4_nod
+nod after 0.5 s, hebb                 : voice 3 ranked first in  1/20, median z  -0.41
+nod after 0.5 s, now                  : voice 3 ranked first in  0/20, median z  -0.16
+nod after 0.5 s, trace tau_elig 0.1 s : voice 3 ranked first in  1/20, median z   0.02
+nod after 0.5 s, trace tau_elig 0.3 s : voice 3 ranked first in 20/20, median z   7.12
+nod after 0.5 s, trace tau_elig 1 s   : voice 3 ranked first in 20/20, median z  17.58
+nod after 0.5 s, trace tau_elig 3 s   : voice 3 ranked first in 20/20, median z  15.72
+nod after 0.5 s, trace tau_elig 10 s  : voice 3 ranked first in 20/20, median z   9.13
+nod after 1.0 s, hebb                 : voice 3 ranked first in  1/20, median z  -0.41
+nod after 1.0 s, now                  : voice 3 ranked first in  1/20, median z   0.04
+nod after 1.0 s, trace tau_elig 0.1 s : voice 3 ranked first in  1/20, median z  -0.01
+nod after 1.0 s, trace tau_elig 0.3 s : voice 3 ranked first in  6/20, median z   1.41
+nod after 1.0 s, trace tau_elig 1 s   : voice 3 ranked first in 20/20, median z  10.46
+nod after 1.0 s, trace tau_elig 3 s   : voice 3 ranked first in 20/20, median z  13.04
+nod after 1.0 s, trace tau_elig 10 s  : voice 3 ranked first in 20/20, median z   8.36
+nod after 2.0 s, hebb                 : voice 3 ranked first in  1/20, median z  -0.41
+nod after 2.0 s, now                  : voice 3 ranked first in  4/20, median z   0.08
+nod after 2.0 s, trace tau_elig 0.1 s : voice 3 ranked first in  3/20, median z   0.10
+nod after 2.0 s, trace tau_elig 0.3 s : voice 3 ranked first in  3/20, median z   0.24
+nod after 2.0 s, trace tau_elig 1 s   : voice 3 ranked first in 20/20, median z   4.44
+nod after 2.0 s, trace tau_elig 3 s   : voice 3 ranked first in 20/20, median z   9.83
+nod after 2.0 s, trace tau_elig 10 s  : voice 3 ranked first in 20/20, median z   7.66

@@ -1,0 +1,44 @@
+{
+  "topicId": "spiking-neural-networks-snns",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/spiking-neural-networks-snns/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T11:30:23.969594+00:00",
+      "manuscript": "src/learn/data/topics/snn.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/snn-reading-flow/SnnFigures.jsx",
+      "files": {
+        "src/learn/data/topics/snn.jsx": "9c199bc8d09810879d08b86af729262f6ee7c1271d2c0a0fdda632a1dac087a3",
+        "src/learn/components/lesson-labs/snn-reading-flow/SnnShared.jsx": "a044b45d3e500f0fb803a455c7a83207c7e31c8287f5182502604fbcae2655b2",
+        "src/learn/components/lesson-labs/snn-reading-flow/SnnFigures.jsx": "b2aa5f08fec57830c055c3c2c09eca9d403b0ae0b2374e3e2a9660cd4974637f",
+        "src/learn/components/lesson-labs/snn-reading-flow/SnnLabs.jsx": "77bb97c0056778bbe9bbcb8cf55ab47c56d19b9b3150eacd5660d044002f568b",
+        "src/learn/components/lesson-labs/snn-reading-flow/snn-reader.css": "0e50cd149ecba1b7db8be33a9260f852600e4361e139031e98274c22324afd3c",
+        "src/learn/data/snn-model.js": "79d2d939fb156f3380a0e0f825e8563216fb7d99b4693664433783d6b5a91a1f",
+        "src/learn/data/snn-results.js": "64c33594501a17eea85ae2546baf81dd4522c6dc92d9f7ecebf34c45d2779d92",
+        "public/learn-code/snn/README.md": "e1accc824ef095f0bf0445c0b6839bc0260d0ddb13d0a85957cd20858046f910",
+        "public/learn-code/snn/choose.py": "c00fe5d8e0e0c9eb4e871f89dacee766fd79b5bc7cb6e2aa292ed6e9ef8d5bee",
+        "public/learn-code/snn/choose.stdout.txt": "7b5c4065b54678fe89eb1b84afe8d861cd9a449b74f6cd4ab1e36201c4d93930",
+        "public/learn-code/snn/data-provenance.md": "3a3c3553381630dcc1063b2ec8019e5e8bacb9bb63a11043c85d30b23133603b",
+        "public/learn-code/snn/demos.json": "9d1ccd71a7a5d75d209645c4145457481c290b2651451c9658ef1af3037318fa",
+        "public/learn-code/snn/demos.py": "e99b0b0f3093aec9579ac8af3779542ccd8192fed3b19e77299d4f8243744afd",
+        "public/learn-code/snn/demos.stdout.txt": "2a004f624d0dff153eb82ddb346643143d258adf3fafd6a9ad922a994c2d474e",
+        "public/learn-code/snn/finals.py": "1ec621adbb1d98c39799912ac6ed1e9f4f7eb1b39e4e7a1cc34fd516cfe00047",
+        "public/learn-code/snn/judge.py": "e03f9d96b3a1917be2284c636b3cbd0ca133ee837f325ef161198117403a9c94",
+        "public/learn-code/snn/judge.stdout.txt": "d2fd38fedd3b3f6ce135ce7ee30e3755f35b8e6635f5505e4a0e8032e6fcbde1",
+        "public/learn-code/snn/library_route.py": "90399adb9b5fe326badb235decf2f993d16be225261040e769a299a679159989",
+        "public/learn-code/snn/library_route.stdout.txt": "46d4638cf3a13275c355e2ed89ce56790c364cb830fc07bf02f4631c8db41a9a",
+        "public/learn-code/snn/plan.py": "4565f54cfb46eb78fb0f4279c311412fecbb598400e1dd02c2e95aa340841652",
+        "public/learn-code/snn/rivals.py": "ff74690339d286f67c0b14d5377c7c0bed771183763eb93a62a683789daa8111",
+        "public/learn-code/snn/settings.py": "5d2b28ff3bdbff8ba25b19d0c4f837cce2478ba6fc54780426b66dbe1ff9efc5",
+        "public/learn-code/snn/simlib.py": "26a8e24740cfa1731a11ae477036fcdbbafa36901ff4e4f013f59bfd2d8e7f4c",
+        "public/learn-code/snn/snnlib.py": "862cafe1aed4ee81f5d6d93dc784fb6e8dd9b3219062bf14c237b879e5d09aaa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

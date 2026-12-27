@@ -1,0 +1,101 @@
+L1 FAILED: largest |area ratio - steady ratio| 5.72e-04 (line 1e-4); divided by the charge the sampled input carries, 4.05e-07
+L2 passed: smallest overstatement at tau_e <= 0.6 ms: 1.968 (line 1.5); S27 3.048/2.455; S10 2.878/2.289; T27 2.440/1.968
+L3 passed: every one-line rule misses 1.25x somewhere at tau_e <= 0.6 ms; fitted rule (a per tau_e on S27) largest |ln| error on S10 and T27 1.816 (factor 6.15)
+L4 passed: tip end local/somatic peak 27.13 (line 5); 1 nS delivers 16.2 % less per nS than 0.2 nS (line 10 %)
+L5 FAILED: d_lambda's largest somatic-peak error 2.43 % (line 1 %)
+L6 passed: one compartment per section at 1000 um: +23.5 %, +18.2 %, +53.5 %, +43.5 % (line 10 %)
+L7 passed: 1000 um local-peak error, snapped against centred: S27 0.6: 2.68 % vs 0.01 %; S27 2.4: 1.80 % vs 0.02 %; S10 0.6: 2.62 % vs 0.03 %; S10 2.4: 1.94 % vs 0.04 %
+L8 passed: Crank-Nicolson at dt 0.025 ms: soma -0.014 %, local -0.016 % (line 0.1 %)
+   tripling check: largest error 0.22 %; runs 3, 3, 2, 2, 3, 3, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 4, 3
+L9 passed: S27, no noise: area minus peak (median |ln|) -0.088 [-0.099, -0.078]
+L10 passed: S27, no noise: right-cell lookup minus area -0.081 [-0.086, -0.075]
+L11 and L12 (no direction fixed): median over ten worlds of each world's median |ln|
+  S27 noise 0.0 mV
+    peak read at the soma                 all: 0.200 (n 4000)
+    area read at the soma                 all: 0.118 (n 4000)
+    shape lookup, right cell              all: 0.037 (n 4000)
+    shape lookup, wrong cell              all: 0.045 (n 4000)
+    shape lookup, wrong cell, no scale    all: 1.244 (n 4000)
+    fitted readout                        all: 0.036 (n 4000)
+    area shrunk to the average            all: 0.111 (n 4000)
+    the past average                      all: 0.575 (n 4000)
+    told the place (a limit)              all: 0.002 (n 4000)
+  S27 noise 0.02 mV
+    peak read at the soma                 all: 0.277 (n 4000)  below 4: 0.190 (n 660)  4 to 20: 0.264 (n 2653)  above 20: 0.599 (n 687)
+    area read at the soma                 all: 0.212 (n 4000)  below 4: 0.360 (n 660)  4 to 20: 0.182 (n 2653)  above 20: 0.255 (n 687)
+    shape lookup, right cell              all: 0.144 (n 4000)  below 4: 0.346 (n 660)  4 to 20: 0.143 (n 2653)  above 20: 0.090 (n 687)
+    shape lookup, wrong cell              all: 0.164 (n 4000)  below 4: 0.280 (n 660)  4 to 20: 0.158 (n 2653)  above 20: 0.135 (n 687)
+    shape lookup, wrong cell, no scale    all: 1.232 (n 4000)  below 4: 1.594 (n 660)  4 to 20: 1.235 (n 2653)  above 20: 1.125 (n 687)
+    fitted readout                        all: 0.220 (n 4000)  below 4: 0.245 (n 660)  4 to 20: 0.236 (n 2653)  above 20: 0.158 (n 687)
+    area shrunk to the average            all: 0.199 (n 4000)  below 4: 0.306 (n 660)  4 to 20: 0.206 (n 2653)  above 20: 0.136 (n 687)
+    the past average                      all: 0.548 (n 4000)  below 4: 0.827 (n 660)  4 to 20: 0.402 (n 2653)  above 20: 0.844 (n 687)
+    told the place (a limit)              all: 0.116 (n 4000)  below 4: 0.317 (n 660)  4 to 20: 0.118 (n 2653)  above 20: 0.064 (n 687)
+  S27 noise 0.05 mV
+    peak read at the soma                 all: 0.347 (n 4000)  below 4: 0.309 (n 2112)  4 to 20: 0.357 (n 1826)  above 20: 0.630 (n 62)
+    area read at the soma                 all: 0.321 (n 4000)  below 4: 0.446 (n 2112)  4 to 20: 0.246 (n 1826)  above 20: 0.308 (n 62)
+    shape lookup, right cell              all: 0.288 (n 4000)  below 4: 0.401 (n 2112)  4 to 20: 0.211 (n 1826)  above 20: 0.288 (n 62)
+    shape lookup, wrong cell              all: 0.278 (n 4000)  below 4: 0.413 (n 2112)  4 to 20: 0.190 (n 1826)  above 20: 0.084 (n 62)
+    shape lookup, wrong cell, no scale    all: 1.496 (n 4000)  below 4: 2.071 (n 2112)  4 to 20: 1.207 (n 1826)  above 20: 0.921 (n 62)
+    fitted readout                        all: 0.337 (n 4000)  below 4: 0.312 (n 2112)  4 to 20: 0.370 (n 1826)  above 20: 0.237 (n 62)
+    area shrunk to the average            all: 0.289 (n 4000)  below 4: 0.406 (n 2112)  4 to 20: 0.220 (n 1826)  above 20: 0.098 (n 62)
+    the past average                      all: 0.588 (n 4000)  below 4: 0.488 (n 2112)  4 to 20: 0.643 (n 1826)  above 20: 1.032 (n 62)
+    told the place (a limit)              all: 0.236 (n 4000)  below 4: 0.340 (n 2112)  4 to 20: 0.164 (n 1826)  above 20: 0.258 (n 62)
+  T27 noise 0.0 mV
+    peak read at the soma                 all: 0.251 (n 4000)
+    area read at the soma                 all: 0.128 (n 4000)
+    shape lookup, right cell              all: 0.028 (n 4000)
+    shape lookup, wrong cell              all: 0.040 (n 4000)
+    shape lookup, wrong cell, no scale    all: 0.160 (n 4000)
+    fitted readout                        all: 0.030 (n 4000)
+    area shrunk to the average            all: 0.105 (n 4000)
+    the past average                      all: 0.575 (n 4000)
+    told the place (a limit)              all: 0.002 (n 4000)
+  T27 noise 0.02 mV
+    peak read at the soma                 all: 0.265 (n 4000)  below 4: 0.171 (n 509)  4 to 20: 0.245 (n 2655)  above 20: 0.392 (n 836)
+    area read at the soma                 all: 0.186 (n 4000)  below 4: 0.354 (n 509)  4 to 20: 0.183 (n 2655)  above 20: 0.151 (n 836)
+    shape lookup, right cell              all: 0.131 (n 4000)  below 4: 0.297 (n 509)  4 to 20: 0.141 (n 2655)  above 20: 0.082 (n 836)
+    shape lookup, wrong cell              all: 0.129 (n 4000)  below 4: 0.294 (n 509)  4 to 20: 0.141 (n 2655)  above 20: 0.072 (n 836)
+    shape lookup, wrong cell, no scale    all: 0.296 (n 4000)  below 4: 0.751 (n 509)  4 to 20: 0.311 (n 2655)  above 20: 0.186 (n 836)
+    fitted readout                        all: 0.175 (n 4000)  below 4: 0.237 (n 509)  4 to 20: 0.182 (n 2655)  above 20: 0.137 (n 836)
+    area shrunk to the average            all: 0.174 (n 4000)  below 4: 0.296 (n 509)  4 to 20: 0.188 (n 2655)  above 20: 0.099 (n 836)
+    the past average                      all: 0.548 (n 4000)  below 4: 0.915 (n 509)  4 to 20: 0.399 (n 2655)  above 20: 0.881 (n 836)
+    told the place (a limit)              all: 0.103 (n 4000)  below 4: 0.296 (n 509)  4 to 20: 0.112 (n 2655)  above 20: 0.054 (n 836)
+  T27 noise 0.05 mV
+    peak read at the soma                 all: 0.295 (n 4000)  below 4: 0.284 (n 1968)  4 to 20: 0.299 (n 1988)  above 20: 0.536 (n 44)
+    area read at the soma                 all: 0.281 (n 4000)  below 4: 0.430 (n 1968)  4 to 20: 0.205 (n 1988)  above 20: 0.272 (n 44)
+    shape lookup, right cell              all: 0.250 (n 4000)  below 4: 0.410 (n 1968)  4 to 20: 0.180 (n 1988)  above 20: 0.152 (n 44)
+    shape lookup, wrong cell              all: 0.253 (n 4000)  below 4: 0.398 (n 1968)  4 to 20: 0.180 (n 1988)  above 20: 0.120 (n 44)
+    shape lookup, wrong cell, no scale    all: 0.635 (n 4000)  below 4: 1.097 (n 1968)  4 to 20: 0.427 (n 1988)  above 20: 0.241 (n 44)
+    fitted readout                        all: 0.291 (n 4000)  below 4: 0.291 (n 1968)  4 to 20: 0.312 (n 1988)  above 20: 0.283 (n 44)
+    area shrunk to the average            all: 0.254 (n 4000)  below 4: 0.390 (n 1968)  4 to 20: 0.181 (n 1988)  above 20: 0.071 (n 44)
+    the past average                      all: 0.588 (n 4000)  below 4: 0.526 (n 1968)  4 to 20: 0.605 (n 1988)  above 20: 1.075 (n 44)
+    told the place (a limit)              all: 0.211 (n 4000)  below 4: 0.331 (n 1968)  4 to 20: 0.154 (n 1988)  above 20: 0.205 (n 44)
+  S27|0.0|area read at the soma - peak read at the soma: -0.088 [-0.099, -0.078]
+  S27|0.0|shape lookup, right cell - area read at the soma: -0.081 [-0.086, -0.075]
+  S27|0.0|shape lookup, wrong cell - area read at the soma: -0.072 [-0.081, -0.063]
+  S27|0.02|area read at the soma - peak read at the soma: -0.069 [-0.085, -0.052]
+  S27|0.02|shape lookup, right cell - area read at the soma: -0.069 [-0.078, -0.059]
+  S27|0.02|shape lookup, wrong cell - area read at the soma: -0.047 [-0.058, -0.036]
+  S27|0.05|area read at the soma - peak read at the soma: -0.025 [-0.042, -0.007]
+  S27|0.05|shape lookup, right cell - area read at the soma: -0.038 [-0.055, -0.021]
+  S27|0.05|shape lookup, wrong cell - area read at the soma: -0.038 [-0.067, -0.009]
+  T27|0.0|area read at the soma - peak read at the soma: -0.113 [-0.130, -0.095]
+  T27|0.0|shape lookup, right cell - area read at the soma: -0.101 [-0.105, -0.096]
+  T27|0.0|shape lookup, wrong cell - area read at the soma: -0.088 [-0.094, -0.082]
+  T27|0.02|area read at the soma - peak read at the soma: -0.073 [-0.085, -0.061]
+  T27|0.02|shape lookup, right cell - area read at the soma: -0.056 [-0.064, -0.049]
+  T27|0.02|shape lookup, wrong cell - area read at the soma: -0.056 [-0.063, -0.049]
+  T27|0.05|area read at the soma - peak read at the soma: -0.021 [-0.034, -0.008]
+  T27|0.05|shape lookup, right cell - area read at the soma: -0.025 [-0.040, -0.010]
+  T27|0.05|shape lookup, wrong cell - area read at the soma: -0.025 [-0.042, -0.007]
+exam 2 (T27, conductance inputs): delivered share {"0.2": {"median": 0.9806355743140662, "min": 0.9255845021580653}, "1.0": {"median": 0.9130675481567387, "min": 0.7116711343225632}, "5.0": {"median": 0.6816595617596574, "min": 0.3358934410743059}}
+  fitted on current past, area read at the soma: 0.2 nS 0.136, 1.0 nS 0.131, 5.0 nS 0.306
+  fitted on current past, area read at the soma, against delivered charge: 0.2 nS 0.118, 1.0 nS 0.118, 5.0 nS 0.118
+  fitted on current past, told the place (a limit): 0.2 nS 0.019, 1.0 nS 0.091, 5.0 nS 0.384
+  fitted on current past, told the place (a limit), against delivered charge: 0.2 nS 0.002, 1.0 nS 0.002, 5.0 nS 0.002
+  fitted on current past, peak read at the soma: 0.2 nS 0.272, 1.0 nS 0.326, 5.0 nS 0.481
+  fitted on conductance past, area read at the soma: 0.2 nS 0.108, 1.0 nS 0.163, 5.0 nS 0.199
+  fitted on conductance past, area read at the soma, against delivered charge: 0.2 nS 0.100, 1.0 nS 0.100, 5.0 nS 0.100
+  fitted on conductance past, told the place (a limit): 0.2 nS 0.044, 1.0 nS 0.040, 5.0 nS 0.320
+  fitted on conductance past, told the place (a limit), against delivered charge: 0.2 nS 0.063, 1.0 nS 0.063, 5.0 nS 0.063
+  fitted on conductance past, peak read at the soma: 0.2 nS 0.189, 1.0 nS 0.281, 5.0 nS 0.470

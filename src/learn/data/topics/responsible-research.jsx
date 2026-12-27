@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { LadderFigure, NoticeboardFigure, RecordFigure, TimelineFigure } from '../../components/lesson-labs/responsible-reading-flow/ResponsibleFigures.jsx';
+import { BiasPathFigure, ConsentPathFigure, FunnelFigure, JurisdictionFigure, LadderFigure, NoticeboardFigure, RecordFigure, TimelineFigure } from '../../components/lesson-labs/responsible-reading-flow/ResponsibleFigures.jsx';
 import { GoPlaneLab, RecordLab } from '../../components/lesson-labs/responsible-reading-flow/ResponsibleLabs.jsx';
 import { Table } from '../../components/lesson-labs/responsible-reading-flow/ResponsibleShared.jsx';
 import { cell, labRecords, meta } from '../responsible-results.js';
@@ -107,7 +107,9 @@ export default {
   ['FDA, Implanted BCI Devices guidance, USA (May 2021, nonbinding)', '“FDA supports the principles of the “3Rs,” to reduce, refine, and replace animal use in testing when feasible”; studies under Good Laboratory Practice, “21 CFR Part 58”', 'the regulation 21 CFR Part 58'],
 ]} />
 
-<Prose>Put the US and the UK rows side by side and read them carefully. The US Animal Welfare Act’s definition of an animal excludes rats and mice bred for research; other US rules, which we have not read (for example the PHS Policy), may cover them, so the row says nothing about whether such work is overseen in the US. In Great Britain the government’s guidance says that procedures using living animals need three Home Office licences. <strong>The same rat study meets different texts in different places</strong>, and what a page like this can honestly say is what each text it read says.</Prose>
+<JurisdictionFigure />
+
+<Prose>The drawing sends one rat study down each branch. Put the US and the UK branches side by side and read them carefully. The US Animal Welfare Act’s definition of an animal excludes rats and mice bred for research; other US rules, which we have not read (for example the PHS Policy), may cover them, so the row says nothing about whether such work is overseen in the US. In Great Britain the government’s guidance says that procedures using living animals need three Home Office licences. <strong>The same rat study meets different texts in different places</strong>, and what a page like this can honestly say is what each text it read says.</Prose>
 
 <Prose>One more text governs the last step, from animals to people. The Declaration of Helsinki, an ethics statement of the World Medical Association and not a law (75th General Assembly, Helsinki, October 2024) [source], asks in paragraph 21 that research involving people rest on “adequate laboratory and, as appropriate, animal experimentation”, and adds: “The welfare of animals used for research must be respected.” Paragraph 23 asks that the plan go to a research ethics committee for approval “before the research begins”.</Prose>
 
@@ -137,6 +139,10 @@ export default {
 <li>Some studies may report randomisation and blinding and carry the bias anyway: an <strong>empty tick</strong>. Half of them, or none [choice].</li>
 <li>The true effect is <strong>0</strong> (a useless treatment) or <strong>0.3 SMD</strong> (a real one) [choice].</li>
 </ul>
+
+<Prose>The drawing follows one simulated study from its animals to the record, and marks where each of these settings acts: the bias at allocation and at the reading, the publishing chance and registration after the report.</Prose>
+
+<BiasPathFigure />
 
 <Prose>One record, drawn with a dull-result publishing chance of one in ten and a design bias of 0.16:</Prose>
 
@@ -192,7 +198,11 @@ export default {
 
 <H3>{"Deeper: two corrections outside their condition here"}</H3>
 
-<Prose>The <strong>precision-effect test</strong> regresses each estimate on its standard error and reads the intercept as the effect of an infinitely precise study. It needs studies of clearly different sizes. Every study here has 5 to 10 animals per group, so the test is outside its condition, and we do not rank it: it said go {pair(A, 'precision_effect_published')} of the time. <strong>Trim and fill</strong> assumes that the missing studies are the mirror images of the most extreme published ones on a funnel; with studies of nearly equal size the funnel is a narrow column, and the method finds few to fill. Both are printed by the program, and neither should be judged from this record.</Prose>
+<Prose>The <strong>precision-effect test</strong> regresses each estimate on its standard error and reads the intercept as the effect of an infinitely precise study. It needs studies of clearly different sizes. Every study here has 5 to 10 animals per group, so the test is outside its condition, and we do not rank it: it said go {pair(A, 'precision_effect_published')} of the time. <strong>Trim and fill</strong> assumes that the missing studies are the mirror images of the most extreme published ones on a funnel; with studies of nearly equal size every study has almost the same standard error, the funnel shrinks to a narrow horizontal band, and the method finds few to fill. Both are printed by the program, and neither should be judged from this record.</Prose>
+
+<FunnelFigure />
+
+<Prose>In the sketch, the top funnel has points from the top to the bottom, so a line through them can be read where the error is zero, and its empty lower left can be mirrored. The bottom panel is this record: one narrow band, through which a line can tilt either way.</Prose>
 
 <H2>{"9. Human tissue and human data"}</H2>
 
@@ -203,6 +213,10 @@ export default {
 <li><strong>The Declaration of Helsinki</strong> (World Medical Association, an ethics statement, not a law; October 2024), paragraph 32: free and informed consent “for the collection, processing, storage” of identifiable data and biological material.</li>
 <li><strong>The Declaration of Taipei</strong> on health databases and biobanks (World Medical Association, an ethics statement, not a law; 2002, revised October 2016): “consent is only valid if the concerned individuals have been adequately informed about” what the store is for, its risks and how it is governed, among other things; an independent ethics committee approves the store and its uses, and “The committee must have the right to monitor on-going activities.”</li>
 </ul>
+
+<Prose>The drawing follows tissue and data from a patient to research, and puts each of the three texts at the step where it speaks.</Prose>
+
+<ConsentPathFigure />
 
 <Prose><strong>Brain organoids</strong>, small structures grown from human stem cells, are an open question, and this page treats them as one. The International Society for Stem Cell Research’s 2021 guidelines “included recommendations to address” work with “chimeras, organoids” among other things. Smirnova and colleagues (2023) ask questions such as “Is there a moral obligation to inform the donor” and “Could organoids experience pain and, if so, would they suffer”. We make no claim about whether any organoid is or could be conscious, and we have not read the US federal rule on research with human subjects.</Prose>
 

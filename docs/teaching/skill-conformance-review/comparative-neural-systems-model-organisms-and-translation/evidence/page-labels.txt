@@ -4,68 +4,29 @@ the full boat (20 times longer) | carriage rail | model hull, 1:20 | · paint: t
 Neurons in six nervous systems on a scale of powers of ten: worm, hermaphrodite, 302; fly, brain (2022 quote), about 100,000; zebrafish, adult, about 10 million; mouse, about 70 million; macaque, 6.4 billion; human, 86 billion.
 worm, hermaphrodite | 302 | fly, brain (2022 quote) | about 100,000 | zebrafish, adult | about 10 million | mouse | about 70 million | macaque | 6.4 billion | human | 86 billion | 10² | 10⁵ | 10⁸ | 10¹¹ | neurons (steps of 1,000 times)
 
+Six models, each drawn as a small icon with its count of neurons and what it is best for: worm (C. elegans), 302 or 385 : all wiring traced; fly, ~100,000 : wiring of a reflex; zebrafish, larva, 10 million : see-through larva; mouse, 70 million : cell-type tools; macaque, 6.4 billion : skilled arm use; human tissue, 86 billion : human cells.
+worm (C. elegans) | 302 or 385 · all wiring traced | fly | ~100,000 · wiring of a reflex | zebrafish, larva | 10 million · see-through larva | mouse | 70 million · cell-type tools | macaque | 6.4 billion · skilled arm use | human tissue | 86 billion · human cells
+
+Schematic, not to scale. The stretch reflex of a calf muscle in six parts, in the paper's order: 1 sensing in the muscle spindle, 2 nerve conduction up the sensory fibre to the spinal cord and back down the motor axon, 3 the synapse in the spinal cord, 4 the junction between nerve and muscle, 5 the muscle's electromechanical delay, 6 force generation. Parts 1 to 3 the device replaces: 3.05 milliseconds at 25 grams, 20.26 at 70 kilograms. Parts 4 to 6 it still waits for: 11.30 and 52.56 milliseconds. sensing: 0.60 and 0.60 milliseconds, the same at every size; conduction: 1.75 and 18.96 milliseconds, growing as M to the power 0.30; synapse: 0.70 and 0.70 milliseconds, the same at every size; junction: 0.90 and 0.90 milliseconds, the same at every size; muscle delay: 1.98 and 10.49 milliseconds, growing as M to the power 0.21; force: 8.42 and 41.17 milliseconds, growing as M to the power 0.20.
+spinal | cord | calf muscle | 1 spindle | 2 sensory fibre | 2 motor axon | 3 synapse | 4 junction | 5 | 6 | device | part | 25 g | 70 kg | power | device replaces | 3.05 | 20.26 | 1 sensing | 0.60 | 0.60 | 0 | 2 conduction | 1.75 | 18.96 | 0.30 | 3 synapse | 0.70 | 0.70 | 0 | still waits for | 11.30 | 52.56 | 4 junction | 0.90 | 0.90 | 0 | 5 muscle delay | 1.98 | 10.49 | 0.21 | 6 force | 8.42 | 41.17 | 0.20 | whole reflex (ms) | 14.35 | 72.82
+
 The fastest stretch reflex split into six parts, for two body masses. mouse-sized, 25 g: total 14.4 milliseconds, of which 3.1 in sensing, nerve conduction and the synapse. chosen, 446 kg: total 110.3 milliseconds, of which 34.3 in sensing, nerve conduction and the synapse.
 mouse-sized, 25 g: 14.4 ms | replaced: 3.1 ms | chosen, 446 kg: 110.3 ms | replaced: 34.3 ms | 0 | 50 | 100 | 150 | 200 | milliseconds
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Brain mass against number of neurons, both on scales of powers of ten. The rodent rule rises with exponent 1.54 and reaches 35 kilograms at 86 billion neurons. The primate rule rises with exponent 1.04 and reaches 1.5 kilograms at 86 billion neurons, where the human brain lies. Along the rodent rule a 1.5 kilogram brain holds 11.2 billion neurons.
 0.1 | 1 | 10 | 10 | 100 | neurons (billions) | upright scale: brain mass (kg)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 One made-up quantity set by lineage, measured in mouse + dog + macaque, species scatter 0.05. The person's true value and each rule's prediction: nearest in size ×2.52 high; nearest relative ×1.51 low; fixed exponent 0.25 ×3.26 high; average (no slope) ×1.28 low; one line ×2.10 high; line + primate step ×1.36 high.
 0.00 | 0.50 | 1.00 | mouse | macaque | dog | person | body mass, log scale | upright: log10 of the quantity
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Thirty quantities of the size kind, each fitted with a line through the mouse and the rat, drawn as how far the line is from the true rule, from the mouse to the person. The lines fan out widely at the person: the median line misses there by a factor of 1.59.
 ÷4 | ÷2 | 1 | ×2 | ×4 | mouse + rat | mouse | rat | dog | person | body mass (log scale)
 
 The same thirty quantities with a line through the mouse and the dog. At the person the median line misses by a factor of 1.06.
 ÷4 | ÷2 | 1 | ×2 | ×4 | mouse + dog | mouse | rat | dog | person | body mass (log scale)
+
+Schematic. Left, the mouse: measured in its body, and in a slice of its brain in a dish; the difference is the preparation shift. Right, the person: tissue removed in surgery is measured in a dish; the person's own body is the value wanted. A dashed arrow between the two bodies is the person's own departure from the mouse.
+mouse | person | in the body | in the body | own departure | slice | surgery | in a dish | in a dish | shift: measured | shift: assumed | the mouse’s
 
 Four values on an upright scale of the logarithm of a quantity. Left, the mouse: its value in the body and, higher, in a dish; the difference is the preparation shift. Right, the person: the value in a dish of human tissue, and lower, the dish value minus the mouse's shift, which lands close to the person's true value. The gap that remains is the part of the shift the mouse and the person do not share.
 log of the quantity | mouse | person | body | dish | shift | dish | minus the mouse’s shift | estimate | true value

@@ -18,6 +18,10 @@ over what time, and which kind of time that is;
 how long it lasted, or that this was not tested;
 in what: a dish, an animal or a person, with the conditions.
 
+The drawing below is one such measurement, the first row of the table that follows, with each part at its place: the two cells and the connection between them, the pairing of their spikes, and the recorded response before and after.
+
+Schematic of the first row of the table [source: Bi and Poo 1998, in a dish]. Each of the five parts has its place: what changed is the connection between the two cells; by how much is the growth of the recorded response (+48.4 ± 9.9%, standard error, 14 pairs); the 20 ms is how close the two spikes of the pairing had to be; the change was still there when read 20 to 30 min later; and the whole drawing is a dish, not a brain. The response is drawn to that ratio; its shape is ours.
+
 Nine published changes, each with its five parts [source]
 
 what changed
@@ -140,6 +144,10 @@ The axis is logarithmic: each step to the right is ten times longer. Neural Engi
 
 A device meets the nervous system at two places. At the sensing end it stands where a sense delivers its signals. At the acting end it stands where a muscle takes its command. Each end asks different things of the device.
 
+Schematic, not to scale. Signals run clockwise: from the receptors along many sensory fibres to the brain and spinal cord, then down a motor neuron and along its motor axon to the junction with the muscle fibres. A device (blue) meets the pathway at one of two places: beside the sensory fibres, the sensing end, or beside the motor axon, the acting end.
+
+Follow the drawing clockwise from the receptors. The sensing end is where the many sensory fibres leave the skin or eye; the acting end is where the motor axon reaches its junction with the muscle fibres. Each end’s demands are listed beside it and taken in turn below.
+
 Many channels. Johansson and Vallbo (1979) recorded 334 single touch-sensitive nerve fibres in the hands of conscious people, one fibre at a time, and estimated from counts of fibres how densely they end in the skin: as many as 241 per square centimetre at the fingertip and 58 in the palm [source, abstract; person]. The paper calls them units; they are single nerve fibres, not the sorted units of section 1.
 
 How many of those fibres one contact of a device reaches is a question for Electrical Neural Stimulation: Recruitment, Charge and Model Limits. This page states only how much there is to match.
@@ -191,11 +199,27 @@ First what this section does not have. The biology of the muscle on this page is
 
 One term is needed. A motor unit is one motor nerve cell together with the muscle fibres it drives. It has nothing to do with the sorted units of section 1. Force is built from motor units, so it comes in steps, and a command to a muscle is a graded thing: more units, or the same units driven faster.
 
+Schematic, no values: this page has no figure for a person’s muscle. Each motor unit is one motor neuron and the fibres its axon reaches, scattered among other units’ fibres. Force comes in steps as units join (drawn in proportion to the three and five fibres here; the order in which they join is drawn only as an example), and rises further when the same units are driven faster (the last rise).
+
+In the drawing, the three fibres of unit 1 and the five of unit 2 lie mixed through the muscle. The force below rises one step when unit 1 joins, a larger step when unit 2 joins, and again when both are driven faster.
+
 A slow command into something that moves. Mannard and Stein (1973) drove the nerve of a cat’s calf muscle with pulses at random times and measured the force. They report that the muscle’s response was “closely approximated” by a simple second-order system near critical damping, that it was “much less responsive” to the fast components of single spikes, and that a longer muscle or a higher rate of pulses gave “increased damping and lower natural frequency” [source, abstract; animal, anaesthetised]. In plain words: the muscle smooths its command, and how it smooths depends on its length and on how hard it is driven. The abstract gives no frequency in hertz, so we print none. The sensing end is fast and resets itself; the acting end is slow and shifts with use.
+
+Drawn, not measured: the abstract gives no frequency, so the curve’s time scale is ours [choice]. It shows only the kind of response the abstract reports, a second-order system near critical damping that is “much less responsive” to the fast parts of single spikes.
+
+The drawing shows what “smooths” means here: sharp pulses go in at the nerve, and a slow curve of force comes out.
 
 A good fit off line has to be checked in the loop. Krasoulis and colleagues (2019) trained a decoder from muscle signals to finger positions, scored how well it reproduced recorded movements, and then let 12 people use it to match postures. They report “a very weak, non-significant (p = 0.69, n = 12) negative correlation” between the two scores, and conclude that “it is not possible to predict the performance of real-time finger position control” from the score off line [source; person]. That conclusion is theirs. The paper names a correlation coefficient and a fitted line, without saying which coefficient, and prints no value in its text. If it is the ordinary one, p = 0.69 with twelve people corresponds to a correlation of about −.13, and a 95% interval from about −.65 to +.48 [ours]. So twelve people found no clear relation, and they cannot rule out a moderate one in either direction.
 
+The decoder (blue) is the same in both rows and was trained once. Off line it is judged against recordings; in the loop the person (amber) is part of the system and changes with use. The paper found “a very weak, non-significant” relation between the two scores (p = 0.69, n = 12) [source; person].
+
+In the drawing, the top row is the score off line and the bottom row the score in the loop. Only the bottom row has the person in it, and the arrow back from the hand: that loop is what a score off line cannot see.
+
 What the user has learned stays in the user. In the same study the decoder was trained once, before the control task; the text describes no later change to it. Scores rose all the same, and the authors put that down to the users changing how they used their muscles. Two more findings point the same way. When Avraham and colleagues took the disturbance away, their volunteers’ reaches stayed re-aimed: the after-effect was 0.94 of the late learning in the first block (interval as printed, 0.88 to 1.00) and 0.85 in the second (0.74 to 0.96) [source; person, 16 volunteers]. And when Ganguly and Carmena replaced a learned decoder with a newly trained one, performance dropped, and the animal “could rapidly resume accurate” control once the old decoder was put back [source; animal, two monkeys].
+
+Above, Ganguly and Carmena’s finding as a timeline, no values: the decoder (blue) is the device, the control (amber) the user’s [source; animal, two monkeys]. Below, Avraham and colleagues’ after-effect as a share of the late learning, with the intervals as printed (the line on each bar) [source; person, 16 volunteers].
+
+Read the top of the drawing from the left: the monkey’s control settles with the learned decoder, falls when a newly trained one is swapped in, and comes back when the old one returns. Below it, the volunteers’ correction outlasts the disturbance that caused it. In both, what was learned stayed with the user.
 
 The acting end against the four obligations [source], with what we do not have
 
@@ -232,6 +256,10 @@ Lengths are in key-widths. A letter is wrong when the thumb lands more than half
 p, the standing offset: where the thumb lands minus where it aimed. A new case, a cold hand, a sensor that has shifted. It walks slowly and now and then jumps.
 u, the user’s correction: how far the thumb now aims off on purpose.
 w, the device’s correction: how far the keyboard has moved its idea of the key’s centre.
+
+The first drawing lays the three numbers out along a row of keys. Start at the key centre: the thumb aims off it by u (amber), lands p further on, and the device has moved its idea of the centre by w (blue). What is left between the device’s centre and the thumb is the mismatch m, and the letter is right while m stays inside the tolerance. The second drawing is one trial of the loop that updates u and w.
+
+Lengths in key-widths, drawn with p = 0.8, u = 0.35 and w = 0.2 [choice], so m = p − u − w = 0.25: the thumb (amber dot) lands inside the tolerance around the device’s centre (blue bracket), and the letter is right. The user shortens m by moving the aim (u), the device by moving its centre (w); both read the same m.
 
 On each trial both sides see the same error e, which is the mismatch m=p−u−w plus noise with a standard deviation of σ
 trial
@@ -811,6 +839,13 @@ One table of policies
 
 The worked case again: offset 0.8, drift 0.05 a day, a change of +1.5 on day 11, allowance 2. Beside the two rivals stand the plain things. The top-up: the same daily block with the device left on, the mean error of the block added to what is there. The slow nudge: the device moves by 0.02 of the error on every trial. The detector: the device watches the mean of its last 20 errors (a window of 20 that we fixed and did not search; only the threshold was searched) and acts only when that mean passes ±0.25 key-widths, either with a fresh fit or by adding that mean in place. No policy sees p, u, the allowance or the day of the change. One arm does, the limit, which reads p and cancels it before every trial; no device can do that, and it is there to show how much is left to win.
 
+a calibration block with the device off: the user meets the whole mismatch
+a block with the device left on: the block’s mean error is added
+the slow nudge: a small move on every trial (ticks)
+When the detector fires is decided by the errors of each run; the one block on day 3 is only an example. In the worked case it fired 2.1 times in 20 days on average [ours].
+
+The drawing sets the policies side by side over four days. Where a block switches the device off (red), the user meets the whole mismatch for its 20 trials; the top-up’s block leaves the device on (blue); the slow nudge never stops and never blocks.
+
 Share of wrong letters in the worked case, 200 runs [ours]. Detector fires are counted over the 20 days
 
 policy
@@ -1204,15 +1239,15 @@ The description “a steady vibration is felt as a steady distance” stops once
 
 6. A figure without its parts
 
-Someone writes: “Synapses learn within 20 milliseconds.” Restore the five parts that this page gives for the figure. Then name the words of the sentence that do not survive them.
+Someone writes: “Connections strengthen in ten seconds and stay that way.” The figure behind it is the rabbit row of the table in section 1. Restore the five parts that the page gives for that row, as the drawing in section 1 does for the first row. Then name the words of the sentence that do not survive them.
 
 Hint
 
-Ask of “20 milliseconds” which kind of time it is, and of “synapses” which ones.
+Ask of “ten seconds” which kind of time of section 2 it is, of “stay that way” when the change was last looked at, and of “connections” what was actually measured.
 
 Solution
 
-What changed: the strength of a connection between two cells. By how much: +48.4 ± 9.9% (standard error, 14 pairs) for one order of the two spikes and −18.0 ± 3.2% (12 pairs) for the other. Over what time: the two spikes had to fall within 20 ms of each other; that is the window of the cause. How long it lasted: it was read 20 to 30 minutes later. In what: cells from rat embryos, 8 to 14 days in a dish, at room temperature; no change where the receiving cell was inhibitory. “Within 20 milliseconds” does not survive: the 20 ms is how close the spikes must be, not how long the change takes. “Synapses” does not survive: it was one kind of connection in a dish, and not the inhibitory ones. “Learn” is loose: a strength changed after spikes that an experimenter placed.
+What changed: the response of a population of cells after a train of pulses. By how much: the response came sooner in 57% of experiments and was larger in 40 to 43%, depending on the measure. Over what time: trains of 10 to 15 s, or of 3 to 4 s at a higher rate; that is how long the cause lasted, not how long the change took. How long it lasted: 30 min to 10 h. In what: a whole animal, rabbits anaesthetised with urethane, with the input driven through an electrode; the page read the abstract only. “In ten seconds” does not survive: the 10 to 15 s is the length of the train. “Stay that way” does not survive: the change lasted 30 min to 10 h, and the page gives no later reading. “Connections” is loose: a population response was measured, not one connection. And “strengthen” is too sure: the response was larger in only 40 to 43% of experiments.
 
 7. Code: a device that moves a fixed step
 

@@ -418,3 +418,78 @@ Not checked this round: 768 and 1280 widths (one call at 390/32 as asked).
 
 ## After round 2 (editor)
 Minor 1 applied: the four raw "ℓ_b" in prose (section 3, practice 2 hint and solution) now render as ℓ<sub>b</sub>. Minor 2 (optional number format) left. check_claims.py: 103 checks, 0 failed. Accepted.
+
+## Diagrams added (27 December 2026)
+Owner's request: drawings of the things the lesson explains, with the prose walking through them. All new drawings are in `GliaFigures.jsx` (original SVG, the lesson's own primitives and colours), each with a caption (`figcaption.glia-caption-note`) and an accessible description. No number, claim, source mark, result, practice or code output changed; one short walk-through sentence was added beside each drawing.
+- **TissueFigure** (§1, after the list of four cell kinds): neuron, three axons with myelin and nodes, an oligodendrocyte wrapping a stretch of each; astrocyte with its end-foot on a capillary, pericyte, blood flow; microglia beside an electrode shank; inset strip of a limb nerve with one Schwann cell per stretch. Amber tags: speed (m/s), share (%), heat (W/kg), count. Schematic, not to scale.
+- **MyelinFigure** (§2, after t_hop = L/v): Schwann-cell internodes with a cut-away showing the turns, bare nodes n and n+1 marked "rebuilt", dashed passive spread under the sheath, L with the table's 302.7 to 479 µm, "time per hop = L ÷ v"; cross-section with Dₐ, D and the sheath ratio drawn at the fibre model's 0.62 (review 0.6 to 0.7). The sheath-ratio sentence now points to it.
+- **FibreModelFigure** (extra, §2 before RatioFigure): our fibre model as a circuit: nodes as switches, wrapped stretches of 4 compartments (8 in a check), a capacitor for the node load × 1, 10, 40, L 329 against 479 to 1,000 µm, axon 2.6 µm, ratio 0.62.
+- **SphereSketch** inside SizeScaleFigure (§3, quick fix): sphere of radius a giving off P, conduction arrows (blue, like the conduction-only curve), blood in capillaries carrying heat (red, like blood only), dashed ring at ℓb (2.9 to 6.6 mm); a caption added below the plot. The paragraph after it now starts by naming the two routes.
+- **BarrierFigure** (§4, after the tight-seams paragraph): brain capillary cut across (endothelial cells, tight junctions, basement membrane, pericyte, end-feet); the wall from the side with the three routes (fat-soluble through the cells, between cells blocked at the seam, glucose by a carrier); a leaky body capillary for contrast.
+- **VesselFigure** (§4, before OnePassFigure): blood along one vessel at flow F, wall area S, shading and wall arrows falling with the concentration, the concentration curve from 1 to 1 − E, E = 1 − e^(−ΠS/F), drawn for the fat-soluble molecule at 10⁻⁴ cm/s and 200 cm²/g (E = 89%).
+- **ShankFigure** (extra, §4 after the vessel count): a shank's broad face (100 µm × 8 mm = 0.8 mm²) with vessels in every direction, crossings marked; 500 mm/mm³, 250 crossings per mm², about 200 on the face and 301 in all.
+- **LossPanelsFigure** (§5, after the dial paragraph, before the table and MechanismFigure): six top-down electrode views (day one and the five mechanisms) with the page's dials; 70 cells drawn at random with the page's loudness spread; filled audible, hollow too quiet, crosses lost; amber ring for a cell of average loudness (35.4 µm, 19.0 µm with weaker spikes or higher floor).
+Checks: check_claims.py 103 checks, 0 failed (no checker changed). Static-figure overlap scan (labels ≥ 12 px, no line or mark through a label, nothing outside its drawing or column) clean at 390/16, 390/32, 768/16, 768/32, 1280/16, 1280/32; the record's check_page.mjs at 390/32 also drove all 84 lab states with no new fault and no console error. Every new figure looked at in screenshots.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built alone with `build-one-lesson.mjs` (port 7762), page read in order, every new figure (Tissue, Myelin, FibreModel, the sphere sketch in SizeScale, Barrier, Vessel, Shank, LossPanels) looked at in screenshots at 390/32, 768/32 and 1280/16. `check_page.mjs` at those three sizes: opening state clean, 84 lab states with no new fault, 0 console errors. `git diff` of `glia-myelin.jsx`: additions only, plus the sheath-ratio pointer "(Dₐ ÷ D in the cross-section above)", the SizeScale paragraph's new first sentence, and the intended relink of the closing sentence of "Where our own description stops" to Action Potential Propagation. No number, source mark, result, practice or program output changed.
+
+Numbers asked about:
+- MyelinFigure caption: 479 ÷ 2.6 = 184, printed as "about 180 times" [ours]. Acceptable as a rounded order of size; both inputs are on the page (479 µm in the table and the fibre model; axon 2.6 µm in the model).
+- LossPanelsFigure reads `audible.worlds.alpha2.dial`, the same object as the page's dial paragraph: 37.4 µm, 85%, × 0.29, × 3.45, 0.155 all match. The ring radius 35.4 µm matches the page's "out to 35.4 µm". 19.0 µm is the same formula with × 0.29; it is equal for the higher floor because 1/3.45 = 0.29.
+- VesselFigure: E = 1 − e^(−ΠS/F) with 10⁻⁴ cm/s, 200 cm²/g and 0.533 mL/g/min gives 0.895, printed as 89%, with 0.11 left. Checked.
+- ShankFigure: 500, 250, 200 and 301 come from the same `B.vessels` values as the paragraph.
+
+`check_claims.py`, with text rendered from this build at 1280/16 (a scratch copy of the script pointed at it; the folder's `evidence/` text predates the diagrams): 103 checks, 1 failed. The failure is not from the diagrams. "limit" appears outside the allowed contexts, in "the inner limit of 5 µm" in the count-world paragraph. That sentence came in with commit 3021aad08, after `evidence/page-text.txt` was saved, so the committed evidence still passes. Fix: reword it (for example "the inner cut-off of 5 µm") or add the phrase to the checker's allowed list, then re-save `evidence/` from the current build. At 390/32 the tables render as stacked cards and the table-row checks fail on layout alone, so render the evidence at 1280.
+
+**Verdict: REQUIRED CHANGES**
+
+1. **BarrierFigure, the pericyte.** The caption says "the pericyte and the astrocytes' end-feet sit outside the basement membrane", and the cross-section draws the pericyte outside the basement-membrane ring. Pericytes are embedded in the vessel's basement membrane (it splits to enclose them); only the end-feet lie outside it. Fix: draw the pericyte inside the basement-membrane band. Change the caption to "the pericyte lies within the basement membrane, and the astrocytes' end-feet sit outside it". The page makes no sourced claim about this layering, so no prose changes.
+
+Optional: TissueFigure's screen-reader label says the astrocyte "reaches up towards the axons", but the drawn processes stop short of them. Either extend one process to an axon or drop the phrase.
+
+Still only in words, worth a drawing: the tissue response of section 5 over time, from the review's table. Microglia activated at once; migrating towards the implant by about 12 hours; an astrocyte shell 50 to 150 µm out and fewer neuron cell bodies within 50 µm at two weeks; more compact layers by 6 to 12 weeks. This would be an electrode with rings at those distances in four time panels, and Freire's unit counts (72, 39, 11) could sit beside it.
+
+## After the diagram review (27 December 2026, diagram author)
+- **Required 1 closed.** BarrierFigure now draws the basement membrane as a band (two rings) with the pericyte inside it and only the end-feet outside; the caption reads "the pericyte lies within the basement membrane, and the astrocytes' end-feet sit outside it". The leader lines point into the band.
+- **check_claims failure closed.** "the inner limit of 5 µm" reworded to "the inner cut-off of 5 µm" (§5). `evidence/page-text.txt`, `page-labels.txt` and `page-links.txt` re-saved from this build at 1280/16 with the record's check_page.mjs (text mode): 103 checks, 0 failed.
+- **Suggested drawing added: TissueResponseFigure** (§5, after the Freire paragraph, with one lead sentence). It shows four top-down electrode panels drawn from the review's table: at once (microglia active), about 12 hours (microglia move in), two weeks (an astrocyte shell 50 to 150 µm out, fewer neuron bodies drawn inside 50 µm), and 6 and 12 weeks (more compact). Freire's units per session sit beside them as bars (72, 39, 11 at 1, 3, 6 months). The caption says positions are ours and that the drawing does not claim the response caused the fall.
+- **Optional done.** TissueFigure's screen-reader label no longer says the astrocyte reaches the axons.
+- Checks on the final build: static-figure scan clean at 390/16, 390/32, 768/16, 768/32, 1280/16 and 1280/32. The record's check_page at 1280/16: opening state clean, 84 lab states with no new fault, no console errors. Barrier and TissueResponse looked at in screenshots.
+
+## Diagram review, second round (27 December 2026)
+
+Independent reviewer; did not draw these. Built with `build-one-lesson.mjs` on port 7763 (one build serving this lesson with plasticity, comparative and responsible-research). Looked at BarrierFigure, TissueResponseFigure and TissueFigure in screenshots at 390/32, 768/32 and 1280/16: everything fits the column, labels are legible, nothing is clipped, no console errors. `git diff` of `glia-myelin.jsx`: additions plus the intended rewordings already listed. No number, source mark, result, practice or program output changed.
+
+Required changes from the first round:
+- **Pericyte.** Closed in the drawing and the caption. The basement membrane is now a band, the pericyte sits inside it and the end-feet sit outside. The caption reads "the pericyte lies within the basement membrane, and the astrocytes' end-feet sit outside it". **Still open in the screen-reader label:** the Canvas `label` of BarrierFigure still says "the basement membrane around them; a pericyte on the outside; astrocyte end-feet covering almost all of it". That repeats the error the round was meant to fix.
+- **"inner cut-off".** Closed: §5 reads "the inner cut-off of 5 µm".
+- **TissueResponseFigure.** Checked. Its four panels follow the review's table: at once; about 12 hours; two weeks, with the astrocyte shell 50 to 150 µm out and fewer cell bodies drawn inside 50 µm; and 6 and 12 weeks, more compact. The bars are 72, 39 and 11 at 1, 3 and 6 months, the same as the Freire paragraph. The caption marks the positions as ours, quotes "more compact and localized", and says the drawing does not claim the response caused the fall. It is placed after the Freire paragraph, with a walk-through sentence. Small point: the × at the centre of each panel (the electrode) is not in the key. The aria label and caption name it, so this is optional.
+- **Optional (TissueFigure label).** Done.
+
+Regressions: none found.
+
+`check_claims.py` (a scratch copy pointed at text rendered from this build at 1280/16, details open; KaTeX and SVG text were not hidden): 103 checks, 0 failed. Against `evidence/page-text.txt`, the differences are of three kinds only: KaTeX duplicates, drawing text, and lab readouts (default state here, swept end state in the record's `check_page`).
+
+Still only in words: nothing the lesson explains at length.
+
+**Verdict: REQUIRED CHANGES**
+
+1. **BarrierFigure, the screen-reader label.** Change "the basement membrane around them; a pericyte on the outside; astrocyte end-feet covering almost all of it" to "the basement membrane around them, with a pericyte inside it; astrocyte end-feet outside it, covering almost all of it". No other change.
+
+## After the second diagram review (27 December 2026, diagram author)
+- **Required 1 closed.** BarrierFigure's screen-reader label now reads "the basement membrane around them, with a pericyte inside it; astrocyte end-feet outside it, covering almost all of it".
+- **Optional done.** TissueResponseFigure's key names the × as the electrode at the centre of each panel.
+- Checks on the final build: the record's check_page at 1280/16 shows the opening state clean, 84 lab states with no new fault and no console errors. evidence/page-*.txt were re-saved from it; check_claims.py gives 103 checks, 0 failed.
+
+## Diagram review, third round (27 December 2026)
+
+Independent reviewer; rechecked only the fixes listed above and looked for regressions. One `build-one-lesson.mjs` build served all four lessons on port 7763. Changed figures were looked at in screenshots at 390/32, 768/32 and 1280/16, with a bounding-box scan for clipping and overlap: clean at every size, no console errors.
+- BarrierFigure's screen-reader label now reads "with a pericyte inside it; astrocyte end-feet outside it". Confirmed in the labels rendered from the build.
+- TissueResponseFigure's key now lists "the electrode, at the centre of each panel". It fits at 390/32.
+- check_claims.py, on text rendered fresh at 1280/16 in the record's text mode: 103 checks, 0 failed. Against `evidence/page-text.txt`, only lab readouts differ (swept state there, default state here).
+- No regressions.
+
+**Verdict: ACCEPT**
+- Coherence fix (27 December 2026): Readiness now also sends the reader to Action Potential Propagation and Myelinated Axon Conduction for why short internodes conduct slowly (existing propagation link); the hop description in section 2 is unchanged. Evidence text re-saved at 1280/16; check_claims.py 103 checks, 0 failed; check_page at 1280/16 and 390/32: opening state clean, 84 lab states with no new fault, no console errors.

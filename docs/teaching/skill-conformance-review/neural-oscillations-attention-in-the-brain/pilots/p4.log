@@ -1,0 +1,10 @@
+rho 0.0 rhythm 0.0: share p<.05  shuffle 0.72  AR(1) surrogate 0.04  (100 experiments)
+rho 0.5 rhythm 0.0: share p<.05  shuffle 0.76  AR(1) surrogate 0.04  (100 experiments)
+rho 0.8 rhythm 0.0: share p<.05  shuffle 0.63  AR(1) surrogate 0.02  (100 experiments)
+rho 0.9 rhythm 0.0: share p<.05  shuffle 0.43  AR(1) surrogate 0.05  (100 experiments)
+rho 0.8 rhythm 0.25: share p<.05  shuffle 1.00  AR(1) surrogate 0.73  (100 experiments)
+rho 0.8 rhythm 0.5: share p<.05  shuffle 1.00  AR(1) surrogate 1.00  (100 experiments)
+
+real	2m54.824s
+user	0m0.305s
+sys	0m0.382s

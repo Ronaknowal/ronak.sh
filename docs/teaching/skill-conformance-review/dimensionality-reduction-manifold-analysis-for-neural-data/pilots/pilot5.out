@@ -1,0 +1,11 @@
+seed 1: raw: shrink 0.133 (axes with weight > 0: 32) best 7:0.142 shuffle 5:0.164 | sqrt: shrink 0.304 (axes with weight > 0: 5) best 7:0.130 shuffle 5:0.145
+seed 2: raw: shrink 0.125 (axes with weight > 0: 31) best 7:0.131 shuffle 4:0.183 | sqrt: shrink 0.206 (axes with weight > 0: 6) best 7:0.117 shuffle 4:0.144
+seed 3: raw: shrink 0.135 (axes with weight > 0: 30) best 7:0.141 shuffle 4:0.196 | sqrt: shrink 0.274 (axes with weight > 0: 4) best 7:0.126 shuffle 4:0.165
+seed 4: raw: shrink 0.128 (axes with weight > 0: 30) best 7:0.132 shuffle 4:0.185 | sqrt: shrink 0.213 (axes with weight > 0: 6) best 7:0.121 shuffle 4:0.151
+seed 5: raw: shrink 0.151 (axes with weight > 0: 30) best 7:0.163 shuffle 4:0.214 | sqrt: shrink 0.207 (axes with weight > 0: 5) best 6:0.146 shuffle 4:0.148
+seed 6: raw: shrink 0.146 (axes with weight > 0: 30) best 7:0.157 shuffle 4:0.209 | sqrt: shrink 0.246 (axes with weight > 0: 5) best 7:0.138 shuffle 4:0.163
+seed 7: raw: shrink 0.134 (axes with weight > 0: 30) best 7:0.151 shuffle 5:0.176 | sqrt: shrink 0.255 (axes with weight > 0: 5) best 7:0.135 shuffle 5:0.145
+seed 8: raw: shrink 0.146 (axes with weight > 0: 29) best 7:0.154 shuffle 4:0.188 | sqrt: shrink 0.225 (axes with weight > 0: 4) best 7:0.137 shuffle 4:0.148
+seed 9: raw: shrink 0.154 (axes with weight > 0: 30) best 7:0.161 shuffle 4:0.196 | sqrt: shrink 0.222 (axes with weight > 0: 5) best 7:0.141 shuffle 4:0.151
+seed 10: raw: shrink 0.129 (axes with weight > 0: 30) best 7:0.145 shuffle 5:0.167 | sqrt: shrink 0.263 (axes with weight > 0: 5) best 7:0.125 shuffle 5:0.134
+cpu 5.6 s

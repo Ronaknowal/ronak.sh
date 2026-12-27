@@ -1,0 +1,10 @@
+axon  0.25 um: wrapped 0.958 m/s, bare 0.68 m/s
+axon  0.50 um: wrapped 1.903 m/s, bare 0.962 m/s
+axon  1.00 um: wrapped 3.791 m/s, bare 1.36 m/s
+axon  2.00 um: wrapped 7.565 m/s, bare 1.924 m/s
+axon  5.00 um: wrapped 18.888 m/s, bare 3.042 m/s
+axon 10.00 um: wrapped 37.768 m/s, bare 4.302 m/s
+axon 20.00 um: wrapped 75.544 m/s, bare 6.083 m/s
+exponent of speed on diameter: wrapped 0.997, bare 0.500
+wrapping is faster above an axon of None um (in this model, 20 C, channels x25, node load x3)
+processor time 13.0 s

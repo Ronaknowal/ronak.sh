@@ -1,0 +1,13 @@
+fixed hidden layer fixed tau_syn 0.5 tau_m 2.5 lr 0.01 k_psi 1.0 3000 steps
+  world 3001: test accuracy 0.6860, hidden spikes per cell per trial 0.753
+  world 3002: test accuracy 0.7505, hidden spikes per cell per trial 1.208
+  world 3003: test accuracy 0.7025, hidden spikes per cell per trial 1.035
+  world 3004: test accuracy 0.6840, hidden spikes per cell per trial 1.207
+  world 3005: test accuracy 0.6940, hidden spikes per cell per trial 0.983
+  world 3006: test accuracy 0.6960, hidden spikes per cell per trial 0.837
+  world 3007: test accuracy 0.6795, hidden spikes per cell per trial 0.852
+  world 3008: test accuracy 0.6785, hidden spikes per cell per trial 1.122
+  world 3009: test accuracy 0.7685, hidden spikes per cell per trial 0.951
+  world 3010: test accuracy 0.7060, hidden spikes per cell per trial 0.999
+  at dt 0.5 ms: 0.5860 0.6780 0.6185 0.7115 0.6005 0.6330 0.6420 0.6910 0.6695 0.6975
+processor seconds 375.4

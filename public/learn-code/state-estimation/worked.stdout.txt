@@ -1,0 +1,26 @@
+1. prediction 1.0 (spread 2.0), reading 1.8 (spread 1.0)
+   gain K = 0.6667, corrected 1.5333, corrected spread 0.6667
+2. local level, push variance 0.1, reading variance 1.0
+   settled predicted spread 0.3702, settled gain 0.2702
+   gains of the first bins: 0.800 0.474 0.365 0.317 0.294 0.283 0.277 0.274
+   exponential smoother with weight 0.2702 against the filter, bins 50-399: largest gap 5.5e-15
+3. tick 0 readings 0.9 and 1.4
+   predicted angle 0.800 speed 0.000 (SD 0.548, 0.548)
+   gain for your reading on the angle 0.480, on the speed 0.000; for your friend's 0.120, 0.000
+   corrected angle 0.920 speed 0.000 (SD 0.346, 0.548)
+3. tick 1 readings 0.6 and 0.1
+   predicted angle 0.722 speed -0.525 (SD 0.480, 0.532)
+   gain for your reading on the angle 0.428, on the speed 0.150; for your friend's 0.107, 0.037
+   corrected angle 0.603 speed -0.566 (SD 0.327, 0.517)
+3. tick 2 readings hidden behind the pillar
+   predicted angle 0.151 speed -0.788 (SD 0.496, 0.475)
+   corrected angle 0.151 speed -0.788 (SD 0.496, 0.475)
+3. tick 3 readings -0.5 and -0.2
+   predicted angle -0.331 speed -0.704 (SD 0.598, 0.451)
+   gain for your reading on the angle 0.513, on the speed 0.022; for your friend's 0.128, 0.005
+   corrected angle -0.401 speed -0.707 (SD 0.358, 0.451)
+4. turn every 10 ticks: [C; CA] = [[1.0, 0.0], [0.7847, 0.5702]], rank 2
+4. turn every 40 ticks: [C; CA] = [[1.0, 0.0], [0.9581, 0.1517]], rank 2
+4. no turn: [C; CA] = [[1.0, 0.0], [0.99, 0.0]], rank 1
+5. model numbers {'A': 4, 'Q': 3, 'C': 60, 'd': 30, 'R': 30} = 127; 4 fixed only up to a change of hidden coordinates; 123 identifiable
+   window regression numbers: window 1: 930, window 2: 1830, window 4: 3630, window 8: 7230, window 16: 14430, window 32: 28830, window 64: 57630

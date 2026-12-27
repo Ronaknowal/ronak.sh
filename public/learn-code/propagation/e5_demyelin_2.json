@@ -1,0 +1,29 @@
+{
+ "part": 2,
+ "rows": [
+  {
+   "share": 1.0,
+   "warmest_conducting_C": 45.0
+  },
+  {
+   "share": 0.2,
+   "warmest_conducting_C": 44.31640625
+  },
+  {
+   "share": 0.1,
+   "warmest_conducting_C": 41.2890625
+  },
+  {
+   "share": 0.05,
+   "warmest_conducting_C": 36.9921875
+  },
+  {
+   "share": 0.03,
+   "warmest_conducting_C": 33.18359375
+  },
+  {
+   "share": 0.02,
+   "warmest_conducting_C": 29.86328125
+  }
+ ]
+}

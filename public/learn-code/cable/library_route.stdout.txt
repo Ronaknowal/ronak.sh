@@ -1,0 +1,4 @@
+solve_ivp: 1901 right-hand-side calls, 950 steps
+somatic peak, library   7.84224 mV at 10.775 ms after onset
+somatic peak, ours      7.84112 mV at 10.775 ms after onset
+largest difference      1.14e-03 mV

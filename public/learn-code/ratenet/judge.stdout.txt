@@ -1,0 +1,72 @@
+E-par: settled 16 of 16 (5 falls, 11 rises); sign right {'own': 14, 'outside': 15, 'weights_only': 5, 'hand': 11, 'carried': 13}
+  rms of dR_I (Hz): {"own": 0.2494, "outside": 0.1667, "weights_only": 2.0107, "hand": 3.6849, "carried": 0.5063, "no change": 0.4879}
+  steady rates, median |relative error| E, I: own [0.066  0.3685], outside [0.2147 0.1683], development mean [0.4107 0.1361]; own better in 2 of 16
+  L1 failed; L2 failed; L3 failed
+  checks: hand wrong on every settled fall True; weights-only wrong on every settled rise True
+  dV_EE 0.15 dV_IE 0.6 mu 19.0: dR_I +0.661 [+0.621, +0.700] settled | own +0.874 outside +0.627 weights -0.556 hand +3.455 carried +0.450 | Gamma_E 0.266 (mean only 0.262) | rates net 2.52 6.43 own 2.90 9.18 outside 1.74 5.44
+  dV_EE 0.15 dV_IE 0.6 mu 22.0: dR_I +0.364 [+0.350, +0.378] settled | own +0.606 outside +0.289 weights -0.556 hand +3.719 carried +0.450 | Gamma_E 0.390 (mean only 0.384) | rates net 5.46 8.33 own 5.55 11.26 outside 4.83 7.14
+  dV_EE 0.15 dV_IE 0.9 mu 19.0: dR_I +0.566 [+0.539, +0.594] settled | own +0.791 outside +0.569 weights -0.333 hand +3.515 carried +0.450 | Gamma_E 0.223 (mean only 0.219) | rates net 1.99 6.79 own 2.33 9.75 outside 1.39 5.62
+  dV_EE 0.15 dV_IE 0.9 mu 22.0: dR_I +0.376 [+0.341, +0.411] settled | own +0.561 outside +0.282 weights -0.333 hand +3.767 carried +0.450 | Gamma_E 0.318 (mean only 0.313) | rates net 4.01 8.77 own 4.19 11.98 outside 3.50 7.38
+  dV_EE 0.25 dV_IE 0.6 mu 19.0: dR_I +0.502 [+0.475, +0.528] settled | own +0.722 outside +0.523 weights -1.190 hand +3.505 carried +0.180 | Gamma_E 0.491 (mean only 0.477) | rates net 2.96 6.71 own 3.35 9.54 outside 2.01 5.58
+  dV_EE 0.25 dV_IE 0.6 mu 22.0: dR_I +0.148 [+0.128, +0.167] settled | own +0.363 outside +0.015 weights -1.190 hand +3.809 carried +0.180 | Gamma_E 0.716 (mean only 0.700) | rates net 6.64 9.10 own 6.63 12.09 outside 5.99 7.80
+  dV_EE 0.25 dV_IE 0.9 mu 19.0: dR_I +0.469 [+0.412, +0.525] settled | own +0.679 outside +0.490 weights -0.641 hand +3.552 carried +0.180 | Gamma_E 0.401 (mean only 0.389) | rates net 2.22 7.01 own 2.58 10.05 outside 1.54 5.74
+  dV_EE 0.25 dV_IE 0.9 mu 22.0: dR_I +0.191 [+0.142, +0.239] settled | own +0.405 outside +0.120 weights -0.641 hand +3.827 carried +0.180 | Gamma_E 0.569 (mean only 0.556) | rates net 4.57 9.34 own 4.71 12.60 outside 4.00 7.81
+  dV_EE 0.35 dV_IE 0.6 mu 19.0: dR_I +0.249 [+0.192, +0.307] settled | own +0.475 outside +0.352 weights -2.333 hand +3.577 carried -0.700 | Gamma_E 0.774 (mean only 0.745) | rates net 3.70 7.18 own 4.04 10.08 outside 2.43 5.81
+  dV_EE 0.35 dV_IE 0.6 mu 22.0: dR_I -0.303 [-0.343, -0.262] settled | own -0.045 outside -0.509 weights -2.333 hand +3.938 carried -0.700 | Gamma_E 1.119 (mean only 1.088) | rates net 8.63 10.43 own 8.35 13.42 outside 8.00 8.97
+  dV_EE 0.35 dV_IE 0.9 mu 19.0: dR_I +0.334 [+0.263, +0.406] settled | own +0.526 outside +0.383 weights -1.061 hand +3.600 carried -0.700 | Gamma_E 0.610 (mean only 0.586) | rates net 2.52 7.31 own 2.91 10.45 outside 1.73 5.90
+  dV_EE 0.35 dV_IE 0.9 mu 22.0: dR_I -0.077 [-0.118, -0.035] settled | own +0.188 outside -0.117 weights -1.061 hand +3.902 carried -0.700 | Gamma_E 0.862 (mean only 0.835) | rates net 5.33 10.13 own 5.42 13.44 outside 4.70 8.42
+  dV_EE 0.45 dV_IE 0.6 mu 19.0: dR_I -0.274 [-0.334, -0.214] settled | own +0.004 outside +0.018 weights -5.000 hand +3.690 carried -0.700 | Gamma_E 1.152 (mean only 1.103) | rates net 5.01 8.02 own 5.22 11.00 outside 3.19 6.22
+  dV_EE 0.45 dV_IE 0.6 mu 22.0: dR_I -1.309 [-1.383, -1.235] settled | own -0.852 outside -1.808 weights -5.000 hand +4.136 carried -0.700 | Gamma_E 1.640 (mean only 1.590) | rates net 12.64 13.18 own 11.55 15.86 outside 12.45 11.63
+  dV_EE 0.45 dV_IE 0.9 mu 19.0: dR_I +0.131 [+0.110, +0.152] settled | own +0.303 outside +0.226 weights -1.667 hand +3.663 carried -0.700 | Gamma_E 0.861 (mean only 0.821) | rates net 2.97 7.75 own 3.36 10.99 outside 2.00 6.12
+  dV_EE 0.45 dV_IE 0.9 mu 22.0: dR_I -0.415 [-0.489, -0.341] settled | own -0.128 outside -0.488 weights -1.667 hand +3.998 carried -0.700 | Gamma_E 1.207 (mean only 1.162) | rates net 6.42 11.27 own 6.42 14.61 outside 5.73 9.32
+E-osc dV_EE 0.35: model first unstable at None ms, network first oscillating at None ms -> ok
+  tau 4.0: max Re -302.5/s ring linear 51.2 Hz | net sd ratio [1.26 1.25] peak [26.5, 34.0] Hz
+  tau 8.0: max Re -150.0/s ring linear 43.6 Hz | net sd ratio [1.24 1.37] peak [28.0, 28.5] Hz
+  tau 10.0: max Re -119.5/s ring linear 40.1 Hz | net sd ratio [1.28 1.3 ] peak [26.5, 20.0] Hz
+  tau 14.0: max Re -84.7/s ring linear 35.0 Hz | net sd ratio [1.43 1.46] peak [19.5, 14.5] Hz
+  tau 20.0: max Re -58.5/s ring linear 30.0 Hz | net sd ratio [1.7  1.55] peak [15.5, 14.5] Hz
+  tau 28.0: max Re -41.1/s ring linear 25.7 Hz | net sd ratio [1.81 2.  ] peak [13.5, 13.5] Hz
+E-osc dV_EE 0.45: model first unstable at 14.0 ms, network first oscillating at 14.0 ms -> ok
+  tau 4.0: max Re -229.5/s ring linear 47.7 Hz | net sd ratio [1.59 1.52] peak [17.0, 24.0] Hz
+  tau 8.0: max Re -67.0/s ring linear 41.1 Hz | net sd ratio [1.94 1.94] peak [19.5, 24.0] Hz
+  tau 10.0: max Re -34.5/s ring linear 37.6 Hz | net sd ratio [2.53 2.56] peak [17.0, 16.0] Hz
+  tau 14.0: max Re +2.7/s oscillate linear 32.1 Hz | net sd ratio [4.1  4.41] peak [13.0, 13.0] Hz
+  tau 20.0: max Re +30.5/s oscillate linear 26.4 Hz | net sd ratio [6.85 7.5 ] peak [9.5, 9.0] Hz
+  tau 28.0: max Re +49.1/s oscillate linear 21.3 Hz | net sd ratio [10.41 10.14] peak [13.5, 13.5] Hz
+  L4 passed
+E-step sigma 2.5: up no lag 3.463 tau_m 4.783 fitted tau 4.5 (1.874); down no lag 1.762 tau_m 4.289 with up's tau 0.990
+E-step sigma 5.0: up no lag 2.107 tau_m 3.742 fitted tau 3.5 (1.098); down no lag 1.828 tau_m 3.596 with up's tau 1.020
+  L5 passed
+E-ring unevenness 0.0 noise 0.0: median |drift| at 10 s 0.00 deg; max 0.0
+E-ring unevenness 0.0 noise 0.05: median |drift| at 10 s 0.27 deg; max 1.1
+E-ring unevenness 0.0 noise 0.1: median |drift| at 10 s 1.63 deg; max 13.8
+E-ring unevenness 0.01 noise 0.0: median |drift| at 10 s 0.83 deg; max 3.6
+E-ring unevenness 0.01 noise 0.05: median |drift| at 10 s 0.88 deg; max 37.2
+E-ring unevenness 0.01 noise 0.1: median |drift| at 10 s 14.02 deg; max 58.1
+E-ring unevenness 0.02 noise 0.0: median |drift| at 10 s 1.66 deg; max 48.9
+E-ring unevenness 0.02 noise 0.05: median |drift| at 10 s 2.16 deg; max 67.9
+E-ring unevenness 0.02 noise 0.1: median |drift| at 10 s 22.23 deg; max 83.0
+E-ring unevenness 0.05 noise 0.0: median |drift| at 10 s 11.44 deg; max 80.5
+E-ring unevenness 0.05 noise 0.05: median |drift| at 10 s 18.42 deg; max 80.9
+E-ring unevenness 0.05 noise 0.1: median |drift| at 10 s 46.34 deg; max 86.6
+  rival (no recurrence): bump at 0.2 s is 0.0000 of its cue-end size
+  line attractor Gamma_E 0.9: tau_eff formula 200.00 ms, measured 199.99 ms
+  line attractor Gamma_E 0.98: tau_eff formula 1000.00 ms, measured 999.99 ms
+  line attractor Gamma_E 1.02: tau_eff formula -1000.00 ms, measured -1000.00 ms
+  L6 failed; line check passed
+L7 dV_EE 0.15: dR_I +0.633 (dt 0.1) +0.620 (dt 0.05); steady rates moved [0.0052 0.0066]
+L7 dV_EE 0.25: dR_I +0.522 (dt 0.1) +0.580 (dt 0.05); steady rates moved [0.0383 0.0037]
+L7 dV_EE 0.35: dR_I +0.270 (dt 0.1) +0.270 (dt 0.05); steady rates moved [0.0082 0.0042]
+L7 dV_EE 0.45: dR_I -0.285 (dt 0.1) -0.247 (dt 0.05); steady rates moved [0.0415 0.0074]
+  cells dt 0.1 mu 12.0: E sim 0.75 formula 0.87; I sim 1.39 formula 1.74
+  cells dt 0.1 mu 16.0: E sim 8.31 formula 8.91; I sim 15.96 formula 17.50
+  cells dt 0.1 mu 20.0: E sim 23.78 formula 24.58; I sim 44.66 formula 46.86
+  cells dt 0.1 mu 24.0: E sim 40.35 formula 41.44; I sim 73.85 formula 76.54
+  cells dt 0.05 mu 12.0: E sim 0.77 formula 0.87; I sim 1.44 formula 1.74
+  cells dt 0.05 mu 16.0: E sim 8.43 formula 8.91; I sim 16.43 formula 17.50
+  cells dt 0.05 mu 20.0: E sim 23.95 formula 24.58; I sim 45.13 formula 46.86
+  cells dt 0.05 mu 24.0: E sim 40.61 formula 41.44; I sim 74.58 formula 76.54
+  L7 passed
+E-bal x4 tau_syn_I 1.0: rates [4.5  5.06] weights-only [ 5. 10.] | ext 16.0 exc 3.9 inh 11.1 net 8.8 mV | CV 0.17912168815598878
+E-bal x16 tau_syn_I 1.0: rates [4.89 7.6 ] weights-only [ 5. 10.] | ext 32.0 exc 8.2 inh 32.1 net 8.1 mV | CV 0.7244216451980448
+E-bal x64 tau_syn_I 1.0: rates [ 5.27 13.07] weights-only [ 5. 10.] | ext 64.0 exc 15.4 inh 102.2 net -22.8 mV | CV 0.6934236576040903

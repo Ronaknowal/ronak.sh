@@ -1,0 +1,21 @@
+seed 1101, 1 mV on cell 0: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 1: rate 5.7025 Hz, list identical False
+seed 1101, 1 mV on cell 2: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 3: rate 5.5922 Hz, list identical False
+seed 1101, 1 mV on cell 4: rate 5.6272 Hz, list identical False
+seed 1101, 1 mV on cell 5: rate 5.6553 Hz, list identical False
+seed 1101, 1 mV on cell 6: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 7: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 8: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 9: rate 5.5928 Hz, list identical False
+seed 1101, 1 mV on cell 10: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 11: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 12: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 13: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 14: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 15: rate 5.5875 Hz, list identical False
+seed 1101, 1 mV on cell 16: rate 5.6089 Hz, list identical False
+seed 1101, 1 mV on cell 17: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 18: rate 5.6244 Hz, list identical True
+seed 1101, 1 mV on cell 19: rate 5.4817 Hz, list identical False
+processor s 32.0

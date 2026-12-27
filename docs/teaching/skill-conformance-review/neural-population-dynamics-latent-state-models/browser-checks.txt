@@ -1,0 +1,92 @@
+check_page.mjs on the built lesson (build-one-lesson.mjs, port 7753), Edge, one size per run, final build.
+Nothing is filtered: a shape on a label is a fault unless the label lies wholly inside the shape (its own box).
+
+== 390_32 ==
+390-32 root 32px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 511 px; drawing bottom to last control 105 px; drawing top to end of controls 616 px; drawing top to end of result 1218 px; window 844 px
+pd-forecast-lab: drawing 281 px; drawing bottom to last control 323 px; drawing top to end of controls 603 px; drawing top to end of result 1152 px; window 844 px
+pd-who-lab: drawing 487 px; drawing bottom to last control 238 px; drawing top to end of controls 726 px; drawing top to end of result 1435 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 511 px; drawing bottom to last control 105 px; drawing top to end of controls 616 px; drawing top to end of result 1218 px; window 844 px
+pd-forecast-lab: drawing 281 px; drawing bottom to last control 323 px; drawing top to end of controls 603 px; drawing top to end of result 1152 px; window 844 px
+pd-who-lab: drawing 487 px; drawing bottom to last control 238 px; drawing top to end of controls 726 px; drawing top to end of result 1435 px; window 844 px
+errors []
+
+== 768_32 ==
+768-32 root 32px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 802 px; drawing bottom to last control 121 px; drawing top to end of controls 923 px; drawing top to end of result 1259 px; window 844 px
+pd-forecast-lab: drawing 422 px; drawing bottom to last control 426 px; drawing top to end of controls 848 px; drawing top to end of result 1130 px; window 844 px
+pd-who-lab: drawing 782 px; drawing bottom to last control 289 px; drawing top to end of controls 1072 px; drawing top to end of result 1407 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 802 px; drawing bottom to last control 121 px; drawing top to end of controls 923 px; drawing top to end of result 1259 px; window 844 px
+pd-forecast-lab: drawing 422 px; drawing bottom to last control 426 px; drawing top to end of controls 848 px; drawing top to end of result 1130 px; window 844 px
+pd-who-lab: drawing 782 px; drawing bottom to last control 289 px; drawing top to end of controls 1072 px; drawing top to end of result 1407 px; window 844 px
+errors []
+
+== 1280_16 ==
+1280-16 root 16px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 262 px; drawing bottom to last control 102 px; drawing top to end of controls 364 px; drawing top to end of result 452 px; window 844 px
+pd-forecast-lab: drawing 274 px; drawing bottom to last control 175 px; drawing top to end of controls 448 px; drawing top to end of result 536 px; window 844 px
+pd-who-lab: drawing 256 px; drawing bottom to last control 134 px; drawing top to end of controls 390 px; drawing top to end of result 478 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 262 px; drawing bottom to last control 102 px; drawing top to end of controls 364 px; drawing top to end of result 452 px; window 844 px
+pd-forecast-lab: drawing 274 px; drawing bottom to last control 175 px; drawing top to end of controls 448 px; drawing top to end of result 536 px; window 844 px
+pd-who-lab: drawing 256 px; drawing bottom to last control 134 px; drawing top to end of controls 390 px; drawing top to end of result 478 px; window 844 px
+errors []
+
+== 1280_32 ==
+1280-32 root 32px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 422 px; drawing bottom to last control 121 px; drawing top to end of controls 543 px; drawing top to end of result 825 px; window 844 px
+pd-forecast-lab: drawing 422 px; drawing bottom to last control 426 px; drawing top to end of controls 848 px; drawing top to end of result 1130 px; window 844 px
+pd-who-lab: drawing 422 px; drawing bottom to last control 236 px; drawing top to end of controls 658 px; drawing top to end of result 994 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 422 px; drawing bottom to last control 121 px; drawing top to end of controls 543 px; drawing top to end of result 825 px; window 844 px
+pd-forecast-lab: drawing 422 px; drawing bottom to last control 426 px; drawing top to end of controls 848 px; drawing top to end of result 1130 px; window 844 px
+pd-who-lab: drawing 422 px; drawing bottom to last control 236 px; drawing top to end of controls 658 px; drawing top to end of result 994 px; window 844 px
+errors []
+
+== After the round-2 leftovers (final build): 390/32 and 1280/16 ==
+-- 390_32
+390-32 root 32px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 511 px; drawing bottom to last control 105 px; drawing top to end of controls 616 px; drawing top to end of result 1218 px; window 844 px
+pd-forecast-lab: drawing 281 px; drawing bottom to last control 323 px; drawing top to end of controls 603 px; drawing top to end of result 1152 px; window 844 px
+pd-who-lab: drawing 487 px; drawing bottom to last control 238 px; drawing top to end of controls 726 px; drawing top to end of result 1435 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 511 px; drawing bottom to last control 105 px; drawing top to end of controls 616 px; drawing top to end of result 1218 px; window 844 px
+pd-forecast-lab: drawing 281 px; drawing bottom to last control 323 px; drawing top to end of controls 603 px; drawing top to end of result 1152 px; window 844 px
+pd-who-lab: drawing 487 px; drawing bottom to last control 238 px; drawing top to end of controls 726 px; drawing top to end of result 1435 px; window 844 px
+errors []
+-- 1280_16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+pd-hidden-lab: drawing 262 px; drawing bottom to last control 102 px; drawing top to end of controls 364 px; drawing top to end of result 452 px; window 844 px
+pd-forecast-lab: drawing 274 px; drawing bottom to last control 175 px; drawing top to end of controls 448 px; drawing top to end of result 536 px; window 844 px
+pd-who-lab: drawing 256 px; drawing bottom to last control 134 px; drawing top to end of controls 390 px; drawing top to end of result 478 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+horizon slider by keyboard: 10 -> 9 -> 10
+lab states tried 73 new faults in them 0
+pd-hidden-lab: drawing 262 px; drawing bottom to last control 102 px; drawing top to end of controls 364 px; drawing top to end of result 452 px; window 844 px
+pd-forecast-lab: drawing 274 px; drawing bottom to last control 175 px; drawing top to end of controls 448 px; drawing top to end of result 536 px; window 844 px
+pd-who-lab: drawing 256 px; drawing bottom to last control 134 px; drawing top to end of controls 390 px; drawing top to end of result 478 px; window 844 px
+errors []

@@ -1,0 +1,18 @@
+axial resistance per um      0.3183 MOhm
+leak conductance per um      2.094 pS
+capacitance per um           56.549 fF
+R_m = 1/g_L                  30.0 kOhm cm^2
+tau_m S27                    27.00 ms
+tau_m S10                    10.00 ms
+tau_m T27                    27.00 ms
+lambda_m, 2.0 um, S27       1224.7 um
+lambda_m, 0.7 um, S27       724.6 um
+lambda_m, 1.0 um, S27       866.0 um
+lambda_m, 2.0 um, S10       745.4 um
+1200 um / lambda_m           0.980
+far end, infinite cable      0.375
+far end, sealed cable        0.658
+halving distance (infinite)  848.9 um
+lambda_m^2 / tau_m           55556 um^2/ms
+3/2 sums: trunk 2.828, two tips 1.171; equivalent diameter 1.111 um
+lambda_f at 100 Hz           420.5 um; d_lambda gives 29 compartments

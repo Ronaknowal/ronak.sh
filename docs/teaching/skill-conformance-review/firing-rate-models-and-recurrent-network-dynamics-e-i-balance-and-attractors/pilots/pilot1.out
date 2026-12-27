@@ -1,0 +1,12 @@
+isolated cells: mu, sim E, formula E, sim I, formula I
+12 0.73 0.87 1.38 1.74
+16 8.29 8.91 16.1 17.5
+18 15.55 16.3 29.63 31.58
+20 23.66 24.58 44.62 46.86
+24 40.41 41.44 73.84 76.54
+recurrent run cpu s 3.1
+sim rates 14.3 16.09
+rate model, external noise only [np.float64(7.71), np.float64(10.68)]
+rate model, with recurrent variance [np.float64(14.22), np.float64(19.01)]
+mean E current onto E cells 11.65 mean I current 13.06
+E pop rate per 1ms bin: mean 14.3 sd 12.87

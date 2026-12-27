@@ -1,0 +1,591 @@
+A comedian closes every show at a small club with the same joke, told the same way. One night the laugh runs 2 s, the next night 9 s. The bar’s till says that on nights with more drinks sold the laugh runs longer, and the chatter before the joke says so too. Is the difference from night to night just noise? Do the drinks make the laugh? And if the comedian tries a new delivery, should the room be “subtracted” first?
+
+In the drawing, the joke travels from the stage to every table, and each table’s laugh is measured in seconds. Over the tables hangs the room’s mood, drawn dashed because nobody measures it. The mood reaches the laughs and the bar’s till alike, so the till and the laughs rise together on lively nights although neither causes the other.
+
+A recording has the same three questions. A mouse on a wheel sees the same grating hundreds of times while cameras film its pupil and its face. A cell in visual cortex fires 2 spikes on one showing and 9 on another. The face camera predicts part of that difference. Is the variation noise? Does the movement drive the cell? And should behaviour be regressed out before conditions are compared?
+
+Nothing on this page is about a real animal, a real device or a real patient. The club and the mouse are simulations whose rules are printed on the page. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation. Simulated numbers are never called measured, and a share from a paper never stands in the same sentence as a share of ours.
+
+In brief, with our simulated numbers [ours] and settings we chose [choice]. Much of a cell’s variation to an unchanged grating is shared with other cells and follows states the animal is in. The simplest rival without any camera, the other recorded cells on the same trial, predicted more of it than everything the cameras read (pupil, running and face motion together) from 10 cells on, in our world where part of the shared state is unseen and the cameras read arousal with reliability .5; and from 20 cells on in the same world with no unseen state. With 5 cells the cameras were ahead in both. At 80 cells, with the unseen state, the other cells predicted a median .489 of the single-trial variation, the cameras .207, the pupil alone .116, and two means split by running .091, while the most that any reading could predict was .636. A reading that predicts a cell is not a cause: three wirings gave the same correlation of .50, and only setting the face separated them. Regressing out a reading taken before the grating left the grating’s effect where it was; regressing out the lick the task asks for after the grating took about half of a real effect away (.540 instead of 1) and, for a cell driven only by the lick, gave the grating a false negative effect (−.439). The plain difference of trial means, with gratings chosen by a coin, answered “does the grating change this cell?” correctly in every case. And two unrelated slow signals passed the ordinary test of a correlation in 36.2% to 84.0% of pairs (time constants of 5 to 100 bins), where a shift test and a comparison across sessions stayed near 5%. The plainest check of all needs no model: set the variable and look.
+
+1. The same grating, a different response
+
+Start with the experiment itself. The drawing shows the layout that this page simulates and that many laboratories use: a head-fixed mouse runs or rests on a wheel, a screen shows a grating, one camera films the pupil, another films the face, and a microscope above visual cortex records the activity of many cells at once. Every stream runs on one clock.
+
+Walk through it by its labels. Light from the screen reaches the eye (dashed arrow). The pupil camera and the face camera point at the eye and the snout; the wheel records running; the microscope images cells under a window in the skull (blue dots). Below the rig, the streams share one clock. The dashed amber line is arousal, a state of the animal that the simulation keeps and no instrument measures. The solid lines are what is measured: whether the mouse ran on each trial, the pupil, the face motion and one cell’s spike count in the second after each grating. The pupil, the running and the face rise and fall with arousal, each in its own noisy way. The cell does too.
+
+Each trial has an order in time that matters for everything below. The pupil and the face can be read in the second before the grating, when nothing about the grating has happened yet; the spikes are counted while the grating is on; in the task of section 5 the mouse licks afterwards.
+
+Shaded: the second before the grating, where the pupil and the face are read; nothing that happens there can be caused by the grating, because a coin chose the grating afterwards. The dashed bar is the lick the task asks for: it comes after the grating, and the grating can cause it.
+
+Now the count itself. Spike Trains, Local Field Potentials & Neural Population Activity describes spikes as events and counts them in a window Δt; here Δt = 1 s [choice]. If a cell fired as a Poisson process at a fixed rate, the variance of its count would equal its mean (a Fano factor of 1). This program draws one simulated recording, prints the counts of one cell to grating A and then asks how much of the variation each reading predicts; section 3 explains the readings.
+
+python
+one_recording.py
+Copy
+Download
+"""One simulated recording: how much of each cell's trial-to-trial variation can a reading predict?
+
+80 cells, 600 trials, one of two gratings on every trial. The shares are held out: the trials are cut
+into five contiguous blocks, each block is predicted from a fit on the other four. Every setting is a
+choice of ours (world.py); run 1 of the final runs uses this seed.
+    OMP_NUM_THREADS=1 python one_recording.py
+"""
+import numpy as np
+
+import world as W
+from f1_readings import arms_for
+
+rng = np.random.default_rng(20101)
+w = W.recording(rng, trials=600, cells=80, q_inner=0.25)
+counts, grating = w['counts'], w['grating']
+
+cell = 0
+on_a = counts[grating == 0, cell]
+print(f"cell 0, grating A, {len(on_a)} showings: counts from {on_a.min():.0f} to {on_a.max():.0f} spikes, "
+      f"mean {on_a.mean():.2f}, variance {on_a.var(ddof=1):.2f}")
+print(f"variance / mean (the Fano factor of a 1 s count): {on_a.var(ddof=1) / on_a.mean():.2f}; "
+      "Poisson spiking alone gives 1")
+print()
+print("held-out share of single-trial variation explained, 80 cells pooled:")
+for name, predictor in arms_for(w).items():
+    share, _ = W.held_out_share(counts, grating, predictor)
+    print(f"  {name:22s} {share:6.3f}")
+
+text
+one_recording.stdout.txt
+Copy
+Download
+cell 0, grating A, 298 showings: counts from 0 to 10 spikes, mean 2.04, variance 3.34
+variance / mean (the Fano factor of a 1 s count): 1.64; Poisson spiking alone gives 1
+
+held-out share of single-trial variation explained, 80 cells pooled:
+  running split           0.087
+  pupil                   0.106
+  camera readings         0.198
+  population total        0.220
+  peer reading            0.503
+  camera + peers          0.502
+  linear on true states   0.461
+  limit                   0.624
+
+
+The variance is larger than the mean: something beyond the spiking dice changes the count from trial to trial. Split the variance of the count K for one grating ξ into two parts. With K̄ the expected count given the grating and every hidden state,
+
+Var(K∣ξ)=Var(
+K
+ˉ
+∣ξ)+E[
+K
+ˉ
+∣ξ]
+
+for Poisson spiking around K̄. The first part is the most that any reading of the states could predict; we call its share of the total the limit. It reads the simulation’s own record, so no experiment can reach it; it marks a ceiling, not a rival. The second part is the spiking dice: no reading predicts it.
+
+2. Where shared variation comes from: states and their readings
+
+An internal state is anything that changes the response to the same stimulus and is not the stimulus. It has to be defined by how it is measured. A reading of a state is a measured stream taken as a sign of it: pupil diameter, running speed, motion of the face, licking, a task score. The reading is not the state. Arousal, the state, is a variable of a model; the pupil is a measurement made at a time, in a unit, with its own noise and lag.
+
+hidden state (dashed)
+measured reading
+recorded cells
+
+The drawing shows the picture that the rest of the page tests. Three hidden states, dashed, sit at the top: arousal sends arrows to the pupil, running, the face and the cells; movement to the face and the cells; the inner state only to the cells, so no camera sees it. The grating enters the cells from below. A recording sees a correlation between face and cells, the dotted line, without any arrow between them.
+
+Each part of this picture has been reported in real recordings. Running: in mouse visual cortex, comparing standing still with running, “most neurons showed more than a doubling of visually-evoked firing rate”, “without changes in spontaneous firing or stimulus selectivity” [source: Niell and Stryker 2010, abstract; awake head-fixed mice, layer 2/3, drifting gratings]. Arousal and movement: recording over 10,000 neurons in mouse visual cortex, Stringer and colleagues report that spontaneous activity encodes “a high-dimensional latent state, which is partially related to the mouse’s ongoing behavior” [source: Stringer et al. 2019, preprint abstract]. Movement during a task: in mice performing a task, “Cortex-wide activity was dominated by movements, especially uninstructed movements” [source: Musall et al. 2019, preprint abstract].
+
+Attention is an internal state of the same kind, with a reading that is a task rather than a camera. Buffalo, Fries, Landman, Liang and Desimone (2009) recorded cells in V1, V2 and V4 of two rhesus monkeys while the monkey attended to one of two drifting gratings and reported a colour change in that one; which grating to attend to was set by two instruction trials at the start of each block, so that “the different attention conditions were physically identical”. Sustained attentional effects appeared in “73% (n = 85), 44% (n = 41), and 26% (n = 35)” of cells in V4, V2 and V1, and the median attention index corresponded to “an overall increase in firing rate with attention of 23%, 19%, and 5%” [source: Buffalo et al. 2009, running text]. The stimulus did not change; the state did. How attention relates to rhythms in the brain belongs to Neural Oscillations & Attention in the Brain.
+
+How does a state act on a cell? The simplest model that matches “more spikes, same selectivity” is a gain: the state multiplies the whole response.
+
+Rates in Hz, chosen to illustrate. Arousal multiplies the whole response: the cell still prefers A by the same ratio, it is only louder.
+
+In the drawing, the same cell answers gratings A and B on a calm trial and an aroused one. Both bars grow by the same factor, so the cell prefers A by the same ratio; only its loudness changed. Our simulation writes this on the log scale. Cell i on trial t has expected count
+
+K
+ˉ
+i,t
+	​
+
+=R
+i
+	​
+
+(ξ
+t
+	​
+
+)G
+i,t
+	​
+
+,G
+i,t
+	​
+
+=exp(
+j
+∑
+	​
+
+q
+i,j
+	​
+
+χ
+j,t
+	​
+
+),
+
+where Ri(ξ) is the cell’s rate to grating ξ, χj,t are the hidden states (χarousal, χmove, χinner) and qi,j is how strongly cell i follows state j. The couplings differ from cell to cell and can have either sign [choice]: some cells grow louder with arousal, others quieter. Neural Population Coding & Tuning Curves calls a gain shared by every cell “mist”; that is the special case of this model in which every cell has the same coupling to one state, so that Gi,t is the same for all i. That lesson asks what a shared gain does to a decoder; this one asks where it comes from and what readings can see of it.
+
+3. How much each reading predicts
+
+The simulated recording has 600 trials of 4 s [choice], one of two gratings chosen by a coin on each. Arousal changes slowly from trial to trial, the movement faster, the inner state in between; the pupil reads arousal with reliability .5 (half of its variance is arousal) [choice]; running is on when arousal and chance are high (about 30% of trials); eight components of face motion mix movement with noise, as principal components of a face video would (PCA & Dimensionality Reduction). Every setting is in world.py.
+
+Before the table, look at one cell. The lab stacks its counts to grating A, one bar per showing. Sort the stack by each reading and watch whether the long bars gather at the bottom.
+
+Sort trials by
+trial order
+pupil
+running
+face motion
+other cells
+hidden arousal
+Cells recorded
+5
+20
+80
+320
+
+Sorted by other cells (predicted from 320 cells, held out): the third of trials lowest on it averages 1.00 spikes, the highest third 3.08; on these 120 trials the reading's squared correlation with the count is .317. Over 20 simulated worlds at 320 cells, the peer reading arm explained a median .568 of single-trial variation, held out.
+
+One row per showing of grating A, bar length = spikes in the 1 s window. The bottom of the stack holds the trials highest on the chosen reading.
+
+Sorted by trial order the bars look like dice. This cell barely sorts by running or by hidden arousal itself: its own coupling to arousal is small. Sorted by face motion the long bars gather a little towards the bottom. Sorted by the pupil they gather towards the top: this cell happens to fire less when the pupil is large, because couplings can have either sign. Sorted by the other cells’ prediction the long bars gather clearly at the bottom, and more so with more cells recorded. That is the section’s result in one cell, and its warning too: one cell’s link to one reading can be weak or reversed while the population’s shared state still predicts it. To make it a measurement, each reading predicts the single-trial deviation of every cell from its grating’s mean, on trials it was not fitted on.
+
+The arms, all on the same trials: the trial average (each grating’s mean, nothing else; it explains 0 by definition, the no-model rival); the running split (two means per grating, running and still: the counted rule); the pupil; the camera readings (pupil, running and the eight face components together); the population total (the summed count of the other cells, one slope per cell); the peer reading (all other cells, the rival that needs no camera); camera readings and peers together; and two limits that read the simulation’s record, a straight-line fit on the true states and the true expected count. Fits use ridge regression (Linear & Logistic Regression, Regularization (L1, L2, Elastic Net, Dropout)), with one penalty strength per arm and fold chosen on held-back training trials. The test trials are five contiguous blocks, not trials picked at random: slow states make neighbouring trials alike, and a random split would let a test trial’s neighbours sit in the training set (section 6 shows how much slow series can fool a test).
+
+The drawing shows the two ways of holding out trials. The amber dashed line at the top is a slow state wandering through the session (the simulated arousal of one recording, 10 trials per cell of the strips). In the contiguous blocks strip, the test trials (amber) form one block; the training trials around it are mostly far away in time, at other levels of the slow state, and only the two block edges touch. In the random trials strip, test trials picked at random (with a fixed seed) nearly all have training trials right beside them (red outlines), at almost the same level of the slow state. A model fitted on those neighbours can predict a test trial from the state alone, so a random split rewards it for tracking time, not for reading the cell. Every share in this lesson is held out the first way.
+
+Held-out share of single-trial variation explained, median of 20 simulated worlds; pupil reliability .5; inner coupling .25 (part of the shared state unseen) and 0 (nothing unseen) side by side [ours]
+cells recorded	running split (.25 | 0)	pupil (.25 | 0)	camera readings (.25 | 0)	peer reading (.25 | 0)	peers minus cameras, 95% t interval (.25 | 0)	limit (.25 | 0)
+5	.093 | .139	.131 | .178	.198 | .264	.164 | .154	−.043 ± .034 (settled) | −.076 ± .038 (settled)	.617 | .549
+10	.102 | .132	.131 | .174	.221 | .279	.303 | .265	+.087 ± .037 (settled) | +.006 ± .027 (not settled)	.621 | .494
+20	.091 | .107	.113 | .144	.213 | .270	.396 | .355	+.187 ± .032 (settled) | +.065 ± .031 (settled)	.604 | .500
+40	.112 | .133	.133 | .180	.224 | .298	.478 | .426	+.246 ± .030 (settled) | +.108 ± .023 (settled)	.649 | .546
+80	.091 | .124	.116 | .159	.207 | .285	.489 | .403	+.291 ± .031 (settled) | +.149 ± .023 (settled)	.636 | .511
+320	.106 | .136	.125 | .166	.228 | .289	.568 | .495	+.345 ± .019 (settled) | +.208 ± .024 (settled)	.656 | .569
+
+The 95% t interval is the mean difference over the 20 worlds plus or minus 2.09 standard errors (Hypothesis Testing & Confidence Intervals); “settled” means it excludes 0. Read across the rows. With the unseen state (coupling .25), the peer reading leads the cameras with an interval clear of zero from 10 cells on; with nothing unseen (coupling 0), from 20 cells on. With 5 cells the cameras lead in both worlds (−.043 ± .034 and −.076 ± .038, peers minus cameras). The cameras’ share hardly moves with the number of cells (.198 to .228 with the unseen state, .264 to .298 without), because it is a reading of the animal, not of the population. The peer reading grows with every cell added, because each cell is one more noisy copy of the states the cells share, including the one no camera sees. Removing the unseen state lowers the limit, narrows the peers’ lead and moves the crossing from 10 to 20 cells: part of the peers’ win is the unseen state we put in.
+
+camera readings
+added by the other cells
+rest of the limit (dashed outline)
+the spiking dice (solid grey)
+
+Medians over 20 simulated worlds. In each pair the left bar has the unseen inner state (coupling .25), the right bar has none (coupling 0). Up: share of the single-trial variation of a count.
+
+The bars show the same table as parts of one whole. Each bar is a cell’s variation: the white part is what the camera readings predict, the blue part what the other cells add on top, the dashed part the rest of the limit that no reading here reached, and the dark part the spiking dice. The blue part grows to the right; the white part stays.
+
+Three more things the runs showed [ours]. The pupil’s share follows its reliability: at 80 cells, .042 at reliability .2, .116 at .5 and .193 at .8, while the peer reading did not change (.489, .489, .489). The population total, one summed column, was a weak rival: a median .029 at 80 cells, from −.048 to .387 across worlds; the couplings have both signs, so a plain sum can cancel, but we did not test why it varied so much. Adding the cameras to the peers added at most .053 from 10 cells up (with the unseen state), and .111 at 5 cells, where the peers are few.
+
+Real recordings show the same shape, measured differently, so the numbers are not comparable with ours. In mouse V1, Stringer and colleagues report that 16 dimensions of face motion “predict 31% of the reliable spontaneous variance”, and that running, pupil and whisking together accounted for “11% ± 1% SE of the total variance” of 128 components of population activity [source: Stringer et al. 2019, preprint]. Predicting single neurons from their peers, “The peak predictability of 20.2% ± 1.7% of variance explained is obtained when predicting from 256 peer PCs”, average single-neuron variance in two-photon imaging of V1 [source: same, Figure S8 caption]. During a task, in widefield imaging (n = 22 sessions), uninstructed movements predicted cvR²Uninstructed = 38.3 ± 0.9% of variance against cvR²Task = 17.6 ± 0.6% for task variables (cross-validated R², typeset from the preprint’s text) [source: Musall et al. 2019, preprint].
+
+So what is the variation? Not each cell’s own dice alone: a large part is shared, and readings of the animal predict a part of the shared part. What would an engineer do differently? Record the population and the behaviour together. If the goal is only to account for shared variation (to clean a measurement, say), the other cells did it best here once there were a few dozen; if the goal is to say what the shared variation is, the behaviour readings are needed, and they still only correlate with it. Which brings the second question.
+
+4. A correlate is not a cause
+
+The face camera predicts the cell. Does the face drive the cell? Three wirings can produce the same correlation:
+
+The dashed circle is arousal. In all three the face and the cell correlate by .50 in our simulation; only the arrows differ.
+
+Read the rows of the drawing. In A, arousal (the dashed circle) sends one arrow to the face and one to the cell, and nothing passes between face and cell. In B, arousal moves the face and the movement itself drives the cell (for instance through the senses that report the movement). In C, arousal drives the cell and the cell drives the movement. Two Gaussian variables with a given correlation can be made by any of the three: their joint distribution alone cannot tell them apart. Causal Inference & Do-Calculus calls such graphs indistinguishable by observation and names the way out: intervene. Here the intervention is to set the face (the experimenter moves it at random times, for example with a puff of air) and see whether the cell follows; in C, silencing the cell would stop the movement it drives.
+
+We simulated the three wirings in bins of 100 ms, 20,000 bins per run, with each wiring’s weight set so that face and cell correlate by .50 [ours; a demonstration, by construction]. A common habit is to read the direction from timing: if the cell follows the face by a few bins, the face must drive the cell. The lab shows the correlation, the correlogram (the correlation at each lag) and what happens when the face is set.
+
+Wiring
+A: common cause
+B: face drives cell
+C: cell drives face
+Experiment
+observe
+set the face
+
+Wiring C, the path through the arrow takes 5 bins. Observed, face and cell correlate by .505 in the drawn run, and the observed correlogram peaks at 0 bins (neither leads); over 20 runs the peak lay at −2 to 0 bins. With the face set at random, the slope of the cell on the set face was −.043 to .044 over the 20 runs: setting the face does not move the cell.
+
+Left: cell against face, 200 bins of the drawn run (values beyond ±4 at the edge). Right: correlation of face and cell when the cell is shifted by each lag; amber circle, the peak. The lag is a property of the filters built into this simulation.
+
+Over 20 runs of each wiring [ours], the observed correlation lay between .485 and .510. The peak of the correlogram sat at +2 to +4 bins in A, 0 to +1 in B and −2 to 0 in C. So the cell “followed” the face more clearly in A, where the face does nothing to the cell, than in B, where it does: in A the cell integrates arousal over 5 bins while the camera sees it at once. Make the camera’s path the slower one and A looks like C (camera 5 bins slower: −4 to −2 bins). The lag follows the slower path, a property of the filters we built in, shown by simulation (at a slower path of 5 or 10 bins in all 20 runs; at 2 bins in 18 and 17 of 20, the peak falling on 0 in the rest); about tissue it says only that a lag cannot name the arrow. Setting the face separated the wirings: the slope of the cell on the set face was −.054 to .050 in A and C and .416 to .450 in B. Silencing the cell in C lowered the face’s variance from 1.823 to 1.001.
+
+Adjusting for a reading of the common cause is the observational repair, and it is only as good as the reading. Suppose running has no effect on a cell but both follow arousal, and the pupil reads arousal with reliability rel.
+
+In the drawing, arousal drives the pupil (thick arrow: the reading), running and the cell; the dashed line with a question mark is the arrow from running to the cell that an analysis would test, and here it does not exist. Regress the cell on running and the pupil together. If running correlates c with arousal and arousal adds γ to the cell per unit, running’s coefficient is
+
+γc
+1−c
+2
+rel
+1−rel
+	​
+
+,
+
+instead of γc without the pupil and 0 with a perfect reading (linear, Gaussian, the pupil’s noise independent of everything). At c = .45 and γ = 1 the simulated coefficient [ours, mean of 20 runs of 20,000 samples] was .373 at reliability .2 (formula .375), .248 at reliability .5 (formula .250), .105 at reliability .8 (formula .107). A pupil that reads arousal with reliability .5 leaves .556 of the false effect in place. Jonas and Kording (2017) ran familiar analyses on a microprocessor whose wiring is known: removing single transistors found “186 transistors which resulted in loss of function for a single game”, which invites a name like “Donkey Kong transistor”, yet such transistors “implement simple functions, like full adders” [source]. A link between an element and a behaviour can be real and still not mean what it seems.
+
+5. Regressing out behaviour: when it helps, hides or invents
+
+Now the third question. Analyses often regress out behaviour: fit the cell on a reading and keep the residual, the part the reading did not predict, then compare conditions on the residual (or, nearly the same, put the reading into the regression beside the condition).
+
+Points drawn to illustrate, not from a run. The line is fitted on training trials; the blue gaps are the residuals that the next step compares between grating and blank.
+
+In the drawing, each blue dot is a trial: the cell’s count against a reading. The white line is the fitted straight line, and each short blue stroke from a dot to the line is that trial’s residual. Regressing out keeps the strokes and throws the line away. Whether that is right depends on when the reading was taken and on what causes it. Take a task: on each trial a coin chooses a grating or a blank; the pupil is read in the second before; the task asks the mouse to lick after a grating, and an aroused mouse licks more, also after a blank. The lick is caused by two things, the grating and arousal.
+
+Grid: 100,000 simulated trials of the task. Each corner gives its share of all trials and the mean arousal of its trials, in units of arousal’s SD; brighter amber means more aroused. Inside the outlined lick column, the blank trials are the aroused ones.
+
+Read the drawing from the top. The grating and arousal both send arrows into the lick; the lick-only cell follows the lick, and arousal reaches the cell too (dashed). Below, the grid sorts simulated trials by grating or blank and by lick or none, and shades each corner by the mean arousal of its trials. Inside the outlined lick column, the blank trials are the most aroused ones. Comparing grating with blank within lick trials, which is what regressing out the lick does, therefore compares calmer grating trials with aroused blank trials. A variable caused by two others is a collider (Causal Inference & Do-Calculus); holding it fixed links its causes even when they were independent. The program fits the lick-only cell both ways, with statsmodels and by hand.
+
+python
+regress_out.py
+Copy
+Download
+"""Regressing out a lick, with statsmodels (the ordinary library route) and by hand.
+
+2,000 trials; a coin chooses grating or blank; arousal (hidden) is read by the pupil before the
+grating; the task asks for a lick after the grating. The cell follows only the lick and arousal:
+    y = lick + 0.5 arousal + noise
+Every setting is a choice of ours. Seed 20301 is run 1 of the final runs.
+    OMP_NUM_THREADS=1 python regress_out.py
+"""
+import numpy as np
+import statsmodels.api as sm
+
+from f3_regress_out import trials
+
+rng = np.random.default_rng(20301)
+d = trials(rng, 'lick-only')
+x, y, lick, pupil = d['x'], d['y'], d['lick'], d['pupil']
+
+plain = y[x == 1].mean() - y[x == 0].mean()
+print(f"plain difference of trial means (grating minus blank): {plain:+.3f}")
+
+for name, cols in [('grating + pupil', [x, pupil]), ('grating + lick', [x, lick])]:
+    fit = sm.OLS(y, sm.add_constant(np.column_stack(cols))).fit()
+    lo, hi = fit.conf_int()[1]
+    print(f"{name:16s} grating coefficient {fit.params[1]:+.3f}  (95% interval {lo:+.3f} to {hi:+.3f})")
+
+# the same coefficient by hand: least squares on [1, grating, lick]
+X = np.column_stack([np.ones_like(y), x, lick])
+b = np.linalg.solve(X.T @ X, X.T @ y)
+print(f"by hand, grating + lick: {b[1]:+.3f}")
+
+# why it turns negative: among trials WITH a lick, blanks are the aroused ones
+for g, name in [(1, 'grating'), (0, 'blank  ')]:
+    sel = (x == g) & (lick == 1)
+    print(f"trials with a lick after a {name}: {sel.sum():4d}, mean pupil {pupil[sel].mean():+.2f}")
+
+text
+regress_out.stdout.txt
+Copy
+Download
+plain difference of trial means (grating minus blank): +0.653
+grating + pupil  grating coefficient +0.662  (95% interval +0.563 to +0.762)
+grating + lick   grating coefficient -0.411  (95% interval -0.545 to -0.278)
+by hand, grating + lick: -0.411
+trials with a lick after a grating:  788, mean pupil +0.14
+trials with a lick after a blank  :   98, mean pupil +0.88
+
+
+The pupil before the grating left the plain difference in place; the lick turned it negative, and the last two lines show why. We ran four cells, 20 runs of 2,000 trials each [ours]: a lick-only cell (lick plus arousal), a grating cell (grating plus arousal), a decision cell that responds to the grating and itself drives the lick, and a grating cell that also follows an uninstructed movement which the grating does not cause.
+
+Cell
+lick-only
+grating
+decision
+grating + uninstructed
+Regressed out
+nothing
+pupil, before
+uninstructed movement
+lick
+pupil + lick
+
+With the pupil + lick reading in the regression, the uninstructed cell's grating coefficient has median .751 over 20 runs (their mean .744, 95% t interval of that mean .705 to .783). The grating's true direct effect is 1.000 and its total effect (all paths) 1.000 (exact: no path through the lick). Shares with grating and lick as regressors: total .155, unique to the grating .019, unique to the lick .028, shared .109.
+
+Dots: the 20 runs (2,000 trials each), red when the median is more than .1 from both the direct and the total effect. Ticks: the true effects, from the rules that made the data.
+
+The grating’s coefficient, median of 20 runs, by what is regressed out; true direct and total effects from the generating rules [ours]
+cell	true direct, total (lick-only total estimated from 10⁶ trials)	nothing (plain difference)	pupil, before the grating	uninstructed movement	lick	pupil + lick
+lick-only	0, .700	.708	.693	.707	−.439	−.242
+grating	1.000, 1.000	1.002	.999	1.001	.540	.761
+decision	1.000, 1.000	1.029	1.021	1.029	.507	.537
+grating + uninstructed	1.000, 1.000	1.025	1.023	1.018	.566	.751
+
+Read the columns. Nothing regressed out, the plain difference of trial means, gave each cell’s total effect within .05 (.708, 1.002, 1.029, 1.025 against .700, 1.000, 1.000, 1.000): the coin made grating and blank trials alike in everything else, so the simplest comparison is right. The pupil before the grating left the medians within .05 of the plain difference and narrowed the spread over runs to below .95 of the plain difference’s in 3 of 4 cells (ratios .784, .943, .892, .968, in the table’s order). The uninstructed movement, not caused by the grating, gave 1.018 against a true 1 for the cell that follows it, with a spread of .043 instead of .065. The lick went wrong in every cell: it took about half of the grating cell’s real effect (.540), invented a negative effect for the lick-only cell (median −.439; mean of the 20 runs −.439, 95% t interval of that mean −.472 to −.407), and halved the decision cell’s (.507), whose lick is its own consequence. Adding the pupil to the lick repaired part of it, as section 4’s formula leads one to expect for a noisy reading. Regressing out in two steps (fit on the lick, then compare the residuals) was worse still for the grating cell (.269).
+
+Grating cell, medians of 20 runs (2,000 trials each), held-out shares; scale 0 to .25. The parts are medians taken one by one, so they add to .201, not exactly .200. The dotted lines mark where the grating’s bar and the lick’s bar overlap: that overlap is the shared part.
+
+Shares tell the same story in another currency, and the drawing shows how they fit together. Musall and colleagues measure each group of regressors by its unique share: the drop in held-out share when that group is removed (they shuffle it in time; refitting without it gave the same values here to within .002). In the drawing, the top bar is the share the grating alone predicts for the grating cell (.164), the middle bar what the lick alone predicts (.179), and the bottom bar what both together predict (.200). The two single bars overlap between the dotted lines: that overlap is the shared part (.143), which either regressor can explain on its own. What is left of each bar outside the overlap is its unique part: .023 for the grating and .035 for the lick. The grating and the lick come together, and the shared part belongs to neither. For the decision cell, the lick’s unique share (.404) was 11 times the grating’s (.036), although the grating drives the cell and the cell drives the lick. A unique share says how much a group adds to the others, not what causes the cell. Musall and colleagues report the split in widefield imaging (n = 22 sessions): instructed movements predicted cvR²Instructed = 17.3 ± 0.6%, and uninstructed movements had a “5-fold higher unique contribution”, ΔR²Uninstructed = 17.8 ± 0.6% (typeset from the preprint’s text) [source: Musall et al. 2019, preprint].
+
+The rule that follows: regress out a reading taken before the stimulus, or one the stimulus does not cause; report the total, the unique and the shared share, not one number; and when a movement the stimulus causes matters, change the design (a delay before the response is allowed, trials without the movement) rather than the regression. How to read such designs as causal graphs, with controls, is the subject of Causal Neural Inference, Confounding and Perturbation Evidence.
+
+6. Slow drifts and correlations that mean nothing
+
+Every regression so far treated trials as separate draws. States are slow, and so are many recorded signals: a cell’s rate drifts as the electrode settles, the pupil drifts as the session goes on. Two unrelated slow series wander together for a while by chance, and the ordinary test of a correlation, which counts every bin as independent, mistakes that for a relation. Such results are called “nonsense correlations”, a name Harris (2020) credits to the statistician Yule, in a preprint that compares tests for neural data.
+
+One simulated pair with a time constant of 20 bins (unrelated by construction), correlation −.224. Middle: size of the correlation, |r|, at every offset; the shift test asks how many offsets reach the unshifted value (amber). Bottom: rows are cell sessions, columns behaviour sessions; the diagonal (amber) pairs each session with itself.
+
+The drawing has three rows. At the top, a cell and a pupil series, made independently, drift slowly. In the middle, the shift test: the pupil series is slid against the cell by every offset from −250 to +250 bins and the size of the correlation is drawn at each; the amber stroke is the unshifted value, and the test asks whether it stands out among the shifted ones. Harris writes that it asks “whether neural activity predicts simultaneous behavior better than behavior taken from a different part of the experiment”. At the bottom, session permutation: correlations between the cell of each of six sessions and the pupil of each session; a real relation should be stronger on the amber diagonal, where each session meets itself, and the test needs “at least 5 sessions (since 5! = 120)” [source: Harris 2020, preprint]. How wrong is the ordinary test? This program compares it with a one-line rule.
+
+python
+drift_rule.py
+Copy
+Download
+"""Two unrelated slow signals: the ordinary test against the slow-drift hand rule.
+
+Each pair: two independent series of 1,000 bins whose value carries over by exp(-1/tau) per bin.
+The ordinary test (scipy.stats.pearsonr) treats the 1,000 bins as independent. The hand rule says it
+calls an unrelated pair significant at about 2 Phi(-1.96 sqrt(tanh(1/tau))), whatever the length.
+400 pairs per time constant; settings ours.
+    OMP_NUM_THREADS=1 python drift_rule.py
+"""
+import numpy as np
+from scipy import stats
+from scipy.signal import lfilter
+
+rng = np.random.default_rng(7)
+n, pairs = 1000, 400
+
+
+def slow(tau):
+    carry = np.exp(-1 / tau)
+    e = rng.standard_normal(n)
+    out = lfilter([np.sqrt(1 - carry ** 2)], [1, -carry], e[1:], zi=[carry * e[0]])[0]
+    return np.concatenate([[e[0]], out])
+
+
+print(" tau (bins)   n_eff   hand rule   simulated")
+for tau in [3, 10, 50]:
+    hits = sum(stats.pearsonr(slow(tau), slow(tau))[1] < 0.05 for _ in range(pairs))
+    rule = 2 * stats.norm.cdf(-1.96 * np.sqrt(np.tanh(1 / tau)))
+    print(f"{tau:8d} {n * np.tanh(1 / tau):9.1f} {rule:10.3f} {hits / pairs:11.3f}")
+
+text
+drift_rule.stdout.txt
+Copy
+Download
+ tau (bins)   n_eff   hand rule   simulated
+       3     321.5      0.266       0.292
+      10      99.7      0.536       0.560
+      50      20.0      0.782       0.787
+
+
+The rule is the slow-drift hand rule. For two independent stationary series whose values carry over by e−1/τ per bin (τ, the time constant, in bins), the sample correlation varies as if there were only
+
+n
+eff
+	​
+
+=ntanh(
+2
+1
+	​
+
+(
+τ
+K
+	​
+
+1
+	​
+
++
+τ
+B
+	​
+
+1
+	​
+
+))
+
+independent bins; for equal time constants this is n tanh(1/τ). So the ordinary test calls an unrelated pair significant at about 2Φ(−1.96√tanh(1/τ)), whatever the length of the recording (for n much larger than τ). Here τK is the cell’s time constant, τB the behaviour’s, and Φ the standard normal distribution function.
+
+Deeper: where the rule comes from. Skippable; section 7 does not need it.
+
+For independent zero-mean series x and y of length n, the variance of their sample correlation is approximately (1/n) Σk ρx(k) ρy(k), summed over all lags k (Bartlett’s formula). With ρx(k) = e−|k|/τK and ρy(k) = e−|k|/τB, write a = e−1/τK − 1/τB; the sum is 1 + 2a/(1 − a) = (1 + a)/(1 − a). Independent bins would give 1/n, so neff = n(1 − a)/(1 + a) = n tanh(½(1/τK + 1/τB)). The ordinary test’s statistic is then too large by √(n/neff), and it passes ±1.96 in 2Φ(−1.96 √(neff/n)) of pairs. Conditions: stationary series with this exponential carry-over, and n much larger than τ. Trends break the first condition, which is why the tests below also include series that fall over every session.
+
+End of the deeper part.
+
+The lab draws pairs of unrelated series at five time constants. Each pair shows its correlation, the ordinary test’s p and the shift test’s curve; the readout gives the rates over 1,000 pairs.
+
+Time constant (bins)
+0
+2
+5
+20
+100
+Pair
+1
+2
+3
+4
+5
+
+Pair 5 at a time constant of 100 bins: correlation −.106; the ordinary test gives p < .001, the shift test p = .962. The two series were made independently, so any “significant” call is false. Over 1,000 such pairs the ordinary test called 84.0% significant and the shift test 5.1%; the slow-drift hand rule predicts 84.5% for the ordinary test.
+
+Bottom: |r| at every offset of the shift test (every fifth offset drawn); its p is the share of offsets whose |r| reaches the unshifted value.
+
+We ran four tests on 1,000 sets of six sessions per row [ours]: the ordinary test; the effective-count correction (the ordinary test with neff from carry-overs fitted to each series); the shift test; and session permutation over all 720 pairings of six sessions. Seven rows are unrelated by construction, so every “significant” call there is false; the last row has a real relation, so there a call is a hit.
+
+Share of pairs called significant at the 5% line, 1,000 sets per row; series of 1,000 bins [ours]
+pair of series	ordinary test	hand rule (ordinary test)	effective-count correction	shift test	session permutation
+unrelated, no carry-over	5.2%	—	5.2%	4.5%	3.8%
+unrelated, time constant 2 bins	15.0%	18.3%	2.9%	4.5%	5.7%
+unrelated, 5 bins	36.2%	38.4%	5.6%	5.1%	6.3%
+unrelated, 20 bins	66.5%	66.1%	5.6%	5.5%	5.9%
+unrelated, 100 bins	84.0%	84.5%	4.1%	5.1%	5.4%
+unrelated, both fall over every session (20 bins)	93.9%	—	36.0%	6.1%	4.0%
+unrelated, both wander (random walks)	91.9%	—	3.4%	5.0%	4.6%
+related (correlation .2, 20 bins)	86.3%	—	26.9%	19.2%	91.8%
+
+The ordinary test was wrong in 15.0% of unrelated pairs at a time constant of 2 bins and in 84.0% at 100, and the hand rule tracked it within .033. The effective-count correction held for stationary series and failed when both series fell over every session (36.0%): there the clock is a common cause, and the correction assumes stationary series. The shift test and session permutation stayed between 3.8% and 6.3% in every unrelated row, the trend and the random walks included. This test slides one series against one other and judges a single correlation; Dimensionality Reduction & Manifold Analysis for Neural Data slides every one of many cells by its own offset and judges a held-out gain, and there drifting series did beat the slid copies; which difference matters was not studied. Harris reports that the linear shift test “produced approximately double the rate of false positives than should occur” in his simulations [source: Harris 2020, preprint]; it did not in ours, with these series, and we did not study which conditions differ. With a real relation, session permutation found it in 91.8% of sets and the shift test in 19.2%. Session permutation needs the experiment repeated at least five times under the same conditions. Neuroscience Experimental Design, Pseudoreplication and Statistical Power makes the same point about units: a time bin is not an independent sample any more than a cell of one rat is.
+
+7. What an engineer does with this
+
+A device that reads cells, a decoder or a closed-loop trigger or a marker of a condition, reads the states too. The page gives four habits, each tied to a result above.
+
+Record the states’ readings and the population. Pupil, running and face cost little beside a recording; with them, a change in the signal can be checked against a change in the animal. With a few dozen cells, the other cells accounted for shared variation better than the cameras did here (section 3).
+Regress out only what came before the stimulus or is not caused by it, and report total, unique and shared shares (section 5). For “does the stimulus change the cell?”, the plain difference of trial means with a randomized stimulus is the answer.
+Test correlations between slow signals against shifted or other-session pairings (section 6; for a structure found across many cells at once, slid copies were not enough in Dimensionality Reduction & Manifold Analysis for Neural Data), and hold out contiguous blocks or whole sessions, never random trials.
+Say what was measured, what was predicted and what was set. “The face predicts the cell” is a correlation; “setting the face moves the cell” is an intervention (section 4).
+Each question, the rival that answers it, and what our runs showed [ours]
+question	simplest rival	what the runs showed	what it cannot settle
+how much of a cell’s variation is shared?	the trial average (0) and the running split	cameras .207, other cells .489, limit .636 at 80 cells with an unseen state; other cells lead from 10 cells (20 with nothing unseen); cameras lead at 5	what the shared state is
+does the face drive the cell?	set the face and look	same correlation in three wirings; set-face slope −.054 to .050 (A, C) against .416 to .450 (B)	anything, without the intervention; the lag follows the slower filter (not always at 2 bins)
+does the grating change the cell?	the plain difference of trial means	right in all four cells; the lick regressed out gave .540 and −.439	which path the effect takes
+are two slow signals related?	session permutation, the shift test	ordinary test false in 36.2% to 84.0% (5 to 100 bins); the two tests near 5%	a cause shared by every session
+
+And the check that needs no model at all: set the variable and look. A neural marker that predicts a behaviour is a hypothesis about a cause until someone moves one of them.
+
+8. What the final runs were held to
+
+Before the final runs we wrote down what each part had to show. Seeds are in the programs (part Fk uses 20000 + 100k + run); every number above is read from the saved runs; the finals used 3.9 processor minutes. No arm, seed or setting was changed after a final number was read.
+
+Success lines fixed before the final runs, and what came out [ours]
+line	what it asked	result
+1	at 80 cells (unseen state), peers minus cameras above 0 with an interval clear of 0	held (+.291 ± .031)
+2	at 5 cells, cameras at least level with peers in median	held (peers minus cameras −.043 ± .034 and −.076 ± .038)
+3	with nothing unseen, at 80 cells, the cameras reach at least .7 of the straight-line fit on the true states	held (.714; at the other cell counts .672, .684, .673, .695, .695)
+4	at 80 cells, every arm’s median within .03 between 600 and 1,200 trials	failed in 1: population total (.032)
+5	the three main wirings correlate between .48 and .52 in all 60 runs (a check)	held (.485 to .510; with the lag variants .474 to .511)
+6	in wiring A, the lag follows the slower path in at least 19 of 20 runs at every time constant of 2 bins or more (a property of the built-in filters)	failed in 2: cell 2 bins slower (18 of 20, 95% interval .699 to .972); camera 2 bins slower (17 of 20, 95% interval .640 to .948); held in the other 4
+7	setting the face: slope within ±.05 of 0 in A and C, above .9 in B, in every run (a check)	failed: A and C −.054 to .050 (with A’s lag variants −.068 to .053); B .416 to .450, clear of 0 but below the .9 written down
+8	the plain difference within ±.05 of the total effect, every cell	held
+9	grating cell, lick regressed out: median below .70	held (.540)
+10	lick-only cell, lick in the regression: median below 0 with an interval clear of 0	held (−.439)
+11	pupil before the grating: median within ±.05 of the plain difference and spread below .95 of it, every cell	failed in 1: grating + uninstructed (spread ratio .968)
+12	uninstructed movement regressed out: within ±.05 of the true effect	held (1.018)
+
+12 of 17 rows shown. Show all
+
+Lines 5 and 13 check our arithmetic. Line 6 failed at the shortest time constant only: with a filter of 2 bins on the slower path the peak fell on lag 0 instead in 2 and 3 of 20 runs (cell 2 bins slower; camera 2 bins slower); we did not study why. Line 7 failed twice over: A’s slope reached just beyond ±.05 in at least one run, and the threshold for B had been written from a pilot whose weights were later set to the common correlation of .50; B’s slope is clearly positive in every run, which is all section 4 uses. Line 4 failed for the population total only, the arm that varied most between worlds. Line 11 failed in the cell that follows the uninstructed movement, where the pupil narrowed the spread by less than the line asked. The penalty strengths searched ran from 10−3 to 105; the largest was never chosen, and the smallest was chosen in 803 of 1500 fits for the pupil and 370 of 1500 for the cameras, where it is already the unpenalized fit (480 training trials against a penalty of 10−3).
+
+Practice
+
+Tasks 1, 2, 3, 5 and 6 need paper only. Task 4 needs Python with NumPy. Every study in these tasks is invented.
+
+1. A state defined by its own result
+
+A study calls a trial “engaged” when the mouse licked in the preceding 10 s, and reports that engaged trials have larger visual responses. Give two different readings of this result and one measurement that would tell them apart.
+
+Hint
+
+What else changes on trials after a lick, and could the lick itself fall inside the response window?
+
+Solution
+
+Reading one: engagement (attention to the task) raises the visual response. Reading two: a lick marks an aroused or moving animal, and arousal or movement raises the response whether or not the mouse attends; or the licking itself, if it continues into the response window, adds movement-related activity. Measurements that separate them: read the pupil and the face in the second before the stimulus and see whether “engaged” still predicts the response once they are in the model (a reading taken before the stimulus is safe to adjust for); exclude trials with licks inside the response window; or manipulate engagement directly (blocks in which the stimulus is relevant or not, with identical stimuli) instead of defining it by licking.
+
+2. The hand rule
+
+A cell’s rate and the pupil both have time constants of 12 s, sampled once a second for 30 minutes. Work out the effective number of independent samples and the rate at which the ordinary test calls an unrelated pair significant.
+
+Hint
+
+n = 1,800 bins, τ = 12 bins; tanh(1/12) ≈ 0.0831; Φ(−0.565) ≈ 0.286.
+
+Solution
+
+neff = 1,800 × tanh(1/12) ≈ 1,800 × 0.0831 ≈ 150 bins. The rate is 2Φ(−1.96 × √0.0831) = 2Φ(−0.565) ≈ 0.57: more than half of unrelated pairs would pass. The length of the recording hardly matters: 3,600 bins would give the same rate.
+
+3. What adjusting leaves
+
+Running correlates .5 with arousal; the pupil reads arousal with reliability .6; running itself has no effect on the cell. What share of the false running effect survives adjusting for the pupil? What reliability would leave a tenth?
+
+Hint
+
+Share left = (1 − rel)/(1 − c²·rel). For the second part, solve (1 − rel)/(1 − 0.25 rel) = 0.1.
+
+Solution
+
+(1 − 0.6)/(1 − 0.25 × 0.6) = 0.4/0.85 ≈ 0.47: almost half of the false effect remains. For a tenth: 1 − rel = 0.1 − 0.025 rel, so rel = 0.9/0.975 ≈ 0.92. The pupil would have to read arousal almost perfectly.
+
+4. Unique and shared
+
+Simulate 500 trials: a coin chooses x (grating or blank); arousal a is standard normal; running run = 1 when 0.9 x + 0.7 a + noise > 0.8 (noise SD 0.5); the cell y = 0.8 x + 0.6 a + noise (noise SD 1). Fit held-out shares (five random folds) for x alone, running alone and both; report the unique share of each and the shared share, and say which question each number answers.
+
+Hint
+
+Unique share of x = share(both) − share(running alone); shared = share(x alone) + share(running alone) − share(both). Running is caused by x here.
+
+Solution
+
+Running is caused by both the grating and arousal, so much of what running predicts overlaps with the grating, and the shared share is large; the unique share of the grating is smaller than its share alone even though the grating drives the cell directly with weight 0.8. The share of x alone answers “how much does the grating predict?”; its unique share answers “how much does the grating add once running is known?”, which is not a measure of its effect when running is partly its consequence; the shared part belongs to neither. This solution states the pattern, not numbers: we did not run this exact task. Shares from 500 trials move by a few hundredths between seeds, so fit several seeds before comparing.
+
+5. Transfer: a decoder that worsens in the afternoon
+
+A simulated cursor decoder, trained on morning sessions, makes larger errors in afternoon sessions. Name three explanations and a check for each that the page’s tools allow, and say what claim each check would support.
+
+Hint
+
+Arousal, the recording itself, and the clock. Which readings, which splits, which intervention?
+
+Solution
+
+Arousal or engagement differs in the afternoon: record pupil and face, and see whether afternoon errors shrink when trials are matched on those readings (a correlate; to claim arousal causes the errors, the state would have to be changed). The recording drifts (electrodes settle, units change): compare spike shapes and rates of sorted units across the day, and test whether error grows with time since implantation across days rather than with the hour. The clock itself is a common cause of both state and drift: use session permutation (pair one day’s morning model with other days’ afternoons) so that a relation must hold session by session, and hold out whole sessions, never random trials. Each check narrows the explanation; none alone shows the cause.
+
+6. The club
+
+The comedian tries a new delivery of the closing joke on nights chosen by a coin. Which of these may be used to sharpen the comparison of laugh lengths, and why: the chatter in the minute before the joke; drinks sold in the hour before; how many people lean forward during the joke’s set-up; the laugh at the previous joke?
+
+Hint
+
+Which of them can the new delivery itself change?
+
+Solution
+
+The chatter before the joke and the drinks sold in the hour before are readings of the room taken before the delivery; the coin makes them unrelated to the delivery, so adjusting for them can only sharpen the comparison. The laugh at the previous joke is also earlier, so it is safe if the previous joke was told the same way on every night (if the new delivery changes the run-up, it is not). Leaning forward during the set-up is caused by the delivery and by the room’s mood: it is a collider like the lick, and adjusting for it can hide or invent an effect. The plain comparison of laugh lengths on coin-flipped nights is right without any adjustment.
+
+Further learning
+Musall, Kaufman, Juavinett, Gluf and Churchland (2019), Single-trial neural dynamics are dominated by richly varied movements. Read the unique and shared contributions beside section 5.
+Harris (2020), Nonsense correlations in neuroscience, a preprint comparing tests for correlations between slow neural and behavioural series.
+Jonas and Kording (2017), Could a neuroscientist understand a microprocessor? The usual analyses, run where the answer is known.
+Technical references
+
+Read on 27 December 2026. Every quotation comes from running text, an abstract or a figure caption; no number on this page was taken from a table or a plotted figure of a paper. Where the journal article could not be opened, the preprint we read is named.
+
+Niell and Stryker (2010), Modulation of visual responses by behavioral state in mouse visual cortex, Neuron 65:472. Abstract and running text at PubMed Central (PMC3184003).
+Stringer, Pachitariu, Steinmetz, Reddy, Carandini and Harris (2019), Spontaneous behaviors drive multidimensional, brainwide activity, Science 364:eaav7893. The journal article refused us; read as the bioRxiv preprint 306019v2: abstract, running text and the Figure S8 caption.
+Musall, Kaufman, Juavinett, Gluf and Churchland (2019), Single-trial neural dynamics are dominated by richly varied movements, Nature Neuroscience 22:1677. The journal article was unavailable; read as the bioRxiv preprint 308288v3: abstract, results and methods text.
+Buffalo, Fries, Landman, Liang and Desimone (2009), A backward progression of attentional effects in the ventral stream, PNAS 107:361. Running text at PubMed Central (PMC2806732).
+Harris (2020), Nonsense correlations in neuroscience, bioRxiv 2020.11.29.402719 (no journal article found). Abstract and running text.
+Jonas and Kording (2017), Could a neuroscientist understand a microprocessor?, PLOS Computational Biology 13:e1005268. Abstract and running text.
+Readiness and next study
+
+You can now say what an internal state is and why it has to be defined by its reading, and draw the layout of an experiment that records cells, a stimulus and the readings of states on one clock. You can split a count’s variance into what readings could predict and the spiking dice, and test readings on held-out contiguous blocks against the trial average, the running split and the other cells; you know that the other cells, the rival that needs no camera, predicted more than all camera readings together from 10 cells on in our world with an unseen state (20 with none), and that with 5 cells the cameras led. You can draw three wirings that give one correlation, explain why a lag cannot name the arrow, and say what setting the face would show. You know that regressing out a reading taken before a randomized stimulus is safe, and that regressing out a movement the stimulus causes can take away much of a real effect or invent a false one, while the plain difference of trial means stays right; and you can report total, unique and shared shares. You can predict with the hand rule how often two unrelated slow series pass the ordinary test, and test them with the shift test or session permutation instead.
+
+In one line: a reading of a state predicts, the population predicts more, neither explains, and only setting a variable says what it causes.
+
+Lessons that continue from here: Dimensionality Reduction & Manifold Analysis for Neural Data asks how few dimensions hold the shared variation the other cells carried here; Neural Population Dynamics & Latent-State Models models the hidden states over time; Neural Oscillations & Attention in the Brain takes attention and rhythms further; Causal Neural Inference, Confounding and Perturbation Evidence turns section 4 into designs with controls; Behavioral Tracking, Stimulus Annotation and Neural-Behavior Alignment treats the readings as measurements with their own errors and clocks; and Neural Encoding Models: GLMs, Point Processes and Receptive Fields fits stimulus and state together in one model. Plasticity, Sensory Systems & Motor Systems holds the biology of the senses and movement used above; Neural Engineering: From Biological Questions to Engineered Systems frames what an engineered answer owes.

@@ -1,0 +1,63 @@
+{
+  "topicId": "hodgkin-huxley-leaky-integrate-and-fire-models",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:41:02.465615+00:00",
+      "manuscript": "src/learn/data/topics/firing.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx",
+      "files": {
+        "src/learn/data/topics/firing.jsx": "3e578f933af5a3b70ddc6655c33a5c0b582bb818fc5b0b5cf3d3ddd64b7efdbc",
+        "src/learn/components/lesson-labs/firing-reading-flow/FirShared.jsx": "9857ca7fb7f199fa83684012a5584097dc9d39570ac8ab5ff57eedbffe0e8ab4",
+        "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx": "b59082922e5ef35688b06b45a295745b096151b76b11671b0dd94eec1fd0addf",
+        "src/learn/components/lesson-labs/firing-reading-flow/FirLabs.jsx": "09eb4f4f0bd91058745992f129eab4cdf0451932043cdeeba99bfadc98564f63",
+        "src/learn/components/lesson-labs/firing-reading-flow/fir-reader.css": "94b8530cc15ea3c923b9973edaa0a027cfc6f509bb0431ae6767d5ea577a7af2",
+        "src/learn/data/firing-model.js": "8d267341eb9aacd673f5870a6dff4d2ad7e62ed4e43e4bf3a510ba42302a44cb",
+        "src/learn/data/firing-results.js": "a2479f1ee99c87924281c6e48539e6d3a15a8ebacc83b19b71b898377d022c0b",
+        "public/learn-code/firing/README.md": "0b798aca01184609948d57d4c33ac0223b6b68429149ec4638b0f05f6fa1f1f7",
+        "public/learn-code/firing/data-provenance.md": "42b0446189fa3e80e57361a6e9df245cf3d2af8633efe66c623a18aac80b41e5",
+        "public/learn-code/firing/demos.json": "d1a6510439c913354676baf2de110e87df03c07818dc3efb093d25242f21a547",
+        "public/learn-code/firing/demos.py": "7d241637c5350a37972a28c31937acb4018ecf28f71c08e1cbc306c12c2deab3",
+        "public/learn-code/firing/demos.stdout.txt": "064126e22ea8a91fcfb5a086ca2f468088c05a44992c74c98dcadad04c7e5871",
+        "public/learn-code/firing/finals-S-half.json": "42a2598ec038d160ef60bb11d86f7852ec43a3b1e4a07de5dcbc8226997f9ac3",
+        "public/learn-code/firing/finals-S-half.stdout.txt": "b32b548409a9a2cd70edac3a9fa2bda803167cd590489a4ff9f726193da90743",
+        "public/learn-code/firing/finals-S-noise2-1001.json": "56f179819b2d15a28221f2163f86ed8c9891d3be211728e0f6434d0e8756175b",
+        "public/learn-code/firing/finals-S-noise2-1001.stdout.txt": "3e74666bad116bb4572573f143b291d2d882b150102fa28b94195844decad12a",
+        "public/learn-code/firing/finals-S-noise2-1002.json": "08da947e0c81ebd954a3b65fb8255849b49a7a340ea48916f8a2d86f412c78ab",
+        "public/learn-code/firing/finals-S-noise2-1002.stdout.txt": "49292159362ee9c906de5c95503501471f72e9306d9a6b1cf1dd96bfe96ae233",
+        "public/learn-code/firing/finals-S-noise4-1001.json": "89aef8ac26271b3c9b4416ee5fdb351d19c2774f1ff909374824b7caf4c99292",
+        "public/learn-code/firing/finals-S-noise4-1001.stdout.txt": "7b4c10da18b0aaecd322f3e58949aee47dda771df81d6f6dc08fb38215b7c6eb",
+        "public/learn-code/firing/finals-S-noise4-1002.json": "d69116cec6901344e2d7c190f43cdf482ce269b6eeb5b50bb3bd9af9785ce055",
+        "public/learn-code/firing/finals-S-noise4-1002.stdout.txt": "2dcab89e8588d623cc2856cd1ee1e57caf83a253c0084390fb0f72b267eadbc1",
+        "public/learn-code/firing/finals-S-steady.json": "646b211e7a36a80ed914a6c5e976b00dbf10124a9af6e8e55e78e5a568521b17",
+        "public/learn-code/firing/finals-S-steady.stdout.txt": "ee91834f5dbe996ed921c0bc8b2827fa2611578be390a430abea640274507e47",
+        "public/learn-code/firing/finals-W-half.json": "ecb719707a7c4e9d11a18da870e48304d621925691473a16abc8d8dad22da9f7",
+        "public/learn-code/firing/finals-W-half.stdout.txt": "ef776e00b73119f0837c5e3b39facd165b4d48cffce96d39cd59ccafcfbf5c0a",
+        "public/learn-code/firing/finals-W-noise2-1001.json": "0b126f50d83701d193ea9cccdc6ce47d9d8b7c77345ec7f904f4161da0ee86df",
+        "public/learn-code/firing/finals-W-noise2-1001.stdout.txt": "09da75b7499db51a51c95e7d6b3ce61fac64c9eca77b3c2a7cee99176154273f",
+        "public/learn-code/firing/finals-W-noise2-1002.json": "b16075ea7e993dac4b6f372bb69ed920298660ee084012b1e9c23712f58d0092",
+        "public/learn-code/firing/finals-W-noise2-1002.stdout.txt": "bbf0a71d9f17f495c51fecbec50f4c18f06cfedfbaa4689dcd09743c115f419b",
+        "public/learn-code/firing/finals-W-noise4-1001.json": "a0d746724743b1529d959f7dc36f8db9c93aba30d71fadfe340c91035ea6411e",
+        "public/learn-code/firing/finals-W-noise4-1001.stdout.txt": "375b0aa5c1a2bf8edcb8d952c821e48736180b96667016e0bb456656b0932ac1",
+        "public/learn-code/firing/finals-W-noise4-1002.json": "c86af98cf95e795b8c79b2b7416bb4ffc5e97de99257f18966a2febcbb5dc096",
+        "public/learn-code/firing/finals-W-noise4-1002.stdout.txt": "46c8069e7245c722b23a8f24057c724e1f6d6d17b9068cb5f6e3b60cb64f230f",
+        "public/learn-code/firing/finals-W-steady.json": "b4144c8c85002a9817623ab163ac7ed96c4c34267b1e8c236e706131ea933fd0",
+        "public/learn-code/firing/finals-W-steady.stdout.txt": "f31748840a658886cf72fe53cbd72074b76195829b5fadc382bd5c9cb83e5ecf",
+        "public/learn-code/firing/finals.py": "d9301e74bca25923492427a4d81142a8c050d384bd894048f4751a8e0d6366b9",
+        "public/learn-code/firing/hhlib.py": "053a37fde0b3f31622afeabb5c188031e7106d0a3a2659d209ed0748f1e4a373",
+        "public/learn-code/firing/judge.json": "52c510a5755827ec1f3e552bd5f23f9a869edffd1f8db0f4ab78f8fc8f4a3dcb",
+        "public/learn-code/firing/judge.py": "5742a8ac40598a7e9de159d2651eaa6a442064f59a5707d6f2d04b64fbc7c9d0",
+        "public/learn-code/firing/judge.stdout.txt": "476965b8ff86615202d09e205bf5206326e6870400991848d8e72ef516cf3fda",
+        "public/learn-code/firing/library_route.py": "872c10761e828d7d190ff1b049ee899545b8695a974df3307fb8a440b630feb7",
+        "public/learn-code/firing/library_route.stdout.txt": "b9b089d08a2b9dcb0188fcfeec9a1f487d2fe4d6fa30289cfd5cac914c225032"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

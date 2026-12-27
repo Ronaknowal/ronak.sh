@@ -1,0 +1,2 @@
+seed 1801: 40 cells, 533 spikes in 1.2 s; volleys at 401, 695, 809 ms in 10 cells; slow rise from 560 ms in 10 cells
+ramp: 30 trials stepping at times uniform on 300-800 ms; largest gap between the trial average of the rates and the exact ramp: 6.34 Hz

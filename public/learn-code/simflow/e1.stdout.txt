@@ -1,0 +1,43 @@
+150 currents, formula rates 10.78 to 119.08 Hz
+euler-tick   dt 0.010 ms: median |error| 0.016 %, worst 0.103 %, mean -0.002 %, fewest spikes 64
+euler-tick   dt 0.025 ms: median |error| 0.040 %, worst 0.266 %, mean +0.002 %, fewest spikes 64
+euler-tick   dt 0.050 ms: median |error| 0.073 %, worst 0.447 %, mean -0.007 %, fewest spikes 64
+euler-tick   dt 0.100 ms: median |error| 0.141 %, worst 0.845 %, mean +0.003 %, fewest spikes 64
+euler-tick   dt 0.200 ms: median |error| 0.355 %, worst 1.664 %, mean -0.022 %, fewest spikes 64
+euler-tick   dt 0.300 ms: median |error| 0.412 %, worst 3.843 %, mean -0.426 %, fewest spikes 64
+euler-tick   dt 0.500 ms: median |error| 0.750 %, worst 4.349 %, mean +0.041 %, fewest spikes 65
+euler-tick   dt 1.000 ms: median |error| 1.514 %, worst 7.564 %, mean +0.082 %, fewest spikes 65
+exact-tick   dt 0.010 ms: median |error| 0.012 %, worst 0.103 %, mean -0.019 %, fewest spikes 64
+exact-tick   dt 0.025 ms: median |error| 0.029 %, worst 0.266 %, mean -0.048 %, fewest spikes 64
+exact-tick   dt 0.050 ms: median |error| 0.057 %, worst 0.511 %, mean -0.093 %, fewest spikes 64
+exact-tick   dt 0.100 ms: median |error| 0.115 %, worst 1.035 %, mean -0.190 %, fewest spikes 64
+exact-tick   dt 0.200 ms: median |error| 0.275 %, worst 2.066 %, mean -0.395 %, fewest spikes 64
+exact-tick   dt 0.300 ms: median |error| 0.657 %, worst 3.843 %, mean -0.978 %, fewest spikes 64
+exact-tick   dt 0.500 ms: median |error| 0.612 %, worst 5.252 %, mean -0.985 %, fewest spikes 64
+exact-tick   dt 1.000 ms: median |error| 1.232 %, worst 9.094 %, mean -1.921 %, fewest spikes 64
+rk4-tick     dt 0.010 ms: median |error| 0.012 %, worst 0.103 %, mean -0.019 %, fewest spikes 64
+rk4-tick     dt 0.025 ms: median |error| 0.029 %, worst 0.266 %, mean -0.048 %, fewest spikes 64
+rk4-tick     dt 0.050 ms: median |error| 0.057 %, worst 0.511 %, mean -0.093 %, fewest spikes 64
+rk4-tick     dt 0.100 ms: median |error| 0.115 %, worst 1.035 %, mean -0.190 %, fewest spikes 64
+rk4-tick     dt 0.200 ms: median |error| 0.275 %, worst 2.066 %, mean -0.395 %, fewest spikes 64
+rk4-tick     dt 0.300 ms: median |error| 0.657 %, worst 3.843 %, mean -0.978 %, fewest spikes 64
+rk4-tick     dt 0.500 ms: median |error| 0.612 %, worst 5.252 %, mean -0.985 %, fewest spikes 64
+rk4-tick     dt 1.000 ms: median |error| 1.232 %, worst 9.094 %, mean -1.921 %, fewest spikes 64
+euler-interp dt 0.010 ms: median |error| 0.022 %, worst 0.024 %, mean +0.020 %, fewest spikes 64
+euler-interp dt 0.025 ms: median |error| 0.054 %, worst 0.059 %, mean +0.050 %, fewest spikes 64
+euler-interp dt 0.050 ms: median |error| 0.108 %, worst 0.118 %, mean +0.100 %, fewest spikes 64
+euler-interp dt 0.100 ms: median |error| 0.216 %, worst 0.237 %, mean +0.200 %, fewest spikes 64
+euler-interp dt 0.200 ms: median |error| 0.433 %, worst 0.476 %, mean +0.400 %, fewest spikes 65
+euler-interp dt 0.300 ms: median |error| 0.651 %, worst 0.716 %, mean +0.601 %, fewest spikes 65
+euler-interp dt 0.500 ms: median |error| 1.089 %, worst 1.200 %, mean +1.004 %, fewest spikes 65
+euler-interp dt 1.000 ms: median |error| 2.200 %, worst 2.434 %, mean +2.020 %, fewest spikes 66
+exact-inside dt 0.010 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %, fewest spikes 64
+exact-inside dt 0.025 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %, fewest spikes 64
+exact-inside dt 0.050 ms: median |error| 0.000 %, worst 0.000 %, mean +0.000 %, fewest spikes 64
+exact-inside dt 0.100 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %, fewest spikes 64
+exact-inside dt 0.200 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %, fewest spikes 64
+exact-inside dt 0.300 ms: median |error| 0.000 %, worst 0.000 %, mean +0.000 %, fewest spikes 64
+exact-inside dt 0.500 ms: median |error| 0.000 %, worst 0.000 %, mean +0.000 %, fewest spikes 64
+exact-inside dt 1.000 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %, fewest spikes 64
+opening: {'I': 2.26, 'formula': 99.99, 'exact-tick|0.1': 99.01, 'exact-tick|1.0': 90.909, 'euler-tick|0.1': 100.0, 'euler-tick|1.0': 100.0, 'exact-inside|0.1': 99.99, 'exact-inside|1.0': 99.99, 'euler-interp|0.1': 100.114, 'euler-interp|1.0': 101.178, 'rk4-tick|0.1': 99.01, 'rk4-tick|1.0': 90.909, 'slip|exact-inside|0.1': 199.8, 'slip|exact-tick|0.1': 196.078, 'slip|formula': 199.8}
+processor s 346.3

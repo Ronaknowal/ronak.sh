@@ -1,0 +1,2 @@
+squid axon set, half: rest -65.000 mV, slope conductance 1.1671 mS/cm2, noise 0.0000 uA/cm2
+  saved finals-S-half.json; processor time 106.0 s

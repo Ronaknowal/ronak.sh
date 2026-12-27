@@ -31,6 +31,51 @@ does it help the person
 it was made for?
 climb only as high as needed
 
+One rat study meets different texts in different places. EU, EC web page (no date given): the “Three Rs”; a final goal of full replacement. USA, AWA 2132(g), as read 27 Dec 2026: “animal” excludes rats (Rattus), mice (Mus) bred for research. USA, FDA BCI guidance, May 2021: supports the 3Rs (nonbinding); GLP studies, 21 CFR Part 58. Great Britain, guidance, updated 13 July 2026: 3 Home Office licences: place, project and person. UK government technical advice, updated 25 March 2026: inspectors judge whether harms can be justified by benefits. before people, Helsinki (WMA), October 2024: ¶21: animal work as appropriate; ¶23: ethics committee first.
+the same rat study
+EU
+EC web page (no date given)
+the “Three Rs”; a final goal of
+full replacement
+USA
+AWA 2132(g), as read 27 Dec 2026
+“animal” excludes rats (Rattus),
+mice (Mus) bred for research
+USA
+FDA BCI guidance, May 2021
+supports the 3Rs (nonbinding);
+GLP studies, 21 CFR Part 58
+Great Britain
+guidance, updated 13 July 2026
+3 Home Office licences: place,
+project and person
+UK government technical advice
+updated 25 March 2026
+inspectors judge whether harms
+can be justified by benefits
+before people
+Helsinki (WMA), October 2024
+¶21: animal work as appropriate;
+¶23: ethics committee first
+
+The path of one rat study, top to bottom: animals, allocation to groups, implant, reading the outcome, analysis, report. At allocation a coin (randomisation) or the experimenter's choice; choosing adds design bias, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. At the outcome reading, a reader who does not know the groups (blinding) or one who does. After the report, a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always. The record a reader sees holds only what passed.
+animals
+allocation
+implant
+outcome reading
+analysis
+report
+coin: randomised
+choice: +0.07 SMD
+blinded reader
+reader who knows
+published
+significantly positive:
+dull: 1 in 10 published
+registered: always
+9 in 10: the drawer
+the record = what was published
+
 One simulated record: 60 studies attempted, 19 published. Each study is a mark at its estimate; the true effect is 0; the pool of the published studies lies at 0.26 SMD.
 −1
 0
@@ -64,6 +109,30 @@ Share 0.25 that randomise and blind, design bias 0.16, dull results published on
 1
 false go (useless)
 true go (real)
+
+Two funnel sketches, drawn, not taken from the record. Each study is a point: its estimate across, its standard error down, so precise studies are at the top. Above, studies of many sizes form a funnel; the missing studies on the lower left can be mirrored in (hollow), and a line through the points can be read at the top, where the standard error is zero. Below, this record: every study has 5 to 10 animals per group, so all the points lie in one narrow horizontal band of standard error. A line through them can tilt either way, and there is little to mirror.
+studies of many sizes
+this record: 5 to 10 per group
+estimate across; error down
+
+The path of human tissue and data from a patient to research, with the text that speaks at each step. patient. surgery: tissue removed: Human Tissue Act, as the HRA summarises it (1 September 2025): living donors: may be used without consent if ethically approved and the researcher cannot identify them; deceased: consent always. biobank: Taipei (WMA, revised Oct 2016): consent valid only if informed; an independent ethics committee approves, with a right to monitor. research: tissue and data: Helsinki ¶32 (WMA, October 2024): consent to collect, process, store identifiable data and material.
+patient
+surgery: tissue removed
+Human Tissue Act, as the HRA
+summarises it (1 September 2025):
+living donors: may be used without
+consent if ethically approved and
+the researcher cannot identify
+them; deceased: consent always
+biobank
+Taipei (WMA, revised Oct 2016):
+consent valid only if informed;
+an independent ethics committee
+approves, with a right to monitor
+research: tissue and data
+Helsinki ¶32 (WMA, October 2024):
+consent to collect, process, store
+identifiable data and material
 
 One project on a timeline: idea, which rung of the ladder?; approval, may it be done, and how? (committee, licence, consent); the work, randomise, blind, count; report, can a reader tell what was done? (ARRIVE 2.0 (2020)); the record, does it hold? what is missing? (only a reading of the record); first human study, Helsinki ¶21, ¶23 (2024). ARRIVE item 14 makes the report name the approval; nothing makes the report or the approval into evidence.
 idea

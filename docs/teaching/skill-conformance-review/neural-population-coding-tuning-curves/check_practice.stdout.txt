@@ -1,0 +1,9 @@
+1. lantern anywhere: P likelihood 6.2  vector sum 93.2
+1. lantern anywhere: Q likelihood 10.7  vector sum 10.8
+1. lantern inside P's sector: P likelihood 4.8  vector sum 25.1
+1. lantern inside P's sector: Q likelihood 10.6  vector sum 10.6
+2. J = 64.50 rad^-2; 1/sqrt(J) = 0.1245 rad = 7.13 deg; cell A share 37.5
+3. best offset 38.8 deg
+4. sqrt(2/pi)/sqrt(1999) = 0.0178
+5. plain: x 17.82 y 6.58 angle 20.3; arcs [55.0, 20.0, 80.0, 115.0, 90.0]
+5. weighted: x 698.13 y 331.52 angle 25.4; arcs [55.0, 20.0, 80.0, 115.0, 90.0]

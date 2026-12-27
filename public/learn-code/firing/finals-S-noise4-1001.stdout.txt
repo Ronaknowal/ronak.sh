@@ -1,0 +1,2 @@
+squid axon set, noise4 path 1001: rest -65.000 mV, slope conductance 1.1671 mS/cm2, noise 5.0525 uA/cm2
+  saved finals-S-noise4-1001.json; processor time 94.3 s

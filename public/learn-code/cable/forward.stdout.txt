@@ -1,0 +1,13 @@
+S27 tau_e 0.3: cpu so far 0.8 s
+S27 tau_e 0.6: cpu so far 1.5 s
+S27 tau_e 1.2: cpu so far 2.1 s
+S27 tau_e 2.4: cpu so far 2.6 s
+S10 tau_e 0.3: cpu so far 3.6 s
+S10 tau_e 0.6: cpu so far 4.1 s
+S10 tau_e 1.2: cpu so far 4.6 s
+S10 tau_e 2.4: cpu so far 5.1 s
+T27 tau_e 0.3: cpu so far 6.0 s
+T27 tau_e 0.6: cpu so far 6.6 s
+T27 tau_e 1.2: cpu so far 7.2 s
+T27 tau_e 2.4: cpu so far 7.7 s
+done, cpu 11.4 s

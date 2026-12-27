@@ -1,0 +1,2 @@
+solve_ivp (LSODA): peak 38.23 mV at 3.88 ms, sodium in 1402.0 nC/cm2, 1707 calls of the right-hand side
+hhlib, exponential Euler 0.002 ms: peak 38.22 mV at 3.88 ms, sodium in 1402.6 nC/cm2

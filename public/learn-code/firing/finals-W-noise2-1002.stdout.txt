@@ -1,0 +1,2 @@
+interneuron (Wang-Buzsaki), noise2 path 1002: rest -64.018 mV, slope conductance 0.0674 mS/cm2, noise 0.2684 uA/cm2
+  saved finals-W-noise2-1002.json; processor time 85.8 s

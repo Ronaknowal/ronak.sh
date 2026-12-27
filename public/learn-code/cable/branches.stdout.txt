@@ -1,0 +1,8 @@
+ours (0.7 um tips): 3/2 sums 1.171 vs 2.828; d_eq 1.111 um, length 504.0 um
+   somatic peak per pC: one tip 8.7484, split between tips 8.7484, equivalent cylinder 8.7428 mV
+   cylinder / one tip 0.9994; cylinder / split 0.9994
+   one uniform 2 um cylinder of 1276.1 um: 6.3598 mV, 0.7270 of the tree's
+obeys the rule (1.26 um tips): 3/2 sums 2.828 vs 2.828; d_eq 2.000 um, length 504.0 um
+   somatic peak per pC: one tip 7.8563, split between tips 7.8563, equivalent cylinder 7.8485 mV
+   cylinder / one tip 0.9990; cylinder / split 0.9990
+   one uniform 2 um cylinder of 1104.0 um: 7.8485 mV, 0.9990 of the tree's

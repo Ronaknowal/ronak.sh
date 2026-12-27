@@ -1,0 +1,61 @@
+{
+  "topicId": "brian2-nengo-neural-simulation-workflows",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/brian2-nengo-neural-simulation-workflows/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:24:36.395871+00:00",
+      "manuscript": "src/learn/data/topics/simflow.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/simflow-reading-flow/SfwFigures.jsx",
+      "files": {
+        "src/learn/data/topics/simflow.jsx": "883a28ac860ef7774b72d25e2403b21d4651915091224c077a0fcb983aef3afd",
+        "src/learn/components/lesson-labs/simflow-reading-flow/SfwShared.jsx": "12e33af9545e295981a595f7658a22be3c5c5aa3a7c680503dddc4165a369eb3",
+        "src/learn/components/lesson-labs/simflow-reading-flow/SfwFigures.jsx": "ef35f7e40158aaeefd5daa56842427bf504f11d56cc917ad5b589938c08b23bb",
+        "src/learn/components/lesson-labs/simflow-reading-flow/SfwLabs.jsx": "d2043ad0153d2b8c03deeccbf20ed452ea00d6b4dd3cea2a76e6f09d52654aa0",
+        "src/learn/components/lesson-labs/simflow-reading-flow/sfw-reader.css": "e9eb35a6f65156afb6eda16493ece318068b72876eecf17ef113e8fcb2c9f16e",
+        "src/learn/data/simflow-model.js": "51b8e47ac73694432fdaea4ba97a98d900f5d9a51147905df3fa28a2dca81a79",
+        "src/learn/data/simflow-results.js": "be4a99133ebdb0184b9dbbec5c5ed83ebe8058a1ae029c408167b77c829dab42",
+        "public/learn-code/simflow/README.md": "fd9971546b8db410e5bee51a62497ce0280c92af62370a86908b3a543e0ffa45",
+        "public/learn-code/simflow/cuba.py": "5c23a7f8634c69f3a04ff105039c397017ae3ad9ed146ac3ef5333663605c9d9",
+        "public/learn-code/simflow/data-provenance.md": "341f860b8d6bf7b2e0268ca3f6abae8ee4055e395f8a71d9ada8868e975cdfc0",
+        "public/learn-code/simflow/e1.json": "d110b84e0c88bb4c545eb6d102b6bb7c2948f170e655b3c683da5d44c465ad05",
+        "public/learn-code/simflow/e1.stdout.txt": "8e6d84c68485bc1bc123701edba65a9cf2c3eea87123594e5e02ab38637cdc1c",
+        "public/learn-code/simflow/e1_one_cell.py": "ffb9e529acbec43875e454d22ba6610656bff88b98737136001fcc152c631314",
+        "public/learn-code/simflow/e2_1101_1105.json": "77deaddb34c858b4d4b56d97d658d709c6d00d3a8c8f630deefada25c507e137",
+        "public/learn-code/simflow/e2_1101_1105.stdout.txt": "37e8cbfc11d2fe228b7b1797c7ffd3f54c3eea23e77945f9eb896795038b51ce",
+        "public/learn-code/simflow/e2_1106_1113.json": "c6c83e91d4260b70b72812c2be42c570e90e6a240fd843cde49914e28ce0babe",
+        "public/learn-code/simflow/e2_1106_1113.stdout.txt": "62bd34dda3a46a50aa81476a549f75015e4218686486aaf625829e3012d422b1",
+        "public/learn-code/simflow/e2_1114_1120.json": "6e63f050494e6d9c6b6aa4b85953fc89d9aa3b26e5af806d635165f5a121e269",
+        "public/learn-code/simflow/e2_1114_1120.stdout.txt": "bfe8d83513ef61e283fafe9fe18a3bc3ae49bcf75794827b778d9d2f0b608b0e",
+        "public/learn-code/simflow/e2_network.py": "7213f42abd3015c4dbbabb2e7905a7a4579436f6d7bf723a94aafe453c753863",
+        "public/learn-code/simflow/e2_rasters.json": "67e8d9cb4853292f45dcaeb4574567492ce3f15115c7856bc255d4fb2c306a14",
+        "public/learn-code/simflow/e2_rasters.stdout.txt": "f33c164af19cea797ab9267cd3cedf0b0f9e89fe8875ed4900ba42d364e0a077",
+        "public/learn-code/simflow/e2_spread.json": "99def2b8825e214eed161b796ca951c83ffbef3497d0124aabfcdd9f7fe69598",
+        "public/learn-code/simflow/e2_spread.stdout.txt": "97f9457ae33b39b35303b1df39a26fc1074f5cd4d95b56bf6e0b94376476f5be",
+        "public/learn-code/simflow/e3_100.json": "23c101824b5df624f556d3047f0664857ca82686028c36187e55236206faaaa6",
+        "public/learn-code/simflow/e3_100.stdout.txt": "3e6e1b712d0382ef510e704d2978b8610e7e16341299f6c504fcbbf3a650ea04",
+        "public/learn-code/simflow/e3_1000.json": "a4589d0a47f8eca720ec8e97a9273c5f5cd633aabf7de3158c292685796104a5",
+        "public/learn-code/simflow/e3_1000.stdout.txt": "771f9c9ede7fd8809a499233f5fe5fdf947cc5859db61990b50ed58793a8f541",
+        "public/learn-code/simflow/e3_30.json": "d6d72575f309575a37fa9d2a9924c60c3c59bc9f8de0be49f70d7293cb7bd970",
+        "public/learn-code/simflow/e3_30.stdout.txt": "4df8e427ee04f5e4bd162d187f2751b57dc35082b2b6b8883acb050ced6bf854",
+        "public/learn-code/simflow/e3_300.json": "9bc3e48c1154f446aac66aa698c4aea44a5d33e1648d5fbc17ba7ad7ebbae732",
+        "public/learn-code/simflow/e3_300.stdout.txt": "92c973bba9103ab55282904e35ef2a31b07e792de0d8081311c72a4d2b76db34",
+        "public/learn-code/simflow/e3_ensemble.py": "8995b526593ac628490098017c3c1818627d17c1e473ddf12d9fe82f6a823420",
+        "public/learn-code/simflow/judge.py": "7a96b1b0696c2297fb824504f81c1b703910c7086a2b8fa09d4263a2a85542ed",
+        "public/learn-code/simflow/judge.stdout.txt": "6566c72741ca99c62517cc090eca9f9228b046438de460a31d3e25f1ed6ce56e",
+        "public/learn-code/simflow/nef.py": "6ad6b1282bd4a6b800ab2cc68099a51a5ae565236a340dc057b1042e94f16b1c",
+        "public/learn-code/simflow/simlib.py": "26a8e24740cfa1731a11ae477036fcdbbafa36901ff4e4f013f59bfd2d8e7f4c",
+        "public/learn-code/simflow/test_standin.py": "58f1a07944a553e303b6506f620bbb07555c6ee65a114bc22918d2f35cba9bd4",
+        "public/learn-code/simflow/test_standin.stdout.txt": "e424231eb6a17a3427155b1499e6b038cf80451b54e4feb936afbe7317f01bf3",
+        "public/learn-code/simflow/unit_check.py": "a0e88d6714597db4e9f429a6345fec32c29618609d93584d1a4a424025e28ec9",
+        "public/learn-code/simflow/unit_check.stdout.txt": "3e987b1d26d1bbaa8301d5de05a3ab1082656f1c1030c631c8e594a9349dc438"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

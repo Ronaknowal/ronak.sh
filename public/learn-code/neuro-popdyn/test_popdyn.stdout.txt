@@ -1,0 +1,7 @@
+1 lds.py equal to the published file, sha256 3bd4e4a15e55
+2 largest gap between the two average paths 5.6e-17
+3 step read from true residuals of the walked chair [[0.85, 0.0], [-0.001, 0.85]]
+4 instrument 0.901 plain 0.614 flattening formula 0.595 true 0.9
+5 rotation score of a pure turn by 0.0759 rad per bin: 0.99856
+6 free chair: shrink 0.99667 per bin, turn 0.1047 rad per bin; half-life 10.4 s, period 3.0 s
+all checks passed

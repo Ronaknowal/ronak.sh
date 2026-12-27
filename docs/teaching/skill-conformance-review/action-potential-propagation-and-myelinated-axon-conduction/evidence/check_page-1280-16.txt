@@ -1,0 +1,33 @@
+1280-16 root 16px
+programs still loading: 0
+opening state []
+prop-fibre-lab: drawing 259 px; drawing bottom to last control 251 px; drawing top to end of controls 510 px; drawing top to end of result 598 px; window 844 px
+prop-thin-lab: drawing 173 px; drawing bottom to last control 167 px; drawing top to end of controls 340 px; drawing top to end of result 401 px; window 844 px
+fibre-open | At 283 µm: 5.29 m/s, 53.5 µs per hop. Best spacing in this fibre: 800 µm; steepest slope of log speed on log spacing: 0.445 (the ceiling is 0.5). At half the spacing (141 µm) the speed is × 0.809 of this, against at least × 0.707 allowed by the ceiling. []
+fibre-1-2-5-0 | At 25 µm: 5.32 m/s, 4.7 µs per hop. Best spacing in this fibre: 283 µm; steepest slope of log speed on log spacing: 0.377 (the ceiling is 0.5). []
+fibre-1-2-5-12 | At 3200 µm the spike does not reach the far end: block. Best spacing in this fibre: 283 µm; steepest slope of log speed on log spacing: 0.377 (the ceiling is 0.5). []
+fibre-1-2-6-0 | At 25 µm: 2.64 m/s, 9.5 µs per hop. Best spacing in this fibre: 283 µm; steepest slope of log speed on log spacing: 0.424 (the ceiling is 0.5). []
+fibre-1-2-6-12 | At 3200 µm the spike does not reach the far end: block. Best spacing in this fibre: 283 µm; steepest slope of log speed on log spacing: 0.424 (the ceiling is 0.5). []
+fibre-1-2-7-0 | At 25 µm the spike does not reach the far end: block. This fibre conducted at no spacing in our runs: the warm, sparse, heavily loaded node cannot fire the next. []
+fibre-1-2-7-12 | At 3200 µm the spike does not reach the far end: block. This fibre conducted at no spacing in our runs: the warm, sparse, heavily loaded node cannot fire the next. []
+thin-open | The hop across the thinned internode takes 76.2 µs, 2.27 times a normal hop. This fibre conducts down to 0.76 % of the sheath (20 °C, channels ×25). []
+thin-0-2-0 | The hop across the thinned internode takes 25.9 µs, 1.00 times a normal hop. This fibre conducts down to 0.75 % of the sheath (20 °C, channels ×25). []
+thin-0-2-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 0.75 % of the sheath (20 °C, channels ×25). []
+thin-0-3-0 | The hop across the thinned internode takes 33.6 µs, 1.00 times a normal hop. This fibre conducts down to 0.76 % of the sheath (20 °C, channels ×25). []
+thin-0-3-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 0.76 % of the sheath (20 °C, channels ×25). []
+thin-0-4-0 | The hop across the thinned internode takes 56.9 µs, 1.00 times a normal hop. This fibre conducts down to 0.87 % of the sheath (20 °C, channels ×25). []
+thin-0-4-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 0.87 % of the sheath (20 °C, channels ×25). []
+thin-1-2-0 | The hop across the thinned internode takes 53.3 µs, 1.00 times a normal hop. This fibre conducts down to 2.27 % of the sheath (20 °C, channels ×25). []
+thin-1-2-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 2.27 % of the sheath (20 °C, channels ×25). []
+thin-1-3-0 | The hop across the thinned internode takes 63.6 µs, 1.00 times a normal hop. This fibre conducts down to 2.33 % of the sheath (20 °C, channels ×25). []
+thin-1-3-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 2.33 % of the sheath (20 °C, channels ×25). []
+thin-1-4-0 | The hop across the thinned internode takes 96.2 µs, 1.00 times a normal hop. This fibre conducts down to 2.68 % of the sheath (20 °C, channels ×25). []
+thin-1-4-8 | At 0.5 % of the sheath the spike does not cross. This fibre conducts down to 2.68 % of the sheath (20 °C, channels ×25). []
+lab states tried 146 new faults in them 0
+prop-fibre-lab: drawing 259 px; drawing bottom to last control 251 px; drawing top to end of controls 510 px; drawing top to end of result 571 px; window 844 px
+prop-thin-lab: drawing 173 px; drawing bottom to last control 167 px; drawing top to end of controls 340 px; drawing top to end of result 401 px; window 844 px
+keyboard [
+  'prop-fibre-lab slider 12 -> 11 -> 12 ok',
+  'prop-thin-lab slider 8 -> 7 -> 8 ok'
+] controls outside the tab order: 0
+console errors 0 []

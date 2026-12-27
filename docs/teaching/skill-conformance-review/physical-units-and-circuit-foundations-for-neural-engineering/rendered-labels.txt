@@ -20,6 +20,18 @@ the sun on the jar: does not
 0.6
 at the thermometer (°C)
 
+A recording set-up, schematic and not to scale. An electrode's tip sits in the tissue beside one cell, whose spike is the signal; the other cells around it make the hash. A reference electrode sits in the tissue further away. Both run to the headstage, an amplifier that records the voltage between them and adds its own noise, and a cable takes the result to a computer. The headstage is tied to ground. The electrode adds its own thermal noise.
+tissue
+spike
+hash
+electrode
++ noise
+reference
+headstage
++ amplifier noise
+ground
+computer
+
 Two resistances in a row, 1.2 and 13.3 megohms, add to 14.5 megohms. Two side by side, 100 and 13.3 megohms, make 11.74 megohms, less than the smaller one.
 in a row: same current through both
 1.2 MΩ
@@ -29,7 +41,10 @@ side by side: same voltage on both
 100 MΩ
 13.3 MΩ: together 11.74 MΩ
 
-A step of 100 microvolts through 1.2 megohms into 12 picofarads. The voltage on the capacitor reaches 63.2 microvolts after one time constant of 14.4 microseconds and 95 microvolts after three.
+A step of 100 microvolts through 1.2 megohms into 12 picofarads, drawn as a circuit above the curve: a step source, the resistance in a row with the capacitor, and the capacitor to the reference. The voltage on the capacitor reaches 63.2 microvolts after one time constant of 14.4 microseconds and 95 microvolts after three.
+1.2 MΩ
+12 pF
+step
 on the capacitor (µV)
 0
 50
@@ -55,6 +70,18 @@ allowed offset [datasheet]
 1 mV
 0.1 V
 volts, each tick ten times the last
+
+The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.
+a neuron
+wire to the input:
+12 pF to reference
+insulation
+double layer:
+almost-capacitor, n
+charge crossing:
+the leak
+liquid: series
+resistance
 
 The electrode as a circuit. From the voltage in the tissue the path runs through the series resistance, then through the almost-capacitor with the leak beside it, to the amplifier's input. From the input a 12 picofarad capacitance leads to the reference. The electrode is the first of two things in a row and the input capacitance is the second.
 the electrode: first in the row
@@ -104,6 +131,18 @@ share lost (%)
 10k
 frequency (Hz)
 
+An electrode reading 1.2 MΩ at 1 kilohertz, exponent 0.9, series resistance 50 kΩ, leak 100 MΩ, from 1 hertz to 10 kilohertz on logarithmic axes. Its size falls with frequency. Its real part, the part that makes thermal noise, lies well below the size across 300 to 5000 hertz and climbs above 1.2 MΩ in the slow band below a few hundred hertz. The 1 kilohertz rule takes 1.2 MΩ as a flat resistance at every frequency: too large in the spike band, too small in the slow band.
+1–300 Hz
+300–5000 Hz
+10k
+1M
+100M
+1
+100
+10k
+frequency (Hz)
+ohms, ticks 100× apart
+
 Three squares whose areas add: the hash at the input 9.12 microvolts on a side, the electrode's thermal noise 3.33, the amplifier 2.40. Their sum as areas is a square 10.00 microvolts on a side. The spike's peak at the input is 22.8 microvolts; five times the floor is 50.0.
 +
 +
@@ -143,3 +182,14 @@ the spike’s peak at the input
 5 times the floor
 50.0
 microvolts; squares: side = r.m.s.
+
+An unequal pair, schematic. Mains pickup puts the same voltage on both scalp electrodes. One electrode has impedance Z, the other Z plus delta Z. Each feeds one input of a differential amplifier, and each input has an impedance Z in to the reference, so each electrode and its input form a divider. Because the two dividers differ, the two inputs receive slightly different shares of the common voltage, and the amplifier, which subtracts them, puts a part of about delta Z over Z in into the recording, its output.
+mains
+same on both
+Z
+Z + ΔZ
+Z in
+Z in
+reference
+recording
+≈ ΔZ ÷ Z in of it gets through

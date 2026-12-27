@@ -194,3 +194,63 @@ check_page.mjs at 390/32 on this build: 306 states, 0 faults, 0 console errors. 
 **Minor, not blocking.** In practice 5(c), "cognitive assessments" is a loose support for a felt tingling. "Only a person can report it" carries the answer. A closer FDA sentence could be used if one exists.
 
 Evidence: scratchpad/closure/responsible/r2/. The round-1 screenshots in scratchpad/closure/responsible/ were removed by someone else between rounds.
+
+## Diagrams added (27 December 2026)
+Owner's request: drawings of the things the lesson explains, with the prose walking through them. New drawings in `ResponsibleFigures.jsx` (original SVG, the lesson's primitives; amber what the checklist asks for, blue registration, warn design bias), each with a caption (`figcaption.neuro-caption-note`) and an accessible description. No number, claim, source mark, result, practice or code output changed; a short walk-through sentence was added beside each drawing.
+- **BiasPathFigure** (§5, after the list of the simulation's settings rather than the end of §4, because it shows the record's publishing chance): animals → allocation (coin, or choice: +0.07 SMD, 0.16 in Hirst's secondary analysis) → implant → outcome reading (blinded reader, or one who knows) → analysis → report → publication filter (significant: published; dull: 1 in 10; registered: always; 9 in 10 to the drawer) → the record.
+- **JurisdictionFigure** (§3, after the table): one rat study branching to each text read, with its date as the page gives it: EU (EC web page, no date), USA (AWA 2132(g) as read 27 Dec 2026; FDA BCI guidance May 2021, nonbinding), Great Britain (guidance updated 13 July 2026; harm-benefit advice updated 25 March 2026), and before people (Helsinki, October 2024, ¶21 and ¶23). Only what each quoted text says; the caption repeats that the US branches say nothing about oversight of rats there.
+- **ConsentPathFigure** (§9, after the list of three texts; medium): patient → surgery, tissue removed (Human Tissue Act as the HRA summarises it, 1 September 2025) → biobank (Taipei, revised October 2016) → research on tissue and data (Helsinki ¶32, October 2024).
+- Extras: none. The noticeboard, ladder, record strip, go-plane lab and timeline already draw the other objects and processes the lesson explains.
+- Checks: check_claims.py 0 failures on rendered-page.txt, rendered-labels.txt and rendered-links.txt re-rendered from this build at 1280/16 with the record's check_page.mjs (text mode). The same run drove 306 lab states with no new fault, keyboard checks passed, no console errors. Static-figure scan of the new drawings clean at 390/32, 768/16, 768/32, 1280/16 and 1280/32; the generic scan's only findings are on the existing noticeboard's cards (text drawn on its card rectangles by design), which the record's own check_page does not flag. Every new figure looked at in screenshots.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built with `build-one-lesson.mjs` on port 7763. Page read in order. BiasPathFigure, JurisdictionFigure and ConsentPathFigure were looked at in screenshots at 390/32, 768/32 and 1280/16. Everything fits the column, labels are legible, nothing is clipped or overlapping, no console errors. `git diff` of `responsible-research.jsx`: additions only. The §3 paragraph now opens "The drawing sends one rat study down each branch. Put the US and the UK branches side by side…", where it said "rows" before; it still says "the row says nothing" a sentence later, which is harmless. No number, source mark, result, practice or program output changed.
+
+Checked against the page's quoted texts:
+- **JurisdictionFigure.**
+  - Matching the table and §3 paragraph: the EC page (no date); AWA 2132(g), read 27 Dec 2026; FDA guidance, May 2021, nonbinding, GLP under 21 CFR Part 58; GB guidance updated 13 July 2026 (3 licences: place, project, person); harm-benefit advice updated 25 March 2026; Helsinki, October 2024, ¶21 and ¶23.
+  - The caption keeps "the US branches say nothing about oversight of rats there" and repeats ¶21's line on welfare.
+  - The AWA branch leaves "birds" out of the exclusion. That is acceptable, because it shows only what concerns a rat study.
+- **BiasPathFigure.** 0.07 SMD (0.16 secondary) is Hirst's, as on the page. "1 in 10" and "9 in 10: the drawer" match the record's setting, and "registered: always" matches the rules.
+- **ConsentPathFigure.** HRA page of 1 September 2025; Taipei, revised October 2016; Helsinki ¶32, October 2024. These match §9.
+
+No practice answer is in a label or caption. Practice 4(c)'s "silence is not permission" is not given away, because the Jurisdiction caption repeats only what the §3 prose already says about the AWA. The leak checks for practices 3, 4 and 5(c) all pass.
+
+`check_claims.py` (a scratch copy pointed at `rendered-page.txt` and `rendered-labels.txt` re-rendered from this build at 1280/16, in the record's text mode with details open and KaTeX, code and SVG hidden): 0 failures. The lab-states files are the record's own; the labs did not change. The rendered text is identical to the folder's `rendered-page.txt`.
+
+Still only in words: the funnel reasoning of "Deeper: two corrections outside their condition here" (precision-effect test and trim and fill on a "narrow column" of equal-size studies). A small funnel sketch would show it. This is optional; the section says neither method should be judged from this record.
+
+**Verdict: REQUIRED CHANGES**
+
+1. **BiasPathFigure, the publication filter.** The label "significant: published" drops a word. The rule on the page is "published if it is significantly positive", and the figure's own aria label says "a significant positive result". A significantly negative study is not published always. Fix: "significantly positive: published", on two lines if needed at 390/32.
+2. **ConsentPathFigure, the Human Tissue Act condition.** "may be used without consent if approved and the donors cannot be identified" changes the quoted condition. The page quotes "the researcher cannot identify the donors", which is narrower: the condition is about the researcher, not about the donors being unidentifiable to anyone. Fix: "…if ethically approved and the researcher cannot identify them". Apply the same in the aria label, which is built from the same strings.
+3. **JurisdictionFigure, the harm-benefit branch.** It is labelled "Great Britain", but the page's row says only "UK government technical advice" and gives no place. To keep to "only what the text says", label it "UK government", or carry the place from the guidance row explicitly (for example "Great Britain (Home Office)") only if the page's text says so.
+
+## After the diagram review (27 December 2026, diagram author)
+- **Required 1 closed.** BiasPathFigure's filter reads "significantly positive: published" over two lines, and the screen-reader label matches.
+- **Required 2 closed.** ConsentPathFigure reads "living donors: may be used without consent if ethically approved and the researcher cannot identify them; deceased: consent always". The screen-reader label is built from the same strings.
+- **Required 3 closed.** JurisdictionFigure's harm–benefit branch is labelled "UK government technical advice, updated 25 March 2026", with no place given.
+- **Suggested drawing added: FunnelFigure.** It sits in the Deeper part of section 8, after its paragraph, followed by a walk-through sentence.
+  - Two funnel sketches; the points are drawn by us, not taken from the record.
+  - Top panel: studies of many sizes. The published studies lean right, trim and fill mirrors some in (hollow), and the precision-effect line is read where the error is zero.
+  - Bottom panel: this record, with 5 to 10 animals per group. All the points lie in one band of standard error, and two lines through them tilt opposite ways.
+  - The label quotes the page's "narrow column". The drawing shows a horizontal band, because error runs downward. The page's own sentence was not changed.
+- Checks on the final build: the record's check_page at 1280/16 shows the opening state clean, 306 lab states with no new fault and no console errors. rendered-page/labels/links.txt and lab-states-1280-16.txt were re-saved from it; check_claims.py gives 0 failures. The static-figure scan of the new and changed drawings is clean at 390/32, 768/16 and 1280/32. The noticeboard's cards are flagged only by the generic scan, as before.
+- Funnel wording (27 December 2026): the Deeper paragraph of section 8 and FunnelFigure's screen-reader label now say that with studies of nearly equal size every study has almost the same standard error and the funnel shrinks to a narrow horizontal band (was "a narrow column"); the claim is unchanged. check_page at 1280/16: opening state clean, 306 lab states with no new fault, no console errors; rendered text re-saved; check_claims.py 0 failures.
+
+## Diagram review, second round (27 December 2026)
+
+Independent reviewer; rechecked only the fixes listed above and looked for regressions. One `build-one-lesson.mjs` build served all four lessons on port 7763. Changed figures were looked at in screenshots at 390/32, 768/32 and 1280/16, with a bounding-box scan for clipping and overlap: clean at every size, no console errors.
+- **BiasPathFigure.** It reads "significantly positive: / published" on two lines, and the aria label matches. Required 1 is closed.
+- **ConsentPathFigure.** It reads "if ethically approved and the researcher cannot identify them", matching the HRA quote, in both the drawing and the aria label. Required 2 is closed.
+- **JurisdictionFigure.** The branch reads "UK government technical advice, updated 25 March 2026", with no place given, as in the page's row. Required 3 is closed.
+- **FunnelFigure** (new, Deeper part of §8). Two schematic funnels, marked as drawn and not taken from the record. Estimate runs across and standard error down; the dashed funnel is centred on the true effect.
+  - Top panel: the imprecise left side is missing, the hollow points mirror the right-hand extremes, and the precision-effect line is read at error zero.
+  - Bottom panel: 5 to 10 animals per group gives one narrow horizontal band, and two lines of opposite tilt fit it.
+  - It agrees with the page's claims: the test needs studies of clearly different sizes, and trim and fill finds few to fill. It carries no numbers, gives no practice answer, and the walk-through sentence follows it.
+- **Page sentence.** "narrow horizontal band" is correct for standard error on the vertical axis, and the claim is unchanged ("finds few to fill"). My earlier note quoted "narrow column", which was the page's wording at the time.
+- **Checks.** check_claims.py, on text and labels rendered fresh at 1280/16 in the record's text mode: 0 failures. The rendered text is identical to the folder's `rendered-page.txt`.
+- No regressions.
+
+**Verdict: ACCEPT**

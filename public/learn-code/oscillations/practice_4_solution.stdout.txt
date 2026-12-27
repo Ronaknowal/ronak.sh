@@ -1,0 +1,2 @@
+shuffle: p < .05 in 126 of 200 rhythm-free experiments (63.0%)
+AR(1) surrogate: p < .05 in 17 of 200 rhythm-free experiments (8.5%)

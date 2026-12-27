@@ -1,0 +1,10 @@
+12 C, channels x5, load x2                     v (m/s): 3.08 4.03 5.02 5.45 5.79 6.01 6.03 5.98 5.73 5.28 4.60 3.39 - | steepest slope 0.388 | best spacing 400 um (x1)
+12 C, channels x5, load x5                     v (m/s): 1.76 2.38 3.14 3.54 3.93 4.28 4.52 4.68 4.67 4.44 3.94 - - | steepest slope 0.437 | best spacing 566 um (x1)
+12 C, channels x5, load x20                    v (m/s): 0.65 0.89 1.23 1.42 1.64 1.87 2.09 2.28 2.40 2.34 - - - | steepest slope 0.467 | best spacing 800 um (x1)
+12 C, channels x15, load x2                    v (m/s): 3.43 4.53 5.75 6.33 6.84 7.22 7.43 7.54 7.44 7.16 6.69 6.03 5.11 | steepest slope 0.403 | best spacing 566 um (x1)
+12 C, channels x15, load x5                    v (m/s): 2.08 2.83 3.77 4.28 4.80 5.29 5.70 6.02 6.18 6.15 5.91 5.43 4.65 | steepest slope 0.444 | best spacing 800 um (x1)
+12 C, channels x15, load x20                   v (m/s): 0.85 1.18 1.63 1.90 2.21 2.54 2.89 3.23 3.53 3.74 3.81 3.65 3.10 | steepest slope 0.471 | best spacing 1600 um (x1)
+12 C, channels x50, load x2                    v (m/s): 3.38 4.54 5.91 6.60 7.28 7.86 8.30 8.59 8.68 8.54 8.17 7.58 6.74 | steepest slope 0.424 | best spacing 800 um (x1)
+12 C, channels x50, load x5                    v (m/s): 2.27 3.10 4.17 4.77 5.40 6.02 6.58 7.04 7.34 7.43 7.29 6.90 6.22 | steepest slope 0.451 | best spacing 1131 um (x1)
+12 C, channels x50, load x20                   v (m/s): 1.04 1.44 1.99 2.33 2.71 3.13 3.57 4.02 4.43 4.75 4.94 4.91 4.58 | steepest slope 0.473 | best spacing 1600 um (x1)
+processor time 142.0 s

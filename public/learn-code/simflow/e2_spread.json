@@ -1,0 +1,106 @@
+{
+"seed": 1101,
+"base_rate": 5.624444444444444,
+"reruns": [
+{
+"cell": 0,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 1,
+"rate": 5.7025,
+"identical": false
+},
+{
+"cell": 2,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 3,
+"rate": 5.592222222222222,
+"identical": false
+},
+{
+"cell": 4,
+"rate": 5.627222222222222,
+"identical": false
+},
+{
+"cell": 5,
+"rate": 5.655277777777778,
+"identical": false
+},
+{
+"cell": 6,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 7,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 8,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 9,
+"rate": 5.592777777777778,
+"identical": false
+},
+{
+"cell": 10,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 11,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 12,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 13,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 14,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 15,
+"rate": 5.5874999999999995,
+"identical": false
+},
+{
+"cell": 16,
+"rate": 5.608888888888889,
+"identical": false
+},
+{
+"cell": 17,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 18,
+"rate": 5.624444444444444,
+"identical": true
+},
+{
+"cell": 19,
+"rate": 5.481666666666667,
+"identical": false
+}
+]
+}

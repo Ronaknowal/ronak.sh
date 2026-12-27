@@ -2,7 +2,7 @@ import { Prose, H2, H3 } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { ClockFigure, FoldFigure, PathFigure, RateFigure, ShapesFigure, StaircaseFigure, ThresholdFigure } from '../../components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx';
+import { BandsFigure, ClipFigure, ClockFigure, DecimateFigure, FoldFigure, JitterFigure, MuxFigure, PathFigure, RateFigure, ShapesFigure, StaircaseFigure, ThresholdFigure } from '../../components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx';
 import { FoldLab, SpikeLab, StepLab } from '../../components/lesson-labs/neurosampling-reading-flow/NspLabs.jsx';
 import { Table } from '../../components/lesson-labs/neurosampling-reading-flow/NspShared.jsx';
 import { results } from '../neuro-sampling-results.js';
@@ -97,7 +97,7 @@ const lessonDefinition = {
 
 <PathFigure />
 
-<Prose>Read it from the top. The amplifier is the subject of <a href={circuits}>Physical Units and Circuit Foundations for Neural Engineering</a>; here it only makes the voltage large enough and adds its own noise. The three stages below it are this page: the low-pass filter before the converter (section 4), the sample clock (sections 3 and 5) and the rounding to steps within a span (sections 7 to 9). Each takes something that no later step can give back.</Prose>
+<Prose>Read it from the top. The amplifier is the subject of <a href={circuits}>Physical Units and Circuit Foundations for Neural Engineering</a>; here it only makes the voltage large enough and adds its own noise. The three stages below it are this page: the low-pass filter before the converter (section 4), the sample clock (sections 3 and 5) and the rounding to steps within a span (sections 7 to 9). Each takes something that no later step can give back. Follow the one spike down the drawing: the amplifier adds its noise, the filter takes off the fastest wiggles, the clock keeps one value every 33.3 µs, the rounding snaps each value to a step, and what is stored is a list of integers.</Prose>
 
 <H2>{"3. What a rate cannot hold"}</H2>
 
@@ -217,11 +217,23 @@ const lessonDefinition = {
 
 <Prose>For a fixed number of bits, a narrower span gives a finer step. The price is clipping: a value beyond the span is recorded as the end of the span, and what it held is gone, like the sunlit part of the clock. The chip we have been using takes an input of ±5.0 mV in its linear range, and asks that electrode potentials be held within ±400 mV of its ground, its amplifier rejecting the steady part completely [source: datasheet, read on the page image]. Slow artifacts of a few millivolts, which movement or stimulation produce, are what a span must hold. In our worlds a span of ±1.6 mV with 10 bits clipped {pc(thr('10 bits +-1.6 mV').clipped.mean, 2)} % of the samples and lost {d3(-F.span_diff.mean)} of the module’s spikes against ±6.4 mV with the same bits, interval {iv(F.span_diff)} [ours] (line 12). Small, because the artifacts are short; a long artifact would cost in proportion to its length.</Prose>
 
+<ClipFigure />
+
+<Prose>In the drawing the record follows the voltage until the artifact runs past the end of the span; from there it is a flat line at the end, and the spike riding on the artifact is gone.</Prose>
+
 <Prose>This is also why one channel is often split into two bands. A field potential can be a millivolt; a spike is tens to hundreds of microvolts; the floor is about ten. One converter of 10 bits spanning ±5 mV would have a step of about 10 µV [ours], which is the floor itself. Splitting the voltage into a slow band and a spike band, each with its own gain, lets each band have its own span. The probe datasheet above lists exactly this: a spike band of 0.3–10 kHz at 30,000 samples per second and a field band of 0.5–500 Hz at 2,500 [source: datasheet, read on the page image]. Its makers’ own reasoning is in a paper we could not read.</Prose>
+
+<BandsFigure />
+
+<Prose>In the drawing the same voltage goes two ways: the slow branch keeps the field at a low gain, with few samples and a wide span; the fast branch keeps the spikes at a high gain, so they fill its span, with many samples and a fine step.</Prose>
 
 <H2>{"10. Field potentials at a lower rate"}</H2>
 
 <Prose>A field band that ends at 500 Hz needs far fewer samples than spikes: 2,500 per second leaves a margin of 2.5. A lower rate is often taken from a stream that is already sampled, which is called <strong>decimation</strong>, and it is sampling again: keeping every twelfth sample of a 30,000-per-second stream folds everything between 1,250 and 15,000 Hz into 0–1,250 Hz, part of which is the field band. Library decimation filters first and then keeps every twelfth value. We compared the two on everything in our worlds that is not field (spikes, hash and amplifier noise), taken to 2,500 per second, and set it against a field of 40 µV r.m.s. made of slow noise up to 300 Hz [choice].</Prose>
+
+<DecimateFigure />
+
+<Prose>The drawing shows the difference. Kept as it is, every twelfth sample lets the spikes and the hash above 1,250 Hz fold down onto the field band; filtered first, they are gone before anything is dropped.</Prose>
 
 <Table caption="What is not field, in the field band at 2,500 per second, µV r.m.s., mean over ten worlds; ratio with 95 % t interval [ours]" headings={['band', 'every twelfth sample', 'filtered, then every twelfth', 'ratio', 'the field itself']} rows={fieldRows} />
 
@@ -247,7 +259,15 @@ const lessonDefinition = {
 
 <Prose>The chip we have used has one converter for all its channels. It converts up to 1.05 million values per second, which “permits 35 channels to be sampled at 30 kS/s each”, in turn [source: datasheet, read on the page image]. So two neighbouring channels are read {d3(FD.intan.per_channel_s * 1e6)} µs apart [ours], not at the same instant. Against a spike lasting a millisecond that is small; for subtracting one channel from another at high frequency it is not nothing, and <a href={noise}>Neural Recording Noise, Referencing, Grounding and Interference</a> takes it up. Aligning recordings from separate devices is the subject of <a href={sync}>Neural Data Synchronization, Event Timing and Lab Streaming Layer</a>.</Prose>
 
+<MuxFigure />
+
+<Prose>In the drawing the switch visits the channels in turn, so each channel’s samples sit a little later than its neighbour’s.</Prose>
+
 <Prose>A sample taken a little early or late is an error too. If the instant of a sample wanders by a small time <M>{"\\delta t"}</M>, the value is off by about the slope times <M>{"\\delta t"}</M>; for a sine of amplitude <M>{"A"}</M> and frequency <M>{"f"}</M>, with a wander of r.m.s. <M>{"\\sigma_t"}</M>, the r.m.s. error is <M>{"2\\pi f A\\,\\sigma_t"}</M>. Fast, large components suffer most, which is one more reason the analog filter comes first. And the rebuilding pulse of section 3 lasts for ever in both directions; real interpolation uses finite filters, which is why programs differ at the edges of a recording, as the library route below shows.</Prose>
+
+<JitterFigure />
+
+<Prose>In the drawing the same small delay costs a large error on the steep flank and almost none at the trough.</Prose>
 
 <H2>{"Run it yourself"}</H2>
 

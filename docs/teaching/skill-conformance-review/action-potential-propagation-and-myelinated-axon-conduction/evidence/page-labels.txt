@@ -1,0 +1,235 @@
+Two rows of a stadium seen from above. Top row, the full stand: every seat filled; a few spectators standing in the middle, those just behind them sitting again, the wave moving right. Bottom row, the upper tier: small groups of seats separated by wide empty blocks; one group standing, the next group across an empty block starting to rise, a big group with people in the aisles, and a grey fog patch over one empty block.
+the full stand = a bare axon
+standing
+just sat
+travel
+the upper tier = a wrapped axon
+empty block
+rising group
+fog on one block
+aisles
+
+A brief pulse into one end of an axon 2 micrometres thick with its channels switched off. The highest voltage it reaches at each place, as a share of the highest at the start, falls along the axon; at one length constant, 0.69 millimetres, it is well below half and at five length constants it is gone.
+0
+0.69
+1.37
+2.06
+0
+0.5
+1
+distance along the axon (mm)
+peak ÷ peak at start
+
+One slice of axon as a circuit. Along the top, the inside of the axon: resistors joining this slice to the slice before and the slice after. Down from the inside to the outside run four branches: a capacitor (the membrane), a sodium branch with a variable conductance and a battery at plus 50 millivolts, a potassium branch with a battery at minus 77 millivolts, and a leak branch. Arrows: current arrives along the core from the left, part of it charges the capacitor, sodium current flows in, potassium current flows out.
+inside the axon (the core)
+outside (ground)
+Rₐ
+Cₘ
+Na
+K
+leak
++50
+−77
+in
+out
+
+A bare axon drawn as a long tube, with the voltage along it at one instant above. The spike is a bump moving right. At its front sodium flows in; behind its peak potassium flows out; further back the membrane is refractory. Inside the axon current flows forward from the active part into the resting membrane ahead and returns outside: the local current loops. The part above minus 20 millivolts spans about 0.55 millimetres: speed 1.20 metres per second times 0.46 milliseconds.
+−20 mV
+the spike now
+Na in
+K out
+local current loop
+rest ahead
+refractory behind
+0.55 mm = 1.20 m/s × 0.46 ms
+
+How the program measures a speed. A fibre with a stimulus at its left end. Two measuring points at one quarter and three quarters of the fibre. Below, the voltage at each point against time, each crossing minus 20 millivolts at a time t1 and t2. Speed is the distance between the points divided by t2 minus t1.
+stimulus
+x₁ (¼)
+x₂ (¾)
+distance x₂ − x₁
+−20 mV
+t₁
+t₂
+speed = (x₂ − x₁) ÷ (t₂ − t₁)
+
+Two bare axons side by side, one four times as thick as the other. Beside each, a bar shows how far a steady voltage spreads along it, the length constant: the thick axon's bar is twice as long, because the length constant grows with the square root of the diameter. A spike rebuilt over a twice longer reach, with the same membrane, travels twice as fast.
+diameter D
+λₘ
+diameter 4D
+2 λₘ
+speed v
+speed 2v
+
+Three panels from cool to hot. In each, the spike at one patch against time above, and below it the charging of the next patch towards the firing level. Cool: a long spike, the next patch charges past its firing level while the spike lasts. Warm: the gates open and close faster, the spike is shorter and the next patch is reached sooner, so the wave is faster. Hot: the spike is over so quickly that the next patch stops short of its firing level: the wave stops.
+cool
+spike here
+fires
+warm
+spike here
+fires
+hot
+spike here
+too low
+firing level
+next patch:
+
+Speed of a spike on a bare squid-membrane axon 500 micrometres thick against temperature. It rises from 12.6 metres per second at 6.3 °C to a highest 23.8, falls a little, and above 33.0 °C no spike reaches the far end: at 33.5 °C the spike dies.
+6.3
+15
+25
+33
+0
+10
+20
+temperature (°C)
+speed (m/s)
+
+A wrapped axon drawn as a schematic, not to scale along its length. The axon runs through; each wrapping cell coils many turns of membrane around one stretch, the internode, and leaves a short bare gap, the node, between itself and the next. Next to the node the turns of the sheath end in loops against the axon: the paranode. Labels: spacing L from node to node; the axon's diameter D_a, 2.6 micrometres; the outer diameter D; sheath ratio D_a over D, 0.62; about 102 membranes in series across the sheath.
+axon
+node
+paranode loops
+sheath (myelin)
+Dₐ
+D
+spacing L (internode)
+Dₐ = 2.6 µm (axon); D = outer diameter
+sheath ratio Dₐ ÷ D = 0.62
+
+The fibre as the program builds it. A row of compartments joined by resistors along the core. A node compartment, 1 micrometre long, carries sodium and potassium channels and its own capacitor; beside it an extra capacitor with no channels is the node load. Each internode is cut into 10 passive segments; each segment's membrane is the sheath: a capacitor and a leak divided by about 102 membranes in series. A stimulus enters the first three nodes; speed is timed at the nodes at one quarter and three quarters of the fibre.
+core (Rₐ between compartments)
+amber: node with channels
+cyan: load, no channels
+lavender: 10 sheath segments,
+each Cₘ ÷ 102
+stimulus → nodes 1–3; timed at ¼ and ¾
+
+The wrapped fibre at one instant, nodes 329 micrometres apart, 20 °C. Each node is a mark whose height is its voltage. 12 nodes in a row stand above minus 20 millivolts at the same time; over the run the median count is 12. With nodes 1,316 micrometres apart the median is 3. An arrow under the fibre shows current from the active nodes flowing forward inside the axon to the resting nodes ahead.
+−20
+12 nodes above −20 mV
+current flows ahead
+
+Space-time map of a spike on a bare axon 2 micrometres thick at 18.5 °C: place along the axon to the right, time downwards, colour the voltage, bright for depolarised. The bright band runs diagonally: its slope is the speed, 1.20 metres per second.
+bare axon, 2 µm, 18.5 °C
+0.0
+3.8
+place along the fibre (mm)
+0.0
+4.0
+ms
+
+Space-time map of a spike on the wrapped mouse-sized fibre at 20 °C, nodes 329 micrometres apart, one column per node: the bright band is much steeper, 9.82 metres per second, and at every moment it covers many nodes at once.
+wrapped fibre, 329 µm, 20 °C
+3.0
+12.2
+place along the fibre (mm)
+0.0
+1.1
+ms
+
+Speed against axon diameter on logarithmic axes. Bare axons with squid membrane at 6.3 and 18.5 °C rise with slope one half: speed goes as the square root of the diameter. At 20 °C, with the channel density of the wrapped fibre's nodes, the bare axon still rises with slope 0.50, while the wrapped fibre scaled in every length rises with slope 1.00 and is faster at every diameter drawn, down to 0.25 micrometres.
+0.25
+1
+5
+20
+0.5
+1
+5
+20
+80
+axon diameter (µm)
+speed (m/s)
+
+Two wrapped fibres over one millimetre: spacing 329 micrometres gives about 3.0 nodes per millimetre, spacing 658 gives about 1.5. Below each, the lumping step: the same millimetre redrawn as one stretch of uniform membrane. Two bars per fibre: the sheath's capacitance per millimetre, the same for both, and the nodes' capacitance per millimetre with load times 3, which doubles when the spacing halves; the nodes' channels per millimetre double with it. Below, the lumping step drawn: for each fibre the millimetre spread into an even band (sheath part and node part), an arrow, and the band multiplied by the spacing (shown relative to 329 micrometres): the node part becomes equal for both and only the sheath part grows with L, which leaves speed growing at most as the square root of L.
+spacing 329 µm: 3.04 nodes per mm
+nodes 51 %
+spacing 658 µm: 1.52 nodes per mm
+nodes 34 %
+spread evenly, then × L
+329 µm
+658 µm
+left: per mm, cₛ + Cₙ ÷ L
+right: × L, cₛ·L + Cₙ
+equal node parts: v ∝ √L at most
+
+Speed against node spacing on logarithmic axes for one fibre family at 12 °C with node channels 15 times the squid density, at three node loads. Each curve rises at short spacing, peaks at a best spacing that moves outward with the load (566, 800, 1600 micrometres), and falls towards block. Drawn through the middle curve's point at 283 micrometres: the fixed-time-per-hop rule, a line of slope 1, far too steep; the flat rule; and the square-root ceiling, slope one half, which the curve never falls below going to shorter spacing.
+25
+100
+400
+1600
+0.5
+1
+2
+5
+10
+node spacing (µm)
+speed (m/s)
+
+Speed against node spacing at 12 °C, node channels 15 times the squid density, node load times 5. The chosen spacing, 283 micrometres, is marked, speed 5.29 metres per second. Dashed through it: the square-root ceiling to the left and the fixed-time-per-hop line.
+25
+100
+400
+1600
+0.5
+1
+2
+5
+10
+20
+node spacing (µm)
+speed (m/s)
+
+The speed at 329 micrometres divided by the speed at a longer normal spacing, against that normal spacing, which the paper shows only in a figure we could not open. Model curves at 20 °C for four node loads all stay above the square-root ceiling, which reaches one half only at 1,316 micrometres. The paper reports less than half: below the dashed line at 0.5.
+329
+658
+1316
+2000
+0.4
+0.5
+0.7
+1
+1.3
+the normal spacing (µm)
+speed ratio
+
+Two definitions drawn. Left, the channel margin: one dial divides the channels of every node by the same number; at small numbers the spike reaches the far end, past some number it stops. The margin is the largest number at which it still arrives. Right, the charge ratio: the next node with its channels shut; the charge that flows into it during the passing spike is collected; it is divided by the smallest charge of a brief pulse that makes that node fire by itself.
+channel margin
+all nodes ÷ n
+small n: arrives
+✕
+large n: stops
+margin = largest n
+charge ratio
+channels shut
+charge flowing in
+least charge of
+a 0.01 ms pulse
+that fires it
+one common form;
+source not read
+
+Channel margin against spacing for the mouse-sized fibre at 20 °C, three node loads: it falls as the spacing grows, from the top of our search, 63.5, at the shortest spacings with a bare node, to 3.7, 3.4, 2.5 at 2,000 micrometres.
+100
+329
+658
+2000
+1
+2
+5
+10
+20
+64
+node spacing (µm)
+channel margin
+
+A wrapped fibre with one internode whose sheath has been thinned to a share of its normal thickness. The membranes in series across it are fewer, so per micrometre it has more capacitance to charge and more leak. The spike arrives at the node before it on time; the hop across the thinned stretch takes longer; below some share the node after it is never reached: block.
+thinned sheath
+share of normal kept
+on time
+longer hop
+or never: block
+
+Three internodes of a wrapped fibre, the middle one with its sheath at 10 % of normal. The hop across it takes 76.2 microseconds against 33.6 for a normal internode.
+sheath 10 % of normal
+hop 76.2 µs
+33.6 µs

@@ -1,0 +1,3 @@
+squid axon set, steady: rest -65.000 mV, slope conductance 1.1671 mS/cm2, noise 0.0000 uA/cm2
+  integrator fitted: g_L 0.3013, theta -44.26, V_reset -144.88, t_ref 7.434; on a bound: [False, False, False, False]
+  saved finals-S-steady.json; processor time 94.9 s

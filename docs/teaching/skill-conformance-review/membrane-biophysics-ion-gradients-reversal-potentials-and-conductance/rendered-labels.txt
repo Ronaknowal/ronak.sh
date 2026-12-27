@@ -1,3 +1,17 @@
+A schematic neuron, not to scale: cell body on the left, axon running right to a presynaptic terminal. The same light-gated chloride channel sits in the membrane at both places. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized.
+light opens the same Cl⁻ channel
+Cl⁻ in
+Cl⁻ out
+soma
+E Cl below V
+V pulled down
+inhibited
+terminal
+E Cl above V
+V pulled up
+depolarized
+schematic, not to scale
+
 A canal lock and the membrane circuit it stands for. Top: a chamber in the middle joined by pipes with valves to three basins at fixed levels: a low basin on the left marked potassium, a side basin a little below the chamber's level marked chloride, and a high basin on the right marked sodium. A mark on the chamber wall stands above the water. Bottom: the same as a circuit between inside and outside: a capacitor, and three branches each with a battery and a resistor, for potassium, chloride and sodium.
 chamber = the cell
 level = V
@@ -15,6 +29,24 @@ g Cl
 E Cl
 g Na
 E Na
+
+A schematic patch of membrane, inside on the left and outside on the right, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel through the membrane. Below, the pump: three sodium ions out and two potassium ions in for each ATP.
+inside
+outside
+K⁺
+140
+5
+Na⁺
+10
+145
+Cl⁻
+7
+120
+mM
+3 Na⁺ out
+2 K⁺ in
+pump: 1 ATP per cycle
+schematic membrane; bars to scale
 
 A membrane open only to potassium. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds 4.59 million ions out of 353 billion potassium ions inside.
 inside
@@ -47,6 +79,30 @@ E K −89.1
 E Cl −75.9
 both scales −95 to −45 mV
 
+A sphere 20 micrometres across, drawn as a circle. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds 4.59 million ions, against 353 billion potassium ions inside: 1.3 in every 100 000.
+a sphere 20 µm across
+film of charge: 4.59 million ions
+K⁺ inside: 353 billion
+1.3 in every 100 000
+film drawn far thicker than it is
+
+One voltage axis from minus 100 to plus 80 millivolts at 37 degrees Celsius, with the resting voltage V at minus 65 marked. For each ion an arrow starts at V and points at its reversal potential, the way the open channel pulls the voltage; the arrow's length is the size of the driving force V minus E. Potassium: towards −89.1 mV, driving force 24.1 millivolts, pointing left, an outward current that pulls V down. Chloride: towards −75.9 mV, 10.9 millivolts, pointing left, an outward current carried by chloride ions moving in. Sodium: towards 71.5 mV, −136.5 millivolts, pointing right, an inward current that pulls V up. Rest sits between them as their weighted average.
+V = −65 mV
+K: +24.1 mV, outward
+E K
+Cl: +10.9 mV, outward
+E Cl
+Na: −136.5 mV, inward
+E Na
+−100
+−50
+0
++50
+membrane voltage (mV)
+arrow to the left: outward current,
+pulls V down
+V: a weighted average of the three E
+
 Current against membrane voltage for potassium and for sodium, from minus 100 to plus 80 millivolts. Each ion has a straight line and a curved GHK line; both cross zero at the ion's reversal potential and have the same slope at minus 65 millivolts. Away from minus 65 they part: the potassium curve bends upward at positive voltages, the sodium curve flattens.
 voltage, −100 to +80 mV
 up: outward current
@@ -65,6 +121,15 @@ The same brief input with and without the channel held open. Without: the voltag
 −40
 input
 85 ms shown; voltage in mV
+
+One simulated trial on a time axis from minus 45 to plus 35 milliseconds. Top row: the excitatory input, a conductance that rises and falls with a time constant of 2 milliseconds, starting at 0. Bottom row: the extra opening, a conductance with a time constant of 10 milliseconds, drawn at two onsets: −37.5 milliseconds, early, and 0, together with the input. For each case the program finds the smallest input that brings the voltage to the mark at minus 50 millivolts, with and without the opening, and prints the natural log of their ratio.
+input: g e, τ 2 ms, E e 0 mV
+opening: g c, τ 10 ms, E c
+early, −37.5
+together, 0
+time from the input (ms)
+smallest input reaching −50 mV,
+with and without the opening
 
 A map of the opening's effect. Across: when the opening starts, from 37.5 milliseconds before the input to 2.5 after. Up: the opening's reversal potential, from about minus 84 to minus 36 millivolts. Steel cells: the opening makes the mark harder to reach; orange cells: easier. A solid white line, the true boundary, runs from about minus 61 millivolts at the left to about minus 50 at the right. A dashed red line at minus 50 is the mark rule, a dashed grey line at minus 65 the rest test.
 −80
@@ -92,3 +157,16 @@ The map of section 7 with the chosen cell outlined: E c −63.75 millivolts, ons
 −20
 −5
 opening’s onset, ms; input at 0
+
+A schematic neuron, not to scale. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from −31.4 mV to −61.5 mV with 120 millimolar outside.
+where the channel is kept
+soma, dendrites
+channel kept here
+inhibits
+axon, terminal
+channel kept out
+less release
+chloride inside falls with age
+37 mM at E18 → 12 mM at P16
+E Cl: −31.4 mV → −61.5 mV at 37 °C
+schematic, not to scale

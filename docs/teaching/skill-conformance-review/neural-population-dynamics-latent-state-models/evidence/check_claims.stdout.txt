@@ -1,0 +1,85 @@
+Runs and module
+  ok    run counts 20/20/20/10/20/20/20/10/20 and 160 in all
+  ok    seeds 2501..2520
+  ok    lds.py is the published file (sha256)
+  ok    judge.py gives exactly the shipped results module
+  ok    judge.stdout.txt is what judge.py prints
+Headline medians recomputed from runs.json
+  ok    A 0.003 cosmooth state_space = .042
+  ok    A 0.003 cosmooth smooth_factors = .072
+  ok    A 0.003 forecast state_space = .050
+  ok    A 0.003 forecast trial_average = .072
+  ok    A 0.003 forecast last_value = 2.026
+  ok    A 0.003 forecast average_plus_residual = .037
+  ok    A 0.003 forecast factor_steps = .144
+  ok    A 0.01 cosmooth state_space = .051
+  ok    A 0.01 cosmooth smooth_factors = .077
+  ok    A 0.01 forecast state_space = .066
+  ok    A 0.01 forecast trial_average = .100
+  ok    A 0.01 forecast last_value = 2.024
+  ok    A 0.01 forecast average_plus_residual = .047
+  ok    A 0.01 forecast factor_steps = .147
+  ok    A 0.03 cosmooth state_space = .039
+  ok    A 0.03 cosmooth smooth_factors = .068
+  ok    A 0.03 forecast state_space = .099
+  ok    A 0.03 forecast trial_average = .278
+  ok    A 0.03 forecast last_value = 1.922
+  ok    A 0.03 forecast average_plus_residual = .104
+  ok    A 0.03 forecast factor_steps = .180
+  ok    B whole-trial turn, walked chair = .104
+Sentences of the rendered page
+  ok    in brief: forecasting state-space and factors with fitted steps
+  ok    in brief: last value worse than the flat mean
+  ok    in brief: walked chair turn from the whole-trial model
+  ok    in brief: instrument shrink free and walked
+  ok    C: limit at 1 s
+  ok    lines held count
+  ok    budget sentence: 113 against 68
+  ok    budget sentence: 94 runs twice
+  ok    line A1 printed as held
+  ok    line A2 printed as held
+  ok    line A3 printed as held
+  ok    line A4 printed as failed
+  ok    line A5 printed as failed
+  ok    line B1 printed as failed
+  ok    line B2 printed as held
+  ok    line B3 printed as held
+  ok    line B4 printed as held
+  ok    line B5 printed as failed
+  ok    line C1 printed as held
+  ok    line C2 printed as held
+  ok    line C3 printed as held
+  ok    opening names the failed lines
+  ok    C: flow ahead, interval excludes 0
+  ok    C: the smaller search can only handicap the flow network
+  ok    switching "did worse" qualified as searched
+  ok    B5 carried into the kick claims (opening, answer, closing table, readiness)
+  ok    A4 carried into the forecast claims (opening, closing table, readiness, answer)
+  ok    “Multi-Dimensional Output Prediction & Closed-Loop Decoding” is marked (planned) wherever it is named (2 times)
+  ok    “Movement, Speech & Sensory-State Decoding” is marked (planned) wherever it is named (1 times)
+  ok    “Computational Models of Memory” is marked (planned) wherever it is named (2 times)
+  ok    page text holds no undefined
+  ok    page text holds no NaN
+  ok    page text holds no Infinity
+Numbers typed by hand
+  ok    half-life 10.4 s and period 3.0 s
+  ok    NLB table cell 0.211 on the page
+  ok    NLB table cell 0.187 ± 0.001 on the page
+  ok    NLB table cell 0.219 ± 0.006 on the page
+  ok    NLB table cell −1.020 ± 0.943 on the page
+  ok    NLB table cell 0.329 ± 0.005 on the page
+  ok    NLB table cell 0.209 ± 0.010 on the page
+  ok    NLB table cell 0.346 ± 0.005 on the page
+  ok    NLB table cell 0.239 ± 0.003 on the page
+  ok    practice 1: half-life 270 ms, period 405 ms
+  ok    practice 2: shrink 0.957, turn 0.258
+  ok    practice 8: T^-1 = [[1, 0], [-0.5, 0.5]] as in the hint
+  ok    practice 8: TAT^-1 = [[0.9, 0], [0.4, 0.5]] on the page, half-life 6.6 bins
+  ok    practice 8: slow eigenvector is (1, 1), off the axes, so (ii) fails; fast one is the second axis
+  ok    practice 4 output holds “lag 2: shrink 0.995, turn 0.106 rad per bin, strength 25.7”
+  ok    practice 4 output holds “lag 3: shrink 0.993, turn 0.103 rad per bin, strength 25.3”
+  ok    practice 4 output holds “plain regression: shrink 0.623”
+  ok    practice 4 solution matches its run
+  ok    budget: 62.6 saved + 37.4 twice + 3.4 checks + about 10 start-up = 113 (page: about 113)
+
+79 of 79 checks hold

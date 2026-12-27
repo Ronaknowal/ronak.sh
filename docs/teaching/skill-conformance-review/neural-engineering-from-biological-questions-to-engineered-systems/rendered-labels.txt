@@ -1,3 +1,16 @@
+A schematic arm, not to scale, with the spinal cord at the left. A nerve leaves the cord at the root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on the muscle at the junction, link 2; the muscle itself is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits on the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows a nerve ending on a muscle fibre.
+shock
+record
+5 root
+4 upper arm
+3 forearm
+2 junction
+1 muscle
+spinal cord
+link 2, enlarged
+nerve ending
+muscle fibre
+
 Five links in a row: 1 muscle, 2 junction, 3 forearm, 4 upper arm, 5 root. A shock at the forearm reaches the muscle twice: directly after 0.8 milliseconds, and along the chain after 3.4 milliseconds. Only the later arrival shows that the chain carried the signal.
 1 muscle
 2 junction
@@ -14,6 +27,21 @@ one shock, here
 time at the muscle (ms)
 0.8 ms
 3.4 ms
+
+One arm with its block at the root, read by the two rules, with the random error left out. Shocks at links 1 to 4 each give a real reply inside the window around the predicted time: 1.0 milliseconds, 2.2 milliseconds, 3.4 milliseconds, 4.6 milliseconds. The shock at the root, link 5, gives no real reply; its window around 5.8 milliseconds is empty, but the shock also twitches the muscle directly, a faked reply at 0.8 milliseconds. The walk on predicted times passes links 1 to 4 and names the root. The walk on yes or no sees a reply after every shock and says nothing is blocked.
+1 muscle
+2 junction
+3 forearm
+4 upper arm
+5 root
+0
+2
+4
+6
+reply time at the muscle (ms)
+predicted times: root window empty
+→ the root is blocked
+yes/no: all replied → nothing blocked
 
 Five shocks on one arm and the times at which the muscle answered. The block is at the root. muscle: 1.0 ms; junction: 2.3 ms; forearm: 0.7 ms and 3.4 ms; upper arm: 0.8 ms and 4.4 ms; root: 0.7 ms.
 1 muscle
@@ -85,6 +113,45 @@ walk the chain, predicted times
 1
 share of cases located
 
+Top: the kinds of arm in the records, nothing blocked and blocks at links 1, 2, 3 and 5; no record holds a block at link 4. Look-up can only give back one of those kinds, so for a new arm blocked at link 4 it has nothing to give. Bottom: a straight line fitted to the same records, from the number of links answering late, 0 to 5, to the number of the blocked link, with nothing blocked written as 6. Each record kind sits at its count and its link. A new arm with three links answering late lands on the line at link 4, where no record is.
+look-up: only kinds in its records
+none
+1
+2
+3
+5
+4
+new arm, block at 4:
+look-up has no 4 to give
+fitted line: links lie in order
+up: links answering late
+0
+5
+3 late → link 4
+1
+2
+3
+4
+5
+6
+blocked link (6: nothing blocked)
+
+One cut for all five links, on the muscle's own replies. A faked reply arrives at about 0.8 milliseconds and the muscle's real reply at about 1 milliseconds, each with 0.15 milliseconds of random error, so the two spreads overlap. Wherever the cut is put, it drops some real replies or keeps some faked ones; a cut at 0.9 milliseconds does both.
+one cut
+faked
+real
+0.4
+0.8
+1.2
+reply time at the muscle (ms)
+shaded: kept faked, or dropped real
+
+The rule for refusing, drawn in two dimensions although the records have more. Each record has a nearest neighbour; the distance r is chosen so that 95 percent of records are closer than r to their own nearest neighbour. A familiar new arm has a record within r of it, so the chart answers. A new arm of an unseen kind has no record within r, so the chart refuses, without ever having seen an example of that kind.
+r
+records
+familiar: a record within r → answer
+new kind: none within r → refuse
+
 Five bars on one scale of decades. Charge, from one ion to one spike: 6.75 decades. The voltage of one spike, from 116 microvolts outside the cell to about 80 millivolts inside it: 2.84. Time, from one channel opening to a simple reaction: 2.27. Distance, from a pore to an arm: 8.90. Voltage across the membrane, 50 to 80 millivolts: 0.20, two choices of this page and not a measurement.
 charge: 6.75 decades
 one ion: 1.6 × 10⁻¹⁹ C
@@ -102,6 +169,23 @@ shoulder to hand: 0.8 m
 across the membrane: 0.20 decades
 50 mV and 80 mV:
 two choices of ours, not a measurement
+
+Left: a cell body drawn as a bare sphere 20 micrometres across. Its membrane is a thin shell that holds 11.3 picofarads; swinging it by 80 millivolts takes Q = C times delta V = 0.905 picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting 20 picosiemens for about 1.0 millisecond; at a driving force of 50 millivolts it passes 1.00 picoamperes and one opening moves 1.00 femtocoulombs, about 6,242 ions. Dividing the floor by one opening gives about 905 openings, a count that depends on the driving force and is not a floor.
+20 µm
+C 11.3 pF
+ΔV 80 mV
+membrane
+Q = C·ΔV = 0.905 pC
+a floor
+one open channel
+outside
+inside
+20 pS for 1.0 ms
+drive 50 mV
+1.00 pA, 1.00 fC
+≈ 6,242 ions
+openings = Q ÷ 1.00 fC ≈ 905
+a count, not a floor
 
 A sphere 60 micrometres across, swinging 120 millivolts, must be given 12.215 picocoulombs. One opening at a drive of 110 millivolts passes 2.2 femtocoulombs, so 5552 openings would carry it.
 charge needed (pC): a floor
@@ -122,6 +206,13 @@ openings to carry it: not a floor
 10k
 100k
 
+The same spike recorded in two places, schematic. An electrode inside the cell body sees a swing of about 80 millivolts; an electrode outside, near the cell, sees about 116 microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.
+inside
+outside
+a cell
+about 80 mV
+about 116 µV
+
 As the spread of conduction speed between people rises from 0 to 30 per cent, the walk with predicted times falls from .987 to .664, while look-up on times stays near .99, look-up on yes or no near .90 and the walk with one learned cut near .85.
 .5
 .6
@@ -135,3 +226,29 @@ As the spread of conduction speed between people rises from 0 to 30 per cent, th
 30%
 spread of speed between people
 upward: share of familiar cases located
+
+A cochlear implant, schematic and not to scale. The cochlea is drawn unrolled as a tapering strip from its base, which responds to high frequencies, to its apex, which responds to low ones. An array of contacts lies along it. Current from one contact spreads in a cloud that overlaps the clouds of its neighbours, so one electrode does not act on one band alone. The number of contacts drawn is not a device's.
+high frequency
+low frequency
+base
+apex
+one contact on: its field
+reaches its neighbours
+
+Stimulating a muscle through the skin, schematic and not to scale. An electrode pad on the skin sends current into the muscle below. The muscle holds motor units of two sizes; a motor unit is one branch of the nerve with the fibres it drives. Small units have a few small fibres on a thin branch, large units more and larger fibres on a thicker branch. Which units the current calls up first is still uncertain.
+electrode on the skin
+muscle
+small
+large
+nerve
+motor unit
+which first? still uncertain
+
+Deep brain stimulation, schematic and not to scale. A lead enters the brain from above and ends in a chosen nucleus, with contacts at its tip that deliver a train of pulses at high frequency. Signals arrive at the nucleus as input and leave it as output. The proposal of Chiken and Nambu is that stimulation dissociates inputs and outputs, so that signals no longer pass through the nucleus; the older reading was that it inhibits the cells near the electrode.
+lead
+pulses
+input
+output
+nucleus
+proposed: it “dissociates
+inputs and outputs”

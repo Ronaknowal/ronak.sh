@@ -1,0 +1,11 @@
+n  30 seed 1: rate-decode RMSE 0.0412 | sub 1 ms: median rate err 0.07%, RMSE 0.0412 | grid 1 ms: median rate err 7.07%, RMSE 0.0746 | grid 0.1 ms: median rate err 0.88%, RMSE 0.0443
+n  30 seed 2: rate-decode RMSE 0.0603 | sub 1 ms: median rate err 0.07%, RMSE 0.0604 | grid 1 ms: median rate err 7.99%, RMSE 0.0875 | grid 0.1 ms: median rate err 0.88%, RMSE 0.0624
+n  30 seed 3: rate-decode RMSE 0.0363 | sub 1 ms: median rate err 0.07%, RMSE 0.0363 | grid 1 ms: median rate err 7.61%, RMSE 0.0723 | grid 0.1 ms: median rate err 0.84%, RMSE 0.0393
+n 100 seed 1: rate-decode RMSE 0.0177 | sub 1 ms: median rate err 0.07%, RMSE 0.0177 | grid 1 ms: median rate err 8.09%, RMSE 0.0590 | grid 0.1 ms: median rate err 0.91%, RMSE 0.0212
+n 100 seed 2: rate-decode RMSE 0.0144 | sub 1 ms: median rate err 0.08%, RMSE 0.0144 | grid 1 ms: median rate err 7.58%, RMSE 0.0582 | grid 0.1 ms: median rate err 0.88%, RMSE 0.0176
+n 100 seed 3: rate-decode RMSE 0.0154 | sub 1 ms: median rate err 0.08%, RMSE 0.0154 | grid 1 ms: median rate err 7.77%, RMSE 0.0642 | grid 0.1 ms: median rate err 0.89%, RMSE 0.0192
+n 300 seed 1: rate-decode RMSE 0.0107 | sub 1 ms: median rate err 0.07%, RMSE 0.0107 | grid 1 ms: median rate err 7.68%, RMSE 0.0550 | grid 0.1 ms: median rate err 0.90%, RMSE 0.0145
+n 300 seed 2: rate-decode RMSE 0.0103 | sub 1 ms: median rate err 0.07%, RMSE 0.0103 | grid 1 ms: median rate err 7.75%, RMSE 0.0565 | grid 0.1 ms: median rate err 0.92%, RMSE 0.0139
+n 300 seed 3: rate-decode RMSE 0.0102 | sub 1 ms: median rate err 0.07%, RMSE 0.0102 | grid 1 ms: median rate err 7.66%, RMSE 0.0580 | grid 0.1 ms: median rate err 0.90%, RMSE 0.0145
+baseline: always guess the mean of x^2 on [-1,1]: 0.3128
+cpu s 15.2

@@ -182,3 +182,63 @@ Minor, does not block:
 Nothing else changed. Rebuilt on 7714. Rendered files saved again from 1280/16: no faults at
 the opening state, 0 new faults in 459 lab states, no console errors. `check_claims.py`: all
 claims hold. `npm run check:content` passed. Ledger row re-hashed.
+
+## Diagrams added (27 December 2026)
+
+Owner's request for drawings of what the lesson explains (visual audit, section 10, and the rule "Draw everything the topic explains"). All new figures are in `ExpdesignFigures.jsx` and keep the page's colours (blue coated or treated, amber bare, neutral the animal and everything else); outlines are paths, so labels can sit beside them under the page's layout check. Each has an accessible description, a caption that says what to notice and a walk-through paragraph in `expdesign.jsx`; no number, claim, source mark, link, result, practice or code output changed. The paragraph that opens section 2 was split after its first sentence to place the drawing.
+
+- **UnitsFigure** (audit 10.1), section 1 after the unit table: four small designs, each with "assigned" and "measured": a water bottle on a cage of rats (cage; rats, cells), one probe per rat (rat; cells), two shanks per rat (shank; cells; block: the rat), a coin per trial (trial; spikes).
+- **RatsFigure** (audit 10.2), section 2 after "Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery.": six rats' cells drawn around the rat averages that `study.py` prints on the page (coated 121.6, 56.8, 72.5; bare 110, 73.2, 111.5 µV) [ours]; below, the same cells pooled as the cell-level test treats them. The cells' scatter is a drawing.
+- **BootstrapFigure** (extra), section 3 after the list of heavier analyses: one draw of the hierarchical bootstrap in one arm, rats drawn with replacement (rat 2 twice, rat 1 left out), then cells within each drawn rat.
+- **TrapSpaceFigure** (audit 10.4, lower value), section 6 before the trap lab: an electrode tip with cells around it, the ring of cells clearing the threshold at a 12 µV floor and the wider ring at 9 µV, with the page's exact means (116.3 and 98.5 µV) [ours]; the caption says positions are a drawing, the means come from the lognormal amplitudes.
+- **PlanFigure** (audit 10.3), section 7 after the list of what a plan states: a timeline from the dated plan through the coin, the implant, blind recording, counting at the written threshold and the planned test, with the salmon line after which data exist and the fork into confirmatory and exploratory.
+
+Checks: built with `build-one-lesson.mjs`; every new figure looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font. One fault found and fixed: at 768/32 the RatsFigure heading touched the "160" axis label. rendered-page.txt and rendered-labels.txt re-rendered at 1280/16 (the width at which the tables render as tables, as the checker expects) from this build; `check_claims.py`: all claims hold. `check_page.mjs` at 390/32, 768/32, 1280/16, 390/16, 768/16 and 1280/32: opening state clean after the fix, 459 lab states with no new fault each, no console errors. Practice answers checked against the new labels, captions and walk-throughs.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built alone with `build-one-lesson.mjs` (port 7762), page read in order. UnitsFigure, RatsFigure, BootstrapFigure, TrapSpaceFigure and PlanFigure looked at in screenshots at 390/32, 768/32 and 1280/16. `check_page.mjs` at those three sizes: opening state clean, 459 lab states with no new fault, no console errors. `check_claims.py`, on text, labels and lab states rendered freshly from this build at 1280/16 (a scratch copy of the script pointed at them): all claims hold, including the practice-5 give-away check. `git diff` of `expdesign.jsx`: additions only, plus the split of the paragraph that opens section 2; no number, source mark, link, result, practice or program output changed.
+
+Each figure checked:
+- UnitsFigure: each design marks assigned against measured; blue marks the treated thing.
+- RatsFigure: rat averages 121.6, 56.8, 72.5 and 110, 73.2, 111.5 µV are exactly study.py's printed output; the scatter is declared a drawing [ours].
+- BootstrapFigure: rats drawn with replacement (rat 1 out, rat 2 twice), then cells with replacement, as the page's description of Saravanan and colleagues says.
+- TrapSpaceFigure: 116.3 and 98.5 µV come from the lab's own values; positions are declared a drawing.
+- PlanFigure: plan → coin → implant → (data line) → blind recording → written threshold → planned test → confirmatory or exploratory, matching section 7.
+
+Each is placed where its idea is explained and has a walk-through that names its parts.
+
+**Verdict: ACCEPT.**
+
+Optional: in UnitsFigure's shank row the rat is an unlabelled ellipse, and its "block: the rat" line nearly touches the next row's title at 768/32. A small "rat" label and a few px more gap would help.
+
+Still only in words (optional): section 3's unequal cells per rat, where a mixed model weights rat averages by their precision. Two rats with 2 and 80 cells, drawn with error bars of different widths, would show why. Section 4's power as the chance that the noncentral t passes the line: CeilingFigure draws the ceiling, not the two distributions and the critical value.
+
+## After the diagram review (27 December 2026, author)
+
+The owner wants everything drawn, so the two ideas the review found still only in words now have drawings, each with a walk-through paragraph. No number or claim changed.
+
+- **PowerFigure**, section 4 right after the paragraph that defines the noncentral t and the ceiling, before CeilingFigure. It shows the animal-means t for 3 rats per arm and 20 cells, at section 4's choices (15 µV, animal SD 20, cell SD 40) [choice]:
+  - the curve under no effect, with its two tails past the dashed ±2.78 lines (5%, 4 degrees of freedom);
+  - the curve under the coating, shifted by δ ≈ 0.84;
+  - its shaded part past the line, labelled with the page's exact power at that setting, .101 [ours].
+  The caption says the effect curve is drawn as a shifted t, while the number is the exact noncentral value.
+- **WeightsFigure**, in "When rats give different numbers of cells", after its first paragraph. One arm of four rats with 3, 12, 40 and 80 cells:
+  - the plain average gives each rat 25%;
+  - precision weights at animal SD 20 and cell SD 40 µV give 14%, 25%, 30% and 31% [ours].
+  The caption says the table below used other settings.
+- Optional, done: in UnitsFigure the shank row's ellipse is a little smaller and labelled "one rat" below it.
+
+Checks: rebuilt; the new and changed figures looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font. `check_page.mjs` at 1280/16, 390/32 and 768/32: opening state clean, 459 lab states with no new fault, no console errors (at 768/32 the first run found WeightsFigure's "25%" on "31%"; the rows were spaced further apart and all three sizes rerun clean). rendered-page.txt and rendered-labels.txt re-rendered at 1280/16; `check_claims.py`: all claims hold, and no practice answer in the new labels.
+
+## Diagram recheck (27 December 2026, reviewer)
+
+Scope: the two new drawings and the UnitsFigure label. Rebuilt alone (port 7762). PowerFigure, WeightsFigure and UnitsFigure looked at at 390/32, 768/32 and 1280/16. `check_page.mjs` at the three sizes: opening state clean, 459 lab states with no new fault, no console errors. `check_claims.py`, on text, labels and lab states freshly rendered at 1280/16 (scratch copy): all claims hold, including the practice give-away checks.
+
+Numbers recomputed:
+- PowerFigure: δ = 15 / √(2 (20² + 40²/20) / 3) = 15 / √320 = 0.8385, printed as δ ≈ 0.84. t(0.975, 4) = 2.776, drawn as ±2.78. Exact noncentral-t power (scipy, df 4, both tails) = 0.1006, and the figure prints .101, read from the page's own `atCells(3, 20)`.
+- WeightsFigure: weights 1/(20² + 40²/n) for n = 3, 12, 40, 80 give 14.1, 24.7, 29.9 and 31.3%, printed as 14, 25, 30 and 31%. The plain average gives 25% each.
+
+Both drawings are placed where their idea is explained and have walk-throughs. The captions mark them [choice] and [ours] and say the table used other settings. UnitsFigure's "one rat" label is in, and the rows no longer touch.
+
+No regressions found. **Verdict: ACCEPT.**

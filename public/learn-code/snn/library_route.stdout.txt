@@ -1,0 +1,11 @@
+world 3001: loss 0.730400705557 (NumPy) 0.730400705559 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 2.2e-16, W_out 1.3e-16
+world 3002: loss 0.804832283640 (NumPy) 0.804832283642 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 3.6e-16, W_out 2.0e-16
+world 3003: loss 0.721921032177 (NumPy) 0.721921032179 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 2.7e-16, W_out 1.5e-16
+world 3004: loss 0.764318226340 (NumPy) 0.764318226343 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 3.1e-16, W_out 1.7e-16
+world 3005: loss 0.714671738195 (NumPy) 0.714671738198 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 5.1e-16, W_out 1.9e-16
+world 3006: loss 0.687223399737 (NumPy) 0.687223399739 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 6.3e-16, W_out 4.1e-16
+world 3007: loss 0.858625713166 (NumPy) 0.858625713169 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 3.6e-16, W_out 5.4e-17
+world 3008: loss 0.715176451125 (NumPy) 0.715176451127 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 6.0e-16, W_out 2.2e-16
+world 3009: loss 0.734240459635 (NumPy) 0.734240459637 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 4.4e-16, W_out 1.2e-16
+world 3010: loss 0.752088417431 (NumPy) 0.752088417434 (PyTorch); largest gradient difference, relative to the largest gradient: W_in 6.9e-16, W_out 1.5e-16
+torch 2.6.0+cu124 numpy 2.4.4

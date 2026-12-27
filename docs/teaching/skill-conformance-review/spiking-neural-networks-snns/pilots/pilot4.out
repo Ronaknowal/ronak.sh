@@ -1,0 +1,13 @@
+hand limit (win 4, need 3) test 0.944
+count reader val 0.496 test 0.4925
+bins linear bw 1: val 0.564 C 0.1 test 0.577
+bins linear bw 2: val 0.598 C 0.001 test 0.600
+bins linear bw 5: val 0.617 C 0.001 test 0.623
+bins linear bw 10: val 0.632 C 0.01 test 0.630
+coincidence table w 1: val 0.851 C 0.001 test 0.861
+coincidence table w 2: val 0.929 C 0.001 test 0.938
+coincidence table w 3: val 0.949 C 0.001 test 0.946
+coincidence table w 5: val 0.908 C 0.001 test 0.899
+bins MLP bw 2: val 0.603 alpha 0.1 test 0.589
+bins MLP bw 5: val 0.678 alpha 0.1 test 0.675
+cpu 54.265625

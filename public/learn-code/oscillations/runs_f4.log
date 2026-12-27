@@ -1,0 +1,10 @@
+no course             : called rhythmic  shuffle 0.040  AR(1) surrogate 0.062  detrend-only 0.040   (400 experiments; processor s 12)
+rho 0                 : called rhythmic  shuffle 0.625  AR(1) surrogate 0.052  detrend-only 0.630   (400 experiments; processor s 24)
+rho 0.5               : called rhythmic  shuffle 0.807  AR(1) surrogate 0.058  detrend-only 0.807   (400 experiments; processor s 35)
+rho 0.8               : called rhythmic  shuffle 0.625  AR(1) surrogate 0.043  detrend-only 0.620   (400 experiments; processor s 46)
+rho 0.9               : called rhythmic  shuffle 0.412  AR(1) surrogate 0.037  detrend-only 0.410   (400 experiments; processor s 57)
+rho 0.8, rhythm 0.15  : called rhythmic  shuffle 0.973  AR(1) surrogate 0.250  detrend-only 0.973   (400 experiments; processor s 68)
+rho 0.8, rhythm 0.25  : called rhythmic  shuffle 1.000  AR(1) surrogate 0.770  detrend-only 1.000   (400 experiments; processor s 80)
+rho 0.8, rhythm 0.5   : called rhythmic  shuffle 1.000  AR(1) surrogate 1.000  detrend-only 1.000   (400 experiments; processor s 91)
+wrote runs/f4_behaviour_exp400.json; processor s 91
+EXIT 0

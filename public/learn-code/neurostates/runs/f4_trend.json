@@ -1,0 +1,1 @@
+{"row": "trend", "cfg": {"kind": "trend", "tau": 20}, "sets": 1000, "rates": {"naive": 0.939, "n_eff": 0.36, "shift": 0.061, "session": 0.04}, "hand_rule": 0.6613233223289949, "examples": [], "cpu_seconds": 5.734375}

@@ -1,0 +1,509 @@
+A cell in a sensory area is shown one of eight stimuli, twenty times each, and its spikes are counted in a window after each stimulus. Suppose a colleague computes from these counts that the cell carries “1.2 bits per trial”. Suppose a second lab reports that cells like it carry “an extra 0.6 bits in spike timing”. And a speller, a device that types letters chosen from brain signals, is scored by the usual formula. Our simulated speller, scored that way, shows about 28.5 bits per minute at its best setting. What does each of these numbers mean? How much of it comes from the few trials it was computed from? And does a higher number mean a person can write faster? The question that closes the page: can a more accurate interface communicate more slowly?
+
+We ask these questions of a stand-in that we can run as often as we like. Two friends in neighbouring compartments of a night train talk by knocking on the partition between them. Nothing on the page is a claim about real trains, people or devices, and every number about them is invented. The knocks stand for spikes, an agreed signal for a stimulus, and the friends’ practice tries for trials. Where real cells or real reporting rules are quoted, the source is named. Every number carries a mark: [source] for a document we read, [choice] for a setting we picked, [ours] for our own arithmetic or simulation.
+
+In brief. Information is the drop in uncertainty about the stimulus once the response is seen. It belongs to the whole table of stimuli against responses, never to one trial. Counted from few trials, it is too large. With 20 tries of each of 8 signals and 21 possible counts, the plug-in, which is the information of the counted table, came out +0.36 bits above a true 0.86, and +0.39 bits above a true 0 [ours]. Of the standard repairs, the relabelled subtraction was exact when there was nothing to find, but removed too much when there was something (−0.25). The first-order correction removed about half the excess at 20 tries. The extrapolation from halves and quarters was closest on average (+0.03), with the widest spread from one study to the next (SD 0.13 bits). Spike timing is the extreme case. Cut the window into 8 bins and the plug-in reported 1.02 bits of “timing information” at 80 tries in a world where timing carries none. The first-order correction and the extrapolation still reported 0.59 bits or more of invented timing there, and the relabelled subtraction fell below zero. The simple rival did better: decode the signal with and without timing, and compare accuracy on held-out tries. Where timing carries nothing it never favoured timing on average, but a single study still had the timing decoder ahead in up to 37 % of studies (31 % at 20 tries). Where timing did add information it was ahead in 86 % of studies at 20 tries, short of the 90 % we had planned for, and 97 % at 40. It detects a gain; it does not say how many bits. A decoder’s accuracy, turned into bits by the interface formula, gave 0.27 bits where the counts carried 0.86: the formula assumes that errors are spread evenly, and here they fall on neighbouring signals. For a speller with a backspace, what can be typed is (2pacc − 1) × log₂(Nsym − 1) bits per selection, and nothing below 50 % accuracy. The formula’s best setting (4 repetitions per selection) typed more slowly than the typing best (5 repetitions). And yes, a more accurate setting can communicate more slowly: at 15 repetitions 99.95 % of selections were right, and typing ran at 52 % of the best rate [ours].
+
+1. How much does one count tell?
+
+Start with the biology. A recording session for an information measure has a fixed shape: a set of stimuli, each shown many times in random order, one cell recorded, and its spikes counted in a window after each presentation.
+
+Read the drawing from the top. The stimulus set has eight members, and on this trial stimulus 5 is shown. The electrode beside one cell records its spikes, and the shaded window turns them into one number, the count K. Counting spikes in a window is the step Spike Trains, Local Field Potentials & Neural Population Activity teaches. The trial is then repeated, Ntr times for every stimulus. The result is a list of pairs (stimulus, count), and everything on this page is computed from such a list.
+
+The stand-in has the same shape.
+
+The sender picks one of eight agreed signals, each a knocking speed, from signal 1 (slowest) to signal 8 (fastest). The listener counts the knocks heard in a two-second window. The wheels drown some knocks (crossed out in coral) and add knocks that nobody made (dashed). So the same signal gives different counts on different tries. We make the heard count Poisson, with a mean that rises evenly from 1 knock for signal 1 to 12 for signal 8 [choice]. The four lines under the drawing map each part to its place in a recording.
+
+Before a knock is heard, the listener knows only that one of eight equally likely signals was sent. After hearing seven knocks, some signals have become likely and others nearly impossible.
+
+The top panel is the state before the count: eight equal bars. Its uncertainty is the entropy H(S) = log₂ 8 = 3 bits (Entropy, Cross-Entropy & KL Divergence defines entropy and its unit). The middle panel is the chance of hearing exactly 7 knocks under each signal: the Poisson probability at 7 for each signal’s mean. Bayes’ rule (Probability Distributions & Bayes’ Theorem) multiplies each equal prior by its bar and rescales the bars to sum to one. That gives the bottom panel, which has entropy 2.56 bits. Hearing 7 knocks removed 0.44 bits of the listener’s uncertainty [ours, exact]. Another count would have removed a different amount: a count of 0 says “one of the slow signals” firmly, while a count of 7 leaves several signals in play.
+
+2. The table and the mutual information
+
+The amount one count tells varies from count to count. A property of the cell, or of the knocking, is the average of that amount over all counts, each weighted by how often it occurs. That average is the mutual information. Every quantity it needs lives in one table.
+
+Each row is a signal and each column a count: 0 to 19, with 20 or more pooled in the last column. A cell’s shade is the probability P(S = s, K = k) of that signal together with that count. The row sums at the right are the prior, one eighth each. The column sums at the bottom are how often each count is heard at all. The outlined cell, signal 3 with 4 knocks, is one term of the sum below. The mutual information is
+
+MI(S;K)
+	​
+
+=H(S)−H(S∣K)
+=
+s,k
+∑
+	​
+
+P(s,k)log
+2
+	​
+
+P(s)P(k)
+P(s,k)
+	​
+
+ bits.
+	​
+
+
+Here H(S | K) is the uncertainty left after the count, averaged over counts. Mutual Information & Information Bottleneck defines MI, shows that it is symmetric, and shows that processing the response can never raise it. This page uses those facts and does not prove them again.
+
+The top row of the drawing is the channel. The signal S passes through the noise of the rattle and arrives as the count K; a reader then turns the count into a guess Ŝ. The two circles below are the usual picture of the arithmetic, with the knocks’ exact numbers [ours, exact]. The left circle is the signal’s uncertainty, 3 bits, and the right circle is the count’s. Their overlap is what a count tells about the signal: MI = 0.863 bits out of 3. The rest of the left circle, H(S | K), is what a count leaves unknown. One count does not identify the signal, but it moves the odds by just under a bit on average.
+
+That number needed the true table. A lab never has it. It has a counted table.
+
+3. Counted from twenty tries: why the number is too big
+
+Replace every probability by a share counted from the tries, and compute the MI of that counted table. This is the plug-in: the counted rule, and what most programs do when no correction is asked for. The MI lesson showed that a counted table of two unrelated variables gives a positive value. This section measures how large that error is for a recording, and what it grows with.
+
+true chances
+counted from 20 tries
+second signal, counted
+
+The top panel shows one signal. The amber line is its true chance of each count; the bars are the shares counted from 20 tries. The bars are jagged, and many values were never seen at all. The bottom panel shows two signals whose true rows are exactly equal. Counted from 20 tries each, the two rows differ: one has more 5s, the other more 7s. To the plug-in, a difference between rows is information, so it finds some even here. Chance differences between counted rows always push the value up, never down. That is why the error is an excess, and not a scatter around the truth.
+
+How large is the excess? A second-order expansion of each −p log p term around its true value, with the multinomial variance of a counted share, gives the first-order excess. We write it out in section 4.
+
+	​
+
+E[MI
+plug-in
+	​
+
+]−MI
+≈
+2Nln2
+∑
+s
+	​
+
+(N
+occ
+	​
+
+(s)−1)−(N
+occ
+	​
+
+−1)
+	​
+
+ bits
+	​
+
+
+Here N is the total number of tries and Nocc(s) is the number of count values row s can take with non-zero chance. Nocc is the same for the whole table. The excess grows with the number of response values and shrinks as one over the number of tries. Magri and colleagues give the practical form: the crucial number is the ratio of trials per stimulus to the number of response values. In their simulation (LFP power at two frequencies, 6 bins each, 36 values) the plug-in needed that ratio to be about 100 to become essentially unbiased, while two of the corrections below were accurate at about 3 [source, Magri et al. 2009].
+
+The program below runs one practice evening: 20 tries of each signal, the counted table, and every estimate on this page beside the exact value.
+
+python
+one_table.py
+Copy
+Download
+Output
+one_table.stdout.txt
+Copy
+Download
+
+One evening is one draw. The colleague’s “1.2 bits” in the opening is what this evening’s plug-in gives, where the exact value is 0.863. The final runs repeated such evenings 500 times for every setting.
+
+4. Four repairs, and what each assumes
+
+Three repairs work on the counted table itself; the fourth, a decoder, comes in section 5. Here is what each one does.
+
+(a) The relabelled subtraction gives the signal labels out again at random, keeping every count. The rows then differ only by chance, so their plug-in is an excess with nothing to find. The mean over 20 relabellings is subtracted. Magri and colleagues call this the bootstrap correction [source]. It is not the “shuffled trials” of Neural Population Coding & Tuning Curves, which shuffles each cell’s counts within one stimulus. (b) The extrapolation computes the plug-in on all tries, on halves and on quarters. It fits a parabola in 1/N through the three points and reads it at 1/N = 0, where tries are unlimited. This is the procedure of Strong and colleagues for entropy and of Magri and colleagues for information [source]. For this drawing’s evening the three points are 1.24, 1.50 and 1.90 bits, and the parabola reads 0.93. (c) The first-order correction subtracts the formula of section 3, using the count values actually seen in each row in place of Nocc(s).
+
+Why the relabelled subtraction removes too much (first order). A relabelled row is a draw of Ntr counts from the column totals of the table, because the labels no longer mean anything. The column totals mix all the rows, so their spread of values is at least as wide as any one informative row’s. At Ntr draws they therefore fill at least as many values. By the formula of section 3, the relabelled excess is at least the real excess, and equal only when every row is the same as the column totals: no information. So subtracting it is exact when there is nothing to find, and at first order leaves a value at most the exact one when there is something. Conditions: the first-order expansion, and equal numbers of tries per signal.
+
+The final runs: ten runs (seeds 2800 to 2809), 50 evenings each for every setting, against the exact value, in two worlds. In the informative world the mean knocks heard rise from 1 to 12 across the signals, as so far. In the uninformative world every signal has a mean of 6 knocks, so the exact MI is 0; the programs call it “null”.
+
+plug-in
+first-order correction
+relabelled subtraction
+extrapolation
+confusion-table MI
+
+Above the zero line: too much information; below: too little. The 95 % intervals over the ten runs are narrower than the marks (largest half-width 0.024 bits); the spread a single study sees is the SD over repeats, in the table below.
+
+Mean minus the exact value (bits), 21 count values, mean of 500 evenings over ten final runs; in brackets the SD over evenings, the spread one study sees [ours]
+world and tries per signal	plug-in	first-order correction	relabelled subtraction	extrapolation	confusion-table MI
+informative, 5 tries	+1.018 (0.140)	+0.866 (0.173)	−0.601 (0.115)	needs 10 tries	+0.584 (0.149)
+informative, 20 tries	+0.364 (0.073)	+0.186 (0.084)	−0.251 (0.072)	+0.029 (0.129)	+0.153 (0.080)
+informative, 80 tries	+0.105 (0.037)	+0.032 (0.039)	−0.058 (0.036)	+0.009 (0.045)	+0.017 (0.037)
+informative, 640 tries	+0.015 (0.013)	+0.003 (0.013)	−0.006 (0.013)	+0.001 (0.014)	−0.025 (0.013)
+uninformative, 5 tries	+1.180 (0.153)	+0.922 (0.182)	+0.005 (0.108)	needs 10 tries	+0.694 (0.196)
+uninformative, 20 tries	+0.395 (0.052)	+0.177 (0.058)	−0.003 (0.049)	+0.013 (0.108)	+0.180 (0.105)
+uninformative, 80 tries	+0.114 (0.014)	+0.032 (0.015)	+0.000 (0.014)	+0.007 (0.034)	+0.081 (0.089)
+uninformative, 640 tries	+0.016 (0.002)	+0.003 (0.002)	+0.000 (0.002)	+0.001 (0.005)	+0.023 (0.049)
+
+Five things to read. First, the plug-in excess was at least 0.36 bits at 20 tries or fewer in both worlds, and 0.017 or less at 640 (line L1 held). With nothing to find it was 0.39 bits at 20 tries: almost half the informative world’s true value, invented. Second, the relabelled subtraction stayed within 0.004 of zero in the uninformative world from 10 tries. In the informative world it fell 0.25 bits below the exact value at 20 tries, as the statement above says (line L2 held). Third, the first-order correction left +0.19 at 20 tries and was within 0.033 from 80 tries (line L3 held). It removes too little at small N because rows with few tries have not yet shown all their values. Fourth, the extrapolation was within 0.029 of the exact value on average from 20 tries (line L4 held). But one study’s value scattered more than with any other estimate (SD 0.13 bits at 20 tries, against 0.07 for the plug-in). The repair that is right on average is the least steady in a single study. Fifth, fewer count values mean less excess and less information. Pooling the counts above 7 (8 values) cut the plug-in excess at 20 tries from 0.36 to 0.17 bits. It also lowered the exact value from 0.863 to 0.762: binning trades information for reliability.
+
+Try every setting of the final runs. Each strip is one estimate’s spread over the 500 evenings, and the amber line is the exact value.
+
+plug-in
+first-order correction
+relabelled subtraction
+extrapolation
+confusion-table MI
+tries per signal
+5
+10
+20
+40
+80
+160
+640
+count values
+21
+8
+world
+informative
+uninformative
+
+Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.007 and the extrapolation 0.000 (SD 0.003); the relabelled subtraction averaged 0.000.
+
+Set the world to uninformative and the tries to 5: the plug-in sits far to the right, and the relabelled subtraction is centred on zero. Switch to the informative world at the same tries: the relabelled subtraction now sits left of the line. Raise the tries and every strip narrows onto the line, the plug-in last. A rule from these runs: quote an information value only beside the tries per stimulus and the number of response values, with a correction named and the spread across repeats. Check it on a world like your data where the answer is known, as this page does.
+
+5. A decoder’s answer, in bits
+
+A second route avoids the counted table: train a decoder, and measure how often it is right.
+
+Read the top panel at the dashed line, a count of 7. Each curve is one signal’s chance of each count, and the blue one is highest there, so the decoder answers signal 5. This is the likelihood readout of Neural Population Coding & Tuning Curves for one cell, the maximum-likelihood rule of Maximum Likelihood & MAP Estimation. Doing the same for every count fills the confusion table below it. The rows are the signal sent, the columns the decoder’s answer, and the amber diagonal its right answers. With the true curves the decoder is right 37 % of the time, and its confusion table holds 0.83 bits. The counts hold 0.86 [ours, exact]. The chain S → K → Ŝ cannot gain information at any step, so a decoder’s table holds at most what the counts hold, given unlimited tries.
+
+With 20 tries, the decoder is trained and scored on the same small set. We leave each try out in turn, estimate the means from the others, and decode it. Its confusion table is itself a counted table (8 × 8), and it has its own excess. In the uninformative world it held 0.18 bits at 20 tries, where the truth is 0. In the informative world it stayed 0.025 bits below the exact value even at 640 tries (line L5 held). A decoder’s table is a lower bound only when its own table is well sampled.
+
+The shortest route of all turns the decoder’s accuracy into bits with the formula interfaces use (section 7). We call it accuracy turned into bits, the hand rule. From 40 tries up it gave about 0.27 bits, at least 0.59 below the exact value (line L6 held). The decoder was right only 37 % of the time, but its errors were rarely far off: a wrong answer was usually a neighbouring speed, and that still carries information. The formula assumes that a wrong answer is equally likely to be any other signal. Accuracy is not information, and turned into bits under that assumption it can be far below the counts’ information.
+
+6. Timing: words and the exploding table
+
+Do spikes carry information in their timing, beyond their number? The classic way to ask is to treat the pattern of spikes in the window as the response.
+
+Cut the window into 8 bins and write 1 for a bin with a spike, 0 without (at most one spike counted per bin). The train becomes a word, here 00101001, and its count is 3. There are 9 possible counts but 256 possible words, drawn to the same scale on the right. The counted table now has 256 columns, and by section 3 the excess grows with them.
+
+This is how the question was first answered without a model of the code. Strong, Koberle, de Ruyter van Steveninck and Bialek recorded the motion-sensitive cell H1 of a fly held still before a pattern of stripes that moved on a random walk. They repeated the same movie many times [source, arXiv text]. Read the drawing’s raster in two directions. Down one moment, across repeats (the amber box): words that vary only because of noise, whose entropy is the noise entropy. Along the record (the dashed blue box): words that vary with the stimulus too, whose entropy is the total entropy. Information is total minus noise. They extrapolated each entropy in 1/size, as in section 4(b), and reported that H1 transmits information “at rates of up to 90 bits/s” [source]. That was one cell, recorded for many hours, which is why the method worked.
+
+A study with tens of trials is in another position. We ran three worlds with 8 signals. In the rate world each signal sets a total, spread evenly over the bins, so the count carries everything and timing carries exactly nothing (exact timing extra 0.000 bits). In the timing world, pairs of signals share a total, one ramping up and one down, so timing carries 0.232 bits beyond the count. In the dead-time world, the rate world gets no spike in the bin after a spike. Its exact timing extra is 0.003 bits, small but not zero. Each estimate below is the word’s value minus the count’s.
+
+Bars: the chance of a spike in each bin; full colour where the word has a spike, pale where it has none. A word's score is the product along the bins of the bar (spike) or one minus the bar (no spike); it is printed under each signal’s name.
+
+The rival needs no word table. The bin model keeps one spike probability per bin and signal: 8 numbers per signal, not 256. The drawing scores the word 00100110 under two signals with the same total. It scores higher under the rising signal, because two of its spikes are late. The decoder comparison decodes each held-out try twice, with the bin model and with the count alone, and compares how often each is right. Its question is narrower than information’s: does adding timing improve a decoder of this kind on held-out tries?
+
+plug-in, rate world
+extrapolation, rate world
+plug-in, timing world
+exact extra
+Timing extra (bits) by each estimate, and the decoder comparison; mean over 300 studies (ten final runs) [ours]
+world and tries per signal	exact extra	plug-in	first-order correction	extrapolation	relabelled subtraction	decoder comparison: share of studies with bins ahead
+rate, 20 tries	0.000	+1.525	+1.504	+1.368	−0.251	31 %
+rate, 80 tries	0.000	+1.021	+0.825	+0.599	−0.208	17 %
+rate, 640 tries	0.000	+0.217	+0.076	−0.011	−0.064	19 %
+timing, 20 tries	0.232	+1.494	+1.459	+1.317	−0.163	86 %
+timing, 80 tries	0.232	+1.042	+0.874	+0.689	−0.053	99 %
+timing, 640 tries	0.232	+0.426	+0.318	+0.252	+0.160	100 %
+dead time, 20 tries	0.003	+1.067	+0.885	+0.606	−0.168	27 %
+dead time, 80 tries	0.003	+0.402	+0.194	+0.017	−0.060	10 %
+dead time, 640 tries	0.003	+0.052	+0.008	+0.003	+0.002	1 %
+
+In the rate world the plug-in invented at least 1.02 bits of timing information up to 80 tries. Even the extrapolation invented 0.25 bits or more up to 160 (line L7 held). It came near zero only at 640 tries (−0.011). The relabelled subtraction swung the other way, below zero, and in the timing world it stayed below zero up to 80 tries, where the true extra is 0.232. The decoder comparison never showed a gain in the rate world on average, and bins were ahead in at most 37.0 % of studies (line L8 held). In the dead-time world, where bins depend on each other and the bin model is the wrong kind of model, bins were ahead in at most 34.4 % of studies. It invented no timing there either (line L9b held; this world and its check were planned before any run and checked once on pilot seeds before the final runs). In the timing world bins were ahead in 86 % of studies at 20 tries, 97 % at 40 and all of them from 160. Line L9 asked for at least 90 % from 20 tries; it failed, with 86 % at 20 tries (the pilot had given 93 %).
+
+Two cautions belong with that result. The decoder comparison detects; it does not measure. Its answer is a share of studies, not a number of bits, so a study that wants bits still needs the word table and enough trials to fill it. And finding no gain does not show that timing carries nothing. The dead-time world carries 0.003 bits of timing that the bin model never found, because it is a different kind of dependence. What an engineer does differently: test a timing code by held-out decoding with and without timing before computing any word entropy, and treat a word-entropy “timing extra” from tens of trials as excess until shown otherwise. The opening’s “extra 0.6 bits” from such a study can be entirely what the plug-in invents.
+
+7. Bits per selection: the interface formula and its four assumptions
+
+From cells to devices. A speller shows a grid of keys and decides which one the user means from brain signals recorded while keys light up. The same table appears: the key meant against the key chosen. It now comes with a clock.
+
+The grid has 27 letters and space, plus a backspace (⌫): Nsym = 28. One selection starts with a pause of 2.0 s. Then come repetitions of 1.2 s each, in which the keys light up in turn [choice]. In our model every repetition gives every key a noisy score, and the intended key’s score is higher on average, by 1.5 noise standard deviations [choice]. The lower panel shows the mean score after each repetition. The intended key, J, pulls away from the others as repetitions accumulate, and the highest key at the end is chosen. More repetitions mean higher accuracy and a longer selection: tsel = 2.0 + 1.2 nrep seconds. In the neighbour-error world, the keys in J’s row and column (blue) light up with it half the time, so errors fall there.
+
+The formula most reports use is Wolpaw’s. Thompson and colleagues print it as
+
+bits per selection
+	​
+
+=log
+2
+	​
+
+N
+sym
+	​
+
++p
+acc
+	​
+
+log
+2
+	​
+
+p
+acc
+	​
+
++(1−p
+acc
+	​
+
+)log
+2
+	​
+
+N
+sym
+	​
+
+−1
+1−p
+acc
+	​
+
+	​
+
+,
+	​
+
+
+multiplied by selections per minute for the formula’s rate. They state that it equals the mutual information only under four assumptions: a memoryless, stable channel; all keys equally likely to be meant; the same accuracy for every key; and errors spread evenly over the other keys [source, Thompson et al. 2014]. The derivation is two lines. Under those assumptions, every column of the confusion table leaves the same uncertainty: −p log₂ p − (1 − p) log₂[(1 − p)/(Nsym − 1)]. MI is log₂ Nsym minus that. If errors are concentrated, that uncertainty is smaller at the same accuracy, so the formula is below the table’s MI. That is section 5’s gap. Below chance the formula is not MI; our programs set it to 0.
+
+Rows: intended key; columns: chosen key; amber diagonal: right selections; coral: errors (drawn six times stronger so that they show). Bits per selection; from 40,000 simulated selections of one final run.
+
+The two tables have nearly the same accuracy, so the formula gives them nearly the same bits. The table headed “even errors” spreads its errors evenly (a faint coral haze), so its MI is the formula’s value. The table headed “neighbour errors” puts its errors in the intended key’s row and column (coral bands), and its MI is larger. Thompson and colleagues ask authors to report MI where possible and the formula only when data are too few. They add that they “do not recommend using ITR to optimize BCI performance”, because it tracks achieved performance poorly [source].
+
+8. What a person can type: the backspace walk
+
+Bits per minute assume an ideal code that uses every bit. A person with a speller types letters, and a wrong letter must be deleted.
+
+Amber: a right selection; coral: a wrong one. In the second strip the dot after TR marks a deletion waiting for its confirm; progress counts a wrong letter as two steps still to undo.
+
+Follow the top strip, copy-typing TRAIN. The rule: if a wrong letter stands at the end, the intended key is the backspace, otherwise the next letter. Selection 3 meant A but chose E: progress falls from 2 to 1. Selection 4 meant the backspace and got it: progress back to 2. Selection 6 meant I but chose the backspace, which deleted a correct A: progress falls again. Whatever the selection meant, a right choice moves progress up by one and a wrong choice down by one. This holds when letters and the backspace are chosen right equally often, ignoring an empty text. With accuracy pacc, progress grows by pacc − (1 − pacc) = 2pacc − 1 per selection on average, and a text of L letters takes L/(2pacc − 1) selections (Wald’s identity, for pacc above ½). This is the backspace walk:
+
+	​
+
+typed bits per minute
+=max(2p
+acc
+	​
+
+−1, 0)×log
+2
+	​
+
+(N
+sym
+	​
+
+−1)×
+t
+sel
+	​
+
+60
+	​
+
+.
+	​
+
+
+It is the same expression as the utility for a speller that Thompson and colleagues print, U = (2p − 1)b/c with b = log₂(N − 1) [source, Thompson et al. 2014]; our derivation stands on its own. The lower strip adds a confirm step: a wrong letter takes k = 2 right selections to clear. Progress per selection then becomes 1 − (k + 1)(1 − pacc), and k = 1 gives back 2pacc − 1.
+
+formula’s rate
+confusion-table MI
+walk formula
+typed (simulated)
+
+With even errors, simulated copy-typing (8,000 letters per run and setting) agreed with the walk formula within 0.4 % wherever accuracy was at least 0.6 (line L10 held). With the confirm step it agreed within 0.5 % (line L13c held; planned before any run and checked once on pilot seeds before the final runs). The formula’s rate was highest at 4 repetitions: 28.5 bits per minute at accuracy 0.815. Typing was fastest at 5 repetitions: 27.6 bits per minute at accuracy 0.887. At the formula’s best setting a person typed 1.23 ± 0.18 bits per minute less than at the typing best (95 % t interval over the ten runs, Hypothesis Testing & Confidence Intervals; line L11 held). The difference is small here, because the walk formula and the formula’s rate meet as accuracy approaches 1. It grows wherever accuracy is lower. At 3 repetitions the formula’s rate was 27.2 and the typed rate 21.0. At 2 repetitions the formula gave 22.6 bits per minute, and a person could have typed 6.1.
+
+With neighbour errors the two measures part completely. The confusion table’s MI per minute was highest at 3 or 4 repetitions (18.3 and 18.2 bits per minute; the runs split 6 to 4, and 3 minus 4 repetitions is +0.085 ± 0.089 bits per minute, an interval that includes 0). There accuracy is 0.42 to 0.50, and a speller with a backspace types 0.0 to 0.1 bits per minute. The formula’s rate stayed below the table’s MI at every setting (line L13 held). Information per minute is what an ideal code could pass, one that used the concentrated errors, for example by asking again among the neighbours. A speller with a plain backspace cannot use those bits.
+
+Set the repetitions, the error world and the cost of clearing an error. The confusion table is one final run’s; the bars are means over the ten runs; the one-minute strip of selections (amber right, coral wrong) and the progress line under it are drawn from the model at that accuracy with a fixed seed, an illustration and not a final run.
+
+repetitions
+1
+2
+3
+4
+5
+6
+8
+10
+15
+errors
+even
+neighbour
+selections to clear an error
+1 (backspace)
+2 (backspace, confirm)
+
+At 15 repetitions the accuracy is 0.888; the formula gives 11.3 bits per minute and a person could type 9.5 (not simulated for this setting).
+
+At 1 or 2 repetitions the formula’s bar is long and the walk’s is empty: bits that cannot be typed. At 15 the two bars are equal and short. Switch to neighbour errors: the confusion table’s bar is the longest at low repetitions, and in the one-minute strip progress drifts down. Switch to two selections per error and the walk’s bar shrinks most where accuracy is lowest.
+
+9. Accuracy from thirty selections
+
+Every rate above used the accuracy from 40,000 selections. A study usually measures it on a calibration block of a few dozen.
+
+The block shows one illustrative run of 30 selections at 4 repetitions; each square is one selection, amber when right. The accuracy it gives carries a wide interval (Wilson’s 95 % interval for a proportion), and the formula’s rate inherits it. The final runs drew 20,000 such blocks.
+
+At 4 repetitions the central 95 % of block estimates ran from 20.3 to 36.5 bits per minute around a true 28.5, that is −29 % to +28 % (line L14 held). A pair of blocks put 4 and 6 repetitions in the wrong order 34 % of the time. Thompson and colleagues ask for confidence bounds on accuracy, the chance level, and time per selection reported two ways: per selection and per correct selection [source]. The workload of using the device is a further outcome, measured with people and not simulated here. This page makes no claim about it.
+
+Deeper. 10. Where this page meets Fisher information. Nothing later needs this section.
+
+Neural Population Coding & Tuning Curves measured how finely many cells resolve a continuous stimulus by the Fisher information J. A sketch shows how J and MI relate, and where the link stops. MI = H(S) − H(S | response). For a continuous stimulus, take a readout that is unbiased and efficient (its error variance is 1/J) with errors close to Gaussian. This needs many cells and small errors. Then the uncertainty left after a response is about the entropy of a Gaussian of variance 1/J, ½ log₂(2πe/J), and
+
+MI≈H(S)−
+2
+1
+	​
+
+log
+2
+	​
+
+(2πe/J)bits.
+
+Two cautions. H(S) here is a differential entropy: its value depends on the unit S is measured in (degrees or radians), and J changes with the unit in the matching way, so the MI itself does not. And the sketch says nothing for this page’s eight discrete signals. There, errors are jumps between signals, not small Gaussian errors, and MI is computed from the table as in section 2. J keeps its meaning from the population-coding lesson.
+
+End of the deeper part.
+
+11. The answer
+
+What do the opening’s numbers mean? A number in bits is a property of a whole table of stimuli against responses, and every way of getting it from data has its own error. Counted from 20 tries of 8 signals with 21 count values, the plug-in was +0.36 bits above a true 0.86, and +0.39 above a true 0. The opening’s 1.2 bits is such a number. Which repair: the relabelled subtraction is exact only with nothing to find (−0.25 otherwise). The first-order correction removes about half the excess at 20 tries and works from about 80. The extrapolation is right on average from 20 tries but scatters most from study to study. For timing, the plug-in invented 1.02 bits at 80 tries where there were none, and no repair came near the true zero below 640 tries. The simple rival, the decoder comparison, never favoured timing on average where there was none, though a single study had it ahead in up to 37 % of such studies (31 % at 20 tries). It found the real gain in 86 % of studies at 20 tries, missing the planned bar of at least 90 % (line L9 failed), and in 97 % from 40 tries. It detects a gain but gives no bits, and finding no gain does not prove that timing carries nothing. Accuracy turned into bits (the hand rule) was 0.27 bits against 0.86, because errors fell on neighbours. For the interface, typed bits per minute are (2pacc − 1) log₂(Nsym − 1) per selection. The formula’s best setting (4 repetitions) typed more slowly than the typing best (5). With neighbour errors the information per minute peaked (at 3 or 4 repetitions) where almost nothing could be typed. And a more accurate interface can communicate more slowly: at 15 repetitions 99.95 % of selections were right, and typing ran at 14.2 bits per minute, against 27.6 at 5 repetitions.
+
+Closing table: each measure, what it needs, and where it stood in the final runs [ours]
+measure	what it needs	informative world, 20 tries (exact 0.863)	where it misleads
+plug-in (counted rule)	the counted table	1.227 bits	invents 0.39 bits with nothing to find; 1.02 bits of timing at 80 tries
+first-order correction	values seen per row	1.048 bits	removes about half the excess at 20 tries
+relabelled subtraction	20 relabellings	0.612 bits	removes too much whenever there is information
+extrapolation	halves and quarters	0.891 bits	widest scatter (SD 0.13); fails on words below 640 tries
+confusion-table MI	a held-out decoder	1.015 bits	its own 8 × 8 excess with few tries
+accuracy turned into bits (hand rule)	accuracy only	0.265 bits	assumes even errors; far below when errors fall on neighbours
+decoder comparison (simple rival, timing)	two decoders, held-out tries	bins ahead in 86 % of timing-world studies (planned: 90 %, missed) and in 31 % of studies with no timing to find	detects, gives no bits; no gain does not prove no timing
+formula’s rate (interface)	accuracy and time per selection	best at 4 repetitions, 28.5 bits/min	counts bits a person with a backspace cannot type
+typed rate (backspace walk)	accuracy, time, correction rule	best at 5 repetitions, 27.6 bits/min	needs equal accuracy for letters and backspace
+
+What an engineer does differently: report an information value only with the trials per stimulus, the number of response values, the correction used and the spread across repeats, and check the procedure on a simulated world with a known answer. Test a timing code by held-out decoding with and without timing before any word entropy. Never turn accuracy into bits without saying how the errors fall. Report an interface by what can be typed with its correction rule, with time per selection, chance level and an interval on accuracy, and give bits per minute only as a labelled ideal-code figure with its four assumptions.
+
+12. The programs and the final runs
+
+The model, the final runs and the program that judges them. Every setting was fixed before the final seeds were run. Two choices were changed on pilot seeds before any success line was written, and both are stated here. First, the speller’s gain per repetition was raised from 0.9 to 1.5 noise SDs, because at 0.9 accuracy reached only 0.91 at 15 repetitions. Second, a first pilot decoder smoothed its count shares with a denominator that favoured the left-out try’s own signal, giving above-chance accuracy with nothing to find. It was replaced by the leave-one-out Poisson decoder below. Lines L9b and L13c were planned before any run and checked once on pilot seeds as program checks before the final runs, without tuning.
+
+python
+world.py
+Copy
+Download
+python
+finals.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+The final runs took about 6 minutes of processor time. The README lists every file, data-provenance.md where every setting comes from, and judge.stdout.txt is the whole printout.
+
+Output
+judge.stdout.txt (the success lines)
+Copy
+Download
+Practice
+
+Tasks 3 and 5 need a few lines of Python (the page’s world.py helps); the others need paper. Every task about knocks or spellers is about the model.
+
+1. A small table by hand
+
+Two signals, A and B, are tried 12 times each; the counts take the values 0 to 3. Signal A gave the values 0, 1, 2, 3 on 5, 4, 2 and 1 tries; signal B on 1, 2, 4 and 5 tries. Compute the plug-in MI and the first-order correction, and say whether a positive corrected value should be believed.
+
+Hint
+
+Joint shares are counts ÷ 24; the column totals are all 6/24. MI = H(S) + H(K) − H(S, K). For the correction, every row and the whole table use 4 values; N = 24.
+
+Solution
+
+H(S) = 1 bit, H(K) = 2 bits, and H(S, K) = −Σ (n/24) log₂(n/24) over the counts 5, 4, 2, 1, 1, 2, 4, 5, which gives 2.784 bits. So the plug-in is 1 + 2 − 2.784 = 0.216 bits. The first-order excess is [(4 − 1) + (4 − 1) − (4 − 1)] / (2 × 24 × ln 2) = 3 / 33.27 = 0.090 bits, leaving 0.126 bits. With 12 tries per signal and 4 values (a ratio of 3), the correction itself is uncertain: the page’s runs show the first-order correction still leaving an excess at small numbers of tries, and one study’s spread of about a tenth of a bit. A value of 0.126 bits is not clearly above zero. A relabelling test (are 20 relabelled plug-in values below 0.216?) would say whether there is anything at all.
+
+2. The formula against the walk
+
+A speller has 6 keys (5 symbols and a backspace), an accuracy of 0.9 and 7 s per selection, with even errors. Compute the formula’s rate and the typed rate with a backspace, in bits per minute, and explain why they differ, and why only a little.
+
+Hint
+
+Selections per minute are 60/7. Bits per typed letter are log₂ 5.
+
+Solution
+
+Formula: log₂ 6 + 0.9 log₂ 0.9 + 0.1 log₂(0.1/5) = 2.585 − 0.137 − 0.564 = 1.884 bits per selection, so 1.884 × 60/7 = 16.1 bits per minute. Walk: (2 × 0.9 − 1) × log₂ 5 × 60/7 = 0.8 × 2.322 × 8.571 = 15.9 bits per minute. The formula counts the information in every selection, wrong ones included. The walk counts letters that stay in the text, each worth log₂ 5 bits, with one key spent on the backspace. At 90 % accuracy the two nearly meet. At lower accuracy the walk falls much faster and reaches zero at 50 %, where the formula is still positive.
+
+3. Plan the trials, choose the bins
+
+A cell’s counts in the planned window take about 15 values. Using Magri and colleagues’ ratios with their condition, how many trials per stimulus would the plug-in need, and how many a corrected estimate? Then, in the page’s informative world, pool the counts into 4 groups of nearly equal overall probability and compute the exact MI. What does the binning cost, and what does it buy?
+
+Hint
+
+Use W.exact_table(W.MEANS['informative'], 20) / 8, cut where the cumulative column total first passes 0.25, 0.5 and 0.75, sum the columns within each group, and call W.mi_of_table.
+
+Solution
+
+The ratios were about 100 trials per response value for the plug-in and about 3 for the corrections, so about 1,500 and about 45 trials per stimulus. They held in their simulation of LFP power with 36 values, not necessarily for spike counts, so a simulation like this page’s is needed to check. Cutting at the cumulative totals gives the groups 0–3, 4–6, 7–10 and 11 or more knocks, with overall shares 0.30, 0.23, 0.27 and 0.19. Their exact MI is 0.737 bits against 0.863 with 21 values: 0.13 bits lost. In exchange there are 4 values in place of 21, so the excess, which grows with the number of values used, is much smaller at the same trials, and about 12 trials per stimulus reach a ratio of 3.
+
+4. “Timing adds 0.6 bits”
+
+A fictional report: 30 trials of each of 6 stimuli, spike trains cut into words of 10 bins of 3 ms, and “the word carries 0.6 bits more than the count”, computed by the plug-in. Say what the number can be made of, and design the analysis that could support a timing code.
+
+Hint
+
+Count the possible words, compare with the trials, and recall what the page’s rate world showed at a similar number of trials.
+
+Solution
+
+Ten bins give up to 1,024 words against 30 trials per stimulus, a ratio near 0.03. The excess is then of the order of a bit or more, and in the page’s rate world, with 256 words, the plug-in invented over a bit of timing at 10 to 40 trials. So 0.6 bits can be pure excess. An analysis that could support timing: (1) the decoder comparison, held-out decoding with a bin model (or another model of timing) against the count, with the share or a test across folds and stimuli; (2) a simulated control world with the recorded counts and no timing, analysed the same way, to see how much the procedure invents; (3) only then a corrected word estimate, with fewer bins and more trials, reported with its spread. Even a positive decoder comparison gives no number of bits, and a negative one does not prove that timing carries nothing.
+
+5. A neighbour-error table
+
+A 5-key interface is right 75 % of the time, and every error picks the next key in order (the fifth key’s errors go to the first). Compute the MI of this confusion table and the formula’s bits per selection, and explain the gap.
+
+Hint
+
+Each row has two non-zero cells, 0.75 and 0.25; every column also has 0.75 and 0.25 from two rows. Keys are meant equally often.
+
+Solution
+
+The column totals are equal, so H(chosen) = log₂ 5 = 2.322 bits. Each row has H = −0.75 log₂ 0.75 − 0.25 log₂ 0.25 = 0.811 bits, so MI = 2.322 − 0.811 = 1.511 bits per selection. The formula gives 2.322 + 0.75 log₂ 0.75 + 0.25 log₂(0.25/4) = 2.322 − 0.311 − 1.000 = 1.011 bits. The formula assumes that a wrong choice could be any of the 4 other keys. Here a wrong choice is always the next key, so seeing the choice still pins the intended key down to two candidates. The 0.5 bits of difference is information an interface could use, for example by asking again between the two, which a plain backspace does not.
+
+6. Two interfaces, an expensive correction
+
+Two interfaces with 30 keys and even errors. A is right 98 % of the time at 10 s per selection; B is right 86 % at 4 s. Clearing an error takes 3 right selections (delete, confirm, confirm again), and retyping the letter afterwards is ordinary progress, not part of the clearing. Which types more letters per minute, and at what accuracy would B stop typing at all?
+
+Hint
+
+Use progress per selection 1 − (k + 1)(1 − p) with the right k, then multiply by selections per minute.
+
+Solution
+
+With k = 3, progress per selection is 1 − 4(1 − p). A: 1 − 4 × 0.02 = 0.92 letters per selection × 6 selections per minute = 5.5 letters per minute. B: 1 − 4 × 0.14 = 0.44 × 15 = 6.6 letters per minute. B is faster despite being less accurate. It stops when 1 − 4(1 − p) = 0, at p = 0.75. A correction cost of 3 makes accuracy matter far more than a backspace alone would. With k = 1, B would type (2 × 0.86 − 1) × 15 = 10.8 letters per minute.
+
+Further learning
+
+Thompson and colleagues (2014), Performance measurement for brain-computer or brain-machine interfaces: a tutorial. What to report for an interface, with the formula’s assumptions and the efficiency and utility metrics.
+
+Magri and colleagues (2009), A toolbox for the fast information analysis of multiple-site LFP, EEG and spike train recordings. The repairs of section 4, with a worked simulation.
+
+Technical references
+
+Read on 27 December 2026. Only short quoted fragments of running text are printed from these sources; no number was taken from a table or figure.
+
+Thompson, D. E., Quitadamo, L. R., Mainardi, L., Laghari, K. ur R., Gao, S., Kindermans, P.-J., Simeral, J. D., Fazel-Rezai, R., Matteucci, M., Falk, T. H., Bianchi, L., Chestek, C. A. and Huggins, J. E. (2014), Performance measurement for brain–computer or brain–machine interfaces: a tutorial, Journal of Neural Engineering 11:035001 (the text in PubMed Central). The formula and its four assumptions, the recommendations quoted in sections 7 and 9, and the utility expression for a speller as printed there.
+
+Magri, C., Whittingstall, K., Singh, V., Logothetis, N. K. and Panzeri, S. (2009), A toolbox for the fast information analysis of multiple-site LFP, EEG and spike train recordings, BMC Neuroscience 10:81. The ratio of trials to response values, the extrapolation, the bootstrap (relabelled) correction.
+
+Ince, R. A. A., Mazzoni, A., Petersen, R. S. and Panzeri, S. (2010), Open source tools for the information theoretic analysis of neural data, Frontiers in Neuroscience 4:62. The limited-sampling bias described for an uninformative simulated neuron.
+
+Strong, S. P., Koberle, R., de Ruyter van Steveninck, R. R. and Bialek, W., Entropy and information in neural spike trains, arXiv cond-mat/9603127v2 (published in Physical Review Letters 80:197, 1998; the arXiv text was read). Words, the extrapolation in data size, the fly H1 experiment and its rate of up to 90 bits/s.
+
+Named only, not read: Wolpaw, Ramoser, McFarland and Pfurtscheller (1998), the formula’s origin (the formula is printed as Thompson and colleagues give it). The first-order excess, the over-correction statement, the backspace walk and the sketch of section 10 are written out here.
+
+Readiness and next study
+
+You can now compute entropy and mutual information from a table of stimuli against responses and say what one count tells; explain why the plug-in from few trials is too large and what the excess grows with; say what the first-order correction, the relabelled subtraction and the extrapolation each assume and where each failed here; explain why a word table explodes and why a timing claim from tens of trials needs the decoder comparison first, which detects a gain but gives no bits; and say why accuracy turned into bits is not information. You can also derive the interface formula from MI under its four assumptions, derive the backspace walk, and explain why a more accurate setting can type more slowly. The simple rivals stand where they stood: the plug-in invents information whenever trials are few, accuracy turned into bits is far below the information when errors fall on neighbours, the decoder comparison beats every repair on timing, and the typed rate, not the formula’s rate, says what a person can write.
+
+In one line: information is a property of a table, and any number in bits needs its trials, its response values, its correction and, for an interface, its correction rule beside it.
+
+Lessons that continue from here: Neural Encoding Models: GLMs, Point Processes and Receptive Fields for models of timing richer than the bin model, and Movement, Speech & Sensory-State Decoding for decoders built for devices. Before this: Mutual Information & Information Bottleneck, Neural Population Coding & Tuning Curves, and for chance level and criteria in perception, Psychophysics and Signal Detection for Neural Engineering; for trials against animals, Neuroscience Experimental Design, Pseudoreplication and Statistical Power.

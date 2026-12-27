@@ -1,0 +1,2141 @@
+Record at the cell body of a pyramidal neuron in the neocortex and activate synapses further and further out along its dendrite. One study reports: “As inputs became more distal, somatic EPSP amplitude decreased”, and its next sentence begins “Despite marked attenuation (>40-fold)” [source: Williams and Stuart 2002, from the abstract, which names neither the species (rat in the index terms) nor the preparation; the abstract does not say in that sentence which two amplitudes the 40 compares, and reading it as the dendrite’s site against the soma is ours]. In another kind of cell, the pyramidal neurons of hippocampal area CA1, the abstract of a second study states the opposite at the soma: there “dendritic EPSP amplitude increases with distance from the soma”, and “a progressive increase in synaptic conductance seems to be primarily responsible” for keeping the somatic size the same [source: Magee and Cook 2000, from the abstract, which names neither the species (rat in the index terms) nor the preparation]. Equal synapses do not arrive equal, and one kind of cell pays to make them equal again.
+
+So the question of this lesson is an engineer’s: a recording at the cell body shows a small, slow bump. Was it a small input close by, or a large one far out? What does the dendrite do to an input on its way, when does a model need the dendrite at all, and if it does, how finely must it be cut?
+
+Nothing on this page is a claim about a patient, a treatment, a stimulator or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing ourselves; every cell on this page is simulated and passive.
+
+In brief. A passive dendrite is a leaky tube. A steady input fades along it over a length set by the tube’s thickness, the length constant: 1.22 mm for a textbook dendrite 2 µm thick [ours, on Gerstner and colleagues’ values]. For a brief input, the total arrives and the peak does not. The area under the bump at the soma shrinks by exactly the steady-state factor, at any input speed (a theorem for a passive cell driven by a current). The peak shrinks far more: at the far end of a 1200 µm dendrite the steady factor is 0.658 and the peak keeps 0.216 to 0.432 for input time constants of 0.3 to 2.4 ms, so the steady-state rule overstates the peak 1.52 to 3.05 times; the bump also arrives later and wider [ours].
+
+So read the area or the shape of the bump, not its peak, and only where the bump stands well clear of the noise. Estimating an input’s charge from the somatic trace, with no noise, over ten simulated worlds: reading the peak as if the input had been at the soma was typically off by 0.200 in natural log (a factor of 1.22); reading the area, by 0.118; looking up the place from the bump’s rise and width on simulations of the same cell, by 0.037; the same lookup built on a different cell, by 0.045 once one scale was fitted, and 1.244 without it [ours]. With slow noise of 0.02 mV and our chosen charges, where the bump’s peak was under 4 times the noise, the plain peak was the best of these (0.190 against 0.360 for the area).
+
+A point neuron (the whole cell as one patch) is enough for questions about charge and slow signals, within the steady factor. It is not enough for peaks, timing, or the voltage at the input itself: at a thin branch tip the peak there was 27.1 times the soma’s, which is where a synapse loses its driving force. And how finely to cut: an input lands at the centre of its compartment, and that move, not the cutting itself, set most of the error of NEURON’s usual rule here (up to 2.44 % on the somatic peak); a common check, running again with three times the compartments, kept every error under 0.23 % [ours].
+
+The simple rivals, named plainly: the point-neuron rule (nothing is lost on the way); the steady-state rule (a peak shrinks like a steady input); the input-speed rule (read the loss at the input’s own frequency); the one-number rule (one length constant for every branch); for compartments, one per section, ten per length constant, NEURON’s d_lambda rule and the tripling check; and for reading at the soma, the peak or the area read as if the input had been at the soma. The area read at the soma does much of the work when there is no noise.
+
+schematic: a hostel corridor from above
+alarm
+lobby
+dead end
+windows let smoke out
+side corridor
+toast, near
+toast, far
+dashed: boxes with no walls
+
+The page uses one picture throughout, a hostel corridor [every number in it is a choice]. The lobby with the smoke alarm is the soma. Toast burnt in a room is a brief input; a candle left burning is a steady one. In still air the smoke drifts along the corridor and leaks out through the windows on both walls, so it thins with distance; a wider corridor carries it farther before the windows lose it. A puff from a far room reaches the alarm later, weaker and spread out. The alarm trips on the peak, but the total smoke the lobby receives over the whole time loses only what the windows take. The side corridor is a branch, the dead end a sealed end, and the dashed lines are the fire inspector’s plan, which cuts the corridor into “rooms” that have no walls. Where the picture stops: real smoke rides draughts, and a wider corridor also takes longer to fill, while a membrane’s time constant does not depend on the dendrite’s thickness.
+
+1. The object: a dendrite as a row of membrane patches
+
+Membrane Biophysics drew one patch of membrane as one chamber: a capacitor and a leak. A dendrite is many such patches in a row, joined by the cytoplasm inside the tube, which resists the current running along it. The drawing shows both pictures.
+
+schematic: a dendrite is a leaky tube
+steady voltage (stretched)
+soma
+input current in
+orange: along the core
+lavender: out through membrane
+cap: a sealed end, nothing
+leaves there along the core
+100 µm
+λm = 1225 µm: the bar below
+per λm an infinite tube keeps 1/e
+inside
+outside
+Cm
+gL
+per µm: 0.318 MΩ along the core,
+2.09 pS leak, 56.5 fF
+
+Start at the top. The input (amber arrow) pushes current into the tube. That current has three ways to go, and the drawing labels each: along the core towards the soma and towards the tip (orange arrows, thinner as they go, because some current is lost on the way), and out through the membrane (lavender arrows, longest near the input, where the voltage is highest). At the right the tube is capped: a sealed end, where nothing leaves along the core, so the orange arrow stops at a bar. The amber line above the tube is the steady voltage this input makes: highest at the input, lower towards the soma, which drains current, and level towards the cap.
+
+The ladder below is the same tube cut into short pieces. Each rung is one patch: a capacitor 
+𝐶
+𝑚
+C
+m
+	​
+
+ and a leak 
+𝑔
+𝐿
+g
+L
+	​
+
+ to the outside, exactly the circuit of Membrane Biophysics. The resistors along the top rail are the cytoplasm. At the middle rung the input current arrives from above, splits along the rail both ways, and part of it leaves down through the leak. For the textbook dendrite every micrometre has 0.318 MΩ along the core, 2.09 pS of leak and 56.5 fF of capacitance [ours, from 100 Ω·cm, 30 kΩ·cm² and 0.9 µF/cm²].
+
+Three quantities describe the tube. The cytoplasm’s resistivity 
+𝑅
+𝑐
+𝑦
+𝑡
+R
+cyt
+	​
+
+ (Ω·cm; NEURON calls it Ra, and it is a resistivity, not a resistance per length) gives the resistance along the core per unit length, 
+𝑅
+𝑎
+=
+4
+𝑅
+𝑐
+𝑦
+𝑡
+/
+(
+𝜋
+𝐷
+2
+)
+R
+a
+	​
+
+=4R
+cyt
+	​
+
+/(πD
+2
+), for a tube of diameter 
+𝐷
+D. The leak per area 
+𝑔
+𝐿
+g
+L
+	​
+
+ (mS/cm²) times the circumference gives the leak per length, 
+𝜋
+𝐷
+ 
+𝑔
+𝐿
+πDg
+L
+	​
+
+, and the capacitance per area 
+𝐶
+𝑚
+C
+m
+	​
+
+ the capacitance per length, 
+𝜋
+𝐷
+ 
+𝐶
+𝑚
+πDC
+m
+	​
+
+. One textbook gives “Typical values for the specific resistance of the intracellular medium and the cell membrane are 100 Ω cm and 30 kΩ cm²”, used for “a dendrite with radius ρ=1 μm” [source: Gerstner and colleagues, Neuronal Dynamics, section 3.2]. So 
+𝑔
+𝐿
+g
+L
+	​
+
+ = 1/30 mS/cm² here. We use 
+𝐶
+𝑚
+C
+m
+	​
+
+ = 0.9 µF/cm² [source: Gentet and colleagues 2000, as in the module’s opening lesson]; Hodgkin-Huxley & Leaky Integrate-and-Fire Models uses 1 µF/cm² from its own sources, as does the node in Action Potential Propagation and Myelinated Axon Conduction; the value changes the time constant and nothing about the length constant. The squid axon set’s leak used in Hodgkin-Huxley & Leaky Integrate-and-Fire Models, 0.3 mS/cm², is ten times larger than ours and serves another purpose: a membrane with its spike channels, not a passive dendrite.
+
+2. Steady spread: the cable equation and the length constant
+
+Apply Kirchhoff’s current law at one rung of the ladder, of length 
+Δ
+𝑥
+Δx: what flows in along the core from both neighbours, plus the input, either charges the capacitor or leaves through the leak. With 
+Δ
+𝑉
+ΔV the voltage above rest and 
+𝑥
+𝑑
+x
+d
+	​
+
+ the distance along the dendrite, letting the rungs shrink gives the cable equation:
+
+𝜏
+𝑚
+∂
+Δ
+𝑉
+∂
+𝑡
+=
+𝜆
+𝑚
+2
+∂
+2
+Δ
+𝑉
+∂
+𝑥
+𝑑
+2
+−
+Δ
+𝑉
++
+𝑖
+𝑖
+𝑛
+𝑗
+𝜋
+𝐷
+𝑔
+𝐿
+τ
+m
+	​
+
+∂t
+∂ΔV
+	​
+
+=λ
+m
+2
+	​
+
+∂x
+d
+2
+	​
+
+∂
+2
+ΔV
+	​
+
+−ΔV+
+πDg
+L
+	​
+
+i
+inj
+	​
+
+	​
+
+𝜆
+𝑚
+=
+𝐷
+4
+𝑅
+𝑐
+𝑦
+𝑡
+ 
+𝑔
+𝐿
+,
+𝜏
+𝑚
+=
+𝐶
+𝑚
+𝑔
+𝐿
+λ
+m
+	​
+
+=
+4R
+cyt
+	​
+
+g
+L
+	​
+
+D
+	​
+
+	​
+
+,τ
+m
+	​
+
+=
+g
+L
+	​
+
+C
+m
+	​
+
+	​
+
+
+Read it term by term against the drawing. The second derivative is the difference between the current arriving from one side and leaving to the other: the orange arrows. 
+−
+Δ
+𝑉
+−ΔV is the leak: the lavender arrows. The left side is the capacitor charging. 
+𝑖
+𝑖
+𝑛
+𝑗
+i
+inj
+	​
+
+ is the input per unit length. The equation holds for a uniform passive membrane, currents in straight lines, a perfectly conducting outside and a tube thin enough that the voltage is the same across it. The textbook writes the same equation in units of 
+𝜆
+𝑚
+λ
+m
+	​
+
+ and 
+𝜏
+𝑚
+τ
+m
+	​
+
+ as “an elegant unit-free form”.
+
+Two scales come out. 
+𝜏
+𝑚
+τ
+m
+	​
+
+ is the membrane’s own time constant, 27.0 ms here, the same for every diameter because both the capacitance and the leak grow with the surface. 
+𝜆
+𝑚
+λ
+m
+	​
+
+, the length constant, is 1224.7 µm for the 2 µm dendrite [ours]; the textbook prints “The corresponding electrotonic length scale is λ=1.2 mm.” It grows with the square root of the diameter: a 0.7 µm branch has 725 µm. On an infinite cable a steady input makes 
+Δ
+𝑉
+∝
+𝑒
+−
+∣
+𝑥
+𝑑
+∣
+/
+𝜆
+𝑚
+ΔV∝e
+−∣x
+d
+	​
+
+∣/λ
+m
+	​
+
+, and the textbook says λ “is the length over which the stationary … membrane potential drops by a factor 1/e”. A distance measured in length constants, 
+𝑋
+=
+𝑥
+𝑑
+/
+𝜆
+𝑚
+X=x
+d
+	​
+
+/λ
+m
+	​
+
+, is the electrotonic distance.
+
+0.0
+0.5
+1.0
+0
+400
+800
+1200
+µm from the input
+share of the voltage at the input
+infinite cable: ÷ e per λm
+sealed end at 1200 µm, cosh
+input at the sealed end, soma at 1200 µm
+
+But a real dendrite ends. The drawing compares three cases for a steady input, as a share of the voltage at the input. On an infinite cable (dashed) the share at 1200 µm is 0.375. On a 1200 µm dendrite with a sealed far end (amber), with the input at the soma’s end, current that reaches the cap has nowhere to go, the voltage piles up and the share at the end is 
+1
+/
+cosh
+⁡
+(
+𝐿
+𝑑
+/
+𝜆
+𝑚
+)
+1/cosh(L
+d
+	​
+
+/λ
+m
+	​
+
+) = 0.658 [ours]. Blue is the case this lesson cares about: the input at the sealed tip and the soma at the other end, which drains current and pulls the share lower again. An infinite-cable result does not hold for a finite cell; the cell’s ends and its soma decide.
+
+From here on we compare everything on three simulated cells [ours]: the dendrite, a 20 µm soma with one 2 µm dendrite 1200 µm long and Gerstner’s membrane (
+𝜏
+𝑚
+τ
+m
+	​
+
+ 27 ms, 
+𝜆
+𝑚
+λ
+m
+	​
+
+ 1225 µm); the leakier dendrite, the same with 
+𝜏
+𝑚
+τ
+m
+	​
+
+ = 10 ms (
+𝑔
+𝐿
+g
+L
+	​
+
+ 0.09 mS/cm², 
+𝜆
+𝑚
+λ
+m
+	​
+
+ 745 µm) [choice]; and the tree, a 2 µm trunk of 600 µm forking into two 0.7 µm tips of 400 µm, with a 1 µm basal branch of 200 µm [choice]. Each is cut into compartments of at most 10 µm and stepped with Crank–Nicolson at dt = 0.025 ms (section 6 shows both are fine enough).
+
+The one-number rule takes one length constant (the trunk’s) for every branch and multiplies by 
+𝑒
+−
+𝑥
+𝑑
+/
+𝜆
+𝑚
+e
+−x
+d
+	​
+
+/λ
+m
+	​
+
+. It ignores the ends and the diameters; section 3 scores it.
+
+3. Time: later, weaker, wider, and what still arrives whole
+
+Synaptic inputs are brief. We give every input the same charge, 1 pC, as an alpha-shaped current that rises and falls with a time constant 
+𝜏
+𝑒
+τ
+e
+	​
+
+ of 0.3, 0.6, 1.2 or 2.4 ms [choice]. The picture below follows one input 1000 µm out on the dendrite.
+
+relative voltage along the cell
+0
+1200
+µm from soma; 0–60 ms →
+0
+20
+40
+60
+ms; voltage at the soma, mV
+26.6
+input 50 µm from the soma
+input 1000 µm out (also the heat map)
+
+In the upper panel height is the place along the dendrite (soma at the bottom) and time runs to the right; brightness is the voltage. The bright spot starts at the input and spreads up and down while it fades: charge leaves the input along the core and through the membrane, as in the cable drawing, and the voltage everywhere settles back with 
+𝜏
+𝑚
+τ
+m
+	​
+
+. The lower panel is the soma’s voltage. The same input 50 µm from the soma (amber) makes a tall, quick bump; from 1000 µm (blue) the bump is low, late and wide. The textbook says the same: “In the absence of active amplification mechanisms, synaptic input at distal dendrites produces … broader and weaker response at the soma as compared to synaptic input at proximal dendrites.”
+
+Yet something arrives whole. Follow the charge.
+
+Q leaves through the leak
+charge Q in
+out through the membrane, everywhere
+far-end input ÷
+the same input at the soma
+peak at soma
+0.268
+area at soma
+0.658
+0.6 ms input; full bar = 1
+
+The input puts in a charge 
+𝑄
+Q. For a while some of it sits on the membrane’s capacitance, but the cell starts at rest and ends at rest, so in the end every bit of it has left through the leak somewhere. Integrate the cell’s equation over all time and the capacitor’s term drops out:
+
+𝐶
+ 
+𝑑
+𝑉
+𝑑
+𝑡
+=
+−
+Γ
+ 
+𝑉
++
+𝐼
+(
+𝑡
+)
+C
+dt
+dV
+	​
+
+=−ΓV+I(t)
+Γ
+∫
+0
+∞
+𝑉
+ 
+𝑑
+𝑡
+=
+∫
+0
+∞
+𝐼
+ 
+𝑑
+𝑡
+=
+𝑄
+Γ∫
+0
+∞
+	​
+
+Vdt=∫
+0
+∞
+	​
+
+Idt=Q
+∫
+0
+∞
+𝑉
+𝑠
+𝑜
+𝑚
+𝑎
+ 
+𝑑
+𝑡
+=
+𝑅
+𝑡
+𝑟
+ 
+𝑄
+∫
+0
+∞
+	​
+
+V
+soma
+	​
+
+dt=R
+tr
+	​
+
+Q
+
+Here 
+Γ
+Γ is the matrix of all leak and core conductances of the compartments, and 
+𝑅
+𝑡
+𝑟
+R
+tr
+	​
+
+ is the transfer resistance, the steady voltage at the soma per nA put in at the input’s place. So the area under the somatic bump equals the steady transfer resistance times the charge, whatever the input’s speed. The conditions: a passive linear membrane, a current input, and rest before and after. The bars in the drawing show it for the input at the far end: the area keeps the steady share, the peak much less. Section 7 shows what changes for a synapse that is a conductance rather than a current.
+
+We checked the area theorem in our program, as a fixed line before the runs: the area’s share should equal the steady share within 1 × 10⁻⁴ at every place. That line failed as written: the largest difference was 5.72 × 10⁻⁴ [ours]. The cause is the input, not the theorem: an alpha current sampled every 0.025 ms carries slightly less or more than 1 pC. Divided by the charge the sampled input actually carries (summed from its samples), the difference was 4.05 × 10⁻⁷. The ideas add up; the line was wrongly written.
+
+0.00
+0.25
+0.50
+0.75
+1.00
+0
+400
+800
+1200
+µm from the soma
+area, and the steady-state rule (they coincide)
+peak, input time constant 0.3 ms
+peak, input time constant 0.6 ms
+peak, input time constant 1.2 ms
+peak, input time constant 2.4 ms
+input-speed rule at 0.6 ms
+one-number rule
+point-neuron rule: 1 everywhere (top line)
+
+The drawing gives the soma’s peak and area for an input at each place along the dendrite, as shares of the same input at the soma. The thick neutral line is the area, and it lies on the steady-state rule, as the theorem says. The four amber lines are the peaks, lowest for the fastest input. At the far end the steady-state rule says 0.658; the peaks keep 0.216, 0.268, 0.341 and 0.432 for input time constants of 0.3, 0.6, 1.2 and 2.4 ms [ours]. The bump at the soma peaks 11.1 ms after the input starts against 1.85 ms for the input at the soma, and is 28.3 ms wide at half height against 5.9 (input time constant 0.6 ms).
+
+The lavender dashed line is the input-speed rule: the loss read from the transfer at the single frequency 1/(2π
+𝜏
+𝑒
+τ
+e
+	​
+
+). It is far too pessimistic: 0.018 at the far end against a true 0.268 at 0.6 ms. A brief input holds every frequency, and the slow ones, which pass well, carry the charge that arrives.
+
+How far each one-line rule for the somatic peak can be off: the largest |natural log of predicted ÷ true peak| over all places of each cell, and the factor it means [ours]
+rule (what it is told)	the dendrite, input time constant 0.3 ms	the dendrite, 0.6 ms	the leakier dendrite, 0.6 ms	the tree, 0.6 ms
+point-neuron rule (nothing)	1.533 (factor 4.63)	1.317 (factor 3.73)	1.784 (factor 5.96)	1.028 (factor 2.79)
+steady-state rule (cell and membrane)	1.115 (factor 3.05)	0.898 (factor 2.46)	0.828 (factor 2.29)	0.677 (factor 1.97)
+input-speed rule (cell, membrane and input speed)	4.385 (factor 80.22)	2.690 (factor 14.73)	2.312 (factor 10.10)	2.929 (factor 18.71)
+one-number rule (distance and the trunk’s length constant)	0.860 (factor 2.36)	0.645 (factor 1.91)	0.571 (factor 1.77)	0.351 (factor 1.42)
+fitted rule (steady share to a power fitted on the dendrite)	0.143 (factor 1.15)	0.105 (factor 1.11)	1.464 (factor 4.33)	0.164 (factor 1.18)
+
+No one-line rule is within a factor of 1.25 at every place. The input-speed rule is worst in every column of the table, up to a factor of 80.22 on the dendrite at 0.3 ms; only for slow inputs on the leakier dendrite (1.2 and 2.4 ms, not in the table) is the point-neuron rule worse. Among the rules that ignore the input’s speed, the point-neuron rule is worst, up to a factor of 7.49 on the leakier dendrite at 0.3 ms. The steady-state rule overstates the far-end peak by 1.52 to 3.05 times on the dendrite, 1.44 to 2.88 on the leakier one and 1.31 to 2.44 at the tree’s tip end, across the four input speeds. The one-number rule does better than the steady-state rule on peaks, by luck: an infinite cable’s exponential falls faster than a sealed dendrite’s voltage, and that error partly offsets the peak’s extra loss. The fitted rule, the steady share raised to a power fitted on the dendrite for each input speed (3.40 at 0.6 ms), is within a factor of 1.18 on the tree at 0.6 ms but off by a factor of 4.33 on the leakier dendrite: a power learnt on one membrane does not carry to another [ours]. A modelling study of reconstructed CA1 cells reports the same order in words: “Charge suffered the least and voltage suffered the most attenuation” [source: Mainen and colleagues 1996, from the abstract; a model].
+
+The lab runs the same cells. Choose the cell, the place and the input’s speed; the readout prints the peak’s share against the steady share.
+
+relative voltage along the cell
+0
+1200
+µm from soma; 0–60 ms →
+0
+20
+40
+60
+ms; voltage at the soma, mV
+26.6
+input 50 µm from the soma
+input at the chosen place
+Cell
+one dendrite
+the tree (trunk, then a tip)
+Place of the input, µm from the soma along the path
+1000
+Input time constant (ms)
+0.3
+0.6
+1.2
+2.4
+
+Input 1000 µm along the dendrite: the somatic peak is 0.272 of the same input’s at the soma, while the steady-state rule (and the area) says 0.666, an overstatement of 2.45 times. It peaks 10.78 ms after it starts (at the soma 1.85 ms) and is 28.3 ms wide at half height (at the soma 5.9 ms). At the input itself the peak is 3.7 times the soma’s.
+
+Move the input outwards on the dendrite at 0.3 ms, then at 2.4 ms: the steady share is the same for both, the peak’s share is not. On the tree, watch what happens once the input passes the fork into a thin tip.
+
+4. Thick and thin: how far, how fast
+
+The cable equation also says how fast a disturbance spreads. Divide it by 
+𝜏
+𝑚
+τ
+m
+	​
+
+: the voltage spreads like smoke from a puff, with a spreading coefficient 
+𝜆
+𝑚
+2
+/
+𝜏
+𝑚
+=
+𝐷
+/
+(
+4
+𝑅
+𝑐
+𝑦
+𝑡
+𝐶
+𝑚
+)
+λ
+m
+2
+	​
+
+/τ
+m
+	​
+
+=D/(4R
+cyt
+	​
+
+C
+m
+	​
+
+), 55556 µm² per ms for the 2 µm dendrite [ours]. Thicker tubes spread farther (
+𝜆
+𝑚
+∝
+𝐷
+λ
+m
+	​
+
+∝
+D
+	​
+
+) in the same time (
+𝜏
+𝑚
+τ
+m
+	​
+
+ does not depend on 
+𝐷
+D).
+
+That is the passive half of how a spike travels along an axon. Neurons, Synapses & Neural Signaling said the event rebuilds itself ahead of itself. The current of the event spreads along the core exactly as in this lesson’s drawing and charges the membrane ahead towards the point where it fires. If the membrane and its channels are the same per area at every size, and the wave rebuilds itself at a fixed share of its height, its speed scales as 
+𝜆
+𝑚
+/
+𝜏
+𝑚
+∝
+𝐷
+λ
+m
+	​
+
+/τ
+m
+	​
+
+∝
+D
+	​
+
+: the square-root law that Neural Cell Biology quoted for unwrapped axons, without a constant. We print no constant either: the firing half belongs to Hodgkin-Huxley & Leaky Integrate-and-Fire Models, and how fast a spike runs along a wrapped fibre, and why short internodes conduct slowly, to Action Potential Propagation and Myelinated Axon Conduction.
+
+Deeper: the charging time of one wrapped stretch.
+
+schematic: one wrapped stretch
+current along the core →
+node
+node
+charges the sheath, barely leaks
+L: one wrapped stretch
+D: sheath, arrow at left
+Da: core, arrow at right
+
+Wrap the axon in a sheath, as in the drawing. The current along the core (orange) runs from one node towards the next, through the axon’s resistance per length, 
+𝑅
+𝑎
+∝
+1
+/
+𝐷
+𝑎
+2
+R
+a
+	​
+
+∝1/D
+a
+2
+	​
+
+, and charges the sheath’s capacitance per length on the way. That capacitance depends only on the ratio of the axon’s diameter to the outer one (the sheath ratio), and the leak through the sheath is so small that it drops out. Put these into the cable equation without its leak term and the time for the voltage to spread over one stretch of length 
+𝐿
+L is
+
+𝑡
+𝑐
+ℎ
+𝑎
+𝑟
+𝑔
+𝑒
+∝
+𝑅
+𝑎
+ 
+𝐶
+𝑠
+ℎ
+𝑒
+𝑎
+𝑡
+ℎ
+ 
+𝐿
+2
+∝
+(
+𝐿
+𝐷
+𝑎
+)
+2
+t
+charge
+	​
+
+∝R
+a
+	​
+
+C
+sheath
+	​
+
+L
+2
+∝(
+D
+a
+	​
+
+L
+	​
+
+)
+2
+
+times a factor set by the sheath ratio alone. This is the derivation Neural Cell Biology pointed here for. Cable theory gives this charging time of one wrapped stretch; how fast a spike runs along a wrapped fibre, and why short internodes conduct slowly, is taken up in Action Potential Propagation and Myelinated Axon Conduction.
+
+End of the deeper part.
+
+5. Branches
+
+A real dendrite forks. At a fork two things hold: the voltage is the same in the parent and both daughters where they meet, and the current coming up the parent equals the sum going into the daughters.
+
+schematic: a branching tree
+trunk 2 µm
+tip 0.7 µm
+tip 0.7 µm
+basal 1 µm
+current splits
+2¹·⁵ = 2.83
+2 × 0.7¹·⁵ = 1.17
+does not hold
+input at a tip end: peak per pC
+at the tip end itself: 238 mV
+at the soma: 8.8 mV
+
+Look at the fork: whether the current coming up the trunk meets daughters that together draw it as easily as more trunk would. That is what the 3/2 sums compare; ours are drawn unequal on purpose.
+
+Follow the orange arrow up the trunk to the fork: there it splits into the two tips. How easily a long branch takes up current grows with its diameter to the power 3/2. So when the daughters’ 
+𝐷
+3
+/
+2
+D
+3/2
+ add up to the parent’s, the current at the fork sees just more trunk, and the whole path can be treated as one uniform cylinder: Rall’s equivalent cylinder. Its conditions, as one set of course notes lists them: “All the ends are the same conditions, sealed.”, “The electrotonic lengths of 1 and 2 are the same”, the same membrane and cytoplasm in every branch, and the 3/2 rule at every fork [source: Ermentrout’s course notes, “Equivalent Cylinders”]. Real trees often break it: a modelling study of reconstructed CA1 cells reports that “The anatomy exhibited extreme departures from a key assumption of the equivalent cylinder model” [source: Mainen and colleagues 1996, from the abstract].
+
+schematic: one path, three ways
+1. our tree
+trunk 2 µm × 600 µm
+tips 0.7 µm × 400 µm
+↓ merge the two tips
+2. equivalent branch
+branch 1.11 µm × 504 µm
+red mark: a step, 3/2 rule broken
+somatic peak: 0.9994 of the tree’s
+3. rival: one uniform cylinder
+2 µm × 1276 µm
+same electrotonic length
+somatic peak: 0.727 of the tree’s
+amber arrow: the input at the tip
+
+Ours breaks it on purpose: the trunk’s sum is 2.83 and the two tips’ is 1.17. The drawing follows one path three ways, to scale along its length. Row 1 is our tree. In row 2 the two equal tips are merged into one branch: diameter 
+𝑑
+𝑒
+𝑞
+=
+(
+2
+ 
+𝑑
+3
+/
+2
+)
+2
+/
+3
+d
+eq
+	​
+
+=(2d
+3/2
+)
+2/3
+, here 1.11 µm, at the length that keeps its electrotonic length, 
+𝐿
+𝑑
+𝑒
+𝑞
+/
+𝑑
+L
+d
+eq
+	​
+
+/d
+	​
+
+, here 504 µm. That merge is always allowed for equal tips and gave 0.9994 of the tree’s somatic peak. But the merged branch is thinner than the trunk: the red mark at the join is the step the 3/2 rule forbids. Row 3 is the uniform-cylinder rival, which ignores the step: soma to tip as one 2 µm cylinder of the same electrotonic length, 1276 µm (computed after the main runs; it was not one of the lines fixed beforehand) [ours, branches.py]. On our tree it puts a tip input’s somatic peak at 0.727 of the tree’s. On a tree whose tips are made 1.26 µm, so that the rule holds and row 2 has no step, the same collapse gives 0.999.
+
+The bars in the drawing show the other thing a thin tip does: an input at its end raised the tip itself to 238 mV per pC, against 8.76 mV per pC at the soma [ours, input time constant 0.5 ms]. A thin tip has little membrane to share a charge with and a high resistance back to the trunk, so its own voltage swings far.
+
+6. Compartments: how finely to cut
+
+Every cell on this page was solved by cutting it into pieces, the ladder of section 1 with finite rungs. Each piece, a compartment, is treated as one well-mixed patch. A compartment is a slice of our making, not a part of the cell: the membrane has no walls there.
+
+compartments are our slices
+1
+input lands at 600 µm
+3
+input lands at 1000 µm
+9
+input lands at 1000 µm
+the input, asked for at 1000 µm, and where it lands
+current between centres
+
+The drawing cuts the same dendrite into 1, 3 and 9 compartments. Each has its node at its centre (dots), and current flows only between neighbouring centres (orange). An input asked for at 1000 µm (blue pin) goes to the centre of the compartment that holds it: with one compartment that is 600 µm, with three or nine it happens to be 1000 µm. Our simulator does this; how another simulator places an input is a question for its documentation.
+
+The cut ladder is a set of ordinary differential equations, one per compartment: 
+𝐶
+ 
+𝑑
+𝑉
+/
+𝑑
+𝑡
+=
+−
+Γ
+ 
+𝑉
++
+𝐼
+(
+𝑡
+)
+CdV/dt=−ΓV+I(t), the left side of section 3’s theorem. Numerical Methods and Numerical PDEs teach the finite differences behind it. Stepping it forward explicitly (new voltage from old currents alone) is cheap per step but stable only for steps below 0.90 µs on our 10 µm grid [ours]. So simulators step it implicitly.
+
+one step: from t to t + dt
+t
+t + dt
+soma
+tip
+½ old
++ ½ new currents: solved together
+sweep 1: tips to soma
+sweep 2: soma outwards, new voltages
+
+The drawing shows one step of Crank–Nicolson, the method our programs always use. The currents between compartments and through the leaks are taken half from the old voltages (top row, time 
+𝑡
+t) and half from the new ones (bottom row, 
+𝑡
++
+𝑑
+𝑡
+t+dt), so the new voltages of neighbours depend on each other and are found together. Because every compartment has one parent, that is fast: one sweep from the tips to the soma removes each compartment’s link to its child, and one sweep back from the soma fills in the new voltages. Backward Euler takes all the currents from the new voltages; it is more forgiving and less accurate.
+
+How fine must the cut be? We fixed the test before running it [ours, grid.py]. For each cell, input places at 300, 700 and 1000 µm on the dendrites, and at 300 µm up the trunk and 200 and 375 µm into a tip on the tree, input time constants 0.6 and 2.4 ms, we compared the somatic peak and the peak at the input with a reference: the place made a compartment centre, compartments of about 2.5 µm, and an extrapolation from that grid and one three times finer (tripling keeps every centre a centre). Five ways of choosing the number of compartments were tried: one per section; ten per length constant; the d_lambda rule, NEURON’s guide’s nseg = int((L/(d_lambda*lambda_f(freq))+0.9)/2)*2 + 1 with “freq = 100” Hz and “d_lambda = 0.1”, where 
+𝜆
+𝑓
+λ
+f
+	​
+
+ is the length constant at 100 Hz, called there “reasonable values for most models” [source: NEURON documentation, “Using the d_lambda rule”, version 9.0.1]; d_lambda’s count moved to the nearest count that makes the place a centre; and the tripling check, which starts at d_lambda and triples until neither peak moves by 1 %.
+
+the tripling check, judged
+the check
+start: n from d_lambda
+run n and 3n
+yes: n = 3n
+a peak moved 1 % or more?
+(at the soma or the input)
+no
+stop: keep the finer run
+(at most 4 runs)
+the reference
+input place made a centre,
+slices about 2.5 µm: N
+run N and 3N
+Richardson: V(3N)
++ (V(3N) − V(N)) / 8
+score: peak ÷ reference − 1
+tripling check, worst somatic: 0.22 %
+
+The top chain of boxes is the tripling check: start from the d_lambda count n, run n and 3n, and ask whether the peak at the soma or at the input moved by 1 % or more. If yes, the arrow loops back: n becomes 3n and the question is asked again; if no, stop and keep the finer run (we allowed at most four runs). Below it is what the check is judged against: the input’s place made a centre, slices of about 2.5 µm (N of them), runs at N and 3N, and Richardson’s extrapolation. The centred differences make the error fall about nine times per tripling, so the finer run plus one eighth of the change between the two runs removes most of what is left. The last lines of the drawing give the score: each way of choosing compartments is judged by its peak ÷ the reference − 1.
+
+Error against the reference, somatic peak and peak at the input, for an input 1000 µm out on the dendrite, input time constant 0.6 ms [ours]
+way of choosing compartments	compartments in the dendrite	where the input lands (µm)	somatic peak, error	peak at the input, error
+one per section	1	600.0	+23.52 %	−57.66 %
+ten per length constant	10	1020.0	−0.33 %	+3.81 %
+d_lambda	29	1013.8	−0.20 %	+2.68 %
+d_lambda, place made a centre	27	1000.0	−0.01 %	−0.01 %
+tripling check	261	1000.0	0.00 %	0.00 %
+
+Over all 18 cases: one compartment per section put the somatic peak of an input at 1000 µm 18.2 % to 53.5 % high, because it moved the input to 600 µm. The d_lambda rule was within 2.44 % on the somatic peak everywhere, which fails the line we had fixed, 1 %: its worst case was the leakier dendrite at 700 µm, where the input landed at 682.8 µm. With its count moved so that the place is a centre, its largest somatic error was 0.25 %: the move of the input, not the size of the slices, made the error. The same held for the peak at the input, where the move matters most: at 1000 µm, 2.68 % snapped against −0.01 % centred. The tripling check kept every error under 0.23 % at a cost of 2 to 4 runs [ours].
+
+0.0001%
+0.01%
+1%
+100%
+1
+10
+100
+compartments in the dendrite
+error of the peak at the input
+input moved to the nearest centre
+counts that make 1000 µm a centre
+d_lambda’s count (29)
+
+The drawing shows the peak at the input against the number of compartments. With the input moved to the nearest centre (blue circles) the error jumps up and down as the centres slide past 1000 µm. With counts that keep 1000 µm a centre (amber squares), it falls smoothly: by 39.1, 13.2, 8.9, 9.8 times for the successive triplings from 3 to 243 compartments [ours, convergence.py], so about nine times once the slices are fine, the second-order error of the centred differences.
+
+And the time step, on the reference grid against dt = 0.00625 ms: Crank–Nicolson at 0.025 ms was off by −0.014 % on the somatic peak and −0.016 % on the local one; backward Euler at 0.1 ms by −0.77 % on the somatic peak [ours].
+
+asked for: 1000 µm
+lands: 1013.8 µm
+Compartments in the dendrite
+29
+Input asked for at (µm)
+1000
+
+With 29 compartments (the d_lambda count) the input lands 13.8 µm from where it was asked for. Against a fine reference, the somatic peak is off by −0.20 % and the peak at the input by +2.68 % (input time constant 0.6 ms).
+
+Set 29 compartments and move the input from 100 to 1100 µm: the error follows where the input lands. Then try the counts that put it on a centre.
+
+With NEURON the same cell is a few lines; the program below follows the NEURON 9.0.x documentation and is not run by us (NEURON is not installed where this lesson was made), so no output is shown. Its soma is a 20 × 20 µm cylinder with the same membrane area as our sphere, and its dendrite joins the soma’s end, so its numbers would differ a little from ours.
+
+python
+neuron_route.py
+Copy
+Download
+"""The cell S27 in NEURON.  NOT RUN BY US: NEURON is not installed on the machine this lesson was
+made on, so no output is shown for this file.  Written against the NEURON 9.0.x documentation
+(the Section, nseg, Ra, cm and pas names, and the d_lambda formula of its guide "Using the
+d_lambda rule").  Ra is the cytoplasm's resistivity in ohm cm (the lesson's R_cyt), not a
+resistance per length; g_pas is in S/cm^2.  Expect small differences from cablesim.py: NEURON's
+soma is a cylinder (20 x 20 um, the same membrane area as our sphere) and the dendrite joins its
+end, not its centre."""
+import numpy as np
+from neuron import h
+h.load_file('stdrun.hoc')
+
+soma = h.Section(name='soma')
+soma.L = soma.diam = 20.0                 # um
+dend = h.Section(name='dend')
+dend.connect(soma(1))
+dend.L, dend.diam = 1200.0, 2.0
+for sec in (soma, dend):
+    sec.Ra = 100.0                        # ohm cm
+    sec.cm = 0.9                          # uF/cm^2
+    sec.insert('pas')
+    for seg in sec:
+        seg.pas.g = 1 / 30000.0           # S/cm^2 (30 kOhm cm^2)
+        seg.pas.e = -65.0                 # mV
+
+
+def lambda_f(sec, f=100.0):
+    return 1e5 * np.sqrt(sec.diam / (4 * np.pi * f * sec.Ra * sec.cm))
+
+
+def d_lambda(sec, d=0.1):
+    sec.nseg = int((sec.L / (d * lambda_f(sec)) + 0.9) / 2) * 2 + 1
+
+
+d_lambda(dend)                            # 29 compartments here
+stim = h.IClamp(dend(1000.0 / 1200.0))    # at 1000 um along the dendrite
+stim.delay, stim.dur = 0, 1e9
+tau = 0.6
+tt = h.Vector(np.arange(0, 60.0, 0.025))
+amp = h.Vector(np.where(tt.as_numpy() > 1.0, (1.0 / (tau * np.e)) * (tt.as_numpy() - 1.0) / tau
+                        * np.exp(1 - (tt.as_numpy() - 1.0) / tau), 0.0))
+amp.play(stim._ref_amp, tt, True)
+v = h.Vector().record(soma(0.5)._ref_v)
+h.dt = 0.025
+h.secondorder = 2                         # Crank-Nicolson, as in cablesim.py
+h.finitialize(-65.0)
+h.continuerun(60.0)
+print('somatic peak above rest', v.max() + 65.0, 'mV')
+
+# The tripling check: run again with three times the compartments and compare.
+dend.nseg *= 3
+h.finitialize(-65.0)
+h.continuerun(60.0)
+print('somatic peak above rest, nseg x 3', v.max() + 65.0, 'mV')
+
+7. Passive and active
+
+Every cell here is passive, and every input so far was a current. A real synapse is a conductance to a battery.
+
+a synapse is a conductance to a battery
+conductance g,
+opens briefly
+battery 0 mV
+(65 mV above rest)
+current in
+patch voltage V
+current = g × (0 mV − V):
+less as V rises
+
+The synapse’s current is its conductance times the gap between the patch’s voltage and the battery’s 0 mV (65 mV above rest): the driving force of Membrane Biophysics. As the patch rises, that gap shrinks. At a thin tip a small input already raises the patch a lot, so the synapse delivers less charge than its size promises. At the tree’s tip end a 1 nS input (time constant 0.5 ms) delivered 20.2 % less charge than it would at a constant 65 mV driving force, and a 20 nS input 83.3 % less; at the soma the same inputs lost 2.4 % and 34.6 % [ours]. The area theorem still holds for the charge the synapse delivers; it is the delivered charge that is no longer in proportion to the synapse.
+
+Real dendrites are also not passive, and nothing below was simulated by us. One study of layer 5 pyramidal neurons reports the cytoplasm’s resistivity as “relatively low ( approximately 70 to 100 Omegacm)” and “nonuniformly distributed resting conductances present at a higher density in the distal apical dendrites” [source: Stuart and Spruston 1998, from the abstract; the full text could not be served to us]. In CA1 cells, “Fifty per cent attenuation of steady-state somatic voltage changes occurred at a distance of 238 microm from the soma and 409 microm after blocking the hyperpolarization-activated (H) conductance” [source: Golding and colleagues 2005, from the abstract; rat according to the index terms]; the same study’s models found “greater than 100-fold attenuation for synapses on many small, distal dendrites” [source: model]. Voltage-gated channels that amplify or regenerate an input are the machinery of Hodgkin-Huxley & Leaky Integrate-and-Fire Models and of later lessons.
+
+8. What can be read at the soma
+
+Back to the opening’s question. An electrode at the soma sees one bump. How large was the input that made it?
+
+the shape lookup
+1. rise
+1. width at half height
+1. area under it
+2. nearest past
+rise →
+width
+3. their median place
+4. charge = area ÷
+that place’s transfer resistance
+right cell: past from this cell
+wrong cell: past from another
+
+Besides the peak and the area, the drawing shows a third way to read the bump, the shape lookup. Step 1: measure the bump’s rise time, its width at half height and its area. Step 2: among past simulated inputs of known place, find those whose rise and width are nearest. Step 3: take the median of their places. Step 4: divide the area by the transfer resistance of that place, which by section 3’s theorem gives the charge. The right-cell lookup builds its table from simulations of the very cell being questioned; on a real cell that model is exactly what is uncertain, so we also ran the wrong-cell lookup, whose table comes from another cell: the leakier dendrite’s table used on the dendrite, and the dendrite’s used on the tree.
+
+The exam, fixed before it was run [ours, inverse.py]: ten worlds (seeds 1201 to 1210), each with 400 past and 400 test inputs. Past inputs sit every 50 µm with input time constants 0.3, 0.6, 1.2 and 2.4 ms; test inputs sit 25 µm off that grid with 0.42, 0.85 and 1.7 ms, so no test input repeats a past place or speed; 10 % are at the soma; charges are spread evenly on a log scale from 0.005 to 0.05 pC [choice]. Slow noise (correlation time 20 ms) of 0, 0.02 or 0.05 mV r.m.s. is added [choice]. Every way of reading gets one scale fitted on past inputs of known size from the questioned cell (such a calibration needs inputs of known size, which a real experiment would have to supply), and every way that uses the area gets its own integration window from the same list; each neighbour count is chosen only with the table that way of reading uses. The one way given no input of known size, the wrong-cell lookup without a scale, cannot fit a window either: its window is fixed at the longest, 115 ms, and its neighbour count is chosen on the wrong cell’s own simulated places. Also scored: the fitted readout (a least-squares line from the peak, area, rise and width to the log charge), the area shrunk towards the past average with one fitted weight, and the past average alone. Telling the reader the true place gives a limit, never ranked. The score is the median absolute natural-log error of each world, and the tables give the median over the ten worlds.
+
+schematic: the exam
+where the inputs sit
+past: every 50 µm, size known
+test: 25 µm off, size unknown
+one test input in ten at the soma
+input time constants (ms)
+0.3
+0.6
+1.2
+2.4
+0.42
+0.85
+1.7
+fit on past
+use on test
+one scale (and window) per reader
+a bump in slow noise
+grey band: 0, 0.02 or 0.05 mV
+results per band of peak ÷ noise
+< 4
+4–20
+> 20
+score: median |ln error|, ten worlds
+
+Read the drawing from the top. On the dendrite, the amber ticks above are the past inputs, one every 50 µm with known sizes; the blue ticks below are the test inputs, halfway between, with sizes the reader must find. On the time-constant axis the amber squares are the past speeds and the blue circles the test speeds, which fall between them. The arrow is the calibration: each way of reading fits its one scale (and, if it uses the area, its window) on the past, and then uses it unchanged on the test. At the bottom, a bump at the soma sits in slow noise (the grey band), and every result is also reported in three bands of the clean peak ÷ the noise: under 4, 4 to 20, over 20.
+
+one electrode, one unknown input
+electrode
+? place, ? size
+0.0
+0.2
+0.4
+0.6
+no noise
+peak under
+4× noise
+peak 4–20×
+noise
+peak over
+20× noise
+typical error, natural log
+peak
+area
+lookup, right cell
+lookup, wrong cell
+told the place (a limit)
+Reading the charge of an input on the dendrite from the soma’s trace: median |natural log error| over ten worlds (no noise; 0.02 mV noise in three bands of peak ÷ noise) [ours]
+way of reading	no noise	0.02 mV noise, all inputs	0.02 mV, peak under 4× noise	0.02 mV, peak 4 to 20× noise	0.02 mV, peak over 20× noise
+peak read at the soma	0.200	0.277	0.190	0.264	0.599
+area read at the soma	0.118	0.212	0.360	0.182	0.255
+shape lookup, right cell	0.037	0.144	0.346	0.143	0.090
+shape lookup, wrong cell	0.045	0.164	0.280	0.158	0.135
+shape lookup, wrong cell, no scale	1.244	1.232	1.594	1.235	1.125
+fitted readout	0.036	0.220	0.245	0.236	0.158
+area shrunk to the average	0.111	0.199	0.306	0.206	0.136
+the past average	0.575	0.548	0.827	0.402	0.844
+told the place (a limit)	0.002	0.116	0.317	0.118	0.064
+
+Without noise the ranking is clear. The area read at the soma beats the peak read at the soma (difference of medians −0.088 [−0.099, −0.078], a 95 % t interval over the ten worlds: the range that would hold the true mean difference 95 times in 100 if the worlds are a fair sample), and the right-cell lookup beats the area (−0.081 [−0.086, −0.075]). The wrong-cell lookup also beats the area once its one scale is fitted (−0.072 [−0.081, −0.063]); without the scale it is off by a factor of 3.47. The fitted readout matches the right-cell lookup (0.036) [ours].
+
+Corrected after the page was checked. In our first run two ways of reading were not given the same freedom as the others: the wrong-cell lookup borrowed the neighbour count tuned with the right cell’s table, and the fitted readout borrowed the area’s window. A check of the finished page found it; we gave each its own tuning and ran the exam again. On the dendrite, the wrong-cell lookup moved from 0.058 to 0.045 without noise and from 0.317 to 0.280 under 4× noise at 0.02 mV; the fitted readout at 0.02 mV moved from 0.252 to 0.220 over all inputs and from 0.217 to 0.158 over 20×. No ordering stated on this page changed.
+
+With noise, everything depends on how far the bump stands above it, and the charges are our choice, so the bands are the result to read. With 0.02 mV of noise, where the peak was under 4 times the noise (660 of 4,000 test inputs), the peak read at the soma was best (0.190); between 4 and 20 times, the right-cell lookup (0.143) and the wrong-cell one (0.158) led the area (0.182); above 20 times the lookups led further. With 0.02 mV over all inputs the wrong-cell lookup led the area by −0.047 [−0.058, −0.036]. At 0.05 mV, over all inputs, the area’s lead over the peak shrank to −0.025 [−0.042, −0.007] and the lookups’ lead over the area to −0.038 [−0.055, −0.021] (right cell) and −0.038 [−0.067, −0.009] (wrong cell). On the tree the order was the same: without noise, peak 0.251, area 0.128, right-cell lookup 0.028, wrong-cell lookup 0.040 [ours].
+
+A second exam used conductance synapses on the tree, without noise, on a grid of places, the three test speeds and sizes of 0.2, 1 and 5 nS. A 5 nS input delivered a median of 68 % of the charge it would have delivered at rest’s driving force, and as little as 34 % [ours]. Read with a scale fitted on current inputs, the area’s error at 5 nS was 0.306, against 0.136 at 0.2 nS; even told the true place, it was 0.384 at 5 nS. Fitted on conductance inputs instead, the area’s error at 5 nS fell to 0.199. Large synapses on thin branches hide part of their size from the soma.
+
+9. When is a point neuron enough?
+The whole cell as one patch, by question [ours, on the three simulated cells]
+question	one patch is enough?	the number that decides it
+total charge or a slow, steady input reaching the soma	yes, within the steady factor	the steady transfer share: 0.658 at the dendrite’s far end, 0.384 on the leakier dendrite, 0.704 at the tree’s tip end
+the peak of a brief input at the soma	no	the steady-state rule overstates the far-end peak 1.52 to 3.05 times on the dendrite; the point-neuron rule by a factor of up to 4.63
+when the input arrives and how long it lasts	no	time to peak 11.1 ms against 1.85; half-width 28.3 against 5.9 ms (0.6 ms input, far end)
+the voltage at the input itself (driving force, local channels)	no	27.1 times the soma’s at a thin tip
+inputs at or near the soma only	yes	at 50 µm the peak keeps 0.877 (0.6 ms input)
+10. Where the description stops
+
+Our membrane is passive and uniform; the studies quoted in section 7 report resting conductances that change along the dendrite and an H conductance that changes attenuation by itself. There are no spines, each of which adds membrane and a thin neck. The outside of the cell is treated as a perfect conductor. Our cells are drawn, not reconstructed from a real neuron. The noise is slow noise of one kind, and the charge range of the exam is our choice; the bands of section 8 are the way to read it. And nothing here fires.
+
+11. The answer
+
+Was the small, slow bump a small input nearby or a large one far out? Its shape says which, and its area says how much. In a passive cell the area at the soma is the steady transfer resistance times the input’s charge, at any speed; the peak of a brief input shrinks far more than the steady factor (1.52 to 3.05 times more at the far end of our dendrite) and arrives later and wider. Without noise, reading the area beat reading the peak (0.118 against 0.200), and a lookup of the place from rise and width did better still (0.037 on the same cell, 0.045 built on a different cell with one fitted scale). Where the bump’s peak is under 4 times the noise, the plain peak was best (0.190 at 0.02 mV).
+
+A point neuron is enough for charge and slow signals, not for peaks, timing or local voltage. No one-line rule predicts the peak within a factor of 1.25 everywhere; for fast inputs the input-speed rule is worst, and among the rules that ignore the input’s speed, the point-neuron rule. A compartmental model must be cut finely enough, but here the larger error came from where the input landed: d_lambda was off by up to 2.44 % on the somatic peak (our 1 % line failed), 0.25 % with the input on a centre, and the tripling check kept everything under 0.23 %.
+
+Simple rivals and what they are enough for [ours]
+rival	enough for	misleads on
+point-neuron rule	inputs at or near the soma; total charge within the steady factor	peaks of distant inputs: up to a factor of 7.49
+steady-state rule	the area (exactly, for current inputs)	the peak: 1.52 to 3.05 times too high at the dendrite’s far end
+input-speed rule	nothing tested here	the peak: far too low, 0.018 against 0.268 at the far end (0.6 ms)
+one-number rule	a rough peak on the cells tested, by luck	ends and thin branches; up to a factor of 2.36 on the dendrite (0.3 ms)
+one compartment per section	nothing tested here	moves inputs: 53.5 % on the somatic peak at 1000 µm
+d_lambda rule	somatic peaks, within the error of where the input lands	up to 2.44 % on the somatic peak (line 1 %: failed)
+peak read at the soma	bumps under 4 times the noise (0.190 at 0.02 mV)	clean bumps: 0.200 without noise
+area read at the soma	clean bumps (0.118 without noise)	small bumps in noise: 0.360 under 4× noise; large conductance synapses
+shape lookup, wrong cell	with one fitted scale, close to the right-cell lookup (0.045 against 0.037)	without that scale: 1.244
+Run it yourself
+
+Everything runs with Python 3.12, NumPy 2.4.4 and SciPy 1.16.2 on one processor thread. cablesim.py is the simulator and cells.py the three cells. byhand.py is the arithmetic of sections 1 and 2. forward.py is section 3’s experiment, grid.py section 6’s, inverse.py section 8’s, branches.py section 5’s rival, and judge.py reads their results and judges the lines fixed before they were run. The README lists every file, and data-provenance.md says where each number comes from.
+
+python
+cablesim.py
+Copy
+Download
+"""A small passive multicompartment simulator (NumPy and SciPy only).
+
+Units: lengths in um, membrane leak g_L in mS/cm^2, cytoplasm resistivity R_cyt in ohm cm
+(NEURON calls it Ra), C_m in uF/cm^2; voltages in mV above rest, currents in nA,
+conductances in uS, capacitances in nF, time in ms.  Membrane current is outward positive:
+
+    C dV/dt = -G V + I(t)          (G holds every leak and axial conductance)
+
+A cell is a soma (a sphere) and a list of unbranched sections.  Each section is cut into
+N_c compartments of equal length; a compartment is a numerical slice, not a part of the cell.
+An input placed at a distance lands at the centre of the compartment that contains it.
+"""
+import numpy as np
+from scipy.sparse import lil_matrix, csc_matrix, diags
+from scipy.sparse.linalg import splu, spsolve
+
+
+def build(sections, g_L, R_cyt, C_m, soma_diam=20.0):
+    """sections: list of dicts with parent (-1 = soma, else a section index), diam, L, nseg."""
+    n = 1 + sum(s['nseg'] for s in sections)
+    area = np.zeros(n)                       # um^2
+    area[0] = np.pi * soma_diam ** 2         # sphere
+    half_r = [0.0]                           # MOhm from a compartment's centre to its end
+    where = [(-1, 0.0)]                      # (section, distance of the centre from the soma)
+    edges, start, base = [], [], []
+    idx = 1
+    for k, s in enumerate(sections):
+        start.append(idx)
+        dx = s['L'] / s['nseg']
+        b = 0.0 if s['parent'] < 0 else base[s['parent']] + sections[s['parent']]['L']
+        base.append(b)
+        r_half = R_cyt * (dx / 2 * 1e-4) / (np.pi * (s['diam'] * 1e-4) ** 2 / 4) / 1e6
+        for j in range(s['nseg']):
+            area[idx + j] = np.pi * s['diam'] * dx
+            half_r.append(r_half)
+            where.append((k, b + (j + 0.5) * dx))
+            if j > 0:
+                edges.append((idx + j - 1, idx + j, 2 * r_half))
+        if s['parent'] < 0:
+            edges.append((0, idx, r_half))
+        else:
+            p = s['parent']
+            last = start[p] + sections[p]['nseg'] - 1
+            edges.append((last, idx, half_r[last] + r_half))
+        idx += s['nseg']
+    C = C_m * area * 1e-8 * 1e3              # nF
+    gl = g_L * 1e-3 * area * 1e-8 * 1e6      # uS
+    G = lil_matrix((n, n))
+    for a, b, r in edges:
+        g = 1.0 / r
+        G[a, a] += g; G[b, b] += g; G[a, b] -= g; G[b, a] -= g
+    G = csc_matrix(G) + diags(gl)
+    return dict(G=csc_matrix(G), C=C, n=n, where=where, start=start, sections=sections)
+
+
+def comp_at(cell, sec, x):
+    """Compartment holding distance x (um, from the section's own start) of section sec."""
+    s = cell['sections'][sec]
+    j = min(int(x / (s['L'] / s['nseg'])), s['nseg'] - 1)
+    return cell['start'][sec] + j
+
+
+def alpha(t, amp, tau, onset):
+    s = np.asarray(t, float) - onset
+    return np.where(s > 0, amp * s / tau * np.exp(1 - s / tau), 0.0)
+
+
+def run_current(cell, comp, amp, tau, onset, tmax, dt, record=None, theta=0.5):
+    """Alpha-shaped current (peak amp nA) into one compartment.  theta 0.5 = Crank-Nicolson,
+    1 = backward Euler.  Returns times and the voltages of the recorded compartments
+    (all compartments if record is None)."""
+    G, C, n = cell['G'], cell['C'], cell['n']
+    nt = int(round(tmax / dt))
+    lu = splu(csc_matrix(diags(C / dt) + theta * G))
+    rec = np.arange(n) if record is None else np.asarray(record)
+    V = np.zeros(n)
+    out = np.zeros((nt + 1, len(rec)))
+    I = alpha(np.arange(nt + 1) * dt, amp, tau, onset)
+    for it in range(nt):
+        rhs = C / dt * V - (1 - theta) * (G @ V)
+        rhs[comp] += (1 - theta) * I[it] + theta * I[it + 1]
+        V = lu.solve(rhs)
+        out[it + 1] = V[rec]
+    return np.arange(nt + 1) * dt, out
+
+
+def run_conductance(cell, comp, gpk, tau, onset, E_rev, tmax, dt, record):
+    """Alpha-shaped conductance (peak gpk uS, reversal E_rev mV above rest) at one compartment,
+    Crank-Nicolson with the conductance's own term implicit (a rank-one update of the
+    factorised matrix, Sherman-Morrison)."""
+    G, C, n = cell['G'], cell['C'], cell['n']
+    nt = int(round(tmax / dt))
+    lu = splu(csc_matrix(diags(C / dt) + 0.5 * G))
+    e = np.zeros(n); e[comp] = 1.0
+    z = lu.solve(e)
+    g = alpha(np.arange(nt + 1) * dt, gpk, tau, onset)
+    V = np.zeros(n)
+    out = np.zeros((nt + 1, len(record)))
+    q = 0.0                                   # charge delivered (pC = nA ms), trapezoid
+    for it in range(nt):
+        rhs = C / dt * V - 0.5 * (G @ V)
+        rhs[comp] += 0.5 * g[it] * (E_rev - V[comp]) + 0.5 * g[it + 1] * E_rev
+        y = lu.solve(rhs)
+        a = 0.5 * g[it + 1]
+        Vn = y - z * (a * y[comp]) / (1 + a * z[comp])
+        q += 0.5 * dt * (g[it] * (E_rev - V[comp]) + g[it + 1] * (E_rev - Vn[comp]))
+        V = Vn
+        out[it + 1] = V[record]
+    return np.arange(nt + 1) * dt, out, q
+
+
+def transfer(cell, comp_in, comp_out, f_hz=0.0):
+    """Transfer impedance (MOhm, complex) from an input compartment to an output one at f_hz."""
+    w = 2 * np.pi * f_hz * 1e-3
+    M = cell['G'] + 1j * w * diags(cell['C']) if f_hz else cell['G']
+    b = np.zeros(cell['n'], complex if f_hz else float); b[comp_in] = 1.0
+    return spsolve(csc_matrix(M), b)[comp_out]
+
+
+def trapezoid(y, dt):
+    return dt * (y.sum(axis=0) - 0.5 * (y[0] + y[-1]))
+
+python
+byhand.py
+Copy
+Download
+"""The hand arithmetic of the cable lesson: the ladder's numbers per micrometre, the length and
+time constants, the steady profiles, the 3/2 sums and NEURON's d_lambda count.  Writes byhand.json."""
+import json
+import numpy as np
+from cells import R_CYT, C_M, G_L, lambda_m, lambda_f
+
+out = {}
+D, gL = 2.0, G_L['S27']                       # um, mS/cm^2
+R_a = 4 * R_CYT / (np.pi * (D * 1e-4) ** 2)   # ohm per cm
+out['R_a_MOhm_per_um'] = R_a * 1e-4 / 1e6
+out['leak_pS_per_um'] = gL * 1e-3 * np.pi * D * 1e-4 * 1e-4 * 1e12
+out['cap_fF_per_um'] = C_M * 1e-6 * np.pi * D * 1e-4 * 1e-4 * 1e15
+out['R_m_kOhm_cm2'] = 1 / gL                   # 1/g_L, the unit sources print
+out['tau_m_ms'] = {k: C_M / g for k, g in G_L.items()}
+out['lambda_m_um'] = {f"{d} um, {k}": lambda_m(d, G_L[k]) for d, k in ((2.0, 'S27'), (0.7, 'S27'), (1.0, 'S27'), (2.0, 'S10'))}
+lam = lambda_m(D, gL)
+L = 1200.0
+out['L_over_lambda'] = L / lam
+out['far_end_infinite'] = float(np.exp(-L / lam))
+out['far_end_sealed'] = float(1 / np.cosh(L / lam))
+out['halving_distance_um'] = lam * np.log(2)
+out['spread_coefficient_um2_per_ms'] = lam ** 2 / out['tau_m_ms']['S27']
+# the 3/2 sums at the tree's branch point
+out['three_halves'] = {'trunk': 2.0 ** 1.5, 'two tips': 2 * 0.7 ** 1.5, 'd_eq_um': (2 * 0.7 ** 1.5) ** (2 / 3)}
+# NEURON's d_lambda count for the 1200 um dendrite
+lf = lambda_f(D)
+out['lambda_f_100Hz_um'] = lf
+out['d_lambda_nseg'] = int((L / (0.1 * lf) + 0.9) / 2) * 2 + 1
+json.dump(out, open('byhand.json', 'w'), indent=1)
+print(f"axial resistance per um      {out['R_a_MOhm_per_um']:.4f} MOhm")
+print(f"leak conductance per um      {out['leak_pS_per_um']:.3f} pS")
+print(f"capacitance per um           {out['cap_fF_per_um']:.3f} fF")
+print(f"R_m = 1/g_L                  {out['R_m_kOhm_cm2']:.1f} kOhm cm^2")
+for k, v in out['tau_m_ms'].items():
+    print(f"tau_m {k:4s}                   {v:.2f} ms")
+for k, v in out['lambda_m_um'].items():
+    print(f"lambda_m, {k:13s}     {v:.1f} um")
+print(f"1200 um / lambda_m           {out['L_over_lambda']:.3f}")
+print(f"far end, infinite cable      {out['far_end_infinite']:.3f}")
+print(f"far end, sealed cable        {out['far_end_sealed']:.3f}")
+print(f"halving distance (infinite)  {out['halving_distance_um']:.1f} um")
+print(f"lambda_m^2 / tau_m           {out['spread_coefficient_um2_per_ms']:.0f} um^2/ms")
+print(f"3/2 sums: trunk {out['three_halves']['trunk']:.3f}, two tips {out['three_halves']['two tips']:.3f}; "
+      f"equivalent diameter {out['three_halves']['d_eq_um']:.3f} um")
+print(f"lambda_f at 100 Hz           {lf:.1f} um; d_lambda gives {out['d_lambda_nseg']} compartments")
+
+text
+byhand.stdout.txt
+Copy
+Download
+axial resistance per um      0.3183 MOhm
+leak conductance per um      2.094 pS
+capacitance per um           56.549 fF
+R_m = 1/g_L                  30.0 kOhm cm^2
+tau_m S27                    27.00 ms
+tau_m S10                    10.00 ms
+tau_m T27                    27.00 ms
+lambda_m, 2.0 um, S27       1224.7 um
+lambda_m, 0.7 um, S27       724.6 um
+lambda_m, 1.0 um, S27       866.0 um
+lambda_m, 2.0 um, S10       745.4 um
+1200 um / lambda_m           0.980
+far end, infinite cable      0.375
+far end, sealed cable        0.658
+halving distance (infinite)  848.9 um
+lambda_m^2 / tau_m           55556 um^2/ms
+3/2 sums: trunk 2.828, two tips 1.171; equivalent diameter 1.111 um
+lambda_f at 100 Hz           420.5 um; d_lambda gives 29 compartments
+
+python
+forward.py
+Copy
+Download
+"""What arrives at the soma from an input at each place (experiment E1).
+
+Every input is an alpha-shaped current carrying 1 pC.  The passive cell is linear and its matrices
+are symmetric, so the soma's response to an input at compartment j equals compartment j's response
+to the same input at the soma: one run per cell and input speed gives every place at once.  Two
+places per cell are also run directly to check this.  Writes forward.json."""
+import json, sys, time
+import numpy as np
+from cablesim import run_current, run_conductance, transfer, comp_at, trapezoid
+from cells import cell, sections, SECTION_NAMES, G_L, lambda_m
+
+t0 = time.process_time()
+TAUS = [0.3, 0.6, 1.2, 2.4]
+DT, TMAX, ONSET = 0.025, 400.0, 1.0
+out = {'dt_ms': DT, 'window_ms': TMAX, 'taus_ms': TAUS, 'cells': {}}
+
+
+def sites(name, c):
+    res = []
+    secs = sections(name)
+    for k, s in enumerate(secs):
+        base = 0.0 if s['parent'] < 0 else secs[s['parent']]['L']
+        for x in np.arange(50.0, s['L'] + 1e-9, 50.0):
+            j = comp_at(c, k, min(x, s['L'] - 1e-6))
+            res.append(dict(section=SECTION_NAMES[name][k], x_um=float(x), path_um=float(base + x),
+                            centre_um=float(c['where'][j][1]), comp=int(j)))
+    return res
+
+
+for name in ['S27', 'S10', 'T27']:
+    c = cell(name)
+    S = sites(name, c)
+    R_in = transfer(c, 0, 0)
+    lam_trunk = lambda_m(2.0, G_L[name])
+    rec = {'lambda_trunk_um': lam_trunk, 'tau_m_ms': 0.9 / G_L[name], 'R_in_MOhm': R_in,
+           'n_comp': c['n'], 'sites': [], 'by_tau': {}}
+    for s in S:
+        s['steady'] = transfer(c, s['comp'], 0) / R_in
+        s['one_number'] = float(np.exp(-s['path_um'] / lam_trunk))
+        rec['sites'].append(s)
+    for tau in TAUS:
+        t, V = run_current(c, 0, 1.0 / (tau * np.e), tau, ONSET, TMAX, DT)
+        soma = V[:, 0]
+        pk0 = soma.max()
+        f = 1000.0 / (2 * np.pi * tau)
+        Z00 = abs(transfer(c, 0, 0, f))
+        row = {'soma_peak_mV_per_pC': pk0, 'soma_area_mVms_per_pC': trapezoid(soma, DT), 'sites': []}
+        n200 = int(round(200.0 / DT)) + 1
+        for s in S:
+            v = V[:, s['comp']]
+            pk = v.max(); ip = int(v.argmax())
+            row['sites'].append(dict(
+                peak_ratio=pk / pk0, area_ratio_400=trapezoid(v, DT) / R_in,
+                area_ratio_200=trapezoid(v[:n200], DT) / R_in,
+                t_peak_ms=t[ip] - ONSET, half_width_ms=DT * int(np.sum(v >= pk / 2)),
+                speed_ratio=abs(transfer(c, s['comp'], 0, f)) / Z00))
+        # soma's own time to peak and width for reference
+        row['soma_t_peak_ms'] = t[int(soma.argmax())] - ONSET
+        row['soma_half_width_ms'] = DT * int(np.sum(soma >= pk0 / 2))
+        rec['by_tau'][str(tau)] = row
+        print(f"{name} tau_e {tau}: cpu so far {time.process_time() - t0:.1f} s", flush=True)
+    # direct check of the reciprocity used above, at two places, tau 0.6 ms, 100 ms
+    chk = []
+    for s in (S[len(S) // 3], S[-1]):
+        t, V = run_current(c, s['comp'], 1.0 / (0.6 * np.e), 0.6, ONSET, 100.0, DT, record=[0])
+        t2, V2 = run_current(c, 0, 1.0 / (0.6 * np.e), 0.6, ONSET, 100.0, DT, record=[s['comp']])
+        chk.append(float(np.max(np.abs(V[:, 0] - V2[:, 0])) / V[:, 0].max()))
+    rec['reciprocity_max_rel_diff'] = max(chk)
+    out['cells'][name] = rec
+
+# local voltage and driving force at the tree's tip end (and at the soma for comparison)
+c = cell('T27')
+tip_end = comp_at(c, 1, 400.0 - 1e-6)
+loc = {}
+for nm, j in (('soma', 0), ('tip end', tip_end)):
+    t, V = run_current(c, j, 1.0 / (0.5 * np.e), 0.5, ONSET, 150.0, DT, record=[0, j])
+    loc[nm] = {'soma_peak_per_pC': V[:, 0].max(), 'local_peak_per_pC': V[:, 1].max()}
+    loc[nm]['conductance'] = {}
+    for g_nS in (0.2, 1.0, 5.0, 20.0):
+        t, V, q = run_conductance(c, j, g_nS * 1e-3, 0.5, ONSET, 65.0, 150.0, DT, [0, j])
+        q_rest = g_nS * 1e-3 * 65.0 * 0.5 * np.e    # pC if the driving force stayed at rest's 65 mV
+        loc[nm]['conductance'][str(g_nS)] = {'delivered_pC': q, 'share_of_rest_drive': q / q_rest,
+                                             'local_peak_mV': V[:, 1].max(), 'soma_peak_mV': V[:, 0].max()}
+out['local'] = loc
+out['cpu_s'] = time.process_time() - t0
+json.dump(out, open('forward.json', 'w'), indent=1)
+print(f"done, cpu {out['cpu_s']:.1f} s")
+
+python
+judge.py
+Copy
+Download
+"""Judges the success lines fixed before the finals, from forward.json, grid.json and the
+inverse-*.json files.  Prints every line as passed or failed, with its numbers; writes judge.json."""
+import json, sys
+import numpy as np
+from scipy import stats
+from cablesim import alpha
+
+sys.stdout.reconfigure(encoding='utf-8')
+F = json.load(open('forward.json'))
+G = json.load(open('grid.json'))
+I = {k: json.load(open(f'inverse-{k}.json')) for k in ('S27', 'T27', 'exam2')}
+out = {}
+
+
+def line(key, ok, text):
+    out[key] = dict(passed=bool(ok), text=text)
+    print(f"{key} {'passed' if ok else 'FAILED'}: {text}")
+
+
+# L1: area ratio equals the steady ratio within 1e-4 at every place (400 ms window, trapezoid)
+worst, worst_q = 0.0, 0.0
+for name, c in F['cells'].items():
+    for tau in F['taus_ms']:
+        ts = np.arange(0, F['window_ms'] + 1e-9, F['dt_ms'])
+        cur = alpha(ts, 1.0 / (tau * np.e), tau, 1.0)
+        q = F['dt_ms'] * (cur.sum() - 0.5 * (cur[0] + cur[-1]))   # the charge the sampled input carries, pC (trapezoid)
+        for s, r in zip(c['sites'], c['by_tau'][str(tau)]['sites']):
+            worst = max(worst, abs(r['area_ratio_400'] - s['steady']))
+            worst_q = max(worst_q, abs(r['area_ratio_400'] / q - s['steady']))
+out['L1_values'] = dict(worst=worst, worst_divided_by_sampled_charge=worst_q)
+line('L1', worst < 1e-4, f"largest |area ratio - steady ratio| {worst:.2e} (line 1e-4); divided by the charge the sampled input carries, {worst_q:.2e}")
+
+# L2: far end, steady over peak at least 1.5 for tau_e <= 0.6
+far = {}
+for name, c in F['cells'].items():
+    i = int(np.argmax([s['path_um'] for s in c['sites']]))
+    far[name] = {str(t): c['sites'][i]['steady'] / c['by_tau'][str(t)]['sites'][i]['peak_ratio'] for t in F['taus_ms']}
+low = min(far[n][t] for n in far for t in ('0.3', '0.6'))
+line('L2', low >= 1.5, f"smallest overstatement at tau_e <= 0.6 ms: {low:.3f} (line 1.5); " +
+     '; '.join(f"{n} {far[n]['0.3']:.3f}/{far[n]['0.6']:.3f}" for n in far))
+
+# L3: no one-line rule within 1.25 at every place of every cell for tau_e <= 0.6; fitted rule printed
+rules = {}
+fit_a = {}
+c = F['cells']['S27']
+for tau in F['taus_ms']:
+    x = np.log([s['steady'] for s in c['sites']]); y = np.log([r['peak_ratio'] for r in c['by_tau'][str(tau)]['sites']])
+    fit_a[str(tau)] = float((x @ y) / (x @ x))
+maxerr = {}
+for rule in ('point-neuron rule', 'steady-state rule', 'input-speed rule', 'one-number rule', 'fitted rule'):
+    maxerr[rule] = {}
+    for name, c in F['cells'].items():
+        for tau in F['taus_ms']:
+            errs = []
+            for s, r in zip(c['sites'], c['by_tau'][str(tau)]['sites']):
+                pred = {'point-neuron rule': 1.0, 'steady-state rule': s['steady'], 'input-speed rule': r['speed_ratio'],
+                        'one-number rule': s['one_number'], 'fitted rule': s['steady'] ** fit_a[str(tau)]}[rule]
+                errs.append(abs(np.log(pred / r['peak_ratio'])))
+            maxerr[rule][f"{name}|{tau}"] = dict(max=float(max(errs)), median=float(np.median(errs)),
+                                                 within_125=float(np.mean(np.array(errs) < np.log(1.25))))
+ok = all(any(maxerr[r][f"{n}|{t}"]['max'] >= np.log(1.25) for n in F['cells'] for t in (0.3, 0.6))
+         for r in ('point-neuron rule', 'steady-state rule', 'input-speed rule', 'one-number rule'))
+fr = max(maxerr['fitted rule'][f"{n}|{t}"]['max'] for n in ('S10', 'T27') for t in F['taus_ms'])
+line('L3', ok, "every one-line rule misses 1.25x somewhere at tau_e <= 0.6 ms; fitted rule (a per tau_e on S27) "
+     f"largest |ln| error on S10 and T27 {fr:.3f} (factor {np.exp(fr):.2f})")
+out['fit_a'] = fit_a; out['rule_errors'] = maxerr; out['far_overstatement'] = far
+
+# L4: local peak at the tip end >= 5x somatic; conductance 1 nS delivers >= 10 % less per nS than 0.2 nS
+L = F['local']['tip end']
+rat = L['local_peak_per_pC'] / L['soma_peak_per_pC']
+d02 = L['conductance']['0.2']['delivered_pC'] / 0.2; d1 = L['conductance']['1.0']['delivered_pC'] / 1.0
+loss = 1 - d1 / d02
+line('L4', rat >= 5 and loss >= 0.10, f"tip end local/somatic peak {rat:.2f} (line 5); 1 nS delivers {100*loss:.1f} % less per nS than 0.2 nS (line 10 %)")
+
+# L5-L7 compartments
+cases = G['cases']
+dl = max(abs(cse['arms']['d_lambda']['soma_err']) for cse in cases)
+line('L5', dl <= 0.01, f"d_lambda's largest somatic-peak error {100*dl:.2f} % (line 1 %)")
+one = [cse['arms']['one per section']['soma_err'] for cse in cases if cse['x_um'] == 1000.0]
+line('L6', min(abs(e) for e in one) > 0.10, "one compartment per section at 1000 um: " + ', '.join(f"{100*e:+.1f} %" for e in one) + " (line 10 %)")
+l7 = []
+for cse in cases:
+    if cse['x_um'] == 1000.0:
+        a, b = abs(cse['arms']['d_lambda']['local_err']), abs(cse['arms']['d_lambda, place made a centre']['local_err'])
+        l7.append((cse['cell'], cse['tau_ms'], a, b))
+line('L7', all(a >= 2 * b for _, _, a, b in l7), "1000 um local-peak error, snapped against centred: " +
+     '; '.join(f"{c} {t}: {100*a:.2f} % vs {100*b:.2f} %" for c, t, a, b in l7))
+cn = [r for r in G['time_step']['runs'] if r['method'] == 'Crank-Nicolson' and r['dt_ms'] == 0.025][0]
+line('L8', max(abs(cn['soma_err']), abs(cn['local_err'])) < 0.001,
+     f"Crank-Nicolson at dt 0.025 ms: soma {100*cn['soma_err']:+.3f} %, local {100*cn['local_err']:+.3f} % (line 0.1 %)")
+trip = max(max(abs(cse['arms']['tripling check']['soma_err']), abs(cse['arms']['tripling check']['local_err'])) for cse in cases)
+out['tripling_worst'] = trip
+print(f"   tripling check: largest error {100*trip:.2f} %; runs " + ', '.join(str(cse['tripling_runs']) for cse in cases))
+
+
+# E3
+def med(name, sigma, arm, part='all'):
+    return np.array([w['scores'][arm][part]['median'] if w['scores'][arm].get(part) else np.nan
+                     for w in I[name]['exam1'][name][str(sigma)]])
+
+
+def tint(d):
+    d = d[~np.isnan(d)]
+    m = d.mean(); h = stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d))
+    return float(m), float(m - h), float(m + h)
+
+
+d9 = med('S27', 0.0, 'area read at the soma') - med('S27', 0.0, 'peak read at the soma')
+m, lo, hi = tint(d9)
+line('L9', hi < 0, f"S27, no noise: area minus peak (median |ln|) {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+d10 = med('S27', 0.0, 'shape lookup, right cell') - med('S27', 0.0, 'area read at the soma')
+m, lo, hi = tint(d10)
+line('L10', hi < 0, f"S27, no noise: right-cell lookup minus area {m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+summary = {}
+for name in ('S27', 'T27'):
+    summary[name] = {}
+    for sigma in (0.0, 0.02, 0.05):
+        summary[name][str(sigma)] = {}
+        arms = I[name]['exam1'][name][str(sigma)][0]['scores'].keys()
+        parts = ['all'] + (I[name]['bins'] if sigma > 0 else [])
+        for arm in arms:
+            summary[name][str(sigma)][arm] = {}
+            for p in parts:
+                v = med(name, sigma, arm, p)
+                ns = [w['scores'][arm][p]['n'] if w['scores'][arm].get(p) else 0 for w in I[name]['exam1'][name][str(sigma)]]
+                summary[name][str(sigma)][arm][p] = dict(median_over_worlds=float(np.nanmedian(v)), lo=float(np.nanmin(v)),
+                                                         hi=float(np.nanmax(v)), cases=int(sum(ns)))
+out['inverse_summary'] = summary
+print("L11 and L12 (no direction fixed): median over ten worlds of each world's median |ln|")
+for name in ('S27', 'T27'):
+    for sigma in ('0.0', '0.02', '0.05'):
+        S = summary[name][sigma]
+        print(f"  {name} noise {sigma} mV")
+        for arm in S:
+            print('    ' + f"{arm:38s}" + '  '.join(f"{p}: {S[arm][p]['median_over_worlds']:.3f} (n {S[arm][p]['cases']})" for p in S[arm]))
+pairs = {}
+for name in ('S27', 'T27'):
+    for sigma in (0.0, 0.02, 0.05):
+        for a, b in (('area read at the soma', 'peak read at the soma'), ('shape lookup, right cell', 'area read at the soma'),
+                     ('shape lookup, wrong cell', 'area read at the soma')):
+            pairs[f"{name}|{sigma}|{a} - {b}"] = tint(med(name, sigma, a) - med(name, sigma, b))
+out['pairs'] = pairs
+for k, v in pairs.items():
+    print(f"  {k}: {v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]")
+out['exam2'] = I['exam2']['exam2']
+print("exam 2 (T27, conductance inputs): delivered share", json.dumps(out['exam2']['delivered_share_by_size']))
+for fit, res in out['exam2']['fit_on'].items():
+    for arm, by in res.items():
+        print(f"  fitted on {fit}, {arm}: " + ', '.join(f"{g} nS {v['median']:.3f}" for g, v in by.items()))
+json.dump(out, open('judge.json', 'w'), indent=1)
+
+text
+judge.stdout.txt
+Copy
+Download
+L1 FAILED: largest |area ratio - steady ratio| 5.72e-04 (line 1e-4); divided by the charge the sampled input carries, 4.05e-07
+L2 passed: smallest overstatement at tau_e <= 0.6 ms: 1.968 (line 1.5); S27 3.048/2.455; S10 2.878/2.289; T27 2.440/1.968
+L3 passed: every one-line rule misses 1.25x somewhere at tau_e <= 0.6 ms; fitted rule (a per tau_e on S27) largest |ln| error on S10 and T27 1.816 (factor 6.15)
+L4 passed: tip end local/somatic peak 27.13 (line 5); 1 nS delivers 16.2 % less per nS than 0.2 nS (line 10 %)
+L5 FAILED: d_lambda's largest somatic-peak error 2.43 % (line 1 %)
+L6 passed: one compartment per section at 1000 um: +23.5 %, +18.2 %, +53.5 %, +43.5 % (line 10 %)
+L7 passed: 1000 um local-peak error, snapped against centred: S27 0.6: 2.68 % vs 0.01 %; S27 2.4: 1.80 % vs 0.02 %; S10 0.6: 2.62 % vs 0.03 %; S10 2.4: 1.94 % vs 0.04 %
+L8 passed: Crank-Nicolson at dt 0.025 ms: soma -0.014 %, local -0.016 % (line 0.1 %)
+   tripling check: largest error 0.22 %; runs 3, 3, 2, 2, 3, 3, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 4, 3
+L9 passed: S27, no noise: area minus peak (median |ln|) -0.088 [-0.099, -0.078]
+L10 passed: S27, no noise: right-cell lookup minus area -0.081 [-0.086, -0.075]
+L11 and L12 (no direction fixed): median over ten worlds of each world's median |ln|
+  S27 noise 0.0 mV
+    peak read at the soma                 all: 0.200 (n 4000)
+    area read at the soma                 all: 0.118 (n 4000)
+    shape lookup, right cell              all: 0.037 (n 4000)
+    shape lookup, wrong cell              all: 0.045 (n 4000)
+    shape lookup, wrong cell, no scale    all: 1.244 (n 4000)
+    fitted readout                        all: 0.036 (n 4000)
+    area shrunk to the average            all: 0.111 (n 4000)
+    the past average                      all: 0.575 (n 4000)
+    told the place (a limit)              all: 0.002 (n 4000)
+  S27 noise 0.02 mV
+    peak read at the soma                 all: 0.277 (n 4000)  below 4: 0.190 (n 660)  4 to 20: 0.264 (n 2653)  above 20: 0.599 (n 687)
+    area read at the soma                 all: 0.212 (n 4000)  below 4: 0.360 (n 660)  4 to 20: 0.182 (n 2653)  above 20: 0.255 (n 687)
+    shape lookup, right cell              all: 0.144 (n 4000)  below 4: 0.346 (n 660)  4 to 20: 0.143 (n 2653)  above 20: 0.090 (n 687)
+    shape lookup, wrong cell              all: 0.164 (n 4000)  below 4: 0.280 (n 660)  4 to 20: 0.158 (n 2653)  above 20: 0.135 (n 687)
+    shape lookup, wrong cell, no scale    all: 1.232 (n 4000)  below 4: 1.594 (n 660)  4 to 20: 1.235 (n 2653)  above 20: 1.125 (n 687)
+    fitted readout                        all: 0.220 (n 4000)  below 4: 0.245 (n 660)  4 to 20: 0.236 (n 2653)  above 20: 0.158 (n 687)
+    area shrunk to the average            all: 0.199 (n 4000)  below 4: 0.306 (n 660)  4 to 20: 0.206 (n 2653)  above 20: 0.136 (n 687)
+    the past average                      all: 0.548 (n 4000)  below 4: 0.827 (n 660)  4 to 20: 0.402 (n 2653)  above 20: 0.844 (n 687)
+    told the place (a limit)              all: 0.116 (n 4000)  below 4: 0.317 (n 660)  4 to 20: 0.118 (n 2653)  above 20: 0.064 (n 687)
+  S27 noise 0.05 mV
+    peak read at the soma                 all: 0.347 (n 4000)  below 4: 0.309 (n 2112)  4 to 20: 0.357 (n 1826)  above 20: 0.630 (n 62)
+    area read at the soma                 all: 0.321 (n 4000)  below 4: 0.446 (n 2112)  4 to 20: 0.246 (n 1826)  above 20: 0.308 (n 62)
+    shape lookup, right cell              all: 0.288 (n 4000)  below 4: 0.401 (n 2112)  4 to 20: 0.211 (n 1826)  above 20: 0.288 (n 62)
+    shape lookup, wrong cell              all: 0.278 (n 4000)  below 4: 0.413 (n 2112)  4 to 20: 0.190 (n 1826)  above 20: 0.084 (n 62)
+    shape lookup, wrong cell, no scale    all: 1.496 (n 4000)  below 4: 2.071 (n 2112)  4 to 20: 1.207 (n 1826)  above 20: 0.921 (n 62)
+    fitted readout                        all: 0.337 (n 4000)  below 4: 0.312 (n 2112)  4 to 20: 0.370 (n 1826)  above 20: 0.237 (n 62)
+    area shrunk to the average            all: 0.289 (n 4000)  below 4: 0.406 (n 2112)  4 to 20: 0.220 (n 1826)  above 20: 0.098 (n 62)
+    the past average                      all: 0.588 (n 4000)  below 4: 0.488 (n 2112)  4 to 20: 0.643 (n 1826)  above 20: 1.032 (n 62)
+    told the place (a limit)              all: 0.236 (n 4000)  below 4: 0.340 (n 2112)  4 to 20: 0.164 (n 1826)  above 20: 0.258 (n 62)
+  T27 noise 0.0 mV
+    peak read at the soma                 all: 0.251 (n 4000)
+    area read at the soma                 all: 0.128 (n 4000)
+    shape lookup, right cell              all: 0.028 (n 4000)
+    shape lookup, wrong cell              all: 0.040 (n 4000)
+    shape lookup, wrong cell, no scale    all: 0.160 (n 4000)
+    fitted readout                        all: 0.030 (n 4000)
+    area shrunk to the average            all: 0.105 (n 4000)
+    the past average                      all: 0.575 (n 4000)
+    told the place (a limit)              all: 0.002 (n 4000)
+  T27 noise 0.02 mV
+    peak read at the soma                 all: 0.265 (n 4000)  below 4: 0.171 (n 509)  4 to 20: 0.245 (n 2655)  above 20: 0.392 (n 836)
+    area read at the soma                 all: 0.186 (n 4000)  below 4: 0.354 (n 509)  4 to 20: 0.183 (n 2655)  above 20: 0.151 (n 836)
+    shape lookup, right cell              all: 0.131 (n 4000)  below 4: 0.297 (n 509)  4 to 20: 0.141 (n 2655)  above 20: 0.082 (n 836)
+    shape lookup, wrong cell              all: 0.129 (n 4000)  below 4: 0.294 (n 509)  4 to 20: 0.141 (n 2655)  above 20: 0.072 (n 836)
+    shape lookup, wrong cell, no scale    all: 0.296 (n 4000)  below 4: 0.751 (n 509)  4 to 20: 0.311 (n 2655)  above 20: 0.186 (n 836)
+    fitted readout                        all: 0.175 (n 4000)  below 4: 0.237 (n 509)  4 to 20: 0.182 (n 2655)  above 20: 0.137 (n 836)
+    area shrunk to the average            all: 0.174 (n 4000)  below 4: 0.296 (n 509)  4 to 20: 0.188 (n 2655)  above 20: 0.099 (n 836)
+    the past average                      all: 0.548 (n 4000)  below 4: 0.915 (n 509)  4 to 20: 0.399 (n 2655)  above 20: 0.881 (n 836)
+    told the place (a limit)              all: 0.103 (n 4000)  below 4: 0.296 (n 509)  4 to 20: 0.112 (n 2655)  above 20: 0.054 (n 836)
+  T27 noise 0.05 mV
+    peak read at the soma                 all: 0.295 (n 4000)  below 4: 0.284 (n 1968)  4 to 20: 0.299 (n 1988)  above 20: 0.536 (n 44)
+    area read at the soma                 all: 0.281 (n 4000)  below 4: 0.430 (n 1968)  4 to 20: 0.205 (n 1988)  above 20: 0.272 (n 44)
+    shape lookup, right cell              all: 0.250 (n 4000)  below 4: 0.410 (n 1968)  4 to 20: 0.180 (n 1988)  above 20: 0.152 (n 44)
+    shape lookup, wrong cell              all: 0.253 (n 4000)  below 4: 0.398 (n 1968)  4 to 20: 0.180 (n 1988)  above 20: 0.120 (n 44)
+    shape lookup, wrong cell, no scale    all: 0.635 (n 4000)  below 4: 1.097 (n 1968)  4 to 20: 0.427 (n 1988)  above 20: 0.241 (n 44)
+    fitted readout                        all: 0.291 (n 4000)  below 4: 0.291 (n 1968)  4 to 20: 0.312 (n 1988)  above 20: 0.283 (n 44)
+    area shrunk to the average            all: 0.254 (n 4000)  below 4: 0.390 (n 1968)  4 to 20: 0.181 (n 1988)  above 20: 0.071 (n 44)
+    the past average                      all: 0.588 (n 4000)  below 4: 0.526 (n 1968)  4 to 20: 0.605 (n 1988)  above 20: 1.075 (n 44)
+    told the place (a limit)              all: 0.211 (n 4000)  below 4: 0.331 (n 1968)  4 to 20: 0.154 (n 1988)  above 20: 0.205 (n 44)
+  S27|0.0|area read at the soma - peak read at the soma: -0.088 [-0.099, -0.078]
+  S27|0.0|shape lookup, right cell - area read at the soma: -0.081 [-0.086, -0.075]
+  S27|0.0|shape lookup, wrong cell - area read at the soma: -0.072 [-0.081, -0.063]
+  S27|0.02|area read at the soma - peak read at the soma: -0.069 [-0.085, -0.052]
+  S27|0.02|shape lookup, right cell - area read at the soma: -0.069 [-0.078, -0.059]
+  S27|0.02|shape lookup, wrong cell - area read at the soma: -0.047 [-0.058, -0.036]
+  S27|0.05|area read at the soma - peak read at the soma: -0.025 [-0.042, -0.007]
+  S27|0.05|shape lookup, right cell - area read at the soma: -0.038 [-0.055, -0.021]
+  S27|0.05|shape lookup, wrong cell - area read at the soma: -0.038 [-0.067, -0.009]
+  T27|0.0|area read at the soma - peak read at the soma: -0.113 [-0.130, -0.095]
+  T27|0.0|shape lookup, right cell - area read at the soma: -0.101 [-0.105, -0.096]
+  T27|0.0|shape lookup, wrong cell - area read at the soma: -0.088 [-0.094, -0.082]
+  T27|0.02|area read at the soma - peak read at the soma: -0.073 [-0.085, -0.061]
+  T27|0.02|shape lookup, right cell - area read at the soma: -0.056 [-0.064, -0.049]
+  T27|0.02|shape lookup, wrong cell - area read at the soma: -0.056 [-0.063, -0.049]
+  T27|0.05|area read at the soma - peak read at the soma: -0.021 [-0.034, -0.008]
+  T27|0.05|shape lookup, right cell - area read at the soma: -0.025 [-0.040, -0.010]
+  T27|0.05|shape lookup, wrong cell - area read at the soma: -0.025 [-0.042, -0.007]
+exam 2 (T27, conductance inputs): delivered share {"0.2": {"median": 0.9806355743140662, "min": 0.9255845021580653}, "1.0": {"median": 0.9130675481567387, "min": 0.7116711343225632}, "5.0": {"median": 0.6816595617596574, "min": 0.3358934410743059}}
+  fitted on current past, area read at the soma: 0.2 nS 0.136, 1.0 nS 0.131, 5.0 nS 0.306
+  fitted on current past, area read at the soma, against delivered charge: 0.2 nS 0.118, 1.0 nS 0.118, 5.0 nS 0.118
+  fitted on current past, told the place (a limit): 0.2 nS 0.019, 1.0 nS 0.091, 5.0 nS 0.384
+  fitted on current past, told the place (a limit), against delivered charge: 0.2 nS 0.002, 1.0 nS 0.002, 5.0 nS 0.002
+  fitted on current past, peak read at the soma: 0.2 nS 0.272, 1.0 nS 0.326, 5.0 nS 0.481
+  fitted on conductance past, area read at the soma: 0.2 nS 0.108, 1.0 nS 0.163, 5.0 nS 0.199
+  fitted on conductance past, area read at the soma, against delivered charge: 0.2 nS 0.100, 1.0 nS 0.100, 5.0 nS 0.100
+  fitted on conductance past, told the place (a limit): 0.2 nS 0.044, 1.0 nS 0.040, 5.0 nS 0.320
+  fitted on conductance past, told the place (a limit), against delivered charge: 0.2 nS 0.063, 1.0 nS 0.063, 5.0 nS 0.063
+  fitted on conductance past, peak read at the soma: 0.2 nS 0.189, 1.0 nS 0.281, 5.0 nS 0.470
+
+
+With an ordinary library, SciPy’s solve_ivp integrates the same compartment equations with its own step sizes. For an input 1000 µm out its somatic peak is 7.84224 mV against our fixed-step program’s 7.84112 mV, a difference of 0.014 %; it chose its own steps and took 1901 evaluations of the right-hand side, where our program takes one tridiagonal solve per step of 0.025 ms.
+
+python
+library_route.py
+Copy
+Download
+"""The same cell through an ordinary library: SciPy's solve_ivp (implicit BDF, sparse Jacobian,
+its own step sizes) on the compartment equations C dV/dt = -G V + I(t).  Compares the somatic
+response to a 1 pC input 1000 um out with our fixed-step Crank-Nicolson program."""
+import numpy as np
+from scipy.integrate import solve_ivp
+from cablesim import run_current, comp_at, alpha
+from cells import cell
+
+c = cell('S27')
+j = comp_at(c, 0, 1000.0)
+tau, onset = 0.6, 1.0
+amp = 1.0 / (tau * np.e)
+G, C = c['G'], c['C']
+
+
+def rhs(t, V):
+    out = -(G @ V)
+    out[j] += alpha(t, amp, tau, onset)
+    return out / C
+
+
+jac = (-G.multiply(1.0 / C[:, None])).tocsc()
+sol = solve_ivp(rhs, (0, 60), np.zeros(c['n']), method='BDF', jac=jac, rtol=1e-8, atol=1e-10,
+                max_step=0.1, dense_output=True)
+t = np.arange(0, 60.0001, 0.025)
+lib = sol.sol(t)[0]
+_, ours = run_current(c, j, amp, tau, onset, 60.0, 0.025, record=[0])
+ours = ours[:, 0]
+print(f"solve_ivp: {sol.nfev} right-hand-side calls, {len(sol.t)} steps")
+print(f"somatic peak, library   {lib.max():.5f} mV at {t[lib.argmax()] - onset:.3f} ms after onset")
+print(f"somatic peak, ours      {ours.max():.5f} mV at {t[ours.argmax()] - onset:.3f} ms after onset")
+print(f"largest difference      {np.abs(lib - ours).max():.2e} mV")
+
+text
+library_route.stdout.txt
+Copy
+Download
+solve_ivp: 1901 right-hand-side calls, 950 steps
+somatic peak, library   7.84224 mV at 10.775 ms after onset
+somatic peak, ours      7.84112 mV at 10.775 ms after onset
+largest difference      1.14e-03 mV
+
+What the plan said and what was run
+
+Twelve lines were fixed before the runs: ten with a pass mark and two that report a comparison with no direction fixed. Of the ten, eight passed and two failed, printed as failed above: the check of the area theorem, whose tolerance ignored the charge of a sampled input (section 3), and d_lambda’s 1 % on the somatic peak (section 6). The plan allowed 10 processor minutes; the three main programs used 2.0 processor minutes, as they print. The uniform-cylinder rival of section 5 was added after the main runs. A first plan of the noisy exam (in our design pilot) gave a window and scale fitted for one way of reading only; the final exam gives every way the same freedom. A check of the finished page found that two ways still borrowed settings (section 8) and the exam was run again with their own tuning, 1.5 processor minutes; the numbers on this page are from that run.
+
+Practice
+
+Each answer was worked out by a program before it was printed.
+
+1. A thin basal dendrite
+
+A basal dendrite is 0.5 µm thick, with the membrane and cytoplasm of section 1. What is its length constant? How far from a steady input does the voltage halve on an infinite cable? Why does it never halve on a 300 µm dendrite with the input at one end and the other end sealed?
+
+Hint
+
+Use 
+𝜆
+𝑚
+=
+𝐷
+/
+(
+4
+𝑅
+𝑐
+𝑦
+𝑡
+𝑔
+𝐿
+)
+λ
+m
+	​
+
+=
+D/(4R
+cyt
+	​
+
+g
+L
+	​
+
+)
+	​
+
+ in centimetres, then 
+𝜆
+𝑚
+ln
+⁡
+2
+λ
+m
+	​
+
+ln2. On the sealed cable compare 
+1
+/
+cosh
+⁡
+(
+𝐿
+𝑑
+/
+𝜆
+𝑚
+)
+1/cosh(L
+d
+	​
+
+/λ
+m
+	​
+
+) with one half.
+
+Solution
+
+𝜆
+𝑚
+λ
+m
+	​
+
+ = √(0.5 × 10⁻⁴ cm / (4 × 100 Ω·cm × 3.333 × 10⁻⁵ S/cm²)) = 0.0612 cm = 612.4 µm. The voltage halves after 612.4 × ln 2 = 424.5 µm. On the 300 µm sealed dendrite the far end holds 1/cosh(300/612.4) = 0.891 of the input’s voltage, and nowhere along it is lower: current that reaches the cap has nowhere to go.
+
+2. Short and long
+
+A steady current enters one end of a sealed dendrite with no soma attached. Give the voltage at the far end as a share of the input end’s for electrotonic lengths 
+𝐿
+𝑑
+/
+𝜆
+𝑚
+L
+d
+	​
+
+/λ
+m
+	​
+
+ of 0.3 and 1.5. For which would the point-neuron rule be within 5 %?
+
+Hint
+
+The sealed cable’s share is 
+1
+/
+cosh
+⁡
+(
+𝐿
+𝑑
+/
+𝜆
+𝑚
+)
+1/cosh(L
+d
+	​
+
+/λ
+m
+	​
+
+).
+
+Solution
+
+1/cosh(0.3) = 0.957 and 1/cosh(1.5) = 0.425. Only the first, a loss of 4.3 %, is within 5 %; and only for steady inputs: section 3 showed that a brief input’s peak loses more.
+
+3. A fork
+
+A 3 µm parent branch forks into daughters of 1.5 and 2 µm. Does the 3/2 rule hold? What diameter would the second daughter need for it to hold? Which two other conditions does an equivalent cylinder still need?
+
+Hint
+
+Compare 
+3
+1.5
+3
+1.5
+ with the sum of the daughters’ powers; solve for the missing daughter with the power 2/3.
+
+Solution
+
+3
+1.5
+3
+1.5
+ = 5.196; 
+1.5
+1.5
++
+2
+1.5
+1.5
+1.5
++2
+1.5
+ = 1.837 + 2.828 = 4.666: it does not hold. The second daughter would need 
+(
+5.196
+−
+1.837
+)
+2
+/
+3
+(5.196−1.837)
+2/3
+ = 2.243 µm. Still needed: both daughters ending at the same electrotonic length with the same (sealed) ends, and the same membrane and cytoplasm in every branch.
+
+4. Counting compartments
+
+How many compartments does the d_lambda rule give a section 500 µm long, 1 µm thick, with a cytoplasm of 150 Ω·cm and a capacitance of 1 µF/cm²? How would you check that it is enough, and what would you report?
+
+Hint
+
+𝜆
+𝑓
+λ
+f
+	​
+
+ = 10⁵ × √(diam / (4π × 100 × Ra × cm)) µm; then the guide’s formula with an odd result.
+
+Solution
+
+𝜆
+𝑓
+λ
+f
+	​
+
+ = 10⁵ × √(1/(4π × 100 × 150 × 1)) = 230.3 µm; 500/(0.1 × 230.3) = 21.71; int((21.71 + 0.9)/2) × 2 + 1 = 23. Run again with 69 compartments and compare the quantities you care about (somatic peak, local peak, timing), with every input placed at a compartment centre in both runs if you can; report the geometry, the end conditions, the units, both counts, the time step and the changes.
+
+5. Bounding the charge
+
+A bump at the soma has an area of 4.0 mV·ms. The input could be anywhere between the soma, where the transfer resistance is 500 MΩ, and a far tip, where it is 350 MΩ. Bound the input’s charge, assuming a current input. Why can a bound from the peak not be given without the input’s speed?
+
+Hint
+
+Section 3’s theorem: area = transfer resistance × charge. mV·ms ÷ MΩ is pC.
+
+Solution
+
+4.0/500 = 0.0080 pC and 4.0/350 = 0.01143 pC: between 8.0 and 11.4 fC. The peak’s share of a distant input depends on how brief the input is (0.3 or 2.4 ms gave very different peaks for the same charge), so the peak alone fixes nothing without the speed.
+
+6. A thinner wrapped axon
+
+Halve the axon’s diameter inside a sheath, keeping the length of a wrapped stretch and the sheath ratio. By the Deeper part of section 4, what happens to the charging time of one stretch? What does that not tell you?
+
+Hint
+
+The time goes as 
+(
+𝐿
+/
+𝐷
+𝑎
+)
+2
+(L/D
+a
+	​
+
+)
+2
+ with the sheath-ratio factor fixed.
+
+Solution
+
+It grows four times. It says nothing about the conduction speed by itself: that needs the node’s own firing time and how many stretches fit in a millimetre, which are taken up in Action Potential Propagation and Myelinated Axon Conduction.
+
+7. The same cell in NEURON
+
+If you have NEURON, run neuron_route.py, then triple the compartments, then move the stimulus so that it sits at a compartment centre in both runs. Report the geometry, end conditions, units and how the somatic peak changed each time. (We could not run this one; there is no stored answer.)
+
+Hint
+
+With 29 compartments the centres sit every 41.4 µm; 1000 µm is not one of them.
+
+Solution
+
+Not carried out by us: NEURON is not installed where this lesson was made. Expect the tripled run to change the somatic peak by a fraction of a percent, and the move of the stimulus onto a centre to change it by about as much as section 6’s table shows for d_lambda; NEURON’s soma geometry differs from ours, so its absolute numbers will not match ours exactly.
+
+Further learning
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, section 3.2. The cable equation, its Green’s function and the sealed finite cable, free online.
+NEURON documentation, Using the d_lambda rule. The rule as code, for real cells.
+Ermentrout, course notes “Passive cell models”, Equivalent Cylinders. Rall’s reduction and its conditions.
+Technical references
+
+Read on 27 December 2026.
+
+Gerstner and colleagues, Neuronal Dynamics, online section 3.2: 100 Ω cm and 30 kΩ cm² for a dendrite of radius 1 µm, “λ=1.2 mm”, λ as the 1/e length, and distal input giving a “broader and weaker response at the soma”.
+Williams and Stuart (2002), Dependence of EPSP efficacy on synapse location in neocortical pyramidal neurons, Science 295:1907. Abstract only, through Europe PMC.
+Magee and Cook (2000), Somatic EPSP amplitude is independent of synapse location in hippocampal pyramidal neurons, Nature Neuroscience 3:895. Abstract only, through Europe PMC.
+Mainen, Carnevale, Zador, Claiborne and Brown (1996), Electrotonic architecture of hippocampal CA1 pyramidal neurons based on three-dimensional reconstructions, Journal of Neurophysiology 76:1904. Abstract only, through Europe PMC; a modelling study.
+Golding, Mickus, Katz, Kath and Spruston (2005), Factors mediating powerful voltage attenuation along CA1 pyramidal neuron dendrites, Journal of Physiology. Abstract only, through Europe PMC.
+Stuart and Spruston (1998), Determinants of voltage attenuation in neocortical pyramidal neuron dendrites, Journal of Neuroscience 18:3501. Abstract only; the full text was not served to us.
+Ermentrout, course notes “Passive cell models” (1998): the conditions of the equivalent cylinder and the 3/2 rule.
+NEURON documentation 9.0.1, “Using the d_lambda rule”: the lambda_f formula, freq = 100, d_lambda = 0.1 and the odd nseg formula. The paper it cites (Hines and Carnevale 2001) was not read by us.
+Gentet, Stuart and Clements (2000), Biophysical Journal 79:314: 0.9 µF/cm², as used by the module’s opening lesson.
+Not used: Rall’s own papers, which we could not reach.
+Readiness and next study
+
+You can now draw a dendrite as a ladder of membrane patches and say where an input’s current goes; derive the cable equation and compute a length constant with its units; tell an infinite cable from a sealed finite one; explain why the area of a somatic bump keeps the steady share exactly while its peak does not; test a tree against the 3/2 rule; and choose, step and check a compartmental model, knowing that an input lands at its compartment’s centre.
+
+And you can say which simple rule is enough where, on our three simulated cells: the point-neuron rule only near the soma; the steady-state rule for the area, not the peak (1.52 to 3.05 times too high at the dendrite’s far end); the input-speed rule nowhere; d_lambda within 2.44 % (our 1 % line failed, because of where inputs land) and the tripling check within 0.23 %; the area read at the soma for clean bumps (0.118), the plain peak for bumps under 4 times the noise (0.190), and the shape lookup in between, even built on the wrong cell once one scale is fitted.
+
+One question is left. Every membrane on this page was passive. Put the sodium and potassium channels of Hodgkin-Huxley & Leaky Integrate-and-Fire Models into every patch of the cable, and the spike rebuilds itself as its current spreads ahead: how fast does it travel, and what do a sheath and the spacing of its gaps do to that speed? That is Action Potential Propagation and Myelinated Axon Conduction. Also related: Intracellular Electrophysiology, where a clamp at the soma cannot hold a distant dendrite; Brian2, Nengo & Neural Simulation Workflows, for networks of point neurons, which this page tells you when to trust; Partial Differential Equations and Ordinary Differential Equations & Linear Systems for the mathematics; Electrical Neural Stimulation, where a cable is driven from outside; and Neural Engineering: From Biological Questions to Engineered Systems and Signals and Systems for Neuroengineering.

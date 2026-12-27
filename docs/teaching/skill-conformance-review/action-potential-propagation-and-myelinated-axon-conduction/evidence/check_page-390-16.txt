@@ -1,0 +1,13 @@
+390-16 root 16px
+programs still loading: 0
+opening state []
+prop-fibre-lab: drawing 259 px; drawing bottom to last control 279 px; drawing top to end of controls 538 px; drawing top to end of result 706 px; window 844 px
+prop-thin-lab: drawing 173 px; drawing bottom to last control 167 px; drawing top to end of controls 340 px; drawing top to end of result 454 px; window 844 px
+lab states tried 146 new faults in them 0
+prop-fibre-lab: drawing 259 px; drawing bottom to last control 279 px; drawing top to end of controls 538 px; drawing top to end of result 653 px; window 844 px
+prop-thin-lab: drawing 173 px; drawing bottom to last control 167 px; drawing top to end of controls 340 px; drawing top to end of result 428 px; window 844 px
+keyboard [
+  'prop-fibre-lab slider 12 -> 11 -> 12 ok',
+  'prop-thin-lab slider 8 -> 7 -> 8 ok'
+] controls outside the tab order: 0
+console errors 0 []

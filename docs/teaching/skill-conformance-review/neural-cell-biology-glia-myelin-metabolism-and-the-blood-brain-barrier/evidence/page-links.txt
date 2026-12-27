@@ -2,7 +2,7 @@
 /learn/topic/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways
 /learn/topic/cable-theory-and-multicompartment-neuron-models
 /learn/topic/cable-theory-and-multicompartment-neuron-models
-/learn/topic/hodgkin-huxley-leaky-integrate-and-fire-models
+/learn/topic/action-potential-propagation-and-myelinated-axon-conduction
 /learn/topic/neurons-synapses-neural-signaling
 /learn/topic/wireless-neural-telemetry-power-budgets-and-thermal-constraints
 /learn/topic/physical-units-and-circuit-foundations-for-neural-engineering
@@ -15,6 +15,7 @@
 /learn-code/glia-myelin/fibre.py
 /learn/topic/neural-development-injury-and-repair-as-engineering-constraints
 /learn/topic/cable-theory-and-multicompartment-neuron-models
+/learn/topic/action-potential-propagation-and-myelinated-axon-conduction
 /learn/topic/wireless-neural-telemetry-power-budgets-and-thermal-constraints
 /learn/topic/electrode-tissue-interfaces-impedance-and-electrochemistry
 /learn/topic/spike-sorting-unit-quality-drift-and-ground-truth-validation

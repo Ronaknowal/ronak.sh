@@ -1,3 +1,39 @@
+Schematic of nervous tissue, not to scale. A neuron sends its axon to the right beside two other axons; an oligodendrocyte below them wraps a stretch of each in myelin, leaving bare nodes between stretches; it sets the speed, in metres per second. An astrocyte below them sends its end-foot down to a capillary, where it sits on the vessel wall; a pericyte lies on the wall. Blood flowing in the capillary carries heat away, which sets the power in watts per kilogram; the wall with the end-feet sets the share of a substance that gets through. Microglia gather beside an electrode shank pushed into the tissue, which sets the count of cells still heard. An inset shows a nerve of the arm or leg, where one Schwann cell wraps each stretch of axon.
+neuron
+myelin
+node
+oligodendrocyte
+→ speed (m/s)
+astrocyte
+end-foot
+→ share (%)
+blood
+capillary
+pericyte
+→ heat (W/kg)
+electrode
+microglia
+→ count
+a nerve of the arm or leg
+node
+one Schwann cell per stretch
+
+Schematic of a myelinated axon. Schwann cells each wrap one internode; the middle one is cut away to show the turns of membrane. The signal is rebuilt at node n, spreads passively under the sheath to node n plus 1, and is rebuilt there. The distance between the nodes is the spacing L, 302.7 to 479 micrometres in the table, and the time per hop is L divided by v. Below, the fibre in cross-section: axon diameter D a inside the sheath, fibre diameter D outside it, sheath ratio D a divided by D drawn at the fibre model's 0.62. Internode length is not to scale against diameter.
+passive spread
+rebuilt
+node n
+rebuilt
+node n+1
+spacing L: 302.7 to 479 µm
+time per hop = L ÷ v
+Dₐ
+D
+sheath ratio
+Dₐ ÷ D = 0.62
+fibre model
+review: 0.6 to 0.7
+cut across
+
 Time per hop, spacing divided by speed, for three kinds of mouse nerve. mutant (ΔPDZ-Prx), 3 weeks: 328.7 µm, 8.5 m/s: 38.7 µs; periaxin-null, 3 weeks: 302.7 µm, 12.6 m/s: 24.0 µs; mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s: 11.5 µs.
 mutant (ΔPDZ-Prx), 3 weeks: 328.7 µm, 8.5 m/s
 38.7 µs
@@ -11,6 +47,14 @@ mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s
 30
 40
 time per hop (µs)
+
+Schematic of our fibre model. A row of nodes along an axon, each node a switch that opens when the voltage reaches it, joined by wrapped stretches each cut into four compartments, eight in a check. A capacitor at a node stands for its load: the bare node, or its capacitance multiplied by 10 or by 40. The event travels from node to node. The spacing L between nodes is 329 micrometres against 479 to 1,000 micrometres; the axon is 2.6 micrometres thick with a sheath ratio of 0.62.
+switch
+load × 1, 10, 40
+the event, node to node
+4 compartments (8 in a check)
+L: 329 against 479 to 1,000 µm
+axon 2.6 µm, sheath ratio 0.62
 
 The fibre model's speed at a spacing of 329 micrometres divided by its speed at a longer spacing. Above 1 the shorter spacing is the faster one. bare node: 329 against 479 µm: 1.12; bare node: 329 against 600 µm: 1.22; bare node: 329 against 700 µm: 1.31; bare node: 329 against 1,000 µm: 1.61; node loaded × 10: 329 against 479 µm: 0.98; node loaded × 10: 329 against 600 µm: 0.99; node loaded × 10: 329 against 700 µm: 1.01; node loaded × 10: 329 against 1,000 µm: 1.10; node loaded × 40: 329 against 479 µm: 0.92; node loaded × 40: 329 against 600 µm: 0.89; node loaded × 40: 329 against 700 µm: 0.88; node loaded × 40: 329 against 1,000 µm: 0.88.
 bare node: 329 against 479 µm
@@ -44,6 +88,13 @@ node loaded × 40: 329 against 1,000 µm
 1.6
 speed at 329 µm ÷ speed at the longer spacing
 
+Schematic of a sphere of radius a giving off power P. Heat conducts outwards from it through the tissue; blood in the capillaries around it carries the heat away. A dashed ring marks the blood length, how far heat conducts before blood has carried it off: 2.9 to 6.6 millimetres at the page's flows. Not to scale.
+a
+source P, radius a
+conduction (κ)
+blood carries heat
+dashed ring: ℓb
+
 Computed temperature rise per milliwatt against the radius of a sphere, at the middle blood flow. Radius 0.05 millimetres: conduction only 3.01 kelvin, conduction and blood 2.97 kelvin, blood only 48400 kelvin. Radius 0.1 millimetres: conduction only 1.51 kelvin, conduction and blood 1.47 kelvin, blood only 6050 kelvin. Radius 0.25 millimetres: conduction only 0.603 kelvin, conduction and blood 0.564 kelvin, blood only 387 kelvin. Radius 0.5 millimetres: conduction only 0.301 kelvin, conduction and blood 0.265 kelvin, blood only 48.4 kelvin. Radius 1 millimetres: conduction only 0.151 kelvin, conduction and blood 0.118 kelvin, blood only 6.05 kelvin. Radius 2.5 millimetres: conduction only 0.0603 kelvin, conduction and blood 0.0358 kelvin, blood only 0.387 kelvin. Radius 5 millimetres: conduction only 0.0301 kelvin, conduction and blood 0.0127 kelvin, blood only 0.0484 kelvin. Radius 10 millimetres: conduction only 0.0151 kelvin, conduction and blood 0.00404 kelvin, blood only 0.00605 kelvin. Radius 25 millimetres: conduction only 0.00603 kelvin, conduction and blood 0.000769 kelvin, blood only 0.000387 kelvin. Radius 50 millimetres: conduction only 0.00301 kelvin, conduction and blood 0.000205 kelvin, blood only 0.0000484 kelvin.
 0.1
 1
@@ -69,6 +120,41 @@ blood only
 10⁵
 computed rise (K), logarithmic
 
+Schematic, not to scale. Top: a brain capillary cut across. Blood in the middle; a ring of endothelial cells joined by tight junctions; the basement membrane around them, with a pericyte inside it; astrocyte end-feet outside it, covering almost all of it. Middle: the wall of a brain capillary from the side, blood on the left and brain on the right. A small fat-soluble molecule passes through the cells; a molecule going between the cells is blocked at the tight junction; glucose crosses through a carrier protein. Bottom: a capillary elsewhere in the body, where a molecule passes through a gap between the cells.
+blood
+end-foot
+basement membrane
+tight junction
+endothelial cell
+pericyte
+brain capillary, cut across
+blood
+wall
+brain
+small fat-soluble:
+through the cells
+between cells:
+blocked at seam
+glucose:
+by a carrier
+elsewhere in the body
+between cells:
+through the gap
+blood
+tissue
+
+Schematic of blood flowing along one capillary at flow F. The molecule leaves through the wall, of area S per gram, as the blood goes, so its concentration in the blood falls along the vessel: drawn for a small fat-soluble molecule with permeability 10⁻⁴ centimetres per second and a wall area of 200 square centimetres per gram, the concentration falls from 1 at the inlet to 0.11 at the outlet, so the share taken up in one pass is 89 per cent. The share is E equals 1 minus e to the minus Pi S over F.
+F: blood flow
+through the wall, area S
+concentration in the blood
+1
+0
+0.11
+along the vessel →
+share E = 1 − e^(−ΠS/F)
+here Π = 10⁻⁴ cm/s, S = 200
+cm²/g: E = 89 %
+
 Share of a molecule taken up from blood in one pass. sucrose, mannitol (low end), 10⁻⁸ cm/s: 0.011 to 0.022 %; sucrose, mannitol (high end), 10⁻⁷ cm/s: 0.11 to 0.22 %; morphine, 1.1 × 10⁻⁶ cm/s: 1.2 to 2.4 %; D-glucose, 10⁻⁵ cm/s: 11 to 20 %; small fat-soluble (high end), 10⁻⁴ cm/s: 68 to 89 %. The bar ends at a wall area of 200 square centimetres per gram, the mark stands at 100.
 sucrose, mannitol (low end), 10⁻⁸ cm/s
 0.011 to 0.022 %
@@ -88,6 +174,12 @@ small fat-soluble (high end), 10⁻⁴ cm/s
 100
 share taken up in one pass (%), logarithmic
 
+Schematic, not to scale: the broad face of a shank 100 micrometres wide and 8 millimetres long, 0.8 square millimetres, with short vessels lying in every direction around it. Vessels that cross the face are marked. 500 millimetres of vessel in each cubic millimetre cross a flat surface 250 times per square millimetre, so about 200 cross the broad face; counting the whole surface of 2.41 square millimetres the other way gives about 301.
+broad face: 100 µm × 8 mm = 0.8 mm²
+500 mm of vessel per mm³:
+250 crossings per mm² of plane
+about 200 on the face, 301 in all
+
 Share taken up in one pass at a permeability of 10⁻⁴ centimetres per second and a wall area of 200 square centimetres per gram: 89.5 percent.
 taken up in one pass
 89.5 %
@@ -98,6 +190,38 @@ taken up in one pass
 10
 100
 share taken up in one pass (%), logarithmic
+
+Schematic, not to scale, from the review's order of events around an implanted electrode, seen from above. At once, microglia near the probe become activated. After about 12 hours they begin to migrate towards it. At two weeks a shell of astrocytes occupies the space 50 to 150 micrometres from the electrode, and fewer neuron cell bodies lie within 50 micrometres. At six and twelve weeks the layers are more compact. Beside it, one study's units per session: 72 at 1 month, 39 at 3 months, 11 at 6 months.
+at once
+microglia active
+about 12 hours
+microglia move in
+two weeks
+astrocyte shell
+6 and 12 weeks
+more compact
+units per session, one study
+1 month
+72
+3 months
+39
+6 months
+11
+dashed rings: 50 and 150 µm
+
+Six top-down views of the tissue around one electrode, cells drawn at random in a slice 60 micrometres in radius. Filled dots are cells whose spike reaches the threshold, hollow dots cells too quiet to be heard, small crosses cells that are lost. day one: threshold 120 µV; dead zone: all lost < 37.4 µm; thinned zone: 85% lost in 50 µm; weaker spikes: every spike × 0.29; higher floor: threshold × 3.45; random loss: each kept: 0.155. The dashed amber ring is how far out a cell of average loudness is heard: 35.4 micrometres on day one, 19.0 with weaker spikes and with a higher floor.
+day one
+threshold 120 µV
+dead zone
+all lost < 37.4 µm
+thinned zone
+85% lost in 50 µm
+weaker spikes
+every spike × 0.29
+higher floor
+threshold × 3.45
+random loss
+each kept: 0.155
 
 Median spike size of the audible set divided by the threshold; marks show the smallest and largest of 20 arrays. day one: 1.58, from 1.54 to 1.62; a dead zone: 1.13, from 1.10 to 1.15; a thinned zone inside 50 µm: 1.57, from 1.48 to 1.69; weaker spikes: 1.57, from 1.46 to 1.65; a higher floor: 1.57, from 1.46 to 1.65; random loss: 1.62, from 1.50 to 1.76.
 day one

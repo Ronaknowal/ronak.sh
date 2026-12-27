@@ -1,0 +1,10 @@
+count reader {'C': 0.001} 0.4945
+linear bins {'bw': 2, 'C': 0.0001} 0.6155
+MLP on bins {'bw': 10, 'hidden': 128, 'alpha': 0.1} 0.7760
+coincidence table {'dt_c': 3, 'C': 0.0001} 0.9410
+hand-wired limit 4 0.9365
+SNN (surrogate) spike tau_syn 1.0 tau_m 5.0 lr 0.03 k_psi 1.0 3000 steps
+  world 3001: test accuracy 0.9365, hidden spikes per cell per trial 0.558
+non-spiking twin twin tau_syn 1.0 tau_m 5.0 lr 0.01 s_tw 1.0 3000 steps
+  world 3001: test accuracy 0.9445, hidden spikes per cell per trial 0.000
+processor seconds 138.6

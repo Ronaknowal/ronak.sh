@@ -1,0 +1,5 @@
+tausI 3.0: model r 13.7 15.7 eig/s [-297.1+234.4j -297.1-234.4j] (freq 37.3 Hz) | sim r 16.8 14.2 sd/poisson 1.76 peak 20.5 Hz
+tausI 6.0: model r 13.7 15.7 eig/s [-66.7+259.2j -66.7-259.2j] (freq 41.2 Hz) | sim r 17.3 14.1 sd/poisson 2.61 peak 23.5 Hz
+tausI 12.0: model r 13.7 15.7 eig/s [48.6+182.9j 48.6-182.9j] (freq 29.1 Hz) | sim r 18.9 17.2 sd/poisson 7.07 peak 11.5 Hz
+tausI 24.0: model r 13.7 15.7 eig/s [106.2+81.4j 106.2-81.4j] (freq 13.0 Hz) | sim r 29.6 28.9 sd/poisson 11.52 peak 7.0 Hz
+tausI 48.0: model r 13.7 15.7 eig/s [231.2  38.7] (freq 0.0 Hz) | sim r 36.0 35.2 sd/poisson 13.26 peak 4.5 Hz

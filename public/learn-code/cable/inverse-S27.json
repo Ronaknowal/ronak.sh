@@ -1,0 +1,6799 @@
+{
+ "worlds": [
+  1201,
+  1202,
+  1203,
+  1204,
+  1205,
+  1206,
+  1207,
+  1208,
+  1209,
+  1210
+ ],
+ "noise_mV": [
+  0.0,
+  0.02,
+  0.05
+ ],
+ "windows_ms": [
+  10,
+  20,
+  40,
+  60,
+  80,
+  100,
+  115
+ ],
+ "ks": [
+  5,
+  15,
+  45
+ ],
+ "bins": [
+  "below 4",
+  "4 to 20",
+  "above 20"
+ ],
+ "exam1": {
+  "S27": {
+   "0.0": [
+    {
+     "world": 1201,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.21552145558040703,
+        "within20": 0.3225,
+        "p90": 0.8867942676977467
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.12902321212249057,
+        "within20": 0.8,
+        "p90": 0.25491115405582054
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03732517593740581,
+        "within20": 1.0,
+        "p90": 0.0831612291702053
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.060919540114634074,
+        "within20": 0.795,
+        "p90": 0.23752641740311514
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2425317015630852,
+        "within20": 0.0,
+        "p90": 1.383835485497459
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.0361263839814705,
+        "within20": 1.0,
+        "p90": 0.06617220241770312
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.11780965790874065,
+        "within20": 0.7375,
+        "p90": 0.23230368442774235
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5646298125526403,
+        "within20": 0.15,
+        "p90": 1.0341278264176015
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.001871800619092312,
+        "within20": 1.0,
+        "p90": 0.003634162246733652
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.0981377345041037
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.2826315921147218
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016025956853275902,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 80,
+       "scale": 1.216684142471185,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 80
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.01644649339624138
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03935754449122808,
+       1.5109488784152811
+      ],
+      "clean_peak_median": 0.17953435086314895
+     }
+    },
+    {
+     "world": 1202,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.20013125051739866,
+        "within20": 0.4125,
+        "p90": 0.8366540050622193
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.10976313544973437,
+        "within20": 0.7575,
+        "p90": 0.27418898739718794
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.0374437438542603,
+        "within20": 1.0,
+        "p90": 0.08739414933991978
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.05724078687150991,
+        "within20": 0.805,
+        "p90": 0.2633642892833503
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.255832840702495,
+        "within20": 0.0,
+        "p90": 1.4168976713036576
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.037630285071692304,
+        "within20": 1.0,
+        "p90": 0.06604039232561298
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.10976313544973437,
+        "within20": 0.7575,
+        "p90": 0.27418898739718794
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.56800779651285,
+        "within20": 0.17,
+        "p90": 1.0272770453750213
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0017151171860565473,
+        "within20": 1.0,
+        "p90": 0.0037322763217276568
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.116537399391822
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.30189166878747953
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016144524770133284,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 60,
+       "scale": 1.0566967731819341,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 100
+      },
+      "area shrunk to the average": {
+       "weight": 0.0
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016724394514798124
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.038854528962500724,
+       1.1446356415840953
+      ],
+      "clean_peak_median": 0.17032329749480582
+     }
+    },
+    {
+     "world": 1203,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.22009142099228995,
+        "within20": 0.3375,
+        "p90": 0.9051939325854654
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.12187564566874887,
+        "within20": 0.7275,
+        "p90": 0.2889012071213025
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03653048792395541,
+        "within20": 1.0,
+        "p90": 0.09326251238244021
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.05816566620863517,
+        "within20": 0.815,
+        "p90": 0.2518256878652442
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2546953091823179,
+        "within20": 0.0,
+        "p90": 1.4807545362367343
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.035896431708282606,
+        "within20": 1.0,
+        "p90": 0.06272629799021265
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.1151839616794117,
+        "within20": 0.695,
+        "p90": 0.2658901734272611
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5772979255601154,
+        "within20": 0.1575,
+        "p90": 1.0319503052325611
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0018621501212912062,
+        "within20": 1.0,
+        "p90": 0.003920400171974592
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.1165373993918222
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.30192940495949894
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.015963965740205532,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 80,
+       "scale": 1.17247440615783,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016732731321478678
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.039443499716414976,
+       1.355582594877643
+      ],
+      "clean_peak_median": 0.20536006705684257
+     }
+    },
+    {
+     "world": 1204,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2502332524030191,
+        "within20": 0.265,
+        "p90": 0.8512500555715423
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.12983359870007805,
+        "within20": 0.79,
+        "p90": 0.25427833416429924
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03664218290724186,
+        "within20": 1.0,
+        "p90": 0.0831612291702033
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03246666411874033,
+        "within20": 0.8325,
+        "p90": 0.24207753815279442
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2421641614364245,
+        "within20": 0.0,
+        "p90": 1.4168976713036576
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.0339023117495878,
+        "within20": 1.0,
+        "p90": 0.06997388321786603
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.1150759474312264,
+        "within20": 0.7575,
+        "p90": 0.2341720918854609
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5734673917225486,
+        "within20": 0.1575,
+        "p90": 1.0355417548179202
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0019343338072994598,
+        "within20": 1.0,
+        "p90": 0.0036037066637400806
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.0625935223778997
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.28182120553713563
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.0160259568532779,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 100,
+       "scale": 1.241530399463603,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016416037813246076
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03945760790636333,
+       1.5668193677664466
+      ],
+      "clean_peak_median": 0.18216311837005117
+     }
+    },
+    {
+     "world": 1205,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.19113623888982456,
+        "within20": 0.4575,
+        "p90": 1.005671224669058
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.11586767931615904,
+        "within20": 0.7525,
+        "p90": 0.2911279751252063
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.040352287454240576,
+        "within20": 1.0,
+        "p90": 0.07936949768943621
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.046655426479268236,
+        "within20": 0.825,
+        "p90": 0.20408079997317002
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.249792831982159,
+        "within20": 0.0,
+        "p90": 1.3514849386162846
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.03742301689474914,
+        "within20": 1.0,
+        "p90": 0.0684494171136388
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.11283607874419621,
+        "within20": 0.77,
+        "p90": 0.26257581583419687
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5650607001919883,
+        "within20": 0.1425,
+        "p90": 1.0590540923430325
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0017626039198008758,
+        "within20": 1.0,
+        "p90": 0.0043225288124206784
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.129757421493476
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.30415617296340125
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.01637803281905814,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 115,
+       "scale": 1.254115989621533,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.01694581158656927
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03992344078395822,
+       1.3889094175949805
+      ],
+      "clean_peak_median": 0.19187431668089872
+     }
+    },
+    {
+     "world": 1206,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.21662440284808548,
+        "within20": 0.3875,
+        "p90": 1.0049718547313784
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.11872766420561165,
+        "within20": 0.72,
+        "p90": 0.28947274005928586
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03714493750819425,
+        "within20": 1.0,
+        "p90": 0.07963283413522343
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.039118427123355115,
+        "within20": 0.81,
+        "p90": 0.2780242362586708
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2465945989925804,
+        "within20": 0.0,
+        "p90": 1.3871417040780825
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.031839170827069996,
+        "within20": 1.0,
+        "p90": 0.06481219585868409
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.10829938864669941,
+        "within20": 0.73,
+        "p90": 0.24979401991347688
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5965300999285863,
+        "within20": 0.1525,
+        "p90": 1.0530378055143685
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0019058170303549726,
+        "within20": 1.0,
+        "p90": 0.0041793157018688906
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.1290580515557966
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.30250093789748345
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016377438312733972,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 115,
+       "scale": 1.2144121096951728,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016802598476016062
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03777229426759616,
+       1.6033520936817898
+      ],
+      "clean_peak_median": 0.18974452574556286
+     }
+    },
+    {
+     "world": 1207,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.20013125051739866,
+        "within20": 0.4125,
+        "p90": 0.939514215783972
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.11166100888722053,
+        "within20": 0.775,
+        "p90": 0.27712874205867255
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.036529079053849056,
+        "within20": 1.0,
+        "p90": 0.07667658126758789
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.045785936111380376,
+        "within20": 0.83,
+        "p90": 0.2604872300352384
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2425317015630866,
+        "within20": 0.0,
+        "p90": 1.338626880263458
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.03829049105905602,
+        "within20": 1.0,
+        "p90": 0.06612680279657683
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.10273377620139224,
+        "within20": 0.7925,
+        "p90": 0.26237792416148054
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.540466443106081,
+        "within20": 0.185,
+        "p90": 1.0266329010167599
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0017234539927368786,
+        "within20": 1.0,
+        "p90": 0.004092774933964849
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.1165373993918222
+      },
+      "area read at the soma": {
+       "window_ms": 100,
+       "scale": -0.3136523359844421
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016144524770133062,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 115,
+       "scale": 1.2652182907488392,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.01671605770811624
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03939659961979699,
+       1.5885963691833473
+      ],
+      "clean_peak_median": 0.18988523894236936
+     }
+    },
+    {
+     "world": 1208,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.18822723918285966,
+        "within20": 0.4575,
+        "p90": 1.0063705946067367
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.1072786621497599,
+        "within20": 0.7275,
+        "p90": 0.29112797512520144
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03671521170675085,
+        "within20": 1.0,
+        "p90": 0.07464791699123512
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.04405569264519782,
+        "within20": 0.8625,
+        "p90": 0.24343858017607978
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2443966678047684,
+        "within20": 0.0,
+        "p90": 1.3436290003628488
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.030606773583385927,
+        "within20": 1.0,
+        "p90": 0.06212451286457395
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.1050824395373211,
+        "within20": 0.76,
+        "p90": 0.2542460857014182
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5832233696160507,
+        "within20": 0.175,
+        "p90": 1.038556478599835
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.001671846802108412,
+        "within20": 1.0,
+        "p90": 0.004334440831277408
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.130456791431155
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.3041561729633977
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016802598476016506,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 115,
+       "scale": 1.2448313164831593,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016767664898747814
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.04020053830029684,
+       1.4132845880833662
+      ],
+      "clean_peak_median": 0.18168939034462744
+     }
+    },
+    {
+     "world": 1209,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.1910009284070222,
+        "within20": 0.415,
+        "p90": 0.9520348679479467
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.11933693331561734,
+        "within20": 0.7575,
+        "p90": 0.28886347094928155
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.04090773344222054,
+        "within20": 1.0,
+        "p90": 0.08686775486342597
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.04039942046324807,
+        "within20": 0.8275,
+        "p90": 0.23285518173389805
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2367239824511582,
+        "within20": 0.0,
+        "p90": 1.4168976713036607
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.03826505580821138,
+        "within20": 1.0,
+        "p90": 0.07080072788093172
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.11310826812740271,
+        "within20": 0.775,
+        "p90": 0.24757223431507125
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5854986020347774,
+        "within20": 0.1425,
+        "p90": 1.0013500606829335
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0018000843270049582,
+        "within20": 1.0,
+        "p90": 0.004109448547326177
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.1290580515557966
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.3018916687874782
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.01667091924662567,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 100,
+       "scale": 1.2490343370032688,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016732731321476457
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.04017634333414523,
+       1.426125682257615
+      ],
+      "clean_peak_median": 0.1871460021674563
+     }
+    },
+    {
+     "world": 1210,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.19007089810766598,
+        "within20": 0.4275,
+        "p90": 0.9122448251704878
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.11816991966410129,
+        "within20": 0.75,
+        "p90": 0.27431106124262084
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.03660455139789276,
+        "within20": 1.0,
+        "p90": 0.0791602174675381
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.038955259318660174,
+        "within20": 0.8525,
+        "p90": 0.2541027517576665
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.244271976273231,
+        "within20": 0.0,
+        "p90": 1.4207890360109339
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.034357791962335016,
+        "within20": 1.0,
+        "p90": 0.06259392430466541
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.10657326689582103,
+        "within20": 0.755,
+        "p90": 0.2610250040174237
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.6013000377873485,
+        "within20": 0.1375,
+        "p90": 1.0022957522988178
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.0017685924542281128,
+        "within20": 1.0,
+        "p90": 0.003858588097118698
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.1235882919768452
+      },
+      "area read at the soma": {
+       "window_ms": 115,
+       "scale": -0.301853932615457
+      },
+      "shape lookup, right cell": {
+       "window_ms": 115,
+       "scale": -0.016069052426088692,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 80,
+       "scale": 1.196445254212597,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 115,
+       "scale": -0.016670919246625004
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.039052352368619425,
+       1.337183610244381
+      ],
+      "clean_peak_median": 0.1948930034674033
+     }
+    }
+   ],
+   "0.02": [
+    {
+     "world": 1201,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.27690906387033265,
+        "within20": 0.335,
+        "p90": 0.8615867361884656
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.201648135654505,
+        "within20": 0.43283582089552236,
+        "p90": 0.5611478137847096
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.24853551042429967,
+        "within20": 0.3675889328063241,
+        "p90": 0.6883557132256845
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.6400911803323155,
+        "within20": 0.15,
+        "p90": 1.1255742661576125
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.21263959568564883,
+        "within20": 0.4225,
+        "p90": 0.5520549025815108
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.36165206038973086,
+        "within20": 0.19402985074626866,
+        "p90": 1.1107839937262856
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.17670598852486563,
+        "within20": 0.5217391304347826,
+        "p90": 0.44656717828150455
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.24525856245338207,
+        "within20": 0.3,
+        "p90": 0.39327812872396106
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.15416615917197474,
+        "within20": 0.5675,
+        "p90": 0.5608249438540398
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.43591281046470964,
+        "within20": 0.19402985074626866,
+        "p90": 1.0668832250670166
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.1592749099955615,
+        "within20": 0.5731225296442688,
+        "p90": 0.41787340704754933
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.09013711586465689,
+        "within20": 0.8625,
+        "p90": 0.2006017491913612
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.16645713435786202,
+        "within20": 0.545,
+        "p90": 0.5345024025465567
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.37459885879440247,
+        "within20": 0.22388059701492538,
+        "p90": 1.0297337578769132
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.15087075370768588,
+        "within20": 0.5810276679841897,
+        "p90": 0.44982671973402955
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.1285891735628002,
+        "within20": 0.7,
+        "p90": 0.30261213618536614
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.224933953198795,
+        "within20": 0.0225,
+        "p90": 2.0391765890414524
+       },
+       "below 4": {
+        "n": 67,
+        "median": 1.9279483377305198,
+        "within20": 0.014925373134328358,
+        "p90": 20.348328498186277
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 1.2250123547863923,
+        "within20": 0.03162055335968379,
+        "p90": 1.814904015144957
+       },
+       "above 20": {
+        "n": 80,
+        "median": 1.1327034555847473,
+        "within20": 0.0,
+        "p90": 1.396746231646123
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.2684414455352655,
+        "within20": 0.325,
+        "p90": 0.5492370057432258
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.2697384260284368,
+        "within20": 0.3283582089552239,
+        "p90": 0.6682825651745447
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.26943281978244826,
+        "within20": 0.31620553359683795,
+        "p90": 0.5437823507568049
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.25920601370030494,
+        "within20": 0.35,
+        "p90": 0.46199939028805814
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.19942953865789947,
+        "within20": 0.4575,
+        "p90": 0.4894468770321935
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.3675314935460188,
+        "within20": 0.23880597014925373,
+        "p90": 0.8037504181622952
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.21719694684615565,
+        "within20": 0.4268774703557312,
+        "p90": 0.43442138013633086
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.12172047415167464,
+        "within20": 0.7375,
+        "p90": 0.24681986605178732
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5523333056302757,
+        "within20": 0.1775,
+        "p90": 1.0295744463172998
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.8246147079538497,
+        "within20": 0.0,
+        "p90": 1.1407030733502181
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.4198274666396715,
+        "within20": 0.2490118577075099,
+        "p90": 0.8958166274847019
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.6830496179420225,
+        "within20": 0.1,
+        "p90": 1.0582399240865457
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.12408694330331937,
+        "within20": 0.6575,
+        "p90": 0.4245447736138882
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.37255539823047457,
+        "within20": 0.19402985074626866,
+        "p90": 1.0206264017175424
+       },
+       "4 to 20": {
+        "n": 253,
+        "median": 0.12452195899779639,
+        "within20": 0.6877470355731226,
+        "p90": 0.3263178363835312
+       },
+       "above 20": {
+        "n": 80,
+        "median": 0.05893391484790067,
+        "within20": 0.95,
+        "p90": 0.14347849071032667
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.0114662760828117
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5811649434380604
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.29071049817728856,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.9315101599931872,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 60
+      },
+      "area shrunk to the average": {
+       "weight": 0.2
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.2898557773606527
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03743764198853426,
+       1.5355516356808137
+      ],
+      "clean_peak_median": 0.180449414058443
+     }
+    },
+    {
+     "world": 1202,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.25947990708796187,
+        "within20": 0.345,
+        "p90": 0.8110930740734466
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.1350125208775257,
+        "within20": 0.5555555555555556,
+        "p90": 0.3799558464261022
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.26023014684695767,
+        "within20": 0.3382352941176471,
+        "p90": 0.7159106630086791
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.5829743532699405,
+        "within20": 0.16923076923076924,
+        "p90": 1.059232762041301
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.210597527607564,
+        "within20": 0.4275,
+        "p90": 0.49443698742308156
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.2941355965951118,
+        "within20": 0.31746031746031744,
+        "p90": 0.8569956706110178
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.18610713606667284,
+        "within20": 0.48161764705882354,
+        "p90": 0.48930871580774926
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.27882799454972584,
+        "within20": 0.3076923076923077,
+        "p90": 0.4328609075517763
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.13494069139424214,
+        "within20": 0.6075,
+        "p90": 0.5239150080046585
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.3448270736132031,
+        "within20": 0.36507936507936506,
+        "p90": 0.8726830423572515
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.13779271810532734,
+        "within20": 0.5992647058823529,
+        "p90": 0.47086912423918176
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.08959363198491044,
+        "within20": 0.8769230769230769,
+        "p90": 0.1943238927184275
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.16225714025297622,
+        "within20": 0.55,
+        "p90": 0.5841617240916196
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.3268170130627617,
+        "within20": 0.3492063492063492,
+        "p90": 0.801093405778514
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.1526328141137996,
+        "within20": 0.5735294117647058,
+        "p90": 0.5110512477322311
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.14140506781344353,
+        "within20": 0.6461538461538462,
+        "p90": 0.3689198823477822
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2447911750157437,
+        "within20": 0.0275,
+        "p90": 2.067228108099346
+       },
+       "below 4": {
+        "n": 63,
+        "median": 1.6894762426148948,
+        "within20": 0.0,
+        "p90": 20.11450296830233
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 1.2355181699558755,
+        "within20": 0.04044117647058824,
+        "p90": 1.8161413864070877
+       },
+       "above 20": {
+        "n": 65,
+        "median": 1.107173815288392,
+        "within20": 0.0,
+        "p90": 1.4128382047761707
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.2595828178160864,
+        "within20": 0.365,
+        "p90": 0.49944243011018047
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.2911935184907932,
+        "within20": 0.3492063492063492,
+        "p90": 0.6528405018169783
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.2660976519404694,
+        "within20": 0.3602941176470588,
+        "p90": 0.48170902295271295
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.22409371965597602,
+        "within20": 0.4,
+        "p90": 0.40527105971857036
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.19086126295988826,
+        "within20": 0.4725,
+        "p90": 0.4591243204221061
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.2658647150460993,
+        "within20": 0.31746031746031744,
+        "p90": 0.6619184655523107
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.19213299143089224,
+        "within20": 0.4632352941176471,
+        "p90": 0.4267070693099331
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.13373622933818163,
+        "within20": 0.6615384615384615,
+        "p90": 0.2574239179294497
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5968289445071471,
+        "within20": 0.155,
+        "p90": 1.046327344531173
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.8243633352641986,
+        "within20": 0.0,
+        "p90": 1.0844133227874173
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.42405825837472344,
+        "within20": 0.21323529411764705,
+        "p90": 0.959144142747713
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.9287875605647686,
+        "within20": 0.06153846153846154,
+        "p90": 1.0970006611972118
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11701393638984436,
+        "within20": 0.67,
+        "p90": 0.4787376100973645
+       },
+       "below 4": {
+        "n": 63,
+        "median": 0.3104852061009762,
+        "within20": 0.3492063492063492,
+        "p90": 0.7323197243795775
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.11748510139805113,
+        "within20": 0.6691176470588235,
+        "p90": 0.3898862636296991
+       },
+       "above 20": {
+        "n": 65,
+        "median": 0.06546802722545575,
+        "within20": 0.9846153846153847,
+        "p90": 0.15308924030786172
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.0001127792473916
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.595149350383158
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2912418720548917,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.8728719593465961,
+       "k": 5
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.3035403071174574
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03850753541218191,
+       1.5399696322405043
+      ],
+      "clean_peak_median": 0.1773901138888222
+     }
+    },
+    {
+     "world": 1203,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3346343749897034,
+        "within20": 0.26,
+        "p90": 0.6825254480307136
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.21792802716394677,
+        "within20": 0.4482758620689655,
+        "p90": 0.47126282190087626
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.32844454152185953,
+        "within20": 0.25092250922509224,
+        "p90": 0.5905898890433772
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.5016082629951497,
+        "within20": 0.14084507042253522,
+        "p90": 0.9665907768452828
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.20870544884933695,
+        "within20": 0.4475,
+        "p90": 0.45458392914017237
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.36878632834246927,
+        "within20": 0.1896551724137931,
+        "p90": 1.1079927139336843
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.1817828288079255,
+        "within20": 0.5018450184501845,
+        "p90": 0.41998072257771923
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.21315716471487,
+        "within20": 0.4507042253521127,
+        "p90": 0.37830971185910967
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.14574988368498665,
+        "within20": 0.58,
+        "p90": 0.45955253723169404
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.39509200846124726,
+        "within20": 0.20689655172413793,
+        "p90": 1.0778679598560132
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.14286017623075065,
+        "within20": 0.5904059040590406,
+        "p90": 0.36892142728941746
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.10197871440278927,
+        "within20": 0.8450704225352113,
+        "p90": 0.19792923197306855
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.1623409594734473,
+        "within20": 0.5475,
+        "p90": 0.5310411424922964
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.3823712474751777,
+        "within20": 0.1724137931034483,
+        "p90": 1.0823903983899499
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.15785094041033876,
+        "within20": 0.5608856088560885,
+        "p90": 0.42368009017984676
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.09616581500785726,
+        "within20": 0.8028169014084507,
+        "p90": 0.24889091082137593
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.21248374810513,
+        "within20": 0.0325,
+        "p90": 1.7586012070930983
+       },
+       "below 4": {
+        "n": 58,
+        "median": 1.4819029138707143,
+        "within20": 0.06896551724137931,
+        "p90": 20.066555893277485
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 1.2185471467783584,
+        "within20": 0.033210332103321034,
+        "p90": 1.7070401478670774
+       },
+       "above 20": {
+        "n": 71,
+        "median": 1.1242850696590123,
+        "within20": 0.0,
+        "p90": 1.3854150957153393
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.2359942193252076,
+        "within20": 0.4125,
+        "p90": 0.49275078571926034
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.1866390249846961,
+        "within20": 0.5,
+        "p90": 0.5751115581743589
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.2519079868828644,
+        "within20": 0.36162361623616235,
+        "p90": 0.4736458512488735
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.16561230273603433,
+        "within20": 0.5352112676056338,
+        "p90": 0.38470455328762077
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.19315682735869943,
+        "within20": 0.47,
+        "p90": 0.45476247744032094
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.3581571590365571,
+        "within20": 0.3275862068965517,
+        "p90": 0.6842378352972316
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.2135300818256649,
+        "within20": 0.4354243542435424,
+        "p90": 0.43618794636093217
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.09858961743228178,
+        "within20": 0.7183098591549296,
+        "p90": 0.24570853715599839
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5194641731008065,
+        "within20": 0.1975,
+        "p90": 1.0414841067457297
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.885840894699125,
+        "within20": 0.0,
+        "p90": 1.087605921228804
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.36555049743769974,
+        "within20": 0.2878228782287823,
+        "p90": 0.9787439880504705
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.684381797275301,
+        "within20": 0.014084507042253521,
+        "p90": 1.0785670246562558
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.12151234564877633,
+        "within20": 0.665,
+        "p90": 0.41655509110985867
+       },
+       "below 4": {
+        "n": 58,
+        "median": 0.335303056661747,
+        "within20": 0.22413793103448276,
+        "p90": 1.0496243706279726
+       },
+       "4 to 20": {
+        "n": 271,
+        "median": 0.1216615797500733,
+        "within20": 0.6752767527675276,
+        "p90": 0.31417422761516
+       },
+       "above 20": {
+        "n": 71,
+        "median": 0.06751942010890355,
+        "within20": 0.9859154929577465,
+        "p90": 0.15424675359751427
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9276994555542057
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5422697397311276
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.28848108931026784,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.9162750264207051,
+       "k": 5
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 100
+      },
+      "area shrunk to the average": {
+       "weight": 0.25
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.28885449657969664
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03983820633319544,
+       1.4915135075979102
+      ],
+      "clean_peak_median": 0.18637470926886826
+     }
+    },
+    {
+     "world": 1204,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2972562523979225,
+        "within20": 0.33,
+        "p90": 0.8180582129994796
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.1574396203538453,
+        "within20": 0.5657894736842105,
+        "p90": 0.5087832495138209
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.28834742285706483,
+        "within20": 0.2938775510204082,
+        "p90": 0.7190508493325193
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.5615687405512206,
+        "within20": 0.21518987341772153,
+        "p90": 1.0907414828264328
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.23000541987977474,
+        "within20": 0.3825,
+        "p90": 0.6523881399445493
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.44634799864862584,
+        "within20": 0.15789473684210525,
+        "p90": 1.7994283205654953
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.20637392608585436,
+        "within20": 0.43673469387755104,
+        "p90": 0.597165676042534
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.20221561255719767,
+        "within20": 0.43037974683544306,
+        "p90": 0.3277345134690792
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.1322853473948591,
+        "within20": 0.6075,
+        "p90": 0.5388192543089574
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.3579400921027709,
+        "within20": 0.3157894736842105,
+        "p90": 1.0372898535573944
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.1347721299881881,
+        "within20": 0.5959183673469388,
+        "p90": 0.41380434222642287
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.08332337710240045,
+        "within20": 0.9240506329113924,
+        "p90": 0.16705134199658317
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.15835831638172504,
+        "within20": 0.5725,
+        "p90": 0.5221193163672105
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.3316035796737751,
+        "within20": 0.3684210526315789,
+        "p90": 0.9652625019584224
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.1436665474876868,
+        "within20": 0.6,
+        "p90": 0.4786407041452035
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.14616229147760285,
+        "within20": 0.6835443037974683,
+        "p90": 0.3156923879004152
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2248477303075362,
+        "within20": 0.015,
+        "p90": 2.039410222216562
+       },
+       "below 4": {
+        "n": 76,
+        "median": 1.5826905825641917,
+        "within20": 0.039473684210526314,
+        "p90": 20.16512088083153
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 1.2339336839413253,
+        "within20": 0.012244897959183673,
+        "p90": 1.8357451178950746
+       },
+       "above 20": {
+        "n": 79,
+        "median": 1.1257919252774462,
+        "within20": 0.0,
+        "p90": 1.4811256246368796
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.20590191687051007,
+        "within20": 0.4425,
+        "p90": 0.4801177321778033
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.21190759125296976,
+        "within20": 0.42105263157894735,
+        "p90": 0.5858248375682256
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.2612004783865185,
+        "within20": 0.35918367346938773,
+        "p90": 0.4964110568736896
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.13869522031475734,
+        "within20": 0.7215189873417721,
+        "p90": 0.2800799241770018
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.21635985785599665,
+        "within20": 0.42,
+        "p90": 0.6210746505562148
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.43844293822398805,
+        "within20": 0.17105263157894737,
+        "p90": 1.6583594037797207
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.20196893567940766,
+        "within20": 0.42857142857142855,
+        "p90": 0.5616563645848346
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.15344494241654916,
+        "within20": 0.6329113924050633,
+        "p90": 0.29538534644914066
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.6363109779344474,
+        "within20": 0.1375,
+        "p90": 1.0497708051583028
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.931621525995681,
+        "within20": 0.0,
+        "p90": 1.0889385530506712
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.45586855737396004,
+        "within20": 0.20816326530612245,
+        "p90": 0.9604489195625403
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.8240257338323764,
+        "within20": 0.05063291139240506,
+        "p90": 1.1031257997137773
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11619683920803792,
+        "within20": 0.675,
+        "p90": 0.47393408827467326
+       },
+       "below 4": {
+        "n": 76,
+        "median": 0.3497683377592371,
+        "within20": 0.3815789473684211,
+        "p90": 1.0658155846069142
+       },
+       "4 to 20": {
+        "n": 245,
+        "median": 0.1180538136101914,
+        "within20": 0.6653061224489796,
+        "p90": 0.375794370563403
+       },
+       "above 20": {
+        "n": 79,
+        "median": 0.05681689484011976,
+        "within20": 0.9873417721518988,
+        "p90": 0.13557105966786626
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9812812861669924
+      },
+      "area read at the soma": {
+       "window_ms": 60,
+       "scale": -0.3802801888492977
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2905533773074094,
+       "k": 45
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.8624823059162774,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.05
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.2937378082477795
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03909801528700387,
+       1.3790885033255522
+      ],
+      "clean_peak_median": 0.192605992687261
+     }
+    },
+    {
+     "world": 1205,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.29399809492616447,
+        "within20": 0.2675,
+        "p90": 0.8081707392055072
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.18898119361929577,
+        "within20": 0.484375,
+        "p90": 0.44657363154635604
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.2793601727911481,
+        "within20": 0.2625482625482625,
+        "p90": 0.6324574491738445
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.6607881990301285,
+        "within20": 0.1038961038961039,
+        "p90": 1.0820624937083947
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.22280975613493093,
+        "within20": 0.4025,
+        "p90": 0.4744282554389116
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.3220025954697765,
+        "within20": 0.3125,
+        "p90": 1.0655631959875618
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.19781566232448533,
+        "within20": 0.46332046332046334,
+        "p90": 0.4470592130464044
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.30582723934388634,
+        "within20": 0.2727272727272727,
+        "p90": 0.386048006857209
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.154897265745082,
+        "within20": 0.58,
+        "p90": 0.46149035413205675
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.27145471246163,
+        "within20": 0.359375,
+        "p90": 1.1157767138794725
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.15655509798660416,
+        "within20": 0.5675675675675675,
+        "p90": 0.4302026969879345
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.0980348568360343,
+        "within20": 0.8051948051948052,
+        "p90": 0.23386643743143778
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.16700058766292347,
+        "within20": 0.54,
+        "p90": 0.4319052053267743
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.2576225309437117,
+        "within20": 0.4375,
+        "p90": 0.7646063429178565
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.17780134169138595,
+        "within20": 0.5096525096525096,
+        "p90": 0.4223734319277323
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.11352657845424963,
+        "within20": 0.7272727272727273,
+        "p90": 0.37848401692736106
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2431275730751297,
+        "within20": 0.035,
+        "p90": 1.8192708389147914
+       },
+       "below 4": {
+        "n": 64,
+        "median": 1.373434905225502,
+        "within20": 0.09375,
+        "p90": 20.153954478520838
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 1.2600785098341838,
+        "within20": 0.02702702702702703,
+        "p90": 1.7701859906673338
+       },
+       "above 20": {
+        "n": 77,
+        "median": 1.1277095127824137,
+        "within20": 0.012987012987012988,
+        "p90": 1.485508631456076
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.18999725264179612,
+        "within20": 0.4725,
+        "p90": 0.45752050499911684
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.18347457902807562,
+        "within20": 0.484375,
+        "p90": 0.7533374981020762
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.21663837343749304,
+        "within20": 0.41312741312741313,
+        "p90": 0.4646905466061402
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.15136752702198608,
+        "within20": 0.6623376623376623,
+        "p90": 0.29742271517118335
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.17529505160814085,
+        "within20": 0.5175,
+        "p90": 0.44662057312222553
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.1701629145655077,
+        "within20": 0.53125,
+        "p90": 0.7856953028132382
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.21752311443469097,
+        "within20": 0.444015444015444,
+        "p90": 0.4477108138296069
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.143720109212929,
+        "within20": 0.7532467532467533,
+        "p90": 0.26213433566159106
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5872007598731792,
+        "within20": 0.1475,
+        "p90": 1.033761820137089
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.9420645484387595,
+        "within20": 0.0,
+        "p90": 1.1319317771858872
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.45138307000304945,
+        "within20": 0.20463320463320464,
+        "p90": 0.9256973355223899
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.6962945338311686,
+        "within20": 0.07792207792207792,
+        "p90": 1.0434422987100764
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11629041244488603,
+        "within20": 0.685,
+        "p90": 0.38950371959827185
+       },
+       "below 4": {
+        "n": 64,
+        "median": 0.26462708399414536,
+        "within20": 0.375,
+        "p90": 0.994807945026159
+       },
+       "4 to 20": {
+        "n": 259,
+        "median": 0.11820930879268943,
+        "within20": 0.6872586872586872,
+        "p90": 0.3382146330613593
+       },
+       "above 20": {
+        "n": 77,
+        "median": 0.08018835944524572,
+        "within20": 0.935064935064935,
+        "p90": 0.16746340127067383
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9793264159033797
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5683196793475207
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2888734216930522,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.4418332519334196,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 40
+      },
+      "area shrunk to the average": {
+       "weight": 0.2
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.3014329477070854
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03812859654931481,
+       1.4777456084402836
+      ],
+      "clean_peak_median": 0.19674285650369955
+     }
+    },
+    {
+     "world": 1206,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2779094713709349,
+        "within20": 0.33,
+        "p90": 0.824234820056554
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.18687448115772032,
+        "within20": 0.47692307692307695,
+        "p90": 0.4761541033523969
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.26411267039754804,
+        "within20": 0.34065934065934067,
+        "p90": 0.5947299649922587
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.6023118829848257,
+        "within20": 0.12903225806451613,
+        "p90": 1.0963707053576175
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.21842884440356802,
+        "within20": 0.4125,
+        "p90": 0.6634571629892114
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.40898385836292483,
+        "within20": 0.3230769230769231,
+        "p90": 13.60743548413685
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.20793012197990457,
+        "within20": 0.42124542124542125,
+        "p90": 0.5494227680961417
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.1836221624687835,
+        "within20": 0.46774193548387094,
+        "p90": 0.35620849862047504
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.15482981225027648,
+        "within20": 0.58,
+        "p90": 0.5049628535012316
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.34732896731499974,
+        "within20": 0.3384615384615385,
+        "p90": 1.7342566637769143
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.15267432441261963,
+        "within20": 0.5897435897435898,
+        "p90": 0.423765572481892
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.09618651706085624,
+        "within20": 0.7903225806451613,
+        "p90": 0.21747814494502746
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.16637916850704215,
+        "within20": 0.535,
+        "p90": 0.44586311450035465
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.26424308806425234,
+        "within20": 0.4307692307692308,
+        "p90": 1.1280845425967447
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.16617894802193334,
+        "within20": 0.5457875457875457,
+        "p90": 0.4272874533803102
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.11817562520861435,
+        "within20": 0.5967741935483871,
+        "p90": 0.3522269021039027
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2255227477546025,
+        "within20": 0.03,
+        "p90": 1.9083185966499543
+       },
+       "below 4": {
+        "n": 65,
+        "median": 1.6830563677683896,
+        "within20": 0.06153846153846154,
+        "p90": 20.259093925778636
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 1.213057981351104,
+        "within20": 0.029304029304029304,
+        "p90": 1.767407788965183
+       },
+       "above 20": {
+        "n": 62,
+        "median": 1.1104086012776424,
+        "within20": 0.0,
+        "p90": 1.4382923453070455
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.2176310245183093,
+        "within20": 0.4325,
+        "p90": 0.5050757232246859
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.25728002536571726,
+        "within20": 0.36923076923076925,
+        "p90": 0.7461539725063926
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.2270530243972999,
+        "within20": 0.3956043956043956,
+        "p90": 0.47473248033307686
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.1421374149196688,
+        "within20": 0.6612903225806451,
+        "p90": 0.29149317155683124
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.21553545471088298,
+        "within20": 0.43,
+        "p90": 0.6157917289566026
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.39569998119718885,
+        "within20": 0.27692307692307694,
+        "p90": 12.142528329587671
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.22684771763816336,
+        "within20": 0.3956043956043956,
+        "p90": 0.49960799529331423
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.12041086505835241,
+        "within20": 0.7419354838709677,
+        "p90": 0.27676788236369887
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5155834312917063,
+        "within20": 0.1675,
+        "p90": 1.0322018080610995
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.8681052975234875,
+        "within20": 0.0,
+        "p90": 1.1185363300270823
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.3555234047099436,
+        "within20": 0.23076923076923078,
+        "p90": 0.9217121113005249
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.8499369217037764,
+        "within20": 0.06451612903225806,
+        "p90": 1.0651276070641442
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11589310048590251,
+        "within20": 0.67,
+        "p90": 0.45344274494781944
+       },
+       "below 4": {
+        "n": 65,
+        "median": 0.32346824913300676,
+        "within20": 0.35384615384615387,
+        "p90": 1.4239911291959464
+       },
+       "4 to 20": {
+        "n": 273,
+        "median": 0.11828338777511949,
+        "within20": 0.6813186813186813,
+        "p90": 0.35270993523167393
+       },
+       "above 20": {
+        "n": 62,
+        "median": 0.050685713629218476,
+        "within20": 0.9516129032258065,
+        "p90": 0.14008693111041054
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9794452390670529
+      },
+      "area read at the soma": {
+       "window_ms": 60,
+       "scale": -0.37119307113024025
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.29229240042030336,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.40164245092583184,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.2907570426542485
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03897069554367029,
+       1.5909489178189626
+      ],
+      "clean_peak_median": 0.17416000783798213
+     }
+    },
+    {
+     "world": 1207,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2638160278170767,
+        "within20": 0.33,
+        "p90": 0.7833619562881201
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.17083333695638414,
+        "within20": 0.5138888888888888,
+        "p90": 0.4431292753803808
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.26407400554874183,
+        "within20": 0.31970260223048325,
+        "p90": 0.6388344176877297
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.6138777896833991,
+        "within20": 0.15254237288135594,
+        "p90": 1.0519728223705116
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.20377840245094192,
+        "within20": 0.4625,
+        "p90": 0.44013658647634113
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.27833821247267254,
+        "within20": 0.3611111111111111,
+        "p90": 0.752791858988581
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.17146330444071722,
+        "within20": 0.5278810408921933,
+        "p90": 0.3884383529571217
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.26445846162572817,
+        "within20": 0.288135593220339,
+        "p90": 0.40191568561427354
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.14226901242802148,
+        "within20": 0.6125,
+        "p90": 0.42752283374512
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.3078184581081027,
+        "within20": 0.3888888888888889,
+        "p90": 0.7910665270855755
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.13888942310490737,
+        "within20": 0.6319702602230484,
+        "p90": 0.3708584099574129
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.11058561612312978,
+        "within20": 0.7966101694915254,
+        "p90": 0.2046242576272885
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.15612981311241447,
+        "within20": 0.5825,
+        "p90": 0.4809545621020111
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.23984207783708866,
+        "within20": 0.3888888888888889,
+        "p90": 0.7527664436910858
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.14100099232462293,
+        "within20": 0.6171003717472119,
+        "p90": 0.42889567887030106
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.15234925076085082,
+        "within20": 0.6610169491525424,
+        "p90": 0.27946566032727244
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2390016608997414,
+        "within20": 0.03,
+        "p90": 1.987102630099818
+       },
+       "below 4": {
+        "n": 72,
+        "median": 1.6046322130892055,
+        "within20": 0.06944444444444445,
+        "p90": 18.16566879610445
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 1.238940331751483,
+        "within20": 0.022304832713754646,
+        "p90": 1.7936072807201837
+       },
+       "above 20": {
+        "n": 59,
+        "median": 1.0980333356998915,
+        "within20": 0.01694915254237288,
+        "p90": 1.4513557179200975
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.22528903318686777,
+        "within20": 0.42,
+        "p90": 0.4585473698378623
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.26567808024967476,
+        "within20": 0.3333333333333333,
+        "p90": 0.593135169480423
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.23910038950078327,
+        "within20": 0.4163568773234201,
+        "p90": 0.44578579074306607
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.17414561492086467,
+        "within20": 0.5423728813559322,
+        "p90": 0.38465504311191057
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2040041019318506,
+        "within20": 0.4525,
+        "p90": 0.46141571994005515
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.2541806580856423,
+        "within20": 0.3333333333333333,
+        "p90": 0.5877002438520004
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.20940535737799593,
+        "within20": 0.4423791821561338,
+        "p90": 0.4364508657683922
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.1260624237388126,
+        "within20": 0.6440677966101694,
+        "p90": 0.2851557299162959
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5436270873834208,
+        "within20": 0.2025,
+        "p90": 1.034451509529818
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.8287913105336058,
+        "within20": 0.0,
+        "p90": 1.026390239527723
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.3796616352725355,
+        "within20": 0.2825278810408922,
+        "p90": 0.9958934731580892
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.8417383099258338,
+        "within20": 0.0847457627118644,
+        "p90": 1.1779403848264252
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11837863438579355,
+        "within20": 0.705,
+        "p90": 0.39425196618883496
+       },
+       "below 4": {
+        "n": 72,
+        "median": 0.25408989433427687,
+        "within20": 0.4166666666666667,
+        "p90": 0.7182851333081289
+       },
+       "4 to 20": {
+        "n": 269,
+        "median": 0.11345044898344936,
+        "within20": 0.7323420074349443,
+        "p90": 0.31887397229722414
+       },
+       "above 20": {
+        "n": 59,
+        "median": 0.07514457845884426,
+        "within20": 0.9322033898305084,
+        "p90": 0.1715291355136296
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9856868240422694
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5800226669366326
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.3012848995049682,
+       "k": 45
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.8935985731057112,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 40
+      },
+      "area shrunk to the average": {
+       "weight": 0.25
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.3044567937141234
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03997102966244933,
+       1.495121370260025
+      ],
+      "clean_peak_median": 0.17833068850908396
+     }
+    },
+    {
+     "world": 1208,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.28470667818293904,
+        "within20": 0.31,
+        "p90": 0.7241167201335479
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.19695767249826535,
+        "within20": 0.43661971830985913,
+        "p90": 0.4637662763718575
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.29598041798572305,
+        "within20": 0.27205882352941174,
+        "p90": 0.73568508636798
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.38439750327855693,
+        "within20": 0.3333333333333333,
+        "p90": 1.0099951699959744
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.19806841236878414,
+        "within20": 0.4675,
+        "p90": 0.5225172236435563
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.36387980882293913,
+        "within20": 0.29577464788732394,
+        "p90": 0.7928721534241889
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.17835685932933165,
+        "within20": 0.5110294117647058,
+        "p90": 0.4509839896826274
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.1912178740541468,
+        "within20": 0.47368421052631576,
+        "p90": 0.3604621366478006
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.1458293822629031,
+        "within20": 0.5625,
+        "p90": 0.5154325878440017
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.33587616535620946,
+        "within20": 0.29577464788732394,
+        "p90": 0.8708381617210508
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.1425592005701133,
+        "within20": 0.5772058823529411,
+        "p90": 0.39828079986968606
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.07671646634984519,
+        "within20": 0.8245614035087719,
+        "p90": 0.20745589428779354
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.18816650175529803,
+        "within20": 0.4875,
+        "p90": 0.4619135208141502
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.27189742408237283,
+        "within20": 0.36619718309859156,
+        "p90": 0.6471906637589777
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.17916234521912444,
+        "within20": 0.5147058823529411,
+        "p90": 0.41606476896304423
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.18158035354587776,
+        "within20": 0.5087719298245614,
+        "p90": 0.4568437444198845
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.2350457926861895,
+        "within20": 0.015,
+        "p90": 1.878566233863432
+       },
+       "below 4": {
+        "n": 71,
+        "median": 1.3863346690438823,
+        "within20": 0.07042253521126761,
+        "p90": 20.126085204270147
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 1.2225123062178325,
+        "within20": 0.003676470588235294,
+        "p90": 1.7584666524224
+       },
+       "above 20": {
+        "n": 57,
+        "median": 1.1991389683048563,
+        "within20": 0.0,
+        "p90": 1.500704322764742
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.22280103187749223,
+        "within20": 0.3775,
+        "p90": 0.5018856636647455
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.22219694592270667,
+        "within20": 0.43661971830985913,
+        "p90": 0.6814203842853752
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.23361471282389323,
+        "within20": 0.35294117647058826,
+        "p90": 0.5016698160532925
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.19209164261176515,
+        "within20": 0.42105263157894735,
+        "p90": 0.3437484924125774
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.19806785864324694,
+        "within20": 0.4725,
+        "p90": 0.4880084988439157
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.31414722605473067,
+        "within20": 0.3380281690140845,
+        "p90": 0.6524946175239199
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.20233031122091671,
+        "within20": 0.45588235294117646,
+        "p90": 0.4368564718104827
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.13800398818285142,
+        "within20": 0.7192982456140351,
+        "p90": 0.28044259348703166
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5453613108600046,
+        "within20": 0.19,
+        "p90": 1.0234537710429312
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.7751652959145137,
+        "within20": 0.0,
+        "p90": 1.0365112592575443
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.4018417306334361,
+        "within20": 0.27205882352941174,
+        "p90": 0.9586065538496255
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.8467943697483622,
+        "within20": 0.03508771929824561,
+        "p90": 1.0920210144487945
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11339112319146616,
+        "within20": 0.65,
+        "p90": 0.42245806063825186
+       },
+       "below 4": {
+        "n": 71,
+        "median": 0.3077896011436172,
+        "within20": 0.28169014084507044,
+        "p90": 0.7142558079187831
+       },
+       "4 to 20": {
+        "n": 272,
+        "median": 0.10813100708126666,
+        "within20": 0.6838235294117647,
+        "p90": 0.323723914598363
+       },
+       "above 20": {
+        "n": 57,
+        "median": 0.06020063520939978,
+        "within20": 0.9473684210526315,
+        "p90": 0.15838282278104562
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.9673897004655663
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5610417969368293
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2878761914073553,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.4016269012970002,
+       "k": 5
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.28910462921454405
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03962161659206521,
+       0.9184474643270985
+      ],
+      "clean_peak_median": 0.19595494478862827
+     }
+    },
+    {
+     "world": 1209,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.27435474902944756,
+        "within20": 0.3125,
+        "p90": 0.8316066439978805
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.19245048176723234,
+        "within20": 0.47761194029850745,
+        "p90": 0.5850831246151779
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.2644278962469393,
+        "within20": 0.3143939393939394,
+        "p90": 0.6486787557428749
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.5966852994150353,
+        "within20": 0.14492753623188406,
+        "p90": 1.0539976693842532
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.22021903886325989,
+        "within20": 0.43,
+        "p90": 0.5139321680422188
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.35878993482776167,
+        "within20": 0.29850746268656714,
+        "p90": 1.5575557370321746
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.18292778623761574,
+        "within20": 0.4962121212121212,
+        "p90": 0.46121454421784386
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.2677795944443453,
+        "within20": 0.30434782608695654,
+        "p90": 0.39895746455744696
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.13829163478792328,
+        "within20": 0.5825,
+        "p90": 0.5182020799300658
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.35044372105067634,
+        "within20": 0.26865671641791045,
+        "p90": 1.474687557558104
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.13516710339000482,
+        "within20": 0.5871212121212122,
+        "p90": 0.4626383410961354
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.07880564151273806,
+        "within20": 0.8695652173913043,
+        "p90": 0.20438699658211654
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.17609700423799568,
+        "within20": 0.515,
+        "p90": 0.48280762648389103
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.2886628858540794,
+        "within20": 0.3283582089552239,
+        "p90": 1.1380517395226535
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.15972440438740554,
+        "within20": 0.5492424242424242,
+        "p90": 0.46208278146847875
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.1494280709341438,
+        "within20": 0.5652173913043478,
+        "p90": 0.420441913028091
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.3080658110947188,
+        "within20": 0.0225,
+        "p90": 2.00385577793308
+       },
+       "below 4": {
+        "n": 67,
+        "median": 1.8669260960622749,
+        "within20": 0.04477611940298507,
+        "p90": 20.227832209913597
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 1.3080658110947188,
+        "within20": 0.022727272727272728,
+        "p90": 1.8438751932219262
+       },
+       "above 20": {
+        "n": 69,
+        "median": 1.1563012239835486,
+        "within20": 0.0,
+        "p90": 1.4674401153936363
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.2041387561382495,
+        "within20": 0.4575,
+        "p90": 0.45151956954646305
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.28306647381588146,
+        "within20": 0.40298507462686567,
+        "p90": 0.9129870356327738
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.22682335138656473,
+        "within20": 0.4090909090909091,
+        "p90": 0.4407072244800813
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.14968623087021982,
+        "within20": 0.6956521739130435,
+        "p90": 0.2716385236706448
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.20279479017974134,
+        "within20": 0.455,
+        "p90": 0.48685601020562846
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.2975708183251813,
+        "within20": 0.34328358208955223,
+        "p90": 1.3005337314663294
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.19790419982903762,
+        "within20": 0.45454545454545453,
+        "p90": 0.4386681239124171
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.1686291176446142,
+        "within20": 0.5652173913043478,
+        "p90": 0.2999197093806783
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5351068980929456,
+        "within20": 0.1825,
+        "p90": 1.0396007922729458
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.7872691745645373,
+        "within20": 0.0,
+        "p90": 1.0379602501716132
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.3693823862856622,
+        "within20": 0.26136363636363635,
+        "p90": 0.9672812443175209
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.8963806777413326,
+        "within20": 0.057971014492753624,
+        "p90": 1.1324494814350354
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11520584560639069,
+        "within20": 0.655,
+        "p90": 0.4485668321253175
+       },
+       "below 4": {
+        "n": 67,
+        "median": 0.35099504102841106,
+        "within20": 0.31343283582089554,
+        "p90": 1.4704624451207307
+       },
+       "4 to 20": {
+        "n": 264,
+        "median": 0.11592701991572119,
+        "within20": 0.6553030303030303,
+        "p90": 0.3389153701497972
+       },
+       "above 20": {
+        "n": 69,
+        "median": 0.06600785060215575,
+        "within20": 0.9855072463768116,
+        "p90": 0.13522928618453456
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.996454804942533
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5754072741666385
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2923764372922535,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.42307835178585984,
+       "k": 5
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.2980507516671522
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.040347896499041656,
+       1.5413309050683388
+      ],
+      "clean_peak_median": 0.18363952060671812
+     }
+    },
+    {
+     "world": 1210,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.24994619297173637,
+        "within20": 0.375,
+        "p90": 0.8638206587034895
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.19181051049780518,
+        "within20": 0.47368421052631576,
+        "p90": 0.4403355142998473
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.2190750479792931,
+        "within20": 0.4218181818181818,
+        "p90": 0.6647240145745369
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.6383339152404106,
+        "within20": 0.10294117647058823,
+        "p90": 1.1663060453663088
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.20181865251142117,
+        "within20": 0.465,
+        "p90": 0.4860271433510447
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.28261955613105805,
+        "within20": 0.3157894736842105,
+        "p90": 0.8865359966797085
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.1732421958182333,
+        "within20": 0.5272727272727272,
+        "p90": 0.4502724535541972
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.2637785553692775,
+        "within20": 0.3382352941176471,
+        "p90": 0.3805464857437256
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.13598834062207388,
+        "within20": 0.585,
+        "p90": 0.4514811314489806
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.33022263160843224,
+        "within20": 0.3684210526315789,
+        "p90": 0.8015227349662637
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.15952191070248123,
+        "within20": 0.5563636363636364,
+        "p90": 0.41116652141230714
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.06406225814979649,
+        "within20": 0.8823529411764706,
+        "p90": 0.19037631338913955
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.1504241743888557,
+        "within20": 0.58,
+        "p90": 0.43417054712447384
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.23717568495432406,
+        "within20": 0.40350877192982454,
+        "p90": 0.6795839920103015
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.15794573202783635,
+        "within20": 0.5672727272727273,
+        "p90": 0.4017381360354243
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.11423896583272741,
+        "within20": 0.7794117647058824,
+        "p90": 0.2424667674632439
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.229326920119938,
+        "within20": 0.0175,
+        "p90": 1.8958881323842829
+       },
+       "below 4": {
+        "n": 57,
+        "median": 1.5791358248705931,
+        "within20": 0.017543859649122806,
+        "p90": 20.07149366551902
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 1.2742885766551475,
+        "within20": 0.02181818181818182,
+        "p90": 1.836606404427253
+       },
+       "above 20": {
+        "n": 68,
+        "median": 1.086735823973639,
+        "within20": 0.0,
+        "p90": 1.42761957588109
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.19503306021024813,
+        "within20": 0.4475,
+        "p90": 0.44239747563322557
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.23194221200731047,
+        "within20": 0.24561403508771928,
+        "p90": 0.6527194102854772
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.20988089810487764,
+        "within20": 0.43272727272727274,
+        "p90": 0.4355083979683412
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.10991142329494763,
+        "within20": 0.6764705882352942,
+        "p90": 0.25772745315806445
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.18558682088005996,
+        "within20": 0.49,
+        "p90": 0.43319854824343523
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.25397843852255075,
+        "within20": 0.42105263157894735,
+        "p90": 0.6896073756789816
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.1960129317946233,
+        "within20": 0.4581818181818182,
+        "p90": 0.41479519946757915
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.14361311742195482,
+        "within20": 0.6764705882352942,
+        "p90": 0.2548418786893773
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5510428731188215,
+        "within20": 0.19,
+        "p90": 1.0238742537694878
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.7703413600745916,
+        "within20": 0.0,
+        "p90": 1.0703802911310771
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.40151620038213665,
+        "within20": 0.2581818181818182,
+        "p90": 0.9574959623193987
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.8506342808648393,
+        "within20": 0.07352941176470588,
+        "p90": 1.0907986952828743
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.11495899098066387,
+        "within20": 0.6475,
+        "p90": 0.4172305189438217
+       },
+       "below 4": {
+        "n": 57,
+        "median": 0.24150122804493268,
+        "within20": 0.38596491228070173,
+        "p90": 0.7721889668721812
+       },
+       "4 to 20": {
+        "n": 275,
+        "median": 0.12851967563761413,
+        "within20": 0.6254545454545455,
+        "p90": 0.3782352676637363
+       },
+       "above 20": {
+        "n": 68,
+        "median": 0.061738954792446954,
+        "within20": 0.9558823529411765,
+        "p90": 0.12486062796118498
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -1.0498212858612859
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5639243619387513
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.29230901367176476,
+       "k": 45
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.44388067727398517,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 40,
+       "scale": -0.2846089777783338
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03964801237137043,
+       1.3336822618844046
+      ],
+      "clean_peak_median": 0.1922414610124158
+     }
+    }
+   ],
+   "0.05": [
+    {
+     "world": 1201,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.356525033279282,
+        "within20": 0.2725,
+        "p90": 0.7422073182506908
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.315292475231022,
+        "within20": 0.336322869955157,
+        "p90": 0.7269196206663409
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.3918049729542272,
+        "within20": 0.19767441860465115,
+        "p90": 0.7487779178178162
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.6712995899171958,
+        "within20": 0.0,
+        "p90": 0.8876583586868476
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.34273532450475996,
+        "within20": 0.3025,
+        "p90": 1.5792138244784335
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.43761196212437703,
+        "within20": 0.24663677130044842,
+        "p90": 20.961808021891315
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.24725911069373474,
+        "within20": 0.37790697674418605,
+        "p90": 0.6749883434928665
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.25848609604353845,
+        "within20": 0.2,
+        "p90": 0.4488937785965283
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2907315718969632,
+        "within20": 0.2775,
+        "p90": 0.8880190192084868
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.35153905747948055,
+        "within20": 0.23766816143497757,
+        "p90": 1.5109519180149118
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.24046507762930913,
+        "within20": 0.3372093023255814,
+        "p90": 0.5373447808314387
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.3122024664065446,
+        "within20": 0.0,
+        "p90": 0.3851977313678634
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2875552662471672,
+        "within20": 0.3275,
+        "p90": 0.9718837527964258
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.37139805749797805,
+        "within20": 0.23766816143497757,
+        "p90": 1.5135766325194588
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.2060856762562342,
+        "within20": 0.43023255813953487,
+        "p90": 0.5860651780878633
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.05618586312557916,
+        "within20": 0.8,
+        "p90": 0.2407220362398106
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.4985658962413122,
+        "within20": 0.05,
+        "p90": 20.591694686487052
+       },
+       "below 4": {
+        "n": 223,
+        "median": 1.939410282922827,
+        "within20": 0.02242152466367713,
+        "p90": 20.8279128184734
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 1.2135161017485903,
+        "within20": 0.0872093023255814,
+        "p90": 2.2039547982290197
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.8163789123223584,
+        "within20": 0.0,
+        "p90": 1.289034312507906
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.327719273917505,
+        "within20": 0.2975,
+        "p90": 0.6847882436203561
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.2991302029567473,
+        "within20": 0.3452914798206278,
+        "p90": 0.6914237292988245
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.3761416207104682,
+        "within20": 0.22674418604651161,
+        "p90": 0.6767177535945976
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.11864400272055065,
+        "within20": 0.6,
+        "p90": 0.2806519895368207
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2878345973620302,
+        "within20": 0.325,
+        "p90": 1.3355915277991128
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.4155367146212101,
+        "within20": 0.26905829596412556,
+        "p90": 17.656831828982938
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.22613266328608006,
+        "within20": 0.38953488372093026,
+        "p90": 0.5975606009662107
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.06759118692890231,
+        "within20": 0.6,
+        "p90": 0.22488139278864966
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5267503608648529,
+        "within20": 0.18,
+        "p90": 1.0307558070012985
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.43529835534876904,
+        "within20": 0.21524663677130046,
+        "p90": 0.9755947059445552
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.6107460383698124,
+        "within20": 0.13953488372093023,
+        "p90": 1.0858259470364628
+       },
+       "above 20": {
+        "n": 5,
+        "median": 1.0141466313873675,
+        "within20": 0.0,
+        "p90": 1.1144361837133312
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.24689454995224747,
+        "within20": 0.375,
+        "p90": 0.8359532641502823
+       },
+       "below 4": {
+        "n": 223,
+        "median": 0.31892761248594415,
+        "within20": 0.3094170403587444,
+        "p90": 1.4864908136695913
+       },
+       "4 to 20": {
+        "n": 172,
+        "median": 0.1922969143700599,
+        "within20": 0.46511627906976744,
+        "p90": 0.4097254073665316
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.27335243595944236,
+        "within20": 0.2,
+        "p90": 0.3443179506733964
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.748269826365096
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5619170855519067
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7878730106194458,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.3563948092076379,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 10
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7823987864987982
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.0382106762821545,
+       1.4565684644807566
+      ],
+      "clean_peak_median": 0.18647154376624864
+     }
+    },
+    {
+     "world": 1202,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3265009897250748,
+        "within20": 0.25,
+        "p90": 0.6833575523879863
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.29754823954010456,
+        "within20": 0.2962962962962963,
+        "p90": 0.6259129084496831
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.35114956365114747,
+        "within20": 0.2011173184357542,
+        "p90": 0.6943264760193181
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.635275038092888,
+        "within20": 0.0,
+        "p90": 0.7863249442288197
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.309904855319878,
+        "within20": 0.2875,
+        "p90": 0.8176970027583746
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.3470432809814423,
+        "within20": 0.2916666666666667,
+        "p90": 1.209673307587395
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.2848176051329485,
+        "within20": 0.2905027932960894,
+        "p90": 0.5257189546239832
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.4687622254451367,
+        "within20": 0.0,
+        "p90": 0.5503539350003097
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.24730961834928178,
+        "within20": 0.345,
+        "p90": 0.8263067735938896
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.3458917097689931,
+        "within20": 0.25,
+        "p90": 1.2602322998518325
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.19725214055322127,
+        "within20": 0.46368715083798884,
+        "p90": 0.4351624923118054
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.2455570266022442,
+        "within20": 0.2,
+        "p90": 0.35761793823258897
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.23245531534155095,
+        "within20": 0.385,
+        "p90": 0.851389320598243
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.33147236420432025,
+        "within20": 0.27314814814814814,
+        "p90": 1.3090143312203115
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.1770798044144697,
+        "within20": 0.5139664804469274,
+        "p90": 0.4252363445807884
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.10585220012344232,
+        "within20": 0.6,
+        "p90": 0.2797872448167868
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.5711443254550912,
+        "within20": 0.025,
+        "p90": 20.650201290646045
+       },
+       "below 4": {
+        "n": 216,
+        "median": 2.1322218032114884,
+        "within20": 0.018518518518518517,
+        "p90": 20.774849698207
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 1.1874092912850838,
+        "within20": 0.0335195530726257,
+        "p90": 2.103075804156941
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.9160501858968138,
+        "within20": 0.0,
+        "p90": 1.4586028398545279
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.30276283888263733,
+        "within20": 0.3,
+        "p90": 0.6491225688967059
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.2674958577672819,
+        "within20": 0.3287037037037037,
+        "p90": 0.6210650851174324
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.3636186166165247,
+        "within20": 0.2681564245810056,
+        "p90": 0.6772164285323936
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.22160118677880858,
+        "within20": 0.2,
+        "p90": 0.3943438070523082
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2657652988564163,
+        "within20": 0.36,
+        "p90": 0.7067492938222558
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.30869225265954103,
+        "within20": 0.2916666666666667,
+        "p90": 0.8933984015619041
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.221216539788486,
+        "within20": 0.4245810055865922,
+        "p90": 0.5380740828840829
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.10289671834588665,
+        "within20": 1.0,
+        "p90": 0.12593668600557334
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.591748237699699,
+        "within20": 0.1725,
+        "p90": 1.0330630660308864
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.4877640712242681,
+        "within20": 0.23148148148148148,
+        "p90": 0.9795744871097387
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.6415741312909891,
+        "within20": 0.10614525139664804,
+        "p90": 1.0662933583780885
+       },
+       "above 20": {
+        "n": 5,
+        "median": 1.0218480652040394,
+        "within20": 0.0,
+        "p90": 1.177080133872931
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.20889397845892654,
+        "within20": 0.435,
+        "p90": 0.7465007222761567
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.29531447275214795,
+        "within20": 0.3148148148148148,
+        "p90": 1.2237040944334812
+       },
+       "4 to 20": {
+        "n": 179,
+        "median": 0.14338892527632607,
+        "within20": 0.5810055865921788,
+        "p90": 0.35180414349982136
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.2024755575607582,
+        "within20": 0.4,
+        "p90": 0.317350856721791
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.673537564803133
+      },
+      "area read at the soma": {
+       "window_ms": 20,
+       "scale": -0.9875552968365358
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7057604344257618,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.40667933871911965,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.25
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.721268628952157
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03914999397134896,
+       1.2902996669688587
+      ],
+      "clean_peak_median": 0.1880623421545824
+     }
+    },
+    {
+     "world": 1203,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3548265344574819,
+        "within20": 0.2625,
+        "p90": 0.783328061694518
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.3413606000096667,
+        "within20": 0.26291079812206575,
+        "p90": 0.7798226138021593
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.3548265344574819,
+        "within20": 0.2722222222222222,
+        "p90": 0.7190112497688671
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.891125888836545,
+        "within20": 0.0,
+        "p90": 0.9084135098290794
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3437080784678561,
+        "within20": 0.245,
+        "p90": 0.9849455146672426
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.42794791851750835,
+        "within20": 0.2347417840375587,
+        "p90": 1.3334164173338365
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.29924626449278935,
+        "within20": 0.26666666666666666,
+        "p90": 0.6192108054574028
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.5723591967953991,
+        "within20": 0.0,
+        "p90": 0.6502034392402106
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.298140292309095,
+        "within20": 0.29,
+        "p90": 1.0555299434796532
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.4350507534178343,
+        "within20": 0.20657276995305165,
+        "p90": 1.4059938691283869
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.22385587612870106,
+        "within20": 0.4,
+        "p90": 0.49600994629371964
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.2812888144062575,
+        "within20": 0.0,
+        "p90": 0.3591330568510685
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.29609418878418836,
+        "within20": 0.33,
+        "p90": 1.0290801545681052
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.437868407685265,
+        "within20": 0.17370892018779344,
+        "p90": 1.4814114944835428
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.1824384547134268,
+        "within20": 0.5,
+        "p90": 0.5142001239044804
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.06648758806764299,
+        "within20": 0.7142857142857143,
+        "p90": 0.22241984274500226
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.4902810166026463,
+        "within20": 0.0325,
+        "p90": 20.390597882247434
+       },
+       "below 4": {
+        "n": 213,
+        "median": 2.0438670404081667,
+        "within20": 0.023474178403755867,
+        "p90": 20.697875710395106
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 1.2103682441612884,
+        "within20": 0.044444444444444446,
+        "p90": 1.9563313922678909
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.9528724749182182,
+        "within20": 0.0,
+        "p90": 1.1094955091568626
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.34723977936379335,
+        "within20": 0.27,
+        "p90": 0.6994427070249389
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.3254816594814356,
+        "within20": 0.27230046948356806,
+        "p90": 0.7309222060568614
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.36697703176149643,
+        "within20": 0.2777777777777778,
+        "p90": 0.6643389591684437
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.3779361986457106,
+        "within20": 0.0,
+        "p90": 0.4474943512409948
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2857709001674278,
+        "within20": 0.3425,
+        "p90": 0.729711197883556
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.3772323086206999,
+        "within20": 0.2863849765258216,
+        "p90": 0.9586078280972085
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.23873526351905117,
+        "within20": 0.38333333333333336,
+        "p90": 0.556232599028576
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.0971544780092799,
+        "within20": 1.0,
+        "p90": 0.180012535182518
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5846855672587274,
+        "within20": 0.155,
+        "p90": 1.037316030904517
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.5289408685350692,
+        "within20": 0.1643192488262911,
+        "p90": 1.0074764019432687
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.6459638356999038,
+        "within20": 0.15,
+        "p90": 1.0435657245523018
+       },
+       "above 20": {
+        "n": 7,
+        "median": 1.014738963393508,
+        "within20": 0.0,
+        "p90": 1.1454866319186476
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.24289156449669913,
+        "within20": 0.39,
+        "p90": 0.9518966758299934
+       },
+       "below 4": {
+        "n": 213,
+        "median": 0.39499859212335586,
+        "within20": 0.2676056338028169,
+        "p90": 1.3490487455428546
+       },
+       "4 to 20": {
+        "n": 180,
+        "median": 0.16422095030716588,
+        "within20": 0.55,
+        "p90": 0.4179806105254545
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.2866987875527234,
+        "within20": 0.0,
+        "p90": 0.3561839901280142
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7781751402661836
+      },
+      "area read at the soma": {
+       "window_ms": 20,
+       "scale": -1.069618942022805
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7785485596336632,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.3239706518321648,
+       "k": 5
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.30000000000000004
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7755994929106089
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03920472301948953,
+       1.6003411752319316
+      ],
+      "clean_peak_median": 0.18807417212961772
+     }
+    },
+    {
+     "world": 1204,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.35160277696018016,
+        "within20": 0.2675,
+        "p90": 0.7391793614381961
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.33535151130165364,
+        "within20": 0.30917874396135264,
+        "p90": 0.72867137131167
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.3687190990550979,
+        "within20": 0.22872340425531915,
+        "p90": 0.7364145814266999
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.5983195382786954,
+        "within20": 0.0,
+        "p90": 0.7176769965978711
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3196870713689215,
+        "within20": 0.29,
+        "p90": 1.2613650126801155
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.5284741860608344,
+        "within20": 0.18840579710144928,
+        "p90": 1.7457549871621205
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.21739256560766984,
+        "within20": 0.40425531914893614,
+        "p90": 0.5941682334301779
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.2538971589652044,
+        "within20": 0.2,
+        "p90": 0.40790456477927867
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.28895994588353835,
+        "within20": 0.33,
+        "p90": 0.8629907678179202
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.4013958290196804,
+        "within20": 0.23671497584541062,
+        "p90": 1.248620833145028
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.2079503324643679,
+        "within20": 0.43617021276595747,
+        "p90": 0.5324796172625733
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.30273232530242566,
+        "within20": 0.2,
+        "p90": 0.32280358127397124
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.3371595645868184,
+        "within20": 0.33,
+        "p90": 1.2794066559042532
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.5731068268180195,
+        "within20": 0.18357487922705315,
+        "p90": 1.667100438184928
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.19113759899220306,
+        "within20": 0.4787234042553192,
+        "p90": 0.603051178009356
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.1549543345841431,
+        "within20": 0.8,
+        "p90": 0.2740183253965629
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.4693854616755617,
+        "within20": 0.035,
+        "p90": 20.630611866494377
+       },
+       "below 4": {
+        "n": 207,
+        "median": 2.1024946360975356,
+        "within20": 0.028985507246376812,
+        "p90": 20.764394979751728
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 1.2760480650918207,
+        "within20": 0.0425531914893617,
+        "p90": 2.162931152165043
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.9420274774915618,
+        "within20": 0.0,
+        "p90": 1.2271769019491885
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.34689364286590596,
+        "within20": 0.2675,
+        "p90": 0.6952488483275785
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.3274103040471088,
+        "within20": 0.2946859903381642,
+        "p90": 0.6885379742247566
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.3662789293937956,
+        "within20": 0.22340425531914893,
+        "p90": 0.7072334571975853
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.09768802198688942,
+        "within20": 0.8,
+        "p90": 0.2014981621096987
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.3158568038099203,
+        "within20": 0.3275,
+        "p90": 0.9787934707584385
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.4414153166016854,
+        "within20": 0.20772946859903382,
+        "p90": 1.2217376946388183
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.2053852176127,
+        "within20": 0.44680851063829785,
+        "p90": 0.5619446141697827
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.08477403635269898,
+        "within20": 0.8,
+        "p90": 0.18440585557913947
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.6071828204467034,
+        "within20": 0.145,
+        "p90": 1.0554683121130772
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.47113073953115947,
+        "within20": 0.1932367149758454,
+        "p90": 0.9797756475440081
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.6621421290746659,
+        "within20": 0.09574468085106383,
+        "p90": 1.1011170206941243
+       },
+       "above 20": {
+        "n": 5,
+        "median": 1.1160417288503637,
+        "within20": 0.0,
+        "p90": 1.1686909820326736
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.2449369890780677,
+        "within20": 0.385,
+        "p90": 0.7992018649440158
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.3656017053840461,
+        "within20": 0.25120772946859904,
+        "p90": 1.2007689134963664
+       },
+       "4 to 20": {
+        "n": 188,
+        "median": 0.1689599406716622,
+        "within20": 0.5372340425531915,
+        "p90": 0.43471532532093293
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.2078968270635908,
+        "within20": 0.2,
+        "p90": 0.2664869739405825
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7041267737916095
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.527303299343707
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7486115925761494,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 40,
+       "scale": 0.834976836209057,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 10
+      },
+      "area shrunk to the average": {
+       "weight": 0.25
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7551962315714154
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.040145544443612916,
+       1.4731567228329498
+      ],
+      "clean_peak_median": 0.19333734329039937
+     }
+    },
+    {
+     "world": 1205,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2971760741365217,
+        "within20": 0.3175,
+        "p90": 0.7162612483693611
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.2659703022753632,
+        "within20": 0.3627450980392157,
+        "p90": 0.7328042617134115
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.31071329373321,
+        "within20": 0.2804232804232804,
+        "p90": 0.6872892733339013
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.6255182062188576,
+        "within20": 0.0,
+        "p90": 0.860634791770379
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.29629743107541295,
+        "within20": 0.3275,
+        "p90": 1.078829044764206
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.40648577404468345,
+        "within20": 0.25,
+        "p90": 20.97083777208106
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.22301068776417265,
+        "within20": 0.42328042328042326,
+        "p90": 0.5724181573884604
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.2602566374656683,
+        "within20": 0.0,
+        "p90": 0.34808851079824865
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.27477539456236344,
+        "within20": 0.345,
+        "p90": 1.2093578039591517
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.4505728292351616,
+        "within20": 0.23529411764705882,
+        "p90": 20.84067714299905
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.19295188119863527,
+        "within20": 0.43915343915343913,
+        "p90": 0.6013490064878977
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.05253197508499774,
+        "within20": 1.0,
+        "p90": 0.12604073157471732
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2571852167040447,
+        "within20": 0.37,
+        "p90": 0.8153485986482153
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.39199866287811314,
+        "within20": 0.2647058823529412,
+        "p90": 1.113789748989097
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.19349648632000882,
+        "within20": 0.4708994708994709,
+        "p90": 0.5047241465685135
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.05479425453638109,
+        "within20": 0.7142857142857143,
+        "p90": 0.23318279852315654
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.5265894277636762,
+        "within20": 0.03,
+        "p90": 20.77374403966772
+       },
+       "below 4": {
+        "n": 204,
+        "median": 1.9317384690431234,
+        "within20": 0.029411764705882353,
+        "p90": 20.903212962626103
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 1.20420275133705,
+        "within20": 0.031746031746031744,
+        "p90": 2.220229239822511
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.9265075067890969,
+        "within20": 0.0,
+        "p90": 1.1329881301522686
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.29488387253835224,
+        "within20": 0.3275,
+        "p90": 0.6922224656463392
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.26105800746496755,
+        "within20": 0.38235294117647056,
+        "p90": 0.6967049588656078
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.3835649621865169,
+        "within20": 0.25925925925925924,
+        "p90": 0.6918999563632413
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.1768969042221582,
+        "within20": 0.5714285714285714,
+        "p90": 0.40625684031004755
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2598177727333486,
+        "within20": 0.355,
+        "p90": 0.976306400379627
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.38821423061938964,
+        "within20": 0.2647058823529412,
+        "p90": 18.76643354677288
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.20411168475266983,
+        "within20": 0.4444444444444444,
+        "p90": 0.5570008409350801
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.14690134960351076,
+        "within20": 0.5714285714285714,
+        "p90": 0.21226860777249454
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5488483142669103,
+        "within20": 0.16,
+        "p90": 1.0403379148418963
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.3984008223585498,
+        "within20": 0.23039215686274508,
+        "p90": 0.9735554255653251
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.6881497873889488,
+        "within20": 0.08994708994708994,
+        "p90": 1.0949841524303319
+       },
+       "above 20": {
+        "n": 7,
+        "median": 1.0281289741104485,
+        "within20": 0.0,
+        "p90": 1.186499928357459
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.223380151928676,
+        "within20": 0.41,
+        "p90": 0.719743870950039
+       },
+       "below 4": {
+        "n": 204,
+        "median": 0.3152232784963971,
+        "within20": 0.3137254901960784,
+        "p90": 1.0361592683816352
+       },
+       "4 to 20": {
+        "n": 189,
+        "median": 0.1735297942067815,
+        "within20": 0.5238095238095238,
+        "p90": 0.3976155406125325
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.28069836650230373,
+        "within20": 0.14285714285714285,
+        "p90": 0.2992843261014964
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7609299550945865
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5412826005776086
+      },
+      "shape lookup, right cell": {
+       "window_ms": 40,
+       "scale": -0.2706566918682838,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.31709215517784584,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 100
+      },
+      "area shrunk to the average": {
+       "weight": 0.1
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7894853788548533
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.040337610534076716,
+       1.2840698614562098
+      ],
+      "clean_peak_median": 0.19511224969453933
+     }
+    },
+    {
+     "world": 1206,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.34199982391579864,
+        "within20": 0.24,
+        "p90": 0.7299053075995721
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.2924413806554371,
+        "within20": 0.2777777777777778,
+        "p90": 0.7382327922547911
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.3546707150702795,
+        "within20": 0.2033898305084746,
+        "p90": 0.679202209723435
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.8078519511942166,
+        "within20": 0.0,
+        "p90": 0.8911804759187313
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.33126332759257515,
+        "within20": 0.295,
+        "p90": 1.3429764750626911
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.4893369220242827,
+        "within20": 0.19907407407407407,
+        "p90": 2.0491677758637157
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.21790018933341715,
+        "within20": 0.423728813559322,
+        "p90": 0.636957027454873
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.32609718684286193,
+        "within20": 0.0,
+        "p90": 0.4392828142566063
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.28024268635216165,
+        "within20": 0.365,
+        "p90": 0.9010693121156284
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.40100799493232,
+        "within20": 0.2824074074074074,
+        "p90": 1.201248329053532
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.19785240991826214,
+        "within20": 0.480225988700565,
+        "p90": 0.48733390496347395
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.2988148066655296,
+        "within20": 0.0,
+        "p90": 0.36061377413116635
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.25171757157711916,
+        "within20": 0.365,
+        "p90": 0.9279935765337369
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.4077707443148233,
+        "within20": 0.27314814814814814,
+        "p90": 1.245003177303484
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.19324278750094015,
+        "within20": 0.4632768361581921,
+        "p90": 0.47334497204471343
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.12823045886831608,
+        "within20": 0.7142857142857143,
+        "p90": 0.2212536476558456
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.4407599468462555,
+        "within20": 0.0325,
+        "p90": 20.73964079375948
+       },
+       "below 4": {
+        "n": 216,
+        "median": 2.1185441845403834,
+        "within20": 0.023148148148148147,
+        "p90": 20.86189107697129
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 1.2174627086703333,
+        "within20": 0.04519774011299435,
+        "p90": 2.137099882071964
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.9138631664290786,
+        "within20": 0.0,
+        "p90": 1.342881154414329
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.3462128607884527,
+        "within20": 0.3,
+        "p90": 0.6961833440390929
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.34464247130401393,
+        "within20": 0.3148148148148148,
+        "p90": 0.7699132479775295
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.3738918224389236,
+        "within20": 0.2768361581920904,
+        "p90": 0.6327151719127374
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.2526152424062871,
+        "within20": 0.42857142857142855,
+        "p90": 0.3295719550571779
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.3209438608943991,
+        "within20": 0.3325,
+        "p90": 1.0576930990497353
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.4280153861067264,
+        "within20": 0.24074074074074073,
+        "p90": 1.5296140249614218
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.2179913404004723,
+        "within20": 0.4180790960451977,
+        "p90": 0.5438336993871705
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.09219171430720596,
+        "within20": 1.0,
+        "p90": 0.15540635165445035
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5429754846891068,
+        "within20": 0.1475,
+        "p90": 1.0183724828903458
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.488946646318998,
+        "within20": 0.16203703703703703,
+        "p90": 0.9981103286514097
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.584726918160245,
+        "within20": 0.13559322033898305,
+        "p90": 1.017428447884024
+       },
+       "above 20": {
+        "n": 7,
+        "median": 1.0345763071690919,
+        "within20": 0.0,
+        "p90": 1.1148000591537555
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.2289379419594333,
+        "within20": 0.395,
+        "p90": 0.7653762018608976
+       },
+       "below 4": {
+        "n": 216,
+        "median": 0.31686273232229967,
+        "within20": 0.2824074074074074,
+        "p90": 1.1059433301800832
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.1643779322895793,
+        "within20": 0.5480225988700564,
+        "p90": 0.40086608224322834
+       },
+       "above 20": {
+        "n": 7,
+        "median": 0.27811392895453446,
+        "within20": 0.0,
+        "p90": 0.33342527003836064
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7605929853866971
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5316664858060989
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7741528614245055,
+       "k": 15
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.3567844505028006,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 20
+      },
+      "area shrunk to the average": {
+       "weight": 0.2
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.766989841127572
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03958040133024874,
+       1.6105894305338488
+      ],
+      "clean_peak_median": 0.18792525478595612
+     }
+    },
+    {
+     "world": 1207,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3537536544334381,
+        "within20": 0.245,
+        "p90": 0.7312160562450682
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.3455205440062481,
+        "within20": 0.26146788990825687,
+        "p90": 0.7475958835182474
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.359686087769445,
+        "within20": 0.23163841807909605,
+        "p90": 0.7029870232562454
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.6233309977856947,
+        "within20": 0.0,
+        "p90": 0.6850998598788303
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.32762920331097356,
+        "within20": 0.265,
+        "p90": 1.5435544432971093
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.5394012817661831,
+        "within20": 0.2018348623853211,
+        "p90": 21.164519890893718
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.24563651044448687,
+        "within20": 0.3389830508474576,
+        "p90": 0.5707934666685875
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.2468979080282505,
+        "within20": 0.4,
+        "p90": 0.3925485993118995
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2898715286592015,
+        "within20": 0.32,
+        "p90": 0.9430836273245002
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.447756040397703,
+        "within20": 0.22935779816513763,
+        "p90": 1.3558453298901032
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.2168985818884801,
+        "within20": 0.4293785310734463,
+        "p90": 0.46264666898385964
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.22490495281770784,
+        "within20": 0.4,
+        "p90": 0.30716141931355107
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.28817997399261386,
+        "within20": 0.325,
+        "p90": 1.0065105641051504
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.4833717333212295,
+        "within20": 0.1834862385321101,
+        "p90": 1.3211501401157881
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.18560427009822833,
+        "within20": 0.4915254237288136,
+        "p90": 0.47283228698545365
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.06708521043733695,
+        "within20": 0.6,
+        "p90": 0.2618624715418726
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.581853416460283,
+        "within20": 0.0275,
+        "p90": 20.64278579131558
+       },
+       "below 4": {
+        "n": 218,
+        "median": 2.0747666042075155,
+        "within20": 0.013761467889908258,
+        "p90": 20.758497128744377
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 1.1915959552230313,
+        "within20": 0.04519774011299435,
+        "p90": 2.1319322571289825
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.674707188707032,
+        "within20": 0.0,
+        "p90": 1.2527868773724506
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.43256708915302644,
+        "within20": 0.2275,
+        "p90": 0.8402128617230642
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.3970350728620282,
+        "within20": 0.2706422018348624,
+        "p90": 0.9074566789830922
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.44810167894268105,
+        "within20": 0.1807909604519774,
+        "p90": 0.7501387730407753
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.47661889508141675,
+        "within20": 0.0,
+        "p90": 0.5150079110386995
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.31974719118915473,
+        "within20": 0.33,
+        "p90": 1.3492440332603284
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.4861961024776926,
+        "within20": 0.21559633027522937,
+        "p90": 17.852468767718978
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.21139978677243665,
+        "within20": 0.4576271186440678,
+        "p90": 0.5475719942601017
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.09524593887080357,
+        "within20": 0.8,
+        "p90": 0.17728243014960404
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.6051077808422889,
+        "within20": 0.12,
+        "p90": 1.0388843194375617
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.5707719124867752,
+        "within20": 0.1651376146788991,
+        "p90": 1.0625730086756913
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.6107131623863649,
+        "within20": 0.06779661016949153,
+        "p90": 0.9520597738388301
+       },
+       "above 20": {
+        "n": 5,
+        "median": 1.0433520718199656,
+        "within20": 0.0,
+        "p90": 1.0785353573616445
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.25427914229202564,
+        "within20": 0.3975,
+        "p90": 0.7788898290107957
+       },
+       "below 4": {
+        "n": 218,
+        "median": 0.44850989584425704,
+        "within20": 0.24770642201834864,
+        "p90": 1.2576678297534252
+       },
+       "4 to 20": {
+        "n": 177,
+        "median": 0.16236916674866197,
+        "within20": 0.5819209039548022,
+        "p90": 0.4102216163333028
+       },
+       "above 20": {
+        "n": 5,
+        "median": 0.24691464632498672,
+        "within20": 0.4,
+        "p90": 0.2844801717912298
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.780165104277053
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5863809305840846
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7732605196250046,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.352361077989674,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7836865577449377
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03938932778566384,
+       1.1878722945435238
+      ],
+      "clean_peak_median": 0.1827735147009766
+     }
+    },
+    {
+     "world": 1208,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.32953865636478263,
+        "within20": 0.2425,
+        "p90": 0.7717451251118741
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.2893632356838225,
+        "within20": 0.2946859903381642,
+        "p90": 0.7325173441752377
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.367057212363197,
+        "within20": 0.1956521739130435,
+        "p90": 0.7514688713589392
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.8565084960938458,
+        "within20": 0.0,
+        "p90": 0.8960620344292198
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.32254974919432344,
+        "within20": 0.285,
+        "p90": 1.320856651291525
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.48362653650312426,
+        "within20": 0.21739130434782608,
+        "p90": 3.30967779981406
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.26073264859376843,
+        "within20": 0.358695652173913,
+        "p90": 0.5438335049826599
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.3508422998503695,
+        "within20": 0.3333333333333333,
+        "p90": 0.4382352093504432
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.30342828037245884,
+        "within20": 0.325,
+        "p90": 0.9320312606226251
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.43354367181052567,
+        "within20": 0.2608695652173913,
+        "p90": 1.3298474986964437
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.2196729079162112,
+        "within20": 0.4076086956521739,
+        "p90": 0.48297473585452855
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.29435998072711467,
+        "within20": 0.1111111111111111,
+        "p90": 0.3649411191274507
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.26898046294943434,
+        "within20": 0.3775,
+        "p90": 0.9379234579188653
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.41757094920641435,
+        "within20": 0.25120772946859904,
+        "p90": 1.3641779158339566
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.18963435679485752,
+        "within20": 0.4891304347826087,
+        "p90": 0.5142596290001795
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.06878298821474838,
+        "within20": 1.0,
+        "p90": 0.11341564252585279
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.4872006713757533,
+        "within20": 0.0325,
+        "p90": 20.54309722697991
+       },
+       "below 4": {
+        "n": 207,
+        "median": 2.068088084856459,
+        "within20": 0.01932367149758454,
+        "p90": 20.728856496667127
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 1.1980978724287774,
+        "within20": 0.04891304347826087,
+        "p90": 2.0955172001823437
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.9560449267169435,
+        "within20": 0.0,
+        "p90": 1.234380643193452
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.31366669807856007,
+        "within20": 0.2925,
+        "p90": 0.6771884072545197
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.2880460995459915,
+        "within20": 0.2995169082125604,
+        "p90": 0.7230524017950223
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.3543796913996806,
+        "within20": 0.29347826086956524,
+        "p90": 0.6301652566532149
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.39043569789637145,
+        "within20": 0.1111111111111111,
+        "p90": 0.42922443659459825
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.28950398803931443,
+        "within20": 0.335,
+        "p90": 1.0931892571876252
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.45118388756739236,
+        "within20": 0.2560386473429952,
+        "p90": 2.6887016617059425
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.21706342538865342,
+        "within20": 0.4076086956521739,
+        "p90": 0.5147172853807047
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.1419658715055534,
+        "within20": 0.6666666666666666,
+        "p90": 0.24032683226273735
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.622055293894759,
+        "within20": 0.1275,
+        "p90": 1.0324852616024076
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.5474431127069002,
+        "within20": 0.178743961352657,
+        "p90": 0.9708962532032888
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.6447270575218615,
+        "within20": 0.07608695652173914,
+        "p90": 1.051884278186608
+       },
+       "above 20": {
+        "n": 9,
+        "median": 1.0551655727461373,
+        "within20": 0.0,
+        "p90": 1.144539961010776
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.2684104570891117,
+        "within20": 0.3525,
+        "p90": 0.7560845306090311
+       },
+       "below 4": {
+        "n": 207,
+        "median": 0.3860560832402884,
+        "within20": 0.2463768115942029,
+        "p90": 1.2772274460362494
+       },
+       "4 to 20": {
+        "n": 184,
+        "median": 0.1989680236189173,
+        "within20": 0.47282608695652173,
+        "p90": 0.3956631554858349
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.26844744193852277,
+        "within20": 0.3333333333333333,
+        "p90": 0.3412916624607477
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7726618992455556
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5552466714385527
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7722236653165802,
+       "k": 45
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.30079712191017505,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 100
+      },
+      "area shrunk to the average": {
+       "weight": 0.15000000000000002
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7912392406685311
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.03893634083192087,
+       1.4309533523565892
+      ],
+      "clean_peak_median": 0.19600939332882172
+     }
+    },
+    {
+     "world": 1209,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3627557284786802,
+        "within20": 0.24,
+        "p90": 0.7488051135255193
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.33622057615187995,
+        "within20": 0.26732673267326734,
+        "p90": 0.7689274428405043
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.3740833494242528,
+        "within20": 0.2153846153846154,
+        "p90": 0.7140297430798795
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.5559025844617089,
+        "within20": 0.0,
+        "p90": 0.6447929818095307
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2781938457363542,
+        "within20": 0.335,
+        "p90": 1.1347844656135173
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.45357412567826216,
+        "within20": 0.22772277227722773,
+        "p90": 21.01606579892457
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.2046993638987038,
+        "within20": 0.4512820512820513,
+        "p90": 0.517442657485934
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.2904805838781077,
+        "within20": 0.0,
+        "p90": 0.3373298463016831
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2876761121986833,
+        "within20": 0.3425,
+        "p90": 0.8750176193557798
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.3799635162931849,
+        "within20": 0.24257425742574257,
+        "p90": 1.4541173485060768
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.2144005081052609,
+        "within20": 0.4461538461538462,
+        "p90": 0.5004592309099475
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.30650573926304325,
+        "within20": 0.3333333333333333,
+        "p90": 0.3715740600872369
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.3267708235753568,
+        "within20": 0.3475,
+        "p90": 0.915148980825087
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.47009804570926517,
+        "within20": 0.23267326732673269,
+        "p90": 1.4798686216327934
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.20198919916734548,
+        "within20": 0.46153846153846156,
+        "p90": 0.5277489458087657
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.15101726958472028,
+        "within20": 0.6666666666666666,
+        "p90": 0.3101083145131291
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.494027107412954,
+        "within20": 0.0425,
+        "p90": 20.505123595278164
+       },
+       "below 4": {
+        "n": 202,
+        "median": 2.135401164461819,
+        "within20": 0.0049504950495049506,
+        "p90": 20.69005185631667
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 1.1907257803309435,
+        "within20": 0.08205128205128205,
+        "p90": 1.942991947173581
+       },
+       "above 20": {
+        "n": 3,
+        "median": 1.1394771573097675,
+        "within20": 0.0,
+        "p90": 1.1980275630872124
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.3141806617554641,
+        "within20": 0.2925,
+        "p90": 0.6849527804242471
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.2872119232109336,
+        "within20": 0.3118811881188119,
+        "p90": 0.7206286585578002
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.34718660079570496,
+        "within20": 0.26666666666666666,
+        "p90": 0.6745906834587702
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.0959747412043761,
+        "within20": 0.6666666666666666,
+        "p90": 0.18739713102641317
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2946213869510519,
+        "within20": 0.325,
+        "p90": 0.9653243429078475
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.3962665847595268,
+        "within20": 0.25742574257425743,
+        "p90": 14.392819096415215
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.2545927861665924,
+        "within20": 0.38974358974358975,
+        "p90": 0.5396528142896962
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.09821052389265583,
+        "within20": 0.6666666666666666,
+        "p90": 0.17363057506858448
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.6025663365182421,
+        "within20": 0.1575,
+        "p90": 1.0195090299264296
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.49828631613545005,
+        "within20": 0.21287128712871287,
+        "p90": 1.0042874962526969
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.6410729973121176,
+        "within20": 0.10256410256410256,
+        "p90": 1.017486931242885
+       },
+       "above 20": {
+        "n": 3,
+        "median": 1.1224240181263823,
+        "within20": 0.0,
+        "p90": 1.1310010488759241
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.22109751211531026,
+        "within20": 0.4175,
+        "p90": 0.7727629260797902
+       },
+       "below 4": {
+        "n": 202,
+        "median": 0.3611763686848728,
+        "within20": 0.3118811881188119,
+        "p90": 1.4228704059737622
+       },
+       "4 to 20": {
+        "n": 195,
+        "median": 0.16294323432280722,
+        "within20": 0.5282051282051282,
+        "p90": 0.40763250269875406
+       },
+       "above 20": {
+        "n": 3,
+        "median": 0.24726244166891798,
+        "within20": 0.3333333333333333,
+        "p90": 0.28727688159810444
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7793309773410388
+      },
+      "area read at the soma": {
+       "window_ms": 40,
+       "scale": -0.5507842028365182
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.8032893946011019,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.34982290846676856,
+       "k": 45
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 10
+      },
+      "area shrunk to the average": {
+       "weight": 0.30000000000000004
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.7821587798961
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.04149848980853935,
+       1.1002303298339906
+      ],
+      "clean_peak_median": 0.19596101051328968
+     }
+    },
+    {
+     "world": 1210,
+     "scores": {
+      "peak read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.3366788811727446,
+        "within20": 0.2575,
+        "p90": 0.6971470437454943
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.3020012702636099,
+        "within20": 0.2766990291262136,
+        "p90": 0.6903873392209903
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.3512993445003554,
+        "within20": 0.24864864864864866,
+        "p90": 0.6712895330402788
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.5647724582050739,
+        "within20": 0.0,
+        "p90": 0.815744639493436
+       }
+      },
+      "area read at the soma": {
+       "all": {
+        "n": 400,
+        "median": 0.2926925842977188,
+        "within20": 0.325,
+        "p90": 0.7905966970251054
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.32634018798011377,
+        "within20": 0.3106796116504854,
+        "p90": 1.3806959373032441
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.2607026754704531,
+        "within20": 0.3567567567567568,
+        "p90": 0.604750904098982
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.4794516146634975,
+        "within20": 0.0,
+        "p90": 0.5493782293139147
+       }
+      },
+      "shape lookup, right cell": {
+       "all": {
+        "n": 400,
+        "median": 0.22133011266268698,
+        "within20": 0.4225,
+        "p90": 0.7502729064010082
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.3406189477517967,
+        "within20": 0.33980582524271846,
+        "p90": 1.3092314228798907
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.1708858956894641,
+        "within20": 0.5243243243243243,
+        "p90": 0.44350650745347475
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.2328275750074833,
+        "within20": 0.2222222222222222,
+        "p90": 0.2579180061794129
+       }
+      },
+      "shape lookup, wrong cell": {
+       "all": {
+        "n": 400,
+        "median": 0.2377243974196075,
+        "within20": 0.42,
+        "p90": 0.729311062525559
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.3529883203349429,
+        "within20": 0.3058252427184466,
+        "p90": 1.1868865381384932
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.1707358538610273,
+        "within20": 0.518918918918919,
+        "p90": 0.4539808875684057
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.09907220578734677,
+        "within20": 1.0,
+        "p90": 0.15292611472248757
+       }
+      },
+      "shape lookup, wrong cell, no scale": {
+       "all": {
+        "n": 400,
+        "median": 1.5559588466046839,
+        "within20": 0.025,
+        "p90": 20.81736647701166
+       },
+       "below 4": {
+        "n": 206,
+        "median": 1.9847808350023475,
+        "within20": 0.009708737864077669,
+        "p90": 21.014326322267475
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 1.2691414970488317,
+        "within20": 0.043243243243243246,
+        "p90": 2.138620415825905
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.7883191450787939,
+        "within20": 0.0,
+        "p90": 1.1425642818949588
+       }
+      },
+      "fitted readout": {
+       "all": {
+        "n": 400,
+        "median": 0.4025803283008744,
+        "within20": 0.2225,
+        "p90": 0.8289095810552469
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.3533079610861489,
+        "within20": 0.2766990291262136,
+        "p90": 0.852330650069963
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.45108811632920354,
+        "within20": 0.17297297297297298,
+        "p90": 0.8164038921426015
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.5165218340232482,
+        "within20": 0.0,
+        "p90": 0.6250802682613442
+       }
+      },
+      "area shrunk to the average": {
+       "all": {
+        "n": 400,
+        "median": 0.2662579218875314,
+        "within20": 0.3625,
+        "p90": 0.6926528590442957
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.31374208784490687,
+        "within20": 0.32038834951456313,
+        "p90": 0.9524472991817938
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.2359690946481372,
+        "within20": 0.3891891891891892,
+        "p90": 0.5180970215042301
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.10577620760934137,
+        "within20": 0.7777777777777778,
+        "p90": 0.19490691912344468
+       }
+      },
+      "the past average": {
+       "all": {
+        "n": 400,
+        "median": 0.5278092639812724,
+        "within20": 0.19,
+        "p90": 1.0376613624482547
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.4217373999997367,
+        "within20": 0.2087378640776699,
+        "p90": 0.906312979817919
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.693022681814611,
+        "within20": 0.1783783783783784,
+        "p90": 1.1276999212644498
+       },
+       "above 20": {
+        "n": 9,
+        "median": 1.0285882839918958,
+        "within20": 0.0,
+        "p90": 1.1503506267366317
+       }
+      },
+      "told the place (a limit)": {
+       "all": {
+        "n": 400,
+        "median": 0.19207007920549635,
+        "within20": 0.485,
+        "p90": 0.669441394764029
+       },
+       "below 4": {
+        "n": 206,
+        "median": 0.2765562508151729,
+        "within20": 0.4077669902912621,
+        "p90": 1.3088088310932395
+       },
+       "4 to 20": {
+        "n": 185,
+        "median": 0.14866621159597937,
+        "within20": 0.5837837837837838,
+        "p90": 0.3876890529370273
+       },
+       "above 20": {
+        "n": 9,
+        "median": 0.19462312276842342,
+        "within20": 0.2222222222222222,
+        "p90": 0.25240723386943226
+       }
+      }
+     },
+     "chosen": {
+      "peak read at the soma": {
+       "scale": -0.7050346967206766
+      },
+      "area read at the soma": {
+       "window_ms": 20,
+       "scale": -1.0416689733798643
+      },
+      "shape lookup, right cell": {
+       "window_ms": 20,
+       "scale": -0.7438986175345632,
+       "k": 5
+      },
+      "shape lookup, wrong cell": {
+       "window_ms": 20,
+       "scale": 0.3438981022273053,
+       "k": 15
+      },
+      "shape lookup, wrong cell, no scale": {
+       "k": 5,
+       "window_ms": 115
+      },
+      "fitted readout": {
+       "window_ms": 115
+      },
+      "area shrunk to the average": {
+       "weight": 0.25
+      },
+      "told the place (a limit)": {
+       "window_ms": 20,
+       "scale": -0.744697977935382
+      }
+     },
+     "info": {
+      "clean_peak_range": [
+       0.040927645473947706,
+       1.2930888131362097
+      ],
+      "clean_peak_median": 0.19364104914656385
+     }
+    }
+   ]
+  }
+ },
+ "cpu_s": 16.5625
+}

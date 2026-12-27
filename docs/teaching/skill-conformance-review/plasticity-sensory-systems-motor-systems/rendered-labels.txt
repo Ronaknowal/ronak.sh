@@ -1,3 +1,17 @@
+Schematic of the first row of the table. An electrode stimulates a sending cell; its axon ends on a receiving cell, where a second electrode records. During pairing the receiving cell fires just after the sending one, within 20 milliseconds. The response recorded in the receiving cell is compared before the pairing and 20 to 30 minutes after it: it is larger by 48.4 plus or minus 9.9 per cent. The setting is cells in a dish.
+stimulate
+record
+sending cell
+receiving cell
+what changed: this connection
+pairing
+sending
+receiving
+spikes within 20 ms
++48.4 ± 9.9%
+before
+20 to 30 min later
+
 Seven changes on one logarithmic time axis from 10 milliseconds to one month. a synapse: spikes within 20 ms, window of the cause, dish. that synapse, read 20–30 min on, lasted at least, dish. rabbit synapses: 30 min to 10 h, lasted, animal, anaesthetised. retina gain resets: 0.1–1 s, 2–17 s, happens within, species not named. salamander cells fade: 2.6–17 s, a time constant, animal retina. a person in a device: ~20 min, first seen by, person. a monkey's map: day 8 to day 19, stable after, animal.
 a synapse: spikes within 20 ms
 window of the cause · dish
@@ -21,18 +35,22 @@ stable after · animal
 1mo
 time, each step ten times longer
 
-A pathway drawn from left to right: skin or eye, nerve, brain, nerve, muscle. The first two form the sensing end, the last two the acting end. The sensing end asks a device for many channels, for a delay that the sense has partly spent already, and for a signal that keeps changing. The acting end asks for a slow, graded command into a muscle whose response moves.
+Schematic, not to scale. A pathway: receptors in the skin or eye send many sensory fibres to the brain and spinal cord; a motor neuron there sends its motor axon to a junction on the muscle fibres. A device can stand at the sensing end, beside the sensory fibres, or at the acting end, beside the motor axon. The sensing end asks for many channels, a delay partly spent, and a signal that changes. The acting end asks for a slow, graded command.
 skin, eye
-nerve
+many sensory fibres
 brain
-nerve
-muscle
-the sensing end
-the acting end
-sensing asks: many channels, a delay
-partly spent, a signal that changes
-acting asks: a slow, graded command
-into a muscle whose response moves
+motor neuron
+motor axon
+muscle fibres
+junction
+device
+device
+the sensing end asks:
+many channels,
+a delay partly spent,
+a signal that changes
+the acting end asks:
+a slow, graded command
 
 Two squares of one square centimetre each. The fingertip's square holds 241 dots and the palm's 58: the estimated number of touch-sensitive nerve fibres ending in each.
 fingertip
@@ -61,6 +79,62 @@ a figure caption · animal (rabbit)
 200
 250
 milliseconds after the event
+
+Schematic, no values. Two motor units: a small motor neuron whose axon branches to three muscle fibres scattered through the muscle, and a larger one whose axon branches to five others. Below, force against time: nothing, then a step when the small unit joins, then a larger step when the large unit joins, then a further rise when the same units are driven faster.
+unit 1
+small cell
+unit 2
+larger cell
+muscle fibres
+force
+unit 1
++ unit 2
+time →
+none
+
+Schematic, no values. Pulses at random times are given to the nerve of a cat's calf muscle; the force the muscle makes is a smooth curve that rises and falls slowly, without the sharp edges of the pulses.
+pulses at random times, to the nerve
+force of the muscle, smoothed
+time →
+
+Schematic of two ways to score one decoder. Off line: recorded muscle signals go into the decoder and its predicted finger positions are compared with recorded ones, giving a fit score. In the loop: a person's muscle signals go into the decoder, which drives a prosthetic hand; the person sees the hand and changes how they use their muscles; the score is how well postures are matched. Across 12 people the two scores showed no clear relation, p = 0.69.
+off line
+recorded
+decoder
+fit score
+in the loop
+person
+decoder
+hand
+sees the hand, adapts
+match score
+the two scores: p = 0.69, 12 people
+
+Two findings. Above, a timeline of a monkey's cursor control, no values: with the learned decoder, performance stable after day 8; a newly trained decoder swapped in, performance drops; the old decoder put back, control resumes rapidly. Below, volunteers' reaches after the disturbance was taken away: the after-effect was 0.94 of the late learning in the first block, interval 0.88 to 1.00, and 0.85 in the second, 0.74 to 0.96.
+a decoder swapped (monkeys)
+learned
+new
+learned
+stable after day 8
+drops
+resumes
+amber: control; blue: decoder in use
+after the disturbance (people)
+late learning
+after, block 1
+after, block 2
+0.94 and 0.85 of late learning
+
+The keyboard toy as lengths. Three keys, each one key-width wide. The thumb aims off the key's centre by the user's correction u, lands the standing offset p away from where it aimed, and the device has moved its idea of the centre by w. The mismatch m is the distance from the device's centre to where the thumb lands, p minus u minus w. A letter is wrong when m is more than the tolerance, plus or minus 0.5 key-width. Drawn with p = 0.8, u = 0.35, w = 0.2, so m = 0.25.
+R
+T
+Y
+aim shift u
+offset p
+device shift w
+mismatch m
+tolerance ±0.5 key-width
+key centre
 
 One trial of the toy loop. The error e equals the standing offset p, minus the user's correction u, minus the device's correction w, plus noise. Both the user and the device see that same error. The user sets u to rho times u plus eta-u times e. The device sets w to w plus eta-w times e.
 one trial, one error
@@ -143,3 +217,15 @@ What a refit at the start of every day costs, in wrong letters above a top-up wi
 .150
 extra wrong letters a day
 block length (trials of 200)
+
+The policies over four days. Each day is 200 trials, and a block is 20 of them. The frozen device has one block with the device off on day 1 and nothing after. The refit on a schedule has a block with the device off at the start of every day. The top-up has the same daily block with the device left on. The detector refits, with the device off, whenever the mean of its recent errors passes a threshold, at any point in a day; drawn once, on day 3. The slow nudge has no block and moves the device a little on every trial.
+day 1
+day 2
+day 3
+day 4
+frozen
+refit
+top-up
+detector
+slow nudge
+a day: 200 trials; a block: 20

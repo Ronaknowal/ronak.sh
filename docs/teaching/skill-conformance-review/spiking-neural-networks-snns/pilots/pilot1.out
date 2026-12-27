@@ -1,0 +1,29 @@
+jit 0.5 vsize 3 win 2.0: hand limit 0.974
+jit 0.5 vsize 3 win 4.0: hand limit 0.946
+jit 0.5 vsize 3 win 6.0: hand limit 0.893
+jit 0.5 vsize 4 win 2.0: hand limit 0.999
+jit 0.5 vsize 4 win 4.0: hand limit 0.999
+jit 0.5 vsize 4 win 6.0: hand limit 0.995
+jit 1.0 vsize 3 win 2.0: hand limit 0.876
+jit 1.0 vsize 3 win 4.0: hand limit 0.940
+jit 1.0 vsize 3 win 6.0: hand limit 0.890
+jit 1.0 vsize 4 win 2.0: hand limit 0.962
+jit 1.0 vsize 4 win 4.0: hand limit 0.998
+jit 1.0 vsize 4 win 6.0: hand limit 0.995
+jit 2.0 vsize 3 win 2.0: hand limit 0.728
+jit 2.0 vsize 3 win 4.0: hand limit 0.826
+jit 2.0 vsize 3 win 6.0: hand limit 0.857
+jit 2.0 vsize 4 win 2.0: hand limit 0.843
+jit 2.0 vsize 4 win 4.0: hand limit 0.940
+jit 2.0 vsize 4 win 6.0: hand limit 0.983
+cpu 0.609375
+train cpu 7.359375
+(100, 9.028342769156325, 0.526)
+(200, 7.4082039907307395, 0.522)
+(300, 6.918845699046579, 0.512)
+(400, 8.431858877611173, 0.51)
+fixed hidden
+(100, 9.807803958957255, 0.512)
+(200, 8.80839581474162, 0.511)
+(300, 7.710771832854417, 0.509)
+(400, 10.152688695321455, 0.517)

@@ -1,0 +1,35 @@
+rest -65.000 mV
+
+T = 6.3 C
+  D    0.5 um  v   0.3973 m/s  v/sqrt(D) 0.56192  peak 37.9 mV
+  D    1.0 um  v   0.5619 m/s  v/sqrt(D) 0.56192  peak 37.9 mV
+  D    2.0 um  v   0.7947 m/s  v/sqrt(D) 0.56192  peak 37.9 mV
+  D   10.0 um  v   1.7770 m/s  v/sqrt(D) 0.56192  peak 37.9 mV
+  D  500.0 um  v  12.5650 m/s  v/sqrt(D) 0.56192  peak 37.9 mV
+
+T = 18.5 C
+  D    0.5 um  v   0.6012 m/s  v/sqrt(D) 0.85028  peak 25.0 mV
+  D    1.0 um  v   0.8503 m/s  v/sqrt(D) 0.85028  peak 25.0 mV
+  D    2.0 um  v   1.2025 m/s  v/sqrt(D) 0.85028  peak 25.0 mV
+  D   10.0 um  v   2.6888 m/s  v/sqrt(D) 0.85028  peak 25.0 mV
+  D  500.0 um  v  19.0128 m/s  v/sqrt(D) 0.85028  peak 25.0 mV
+
+grid and step at D = 500 um, 18.5 C
+  dx  500.9 um dt 0.01 ms  v 19.0128 m/s
+  dx  250.4 um dt 0.01 ms  v 19.0395 m/s
+  dx  125.2 um dt 0.01 ms  v 19.0457 m/s
+  dx  250.4 um dt 0.005 ms  v 19.1173 m/s
+  dx  250.4 um dt 0.0025 ms  v 19.1541 m/s
+
+temperature at D = 500 um (dt 0.0025, dx 250 um)
+  T   6.3  v   12.609 m/s  peak mid 38.0 mV
+  T  10.0  v   14.486 m/s  peak mid 35.4 mV
+  T  15.0  v   17.198 m/s  peak mid 30.4 mV
+  T  18.5  v   19.154 m/s  peak mid 25.4 mV
+  T  22.0  v   21.053 m/s  peak mid 19.0 mV
+  T  26.0  v   22.907 m/s  peak mid 9.3 mV
+  T  30.0  v   23.777 m/s  peak mid -3.6 mV
+  T  32.0  v   23.185 m/s  peak mid -12.2 mV
+  T  34.0  v      nan m/s  peak mid -64.4 mV
+  T  36.0  v      nan m/s  peak mid -65.0 mV
+cpu s 7.8

@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { ARMS, CurveFigure, LadderFigure, ms1, pct, PickFigure, RibbonFigure, RulerFigure, TotalFigure, TOTAL_ARMS } from '../../components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx';
+import { ARMS, CatchFigure, CurveFigure, FoldFigure, LadderFigure, MapKnowledgeFigure, ms1, MuscleLegFigure, pct, PickFigure, PullFigure, RatesFigure, RibbonFigure, RouteFigure, RulerFigure, ToleranceFigure, TotalFigure, TOTAL_ARMS, WayInTimingFigure, WayOutTimingFigure } from '../../components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx';
 import { DepthLab, LadderLab, LegLab } from '../../components/lesson-labs/neuroanat-reading-flow/NanatLabs.jsx';
 import { Table } from '../../components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx';
 import { bigWide, closedForm, curve, diffs, leg, legLog, ribbon, run, sites2, spans, total } from '../neuroanat-results.js';
@@ -71,6 +71,10 @@ export default {
 
 <Prose>where <M>{"g"}</M> is the acceleration of gravity, {choice.g} m/s², a standard value that is exact by definition. The formula holds for a ruler that starts from rest and is not slowed by the air; over these distances the air changes the answer by a fraction of a millimetre. After 100 ms the ruler has fallen {fallMm(100).toFixed(0)} mm, after 150 ms {fallMm(150).toFixed(0)} mm, after 200 ms {fallMm(200).toFixed(0)} mm [ours]. The longer it falls, the faster it goes, so late milliseconds take up more ruler than early ones.</Prose>
 
+<CatchFigure />
+
+<Prose>In the drawing the ruler hangs with its zero at the fingers, is let go, falls a distance d, and is caught at the example’s {choice.exampleMm} mm.</Prose>
+
 <RulerFigure />
 
 <Prose>At the example catch of {ex.toFixed(1)} ms the ruler is moving {R.rulerMmPerMs.toFixed(2)} mm in every millisecond. So one more millisecond of delay is {R.rulerMmPerMs.toFixed(2)} mm further down the ruler, and one millimetre of ruler is {R.msPerRulerMm.toFixed(2)} ms. Keep that rate; section 6 sets it beside the rate at which the body turns length into time.</Prose>
@@ -83,15 +87,27 @@ export default {
 
 <Prose>That diagram is correct, and it is how the literature is indexed. It carries no sizes, so it cannot say how long anything takes. For that we need two more words. A <strong>station</strong> is a place on the route where the arrival of a signal has been <em>timed</em>. A <strong>leg</strong> is the stretch between two stations. The stations with their times, in order, are <strong>the ladder</strong> of the route. <a href={opening}>Neural Engineering: From Biological Questions to Engineered Systems</a> used a chain of five places on the arm, each given a shock; a station is different, because nothing is done there except reading a clock.</Prose>
 
+<RouteFigure />
+
+<Prose>Follow the drawing in both directions. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.</Prose>
+
 <H3>{"The way in"}</H3>
 
 <Prose>[source] In one study, the control group of {wayIn.controls} healthy people (average height 170 cm) was given small electrical stimuli on the median nerve, one of the nerves of the arm, and the arrival was recorded at three stations: over the brachial plexus after {wayIn.plexus} ms, over the spinal cord in the neck after {wayIn.cord} ms, and over the sensory cortex after {wayIn.cortex} ms. These are group averages. People differed at the last station with an SD of {wayIn.cortexSd} ms. The paper does not say where on the arm the stimulus was given, so we do not say it either. The study is about a disease; we use only its healthy controls.</Prose>
+
+<WayInTimingFigure />
+
+<Prose>In the drawing each recording site shows its deflection later the further up the route it sits: first the plexus, then the neck cord, then the sensory cortex.</Prose>
 
 <Prose>So the first leg of our ladder is “stimulus to sensory cortex, {wayIn.cortex} ms”. It is not quite the way in of the catch. The catch starts at the skin of the fingertip, and the stretch from there to wherever the stimulus was given is not timed by this source. Section 5 comes back to that gap.</Prose>
 
 <H3>{"The way out"}</H3>
 
 <Prose>[source] A second study timed the way out in {people} people, {heightRange[0]} to {heightRange[1]} cm tall and {ageRange[0]} to {ageRange[1]} years old. A magnetic pulse over the motor cortex makes a hand muscle twitch; the delay is the time from cortex to muscle. A second pulse, with the coil over the seventh vertebra of the neck where the roots leave the spine, gives the time from roots to muscle, and the difference is the time from cortex to roots. The authors fitted each time as a <a href={regression}>straight-line formula</a> in height, age and sex. For a person of {choice.height} cm and {choice.age} years, coded female, the formulas give {P.cortexToRoots.toFixed(2)} ms from motor cortex to roots and {P.rootsToMuscle.toFixed(2)} ms from roots to hand muscle [ours, from their coefficients].</Prose>
+
+<WayOutTimingFigure />
+
+<Prose>Both twitches in the drawing are read at the same hand muscle. A pulse at the neck starts the command nearer the muscle, so its twitch comes sooner; the gap between the two twitches is the leg from motor cortex to roots.</Prose>
 
 <Table caption={`The three timed legs of the catch, for a person of ${choice.height} cm and ${choice.age} years`} headings={['leg', 'time', 'SD between people', 'where the number comes from']} rows={[
   ['stimulus on the median nerve → sensory cortex', `${wayIn.cortex} ms`, `${wayIn.cortexSd} ms`, `[source] ${wayIn.controls} healthy controls`],
@@ -105,6 +121,10 @@ export default {
 <H2>{"3. The leg nobody timed for us, and what a catch leaves over"}</H2>
 
 <Prose>The ladder is not finished at the muscle. A muscle first shows an electrical signal and only then pulls, and the fingers then have to close. <strong>The time from a hand muscle’s electrical signal to its pull is not timed by any source we may use.</strong> We looked and found no value for a hand muscle. So on this page the fourth leg, the <strong>muscle leg</strong>, has no number. Where a number is needed we say which one we chose and mark it [choice].</Prose>
+
+<MuscleLegFigure />
+
+<Prose>In the drawing the electrical signal comes first and the pull follows; the dashed gap between them is the muscle leg.</Prose>
 
 <Prose>Whatever a catch takes beyond the legs in the ladder is the <strong>unaccounted part</strong>. It is not one thing, and it is not “the decision”. It may hold the receptor in the skin and the untimed stretch from fingertip to the first station; whatever happens in the brain between the arrival and the command, preparation of the movement included; the fingers closing the gap; and the error of reading the ruler. <a href={senses}>Plasticity, Sensory Systems & Motor Systems</a> takes up what a sense delivers and what a muscle needs.</Prose>
 
@@ -133,6 +153,10 @@ export default {
 <li><strong>The catch pulled towards the average.</strong> A single catch is partly luck, so a very slow catch is probably a somewhat slow person on a bad day. The remedy is to move the reading part of the way towards the group’s average. How far is learned from the past group: it is the slope of their second catch on their first, {T0.pull.toFixed(2)} at this setting.</li>
 <li><strong>The catch pulled towards the map’s value</strong> instead of the average, with the strengths learned the same way.</li>
 </ul>
+
+<PullFigure />
+
+<Prose>In the drawing the pulled reading keeps {T0.pull.toFixed(2)} of the gap between one catch and the past group’s average.</Prose>
 
 <TotalFigure />
 
@@ -170,6 +194,10 @@ export default {
 </ul>
 
 <Prose>The simulated cases, all [choice]. The group value of the muscle leg is drawn evenly from a range; the main range is 10 to 60 ms. A person’s own muscle leg lies around that value with an SD of {(100 * run.cv).toFixed(0)}% of it. A reading has an error with an SD of 2 ms. Ties are broken at random. <strong>The three nerve legs of the cases are drawn from the map, so for them the map is right by construction.</strong> The second table below makes it wrong on purpose.</Prose>
+
+<MapKnowledgeFigure />
+
+<Prose>The drawing shows what the map holds before any reading. The three nerve legs are short whiskers: the map knows each of them to about a millisecond. The muscle leg is a long dashed range. That is where one reading can change the answer.</Prose>
 
 <PickFigure />
 
@@ -222,13 +250,23 @@ export default {
 
 <Prose>[ours] Set it beside the ruler’s rate. The body needs {R.heightMmPerMs.toFixed(0)} mm of height for one millisecond. The ruler needs {R.rulerMmPerMs.toFixed(2)} mm. The two differ by a factor of {R.ratio.toFixed(0)}: one millimetre on the ruler is worth {R.cmHeightPerRulerMm.toFixed(1)} cm of person. Height is a stand-in for the length of the route, not the length itself; nobody in that study measured an arm. {R.slope.toFixed(3)} ms per centimetre is {R.usPerMmHeight.toFixed(1)} microseconds per millimetre of <em>body height</em>, and it must not be read as a time per millimetre of nerve. A signal at {choice.nerveSpeed[0]} to {choice.nerveSpeed[1]} metres per second [choice, speeds for illustration] takes {R.usPerMmNerve[1].toFixed(0)} to {R.usPerMmNerve[0].toFixed(0)} microseconds for one millimetre of nerve. <a href={cells}>Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier</a> explains what makes a fibre fast.</Prose>
 
+<RatesFigure />
+
+<Prose>In the drawing the two millimetres are set on one scale: the ruler’s is a sliver beside the body’s.</Prose>
+
 <Prose>To compare two kinds of precision, use one measure for both: the <strong>tolerance</strong>, the error that fills the room a question leaves. For timing, take as the room one SD of the cortex-to-muscle time between people of the same height, age and sex, {hand.cortexToMuscle[4]} ms. That table row has a slope of {hand.cortexToMuscle[2]} ms per centimetre, so an error in body height fills the room at {hand.cortexToMuscle[4]} ÷ {hand.cortexToMuscle[2]} = {(R.timingToleranceMm / 10).toFixed(1)} cm: <strong>{R.timingToleranceMm.toFixed(0)} mm</strong> [ours; the choice of room is ours].</Prose>
 
 <H3>{"A question that forgives less than half a millimetre"}</H3>
 
 <Prose>The outer sheet of the brain, the cortex, is a folded <strong>ribbon</strong> a few millimetres thick. Suppose a point should lie in the middle third of that ribbon, counted from the surface. <strong>This is geometry on chosen values, all [choice]: a ribbon {choice.ribbon} mm thick on average, with a spread of 0.7 mm from site to site, never under 1 mm or over 4.5 mm. No figure here is attributed to a paper, and nothing is said about any device, procedure or person.</strong> We had read values of this kind in one paper but could not read it a second time, so we print none as its finding, and we do not know whether such a spread is one between sites, between people or both.</Prose>
 
+<FoldFigure />
+
+<Prose>In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice].</Prose>
+
 <Prose>In a ribbon {choice.ribbon} mm thick the middle third is {(choice.ribbon / 3).toFixed(2)} mm wide, so a point aimed at its middle may be off by {R.ribbonTolerance.toFixed(2)} mm: half of the middle third’s width, which is {choice.ribbon} ÷ 6. That is the tolerance: <strong>{R.ribbonTolerance.toFixed(2)} mm of depth, against {R.timingToleranceMm.toFixed(0)} mm of body height for timing.</strong> Both rooms are our choices, so the two numbers show a difference of kind, not a measured ratio.</Prose>
+
+<ToleranceFigure />
 
 <RibbonFigure />
 

@@ -1,0 +1,7 @@
+   50 um:  5.573 m/s,    9.0 us per hop, nodes above -20 mV at once: median 43 (from 42 to 43)
+  100 um:  7.245 m/s,   13.8 us per hop, nodes above -20 mV at once: median 28 (from 27 to 28)
+  200 um:  8.901 m/s,   22.5 us per hop, nodes above -20 mV at once: median 17 (from 17 to 18)
+  329 um:  9.819 m/s,   33.5 us per hop, nodes above -20 mV at once: median 12 (from 11 to 12)
+  658 um: 10.356 m/s,   63.5 us per hop, nodes above -20 mV at once: median 6 (from 6 to 7)
+ 1316 um:  9.745 m/s,  135.0 us per hop, nodes above -20 mV at once: median 3 (from 2 to 3)
+processor time 2.2 s

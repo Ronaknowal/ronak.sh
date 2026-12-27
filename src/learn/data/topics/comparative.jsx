@@ -2,7 +2,7 @@ import { Prose, H2, H3 } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { ChainFigure, FanFigure, fanMedian, NeuronRulesFigure, OrganismFigure, TankFigure } from '../../components/lesson-labs/comparative-reading-flow/CompFigures.jsx';
+import { ChainFigure, DishBodyFigure, FanFigure, fanMedian, ModelsFigure, NeuronRulesFigure, OrganismFigure, ReflexLoopFigure, TankFigure } from '../../components/lesson-labs/comparative-reading-flow/CompFigures.jsx';
 import { BenchLab, ReflexLab } from '../../components/lesson-labs/comparative-reading-flow/CompLabs.jsx';
 import { Table } from '../../components/lesson-labs/comparative-reading-flow/CompShared.jsx';
 import { after, c1, delays, diffs, dish, dishFormula, floor, formula, lever, settings, shrink, shrinkScores, table } from '../comparative-results.js';
@@ -91,13 +91,19 @@ export default {
   ['zebrafish', '10 million', '++', '+++', '++', '“transparent in the embryonic and larval stages”'],
 ]} />
 
-<Prose>So the question decides the model. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can <em>ask</em>. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.</Prose>
+<ModelsFigure />
+
+<Prose>So the question decides the model, and the drawing pairs each one with its question. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can <em>ask</em>. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.</Prose>
 
 <Prose>Choosing a model is also an ethical choice. The United Kingdom’s national organisation for the 3Rs states three principles: <strong>replacement</strong>, “avoiding or replacing the use of animals”; <strong>reduction</strong>, “minimising the number of animals used”; and <strong>refinement</strong>, “minimising the pain, suffering, distress or lasting harm” [source: NC3Rs, the 3Rs page, read 27 December 2026, which also gives updated wordings]. A question that can be answered by measuring people, by tissue in a dish, or by fewer animals of a better-chosen species should be answered that way. The rules and their reasoning are the subject of <a href={responsible}>Responsible Animal, Human-Tissue and Preclinical Neural Research</a>; this page uses only the three words.</Prose>
 
 <H2>{"2. One reflex, many sizes: what is set by size"}</H2>
 
 <Prose>More and Donelan (2018) asked how the fastest reflex of a leg, the stretch reflex of a calf muscle, scales with body size across land mammals from shrews to elephants. They split it into six parts, from the stretch to the muscle’s peak force, and gave each part as <em>a</em> × <em>M</em><sup><em>b</em></sup> milliseconds, with <em>M</em> the body mass in kilograms [source: their Table 1, read on the page image]. Three parts they treated, in their word “preliminarily”, as the same at every size: sensing 0.6 ms, the synapse in the spinal cord 0.7 ms and the junction between nerve and muscle 0.9 ms. Three grow with size: nerve conduction 5.3 <em>M</em><sup>0.30</sup>, the muscle’s electromechanical delay 4.3 <em>M</em><sup>0.21</sup>, and force generation 17.6 <em>M</em><sup>0.20</sup>.</Prose>
+
+<ReflexLoopFigure />
+
+<Prose>Follow the numbers in the drawing: the stretch is sensed in the spindle (1), the signal runs up the sensory fibre (2), crosses one synapse in the spinal cord (3), runs back down the motor axon (2 again), crosses the junction (4), and the muscle takes time to start (5) and to build its force (6). The table under the loop gives each part at the two sizes of this lesson; parts 2, 5 and 6 are the ones that grow.</Prose>
 
 <Prose>Why does nerve conduction grow? The authors had found in a previous study that the speed of the fastest nerve fibres “remains nearly constant across the full size range” of land mammals, so the time grows with the length of the fibre, and a larger animal has longer legs [source: More and Donelan, 2018, on their 2010 work]. Speed in a fibre is set by its diameter and its myelin, the subject of <a href={cells}>Neural Cell Biology</a>. Summed, their rules give a shrew-sized mammal of 5 g a reflex of {d1(SHREW.total)} ms and an elephant-sized one of 5000 kg {d1(ELE.total)} ms [ours, on their table]; their own words are “just 10 ms” and “about 180 ms”.</Prose>
 
@@ -185,6 +191,10 @@ export default {
 <H2>{"6. Dish, animal, person: the preparation shift"}</H2>
 
 <Prose>Measuring people is not always possible, but human tissue is sometimes available: pieces of cortex removed in surgery can be kept alive in a dish for hours. Such tissue carries the person’s own departure from every animal rule, which no animal can. It brings another problem: a dish is not a body. Temperature, the missing blood supply and the cut itself can shift what is measured. Call that the <strong>preparation shift</strong>. Where the same quantity can be measured in an animal both in its body and in a dish, the animal’s shift can be subtracted from the human dish value.</Prose>
+
+<DishBodyFigure />
+
+<Prose>The second drawing puts the same four places on one scale: the mouse’s body and dish on the left, the person’s dish and the estimate made from it on the right, beside the person’s true value.</Prose>
 
 <ChainFigure />
 

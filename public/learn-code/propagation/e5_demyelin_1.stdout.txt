@@ -1,0 +1,7 @@
+329 um, load x1: conducts down to a share of 0.0075; with the two internodes before it at a third: 0.0055
+329 um, load x3: conducts down to a share of 0.0076; with the two internodes before it at a third: 0.0058
+329 um, load x10: conducts down to a share of 0.0087; with the two internodes before it at a third: 0.0066
+658 um, load x1: conducts down to a share of 0.0227; with the two internodes before it at a third: 0.0204
+658 um, load x3: conducts down to a share of 0.0233; with the two internodes before it at a third: 0.0212
+658 um, load x10: conducts down to a share of 0.0268; with the two internodes before it at a third: 0.0241
+processor time 56.9 s

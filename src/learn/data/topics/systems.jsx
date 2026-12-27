@@ -2,7 +2,7 @@ import { Prose, H2, H3 } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { CarFigure, caseOf, ChainFigure, d2, d3, e1, e2, e3, FrequencyFigure, OverFigure, pc, SpikeFigure, TiringFigure, worked } from '../../components/lesson-labs/systems-reading-flow/SysFigures.jsx';
+import { CarFigure, caseOf, ChainFigure, d2, d3, e1, e2, e3, FrequencyFigure, LoopFigure, OverFigure, PatchFigure, pc, SpikeFigure, TestsFigure, TireFigure, TiringFigure, WindowFigure, worked } from '../../components/lesson-labs/systems-reading-flow/SysFigures.jsx';
 import { BandLab, CarryLab, ConvolutionLab } from '../../components/lesson-labs/systems-reading-flow/SysLabs.jsx';
 import { Table } from '../../components/lesson-labs/systems-reading-flow/SysShared.jsx';
 import '../../components/lesson-labs/neural-lesson-elements.css';
@@ -92,6 +92,10 @@ const lessonDefinition = {
 <li><strong>The delay test.</strong> Give the same input later. Is the output the same, only later?</li>
 </ul>
 
+<TestsFigure />
+
+<Prose>The drawing shows each test as an input and the output it must give: twice the input, twice the output; two inputs, the sum of their outputs; the same input later, the same output later.</Prose>
+
 <Prose>The answer to one very brief event of size 1 is called the system’s <strong>impulse response</strong>, written <M>{"h(t)"}</M>; this page also calls it <strong>the response to one event</strong>, and other texts call it the kernel. Its first value belongs to the moment of the event, lag 0. A system is <strong>causal</strong> if <M>{"h"}</M> is zero before lag 0: nothing comes out before something goes in. Anything that runs while it records is causal. A program run afterwards on a stored recording need not be, and section 6 shows what that buys and costs.</Prose>
 
 <H2>{"3. An output built from shifted copies"}</H2>
@@ -138,6 +142,10 @@ const lessonDefinition = {
 </ul>
 <Prose>The last two together are called <strong>zero-phase</strong>. The difference between the first two is the phase alone.</Prose>
 
+<WindowFigure />
+
+<Prose>The drawing shows the difference in which samples each run may use. The causal run looks back from t only. The forward-backward run, having passed once each way, also looks ahead, and that is where an output before the spike comes from.</Prose>
+
 <SpikeFigure />
 
 <Table caption="One spike through the spike band, 300–6000 Hz, second order each edge, three ways [ours, simulation]" headings={['waveform (trough to peak)', 'causal: trough moved, depth kept', 'causal: rebound ÷ trough', 'same magnitude, no phase: trough moved, depth kept', 'forward-backward: trough moved, depth kept', 'forward-backward: before the spike', 'one-delay rule predicts']}
@@ -170,6 +178,10 @@ rows={[narrow, middle, broad].map((c, i) => [`${['narrow', 'middle', 'broad'][i]
 <Equation>{"I = g_e\\,(V - E_e)"}</Equation>
 <Prose>with current leaving the cell counted as positive. <M>{"E_e"}</M> is the channels’ <strong>reversal potential</strong>: the voltage at which this current is zero. For excitatory synapses a textbook puts it at about 0 mV [source: <em>Neuronal Dynamics</em>, section 3.1], far above the resting potential of about −65 mV [source: <em>Neuronal Dynamics</em>, section 1.2]. The quantity <M>{"V - E_e"}</M> is called the driving force; this page uses only its size, <M>{"E_e - V"}</M>, the distance still left to climb. Where the reversal potential comes from, and how several conductances share the membrane, is taught in <a href={membrane}>Membrane Biophysics: Ion Gradients, Reversal Potentials and Conductance</a>.</Prose>
 </div>
+
+<PatchFigure />
+
+<Prose>In the drawing the three branches stand side by side between outside and inside. With the synapse’s switch open, the leak alone holds the cell at −65 mV. Close it, and current flows in through the synaptic conductance, pushed by the distance still left to that branch’s battery at 0 mV. The bars underneath show that distance shrinking as the cell climbs.</Prose>
 
 <Prose>That one fact breaks the doubling test. The closer the voltage comes to <M>{"E_e"}</M>, the less current the same conductance pushes. Hold a conductance <M>{"g_e"}</M> constant beside the leak and the voltage settles where the two currents cancel. Write <M>{"E_L"}</M> for the resting potential (−65 mV, where the leak alone holds the cell), <M>{"g_L"}</M> for the leak’s conductance (nS), and <M>{"\\Delta E = E_e - E_L"}</M> = 65 mV for the distance from rest to the reversal potential and <M>{"\\Delta V"}</M> for how far the cell has moved above rest:</Prose>
 
@@ -225,6 +237,10 @@ rows={claimed.map(r => [`${r} Hz`, `${d2(R[r].dV.median)} mV`, d3(err(r, 'rest r
 
 <Prose>A second way a synapse breaks the rules. At many synapses a spike that comes soon after another releases less transmitter: the synapse tires and recovers. A textbook model writes the release probability <M>{"P_{\\text{rel}}"}</M> (as in <a href={signalling}>Neurons, Synapses & Neural Signaling</a>) as recovering towards its resting value with a time constant <M>{"\\tau_P"}</M> and losing a share at each spike, “the parameter f<sub>D</sub> with 0&lt;f<sub>D</sub>&lt;1 controls the amount of depression per spike” [source: <em>Neuronal Dynamics</em>, section 3.1, equation 3.8]. We write that share <M>{"\\varphi"}</M>, because <M>{"f"}</M> is a frequency here. The text’s figure uses <M>{"\\tau_P"}</M> = 500 ms for a depressing synapse [source: figure 3.3] and gives no value for the share; we try <M>{"\\varphi"}</M> = 0.2, 0.5 and 0.8 [choice]. In the five parts that <a href={plasticity}>Plasticity, Sensory Systems & Motor Systems</a> asks of every change: what changes is <M>{"P_{\\text{rel}}"}</M>; by how much is the share below; over what time and for how long, <M>{"\\tau_P"}</M>; in what preparation, none: it is a model.</Prose>
 
+<TireFigure />
+
+<Prose>In the drawing each spike takes a share of what the terminal is ready to release, and the gap to the next spike is too short to win it all back, so the answers shrink until loss and recovery balance.</Prose>
+
 <Prose>Run the three tests of section 2 on this synapse, with its answers passed through the membrane at rest. The delay test passes exactly: the largest gap between a train and the same train 137 ms later, shifted back, was {T3['0.5'].delay_gap_mV.toExponential(0)} mV, rounding error [ours]. Nothing in the model looks at a clock. The adding test fails: for two independent 10 Hz trains, the two answers added were {d3(T3['0.2'].sum_over_joint)}, {d3(T3['0.5'].sum_over_joint)} and {d3(T3['0.8'].sum_over_joint)} times the answer to both trains together, for <M>{"\\varphi"}</M> = 0.2, 0.5 and 0.8; a synapse that does not tire gave exactly {d3(T3['0.0'].sum_over_joint)} [ours]. So the tiring synapse is time-invariant but not linear. Its answer to a spike depends on the spikes before it: two spikes 50 ms apart give a second answer of <M>{"1 - \\varphi\\, e^{-\\Delta/\\tau_P}"}</M> of the first, {d3(P3['0.5']['50'])} at <M>{"\\varphi"}</M> = 0.5 [ours].</Prose>
 
 <Prose>For a random train at rate <M>{"R"}</M> (Hz) the average share works out to <M>{"1/(1 + \\varphi R \\tau_P)"}</M> [ours, derived: a random train finds the synapse, on average, in its average state]. So the response to the first spike over-predicts the train’s mean by the factor <M>{"1 + \\varphi R \\tau_P"}</M>: at 20 Hz that is {W.tiring['0.2'].overshoot_20Hz.toFixed(0)}, {W.tiring['0.5'].overshoot_20Hz.toFixed(0)} or {W.tiring['0.8'].overshoot_20Hz.toFixed(0)}, by the choice of <M>{"\\varphi"}</M>. The plain repair is one number: the first response times the average share at that rate.</Prose>
@@ -238,6 +254,10 @@ rows={claimed.map(r => [`${r} Hz`, `${d2(R[r].dV.median)} mV`, d3(err(r, 'rest r
 <H2>{"9. Stability, in one paragraph"}</H2>
 
 <Prose>A system is <strong>stable</strong> if its response to one event dies away: the sum of the sizes of <M>{"h"}</M> is finite. A loop that feeds back a share <M>{"a"}</M> of its output at each pass has the response <M>{"1, a, a^2, \\ldots"}</M>, which sums to <M>{"1/(1-a)"}</M> when <M>{"|a| < 1"}</M> and grows without end otherwise. <a href={plasticity}>Plasticity, Sensory Systems & Motor Systems</a> meets the same arithmetic in a person and a device that both correct the same error: their two rates add, and the pair settles only while the sum stays below 2, which is the condition <M>{"|a| < 1"}</M> for that loop’s share <M>{"a"}</M> = 1 − (sum of rates). A device that is stable on the bench can be unstable against a person.</Prose>
+
+<LoopFigure />
+
+<Prose>In the drawing each pass round the loop multiplies by <M>{"a"}</M>: the response is the row of bars 1, <M>{"a"}</M>, <M>{"a^2"}</M>, …, which dies away only while <M>{"a"}</M> is smaller than 1 in size.</Prose>
 
 <H2>{"What held and what did not"}</H2>
 

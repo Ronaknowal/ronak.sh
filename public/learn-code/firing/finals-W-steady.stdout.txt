@@ -1,0 +1,3 @@
+interneuron (Wang-Buzsaki), steady: rest -64.018 mV, slope conductance 0.0674 mS/cm2, noise 0.0000 uA/cm2
+  integrator fitted: g_L 0.0291, theta -58.05, V_reset -72.45, t_ref 2.653; on a bound: [False, False, False, False]
+  saved finals-W-steady.json; processor time 88.4 s

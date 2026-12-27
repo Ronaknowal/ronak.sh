@@ -1,0 +1,26 @@
+tau_syn 2.0 ms: weight 6.729 mV/ms per spike; output spikes against spread (ms): [[0, 1], [1, 1], [2, 1], [4, 1], [6, 1], [8, 1], [10, 1], [12, 0], [16, 0], [20, 0]]
+tau_syn 5.0 ms: weight 3.600 mV/ms per spike; output spikes against spread (ms): [[0, 1], [1, 1], [2, 1], [4, 1], [6, 1], [8, 1], [10, 1], [12, 1], [16, 0], [20, 0]]
+tau_syn 20.0 ms: weight 1.800 mV/ms per spike; output spikes against spread (ms): [[0, 2], [1, 2], [2, 2], [4, 2], [6, 2], [8, 1], [10, 1], [12, 1], [16, 1], [20, 1]]
+PSP, tau_syn 5 ms, tau_m 10 ms, weight 1 mV/ms: peak 2.5000 mV at 6.931 ms (formula); simulation at 0.1 ms differs from the formula by at most 9.85e-02 mV
+tau_m 5.0 ms, I_syn 5.0 mV/ms: formula 124.267 Hz, simulated at dt 1 ms 111.111 Hz, tick rule allows 110.532 to 124.267 Hz
+tau_m 5.0 ms, I_syn 6.0 mV/ms: formula 182.048 Hz, simulated at dt 1 ms 166.667 Hz, tick rule allows 154.011 to 182.048 Hz
+tau_m 5.0 ms, I_syn 8.0 mV/ms: formula 288.539 Hz, simulated at dt 1 ms 250.000 Hz, tick rule allows 223.927 to 288.539 Hz
+tau_m 5.0 ms, I_syn 12.0 mV/ms: formula 493.261 Hz, simulated at dt 1 ms 333.333 Hz, tick rule allows 330.325 to 493.261 Hz
+tau_m 10.0 ms, I_syn 5.0 mV/ms: formula 195.762 Hz, simulated at dt 1 ms 166.667 Hz, tick rule allows 163.713 to 195.762 Hz
+tau_m 10.0 ms, I_syn 6.0 mV/ms: formula 246.630 Hz, simulated at dt 1 ms 200.000 Hz, tick rule allows 197.838 to 246.630 Hz
+tau_m 10.0 ms, I_syn 8.0 mV/ms: formula 347.606 Hz, simulated at dt 1 ms 333.333 Hz, tick rule allows 257.943 to 347.606 Hz
+tau_m 10.0 ms, I_syn 12.0 mV/ms: formula 548.481 Hz, simulated at dt 1 ms 500.000 Hz, tick rule allows 354.206 to 548.481 Hz
+input 0.3 per step, 10 steps, reset by subtraction: rate 0.3000 exactly, 0.2000 in floating point (ReLU 0.3)
+input 0.3 per step, 10 steps, reset to rest: rate 0.2000 exactly, 0.2000 in floating point (ReLU 0.3)
+input 0.3 per step, 100 steps, reset by subtraction: rate 0.3000 exactly, 0.2900 in floating point (ReLU 0.3)
+input 0.3 per step, 100 steps, reset to rest: rate 0.2500 exactly, 0.2500 in floating point (ReLU 0.3)
+input 0.3 per step, 1000 steps, reset by subtraction: rate 0.3000 exactly, 0.2990 in floating point (ReLU 0.3)
+input 0.3 per step, 1000 steps, reset to rest: rate 0.2500 exactly, 0.2500 in floating point (ReLU 0.3)
+input 0.73 per step, 10 steps, reset by subtraction: rate 0.7000 exactly, 0.7000 in floating point (ReLU 0.73)
+input 0.73 per step, 10 steps, reset to rest: rate 0.5000 exactly, 0.5000 in floating point (ReLU 0.73)
+input 0.73 per step, 100 steps, reset by subtraction: rate 0.7300 exactly, 0.7200 in floating point (ReLU 0.73)
+input 0.73 per step, 100 steps, reset to rest: rate 0.5000 exactly, 0.5000 in floating point (ReLU 0.73)
+input 0.73 per step, 1000 steps, reset by subtraction: rate 0.7300 exactly, 0.7290 in floating point (ReLU 0.73)
+input 0.73 per step, 1000 steps, reset to rest: rate 0.5000 exactly, 0.5000 in floating point (ReLU 0.73)
+reflect: spikes per channel per 1 ms bin, channels 0-3, middle bins 40-60 ms vs edge bins 0-5 ms: class A 0.0198 vs 0.0197; class B 0.0201 vs 0.0201
+clip: spikes per channel per 1 ms bin, channels 0-3, middle bins 40-60 ms vs edge bins 0-5 ms: class A 0.0218 vs 0.0122; class B 0.0201 vs 0.0201

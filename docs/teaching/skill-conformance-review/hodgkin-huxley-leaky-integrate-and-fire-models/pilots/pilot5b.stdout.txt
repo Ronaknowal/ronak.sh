@@ -1,0 +1,6 @@
+S LIF free: g 0.268 th -42.59 vr -124.93 tref 7.70; fit rms 2.41; shunt rms [np.float64(7.9), np.float64(11.81), np.float64(27.5)]
+S LIF slope g0: g 1.167 th -58.58 vr -125.00 tref 9.34; fit rms 11.45; shunt rms [np.float64(18.63), np.float64(31.09), np.float64(53.19)]
+S LIF leak gL: g 0.300 th -45.00 vr -125.00 tref 7.87; fit rms 2.55; shunt rms [np.float64(9.21), np.float64(15.73), np.float64(33.96)]
+W LIF free: g 0.035 th -58.57 vr -73.45 tref 2.53; fit rms 0.34; shunt rms [np.float64(8.71), np.float64(18.19), np.float64(45.53)]
+W LIF slope g0: g 0.067 th -60.37 vr -80.19 tref 1.44; fit rms 1.54; shunt rms [np.float64(14.35), np.float64(30.25), np.float64(68.78)]
+W LIF leak gL: g 0.100 th -61.05 vr -89.68 tref 0.05; fit rms 2.76; shunt rms [np.float64(18.33), np.float64(38.24), np.float64(84.58)]

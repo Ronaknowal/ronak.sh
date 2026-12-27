@@ -1,0 +1,5 @@
+push 0.45 0.6 19.0 Gamma_E 1.152 linear -0.27 per mV after a push of {'0.1': -0.242, '0.25': -0.201, '0.5': -0.132, '1.0': 0.004}
+push 0.35 0.9 22.0 Gamma_E 0.862 linear 0.125 per mV after a push of {'0.1': 0.131, '0.25': 0.14, '0.5': 0.155, '1.0': 0.188}
+delay 0.0 ms: growth 2.7 per s, frequency 32.1 Hz
+delay 1.5 ms: growth 12.7 per s, frequency 24.8 Hz
+delay 3.0 ms: growth 13.6 per s, frequency 20.5 Hz

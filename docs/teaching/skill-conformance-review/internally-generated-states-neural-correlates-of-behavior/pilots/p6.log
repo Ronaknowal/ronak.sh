@@ -1,0 +1,9 @@
+c 0.3, rel 0.2: coef on z adjusted 0.245, unadjusted 0.302, share left 0.811, formula 0.815
+c 0.3, rel 0.5: coef on z adjusted 0.158, unadjusted 0.298, share left 0.529, formula 0.524
+c 0.3, rel 0.8: coef on z adjusted 0.066, unadjusted 0.302, share left 0.217, formula 0.216
+c 0.6, rel 0.2: coef on z adjusted 0.520, unadjusted 0.603, share left 0.864, formula 0.862
+c 0.6, rel 0.5: coef on z adjusted 0.366, unadjusted 0.601, share left 0.609, formula 0.610
+c 0.6, rel 0.8: coef on z adjusted 0.167, unadjusted 0.601, share left 0.279, formula 0.281
+tau 5: hand rule 0.384
+tau 20: hand rule 0.661
+tau 100: hand rule 0.845

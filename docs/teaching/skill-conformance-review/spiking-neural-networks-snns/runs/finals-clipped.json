@@ -1,0 +1,1 @@
+{"count reader": [0.4945], "linear bins": [0.6155], "MLP on bins": [0.776], "coincidence table": [0.941], "hand-wired limit": [0.9365], "SNN (surrogate)": [0.9365], "non-spiking twin": [0.9445], "cpu_s": 138.59375}

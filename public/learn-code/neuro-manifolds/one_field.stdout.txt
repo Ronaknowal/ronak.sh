@@ -1,0 +1,18 @@
+population matrix: rows = bins, columns = gauges: (1200, 12)
+first three bins of clicks:
+    2  0  2  1  0  0  0  0  0  0  0  0
+    1  1  0  0  0  0  0  0  1  0  1  0
+    2  0  0  0  0  0  0  0  0  0  1  0
+
+variance along each axis: 0.513 0.254 0.198 0.155 0.104 0.097 0.096 0.089 0.086 0.080 0.071 0.070
+same from scikit-learn's PCA: True
+cumulative share: 0.28 0.42 0.53 0.62 0.67 0.73 0.78 0.83 0.88 0.92 0.96 1.00
+80% rule keeps 8 axes; largest gap keeps 1
+participation ratio PR = (sum var)^2 / sum var^2 = 7.28
+shuffle line (95th percentile of slid copies): 0.288 0.233 0.207 0.184 0.170 ...
+shuffle line keeps 2 axes
+
+first held-out bin on axes 1 and 2: [1.244 0.388]
+held-out input error by kept count 0..12:
+   0.139 0.103 0.084 0.066 0.055 0.048 0.041 0.033 0.025 0.019 0.012 0.006 0.000
+never rises: True

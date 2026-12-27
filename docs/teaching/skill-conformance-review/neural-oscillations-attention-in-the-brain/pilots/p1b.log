@@ -1,0 +1,8 @@
+I_E 0.8 tau_I x1.0: peak f 24 24 23 Hz; envCV 0.213 0.203 0.199
+I_E 0.8 tau_I x1.5: peak f 20 20 20 Hz; envCV 0.142 0.141 0.128
+I_E 1.05 tau_I x1.0: peak f 42 43 44 Hz; envCV 0.486 0.475 0.478
+I_E 1.05 tau_I x1.5: peak f 28 28 28 Hz; envCV 0.081 0.129 0.105
+
+real	2m28.921s
+user	0m0.410s
+sys	0m0.553s

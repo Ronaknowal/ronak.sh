@@ -145,3 +145,49 @@ Minor (seen, not blocking): the staircase readout prints "70.7 % correct" and "5
 - Scan of the rendered text and drawing labels for a letter_letter pattern outside code blocks: the only hits are programme file names in code headers (one_taster.py, finals_a.py, …); nothing else.
 - Staircase lab readout: "50% “salty”", "70.7% correct", "79.4% correct" without a space before %, as on the page (psychophysics-model.js).
 - Rebuilt on port 7715; check_page.mjs at 390/32 and 1280/16 (with the closing table looked at in both) and a 390/32 text render: clean opening state, 226 lab states with no new fault, no console error. check_claims.py 65 of 65; npm run check:content passed; ledger-row-proposal.json re-hashed; rendered-page.txt and rendered-labels.txt replaced. Nothing else changed.
+
+## Diagrams added (27 December 2026)
+
+Owner's request for drawings of what the lesson explains (visual audit, section 11, and the rule "Draw everything the topic explains"). All new figures are in `PsyFigures.jsx` and keep the page's colours (blue the salted spoon, neutral the blank one, amber her line, salmon a bias or a false claim); boxes are drawn as paths so their labels can sit inside them under the page's layout check. Each has an accessible description, a caption that says what to notice and a walk-through or lead in `psychophysics.jsx`; no number, claim, source mark, link, result, practice or code output changed. The opening paragraph of section 4 and the paragraph on her six sureness steps in section 3 were split to place the drawings.
+
+- **ChainFigure** (audit 11.2), section 1 after the paragraph that begins "Start with the biology": the taster as a chain from top to bottom, a spoon, the tongue and nerve adding a wobble, a sensation drawn from one of two spreads, her line, her answer; the key says where d′ and c live.
+- **StepsFigure** (extra), section 3 after the description of her six sureness steps: the two week-one spreads with her five cuts (her line at 1.0 and 0.5 and 1 widths either side) and the six steps numbered from "sure not salty" to "sure salty".
+- **TimelinesFigure, soup** (audit 11.1), section 4 after "There is no “yes” to be willing about.": yes/no (one spoon, salted or blank → salty? → yes or no) and two spoons (spoon 1, spoon 2, order by coin → which saltier? → 1 or 2), with the salmon note where a lean to spoon 1 can enter.
+- **TimelinesFigure, designs** (audit 11.1, second half), section 10 after the monkey paragraph, with a one-line lead: the rats' yes/no task (stimulus or none → withdraw?) and the monkeys' two-interval task (interval 1, interval 2 → which?) on the same templates.
+- Skipped: audit 11.3, the staircase rule (lower value). The staircase lab directly under section 7 already draws one run step by step with its rule and target level, so a static copy would only repeat it.
+
+Checks: built with `build-one-lesson.mjs`; every new figure looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font (one height corrected in StepsFigure before the checks). `check_page.mjs` at 390/32, 768/32, 1280/16, 390/16, 768/16 and 1280/32: opening state clean, 226 lab states each with no new fault, no console errors (one label of StepsFigure ran past the drawing at 390/32 and was shortened; 390/32 was rerun after the fix). rendered-page.txt and rendered-labels.txt replaced from a 390/32 text render of the final build. `check_claims.py`: 65 of 65 checks hold, including the practice-answer scan of the page source and the drawing folder.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built alone with `build-one-lesson.mjs` (port 7762), page read in order. ChainFigure, StepsFigure and both TimelinesFigures looked at in screenshots at 390/32, 768/32 and 1280/16; the staircase lab's opening state also looked at. `check_page.mjs` at those three sizes: opening state clean, 226 lab states with no new fault, no console errors. Freshly rendered 390/32 text and labels are identical to the folder's `rendered-page.txt` and `rendered-labels.txt`. `check_claims.py`: 65 of 65 hold. That checker reads the page source and the drawing folder, not rendered text; its practice-answer scan covers the new labels and captions. `git diff` of `psychophysics.jsx`: additions plus two paragraph splits; no number, source mark, link, result, practice or program output changed.
+
+Each figure checked:
+- ChainFigure: spoon → wobble → sensation from one of two spreads → her line → answer; the key puts d′ in the spreads' distance and c in the line.
+- StepsFigure: week one, μ = 1, line at 1.0 (c = +0.5 on the page), cuts at 0, 0.5, 1, 1.5, 2, six steps numbered from "sure not salty".
+- TimelinesFigure, soup: yes/no against two spoons, with the first-spoon lean in salmon.
+- TimelinesFigure, designs: Chandra's rats (yes/no, withdrawal) and Kim's monkeys (two intervals), as quoted on the page.
+
+Each is placed where its idea is first explained and has a walk-through.
+
+**The skipped audit item 11.3 (the staircase rule):** I agree with the skip. The staircase lab directly under section 7 draws one run trial by trial: right and wrong answers, the steps that follow them, the reversals, and the dotted level the rule aims at. Its readout states the target (70.7% for 1-up-2-down), and the equation p_correct = 0.5^(1/n) is printed just above it. A static copy would repeat the lab. Optional: a short label in the lab's key or prose ("one wrong: up; n right in a row: down") would make the rule readable from the drawing itself.
+
+**Verdict: ACCEPT.**
+
+Optional: ChainFigure's key says "her line: where it stands is c". The page defines c from the point halfway between the two means (line at c + μ/2). "Where it stands, measured from halfway between the spreads, is c" would match.
+
+## After the diagram review (27 December 2026, author)
+
+- **Staircase lab:** the drawing now carries the rule under its axis, "one wrong: up; n right: down", with n taken from the chosen rule (1, 2 or 3); its description says the same in words. Nothing else in the lab changed.
+- **ChainFigure key:** "her line: where it stands is c, her willingness, measured from the point halfway between the two spreads", as section 2 defines c.
+
+Checks: rebuilt; the lab and ChainFigure looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font. `check_page.mjs` at 390/32, 768/32 and 1280/16: opening state clean, 226 lab states with no new fault, no console errors. rendered-page.txt and rendered-labels.txt re-rendered at 390/32; `check_claims.py`: 65 of 65 checks hold (check_lab.mjs included).
+
+## Diagram recheck (27 December 2026, reviewer)
+
+Scope: the staircase lab's rule line and the ChainFigure key. Rebuilt alone (port 7762). The staircase lab and ChainFigure looked at at 390/32, 768/32 and 1280/16, and the lab's swept states (1-up-1-down and 1-up-3-down) looked at too. `check_page.mjs` at the three sizes: opening state clean, 226 lab states with no new fault, no console errors. Fresh 390/32 text and labels are identical to the folder's rendered files. `check_claims.py` (which reads source and the drawing folder, check_lab.mjs included): 65 of 65 hold.
+
+- Staircase lab: "one wrong: up; n right: down" under the axis. n follows the chosen rule (1, 2 or 3, seen in the swept states) and does not overlap the axis label.
+- ChainFigure key: c is now "measured from the point halfway between the two spreads", as section 2 defines it.
+
+No regressions found. **Verdict: ACCEPT.**

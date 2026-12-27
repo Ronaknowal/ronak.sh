@@ -1,0 +1,235 @@
+PASS hhlib.py equals the Hodgkin-Huxley lesson's copy byte for byte
+PASS hebbian-results.js is exactly what make_results.py builds from results.json
+PASS top eigenvalue of Q_x printed
+PASS top eigenvalue of C_x printed
+PASS plain Hebb direction bound (rounded down)
+PASS plain Hebb bound true unrounded
+PASS covariance rule count at .98
+PASS line L2 verdict on the page matches (failed)
+PASS line L1 passed as printed
+PASS line L3 passed as printed
+PASS line L4: all 12 at the top in 20 of 20
+PASS Oja centred count at .99
+PASS line L5 failed narrowly, as the closing table says
+PASS four at the top count (looser count)
+PASS altos won count
+PASS the 10 % count is labelled as chosen after the runs
+PASS line L6 printed as failed with the planned count (9)
+PASS looser L6 count printed as such (14)
+PASS closing table L6 row: planned count first
+PASS line L6 really failed
+PASS Oja ratio median
+PASS counted rule verdict at n=50 recomputed: not settled
+PASS interval printed at n=50
+PASS counted rule verdict at n=200 recomputed: better
+PASS interval printed at n=200
+PASS counted rule verdict at n=1000 recomputed: better
+PASS interval printed at n=1000
+PASS counted rule verdict at n=5000 recomputed: better
+PASS interval printed at n=5000
+PASS opening's "not settled at 50, better at 200, 1,000 and 5,000" matches the verdicts
+PASS opening states the counted-rule result
+PASS answer states the 50-bar verdict as not settled
+PASS readiness limits the claim to 200 bars and more
+PASS no "level" or "matched" claim at 50 bars
+PASS BCM selectivity median
+PASS line B1 passed
+PASS line B2 passed
+PASS line B3 printed as failed at 1
+PASS line B3 fails only at 1
+PASS imprint median
+PASS line S1 passed in 10 of 10
+PASS section range
+PASS line S2 passed
+PASS settled ratio printed
+PASS line S3 drift signs passed in 10 of 10
+PASS line S3 rate rule positive for echoes at bins of 20 ms and more
+PASS echo learning line printed as failed with count
+PASS echo learning line really failed
+PASS echo range printed from its lowest value
+PASS opening echo claim limited to the drift
+PASS no unconditional echo claim in the opening
+PASS time-step effect stated plainly
+PASS check run labelled as independent, program not shipped
+PASS data-provenance.md says the check program is not shipped
+PASS check-run rates 6.43 and 4.88 Hz differ by about a third
+PASS final drift runs' rate printed
+PASS numerical cause stated before the untested echo mechanism
+PASS singer rate range at the default window
+PASS lone voices described as driving the singer
+PASS lone voices' drift positive in 10 of 10
+PASS stdp.py: depression read before the pre trace rises, potentiation after: a same-step pair counts as pre before post
+PASS section 9 states the lag-0 convention
+PASS window lab: lag 0 gives +A₊ and its readout says so (shown only at lag 0)
+PASS correlogram sum for leaders printed
+PASS correlogram sum for leaders close to the drift counted over every pair (0.884 vs 0.929)
+PASS correlogram sum for echoes printed
+PASS correlogram sum for echoes close to the drift counted over every pair (-0.284 vs -0.242)
+PASS correlogram sum for alone printed
+PASS correlogram sum for alone close to the drift counted over every pair (0.131 vs 0.165)
+PASS line T1 passed
+PASS line T2 passed
+PASS nod count at 1 s
+PASS processor minutes printed
+PASS the 960 s mark passed by about 5 s (5.5 s), as the page says
+PASS budget overrun stated
+PASS data-provenance.md records the 140 s outside results.json and the 14 s timing job
+PASS cut order stated as not shown by file times
+PASS planned link marked: Biologically Plausible Learning Rules (planned)
+PASS planned link marked: Computational Models of Memory (planned)
+PASS planned link marked: Neuromorphic Computing (planned)
+PASS reader route (an opening note, outside the extracted text) includes sections 9 to 11 and names section 13
+PASS leak named by the eigenvalue of Q_x
+PASS no bare λ₁ for the leak
+PASS window shapes marked schematic
+PASS window shape drawn: ordered Hebbian (this page)
+PASS window shape drawn: anti-Hebbian (mormyrid lobe)
+PASS no bare η in drawing labels
+PASS practice answer 0.0065 is not in the body or drawing labels
+PASS practice answer 0.0043 is not in the body or drawing labels
+PASS practice answer 0.032 is not in the body or drawing labels
+PASS practice answer 1.105 is not in the body or drawing labels
+PASS practice answer 0.905 is not in the body or drawing labels
+PASS practice answer 86 runs is not in the body or drawing labels
+PASS practice answer 0.424 is not in the body or drawing labels
+PASS practice answer 0.45 is not in the body or drawing labels
+PASS practice answer +5 A₊ is not in the body or drawing labels
+PASS practice answer 1.031 is not in the body or drawing labels
+PASS practice answer 1.212 is not in the body or drawing labels
+PASS practice answer 1.453 is not in the body or drawing labels
+PASS practice answer 0.873 is not in the body or drawing labels
+PASS practice answer 0.920 is not in the body or drawing labels
+PASS practice answer 0.948 is not in the body or drawing labels
+PASS practice answer 0.646 is not in the body or drawing labels
+PASS practice answer 0.709 is not in the body or drawing labels
+PASS practice answer 0.6875 is not in the body or drawing labels
+PASS practice answer 0.5375 is not in the body or drawing labels
+PASS practice value 0.646 is not a state of the window lab
+PASS practice value 0.709 is not a state of the window lab
+PASS practice value 0.424 is not a state of the window lab
+PASS practice value 0.45 is not a state of the nod drawing
+PASS the page does not say "undefined"
+PASS the page does not say "NaN"
+PASS the page does not say "Infinity"
+PASS the page does not say "reviewer"
+PASS the page does not say "coordinator"
+PASS the page does not say "retained"
+PASS the page does not say "supplied"
+PASS the page does not say "fixture"
+PASS the page does not say "canonical"
+PASS the page does not say "AppData"
+PASS the page does not say "Users"
+PASS choir.py does not say "reviewer"
+PASS choir.py does not say "coordinator"
+PASS choir.py does not say "AppData"
+PASS choir.py does not say "C:/"
+PASS choir.py does not say "retained"
+PASS choir.py does not say "supplied"
+PASS choir.py does not say "fixture"
+PASS data-provenance.md does not say "reviewer"
+PASS data-provenance.md does not say "coordinator"
+PASS data-provenance.md does not say "AppData"
+PASS data-provenance.md does not say "C:/"
+PASS data-provenance.md does not say "retained"
+PASS data-provenance.md does not say "supplied"
+PASS data-provenance.md does not say "fixture"
+PASS e1_brakes.py does not say "reviewer"
+PASS e1_brakes.py does not say "coordinator"
+PASS e1_brakes.py does not say "AppData"
+PASS e1_brakes.py does not say "C:/"
+PASS e1_brakes.py does not say "retained"
+PASS e1_brakes.py does not say "supplied"
+PASS e1_brakes.py does not say "fixture"
+PASS e2_songs.py does not say "reviewer"
+PASS e2_songs.py does not say "coordinator"
+PASS e2_songs.py does not say "AppData"
+PASS e2_songs.py does not say "C:/"
+PASS e2_songs.py does not say "retained"
+PASS e2_songs.py does not say "supplied"
+PASS e2_songs.py does not say "fixture"
+PASS e3_timing.py does not say "reviewer"
+PASS e3_timing.py does not say "coordinator"
+PASS e3_timing.py does not say "AppData"
+PASS e3_timing.py does not say "C:/"
+PASS e3_timing.py does not say "retained"
+PASS e3_timing.py does not say "supplied"
+PASS e3_timing.py does not say "fixture"
+PASS e4_nod.py does not say "reviewer"
+PASS e4_nod.py does not say "coordinator"
+PASS e4_nod.py does not say "AppData"
+PASS e4_nod.py does not say "C:/"
+PASS e4_nod.py does not say "retained"
+PASS e4_nod.py does not say "supplied"
+PASS e4_nod.py does not say "fixture"
+PASS gather.py does not say "reviewer"
+PASS gather.py does not say "coordinator"
+PASS gather.py does not say "AppData"
+PASS gather.py does not say "C:/"
+PASS gather.py does not say "retained"
+PASS gather.py does not say "supplied"
+PASS gather.py does not say "fixture"
+PASS hebb_by_hand.py does not say "reviewer"
+PASS hebb_by_hand.py does not say "coordinator"
+PASS hebb_by_hand.py does not say "AppData"
+PASS hebb_by_hand.py does not say "C:/"
+PASS hebb_by_hand.py does not say "retained"
+PASS hebb_by_hand.py does not say "supplied"
+PASS hebb_by_hand.py does not say "fixture"
+PASS hebb_by_hand.stdout.txt does not say "reviewer"
+PASS hebb_by_hand.stdout.txt does not say "coordinator"
+PASS hebb_by_hand.stdout.txt does not say "AppData"
+PASS hebb_by_hand.stdout.txt does not say "C:/"
+PASS hebb_by_hand.stdout.txt does not say "retained"
+PASS hebb_by_hand.stdout.txt does not say "supplied"
+PASS hebb_by_hand.stdout.txt does not say "fixture"
+PASS hhlib.py does not say "reviewer"
+PASS hhlib.py does not say "coordinator"
+PASS hhlib.py does not say "AppData"
+PASS hhlib.py does not say "C:/"
+PASS hhlib.py does not say "retained"
+PASS hhlib.py does not say "supplied"
+PASS hhlib.py does not say "fixture"
+PASS library_route.py does not say "reviewer"
+PASS library_route.py does not say "coordinator"
+PASS library_route.py does not say "AppData"
+PASS library_route.py does not say "C:/"
+PASS library_route.py does not say "retained"
+PASS library_route.py does not say "supplied"
+PASS library_route.py does not say "fixture"
+PASS library_route.stdout.txt does not say "reviewer"
+PASS library_route.stdout.txt does not say "coordinator"
+PASS library_route.stdout.txt does not say "AppData"
+PASS library_route.stdout.txt does not say "C:/"
+PASS library_route.stdout.txt does not say "retained"
+PASS library_route.stdout.txt does not say "supplied"
+PASS library_route.stdout.txt does not say "fixture"
+PASS README.md does not say "reviewer"
+PASS README.md does not say "coordinator"
+PASS README.md does not say "AppData"
+PASS README.md does not say "C:/"
+PASS README.md does not say "retained"
+PASS README.md does not say "supplied"
+PASS README.md does not say "fixture"
+PASS rules.py does not say "reviewer"
+PASS rules.py does not say "coordinator"
+PASS rules.py does not say "AppData"
+PASS rules.py does not say "C:/"
+PASS rules.py does not say "retained"
+PASS rules.py does not say "supplied"
+PASS rules.py does not say "fixture"
+PASS runs.stdout.txt does not say "reviewer"
+PASS runs.stdout.txt does not say "coordinator"
+PASS runs.stdout.txt does not say "AppData"
+PASS runs.stdout.txt does not say "C:/"
+PASS runs.stdout.txt does not say "retained"
+PASS runs.stdout.txt does not say "supplied"
+PASS runs.stdout.txt does not say "fixture"
+PASS stdp.py does not say "reviewer"
+PASS stdp.py does not say "coordinator"
+PASS stdp.py does not say "AppData"
+PASS stdp.py does not say "C:/"
+PASS stdp.py does not say "retained"
+PASS stdp.py does not say "supplied"
+PASS stdp.py does not say "fixture"
+
+all checks passed

@@ -1,5 +1,5 @@
 import { Canvas, C, etaSub, Figure, ink, Key, L, Mark, R, T, Tc } from './PlasticityShared.jsx';
-import { bill, cliff, oneDay, rates, world } from '../../../data/plasticity-results.js';
+import { bill, cliff, oneDay, policies, rates, world } from '../../../data/plasticity-results.js';
 import { clock, clockAxis, seen, sources } from '../../../data/plasticity-sources.js';
 
 /* Drawings for Plasticity, Sensory Systems & Motor Systems.
@@ -67,31 +67,6 @@ export function ClockFigure() {
 }
 
 /* ------------------------------------------------- 2. the two ends */
-
-export function EndsFigure() {
-  const names = ['skin, eye', 'nerve', 'brain', 'nerve', 'muscle'];
-  return <Figure id="ends">
-    <Canvas label="A pathway drawn from left to right: skin or eye, nerve, brain, nerve, muscle. The first two form the sensing end, the last two the acting end. The sensing end asks a device for many channels, for a delay that the sense has partly spent already, and for a signal that keeps changing. The acting end asks for a slow, graded command into a muscle whose response moves." height={150}>
-      {E => {
-        const left = 30, right = E - 30, step = (right - left) / 4, x = i => left + i * step, y = 40, out = [];
-        for (let i = 0; i < 4; i += 1) out.push(<L key={`ar${i}`} c={ink.line} sw={1.5} p={[[x(i) + 7, y], [x(i + 1) - 7, y]]} />);
-        names.forEach((name, i) => {
-          out.push(<C key={`n${i}`} x={x(i)} y={y} r={4.6} c={ink.neutral} fill={ink.fill} sw={2} />);
-          out.push(<Tc key={`l${i}`} x={x(i)} y={y - (i % 2 ? 23 : 11)} c={ink.muted} lo={1} hi={E - 1}>{name}</Tc>);
-        });
-        out.push(<L key="b1" plain c={ink.neutral} sw={1.4} p={[[x(0) - 6, y + 12], [x(0) - 6, y + 17], [x(1) + 6, y + 17], [x(1) + 6, y + 12]]} />);
-        out.push(<L key="b2" plain c={ink.neutral} sw={1.4} p={[[x(3) - 6, y + 12], [x(3) - 6, y + 17], [x(4) + 6, y + 17], [x(4) + 6, y + 12]]} />);
-        out.push(<Tc key="e1" x={(x(0) + x(1)) / 2} y={y + 31} c={ink.text} b lo={1} hi={E - 1}>the sensing end</Tc>);
-        out.push(<Tc key="e2" x={(x(3) + x(4)) / 2} y={y + 31} c={ink.text} b lo={1} hi={E - 1}>the acting end</Tc>);
-        out.push(<T key="s1" x={4} y={y + 52} a="start" c={ink.neutral}>sensing asks: many channels, a delay</T>);
-        out.push(<T key="s2" x={4} y={y + 64} a="start" c={ink.neutral}>partly spent, a signal that changes</T>);
-        out.push(<T key="a1" x={4} y={y + 84} a="start" c={ink.neutral}>acting asks: a slow, graded command</T>);
-        out.push(<T key="a2" x={4} y={y + 96} a="start" c={ink.neutral}>into a muscle whose response moves</T>);
-        return out;
-      }}
-    </Canvas>
-  </Figure>;
-}
 
 /* ------------------------------------------------- 3. what there is to match */
 
@@ -305,5 +280,278 @@ export function BillFigure() {
       { name: 'the same two, with the user learning in the block: refit minus the frozen device', shape: 'square', c: ink.neutral, hollow: true },
       { name: 'the bill by the formula, for each', line: true, c: ink.neutral, dash: '2 3' },
     ]} />
+  </Figure>;
+}
+
+/* ------------------------------------------------------------------ drawings of the objects
+ * Schematic drawings of the experiment, the pathway, the motor unit, the keyboard and the
+ * loops the page explains.  Neutral is biology and every paper's figure, blue the device,
+ * amber the user, as on the rest of the page.  Containers holding a label are paths. */
+
+const oval = (cx, cy, rx, ry = rx, n = 40) => Array.from({ length: n + 1 }, (_, i) => [cx + rx * Math.cos(2 * Math.PI * i / n), cy + ry * Math.sin(2 * Math.PI * i / n)]);
+const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const Shape = ({ p, c = ink.line, fill = ink.fill, o, sw = 1.3, dash }) => <L plain close p={p} c={c} fill={fill} o={o} sw={sw} dash={dash} />;
+const Caption = ({ children }) => <figcaption className="plast-caption-note">{children}</figcaption>;
+/** A small postsynaptic response: a quick rise and a slower fall. */
+const bump = (x0, w, base, h) => Array.from({ length: 31 }, (_, i) => { const t = i / 30, v = t < 0.15 ? 0 : (t - 0.15) / 0.85; return [x0 + w * t, base - h * (v === 0 ? 0 : 3.4 * v * Math.exp(1 - 3.4 * v) / 1)]; });
+
+/** Section 1: what a measurement of plasticity is, drawn for the first row of the table. */
+export function MeasurementFigure() {
+  const b = sources.biPoo, grow = 1 + b.up / 100;
+  return <Figure id="measurement">
+    <Canvas max={236} height={250} label={`Schematic of the first row of the table. An electrode stimulates a sending cell; its axon ends on a receiving cell, where a second electrode records. During pairing the receiving cell fires just after the sending one, within ${b.windowMs} milliseconds. The response recorded in the receiving cell is compared before the pairing and 20 to 30 minutes after it: it is larger by ${b.up} plus or minus ${b.upSem} per cent. The setting is cells in a dish.`}>
+      {() => {
+        const out = [];
+        out.push(<L key="e1" plain c={ink.neutral} sw={1.6} p={[[44, 16], [38, 28]]} />, <L key="e2" plain c={ink.neutral} sw={1.6} p={[[162, 16], [156, 28]]} />);
+        out.push(<T key="ls" x={2} y={12} a="start" c={ink.muted}>stimulate</T>, <T key="lr" x={166} y={12} a="start" c={ink.muted}>record</T>);
+        out.push(<L key="ax" plain c={ink.neutral} sw={1.5} p={[[46, 38], [130, 38]]} />);
+        out.push(<Shape key="pre" p={oval(34, 38, 12, 9)} c={ink.neutral} sw={1.5} />, <Shape key="bt" p={oval(133, 38, 4, 4)} c={ink.neutral} fill={ink.neutral} o={0.7} sw={1} />, <Shape key="post" p={oval(150, 38, 12, 9)} c={ink.neutral} sw={1.5} />);
+        out.push(<T key="lpre" x={2} y={62} a="start">sending cell</T>, <T key="lpost" x={150} y={62}>receiving cell</T>);
+        out.push(<T key="lsyn" x={118} y={78} c={ink.text} b>what changed: this connection</T>);
+        // pairing
+        out.push(<T key="lp" x={2} y={100} a="start" c={ink.muted}>pairing</T>);
+        [['sending', 114, 120], ['receiving', 134, 138]].forEach(([name, y, x], i) => {
+          out.push(<T key={`pn${i}`} x={62} y={y + 3} a="end">{name}</T>);
+          out.push(<L key={`pl${i}`} plain c={ink.axis} sw={1.1} p={[[68, y], [230, y]]} />);
+          out.push(<L key={`pk${i}`} plain c={ink.neutral} sw={2.2} p={[[x, y], [x, y - 11]]} />);
+        });
+        out.push(<L key="w1" plain c={ink.text} sw={1.2} p={[[120, 141], [120, 145], [138, 145], [138, 141]]} />);
+        out.push(<T key="lw" x={129} y={158} c={ink.text} b>{`spikes within ${b.windowMs} ms`}</T>);
+        // before and after
+        const base = 226, h = 20;
+        out.push(<L key="bb" plain c={ink.axis} sw={1.1} p={[[20, base], [100, base]]} />, <L key="ba" plain c={ink.axis} sw={1.1} p={[[136, base], [216, base]]} />);
+        out.push(<L key="r0" plain c={ink.neutral} sw={2} p={bump(20, 80, base, h)} />, <L key="r1" plain c={ink.neutral} sw={2} p={bump(136, 80, base, h * grow)} />);
+        out.push(<L key="ref" plain c={ink.axis} sw={1} dash="3 3" p={[[136, base - h], [216, base - h]]} />);
+        out.push(<T key="lup" x={176} y={188} c={ink.text} b>{`+${b.up} ± ${b.upSem}%`}</T>);
+        out.push(<T key="lb" x={60} y={240}>before</T>, <T key="la" x={176} y={240}>20 to 30 min later</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>{`Schematic of the first row of the table [source: Bi and Poo 1998, in a dish]. Each of the five parts has its place: what changed is the connection between the two cells; by how much is the growth of the recorded response (+${b.up} ± ${b.upSem}%, standard error, ${b.upN} pairs); the ${b.windowMs} ms is how close the two spikes of the pairing had to be; the change was still there when read 20 to 30 min later; and the whole drawing is a dish, not a brain. The response is drawn to that ratio; its shape is ours.`}</Caption>
+  </Figure>;
+}
+
+/** Section 3: the pathway from a sense to a muscle, with a device at each end. */
+export function PathwayFigure() {
+  return <Figure id="pathway">
+    <Canvas max={236} height={240} label="Schematic, not to scale. A pathway: receptors in the skin or eye send many sensory fibres to the brain and spinal cord; a motor neuron there sends its motor axon to a junction on the muscle fibres. A device can stand at the sensing end, beside the sensory fibres, or at the acting end, beside the motor axon. The sensing end asks for many channels, a delay partly spent, and a signal that changes. The acting end asks for a slow, graded command.">
+      {() => {
+        const out = [];
+        out.push(<Shape key="skin" p={box(4, 28, 22, 26)} c={ink.neutral} fill={ink.neutral} o={0.12} sw={1.2} />);
+        [32, 37, 42, 47].forEach((y, i) => { out.push(<L key={`f${i}`} plain c={ink.neutral} sw={1.2} p={[[26, y], [166, y]]} />); out.push(<C key={`r${i}`} x={22} y={y} r={1.8} c={ink.neutral} fill={ink.neutral} sw={1} />); });
+        out.push(<L key="fa" c={ink.neutral} sw={1.4} head={5} p={[[150, 54], [168, 54]]} />);
+        out.push(<T key="lskin" x={2} y={14} a="start" c={ink.muted}>skin, eye</T>, <T key="lfib" x={64} y={23} a="start">many sensory fibres</T>);
+        out.push(<Shape key="brain" p={oval(200, 46, 30, 22)} c={ink.neutral} fill={ink.neutral} o={0.1} sw={1.4} />);
+        out.push(<T key="lbr" x={200} y={50}>brain</T>);
+        out.push(<L key="down" c={ink.neutral} sw={1.4} p={[[200, 68], [200, 130]]} />);
+        out.push(<Shape key="mn" p={oval(200, 138, 6, 6)} c={ink.neutral} fill={ink.neutral} o={0.5} sw={1.3} />);
+        out.push(<T key="lmn" x={190} y={143} a="end">motor neuron</T>);
+        out.push(<L key="axd" plain c={ink.neutral} sw={1.5} p={[[200, 144], [200, 176], [68, 176]]} />);
+        out.push(<L key="axa" c={ink.neutral} sw={1.4} head={5} p={[[90, 176], [70, 176]]} />);
+        out.push(<T key="lax" x={140} y={170}>motor axon</T>);
+        [167, 176, 185].forEach((y, i) => {
+          out.push(<Shape key={`mf${i}`} p={box(4, y - 3, 52, 6)} c={ink.neutral} fill={ink.neutral} o={0.18} sw={1} />);
+          out.push(<L key={`br${i}`} plain c={ink.neutral} sw={1.1} p={[[66, 176], [58, y]]} />);
+        });
+        out.push(<T key="lmus" x={2} y={158} a="start" c={ink.muted}>muscle fibres</T>, <T key="lj" x={64} y={202}>junction</T>);
+        // devices
+        out.push(<L key="dw1" plain c={ink.adapted} sw={1.4} p={[[68, 48], [68, 56]]} />, <Shape key="dev1" p={box(56, 56, 24, 10)} c={ink.adapted} fill={ink.adapted} o={0.25} sw={1.4} />);
+        out.push(<T key="ld1" x={84} y={65} a="start" c={ink.adapted} b>device</T>);
+        out.push(<L key="dw2" plain c={ink.adapted} sw={1.4} p={[[108, 177], [108, 184]]} />, <Shape key="dev2" p={box(96, 184, 24, 10)} c={ink.adapted} fill={ink.adapted} o={0.25} sw={1.4} />);
+        out.push(<T key="ld2" x={124} y={193} a="start" c={ink.adapted} b>device</T>);
+        out.push(<T key="s0" x={2} y={92} a="start" c={ink.text} b>the sensing end asks:</T>);
+        ['many channels,', 'a delay partly spent,', 'a signal that changes'].forEach((t, i) => out.push(<T key={`s${i + 1}`} x={2} y={104 + 12 * i} a="start">{t}</T>));
+        out.push(<T key="a0" x={2} y={222} a="start" c={ink.text} b>the acting end asks:</T>, <T key="a1" x={2} y={234} a="start">a slow, graded command</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>Schematic, not to scale. Signals run clockwise: from the receptors along many sensory fibres to the brain and spinal cord, then down a motor neuron and along its motor axon to the junction with the muscle fibres. A device (blue) meets the pathway at one of two places: beside the sensory fibres, the sensing end, or beside the motor axon, the acting end.</Caption>
+  </Figure>;
+}
+
+/** Section 4: two motor units, and force built in steps as they join. */
+export function MotorUnitFigure() {
+  const fibres = [16, 28, 40, 52, 64, 76, 88, 100], unit1 = [1, 4, 6], unit2 = [0, 2, 3, 5, 7];
+  return <Figure id="motor-unit">
+    <Canvas max={236} height={236} label="Schematic, no values. Two motor units: a small motor neuron whose axon branches to three muscle fibres scattered through the muscle, and a larger one whose axon branches to five others. Below, force against time: nothing, then a step when the small unit joins, then a larger step when the large unit joins, then a further rise when the same units are driven faster.">
+      {() => {
+        const out = [];
+        fibres.forEach((y, i) => out.push(<Shape key={`f${i}`} p={box(124, y - 3, 108, 6)} c={ink.line} fill={ink.neutral} o={0.12} sw={1} />));
+        const unit = (key, sy, r, list, dash) => {
+          out.push(<L key={`${key}a`} plain c={ink.neutral} sw={1.5} dash={dash} p={[[18 + r, sy], [100, sy]]} />);
+          list.forEach((k, j) => {
+            const x = 140 + 18 * j + (k % 2) * 6;
+            out.push(<L key={`${key}b${k}`} plain c={ink.neutral} sw={1.2} dash={dash} p={[[100, sy], [x, fibres[k]]]} />);
+            out.push(<C key={`${key}j${k}`} x={x} y={fibres[k]} r={2} c={ink.neutral} fill={ink.neutral} sw={1} />);
+          });
+          out.push(<Shape key={`${key}s`} p={oval(14, sy, r, r)} c={ink.neutral} fill={ink.neutral} o={0.45} sw={1.4} />);
+        };
+        unit('u1', 32, 4, unit1, undefined);
+        unit('u2', 84, 7, unit2, '4 2');
+        out.push(<T key="l1" x={4} y={18} a="start" c={ink.text} b>unit 1</T>, <T key="l1b" x={4} y={52} a="start" c={ink.muted}>small cell</T>);
+        out.push(<T key="l2" x={4} y={68} a="start" c={ink.text} b>unit 2</T>, <T key="l2b" x={4} y={108} a="start" c={ink.muted}>larger cell</T>);
+        out.push(<T key="lm" x={178} y={120}>muscle fibres</T>);
+        // force in steps
+        const left = 24, right = 226, base = 214, s1 = 3, s2 = 8, unitH = 7.5, y = n => base - unitH * n;
+        const t1 = 70, t2 = 130, t3 = 180;
+        out.push(<L key="axes" plain c={ink.axis} sw={1.2} p={[[left, 140], [left, base], [right, base]]} />);
+        out.push(<L key="F" plain c={ink.neutral} sw={2.2} p={[[left, base], [t1, base], [t1, y(s1)], [t2, y(s1)], [t2, y(s2)], [t3, y(s2)], [t3 + 30, y(s2 + 2)], [right, y(s2 + 2)]]} />);
+        out.push(<T key="lf" x={left + 4} y={146} a="start" c={ink.muted}>force</T>);
+        out.push(<T key="lj1" x={t1 + 30} y={y(s1) - 5}>unit 1</T>);
+        out.push(<T key="lj2" x={t2 + 25} y={y(s2) - 5}>+ unit 2</T>);
+        out.push(<T key="lt" x={right} y={base + 14} a="end" c={ink.muted}>time →</T>);
+        out.push(<T key="lfast" x={(left + t1) / 2 + 6} y={base + 14} c={ink.muted}>none</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>Schematic, no values: this page has no figure for a person’s muscle. Each motor unit is one motor neuron and the fibres its axon reaches, scattered among other units’ fibres. Force comes in steps as units join (drawn in proportion to the three and five fibres here; the order in which they join is drawn only as an example), and rises further when the same units are driven faster (the last rise).</Caption>
+  </Figure>;
+}
+
+/** Section 4 (Mannard and Stein): random pulses in, smooth force out. */
+export function SmoothingFigure() {
+  const r = dots(14, 73).map(([a]) => a).sort((a, b) => a - b);
+  return <Figure id="smoothing">
+    <Canvas max={236} height={120} label="Schematic, no values. Pulses at random times are given to the nerve of a cat's calf muscle; the force the muscle makes is a smooth curve that rises and falls slowly, without the sharp edges of the pulses.">
+      {E => {
+        const out = [], left = 8, right = 228, x = t => left + (right - left) * t, tau = 0.035;
+        out.push(<T key="l1" x={2} y={12} a="start" c={ink.muted}>pulses at random times, to the nerve</T>);
+        r.forEach((t, i) => out.push(<L key={`p${i}`} plain c={ink.neutral} sw={1.6} p={[[x(t), 34], [x(t), 20]]} />));
+        out.push(<L key="b1" plain c={ink.axis} sw={1} p={[[left, 34], [right, 34]]} />);
+        out.push(<T key="l2" x={2} y={52} a="start" c={ink.muted}>force of the muscle, smoothed</T>);
+        const f = t => r.reduce((s, ti) => { const d = (t - ti) / tau; return s + (d > 0 ? d * Math.exp(1 - d) : 0); }, 0);
+        const pts = Array.from({ length: 121 }, (_, i) => i / 120), peak = Math.max(...pts.map(f));
+        out.push(<L key="b2" plain c={ink.axis} sw={1} p={[[left, 104], [right, 104]]} />);
+        out.push(<L key="F" plain c={ink.neutral} sw={2} p={pts.map(t => [x(t), 104 - 42 * f(t) / peak])} />);
+        out.push(<T key="lt" x={right} y={117} a="end" c={ink.muted}>time →</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>Drawn, not measured: the abstract gives no frequency, so the curve’s time scale is ours [choice]. It shows only the kind of response the abstract reports, a second-order system near critical damping that is “much less responsive” to the fast parts of single spikes.</Caption>
+  </Figure>;
+}
+
+/** Section 4 (Krasoulis and colleagues): the same decoder scored off line and in the loop. */
+export function TwoScoresFigure() {
+  const k = sources.krasoulis;
+  return <Figure id="two-scores">
+    <Canvas max={236} height={150} label={`Schematic of two ways to score one decoder. Off line: recorded muscle signals go into the decoder and its predicted finger positions are compared with recorded ones, giving a fit score. In the loop: a person's muscle signals go into the decoder, which drives a prosthetic hand; the person sees the hand and changes how they use their muscles; the score is how well postures are matched. Across ${k.n} people the two scores showed no clear relation, p = ${k.p}.`}>
+      {() => {
+        const out = [], bx = (key, x, y, text, c) => { out.push(<Shape key={key} p={box(x, y, 66, 20)} c={c} fill={c} o={0.12} sw={1.3} />); out.push(<T key={`${key}t`} x={x + 33} y={y + 14} c={c === ink.line ? ink.neutral : c}>{text}</T>); };
+        out.push(<T key="ha" x={2} y={10} a="start" c={ink.text} b>off line</T>);
+        bx('a1', 2, 16, 'recorded', ink.line); bx('a2', 85, 16, 'decoder', ink.adapted); bx('a3', 168, 16, 'fit score', ink.line);
+        out.push(<L key="aa1" c={ink.line} sw={1.3} p={[[69, 26], [84, 26]]} />, <L key="aa2" c={ink.line} sw={1.3} p={[[152, 26], [167, 26]]} />);
+        out.push(<T key="hb" x={2} y={58} a="start" c={ink.text} b>in the loop</T>);
+        bx('b1', 2, 64, 'person', ink.shared); bx('b2', 85, 64, 'decoder', ink.adapted); bx('b3', 168, 64, 'hand', ink.line);
+        out.push(<L key="ba1" c={ink.line} sw={1.3} p={[[69, 74], [84, 74]]} />, <L key="ba2" c={ink.line} sw={1.3} p={[[152, 74], [167, 74]]} />);
+        out.push(<L key="loop" c={ink.shared} sw={1.4} p={[[201, 85], [201, 98], [35, 98], [35, 86]]} />);
+        out.push(<T key="ll" x={118} y={112} c={ink.shared}>sees the hand, adapts</T>);
+        out.push(<L key="lmA" c={ink.line} sw={1.2} head={4} p={[[201, 98], [201, 118]]} />);
+        out.push(<T key="lm" x={201} y={130} c={ink.muted}>match score</T>);
+        out.push(<T key="lr" x={2} y={146} a="start" c={ink.text} b>{`the two scores: p = ${k.p}, ${k.n} people`}</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>{`The decoder (blue) is the same in both rows and was trained once. Off line it is judged against recordings; in the loop the person (amber) is part of the system and changes with use. The paper found “a very weak, non-significant” relation between the two scores (p = ${k.p}, n = ${k.n}) [source; person].`}</Caption>
+  </Figure>;
+}
+
+/** Section 5: the keyboard toy as lengths along one row of keys. */
+export function KeyGeometryFigure() {
+  const p = 0.8, u = 0.35, w = 0.2, m = p - u - w, tol = world.tolerance;
+  return <Figure id="key-geometry">
+    <Canvas max={236} height={186} label={`The keyboard toy as lengths. Three keys, each one key-width wide. The thumb aims off the key's centre by the user's correction u, lands the standing offset p away from where it aimed, and the device has moved its idea of the centre by w. The mismatch m is the distance from the device's centre to where the thumb lands, p minus u minus w. A letter is wrong when m is more than the tolerance, plus or minus ${tol} key-width. Drawn with p = ${p}, u = ${u}, w = ${w}, so m = ${m.toFixed(2)}.`}>
+      {() => {
+        const out = [], kw = 60, c0 = 118, X = v => c0 + kw * v, aim = -u, land = -u + p;
+        ['R', 'T', 'Y'].forEach((ch, i) => { out.push(<Shape key={`k${i}`} p={box(28 + kw * i + 2, 12, kw - 4, 28)} c={ink.line} fill={ink.neutral} o={i === 1 ? 0.16 : 0.06} sw={1.3} />); out.push(<T key={`kc${i}`} x={58 + kw * i} y={30} c={ink.muted}>{ch}</T>); });
+        out.push(<L key="vc" plain c={ink.neutral} sw={1} dash="2 2" p={[[X(0), 42], [X(0), 160]]} />);
+        out.push(<L key="vw" plain c={ink.adapted} sw={1} dash="2 2" p={[[X(w), 104], [X(w), 160]]} />);
+        out.push(<L key="vl" plain c={ink.shared} sw={1} dash="1 2" p={[[X(land), 88], [X(land), 160]]} />);
+        out.push(<L key="au" c={ink.shared} sw={1.8} head={4.5} p={[[X(0), 60], [X(aim), 60]]} />);
+        out.push(<L key="ap" c={ink.neutral} sw={1.8} head={4.5} p={[[X(aim), 80], [X(land), 80]]} />);
+        out.push(<L key="aw" c={ink.adapted} sw={1.8} head={4.5} p={[[X(0), 100], [X(w), 100]]} />);
+        out.push(<L key="am" c={ink.text} sw={1.8} head={4.5} p={[[X(w), 120], [X(land), 120]]} />);
+        out.push(<T key="lu" x={92} y={64} a="end" c={ink.shared}>aim shift u</T>);
+        out.push(<T key="lp" x={92} y={84} a="end">offset p</T>);
+        out.push(<T key="lw" x={92} y={104} a="end" c={ink.adapted}>device shift w</T>);
+        out.push(<T key="lm" x={92} y={124} a="end" c={ink.text} b>mismatch m</T>);
+        out.push(<C key="thumb" x={X(land)} y={160} r={3} c={ink.shared} fill={ink.shared} sw={1} />);
+        out.push(<L key="tb" plain c={ink.adapted} sw={1.3} p={[[X(w - tol), 140], [X(w - tol), 146], [X(w + tol), 146], [X(w + tol), 140]]} />);
+        out.push(<T key="lt" x={X(w)} y={176} c={ink.adapted}>{`tolerance ±${tol} key-width`}</T>);
+        out.push(<T key="lkc" x={X(0) - 4} y={52} a="end" c={ink.muted}>key centre</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>{`Lengths in key-widths, drawn with p = ${p}, u = ${u} and w = ${w} [choice], so m = p − u − w = ${m.toFixed(2)}: the thumb (amber dot) lands inside the tolerance around the device’s centre (blue bracket), and the letter is right. The user shortens m by moving the aim (u), the device by moving its centre (w); both read the same m.`}</Caption>
+  </Figure>;
+}
+
+/** Section 6: what each policy does to the device, day by day. */
+export function ScheduleFigure() {
+  const rows = [['frozen', [1]], ['refit', [1, 2, 3, 4]], ['top-up', [1, 2, 3, 4]], ['detector', [3]], ['slow nudge', []]];
+  return <Figure id="schedule">
+    <Canvas max={236} height={150} label={`The policies over four days. Each day is ${world.trials} trials, and a block is ${world.block} of them. The frozen device has one block with the device off on day 1 and nothing after. The refit on a schedule has a block with the device off at the start of every day. The top-up has the same daily block with the device left on. The detector refits, with the device off, whenever the mean of its recent errors passes a threshold, at any point in a day; drawn once, on day 3. The slow nudge has no block and moves the device a little on every trial.`}>
+      {() => {
+        const out = [], x0 = 72, dw = 40, bw = dw * world.block / world.trials;
+        [1, 2, 3, 4].forEach(d => out.push(<T key={`d${d}`} x={x0 + dw * (d - 0.5)} y={10} c={ink.muted}>{`day ${d}`}</T>));
+        rows.forEach(([name, days], i) => {
+          const y = 28 + 22 * i;
+          out.push(<T key={`n${i}`} x={2} y={y + 4} a="start">{name}</T>);
+          [1, 2, 3, 4].forEach(d => {
+            const a = x0 + dw * (d - 1) + 1, z = a + dw - 3, at = name === 'detector' ? a + 0.4 * dw : a;
+            out.push(<L key={`t${i}${d}`} plain c={ink.line} sw={1.2} p={[[a, y], [z, y]]} />);
+            if (days.includes(d) && name !== 'top-up') out.push(<Shape key={`b${i}${d}`} p={box(at, y - 6, bw, 12)} c={ink.warn} fill={ink.warn} o={0.35} sw={1} />);
+            if (days.includes(d) && name === 'top-up') out.push(<Shape key={`b${i}${d}`} p={box(a, y - 6, bw, 12)} c={ink.adapted} fill={ink.adapted} o={0.35} sw={1} />);
+            if (name === 'slow nudge') for (let k = 0; k < 8; k += 1) out.push(<L key={`s${i}${d}${k}`} plain c={ink.adapted} sw={1.1} p={[[a + 2 + 4.5 * k, y - 4], [a + 2 + 4.5 * k, y + 4]]} />);
+          });
+        });
+        out.push(<T key="f" x={2} y={146} a="start" c={ink.muted}>{`a day: ${world.trials} trials; a block: ${world.block}`}</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'a calibration block with the device off: the user meets the whole mismatch', shape: 'square', c: ink.warn },
+      { name: 'a block with the device left on: the block’s mean error is added', shape: 'square', c: ink.adapted },
+      { name: 'the slow nudge: a small move on every trial (ticks)', line: true, c: ink.adapted },
+    ]} />
+    <Caption>{`When the detector fires is decided by the errors of each run; the one block on day 3 is only an example. In the worked case it fired ${policies.detectRefit20.fires.toFixed(1)} times in 20 days on average [ours].`}</Caption>
+  </Figure>;
+}
+
+/** Section 4: what the user has learned stays in the user. */
+export function KeptFigure() {
+  const g = sources.ganguly, a = sources.avraham;
+  return <Figure id="kept">
+    <Canvas max={236} height={232} label={`Two findings. Above, a timeline of a monkey's cursor control, no values: with the learned decoder, performance stable after day ${g.stableDay}; a newly trained decoder swapped in, performance drops; the old decoder put back, control resumes rapidly. Below, volunteers' reaches after the disturbance was taken away: the after-effect was ${a.ratio1} of the late learning in the first block, interval ${a.ratio1Lo.toFixed(2)} to ${a.ratio1Hi.toFixed(2)}, and ${a.ratio2} in the second, ${a.ratio2Lo.toFixed(2)} to ${a.ratio2Hi.toFixed(2)}.`}>
+      {() => {
+        const out = [];
+        // the decoder swap
+        out.push(<T key="h1" x={2} y={10} a="start" c={ink.text} b>a decoder swapped (monkeys)</T>);
+        const left = 8, right = 228, base = 92, top = 24, x1 = 100, x2 = 160;
+        [[left, x1, 'learned'], [x1, x2, 'new'], [x2, right, 'learned']].forEach(([a0, a1, n], i) => {
+          out.push(<L key={`p${i}`} plain c={ink.adapted} sw={1} p={[[a0 + 2, 100], [a1 - 2, 100]]} />);
+          out.push(<T key={`pn${i}`} x={(a0 + a1) / 2} y={112} c={ink.adapted}>{n}</T>);
+        });
+        out.push(<L key="b" plain c={ink.axis} sw={1.1} p={[[left, base], [right, base]]} />);
+        out.push(<L key="perf" plain c={ink.shared} sw={2.2} p={[[left, base - 10], [40, base - 40], [70, top + 14], [x1, top + 14], [x1 + 8, base - 16], [x2, base - 20], [x2 + 8, top + 16], [right, top + 14]]} />);
+        out.push(<T key="ls" x={58} y={top + 8} c={ink.muted}>{`stable after day ${g.stableDay}`}</T>);
+        out.push(<T key="ld" x={130} y={base - 24} c={ink.muted}>drops</T>);
+        out.push(<T key="lr" x={196} y={top + 8} c={ink.muted}>resumes</T>);
+        out.push(<T key="ly" x={2} y={128} a="start" c={ink.muted}>amber: control; blue: decoder in use</T>);
+        // Avraham's after-effect
+        out.push(<T key="h2" x={2} y={150} a="start" c={ink.text} b>after the disturbance (people)</T>);
+        const l = 96, r = 224, X = v => l + (r - l) * v;
+        out.push(<T key="ll" x={2} y={169} a="start">late learning</T>);
+        out.push(<R key="bl" x={l} y={161} w={X(1) - l} h={10} c={ink.shared} fill={ink.shared} o={0.25} sw={1} r={1} />);
+        [[a.ratio1, a.ratio1Lo, a.ratio1Hi, 'block 1', 189], [a.ratio2, a.ratio2Lo, a.ratio2Hi, 'block 2', 209]].forEach(([v, lo, hi, n, y], i) => {
+          out.push(<T key={`al${i}`} x={2} y={y} a="start">{`after, ${n}`}</T>);
+          out.push(<R key={`ab${i}`} x={l} y={y - 8} w={X(v) - l} h={10} c={ink.shared} fill={ink.shared} o={0.6} sw={1} r={1} />);
+          out.push(<L key={`ai${i}`} plain c={ink.text} sw={1.4} p={[[X(lo), y - 3], [X(hi), y - 3]]} />);
+        });
+        out.push(<T key="lv" x={r} y={228} a="end" c={ink.muted}>{`${a.ratio1} and ${a.ratio2} of late learning`}</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>{`Above, Ganguly and Carmena’s finding as a timeline, no values: the decoder (blue) is the device, the control (amber) the user’s [source; animal, two monkeys]. Below, Avraham and colleagues’ after-effect as a share of the late learning, with the intervals as printed (the line on each bar) [source; person, 16 volunteers].`}</Caption>
   </Figure>;
 }

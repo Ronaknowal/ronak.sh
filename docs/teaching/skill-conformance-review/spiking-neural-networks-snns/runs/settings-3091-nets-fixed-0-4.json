@@ -1,0 +1,50 @@
+{
+ "world": 3091,
+ "nets": [
+  {
+   "cfg": {
+    "tau_syn": 0.5,
+    "tau_m": 2.5,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "fixed"
+   },
+   "acc": 0.74,
+   "spikes_per_cell": 1.09859375
+  },
+  {
+   "cfg": {
+    "tau_syn": 1.0,
+    "tau_m": 5.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "fixed"
+   },
+   "acc": 0.695,
+   "spikes_per_cell": 0.582375
+  },
+  {
+   "cfg": {
+    "tau_syn": 2.0,
+    "tau_m": 5.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "fixed"
+   },
+   "acc": 0.715,
+   "spikes_per_cell": 1.329875
+  },
+  {
+   "cfg": {
+    "tau_syn": 5.0,
+    "tau_m": 10.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "fixed"
+   },
+   "acc": 0.664,
+   "spikes_per_cell": 1.9495625
+  }
+ ],
+ "cpu_s": 153.890625
+}

@@ -1,0 +1,21 @@
+== free
+   rot_share_plane 0.908
+   general_fit 0.935
+   rot_share_true 0.989
+   true |ev| [0.997, 0.997] ang/bin [0.105, 0.105]
+   lds_whole |ev| [0.997, 0.997] ang/bin [0.105, 0.105]
+   resid_ls |ev| [0.597, 0.597] ang/bin [0.087, 0.087]
+   resid_iv |ev| [0.999, 0.999] ang/bin [0.103, 0.103]
+   resid_lds |ev| [0.996, 0.996] ang/bin [0.105, 0.105]
+   resid_truez |ev| [0.997, 0.997] ang/bin [0.105, 0.105]
+== drag
+   rot_share_plane 0.906
+   general_fit 0.933
+   rot_share_true 0.989
+   true |ev| [0.85, 0.85] ang/bin [0.0, 0.0]
+   lds_whole |ev| [0.995, 0.995] ang/bin [0.104, 0.104]
+   resid_ls |ev| [0.084, 0.063] ang/bin [0.0, 0.0]
+   resid_iv |ev| [0.913, 0.897] ang/bin [0.0, 0.0]
+   resid_lds |ev| [0.003, 0.017] ang/bin [3.142, 0.0]
+   resid_truez |ev| [0.85, 0.85] ang/bin [0.003, 0.003]
+cpu_s 14.9 peak_mb 292

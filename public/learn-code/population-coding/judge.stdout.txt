@@ -1,0 +1,154 @@
+Final runs: seeds 1900 to 1909, 11.9 processor minutes in all.
+Every value: mean over the ten seeds; ± is the half-width of the 95% t interval over seeds.
+
+E1  error (RMS, degrees) against the number of meters; even ring, nu 1, window 0.25 s, own noise
+  N    4  bound 1/sqrt(J)  21.00   fixed guess: 103.73±0.12  brightest meter: 37.41±0.16  brightest meter, first of ties: 37.44±0.15  vector sum: 24.20±0.11  likelihood readout: 24.30±0.07  posterior mean: 24.20±0.11  fitted line, 2000 past trials: 24.27±0.12  fitted line, 200 past trials: 24.69±0.24
+  N    8  bound 1/sqrt(J)  14.85   fixed guess: 104.06±0.18  brightest meter: 31.63±0.12  brightest meter, first of ties: 31.75±0.12  vector sum: 15.74±0.08  likelihood readout: 15.72±0.08  posterior mean: 15.71±0.08  fitted line, 2000 past trials: 15.77±0.08  fitted line, 200 past trials: 16.01±0.11
+  N   16  bound 1/sqrt(J)  10.50   fixed guess: 103.92±0.25  brightest meter: 28.05±0.11  brightest meter, first of ties: 28.20±0.08  vector sum: 10.73±0.03  likelihood readout: 10.72±0.03  posterior mean: 10.72±0.03  fitted line, 2000 past trials: 10.76±0.03  fitted line, 200 past trials: 10.97±0.05
+  N   32  bound 1/sqrt(J)   7.42   fixed guess: 104.04±0.22  brightest meter: 25.51±0.08  brightest meter, first of ties: 25.70±0.10  vector sum: 7.53±0.02  likelihood readout: 7.52±0.02  posterior mean: 7.52±0.02  fitted line, 2000 past trials: 7.54±0.02  fitted line, 200 past trials: 7.81±0.05
+  N   64  bound 1/sqrt(J)   5.25   fixed guess: 103.91±0.29  brightest meter: 23.46±0.08  brightest meter, first of ties: 23.74±0.07  vector sum: 5.28±0.02  likelihood readout: 5.28±0.02  posterior mean: 5.27±0.02  fitted line, 2000 past trials: 5.29±0.02  fitted line, 200 past trials: 5.47±0.06
+  N  128  bound 1/sqrt(J)   3.71   fixed guess: 103.79±0.20  brightest meter: 21.97±0.09  brightest meter, first of ties: 22.26±0.08  vector sum: 3.73±0.01  likelihood readout: 3.72±0.01  posterior mean: 3.72±0.01  fitted line, 2000 past trials: 3.73±0.01  fitted line, 200 past trials: 3.80±0.06
+  N  256  bound 1/sqrt(J)   2.62   fixed guess: 103.76±0.26  brightest meter: 20.67±0.04  brightest meter, first of ties: 20.97±0.09  vector sum: 2.63±0.01  likelihood readout: 2.63±0.01  posterior mean: 2.63±0.01  fitted line, 2000 past trials: 2.64±0.01  fitted line, 200 past trials: 2.72±0.06
+
+E1h  unequal peak rates (lognormal, SD of log 0.5): RMS per world (seed), degrees
+  N   32 seed 1900: vector sum: 9.41  vector sum on counts divided by own peak: 8.63  likelihood readout: 7.71  fitted line, 2000 past trials: 7.82   vector sum's worst bias 8.4
+  N   32 seed 1901: vector sum: 10.08  vector sum on counts divided by own peak: 8.52  likelihood readout: 7.29  fitted line, 2000 past trials: 7.41   vector sum's worst bias 11.2
+  N   32 seed 1902: vector sum: 10.74  vector sum on counts divided by own peak: 9.02  likelihood readout: 8.03  fitted line, 2000 past trials: 8.22   vector sum's worst bias 12.5
+  N   32 seed 1903: vector sum: 7.06  vector sum on counts divided by own peak: 7.71  likelihood readout: 7.02  fitted line, 2000 past trials: 7.10   vector sum's worst bias 1.1
+  N   32 seed 1904: vector sum: 10.28  vector sum on counts divided by own peak: 9.38  likelihood readout: 8.37  fitted line, 2000 past trials: 8.52   vector sum's worst bias 11.0
+  N   32 seed 1905: vector sum: 11.26  vector sum on counts divided by own peak: 8.38  likelihood readout: 7.41  fitted line, 2000 past trials: 7.55   vector sum's worst bias 11.7
+  N   32 seed 1906: vector sum: 14.25  vector sum on counts divided by own peak: 8.91  likelihood readout: 8.07  fitted line, 2000 past trials: 8.26   vector sum's worst bias 16.9
+  N   32 seed 1907: vector sum: 11.86  vector sum on counts divided by own peak: 9.16  likelihood readout: 8.11  fitted line, 2000 past trials: 8.24   vector sum's worst bias 14.5
+  N   32 seed 1908: vector sum: 11.62  vector sum on counts divided by own peak: 9.49  likelihood readout: 7.91  fitted line, 2000 past trials: 8.14   vector sum's worst bias 15.7
+  N   32 seed 1909: vector sum: 11.28  vector sum on counts divided by own peak: 9.27  likelihood readout: 8.15  fitted line, 2000 past trials: 8.27   vector sum's worst bias 10.9
+  N   32 median ratio vector sum / likelihood 1.383 (share of worlds below 1.2: 0.1); own-peak / likelihood 1.127
+  N  128 seed 1900: vector sum: 6.46  vector sum on counts divided by own peak: 4.38  likelihood readout: 3.81  fitted line, 2000 past trials: 3.94   vector sum's worst bias 8.2
+  N  128 seed 1901: vector sum: 6.74  vector sum on counts divided by own peak: 4.44  likelihood readout: 3.76  fitted line, 2000 past trials: 3.88   vector sum's worst bias 8.6
+  N  128 seed 1902: vector sum: 4.96  vector sum on counts divided by own peak: 4.63  likelihood readout: 3.77  fitted line, 2000 past trials: 3.92   vector sum's worst bias 4.9
+  N  128 seed 1903: vector sum: 5.41  vector sum on counts divided by own peak: 4.33  likelihood readout: 3.76  fitted line, 2000 past trials: 3.86   vector sum's worst bias 6.5
+  N  128 seed 1904: vector sum: 6.48  vector sum on counts divided by own peak: 4.35  likelihood readout: 3.63  fitted line, 2000 past trials: 3.78   vector sum's worst bias 7.3
+  N  128 seed 1905: vector sum: 5.22  vector sum on counts divided by own peak: 4.39  likelihood readout: 3.72  fitted line, 2000 past trials: 3.86   vector sum's worst bias 6.4
+  N  128 seed 1906: vector sum: 5.66  vector sum on counts divided by own peak: 4.49  likelihood readout: 3.71  fitted line, 2000 past trials: 3.84   vector sum's worst bias 6.2
+  N  128 seed 1907: vector sum: 6.79  vector sum on counts divided by own peak: 4.32  likelihood readout: 3.60  fitted line, 2000 past trials: 3.73   vector sum's worst bias 10.0
+  N  128 seed 1908: vector sum: 11.24  vector sum on counts divided by own peak: 4.58  likelihood readout: 3.89  fitted line, 2000 past trials: 4.05   vector sum's worst bias 16.4
+  N  128 seed 1909: vector sum: 5.00  vector sum on counts divided by own peak: 4.47  likelihood readout: 3.78  fitted line, 2000 past trials: 3.91   vector sum's worst bias 5.0
+  N  128 median ratio vector sum / likelihood 1.610 (share of worlds below 1.2: 0.0); own-peak / likelihood 1.181
+
+E2  coverage, N 32: RMS (uniform lantern) and signed bias at -135 ... 180 degrees
+  unevenness 0.0
+    vector sum                         RMS   7.53   bias   -0.1   -0.1   -0.0   +0.0   +0.0   +0.0   +0.1   +0.0
+    vector sum with crowding weights   RMS   7.53   bias   -0.1   -0.1   -0.0   +0.0   +0.0   +0.0   +0.1   +0.0
+    likelihood readout                 RMS   7.52   bias   -0.1   -0.1   -0.0   +0.0   +0.0   +0.0   +0.1   +0.0
+    fitted line, 2000 past trials      RMS   7.56   bias   -0.0   -0.1   -0.1   +0.1   -0.0   -0.1   +0.1   +0.1
+    brightest meter                    RMS  25.44   bias   -0.2   -0.0   +0.1   -0.1   -0.1   -0.2   +0.4   -0.0
+  unevenness 0.4
+    vector sum                         RMS  19.20   bias  +23.4  +21.8  +11.8   -0.0  -11.8  -21.8  -23.5   -0.1
+    vector sum with crowding weights   RMS   7.86   bias   +0.1   +0.1   +0.0   -0.0   -0.0   -0.1   -0.1   -0.1
+    likelihood readout                 RMS   7.53   bias   -0.1   -0.1   -0.1   -0.0   +0.0   +0.1   +0.1   -0.1
+    fitted line, 2000 past trials      RMS   7.70   bias   -1.5   -1.7   -1.3   -0.2   +1.1   +1.8   +1.1   -0.4
+    brightest meter                    RMS  25.78   bias   +4.1   +4.2   +2.2   -0.1   -2.3   -4.0   -4.3   +0.2
+  unevenness 0.8
+    vector sum                         RMS  50.59   bias  +62.3  +38.7  +18.4   +0.0  -18.4  -38.7  -62.3  -11.3
+    vector sum with crowding weights   RMS   9.76   bias   +2.7   +1.2   +0.1   +0.0   -0.0   -1.1   -2.7   -0.0
+    likelihood readout                 RMS   7.59   bias   -0.2   -0.1   -0.1   +0.0   +0.1   +0.2   +0.1   -0.0
+    fitted line, 2000 past trials      RMS   8.13   bias   -2.8   -3.3   -1.9   +0.1   +2.1   +3.2   +2.6   -0.1
+    brightest meter                    RMS  28.35   bias  +13.8   +8.3   +3.5   -0.1   -3.4   -8.2  -13.8   -0.1
+
+E3  likelihood readout against the bound, by width nu and window: RMS / share over 45 deg / 1/sqrt(J)
+  N  16 window 0.05 s  nu  0.5:  47.07  0.265   37.63
+  N  16 window 0.05 s  nu    1:  28.17  0.090   23.48
+  N  16 window 0.05 s  nu    2:  19.65  0.027   16.85
+  N  16 window 0.05 s  nu    4:  18.40  0.018   13.41
+  N  16 window 0.05 s  nu    8:  24.35  0.035   11.04
+  N  16 window 0.05 s  nu   16:  36.13  0.086    9.19
+  N  16 window 0.05 s  nu   32:  49.28  0.170    7.69
+  N  16 window 0.05 s  nu   64:  62.95  0.273    6.45
+  N  16 window 0.25 s  nu  0.5:  17.92  0.017   16.83
+  N  16 window 0.25 s  nu    1:  10.77  0.000   10.50
+  N  16 window 0.25 s  nu    2:   7.69  0.000    7.54
+  N  16 window 0.25 s  nu    4:   6.15  0.000    6.00
+  N  16 window 0.25 s  nu    8:   5.12  0.000    4.94
+  N  16 window 0.25 s  nu   16:   4.44  0.000    4.11
+  N  16 window 0.25 s  nu   32:   5.74  0.001    3.44
+  N  16 window 0.25 s  nu   64:  16.53  0.016    2.88
+  N  64 window 0.05 s  nu  0.5:  20.44  0.032   18.82
+  N  64 window 0.05 s  nu    1:  12.09  0.001   11.74
+  N  64 window 0.05 s  nu    2:   8.61  0.000    8.43
+  N  64 window 0.05 s  nu    4:   6.94  0.000    6.71
+  N  64 window 0.05 s  nu    8:   5.79  0.000    5.52
+  N  64 window 0.05 s  nu   16:   5.37  0.000    4.59
+  N  64 window 0.05 s  nu   32:   8.48  0.004    3.84
+  N  64 window 0.05 s  nu   64:  17.73  0.021    3.23
+  N  64 window 0.25 s  nu  0.5:   8.51  0.000    8.41
+  N  64 window 0.25 s  nu    1:   5.26  0.000    5.25
+  N  64 window 0.25 s  nu    2:   3.79  0.000    3.77
+  N  64 window 0.25 s  nu    4:   3.02  0.000    3.00
+  N  64 window 0.25 s  nu    8:   2.48  0.000    2.47
+  N  64 window 0.25 s  nu   16:   2.08  0.000    2.05
+  N  64 window 0.25 s  nu   32:   1.75  0.000    1.72
+  N  64 window 0.25 s  nu   64:   1.49  0.000    1.44
+
+E4  shared noise, even ring: RMS (degrees); correlations at 0 deg over 3000 repeats
+  own  N    16: vector sum: 10.80  likelihood readout: 10.79  fitted line, 2000 past trials: 10.82 | corr mean -0.0000, mean |corr| 0.0144 (model 0.0000, counting noise alone 0.0146), largest 0.048 | at 0 deg real 10.75, shuffled 10.75
+  own  N    64: vector sum: 5.27  likelihood readout: 5.26  fitted line, 2000 past trials: 5.29 | corr mean +0.0001, mean |corr| 0.0146 (model 0.0000, counting noise alone 0.0146), largest 0.065 | at 0 deg real 5.31, shuffled 5.32
+  own  N   256: vector sum: 2.63  likelihood readout: 2.63  fitted line, 2000 past trials: 2.64 | corr mean -0.0000, mean |corr| 0.0145 (model 0.0000, counting noise alone 0.0146), largest 0.078 | at 0 deg real 2.63, shuffled 2.63
+  own  N  1024: vector sum: 1.32  likelihood readout: 1.32  fitted line, 2000 past trials: 1.32 | corr mean +0.0000, mean |corr| 0.0146 (model 0.0000, counting noise alone 0.0146), largest 0.085 | at 0 deg real 1.33, shuffled 1.32
+  mist N    16: vector sum: 11.30  likelihood readout: 11.29  fitted line, 2000 past trials: 11.39  likelihood told the gain (a limit): 11.29 | corr mean +0.2875, mean |corr| 0.2875 (model 0.2892, counting noise alone 0.0146), largest 0.494 | at 0 deg real 11.25, shuffled 13.49
+  mist N    64: vector sum: 5.53  likelihood readout: 5.53  fitted line, 2000 past trials: 5.61  likelihood told the gain (a limit): 5.53 | corr mean +0.2918, mean |corr| 0.2918 (model 0.2899, counting noise alone 0.0146), largest 0.518 | at 0 deg real 5.58, shuffled 6.62
+  mist N   256: vector sum: 2.75  likelihood readout: 2.75  fitted line, 2000 past trials: 2.86  likelihood told the gain (a limit): 2.75 | corr mean +0.2866, mean |corr| 0.2866 (model 0.2900, counting noise alone 0.0146), largest 0.525 | at 0 deg real 2.72, shuffled 3.28
+  mist N  1024: vector sum: 1.38  likelihood readout: 1.38  fitted line, 2000 past trials: 1.54  likelihood told the gain (a limit): 1.38 | corr mean +0.2902, mean |corr| 0.2902 (model 0.2900, counting noise alone 0.0146), largest 0.540 | at 0 deg real 1.38, shuffled 1.64
+  sway N    16: vector sum: 11.16  likelihood readout: 11.15  fitted line, 2000 past trials: 11.19  likelihood told the sway (a limit): 10.72 | corr mean -0.0010, mean |corr| 0.0142 (model 0.0039, counting noise alone 0.0146), largest 0.045 | at 0 deg real 11.09, shuffled 10.83
+  sway N    64: vector sum: 6.06  likelihood readout: 6.05  fitted line, 2000 past trials: 6.07  likelihood told the sway (a limit): 5.26 | corr mean +0.0000, mean |corr| 0.0151 (model 0.0039, counting noise alone 0.0146), largest 0.067 | at 0 deg real 6.08, shuffled 5.30
+  sway N   256: vector sum: 3.98  likelihood readout: 3.98  fitted line, 2000 past trials: 3.99  likelihood told the sway (a limit): 2.62 | corr mean -0.0000, mean |corr| 0.0151 (model 0.0039, counting noise alone 0.0146), largest 0.076 | at 0 deg real 3.99, shuffled 2.68
+  sway N  1024: vector sum: 3.27  likelihood readout: 3.27  fitted line, 2000 past trials: 3.28  likelihood told the sway (a limit): 1.32 | corr mean -0.0000, mean |corr| 0.0151 (model 0.0039, counting noise alone 0.0146), largest 0.089 | at 0 deg real 3.28, shuffled 1.33
+
+E5  mist on an uneven ring (0.8), N 32: RMS (degrees)
+  own : likelihood readout, gain 1: 7.60±0.03  likelihood readout, gain fitted: 8.40±0.02  vector sum with crowding weights: 9.79±0.04  fitted line, 2000 past trials: 8.10±0.09
+  mist: likelihood readout, gain 1: 15.98±0.15  likelihood readout, gain fitted: 8.81±0.03  vector sum with crowding weights: 10.22±0.05  fitted line, 2000 past trials: 9.56±0.07
+
+E6  d' of the likelihood-ratio readout against turn x sqrt(J), N 32
+  turn  1 deg: simulated 0.136±0.007, turn x sqrt(J) 0.135
+  turn  2 deg: simulated 0.268±0.005, turn x sqrt(J) 0.269
+  turn  5 deg: simulated 0.675±0.007, turn x sqrt(J) 0.674
+  turn 10 deg: simulated 1.348±0.011, turn x sqrt(J) 1.347
+  turn 20 deg: simulated 2.670±0.009, turn x sqrt(J) 2.694
+
+Fitted line: ridge strengths picked from 0.001 to 1e+08; picks at the top end: 0 of 330; at the bottom end: 5 (all at N = [4]).
+
+Success lines (fixed before the final seeds were run)
+  L1   YES    likelihood RMS within 5% of 1/sqrt(J) at every N >= 16
+         N 16: 1.0210, N 32: 1.0129, N 64: 1.0051, N 128: 1.0030, N 256: 1.0027
+  L2   YES    vector sum RMS within 3% of the likelihood readout at every N
+         N 4: 0.9962, N 8: 1.0012, N 16: 1.0011, N 32: 1.0013, N 64: 1.0012, N 128: 1.0008, N 256: 1.0003
+  L3   YES    brightest meter RMS at least twice the likelihood readout's at every N >= 16
+         N 16: 2.617, N 32: 3.392, N 64: 4.447, N 128: 5.902, N 256: 7.853
+  L4   YES    likelihood RMS at 256 over RMS at 16 between 0.23 and 0.27
+         0.2455
+  L5   YES    unevenness 0.8: vector-sum |bias| at -135 and +135 deg above 30; likelihood |bias| under 1 everywhere, intervals inside 1.5
+         vector sum +62.25, -62.32; likelihood largest |bias| 0.225, largest interval end 0.365
+  L6   YES    unevenness 0.8: crowding-weighted vector sum RMS at most 1.5 x the likelihood readout's
+         1.2859
+  L7   YES    16 meters, window 0.05 s: lowest RMS at nu <= 8, lowest bound at nu = 64, RMS at nu 32 above 3 x bound
+         lowest RMS at nu 4 (18.40); lowest bound at nu 64; nu 32: 49.28 against 3 x 7.69
+  L8   YES    64 meters, window 0.25 s: RMS within 10% of 1/sqrt(J) at every nu
+         nu 0.5: 1.0115, nu 1: 1.0029, nu 2: 1.0060, nu 4: 1.0070, nu 8: 1.0058, nu 16: 1.0115, nu 32: 1.0185, nu 64: 1.0300
+  L9   YES    1024 meters: sway RMS >= 2.9 while own-noise RMS <= 1.5; sway mean |corr| < 0.03
+         sway 3.275, own 1.322, sway mean |corr| 0.0151
+  L10  YES    256 meters, even ring: mist mean corr > 0.2 and likelihood RMS within 10% of own noise
+         mean corr 0.2866, RMS ratio 1.0453
+  L11  YES    1024 meters, sway: shuffled RMS below 0.5 x real RMS
+         0.4047
+  L12  FAILED control, own noise: mean |corr| below 0.01 and shuffled within 5% of real
+         N 16: |corr| 0.0144, shuffled/real 1.0002, N 64: |corr| 0.0146, shuffled/real 1.0021, N 256: |corr| 0.0145, shuffled/real 1.0017, N 1024: |corr| 0.0146, shuffled/real 0.9934
+  L12b YES    (added after a trial run on a development seed, before the finals) own noise: mean |corr| within 10% of what counting 3000 repeats gives alone; sway: the model's mean |corr| below that level
+         counting alone 0.0146; own 0.0144, 0.0146, 0.0145, 0.0146; sway model 0.0039, 0.0039, 0.0039, 0.0039
+  L13  YES    mist, unevenness 0.8: gain-1 RMS >= 1.5 x gain-fitted, gain-fitted within 25% of the own-noise likelihood
+         gain 1 15.982, gain fitted 8.806, own-noise likelihood 7.602
+  L14  YES    d' within 5% of turn x sqrt(J) for turns <= 10 deg
+         1 deg: 1.0125, 2 deg: 0.9945, 5 deg: 1.0021, 10 deg: 1.0004, 20 deg: 0.9912
+  L15  FAILED unequal peaks: median (vector sum / likelihood) at least 1.2 at N 128 and 1.4 at N 32
+         N 128: 1.6104 (share of worlds below 1.2: 0.0); N 32: 1.3832
+  L16  YES    unequal peaks: median (own-peak vector sum / likelihood) at most 1.3 at both N
+         N 32: 1.1266; N 128: 1.1811
+
+15 of 17 lines hold

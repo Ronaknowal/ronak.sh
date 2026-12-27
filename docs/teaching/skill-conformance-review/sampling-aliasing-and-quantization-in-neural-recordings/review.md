@@ -135,3 +135,125 @@ Evidence: scratchpad `closure/nsampling/r2-390/` and `closure/nsampling/r2s/`.
 - Lab A, at exactly half the rate: the closing sentence now reads "Here the tone and the slowest tone through its samples are the same tone." It no longer says "which of the two tones made them". The other states are unchanged.
 - "What the first plan got wrong": the 32-cell sentence now says "in our reading after the run, it is part of why that line failed".
 - Rebuilt on 7712. check_page.mjs at 1280/16: 306 lab states, 0 faults, 0 console errors. The rendered page, labels and links text was re-rendered. check_claims.py: 70 claims, 0 failed. npm run check:content passed. Ledger re-hashed.
+
+## Diagrams added (27 December 2026)
+
+Owner's request: draw the objects the lesson explains, and let the prose walk through each drawing. New and changed drawings are in `NspFigures.jsx`, original SVG on the lesson's primitives and ink meanings (amber: what is wanted from the tissue; blue: the recording set-up; warn: what is invented or lost).
+
+- **PathFigure** upgraded (`path`), §2 (audit item 1). Each stage now draws the signal as it leaves it:
+  - the spike in the tissue;
+  - the same spike with the amplifier's noise;
+  - after the low-pass, with what it removed drawn faint in warn and the corner named (7.5 kHz, a quarter of the rate);
+  - the sample clock as stems, one every 33.3 µs at 30,000 per second;
+  - the rounding as coarse steps, with the chip's 0.195 µV named;
+  - the stored integers.
+
+  The caption says the trough is a 100 µV choice and the steps are drawn coarse to be seen. The paragraph after it gained one walk-through sentence. The old icon boxes were removed.
+- **BandsFigure** (`bands`), §9 after the paragraph that splits a channel into two bands (audit item 2). One voltage, a field and spikes, goes into a field branch (0.5–500 Hz, 2,500 per s, wide span, few samples) and a spike branch (0.3–10 kHz, 30,000 per s, fine step, many samples). These are the probe datasheet's figures as the page quotes them. A walk-through sentence follows.
+- **DecimateFigure** (`decimate`), §10 after the paragraph on decimation (audit item 3). Two spectrum sketches from 0 to 15 kHz:
+  - keeping every twelfth sample folds the spikes and the hash above 1,250 Hz into the kept 0–1,250 Hz (salmon arrows);
+  - filtering first removes them before anything is dropped.
+
+  A walk-through paragraph follows.
+- **MuxFigure** (`mux`), §12 after the paragraph on one converter (audit item 4). Channels through a switch into one converter (1.05 million per s), and a time line on which neighbouring channels are read 0.952 µs apart and the same channel again after 33.3 µs. The gaps are not to scale, which the caption says. A walk-through sentence follows.
+
+Not drawn as an extra: the simulated electrode of section 6 (cells, hash, artifacts, detector) stays in words and tables. Its parts are each drawn elsewhere: the spike shapes, the path, the band, the threshold and the staircase.
+
+No practice answer appears in a label or in the body; I searched the labels and body for every number in the practice solutions.
+
+Checks on the build `dist-diag-multi`:
+- `check_page.mjs` at 1280/16, 390/32, 768/32 and 390/16: no fault in the opening state, 306 lab states with no new fault, no console errors. A first 1280/16 run found the "ADC" label inside a rectangle mark; the box is now drawn as a path, and every size was rerun clean on the final build.
+- I looked at the new figures at 390/32, 768/32 and 1280/16.
+- `rendered-page.txt`, `rendered-labels.txt` and `rendered-links.txt` were re-rendered at 1280/16. `check_claims.py`: 70 claims checked against the page, 0 failed. The checker was not changed.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Build `dist-drev-nsp`, port 7761. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 306 lab states with no new fault, no console errors. I looked at PathFigure, BandsFigure, DecimateFigure and MuxFigure at all three sizes.
+
+`git diff` of `neuro-sampling.jsx`: insertions only. The "Read it from the top" paragraph gained its walk-through sentence. No claim, number, condition, mark, link, practice or program output changed.
+
+Page text and labels were rendered fresh at 1280/16. They are identical to `rendered-page.txt` and `rendered-labels.txt`. `check_claims.py <fresh page-text>`: 70 claims, 0 failed. The checker does not read labels, so I compared every number in the practice solutions against the drawing labels: none appears there that is not also in the body.
+
+Per figure:
+- **PathFigure**: right.
+  - The signal is drawn at each stage: noise added, the filter's loss in faint salmon with the 7.5 kHz corner, stems every 33.3 µs, coarse steps labelled 0.195 µV, then integers.
+  - The integers come from the sketch's 100 µV trough [choice] divided by 0.195 µV. They are honest as a sketch, and the caption says so.
+- **BandsFigure**: the content is right. The bands, the rates (2,500 against 30,000, drawn as 1 dot to 12) and [source] are correct. See change 1.
+- **DecimateFigure**: right.
+  - The kept band is 0–1,250 Hz. Spikes and hash fold into it when every twelfth sample is kept, and the low-pass removes them first.
+  - The field band is amber, 0–500 Hz.
+- **MuxFigure**: right. One converter at 1.05 million/s, neighbours 0.952 µs apart, the same channel again after 33.3 µs. "Not to scale" is stated.
+
+Verdict: **REQUIRED CHANGES** (one):
+1. **BandsFigure**: two problems.
+   - (a) The spike branch is drawn at the same scale as the input, with a sample dot every 2 of 160 steps. At 390/32 and 768/32 the dots merge into a thick bar, and the spikes are dips of a few pixels, so the branch that should show "spikes with a fine step" shows almost nothing. The caption's point, that each branch has its own gain, is not drawn.
+   - (b) Each branch's three lines ("0.5–500 Hz, 2,500 per s, wide span" and "0.3–10 kHz, 30,000 per s, fine step") sit at x = 4, under the "at the electrode" trace and the left margin. They do not sit under their own branch, so the field band's figures read as the input's.
+   - Fix: draw the spike branch at a larger gain (e.g. spikes 3–4× taller and the field removed), and thin the drawn dots or show a short zoomed stretch so that individual samples can be seen. Put each branch's three lines under or beside that branch's trace, at x ≈ 128.
+
+Still only in words (not required this pass):
+- Section 9's clipping: a value beyond the span is recorded as the span's end. A trace flattened at ±span would draw it.
+- Section 12's timing error: the error is about the slope × δt. One sample instant moved along a steep flank would draw it.
+- The simulated electrode of section 6 stays in words and tables, as the record explains. I accept that, since each of its parts is drawn elsewhere on the page.
+
+## Diagram changes after the diagram review (27 December 2026)
+
+1. **BandsFigure.**
+   - The two branches are now titled "field: low gain" and "spikes: high gain".
+   - The spike branch is drawn at three times the field branch's gain on the spikes, so they fill its span, with samples drawn every 8th point. The field branch is drawn every 16th point.
+   - Each branch's spec lines (band, rate, span) sit directly under its own trace.
+   - The caption and the walk-through now say that each branch's span is set by its own gain.
+2. **New figure: ClipFigure (section 9).**
+   - A schematic trace with spikes and one slow artifact runs past the end of the span. The recorded trace follows the voltage inside the span and is flat at the end where the artifact exceeds it (salmon, "clipped: lost"). The spike riding on the artifact is lost with it.
+   - It uses no numbers. A walk-through sentence follows it.
+3. **New figure: JitterFigure (section 12).**
+   - A sine wave with the same small delay δt applied at a steep flank and at a trough. The error, about slope × δt, is a visible bar on the flank and almost nothing at the trough.
+   - It uses no numbers. A walk-through sentence follows it.
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 306 lab states with 0 new faults; console errors 0.
+- check_claims.py on freshly rendered text: 70 claims, 0 failed.
+- integrate touch done.
+
+## Diagram recheck (27 December 2026)
+
+Same reviewer. Build `dist-drev-nsp`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 306 lab states with no new fault, no console errors. `check_claims.py <fresh page-text>`: 70 claims, 0 failed. The lesson diff is still insertions only, plus the walk-through sentence on the "Read it from the top" paragraph.
+
+1. **BandsFigure**: fixed.
+   - The branches are titled "field: low gain" and "spikes: high gain", and the spikes now fill the spike branch.
+   - Each branch's band, rate and span sit under its own trace. The caption says only every few spike samples are drawn.
+   - Optional: at every 8th point most spikes carry no drawn sample. Drawing the spike branch's dots smaller and denser on the spikes, for example every 2nd point within each spike, would show that 30,000 per second does sample a spike.
+2. **ClipFigure** (new, section 9): right.
+   - Dashed span ends. The recorded trace follows the dotted voltage inside the span and is flat (salmon) where the artifact runs past the end.
+   - The spike riding on the artifact is lost. No numbers are used, and the walk-through follows.
+3. **JitterFigure** (new, section 12): right.
+   - The same δt is applied at a steep flank and near a trough: a large salmon error bar on the flank and almost none at the trough.
+   - The labels match "error ≈ slope × δt". The walk-through follows.
+
+No regression in the other figures.
+
+Verdict: **ACCEPT**.
+
+## Optional diagram change after the diagram recheck (27 December 2026)
+
+**BandsFigure, spike branch.**
+- Every sample on a spike is now drawn as a smaller dot. Between spikes, samples are still drawn every 8th point. So each spike visibly carries samples.
+- The caption now reads "only every few drawn between spikes, every one on them".
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 306 lab states with 0 new faults; console errors 0.
+- check_claims.py on freshly rendered text: 70 claims, 0 failed.
+- integrate touch done.
+
+## Diagram recheck 2 (27 December 2026)
+
+Same reviewer. Build `dist-drev-nsp`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32 and 1280/16 (text): no fault in the opening state, 306 lab states with no new fault, no console errors. `check_claims.py <fresh page-text>`: 70 claims, 0 failed.
+
+**BandsFigure**: every sample is now drawn on each spike, so the spike branch visibly samples its spikes. The caption says so: every few samples between spikes, every one on them.
+
+No regression.
+
+Verdict: **ACCEPT**.

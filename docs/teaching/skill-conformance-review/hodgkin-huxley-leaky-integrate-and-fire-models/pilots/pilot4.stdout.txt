@@ -1,0 +1,43 @@
+== squid 6.3 C: rest -65.00
+  0.5 ms threshold 13.28 uA/cm2; spike peak 38.23 mV at 3.87 ms; Na in 1396.3 nC/cm2, C(peak-rest) 103.2, ratio 13.53 (efficiency 7.4%), K out 1452.9; share of Na entry while K is on 0.92
+  width at -20 mV 1.616 ms; min after spike -76.17 mV
+  pulse   0.1 ms: threshold 65.151 uA/cm2, charge 6.515 nC/cm2
+  pulse   1.0 ms: threshold 6.921 uA/cm2, charge 6.921 nC/cm2
+  pulse   5.0 ms: threshold 2.352 uA/cm2, charge 11.759 nC/cm2
+  pulse  50.0 ms: threshold 2.241 uA/cm2, charge 112.051 nC/cm2
+  second pulse after  2.0 ms: needs nan x the first threshold
+  second pulse after  4.0 ms: needs nan x the first threshold
+  second pulse after  6.0 ms: needs nan x the first threshold
+  second pulse after  8.0 ms: needs 9.60 x the first threshold
+  second pulse after 10.0 ms: needs 4.90 x the first threshold
+  second pulse after 15.0 ms: needs 1.50 x the first threshold
+  second pulse after 20.0 ms: needs 0.90 x the first threshold
+== squid 18 C: rest -65.00
+  0.5 ms threshold 15.65 uA/cm2; spike peak 26.22 mV at 2.36 ms; Na in 422.2 nC/cm2, C(peak-rest) 91.2, ratio 4.63 (efficiency 21.6%), K out 502.4; share of Na entry while K is on 0.82
+  width at -20 mV 0.440 ms; min after spike -75.48 mV
+  pulse   0.1 ms: threshold 73.519 uA/cm2, charge 7.352 nC/cm2
+  pulse   1.0 ms: threshold 8.750 uA/cm2, charge 8.750 nC/cm2
+  pulse   5.0 ms: threshold 5.268 uA/cm2, charge 26.341 nC/cm2
+  pulse  50.0 ms: threshold 5.268 uA/cm2, charge 263.406 nC/cm2
+  second pulse after  2.0 ms: needs nan x the first threshold
+  second pulse after  4.0 ms: needs 2.10 x the first threshold
+  second pulse after  6.0 ms: needs 1.00 x the first threshold
+  second pulse after  8.0 ms: needs 0.90 x the first threshold
+  second pulse after 10.0 ms: needs 1.00 x the first threshold
+  second pulse after 15.0 ms: needs 1.00 x the first threshold
+  second pulse after 20.0 ms: needs 1.10 x the first threshold
+== interneuron: rest -64.02
+  0.5 ms threshold 13.26 uA/cm2; spike peak 23.50 mV at 7.28 ms; Na in 122.7 nC/cm2, C(peak-rest) 87.5, ratio 1.40 (efficiency 71.3%), K out 120.8; share of Na entry while K is on 0.34
+  width at -20 mV 0.584 ms; min after spike -67.31 mV
+  pulse   0.1 ms: threshold 65.554 uA/cm2, charge 6.555 nC/cm2
+  pulse   1.0 ms: threshold 6.691 uA/cm2, charge 6.691 nC/cm2
+  pulse   5.0 ms: threshold 1.445 uA/cm2, charge 7.225 nC/cm2
+  pulse  50.0 ms: threshold 0.255 uA/cm2, charge 12.773 nC/cm2
+  second pulse after  2.0 ms: needs nan x the first threshold
+  second pulse after  4.0 ms: needs nan x the first threshold
+  second pulse after  6.0 ms: needs nan x the first threshold
+  second pulse after  8.0 ms: needs 1.80 x the first threshold
+  second pulse after 10.0 ms: needs 1.50 x the first threshold
+  second pulse after 15.0 ms: needs 1.30 x the first threshold
+  second pulse after 20.0 ms: needs 1.30 x the first threshold
+cpu s 90.8

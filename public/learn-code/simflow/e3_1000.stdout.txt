@@ -1,0 +1,11 @@
+1000 cells, seed 1101: rate read-out 0.0077, inside 1 ms 0.0077, tick 1 ms 0.0538, tick 0.1 ms 0.0115, tick 1 ms, repaired weights 0.0049  (processor s 35)
+1000 cells, seed 1102: rate read-out 0.0084, inside 1 ms 0.0084, tick 1 ms 0.0535, tick 0.1 ms 0.0121, tick 1 ms, repaired weights 0.0056  (processor s 66)
+1000 cells, seed 1103: rate read-out 0.0075, inside 1 ms 0.0075, tick 1 ms 0.0549, tick 0.1 ms 0.0114, tick 1 ms, repaired weights 0.0052  (processor s 97)
+1000 cells, seed 1104: rate read-out 0.0082, inside 1 ms 0.0082, tick 1 ms 0.0552, tick 0.1 ms 0.0118, tick 1 ms, repaired weights 0.0045  (processor s 125)
+1000 cells, seed 1105: rate read-out 0.0079, inside 1 ms 0.0079, tick 1 ms 0.0554, tick 0.1 ms 0.0118, tick 1 ms, repaired weights 0.0054  (processor s 154)
+1000 cells, seed 1106: rate read-out 0.0082, inside 1 ms 0.0082, tick 1 ms 0.0541, tick 0.1 ms 0.0119, tick 1 ms, repaired weights 0.0051  (processor s 183)
+1000 cells, seed 1107: rate read-out 0.0078, inside 1 ms 0.0078, tick 1 ms 0.0557, tick 0.1 ms 0.0115, tick 1 ms, repaired weights 0.0051  (processor s 211)
+1000 cells, seed 1108: rate read-out 0.0083, inside 1 ms 0.0083, tick 1 ms 0.0551, tick 0.1 ms 0.0119, tick 1 ms, repaired weights 0.0054  (processor s 242)
+1000 cells, seed 1109: rate read-out 0.0083, inside 1 ms 0.0083, tick 1 ms 0.0539, tick 0.1 ms 0.0119, tick 1 ms, repaired weights 0.0054  (processor s 272)
+1000 cells, seed 1110: rate read-out 0.0078, inside 1 ms 0.0078, tick 1 ms 0.0543, tick 0.1 ms 0.0114, tick 1 ms, repaired weights 0.0048  (processor s 302)
+processor s 301.8

@@ -1,0 +1,18 @@
+(a) spacing, speed, time per hop, nodes above -20 mV at once (median over frames)
+  L    50 um  v   5.89 m/s  hop    8.5 us  nodes above -20 mV: median 45, max 46
+  L   100 um  v   7.61 m/s  hop   13.1 us  nodes above -20 mV: median 29, max 31
+  L   200 um  v   9.27 m/s  hop   21.6 us  nodes above -20 mV: median 18, max 20
+  L   329 um  v  10.15 m/s  hop   32.4 us  nodes above -20 mV: median 12, max 14
+  L   658 um  v  10.61 m/s  hop   62.0 us  nodes above -20 mV: median 6, max 9
+  L  1316 um  v   9.91 m/s  hop  132.8 us  nodes above -20 mV: median 3, max 5
+(b) channel margin: largest divisor of all node channels that still conducts
+  L   100 um  margin 29.58
+  L   329 um  margin 17.59
+  L   658 um  margin 9.72
+  L  1316 um  margin 5.16
+(c) one internode thinned (node 15 to 16 of 31): share of normal sheath at failure
+  L 329: at share 0.0005 conducts? False
+  L   329 um  fails below share 0.0075 of normal sheath; hop across it just above: nan us (normal 32.5 us)
+  L 658: at share 0.0005 conducts? False
+  L   658 um  fails below share 0.0231 of normal sheath; hop across it just above: nan us (normal 62.1 us)
+cpu s 50.6

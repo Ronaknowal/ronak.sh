@@ -1,0 +1,84 @@
+1. The runs are complete, and the results module and printouts are what they give
+  ok    ten final runs on disk
+  ok    judge.py runs
+  ok    judge.stdout.txt is verbatim
+  ok    results module is what judge.py writes
+  ok    one_table.stdout.txt is verbatim
+  ok    the page's copy of one_table's output is the file
+
+2. Sentences of the rendered page against the raw runs
+  ok    plug-in excess at 20 tries (informative)
+  ok    plug-in excess at 20 tries (uninformative)
+  ok    relabelled at 20 tries
+  ok    extrapolation at 20 tries
+  ok    plug-in timing extra, rate world, 80 tries
+  ok    decoder comparison shares (opening)
+  ok    decoder comparison and L9 in the answer
+  ok    decoder row of the closing table
+  ok    neighbour peak at 3 or 4 repetitions, split and interval
+  ok    that interval includes 0
+  ok    worlds defined
+  ok    no Panzeri 2007 or Dal Seno on the page
+  ok    no negative zero printed
+  ok    accuracy turned into bits
+  ok    formula's best rate in the opening
+  ok    formula and typing bests
+  ok    15 repetitions
+  ok    'almost half' of the informative value
+  ok    one count removes
+  ok    exact MI in section 2
+  ok    L9 printed as failed
+  ok    practice 6 clearing excludes the retype
+
+   bounds, unrounded
+  ok    plug-in excess at <=20 tries: printed 0.36 is a true lower bound of 0.364302
+  ok    plug-in excess at 640: printed 0.017 is a true upper bound of 0.016463
+  ok    relabelled, uninformative: printed 0.004 is a true upper bound of 0.003751
+  ok    first-order from 80: printed 0.033 is a true upper bound of 0.032485
+  ok    extrapolation from 20: printed 0.029 is a true upper bound of 0.028663
+  ok    accuracy bits below: printed 0.59 is a true lower bound of 0.591135
+  ok    plug-in timing: printed 1.02 is a true lower bound of 1.020735
+  ok    extrapolated timing: printed 0.25 is a true lower bound of 0.251270
+  ok    rate world share: printed 37.0 is a true upper bound of 37.000000
+  ok    dead-time share: printed 34.4 is a true upper bound of 34.333333
+  ok    walk agreement: printed 0.4 is a true upper bound of 0.382077
+
+3. Hand-typed numbers of the practice solutions
+  ok    P1 plug-in 0.216 and H(S,K) 2.784
+  ok    P1 excess 0.090 (3 / 33.27)
+  ok    P1 corrected 0.126
+  ok    P2 1.884 bits, 16.1 and 15.9 bits/min
+  ok    P3 groups and 0.737 bits
+  ok    P5 1.511 and 1.011
+  ok    P6 5.5, 6.6, 0.75 and 10.8 letters/min
+  ok    one_table's plug-in is the opening's 1.2 bits
+
+4. No practice answer in the body, labels or lab states
+  ok    answer 0.216 not in body or labels
+  ok    answer 0.216 not in any lab state
+  ok    answer 0.090 not in body or labels
+  ok    answer 0.090 not in any lab state
+  ok    answer 0.126 not in body or labels
+  ok    answer 0.126 not in any lab state
+  ok    answer 2.784 not in body or labels
+  ok    answer 2.784 not in any lab state
+  ok    answer 1.884 not in body or labels
+  ok    answer 1.884 not in any lab state
+  ok    answer 16.1 not in body or labels
+  ok    answer 16.1 not in any lab state
+  ok    answer 15.9 not in body or labels
+  ok    answer 15.9 not in any lab state
+  ok    answer 0.737 not in body or labels
+  ok    answer 0.737 not in any lab state
+  ok    answer 1.511 not in body or labels
+  ok    answer 1.511 not in any lab state
+  ok    answer 1.011 not in body or labels
+  ok    answer 1.011 not in any lab state
+  ok    answer 5.5 letters not in body or labels
+  ok    answer 5.5 letters not in any lab state
+  ok    answer 6.6 letters not in body or labels
+  ok    answer 6.6 letters not in any lab state
+  ok    answer 10.8 not in body or labels
+  ok    answer 10.8 not in any lab state
+
+73 of 73 checks hold

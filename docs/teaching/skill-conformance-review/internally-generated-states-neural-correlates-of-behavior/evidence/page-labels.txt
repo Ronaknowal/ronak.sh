@@ -1,0 +1,220 @@
+Schematic of the club: a stage with the comedian, six tables of audience, and the bar with its till. A dashed cloud over the tables is the room's mood, which nobody measures. An arrow from the mood goes down to the tables and one across to the till. An arrow marks the joke going from the stage to the tables.
+stage
+joke
+1
+2
+3
+4
+5
+6
+tables: seconds of laughter
+the room’s mood
+bar
+till
+
+Schematic side view of the experiment: a head-fixed mouse on a running wheel faces a screen that shows a grating; a pupil camera and a face camera film it; a microscope above images cells in visual cortex. Below, five streams on one clock over 30 trials: hidden arousal (dashed), running, pupil, face motion and one cell's spike count.
+screen
+grating
+microscope: cells
+pupil camera
+mouse, head fixed
+wheel: running
+face camera
+schematic, not to scale
+one clock, 30 trials (4 s each)
+arousal
+running
+pupil
+face
+cell
+0 s
+120 s
+
+One trial on a time axis from minus 2 to plus 3 seconds. Pupil and face are read in the second before the grating. The grating is on from 0 to 1 s, and spikes are counted in the same second. In the task, the lick comes from 1 to 2 s, after the grating.
+before
+grating
+spikes
+lick
+−2
+−1
+0
+1
+2
+3
+time, s
+
+Three hidden states drawn as dashed circles: arousal, movement and an inner state. Arousal feeds the pupil, running, the face and the cells; movement feeds the face and the cells; the inner state feeds only the cells. The grating enters the cells from below. A dotted line between face and cells, with no arrowhead, marks the correlation that a recording sees.
+arousal
+movement
+inner
+pupil
+running
+face
+cells
+correlation seen
+grating
+
+Two trials of one cell. Calm: 4 Hz to grating A and 2 Hz to grating B. Aroused: both multiplied by 1.8, 7.2 and 3.6 Hz. The ratio A to B stays 2.
+4
+2
+A
+B
+calm
+7.2
+3.6
+A
+B
+aroused
+
+Spike counts of one simulated cell to grating A, 120 trials, one bar per trial, sorted by other cells. Bar length is the count.
+0
+5
+10
+low
+high
+
+Two ways to hold out test trials from 600 trials drawn as 60 cells of 10. Above, a slow state wanders across the session. Top strip: five contiguous blocks, the middle block is the test block and the rest train. Bottom strip: test trials picked at random; nearly every test cell has training cells right beside it, at nearly the same level of the slow state.
+slow state (hidden)
+contiguous blocks
+random trials
+■ test
+□ train
+□ train next to a test cell
+
+Stacked bars, one pair per number of recorded cells (5 to 320): the left bar of each pair has an unseen inner state, the right bar has none. Each bar splits the variation of a count into what the camera readings predict, what the other cells add, the rest of what any reading could predict, and the spiking dice.
+0
+.5
+1
+5
+10
+20
+40
+80
+320
+cells recorded
+
+Three wirings, one per row. A: arousal drives both the face and the cell. B: the face drives the cell. C: the cell drives the face. Beside each, what happens when the experimenter sets the face.
+
+face
+cell
+A: common cause
+set the face:
+no change
+
+face
+cell
+B: face drives cell
+set the face:
+cell follows
+
+face
+cell
+C: cell drives face
+set the face:
+no change
+
+Wiring C: left, the cell against the face for 200 bins (face set at random by the experimenter); right, the correlation of face and cell at lags from minus 30 to plus 30 bins, with the peak marked.
+face, set
+cell
+−30
+0
++30
+observed lag,
+bins of 100 ms
+
+Arousal, a hidden cause, drives the pupil, running and the cell. The pupil is a noisy reading of arousal. Running has no arrow into the cell; the question mark marks the arrow being tested.
+arousal
+pupil
+running
+cell
+?
+
+A scatter of a cell's count against a reading, with the fitted straight line. A short vertical line joins each point to the line: that gap, the residual, is what regressing out keeps.
+reading
+count
+
+Top: the grating and arousal both cause the lick; arousal also drives the cell, and for the lick-only cell the lick drives the cell. Bottom: a two by two grid of trials, grating or blank by lick or none, each shaded by mean arousal. Blank trials with a lick are the most aroused. The lick column is outlined: it is what regressing out the lick compares.
+grating
+arousal
+lick
+cell
+lick
+no lick
+grating
+40%
+arousal +.25
+10%
+arousal −.99
+blank
+5%
+arousal +1.23
+45%
+arousal −.14
+
+The grating coefficient of the uninstructed cell over 20 runs when pupil + lick is in the regression, with ticks for the true direct and total effects.
+−.5
+0
+.5
+1
+direct
+
+Held-out shares of the grating cell, as bars on one scale. Grating alone .164; lick alone .179; both together .200, split into .023 unique to the grating, .143 shared and .035 unique to the lick.
+grating alone .164
+lick alone .179
+both together .200
+unique to grating .023
+shared .143
+unique to lick .035
+
+Top: two unrelated slow series of 1,000 one-second bins. Middle: the shift test, the size of their correlation when one series is slid by each offset, with the unshifted value marked. Bottom: session permutation, a 6 by 6 grid of correlations between the neural series of each session and the behaviour of each session, the matched sessions on the diagonal.
+cell
+pupil
+shift
+test
+−250
+0
++250 bins
+sessions
+−.22
+.02
+.10
+−.09
+−.05
+−.03
+.21
+−.01
+−.01
+.03
+−.21
+−.05
+−.17
+−.08
+.15
+0
+.04
+−.03
+−.12
+−.01
+.14
+.29
+.07
+−.11
+−.02
+.13
+.06
+−.08
+.14
+.05
+.13
+−.07
+.11
+−.14
+−.08
+−.11
+
+Top: two unrelated simulated series of 1,000 bins. Bottom: the size of their correlation when one is slid by each offset from minus 250 to plus 250 bins; the amber mark is the unshifted value.
+cell
+pupil
+|r|
+−250
++250

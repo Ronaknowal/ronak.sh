@@ -1,0 +1,9 @@
+sigma 3.0: g0 1.1743, I_rh 0.0, theta -65.00 mV, LIF fit g 0.050 th -35.00 vr -95.00 tref 8.33 (rms 8.79 Hz)
+f0 at 0,5,10,20,30,40: [30.6, 48.9, 60.6, 85.0, 98.9, 108.3] mean V at 10,20,40: [-56.59, -53.26, -50.18]
+ gc 0.15: truth at 10,20,30,40: [52.2, 79.4, 95.0, 105.6]
+   rms Hz: ignore 6.6, divide input 4.5, divide output 5.8, subtract at mark 6.6, subtract at mean V 5.1, LIF fitted 10.1
+ gc 0.3: truth at 10,20,30,40: [43.9, 73.3, 90.6, 102.8]
+   rms Hz: ignore 13.4, divide input 9.1, divide output 9.8, subtract at mark 13.4, subtract at mean V 8.2, LIF fitted 13.4
+ gc 0.6: truth at 10,20,30,40: [22.8, 53.3, 81.1, 93.9]
+   rms Hz: ignore 30.0, divide input 21.0, divide output 15.4, subtract at mark 30.0, subtract at mean V 17.0, LIF fitted 17.0
+cpu s 43.8

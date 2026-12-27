@@ -1,0 +1,889 @@
+Sixteen sensor channels send spikes. In every trial every channel fires exactly twice, in both of two classes, so the number of spikes on every channel is the same. The classes differ only in which spikes arrive together: in class A, three of channels 0 to 3 fire within about a millisecond of each other once in the trial; in class B, three of channels 4 to 7 do. A textbook on neuronal dynamics lists such synchrony among the candidate codes beyond a rate: synchrony of a pair or of many neurons “could signify special events and convey information” [source: Gerstner and colleagues, Neuronal Dynamics, section 7.6]. So the question of this page is: can a network of leaky integrate-and-fire cells be trained by gradient descent to tell the two classes apart, although a spike has no useful derivative? And what does spiking itself buy over a network that reads the same events as numbers?
+
+Nothing on this page is a claim about a brain, a patient or a device. Every number carries one of three marks: [source] read in a document, with its conditions; [choice] picked by us; [ours] our own arithmetic or simulation. The task is made up; we measured nothing.
+
+In brief [ours, ten fresh worlds of 2000 test trials each]. Anything that reads spike counts is at chance by construction (0.499), and so is a linear read-out of the trial cut into time bins (0.504), because every bin fires equally often in both classes. A spiking network trained with a surrogate gradient reached 0.912, against 0.705 for the same network whose hidden layer never learns, which is what the true, zero gradient of a spike trains. Spikes were not what made it work: its non-spiking twin, the same filters with a smooth output and no reset, reached 0.915, level with it (difference +0.003 (95 % t interval −0.001 to +0.007), not settled). The simple rival won: logistic regression on a hand-made table of how often each pair of channels fired within 3 ms of each other reached 0.936, ahead of the spiking network by +0.024 (95 % t interval +0.020 to +0.028), settled, and close to a detector that is told which channels belong to each class (0.939, a limit). A multilayer perceptron on time bins reached 0.710. And the trained spiking network did not survive a change of step: run at half the step, it fell to 0.758 on average.
+
+The page uses one picture, the vault with keys that must turn together [every number in it is a choice]. Sixteen key-holders each turn their key twice a day: equal counts. Holes 1 to 4 are wired to bolt A, holes 5 to 8 to bolt B. A turn pushes on a spring-loaded rod behind its bolt; the push fades within seconds (the synaptic current) and the bolt slides back on its own (the leak). The bolt throws only if pushed past the mark, the threshold. One push never throws it; three pushes within about a second do: coincidence. In the strip below, three of holes 1 to 4 turned together once, and bolt A threw. The manager does not know who belongs to which team, so the wiring must be learned. A clerk with the daily log could also list every pair of key-holders who turned within a second of each other and learn which pairs matter: the coincidence table. Where the vault stops: a bolt does not learn, and nothing in a vault carries an error backwards. Section 5 leaves the vault for that.
+
+1. Two cells and a synapse
+
+Hodgkin-Huxley & Leaky Integrate-and-Fire Models built one cell driven by an injected current: a leak, a capacitor, a threshold θ and a reset. A network needs a cell driven by other cells' spikes.
+
+Follow the drawing from the left. Cell 1 fires; its spike travels along the axon and, after a delay, reaches a synapse on cell 2. The synapse adds its weight w
+j
+	​
+
+ to cell 2's synaptic current I
+syn
+	​
+
+, which then decays with its own time constant τ
+syn
+	​
+
+, as the lower trace shows: a jump, then an exponential fall. I
+syn
+	​
+
+ flows into cell 2's membrane, the same leak and capacitor as before, and cell 2 compares its voltage with θ. On this page I
+syn
+	​
+
+ is written in voltage units, mV/ms: a current divided by the capacitance, so that it says directly how fast it pushes V. Voltages are measured from rest, and θ = 20 mV [choice, as in the firing-rate lesson's pilot model].
+
+τ
+syn
+	​
+
+dt
+dI
+syn
+	​
+
+	​
+
+=−I
+syn
+	​
+
++τ
+syn
+	​
+
+j
+∑
+	​
+
+w
+j
+	​
+
+δ(t−t
+j
+	​
+
+)
+τ
+m
+	​
+
+dt
+dV
+	​
+
+=−V+τ
+m
+	​
+
+I
+syn
+	​
+
+
+The sum runs over the arriving spikes; each makes I
+syn
+	​
+
+ jump by its weight. After a spike of cell 2, V is reset to 0 (rest). For one input spike of weight 1 mV/ms at time 0 from rest, the two equations give the postsynaptic potential, a difference of two exponentials [ours, derivation]:
+
+V(t)=
+τ
+m
+	​
+
+−τ
+syn
+	​
+
+τ
+m
+	​
+
+τ
+syn
+	​
+
+	​
+
+(e
+−t/τ
+m
+	​
+
+−e
+−t/τ
+syn
+	​
+
+)
+t
+∗
+=
+τ
+m
+	​
+
+−τ
+syn
+	​
+
+τ
+m
+	​
+
+τ
+syn
+	​
+
+ln(τ
+m
+	​
+
+/τ
+syn
+	​
+
+)
+	​
+
+
+With τ
+syn
+	​
+
+ = 5 ms and τ
+m
+	​
+
+ = 10 ms the voltage rises for 6.9 ms to a peak of 2.50 mV per mV/ms of weight, then decays [ours]. The curve is the program's own update at a step of 0.1 ms; it stays within 0.099 mV of the formula, the error of holding I
+syn
+	​
+
+ fixed over each step. Two more things make it a network. A delay: the axon can hold the spike for some milliseconds before the synapse sees it. And recurrence: a cell's spikes can feed cells of its own layer, so the network carries state forward in time. The network trained below uses neither; it is feed-forward, and each input reaches its targets in the next step.
+
+2. Equal counts, different timing
+
+One input moves V by a few millivolts. When do several make a spike? Take three inputs of equal weight, each firing once, and set the weight so that two arriving together peak at 0.9 θ: two never fire the cell, three together do [choice].
+
+voltage V (mV)
+threshold θ
+output spike
+Spread of the three arrivals (ms)
+2
+τsyn (ms)
+1
+2
+5
+20
+
+Inputs fired 1, 1 and 1 times. The cell fired 1 time: its voltage crossed the threshold of 20 mV.
+
+Every setting of the lab has the same input counts, one spike each. Whether the cell fires depends only on how close in time the three arrive. With τ
+syn
+	​
+
+ = 5 ms it fires for spreads up to 12 ms and is silent at 16 ms; with τ
+syn
+	​
+
+ = 20 ms the window is so wide that it still fires at a spread of 20 ms, and fires twice at spreads up to 6 ms [ours, demos.py]. The time constants set the coincidence window. A cell like this is a coincidence detector.
+
+A delay turns a coincidence detector into a detector of one particular lag. In the drawing, which is a model idea of ours with no species or numbers attached, two input lines enter a row of cells from opposite ends. Cell 1 sits near the entry of input 1 and far along input 2, so input 1 reaches it early and input 2 late; it fires when input 2 arrives first by just that difference. Each cell along the row prefers another lag, and which cell fires reads out the lag. Neurons, Synapses & Neural Signaling covers the synapse itself, and Spike Trains, Local Field Potentials & Neural Population Activity what spike timing looks like as data.
+
+3. Inputs as events
+
+So timing can carry what a count cannot. How does an engineer hand a signal to such a network? As events.
+
+The same strong input, four ways. Rate: many spikes on one channel; the count says how strong. Latency: one spike, early for a strong input. Synchrony: several channels fire together, the outlined column; the counts need not change at all. Change: one event when the input goes up and one when it comes down, as an event camera does. This page's task is a synchrony code with the counts held equal.
+
+Two test trials. Each row is a channel, each tick a spike. In class A (left) the outlined volley is three of channels 0 to 3; in class B (right), three of channels 4 to 7. The bars on the right are the counts: two per channel in both, by construction. The volley's time is drawn uniformly over the 100 ms trial and each of its spikes is jittered by 1 ms [choice]; all other spikes are uniform. Spikes are kept on a grid of 1 ms, the step dt of the networks below.
+
+Two simple readers are blind here, for a reason that can be said exactly. The count reader: every count is 2, so it gives the same answer for every trial and scores the share of that class, 0.5 in expectation. Linear bins: cut the trial into bins and weigh each bin's count. A jittered spike that falls outside [0, 100 ms] is reflected back inside, and a uniform time plus symmetric jitter, reflected, is uniform again; so every spike of every channel is uniform in both classes, every bin fires with the same probability in both, and every linear score has the same mean in both classes. Equal means do not by themselves force chance (the spread of the score could differ); the measured scores are given in section 8.
+
+channels 0–3 in class A trials
+channels 0–3 in class B trials
+
+The upper panel is the world used: both classes on one flat line. The lower panel is the first world we built, in which the volley time was drawn between 10 and 90 ms and jitter was clipped at the ends. There, class A's channels (0 to 3) fire more often in the middle of a class A trial than at its edges, while in class B trials the same channels stay flat; in a trial run a linear read-out of 10 ms bins reached .63 [ours, design pilot]. We had chosen the jitter (1 ms) and the volley size (3 channels) on the hand-wired detector alone, before any learner ran; the edge rule was changed from clipped to reflected after that trial showed the linear read-out seeing the volley. Both worlds are reported in section 8.
+
+The drawing builds the hand-made rival. Take two channels and count the pairs of their spikes that lie closer than Δt
+c
+	​
+
+ ms; here one pair, 1.5 ms apart, counts. Do it for all 120 pairs of the 16 channels and give the 120 counts to logistic regression. The coincidence table is told one thing, that spikes arriving together matter; it is not told which channels. A coincidence cell wired to the right channels by hand would also work, but that needs the groups: it is a limit, and called the hand-wired limit.
+
+4. The network as a recurrent network unrolled in time
+
+The network to be trained does not know the groups either.
+
+Read it from the left. The 16 input channels connect through the weights W
+in
+	​
+
+ (a 16 × 32 matrix) to 32 hidden integrate-and-fire cells [choice]. Their spikes connect through W
+out
+	​
+
+ (32 × 2) to two readout cells, A and B. The readout cells are leaky and never spike; the network's answer for a trial is the readout whose voltage V
+out
+	​
+
+ is higher at its highest point. A program steps all of this with dt = 1 ms, as in Brian2, Nengo & Neural Simulation Workflows, with spikes on the tick.
+
+The whole state of the hidden layer at one step is three rows of numbers, one column per cell: the synaptic currents, the voltages, and the spikes S
+i
+	​
+
+[t], 1 if cell i fired in step t and 0 otherwise. One step runs four jobs: (1) a cell whose V is above θ = 20 mV fires (here the third); (2) the readout currents and voltages move; (3) input spikes add their rows of W
+in
+	​
+
+ to the synaptic currents; (4) the voltages move and the cells that fired are reset to 0. In equations, for each hidden cell i, with the decay factors written out:
+
+S
+i
+	​
+
+[t]={
+1
+0
+	​
+
+V
+i
+	​
+
+[t]>θ
+otherwise
+	​
+
+I
+syn,i
+	​
+
+[t+1]=e
+−dt/τ
+syn
+	​
+
+I
+syn,i
+	​
+
+[t]+
+c
+∑
+	​
+
+x
+c
+	​
+
+[t]W
+in,ci
+	​
+
+V
+i
+	​
+
+[t+1]=(
+	​
+
+e
+−dt/τ
+m
+	​
+
+V
+i
+	​
+
+[t]
++τ
+m
+	​
+
+(1−e
+−dt/τ
+m
+	​
+
+)I
+syn,i
+	​
+
+[t])
+×(1−S
+i
+	​
+
+[t])
+	​
+
+
+where x
+c
+	​
+
+[t] is the number of spikes of input channel c in step t. The voltage update is exact for a current held over the step (the integrator lesson's exponential step). The readout follows the same two lines with W
+out
+	​
+
+, a time constant of 20 ms [choice] and no threshold. These lines are the discrete form that the overview by Neftci, Mostafa and Zenke writes as its equations 4 and 5, there with the reset subtracting the threshold [source: Neftci and colleagues 2019, arXiv preprint]; we reset to rest, as Zenke's tutorial does.
+
+Unrolled over steps, the network is a recurrent network. In each column, I
+syn
+	​
+
+ feeds V, V decides S, S feeds V
+out
+	​
+
+; the arrows to the right carry each state into the next step; the dashed edge from S to the next V is the reset. The loss at the end reads the largest V
+out
+	​
+
+ of each class over the trial and takes the cross-entropy against the label. Recurrent networks written this way are trained by backpropagation through time: RNNs, LSTMs & GRUs derives it. Why not here?
+
+5. Two ways to learn, and why the gradient dies
+
+There are two families of answers to "how should the weights change". Neftci and colleagues group the approaches into four: biologically inspired local learning rules, translating conventionally trained rate networks, smoothing the network, and a surrogate gradient [source: Neftci and colleagues 2019, section on the challenges].
+
+On the left, a local rule such as spike-timing-dependent plasticity: the synapse changes from what reaches it, the time of the presynaptic spike and the time of the postsynaptic spike. Hebbian Learning & Synaptic Plasticity teaches those rules. Nothing about the label reaches the synapse, so a local rule alone is not told which class a trial was. On the right, a supervised objective: an error is computed at the readout from the label and carried back through W
+out
+	​
+
+ and through time to every synapse of W
+in
+	​
+
+. That is backpropagation, and it needs the derivative of every operation on the way, including the spike.
+
+The spike is a step function of V − θ. Its derivative is zero everywhere except at θ, where it does not exist [source: Neftci and colleagues 2019]. V lands exactly on θ with probability zero, so every path from the loss to W
+in
+	​
+
+ passes through a factor 0, and the gradient of the loss with respect to W
+in
+	​
+
+ is exactly zero, whatever the loss [ours, derivation]. Backpropagation with the true derivative trains only W
+out
+	​
+
+ and leaves the hidden layer at its random start: we run that network as the fixed hidden layer.
+
+6. Surrogate gradients, trained through time
+
+The way out keeps the forward pass exactly as it is and changes one factor in the backward pass.
+
+the step and its true derivative (zero; none at θ)
+ψ, kψ = 0.2 per mV
+ψ, kψ = 1 per mV
+ψ, kψ = 5 per mV
+
+On the left, the spike as a function of V − θ: a step. Its true derivative, grey on the right, is zero, with no value at θ. The coloured curves are surrogate derivatives: smooth bumps, largest at θ, used in the backward pass only in place of the step's derivative. This page uses SuperSpike's fast sigmoid [source: Zenke and Ganguli 2018, methods, there with the steepness β]:
+
+ψ(V−θ)=
+(k
+ψ
+	​
+
+∣V−θ∣+1)
+2
+1
+	​
+
+
+with the steepness k
+ψ
+	​
+
+ in mV⁻¹. Other shapes have been used (piecewise linear, exponential), and Neftci and colleagues note that the method's success seems not to depend on the details of the shape [source: Neftci and colleagues 2019, Fig. 3 and text]. A later study found training robust to the shape and sensitive to the scale of the surrogate [source: Zenke and Vogels 2021, abstract].
+
+The backward pass, drawn on the same graph. Errors flow from the loss to V
+out
+	​
+
+, through W
+out
+	​
+
+ to the spikes, through ψ (red) into the voltages, back through time along the V and I
+syn
+	​
+
+ rows, and into W
+in
+	​
+
+. The reset edges are cut: in the backward pass the factor (1 − S
+i
+	​
+
+[t]) is treated as a number, not as a function of V. This is a choice called a detached reset; Zenke's tutorial code marks it with the comment “We do not want to backprop through the reset” [source: SpyTorch tutorial 1], and Zenke and Vogels report that with some surrogates, letting gradients through the reset hurt learning, more so in deeper networks [source: their Fig. 5]. Written out for this network, step by step backwards in time [ours, derivation; checked against PyTorch below]:
+
+∂V
+i
+	​
+
+[t]
+∂L
+	​
+
+=
+	​
+
+e
+−dt/τ
+m
+	​
+
+(1−S
+i
+	​
+
+[t])
+∂V
+i
+	​
+
+[t+1]
+∂L
+	​
+
++ψ(V
+i
+	​
+
+[t]−θ)
+∂S
+i
+	​
+
+[t]
+∂L
+	​
+
+	​
+
+∂I
+syn,i
+	​
+
+[t]
+∂L
+	​
+
+=
+	​
+
+τ
+m
+	​
+
+(1−e
+−dt/τ
+m
+	​
+
+)(1−S
+i
+	​
+
+[t])
+×
+∂V
+i
+	​
+
+[t+1]
+∂L
+	​
+
++e
+−dt/τ
+syn
+	​
+
+∂I
+syn,i
+	​
+
+[t+1]
+∂L
+	​
+
+	​
+
+∂W
+in,ci
+	​
+
+∂L
+	​
+
+=
+t
+∑
+	​
+
+x
+c
+	​
+
+[t]
+∂I
+syn,i
+	​
+
+[t+1]
+∂L
+	​
+
+
+Here ∂L/∂S
+i
+	​
+
+[t] comes from the readout, which starts from the output error δ
+out
+	​
+
+ = softmax − one-hot at the moment of each readout's largest voltage. With the true derivative, ψ would be 0 and the first equation would carry nothing into the hidden layer. The training loop:
+
+Each of 3000 steps [choice] draws 128 trials, runs them forward through 100 steps of 1 ms while storing I
+syn
+	​
+
+, V and S, takes the loss, runs the backward recurrence above with ψ, and makes one Adam step. The program, snnlib.py, writes it in NumPy; its loss_and_grads is the three equations above.
+
+Steepness kψ (per mV)
+0.2
+1
+5
+
+With kψ = 1 per mV, ψ falls to half its peak at |V − θ| = 0.41 mV. Validation accuracy on settings world 3091 (learning rate 0.01, 3000 steps): 0.913 at τ 0.5/2.5 ms; 0.911 at τ 1/5 ms; 0.903 at τ 2/5 ms; 0.803 at τ 5/10 ms.
+
+The lab shows ψ for three steepnesses and what training reached with each on the settings world (validation accuracy, 3000 steps, four pairs of time constants). On this task the steepness mattered less than the time constants: at τ
+syn
+	​
+
+ 1 ms and τ
+m
+	​
+
+ 5 ms, 0.900, 0.911 and 0.897 for 0.2, 1 and 5 per mV; at 5 and 10 ms, all three lie near 0.80 [ours, one run each].
+
+The library route
+
+In PyTorch the same network needs one custom function: a spike whose forward pass is the step and whose backward pass returns ψ; autograd does the rest. library_route.py builds it and compares loss and gradients with the hand-written ones, in double precision, on one batch of 64 trials from each of the ten final worlds: the largest difference, relative to the largest gradient, was 7e-16 [ours]. This checks that the program does what its surrogate definition says; it says nothing about whether a surrogate is a good idea. snnTorch, a library built for this, is not installed here; its documentation gives its leaky cell's defaults as reset by subtraction, threshold 1, and an arctangent surrogate [source: snnTorch documentation, Leaky].
+
+python
+library_route.py
+Copy
+Download
+text
+library_route.stdout.txt
+Copy
+Download
+7. Conversion: train a rate network, then swap the units
+
+There is a way to get a trained spiking network without training one.
+
+reset by subtraction
+reset to rest
+
+Train an ordinary network of ReLU units (left), then replace each unit by a non-leaky integrate-and-fire unit (right) that adds its input a in every step and spikes when its voltage reaches 1. If the reset subtracts the threshold, the overshoot is kept and the unit's rate approaches a; if it resets to rest, the overshoot is lost and the rate falls short. Rueckauer and colleagues, who used non-leaky units, write that with reset by subtraction “the excess charge” is not discarded, and that reset to zero results in “a reduced firing rate” [source: Rueckauer and colleagues 2017, section 2.1.1].
+
+reset by subtraction
+reset to rest
+Input a per step
+0.40
+Steps N
+10
+100
+1000
+
+ReLU gives 0.40. Reset by subtraction: 40 spikes in 100 steps, rate 0.400. Reset to rest: 33 spikes, rate 0.330. (Exact: the voltage is kept in whole hundredths.)
+
+In exact arithmetic, an input of 0.73 per step gives 0.730 after 1000 steps with subtraction and 0.500 with reset to rest [ours, demos.py with fractions; in ordinary floating point the subtracting unit gives 0.729, because adding 0.73 a thousand times does not land exactly on 730]. The lab keeps the voltage in whole hundredths, so its numbers are exact. Two costs follow. A rate needs many steps to read: the same paper ran a converted VGG-16 for 400 steps per image [source]. And on this page's task conversion cannot help at all: a converted network passes rates, and the rates are equal by construction.
+
+8. The experiment
+
+Now the comparison the question asks for. One control is added: a network that keeps everything but the spike.
+
+Left, the spiking cell. Right, its non-spiking twin: the same synaptic current, the same leaky voltage and time constants, but its output is a smooth sigmoid of V − θ, of width s
+tw
+	​
+
+ in mV, and it has no reset. Its true gradient exists, so it is trained with ordinary backpropagation through time. If the twin matches the spiking network, spiking is not what gives the accuracy.
+
+Every arm searched its own list of settings on settings world 3091 (the rivals on 3091 and 3092, the mean of the two), with validation trials, and the best was frozen; ties went to the earlier entry. Then ten fresh final worlds, 3001 to 3010, each with 6000 training and 2000 test trials, were run once. Chosen [ours]: the spiking network τ
+syn
+	​
+
+ 1 ms, τ
+m
+	​
+
+ 5 ms, learning rate 0.03, k
+ψ
+	​
+
+ = 1 per mV; the twin 1 and 5 ms, s
+tw
+	​
+
+ = 1 mV; the fixed hidden layer 0.5 and 2.5 ms (the spiking network's list held two learning rates, 0.01 and 0.03; the twin's and the fixed hidden layer's held 0.01 only, so the twin had fewer settings to choose from, not more); linear bins of 2 ms; the MLP 128 units on 10 ms bins; the table Δt
+c
+	​
+
+ = 3 ms; the limit's window 4 ms. All networks trained for 3000 steps.
+
+Test accuracy over ten final worlds, 2000 test trials each: mean and 95 % t interval over the worlds [ours]
+arm (what it reads)	mean test accuracy	95 % t interval over 10 worlds
+count reader (16 counts)	0.499	0.492 to 0.506
+linear bins (binned raster, linear)	0.504	0.496 to 0.511
+MLP on bins (binned raster, one hidden layer)	0.710	0.702 to 0.717
+fixed hidden layer (spiking, Win never learns)	0.705	0.683 to 0.726
+SNN with surrogate gradient	0.912	0.907 to 0.917
+non-spiking twin	0.915	0.909 to 0.922
+coincidence table (120 pair counts)	0.936	0.934 to 0.938
+hand-wired limit (told the groups; not ranked)	0.939	0.936 to 0.943
+
+Read the table from the top. The count reader and the linear bins sit at chance, as derived. The MLP on bins, which can combine bins, reached 0.710; its chosen size, 128 units on 10 ms bins, lay at the end of its widened list, so a larger MLP might do better, which we did not search. The fixed hidden layer reached 0.705: random spiking features already carry some coincidences. The surrogate gradient added +0.208 (95 % t interval +0.185 to +0.231), settled. The twin and the spiking network are level: the twin minus the spiking network is +0.003 (95 % t interval −0.001 to +0.007), not settled; our line said the twin would be no more than 0.02 behind, and it passed. The coincidence table is ahead of both: +0.024 (95 % t interval +0.020 to +0.028) over the spiking network and +0.021 (95 % t interval +0.015 to +0.027) over the twin, both settled. Its regularisation also sat at the strongest end of its widened list.
+
+The first, clipped world against the world used, world 3001 only, test accuracy [ours; one run each, no interval]
+arm	clipped world (built first)	reflected world (used)
+count reader	0.494	0.494
+linear bins	0.616	0.504
+MLP on bins	0.776	0.714
+coincidence table	0.941	0.943
+SNN (surrogate)	0.936	0.916
+non-spiking twin	0.945	0.917
+hand-wired limit	0.936	0.935
+
+In the clipped world the linear bins rise from 0.504 to 0.616 and the MLP from 0.714 to 0.776: they read the volley's middle-heavy timing, not the coincidence. The networks and the table moved less. One world, one run each, so these are not settled differences.
+
+9. Is the simulation right?
+
+Four checks [ours]. The gradient: the hand-written backpropagation equals PyTorch's to 7e-16 relative, on every final world (line L9 passed). The exact case: one cell under a steady I
+syn
+	​
+
+, stepped with the network's own update at dt = 1 ms, against the rate formula of the integrator lesson (simlib.exact_rate, copied unchanged from the Simulation Workflows lesson). The simulated rate was low by up to 32 % at the highest rates, and every value lay inside the tick rule's band, which a spike placed on the tick must obey. The step: we ran the trained networks again at dt = 0.5 ms, the same inputs at the same times. The spiking network fell from 0.912 to 0.758 on average (by 0.106 to 0.194 in every world); the twin fell to 0.866. Our line said the change would stay below 0.02; it failed. One difference we can compute: with τ
+syn
+	​
+
+ = 1 ms and τ
+m
+	​
+
+ = 5 ms, the total voltage that one input moves under this update is 16 % smaller at 0.5 ms than at 1 ms [ours, arithmetic: τm(1 − e−dt/τm)/(1 − e−dt/τsyn)], because the discrete synaptic current is held over each step; whether that is why accuracy fell was not tested. Either way, the trained network is tied to the step it was trained at. Longer training: the check at three times the steps was planned and not run, for lack of processor time; the leads above hold at 3000 steps.
+
+10. What the trained network learned
+
+Rows are the input channels, columns the 32 hidden cells of the spiking network on world 3001, sorted by how much of their weight sits on channels 0 to 7; amber is positive, blue negative. The pattern is weak to the eye but clear in numbers: on world 3001 the weights from channels 0 to 7 are 6.5 mV/ms in size on average against 4.2 from channels 8 to 15, and across the ten worlds 85 % of hidden cells put more than half of their input weight on channels 0 to 7 (on average 62 %), where equal weights would put half [ours]. The network leaned towards the right channels without being told which they were. Inspect single trials in the lab: the input raster with the volley outlined, the hidden layer and the two readouts.
+
+readout A
+readout B
+Test trial
+1
+Network
+SNN
+twin
+
+True class B, volley at 78.4 ms. The SNN decides B (right). Its hidden cells fired 20 spikes in this trial.
+
+In a right trial the readout of the true class jumps a few milliseconds after the volley and stays ahead. The spiking hidden layer fired 0.50 to 0.76 spikes per cell per trial on average over the worlds [ours]; the twin's hidden layer outputs a number in every step.
+
+11. Costs: operations, latency, hardware
+
+Two ways to update a layer. Clocked: every step, every cell and every weight. Event-driven: only when a spike arrives, one addition per target. Counted with the event rule (README), the trained spiking network does 1024 additions per trial for the 32 input spikes into 32 cells and about 40 for hidden spikes into the readout; the twin does the same 1024 for its inputs, which are spikes too, but 6400 multiply-adds for its readout, because its hidden outputs are numbers in every step [ours, counts]. The coincidence table does 480 comparisons and 120 multiply-adds. These are counts, not energy. Rueckauer and colleagues write that in a 28 nm process an addition costs about 14 times less than a multiply-accumulate, in simulation, and, citing Horowitz, that moving data costs about two orders of magnitude more than computing [source: Rueckauer and colleagues 2017, section 2.3]. An analytical study comparing rate-coded spiking networks with quantised networks found that with 5 to 10 time steps the spiking network needs “an average spike rate … below 6.4%” to be more efficient [source: Yan, Bai and Wong 2024, abstract; their model, not a measurement]. Whether a spiking network saves energy is a question about memory, time steps and hardware, which Neuromorphic Computing takes up; Lava, a framework for event-based processes on Intel's Loihi chips and on ordinary processors, describes every process as having “its own private memory” [source: Lava documentation, architecture overview]. On latency: the readout separates soon after the volley (lab above), and the decision could be read then; we did not measure decision times.
+
+12. What the engineer does differently
+
+First check whether counts or binned rates already separate the classes; if they do, no timing model is needed. If timing matters, try the coincidence table: here it beat the trained network. Train a spiking network when the structure is unknown and the target runs events, treat its time constants as settings to search (they mattered more than the surrogate's steepness here), keep the step you trained at, and judge it against a non-spiking twin before crediting the spikes.
+
+Ways to tell the two classes apart, on this page's task [ours; means over ten worlds]
+way of answering	what it needs	where it is enough	where it misleads
+count reader	counts	never here (equal counts)	chance: 0.499
+linear bins	binned raster	never here	chance: 0.504; reads timing artefacts (0.616 in the clipped world)
+MLP on bins	binned raster, training	partly	0.710, best size at the end of its list
+coincidence table	pair counts, logistic regression	best here: 0.936	needs the idea that coincidence matters
+fixed hidden layer	a spiking layer, readout trained	no	0.705: what the true gradient trains
+SNN with surrogate gradient	BPTT with ψ, time constants searched	0.912; leans towards the right channels unaided	tied to its step (0.758 at half the step); behind the table
+non-spiking twin	the same filters, smooth output	0.915, level with the SNN	no event-driven readout
+conversion	a trained rate network	rate codes, with many steps	cannot see this task: rates are equal
+13. Where the description stops
+
+One made-up task, two groups, 16 channels, 1 ms jitter, a feed-forward hidden layer of 32 cells, dt = 1 ms, 3000 training steps. No recurrent weights were trained, no delays were learned, and no real recordings or benchmark data sets were used. A generic recurrent network such as a GRU on the raster was not tried. The settings were searched on one world (two for the rivals); the planned re-run of the networks' settings on a second world and the check at three times the training were dropped for lack of processor time. Three choices sat at the end of their widened lists and were not searched further: the MLP's size, the regularisation of the linear bins and the regularisation of the coincidence table. No hardware was modelled; operation counts are not energy.
+
+14. The answer
+
+Can a network of integrate-and-fire cells be trained by gradient descent to tell apart spike patterns whose counts are equal? Yes. The spike's true derivative is zero, which trains only the readout (0.705); a surrogate derivative in the backward pass trained the hidden cells to detect the coincidences (0.912, with 85 % of hidden cells weighted towards the right channels). What does spiking buy? Here, no accuracy: the non-spiking twin with the same time constants was level (0.915, difference not settled), and the simple rival won, the coincidence table at 0.936, ahead of both and settled. Readers of counts or of linear bins were at chance (0.499, 0.504). The trained spiking network did not carry over to half the step (0.758), so its accuracy is a property of the step it was trained at. What spiking changes is cost and form: sparse events and additions instead of dense multiply-adds, whose energy depends on hardware this page does not model.
+
+Run it yourself
+
+Everything runs with Python and NumPy on one processor thread; scikit-learn for the rivals and PyTorch for the library route only. snnlib.py is the task, the network and its backpropagation; rivals.py the rivals; plan.py what was fixed beforehand; settings.py and choose.py the search; finals.py the final runs; judge.py the lines; demos.py the small demonstrations. The README lists every file, and data-provenance.md says where each number comes from.
+
+python
+snnlib.py
+Copy
+Download
+python
+rivals.py
+Copy
+Download
+python
+plan.py
+Copy
+Download
+python
+finals.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+text
+judge.stdout.txt
+Copy
+Download
+python
+demos.py
+Copy
+Download
+text
+demos.stdout.txt
+Copy
+Download
+
+The lines, as judged: L1 count reader at chance in every world, passed; L2 linear bins at chance, passed; L3 the surrogate's gain over the fixed hidden layer at least 0.15, settled, passed; L4 the spiking network at least 0.85, passed; L5 the twin no more than 0.02 behind, passed; L6 the table ahead of the spiking network, settled, passed; L7 the spiking network at least 0.10 ahead of the MLP, settled, passed; L8 less than 0.02 change at half the step, failed; L9 gradients equal to PyTorch's, passed; L10 the same order at three times the training, not run (budget).
+
+What the plan said and what was run
+
+The plan allowed 60 processor minutes, with a stop to ask at 50. We used about 68 to 72, past the limit. The saved runs took 52.3 minutes. Before them, four settings runs were stopped when we changed the voltage update to the exact step; their results were never used. Their time was not logged: from how long they ran we estimate they cost about 14 to 18 processor minutes, more than the 4 we first wrote down. We asked before passing 50 and were allowed up to 60; when the count passed 60 we stopped, and 3 more minutes were allowed, only for the PyTorch gradient check and the clipped-world control row. The overrun came from underestimating what each network costs when every network has its own data. To fit, training was switched from double to single precision before any settings run that is reported, the settings of the networks were searched on one world instead of two, and the check at three times the training was not run. During the settings search, the shortest pair of time constants was the best for the fixed hidden layer, so the list was widened by one shorter pair for every network before the final runs; the MLP's and the logistic arms' lists were widened once too. The design pilots used other worlds and are not printed, except the clipped world's .63.
+
+Practice
+
+Answers 1, 4 and 5 were worked out by hand before they were printed; solutions 2, 3 and 6 describe runs we did not make, and say so.
+
+1. How many inputs together?
+
+A cell has τ
+m
+	​
+
+ = 8 ms and τ
+syn
+	​
+
+ = 3 ms; each input makes I
+syn
+	​
+
+ jump by 2 mV/ms. Using section 1's formula, find the peak time and the peak of one input's potential, and the smallest number of inputs arriving together that reaches θ = 20 mV.
+
+Hint
+
+Compute t* first, then V(t*) for weight 1 and multiply by 2. Inputs arriving together add.
+
+Solution
+
+t* = 8 × 3 × ln(8/3)/(8 − 3) = 24 × 0.9808/5 = 4.708 ms. For weight 1: 24/5 × (e−4.708/8 − e−4.708/3) = 4.8 × (0.55516 − 0.20819) = 4.8 × 0.34698 = 1.665 mV; for weight 2, 3.331 mV. Six together give 19.99 mV, just short of 20; seven give 23.32 mV. A tempting wrong route divides 20 by 3.331 and rounds to 6: the peak of six is a hair below the threshold.
+
+2. Order instead of synchrony
+
+Change the task: channel A fires once and channel B fires once, at uniform random times in 100 ms; the class is "A first" or "B first". Counts are equal. Is a linear read-out of time bins at chance now, as in section 3? Argue first, then test it with rivals.py's linear bins.
+
+Hint
+
+Give each of A's bins a weight that grows with time and each of B's bins a weight that falls with time. What does the score become?
+
+Solution
+
+No. With weight t on A's bin at time t and −t on B's bin, the score is tA − tB: negative exactly when A comes first, so a linear read-out separates the classes almost perfectly (only two spikes in one bin are ambiguous). Section 3's argument does not apply, because here the bins do not fire equally often in both classes: when A comes first, A's spike is the earlier of two uniform times, so it falls early more often, and B's late. A timing task does not by itself call for a spiking network; it calls for checking what simple readers see. The run with rivals.py is left to you; we did not run it.
+
+3. The reset's gradient
+
+In snnlib.py, the backward pass treats (1 − S) as a number. Write down which extra term appears in ∂L/∂V
+i
+	​
+
+[t] if the reset is not detached, using ψ for the derivative of S. Then say what Zenke and Vogels report about it, and which experiment on this page's task would test it.
+
+Hint
+
+Differentiate (e
+−dt/τ
+m
+	​
+
+V+gI)(1−S(V)) with respect to V by the product rule.
+
+Solution
+
+The extra term is −ψ(Vi[t] − θ) × (e−dt/τmVi[t] + τm(1 − e−dt/τm)Isyn,i[t]) × ∂L/∂Vi[t+1]: near the threshold, raising V would reset it more often, which lowers the next voltage. Zenke and Vogels report that letting gradients through the reset hurt learning with one family of surrogates, more in deeper networks, and did not matter with detached resets. The test here: train the spiking network with this term added, on the settings world, with the chosen time constants and several steepnesses, against the detached reset with the same starts. We did not run it.
+
+4. A leaky converted unit
+
+The converted unit of section 7 has no leak. Give it one: each step V becomes 0.9 V + a, threshold 1, reset by subtraction. For which inputs a does it never fire? What is its rate for a just above that value, and why does conversion then no longer match the ReLU?
+
+Hint
+
+Without spikes, V tends to a/(1 − 0.9). Compare that level with the threshold.
+
+Solution
+
+Without spikes V → a/0.1 = 10a, so for a ≤ 0.1 it never reaches 1 and the rate is 0, where the ReLU gives a. Just above 0.1 the voltage creeps up to the threshold very slowly, so the rate starts from 0 and rises steeply, not along the line rate = a. The unit's rate curve is that of a leaky integrator, which has a threshold and a curved rise, not a ReLU; conversion with leaky units must refit or rescale the weights for that curve.
+
+5. An energy claim
+
+A paper reports that its spiking network needs 10 times fewer operations than a conventional network of the same accuracy, and concludes that it uses 10 times less energy. List what you would need to know before accepting the conclusion, with a reason for each.
+
+Hint
+
+Section 11: what is counted, what is not counted, and what the comparison network is.
+
+Solution
+
+An acceptable answer covers most of: (a) the hardware, and whether energy was measured or modelled; (b) memory traffic, since moving weights and states can cost far more than the arithmetic; (c) the number of time steps the spiking network runs, which multiplies its work; (d) the spike rate, since the advantage depends on it; (e) whether the operations are of equal kind (an addition against a multiply-accumulate) and in what process; (f) whether the comparison network was quantised or otherwise made efficient too; (g) the cost of turning the input into events. Without these, an operation count says nothing about energy.
+
+6. Your own event task
+
+Build a tiny event task of your own with snnlib.py's pieces: two classes of input that differ in the latency of one channel's first spike (say 10 ms against 20 ms after the trial starts, 2 ms jitter), with all other spikes random and counts equal. Train the spiking network and report its encoding, time horizon, reset and learning assumptions, beside a non-spiking baseline.
+
+Hint
+
+Write a make_world that sets one channel's first spike by class. For the baseline, try linear bins first: is latency linear in the bins?
+
+Solution
+
+A report should say: encoding, latency of one channel, counts equal; time horizon, the trial length and dt; reset, to rest and detached in the backward pass; learning, surrogate gradient with its steepness and the time constants searched; and the baseline's score. Expect linear bins to do well: the class shifts where one channel's spike lands, which changes that channel's per-bin rates, so a linear read-out sees it, unlike section 3's task. If the baseline matches the spiking network, say so. This solution is a plan; it was not run.
+
+Further learning
+Neftci, Mostafa and Zenke (2019), Surrogate gradient learning in spiking neural networks, arXiv preprint: the spiking network as a recurrent network, the dead gradient, and the families of solutions, clearly drawn.
+Zenke's SpyTorch tutorials: a small spiking network trained with a surrogate gradient in PyTorch, step by step; this page's network follows its update order.
+Gerstner and colleagues, Neuronal Dynamics, section 7.6: the problem of neural coding, rates against timing.
+Technical references
+
+Read on 27 December 2026.
+
+Neftci, Mostafa and Zenke (2019), arXiv 1901.09948: equations 1 to 5 (the integrate-and-fire cell with exponential synapses, its discrete form), the step's derivative, the four families of approaches, Fig. 3 (surrogate shapes).
+Zenke and Ganguli (2018), SuperSpike: supervised learning in multilayer spiking neural networks, arXiv preprint of the article in Neural Computation 30: the fast-sigmoid surrogate, methods.
+Zenke and Vogels (2021), The remarkable robustness of surrogate gradient learning for instilling complex function in spiking neural networks, bioRxiv preprint of the article in Neural Computation 33: shape against scale, detached resets (read in part).
+Zenke, SpyTorch tutorial 1: the detached reset and its comment.
+Rueckauer and colleagues (2017), Conversion of continuous-valued deep networks to efficient event-driven networks for image classification, Frontiers in Neuroscience 11:682: the two resets, time steps, operation counts (prose read; equations were images).
+Yan, Bai and Wong (2024), Reconsidering the energy efficiency of spiking neural networks, arXiv: abstract only.
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, online section 7.6.
+snnTorch documentation, Leaky: defaults (not run here).
+Lava documentation, architecture overview.
+Readiness and next study
+
+You can now wire integrate-and-fire cells with synaptic currents, compute one input's potential and say why a cell with short time constants detects coincidences; write inputs as rate, latency, synchrony or change events and say when counts or linear bins cannot see a pattern; write a spiking network as a recurrent network unrolled in time; say why the true gradient trains only the readout and how a surrogate derivative with a detached reset trains the hidden layer; derive the backward recurrence and check it against autograd; and say what conversion does and why it needs many steps. You can say what spiking bought on this page's task: no accuracy over a non-spiking twin (0.912 against 0.915), less than the coincidence table (0.936), a network tied to its step, and a different cost of computing that only hardware can price.
+
+For learning rules that try to do without backpropagation, see Biologically Plausible Learning Rules (Feedback Alignment, Equilibrium Propagation); for the local rules themselves, Hebbian Learning & Synaptic Plasticity; for networks described by rates instead of spikes, Firing-Rate Models and Recurrent Network Dynamics; for the hardware, Neuromorphic Computing and Neuromorphic Neural Interfaces; for how much a spike's timing can carry, Neural Information Measures and Communication Metrics; and for the code foundations, Python Basics and NumPy.

@@ -244,3 +244,59 @@ None new.
 - check_claims.py: the one anchor that quoted the changed section-7 phrase was updated; 116 checks, 0
   failed on the re-rendered page text (1280/16, rebuilt on 7717, no overflow, no label faults, no
   console errors). `npm run check:content` passed. Ledger row re-hashed.
+
+## Diagrams added (27 December 2026)
+Owner's request: drawings of the things the lesson explains, with the prose walking through them. New drawings in `CompFigures.jsx` (original SVG, the lesson's primitives; blue animal or dish, amber person, rose rule, violet the device), each with a caption (`figcaption.ncomp-caption-note`) and an accessible description. No number, claim, source mark, result, practice or code output changed; a short walk-through sentence was added beside each drawing.
+- **ReflexLoopFigure** (§2, after the six parts): spinal cord, calf muscle with its spindle, sensory fibre, synapse, motor axon, junction and force, numbered 1 to 6 in the paper's order; the device (violet) stimulating the motor nerve near the muscle; under it the six parts at 25 g and 70 kg with their rule (same, M^0.30, M^0.21, M^0.20), grouped as "device replaces" (3.05 / 20.26 ms) and "still waits for" (11.30 / 52.56 ms), and the whole reflex (14.35 / 72.82 ms). Schematic, not to scale.
+- **DishBodyFigure** (§6, after the preparation-shift paragraph): mouse in the body and in a slice in a dish (shift measured), person's tissue from surgery in a dish (the mouse's shift assumed), the person's own departure between the two bodies; the four places of ChainFigure.
+- **ModelsFigure** (§1, after the table; medium): icons of worm, fly, larval zebrafish, mouse, macaque and human tissue, each with its count and what the next paragraph asks of it.
+- **ChainFigure quick fix**: body and dish icons at its four points (mouse body, mouse dish, person dish, person's true value).
+- Extras: none. The remaining objects the lesson explains are already drawn (towing tank, neuron rules, bench lab, lever-arm fan, chain); the neuron-counting method and the bat grid cells appear in one sentence each and were left in words.
+- Checks: check_claims.py 116 checks, 0 failed, and check_practice.py unchanged, on evidence/page-text.txt and page-labels.txt re-saved from this build at 1280/16 (innerText with details open; the drawing labels are now one block per drawing, the lab states are no longer listed in page-labels.txt). Static-figure overlap scan clean at 390/16, 390/32, 768/16, 768/32, 1280/16, 1280/32; no console errors. Every new figure looked at in screenshots.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built with `build-one-lesson.mjs` on port 7763. Page read in order. ReflexLoopFigure, DishBodyFigure, ModelsFigure, ChainFigure (with its new icons) and OrganismFigure were looked at in screenshots at 390/32, 768/32 and 1280/16. Everything fits the column and no text is clipped or overlapping by a bounding-box scan; no console errors. `git diff` of `comparative.jsx`: additions only, plus two walk-through clauses ("and the drawing pairs each one with its question"; "the second drawing puts…"). No number, source mark, result, practice or program output changed.
+
+Numbers checked against More and Donelan's rules as printed on the page:
+- At 25 g / 70 kg: sensing 0.60; conduction 1.75 / 18.96; synapse 0.70; junction 0.90; muscle delay 1.98 / 10.49; force 8.42 / 41.17.
+- Replaced: 3.05 / 20.26. Still waits for: 11.30 / 52.56. Whole reflex: 14.35 / 72.82.
+- All match §2, the chain table and the lab.
+- The split (sensing, conduction and synapse replaced; junction, delay and force still waited for) matches the page's "Now the device" paragraph.
+- ModelsFigure: counts 302 or 385, ~100,000, 10 million, 70 million, 6.4 billion and 86 billion match the text and table. The six phrases come from the "So the question decides the model" paragraph. The caption says the zebrafish count is the adult's and the human count is the whole brain's.
+- DishBodyFigure and the ChainFigure icons add no numbers; ChainFigure's values stay [choice].
+- No practice answer appears in a label or caption.
+
+`check_claims.py` on `innerText` rendered from this build at 1280/16 with details open (the folder's method), with the drawing labels rendered from this build: 116 checks, 0 failed. The rendered text is byte-identical to `evidence/page-text.txt` after line-ending normalisation. `check_practice.py` exits 0.
+
+Still only in words: nothing the lesson explains at length (the author's note on the neuron-counting method and the bat grid cells stands).
+
+**Verdict: REQUIRED CHANGES**
+
+1. **ReflexLoopFigure, labels.** The drawing names almost none of the parts that the caption and the walk-through name. Spindle, sensory fibre, synapse, motor axon and junction appear only as the digits 1 to 4. The label "spinal cord" also sits inside the rectangle formed by the sensory and motor fibres, not on the narrow cord box. At 390 and 1280 that loop reads as a large box called "spinal cord".
+   - Fix: put "spinal cord" beside or under the narrow box, outside the loop.
+   - Add short labels next to the digits: "1 spindle", "2 sensory fibre" (top run), "2 motor axon" (bottom run), "3 synapse", "4 junction". If space at 390/32 does not allow, put a key under the drawing.
+   - The table under the drawing can stay as it is.
+
+Optional:
+- The "grows" column prints "M^0.30" with a caret where the prose has a superscript. Consider writing "M to the 0.30" or a real superscript.
+- ModelsFigure repeats the counts already drawn in OrganismFigure four paragraphs earlier. The icons and the questions are the new part. Consider adding the icons to OrganismFigure, or dropping the counts from ModelsFigure.
+- In ChainFigure at 390 px, the person icon sits beside the "true value" label, about 60 px from the point it marks. That is acceptable, but it reads as a label of the text rather than of the point.
+
+## After the diagram review (27 December 2026, diagram author)
+- **Required 1 closed.** ReflexLoopFigure now labels its parts in the drawing: "1 spindle", "2 sensory fibre" (top run), "2 motor axon" (bottom run), "3 synapse", "4 junction". The digits 5 and 6 stay on the muscle and the force arrow; they are named in the table. "spinal / cord" now sits under the narrow cord box, outside the loop. The motor axon leaves the cord sideways so that nothing crosses the label.
+- **Optional, caret.** The last column is now headed "power" and gives the exponent itself: 0, 0.30, 0, 0, 0.21, 0.20. The caption says it is the exponent b of body mass M, and that 0 means the same at every size. A superscript was tried first, but the monospace font drew it as a small "o".
+- **Optional done.** ChainFigure's person icon now stands beside its point.
+- **Optional not done.** The counts in ModelsFigure were kept, so each icon carries its count.
+- Checks on the final build: the static-figure scan is clean at 390/32, 768/16 and 1280/32. evidence/page-text.txt and page-labels.txt were re-saved at 1280/16. check_claims.py gives 116 checks, 0 failed; check_practice.py exits 0.
+
+## Diagram review, second round (27 December 2026)
+
+Independent reviewer; rechecked only the fixes listed above and looked for regressions. One `build-one-lesson.mjs` build served all four lessons on port 7763. Changed figures were looked at in screenshots at 390/32, 768/32 and 1280/16, with a bounding-box scan for clipping and overlap: clean at every size, no console errors.
+- **ReflexLoopFigure labels.** The drawing now labels its parts: "1 spindle", "2 sensory fibre" (top run), "2 motor axon" (bottom run), "3 synapse", "4 junction". "spinal cord" sits under the narrow cord box, outside the loop. The motor axon leaves the cord sideways, so no line crosses a label. Labels match the caption and the walk-through. Required 1 is closed.
+- **"power" column.** It gives the exponents 0, 0.30, 0, 0, 0.21 and 0.20, matching More and Donelan's rules on the page. The caption says this is the exponent b of body mass M, with 0 meaning the same at every size. The times are unchanged.
+- **ChainFigure.** The person icon now stands beside its point.
+- **Checks.** check_claims.py on innerText rendered fresh at 1280/16: 116 checks, 0 failed. The rendered text is identical to `evidence/page-text.txt`. check_practice.py exits 0.
+- No regressions.
+
+**Verdict: ACCEPT**

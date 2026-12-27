@@ -274,3 +274,136 @@ export function LeakFigure({ spoons = 640 }) {
     </Canvas>
   </Figure>;
 }
+
+/* ------------------------------------------------ extra parts: boxes as paths, so labels can sit inside them */
+
+const boxPath = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+const bell = (x0, w, y0, h, m, s, n = 40) => Array.from({ length: n + 1 }, (_, k) => { const t = -3 + 6 * k / n; return [x0 + w * (m + t * s + 3) / 7, y0 - h * Math.exp(-t * t / 2)]; });
+
+/* ------------------------------------------------ 9. the observer as a chain */
+
+/** Spoon, tongue and nerve with their wobble, the sensation as a number, her line, her answer. */
+export function ChainFigure() {
+  const rows = [
+    ['a spoon', 'salted or blank'],
+    ['tongue and nerve', 'add a wobble'],
+    ['a sensation', 'from one of two spreads'],
+    ['her line', 'right of it: “salty”'],
+    ['her answer', '“salty” or “not salty”'],
+  ];
+  const pitch = 40;
+  return <Figure id="chain">
+    <Canvas label="The taster as a chain, from top to bottom. A spoon, salted or blank, goes to the tongue and the nerve, which add a wobble even when the spoon is blank. What arrives is a sensation, one number drawn from one of two spreads: the blank spread around 0 and the salted spread further right. She compares it with her line; right of the line she says salty. The distance between the two spreads is d prime, her sense, set before the line; where the line stands is c, her willingness." max={300} height={rows.length * pitch + 8}>
+      {E => {
+        const out = [], ix = 6, iw = 70, tx = ix + iw + 12;
+        rows.forEach(([name, note], i) => {
+          const y0 = 4 + i * pitch, cy = y0 + 18;
+          if (i === 0) {
+            out.push(<L key="sp" plain close c={ink.salted} fill={ink.fill} sw={1.6} p={Array.from({ length: 25 }, (_, k) => [ix + 18 + 12 * Math.cos(Math.PI * k / 12), cy + 5 * Math.sin(Math.PI * k / 12)])} />);
+            out.push(<L key="sph" plain c={ink.neutral} sw={1.6} p={[[ix + 30, cy], [ix + 62, cy - 8]]} />);
+          } else if (i === 1) {
+            out.push(<L key="nv" plain c={ink.neutral} sw={1.6} p={Array.from({ length: 61 }, (_, k) => [ix + iw * k / 60, cy + 6 * Math.sin(k * 1.3) * Math.sin(k * 0.37)])} />);
+          } else if (i === 2) {
+            out.push(<L key="b0" plain c={ink.blank} sw={1.6} p={bell(ix, iw, cy + 10, 20, 0, 1)} />);
+            out.push(<L key="b1" plain c={ink.salted} sw={1.6} p={bell(ix, iw, cy + 10, 20, 1.2, 1)} />);
+            out.push(<C key="dot" x={ix + iw * (0.4 + 3) / 7} y={cy + 10} r={2.6} c={ink.text} fill={ink.text} sw={1} />);
+          } else if (i === 3) {
+            out.push(<L key="b0l" plain c={ink.blank} sw={1.2} p={bell(ix, iw, cy + 10, 20, 0, 1)} />);
+            out.push(<L key="b1l" plain c={ink.salted} sw={1.2} p={bell(ix, iw, cy + 10, 20, 1.2, 1)} />);
+            const lx = ix + iw * (1.0 + 3) / 7;
+            out.push(<L key="ln" plain c={ink.line} sw={2.2} p={[[lx, cy - 12], [lx, cy + 12]]} />);
+          } else {
+            out.push(<L key="ans" plain c={ink.neutral} sw={1.4} p={boxPath(ix + 8, cy - 9, 54, 18)} />);
+            out.push(<T key="anst" x={ix + 35} y={cy + 4} c={ink.text}>salty?</T>);
+          }
+          if (i < rows.length - 1) out.push(<L key={`ar${i}`} c={ink.rule} sw={1.2} head={4} p={[[ix + iw / 2, y0 + 31], [ix + iw / 2, y0 + 40]]} />);
+          out.push(<T key={`n${i}`} x={tx} y={y0 + 15} a="start" c={ink.text} b>{name}</T>);
+          out.push(<T key={`d${i}`} x={tx} y={y0 + 28} a="start" c={ink.muted}>{note}</T>);
+        });
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'the blank spread', line: true, c: ink.blank },
+      { name: 'the salted spread: its distance from the blank one is d′, her sense', line: true, c: ink.salted },
+      { name: 'her line: where it stands is c, her willingness, measured from the point halfway between the two spreads', line: true, c: ink.line },
+    ]} />
+    <p className="psy-caption-note">Notice where each number lives: d′ is fixed before the line, by the spoon and the wobble, while c is the one part she can change without her tongue changing. A schematic of the page’s model, not of anatomy.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------ 10. trial timelines */
+
+/** One trial template: its intervals as boxes along time, the question, and what she answers. */
+function Template({ out, k, y0, E, title, boxes, ask, answer, note }) {
+  const bw = Math.max(boxes.length === 1 ? 108 : 52, ...boxes.map(([l]) => l.length * 6.2 + 10)), gap = 6;
+  out.push(<T key={`${k}t`} x={2} y={y0 + 10} a="start" c={ink.text} b>{title}</T>);
+  boxes.forEach(([label, c], i) => {
+    const x = 4 + i * (bw + gap);
+    out.push(<L key={`${k}b${i}`} plain c={c} sw={1.6} p={boxPath(x, y0 + 17, bw, 20)} />);
+    out.push(<T key={`${k}l${i}`} x={x + bw / 2} y={y0 + 31} c={c}>{label}</T>);
+  });
+  const xe = 4 + boxes.length * (bw + gap);
+  out.push(<L key={`${k}a`} c={ink.rule} sw={1.2} head={4} p={[[xe, y0 + 27], [xe + 12, y0 + 27]]} />);
+  out.push(<T key={`${k}q`} x={xe + 16} y={y0 + 31} a="start" c={ink.line}>{ask}</T>);
+  out.push(<T key={`${k}r`} x={2} y={y0 + 51} a="start" c={ink.neutral}>{answer}</T>);
+  if (note) out.push(<T key={`${k}n`} x={2} y={y0 + 64} a="start" c={ink.warn}>{note}</T>);
+}
+
+const TEMPLATES = {
+  soup: [
+    { title: 'yes/no: one spoon', boxes: [['salted or blank', ink.salted]], ask: 'salty?', answer: 'answer: yes or no' },
+    { title: 'two spoons: one salted', boxes: [['spoon 1', ink.neutral], ['spoon 2', ink.neutral]], ask: 'which saltier?', answer: 'answer: 1 or 2; order by coin', note: 'a lean to spoon 1 enters here' },
+  ],
+  designs: [
+    { title: 'rats, yes/no (Chandra 2021)', boxes: [['stimulus or none', ink.salted]], ask: 'withdraw?', answer: 'withdrawal = yes; none = no' },
+    { title: 'monkeys, two intervals (Kim 2015)', boxes: [['interval 1', ink.neutral], ['interval 2', ink.neutral]], ask: 'which?', answer: 'answer: the interval with it' },
+  ],
+};
+
+/** The two task templates as trial timelines; `which` picks the soup or the two published designs. */
+export function TimelinesFigure({ which = 'soup' }) {
+  const rows = TEMPLATES[which], h = r => (r.note ? 72 : 60);
+  const label = which === 'soup'
+    ? 'Two trial timelines. Yes/no: one spoon, salted or blank, then the question salty?, answered yes or no; her willingness decides how faint a sensation earns a yes. Two spoons: spoon 1 then spoon 2, one of them salted, in an order set by a coin, then the question which was saltier?, answered 1 or 2. There is no yes to be willing about; the only place a bias can enter is a lean towards spoon 1.'
+    : 'The two published designs on the same templates. Rats, yes/no: on each trial a stimulus or none, and the rat withdraws from the nose-poke to say yes. Monkeys, two intervals: one of two intervals holds the stimulus, and the monkey indicates which.';
+  return <Figure id={`timelines-${which}`}>
+    <Canvas label={label} max={300} height={rows.reduce((s, r) => s + h(r), 0) + 4}>
+      {E => {
+        const out = [];
+        let y = 2;
+        rows.forEach((r, i) => { Template({ out, k: `r${i}`, y0: y, E, ...r }); y += h(r); });
+        return out;
+      }}
+    </Canvas>
+    <p className="psy-caption-note">{which === 'soup'
+      ? 'Notice that her line, the willingness of section 2, has a place only in the top timeline: the bottom one asks a question with no “yes” in it. The salmon note is the condition of the result below.'
+      : 'Notice that the rat’s task is the top template and the monkey’s the bottom one, so the two thresholds belong to different tasks. Wording from the papers as quoted above [source; animal].'}</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------ 11 (extra). six sureness steps cut on the sensation axis */
+
+/** The two spreads of week one with her five cuts: her line and 0.5 and 1 widths either side; six steps between them. */
+export function StepsFigure() {
+  const line = 1.0, cuts = [-1, -0.5, 0, 0.5, 1].map(d => line + d), lo = -3, hi = 4.5;
+  return <Figure id="steps">
+    <Canvas label={`The two spreads of her first week, blank around 0 and salted around 1, on one axis of sensation. Five cuts stand at ${cuts.join(', ')} widths: her line at ${line} and 0.5 and 1 widths either side of it. They divide the axis into six sureness steps, numbered 1, sure it is not salty, at the left, to 6, sure it is salty, at the right. When her line moves, all five cuts move with it.`} max={300} height={134}>
+      {E => {
+        const out = [], left = 6, right = E - 6, x = v => left + (right - left) * (v - lo) / (hi - lo), base = 70;
+        const curve = (m, c) => out.push(<L key={`b${m}`} plain c={c} sw={1.8} p={Array.from({ length: 81 }, (_, k) => { const v = lo + (hi - lo) * k / 80; return [x(v), base - 50 * Math.exp(-((v - m) ** 2) / 2)]; })} />);
+        out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, base], [right, base]]} />);
+        curve(0, ink.blank); curve(1, ink.salted);
+        cuts.forEach((v, i) => out.push(<L key={`c${i}`} plain c={ink.line} sw={i === 2 ? 2.4 : 1.2} dash={i === 2 ? undefined : '3 3'} p={[[x(v), 14], [x(v), base]]} />));
+        const edges = [lo, ...cuts, hi];
+        for (let k = 0; k < 6; k += 1) out.push(<T key={`s${k}`} x={(x(edges[k]) + x(edges[k + 1])) / 2 + (k === 0 ? 8 : k === 5 ? -8 : 0)} y={base + 14} c={ink.text}>{String(k + 1)}</T>);
+        out.push(<T key="ln" x={x(line)} y={10} c={ink.line}>her line</T>);
+        out.push(<T key="l1" x={left} y={base + 30} a="start" c={ink.muted}>1: sure not salty</T>);
+        out.push(<T key="l6" x={right} y={base + 44} a="end" c={ink.muted}>6: sure salty</T>);
+        out.push(<T key="ax2" x={E / 2} y={base + 58} c={ink.muted}>sensation, in blank-spread widths</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="psy-caption-note">Notice that the cuts are tied to her line: move the solid amber line and the four dashed ones go with it, which is the choice behind the rating results below. Each cut, read as if it were her only line, gives one point of her ROC in section 5.</p>
+  </Figure>;
+}

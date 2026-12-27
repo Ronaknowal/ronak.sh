@@ -218,7 +218,7 @@ if len(sys.argv) > 1:
             % (m(opp, "units"), m(opp, "level"), m(opp, "crossings"), m(opp, "bands+level"), sg(opB["median"]), iv(opB)),
         "kinds figure, values drawn at 0": "is drawn at 0 (the spread worlds’ crossing count %s, their level %s and random split %s; the opposed worlds’ random split %s, the last two shown only in the lab below)"
             % (neg("spread", "crossings"), neg("spread", "level"), neg("spread", "random_split"), neg("opposed", "random_split")),
-        "kinds figure, colours": "Amber: detections grouped into units or depth groups; blue: readings that group nothing.",
+        "kinds figure, colours": "Amber: detections grouped into units or depth groups; blue: readings with no grouping step.",
         "shape's share": "Taken as a share of the units’ lead over the level on one electrode, the depth split reaches about half",
         # the answer's table
         "table, aligned": "one electrode, aligned worlds: level %s, units %s; bands with the level %s; crossing count %s, level with units" % (m(al, "level"), m(al, "units"), m(al, "bands+level"), m(al, "crossings")),

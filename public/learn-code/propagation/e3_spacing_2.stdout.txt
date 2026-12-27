@@ -1,0 +1,5 @@
+axon 1 um (20 C, x25, load x3)                 v (m/s): 1.65 2.18 2.81 3.13 3.44 3.70 3.88 3.98 3.97 3.84 3.60 3.22 2.61 | steepest slope 0.403 | best spacing 566 um (x0.385)
+axon 10 um (20 C, x25, load x3)                v (m/s): 15.75 21.26 27.63 30.92 34.09 36.77 38.71 39.72 39.63 38.39 35.95 32.15 26.06 | steepest slope 0.433 | best spacing 566 um (x3.85)
+sheath ratio 0.5 (20 C, x25, load x3)          v (m/s): 4.23 5.76 7.69 8.76 9.86 10.91 11.80 12.52 12.93 12.96 12.59 11.80 10.49 | steepest slope 0.446 | best spacing 1131 um (x1)
+sheath ratio 0.75 (20 C, x25, load x3)         v (m/s): 4.01 5.22 6.46 6.99 7.42 7.68 7.75 7.63 7.30 6.76 5.98 4.74 - | steepest slope 0.380 | best spacing 400 um (x1)
+processor time 40.5 s

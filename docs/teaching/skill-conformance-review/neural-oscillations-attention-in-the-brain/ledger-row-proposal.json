@@ -1,0 +1,54 @@
+{
+  "topicId": "neural-oscillations-attention-in-the-brain",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-oscillations-attention-in-the-brain/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T12:21:13.522276+00:00",
+      "manuscript": "src/learn/data/topics/oscillations.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/oscillations-reading-flow/OscFigures.jsx",
+      "files": {
+        "src/learn/data/topics/oscillations.jsx": "f46c310b2f73ba2de8b03b25b4a205c7a6352d1c45f798e4692234c9addd3017",
+        "src/learn/data/oscillations-results.js": "f1501ff600ecc127539cbda41d24b5aabd1b9908d1b5b6f17a75cf5c1922ff46",
+        "src/learn/components/lesson-labs/oscillations-reading-flow/OscFigures.jsx": "2608d57e4f28ed59e6e9df0ce0709312e806d3189f3054ccc52d301ca1382928",
+        "src/learn/components/lesson-labs/oscillations-reading-flow/OscFigures2.jsx": "160ba06d91fa7a68a32e8b7f31266a34d2b8386d1276f4fab4d2fbf44fd7d7f9",
+        "src/learn/components/lesson-labs/oscillations-reading-flow/OscLabs.jsx": "776df7218ac18ea4d4877ed2c636d83e180292d5cd54f40a0e0840297a08b65f",
+        "src/learn/components/lesson-labs/oscillations-reading-flow/OscShared.jsx": "e904c468a9e024efd58e7c363cf7a797a10d883ba8ef7c9b3a7e7a1b433ed4cd",
+        "src/learn/components/lesson-labs/oscillations-reading-flow/osc-reader.css": "1f6551a446ef37fcf4c786210694f261442d49438a5f63dd882c3dde80a17054",
+        "public/learn-code/oscillations/README.md": "7db21d3ee492e966e8e8b3afac097d5ff54a521438bfbc20178ddcc8bff97b67",
+        "public/learn-code/oscillations/data-provenance.md": "f6e8ff77d5e39414c3cb246ca829d447c312e7ccea4e8eb7d299feefed6ffaad",
+        "public/learn-code/oscillations/engine.py": "1f8aafbcbd3b7acc170f44fe9ed854a04054b9ba43243a599a79875362923987",
+        "public/learn-code/oscillations/f1_regimes.py": "25dbc9148eae5e3d002484258775c88aad8a56cdb4b43b9338e68199189a1a58",
+        "public/learn-code/oscillations/f2_locking.py": "2fc443656acdd3abd00579a14124318e9a76e78f68ee24295cb3557ea79abb43",
+        "public/learn-code/oscillations/f3_confounds.py": "472113babf1f3b515dab1f2d0b39e688bc30017a5c6f2915bc347c595d03a2a3",
+        "public/learn-code/oscillations/f4_behaviour.py": "cd3dedb5dc7f713718e11f3d35d5389ea2a3d013798d586bd374de5c0f30c278",
+        "public/learn-code/oscillations/make_results.py": "0af0fb5574f3b44d93fdbc11e0a0f4b35e19cc170a22bac3b5ba3138553c715c",
+        "public/learn-code/oscillations/one_rhythm.py": "3cce5e526e7aaa77da77a455d032bb0553135d0f75008d79066c0c6e77ac3a4d",
+        "public/learn-code/oscillations/one_rhythm.stdout.txt": "418955d0c6a08b4ce702a22495f08ce8d5d92baa55b81f769d45cac11606d2fd",
+        "public/learn-code/oscillations/plv_mean_check.py": "9001400f950756465b3be170fa2922214c83deb78a0b3fea8a92a64f3e9b76d4",
+        "public/learn-code/oscillations/plv_mean_check.stdout.txt": "6ea80482f82682e7f3c616d7a22edec3e9a6564418bb116c26ef8f3d5748bc4a",
+        "public/learn-code/oscillations/practice_4_solution.py": "09aef32ec9caf9ac5daa7d45a69a385e9e40af322014ccf9ccf068469327f02a",
+        "public/learn-code/oscillations/practice_4_solution.stdout.txt": "f617fb3af2ce2640ea879b00af1e5e200838f59df46b117f65a6aa6b5d786b54",
+        "public/learn-code/oscillations/pulse_test.py": "76bfeca2e9b32c50f2b27b78dc29c911045dabc591ee5f68fd683e0c8ff4f552",
+        "public/learn-code/oscillations/pulse_test.stdout.txt": "ccd2c05c925b0b3c47db2b6fcf1c07e7d4b84a395eba7b0d9b93a2eb0de52255",
+        "public/learn-code/oscillations/ratemodel.py": "f61194576708b0efa7b1f5cfe4ad0d902c56c4b53e5f2cd119247c098a1df5e9",
+        "public/learn-code/oscillations/runs_f1.log": "b18e84f05264720c9bd2dac4b522e75d8300c41e603ec8584255aa629307150d",
+        "public/learn-code/oscillations/runs_f2.log": "59cfec9a43b36fea1d0ecf0873f05d8dfb9a177518da6fa1582ca01eb965a923",
+        "public/learn-code/oscillations/runs_f3.log": "e4771e19e21c8eb7722a52ef2324ae7e8f005cab6201e2d5ac5db3d422341a4e",
+        "public/learn-code/oscillations/runs_f4.log": "dfb63ef59bfd11a0d2fe53b2f58d4ce973f5d691622a4887adbbc22493b281d0",
+        "public/learn-code/oscillations/test_ratemodel_copy.py": "bacaced87aa3ff0a70e51e46e2fd9843f2bfad1789333ca92fce29f68cfb4481",
+        "public/learn-code/oscillations/test_ratemodel_copy.stdout.txt": "410d7bf52396eed77ff917e16be217b34a834b499180df83fac348136751595e",
+        "public/learn-code/oscillations/runs/f1_regimes_T60s_dt0.1_runs20.json": "e16fbe9eb6c3b9f9026233a90b1b57b2c34fa9866de3d24c66e512caf21c0c04",
+        "public/learn-code/oscillations/runs/f2_locking_T30s_runs20.json": "e98de7349683d4787776432ced7a51350111a38748310546699fa820c18fbfe5",
+        "public/learn-code/oscillations/runs/f3_confounds_runs20.json": "b8160ef0fc01a9397806af6f927a258cc1c999ed1483e09e40bcff7af92f086a",
+        "public/learn-code/oscillations/runs/f4_behaviour_exp400.json": "d32513d5ef81dc91fb9ebd7098383a4b10ee30989eeb1e7bebc0c9241fe47a0b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

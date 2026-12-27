@@ -1,0 +1,22 @@
+seed 1: rerun identical: True; 1e-6 mV nudge: first differing spike at inf ms; matched share by 100-ms window: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   rates 5.465 vs nudged 5.465; dt 0.05 vs 0.1 matched (time to 0.1 ms grid) 0.15 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+   dt 0.05: population-rate wobble SD 1.72 Hz (mean 5.53)
+   dt 0.1: population-rate wobble SD 1.72 Hz (mean 5.46)
+   dt 0.2: population-rate wobble SD 1.59 Hz (mean 5.54)
+   dt 0.5: population-rate wobble SD 2.02 Hz (mean 5.67)
+   dt 1.0: population-rate wobble SD 1.70 Hz (mean 5.50)
+seed 2: rerun identical: True; 1e-6 mV nudge: first differing spike at inf ms; matched share by 100-ms window: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   rates 5.434 vs nudged 5.434; dt 0.05 vs 0.1 matched (time to 0.1 ms grid) 0.11 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+   dt 0.05: population-rate wobble SD 1.77 Hz (mean 5.54)
+   dt 0.1: population-rate wobble SD 1.77 Hz (mean 5.43)
+   dt 0.2: population-rate wobble SD 1.64 Hz (mean 5.43)
+   dt 0.5: population-rate wobble SD 1.90 Hz (mean 5.43)
+   dt 1.0: population-rate wobble SD 1.69 Hz (mean 5.40)
+seed 3: rerun identical: True; 1e-6 mV nudge: first differing spike at inf ms; matched share by 100-ms window: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   rates 5.542 vs nudged 5.542; dt 0.05 vs 0.1 matched (time to 0.1 ms grid) 0.06 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+   dt 0.05: population-rate wobble SD 1.86 Hz (mean 5.61)
+   dt 0.1: population-rate wobble SD 1.91 Hz (mean 5.54)
+   dt 0.2: population-rate wobble SD 1.81 Hz (mean 5.51)
+   dt 0.5: population-rate wobble SD 1.77 Hz (mean 5.59)
+   dt 1.0: population-rate wobble SD 1.78 Hz (mean 5.52)
+cpu s 22.3

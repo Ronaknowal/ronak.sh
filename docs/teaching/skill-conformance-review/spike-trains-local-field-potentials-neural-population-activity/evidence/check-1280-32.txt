@@ -1,0 +1,25 @@
+1280-32 root 32px
+programs still loading: 0
+opening state []
+str-trains-lab: drawing 434 px; drawing bottom to last control 385 px; drawing top to end of controls 819 px; drawing top to end of result 1102 px; window 844 px
+str-poisson-lab: drawing 432 px; drawing bottom to last control 351 px; drawing top to end of controls 783 px; drawing top to end of result 959 px; window 844 px
+str-field-lab: drawing 434 px; drawing bottom to last control 231 px; drawing top to end of controls 665 px; drawing top to end of result 894 px; window 844 px
+trains-open | At 20 ms the error is 1.00 times that of the best width in the list (20 ms, found by reading the true rate). From the spikes alone, the Poisson-based cost picks 20 ms and the cross-trial cost 20 ms. These 20 trains have interval CV 1.04 and LV 0.97. []
+poisson-open | 3959 spikes. Interval CV 1.03, LV 1.01; a Poisson train gives 1 for both. Fano factor in 1 s windows 0.94, in 10 ms windows 0.99. []
+field-open | Medians over ten runs: the Σ|I| read-out changes by +90 %; the population rate goes from 5.0 to 4.4 Hz (−12 %). A model built to show the idea, not evidence about tissue. []
+field-0-0 | Medians over ten runs: the Σ|I| read-out changes by +35 %; the population rate goes from 4.9 to 48.0 Hz (+882 %). A model built to show the idea, not evidence about tissue. []
+field-0-1 | Medians over ten runs: the weighted read-out changes by +24 %; the population rate goes from 4.9 to 48.0 Hz (+882 %). A model built to show the idea, not evidence about tissue. []
+field-1-0 | Medians over ten runs: the Σ|I| read-out changes by +90 %; the population rate goes from 5.0 to 4.4 Hz (−12 %). A model built to show the idea, not evidence about tissue. []
+field-1-1 | Medians over ten runs: the weighted read-out changes by +88 %; the population rate goes from 5.0 to 4.4 Hz (−12 %). A model built to show the idea, not evidence about tissue. []
+field-2-0 | Medians over ten runs: the Σ|I| read-out changes by 0 %; the population rate goes from 4.8 to 7.1 Hz (+49 %). A model built to show the idea, not evidence about tissue. []
+field-2-1 | Medians over ten runs: the weighted read-out changes by 0 %; the population rate goes from 4.8 to 7.1 Hz (+49 %). A model built to show the idea, not evidence about tissue. []
+lab states tried 408 new faults in them 0
+str-trains-lab: drawing 434 px; drawing bottom to last control 385 px; drawing top to end of controls 819 px; drawing top to end of result 1155 px; window 844 px
+str-poisson-lab: drawing 432 px; drawing bottom to last control 351 px; drawing top to end of controls 783 px; drawing top to end of result 959 px; window 844 px
+str-field-lab: drawing 434 px; drawing bottom to last control 231 px; drawing top to end of controls 665 px; drawing top to end of result 894 px; window 844 px
+keyboard [
+  'str-trains-lab slider 25 -> 24 -> 25 ok',
+  'str-trains-lab choice 1 by Enter: pressed=true ok',
+  'str-field-lab choice 0 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []

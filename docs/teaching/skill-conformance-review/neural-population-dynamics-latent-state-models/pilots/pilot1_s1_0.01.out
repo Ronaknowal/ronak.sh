@@ -1,0 +1,19 @@
+cos_trial_avg 0.1262
+cos_smooth_fa 0.0862
+cos_smooth_fa_wd (3, 4)
+cos_fa_raw 0.3112
+cos_lds 0.0661
+lds_d 4
+lds_eig [(-0.0007+0j), (0.9583+0j), (0.9909-0.1037j), (0.9909+0.1037j)]
+true_A_eig [(0.9912+0.1042j), (0.9912-0.1042j)]
+fc_flat 1.0
+fc_trial_avg 0.1006
+fc_persist 2.2772
+fc_lds 0.0663
+fc_pca_var 0.1537
+pca_var_wd (2, 4)
+trial_avg_width 3
+fc_avg_plus_resid 0.0446
+fc_limit 0.0069
+cpu_s 7.7
+peak_mb 148

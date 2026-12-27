@@ -1,0 +1,67 @@
+ok    SNN (surrogate): ten final worlds, 3000 steps
+ok    fixed hidden layer: ten final worlds, 3000 steps
+ok    non-spiking twin: ten final worlds, 3000 steps
+ok    count reader: mean 0.499250 [0.492442, 0.506058] as in judge.json
+ok    linear bins: mean 0.503600 [0.496199, 0.511001] as in judge.json
+ok    MLP on bins: mean 0.709600 [0.702309, 0.716891] as in judge.json
+ok    coincidence table: mean 0.936250 [0.934037, 0.938463] as in judge.json
+ok    hand-wired limit: mean 0.939450 [0.935844, 0.943056] as in judge.json
+ok    SNN (surrogate): mean 0.912250 [0.907222, 0.917278] as in judge.json
+ok    fixed hidden layer: mean 0.704550 [0.682612, 0.726488] as in judge.json
+ok    non-spiking twin: mean 0.915250 [0.908704, 0.921796] as in judge.json
+ok    SNN - fixed hidden layer: +0.207700 [+0.184709, +0.230691]
+ok    twin - SNN: +0.003000 [-0.000659, +0.006659]
+ok    table - SNN: +0.024000 [+0.019581, +0.028419]
+ok    SNN - MLP on bins: +0.202650 [+0.194102, +0.211198]
+ok    table - twin: +0.021000 [+0.014662, +0.027338]
+ok    L1 as judged
+ok    L3 as judged
+ok    L5 passed: lower end -0.000659 >= -0.02
+ok    twin - SNN not settled (interval holds 0), as the page says
+ok    the table ahead of SNN and twin, settled, as the page says
+ok    L8 failed: every world lost more than 0.02 at dt 0.5 ms
+ok    L9: gradients equal to 1e-10 relative
+ok    L10 not run (budget), as the page says
+ok    clipped world: linear bins 0.6155 above the reflected 0.5040
+ok    bins, clipped world, channels 0-3: class A 0.0218 middle vs 0.0122 edge; class B 0.0201 vs 0.0201
+ok    bins, reflected world: both classes flat
+ok    snn-results.js equals a fresh merge of the saved runs
+ok    simlib.py equals the Simulation Workflows copy
+ok    Lab A at tau_syn 2 ms: the JavaScript cell fires as demos.py's ([[0, 1], [1, 1], [2, 1], [4, 1], [6, 1], [8, 1], [10, 1], [12, 0], [16, 0], [20, 0]])
+ok    Lab A at tau_syn 5 ms: the JavaScript cell fires as demos.py's ([[0, 1], [1, 1], [2, 1], [4, 1], [6, 1], [8, 1], [10, 1], [12, 1], [16, 0], [20, 0]])
+ok    Lab A at tau_syn 20 ms: the JavaScript cell fires as demos.py's ([[0, 2], [1, 2], [2, 2], [4, 2], [6, 2], [8, 1], [10, 1], [12, 1], [16, 1], [20, 1]])
+ok    PSP peak: JavaScript formula equals demos.py's
+ok    Lab D (whole hundredths) equals the exact fractions of demos.py
+ok    exact case: every simulated rate inside the tick rule's band
+ok    voltage area at dt 0.5 ms smaller by 15.66 %, printed 16 %
+ok    saved runs used 52.27 processor minutes
+ok    page: opening: SNN against fixed hidden layer
+ok    page: opening: twin level, not settled
+ok    page: opening: table ahead
+ok    page: opening: half step
+ok    page: clipped sentence
+ok    page: budget sentence
+ok    page: stopped runs sentence
+ok    page: stopped runs: an estimate
+ok    page: the extra 3 minutes
+ok    page: learning-rate lists
+ok    page: three choices at list ends
+ok    page: state drawing: one cell fires
+ok    page: practice 1 peak
+ok    no practice answer in the body: 23.32
+ok    no practice answer in the body: 4.708
+ok    no practice answer in the body: seven give
+ok    no practice answer in the body: 10a
+ok    no practice answer in the body: 0.5552
+ok    no practice answer in the body: 1.665
+ok    no practice answer in the body: t_A − t_B
+ok    no raw underscore symbol shown to the learner: I_syn
+ok    no raw underscore symbol shown to the learner: τ_syn
+ok    no raw underscore symbol shown to the learner: τ_m
+ok    no raw underscore symbol shown to the learner: k_ψ
+ok    no raw underscore symbol shown to the learner: W_in
+ok    no raw underscore symbol shown to the learner: W_out
+ok    no raw underscore symbol shown to the learner: V_out
+ok    no raw underscore symbol shown to the learner: s_tw
+ok    no raw underscore symbol shown to the learner: W_j
+0 failures

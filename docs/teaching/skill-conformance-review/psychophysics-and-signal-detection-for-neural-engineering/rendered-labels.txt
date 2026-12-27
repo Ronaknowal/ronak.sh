@@ -1,3 +1,16 @@
+The taster as a chain, from top to bottom. A spoon, salted or blank, goes to the tongue and the nerve, which add a wobble even when the spoon is blank. What arrives is a sensation, one number drawn from one of two spreads: the blank spread around 0 and the salted spread further right. She compares it with her line; right of the line she says salty. The distance between the two spreads is d prime, her sense, set before the line; where the line stands is c, her willingness.
+a spoon
+salted or blank
+tongue and nerve
+add a wobble
+a sensation
+from one of two spreads
+her line
+right of it: “salty”
+salty?
+her answer
+“salty” or “not salty”
+
 Twelve spoons in a row, six salted and six blank, with her answer under each. Counted into four cells: 4 hits, 2 misses, 2 false alarms, 4 correct rejections.
 spoon, in the order tasted
 Y
@@ -46,6 +59,18 @@ salted spoons
 6
 sensation (blank widths)
 
+The two spreads of her first week, blank around 0 and salted around 1, on one axis of sensation. Five cuts stand at 0, 0.5, 1, 1.5, 2 widths: her line at 1 and 0.5 and 1 widths either side of it. They divide the axis into six sureness steps, numbered 1, sure it is not salty, at the left, to 6, sure it is salty, at the right. When her line moves, all five cuts move with it.
+1
+2
+3
+4
+5
+6
+her line
+1: sure not salty
+6: sure salty
+sensation, in blank-spread widths
+
 only her willingness moved. Share of 200,000 pairs of sessions in which each measure claims that her sense improved, 400 spoons a session, equal spreads: the yes share .989, percent correct .149, hits minus false alarms .164, guess-corrected yes share .685, d′ .049, counted rating area .067, fitted rating area .057, two spoons (same spoons) .050, two spoons (same answers) .050. A fair test claims in 5 of 100.
 only her willingness moved
 the yes share  .989
@@ -78,6 +103,18 @@ two spoons (same answers)  .964
 1
 share of pairs that claim
 
+Two trial timelines. Yes/no: one spoon, salted or blank, then the question salty?, answered yes or no; her willingness decides how faint a sensation earns a yes. Two spoons: spoon 1 then spoon 2, one of them salted, in an order set by a coin, then the question which was saltier?, answered 1 or 2. There is no yes to be willing about; the only place a bias can enter is a lean towards spoon 1.
+yes/no: one spoon
+salted or blank
+salty?
+answer: yes or no
+two spoons: one salted
+spoon 1
+spoon 2
+which saltier?
+answer: 1 or 2; order by coin
+a lean to spoon 1 enters here
+
 Left: her ROC, the hit share against the false-alarm share as her line moves, for equal spreads and for a salted spread 1.25 wide, with the five points her sureness cuts give in each of two weeks. All points of one world lie on one curve, whichever week. Right: the same on z axes, where each curve becomes a straight line, of slope 1 for equal spreads and 0.8 for the wider salted spread.
 hit share
 false-alarm share
@@ -107,7 +144,7 @@ share “salty”, or share correct
 pinch x (g/L)
 50 % at 0.63 and 1.00 g/L
 
-One run of the 1-up-3-down, two spoons staircase, 80 trials from 160 spoons, her criterion 1.0, lapse share 0.10. It aims at 1.103 g/L. 0 trials lie below 0.25 g/L and are drawn at the floor. 19 reversals; estimate 1.326 g/L.
+One run of the 1-up-3-down, two spoons staircase, 80 trials from 160 spoons, her criterion 1.0, lapse share 0.10. After one wrong answer the pinch goes up; after 3 right in a row it goes down. It aims at 1.103 g/L. 0 trials lie below 0.25 g/L and are drawn at the floor. 19 reversals; estimate 1.326 g/L.
 pinch x (g/L), log scale
 0.25
 0.5
@@ -116,6 +153,7 @@ pinch x (g/L), log scale
 1
 80
 trial
+one wrong: up; 3 right: down
 
 How far each threshold moved when only her line moved from 1.0 to 0.5, at 640 spoons: limits, rising (yes/no) −28.3%, spread ±3.9%; 1-up-1-down (yes/no) −38.9%, spread ±3.5%; guess-corrected fit (yes/no) −16.8%, spread ±5.4%; 1-up-2-down (two spoons) −0.1%, spread ±10.1%; 1-up-3-down (two spoons) −0.1%, spread ±7.1%; interpolate (two spoons) +0.2%, spread ±12.5%; fit, no lapse (two spoons) +0.1%, spread ±9.6%; fit, free lapse (two spoons) +0.2%, spread ±9.7%.
 change of the threshold, 640 spoons
@@ -139,3 +177,14 @@ fit, free lapse (two spoons)
 −20%
 0%
 line 1.0 → 0.5, nothing else changed
+
+The two published designs on the same templates. Rats, yes/no: on each trial a stimulus or none, and the rat withdraws from the nose-poke to say yes. Monkeys, two intervals: one of two intervals holds the stimulus, and the monkey indicates which.
+rats, yes/no (Chandra 2021)
+stimulus or none
+withdraw?
+withdrawal = yes; none = no
+monkeys, two intervals (Kim 2015)
+interval 1
+interval 2
+which?
+answer: the interval with it

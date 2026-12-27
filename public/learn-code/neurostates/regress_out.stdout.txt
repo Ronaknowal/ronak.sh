@@ -1,0 +1,6 @@
+plain difference of trial means (grating minus blank): +0.653
+grating + pupil  grating coefficient +0.662  (95% interval +0.563 to +0.762)
+grating + lick   grating coefficient -0.411  (95% interval -0.545 to -0.278)
+by hand, grating + lick: -0.411
+trials with a lick after a grating:  788, mean pupil +0.14
+trials with a lick after a blank  :   98, mean pupil +0.88

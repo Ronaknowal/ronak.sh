@@ -267,3 +267,352 @@ export function RefractoryFigure() {
     <p className="signal-caption-note">Ratios above 1.5 are drawn at 1.5. Only units for which chance gives 5 or more short intervals are shown.</p>
   </Figure>;
 }
+
+/* ------------------------------------------------- 8. where each electrode stands */
+
+/** One cell, a pipette inside it, a tip 50 um outside it, and the far reference both are read against. */
+export function ElectrodesFigure() {
+  return <Figure id="electrodes">
+    <Canvas label="A schematic, not to scale. One neuron: a round cell body with three dendrites and an axon. A glass pipette comes down from above and its tip sits inside the cell body; it reads the swing of about 100 millivolts. A second, thin electrode comes down from the upper right and its tip stands 50 micrometres from the cell, outside it; it reads a dip of about 60 microvolts. A reference electrode far away, at the bottom right, is what both voltages are read against." height={208}>
+      {E => {
+        const out = [], cx = E * 0.34, cy = 110, r = 16, tip = cx + 74;
+        out.push(<T key="pl" x={2} y={12} a="start" c={ink.text} b>pipette: inside</T>);
+        out.push(<T key="pv" x={2} y={25} a="start" c={ink.neutral}>~100 mV swing</T>);
+        out.push(<T key="tl" x={E - 2} y={12} a="end" c={ink.adapted} b>tip: outside</T>);
+        out.push(<T key="tv" x={E - 2} y={25} a="end" c={ink.adapted}>~60 µV dip</T>);
+        // the cell
+        [[[cx + 10, cy - 12], [cx + 26, cy - 38]], [[cx - 12, cy - 10], [cx - 34, cy - 32]], [[cx - 15, cy + 4], [cx - 44, cy + 10]], [[cx - 6, cy + 15], [cx - 28, cy + 58]]]
+          .forEach((p, i) => out.push(<L key={`d${i}`} plain c={ink.neutral} sw={i === 3 ? 2.2 : 1.8} p={p} />));
+        out.push(<C key="soma" x={cx} y={cy} r={r} c={ink.neutral} fill={ink.fill} sw={1.8} />);
+        // the pipette: a glass taper whose tip is inside the cell body
+        out.push(<L key="pip" plain close c={ink.text} fill={ink.fill} sw={1.4} p={[[cx - 6, 34], [cx + 6, 34], [cx + 1, cy - 4], [cx - 1, cy - 4]]} />);
+        // the extracellular electrode
+        out.push(<L key="ex" plain c={ink.adapted} sw={2.4} p={[[tip + 14, 34], [tip, cy]]} />);
+        out.push(<C key="exd" x={tip} y={cy} r={2.4} c={ink.adapted} fill={ink.adapted} sw={1} />);
+        // the distance
+        const dy = cy + 34;
+        out.push(<L key="dim" plain c={ink.muted} sw={1.2} p={[[cx, dy], [tip, dy]]} />);
+        [cx, tip].forEach((x, i) => out.push(<L key={`tick${i}`} plain c={ink.muted} sw={1.2} p={[[x, dy - 5], [x, dy + 5]]} />));
+        out.push(<L key="g1" plain c={ink.axis} sw={0.8} dash="2 3" p={[[tip, cy + 4], [tip, dy - 6]]} />);
+        out.push(<T key="dimt" x={(cx + tip) / 2} y={dy + 16} c={ink.muted}>50 µm</T>);
+        // the reference, far away
+        const gx = E - 20;
+        out.push(<L key="gs" plain c={ink.neutral} sw={1.6} p={[[gx, 166], [gx, 176]]} />);
+        [[9, 176], [6, 180], [3, 184]].forEach(([w, y], i) => out.push(<L key={`gl${i}`} plain c={ink.neutral} sw={1.6} p={[[gx - w, y], [gx + w, y]]} />));
+        out.push(<T key="gt" x={gx - 14} y={182} a="end" c={ink.neutral}>reference, far away</T>);
+        out.push(<T key="sch" x={2} y={202} a="start" c={ink.muted}>schematic, not to scale</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that both electrodes are read against the same far reference: only the side of the membrane differs. Inside, the swing is about 100 mV [source: Gerstner and colleagues, textbook]; at 50 µm outside, the dip is about 60 µV [source, assumed there: Pedreira and colleagues].</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 9. the neuron, with a spike on its way */
+
+/** Dendrites, soma, trigger zone, axon with the spike and the dead stretch behind it, terminals. */
+export function NeuronFigure() {
+  return <Figure id="neuron">
+    <Canvas label="A schematic neuron, not to scale, drawn left to right. Inputs arrive on the dendrites, which join the round cell body. Where the axon leaves the body is the trigger zone: if the voltage there reaches a threshold 20 to 30 millivolts above rest, a spike starts. Along the axon the spike is a bright band moving right, a swing of about 100 millivolts inside. The stretch just behind it is dead for about 2 milliseconds, so the spike only rebuilds itself ahead and travels one way, to the terminals at the right. Inside the cell rests near minus 65 millivolts." height={198}>
+      {E => {
+        const out = [], cx = 44, cy = 100, r = 15, a0 = cx + r, a1 = 76, xe = E - 34;
+        const sx = a1 + 0.62 * (xe - a1), dead = 26;
+        out.push(<T key="in" x={2} y={12} a="start" c={ink.neutral}>inputs arrive on dendrites</T>);
+        // dendrites, each with an input arriving at its tip
+        [[[cx - 10, cy - 11], [14, 40]], [[cx - 15, cy], [10, 100]], [[cx - 10, cy + 11], [14, 152]], [[cx + 4, cy - 14], [cx + 14, 40]]].forEach(([from, to], i) => {
+          out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={[from, to]} />);
+          const dx = to[0] - cx, dy = to[1] - cy, n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
+          out.push(<L key={`i${i}`} c={ink.neutral} sw={1.4} head={4} p={[[to[0] + 10 * ux, to[1] + 10 * uy], [to[0] + 1.5 * ux, to[1] + 1.5 * uy]]} />);
+        });
+        out.push(<C key="soma" x={cx} y={cy} r={r} c={ink.neutral} fill={ink.fill} sw={1.8} />);
+        out.push(<T key="somat" x={cx} y={cy + 3.5} c={ink.text}>soma</T>);
+        // trigger zone, axon, terminals
+        out.push(<L key="ais" plain c={ink.warn} sw={4} p={[[a0, cy], [a1, cy]]} />);
+        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[a1, cy], [xe, cy]]} />);
+        [[E - 12, cy - 20], [E - 8, cy], [E - 12, cy + 20]].forEach(([x, y], i) => {
+          out.push(<L key={`t${i}`} plain c={ink.neutral} sw={1.6} p={[[xe, cy], [x, y]]} />);
+          out.push(<C key={`k${i}`} x={x} y={y} r={3.5} c={ink.neutral} fill={ink.fill} sw={1.6} />);
+        });
+        // the spike, and the dead stretch behind it
+        out.push(<R key="dead" x={sx - 6 - dead} y={cy - 4} w={dead} h={8} c={ink.warn} fill={ink.warn} o={0.45} sw={1} r={1} />);
+        out.push(<R key="spike" x={sx - 6} y={cy - 5} w={12} h={10} c={ink.shared} fill={ink.shared} sw={1} r={2} />);
+        out.push(<Tc key="spt" x={sx} y={cy - 50} c={ink.shared} b lo={2} hi={E - 2}>spike, ~100 mV</Tc>);
+        out.push(<Tc key="way" x={sx + 8} y={cy - 36} c={ink.shared} lo={2} hi={E - 2}>travels one way</Tc>);
+        out.push(<L key="arrow" c={ink.shared} sw={1.8} p={[[sx - 14, cy - 26], [sx + 30, cy - 26]]} />);
+        out.push(<Tc key="deadt" x={sx - 6 - dead / 2} y={cy + 20} c={ink.warn} lo={2} hi={E - 2}>dead, ~2 ms</Tc>);
+        out.push(<T key="term" x={E - 2} y={cy + 36} a="end" c={ink.neutral}>terminals</T>);
+        // the trigger zone's label, below, on a short leader
+        out.push(<L key="lead" plain c={ink.warn} sw={1} p={[[(a0 + a1) / 2, cy + 5], [(a0 + a1) / 2, cy + 31]]} />);
+        out.push(<T key="trig" x={40} y={cy + 43} a="start" c={ink.warn} b>trigger zone</T>);
+        out.push(<T key="thr" x={40} y={cy + 56} a="start" c={ink.warn}>threshold 20–30 mV above rest</T>);
+        out.push(<T key="rest" x={2} y={cy + 76} a="start" c={ink.muted}>inside rests near −65 mV</T>);
+        out.push(<T key="sch" x={2} y={cy + 90} a="start" c={ink.muted}>schematic, not to scale</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that whether a spike starts is decided at the trigger zone, and that the dead stretch behind it is why it travels one way. Rest, threshold and the size of the swing are textbook values [source: Gerstner and colleagues]; the 2 ms dead time is the one our simulation uses [choice]. The trigger zone is drawn where the axon leaves the soma, as textbook drawings usually place it; this page does not source that place.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 10. the synapse as a relay */
+
+/** Terminal, vesicles, cleft, receptors; then the two outcomes of one arriving spike. */
+export function SynapseFigure() {
+  return <Figure id="synapse">
+    <Canvas label="A schematic synapse, not to scale. A spike arrives down the axon into the sending terminal, which holds small vesicles of transmitter; one vesicle sits against the terminal's lower face, and there the outcome splits. Released, with a mean chance of 0.14 at one terminal: transmitter crosses the narrow cleft to the receptors on the receiving cell, their channels open and a small, slow current flows. Or nothing: the vesicle stays, the spike is lost, which is the usual case." height={182}>
+      {E => {
+        const out = [], tx = 22, tw = 88, cx = tx + tw / 2, dock = [cx, 62], right = tx + tw + 8;
+        // the arriving spike
+        out.push(<L key="ax" plain c={ink.neutral} sw={2} p={[[cx, 2], [cx, 22]]} />);
+        out.push(<L key="sp" c={ink.shared} sw={1.8} p={[[cx + 10, 3], [cx + 10, 19]]} />);
+        out.push(<T key="spt" x={cx + 16} y={14} a="start" c={ink.shared}>spike arrives</T>);
+        // the terminal and its vesicles
+        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={[[tx + 14, 22], [tx + tw - 14, 22], [tx + tw, 36], [tx + tw, 68], [tx, 68], [tx, 36], [tx + 14, 22]]} />);
+        [[-28, 36], [-11, 33], [6, 37], [24, 34], [-20, 51], [14, 50]].forEach(([dx, y], i) => out.push(<C key={`v${i}`} x={cx + dx} y={y} r={4.5} c={ink.neutral} fill={ink.fill} sw={1.3} />));
+        out.push(<C key="dock" x={dock[0]} y={dock[1]} r={4.5} c={ink.shared} fill={ink.shared} sw={1.3} />);
+        out.push(<T key="tt" x={right} y={38} a="start" c={ink.neutral}>terminal</T>);
+        out.push(<T key="vt" x={right} y={52} a="start" c={ink.neutral}>vesicles</T>);
+        // the split, at the docked vesicle
+        out.push(<L key="br" c={ink.line} sw={1.6} p={[[dock[0] + 6, dock[1] + 2], [right + 2, 90]]} />);
+        out.push(<T key="no" x={right + 6} y={98} a="start" c={ink.text} b>nothing</T>);
+        out.push(<T key="nop" x={right + 6} y={111} a="start" c={ink.neutral}>spike lost</T>);
+        out.push(<T key="nom" x={right + 6} y={124} a="start" c={ink.muted}>the usual case</T>);
+        // released: transmitter crosses the cleft to the receptors
+        out.push(<L key="rel" c={ink.shared} sw={1.6} head={4} p={[[dock[0], dock[1] + 5], [dock[0], 77]]} />);
+        [[-10, 74], [9, 72], [-5, 79], [12, 78]].forEach(([dx, y], i) => out.push(<C key={`tr${i}`} x={cx + dx} y={y} r={1.4} c={ink.shared} fill={ink.shared} sw={0.6} />));
+        out.push(<L key="post" plain c={ink.neutral} sw={2} p={[[tx - 6, 86], [tx + tw + 2, 86]]} />);
+        [-30, -15, 15, 30].forEach((dx, i) => out.push(<L key={`r${i}`} plain c={ink.neutral} sw={1.3} p={[[cx + dx - 3, 86], [cx + dx - 3, 80], [cx + dx + 3, 80], [cx + dx + 3, 86]]} />));
+        out.push(<T key="ct" x={right} y={80} a="start" c={ink.muted}>cleft</T>);
+        out.push(<T key="pt" x={tx} y={100} a="start" c={ink.muted}>receiving cell</T>);
+        out.push(<T key="rl" x={2} y={116} a="start" c={ink.shared} b>released: mean 0.14</T>);
+        out.push(<T key="op" x={2} y={130} a="start" c={ink.neutral}>channels open</T>);
+        const pts = Array.from({ length: 41 }, (_, k) => { const t = 8 * k / 40; return [10 + 80 * k / 40, 138 + 24 * (1 - Math.exp(-t / 0.35)) * Math.exp(-t / 2.4)]; });
+        out.push(<L key="cur0" plain c={ink.axis} sw={0.8} dash="2 3" p={[[10, 138], [90, 138]]} />);
+        out.push(<L key="cur" plain c={ink.shared} sw={2} p={pts} />);
+        out.push(<T key="curt" x={2} y={176} a="start" c={ink.neutral}>small, slow current</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that the split happens in the sending terminal, at the docked vesicle, and that the branch to nothing is the usual outcome. Schematic, not to scale; the current is a drawing. Release chance at one terminal: mean 0.14, from 0 to 0.53 over 43 terminals in rat hippocampal slices at 24 °C [source: Holderith and colleagues 2012]. The current decays in about 2 to 5 ms at the commonest fast excitatory receptor, and rises in about 1 ms and decays in about 6 ms at the commonest fast inhibitory one [source: Gerstner and colleagues, textbook].</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 11. what a sorter does */
+
+const SORT_CELLS = { A: { depth: 22, w: 0.3, shape: 'circle' }, B: { depth: 15, w: 0.8, shape: 'triangle' }, C: { depth: 14, w: 0.74, shape: 'square' } };
+const SORT_EVENTS = [[0.1, 'A'], [0.25, 'B'], [0.42, 'C'], [0.58, 'A'], [0.72, 'C'], [0.88, 'B']];
+
+/** Trace and threshold, snippets, two numbers per snippet and the groups; shapes give the true cell. */
+export function SortingFigure() {
+  const r = rng(31), phase = Array.from({ length: 4 }, () => 2 * Math.PI * r());
+  const noise = f => 0.6 * Math.sin(97 * f + phase[0]) + 0.5 * Math.sin(173 * f + phase[1]) + 0.35 * Math.sin(311 * f + phase[2]) + 0.25 * Math.sin(523 * f + phase[3]);
+  return <Figure id="sorting">
+    <Canvas label="A drawing of spike sorting in three steps, not output of our simulation. First, a trace with six dips below a threshold; under each dip a shape says which of three cells really made it, which only a simulation can know. Second, the six snippets cut out at the crossings, laid over each other: one cell's are deep and narrow, the other two cells' are shallower, broad and alike. Third, each of the six snippets as a point, its depth across and its width up, with two groups drawn round the points. Unit 1 holds only the deep narrow cell. Unit 2 holds both broad cells: a merge." height={282}>
+      {E => {
+        const out = [], left = 4, right = E - 4, y0 = 36, span = 40;
+        const v = f => SORT_EVENTS.reduce((s, [fe, k]) => s - SORT_CELLS[k].depth * wave((f - fe) * span, SORT_CELLS[k].w), 0);
+        // 1. trace and threshold
+        out.push(<T key="h1" x={2} y={11} a="start" c={ink.text} b>1. trace and threshold</T>);
+        out.push(<L key="trace" plain c={ink.adapted} sw={1.5} p={Array.from({ length: 801 }, (_, i) => { const f = i / 800; return [left + (right - left) * f, y0 + noise(f) + v(f)]; })} />);
+        out.push(<L key="thr" plain c={ink.warn} sw={1.2} dash="4 3" p={[[left, y0 + 10], [right, y0 + 10]]} />);
+        SORT_EVENTS.forEach(([fe, k], i) => out.push(<Mark key={`e${i}`} x={left + (right - left) * fe} y={74} shape={SORT_CELLS[k].shape} c={ink.neutral} size={3.2} />));
+        // 2. snippets laid over each other
+        out.push(<T key="h2" x={2} y={98} a="start" c={ink.text} b>2. snippets cut at each crossing</T>);
+        const sx = E / 2, sw = 52;
+        out.push(<L key="s0" plain c={ink.axis} sw={0.8} dash="2 3" p={[[sx - sw, 118], [sx + sw, 118]]} />);
+        SORT_EVENTS.forEach(([, k], i) => {
+          const c = SORT_CELLS[k];
+          out.push(<L key={`s${i}`} plain c={k === 'A' ? ink.text : ink.neutral} sw={1.4} dash={k === 'C' ? '3 2' : undefined}
+            p={Array.from({ length: 41 }, (_, j) => { const t = -1 + 2.6 * j / 40; return [sx - sw + 2 * sw * j / 40, 118 - (c.depth + (i % 2) * 1.5) * wave(t, c.w)]; })} />);
+        });
+        // 3. two numbers per snippet, and the groups
+        out.push(<T key="h3" x={2} y={164} a="start" c={ink.text} b>3. two numbers each, grouped</T>);
+        const ax = 18, top = 178, bot = 256;
+        const px = d => ax + 12 + (right - ax - 20) * (d - 10) / 14, py = w => bot - 8 - (bot - top - 14) * (w - 0.2) / 0.8;
+        out.push(<L key="xa" plain c={ink.axis} sw={1} p={[[ax, bot], [right, bot]]} />);
+        out.push(<L key="ya" plain c={ink.axis} sw={1} p={[[ax, top], [ax, bot]]} />);
+        out.push(<T key="xat" x={right} y={bot + 13} a="end" c={ink.muted}>depth of the dip</T>);
+        out.push(<T key="yat" x={ax + 4} y={top + 2} a="start" c={ink.muted}>width</T>);
+        const centre = k => [px(SORT_CELLS[k].depth), py(SORT_CELLS[k].w)];
+        const [u1x, u1y] = centre('A'), [bx, by] = centre('B'), [ccx, ccy] = centre('C'), u2x = (bx + ccx) / 2, u2y = (by + ccy) / 2;
+        const ring = (key, x, y, rx, ry) => out.push(<L key={key} plain c={ink.shared} sw={1.5} dash="4 3" p={Array.from({ length: 49 }, (_, j) => [x + rx * Math.cos(j * Math.PI / 24), y + ry * Math.sin(j * Math.PI / 24)])} />);
+        ring('u1', u1x, u1y, 20, 9);
+        ring('u2', u2x, u2y, 30, 14);
+        // six points, one per dip of step 1: two per cell, spaced so every shape shows
+        [['A', u1x - 8, u1y - 2], ['A', u1x + 8, u1y + 2], ['B', u2x - 19, u2y - 4], ['B', u2x - 7, u2y + 5], ['C', u2x + 6, u2y - 4], ['C', u2x + 18, u2y + 4]]
+          .forEach(([k, x, y], j) => out.push(<Mark key={`p${j}`} x={x} y={y} shape={SORT_CELLS[k].shape} c={k === 'A' ? ink.text : ink.neutral} size={2.8} />));
+        out.push(<T key="u1t" x={u1x - 24} y={u1y + 4} a="end" c={ink.shared}>unit 1: one cell</T>);
+        out.push(<Tc key="u2t" x={u2x} y={u2y + 28} c={ink.shared} lo={ax + 4} hi={E - 2}>unit 2: two cells</Tc>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'the trace', line: true, c: ink.adapted },
+      { name: 'the threshold', line: true, c: ink.warn, dash: '4 3' },
+      { name: 'cell A', shape: 'circle', c: ink.text },
+      { name: 'cell B', shape: 'triangle', c: ink.neutral },
+      { name: 'cell C', shape: 'square', c: ink.neutral },
+      { name: 'a unit: a group the sorter proposes', line: true, c: ink.shared, dash: '4 3' },
+    ]} />
+    <p className="signal-caption-note">Notice that unit 2 looks like one tidy group: only the shapes show that it holds two cells. A drawing, not output of our simulation. Which cell made each dip is known only in a simulation; on a real electrode the shapes are missing. Our sorter keeps 5 summary numbers per detection and makes 16 units per electrode [choice]; two numbers and two groups are drawn here.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 12 (extra). the standing bill */
+
+const BUDGET = [['receiving side of synapses', 50], ['action potentials', 21], ['resting potentials', 20], ['release of transmitter', 5], ['recycling transmitter', 4]];
+
+/** One published budget of signalling energy, as shares of one bar and one row per share. */
+export function BudgetFigure() {
+  return <Figure id="budget">
+    <Canvas label={`One published energy budget for signalling in neocortex, as shares of a whole: ${BUDGET.map(([n, v]) => `${n} ${v} per cent`).join(', ')}. Resting potentials and action potentials take about the same share.`} height={18 + BUDGET.length * 26}>
+      {E => {
+        const out = [], left = 2, right = E - 34, x = v => left + (right - left) * v / 50;
+        BUDGET.forEach(([name, v], i) => {
+          const y = 12 + 26 * i, c = name === 'resting potentials' || name === 'action potentials' ? ink.shared : ink.line;
+          out.push(<T key={`n${i}`} x={left} y={y} a="start" c={c === ink.line ? ink.neutral : c}>{name}</T>);
+          out.push(<R key={`b${i}`} x={left} y={y + 5} w={x(v) - left} h={7} c={c} fill={c} o={0.55} sw={1} r={1} />);
+          out.push(<T key={`v${i}`} x={x(v) + 4} y={y + 12} a="start" c={ink.text}>{`${v}%`}</T>);
+        });
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice the two amber bars: keeping the resting voltage costs about as much as the spikes. A calculated budget at an assumed 4 spikes a second per cell [source: Howarth, Gleeson and Attwell 2012].</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 13 (extra). what each plain reading takes from a trace */
+
+/** One stretch of drawn trace with the crossing threshold and three depth bands; the counts are read from the drawing. */
+export function ReadingsFigure() {
+  const r = rng(31), phase = Array.from({ length: 4 }, () => 2 * Math.PI * r());
+  const noise = f => 0.6 * Math.sin(97 * f + phase[0]) + 0.5 * Math.sin(173 * f + phase[1]) + 0.35 * Math.sin(311 * f + phase[2]) + 0.25 * Math.sin(523 * f + phase[3]);
+  const v = f => noise(f) + SORT_EVENTS.reduce((s, [fe, k]) => s - SORT_CELLS[k].depth * wave((f - fe) * 40, SORT_CELLS[k].w), 0);
+  const troughs = SORT_EVENTS.map(([fe]) => Math.max(...Array.from({ length: 41 }, (_, j) => v(fe - 0.01 + 0.02 * j / 40))));
+  const edges = [8, 11.3, 14, 20], cross = 8;
+  const bands = edges.slice(0, -1).map((lo, i) => troughs.filter(t => t >= lo && t < edges[i + 1]).length);
+  const crossings = troughs.filter(t => t >= cross).length;
+  return <Figure id="readings">
+    <Canvas label={`A drawn stretch of trace with six dips. A dashed threshold: ${crossings} dips cross it, so the crossing count is ${crossings}. Three shaded bands of depth from the threshold down: the dips fall ${bands.join(', ')} to a band, from shallow to deep. The level is the trace's r.m.s. size and detects no event. Units group the same dips by shape, as in the drawing of section 6.`} height={154}>
+      {E => {
+        const out = [], left = 4, right = E - 4, y0 = 30, k = 2.4, y = d => y0 + k * d;
+        edges.slice(0, -1).forEach((lo, i) => out.push(<R key={`band${i}`} x={left} y={y(lo)} w={right - left} h={y(edges[i + 1]) - y(lo)} c="none" fill={ink.adapted} o={0.1 + 0.08 * i} sw={0} r={0} />));
+        out.push(<L key="thr" plain c={ink.warn} sw={1.2} dash="4 3" p={[[left, y(cross)], [right, y(cross)]]} />);
+        out.push(<L key="trace" plain c={ink.adapted} sw={1.5} p={Array.from({ length: 801 }, (_, i) => { const f = i / 800; return [left + (right - left) * f, y0 + k * v(f)]; })} />);
+        out.push(<T key="r1" x={2} y={96} a="start" c={ink.adapted}>{`crossing count: ${crossings}`}</T>);
+        out.push(<T key="r2" x={2} y={109} a="start" c={ink.adapted}>{`depth bands: ${bands.join(', ')}`}</T>);
+        out.push(<T key="r3" x={2} y={122} a="start" c={ink.adapted}>level: r.m.s. of the trace</T>);
+        out.push(<T key="r4" x={2} y={135} a="start" c={ink.shared}>units: groups by shape</T>);
+        out.push(<T key="r5" x={2} y={148} a="start" c={ink.muted}>a drawing, not our simulation</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that the three blue readings never ask which cell made a dip: they count dips past a line, count them by depth, or measure the trace’s size. Only units, in amber, group by shape. Three bands are drawn, shaded deeper as they go down, and counted shallow to deep; ours are six, from 3.5 × MAD up [choice]. The crossing line is drawn at the top band’s edge only to save space: the two thresholds need not be the same, and in the spread worlds the crossing count did best at 8 to 12 × MAD, deeper than the bands’ start.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 14 (extra). the test bench of section 7 */
+
+const sbox = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+
+/** The dial with eight settings, three cells' rates against the setting, and trials split into a fitting half and a scoring half. */
+export function BenchFigure() {
+  const prefs = [2, 5, 7], dial = 3, trials = [3, 7, 1, 5, 8, 2, 6, 4];
+  const rate = (k, p) => 1 + Math.cos(2 * Math.PI * (k - p) / 8);
+  return <Figure id="bench">
+    <Canvas label="The test bench of section 7, as a drawing. Left: a dial with eight settings, here at setting 3. Right: the firing rate of three simulated cells against the setting; each is highest at its own preferred setting and lowest at the opposite one, and the dots mark their rates at setting 3. Below: a row of one-second trials, each at a new setting. A linear fit learns from the readings of one set of trials to tell the dial's position, and is scored by R squared on other trials it has not seen; on this page 100 and 100." height={176}>
+      {E => {
+        const out = [], dx = 34, dy = 46, r = 22;
+        out.push(<L key="dial" plain c={ink.neutral} sw={1.6} p={Array.from({ length: 49 }, (_, k) => [dx + r * Math.cos(2 * Math.PI * k / 48), dy + r * Math.sin(2 * Math.PI * k / 48)])} />);
+        for (let k = 1; k <= 8; k += 1) {
+          const a = -Math.PI / 2 + 2 * Math.PI * (k - 1) / 8;
+          out.push(<L key={`tk${k}`} plain c={ink.neutral} sw={1.2} p={[[dx + (r - 4) * Math.cos(a), dy + (r - 4) * Math.sin(a)], [dx + r * Math.cos(a), dy + r * Math.sin(a)]]} />);
+          out.push(<T key={`dn${k}`} x={dx + (r + 8) * Math.cos(a)} y={dy + (r + 8) * Math.sin(a) + 3.5} c={k === dial ? ink.text : ink.muted}>{String(k)}</T>);
+        }
+        const pa = -Math.PI / 2 + 2 * Math.PI * (dial - 1) / 8;
+        out.push(<L key="ptr" c={ink.text} sw={2} head={4} p={[[dx, dy], [dx + (r - 6) * Math.cos(pa), dy + (r - 6) * Math.sin(pa)]]} />);
+        out.push(<T key="dl" x={2} y={92} a="start" c={ink.neutral}>the dial</T>);
+        // tuning
+        const left = 84, right = E - 6, top = 16, bot = 74, x = k => left + (right - left) * (k - 1) / 7, y = v => bot - (bot - top) * v / 2;
+        out.push(<T key="tl" x={left} y={10} a="start" c={ink.muted}>rate of three cells</T>);
+        out.push(<L key="tax" plain c={ink.axis} sw={1} p={[[left, bot], [right, bot]]} />);
+        out.push(<L key="mk" plain c={ink.text} sw={0.8} dash="2 3" p={[[x(dial), top + 4], [x(dial), bot]]} />);
+        prefs.forEach((p, i) => {
+          out.push(<L key={`tc${i}`} plain c={ink.shared} sw={1.6} dash={['', '4 3', '1.5 2.5'][i] || undefined} p={Array.from({ length: 57 }, (_, j) => { const k = 1 + 7 * j / 56; return [x(k), y(rate(k, p))]; })} />);
+          out.push(<C key={`td${i}`} x={x(dial)} y={y(rate(dial, p))} r={2.4} c={ink.text} fill={ink.text} sw={0.8} />);
+        });
+        [1, 8].forEach(k => out.push(<T key={`ax${k}`} x={x(k)} y={bot + 13} c={ink.muted}>{String(k)}</T>));
+        out.push(<T key="axl" x={(left + right) / 2} y={bot + 13} c={ink.muted}>setting</T>);
+        // trials
+        const bw = (E - 12) / trials.length, ty = 112;
+        out.push(<T key="trl" x={2} y={ty - 8} a="start" c={ink.neutral}>one-second trials, one setting each</T>);
+        trials.forEach((k, i) => {
+          out.push(<L key={`tb${i}`} plain c={i < 4 ? ink.adapted : ink.neutral} sw={1.4} p={sbox(4 + i * bw + 1, ty, bw - 4, 18)} />);
+          out.push(<T key={`tn${i}`} x={4 + i * bw + bw / 2 - 1} y={ty + 13} c={ink.text}>{String(k)}</T>);
+        });
+        const half = 4 + 4 * bw;
+        [[4, half - 4, 'fit learns here', ink.adapted], [half, E - 8, 'R² scored here', ink.neutral]].forEach(([a, b, t, c], i) => {
+          out.push(<L key={`bk${i}`} plain c={c} sw={1.2} p={[[a, ty + 24], [a, ty + 28], [b, ty + 28], [b, ty + 24]]} />);
+          out.push(<Tc key={`bt${i}`} x={(a + b) / 2} y={ty + 42} c={c} lo={2} hi={E - 2}>{t}</Tc>);
+        });
+        out.push(<T key="n" x={2} y={ty + 58} a="start" c={ink.muted}>on the page: 100 trials each</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that the trials the fit learns from are never the ones it is scored on. A drawing; the cells’ rule is our [choice] and the scores are in the table below [ours]. R² is 1 for a perfect reading and 0 for one no better than always guessing the average.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 15 (extra). three kinds of neighbourhood */
+
+/** Each line is one cell's preferred setting on the dial: spread all round, aligned on one, opposed on two ends. */
+export function NeighbourhoodsFigure() {
+  const kinds = [['spread', Array.from({ length: 9 }, (_, i) => 2 * Math.PI * i / 9)], ['aligned', Array.from({ length: 9 }, (_, i) => -0.9 + 0.07 * (i - 4))], ['opposed', Array.from({ length: 9 }, (_, i) => (i % 2 ? Math.PI : 0) - 0.9 + 0.08 * (i - 4))]];
+  return <Figure id="neighbourhoods">
+    <Canvas label="Three dials, one per kind of neighbourhood; each line from the centre is one simulated cell's preferred setting. Spread: preferences all round the dial. Aligned: every cell prefers the same setting. Opposed: each cell prefers one setting or its opposite." height={100}>
+      {E => {
+        const out = [], w = E / 3, r = Math.min(26, w / 2 - 8);
+        kinds.forEach(([name, angles], i) => {
+          const cx = w * (i + 0.5), cy = 36;
+          out.push(<L key={`d${i}`} plain c={ink.axis} sw={1.2} p={Array.from({ length: 49 }, (_, k) => [cx + r * Math.cos(2 * Math.PI * k / 48), cy + r * Math.sin(2 * Math.PI * k / 48)])} />);
+          angles.forEach((a, k) => out.push(<L key={`a${i}${k}`} plain c={ink.shared} sw={1.4} p={[[cx, cy], [cx + (r - 2) * Math.cos(a), cy + (r - 2) * Math.sin(a)]]} />));
+          out.push(<T key={`n${i}`} x={cx} y={80} c={ink.text} b>{name}</T>);
+        });
+        out.push(<T key="k" x={E / 2} y={96} c={ink.muted}>each line: one cell’s preferred setting</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that the same cells are used in all three; only their preferences change [choice]. Where the lines point together, the whole neighbourhood gets busier and quieter as one.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 16 (extra). the short interval inside a merged unit */
+
+/** Two cells' spikes, each with no interval under 2 ms; merged into one unit, a pair closer than 2 ms appears. */
+export function MergeEventFigure() {
+  const c1 = [3, 11, 19.5, 27, 36], c2 = [6.5, 12.2, 24, 33];
+  return <Figure id="merge-event">
+    <Canvas label="Spike times over 40 milliseconds. Cell 1 fires at 3, 11, 19.5, 27 and 36 milliseconds; cell 2 at 6.5, 12.2, 24 and 33. Neither has two spikes closer than 2 milliseconds, which one cell's dead time forbids. A unit that merges the two holds all nine, and two of them, at 11 and 12.2 milliseconds, are 1.2 milliseconds apart: an interval no single cell could give." height={156}>
+      {E => {
+        const out = [], left = 6, right = E - 6, x = t => left + (right - left) * t / 40;
+        const row = (key, y0, title, times, c, shape) => {
+          out.push(<T key={`${key}t`} x={2} y={y0} a="start" c={c}>{title}</T>);
+          out.push(<L key={`${key}b`} plain c={ink.axis} sw={0.8} p={[[left, y0 + 20], [right, y0 + 20]]} />);
+          times.forEach(([t, s], i) => {
+            out.push(<L key={`${key}k${i}`} plain c={c} sw={2} p={[[x(t), y0 + 8], [x(t), y0 + 20]]} />);
+            if (shape) out.push(<Mark key={`${key}m${i}`} x={x(t)} y={y0 + 27} shape={s} c={ink.neutral} size={2.4} />);
+          });
+        };
+        row('a', 10, 'cell 1', c1.map(t => [t]), ink.text);
+        row('b', 44, 'cell 2', c2.map(t => [t]), ink.neutral);
+        row('u', 78, 'the unit: both merged', [...c1.map(t => [t, 'circle']), ...c2.map(t => [t, 'triangle'])], ink.shared, true);
+        out.push(<L key="pair" plain c={ink.warn} sw={1.4} p={[[x(11), 120], [x(11), 124], [x(12.2), 124], [x(12.2), 120]]} />);
+        out.push(<Tc key="pairt" x={x(11.6)} y={137} c={ink.warn} lo={2} hi={E - 2}>1.2 ms: under 2 ms</Tc>);
+        out.push(<L key="sc" plain c={ink.muted} sw={1.6} p={[[right - (x(2) - x(0)), 146], [right, 146]]} />);
+        out.push(<T key="sct" x={right - (x(2) - x(0)) - 4} y={149} a="end" c={ink.muted}>2 ms</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Notice that each cell on its own keeps at least 2 ms between spikes; only the merge makes the short pair. Spike times are invented for the drawing; the shapes under the unit’s spikes say which cell made each, as in section 6’s sorting drawing.</p>
+  </Figure>;
+}

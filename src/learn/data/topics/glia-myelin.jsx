@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as M, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { fx, HopFigure, MechanismFigure, MECHANISM_NAMES, OnePassFigure, pc, power10, RatioFigure, sig, SizeScaleFigure, VERSIONS } from '../../components/lesson-labs/glia-reading-flow/GliaFigures.jsx';
+import { BarrierFigure, FibreModelFigure, fx, HopFigure, LossPanelsFigure, MechanismFigure, MECHANISM_NAMES, MyelinFigure, OnePassFigure, pc, power10, RatioFigure, ShankFigure, sig, SizeScaleFigure, TissueFigure, TissueResponseFigure, VERSIONS, VesselFigure } from '../../components/lesson-labs/glia-reading-flow/GliaFigures.jsx';
 import { BarrierLab, CountLab, HeatLab } from '../../components/lesson-labs/glia-reading-flow/GliaLabs.jsx';
 import { Table } from '../../components/lesson-labs/glia-reading-flow/GliaShared.jsx';
 import { audible, budget, fibre, lines } from '../glia-results.js';
@@ -15,7 +15,7 @@ const Program = ({ file }) => <RemoteCodeBlock source={files + file} filename={f
 const Output = ({ file, children }) => <CodeBlock kind="output" language="text" filename={file}>{children}</CodeBlock>;
 const Equation = ({ children }) => <div className="neural-equation" tabIndex={0} role="region" aria-label="Equation"><MathBlock>{children}</MathBlock></div>;
 const topic = id => `/learn/topic/${id}`;
-const opening = topic('neural-engineering-from-biological-questions-to-engineered-systems'), anatomy = topic('functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways'), signalling = topic('neurons-synapses-neural-signaling'), unitsCircuits = topic('physical-units-and-circuit-foundations-for-neural-engineering'), cable = topic('cable-theory-and-multicompartment-neuron-models'), gates = topic('hodgkin-huxley-leaky-integrate-and-fire-models'), wireless = topic('wireless-neural-telemetry-power-budgets-and-thermal-constraints'), repair = topic('neural-development-injury-and-repair-as-engineering-constraints'), sorting = topic('spike-sorting-unit-quality-drift-and-ground-truth-validation'), interfaces = topic('electrode-tissue-interfaces-impedance-and-electrochemistry');
+const opening = topic('neural-engineering-from-biological-questions-to-engineered-systems'), anatomy = topic('functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways'), signalling = topic('neurons-synapses-neural-signaling'), unitsCircuits = topic('physical-units-and-circuit-foundations-for-neural-engineering'), cable = topic('cable-theory-and-multicompartment-neuron-models'), gates = topic('hodgkin-huxley-leaky-integrate-and-fire-models'), propagation = topic('action-potential-propagation-and-myelinated-axon-conduction'), wireless = topic('wireless-neural-telemetry-power-budgets-and-thermal-constraints'), repair = topic('neural-development-injury-and-repair-as-engineering-constraints'), sorting = topic('spike-sorting-unit-quality-drift-and-ground-truth-validation'), interfaces = topic('electrode-tissue-interfaces-impedance-and-electrochemistry');
 
 /* Every computed number is read from glia-results.js and rounded once, here. */
 const B = budget, H = B.heat, hop = B.hop, W = audible.worlds.alpha2, E32 = W.e32;
@@ -76,6 +76,10 @@ export default {
 <li><strong>Microglia</strong> are the tissue’s own guard cells. They react within minutes to an injury, and astrocytes follow. Section 5.</li>
 </ul>
 
+<Prose>The drawing puts the four in one neighbourhood. Follow the amber tags from the top: the oligodendrocyte’s wrapping hands over the speed, the end-foot on the capillary wall the share, the blood in the capillary the heat, and the microglia beside the electrode the count.</Prose>
+
+<TissueFigure />
+
 <Prose>The simplest picture an engineer can hold of all this is that tissue is uniform passive material: salty jelly with a resistance and a heat conductivity, and nothing in it that answers back. We call this <strong>the no-cells picture</strong>. It takes a different form for each number, and each form gets its own name below, after what it computes. The lesson is not that the picture is wrong. It is that each form has a range where it is good enough, and that the range can be stated.</Prose>
 
 <H2>{"2. Speed: a hop takes a time"}</H2>
@@ -85,6 +89,10 @@ export default {
 <Prose>In a wrapped axon the event does not creep along the membrane. It is rebuilt at each node, and between nodes the electrical change spreads passively under the wrapping. One passage from a node to the next is a <strong>hop</strong>. The distance from node to node is the <strong>spacing</strong>, <M>{"L"}</M>, in micrometres. If the event travels at speed <M>{"v"}</M>, the <strong>time per hop</strong> is</Prose>
 
 <Equation>{"t_{\\text{hop}} = \\frac{L}{v}"}</Equation>
+
+<MyelinFigure />
+
+<Prose>In the drawing, start at node n: the event is rebuilt there (amber tick), spreads under the sheath along the dashed arrow, and is rebuilt at node n+1. That is one hop, and the arrow beneath it measures L.</Prose>
 
 <Prose>A micrometre divided by a metre per second is a microsecond, so spacing in µm over speed in m/s gives the time in µs directly. In the brook this is the stepping stones: stones 0.8 m apart at 0.8 s a hop are a crossing at {fx(B.brook.speeds_m_s['0.8'], 2)} m/s, and the same hops on stones 0.4 m apart are {fx(B.brook.speeds_m_s['0.4'], 2)} m/s [choice].</Prose>
 
@@ -107,7 +115,7 @@ export default {
 
 <H3>{"Who sets it"}</H3>
 
-<Prose>The wrapping cells do. A Schwann cell’s length is the spacing; the number of turns it winds sets how well the stretch is insulated. The usual measure of the wrapping is the <strong>sheath ratio</strong>: the diameter of the axon divided by the outer diameter of the fibre, wrapping included. (Papers call it the g-ratio.) A thin sheath gives a ratio near 1. One review gives 0.6 to 0.7 as both the measured average and the predicted best value in peripheral nerve, and “slightly above” in the brain’s white matter [source: Ronzano and colleagues 2020]. The same review gives typical spacings: most internodes over 500 µm in peripheral nerve, and “on average 50 μm in gray matter and 150 μm in white matter” in the brain. A device chooses none of these. It can only be placed where fibres of a given kind already are, which is why <a href={anatomy}>Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways</a> works from measured arrival times.</Prose>
+<Prose>The wrapping cells do. A Schwann cell’s length is the spacing; the number of turns it winds sets how well the stretch is insulated. The usual measure of the wrapping is the <strong>sheath ratio</strong>: the diameter of the axon divided by the outer diameter of the fibre, wrapping included (Dₐ ÷ D in the cross-section above). (Papers call it the g-ratio.) A thin sheath gives a ratio near 1. One review gives 0.6 to 0.7 as both the measured average and the predicted best value in peripheral nerve, and “slightly above” in the brain’s white matter [source: Ronzano and colleagues 2020]. The same review gives typical spacings: most internodes over 500 µm in peripheral nerve, and “on average 50 μm in gray matter and 150 μm in white matter” in the brain. A device chooses none of these. It can only be placed where fibres of a given kind already are, which is why <a href={anatomy}>Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways</a> works from measured arrival times.</Prose>
 
 <Prose>Why are thick fibres fast? The usual argument goes through three quantities. The resistance along the inside of the axon, per unit length, falls with the square of the axon’s diameter <M>{"D_a"}</M>. The capacitance of the sheath per unit length depends only on the sheath ratio, not on the size. And the time to charge one wrapped stretch through that resistance goes as resistance per length × capacitance per length × spacing squared:</Prose>
 
@@ -135,11 +143,15 @@ export default {
 
 <Prose>We asked the fibre model the question the paper asked. Take a fibre of the mutant’s size (axon 2.6 µm, sheath ratio 0.62) and compare its speed at a spacing of 329 µm with its speed at longer spacings. The answer depends on one number in the model that nobody measured for us: how much capacitance sits at the node. Our node is one micrometre of bare membrane. Real nodes have more membrane close by, under the ends of the sheath. So we ran the model three times: with the bare node, and with the node’s capacitance multiplied by 10 and by 40 with no extra channels [choice].</Prose>
 
+<FibreModelFigure />
+
+<Prose>The capacitor drawn at one node is that load. The bars below give, for each load, the speed at L = 329 µm divided by the speed at a longer L.</Prose>
+
 <RatioFigure />
 
 <Table caption="The fibre model: speed at 329 µm ÷ speed at a longer spacing, mouse-sized fibre [ours; simulated]" headings={['form of the node', '329 against 479 µm', '329 against 600 µm', '329 against 700 µm', '329 against 1,000 µm']} rows={VERSIONS.map(([key, name]) => [name, ...[0, 1, 2, 3].map(i => ratio(key, i))])} />
 
-<Prose>With the bare node the model makes the shorter spacing <em>faster</em>, by {fx(100 * (fibre.ratios.load1[0] - 1), 0)}% against 479 µm. With the node loaded 40 times it makes it slower, by {fx(100 * (1 - fibre.ratios.load40[0]), 0)}%. With a load of 10 it does not decide ({ratio('load10', 0)} to {ratio('load10', 3)}). <strong>No form comes near the paper’s report of less than half the speed</strong>: over every form we ran, a switch eight times slower included, the lowest ratio is {fx(fibre.lowestRatio, 2)}. So this is where our description stops: a model of this kind gives either direction according to a number we do not have, and neither direction at the reported size. We offer no reason for the gap. Why short internodes conduct slowly belongs to <a href={cable}>Cable Theory and Multicompartment Neuron Models</a> and to <a href={gates}>Hodgkin-Huxley & Leaky Integrate-and-Fire Models</a>.</Prose>
+<Prose>With the bare node the model makes the shorter spacing <em>faster</em>, by {fx(100 * (fibre.ratios.load1[0] - 1), 0)}% against 479 µm. With the node loaded 40 times it makes it slower, by {fx(100 * (1 - fibre.ratios.load40[0]), 0)}%. With a load of 10 it does not decide ({ratio('load10', 0)} to {ratio('load10', 3)}). <strong>No form comes near the paper’s report of less than half the speed</strong>: over every form we ran, a switch eight times slower included, the lowest ratio is {fx(fibre.lowestRatio, 2)}. So this is where our description stops: a model of this kind gives either direction according to a number we do not have, and neither direction at the reported size. We offer no reason for the gap. <a href={cable}>Cable Theory and Multicompartment Neuron Models</a> derives how long one wrapped stretch takes to charge; why short internodes conduct slowly is taken up in <a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a>.</Prose>
 
 <p className="glia-caption-note">About the model. The switch’s time, 2.125 µs, is a [choice], far shorter than any real gate; <strong>no fit was made</strong>, and absolute speeds from this model are not offered: only ratios are printed. One of our own checks failed and is printed as failed: we had fixed that every ratio should move by under 1% when the model is refined. With eight compartments per wrapped stretch instead of four, the bare node’s ratio at 1,000 µm moves by {pc(fibre.refineWorst, 2)}% (from {fx(fibre.ratios.load1[3], 2)} to {fx(fibre.refine['load1|eight compartments'].ratios[3], 2)}); every other ratio moves by under 0.7%. The ratios are therefore printed to two decimals and no more.</p>
 
@@ -186,7 +198,7 @@ export default {
 
 <Table caption="The size scale: computed temperature rise for 1 mW given off by a sphere, at the middle flow of 0.0097 per second [ours; computed, not measured]" headings={['radius of the sphere', 'conduction and blood together', 'conduction only', 'blood only']} rows={[0.1, 0.5, 2.5, 10, 50].map(mm => { const r = scale(mm); return [`${mm} mm`, `${sig(r.both.middle, 3)} K`, `${sig(r.conduction_only, 3)} K`, `${sig(r.blood_only.middle, 3)} K`]; })} />
 
-<Prose>Both axes of the drawing are logarithmic: each step along an axis is a factor of ten. Read the three curves from left to right. For a radius far below the blood length, conduction only lies on the full curve and blood only is absurdly high: a small source loses its heat to its surroundings long before blood matters. Stated exactly, <strong>the temperature that conduction only gives is within 10% of the full formula for a radius under {fx(lines.C.value.radiusFast, 3)} mm at the fast flow and under {fx(lines.C.value.radiusSlow, 3)} mm at the slow flow</strong>. For a part the size of a fingernail, taken as a sphere of radius 4.55 mm, conduction only is {fx(lines.C.value.baseFast, 2)} times too hot at the fast flow and {fx(lines.C.value.baseSlow, 2)} times at the slow flow. Far above the blood length the roles are exchanged: at a radius of 50 mm blood only is within a factor of {sig(scale(50).both.middle / scale(50).blood_only.middle, 2)} of the full formula and conduction only is {sig(scale(50).conduction_only / scale(50).both.middle, 2)} times too high.</Prose>
+<Prose>The sketch at the top shows the two ways heat leaves the sphere: outwards by conduction (blue), and into blood that carries it off within about ℓ<sub>b</sub> (red). Both axes of the plot below it are logarithmic: each step along an axis is a factor of ten. Read the three curves from left to right. For a radius far below the blood length, conduction only lies on the full curve and blood only is absurdly high: a small source loses its heat to its surroundings long before blood matters. Stated exactly, <strong>the temperature that conduction only gives is within 10% of the full formula for a radius under {fx(lines.C.value.radiusFast, 3)} mm at the fast flow and under {fx(lines.C.value.radiusSlow, 3)} mm at the slow flow</strong>. For a part the size of a fingernail, taken as a sphere of radius 4.55 mm, conduction only is {fx(lines.C.value.baseFast, 2)} times too hot at the fast flow and {fx(lines.C.value.baseSlow, 2)} times at the slow flow. Far above the blood length the roles are exchanged: at a radius of 50 mm blood only is within a factor of {sig(scale(50).both.middle / scale(50).blood_only.middle, 2)} of the full formula and conduction only is {sig(scale(50).conduction_only / scale(50).both.middle, 2)} times too high.</Prose>
 
 <Prose>[source: model] Two published simulations can be set beside this scale. Hong and colleagues simulated heat released at the tip of an optical fibre 1.4 mm deep in brain tissue and report “1.732 ± 0.026 °C/mW”; changing the blood flow over their whole range moved it from 1.734 to 1.719 °C, under 1%. On our scale that source behaves like a sphere of radius {fx(B.hong.equivalent_radius_um, 0)} µm, where blood changes our answer by {fx(B.hong.our_blood_effect_percent[0], 1)} to {fx(B.hong.our_blood_effect_percent[1], 1)}% [ours]: both say that for a source this small, blood hardly matters. Raducanu and colleagues simulated their own probe, skull and blood circulation included, and report that 4.5 mW in its implanted shank (50 µm × 100 µm × 8 mm) or 45 mW in its base (11.9 mm × 13.5 mm) would produce a rise of 1 °C in their model. Those are the results of their model for their probe; we set no device against them.</Prose>
 
@@ -200,6 +212,10 @@ export default {
 
 <Prose>In most of the body the walls of the smallest vessels leak: small molecules pass between the cells of the wall. In the brain the seams between those cells are tight. A review puts it this way: the tight junctions “prevent paracellular transport of most molecules and severely restrict transport of small ions” [source: Wong and colleagues 2013]. What crosses must go through the cells of the wall, either by dissolving in their membranes or by being carried by a transport protein, as glucose is. This is the grille of the brook.</Prose>
 
+<BarrierFigure />
+
+<Prose>In the middle strip of the drawing, follow each arrow from the blood side. Only the routes through the cells reach the brain; the one between the cells ends at the tight seam. In the strip below it, the same arrow passes the gap of an ordinary vessel.</Prose>
+
 <Prose>The property that decides is the wall’s <strong>permeability</strong> to the molecule, written <M>{"\\Pi"}</M> and measured in cm/s: the amount crossing per area of wall, per second, per unit of concentration difference. The same review gives values measured in vessel models [source: measured, as collected by Wong and colleagues 2013]: for small water-loving molecules “such as mannitol and sucrose” typically 10⁻⁸ to 10⁻⁷ cm/s; for morphine 1.1 × 10⁻⁶ cm/s; for D-glucose, which is carried, about 10⁻⁵ cm/s; for small fat-soluble drugs (the review names antidepressants and antipsychotics) 10⁻⁵ to 10⁻⁴ cm/s. Four powers of ten in all.</Prose>
 
 <Prose>What an engineer needs is the share that gets through. Follow blood along one vessel. Per gram of tissue, the wall has an area <M>{"S"}</M> and the blood flows at <M>{"F"}</M>. If nothing comes back out and no carrier is saturated, the concentration falls along the vessel in proportion to itself, and the <strong>one-pass share</strong>, the share of the molecule taken up in one passage, is</Prose>
@@ -208,6 +224,10 @@ export default {
 
 <Prose>The review gives a wall area of “100–200 cm2 g−1 tissue” and a flow to the brain of “about 800 mL min−1”, which over 1,500 g is {fx(B.barrier.flow_ml_g_min, 3)} mL per gram per minute [ours].</Prose>
 
+<Prose>The drawing follows the blood along one vessel. It enters at the flow F with concentration 1; each stretch of wall takes a share of what is left, so the curve falls fastest near the inlet, and what reaches the outlet is the 1 − E that one pass did not give up.</Prose>
+
+<VesselFigure />
+
 <OnePassFigure />
 
 <Prose>The axis is logarithmic. One pass of blood gives up {share(0, 0)} to {share(0, 1)}% of a molecule at the low end for sucrose, {share(2, 0)} to {share(2, 1)}% of morphine, {share(3, 0)} to {share(3, 1)}% of glucose and {share(4, 0)} to {share(4, 1)}% of a small fat-soluble molecule at the top of its range [ours on source]. The conditions: one pass only, nothing returning, the same permeability along the vessel, and for a carried molecule a permeability that holds only near the concentration at which it was measured.</Prose>
@@ -215,6 +235,8 @@ export default {
 <H3>{"Who sets it"}</H3>
 
 <Prose>The cells of the vessel wall set it, with the astrocytes, which “participate in the formation of the BBB by enhancing tight junction formation” in the review’s words. The designer of a molecule sets its permeability only through the molecule’s own properties; the designer of a device does not set it at all. But a device that is pushed into tissue goes through the grille by lifting it. A second review describes what insertion does to vessels: “these vessels are ruptured, severed, and pulled” [source: Campbell and Wu 2018]. How many? The first review gives “a total microvessel length of about 600 km in the adult human brain” in about 1,200 cm³, which is {fx(B.vessels.mm_per_mm3, 0)} mm of vessel in every cubic millimetre [ours]. Lines of that total length, pointing in every direction, cross a flat surface {fx(B.vessels.per_mm2_of_plane, 0)} times per mm². A shank 100 µm wide and 8 mm long has a broad face of 0.8 mm², which meets about {fx(B.vessels.broad_face, 0)} vessels; counting its whole surface of {fx(B.vessels.surface_mm2, 2)} mm² the other way (length × surface ÷ 4) gives about {fx(B.vessels.whole_surface, 0)} [ours]. So: 200 to 300 vessels in the path, by two ways of counting, with a human brain’s vessel length applied to a probe that is built for animals, and with no preferred direction assumed, which the cortex does not strictly satisfy. It is an order of magnitude.</Prose>
+
+<ShankFigure />
 
 <H3>{"Where the simple pictures are good enough, and where they stop"}</H3>
 
@@ -243,11 +265,15 @@ export default {
 
 <Prose>[source: measured] One study followed that count. In rats with 32 tungsten wires of 35 µm in the motor cortex, the units per recording session were 72 ± 21 at 1 month, 39 ± 11 at 3 months and 11 ± 3.2 at 6 months (mean ± standard deviation; at most 4 units were sorted per wire) [Freire and colleagues 2011]. Twenty-four rats were used. How many rats stand behind each of the three counts, whether they are the same animals, and whether the spread is over animals or over sessions is not stated in what we read. The same study reports on the tissue: “limited neuronal loss and glial activation were observed on the implanted sites”. And it reports that the slow signal that many cells make together “is very robust and changes little over months”. These are two observations of one study: the count of units fell, and the tissue around the wires looked largely preserved.</Prose>
 
+<Prose>The drawing sets the review’s order of events around one electrode beside the study’s unit counts. Read the panels from left to right and top to bottom, then the counts.</Prose>
+
+<TissueResponseFigure />
+
 <H3>{"Who sets it"}</H3>
 
 <Prose>The tissue’s response does, in part, and the review above describes that part. But the study just quoted shows that a count can fall without much visible response, so the response is one possible reason, not the established one. A count is a blunt reading. To see how blunt, we simulated five different things that could happen around an electrode and set each to produce the same fall.</Prose>
 
-<Prose>[ours; simulated; every number of the world is a [choice]. The density, the 60 µV at 50 µm and the fall with the square of the distance are those of the simulation of <a href={signalling}>Neurons, Synapses &amp; Neural Signaling</a>. The fixed threshold, the inner limit of 5 µm and the spread in loudness are new on this page, so this world hears more cells than that one: its detector, set at 6 × the scaled MAD after a 300 to 6,000 Hz band, came to about 219 µV and a median of 18 audible cells per electrode.] Cells lie at 300,000 per mm³ between 5 µm and 150 µm from each of 32 electrodes. A cell’s spike measures 60 µV at 50 µm and falls with the square of the distance; cells also differ in loudness among themselves (a spread of 0.3: the standard deviation of the natural logarithm of spike size). A cell is <strong>audible</strong> if its spike reaches the threshold of 120 µV, and the threshold is set from the noise level, as in practice. There is no sorter in this simulation: it counts <strong>the audible set</strong>, not units. On day one it holds {fx(audible.dayPerElectrode[0], 0)} to {fx(audible.dayPerElectrode[1], 0)} audible cells per electrode, where the study sorted at most 4 units per wire. The step from audible cells to units is not modelled here.</Prose>
+<Prose>[ours; simulated; every number of the world is a [choice]. The density, the 60 µV at 50 µm and the fall with the square of the distance are those of the simulation of <a href={signalling}>Neurons, Synapses &amp; Neural Signaling</a>. The fixed threshold, the inner cut-off of 5 µm and the spread in loudness are new on this page, so this world hears more cells than that one: its detector, set at 6 × the scaled MAD after a 300 to 6,000 Hz band, came to about 219 µV and a median of 18 audible cells per electrode.] Cells lie at 300,000 per mm³ between 5 µm and 150 µm from each of 32 electrodes. A cell’s spike measures 60 µV at 50 µm and falls with the square of the distance; cells also differ in loudness among themselves (a spread of 0.3: the standard deviation of the natural logarithm of spike size). A cell is <strong>audible</strong> if its spike reaches the threshold of 120 µV, and the threshold is set from the noise level, as in practice. There is no sorter in this simulation: it counts <strong>the audible set</strong>, not units. On day one it holds {fx(audible.dayPerElectrode[0], 0)} to {fx(audible.dayPerElectrode[1], 0)} audible cells per electrode, where the study sorted at most 4 units per wire. The step from audible cells to units is not modelled here.</Prose>
 
 <ul>
 <li><strong>A dead zone</strong>: every cell nearer than a certain distance is lost.</li>
@@ -258,6 +284,10 @@ export default {
 </ul>
 
 <Prose>Each has one dial. The dials were set on five simulated arrays so that 11 of every 72 audible cells are left, and the readings below are from twenty other arrays (numbers 5100 to 5119). The dials came out at a dead zone of {fx(1000 * W.dial['dead zone'], 1)} µm, {pc(W.dial['thinned zone'], 0)}% of the cells within 50 µm lost, every spike × {fx(W.dial['weaker spikes'], 2)}, the threshold × {fx(W.dial['higher floor'], 2)}, and each cell kept with a chance of {fx(W.dial['random loss'], 3)}.</Prose>
+
+<Prose>Seen from above, with one electrode in the middle, each dial does something different to the cells around it. Compare each panel with day one: which cells are gone, and how far out a cell is still heard.</Prose>
+
+<LossPanelsFigure />
 
 <Table caption="Five ways to lose the same share of the audible set: medians over 20 simulated arrays of 32 electrodes [ours; simulated]" headings={['what happened', 'share of the audible set left', 'threshold, against day one’s', 'median spike ÷ threshold', 'largest spike, against day one’s']} rows={['day one', ...audible.mechanisms].map(m => [MECHANISM_NAMES[m], `${kept(m)}%`, m === 'higher floor' ? `× ${fx(E32[m].threshold / 120, 2)}` : 'unchanged', med(m), big(m)])} />
 
@@ -389,7 +419,7 @@ export default {
 <section className="lesson-ending lesson-ending--next" data-lesson-ending="next">
 <H2>{"Readiness and next study"}</H2>
 <Prose><strong>Readiness.</strong> You are ready to go on if you can say, without looking back: why spacing in µm over speed in m/s is a time in µs; which two rows of the mouse table are the same animal, and what the third row forbids you to conclude; where a fixed multiplier is within 10%; why conduction only works for a source of 0.1 mm radius and blood only for the whole organ; why no figure in section 3 is called a limit; what one pass of blood gives up of sucrose and of a fat-soluble molecule; and which of five causes the level alone names, which one spike sizes add, and which three stay together.</Prose>
-<Prose>Lessons that continue from here: <a href={cable}>Cable Theory and Multicompartment Neuron Models</a> for why a wrapped stretch charges as it does; <a href={wireless}>Wireless Neural Telemetry, Power Budgets and Thermal Constraints</a> for heat from a device, with the standards in hand; <a href={interfaces}>Electrode-Tissue Interfaces, Impedance and Electrochemistry</a> for the electrode as a circuit in tissue; and <a href={sorting}>Spike Sorting, Unit Quality, Drift and Ground-Truth Validation</a> for naming the cause of a falling count in a real recording.</Prose>
+<Prose>Lessons that continue from here: <a href={cable}>Cable Theory and Multicompartment Neuron Models</a> for why a wrapped stretch charges as it does, and <a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a> for why short internodes conduct slowly; <a href={wireless}>Wireless Neural Telemetry, Power Budgets and Thermal Constraints</a> for heat from a device, with the standards in hand; <a href={interfaces}>Electrode-Tissue Interfaces, Impedance and Electrochemistry</a> for the electrode as a circuit in tissue; and <a href={sorting}>Spike Sorting, Unit Quality, Drift and Ground-Truth Validation</a> for naming the cause of a falling count in a real recording.</Prose>
 </section>
 
 </div>,

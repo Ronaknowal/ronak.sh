@@ -1,0 +1,13 @@
+non-spiking twin twin tau_syn 1.0 tau_m 5.0 lr 0.01 s_tw 1.0 3000 steps
+  world 3001: test accuracy 0.9175, hidden spikes per cell per trial 0.000
+  world 3002: test accuracy 0.9130, hidden spikes per cell per trial 0.000
+  world 3003: test accuracy 0.9355, hidden spikes per cell per trial 0.000
+  world 3004: test accuracy 0.9050, hidden spikes per cell per trial 0.000
+  world 3005: test accuracy 0.9240, hidden spikes per cell per trial 0.000
+  world 3006: test accuracy 0.9060, hidden spikes per cell per trial 0.000
+  world 3007: test accuracy 0.9095, hidden spikes per cell per trial 0.000
+  world 3008: test accuracy 0.9100, hidden spikes per cell per trial 0.000
+  world 3009: test accuracy 0.9175, hidden spikes per cell per trial 0.000
+  world 3010: test accuracy 0.9145, hidden spikes per cell per trial 0.000
+  at dt 0.5 ms: 0.8930 0.8310 0.8620 0.8745 0.8835 0.8700 0.8850 0.8520 0.8650 0.8410
+processor seconds 366.0

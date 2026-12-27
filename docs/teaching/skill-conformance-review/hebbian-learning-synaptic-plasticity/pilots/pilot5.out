@@ -1,0 +1,8 @@
+hebb  tau_e=  1.0s  median z   -0.25  rank 1 in 2/10
+now   tau_e=  1.0s  median z    0.16  rank 1 in 1/10
+trace tau_e=  0.1s  median z    0.17  rank 1 in 1/10
+trace tau_e=  0.3s  median z    2.06  rank 1 in 4/10
+trace tau_e=  1.0s  median z   12.62  rank 1 in 10/10
+trace tau_e=  3.0s  median z   14.31  rank 1 in 10/10
+trace tau_e= 10.0s  median z    9.04  rank 1 in 10/10
+cpu s 5.7

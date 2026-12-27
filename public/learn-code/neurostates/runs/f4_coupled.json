@@ -1,0 +1,1 @@
+{"row": "coupled", "cfg": {"kind": "coupled", "tau": 20}, "sets": 1000, "rates": {"naive": 0.863, "n_eff": 0.269, "shift": 0.192, "session": 0.918}, "hand_rule": 0.6613233223289949, "examples": [], "cpu_seconds": 5.828125}

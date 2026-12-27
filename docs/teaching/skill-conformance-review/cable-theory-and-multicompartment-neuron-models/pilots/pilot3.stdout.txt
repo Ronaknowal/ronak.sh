@@ -1,0 +1,23 @@
+sims cpu 15.734375
+
+noise 0.0 mV rms per 0.025 ms sample; area window 115 ms
+  peak (point neuron)      median |ln| 1.131  share within 20% 0.025  90th pct 1.327
+  area (point neuron)      median |ln| 0.302  share within 20% 0.220  90th pct 0.430
+  shape lookup             median |ln| 0.020  share within 20% 1.000  90th pct 0.043
+  fitted                   median |ln| 0.035  share within 20% 1.000  90th pct 0.090
+  limit: told location     median |ln| 0.017  share within 20% 1.000  90th pct 0.019
+
+noise 0.05 mV rms per 0.025 ms sample; area window 115 ms
+  peak (point neuron)      median |ln| 1.116  share within 20% 0.025  90th pct 1.301
+  area (point neuron)      median |ln| 0.303  share within 20% 0.220  90th pct 0.429
+  shape lookup             median |ln| 0.021  share within 20% 1.000  90th pct 0.060
+  fitted                   median |ln| 0.035  share within 20% 1.000  90th pct 0.092
+  limit: told location     median |ln| 0.016  share within 20% 1.000  90th pct 0.021
+
+noise 0.2 mV rms per 0.025 ms sample; area window 115 ms
+  peak (point neuron)      median |ln| 1.017  share within 20% 0.030  90th pct 1.241
+  area (point neuron)      median |ln| 0.305  share within 20% 0.228  90th pct 0.430
+  shape lookup             median |ln| 0.033  share within 20% 0.990  90th pct 0.096
+  fitted                   median |ln| 0.038  share within 20% 0.998  90th pct 0.100
+  limit: told location     median |ln| 0.016  share within 20% 1.000  90th pct 0.031
+cpu 17.15625

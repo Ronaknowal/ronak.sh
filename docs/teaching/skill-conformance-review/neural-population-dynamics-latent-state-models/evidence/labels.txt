@@ -1,0 +1,152 @@
+Schematic, not to scale. An array among neurons in motor cortex; each site's events counted in 50 ms bins give one row per bin; the same rows drawn as points in a plane of two latent coordinates, joined in time order, with one arrow per bin.
+1. array in cortex
+neurons
+2. counts: bin × neuron
+one row = one 50 ms bin
+3. each row as a point
+coordinate 1
+coordinate 2
+
+Three small planes. Internal dynamics: a flow field carries the point, each arrow from the present position. Input: an outside push, drawn in blue, moves the point at every bin. Static description: the same positions stored with no rule linking one to the next.
+internal: the present carries it
+input: pushed from outside
+no rule: places only
+
+Side view, schematic. A rocking chair stands on a row of numbered floorboards; its tilt is the angle of the back from upright and its rocking speed an arrow along the runners. Under board 23 a counter logs creaks as ticks in 50 ms bins. A push arrives at 0.5 s; small salmon arrows are the sitter's nudges.
+40 boards (12 drawn)
+tilt
+rocking speed
+push
+nudges
+hidden: tilt and speed
+board 23: creaks
+bins of 50 ms
+
+First: the hidden state of one free-chair trial in the phase plane (tilt across, speed up), pushed at 0.5 s. Then: the rates of 40 boards over 6 s as a grid, darker for more. Largest swing after 1 s: 0.78 tilt units.
+hidden: tilt and speed
+tilt
+speed
+rates: 40 boards × 6 s
+push
+
+Block drawing. The hidden state at bin t goes through the step matrix A and is summed with the input u and the nudge w to give the state at bin t plus 1. Below, the readout matrix C and offsets b, then exp and a Poisson draw, give the counts K. The top row is hidden; the counts are observed.
+hidden
+χ at t
+× A
++
+χ at t+1
+u: input
+w: nudge
+next bin
+× C, + b
+exp
+Poisson
+rates per bin
+counts K of 40 boards: observed
+
+Phase plane of the free chair: tilt across, speed up. Grey arrows show where each state goes in 0.5 s. Two amber paths after a small and a large push spiral inward slowly. The wedge marks one bin: the state turns by 0.105 rad and shrinks to 0.9967 of its size.
+tilt
+speed
+one bin
+half-life 10.4 s, period 3.0 s
+grey: where each state is 0.5 s later
+
+Two grids of one test trial: time across (120 bins), floorboards down (40). Co-smoothing hides 10 boards for the whole trial and asks for them from the other 30 at all times. Forecasting hides every board after 2.0 s and asks for the next 1 s from the past only.
+co-smoothing: hidden boards, all times
+boards
+time →
+forecasting: every board after the cut
+boards
+time →
+cut 2.0 s
+next 1 s
+
+Two chains of boxes. Main: counts, square root, latent estimate (factors or Kalman filter), step model, forecast or co-smoothing score. Second branch from the square-rooted counts: the trial average per push condition, the residuals, a state-space model of the residuals, and the forecast as average plus residual forecast. Everything is fitted on training trials and run on test trials.
+fitted on training trials,
+run on test trials
+counts K
+√(K + 3/8)
+latent estimate
+step model
+forecast or co-smoothing
+second branch:
+trial average per push
+residuals
+residual state-space model
+average + residual forecast
+
+Median unexplained share U of each forecast against the horizon, 1 to 20 bins, nudges 0.01. At 10 bins (0.50 s): flat mean 1.000, last value 2.005, trial average .099, factors with fitted steps .140, state-space model .071, trial average + residual model .046. The axis runs to 0.3; the flat mean (1) and the last value are above it and drawn along the top edge.
+.000
+.150
+.300
+1 bin
+20 bins = 1 s
+U (flat mean, last value above)
+
+Left: the free chair after one push, coasting with no hand. Right: a chair whose runners stick, walked by a carer's hand on its back. Below: their average paths in the plane of the averages, drawn on top of each other: identical by construction.
+free: pushed once
+walked by a hand
+average paths, plane of the averages
+identical by construction
+
+Illustration with a fixed seeded stream. Two panels, each with the average path and three single trials around it. At one bin the residual, from the average to a single trial, is drawn as an arrow; one bin later it is drawn again. In the free chair the residual keeps its size and turns with the chair. In the walked chair it shrinks back towards the average.
+free
+residual turns, keeps size
+walked
+residual shrinks back
+
+Timeline: the push at 0.5 s, the kick at 3.0 s in every other trial of each push condition. Below, the size of the difference between kicked and unkicked averages, from 0.1 s before the kick to 2 s after, median over runs: in the free chair it stays; in the walked chair it falls to the noise within about half a second.
+push 0.5 s
+kick 3.0 s
+6 s trial
+size of the kick's effect
+kick
++2 s
+
+Illustration with a fixed seeded stream, true step 0.9 in all three panels. Plain regression of the next noisy residual on the present one gives a slope of 0.53: counting noise on the horizontal axis flattens it. Against the residual two bins back, whose noise is independent, the slope is 0.91. When the residual itself is small next to the noise, the instrument's slope swings: 0.64, −0.43, 1.02, 0.01 on four different halves of the same points (first and second, odd and even).
+plain: next on now
+slope 0.53
+instrument, lag 2
+slope 0.91
+weak instrument
+slopes swing
+
+The free chair, 600 training trials, nudges .03, 20 runs. Each run's largest eigenvalue drawn in the plane of shrink (distance from the centre) and turn (angle): whole-trial model, plain regression, instrument; the truth is a ring. 20 of 20 runs pass the strength diagnostic (above 3); runs below it are hollow.
+shrink and turn per bin
+0.5
+1
+dotted: true turn .105; angles ×4
+strength per run
+3
+
+Amplitude of the rocking from 0 to 1.4 tilt units. Below 0.6 the sitter's feet start pushing; above 1.1 they stop. Between 0.6 and 1.1 both are possible: rising with the feet pushing, falling without. So the same state can belong to either regime, and the switch depends on where the rocking has been.
+0
+0.6
+1.1
+1.4
+amplitude
+feet push: rocking grows
+coasting: rocking fades
+the sitter's rule
+
+Three model families for the step from one latent state to the next. One linear model: one matrix A for every state. Switching model: two matrices and a switch that tends to stay where it is. Flow network: two inputs, a layer of tanh units, two outputs added to the present state.
+one linear model
+A
+switching model
+A₁
+A₂
+switch, sticky
+flow network
+tanh units
++ state
+
+The step map of one fitted flow network drawn as arrows over the latent plane (each arrow: the step from that state, enlarged 6 times). Descent of the speed objective from four starts reaches the fixed point marked with a ring.
+dashed: descent of the speed objective
+
+The same spiralling path drawn in two coordinate systems: first in the starting axes, then after a stretch and a rotation. The shapes differ; the shrink and turn per bin, written under each, are the same. Whether a hand or the chair moved it can be read from neither.
+one choice of axes
+shrink .992,
+turn .2 per bin
+stretched and rotated
+shrink .992,
+turn .2 per bin

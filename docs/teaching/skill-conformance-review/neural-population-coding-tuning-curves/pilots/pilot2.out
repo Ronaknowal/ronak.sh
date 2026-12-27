@@ -1,0 +1,29 @@
+one meter, kappa 1: info peaks at |offset| = 64.1 deg; info at the preferred direction = 0.0 ; peak info = 4.236 rad^-2
+  kappa 4: peak at 37.0 deg
+  kappa 16: peak at 19.1 deg
+
+=== seed 21
+ uneven 0.4: rms vector sum 19.16, spacing-weighted 7.87, likelihood 7.50
+ uneven 0.8: rms vector sum 50.60, spacing-weighted 9.56, likelihood 7.56
+ sway N 64: likelihood rms 6.10; told the sway (a limit) 5.29; mean corr -0.0000, mean |corr| 0.0151, max 0.058; at 0 deg: real 6.11 shuffled 5.35
+ sway N 256: likelihood rms 3.98; told the sway (a limit) 2.63; mean corr -0.0000, mean |corr| 0.0151, max 0.080; at 0 deg: real 3.98 shuffled 2.59
+ sway N 1024: likelihood rms 3.29; told the sway (a limit) 1.30; mean corr -0.0000, mean |corr| 0.0152, max 0.095; at 0 deg: real 3.36 shuffled 1.33
+ uneven 0.8, own: likelihood gain 1 rms 7.52; gain fitted 8.27; vector sum 49.95
+ uneven 0.8, mist: likelihood gain 1 rms 16.08; gain fitted 8.94; vector sum 49.45
+ d' at a turn of 2 deg: simulated 0.265, Delta*sqrt(I) 0.269
+ d' at a turn of 5 deg: simulated 0.666, Delta*sqrt(I) 0.674
+ d' at a turn of 10 deg: simulated 1.347, Delta*sqrt(I) 1.347
+
+=== seed 22
+ uneven 0.4: rms vector sum 18.86, spacing-weighted 7.80, likelihood 7.44
+ uneven 0.8: rms vector sum 50.84, spacing-weighted 9.89, likelihood 7.72
+ sway N 64: likelihood rms 6.19; told the sway (a limit) 5.47; mean corr +0.0002, mean |corr| 0.0148, max 0.062; at 0 deg: real 6.01 shuffled 5.21
+ sway N 256: likelihood rms 3.94; told the sway (a limit) 2.58; mean corr +0.0001, mean |corr| 0.0151, max 0.073; at 0 deg: real 4.00 shuffled 2.56
+ sway N 1024: likelihood rms 3.32; told the sway (a limit) 1.34; mean corr -0.0000, mean |corr| 0.0151, max 0.093; at 0 deg: real 3.21 shuffled 1.32
+ uneven 0.8, own: likelihood gain 1 rms 7.48; gain fitted 8.28; vector sum 50.43
+ uneven 0.8, mist: likelihood gain 1 rms 16.85; gain fitted 8.71; vector sum 49.81
+ d' at a turn of 2 deg: simulated 0.292, Delta*sqrt(I) 0.269
+ d' at a turn of 5 deg: simulated 0.680, Delta*sqrt(I) 0.674
+ d' at a turn of 10 deg: simulated 1.346, Delta*sqrt(I) 1.347
+
+processor s 5.1

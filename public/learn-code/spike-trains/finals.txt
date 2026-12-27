@@ -1,0 +1,64 @@
+Choosing the width of a rate estimate: finals over worlds 1801-1810, 40 data sets each
+
+Gaussian kernel: tuned hand width 20 ms; scaled hand width 20 ms x (trials/20)^-0.15 (settings worlds 1-2)
+
+bins: tuned hand width 80 ms; scaled hand width 80 ms x (trials/20)^-0 (settings worlds 1-2)
+
+== Gaussian kernel: median error / oracle error (picks in ms: Poisson-based / cross-trial / oracle)
+kind                       trials  Poisson  cross   hand   tuned  scaled   P - X [95% t interval]         picks
+Poisson                        5   1.097  1.107  1.389  1.389  1.073   +0.000 [+0.000, +0.000]   40 / 40 / 40
+Poisson                       20   1.032  1.037  1.015  1.015  1.015   +0.000 [+0.000, +0.000]   20 / 30 / 20
+Poisson                       80   1.008  1.008  1.080  1.080  1.003   +0.000 [+0.000, +0.000]   15 / 15 / 15
+dead time 2 ms                 5   1.098  1.118  1.352  1.352  1.053   +0.000 [+0.000, +0.000]   40 / 40 / 40
+dead time 2 ms                20   1.039  1.040  1.003  1.003  1.003   +0.000 [+0.000, +0.000]   30 / 20 / 20
+dead time 2 ms                80   1.014  1.013  1.121  1.121  1.000   +0.000 [+0.000, +0.000]   15 / 15 / 15
+regular (shape 4)              5   1.682  1.066  1.164  1.164  1.000   +0.555 [+0.439, +0.671]   60 / 30 / 30
+regular (shape 4)             20   1.342  1.000  1.000  1.000  1.000   +0.272 [+0.161, +0.382]   30 / 20 / 20
+regular (shape 4)             80   1.161  1.000  1.290  1.290  1.000   +0.122 [+0.064, +0.180]   20 / 15 / 15
+bursty (shape 0.5)             5   1.536  1.167  1.559  1.559  1.163   +0.384 [+0.251, +0.518]   20 / 60 / 60
+bursty (shape 0.5)            20   1.292  1.072  1.074  1.074  1.074   +0.244 [+0.149, +0.339]   15 / 30 / 30
+bursty (shape 0.5)            80   1.181  1.017  1.029  1.029  1.016   +0.164 [+0.100, +0.227]   10 / 20 / 15
+gain per trial (CV 0.3)        5   1.117  1.118  1.366  1.366  1.055   +0.000 [+0.000, +0.000]   40 / 40 / 40
+gain per trial (CV 0.3)       20   1.050  1.049  1.022  1.022  1.022   +0.000 [+0.000, +0.000]   20 / 25 / 20
+gain per trial (CV 0.3)       80   1.018  1.013  1.077  1.077  1.001   +0.000 [+0.000, +0.000]   15 / 15 / 15
+
+== bins: median error / oracle error (picks in ms: Poisson-based / cross-trial / oracle)
+kind                       trials  Poisson  cross   hand   tuned  scaled  flat   P - X [95% t interval]         picks
+Poisson                        5   1.360  1.413  1.700  1.278  1.278   2.53   +0.000 [+0.000, +0.000]   120 / 100 / 100
+Poisson                       20   1.246  1.258  1.287  1.397  1.397   5.44   +0.000 [+0.000, +0.000]   75 / 60 / 50
+Poisson                       80   1.165  1.166  1.439  2.023  2.023  11.52   +0.000 [+0.000, +0.000]   40 / 40 / 40
+dead time 2 ms                 5   1.307  1.361  1.622  1.243  1.243   2.61   +0.000 [+0.000, +0.000]   120 / 100 / 100
+dead time 2 ms                20   1.180  1.221  1.291  1.386  1.386   5.86   +0.000 [+0.000, +0.000]   75 / 60 / 50
+dead time 2 ms                80   1.137  1.147  1.488  2.114  2.114  12.31   +0.000 [+0.000, +0.000]   40 / 40 / 40
+regular (shape 4)              5   1.504  1.329  1.524  1.231  1.231   4.43   +0.124 [-0.047, +0.295]   150 / 80 / 80
+regular (shape 4)             20   1.270  1.266  1.316  1.665  1.665   8.39   +0.004 [-0.005, +0.013]   80 / 48 / 48
+regular (shape 4)             80   1.146  1.143  1.706  2.549  2.549  16.03   +0.002 [-0.002, +0.006]   48 / 30 / 30
+bursty (shape 0.5)             5   1.607  1.425  1.828  1.370  1.370   1.85   +0.041 [-0.010, +0.093]   80 / 150 / 120
+bursty (shape 0.5)            20   1.483  1.211  1.308  1.254  1.254   4.06   +0.050 [-0.014, +0.115]   48 / 80 / 80
+bursty (shape 0.5)            80   1.292  1.136  1.342  1.753  1.753   9.08   +0.004 [-0.002, +0.009]   25 / 48 / 48
+gain per trial (CV 0.3)        5   1.353  1.399  1.614  1.296  1.296   2.39   +0.000 [+0.000, +0.000]   120 / 100 / 100
+gain per trial (CV 0.3)       20   1.199  1.192  1.273  1.335  1.335   5.08   +0.000 [+0.000, +0.000]   60 / 60 / 50
+gain per trial (CV 0.3)       80   1.156  1.157  1.437  2.027  2.027  11.14   +0.000 [+0.000, +0.000]   40 / 40 / 40
+
+Lines
+  L1 passed: kernel, regular: 5 trials: +0.555 [+0.439, +0.671], picks P 60 / oracle 30 ms; 20 trials: +0.272 [+0.161, +0.382], picks P 30 / oracle 20 ms
+  L2 passed: kernel, bursty: 5 trials: +0.384 [+0.251, +0.518], picks P 20 / oracle 60 ms; 20 trials: +0.244 [+0.149, +0.339], picks P 15 / oracle 30 ms
+  L3 passed: kernel, Poisson and dead time: poisson 5: +0.000 [+0.000, +0.000]; poisson 20: +0.000 [+0.000, +0.000]; poisson 80: +0.000 [+0.000, +0.000]; dead 5: +0.000 [+0.000, +0.000]; dead 20: +0.000 [+0.000, +0.000]; dead 80: +0.000 [+0.000, +0.000]
+  L4 FAILED: kernel, 80 trials, |difference| < 0.05: poisson +0.000, dead +0.000, regular +0.122, bursty +0.164, gain +0.000
+  L5 FAILED: hand 20 ms at 80 trials >= 1.25: 1.080, 1.121, 1.290, 1.029, 1.077
+  L6 passed: flat line >= 1.5 x oracle everywhere (bins): smallest 1.854
+  L7 FAILED: bins, bursty, 20 trials: +0.050 [-0.014, +0.115]
+
+Printed formula, pair by pair, against the program (regular, 5 trials, 20 ms): Poisson-based -183.3059 vs -182.4538; cross-trial -241.5000 vs -240.4588 (Hz^2 s)
+Unbiasedness, 5 trials, 400 data sets: mean error vs mean (cost + integral of R^2), Hz^2 s, +- standard error
+  regular|10   error     55.2 +- 0.6   Poisson-based    192.7 +- 2.6   cross-trial     60.8 +- 2.7
+  regular|20   error     24.1 +- 0.4   Poisson-based    119.8 +- 2.3   cross-trial     29.4 +- 2.5
+  regular|40   error     24.1 +- 0.5   Poisson-based     82.5 +- 2.2   cross-trial     29.1 +- 2.3
+  bursty|10    error    178.9 +- 3.1   Poisson-based     10.2 +- 8.5   cross-trial    178.0 +- 7.6
+  bursty|20    error    100.6 +- 2.1   Poisson-based     -3.0 +- 8.2   cross-trial     99.7 +- 7.7
+  bursty|40    error     68.0 +- 1.6   Poisson-based      6.5 +- 7.6   cross-trial     66.7 +- 7.4
+  poisson|10   error    112.5 +- 1.6   Poisson-based    114.2 +- 5.0   cross-trial    116.4 +- 5.2
+  poisson|20   error     60.8 +- 1.1   Poisson-based     61.7 +- 5.0   cross-trial     63.0 +- 5.1
+  poisson|40   error     44.9 +- 0.9   Poisson-based     45.8 +- 4.7   cross-trial     46.9 +- 4.8
+
+processor seconds: worlds 669, aggregate 1

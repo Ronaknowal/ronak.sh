@@ -22,11 +22,21 @@ rats housed four to a cage, the diet given per cage	the diet, per cage	the cage	
 a mother treated, her pups measured	the treatment, per mother	the litter	pups
 a stimulus or none on each trial, by a coin, within one session	the stimulus, per trial	the trial, for a claim about this animal; the animal, for a claim about animals	spikes in the trial
 
+Notice that the drawing changes from row to row while the question stays the same: where did the coin fall? Blue marks what was given the treatment, as on every drawing of this page; in the trial row, filled boxes are trials with the stimulus. Schematic, not to scale.
+
+The drawings put four designs side by side. In each, find what the coin touched: the bottle on one cage, the single probe in each rat, one of two shanks in the same rat, one trial in a row of trials. That is the line marked “assigned”; everything listed under “measured” is a reading inside it. The shank row adds a block: both arms sit inside one rat, which section 5 puts to use.
+
 The last row shows that the question decides too. Randomizing trials makes trials the unit for a statement about the animal recorded; a statement about animals in general still needs several animals. And the third and fourth rows are not rare: of 200 animal studies (2011 to 2016) in which a parent was treated and the offspring measured, Lazic and colleagues found that 22% (95% interval 17 to 29%) replicated the right entity, 46% (38 to 53%) had pseudoreplication, and 32% (26 to 39%) gave too little information to judge [source]. In a survey of 314 papers from five journals, Aarts and colleagues (2014) found that 53% “included this type of data”, several observations from one research object [source, abstract]. Lazic (2010) found in one issue of a neuroscience journal that 12% of papers had pseudoreplication and a further 36% were suspected of it [source, abstract only]. Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier meets the same gap in a real paper: twenty-four rats were used, and whether the spread of three counts was over animals or over sessions is not stated.
 
 2. Why cells of one rat do not add up
 
-Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery. Write the amplitude of cell c in rat j as a level shared by the rat plus the cell’s own departure:
+Cells of one rat share that rat’s implant depth, its tissue response and its day of surgery.
+
+Notice the coated rat at 56.8 µV: its cells all sit low together, so pooled they look like many independent low readings. Rat averages are those of the simulated study printed in this section [ours]; ten cells per rat are drawn around them, and their scatter is a drawing.
+
+In the top row each rat’s cells scatter around that rat’s own average, the short grey bar. The cells of the low coated rat do not scatter on their own: they sit low together because their rat does. The bottom row is what a test that counts cells sees, the same cells in two piles with the rats forgotten, so one low rat becomes many low readings. The model writes the top row down.
+
+Write the amplitude of cell c in rat j as a level shared by the rat plus the cell’s own departure:
 
 y
 jc
@@ -259,6 +269,10 @@ C
 a random-intercept model (a mixed model) fitted by restricted maximum likelihood, whose coating term is read either against a normal curve (lmm_z) or against t with 2nA − 2 degrees of freedom, the count of rats (lmm_t);
 the hierarchical bootstrap of Saravanan, Berman and Sober (2020): rats are resampled with replacement within each arm, then cells within each chosen rat, and a difference is “significant” when the share of resampled differences at or above zero is below .025 or above .975 [source].
 
+Notice that the rats are drawn before the cells: a draw can leave out a whole rat (rat 1 here) or repeat one (rat 2), which is how the bootstrap lets the rats’ own spread into its answer. The numbers under the cells say which cell of the recorded rat was drawn; a schematic of the procedure Saravanan and colleagues describe [source].
+
+The drawing follows one draw in one arm. The rats are drawn first, with replacement, so a draw can repeat rat 2 and leave out rat 1; then cells are drawn within each chosen rat. Because the rats are drawn, the spread between rats enters every resampled difference, which is what a bootstrap of cells alone would miss.
+
 Saravanan and colleagues report that traditional tests on such data can give “a false positive rate of over 45%”, that summarizing each subject first “greatly reduces the statistical power”, and that their bootstrap “keeps the Type-I error rate within the intended bound and retains more statistical power than summarizing methods” [source, abstract]. Their own figure of small numbers of subjects adds a condition: with few subjects, both the bootstrap and the mixed model gave false positives above 5%, the mixed model “16 ± 1%” with one subject per group [source, running text]. We put that condition to the test.
 
 False-positive rate when the coating does nothing, five analyses [ours: 1,000 simulated studies per row]
@@ -355,6 +369,10 @@ When rats give different numbers of cells
 
 Real recordings rarely give the same number of cells per rat. Then the rat averages are not equally precise, and a mixed model can weight them by their precision where the plain average cannot. We drew between 2 and 80 cells per rat at random and ran the animal-means test and the mixed model on 1,000 studies without and 1,000 with an effect per setting [ours]. The mixed model was read against t with 2nA − 2 degrees of freedom, the between-animal count, which we chose because the coating is assigned per animal; other approximations of the degrees of freedom exist and were not run.
 
+Notice how little the rats with 40 and 80 cells differ: past a few tens of cells, a rat’s average is limited by its own level, not by its cells. Weights computed for an animal SD of 20 µV and a cell SD of 40 µV, section 4’s choices [ours]; the table below used other settings (2 to 80 cells drawn at random, ICC .05 and .2). Up to 20 cells are drawn per rat.
+
+The drawing shows what that weighting does for one arm of four rats. The plain average gives each rat a quarter, the rat with 3 cells as much as the rat with 80. The mixed model gives the rat with 3 cells less, because its average is the least precise; but the rats with 40 and 80 cells get nearly the same share, because each rat’s own level varies however many cells it gives.
+
 Unequal cells per rat (2 to 80): false positives and power [ours: 1,000 studies each way]
 rats per arm, ICC	cell-level test: false positives	animal-means test: false positives, power	mixed model, t on rats: false positives, power	mixed model minus animal means, power (95% interval)
 4, .05	29.6%	4.4%, .440	3.5%, .468	+.028 ± .023 (settled)
@@ -429,6 +447,10 @@ A
 	​
 
 : the ceiling.
+
+Notice that power is only the part of the blue curve past the line; more cells move the blue curve right only until the rats’ own spread stops it, which is the ceiling drawn next. Section 4’s choices (15 µV coating, animal SD 20, cell SD 40, 3 rats per arm, 20 cells) [choice]; the curve under the coating is drawn as a shifted t, while the power printed is the exact noncentral t value of the text [ours].
+
+The drawing shows what “power” means here. The grey curve is the t statistic when the coating does nothing; its two small tails past the dashed lines are the 5% of studies that pass by chance. The blue curve is the same statistic with the coating; it sits to the right by about δ, and the shaded part past the line is the power. More cells push the blue curve right, but only up to the ceiling.
 
 Across: cells per animal (logarithmic). Up: power to detect a coating that adds 15 µV, animal SD 20 µV, cell SD 40 µV (all chosen by us); exact, from the noncentral t. Dashed: the ceiling with unlimited cells.
 
@@ -506,6 +528,10 @@ Choose “split arms” and slide the animals: the solid curve climbs slowly and
 
 “Mean amplitude of the recorded cells” sounds like a property of cells. It is also a property of the threshold. Neurons, Synapses & Neural Signaling calls a cell audible when its filtered peak clears a threshold of six times the noise level, the noise level being the median absolute deviation of the filtered trace scaled to a standard deviation (divided by 0.6745). A coating that lowers the noise floor, and changes no cell at all, lets smaller cells cross the threshold. At the club, better flights miss the board less often; darts that would have missed now land near its edge, and the mean distance of the darts on the board gets worse.
 
+Notice that every cell stays where it was: only the ring of cells that clear the threshold grows, and what it adds are far, small cells. The two means are the exact values of the lab below [ours, lognormal amplitudes with median 60 µV, our choice]; the positions are a drawing.
+
+In the drawing no cell moves. With the floor at 12 µV only the cells inside the inner ring clear the threshold; lower the floor to 9 µV and the threshold reaches the dashed ring, and the cells it adds are the far, small ones. The lab puts the same change in numbers.
+
 Floor (µV)
 15.0
 
@@ -524,6 +550,10 @@ the outcome, with its unit, and the rule that decides which cells or trials coun
 the number of animals, with the stated effect, spreads and power behind it, and the ceiling;
 the analysis: the animal-means test or a mixed model read against t on the animals, and what is done if cells per animal are very unequal;
 when collection stops, and which animals may be excluded and why, before any outcome is seen.
+
+Notice the order: every decision that could bend the result sits above the salmon line, before any data exist, and the threshold used for counting is the one written at the top.
+
+The timeline puts each of those decisions in its place: the plan is dated first, the coin and the implant follow, and data exist only below the salmon line, from the recording on. The fork at the bottom is the next distinction.
 
 What follows the plan is confirmatory; anything found by looking at the data afterwards is exploratory, and is reported as such, as a question for the next study. A recording offers many places to look: 32 channels, several time windows and three outcomes are almost 300 comparisons, and the smallest of 300 p values tells nothing on its own (Multiple Comparisons (Bonferroni, Holm-Bonferroni, Benjamini-Hochberg FDR)). A result that is not significant is not evidence of no effect; how to tell the two apart is the subject of Hypothesis Testing & Confidence Intervals, section 5. Button and colleagues (2013) put the cost of small studies in one line: low power “reduces the likelihood that a statistically significant result reflects a true effect”, and the significant results that do appear give “overestimates of effect size” [source, abstract]. How published studies add up into a literature, and what goes missing from it, belongs to Responsible Animal, Human-Tissue and Preclinical Neural Research.
 

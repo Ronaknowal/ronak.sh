@@ -1,0 +1,47 @@
+
+Experiment A (medians of U; paired differences: mean [95% t interval])
+0.003/120 runs 20 co: {'factors_raw': 0.2646, 'limit': 0.0, 'smooth_factors': 0.0715, 'state_space': 0.0424, 'trial_average': 0.0825}
+   fc: {'average_plus_residual': 0.0371, 'factor_steps': 0.1437, 'flat_mean': 1.0, 'last_value': 2.026, 'limit': 0.0007, 'state_space': 0.0505, 'trial_average': 0.0723}
+   diffs: {'fc_ss_minus_factor_steps': [-0.0915, -0.1057, -0.0773], 'fc_ss_minus_trial_average': [-0.019, -0.031, -0.007], 'fc_avgres_minus_trial_average': [-0.0337, -0.0396, -0.0279], 'fc_avgres_minus_ss': [-0.0147, -0.0257, -0.0038], 'co_ss_minus_smooth_factors': [-0.0289, -0.0335, -0.0243]}
+   dims [6, 7, 6, 8, 8, 6, 5, 4, 5, 5, 4, 6, 7, 8, 7, 5, 8, 5, 6, 7]
+0.01/120 runs 20 co: {'factors_raw': 0.2664, 'limit': 0.0, 'smooth_factors': 0.0772, 'state_space': 0.0506, 'trial_average': 0.1154}
+   fc: {'average_plus_residual': 0.0472, 'factor_steps': 0.1468, 'flat_mean': 1.0, 'last_value': 2.0245, 'limit': 0.007, 'state_space': 0.0662, 'trial_average': 0.0996}
+   diffs: {'fc_ss_minus_factor_steps': [-0.086, -0.0982, -0.0738], 'fc_ss_minus_trial_average': [-0.0345, -0.0453, -0.0237], 'fc_avgres_minus_trial_average': [-0.0539, -0.0582, -0.0497], 'fc_avgres_minus_ss': [-0.0194, -0.0294, -0.0095], 'co_ss_minus_smooth_factors': [-0.028, -0.0339, -0.0221]}
+   dims [4, 5, 6, 5, 7, 7, 5, 6, 5, 5, 8, 5, 5, 6, 8, 6, 7, 8, 6, 6]
+0.03/120 runs 20 co: {'factors_raw': 0.238, 'limit': 0.0, 'smooth_factors': 0.0676, 'state_space': 0.0391, 'trial_average': 0.314}
+   fc: {'average_plus_residual': 0.1036, 'factor_steps': 0.1798, 'flat_mean': 1.0, 'last_value': 1.9221, 'limit': 0.0529, 'state_space': 0.0986, 'trial_average': 0.2784}
+   diffs: {'fc_ss_minus_factor_steps': [-0.0817, -0.0925, -0.071], 'fc_ss_minus_trial_average': [-0.1711, -0.1882, -0.1541], 'fc_avgres_minus_trial_average': [-0.1653, -0.1802, -0.1503], 'fc_avgres_minus_ss': [0.0059, -0.0049, 0.0166], 'co_ss_minus_smooth_factors': [-0.0301, -0.036, -0.0243]}
+   dims [6, 5, 5, 5, 5, 8, 5, 5, 4, 5, 5, 7, 5, 5, 5, 5, 5, 6, 5, 5]
+0.01/40 runs 10 co: {'factors_raw': 0.2696, 'limit': 0.0, 'smooth_factors': 0.0778, 'state_space': 0.0513, 'trial_average': 0.139}
+   fc: {'average_plus_residual': 0.0586, 'factor_steps': 0.1392, 'flat_mean': 1.0, 'last_value': 1.9836, 'limit': 0.0071, 'state_space': 0.0594, 'trial_average': 0.1119}
+   diffs: {'fc_ss_minus_factor_steps': [-0.0857, -0.1047, -0.0666], 'fc_ss_minus_trial_average': [-0.0473, -0.0624, -0.0322], 'fc_avgres_minus_trial_average': [-0.0523, -0.0604, -0.0441], 'fc_avgres_minus_ss': [-0.005, -0.0191, 0.0092], 'co_ss_minus_smooth_factors': [-0.0294, -0.0352, -0.0236]}
+   dims [4, 8, 5, 7, 7, 5, 5, 6, 5, 5]
+A1: HELD  forecasting: state-space below factors with fitted steps at every nudge (interval below 0)
+A2: HELD  co-smoothing gap at nudge .03 within .03 (True); forecasting gain at least 3x co-smoothing gain at every nudge (True)
+A3: HELD  last value above the flat mean in every run at every nudge
+A4: FAILED  trial average + residual model below both the trial average and the state-space model at every nudge
+A5: FAILED  at nudge .003 the trial average within .01 of the state-space model (gap 0.0218)
+
+Experiment B (largest eigenvalue: shrink, turn per bin)
+600/0.03 free rot 0.9024 whole [0.9958, 0.1045] plain [0.6476, 0.0891] iv2 [0.9957, 0.1027] pass2 20 iv3 [0.9934, 0.1038] pass3 20 resid [0.9927, 0.1039] limit [0.9967, 0.1047] kick 0.7724 kick_true 0.8502
+600/0.03 walked rot 0.9016 whole [0.9935, 0.104] plain [0.106, 0.0] iv2 [0.8691, 0.0] pass2 20 iv3 [0.8939, 0.0] pass3 20 resid [0.1003, 0.0] limit [0.8512, 0.0] kick 0.1133 kick_true 0.0328
+200/0.03 free rot 0.8972 whole [0.9956, 0.1043] plain [0.641, 0.0902] iv2 [0.9965, 0.103] pass2 20 iv3 [0.9935, 0.1047] pass3 20 resid [0.992, 0.1039] limit [0.9966, 0.1049] kick 0.8716 kick_true 0.8611
+200/0.03 walked rot 0.8951 whole [0.9936, 0.104] plain [0.1117, 0.0] iv2 [0.9493, 0.0] pass2 20 iv3 [0.8854, 0.0] pass3 20 resid [0.5717, 0.0] limit [0.8521, 0.0] kick 0.1221 kick_true 0.042
+100/0.03 free rot 0.8923 whole [0.9954, 0.1046] plain [0.6525, 0.0864] iv2 [0.9955, 0.1044] pass2 20 iv3 [0.9956, 0.1043] pass3 20 resid [0.9923, 0.1046] limit [0.9966, 0.105] kick 0.8502 kick_true 0.8652
+100/0.03 walked rot 0.8881 whole [0.9937, 0.1039] plain [0.1084, 0.0] iv2 [0.8766, 0.0] pass2 20 iv3 [0.9399, 0.0] pass3 20 resid [0.1354, 0.0] limit [0.8519, 0.0] kick 0.1284 kick_true 0.0394
+600/0.01 free rot 0.9044 whole [0.9958, 0.1045] plain [0.1845, 0.0] iv2 [0.9887, 0.1072] pass2 10 iv3 [1.0123, 0.0917] pass3 10 resid [0.9878, 0.1047] limit [0.9968, 0.1045] kick 0.8964 kick_true 0.892
+600/0.01 walked rot 0.9036 whole [0.9955, 0.1044] plain [0.0128, 0.0] iv2 [1.3785, 0.0811] pass2 0 iv3 [1.335, 0.262] pass3 0 resid [0.0046, 1.2573] limit [0.8512, 0.0] kick 0.1198 kick_true 0.0129
+B1 (check by construction): FAILED  rotation score at least .85 in both worlds in at least 19 of 20 runs
+B2: HELD  whole-trial model in the walked world reads the free chair within .01: 20 of 20
+B3: HELD  passing runs free 20, walked 20; shrink >= .97 free 1.00, <= .95 walked 1.00; median turn free 0.1027, walked 0.0000
+B4: HELD  plain regression below the instrument in the free chair: 20 of 20
+B5: FAILED  kick effect after 2 s over its size at 0.1 s: free 0.772, walked 0.113 (medians)
+
+Experiment C (medians of U)
+1s {'flow': 0.1203, 'last_value': 1.3351, 'limit': 0.0071, 'linear': 0.1269, 'switching': 0.1431} {'switching_minus_linear': [0.0248, 0.0067, 0.0429], 'flow_minus_linear': [-0.008, -0.0107, -0.0053]}
+3s {'flow': 0.1716, 'last_value': 1.9839, 'limit': 0.022, 'linear': 0.1953, 'switching': 0.2401} {'switching_minus_linear': [0.0931, 0.0252, 0.1609], 'flow_minus_linear': [-0.0288, -0.0369, -0.0207]}
+C1: HELD  flow network below one linear model at 3 s: mean -0.0288 [-0.0369, -0.0207]
+C2: HELD  every fitted model at least 5 times the limit at 1 s, in every run
+C3: HELD  flow network fixed point unstable: 20 of 20 (runs without a fixed point: 0)
+
+lines held: 9 of 13; processor minutes in final runs: 62.57

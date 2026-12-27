@@ -111,6 +111,16 @@ transitions. Missing basic anatomy/composition is a material teaching gap even i
 the lesson has many working labs and passes every numerical test. Place the repair
 beside the concept, not in an appendix or behind a disclosure.
 
+### Draw everything the topic explains
+
+Every object, system, process, setup or relationship the lesson explains gets a labelled drawing of the thing itself, at the point where the text first explains it. This holds for every subject: a cell, a synapse or a pathway; a circuit, an electrode or an instrument; a data structure, an algorithm's state or a network's wiring; a filter, a pipeline or a control loop; an experiment's layout, a trial's timeline or a study design; a protocol, a rule or a chain of decisions. Plots of results are evidence about the thing; they are not a picture of it, and they come after it.
+
+- **Show what moves and how.** Draw the parts, what flows between them (signal, current, data, charge, ions, decisions, time) and in which direction, with units and scale where they matter. Mark what is measured, chosen, computed or supplied.
+- **Draw it as it is, schematically.** Use the subject's own form: anatomy as anatomy (marked "schematic, not to scale" where proportions are not true), a circuit as a circuit, a data structure as cells and pointers, a protocol as a timeline. A row of boxes holding sentences is not such a drawing.
+- **Rewrite the prose around the drawings.** The text walks the reader through each drawing by its labels: name the part, say what to look at, trace one concrete case through it, then give the equation and the code in the same names. Remove prose that only describes in words what the drawing now shows, and add the sentence that tells the reader what the drawing makes clear. Captions say what to notice, not what the figure is.
+- **Cover the whole topic.** Plan the drawings with the outline: list every object and process the lesson names and give each one a drawing, or say which existing drawing already shows it. One drawing may serve several, and none should only decorate. A lesson is not complete while a named object or process exists only in words.
+- **Check at review.** Read the lesson in order and, for each object or process, point to where it is drawn and trace one case using only what is visible. A missing drawing of something the lesson explains is a material gap, however many labs and plots the page has.
+
 ### Figures and labs belong to the reading flow
 
 A figure or lab is a paragraph of the explanation drawn as a picture, not an insert

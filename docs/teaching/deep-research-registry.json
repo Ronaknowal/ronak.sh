@@ -2447,6 +2447,111 @@
       "completedOn": "2026-12-27",
       "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/comparative-neural-systems-model-organisms-and-translation/review.md"
+    },
+    "internally-generated-states-neural-correlates-of-behavior": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/internally-generated-states-neural-correlates-of-behavior/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/internally-generated-states-neural-correlates-of-behavior/review.md"
+    },
+    "brian2-nengo-neural-simulation-workflows": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/brian2-nengo-neural-simulation-workflows/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/brian2-nengo-neural-simulation-workflows/review.md"
+    },
+    "action-potential-propagation-and-myelinated-axon-conduction": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/action-potential-propagation-and-myelinated-axon-conduction/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/action-potential-propagation-and-myelinated-axon-conduction/review.md"
+    },
+    "neural-population-coding-tuning-curves": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-population-coding-tuning-curves/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-population-coding-tuning-curves/review.md"
+    },
+    "spike-trains-local-field-potentials-neural-population-activity": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/review.md"
+    },
+    "hodgkin-huxley-leaky-integrate-and-fire-models": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/review.md"
+    },
+    "dimensionality-reduction-manifold-analysis-for-neural-data": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/dimensionality-reduction-manifold-analysis-for-neural-data/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dimensionality-reduction-manifold-analysis-for-neural-data/review.md"
+    },
+    "cable-theory-and-multicompartment-neuron-models": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/cable-theory-and-multicompartment-neuron-models/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/cable-theory-and-multicompartment-neuron-models/review.md"
+    },
+    "neural-information-measures-and-communication-metrics": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-information-measures-and-communication-metrics/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-information-measures-and-communication-metrics/review.md"
+    },
+    "hebbian-learning-synaptic-plasticity": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/hebbian-learning-synaptic-plasticity/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hebbian-learning-synaptic-plasticity/review.md"
+    },
+    "spiking-neural-networks-snns": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/spiking-neural-networks-snns/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/spiking-neural-networks-snns/review.md"
+    },
+    "neural-oscillations-attention-in-the-brain": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-oscillations-attention-in-the-brain/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-oscillations-attention-in-the-brain/review.md"
+    },
+    "state-estimation-and-system-identification-for-neural-dynamics": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/state-estimation-and-system-identification-for-neural-dynamics/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/state-estimation-and-system-identification-for-neural-dynamics/review.md"
+    },
+    "neural-population-dynamics-latent-state-models": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-population-dynamics-latent-state-models/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-population-dynamics-latent-state-models/review.md"
+    },
+    "firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

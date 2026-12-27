@@ -1,0 +1,363 @@
+The choir seen from above. The voices stand in a column: four altos joined by a bracket, labelled sing together; four tenors joined by a dashed bracket, labelled a little together; a soloist, on her own; three organ pipes, loud and steady. Lines run from every voice to the new singer on the right; their thickness is how much the singer leans on each voice. The director stands above the singer.
+altos
+sing together
+tenors
+a little together
+soloist
+on her own
+organ drone
+loud, steady
+y
+new
+singer
+director
+
+A receiving cell drawn as a circle on the right with its output y leaving to the right. Five input axons arrive from the left, each ending in a synapse with a weight w1 to w5 and carrying a rate x1 to x5. A dashed box surrounds synapse 3 and lists what it can use: its own input rate x3, the cell's output y, and its own weight w3. Outside the box: the other synapses' weights and rates, which synapse 3 cannot see.
+x₁
+w₁
+x₂
+w₂
+x₃
+w₃
+x₄
+w₄
+x₅
+w₅
+y
+receiving
+cell
+synapse 3 can use: x₃, y, w₃
+it cannot see w₁, w₂, w₄, w₅
+or the other rates
+y = Σ wᵢ xᵢ
+
+One bar with four voices. Notes per bar x = 3, 2, 0, 1; weights w = 0.2, 0.1, 0.3, 0.1. The singer sings y = 0.9. With eta syn = 0.05, each change is eta syn times x times y: 0.135, 0.090, 0.000, 0.045. The voice that sang nothing gets no change; the new weights are 0.335, 0.190, 0.300, 0.145.
+voice
+xᵢ × wᵢ
+Δwᵢ
+new wᵢ
+1
+3 × 0.2
++0.135
+0.335
+2
+2 × 0.1
++0.090
+0.190
+3
+0 × 0.3
++0.000
+0.300
+4
+1 × 0.1
++0.045
+0.145
+y = 0.9
+Δwᵢ = ηsyn xᵢ y, ηsyn = 0.05
+voice 3 sang nothing: no change
+
+Left: three steps stacked with arrows down between them, the weights w i, the singer's output y, the change of weight delta w i equals eta syn times x i times y; a return arrow runs from the change back up to the weights. Larger weights make y larger, a larger y makes the change larger, the change makes the weights larger: the loop has no brake. Right: the weight plane of two synapses with a chain of arrows from near the origin, each step longer than the last.
+wᵢ
+y = Σ wᵢxᵢ
+Δwᵢ = ηsyn xᵢ y
+larger
+larger
+no brake in the loop
+w₁
+w₂
+each step
+longer
+
+Three hundred bars plotted with one alto's notes across and one drone pipe's notes up. The cloud sits far from the origin, around a mean of about 2 and 6 notes per bar, and is stretched along the alto axis. An arrow from the origin to the mean is the direction plain Hebb follows (the second moment, mean included). An arrow along the stretch of the cloud, drawn from its centre, is the first axis of the covariance, the direction the covariance rule follows.
+0
+2
+4
+0
+3
+6
+plain Hebb: to the mean
+covariance: PC1
+alto (notes/bar)
+drone pipe (notes/bar)
+
+Weight length against bars heard, median of twenty choirs, logarithmic axis. Plain Hebb and the covariance rule climb in straight lines on the logarithmic axis and leave the top of the plot; the fixed leak at 0.98 of the top eigenvalue of the second-moment matrix Q x climbs slowly, at 1.02 it falls; hard bounds level off; Oja's rule settles at a length of 1.
+0
+10,000
+20,000
+10⁻⁴
+10⁰
+10⁴
+10⁸
+10¹²
+bars heard
+weight length |w|
+
+Four small weight planes of two synapses, w1 across and w2 up, each with paths that follow the averaged rule from three starts. Hard bounds: all paths run to the corner where both weights are at their upper bound. A fixed leak: with the leak above the top eigenvalue the solid paths shrink to the origin; with it just below, the dashed paths run away. Dividing: the paths move out to the unit circle and along it to one point, the first axis. Subtracting: the paths keep w1 plus w2 fixed at 1 and slide along that line to the end where w1 is 1 and w2 is 0.
+hard bounds
+w₁
+w₂
+a fixed leak
+w₁
+w₂
+dividing (Oja)
+w₁
+w₂
+subtracting
+w₁
+w₂
+
+A quarter of the unit circle in the weight plane. The weight vector, bold w, ends on the circle. From its tip two arrows: the Hebbian push eta syn y times the input vector x, pointing outwards and along the input, and the forgetting term minus eta syn y squared w pointing straight back towards the origin. Their sum, drawn dashed, runs along the circle: the length stays near 1 while the direction turns towards the input.
+w
++ηsyn y x
+−ηsyn y² w
+dashed = sum
+(along circle)
+1
+
+The first axis of the input covariance, PC1, for the choir whose sections sing a little together: altos 0.420 each, tenors 0.271, soloist and drone near 0.
+0.60
+0
+altos
+tenors
+solo
+drone
+PC1 (computed)
+
+Oja's rule, centred, after 20,000 bars in choir 2902: graded weights close to PC1.
+0.60
+0
+altos
+tenors
+solo
+drone
+Oja: graded
+
+Subtractive normalisation after 20,000 bars in choir 2902: four weights at the upper bound 0.75, the others near 0.
+0.75
+0
+altos
+tenors
+solo
+drone
+subtractive: sharpened
+
+Mean final weight of each group of voices in choir 2901 under plain Hebb, divided by the length of the whole weight vector, 3.09 × 10¹²⁴: altos 0.168, tenors 0.165, soloist 0.180, drone 0.498.
+altos
+tenors
+soloist
+drone
+-1
+0
+1
+
+group mean ÷ |w|
+
+Weight length against bars heard, logarithmic axis: the median of twenty choirs as a line, this choir's final length 3.09 × 10¹²⁴ as a ring at 20,000 bars.
+0
+10,000
+20,000
+10⁻¹⁰
+10⁴⁰
+10⁹⁰
+10¹⁴⁰
+bars heard
+|w|
+
+Top row, the counted rule: a stack of stored bars, n rows by 12 voices, goes into a 12 by 12 covariance matrix, then its top eigenvector, the weights. Memory: all n bars. Bottom row, the local rule: one bar at a time arrives at the synapses, each synapse keeps one number, its weight, and a running mean of its own input; the bar is then forgotten.
+the counted rule
+n bars kept
+Cx
+PC1
+the local rule
+one bar, then forgotten
+each synapse keeps wᵢ
+and a running mean of xᵢ
+memory: n × 12, or 2 per synapse
+
+Angle to PC1 in degrees against the number of bars, logarithmic axis, median of twenty choirs. The counted rule: 15.0, 7.8, 3.7, 1.7 degrees at 50, 200, 1000, 5000 bars. Oja's rule in its better tuned form: 17.4, 15.2, 11.1, 2.7.
+50
+200
+1000
+5000
+0
+6
+12
+18
+24
+bars heard (n)
+angle to PC1 (°)
+
+A grid of four songs by twelve voices. Song 1: the four altos and the soloist. Song 2: the four tenors and the soloist. Song 3: two altos, two tenors and the first drone pipe. Song 4: the other two altos, the other two tenors and the second pipe. Every song has five loud voices.
+voices 1–12
+song 1
+song 2
+song 3
+song 4
+filled = sings loudly
+
+The weight change delta w i per unit of input plotted against the singer's response y. A curve y times y minus theta starts at zero, dips below zero for responses between zero and theta (depression, shaded blue) and rises above zero beyond theta (potentiation, shaded amber). A second, dashed curve has its crossing further right: after the singer's average response grew, theta moved right, so the same response now weakens the weights.
+θM
+θM later
+weaken
+strengthen
+singer's response y
+Δwi per unit of input
+
+Selectivity of the singer after 40,000 bars of songs, one dot per choir, twenty choirs per row. Sliding threshold: median 0.852. Subtractive normalisation: 0.638. The imprint: 0.516. Oja's rule on raw notes: 0.097.
+sliding threshold (BCM)
+subtractive
+the imprint
+Oja's rule, raw
+0
+0.5
+1
+
+Top: two time lines. The voice's spike (pre) at time 0 and the singer's spike (post) 10 milliseconds later; the gap is the lag, t post minus t pre, positive when pre comes first. Bottom: the window, the weight change against the lag from minus 60 to plus 60 milliseconds. For positive lags it is A plus times e to the minus lag over tau plus, above zero and shaded amber; for negative lags minus A minus times e to the lag over tau minus, below zero and shaded blue. The pair above is marked on the amber side.
+pre
+post
+lag = tpost − tpre = +10 ms
++A₊ exp(−lag/τ₊)
+−A₋ exp(lag/τ₋)
+−60
+0
++60 ms
+
+Two hundred milliseconds of one voice and the singer. The voice spikes at 20, 70 and 150 ms; its pre trace jumps by 1 at each spike and decays. The singer spikes at 35, 110 and 160 ms; its post trace does the same. At each post spike the pre trace is read and the weight grows by A plus times it (amber ticks). At each pre spike the post trace is read and the weight shrinks by A minus times it (blue ticks).
+pre
+pre trace
+post
+post trace
+0 … 200 ms
+
+Three groups of voices on the left feed the spiking singer on the right. Top: 50 leaders, whose spikes copy one shared source with probability 0.2, so some of their notes start together. Middle: 50 echo voices, fed back from the singer's own output through a 10 millisecond delay: each copies each of the singer's spikes with probability 0.1. Bottom: 100 voices singing alone. All sing at 10 Hz of their own. Under the singer a small trace shows the synaptic current: each input spike adds its weight to a current that then decays with a time constant of 5 milliseconds. The singer is a leaky integrate-and-fire cell: a capacitor, a leak, a threshold and a reset.
+shared source
+50 leaders
+50 echoes
+100 alone
+LIF
+θ, reset
+singer
+input current
+decays in 5 ms
+its own spikes, 10 ms later
+
+Final weights after 900 s, ten choirs pooled, as shares of voices in ten bins from 0 to the upper bound. The section's weights pile up in the top bin; the voices singing alone split between the bottom bin and the top bin.
+100%
+0
+0
+wmax
+final weight (10 bins)
+
+The singer's rate in 50 second steps over 900 s, mean of five choirs, with the rule on. Voices at 10 Hz: from 22.1 to 79.0 Hz. Voices at 20 Hz: from 73.2 to 78.5 Hz. With the weights held at their start the singer fires 10.9 and 84.9 Hz, drawn as short marks at the left.
+0
+300
+600
+900
+0
+50
+100
+time (s)
+singer (Hz)
+
+A 100 millisecond stretch. A volley of leader spikes at about 20 ms, the singer's spike at 25 ms, and echo spikes at 35 ms. Two 50 millisecond bins are drawn under the time line: the leader volley, the singer's spike and the echoes all fall in the first bin, so counts in that bin rise together for both groups. Below, the window's sign for each pair: leader to singer has a positive lag, strengthen; singer to echo has a negative lag of minus 10 ms, weaken.
+leaders
+singer
+echoes
+one 50 ms bin
+leader → singer: about +5 ms
+strengthen
+singer → echo: −10 ms
+weaken
+
+leaders: pairs of a leader spike and a singer spike per second per voice, in 1 millisecond bins of the lag from minus 50 to plus 50 ms, laid over the window. The coloured scale at the left runs from 0 to 0.7 pairs per second per voice per millisecond, the same in all three panels. The products are shaded amber where they strengthen and blue where they weaken; their sum is 0.884 A plus per voice per second.
+leaders: sum +0.884 A₊/voice/s
+0.7
+0
+−50
+0
++50 ms
+
+echoes: pairs of a echo spike and a singer spike per second per voice, in 1 millisecond bins of the lag from minus 50 to plus 50 ms, laid over the window. The coloured scale at the left runs from 0 to 0.7 pairs per second per voice per millisecond, the same in all three panels. The products are shaded amber where they strengthen and blue where they weaken; their sum is −0.284 A plus per voice per second.
+echoes: sum −0.284 A₊/voice/s
+0.7
+0
+−50
+0
++50 ms
+
+alone: pairs of a lone voice spike and a singer spike per second per voice, in 1 millisecond bins of the lag from minus 50 to plus 50 ms, laid over the window. The coloured scale at the left runs from 0 to 0.7 pairs per second per voice per millisecond, the same in all three panels. The products are shaded amber where they strengthen and blue where they weaken; their sum is 0.131 A plus per voice per second.
+alone: sum +0.131 A₊/voice/s
+0.7
+0
+−50
+0
++50 ms
+
+STDP drift with the weights held, median of ten choirs, echo delay 10 ms: leaders 0.903, echoes −0.196, alone 0.165 A plus per voice per second.
+leaders
+echoes
+alone
+−0.90
+0
+0.90
+
+STDP drift (A₊ per voice per s)
+
+Rate rule, covariance of spike counts in 50 millisecond bins, median of ten choirs: leaders 0.0514, echoes 0.0321, alone 0.0115.
+leaders
+echoes
+alone
+−0.0514
+0
+0.0514
+
+rate rule, 50 ms bins
+
+Final weights after 900 s with leaders, echoes and voices alone, ten choirs pooled. Leaders end in the top bin, echoes in the bottom bin, voices alone in both.
+100%
+0
+0
+wmax
+final weight (10 bins)
+
+A 4 second time line. Bars every half second; at 0.5 s voice 3 and the singer sing together, a coincidence. The trace of that synapse jumps to 1 and decays with a time constant of 1 s. The director nods 1 s after the coincidence. At that moment the trace is down to e to the minus 1 over 1, 0.37, and the weight changes by the nod times that.
+bars
+voice 3 with singer
+trace
+nod at +1 s
+trace at the nod: 0.37
+0 … 4 s
+Δwᵢ = ηsyn × (nod − average) × traceᵢ
+
+Choirs out of twenty in which voice 3 ends with the largest weight, against the trace's time constant on a logarithmic axis, for nods 0.5, 1 and 2 seconds after the bar. Each curve rises from a few choirs to all twenty once the time constant reaches about the delay. The three curves are nudged a little sideways so that their markers do not hide each other where they meet, at 0.1 seconds and from 1 second on.
+0.1
+0.3
+1
+3
+10
+0
+10
+20
+trace time constant (s)
+voice 3 first (of 20)
+
+Two columns. Left, a pairing experiment sets several things at once: the firing rate of the pairings, the timing between the two spikes, how depolarised the receiving cell is, and how many inputs are active together. Right, the pair-based rule reads one of them, the timing, and has no term for the rest. Arrows join timing to timing; the other three on the left have no partner on the right.
+the experiment sets
+rule reads
+firing rate
+timing (the lag)
+depolarisation
+inputs together
+lag only
+the other three: no term in the rule
+
+Schematic, not data. Two window shapes, each the weight change against the lag, t post minus t pre, from minus 60 to plus 60 milliseconds. Top, ordered Hebbian, the shape this page uses: strengthening when the input's spike comes first (positive lags, amber), weakening when the receiving cell's spike comes first (negative lags, blue), each fading with the size of the lag. Bottom, anti-Hebbian, as reported for the electrosensory lobe of mormyrid electric fish: weakening when the receiving cell's spike follows the input's onset within 60 milliseconds, a blue block over positive lags from 0 to 60; the quoted report says nothing of other lags, so nothing is drawn there.
+schematic, not data
+ordered Hebbian (this page)
+−60
+0
++60 ms
+anti-Hebbian (mormyrid lobe)
+−60
+0
++60 ms

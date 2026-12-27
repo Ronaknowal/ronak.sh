@@ -1,0 +1,10 @@
+S: steady I-V knee at nan mV, steady rheobase nan uA/cm2 (firing onset on grid 6.5)
+   trough -73.68 mV, width at -20 mV per spike 1.36 ms
+   shunt 0.5 gL: I-V shift nan -> rms nan Hz; LIF from rest rms 413.79 Hz (its own unshunted curve vs f0: 369.80 Hz)
+   shunt 1.0 gL: I-V shift nan -> rms nan Hz; LIF from rest rms 425.49 Hz (its own unshunted curve vs f0: 369.80 Hz)
+   shunt 2.0 gL: I-V shift nan -> rms nan Hz; LIF from rest rms 450.35 Hz (its own unshunted curve vs f0: 369.80 Hz)
+W: steady I-V knee at -59.97 mV, steady rheobase 0.160 uA/cm2 (firing onset on grid 0.2)
+   trough -66.67 mV, width at -20 mV per spike 0.59 ms
+   shunt 0.5 gL: I-V shift 0.246 -> rms 2.48 Hz; LIF from rest rms 135.72 Hz (its own unshunted curve vs f0: 124.63 Hz)
+   shunt 1.0 gL: I-V shift 0.562 -> rms 5.86 Hz; LIF from rest rms 144.34 Hz (its own unshunted curve vs f0: 124.63 Hz)
+   shunt 2.0 gL: I-V shift 1.359 -> rms 13.50 Hz; LIF from rest rms 167.59 Hz (its own unshunted curve vs f0: 124.63 Hz)

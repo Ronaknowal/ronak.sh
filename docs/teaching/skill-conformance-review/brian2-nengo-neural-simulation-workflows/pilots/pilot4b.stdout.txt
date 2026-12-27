@@ -1,0 +1,5 @@
+n 100 seed 1: sub 0.0177  grid 0.0590  grid+repaired decoders 0.0189
+n 100 seed 2: sub 0.0144  grid 0.0582  grid+repaired decoders 0.0143
+n 300 seed 1: sub 0.0107  grid 0.0550  grid+repaired decoders 0.0083
+n 300 seed 2: sub 0.0103  grid 0.0565  grid+repaired decoders 0.0103
+cpu s 11.2

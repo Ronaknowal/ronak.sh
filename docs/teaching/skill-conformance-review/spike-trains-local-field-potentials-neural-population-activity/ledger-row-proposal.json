@@ -1,0 +1,44 @@
+{
+  "topicId": "spike-trains-local-field-potentials-neural-population-activity",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T05:47:25.090368+00:00",
+      "manuscript": "src/learn/data/topics/spike-trains.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx",
+      "files": {
+        "src/learn/data/topics/spike-trains.jsx": "1521ec32c59422b47c52fb052b0bd7c3b6094c696df8c118e19953474ace2856",
+        "src/learn/components/lesson-labs/spiketrains-reading-flow/StrShared.jsx": "5b5157c5a85df0e151c53c79a9cdc5401e9ec24da7c6905fe43573f585d56c1f",
+        "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx": "41e810e8c94247d33a32d5bf306774ea5fddf51545af50b553ada452ad89d47b",
+        "src/learn/components/lesson-labs/spiketrains-reading-flow/StrLabs.jsx": "5616be8f1f547f59b81b4306b2a5b436b7d5b0aa12dbe4a395805d1c505b9ab3",
+        "src/learn/components/lesson-labs/spiketrains-reading-flow/str-reader.css": "1217cf7d726865a4078bac0190fe3eb909822a83985ac2d8fc1023fc971780bd",
+        "src/learn/data/spike-trains-model.js": "394ec402173c9ca0da7cc91eab91af317fcddbca515050c69e5e4508a5964342",
+        "src/learn/data/spike-trains-results.js": "c2f6dfef5fae419e177884f3cf7e72be800c25075e178b5e7133b357aaea88ab",
+        "public/learn-code/spike-trains/README.md": "955f7cd93e989077af2ddbc0907af50ce14543bc20d057edca6326d62990030a",
+        "public/learn-code/spike-trains/data-provenance.md": "447d198711ec5934243327bf8f3325a9d9dc06b51253431726f0ffa860ec8419",
+        "public/learn-code/spike-trains/field.json": "eaa3ffe6e5df291b7f0a218a095ee2b39aa923980e85ff3e995315bbdb83473f",
+        "public/learn-code/spike-trains/field.py": "3331ae67786acb5bb659a8f5ef7d5ba967e20477ceb62d2d176c37c3b9db53c4",
+        "public/learn-code/spike-trains/field.stdout.txt": "5587a8a405a3bc9c2de9ab436f82034f8aa1119391437acf4cdeec11bb8ed814",
+        "public/learn-code/spike-trains/finals.json": "15dd48b1166c0b6f63b8ef31af8fc0dc080c46423ddd04caf73173ad3301c7fb",
+        "public/learn-code/spike-trains/finals.py": "d75712deb18c0b5a3da4948c18ed5de025f9ff91e65af5f197a4bb31c6a7d004",
+        "public/learn-code/spike-trains/finals.txt": "3a765e98625123325b399b6609b8aab22ce7569bcde48daaf70983c332d3e441",
+        "public/learn-code/spike-trains/library_route.py": "e65e77071ea7f34667b0dee64c1c21b28a4f0d0ada52d14d44cea096103f80f5",
+        "public/learn-code/spike-trains/library_route.stdout.txt": "949932b4ec55506393be8f486de62d98f9632d8d573ad0f5931c12f64fff9184",
+        "public/learn-code/spike-trains/population.json": "c987000086911cae968328861ca259c1176d7cce730b0333b6dfa676f175ad8e",
+        "public/learn-code/spike-trains/population.py": "7c996e7664d1ab44dc363cd1f9867809e693af0e109ceccd2faeea36efa1fb95",
+        "public/learn-code/spike-trains/population.stdout.txt": "5289c7b36f6fd1bb01f4ba08bcc993f81d55e43aefcee4f15cb841bf0ca69738",
+        "public/learn-code/spike-trains/stats.json": "9bb78b545146b3a05c5b74fcf723ab0a093e691b68050d00457b02ba742d7e2d",
+        "public/learn-code/spike-trains/stats.py": "3688add056a38e86d4cab68c1c8259af1d82cd787f7bcff71b22ff2571f58636",
+        "public/learn-code/spike-trains/stats.stdout.txt": "dafee370f57dd35feb2767f691f3d841d3a251c3dda35607a76674008171ca96",
+        "public/learn-code/spike-trains/world.py": "b8e04d952dc3b20c0d4243fb87e8ca177869c1d7208aae47f6fda15fb7c9928f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

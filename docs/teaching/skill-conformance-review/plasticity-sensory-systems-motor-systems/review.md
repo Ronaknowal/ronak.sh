@@ -286,3 +286,81 @@ including `data-provenance.md`).
 
 ## After round 2 (editor)
 Added after the judge.py printout: "In the printout, S6 is the bill’s formula of section 6." check_claims.py now allows exactly that sentence, requires it once, and still forbids S6 elsewhere: 157 of 157 pass; --break still fails. Accepted.
+
+## Diagrams added (27 December 2026)
+Owner's request: drawings of the things the lesson explains, with the prose walking through them. All new drawings are in `PlasticityFigures.jsx` (original SVG, the lesson's primitives; neutral for biology and papers' figures, blue for the device, amber for the user, red for a device-off block), each with a caption (`figcaption.plast-caption-note`) and an accessible description. No number, claim, source mark, result, practice or code output changed; a short walk-through sentence was added beside each drawing.
+- **MeasurementFigure** (§1, after the list of five parts, before the table): stimulating and recording electrodes on a sending and a receiving cell, the pairing with the two spikes within 20 ms, the response before and 20 to 30 min later, drawn to +48.4% (± 9.9%) [source: Bi and Poo 1998, dish]; the caption maps the five parts onto it. These parts are already printed in the table's first row, which practice 6 asks the reader to use, so nothing new is given away.
+- **PathwayFigure** (§3, replaces EndsFigure, which was removed): receptors in skin or eye, many sensory fibres, brain, motor neuron, motor axon, junction, muscle fibres; a device (blue) at each end; what each end asks, in the page's words.
+- **MotorUnitFigure** (§4, after the motor-unit definition): a small and a larger motor neuron whose axons branch to 3 and 5 scattered fibres; force against time stepping up as each unit joins, then rising as the same units are driven faster. No values (the page has none for a person).
+- **SmoothingFigure** (extra, §4, Mannard and Stein): pulses at random times into the nerve, a smooth force out; time scale ours, no values.
+- **TwoScoresFigure** (extra, §4, Krasoulis and colleagues): the same decoder scored off line (recorded → decoder → fit score) and in the loop (person → decoder → hand, with the person adapting); p = 0.69, 12 people.
+- **KeyGeometryFigure** (§5, before LoopFigure): three keys, key centre, the user's aim shift u, the offset p, the device's shift w, the mismatch m = p − u − w and the ±0.5 key-width tolerance around the device's centre, drawn with p = 0.8, u = 0.35, w = 0.2 [choice].
+- **ScheduleFigure** (extra, §6, before the table of policies): frozen, refit on a schedule, top-up, detector and slow nudge over four days of 200 trials with blocks of 20; device-off blocks red, the top-up's block blue, the nudge's ticks; the detector's one block is an example (it fired 2.1 times in 20 days on average [ours]).
+- Checks: check_claims.py 157 of 157 passed (rendered-page.txt and rendered-labels.txt re-rendered from this build with the record's check_page.mjs in text mode; no checker changed). Static-figure overlap scan clean at 390/16, 390/32, 768/16, 768/32, 1280/16, 1280/32; the record's check_page.mjs at 390/32 drove all 200 lab states with no new fault and no console error. Every new figure looked at in screenshots.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built alone with `build-one-lesson.mjs` (port 7762), page read in order, every new figure (Measurement, Pathway, MotorUnit, Smoothing, TwoScores, KeyGeometry, Schedule) looked at in screenshots at 390/32, 768/32 and 1280/16. `check_page.mjs` at those three sizes: opening state clean, 200 lab states with no new fault, 0 console errors. Page text and labels rendered here at 390/32 are identical to the folder's `rendered-page.txt` and `rendered-labels.txt`. `check_claims.py` (scratch copy on that text): 157 of 157 passed. `git diff` of `plasticity.jsx`: additions only, plus the EndsFigure → PathwayFigure swap. EndsFigure's phrase "into a muscle whose response moves" is gone from the drawing, but the same point stays in section 4's prose. No number, source mark, result, practice or program output changed.
+
+Checked as drawn: PathwayFigure (arrows run receptors → fibres → brain → motor neuron → motor axon → junction → muscle; a device at each end). KeyGeometryFigure (m = p − u − w = 0.25; tolerance ±0.5 around the device's centre, matching "the keyboard has moved its idea of the key's centre"). SmoothingFigure (alpha-shaped responses, the critically damped second-order response; time scale marked [choice]). ScheduleFigure (block of 20 in 200 trials; the detector's block an example; 2.1 fires [ours]). TwoScoresFigure (p = 0.69, n = 12). MotorUnitFigure (steps in proportion to 3 and 5 fibres; no values). All fit the column at every size.
+
+**Practice 6 ("Restore the five parts"): yes, MeasurementFigure gives it away.** The facts were already in table row 1, and section 2 already says the 20 ms "says nothing about how long the change took". But the new caption does the practice's own step for this exact figure. It walks through the five parts in the solution's order, and it gives the solution's key interpretation almost word for word ("the 20 ms is how close the two spikes of the pairing had to be"; "a dish, not a brain"). Two of the three words the solution strikes ("within 20 milliseconds", "synapses") then follow at once.
+
+**Verdict: REQUIRED CHANGES**
+
+1. **MeasurementFigure against Practice 6.** Preferred fix: keep the figure as the worked example and point Practice 6 at a different row of the table, so the reader carries the method over to a new case. Bliss and Lømo 1973 fits. A sentence such as "Connections strengthen in ten seconds and stay that way" would need the reader to find that the 10 to 15 s is the length of the train, not the time the change took; that it lasted 30 min to 10 h; that it was a population response, not one connection; that the size was "sooner in 57%, larger in 40 to 43%"; and that the animals were rabbits anaesthetised with urethane. Rewrite the hint and solution to match. Alternative if Practice 6 must stay on Bi and Poo: cut the caption's part-by-part mapping down to "Schematic of the first row of the table [source: Bi and Poo 1998, in a dish]; the response is drawn to that ratio, its shape is ours". Also remove the label "what changed: this connection". The labels that only quote the row ("spikes within 20 ms", "20 to 30 min later", "+48.4 ± 9.9%") can stay.
+
+Optional:
+- MotorUnitFigure draws the small unit joining before the large one, which implies an order of recruitment that this page does not state. Either say in the caption that the order is drawn only as an example, or let the large unit join first.
+- In TwoScoresFigure, "match score" floats under the hand with nothing linking it. Give it a short leader line or arrow from the loop, as "fit score" has in the top row.
+
+Still only in words, worth a drawing: section 4's "what the user has learned stays in the user". Ganguly and Carmena's decoder swap could be a simple timeline (learned decoder → newly trained decoder, performance drops → old decoder restored, control resumes), with Avraham's after-effect beside it as the retained share of late learning. Both are prose only.
+
+## After the diagram review (27 December 2026, diagram author)
+- **Required 1 closed, by the preferred fix.** MeasurementFigure stays as the worked example of the five parts. Practice 6 now points at the rabbit row (Bliss and Lømo 1973) with the sentence "Connections strengthen in ten seconds and stay that way."
+  - The prompt says the drawing in section 1 does this for the first row.
+  - The new hint asks which kind of time "ten seconds" is, when the change was last looked at, and what was measured.
+  - The new solution restores the five parts from the row: a population response; sooner in 57% and larger in 40 to 43%; trains of 10 to 15 s or 3 to 4 s; lasted 30 min to 10 h; rabbits anaesthetised with urethane, input through an electrode; abstract only.
+  - It then strikes "in ten seconds" (the length of the train), "stay that way" (30 min to 10 h, as long as followed), "connections" (a population response) and "strengthen" (larger in only 40 to 43%).
+  - Every figure in it is the table row's; no new number.
+- **Suggested drawing added: KeptFigure** (section 4, after "What the user has learned stays in the user", with a walk-through sentence).
+  - Above, Ganguly and Carmena's decoder swap as a timeline with no values: control stable after day 8 with the learned decoder, drops with a newly trained one, resumes when the old one returns.
+  - Below, Avraham's after-effect as a share of late learning: 0.94 (0.88 to 1.00) and 0.85 (0.74 to 0.96), intervals as printed.
+- **Optional done.**
+  - MotorUnitFigure's caption now says the order in which the units join is drawn only as an example.
+  - TwoScoresFigure's "match score" has an arrow from the loop.
+- Checks on the final build: check_claims.py 157 of 157 passed on rendered-page.txt and rendered-labels.txt re-rendered at 390/32 with the record's check_page.mjs (text mode), which also drove 200 lab states with no new fault and no console errors. Static-figure scan clean at 390/16, 390/32, 768/16, 768/32, 1280/16 and 1280/32; KeptFigure and TwoScoresFigure looked at in screenshots.
+
+## Diagram review, second round (27 December 2026)
+
+Independent reviewer; did not draw these. Built with `build-one-lesson.mjs` on port 7763. Looked at KeptFigure, MeasurementFigure, MotorUnitFigure and TwoScoresFigure in screenshots at 390/32, 768/32 and 1280/16: everything fits, labels are legible, nothing is clipped or overlapping, no console errors. `git diff` of `plasticity.jsx`: the additions already listed, plus the rewritten Practice 6. No other number, source mark, result or program output changed.
+
+Required changes from the first round:
+- **Practice 6.** Closed by the preferred fix. The prompt now uses the rabbit row with "Connections strengthen in ten seconds and stay that way." I checked every figure in the new solution against the table row (line 94): population response; sooner in 57%; larger in 40 to 43%; trains of 10 to 15 s or 3 to 4 s; 30 min to 10 h; rabbits under urethane; abstract only. All match, and no new number is introduced.
+  - **Not answered in the body.** Outside the practice, the rabbit row appears only as givens: the table row, the §1 sentence "a whole animal under anaesthesia, with the input driven through an electrode", and the ClockLab band "rabbit synapses: 30 min to 10 h", kind "lasted". No text, label or caption says that the 10 to 15 s is the length of the train and not the time the change took. That step and the four struck words are left to the reader. MeasurementFigure works the first row only, so it now serves as the worked example.
+- **KeptFigure.** Checked. The decoder swap is drawn with no values except "stable after day 8", which is the page's day 8. The after-effect bars are 0.94 (0.88 to 1.00) and 0.85 (0.74 to 0.96), matching `sources.avraham` and the paragraph. It is placed after "What the user has learned stays in the user", with a walk-through sentence.
+- **Optional items.** Both done: MotorUnitFigure's caption says the order of joining is only an example, and TwoScoresFigure has an arrow to "match score".
+
+Regressions: none found.
+
+`check_claims.py` (a scratch copy pointed at text rendered from this build at 390/32, details open, with KaTeX MathML, code and SVG hidden as `check_page` does): 157 of 157 passed. The prose matches `rendered-page.txt`; only lab readouts differ (default against swept state).
+
+Optional:
+- The solution says the change lasted 30 min to 10 h "as long as it was followed". The page gives only "the change lasted 30 min to 10 h", so either drop that phrase or write "the page gives no later reading".
+- The ClockLab band calls the row "rabbit synapses", while the solution calls "connections" loose because a population response was measured. Consider renaming the band "rabbit population response".
+
+**Verdict: ACCEPT**
+
+## After the second diagram review (27 December 2026, diagram author)
+- **Optional done in part.** Practice 6's solution now says "the change lasted 30 min to 10 h, and the page gives no later reading" in place of "as long as it was followed".
+- **Left as it is.** The ClockLab band "rabbit synapses" was not renamed. The verdict was ACCEPT, and the band's label width is checked across 200 lab states, so it was left untouched.
+- Checks on the final build: rendered-page.txt and rendered-labels.txt were re-rendered at 390/32 with the record's check_page. That run shows the opening state clean, 200 lab states with no new fault and no errors. check_claims.py: all claims hold.
+
+## Diagram review, third round (27 December 2026)
+
+Independent reviewer; rechecked only the fixes listed above and looked for regressions. One `build-one-lesson.mjs` build served all four lessons on port 7763. Changed figures were looked at in screenshots at 390/32, 768/32 and 1280/16, with a bounding-box scan for clipping and overlap: clean at every size, no console errors.
+- The changed wording of Practice 6's solution is confirmed: "the change lasted 30 min to 10 h, and the page gives no later reading". That matches the table row, which gives only 30 min to 10 h. Nothing else in the practice changed.
+- check_claims.py, on text rendered fresh at 390/32 in the record's text mode: 157 of 157 passed. Against `rendered-page.txt`, only lab readouts differ.
+- No regressions.
+
+**Verdict: ACCEPT**

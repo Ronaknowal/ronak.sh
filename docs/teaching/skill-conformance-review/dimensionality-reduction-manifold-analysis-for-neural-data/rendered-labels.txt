@@ -1,0 +1,183 @@
+Schematic, not to scale. A shank with four recording sites stands among neurons. Each site's threshold crossings become a row of event ticks over 4 seconds. Counting the ticks in 1-second bins gives a matrix whose rows are bins and whose columns are sites.
+tissue
+shank, 4 sites
+events
+1 s bins
+count
+counts K per bin
+3
+1
+0
+1
+2
+0
+2
+1
+1
+3
+0
+2
+0
+1
+1
+2
+bin 1
+bin 2
+bin 3
+bin 4
+column = site
+row = bin
+
+The rain gun in the middle of a field, its jet a narrow wedge pointing at about 40 degrees. Twelve tipping gauges stand in a ring around it; the gauges the jet reaches are filled. A mains pipe brings water at pressure G.
+white outline: gauge i
+amber wedge: the jet, direction ξ
+0°
+ξ
+ξᵢ
+mains, pressure G
+
+Three axes, one for each of three gauges facing 0, 80 and 170 degrees. Every bin is a point whose coordinates are the three gauges' rates. As the jet turns once, the point goes once round a closed loop, coloured by the jet's direction. One point is traced back to its three rates.
+jet direction
+0° amber, 90° salmon,
+180° blue, 270° grey
+K₁
+K₂
+K₃
+white dot: one bin
+
+The same loop with a flat plane through its centre. Three bins are dropped perpendicularly onto the plane; the drop is what the plane loses, the foot is what it keeps. The two coordinates of a foot in the plane are the bin's scores on the first two axes.
+grey: plane of the first two axes
+dashed: the part the plane loses
+square: the foot, two scores
+K₁
+K₂
+K₃
+
+Three rings. Left: a flat ring, which needs two straight axes and is described by one angle. Middle: a twisted ring that rises and falls twice as it goes round; it needs three straight axes and is still described by one angle. Right: the flat ring blurred by noise into a band of points; how many axes are worth keeping now depends on the noise.
+flat
+causes 1
+axes 2
+twisted
+causes 1
+axes 3
+noisy
+causes 1
+kept: ?
+causes: hidden causes
+axes: straight axes needed
+
+Two tuning bumps against the angle between the jet and the gauge: a medium jet (narrowness 4) and a narrow jet (narrowness 16), each with the sum of its first harmonic pair and of its first three pairs. Three pairs already match the medium bump closely; the narrow bump needs many more.
+narrowness ν = 4
+−180°
+0°
+180°
+narrowness ν = 16
+−180°
+0°
+180°
+jet minus gauge direction
+
+Shares of variance of the first 12 axes of an even ring of 60 gauges, narrowness 4, pressure SD 0.3. 80% needs 4 axes; participation ratio 4.54; the first two axes keep .601. Axis 1 is pair 1, axis 2 pair 1. Right: the clean states on the first two axes.
+shares, axes 1 to 12
+axes 1 and 2
+amber bars: jet pairs
+blue bar: all gauges wetter
+dots coloured by jet direction
+
+Bars of the held-out input error of the 12-gauge field for kept counts 0 to 12: 0.139, 0.103, 0.084, 0.066, 0.055, 0.048, 0.041, 0.033, 0.025, 0.019, 0.012, 0.006, 0. Every bar is lower than the one before; the last is zero.
+held-out input error, 12 gauges
+0
+0.14
+0
+6
+12
+kept count
+
+Left: four gauges' series over the same 60 bins; one jet drives them, so their bumps follow each other in a fixed order. Right: each series slid in time by its own offset, wrapping round at the end. Every series keeps its own bumps and wiggles, but the fixed order between gauges is gone.
+as recorded
+slid copies
+dotted: wrap-around point
+
+The matrix split two ways: rows into a fitting stretch of time and a later scored stretch, columns into held-in gauges and a group of held-out gauges. Axes are fitted on the held-in gauges in the fitting stretch, a map from those axes to the held-out gauges is fitted in the same stretch, and the held-out gauges are predicted in the scored stretch.
+1. fit axes
+2. fit
+map
+3. project
+4. score
+fitting
+later
+held-in gauges
+held out
+rows: bins in time order
+repeat for every group of gauges
+
+One gauge's clicks in 32 one-second bins as bars. A Gaussian kernel window, shaded, is centred on one bin, which is left out (dashed). The white dot is that bin predicted from its neighbours alone. The amber line is the smoothed rate, the kernel-weighted mean at every bin. An arrow shows the window sliding along the bins.
+bars: one gauge’s clicks per bin
+shaded: kernel window at bin t
+dashed: bin t, left out
+white dot: bin t from its neighbours
+amber: the smoothed rate
+arrow: the window slides along
+
+Top: the variances of the first 30 axes as bars, with the shuffle line. Bottom: the unexplained share U against the kept count, from .949 at 0 kept axes; at 4 it is .153; the lowest is .151 at 7. Marks show where four rules chose: 80% rule 31, shuffle line 4, held-out gauges 8, factor analysis 7.
+variance (axis 1 to 30)
+U against the kept count
+0
+1
+0
+10
+20
+30
+
+One gauge over 60 seconds of the scored stretch: its clicks, its true rate and the rate rebuilt from 4 kept axes.
+one gauge, clicks per bin
+0
+7
+60 s
+
+Left: an even ring of 12 gauges. Each gauge with clicks in this bin gives an arrow pointing its way, as long as its count; the arrows are laid head to tail and sum to one arrow at 52 degrees. Right: the same bin as a point in the picture of the first two axes, at the same angle, among the other bins coloured by the jet's direction.
+gauges as arrows
+summed head to tail
+the same bin on
+PC1 and PC2
+2
+3
+2
+1
+PC1
+PC2
+grey: count × gauge direction
+amber: their sum, the bin’s angle
+white: the bin’s two scores
+
+Left: points spaced at random along a curve. For the marked point, r1 is the distance to its nearest neighbour and r2 to its second nearest, here on the other side and about twice as far. Right: a point inside a cloud with neighbours on every side, where r2 is only a little longer than r1.
+along a curve
+median ρₙₙ = 2
+many dimensions
+ρₙₙ near 1
+solid: r₁, the nearest
+dashed: r₂, the second
+
+Left: the part-circle setting. The jet sweeps from 60 to 300 degrees and back. Right: the states of three gauges on their first two axes, the part of the loop the sweep covers. Forward visits (circles) and backward visits (squares) to the same direction land on the same place, whatever the time since the sweep began.
+sweep over 240°
+forward
+back
+states by angle
+circle: forward; square: back
+
+The jet is off. Four gauges, each with its own clogging nozzle: each gauge's rate drifts up and down on its own over 60 seconds, unrelated to the others, and its clicks fall more often where its rate is high.
+jet off: nothing is shared
+salmon: each gauge’s drifting rate
+ticks: its clicks
+gauge 1
+gauge 2
+gauge 3
+gauge 4
+
+gun + clogging: the first 600 bins on the first two axes, joined in time order; and the held-out gain .327 beside the 19 gains of slid copies, the largest .045.
+axes 1–2 in time
+held-out gain
+0
+slid
+real
+amber dot: first bin

@@ -1,0 +1,513 @@
+A groundsman’s rain gun turns in the middle of a cricket field. Round it stand 60 rain gauges, and each clicks once for every few millilitres it catches. A logger records every gauge’s clicks, second by second, and must radio them to the pavilion. Sixty numbers a second is more than the radio likes. The tutorial rule says: rotate to principal axes and keep as many as hold 80% of the variance. On these gauges that keeps a median of 29 of the 60 numbers. Yet only two things drive every gauge: where the jet points and how hard the mains pushes. How many numbers does the field really need, how can the logger find that number from the clicks alone, and what does a neat two-dimensional picture of the clicks keep and lose?
+
+The neural form of the question is the same. An array records 60 neurons; their activity is a cloud of points in a space with one axis per neuron. A decoder, a wireless link, or a check that an implant still records the same population, each must choose how many coordinates of that cloud to carry. The question is the shape of the cloud and an honest way to count its dimensions.
+
+Nothing on this page is a measurement of a real gauge, neuron or device. The field is a simulation whose rules are printed here, and its numbers are invented. Published work is quoted for definitions and for how it was done. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+
+In brief [ours]. “How many dimensions” has three meanings: the number of hidden causes (here 2), the number of straight axes the clean activity needs (for one hidden angle, 2, 4 or 7 for 80% of the variance at a wide, medium or narrow jet, exactly), and the number of axes worth keeping in noisy counts for a stated purpose. The 80% rule answers none of them. On raw counts at the base setting it left an unexplained share U, measured against the true rate, of .517 of the training mean’s error, where the best number of axes left .145; on dim gauges it left 4.016, worse than sending the training mean; on bright gauges it was within .05 of the best (.084 against .040). Rules that use the data a second time land closer: the shuffle line (.151 on square-root counts at the base setting), held-out gauges (.131) and factor analysis scored on held-out time (.133), against a best of .131. A simple rival stays strong: smoothing each gauge alone in time, with no model across gauges, left .198 at the base setting and .198 with 20 gauges, where the best number of axes left .249. On square-root counts, smoothing first and then keeping axes beat smoothing alone in 8 of 8 settings, but beat the best number of axes in only 3 of 8; it was worse in 3 and level in 2. A flat picture of the first two axes can lose the hidden angle of a narrow jet. And when every gauge drifts on its own, with no shared cause at all, a steep spectrum and a held-out gain appear, and the test we planned to unmask them, beating copies of the data slid in time, failed: the drifting gauges beat all their slid copies in 13 of 20 runs.
+
+1. Many cells, one cloud
+
+Start with the biology. An electrode shank in tissue has several recording sites; each site picks up the spikes of the neurons near it, and a threshold turns them into events (Neurons, Synapses & Neural Signaling). Counting a site’s events in bins of a fixed width turns a recording into numbers (Spike Trains, Local Field Potentials & Neural Population Activity). One row per bin and one column per site or neuron is the population matrix. The drawing follows four sites from left to right: the shank with its four amber sites among the neurons, each site’s ticks on its own row, the dashed one-second bins, and, down the white arrow, the matrix below, where each cell counts the ticks of one site in one bin.
+
+Schematic. Each tick is a threshold crossing; each row of the matrix is one second, each column one site. With N sites the matrix has N columns, however many seconds are recorded.
+
+Many recordings show that the activity of N neurons is far more constrained than N independent numbers: the cells rise and fall together in a few patterns. A widely used survey notes that the stochastic part of spiking “tends to be Poisson-like” and recommends methods that separate it from what is shared across neurons (Cunningham and Yu 2014 [source]). A head-direction population is the canonical example of a few patterns: a survey reports that thalamic head-direction activity in mice lies on a ring with intrinsic dimensionality 1, whose embedding dimensionality was “much larger than one” (Jazayeri and Ostojic 2021, describing Chaudhuri and colleagues [source]). The field below is built to have such a ring.
+
+Both angles are measured from the dotted 0° line: ξ for the jet (amber arc), ξᵢ for gauge i (white arc). Gauges filled amber are the ones the jet reaches now. Narrowness ν: a large ν is a narrow jet. Two hidden things drive every gauge, the jet’s direction ξ and the pressure G.
+
+Here is the world, part by part in the drawing. The gun in the centre points its jet, the amber wedge, in direction ξ; it turns about once every 36 seconds, at a speed that wanders by about 40% [choice]. The twelve drawn gauges (sixty in the runs) stand round it; gauge i, outlined in white, stands at direction ξi, the white arc measured from the dotted 0° line, as the amber arc measures the jet’s ξ. The gauges filled amber are catching water now. Each gauge catches most when the jet points its way: its rate follows a tuning bump whose narrowness is ν, set by the nozzle (section 4 draws a medium and a narrow bump). This is the tuning curve of Neural Population Coding & Tuning Curves, where a ring of light meters reads a lantern one window at a time; what is new here is the whole cloud of all gauges over time. The blue pipe brings the mains at pressure G, which wanders slowly and makes every gauge wetter or drier together. Each gauge’s clicks in a bin of Δt = 1 s are Poisson counts Ki around its rate Ri [choice]:
+
+R
+i
+	​
+
+(t)=G(t)(R
+0
+	​
+
++R
+max,i
+	​
+
+e
+ν(cos(ξ(t)−ξ
+i
+	​
+
+)−1)
+)
+K
+i
+	​
+
+(t)∼Poisson(R
+i
+	​
+
+(t))
+
+with R0 = 0.1 clicks per bin, Rmax,i = 2 clicks per bin times a size factor that differs between gauges, ν = 4, and a standard deviation of log pressure σpres = 0.3 at the base setting [choice] (the bins are one second long, so per bin and per second are the same number). In tissue: gauge = neuron, click = spike, jet direction = head direction, narrowness = tuning width, pressure = a shared gain such as arousal (Internally Generated States & Neural Correlates of Behavior treats its sources).
+
+Now look at three gauges only, facing 0°, 80° and 170°, and give each an axis: K1, K2, K3 in the drawing. One bin, three rates: one point. The white point is one bin, and its dashed drop to the floor and along the K1 axis reads off its three coordinates. As the jet turns once, the point goes once round the closed loop, whose colour follows the jet’s direction (the wheel at the top left is the key).
+
+Clean rates in clicks per bin, without noise, for three gauges facing 0° (K₁), 80° (K₂) and 170° (K₃), with a fairly wide jet (ν = 2) so that the loop is easy to see. The dashed line reads the white bin’s coordinates off the axes. One hidden angle draws a one-dimensional curve inside three axes.
+
+That is the whole subject in one drawing. A state space has one axis per cell; each bin is a point; the points of a recording form a cloud, and here the cloud lies on a curve, because one angle decides where the point is. A smooth curve or surface of states described by a few continuous variables is a manifold. With 60 gauges the loop lives in 60 axes and cannot be drawn; we need rulers.
+
+2. The population matrix and its axes
+
+Write the counts as a matrix with Nb rows (bins) and N columns (gauges). PCA & Dimensionality Reduction taught the operations: subtract each column’s mean, rotate to orthogonal axes ordered by the variance along them, keep the first few, and rebuild the data from them. The kept coordinates of a bin are its scores; what is not kept is lost. The SVD of the centred matrix gives all of it at once (Matrix Decompositions, section 5). The drawing does it with three gauges: the grey plane is the plane of the first two axes, the white points are bins on the loop, each salmon dashed line is a drop onto the plane (what is lost), and each hollow square is the foot of a drop, whose two coordinates in the plane are the bin’s two scores.
+
+The plane is the one PCA picks for these clean rates: through the loop’s centre, along its first two axes, so that the summed squared drops over the whole loop are as small as possible (PCA & Dimensionality Reduction, sections 2 and 3). Where the loop bends out of the plane, the drops are long; elsewhere they are short.
+
+Three facts carry over to recordings. Rows are bins, so the axes describe how gauges vary together across time. The variance along axis j, written σj2, is in squared clicks per bin. And raw counts are uneven in their noise: a Poisson count’s variance equals its mean, so busy gauges are noisier than quiet ones. Taking √(K + 3/8) steadies that spread to about 1/4 for counts that are not too small [choice: a standard variance-stabilising transform; below about one click per bin the variance is smaller than 1/4]. The page runs every rule on raw counts and on square-root counts.
+
+The first program builds a small field of 12 gauges, computes the axes by the SVD, checks them against scikit-learn, and counts.
+
+python
+one_field.py
+Copy
+Download
+Output
+one_field.stdout.txt
+Copy
+Download
+
+The variances fall steeply over the first few axes and then flatten at about 0.07 to 0.10: that flat floor is the clicks’ own noise, spread over every direction. Here it sits well below 1/4, because these gauges click less than once per bin on average. The rest of the page asks which axes are worth keeping. The last lines already show a trap, taken up in section 5.
+
+3. Three counts that are not the same
+
+“How many dimensions does this population have?” has three different answers, and every number on this page says which one it is. The drawing shows them on three rings coloured by the same angle: a flat ring, a twisted ring that rises and falls twice as it goes round, and the flat ring blurred by noise into a band of points.
+
+The intrinsic count is the number of hidden causes, the linear count the number of straight axes the clean curve needs, the kept count the number of axes worth keeping in noisy data for a stated purpose (the question mark: it depends on the noise).
+
+The intrinsic count: the number of hidden continuous variables needed to say where the state is. Jazayeri and Ostojic define it as “the minimal number of continuous variables needed to parametrize the manifold” [source]. All three rings have intrinsic count 1. In the field it is 2 (jet direction and pressure), or 1 with the pressure held still.
+The linear count: the number of straight axes the clean states need; their “embedding dimension” is “the number of dimensions explored by the manifold within the ambient Euclidean space” [source]. The flat ring needs 2, the twisted ring 3.
+The kept count qkept: the number of axes worth keeping in noisy data for a stated purpose (here, rebuilding the rates). For the noisy ring it depends on how thick the band is. It moves with the noise, the number of gauges and the length of the recording.
+
+A share of variance turns into a count only with a threshold. A smooth count that needs none is the participation ratio, defined here as
+
+PR=
+∑
+j
+	​
+
+σ
+j
+4
+	​
+
+(∑
+j
+	​
+
+σ
+j
+2
+	​
+
+)
+2
+	​
+
+
+If one axis holds all the variance, PR = 1; if M axes share it equally, PR = M; otherwise it lies between. The small field of section 2 has PR = 7.28 on its counts, much of it noise. The next section computes the linear count exactly for the clean ring.
+
+4. One hidden angle, many straight axes
+
+Take an even ring (gauges evenly spaced, all the same size), no pressure changes, and a jet that spends equal time in every direction. Then the clean rates have an exact spectrum. Write the bump as a sum of cosines, eν cos d = I0(ν) + 2 Σn≥1 In(ν) cos(nd), where d is the jet’s direction minus the gauge’s and In is the modified Bessel function of order n (a standard function; numerical libraries compute it). On an even ring the axes are pairs of patterns round the ring, cos(nξi) and sin(nξi), and each axis of pair n has variance proportional to In(ν)2.
+
+The exact ring spectrum [ours, derived]. Even ring of equal gauges, jet direction uniform over the circle, no pressure changes: each axis of pair n (n = 1, 2, …) has variance N·Rmax2·(e−νIn(ν))2, and the shares follow from Σn In(ν)2 = I0(2ν), the sum running over all integers n. With pressure G independent of the jet, the pairs are scaled by the mean of G2 and one more axis appears, along the mean pattern (all gauges wetter), with variance N·Var(G)·(R0 + Rmaxe−νI0(ν))2.
+
+The drawing shows why the count grows. In each panel the amber curve is one gauge’s bump against the angle between jet and gauge; the blue dashed curve is the bump rebuilt from the first harmonic pair only, the salmon dotted curve from the first three pairs. At ν = 4 three pairs already match the bump; at ν = 16 the bump’s sharp edges need many more.
+
+the bump (relative to its peak)
+first harmonic pair only
+first three pairs
+Linear count of one hidden angle on an even ring (clean rates, exact) [ours]
+narrowness ν	participation ratio	axes for 80%	axes for 90%	share kept by the first two axes
+1	2.24	2	2	.944
+4	4.12	4	4	.635
+16	9.14	7	9	.312
+
+A simulation of 120 evenly spaced gauges of unequal size agrees (ν = 1: PR 2.23, 80% at 2; ν = 4: PR 4.08, 80% at 4; ν = 16: PR 8.81, 80% at 7; line B1 held). One angle, and at ν = 16 the clean loop needs 7 straight axes for 80% of its variance. In the lab, move the narrowness and the pressure: the bars are the shares of the first twelve axes (amber for jet pairs, blue for “all gauges wetter”), and the picture on the right places the clean states on the first two axes, coloured by the jet’s direction.
+
+Narrowness ν (large = narrow jet)
+4
+Pressure SD (log scale)
+0.3
+
+One hidden angle and the pressure: 4 straight axes hold 80% of the clean variance, the participation ratio is 4.54, and the first two axes keep .601. Axis 1 is pair 1, axis 2 pair 1.
+
+With enough pressure change (try an SD of 0.8 at a medium jet), the axis “all gauges wetter” overtakes the first jet pair, and the flat picture of the first two axes shows the pressure on one of them. Which pattern the first axis follows depends on how much each cause varies, not on which cause matters.
+
+5. Choosing how many axes to keep
+
+The clean rates are never seen; the logger has clicks. Can the clicks say how many axes to keep? First, the trap. Fit the axes on the first part of the recording and rebuild the later bins from them. The error between a held-out bin and its rebuilt copy can only fall as more axes are kept. The bars are the errors printed by the program of section 2, for 0 to 12 kept axes: each is lower than the one before, down to zero.
+
+Fitted on the first 800 bins, scored on the last 400. No bar is higher than the one before it, so this error always points to keeping every axis.
+
+Held-out input error never rises [ours, derived]. For fixed orthonormal axes v1, v2, … fitted on training bins, and any bin x with training mean μ, the squared error of rebuilding x from q axes is ‖x − μ‖2 − Σj≤q ((x − μ)·vj)2, which cannot rise as q grows. Holding the bins out does not change this, so this error cannot choose qkept: it always says “keep everything”. In our final runs it never rose (240 of 240 run-transforms).
+
+An honest choice needs a target that noise cannot satisfy. In a simulation the true rate is known, so we score every rule by the unexplained share U: the mean squared distance between the rebuilt rate and the true rate over the 1,000 later seconds, divided by the same for the training mean. U = 1 is no better than sending the mean; U = 0 is perfect. The true rate is read only to score; no rule sees it, and the best kept count found with it is a limit, not a rule. The logger, who has no true rate, needs rules that use the clicks a second time.
+
+The shuffle line, a time-respecting variant of parallel analysis: slide every gauge’s series in time by its own random offset, wrapping round at the end; compute the axis variances of the slid copy; repeat 20 times; keep the leading axes whose variance beats the 95th percentile of the same axis in the slid copies. In the drawing, the left four traces are four gauges as recorded, their bumps lined up because one jet drives them; on the right each is slid by its own offset (dotted: where it wraps round). Each keeps its own wiggles; the alignment, which is what a shared cause makes, is gone.
+
+Held-out gauges: leave out a group of gauges, fit a given number of axes on the others, fit a straight-line map from those scores to the left-out gauges, and score the predictions on later bins; repeat for every group. The drawing numbers the steps on the matrix: (1) fit the axes on the held-in gauges in the fitting stretch, (2) fit the map to the held-out gauges in the same stretch, (3) project the later bins of the held-in gauges, (4) predict and score the held-out gauges there. A shared cause lets the held-in gauges predict the held-out ones; noise does not. The Neural Latents Benchmark calls this co-smoothing and scores it with a Poisson likelihood in bits per spike, against a flat mean rate [source]; we score squared error on square-root counts. It is the few-column form of the peer prediction in Internally Generated States & Neural Correlates of Behavior.
+
+Factor analysis scored on held-out time: factor analysis is the probabilistic PCA of PCA & Dimensionality Reduction (section 10.3, where every coordinate shares one noise variance) with a private noise variance for every gauge instead; choose the number of factors whose likelihood on held-out stretches of time is highest, as a study of recordings from macaque visual cortex did (“selected the value for m that maximized the cross-validated data-likelihood”, Williamson and colleagues 2016 [source]).
+
+Against them stand the rules that read the spectrum once: the 80% rule (and its 90% twin), the hand rule taught in many tutorials, with 80% “a common threshold” according to Jazayeri and Ostojic [source]; the largest gap between neighbouring axis variances, an automatic elbow; and the library’s choice, scikit-learn’s PCA(n_components="mle") (Minka’s estimate). And the rivals that keep no axes: send every gauge, the training mean, and smoothing each gauge alone with a Gaussian kernel in time, its width chosen by predicting each bin from its neighbours with the bin itself left out (drawn below). A plain middle, shrink each axis, keeps every axis but scales its score by max(0, 1 − noise/σj2), with the noise variance set to the mean count on raw counts and 1/4 on square-root counts; it was planned at design and run once on trial seeds as a program check, not tuned. Finally smoothing + PCA: smooth first, then choose qkept by held-out gauges on the smoothed counts.
+
+The drawing shows smoothing each gauge alone on one gauge. The grey bars are its clicks in 32 seconds. The shaded bell is the kernel window centred on one bin t: the smoothed rate at t is the mean of the bars weighted by the bell’s height, and the amber line is that mean at every bin as the window slides along (the arrow). To set the bell’s width, bin t is left out (the dashed box) and predicted from its neighbours alone (the white dot); the width whose left-out predictions miss least over all bins is kept. No other gauge is used.
+
+Invented counts. Each width of the kernel is tried in turn; for each, every bin is predicted from its neighbours with itself left out, and the width with the smallest error is kept. Nothing is borrowed from other gauges.
+
+Why should the 80% rule fail on clicks? Independent Poisson noise adds about the mean count to the variance along every axis, the flat floor of section 2. With dim gauges the hidden structure holds only a small part of the total variance, and 80% of the total can be reached only by keeping many axes of floor, which puts noise back into the rebuilt rates. Each setting below ran on 20 seeds (square root) and 10 seeds (raw counts) of 3,000 seconds, the first 2,000 to fit, the last 1,000 to score [ours]. The lab reads one of those runs: the bars are the axis variances with the salmon shuffle line over them, the amber curve below is U for every kept count with the rules’ choices marked under it, and the lower plot is one gauge’s clicks, its true rate and the rate rebuilt from your kept count.
+
+variance along each axis
+shuffle line
+unexplained share U
+your kept count
+80% rule: 31 (off the scale, drawn at 30)
+shuffle line: 4
+held-out gauges: 8
+factor analysis: 7
+Kept count
+4
+Gauges
+dim (peak 0.5)
+peak 2
+bright (peak 8)
+Counts
+raw
+square root
+clicks
+true rate
+rebuilt from 4 axes
+
+Keeping 4 axes leaves U = .153 of the training mean’s error, against the true rate; the lowest in this run is .151 at 7. The 80% rule keeps 31 (U .524), the shuffle line 4 (U .153), held-out gauges 8 (U .171); smoothing each gauge alone gives U .215.
+
+Median unexplained share U against the true rate, and median kept count, square-root counts, 20 runs per setting [ours]
+setting	best kept count (a limit)	80% rule	shuffle line	held-out gauges	factor analysis	smoothing alone	smoothing + PCA
+base: 60 gauges, peak 2, ν 4, pressure SD 0.3	.131 at 7	.465 at 32	.151 at 4	.131 at 7	.133 at 7	.198	.119 at 7
+dim gauges: peak 0.5	.500 at 5	3.460 at 42	.526 at 5	.569 at 6	.541 at 5	.608	.430 at 5
+bright gauges: peak 8	.029 at 7	.055 at 5	.066 at 4	.030 at 7	.030 at 7	.065	.038 at 8
+wide jet: ν 1	.160 at 3	1.165 at 38	.160 at 3	.189 at 4	.182 at 4	.267	.152 at 5
+narrow jet: ν 16	.192 at 10.5	.448 at 33.5	.208 at 8	.220 at 14	.207 at 13	.287	.206 at 12
+20 gauges	.249 at 4	.544 at 12	.276 at 3	.401 at 9	.310 at 7	.198	.141 at 7
+120 gauges	.081 at 7	.420 at 60	.114 at 5	.081 at 7	.081 at 7	.199	.110 at 7
+no pressure changes	.125 at 6	.554 at 33	.140 at 4	.126 at 6	.125 at 6	.221	.126 at 6
+The same (U against the true rate) on raw counts, 10 runs per setting [ours]
+setting	best kept count (a limit)	80% rule	shuffle line	held-out gauges	factor analysis	smoothing alone	smoothing + PCA
+base: 60 gauges, peak 2, ν 4, pressure SD 0.3	.145 at 7	.517 at 29	.201 at 4	.206 at 11	.161 at 8	.176	.075 at 7
+dim gauges: peak 0.5	.603 at 3.5	4.016 at 42	.658 at 5	.811 at 7	.673 at 5	.595	.270 at 5
+bright gauges: peak 8	.040 at 9	.084 at 5.5	.133 at 4	.065 at 13.5	.040 at 9	.060	.029 at 10
+wide jet: ν 1	.156 at 3	1.169 at 35	.156 at 3	.262 at 7.5	.216 at 5	.211	.076 at 5
+narrow jet: ν 16	.240 at 11	.523 at 30	.259 at 9	.346 at 19.5	.261 at 13	.278	.165 at 13.5
+20 gauges	.303 at 4	.561 at 11	.342 at 3	.716 at 15	.357 at 7	.181	.115 at 8.5
+120 gauges	.084 at 7	.507 at 56	.112 at 5.5	.103 at 10	.096 at 8.5	.184	.065 at 8
+no pressure changes	.146 at 6	.637 at 30.5	.166 at 4	.241 at 10	.149 at 6	.196	.074 at 6.5
+The other rules and rivals: median U against the true rate, square-root counts, 20 runs per setting [ours]
+setting	90% rule	largest gap	library's choice	shrink each axis (program check)	send every gauge	training mean
+base: 60 gauges, peak 2, ν 4, pressure SD 0.3	.672	.198	.143	.243	.932	1.060
+dim gauges: peak 0.5	4.436	.636	.746	1.095	5.555	1.106
+bright gauges: peak 8	.065	.056	.032	.038	.208	1.069
+wide jet: ν 1	1.458	.165	.245	.194	1.798	1.114
+narrow jet: ν 16	.648	.320	.217	.596	.914	1.039
+20 gauges	.737	.370	.368	.485	.920	1.065
+120 gauges	.636	.122	.087	.143	.959	1.067
+no pressure changes	.785	.140	.142	.226	1.084	1.063
+
+The training mean’s U on square-root counts is a little above 1: its rates are the back-transformed mean of square roots, which sits below the mean count.
+
+What the tables say, with the success lines that were fixed before the final runs:
+
+The 80% rule follows the noise (line A1 held). On raw counts its median excess over the best kept count was +.376 at peak 2, +3.409 on dim gauges and +.045 on bright gauges. The square root helps it only a little (+.332 at the base setting).
+Rules that use the data twice (line A2 held): the shuffle line was within .05 of the best kept count (median excess) in 8 of 8 settings, held-out gauges in 6 of 8, factor analysis in 7 of 8. Runs within .05, setting by setting in the order of the table: shuffle line 16/20, 17/20, 14/20, 20/20, 19/20, 16/20, 18/20, 20/20; held-out gauges 20/20, 9/20, 20/20, 17/20, 15/20, 2/20, 20/20, 20/20.
+Smoothing alone against axes (line A3 held). Smoothing each gauge alone minus the best kept count: −.049 (95% t interval −.059 to −.039) with 20 gauges, +.119 (95% t interval +.110 to +.127) with 120. With few gauges there is little to borrow across gauges, and a slowly turning jet lets each gauge borrow across time instead; this reason was not tested by a separate run.
+Both together (line A4 failed). On square-root counts, the counts this line was set on, smoothing + PCA was below smoothing alone in 8 of 8 settings, but below the best kept count, interval excluding 0, in only 3 of 8 (base, dim gauges, 20 gauges); it was above it in 3 (bright gauges, narrow jet, 120 gauges) and level in 2 (wide jet, no pressure changes). Seen after the final runs, not a planned line: on raw counts smoothing + PCA was below the best kept count in 8 of 8 settings, partly because the best kept count is worse on raw counts. The two figures do not conflict: 3 of 8 is on square-root counts, 8 of 8 on raw counts.
+The library’s choice (seen after the final runs). On square-root counts Minka’s estimate was within .05 of the best kept count (median excess) in 5 of 8 settings (base, bright gauges, narrow jet, 120 gauges, no pressure changes) and not in dim gauges, wide jet, 20 gauges.
+6. What a flat picture keeps
+
+With the axes chosen, the next question is the curriculum’s: does a neat two-dimensional plot keep the relationship we care about? Here that relationship is the jet’s direction. Plot each bin at its first two scores, read the angle of the point round the centre, fit a rotation and a reflection on the training bins (a picture’s angle has no fixed zero or direction), and measure the error on later bins.
+
+On an even ring the flat picture is the vector sum [ours, derived]. Even ring, equal gauges, no pressure changes: the first two axes are the first cosine–sine pair, so a bin’s two scores are Σ(Ki − K̄)cos ξi and Σ(Ki − K̄)sin ξi (scaled alike), and the angle of the point is the angle of Σ Kieiξi, the vector sum of Neural Population Coding & Tuning Curves, up to a fixed rotation and reflection. With gauges at random places, of unequal sizes or under pressure, and with noisy counts, the two differ. At ν = 16 the first pair holds only .312 of the clean variance (the table of section 4), so it stands less clearly above the next pair.
+
+The drawing shows the identity for one bin. On the left, each gauge of an even ring that clicked in this bin gives a grey arrow pointing its way, as long as its count (the numbers beside the gauges); laid head to tail, the arrows end where the amber arrow, their sum, points. On the right, the same bin is the white dot in the picture of the first two axes, among the other bins coloured by the jet’s direction, and the dashed ray to it has the angle of the amber sum. Where the box’s conditions fail (random places, unequal sizes, pressure), the two angles part.
+
+Invented counts for one bin. On an even ring of equal gauges with no pressure, the bin’s point in the PC1–PC2 picture lies at the angle of the summed arrows, up to a fixed rotation and reflection (that is why the picture’s angle is fitted on training bins). With gauges at random places, of unequal sizes or under pressure, the first two axes are no longer the cosine–sine pair, and the two angles part.
+
+Our final runs place gauges at random directions with unequal sizes, so the two are printed side by side. Against them stands a neighbour map, Isomap, which places points so that distances along a graph of near neighbours are kept (t-SNE, UMAP & Manifold Learning, section 9, builds it). It needs a number of neighbours; we ran 5, 10 and 20 on smoothed counts and 10 on raw counts, each fitted on 2,000 training bins, in this world only [ours, 20 runs per setting, 60 gauges, peak 2, 6,000 seconds with the last 2,000 scored].
+
+Mean error of the jet direction read back, median over 20 runs, in degrees [ours]
+readout	ν 4, no pressure	ν 4, pressure SD 0.3	ν 16, no pressure	ν 16, pressure SD 0.3
+PC1-PC2, counts	10.3°	11.2°	35.2°	37.5°
+PC1-PC2, smoothed counts	6.5°	7.4°	15.5°	17.1°
+vector sum, counts	7.7°	8.5°	10.1°	10.8°
+vector sum, smoothed counts	5.3°	6.0°	6.1°	6.6°
+Isomap 10, counts	9.3°	10.9°	20.8°	24.1°
+Isomap 5, smoothed counts	5.5°	6.1°	7.1°	7.5°
+Isomap 10, smoothed counts	5.2°	5.7°	6.4°	7.6°
+Isomap 20, smoothed counts	5.0°	5.4°	6.1°	8.1°
+PC2-PC3, smoothed counts	46.1°	47.0°	47.3°	47.8°
+
+Line B3 held: narrowness 4 pressure 0.0: PC1-PC2 6.5, Isomap 10 5.2; narrowness 4 pressure 0.3: PC1-PC2 7.4, Isomap 10 5.7; narrowness 16 pressure 0.0: PC1-PC2 15.5, Isomap 10 6.4; narrowness 16 pressure 0.3: PC1-PC2 17.1, Isomap 10 7.6. Seen after the final runs, not a planned comparison: on smoothed counts the vector sum, which needs no picture, read the angle within one degree of the best Isomap or better at every setting (5.3°, 6.0°, 6.1°, 6.6°), and on raw counts far better than Isomap at ν = 16 (10.8° against 24.1°). That fits the statement box above: the vector sum reads the first pair directly, and with gauges spread round the whole ring it is the readout Neural Population Coding & Tuning Curves studies. Why the PC1–PC2 picture failed at ν = 16 where the vector sum did not was not tested by a separate run; the axes of a fitted PCA need not be the cosine–sine pair when the conditions of the box do not hold. A flat picture is for seeing the shape; for reading out the angle the vector sum did as well. The second and third axes (PC2–PC3) read the angle badly everywhere: the angle lives in the first pair, and choosing the wrong two axes of a correct analysis gives a wrong picture.
+
+Can the clicks give the intrinsic count directly? The two-nearest-neighbour estimate d̂int uses only distances. In the drawing, the white point on the curve has its nearest neighbour at distance r1 (amber) and its second nearest at r2 (blue dashed), here on the other side and about twice as far; for points spaced at random along a curve the ratio r2/r1 has a median of 2. In many dimensions, neighbours lie on every side and r2 is barely longer than r1.
+
+The neighbour ratio ρnn = r₂/r₁ tends to be large along a curve and close to 1 in many dimensions. For evenly spread points its median is 2 in one dimension and 21/d in d dimensions; the estimate turns the typical ratio into a count.
+
+Facco and colleagues introduce an estimator built on “only the distance of the first and the second nearest neighbor” [source]. For points spread evenly on a d-dimensional set, the neighbour ratio ρnn = r2/r1 has density d·ρnn−d−1 for ρnn ≥ 1, and its maximum-likelihood estimate from n points is
+
+d
+^
+int
+	​
+
+=
+∑
+k=1
+n
+	​
+
+lnρ
+nn,k
+	​
+
+n
+	​
+
+
+(natural logarithm; derived here; condition: locally even density and no noise). On 2,000 points per run [ours, ν = 4]: on the clean rates it read 0.99 without pressure and 2.02 with it, close to the true 1 and 2; without pressure, on the raw counts 19.62 (18.9 to 20.2 over runs) and on smoothed counts 3.83; with pressure SD 0.3, 19.18 and 3.49. Noise at the scale of the nearest-neighbour distance fills every direction, so an intrinsic count estimated from raw counts measures mostly the noise (line B2 held: narrowness 4 pressure 0.0: 20/20, counts min 18.9; narrowness 4 pressure 0.3: 20/20, counts min 18.5; narrowness 16 pressure 0.0: 20/20, counts min 15.8; narrowness 16 pressure 0.3: 20/20, counts min 15.4).
+
+7. Axes are not names
+
+It is tempting to name an axis after what it resembles: “PC1 is pressure”, “PC2 is the jet”. The lab of section 4 shows why that is unsafe: which pattern comes first depends on how much each cause varied in this recording. A small pressure change gave the jet the first two axes; a larger one put the pressure first. An axis is a direction of large variance in one recording, not a variable with a meaning. To claim that a direction follows a variable, change the variable and see the direction follow, and check that the claim survives another recording. Internally Generated States & Neural Correlates of Behavior owns the measured sources of shared signals (arousal, movement) and how to regress them out; this page owns only the geometry.
+
+8. Time in the picture, and the reversal test
+
+A picture of the scores is often drawn as a path, joining the bins in time order. Whether that path tells you anything PCA found is the subject of practice 3. A trial average over repeats of the same path draws a closed loop whenever the path repeats, whatever the code.
+
+A stronger test changes the path. Switch the gun to its part-circle setting: on the left of the drawing it sweeps forward (amber) from 60° to 300° and back (blue). If the gauges code the jet’s direction, a forward and a backward visit to the same direction must land on the same state, whatever the time since the sweep began: on the right, each forward visit (circle) and backward visit (square) to the same direction sit together on the curve of states.
+
+In our sweeps [ours, 20 runs, smoothed square-root counts of 60 gauges], the distance between forward and backward states matched by the same direction was a median 0.613 of the mean distance between two random bins, and matched by the same time since the sweep began, at different directions, 1.166. The world was built so that this must happen: the numbers show what the test looks like, not that it discovers anything. With real cells the test is a design choice: make the hidden variable return along another path. Rotations, flow fields and dynamical models of trajectories are the subject of Neural Population Dynamics & Latent-State Models.
+
+9. Structure with no shared cause
+
+Switch the jet off. Let every gauge’s nozzle clog and clear on its own: each gauge’s log rate takes an independent random walk, and nothing at all is shared. Now compute the axes [ours, 20 runs, square-root counts].
+
+The drawing shows four such gauges. The jet is off, so nothing reaches them together. Each salmon line is one gauge’s rate, rising and falling on its own as its nozzle clogs and clears; the ticks under it are its clicks, dense where its rate is high. No line follows another: any structure the axes find here comes from slow drift, not from a shared cause.
+
+Invented series, drawn for the idea: each gauge’s log rate takes its own random walk, so a gauge can be busy for a long stretch and then fall quiet, with no reason shared with any other gauge.
+
+The clean log rates put .488 to .712 of their variance on the first axis and needed only 2 to 3 axes for 80% (line C1 held: 20 of 20). This is a known property of random walks: in the limit of a long walk in many dimensions, the share of axis q tends to 6/(π2q2), about 60% on the first axis and 80% on the first two, and the walk drawn on two axes traces smooth Lissajous curves (Antognini and Sohl-Dickstein 2018 [source]). Our 60 gauges over 2,000 seconds are not that limit; the shares above are our own. The held-out gain, the share of held-out error removed by the best number of held-in axes on later bins, was .166 to .333 with no shared cause, against .360 to .498 for the rain gun.
+
+The test we planned for telling them apart was the shift test of Internally Generated States & Neural Correlates of Behavior, applied to every gauge at once: compute the same gain after sliding every gauge’s series by its own offset (the drawing of section 5), 19 times, and believe a shared cause only if the real gain beats all 19. The idea is that a drift survives the slide and alignment between gauges does not. The planned test did not separate them (line C2 failed). The rain gun beat all 19 slid copies in 20 of 20 runs and the gun with clogging in 20 of 20, but the clogging-only world, with no shared cause at all, beat them too in 13 of 20 runs (95% interval 0.41 to 0.85), where a fair comparison would do so about once in 20. A slide makes one jump where each series wraps round; reversing a random half of the gauges in time keeps each drift without a jump, and did not repair it: the clogging world beat all 9 reversed copies in 6 of 20 runs, where about 2 would be fair, and the gun in 19 of 20. Why the copies fall short with drifting gauges was not studied. Nor is this the shift test as that lesson ran it, where it held for random walks: there one series is slid against one other and the statistic is a single correlation; here every gauge is slid by its own offset and the statistic is the held-out gain over 60 gauges. Which of these lets drift through was not studied either. The shuffle line, which applies the same slide to the spectrum, kept exactly one axis in 20 of 20 clogging-only runs and four or five in every gun run (line C3 held): it, too, found one axis where nothing is shared.
+
+An observation made only after the final runs, from these runs alone and not a test that has been shown to work: the size of the margin differed. The gun’s gain (.360 to .498) stood far above its largest slid gain (at most .019), while the clogging gain (.166 to .333) lay inside the range of its own slid copies (their largest had a median of .221). What the page can say is narrower: a structure test needs a null whose drift matches the data’s, and copies made by sliding or reversing did not match it here. Practice 7 tries one more transform; another recording or another session is another way to look.
+
+In the lab, choose a world. On the left, the first bins on the first two axes, joined in time order from the amber dot; with counts this noisy the path is a tangle in every world, and the smooth curves of the clean walks are hidden under the clicks’ noise. On the right, the real held-out gain (amber diamond) beside the gains of the 19 slid copies (salmon crosses). The lab shows seed 2101, one of the 7 clogging runs in which the real gain did not beat every slid copy; in the other 13 it did.
+
+World
+clogging only
+rain gun
+gun + clogging
+
+gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts.
+
+10. The answer
+
+How many numbers does the field need? It depends on which count is meant. The hidden causes are two. The straight axes for the clean activity of one hidden angle are 2, 4 or 7 for 80% at a wide, medium or narrow jet, exactly. The axes worth keeping in the clicks, for rebuilding the rates, were a median of 7 at the base setting on square-root counts [ours]. The 80% rule kept 29 on raw counts and left .517 of the training mean’s error against a best of .145; on dim gauges it was worse than the mean (4.016), on bright gauges within .05 of the best (.084 against .040). The logger finds a good count from the clicks alone with the shuffle line, held-out gauges or factor analysis scored on held-out time; on raw counts held-out gauges overshoots more (.206 at the base setting). Smoothing each gauge alone is a strong rival: .198 against a best of .249 with 20 gauges, .199 against .081 with 120; on square-root counts, smoothing and then keeping axes beat smoothing alone in 8 of 8 settings but the best number of axes in only 3 of 8 (worse in 3, level in 2). A flat picture of the first two axes read the jet’s direction well at a medium jet (ν 4: 7.4° on smoothed counts with pressure) and poorly at a narrow jet (ν 16: 17.1°), where a neighbour map kept it (7.6°), and so did the vector sum without any picture (6.6°; the vector sum: seen after the final runs). And a steep spectrum is no evidence of a shared cause: independent drift made one, and our planned test, beating slid copies of the data, was fooled by drift in 13 of 20 runs. A structure test needs a null whose drift matches the data’s; ours did not.
+
+The page in one table
+question	answer	the numbers behind it
+How many dimensions?	Three different counts: hidden causes, straight axes, axes worth keeping.	hidden causes 2; straight axes for 80% 2, 4, 7 at ν 1, 4, 16 [ours, exact]; kept median 7 at the base setting [ours]
+Does the 80% rule choose well?	No: it follows the noise. Within .05 of the best on bright gauges, worse than the mean on dim ones (raw counts).	U against the true rate .517 vs best .145 at peak 2; 4.016 at peak 0.5; .084 vs .040 at peak 8 [ours]
+What chooses well from the clicks alone?	The shuffle line, held-out gauges and factor analysis on held-out time.	U against the true rate, base, square root: .151, .131, .133 vs best .131 [ours]
+Is a model across gauges needed at all?	Not with few gauges: smoothing each gauge alone wins there. On square-root counts, smoothing then axes beat smoothing alone everywhere, but the best number of axes only in some settings.	U against the true rate, 20 gauges: smoothing .198 vs best axes .249; 120 gauges: .199 vs .081; square-root counts: smoothing then axes below smoothing alone in 8 of 8, below the best axes in 3 of 8, worse in 3 [ours]
+Can held-out rebuilding error choose the count?	No: it never rises, so it always says keep everything.	never rose: 240 of 240 run-transforms [ours, derived]
+Does the flat picture keep the hidden angle?	It kept it at a medium jet (ν 4) and lost much of it at a narrow jet (ν 16). There a neighbour map kept it better, and the vector sum, with no picture, did as well (seen after the final runs).	smoothed, pressure SD 0.3: ν 4 PC1-PC2 7.4°; ν 16: PC1-PC2 17.1°, vector sum 6.6°, Isomap 10 7.6° [ours]
+Can the intrinsic count be read from raw counts?	No: noise fills every direction.	two-nearest-neighbour estimate, ν 4 with pressure: clean 2.02, counts 19.18, smoothed 3.49 [ours]
+Is a steep spectrum evidence of a shared cause?	No: independent drift makes one. Beating slid copies was not enough either: drift fooled that test. A null must match the data’s drift.	gain above all slid copies: gun 20/20, clogging only (no shared cause) 13/20 [ours]
+What this page did not show
+The field is a model: Poisson clicks, one smooth bump per gauge, a slow pressure that multiplies every gauge. Real neurons are not Poisson, their tuning is not one bump, and shared signals need not multiply.
+The best kept count was found against the true rate, which a recording never has. Other purposes (decoding a behaviour, compressing for a radio with a bit budget) can want a different count; we scored only the rebuilding of rates.
+Every split was in time within one recording. A claim about another day, another animal or another array needs splits of that kind (Cross-Validation & Hyperparameter Tuning).
+We analysed no recording. The neural examples (head direction, macaque visual cortex) are quoted from papers for what they did.
+Why slid and reversed copies fall short of drifting gauges, so that drift alone beats them, was not studied; nor was any other null (for example one fitted to each gauge’s drift).
+Shrink each axis was run once on trial seeds as a program check and not tuned. Its noise variance of 1/4 on square-root counts is too large for gauges that click less than about once per bin, where the true spread is smaller, so it keeps too few axes there.
+
+Deeper. Three branches for a second reading: why factor analysis, two repeats of the same path, and how real pipelines differ.
+
+Factor analysis. PCA treats all variance alike; factor analysis models each gauge as a few shared factors plus a private noise of its own size. Poisson noise is private and grows with the rate, so factor analysis separates it better on raw counts. Cunningham and Yu describe it as PCA “with the addition of an explicit noise model” that “preserves variance that is shared across neurons” [source]. Williamson and colleagues found that the shared dimensionality chosen this way rose with the number of neurons and the number of trials in their recordings [source], a reminder that a kept count describes a recording, not the brain.
+
+Two repeats of the same path. If the jet could take exactly the same path twice, the two recordings K(1) = S + E1 and K(2) = S + E2 would share the signal S and have independent noises. Then the covariance between the two repeats, E[(K(1) − μ)(K(2) − μ)T], equals the covariance of S: the noise drops out [ours, derived; condition: noises with mean zero, independent of each other and of S]. Projecting both repeats on axes fitted to one of them gives each axis’s signal variance with no noise floor, a fourth way to choose a count when repeats exist.
+
+How real pipelines differ. Demixed PCA looks for axes that follow chosen task variables; GPFA and sequential autoencoders smooth in time with a dynamical model (Neural Population Dynamics & Latent-State Models); Independent Component Analysis (ICA) and Non-Negative Matrix Factorization (NMF) change what a good axis is. For implants, decoders built on a few latent coordinates have been used to ask which new activity patterns a brain can learn (Plasticity, Sensory Systems & Motor Systems quotes one such study); a link’s bit budget is the subject of Wireless Neural Telemetry, Power Budgets and Thermal Constraints.
+
+End of the deeper branches.
+
+Run it yourself
+
+Everything runs with NumPy, SciPy and scikit-learn on one processor thread. The world and the rules, the four final programs and the judge:
+
+python
+field.py
+Copy
+Download
+python
+rules.py
+Copy
+Download
+python
+finals_a.py
+Copy
+Download
+python
+finals_b.py
+Copy
+Download
+python
+finals_c.py
+Copy
+Download
+python
+reversal.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+The final runs took 71.9 minutes of processor time (45.8 for experiment A, 14.5 for B, 11.6 for C). That passed the budget: 55 minutes were planned, 65 approved during the runs when the first estimate rose, and experiment A then cost nearly twice our estimate; all runs were already queued and were completed, and nothing was run after them. The success lines were fixed before the final seeds 2101 to 2120 were opened; raw counts ran on seeds 2101 to 2110 only, a cut fixed before the runs to keep within the time budget. judge.py prints every table of this page and then judges the lines. The README lists every file and judge.stdout.txt is the whole printout.
+
+Output
+judge.stdout.txt (the success lines)
+Copy
+Download
+Practice
+
+Tasks 1 to 3 need paper; tasks 4 to 8 need the programs above or a few lines of NumPy. Every task about gauges is about the model.
+
+1. Count a small spectrum
+
+Four axes have variances 4, 2, 1 and 1 (squared clicks per bin). Compute the participation ratio and the number of axes the 80% rule keeps. Then add a fifth axis of variance 0.5: which of the two changes?
+
+Hint
+
+PR divides the square of the sum by the sum of the squares. For the rule, add shares from the top until 0.8 is reached.
+
+Solution
+
+Sum 8, sum of squares 16 + 4 + 1 + 1 = 22, PR = 64/22 = 2.91. Shares 0.5, 0.75, 0.875: the 80% rule keeps 3. With the fifth axis: sum 8.5, sum of squares 22.25, PR = 72.25/22.25 = 3.25; shares 0.471, 0.706, 0.824, so the rule still keeps 3. PR moved by about a tenth while the rule did not move: PR responds smoothly to every axis, the rule only when a share crosses its threshold.
+
+2. A narrower jet by hand
+
+On an even ring with no pressure, the values of e−8In(8) for n = 1 to 10 are 0.1341, 0.1099, 0.0792, 0.0505, 0.0287, 0.0146, 0.0067, 0.0028, 0.0011 and 0.0004 (higher orders are below 0.0002). Using the statement box of section 4, find the share of the clean variance kept by the first four axes and the number of axes needed for 90%.
+
+Hint
+
+Each n gives two axes of equal variance, proportional to the square of its value. The total is the sum over all pairs.
+
+Solution
+
+Squares: 0.01799, 0.01208, 0.00627, 0.00255, 0.00082, 0.00021, 0.00005, 0.00001 (the rest are negligible); their sum is 0.03999, so the total over both axes of every pair is 0.07997. The first four axes are pairs 1 and 2: 2 × 0.03007/0.07997 = 0.752. Five axes add one axis of pair 3: 0.752 + 0.00627/0.07997 = 0.830; six axes: 2 × 0.03634/0.07997 = 0.909. So 90% needs 6 axes.
+
+3. Shuffle the rows
+
+You randomly reorder the bins (rows) of a population matrix before running PCA. Which of these change: the axes, the variances, the set of scores, the trajectory drawn through the scores in row order, the held-out-gauges score with contiguous blocks of rows? Why?
+
+Hint
+
+Which quantities depend on the covariance only, and which on the order of the rows?
+
+Solution
+
+The axes, the variances and the set of scores do not change: the centred covariance is a sum over rows, unchanged by their order, and each row keeps its own scores. The drawn trajectory changes completely: it was made by joining rows in time order, information PCA never used. The held-out score changes because the contiguous blocks now hold bins from all times, so the scored bins are no longer later than the fitting bins, and a slow drift can leak from one to the other.
+
+4. Plan the split for the claim
+
+An invented implant team records 96 channels in two sessions a day for 10 days. They want two claims: (a) a decoder built on qkept latent coordinates fitted on day 1 still works on day 10; (b) “these channels share a five-dimensional latent signal”. For each, say how you would split the data to choose qkept and to test the claim, and which rule of this page you would use.
+
+Hint
+
+The split should leave out what the claim is about.
+
+Solution
+
+(a) The claim is about days: fit the axes and the decoder on day 1 only, choose qkept inside day 1 by contiguous time folds (held-out channels or factor analysis), and test once on day 10, untouched; a choice made with day-10 data would leak the answer. (b) The claim is about shared structure: choose qkept by held-out channels or factor analysis on later blocks within each session, do not rely on beating copies in which every channel is slid in time (on this page drifting channels with nothing shared beat such copies in most runs): look at the structure after removing slow drift and check that it recurs in other sessions, and report the count per session and whether it is stable across days, since a count that grows with recording length or channel count describes the recording. The 80% rule for neither.
+
+5. The component that moved
+
+In session A of an invented recording, the first principal component follows the pupil. In session B, a day later and with the same cells, the first component follows running speed, and the direction that follows the pupil is now the third. A colleague concludes that “the arousal signal moved”. (a) Give an explanation that needs no change in the cells. (b) What would you compare between the sessions instead of component numbers? (c) Name one check that the pupil relation in session A is not chance.
+
+Hint
+
+What decides the order of the axes? And a direction can be carried from one session to another as a fixed set of weights over the same cells.
+
+Solution
+
+(a) Axes are ordered by variance in each recording. If the animal ran much more in session B, running took the largest share and pushed the pupil direction down the list, with the cells’ responses unchanged. (b) Compare directions, not ranks: take session A’s pupil-following direction (its weights over the cells), project session B’s activity on it and ask whether that projection still follows the pupil; or measure the angle between the two sessions’ pupil directions. (c) Two slow series correlate by chance, so test the pupil–component relation against copies of the pupil series shifted in time, and repeat in another session.
+
+6. Run the shuffle line yourself
+
+With field.py and rules.py, build a field with 40 gauges, narrowness 8, peak 1, seed 31 and 3,000 bins. Take square roots, use the first 2,000 bins and compute the shuffle line’s kept count. Repeat with peak 4. Report both counts. Does brighter mean more axes kept here?
+
+Hint
+
+F.make_field(np.random.default_rng(31), n_bins=3000, N=40, nu=8.0, peak=1.0), then R.pca_fit and R.q_shuffle with a generator of your own (our run used np.random.default_rng(1) for the slides).
+
+Solution
+
+We ran it: the shuffle line keeps 6 axes at peak 1 and also 6 at peak 4. Brighter gauges did not add an axis here, although they raise every jet axis further above the noise floor (the median of the last ten axis variances was 0.046 and 0.067). Six axes are the first three jet pairs; from the values of practice 2, the fourth pair holds about 6% of the clean variance at ν = 8, and in this run it did not beat its slid copies at either brightness. Why it fails at peak 4 too was not studied. The count is the number of axes that beat the slid copies in this recording, not the linear count of the clean ring.
+
+7. Difference the drift away
+
+In the clogging-only world, replace each gauge’s square-root counts by their change from one bin to the next before computing the share of the first axis and the held-out gain. Predict first, then run it with seed 2101 and check.
+
+Hint
+
+np.diff(Z, axis=0). A random walk’s steps are independent.
+
+Solution
+
+Prediction: the steps of independent random walks are independent across gauges and times, so the spectrum of the changes should be nearly flat and the held-out gain near zero. We ran it on seed 2101: on the square-root counts the first axis held 0.182 of the variance and the held-out gain was 0.206; on the bin-to-bin changes the first axis held 0.026 (a perfectly flat spectrum of 60 axes would give 0.017) and the gain was 0.000, with no kept axis helping. Differencing removes the drift and the false structure with it; it would also weaken slow real signals, such as the pressure in the rain gun.
+
+8. Prove the two-repeat identity
+
+Show the identity of the deeper branch: with K(1) = S + E1 and K(2) = S + E2, the noises having mean zero and being independent of each other and of S, the cross-covariance of the repeats is the covariance of S. Then say what changes when both repeats share a slow drift D (K(r) = S + D + Er).
+
+Hint
+
+Expand the product and take expectations term by term.
+
+Solution
+
+With S centred: E[(S + E1)(S + E2)T] = E[SST] + E[SE2T] + E[E1ST] + E[E1E2T]; the last three vanish by independence and zero means, leaving Cov(S). With a centred drift D shared by both repeats and independent of S, the cross-covariance becomes Cov(S) + Cov(D): the drift is counted as signal. The identity removes only noise that differs between repeats; anything common to both, drift included, survives.
+
+Further learning
+Cunningham and Yu (2014), Dimensionality reduction for large-scale neural recordings. A survey of the methods and of how to choose among them.
+Jazayeri and Ostojic (2021), Interpreting neural computations by examining intrinsic and embedding dimension of neural activity. Short, with the ring as its running example.
+Neuromatch Academy, Dimensionality reduction, tutorial 3. PCA on images, with the threshold rules this page questions.
+Not read by us (the publisher and the archive refused): Stringer and colleagues (2019), High-dimensional geometry of population responses in visual cortex, Nature 571:361. Nothing on this page is attributed to it.
+Technical references
+
+Read on 27 December 2026. Only quoted fragments of running text are printed; no number was taken from a table or figure of any paper.
+
+Cunningham, J. P. and Yu, B. M. (2014), Dimensionality reduction for large-scale neural recordings, Nature Neuroscience 17:1500–1509. The description of factor analysis, the Poisson-like noise and the advice on choosing a dimensionality.
+Jazayeri, M. and Ostojic, S. (2021), Interpreting neural computations by examining intrinsic and embedding dimension of neural activity, arXiv 2107.04084 (published in Current Opinion in Neurobiology; the preprint was read). The definitions, the 80% threshold and the account of Chaudhuri and colleagues’ head-direction ring.
+Williamson, R. C., Cowley, B. R., Litwin-Kumar, A., Doiron, B., Kohn, A., Smith, M. A. and Yu, B. M. (2016), Scaling properties of dimensionality reduction for neural populations and network models, PLOS Computational Biology 12:e1005141. The choice of factor count by cross-validated likelihood, and its growth with neurons and trials.
+Pei, F. and colleagues (2021), Neural Latents Benchmark ’21, arXiv 2109.04463. Section 3.2: co-smoothing and bits per spike.
+Antognini, J. M. and Sohl-Dickstein, J. (2018), PCA of high dimensional random walks with comparison to neural network training, arXiv 1806.08805. Equation 12 and the sentence after it; the Lissajous curves.
+Facco, E., d’Errico, M., Rodriguez, A. and Laio, A. (2017), Estimating the intrinsic dimension of datasets by a minimal neighborhood information, Scientific Reports 7:12140 (abstract read; the estimator is derived on this page).
+Named only, not read: Chaudhuri and colleagues (2019) on the head-direction ring, quoted through Jazayeri and Ostojic; Minka (2000) for the library’s automatic choice; Gao and colleagues (2017) on dimensionality and task complexity. Nothing on this page rests on them.
+Readiness and next study
+
+You can now draw a population as a cloud in a space of one axis per cell, say what a manifold is, and tell the intrinsic count, the linear count and the kept count apart. You can compute a participation ratio, derive why one hidden angle needs many straight axes, explain why held-out rebuilding error cannot choose a count, and choose one with the shuffle line, held-out gauges or factor analysis, keeping smoothing each gauge alone in view as the rival that wins with few gauges. You can say when a flat picture keeps a hidden angle, why an intrinsic count from raw counts measures noise, why an axis is not a name, and why a test for a shared cause needs a null with the data’s own drift. In our simulation the 80% rule left an unexplained share U against the true rate of .517 of the training mean’s error on raw counts at the base setting against a best of .145, the shuffle line .151 on square-root counts against .131, smoothing alone .198; smoothing then axes beat the best number of axes in only 3 of 8 settings on square-root counts, and slid copies of the data failed to unmask drift in 13 of 20 runs.
+
+In one line: say which count you mean, choose it with a check the noise cannot pass, and do not believe a shared structure until it survives a null whose drift matches the data’s; copies slid in time were not such a null here.
+
+Lessons that continue from here: Neural Population Dynamics & Latent-State Models for trajectories as dynamics; Movement, Speech & Sensory-State Decoding for reading behaviour from a few coordinates; t-SNE, UMAP & Manifold Learning for neighbour maps in depth. Before this: PCA & Dimensionality Reduction, Neural Population Coding & Tuning Curves and Neural Engineering: From Biological Questions to Engineered Systems.

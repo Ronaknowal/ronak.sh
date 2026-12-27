@@ -1,0 +1,1532 @@
+{
+ "S-steady": {
+  "theta": -59.21601690985534,
+  "I_rh": 6.75,
+  "knee": null,
+  "shunts": {
+   "0.7": {
+    "gc": 0.21,
+    "rules": {
+     "ignore the shunt": [
+      24.287867290324975,
+      0
+     ],
+     "divide the current": [
+      19.60639532250165,
+      0
+     ],
+     "divide the rate": [
+      21.712012564151888,
+      0
+     ],
+     "subtract at the mark": [
+      20.025278058885544,
+      0
+     ],
+     "subtract at the mean voltage": [
+      17.659174852019166,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      9.896926418963256,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      1.096665880585261,
+      4.505
+     ],
+     "divide_current": [
+      9.67474540143236,
+      1.67
+     ],
+     "divide_rate": [
+      21.56695923511481,
+      1.1400000000000001
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      6.738459250238858,
+      3.9087500000000004
+     ],
+     "divide_current": [
+      13.394137034647326,
+      1.55
+     ],
+     "divide_rate": [
+      20.693267657057753,
+      1.045
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 21.452380952380953,
+    "per_path": [
+     {
+      "shift": 1.096665880585261,
+      "divide the rate": 21.56695923511481
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.42,
+    "rules": {
+     "ignore the shunt": [
+      40.06205799605081,
+      0
+     ],
+     "divide the current": [
+      32.563698364501775,
+      0
+     ],
+     "divide the rate": [
+      31.23325678926578,
+      0
+     ],
+     "subtract at the mark": [
+      34.26672669250022,
+      0
+     ],
+     "subtract at the mean voltage": [
+      29.717066627741904,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      21.685581487348784,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      3.212665651916044,
+      9.970625
+     ],
+     "divide_current": [
+      15.234775194296793,
+      2.495
+     ],
+     "divide_rate": [
+      31.20255315373522,
+      1.3900000000000001
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      12.867957036921505,
+      8.314375
+     ],
+     "divide_current": [
+      23.131140683575637,
+      2.02
+     ],
+     "divide_rate": [
+      32.56216099998923,
+      1.16
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 23.739583333333336,
+    "per_path": [
+     {
+      "shift": 3.212665651916044,
+      "divide the rate": 31.20255315373522
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.84,
+    "rules": {
+     "ignore the shunt": [
+      67.66257370656997,
+      0
+     ],
+     "divide the current": [
+      54.64903602709743,
+      0
+     ],
+     "divide the rate": [
+      40.43125140779348,
+      0
+     ],
+     "subtract at the mark": [
+      60.87844333457682,
+      0
+     ],
+     "subtract at the mean voltage": [
+      52.469328086649234,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      53.23513687387117,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      7.9658323680199015,
+      21.961875000000003
+     ],
+     "divide_current": [
+      26.133413938367756,
+      4.0
+     ],
+     "divide_rate": [
+      34.893237905257074,
+      2.825
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": true,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      21.85524231497427,
+      16.76125
+     ],
+     "divide_current": [
+      34.44621393074328,
+      3.1550000000000002
+     ],
+     "divide_rate": [
+      43.898809246955885,
+      1.6400000000000001
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 26.14508928571429,
+    "per_path": [
+     {
+      "shift": 7.9658323680199015,
+      "divide the rate": 34.893237905257074
+     }
+    ]
+   }
+  }
+ },
+ "S-noise2": {
+  "theta": -59.21601690985534,
+  "I_rh": 6.75,
+  "knee": null,
+  "shunts": {
+   "0.7": {
+    "gc": 0.21,
+    "rules": {
+     "ignore the shunt": [
+      9.893284759539338,
+      0
+     ],
+     "divide the current": [
+      6.763183085305133,
+      0
+     ],
+     "divide the rate": [
+      8.022697718584894,
+      0
+     ],
+     "subtract at the mark": [
+      7.800838645323085,
+      0
+     ],
+     "subtract at the mean voltage": [
+      6.519157014809747,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      14.376400897922185,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      6.476445318769695,
+      2.98125
+     ],
+     "divide_current": [
+      6.120991649212067,
+      1.3
+     ],
+     "divide_rate": [
+      6.315897096175378,
+      1.1
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      4.769408429861436,
+      2.98125
+     ],
+     "divide_current": [
+      9.45102498312281,
+      1.28
+     ],
+     "divide_rate": [
+      12.550292819907362,
+      1.03
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 14.196428571428573,
+    "per_path": [
+     {
+      "shift": 6.701063235107006,
+      "divide the rate": 6.560378608976234
+     },
+     {
+      "shift": 6.373043970750947,
+      "divide the rate": 6.194658567333653
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.42,
+    "rules": {
+     "ignore the shunt": [
+      21.88022159902002,
+      0
+     ],
+     "divide the current": [
+      15.049251904484457,
+      0
+     ],
+     "divide the rate": [
+      13.901883979735278,
+      0
+     ],
+     "subtract at the mark": [
+      16.090919655693565,
+      0
+     ],
+     "subtract at the mean voltage": [
+      13.013617607849977,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      16.711377528165922,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      7.550363412125599,
+      7.983125
+     ],
+     "divide_current": [
+      12.521916999796566,
+      1.8
+     ],
+     "divide_rate": [
+      13.202145170238508,
+      1.27
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      8.43591071651538,
+      6.790625
+     ],
+     "divide_current": [
+      16.615208721405036,
+      1.7000000000000002
+     ],
+     "divide_rate": [
+      23.66096823966443,
+      1.125
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 19.007440476190478,
+    "per_path": [
+     {
+      "shift": 7.561292820245639,
+      "divide the rate": 13.463870311419324
+     },
+     {
+      "shift": 7.727730986313614,
+      "divide the rate": 13.045783626497311
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.84,
+    "rules": {
+     "ignore the shunt": [
+      49.29268807056704,
+      0
+     ],
+     "divide the current": [
+      35.148814440417375,
+      0
+     ],
+     "divide the rate": [
+      22.438717800005254,
+      0
+     ],
+     "subtract at the mark": [
+      38.91116205173383,
+      0
+     ],
+     "subtract at the mean voltage": [
+      29.041642900138676,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      25.23836506640379,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      8.747668026018676,
+      20.47125
+     ],
+     "divide_current": [
+      22.513480978594984,
+      4.0
+     ],
+     "divide_rate": [
+      19.72883311953786,
+      2.215
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": true,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      13.695975135149801,
+      14.475625
+     ],
+     "divide_current": [
+      24.09281325490737,
+      2.815
+     ],
+     "divide_rate": [
+      35.83522538252411,
+      1.54
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 24.370535714285715,
+    "per_path": [
+     {
+      "shift": 8.68213648199828,
+      "divide the rate": 19.78891532277863
+     },
+     {
+      "shift": 9.047868251487666,
+      "divide the rate": 19.74855236828317
+     }
+    ]
+   }
+  }
+ },
+ "S-noise4": {
+  "theta": -59.21601690985534,
+  "I_rh": 6.75,
+  "knee": null,
+  "shunts": {
+   "0.7": {
+    "gc": 0.21,
+    "rules": {
+     "ignore the shunt": [
+      6.32853436604576,
+      0
+     ],
+     "divide the current": [
+      4.832431211110495,
+      0
+     ],
+     "divide the rate": [
+      6.9665824889068695,
+      0
+     ],
+     "subtract at the mark": [
+      8.15261104082697,
+      0
+     ],
+     "subtract at the mean voltage": [
+      6.271561810896004,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      15.458591642046681,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      6.32853436604576,
+      0.0
+     ],
+     "divide_current": [
+      4.762854816440804,
+      1.22
+     ],
+     "divide_rate": [
+      2.1957130477340705,
+      1.08
+     ],
+     "at_list_end": {
+      "shift": true,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      3.7372773995398183,
+      2.3850000000000002
+     ],
+     "divide_current": [
+      7.1347101243201205,
+      1.15
+     ],
+     "divide_rate": [
+      8.279583852343983,
+      1.02
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 0.0,
+    "per_path": [
+     {
+      "shift": 6.2531381010746205,
+      "divide the rate": 2.1540739051417623
+     },
+     {
+      "shift": 6.4733695931013315,
+      "divide the rate": 2.430603370096024
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.42,
+    "rules": {
+     "ignore the shunt": [
+      13.686596241091744,
+      0
+     ],
+     "divide the current": [
+      7.733807978214848,
+      0
+     ],
+     "divide the rate": [
+      10.005764731778159,
+      0
+     ],
+     "subtract at the mark": [
+      11.946343356080742,
+      0
+     ],
+     "subtract at the mean voltage": [
+      9.068658460547658,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      19.896276173082125,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      11.84543687827678,
+      2.98125
+     ],
+     "divide_current": [
+      7.014681655466242,
+      1.57
+     ],
+     "divide_rate": [
+      4.595198952748166,
+      1.185
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      6.084939644518305,
+      5.697500000000001
+     ],
+     "divide_current": [
+      13.965752327617876,
+      1.45
+     ],
+     "divide_rate": [
+      17.432756136918652,
+      1.095
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 7.0982142857142865,
+    "per_path": [
+     {
+      "shift": 11.863275272219804,
+      "divide the rate": 4.596785958024277
+     },
+     {
+      "shift": 11.890083615303396,
+      "divide the rate": 4.752252579111867
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.84,
+    "rules": {
+     "ignore the shunt": [
+      31.35020046896741,
+      0
+     ],
+     "divide the current": [
+      18.912339532972474,
+      0
+     ],
+     "divide the rate": [
+      9.449583483228006,
+      0
+     ],
+     "subtract at the mark": [
+      22.94266889088473,
+      0
+     ],
+     "subtract at the mean voltage": [
+      15.65988139988054,
+      0
+     ],
+     "the I-V rule": null,
+     "LIF fitted": [
+      24.696968999814082,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      16.90495183674439,
+      11.494375
+     ],
+     "divide_current": [
+      12.964063629050985,
+      3.375
+     ],
+     "divide_rate": [
+      8.438778711667496,
+      1.58
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      9.16823733309306,
+      13.084375000000001
+     ],
+     "divide_current": [
+      23.19609043393415,
+      2.38
+     ],
+     "divide_rate": [
+      30.33243999049825,
+      1.44
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": null,
+    "implied_shift_per_gc_mV": 13.683779761904763,
+    "per_path": [
+     {
+      "shift": 16.831829421429273,
+      "divide the rate": 8.50035797200495
+     },
+     {
+      "shift": 17.043038017517198,
+      "divide the rate": 8.508273618666143
+     }
+    ]
+   }
+  }
+ },
+ "W-steady": {
+  "theta": -61.41962368107794,
+  "I_rh": 0.17500000000000002,
+  "knee": [
+   0.16008628758768406,
+   -59.96756490963473
+  ],
+  "shunts": {
+   "0.7": {
+    "gc": 0.06999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      14.58737203892289,
+      0
+     ],
+     "divide the current": [
+      28.555148033850642,
+      0
+     ],
+     "divide the rate": [
+      36.12848249544631,
+      0
+     ],
+     "subtract at the mark": [
+      6.347409782089792,
+      0
+     ],
+     "subtract at the mean voltage": [
+      16.476619581042172,
+      0
+     ],
+     "the I-V rule": [
+      3.8411892133408703,
+      0
+     ],
+     "LIF fitted": [
+      10.368863647156969,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      2.023429217960185,
+      0.29997916666666674
+     ],
+     "divide_current": [
+      9.141707401159566,
+      1.205
+     ],
+     "divide_rate": [
+      10.004478410495338,
+      1.135
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      8.097235240040128,
+      0.1437916666666667
+     ],
+     "divide_current": [
+      10.270679442927854,
+      1.035
+     ],
+     "divide_rate": [
+      10.411969345883447,
+      1.02
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.3646385370185029,
+    "implied_shift_per_gc_mV": 4.285416666666668,
+    "per_path": [
+     {
+      "shift": 2.023429217960185,
+      "divide the rate": 10.004478410495338
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.13999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      32.6981588265039,
+      0
+     ],
+     "divide the current": [
+      32.5263456161159,
+      0
+     ],
+     "divide the rate": [
+      38.71211530198585,
+      0
+     ],
+     "subtract at the mark": [
+      18.019225803502025,
+      0
+     ],
+     "subtract at the mean voltage": [
+      36.5104948429985,
+      0
+     ],
+     "the I-V rule": [
+      8.798419346831176,
+      0
+     ],
+     "LIF fitted": [
+      23.45498051824199,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      4.473529462916757,
+      0.7263958333333335
+     ],
+     "divide_current": [
+      17.552953118784423,
+      1.63
+     ],
+     "divide_rate": [
+      19.219376284814093,
+      1.425
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      14.83543546369986,
+      0.3495625000000001
+     ],
+     "divide_current": [
+      20.077762142031588,
+      1.165
+     ],
+     "divide_rate": [
+      20.715895864502595,
+      1.1
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.8571386016858882,
+    "implied_shift_per_gc_mV": 5.188541666666668,
+    "per_path": [
+     {
+      "shift": 4.473529462916757,
+      "divide the rate": 19.219376284814093
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.27999999999999997,
+    "rules": {
+     "ignore the shunt": [
+      73.77242283109841,
+      0
+     ],
+     "divide the current": [
+      19.53771418988634,
+      0
+     ],
+     "divide the rate": [
+      19.77394673579646,
+      0
+     ],
+     "subtract at the mark": [
+      53.10109117009109,
+      0
+     ],
+     "subtract at the mean voltage": [
+      53.775695224008,
+      0
+     ],
+     "the I-V rule": [
+      18.08509669827527,
+      0
+     ],
+     "LIF fitted": [
+      70.02632355291946,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      10.215622881145364,
+      1.9411875000000005
+     ],
+     "divide_current": [
+      21.652250011385778,
+      4.0
+     ],
+     "divide_rate": [
+      20.23908027481413,
+      4.0
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": true,
+      "divide_rate": true
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      26.85199902231632,
+      0.9991041666666669
+     ],
+     "divide_current": [
+      34.4391171168318,
+      1.795
+     ],
+     "divide_rate": [
+      35.82862235806239,
+      1.645
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 2.1255926101842006,
+    "implied_shift_per_gc_mV": 6.9328125000000025,
+    "per_path": [
+     {
+      "shift": 10.215622881145364,
+      "divide the rate": 20.23908027481413
+     }
+    ]
+   }
+  }
+ },
+ "W-noise2": {
+  "theta": -61.41962368107794,
+  "I_rh": 0.17500000000000002,
+  "knee": [
+   0.16008628758768406,
+   -59.96756490963473
+  ],
+  "shunts": {
+   "0.7": {
+    "gc": 0.06999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      13.36142873265347,
+      0
+     ],
+     "divide the current": [
+      27.559418041018464,
+      0
+     ],
+     "divide the rate": [
+      34.86931752069646,
+      0
+     ],
+     "subtract at the mark": [
+      5.302526147277502,
+      0
+     ],
+     "subtract at the mean voltage": [
+      15.349628178387222,
+      0
+     ],
+     "the I-V rule": [
+      3.644174303281719,
+      0
+     ],
+     "LIF fitted": [
+      9.461785409834789,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      1.1375375822630915,
+      0.29254166666666676
+     ],
+     "divide_current": [
+      7.921327520360198,
+      1.195
+     ],
+     "divide_rate": [
+      8.59065163508348,
+      1.135
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      4.893523098927005,
+      0.0991666666666667
+     ],
+     "divide_current": [
+      6.770438954928651,
+      1.025
+     ],
+     "divide_rate": [
+      6.813735978915728,
+      1.015
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.3646385370185029,
+    "implied_shift_per_gc_mV": 4.179166666666668,
+    "per_path": [
+     {
+      "shift": 1.3750157194772143,
+      "divide the rate": 8.546446238323936
+     },
+     {
+      "shift": 1.188552312245682,
+      "divide the rate": 8.669571924598884
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.13999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      30.936583880936535,
+      0
+     ],
+     "divide the current": [
+      30.722942780260524,
+      0
+     ],
+     "divide the rate": [
+      37.190374639644475,
+      0
+     ],
+     "subtract at the mark": [
+      16.50550277850995,
+      0
+     ],
+     "subtract at the mean voltage": [
+      32.21258554324673,
+      0
+     ],
+     "the I-V rule": [
+      7.877113587575777,
+      0
+     ],
+     "LIF fitted": [
+      20.088922689253767,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      2.96875090199029,
+      0.7090416666666668
+     ],
+     "divide_current": [
+      15.939225659715824,
+      1.605
+     ],
+     "divide_rate": [
+      17.496830407615455,
+      1.42
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      10.107291435389289,
+      0.32229166666666675
+     ],
+     "divide_current": [
+      15.552284430170431,
+      1.145
+     ],
+     "divide_rate": [
+      15.993165017918834,
+      1.09
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.8571386016858882,
+    "implied_shift_per_gc_mV": 5.064583333333335,
+    "per_path": [
+     {
+      "shift": 2.9484215903928295,
+      "divide the rate": 17.38258611155986
+     },
+     {
+      "shift": 3.216951637642627,
+      "divide the rate": 17.62922543507402
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.27999999999999997,
+    "rules": {
+     "ignore the shunt": [
+      70.58796718358668,
+      0
+     ],
+     "divide the current": [
+      16.876320712706026,
+      0
+     ],
+     "divide the rate": [
+      18.00247844302603,
+      0
+     ],
+     "subtract at the mark": [
+      50.14659366304075,
+      0
+     ],
+     "subtract at the mean voltage": [
+      42.131872697160006,
+      0
+     ],
+     "the I-V rule": [
+      14.51044311712146,
+      0
+     ],
+     "LIF fitted": [
+      52.65088428142129,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      6.177163778550644,
+      1.9015208333333338
+     ],
+     "divide_current": [
+      18.447129198617816,
+      4.0
+     ],
+     "divide_rate": [
+      18.282213293708907,
+      4.0
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": true,
+      "divide_rate": true
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      18.692163798123836,
+      0.9495208333333336
+     ],
+     "divide_current": [
+      28.36540251760542,
+      1.85
+     ],
+     "divide_rate": [
+      30.022026957908196,
+      1.5750000000000002
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 2.1255926101842006,
+    "implied_shift_per_gc_mV": 6.791145833333336,
+    "per_path": [
+     {
+      "shift": 6.1733635379986005,
+      "divide the rate": 18.261645669169475
+     },
+     {
+      "shift": 6.298929237894943,
+      "divide the rate": 18.317498685733593
+     }
+    ]
+   }
+  }
+ },
+ "W-noise4": {
+  "theta": -61.41962368107794,
+  "I_rh": 0.17500000000000002,
+  "knee": [
+   0.16008628758768406,
+   -59.96756490963473
+  ],
+  "shunts": {
+   "0.7": {
+    "gc": 0.06999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      12.197070079265698,
+      0
+     ],
+     "divide the current": [
+      27.52236157672835,
+      0
+     ],
+     "divide the rate": [
+      34.33193972831351,
+      0
+     ],
+     "subtract at the mark": [
+      4.516717808068889,
+      0
+     ],
+     "subtract at the mean voltage": [
+      14.512597285804425,
+      0
+     ],
+     "the I-V rule": [
+      4.257484073882417,
+      0
+     ],
+     "LIF fitted": [
+      9.213893494789993,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      1.557922033196598,
+      0.2801458333333334
+     ],
+     "divide_current": [
+      6.521332974142839,
+      1.185
+     ],
+     "divide_rate": [
+      6.918662564905558,
+      1.135
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      3.0009927871178466,
+      0.06941666666666668
+     ],
+     "divide_current": [
+      4.030704566456559,
+      1.015
+     ],
+     "divide_rate": [
+      4.065621404387402,
+      1.01
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.3646385370185029,
+    "implied_shift_per_gc_mV": 4.002083333333335,
+    "per_path": [
+     {
+      "shift": 1.8159714299401655,
+      "divide the rate": 6.8584083009979695
+     },
+     {
+      "shift": 1.9419847330745756,
+      "divide the rate": 7.135322961553181
+     }
+    ]
+   },
+   "1.4": {
+    "gc": 0.13999999999999999,
+    "rules": {
+     "ignore the shunt": [
+      28.848743473503312,
+      0
+     ],
+     "divide the current": [
+      30.64051493099739,
+      0
+     ],
+     "divide the rate": [
+      36.22360247958842,
+      0
+     ],
+     "subtract at the mark": [
+      13.783775373698392,
+      0
+     ],
+     "subtract at the mean voltage": [
+      28.88137133219115,
+      0
+     ],
+     "the I-V rule": [
+      7.936659721454748,
+      0
+     ],
+     "LIF fitted": [
+      18.749864197039066,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      2.173322883544065,
+      0.6817708333333335
+     ],
+     "divide_current": [
+      13.82210126247658,
+      1.57
+     ],
+     "divide_rate": [
+      14.76565988647583,
+      1.405
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      6.121809729318541,
+      0.26031250000000006
+     ],
+     "divide_current": [
+      10.903150765606055,
+      1.12
+     ],
+     "divide_rate": [
+      11.28692568793814,
+      1.08
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 0.8571386016858882,
+    "implied_shift_per_gc_mV": 4.869791666666669,
+    "per_path": [
+     {
+      "shift": 2.1725453072025096,
+      "divide the rate": 14.670006467834389
+     },
+     {
+      "shift": 2.6362710433396064,
+      "divide the rate": 14.92244024577579
+     }
+    ]
+   },
+   "2.8": {
+    "gc": 0.27999999999999997,
+    "rules": {
+     "ignore the shunt": [
+      67.26328520847785,
+      0
+     ],
+     "divide the current": [
+      16.338229844912956,
+      0
+     ],
+     "divide the rate": [
+      16.341495568193274,
+      0
+     ],
+     "subtract at the mark": [
+      45.938524935223064,
+      0
+     ],
+     "subtract at the mean voltage": [
+      33.34535662790211,
+      0
+     ],
+     "the I-V rule": [
+      12.760694546649669,
+      0
+     ],
+     "LIF fitted": [
+      40.506146970389956,
+      0
+     ]
+    },
+    "forms": {
+     "shift": [
+      2.9595595154027783,
+      1.832104166666667
+     ],
+     "divide_current": [
+      16.732868698327817,
+      4.0
+     ],
+     "divide_rate": [
+      15.947191134886188,
+      4.0
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": true,
+      "divide_rate": true
+     }
+    },
+    "lif_own_forms": {
+     "shift": [
+      10.746549322029765,
+      0.8528333333333336
+     ],
+     "divide_current": [
+      22.79720989437811,
+      1.74
+     ],
+     "divide_rate": [
+      23.959005544704265,
+      1.505
+     ],
+     "at_list_end": {
+      "shift": false,
+      "divide_current": false,
+      "divide_rate": false
+     }
+    },
+    "iv_shift": 2.1255926101842006,
+    "implied_shift_per_gc_mV": 6.543229166666669,
+    "per_path": [
+     {
+      "shift": 3.0983202027617307,
+      "divide the rate": 15.813340813540483
+     },
+     {
+      "shift": 3.302532654344574,
+      "divide the rate": 16.119351939344348
+     }
+    ]
+   }
+  }
+ },
+ "lines": {
+  "L1": false,
+  "L2": true,
+  "L3": false,
+  "L4": false,
+  "L5": true,
+  "L6": false,
+  "L7": true
+ },
+ "half_step": {
+  "S": {
+   "order_unchanged": [
+    true,
+    true,
+    true
+   ],
+   "max_error_change": 0.0,
+   "max_rate_change": 0.0,
+   "n_currents": 20
+  },
+  "W": {
+   "order_unchanged": [
+    true,
+    true,
+    true
+   ],
+   "max_error_change": 0.33032530175230335,
+   "max_rate_change": 0.3333333333333428,
+   "n_currents": 15
+  }
+ },
+ "lif_exact_gap": {
+  "S": 0.42645311635082805,
+  "W": 0.46197249811751817
+ },
+ "cpu_s_finals": 1094.84375
+}

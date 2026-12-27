@@ -1,0 +1,23 @@
+n comps 241
+lambda trunk/tip/basal um 1224.744871391589 724.5688373094719 866.0254037844387
+soma Rin MOhm 459.4504437624964
+soma       soma pk/pC   25.914  area/pC  457.607 (DC transfer 459.45)  local pk/pC    25.91
+trunk 300  soma pk/pC   14.241  area/pC  401.997 (DC transfer 403.83)  local pk/pC    25.39
+trunk end  soma pk/pC   11.349  area/pC  372.502 (DC transfer 374.33)  local pk/pC    35.36
+tip mid    soma pk/pC    9.125  area/pC  333.871 (DC transfer 335.69)  local pk/pC   123.08
+tip end    soma pk/pC    8.760  area/pC  321.779 (DC transfer 323.59)  local pk/pC   240.75
+
+conductance synapse, Ee = +65 mV above rest, tau .5 ms
+  soma     g   0.2 nS: soma area/q_lin 455.378 soma pk  0.456 mV local pk   0.46 mV
+  soma     g   1.0 nS: soma area/q_lin 446.632 soma pk  2.234 mV local pk   2.23 mV
+  soma     g   5.0 nS: soma area/q_lin 406.702 soma pk 10.161 mV local pk  10.16 mV
+  soma     g  20.0 nS: soma area/q_lin 299.167 soma pk 29.765 mV local pk  29.77 mV
+  tip end  g   0.2 nS: soma area/q_lin 306.259 soma pk  0.147 mV local pk   4.04 mV
+  tip end  g   1.0 nS: soma area/q_lin 256.113 soma pk  0.616 mV local pk  16.66 mV
+  tip end  g   5.0 nS: soma area/q_lin 139.639 soma pk  1.678 mV local pk  42.91 mV
+  tip end  g  20.0 nS: soma area/q_lin  53.385 soma pk  2.561 mV local pk  58.36 mV
+
+3/2 sum tips 1.1713240371477056 trunk 2.8284271247461903 d_eq 1.1111807363777395
+  soma: tree soma pk 0.1761 equiv-cyl (all input on one) 0.1761
+  tip end: tree soma pk 0.0595 equiv-cyl (all input on one) 0.0686
+cpu 41.015625

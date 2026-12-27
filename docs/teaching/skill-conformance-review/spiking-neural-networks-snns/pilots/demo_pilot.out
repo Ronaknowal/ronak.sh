@@ -1,0 +1,21 @@
+tau_s 2.0 ms, w 6.53 mV/ms per spike: [(0, 1, np.float64(20.3)), (1, 1, np.float64(20.6)), (2, 1, np.float64(20.0)), (4, 1, np.float64(20.1)), (8, 1, np.float64(20.2)), (16, 0, np.float64(16.8))]
+tau_s 5.0 ms, w 3.55 mV/ms per spike: [(0, 1, np.float64(20.3)), (1, 1, np.float64(20.2)), (2, 1, np.float64(20.2)), (4, 1, np.float64(20.2)), (8, 1, np.float64(20.1)), (16, 0, np.float64(19.7))]
+tau_s 20.0 ms, w 1.79 mV/ms per spike: [(0, 2, np.float64(20.1)), (1, 2, np.float64(20.1)), (2, 2, np.float64(20.0)), (4, 2, np.float64(20.0)), (8, 1, np.float64(20.0)), (16, 1, np.float64(20.1))]
+a 0.05 N 10 zero: rate 0.0000 vs ReLU 0.05
+a 0.05 N 10 subtract: rate 0.0000 vs ReLU 0.05
+a 0.05 N 100 zero: rate 0.0500 vs ReLU 0.05
+a 0.05 N 100 subtract: rate 0.0500 vs ReLU 0.05
+a 0.05 N 1000 zero: rate 0.0500 vs ReLU 0.05
+a 0.05 N 1000 subtract: rate 0.0500 vs ReLU 0.05
+a 0.3 N 10 zero: rate 0.2000 vs ReLU 0.3
+a 0.3 N 10 subtract: rate 0.2000 vs ReLU 0.3
+a 0.3 N 100 zero: rate 0.2500 vs ReLU 0.3
+a 0.3 N 100 subtract: rate 0.2900 vs ReLU 0.3
+a 0.3 N 1000 zero: rate 0.2500 vs ReLU 0.3
+a 0.3 N 1000 subtract: rate 0.2990 vs ReLU 0.3
+a 0.73 N 10 zero: rate 0.5000 vs ReLU 0.73
+a 0.73 N 10 subtract: rate 0.7000 vs ReLU 0.73
+a 0.73 N 100 zero: rate 0.5000 vs ReLU 0.73
+a 0.73 N 100 subtract: rate 0.7200 vs ReLU 0.73
+a 0.73 N 1000 zero: rate 0.5000 vs ReLU 0.73
+a 0.73 N 1000 subtract: rate 0.7290 vs ReLU 0.73

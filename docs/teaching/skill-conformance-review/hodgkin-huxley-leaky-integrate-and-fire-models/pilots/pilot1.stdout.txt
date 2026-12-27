@@ -1,0 +1,22 @@
+G: rest -63.054 mV, chord g 0.3049, slope g 0.1585 mS/cm2, tau 6.31 ms
+   1-ms pulse threshold 4.40 uA/cm2 (charge 4.40 nC/cm2), peak 18.60 mV, Na in 143.9 nC/cm2, C*dV 81.7, ratio 1.76, eff 56.8%
+   gc 0.00: onset I 0.5 f_onset 13 Hz; f at 10,20,30: 0 0 0
+   gc 0.15: onset I 1.5 f_onset 17 Hz; f at 10,20,30: 0 0 0
+   gc 0.30: onset I 2.5 f_onset 14 Hz; f at 10,20,30: 0 0 0
+   gc 0.60: onset I 6.5 f_onset 24 Hz; f at 10,20,30: 0 0 0
+   gc 1.20: onset I 0.0 f_onset 0 Hz; f at 10,20,30: 0 0 0
+S6: rest -65.000 mV, chord g 0.6773, slope g 1.1743 mS/cm2, tau 0.85 ms
+   1-ms pulse threshold 7.06 uA/cm2 (charge 7.06 nC/cm2), peak 35.51 mV, Na in 1361.3 nC/cm2, C*dV 100.5, ratio 13.54, eff 7.4%
+   gc 0.00: onset I 6.5 f_onset 55 Hz; f at 10,20,30: 68 86 99
+   gc 0.15: onset I 10.0 f_onset 59 Hz; f at 10,20,30: 59 82 96
+   gc 0.30: onset I 13.5 f_onset 60 Hz; f at 10,20,30: 0 78 92
+   gc 0.60: onset I 21.5 f_onset 66 Hz; f at 10,20,30: 0 0 83
+   gc 1.20: onset I 0.0 f_onset 0 Hz; f at 10,20,30: 0 0 0
+S18: rest -65.000 mV, chord g 0.6773, slope g 1.1743 mS/cm2, tau 0.85 ms
+   1-ms pulse threshold 8.98 uA/cm2 (charge 8.98 nC/cm2), peak 12.64 mV, Na in 384.7 nC/cm2, C*dV 77.6, ratio 4.95, eff 20.2%
+   gc 0.00: onset I 8.5 f_onset 169 Hz; f at 10,20,30: 188 254 295
+   gc 0.15: onset I 11.5 f_onset 175 Hz; f at 10,20,30: 0 243 287
+   gc 0.30: onset I 15.5 f_onset 191 Hz; f at 10,20,30: 0 229 277
+   gc 0.60: onset I 0.0 f_onset 0 Hz; f at 10,20,30: 0 0 0
+   gc 1.20: onset I 0.0 f_onset 0 Hz; f at 10,20,30: 0 0 0
+cpu s 26.2

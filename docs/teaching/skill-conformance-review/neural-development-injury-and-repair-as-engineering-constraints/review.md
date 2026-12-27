@@ -131,3 +131,57 @@ No regressions found.
 
 - Section 4, time constants: the graft's 45 days is attributed to the paper's results. The figure legend is now quoted as calling the time constants of the fall with the graft denervated and with the muscle denervated "the same (49 and 45 d)", without saying which number belongs to which condition, which is how the source puts it. Nothing else changed.
 - After the change: `rendered-page.txt` re-rendered at 1280/16 (opening state clean, 232 lab states without fault, no console error); check_claims.py 70 checks, 0 failed; npm run check:content passed; ledger-row-proposal.json re-hashed.
+
+## Diagrams added (27 December 2026)
+
+Owner's request for drawings of what the lesson explains (visual audit, section 12, and the rule "Draw everything the topic explains"). All new figures are in `RepairFigures.jsx` and keep the page's colours (amber regrowth, blue take-over, salmon the injury, neutral the nerve, the muscle and figures from papers); outlines are paths so labels can sit beside them under the page's layout check. Each has an accessible description, a caption that says what to notice and a walk-through or lead in `neurorepair.jsx`. No number, claim, source mark, link, result, practice or code output changed, and no new text speaks of treatment or patient outcome. The paragraph that opens section 5 was split after its first sentence to place the drawing.
+
+- **RaceFigure** (audit 12.1), section 4 after the paragraph on growth rates: motor neuron in the spinal cord, its axon to the injury, the growth cone advancing ("grows ~1–3 mm/day" [source]) into the far stump's empty tubes with debris, the distance d to the muscle, and a clock under the muscle ("muscle stops accepting"); "arrives on day t0 + d / v grow", "reconnects if still accepted". The caption names the 47-day window [choice] that the next paragraphs set.
+- **NervesFigure** (audit 12.2), section 5 after "In the brain and spinal cord the crew barely moves.": a limb nerve (axon regrowing down its tube, debris cleared efficiently) above the brain and spinal cord (cut axon ending in a bulb, debris lingering, the astrocyte scar across the path), with the review's three kinds of reason in its words: the neurons themselves; myelin: MAG, NOGO, OMgp; the astrocyte scar.
+- **LatencyFigure** (audit 12.3), section 6 after the list of readings, with a one-line lead: the shock 20 mm above the injury, the regrown stretch d at ψ·v, the record at the muscle, a normal and a regrown unit's responses with ΔL between them, ΔL = d/v × (1/ψ − 1) and the page's worked case (30 mm, 40 m/s, ψ 0.8: 0.19 ms) [ours].
+- **CountFigure** (audit 12.4, medium), section 6 after the routes lab's walk-through: a muscle of 24 fibres, six motor units of four before, three units of eight after take-over: fibres driven 24 then 24, motor units 6 then 3. Numbers chosen for the drawing; the caption gives the toy's 100 units and its 5-fold limit [choice].
+
+Checks: built with `build-one-lesson.mjs`; every new figure looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font (the growth cone was redrawn as a forward arrowhead after the first look, because the fan read as an arrow pointing back). `check_page.mjs` at 1280/16, 390/32, 768/32, 390/16, 768/16 and 1280/32: opening state clean, 232 lab states each with no new fault, no console errors. `check_claims.py` first failed its word check on one new sentence ("units" without "motor"); it now reads "Take-over makes motor units larger; only regrowth adds motor units back." After a rebuild, rendered-page.txt re-rendered at 1280/16 (clean) and `check_claims.py`: 70 checks, 0 failed. No practice answer in any new label, caption or walk-through.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Built alone with `build-one-lesson.mjs` (port 7762), page read in order. RaceFigure, NervesFigure, LatencyFigure and CountFigure looked at in screenshots at 390/32, 768/32 and 1280/16. `check_page.mjs` at those three sizes: opening state clean, 232 lab states with no new fault, no console errors. Freshly rendered 1280/16 text is identical to the folder's `rendered-page.txt`. `check_claims.py`: 70 checks, 0 failed (it reads the page source and the drawing folder, including the word checks). No new label speaks of patients, treatment or outcome. `git diff` of `neurorepair.jsx`: additions plus the split of the paragraph that opens section 5; no number, source mark, link, result, practice or program output changed.
+
+Checked as drawn:
+- NervesFigure: limb nerve against brain and spinal cord; the three reasons in the review's words.
+- LatencyFigure: ΔL = d/v × (1/ψ − 1). For 30 mm, 40 m/s, ψ 0.8: 0.75 ms × 0.25 = 0.1875 ms, printed as 0.19 ms [ours]. Only the regrown stretch differs.
+- CountFigure: 24 fibres driven before and after; motor units 6 → 3. Numbers declared chosen for the drawing; the toy's 100 units and 5-fold limit marked [choice].
+- RaceFigure: rate 1–3 mm/day [source], 47 days [choice].
+
+**Verdict: REQUIRED CHANGES**
+
+1. **RaceFigure, the acceptance clock.** The label "muscle stops accepting" contradicts the page's own model. a(t) = a∞ + (1 − a∞) e^(−t/τw) falls towards a floor and does not reach zero: a∞ is 13/99 for stump and muscle denervated together and 41/99 for a denervated graft. "Reconnects if still accepted" also reads as a yes/no gate, where the page has a chance a(t). Fix: label the clock "acceptance falls (to a floor)", and change the second line to "reconnects with chance a(arrival day)". Keep the screen-reader label ("runs down like a clock") consistent, for example by adding "towards a floor".
+
+Optional:
+- NervesFigure's "debris cleared efficiently" turns the review's comparison ("more efficiently than microglia in the CNS", which the page quotes) into an absolute. "Debris cleared faster" would match the source.
+- RaceFigure's motor neuron is an unlabelled circle in the spinal-cord box, while the walk-through names it. A "motor neuron" label would help.
+
+Still only in words (optional): section 2's development story ("growth again, with a worse map"), if the existing PruneFigure does not already cover it. Nothing else in the lesson's mechanics is left undrawn.
+
+## After the diagram review (27 December 2026, author)
+
+- **RaceFigure (required):** the clock label now reads "acceptance falls (to a floor)" and the last line "reconnects with chance a(arrival day)", matching the page's model, in which acceptance settles at 13/99 or 41/99 and never reaches zero. The description, the caption ("the muscle's acceptance, which falls while the axon travels, though not to zero") and the walk-through ("the lower the chance that the muscle accepts it, down to a floor but not to zero") match.
+- Optional, done: the motor neuron is labelled; NervesFigure says "debris cleared faster" in its label and description.
+
+Checks: rebuilt; RaceFigure and NervesFigure looked at in screenshots at 390, 768 and 1280 px with 16 and 32 px default font. `check_page.mjs` at 1280/16, 390/32 and 768/32: opening state clean, 232 lab states with no new fault, no console errors. rendered-page.txt re-rendered at 1280/16; `check_claims.py`: 70 checks, 0 failed.
+
+## Coherence fix from the module read (27 December 2026, author)
+
+Item 5 of the module coherence read: after "Whether that makes the fibre slower is not settled by what we could read." (section 4), the page now adds, as the item's fix gives it, "<a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a> bounds this in its model: with identical nodes, halving the spacing cost at most a factor √2 in speed, so short internodes alone cannot explain a loss larger than that.", with a `propagation` topic() constant for action-potential-propagation-and-myelinated-axon-conduction (the id is in the navigation). Item 4's "conducts by hops from node to node" in the same paragraph is kept unchanged, as the coordinator asked, since Propagation now carries the bridge sentence.
+
+Checks: rebuilt; `check_page.mjs` at 1280/16 and 390/32: opening state clean, 232 lab states with no new fault, no console errors. rendered-page.txt re-rendered at 1280/16 (it holds the new sentence); `check_claims.py`: 70 checks, 0 failed.
+
+## Diagram recheck (27 December 2026, reviewer)
+
+Scope: the changes in "After the diagram review" and the coherence sentence. Rebuilt alone (port 7762). RaceFigure and NervesFigure looked at at 390/32, 768/32 and 1280/16. `check_page.mjs` at the three sizes: opening state clean, 232 lab states with no new fault, no console errors. Fresh 1280/16 text is identical to the folder's `rendered-page.txt` and contains the new √2 sentence. `check_claims.py`: 70 checks, 0 failed.
+
+- RaceFigure (required): done. The figure now reads "acceptance falls (to a floor)" and "reconnects with chance a(arrival day)", which matches a(t) and its floors of 13/99 and 41/99. The caption and walk-through say "though not to zero". The motor neuron is labelled.
+- NervesFigure: now says "debris cleared faster", matching the review's comparison.
+- Coherence sentence: Action Potential Propagation does state the square-root ceiling (halving the spacing costs at most a factor √2 in speed), and the link target exists. The sentence fits the paragraph about the mutant's speed loss.
+
+No regressions found. **Verdict: ACCEPT.**

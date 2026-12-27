@@ -1,0 +1,11 @@
+seed 1 nudge 1e-06 mV: first differing spike (5 cells) [inf inf inf inf inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.465 vs 5.465
+seed 1 nudge 0.0001 mV: first differing spike (5 cells) [inf inf inf inf inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.465 vs 5.465
+seed 1 nudge 0.01 mV: first differing spike (5 cells) [inf inf inf 0.3 inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.465 vs 5.465
+seed 1 nudge 0.1 mV: first differing spike (5 cells) [inf inf inf 0.2 inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.465 vs 5.465
+seed 1 nudge 1 mV: first differing spike (5 cells) [58.4 13.1  inf  0.2  inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.465 vs 5.465
+seed 2 nudge 1e-06 mV: first differing spike (5 cells) [inf inf inf inf inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.434 vs 5.434
+seed 2 nudge 0.0001 mV: first differing spike (5 cells) [inf inf inf inf inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.434 vs 5.434
+seed 2 nudge 0.01 mV: first differing spike (5 cells) [inf 8.8 inf inf inf] ms; cell 3999 run: matched share 900-1000 ms 1.00, rate 5.434 vs 5.434
+seed 2 nudge 0.1 mV: first differing spike (5 cells) [ 7.4  8.6 49.8  inf  8.1] ms; cell 3999 run: matched share 900-1000 ms 0.00, rate 5.604 vs 5.434
+seed 2 nudge 1 mV: first differing spike (5 cells) [ 3.5  4.6 49.5  inf  6.7] ms; cell 3999 run: matched share 900-1000 ms 0.00, rate 5.538 vs 5.434
+cpu s 50.5

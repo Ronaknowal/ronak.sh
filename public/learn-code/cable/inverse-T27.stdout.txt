@@ -1,0 +1,5 @@
+unit responses, cpu 3.4 s
+T27 noise 0.0: cpu 7.6 s
+T27 noise 0.02: cpu 12.6 s
+T27 noise 0.05: cpu 17.5 s
+done, cpu 17.5 s

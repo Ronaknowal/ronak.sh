@@ -1,0 +1,94 @@
+{
+ "world": 3091,
+ "nets": [
+  {
+   "cfg": {
+    "tau_syn": 0.5,
+    "tau_m": 2.5,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.913,
+   "spikes_per_cell": 1.22071875
+  },
+  {
+   "cfg": {
+    "tau_syn": 0.5,
+    "tau_m": 2.5,
+    "lr": 0.03,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.905,
+   "spikes_per_cell": 1.257375
+  },
+  {
+   "cfg": {
+    "tau_syn": 1.0,
+    "tau_m": 5.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.911,
+   "spikes_per_cell": 0.68246875
+  },
+  {
+   "cfg": {
+    "tau_syn": 1.0,
+    "tau_m": 5.0,
+    "lr": 0.03,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.916,
+   "spikes_per_cell": 0.642875
+  },
+  {
+   "cfg": {
+    "tau_syn": 2.0,
+    "tau_m": 5.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.903,
+   "spikes_per_cell": 1.2614375
+  },
+  {
+   "cfg": {
+    "tau_syn": 2.0,
+    "tau_m": 5.0,
+    "lr": 0.03,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.907,
+   "spikes_per_cell": 1.15940625
+  },
+  {
+   "cfg": {
+    "tau_syn": 5.0,
+    "tau_m": 10.0,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.803,
+   "spikes_per_cell": 1.36475
+  },
+  {
+   "cfg": {
+    "tau_syn": 5.0,
+    "tau_m": 10.0,
+    "lr": 0.03,
+    "k_psi": 1.0,
+    "mode": "spike"
+   },
+   "acc": 0.819,
+   "spikes_per_cell": 0.74909375
+  }
+ ],
+ "cpu_s": 263.578125
+}

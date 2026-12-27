@@ -1,0 +1,66 @@
+
+=== seed 11: A, own noise, even ring, kappa 1, T 0.25 s (rms deg / share >45)
+N=8                                 brightest  31.91/0.147  vector sum  16.19/0.009  likelihood  16.18/0.009  posterior   16.18/0.009  fitted lin  16.20/0.009   CR sd 14.85
+N=16                                brightest  27.76/0.103  vector sum  10.74/0.000  likelihood  10.72/0.000  posterior   10.72/0.000  fitted lin  10.77/0.000   CR sd 10.50
+N=32                                brightest  25.10/0.074  vector sum   7.57/0.000  likelihood   7.56/0.000  posterior    7.56/0.000  fitted lin   7.60/0.000   CR sd 7.42
+N=64                                brightest  23.61/0.055  vector sum   5.32/0.000  likelihood   5.31/0.000  posterior    5.31/0.000  fitted lin   5.35/0.000   CR sd 5.25
+N=128                               brightest  22.18/0.043  vector sum   3.74/0.000  likelihood   3.74/0.000  posterior    3.73/0.000  fitted lin   3.78/0.000   CR sd 3.71
+
+=== seed 11: B, uneven ring (density 1+0.8cos), own noise, N 32: signed bias by lantern direction
+  vector sum   bias at -135..180:  +62.4  +38.6  +18.4   +0.0  -18.6  -38.6  -62.3   +5.0   rms 52.75
+  likelihood   bias at -135..180:   -0.0   -0.2   -0.1   +0.0   -0.2   +0.2   +0.2   -0.1   rms 7.58
+  fitted line  bias at -135..180:   -1.6   -2.7   -1.7   +0.3   +1.6   +3.1   +2.7   +0.5   rms 8.04
+  brightest    bias at -135..180:  +14.8   +7.3   +3.1   +0.3   -3.8   -7.9  -13.6   -0.7   rms 28.54
+  even ring, vector sum bias:   -0.0   +0.4   +0.2   -0.1   +0.1   -0.1   -0.2   -0.1
+
+=== seed 11: C, width (kappa) at N 16 and N 64, own noise: likelihood rms, share>45, CR sd
+  N 16 T 0.05: k0.5:47.0/0.265/37.6  k1:27.8/0.090/23.5  k2:19.7/0.028/16.9  k4:18.2/0.016/13.4  k8:24.8/0.038/11.0  k16:36.1/0.086/9.2  k32:49.4/0.168/7.7  k64:62.5/0.277/6.4
+  N 16 T 0.25: k0.5:18.0/0.018/16.8  k1:10.6/0.001/10.5  k2:7.6/0.000/7.5  k4:6.2/0.000/6.0  k8:5.0/0.000/4.9  k16:4.5/0.000/4.1  k32:6.2/0.001/3.4  k64:16.6/0.016/2.9
+  N 64 T 0.05: k0.5:20.6/0.032/18.8  k1:12.1/0.000/11.7  k2:8.6/0.000/8.4  k4:7.0/0.000/6.7  k8:5.8/0.000/5.5  k16:6.0/0.001/4.6  k32:6.8/0.002/3.8  k64:17.8/0.020/3.2
+  N 64 T 0.25: k0.5:8.5/0.000/8.4  k1:5.2/0.000/5.2  k2:3.8/0.000/3.8  k4:3.0/0.000/3.0  k8:2.5/0.000/2.5  k16:2.1/0.000/2.1  k32:1.8/0.000/1.7  k64:1.5/0.000/1.4
+
+=== seed 11: D, noise kinds, even ring: rms/share>45 and mean pairwise correlation at a fixed direction
+own N=16                            brightest  27.26/0.099  vector sum  10.39/0.000  likelihood  10.37/0.000  posterior   10.37/0.000  fitted lin  10.40/0.000   mean corr -0.001
+own N=64                            brightest  23.39/0.050  vector sum   5.29/0.000  likelihood   5.28/0.000  posterior    5.28/0.000  fitted lin   5.31/0.000   mean corr -0.000
+own N=256                           brightest  20.73/0.029  vector sum   2.59/0.000  likelihood   2.59/0.000  posterior    2.59/0.000  fitted lin   2.64/0.000   mean corr +0.000
+mist N=16                           brightest  28.09/0.107  vector sum  11.11/0.001  likelihood  11.10/0.001  posterior   11.10/0.001  fitted lin  11.18/0.001   mean corr +0.289
+mist N=64                           brightest  23.71/0.060  vector sum   5.58/0.000  likelihood   5.57/0.000  posterior    5.58/0.000  fitted lin   5.75/0.000   mean corr +0.285
+mist N=256                          brightest  20.77/0.026  vector sum   2.78/0.000  likelihood   2.78/0.000  posterior    2.78/0.000  fitted lin   3.65/0.000   mean corr +0.293
+sway N=16                           brightest  28.57/0.116  vector sum  11.14/0.000  likelihood  11.13/0.000  posterior   11.12/0.000  fitted lin  11.16/0.000   mean corr -0.001
+sway N=64                           brightest  23.37/0.055  vector sum   6.07/0.000  likelihood   6.07/0.000  posterior    6.06/0.000  fitted lin   6.09/0.000   mean corr +0.000
+sway N=256                          brightest  21.12/0.035  vector sum   3.94/0.000  likelihood   3.94/0.000  posterior    3.94/0.000  fitted lin   4.00/0.000   mean corr -0.000
+  sway sd 3 deg: floor for any readout = 3 deg rms
+
+=== seed 12: A, own noise, even ring, kappa 1, T 0.25 s (rms deg / share >45)
+N=8                                 brightest  31.18/0.142  vector sum  15.70/0.006  likelihood  15.65/0.006  posterior   15.67/0.006  fitted lin  15.70/0.006   CR sd 14.85
+N=16                                brightest  27.98/0.106  vector sum  10.88/0.000  likelihood  10.86/0.000  posterior   10.86/0.000  fitted lin  10.88/0.000   CR sd 10.50
+N=32                                brightest  25.76/0.077  vector sum   7.53/0.000  likelihood   7.52/0.000  posterior    7.52/0.000  fitted lin   7.55/0.000   CR sd 7.42
+N=64                                brightest  23.65/0.053  vector sum   5.34/0.000  likelihood   5.33/0.000  posterior    5.33/0.000  fitted lin   5.37/0.000   CR sd 5.25
+N=128                               brightest  21.83/0.040  vector sum   3.79/0.000  likelihood   3.78/0.000  posterior    3.78/0.000  fitted lin   3.82/0.000   CR sd 3.71
+
+=== seed 12: B, uneven ring (density 1+0.8cos), own noise, N 32: signed bias by lantern direction
+  vector sum   bias at -135..180:  +62.1  +38.6  +18.5   +0.0  -18.5  -38.7  -62.1   +9.6   rms 52.27
+  likelihood   bias at -135..180:   -0.4   -0.2   +0.2   +0.0   +0.2   -0.2   -0.0   +0.2   rms 7.59
+  fitted line  bias at -135..180:   -2.4   -2.9   -1.5   +0.4   +2.2   +2.4   +1.6   -0.1   rms 8.00
+  brightest    bias at -135..180:  +14.1   +7.1   +3.0   +0.7   -3.5   -8.3  -13.0   +0.2   rms 28.21
+  even ring, vector sum bias:   -0.2   +0.2   -0.4   +0.4   -0.0   +0.0   +0.0   +0.1
+
+=== seed 12: C, width (kappa) at N 16 and N 64, own noise: likelihood rms, share>45, CR sd
+  N 16 T 0.05: k0.5:46.6/0.256/37.6  k1:27.8/0.093/23.5  k2:20.3/0.027/16.9  k4:17.8/0.018/13.4  k8:25.0/0.036/11.0  k16:36.7/0.086/9.2  k32:51.2/0.176/7.7  k64:62.0/0.266/6.4
+  N 16 T 0.25: k0.5:17.8/0.018/16.8  k1:10.9/0.000/10.5  k2:7.6/0.000/7.5  k4:6.1/0.000/6.0  k8:5.0/0.000/4.9  k16:4.3/0.000/4.1  k32:5.4/0.001/3.4  k64:15.0/0.016/2.9
+  N 64 T 0.05: k0.5:20.3/0.032/18.8  k1:12.4/0.001/11.7  k2:8.6/0.000/8.4  k4:6.8/0.000/6.7  k8:5.9/0.000/5.5  k16:5.7/0.001/4.6  k32:10.4/0.006/3.8  k64:19.2/0.021/3.2
+  N 64 T 0.25: k0.5:8.3/0.000/8.4  k1:5.3/0.000/5.2  k2:3.8/0.000/3.8  k4:3.0/0.000/3.0  k8:2.5/0.000/2.5  k16:2.1/0.000/2.1  k32:1.8/0.000/1.7  k64:1.5/0.000/1.4
+
+=== seed 12: D, noise kinds, even ring: rms/share>45 and mean pairwise correlation at a fixed direction
+own N=16                            brightest  28.23/0.104  vector sum  10.88/0.000  likelihood  10.86/0.000  posterior   10.86/0.000  fitted lin  10.87/0.000   mean corr -0.001
+own N=64                            brightest  23.75/0.054  vector sum   5.26/0.000  likelihood   5.26/0.000  posterior    5.26/0.000  fitted lin   5.28/0.000   mean corr +0.000
+own N=256                           brightest  20.70/0.030  vector sum   2.63/0.000  likelihood   2.64/0.000  posterior    2.63/0.000  fitted lin   2.66/0.000   mean corr +0.000
+mist N=16                           brightest  28.59/0.112  vector sum  11.25/0.001  likelihood  11.24/0.001  posterior   11.24/0.001  fitted lin  11.31/0.001   mean corr +0.290
+mist N=64                           brightest  23.54/0.054  vector sum   5.67/0.000  likelihood   5.65/0.000  posterior    5.65/0.000  fitted lin   5.89/0.000   mean corr +0.290
+mist N=256                          brightest  21.06/0.035  vector sum   2.74/0.000  likelihood   2.75/0.000  posterior    2.74/0.000  fitted lin   3.76/0.000   mean corr +0.290
+sway N=16                           brightest  28.26/0.108  vector sum  11.18/0.000  likelihood  11.16/0.000  posterior   11.16/0.000  fitted lin  11.19/0.000   mean corr -0.002
+sway N=64                           brightest  23.34/0.052  vector sum   6.09/0.000  likelihood   6.10/0.000  posterior    6.09/0.000  fitted lin   6.10/0.000   mean corr -0.000
+sway N=256                          brightest  20.66/0.026  vector sum   3.95/0.000  likelihood   3.95/0.000  posterior    3.94/0.000  fitted lin   4.00/0.000   mean corr -0.000
+  sway sd 3 deg: floor for any readout = 3 deg rms
+
+processor s 9.5

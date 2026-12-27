@@ -1,0 +1,22 @@
+== 1. fit a lag at noise 3.0 mV, 14 -> 18 mV and back (3 seeds)
+steady up 0.72 -> 11.88 Hz; fitted tau 11.0 ms (rms 1.220); no lag 3.106; tau_m 1.823
+down with the fitted tau: rms 1.436; no lag 1.406; tau_m 2.478
+largest miss of the prediction in the first 100 ms: -5.12 Hz at 5 ms after the step
+== 2. dV_IE 0.7, mu_ext_E 21: three dV_EE
+dV_EE 0.2: model R (4.48, 11.05) Hz, trace -587.1/s, det 216923/s^2, Gamma_E 0.456, ring; model dR_I +0.575 Hz | network rates (4.22, 8.04), dR_I +0.380 Hz
+dV_EE 0.4: model R (6.47, 12.86) Hz, trace -390.4/s, det 174929/s^2, Gamma_E 1.116, ring; model dR_I -0.024 Hz | network rates (6.43, 9.69), dR_I -0.280 Hz
+dV_EE 0.5: model R (8.56, 14.75) Hz, trace -255.3/s, det 146841/s^2, Gamma_E 1.585, ring; model dR_I -0.708 Hz | network rates (8.84, 11.68), dR_I -1.090 Hz
+== 3. by hand
+J (per ms) [[0.15000000000000002, -0.45], [0.2, -0.35]] trace -0.19999999999999996 det 0.03749999999999999 tr^2-4det -0.10999999999999999 ring eig [-0.1+0.16583124j -0.1-0.16583124j]
+dR_I sign = sign(1 - Gamma_E) = -1.0
+== 4. hold for five seconds
+tau_eff 666.67 ms, half-life 462.1 ms; for 90 % after 5000 ms: 1 - Gamma_E <= 4.214e-04
+== 5. balance network x16 with mu_ext_I 30
+mu ratio 1.0666666666666667 w_EI/w_II 1.25 w_EE/w_IE 0.8
+weights-only rates [-6.111, 5.556]
+network rates [np.float64(0.238), np.float64(5.28)]
+== 7. ring: 3 % unevenness, noise 0.05; halve unevenness, or noise off (20 seeds)
+unevenness 0.03 noise 0.05: median |drift| 12.97 deg, largest 80.3
+unevenness 0.015 noise 0.05: median |drift| 1.41 deg, largest 57.7
+unevenness 0.03 noise 0.0: median |drift| 2.57 deg, largest 58.2
+processor s 63.8 (all tasks, first run); task 1 rerun with new settings 10.5

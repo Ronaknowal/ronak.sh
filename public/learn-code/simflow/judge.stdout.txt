@@ -1,0 +1,49 @@
+L1: PASSED - exact-tick and rk4-tick: largest relative difference over 150 currents and 8 steps 0.00e+00 (line: 1e-9)
+L2: PASSED - exact-inside against the formula: largest relative error 5.65e-14 (line: 1e-6)
+L3: PASSED - derivation check: exact-tick errors inside (-dt R/(1 + dt R), 0] at every step that divides 5 ms
+L4: PASSED - 1 ms against 0.5 ms: the halving check passed 25 of 89 currents whose error exceeds 1 % (28.1 %, 95 % interval 19.8 to 38.2 %); identical rates at 50.7 % of all 150 currents (line: at least 20 %)
+    printed: at 0.1 ms against 0.05 ms it passed 0 of 1 such currents
+    printed: at 0.2 ms against 0.1 ms it passed 0 of 14 such currents
+    euler-interp 1.0 against 0.5 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.5 against 0.3 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.3 against 0.2 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.2 against 0.1 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.1 against 0.05 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.05 against 0.025 ms: estimate within 10 % of the true error at 100.0 % of currents
+    euler-interp 0.025 against 0.01 ms: estimate within 10 % of the true error at 100.0 % of currents
+L5: PASSED - euler-interp: the lowest share over all step pairs is 100.0 % (line: at least 95 %)
+    exact-tick 1.0 against 0.5 ms over all currents: mean true error -1.1956 Hz, mean estimate -1.1415 Hz (ratio 0.955)
+    exact-tick 0.1 against 0.05 ms over all currents: mean true error -0.1155 Hz, mean estimate -0.1166 Hz (ratio 1.010)
+L6: PASSED - the halving estimate of the mean error is within 15 % of the true mean at 1 ms and at 0.1 ms
+    printed: euler-tick at 0.1 ms: median |error| 0.141 %, worst 0.845 %, mean +0.003 %
+    printed: euler-tick at 1.0 ms: median |error| 1.514 %, worst 7.564 %, mean +0.082 %
+    printed: exact-tick at 0.1 ms: median |error| 0.115 %, worst 1.035 %, mean -0.190 %
+    printed: exact-tick at 1.0 ms: median |error| 1.232 %, worst 9.094 %, mean -1.921 %
+    printed: euler-interp at 0.1 ms: median |error| 0.216 %, worst 0.237 %, mean +0.200 %
+    printed: euler-interp at 1.0 ms: median |error| 2.200 %, worst 2.434 %, mean +2.020 %
+    printed: exact-inside at 0.1 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %
+    printed: exact-inside at 1.0 ms: median |error| 0.000 %, worst 0.000 %, mean -0.000 %
+L7: PASSED - 20 seeds: mean rate at 0.025 ms 5.5881 Hz, SD over seeds 0.1923 Hz; paired difference 1 ms - 0.025 ms +0.0110 Hz, 95 % t interval -0.0309 to +0.0529 Hz (not settled)
+    printed: exact|0.05 - exact|0.025: +0.0076 Hz, 95 % t interval -0.0406 to +0.0558
+    printed: exact|0.1 - exact|0.025: +0.0095 Hz, 95 % t interval -0.0443 to +0.0633
+    printed: exact|0.2 - exact|0.025: +0.0204 Hz, 95 % t interval -0.0286 to +0.0695
+    printed: exact|0.5 - exact|0.025: +0.0018 Hz, 95 % t interval -0.0453 to +0.0488
+    printed: euler|0.1 - exact|0.025: +0.0245 Hz, 95 % t interval -0.0226 to +0.0716
+    printed: euler|1.0 - exact|0.025: +0.1553 Hz, 95 % t interval +0.0994 to +0.2111
+    printed: exact|0.025: mean CV 0.5046, mean wobble 1.7766 Hz
+    printed: exact|1.0: mean CV 0.5008, mean wobble 1.7732 Hz
+    printed: euler|1.0: mean CV 0.5050, mean wobble 1.9001 Hz
+    printed: the tick rule at the measured rate predicts at most 0.556 % (0.0311 Hz) at 1 ms for a cell firing steadily at that rate
+L8: PASSED - a 1e-6 mV nudge left the list identical in 20 of 20 seeds; a 1 mV nudge changed a spike in 13 of 20, and in those the matched share in 900-1000 ms was at most 0.002 (line: below 0.05)
+L9: PASSED - 0.1 against 0.05 ms: the largest matched share in any 100 ms window after 200 ms, over 20 seeds, 0.0037 (line: below 0.05)
+    printed: 20 reruns of seed 1101 with 1 mV on one cell: 8 changed the list; SD of the rate over the 20 reruns 0.0397 Hz, against 0.1923 Hz over seeds
+    30 cells, 10 seeds: RMSE median rate read-out 0.0416, inside 1 ms 0.0415, tick 1 ms 0.0786, tick 0.1 ms 0.0445, repaired 0.0455; inside/read-out worst 0.0021; tick/inside 1.35 to 2.57; repaired/inside - 1 -0.100 to +0.282
+    100 cells, 10 seeds: RMSE median rate read-out 0.0172, inside 1 ms 0.0172, tick 1 ms 0.0596, tick 0.1 ms 0.0211, repaired 0.0163; inside/read-out worst 0.0024; tick/inside 2.79 to 4.20; repaired/inside - 1 -0.157 to +0.091
+    300 cells, 10 seeds: RMSE median rate read-out 0.0102, inside 1 ms 0.0102, tick 1 ms 0.0564, tick 0.1 ms 0.0139, repaired 0.0092; inside/read-out worst 0.0021; tick/inside 3.85 to 6.03; repaired/inside - 1 -0.247 to +0.023
+    1000 cells, 10 seeds: RMSE median rate read-out 0.0081, inside 1 ms 0.0081, tick 1 ms 0.0546, tick 0.1 ms 0.0118, repaired 0.0052; inside/read-out worst 0.0025; tick/inside 6.33 to 7.34; repaired/inside - 1 -0.445 to -0.303
+    always guessing the average: 0.3128
+L10: PASSED - inside 1 ms within 5 % of the rate read-out at every size and seed
+L11: PASSED - tick 1 ms at least twice inside 1 ms at 100 cells and more, every seed
+L12: FAILED - repaired weights within 20 % of inside 1 ms (either direction) at every size and seed
+
+11 of 12 lines passed: L12 failed

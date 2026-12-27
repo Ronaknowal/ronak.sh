@@ -173,3 +173,93 @@ The ladder lab's shortest catch (20 mm, 63.9 ms) against the longest three timed
 - **Not rechecked:** 768/32 and 1280/16 in this round. The author reports 1280/16 clean with 111 lab states.
 
 **Told, not blocking:** the author's record says checker development took about 5 processor minutes outside `small.sh`, against the 1 minute given.
+
+## Diagrams added (27 December 2026)
+
+Owner's request: draw the objects the lesson explains, and let the prose walk through each drawing. All new drawings are in `NanatFigures.jsx`, original SVG on the lesson's own primitives and ink meanings (amber: a leg a source timed; dashed warn: not timed by any source used here; blue: read at one site). Every number in them is read from `neuroanat-ladder.js` or `neuroanat-results.js`; captions carry the [source]/[choice]/[ours] marks and the anatomy says "schematic, not to scale".
+
+- **CatchFigure** (`nanat-catch`), §1 before the ruler-clock figure (audit item 4): a ruler held with its zero at the fingers, then let go and caught; the fall d, the catch at the example 175 mm, and d = ½·g·t² giving 188.9 ms.
+- **RouteFigure** (`nanat-route`), §2 after the paragraph that defines station, leg and ladder (audit item 1): schematic head, cord, arm and hand; brain and cord shaded as the central nervous system; the way in from the fingertip through the brachial plexus and roots, up the cord and lower brain to the sensory cortex, with its three arrival times as clock marks; the way out from the motor cortex down the cord and out at the roots to a hand muscle, with its two legs; dashed for fingertip to stimulus, the step across the brain and the muscle's pull; a bracket, not a point, for the stimulus, whose place the source does not state. Moved one paragraph later than the audit's sentence so that it follows the definitions of station and leg, which the drawing uses; a walk-through paragraph follows it.
+- **WayInTimingFigure** (`nanat-wayin`), §2 "The way in" (audit item 2a): stimulus on the median nerve, recording sites over the plexus, neck cord and sensory cortex, each trace deflecting at 9.77, 13.14 and 19.27 ms. One walk-through sentence follows.
+- **WayOutTimingFigure** (`nanat-wayout`), §2 "The way out", before the table (audit item 2b): a coil over the motor cortex and one over the neck, one recording at a hand muscle; twitches at the sum of the two fitted legs and at the roots-to-muscle leg; the gap, 6.09 ms, marked as motor cortex to roots. One walk-through sentence follows.
+- **FoldFigure** (`nanat-fold`), §6 after the paragraph that introduces the ribbon (audit item 3): a slice through a fold, grey ribbon of varying thickness over white matter, middle third shaded; probes at the common 1.25 mm depth at a 3.5 mm site (inside) and a 1.5 mm site (outside); thicknesses marked as the page's choices.
+- Extra **PullFigure** (`nanat-pull`), §4 after the list of ways to answer: one catch pulled towards the past group's average, keeping 0.63 of the gap (the learned slope at the main setting).
+- Extra **MapKnowledgeFigure** (`nanat-mapknows`), §5 before the scoreboard: what the map holds before any reading, three nerve legs with one-SD whiskers between people and the muscle leg as a 10 to 60 ms range, with "read here" at the range. One walk-through paragraph follows.
+
+Prose: five new walk-through passages (after the route, the two timing drawings and the map-knowledge drawing); no number, claim, source mark, condition or link was changed; no practice, result or program output was touched.
+
+Checks on the build `dist-diag-nanat` (`scripts/build-one-lesson.mjs`):
+- `check_page.mjs` at 390/32, 390/16, 768/32 and 1280/16: opening state with no fault (no label collision, line through a label, mark outside a drawing or overflow), 111 lab states with no new fault, no console errors. I looked at every new figure at 390/32, 768/32 and 1280/16.
+- `evidence/page-text.txt`, `page-labels.txt` and `page-links.txt` re-rendered at 1280/16 with `check_page.mjs … text` (the 390 text turns tables into cards). `check_claims.py`: 432 checks, 0 failed, including coverage of every number in the new walk-through sentences and the practice-leak checks against the new drawing labels. The checker was not changed.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Build `dist-drev-nanat` (`scripts/build-one-lesson.mjs`, port 7761); read the page in order and looked at all seven new figures at 390/32, 768/32 and 1280/16. `git diff` of `neuroanatomy.jsx`, `NanatFigures.jsx` and the evidence files: insertions only. No claim, number, condition, source mark, link, practice or program output changed. `check_claims.py`: 432 checks, 0 failed. No practice answer shows in a label or caption (practice 3's 2.0 mm site, practice 4's 67.5% and 25.9 ms appear nowhere in the drawings).
+
+Per figure:
+- **CatchFigure**: right. The ruler hangs zero-down at the fingers, then drops by d = 175 mm × scale; 175 mm gives 188.9 ms, which matches section 1. Legible at all three sizes.
+- **RouteFigure**: right in substance. CNS is shaded and PNS is not. Stations are rings carrying 9.77, 13.14 and 19.27 ms (way in) and 6.09 and 13.01 ms (way out). The untimed stretches are dashed, and the stimulus is a bracket rather than a point. Only names the page uses appear ("lower brain"). Placed one paragraph after the audit's spot so that it follows the definitions of station and leg, which is correct. See changes 1–2.
+- **WayInTimingFigure**: right. Rows are ordered by height, deflections fall at 9.77, 13.14 and 19.27 ms on a 0–25 ms axis, and the caption marks the place of the stimulus as unstated.
+- **WayOutTimingFigure**: right. One coil sits over the motor cortex and one over the neck, with a single recording at the hand muscle. Twitches fall at 19.10 ms and 13.01 ms with a difference of 6.09 ms. 19.10 is also printed in the prose check, "the two parts add to 19.10 ms".
+- **FoldFigure**: right. Thicknesses are 3.5 and 1.5 mm, inside the [choice] limits of 1–4.5 mm and marked [choice]. 1.25 mm lies inside the middle third at 3.5 mm (1.17–2.33) and below it at 1.5 mm (0.5–1.0).
+- **PullFigure**: right. It keeps 0.63 of the gap, which is `total['100|1.25'].pull` and the value printed in section 4.
+- **MapKnowledgeFigure**: right. The whiskers are the table's between-people SDs (1.08, 0.873 and 0.954 ms), matching "within about 1 ms" in the prose. The muscle range is 10–60 ms [choice]. The caption repeats only what the list of ways already says.
+
+Verdict: **REQUIRED CHANGES** (small):
+1. **RouteFigure**: the way in and the way out are the same amber and run as two parallel lines about 6 px apart, both up and down the cord and along the arm. Only the end arrowheads give direction, and at 390/32 a reader cannot tell along the arm which line is which, although the walk-through says "Follow the drawing in both directions". Fix: keep amber (the page's "timed leg" meaning) but name the two lines on the drawing, e.g. "way in ↑" beside the cord and along the arm and "way out ↓" on the other line, or add mid-line arrowheads on both.
+2. **RouteFigure and WayInTimingFigure**: the stimulus bracket and its label are drawn in blue (`ink.adapted`). The WayIn caption says "Blue rings are recording sites", so the stimulus and the recording sites share one colour. Fix: draw the stimulus bracket and its label in `ink.neutral` or `ink.text`, so that blue means only "read here".
+3. **CatchFigure, FoldFigure, PullFigure**: no prose walks through them. The paragraph after FoldFigure discusses the tolerance, and the one after RibbonFigure discusses RibbonFigure. Fix: add one sentence after each that names its labels. Catch: "held, zero at the fingers; let go; falls d; caught at 175 mm". Fold: "both tips 1.25 mm deep; inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice]". Pull: "the pulled reading keeps 0.63 of the gap between the catch and the average". Re-run `check_claims.py` so that coverage claims the new numbers.
+
+Still only in words, not required for this pass:
+- Section 6's comparison of the two exchange rates (ruler mm per ms against body height per ms).
+- The two tolerances set side by side: timing room in body height against depth room in the ribbon.
+- Section 3's muscle leg: an electrical signal first, then the pull. It appears only as a dashed stub in RouteFigure.
+
+## Diagram changes after the diagram review (27 December 2026)
+
+The three required changes:
+1. **RouteFigure**: a mid-line arrowhead on each stretch of both routes (way in up the forearm, the upper arm and the cord; way out down the cord, the upper arm and the forearm). The key names the directions: "arrowheads give the direction, in up the arm and cord, out down them". Amber is kept for both, as the page's colour for a timed leg.
+2. **Stimulus bracket**: drawn in `ink.text` (white) in RouteFigure and WayInTimingFigure, so blue now means only a recording site. The WayIn caption now names the white bracket.
+3. **Walk-through sentences**:
+   - After CatchFigure: "In the drawing the ruler hangs with its zero at the fingers, is let go, falls a distance d, and is caught at the example’s 175 mm."
+   - After PullFigure: "…keeps 0.63 of the gap…".
+   - After FoldFigure: "both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice]".
+   - Three claims were added to `check_claims.py` so that coverage ties these numbers to their sources: the pull to results.json, and 175, 1.25, 3.5 and 1.5 mm as settings. No other line of the checker changed.
+
+The three items the reviewer found still only in words are now drawn:
+- **MuscleLegFigure** (`nanat-muscleleg`), §3 after the paragraph that says the muscle leg has no number. The muscle's electrical signal comes first on one time line, its pull later, and the gap is marked "muscle leg: untimed". It carries no times. One walk-through sentence follows.
+- **RatesFigure** (`nanat-rates`), §6 after the exchange-rate paragraph. One millisecond as 1.85 mm of falling ruler and as 147 mm of body height, on one scale (79 times apart). One walk-through sentence follows.
+- **ToleranceFigure** (`nanat-tolerance`), §6 after the tolerance paragraph. The timing room (155 mm of body height) and the depth room (0.42 mm) on one logarithmic scale of millimetres. The caption says both rooms are the page's choices.
+
+Checks on the build `dist-diag-multi`:
+- `check_page.mjs` at 1280/16, 390/32, 768/32 and 390/16: no fault in the opening state, 111 lab states with no new fault, no console errors. The first runs found two labels of the muscle-leg drawing crossed by its guide line, and the tolerance drawing's axis note outside the drawing at 768/32. All three were fixed before the clean runs.
+- I looked at the changed and new figures at 390/32, 768/32 and 1280/16.
+- `evidence/page-*.txt` were re-rendered at 1280/16. `check_claims.py`: 437 checks, 0 failed, with coverage and the practice-leak checks on the new labels.
+
+## Diagram recheck (27 December 2026)
+
+Same reviewer. Build `dist-drev-nanat`, port 7761. `check_page.mjs` at 390/32, 768/32 and 1280/16 (text): no fault in the opening state, 111 lab states with no new fault, no console errors. I looked at the changed and new figures at all three sizes.
+
+Page text and labels were rendered fresh from this build at 1280/16. They are byte-identical to `evidence/page-text.txt` and `page-labels.txt`. `check_claims.py <fresh page-text>`: 437 checks, 0 failed.
+
+The three required changes are done:
+1. **RouteFigure**: each stretch now has a mid-line arrowhead, and the key says which way is in and which is out. At 390/32 the two routes can now be told apart.
+2. **Stimulus bracket**: now white in both drawings, so blue means only a recording site.
+3. **Walk-through sentences**: added after Catch, Pull and Fold.
+
+The three new checker claims are fair:
+- The pull is tied to results.json.
+- 175 mm is the page's example catch.
+- 1.25, 3.5 and 1.5 mm are checked as literals. 3.5 and 1.5 are the drawing's ribbon ± 1 mm, inside the [choice] limits, and the sentence carries [choice].
+- A stricter version would compute them from `choice.ribbon`. Not required.
+
+New figures:
+- **MuscleLegFigure**: carries no times. The electrical signal comes first and the pull after it, with the gap marked "untimed". This is right, and the walk-through follows.
+- **RatesFigure**: 1.85 against 147 mm, 79 times apart, drawn to one scale. All three numbers come from `rates()`.
+- **ToleranceFigure**: 155 mm against 0.42 mm on a logarithmic axis.
+  - It follows the paragraph that states both numbers, so it needs no further walk-through.
+  - Optional: bars on a log axis start at an arbitrary 0.1 mm. Dots, or the bars' ends alone, would avoid suggesting a length ratio.
+
+Nothing the lesson explains is left only in words.
+
+Verdict: **ACCEPT**.

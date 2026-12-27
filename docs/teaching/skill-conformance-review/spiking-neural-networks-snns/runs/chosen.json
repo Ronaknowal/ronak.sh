@@ -1,0 +1,94 @@
+{
+ "count reader": {
+  "settings": {
+   "C": 0.001
+  },
+  "score_3091": 0.503,
+  "score_3092": 0.505,
+  "position": "1 of 7"
+ },
+ "linear bins": {
+  "settings": {
+   "bw": 2,
+   "C": 0.0001
+  },
+  "score_3091": 0.497,
+  "score_3092": 0.54,
+  "position": "26 of 28"
+ },
+ "MLP on bins": {
+  "settings": {
+   "bw": 10,
+   "hidden": 128,
+   "alpha": 0.1
+  },
+  "score_3091": 0.734,
+  "score_3092": 0.692,
+  "position": "26 of 31"
+ },
+ "coincidence table": {
+  "settings": {
+   "dt_c": 3,
+   "C": 0.0001
+  },
+  "score_3091": 0.948,
+  "score_3092": 0.931,
+  "position": "33 of 35"
+ },
+ "hand-wired limit": {
+  "settings": {
+   "dt_c": 4
+  },
+  "score_3091": 0.95,
+  "score_3092": 0.943,
+  "position": "3 of 4"
+ },
+ "SNN (surrogate)": {
+  "settings": {
+   "tau_syn": 1.0,
+   "tau_m": 5.0,
+   "lr": 0.03,
+   "k_psi": 1.0,
+   "mode": "spike"
+  },
+  "score_3091": 0.916,
+  "score_3092": null,
+  "at_list_end": {
+   "tau": false,
+   "k_psi": false,
+   "s_tw": false
+  }
+ },
+ "fixed hidden layer": {
+  "settings": {
+   "tau_syn": 0.5,
+   "tau_m": 2.5,
+   "lr": 0.01,
+   "k_psi": 1.0,
+   "mode": "fixed"
+  },
+  "score_3091": 0.74,
+  "score_3092": null,
+  "at_list_end": {
+   "tau": false,
+   "k_psi": false,
+   "s_tw": false
+  }
+ },
+ "non-spiking twin": {
+  "settings": {
+   "tau_syn": 1.0,
+   "tau_m": 5.0,
+   "lr": 0.01,
+   "s_tw": 1.0,
+   "mode": "twin"
+  },
+  "score_3091": 0.935,
+  "score_3092": null,
+  "at_list_end": {
+   "tau": false,
+   "k_psi": false,
+   "s_tw": false
+  }
+ }
+}

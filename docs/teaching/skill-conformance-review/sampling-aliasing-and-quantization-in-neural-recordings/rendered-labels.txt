@@ -17,7 +17,7 @@ a long exposure
 the hand is a grey disc:
 no false motion is left
 
-The recording path from top to bottom: tissue and electrode, a voltage defined at every instant; the amplifier, with gain, its own noise and its own filters; a low-pass filter before the converter, which loses what lies above its corner; the sample clock, which folds every component above half the rate; rounding to steps within a span, which loses detail below a step and everything beyond the span; and the numbers, from which nothing returns the three losses.
+The recording path from top to bottom, with the signal sketched as it leaves each stage. Tissue and electrode: a spike, a voltage in microvolts defined at every instant. Amplifier: the same spike made larger, with the amplifier's own noise on it. Low-pass filter before the converter, here with its corner at a quarter of the rate, 7.5 kilohertz: the fastest wiggles are gone, and what lay above the corner is lost. Sample clock at 30,000 samples per second: one value every 33.3 microseconds; any component above half the rate would fold. Rounding to steps of 0.195 microvolts in a span of 12.78 millivolts: detail below a step and everything beyond the span is lost. Numbers: one integer per sample, nothing between them.
 tissue and electrode
 a voltage in microvolts,
 defined at every instant
@@ -26,16 +26,17 @@ gain, its own noise,
 its own filters
 low-pass before the converter
 loses: what lies above
-its corner
-sample clock, a fixed rate
+its corner, here 7.5 kHz
+sample clock, 30,000 per second
 invents: every component
 above half the rate, folded
-rounding to steps, in a span
+rounding to 0.195 µV steps, in a span
 loses: detail below a step,
 everything beyond the span
 numbers
-nothing done to them later
+integers: µV ÷ step; nothing later
 returns the three losses
+…, -155, -356, -142, 85, …
 
 A tone at 31 kHz sampled 30 thousand times a second, over twelve sample intervals. The samples lie on the tone and also on a tone at 1 kHz.
 12 sample intervals = 0.40 ms
@@ -115,3 +116,51 @@ The detector's own threshold at 30,000 samples per second over plus or minus 6.4
 60
 90
 the detector's own threshold, µV
+
+Clipping, schematic. A trace with spikes and one slow artifact that runs beyond the converter's span. Inside the span the recorded values follow the trace. Where the artifact goes beyond the span, every value is recorded as the end of the span, a flat line, and whatever the trace did there, spikes included, is gone.
+end of the span
+other end
+clipped: lost
+dotted: what the voltage did
+
+One channel split into two bands, schematic. The voltage at the electrode holds a slow field potential, which can be a millivolt, with spikes of tens to hundreds of microvolts on it. The field branch keeps 0.5 to 500 hertz, samples it 2,500 times a second and uses a low gain, so that a millivolt fits its span. The spike branch keeps 0.3 to 10 kilohertz, samples it 30,000 times a second and uses a higher gain, so that the small spikes fill its span with a fine step. These are the bands and rates of the probe datasheet the page quotes.
+at the electrode
+field: low gain
+0.5–500 Hz
+2,500 per s
+wide span
+spikes: high gain
+0.3–10 kHz
+30,000 per s
+fine step
+
+Decimation from 30,000 to 2,500 samples per second, sketched as spectra from 0 to 15 kilohertz. Top: keeping every twelfth sample. The new rate holds only 0 to 1,250 hertz, so everything between 1,250 and 15,000 hertz, the spikes and the hash, folds down into it, on top of the field band. Bottom: a low-pass filter first removes what lies above 1,250 hertz, and only then is every twelfth sample kept; what lands in 0 to 1,250 hertz is what was already there.
+every twelfth sample
+kept: 0–1,250 Hz
+filter, then every twelfth
+kept: 0–1,250 Hz
+0
+15 kHz
+amber: the field band
+
+One converter for many channels, schematic. The channels enter a switch, the multiplexer, which connects one at a time to a single converter converting up to 1.05 million values a second, enough for 35 channels at 30,000 samples per second each. So neighbouring channels are read 0.952 microseconds apart, and each channel once every 33.3 microseconds.
+ch 1
+ch 2
+ch 3
+…
+switch
+ADC
+1.05 million / s
+when each channel is read
+ch 1
+ch 2
+ch 3
+0.952 µs to the next
+the same channel again after 33.3 µs
+
+Timing error of a sample, schematic. A sine wave; a sample meant for time t is taken a little late, at t plus delta t. On a steep flank the value read is off by about the slope times delta t. At a trough, where the slope is near zero, the same delta t costs almost nothing.
+error
+
+t → t + δt
+steep flank: error ≈ slope × δt
+trough: almost none

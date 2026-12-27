@@ -1,0 +1,41 @@
+{
+ "part": 1,
+ "rows": [
+  {
+   "L": 329.0,
+   "load": 1.0,
+   "block_share": 0.007532742556862294,
+   "block_share_short_before": 0.005535591865949707
+  },
+  {
+   "L": 329.0,
+   "load": 3.0,
+   "block_share": 0.007566695371401164,
+   "block_share_short_before": 0.005777217924132721
+  },
+  {
+   "L": 329.0,
+   "load": 10.0,
+   "block_share": 0.008659643233600654,
+   "block_share_short_before": 0.006596839797765456
+  },
+  {
+   "L": 658.0,
+   "load": 1.0,
+   "block_share": 0.022721934966921473,
+   "block_share_short_before": 0.02035137468173687
+  },
+  {
+   "L": 658.0,
+   "load": 3.0,
+   "block_share": 0.02329096592460546,
+   "block_share_short_before": 0.021191996570142774
+  },
+  {
+   "L": 658.0,
+   "load": 10.0,
+   "block_share": 0.02677530181743608,
+   "block_share_short_before": 0.024089952157889803
+  }
+ ]
+}

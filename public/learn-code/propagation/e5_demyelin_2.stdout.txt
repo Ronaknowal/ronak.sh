@@ -1,0 +1,7 @@
+share 1: warmest temperature that still conducts 45.0 C (searched 20 to 45 C)
+share 0.2: warmest temperature that still conducts 44.3 C (searched 20 to 45 C)
+share 0.1: warmest temperature that still conducts 41.3 C (searched 20 to 45 C)
+share 0.05: warmest temperature that still conducts 37.0 C (searched 20 to 45 C)
+share 0.03: warmest temperature that still conducts 33.2 C (searched 20 to 45 C)
+share 0.02: warmest temperature that still conducts 29.9 C (searched 20 to 45 C)
+processor time 21.4 s

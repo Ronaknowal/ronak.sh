@@ -1,0 +1,446 @@
+EXPERIMENT A: how many axes to keep (U = unexplained share, of the training mean's error, against the true rate)
+
+sqrt, base (60 gauges, peak 2, narrowness 4, pressure SD 0.3), 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.465   32.0  +0.332   0/20
+  90% rule             0.672   45.0  +0.542   0/20
+  largest gap          0.198    4.0  +0.088   7/20
+  library's choice     0.143    8.0  +0.016  17/20
+  shuffle line         0.151    4.0  +0.013  16/20
+  held-out gauges      0.131    7.0  +0.000  20/20
+  factor analysis      0.133    7.0  +0.000  20/20
+  shrink each axis     0.243    5.0  +0.105   0/20
+  send every gauge     0.932   60.0  +0.804   0/20
+  training mean        1.060    0.0  +0.930   0/20
+  smoothing alone      0.198         +0.067   4/20
+  smoothing + PCA      0.119    7.0  -0.011  20/20
+  best kept count      0.131    7.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.068 [+0.059, +0.076]
+  smoothing + PCA minus smoothing alone: -0.080 [-0.086, -0.074]
+  smoothing + PCA minus best kept count: -0.012 [-0.020, -0.005]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+sqrt, dim gauges (peak 0.5), 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             3.460   42.0  +2.937   0/20
+  90% rule             4.436   51.0  +3.924   0/20
+  largest gap          0.636    2.0  +0.092   3/20
+  library's choice     0.746    9.0  +0.245   0/20
+  shuffle line         0.526    5.0  +0.000  17/20
+  held-out gauges      0.569    6.0  +0.051   9/20
+  factor analysis      0.541    5.0  +0.008  13/20
+  shrink each axis     1.095    0.0  +0.543   0/20
+  send every gauge     5.555   60.0  +5.040   0/20
+  training mean        1.106    0.0  +0.576   0/20
+  smoothing alone      0.608         +0.086   6/20
+  smoothing + PCA      0.430    5.0  -0.073  18/20
+  best kept count      0.500    5.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.092 [+0.062, +0.122]
+  smoothing + PCA minus smoothing alone: -0.158 [-0.176, -0.140]
+  smoothing + PCA minus best kept count: -0.066 [-0.097, -0.036]
+  kernel SDs chosen (bins): [4, 6]; held-out input error never rises: True
+
+sqrt, bright gauges (peak 8), 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.055    5.0  +0.023  19/20
+  90% rule             0.065   20.5  +0.037  18/20
+  largest gap          0.056    4.0  +0.024  15/20
+  library's choice     0.032    8.0  +0.003  20/20
+  shuffle line         0.066    4.0  +0.037  14/20
+  held-out gauges      0.030    7.0  +0.000  20/20
+  factor analysis      0.030    7.0  +0.000  20/20
+  shrink each axis     0.038    7.0  +0.008  20/20
+  send every gauge     0.208   60.0  +0.179   0/20
+  training mean        1.069    0.0  +1.040   0/20
+  smoothing alone      0.065         +0.036  20/20
+  smoothing + PCA      0.038    8.0  +0.008  20/20
+  best kept count      0.029    7.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.036 [+0.033, +0.039]
+  smoothing + PCA minus smoothing alone: -0.027 [-0.030, -0.025]
+  smoothing + PCA minus best kept count: +0.009 [+0.005, +0.012]
+  kernel SDs chosen (bins): [1.5]; held-out input error never rises: True
+
+sqrt, wide jet (narrowness 1), 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             1.165   38.0  +1.006   0/20
+  90% rule             1.458   48.0  +1.299   0/20
+  largest gap          0.165    3.0  +0.000  17/20
+  library's choice     0.245    7.0  +0.086   5/20
+  shuffle line         0.160    3.0  +0.000  20/20
+  held-out gauges      0.189    4.0  +0.030  17/20
+  factor analysis      0.182    4.0  +0.023  19/20
+  shrink each axis     0.194    4.0  +0.028  13/20
+  send every gauge     1.798   60.0  +1.639   0/20
+  training mean        1.114    0.0  +0.946   0/20
+  smoothing alone      0.267         +0.101   1/20
+  smoothing + PCA      0.152    5.0  +0.017  19/20
+  best kept count      0.160    3.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.098 [+0.086, +0.110]
+  smoothing + PCA minus smoothing alone: -0.089 [-0.101, -0.076]
+  smoothing + PCA minus best kept count: +0.009 [-0.005, +0.024]
+  kernel SDs chosen (bins): [3, 4]; held-out input error never rises: True
+
+sqrt, narrow jet (narrowness 16), 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.448   33.5  +0.265   0/20
+  90% rule             0.648   46.0  +0.454   0/20
+  largest gap          0.320    5.5  +0.127   4/20
+  library's choice     0.217   14.0  +0.025  20/20
+  shuffle line         0.208    8.0  +0.017  19/20
+  held-out gauges      0.220   14.0  +0.028  15/20
+  factor analysis      0.207   13.0  +0.011  19/20
+  shrink each axis     0.596    6.0  +0.390   0/20
+  send every gauge     0.914   60.0  +0.730   0/20
+  training mean        1.039    0.0  +0.848   0/20
+  smoothing alone      0.287         +0.098   1/20
+  smoothing + PCA      0.206   12.0  +0.015  17/20
+  best kept count      0.192   10.5  +0.000  20/20
+  smoothing alone minus best kept count: +0.097 [+0.084, +0.110]
+  smoothing + PCA minus smoothing alone: -0.078 [-0.084, -0.071]
+  smoothing + PCA minus best kept count: +0.019 [+0.006, +0.032]
+  kernel SDs chosen (bins): [1.5]; held-out input error never rises: True
+
+sqrt, 20 gauges, 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.544   12.0  +0.297   0/20
+  90% rule             0.737   16.0  +0.494   0/20
+  largest gap          0.370    2.0  +0.119   5/20
+  library's choice     0.368    7.5  +0.124   2/20
+  shuffle line         0.276    3.0  +0.026  16/20
+  held-out gauges      0.401    9.0  +0.155   2/20
+  factor analysis      0.310    7.0  +0.062   6/20
+  shrink each axis     0.485    3.0  +0.245   0/20
+  send every gauge     0.920   20.0  +0.668   0/20
+  training mean        1.065    0.0  +0.819   0/20
+  smoothing alone      0.198         -0.048  20/20
+  smoothing + PCA      0.141    7.0  -0.103  20/20
+  best kept count      0.249    4.0  +0.000  20/20
+  smoothing alone minus best kept count: -0.049 [-0.059, -0.039]
+  smoothing + PCA minus smoothing alone: -0.056 [-0.060, -0.051]
+  smoothing + PCA minus best kept count: -0.104 [-0.114, -0.095]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+sqrt, 120 gauges, 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.420   60.0  +0.340   0/20
+  90% rule             0.636   86.0  +0.556   0/20
+  largest gap          0.122    4.0  +0.037  12/20
+  library's choice     0.087    8.0  +0.006  20/20
+  shuffle line         0.114    5.0  +0.032  18/20
+  held-out gauges      0.081    7.0  +0.000  20/20
+  factor analysis      0.081    7.0  +0.000  20/20
+  shrink each axis     0.143    7.0  +0.060   8/20
+  send every gauge     0.959  120.0  +0.878   0/20
+  training mean        1.067    0.0  +0.986   0/20
+  smoothing alone      0.199         +0.119   0/20
+  smoothing + PCA      0.110    7.0  +0.028  18/20
+  best kept count      0.081    7.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.119 [+0.110, +0.127]
+  smoothing + PCA minus smoothing alone: -0.088 [-0.094, -0.082]
+  smoothing + PCA minus best kept count: +0.030 [+0.023, +0.037]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+sqrt, no pressure changes, 20 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.554   33.0  +0.429   0/20
+  90% rule             0.785   45.0  +0.661   0/20
+  largest gap          0.140    4.0  +0.014  20/20
+  library's choice     0.142    7.0  +0.016  20/20
+  shuffle line         0.140    4.0  +0.014  20/20
+  held-out gauges      0.126    6.0  +0.000  20/20
+  factor analysis      0.125    6.0  +0.000  20/20
+  shrink each axis     0.226    4.0  +0.100   0/20
+  send every gauge     1.084   60.0  +0.960   0/20
+  training mean        1.063    0.0  +0.938   0/20
+  smoothing alone      0.221         +0.096   0/20
+  smoothing + PCA      0.126    6.0  +0.000  20/20
+  best kept count      0.125    6.0  +0.000  20/20
+  smoothing alone minus best kept count: +0.096 [+0.089, +0.102]
+  smoothing + PCA minus smoothing alone: -0.097 [-0.099, -0.095]
+  smoothing + PCA minus best kept count: -0.001 [-0.008, +0.005]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+raw, base (60 gauges, peak 2, narrowness 4, pressure SD 0.3), 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.517   29.0  +0.376   0/10
+  90% rule             0.714   43.0  +0.573   0/10
+  largest gap          0.225    4.0  +0.085   1/10
+  library's choice     0.586   31.5  +0.423   0/10
+  shuffle line         0.201    4.0  +0.049   5/10
+  held-out gauges      0.206   11.0  +0.063   3/10
+  factor analysis      0.161    8.0  +0.018  10/10
+  shrink each axis     0.135   29.5  -0.006  10/10
+  send every gauge     0.932   60.0  +0.791   0/10
+  training mean        1.000    0.0  +0.855   0/10
+  smoothing alone      0.176         +0.026   9/10
+  smoothing + PCA      0.075    7.0  -0.074  10/10
+  best kept count      0.145    7.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.028 [+0.018, +0.038]
+  smoothing + PCA minus smoothing alone: -0.100 [-0.113, -0.087]
+  smoothing + PCA minus best kept count: -0.072 [-0.086, -0.058]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+raw, dim gauges (peak 0.5), 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             4.016   42.0  +3.409   0/10
+  90% rule             4.744   50.0  +4.137   0/10
+  largest gap          0.639    2.0  +0.021   6/10
+  library's choice     1.563   16.0  +0.951   0/10
+  shuffle line         0.658    5.0  +0.044   5/10
+  held-out gauges      0.811    7.0  +0.218   0/10
+  factor analysis      0.673    5.0  +0.044   5/10
+  shrink each axis     0.488   30.0  -0.118  10/10
+  send every gauge     5.555   60.0  +4.948   0/10
+  training mean        1.000    0.0  +0.397   0/10
+  smoothing alone      0.595         -0.028   9/10
+  smoothing + PCA      0.270    5.0  -0.334  10/10
+  best kept count      0.603    3.5  +0.000  10/10
+  smoothing alone minus best kept count: -0.033 [-0.077, +0.011]
+  smoothing + PCA minus smoothing alone: -0.290 [-0.346, -0.233]
+  smoothing + PCA minus best kept count: -0.323 [-0.374, -0.272]
+  kernel SDs chosen (bins): [4, 6]; held-out input error never rises: True
+
+raw, bright gauges (peak 8), 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.084    5.5  +0.045   6/10
+  90% rule             0.084   20.0  +0.048   6/10
+  largest gap          0.132    4.0  +0.090   3/10
+  library's choice     0.153   43.0  +0.116   0/10
+  shuffle line         0.133    4.0  +0.090   1/10
+  held-out gauges      0.065   13.5  +0.023   9/10
+  factor analysis      0.040    9.0  +0.000  10/10
+  shrink each axis     0.038   30.0  -0.001  10/10
+  send every gauge     0.209   60.0  +0.168   0/10
+  training mean        1.000    0.0  +0.960   0/10
+  smoothing alone      0.060         +0.019  10/10
+  smoothing + PCA      0.029   10.0  -0.010  10/10
+  best kept count      0.040    9.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.019 [+0.015, +0.024]
+  smoothing + PCA minus smoothing alone: -0.030 [-0.035, -0.025]
+  smoothing + PCA minus best kept count: -0.011 [-0.016, -0.006]
+  kernel SDs chosen (bins): [1, 1.5]; held-out input error never rises: True
+
+raw, wide jet (narrowness 1), 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             1.169   35.0  +1.011   0/10
+  90% rule             1.479   46.0  +1.321   0/10
+  largest gap          0.163    3.0  +0.000   7/10
+  library's choice     1.305   40.5  +1.148   0/10
+  shuffle line         0.156    3.0  +0.000  10/10
+  held-out gauges      0.262    7.5  +0.125   0/10
+  factor analysis      0.216    5.0  +0.062   3/10
+  shrink each axis     0.182   28.0  +0.027  10/10
+  send every gauge     1.802   60.0  +1.644   0/10
+  training mean        1.000    0.0  +0.844   0/10
+  smoothing alone      0.211         +0.054   4/10
+  smoothing + PCA      0.076    5.0  -0.068  10/10
+  best kept count      0.156    3.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.047 [+0.031, +0.064]
+  smoothing + PCA minus smoothing alone: -0.115 [-0.139, -0.091]
+  smoothing + PCA minus best kept count: -0.068 [-0.088, -0.048]
+  kernel SDs chosen (bins): [3, 4]; held-out input error never rises: True
+
+raw, narrow jet (narrowness 16), 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.523   30.0  +0.284   0/10
+  90% rule             0.695   43.5  +0.461   0/10
+  largest gap          0.455    4.0  +0.204   2/10
+  library's choice     0.600   36.5  +0.362   0/10
+  shuffle line         0.259    9.0  +0.015  10/10
+  held-out gauges      0.346   19.5  +0.108   1/10
+  factor analysis      0.261   13.0  +0.015   9/10
+  shrink each axis     0.195   34.0  -0.044  10/10
+  send every gauge     0.914   60.0  +0.679   0/10
+  training mean        1.000    0.0  +0.760   0/10
+  smoothing alone      0.278         +0.031   7/10
+  smoothing + PCA      0.165   13.5  -0.081  10/10
+  best kept count      0.240   11.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.035 [+0.017, +0.054]
+  smoothing + PCA minus smoothing alone: -0.112 [-0.129, -0.095]
+  smoothing + PCA minus best kept count: -0.077 [-0.101, -0.054]
+  kernel SDs chosen (bins): [1.5]; held-out input error never rises: True
+
+raw, 20 gauges, 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.561   11.0  +0.268   0/10
+  90% rule             0.726   15.0  +0.429   0/10
+  largest gap          0.396    2.0  +0.116   4/10
+  library's choice     0.763   15.5  +0.478   0/10
+  shuffle line         0.342    3.0  +0.027   9/10
+  held-out gauges      0.716   15.0  +0.409   0/10
+  factor analysis      0.357    7.0  +0.072   3/10
+  shrink each axis     0.237   12.0  -0.072  10/10
+  send every gauge     0.903   20.0  +0.597   0/10
+  training mean        1.000    0.0  +0.697   0/10
+  smoothing alone      0.181         -0.125  10/10
+  smoothing + PCA      0.115    8.5  -0.192  10/10
+  best kept count      0.303    4.0  +0.000  10/10
+  smoothing alone minus best kept count: -0.129 [-0.147, -0.111]
+  smoothing + PCA minus smoothing alone: -0.059 [-0.070, -0.048]
+  smoothing + PCA minus best kept count: -0.188 [-0.210, -0.167]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+raw, 120 gauges, 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.507   56.0  +0.423   0/10
+  90% rule             0.711   83.0  +0.627   0/10
+  largest gap          0.172    4.0  +0.089   3/10
+  library's choice     0.377   42.0  +0.293   0/10
+  shuffle line         0.112    5.5  +0.034   7/10
+  held-out gauges      0.103   10.0  +0.023  10/10
+  factor analysis      0.096    8.5  +0.012  10/10
+  shrink each axis     0.102   57.0  +0.019  10/10
+  send every gauge     0.959  120.0  +0.876   0/10
+  training mean        1.000    0.0  +0.916   0/10
+  smoothing alone      0.184         +0.100   0/10
+  smoothing + PCA      0.065    8.0  -0.020  10/10
+  best kept count      0.084    7.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.099 [+0.087, +0.111]
+  smoothing + PCA minus smoothing alone: -0.116 [-0.131, -0.101]
+  smoothing + PCA minus best kept count: -0.018 [-0.026, -0.009]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+raw, no pressure changes, 10 runs: arm, median U, median kept count, median excess over the best kept count, runs within .05
+  80% rule             0.637   30.5  +0.491   0/10
+  90% rule             0.851   44.0  +0.705   0/10
+  largest gap          0.166    4.0  +0.021  10/10
+  library's choice     0.623   30.0  +0.477   0/10
+  shuffle line         0.166    4.0  +0.021  10/10
+  held-out gauges      0.241   10.0  +0.093   1/10
+  factor analysis      0.149    6.0  +0.000  10/10
+  shrink each axis     0.140   30.0  -0.006  10/10
+  send every gauge     1.086   60.0  +0.938   0/10
+  training mean        1.000    0.0  +0.854   0/10
+  smoothing alone      0.196         +0.049   5/10
+  smoothing + PCA      0.074    6.5  -0.072  10/10
+  best kept count      0.146    6.0  +0.000  10/10
+  smoothing alone minus best kept count: +0.053 [+0.044, +0.063]
+  smoothing + PCA minus smoothing alone: -0.124 [-0.127, -0.120]
+  smoothing + PCA minus best kept count: -0.070 [-0.078, -0.063]
+  kernel SDs chosen (bins): [2]; held-out input error never rises: True
+
+
+EXPERIMENT B: one hidden angle, many straight axes
+exact, even ring, jet direction uniform, equal gauges, no pressure:
+  narrowness    1: PR 2.24, 80% needs 2, 90% needs 2, first two keep 0.944
+  narrowness    4: PR 4.12, 80% needs 4, 90% needs 4, first two keep 0.635
+  narrowness   16: PR 9.14, 80% needs 7, 90% needs 9, first two keep 0.312
+  simulated, 120 even gauges of unequal size, 20,000 bins, seed 2101, narrowness    1: PR 2.23, 80% needs 2
+  simulated, 120 even gauges of unequal size, 20,000 bins, seed 2101, narrowness    4: PR 4.08, 80% needs 4
+  simulated, 120 even gauges of unequal size, 20,000 bins, seed 2101, narrowness   16: PR 8.81, 80% needs 7
+
+narrowness 4, pressure SD 0.0, 20 runs: mean |error| of the jet direction (degrees), median [min, max] over runs
+  PC1-PC2, counts                  10.3 [7.2, 15.7]
+  PC2-PC3, counts                  48.2 [44.8, 52.3]
+  vector sum, counts                7.7 [6.7, 9.8]
+  Isomap 10, counts                 9.3 [7.6, 12.5]
+  PC1-PC2, smoothed counts          6.5 [3.9, 10.3]
+  PC2-PC3, smoothed counts         46.1 [43.5, 49.7]
+  vector sum, smoothed counts       5.3 [3.8, 8.5]
+  Isomap 5, smoothed counts         5.5 [4.4, 7.0]
+  Isomap 10, smoothed counts        5.2 [4.3, 6.3]
+  Isomap 20, smoothed counts        5.0 [4.1, 6.1]
+  two-nearest-neighbour estimate d_int, median [min, max]: clean rates 0.99 [0.92, 1.05]; counts 19.62 [18.85, 20.25]; smoothed counts 3.83 [3.63, 4.09]
+  clean rates: PR median 3.88, 80% counts [3, 4]; kernel SDs [2]
+
+narrowness 4, pressure SD 0.3, 20 runs: mean |error| of the jet direction (degrees), median [min, max] over runs
+  PC1-PC2, counts                  11.2 [8.7, 16.0]
+  PC2-PC3, counts                  48.3 [45.5, 52.0]
+  vector sum, counts                8.5 [7.3, 10.7]
+  Isomap 10, counts                10.9 [8.5, 14.6]
+  PC1-PC2, smoothed counts          7.4 [5.2, 11.1]
+  PC2-PC3, smoothed counts         47.0 [44.7, 52.4]
+  vector sum, smoothed counts       6.0 [4.3, 8.8]
+  Isomap 5, smoothed counts         6.1 [4.7, 7.3]
+  Isomap 10, smoothed counts        5.7 [4.4, 7.1]
+  Isomap 20, smoothed counts        5.4 [4.1, 6.8]
+  two-nearest-neighbour estimate d_int, median [min, max]: clean rates 2.02 [1.91, 2.07]; counts 19.18 [18.51, 20.26]; smoothed counts 3.49 [3.29, 3.79]
+  clean rates: PR median 4.20, 80% counts [3, 4]; kernel SDs [2]
+
+narrowness 16, pressure SD 0.0, 20 runs: mean |error| of the jet direction (degrees), median [min, max] over runs
+  PC1-PC2, counts                  35.2 [21.4, 54.6]
+  PC2-PC3, counts                  50.3 [33.5, 62.9]
+  vector sum, counts               10.1 [8.8, 12.9]
+  Isomap 10, counts                20.8 [12.8, 39.9]
+  PC1-PC2, smoothed counts         15.5 [7.6, 38.4]
+  PC2-PC3, smoothed counts         47.3 [34.2, 57.2]
+  vector sum, smoothed counts       6.1 [4.8, 8.0]
+  Isomap 5, smoothed counts         7.1 [4.7, 11.1]
+  Isomap 10, smoothed counts        6.4 [4.3, 8.8]
+  Isomap 20, smoothed counts        6.1 [3.9, 9.4]
+  two-nearest-neighbour estimate d_int, median [min, max]: clean rates 0.99 [0.96, 1.07]; counts 16.90 [15.78, 17.75]; smoothed counts 6.15 [5.79, 6.89]
+  clean rates: PR median 7.88, 80% counts [6, 7]; kernel SDs [1.5]
+
+narrowness 16, pressure SD 0.3, 20 runs: mean |error| of the jet direction (degrees), median [min, max] over runs
+  PC1-PC2, counts                  37.5 [20.4, 55.6]
+  PC2-PC3, counts                  49.6 [33.8, 60.5]
+  vector sum, counts               10.8 [8.9, 14.3]
+  Isomap 10, counts                24.1 [17.4, 40.8]
+  PC1-PC2, smoothed counts         17.1 [10.5, 40.5]
+  PC2-PC3, smoothed counts         47.8 [33.9, 53.7]
+  vector sum, smoothed counts       6.6 [5.2, 9.9]
+  Isomap 5, smoothed counts         7.5 [5.3, 11.4]
+  Isomap 10, smoothed counts        7.6 [5.3, 11.5]
+  Isomap 20, smoothed counts        8.1 [4.5, 13.2]
+  two-nearest-neighbour estimate d_int, median [min, max]: clean rates 2.03 [1.90, 2.26]; counts 16.38 [15.42, 17.69]; smoothed counts 5.42 [4.88, 6.13]
+  clean rates: PR median 8.17, 80% counts [6, 7]; kernel SDs [1.5]
+
+
+EXPERIMENT C: structure with no shared cause (square-root counts)
+
+clogging only, 20 runs (median [min, max]):
+  PC1 share              0.188 [0.122, 0.304]
+  first two              0.245 [0.177, 0.362]
+  80% count              39.500 [37.000, 41.000]
+  PR                     20.367 [9.665, 32.606]
+  clean PC1 share        0.627 [0.488, 0.712]
+  clean 80% count        3.000 [2.000, 3.000]
+  shuffle count          1.000 [1.000, 1.000]
+  factor analysis count  5.500 [3.000, 11.000]
+  gain                   0.221 [0.166, 0.333]
+  largest of 19 slid gains: median 0.221, largest 0.272
+  gain above all 19 slid copies in 13 of 20 runs (95% interval 0.41 to 0.85); above all 9 reversed copies in 6
+
+rain gun, 20 runs (median [min, max]):
+  PC1 share              0.197 [0.177, 0.233]
+  first two              0.354 [0.325, 0.393]
+  80% count              32.000 [30.000, 34.000]
+  PR                     12.614 [10.809, 14.735]
+  clean PC1 share        0.352 [0.314, 0.430]
+  clean 80% count        4.000 [3.000, 4.000]
+  shuffle count          4.000 [4.000, 5.000]
+  factor analysis count  7.000 [7.000, 8.000]
+  gain                   0.439 [0.360, 0.498]
+  largest of 19 slid gains: median 0.007, largest 0.019
+  gain above all 19 slid copies in 20 of 20 runs (95% interval 0.83 to 1.00); above all 9 reversed copies in 19
+
+gun + clogging, 20 runs (median [min, max]):
+  PC1 share              0.193 [0.179, 0.229]
+  first two              0.346 [0.312, 0.372]
+  80% count              27.000 [24.000, 28.000]
+  PR                     12.683 [11.233, 14.323]
+  clean PC1 share        0.269 [0.227, 0.363]
+  clean 80% count        7.000 [6.000, 8.000]
+  shuffle count          5.000 [4.000, 6.000]
+  factor analysis count  12.000 [8.000, 12.000]
+  gain                   0.312 [0.240, 0.360]
+  largest of 19 slid gains: median 0.037, largest 0.050
+  gain above all 19 slid copies in 20 of 20 runs (95% interval 0.83 to 1.00); above all 9 reversed copies in 16
+
+
+THE REVERSAL TEST (built into the world, so it must pass): distance between forward and backward states over the mean distance of random pairs
+  matched by angle: median 0.613 [0.568, 0.646]
+  matched by time: median 1.166 [1.097, 1.234]
+
+processor time of the final runs: A 45.8 min, B 14.5 min, C 11.6 min
+
+SUCCESS LINES (fixed before the final seeds were opened)
+A1  YES  raw counts: the 80% rule's median excess over the best kept count is at least .10 with peak 2 and peak 0.5, and at most .05 with peak 8
+     peak 2 +0.376, peak 0.5 +3.409, peak 8 +0.045
+A2  YES  square root: the shuffle line and held-out gauges each within .05 (median excess) of the best kept count in at least 6 of 8 worlds
+     shuffle line 8 of 8, held-out gauges 6 of 8
+A3  YES  square root: smoothing alone is below the best kept count with 20 gauges and above it with 120 (intervals exclude 0)
+     20 gauges -0.049 [-0.059, -0.039]; 120 gauges +0.119 [+0.110, +0.127]
+A4  FAILED  square root: smoothing + PCA below both smoothing alone and the best kept count in every world (intervals exclude 0)
+     3 of 8 worlds; not in: bright, wide, narrow, n120, nopressure
+A5  YES  held-out input error never rises with the kept count, in every run
+     240 of 240 run-transforms
+B1  YES  the simulated 80% count equals the exact one within 1 and its PR is within 5% (narrowness 1, 4, 16)
+     narrowness 1: count 2 vs 2, PR 2.23 vs 2.24; narrowness 4: count 4 vs 4, PR 4.08 vs 4.12; narrowness 16: count 7 vs 7, PR 8.81 vs 9.14
+B2  YES  d_int on clean rates within 0.3 of the true count (1 without pressure, 2 with) in at least 18 of 20 runs of every setting; on counts at least 10 in every run
+     narrowness 4 pressure 0.0: 20/20, counts min 18.9; narrowness 4 pressure 0.3: 20/20, counts min 18.5; narrowness 16 pressure 0.0: 20/20, counts min 15.8; narrowness 16 pressure 0.3: 20/20, counts min 15.4
+B3  YES  smoothed counts: at narrowness 16 the PC1-PC2 picture's median error is at least twice Isomap's (10 neighbours); at narrowness 4 within 2 degrees of it (both pressure settings)
+     narrowness 4 pressure 0.0: PC1-PC2 6.5, Isomap 10 5.2; narrowness 4 pressure 0.3: PC1-PC2 7.4, Isomap 10 5.7; narrowness 16 pressure 0.0: PC1-PC2 15.5, Isomap 10 6.4; narrowness 16 pressure 0.3: PC1-PC2 17.1, Isomap 10 7.6
+C1  YES  clogging only, clean log rates: the 80% count is at most 4 in at least 16 of 20 runs
+     20 of 20
+C2  FAILED  held-out gain above all 19 slid copies in at least 18 of 20 runs of the gun and of the gun with clogging, and in at most 2 of 20 clogging-only runs
+     gun 20, gun + clogging 20, clogging only 13 of 20
+C3  YES  shuffle-line count at most 1 in at least 18 of 20 clogging-only runs, and at least 3 in at least 18 of 20 gun runs
+     clogging only 20, gun 20 of 20
+
+9 of 11 lines hold

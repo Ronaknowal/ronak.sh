@@ -1,0 +1,18 @@
+meter faces (deg)  expected clicks  clicks this trial
+          -157.5             1.86                  3
+          -112.5             2.16                  2
+           -67.5             3.73                  5
+           -22.5             7.26                 10
+            22.5            10.41                 10
+            67.5             8.63                  5
+           112.5             4.69                  3
+           157.5             2.50                  2
+
+readout                         answer (deg)   error (deg)
+brightest meter                        -22.5          52.5
+vector sum                               2.0          28.0
+likelihood readout                       2.0          28.0
+fitted line (2000 past trials)           1.1          28.9
+
+Fisher information at 30 deg: J = 14.89 rad^-2, so 1/sqrt(J) = 14.8 deg
+(the smallest RMS error an unbiased readout can reach, as counts grow; one trial is one draw)

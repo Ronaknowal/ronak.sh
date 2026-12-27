@@ -1,0 +1,8 @@
+PASS R_inf: largest relative difference 1.37e-7 (bound 1e-4)
+PASS fixed points (lab's relaxation + Newton): largest relative difference 1.51e-9 (bound 1e-3)
+PASS loop gain: largest relative difference 1.69e-8 (bound 1e-3)
+PASS class (settle / ring / oscillate / run away) equal at all 12 settings
+PASS paradox plane dV_EE 0.15: R_I 11.2571 vs 11.2571, dR_I 0.6062 vs 0.6062
+PASS paradox plane dV_EE 0.45: R_I 15.8613 vs 15.8613, dR_I -0.8518 vs -0.8518
+PASS ring, even and noiseless: final angle 1.16e-13 degrees
+PASS ring in Python, even and noiseless: no drift either

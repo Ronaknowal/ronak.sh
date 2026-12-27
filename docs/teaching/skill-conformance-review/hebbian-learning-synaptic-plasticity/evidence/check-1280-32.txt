@@ -1,0 +1,36 @@
+1280-32 root 32px
+programs still loading: 0
+opening state []
+hebb-brakes-lab: drawing 374 px; drawing bottom to last control 805 px; drawing top to end of controls 1179 px; drawing top to end of result 1409 px; window 844 px
+hebb-window-lab: drawing 685 px; drawing bottom to last control 307 px; drawing top to end of controls 992 px; drawing top to end of result 1221 px; window 844 px
+hebb-echo-lab: drawing 346 px; drawing bottom to last control 579 px; drawing top to end of controls 925 px; drawing top to end of result 1207 px; window 844 px
+hebb-nod-lab: drawing 536 px; drawing bottom to last control 159 px; drawing top to end of controls 695 px; drawing top to end of result 871 px; window 844 px
+brakes-open | Length after 20,000 bars: 3.09 × 10¹²⁴ (it started at 0.175). Direction: cosine 0.335 with PC1 (the altos), 1.000 with the mean-rate direction (the drone). []
+brakes-0-0 | Length after 20,000 bars: 3.09 × 10¹²⁴ (it started at 0.175). Direction: cosine 0.335 with PC1 (the altos), 1.000 with the mean-rate direction (the drone). []
+brakes-1-0 | Length after 20,000 bars: 1.53 × 10²⁴ (it started at 0.173). Direction: cosine 0.992 with PC1 (the altos), 0.283 with the mean-rate direction (the drone). []
+brakes-2-0 | Length after 20,000 bars: 63.259 (it started at 0.173). Direction: cosine 0.335 with PC1 (the altos), 1.000 with the mean-rate direction (the drone). []
+brakes-3-0 | Length after 20,000 bars: 5.71 × 10⁻⁴ (it started at 0.173). Direction: cosine 0.335 with PC1 (the altos), 1.000 with the mean-rate direction (the drone). []
+brakes-4-0 | Length after 20,000 bars: 3.464 (it started at 0.175). Direction: cosine 0.576 with PC1 (the altos), 0.868 with the mean-rate direction (the drone). Weights at the upper bound: 12 of 12. []
+brakes-5-0 | Length after 20,000 bars: 1.000 (it started at 0.175). Direction: cosine 0.336 with PC1 (the altos), 1.000 with the mean-rate direction (the drone). []
+brakes-6-0 | Length after 20,000 bars: 1.002 (it started at 0.173). Direction: cosine 0.990 with PC1 (the altos), 0.301 with the mean-rate direction (the drone). []
+window-open | This pair changes the weight by +0.607 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to −1.0 A₊·ms: unrelated spike pairs weaken a weight on average. []
+window-0--60 | This pair changes the weight by −0.047 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to +1.0 A₊·ms: unrelated spike pairs strengthen a weight on average. []
+window-0-60 | This pair changes the weight by +0.050 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to +1.0 A₊·ms: unrelated spike pairs strengthen a weight on average. []
+window-1--60 | This pair changes the weight by −0.050 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to 0.0 A₊·ms: unrelated pairs leave a weight unchanged on average. []
+window-1-60 | This pair changes the weight by +0.050 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to 0.0 A₊·ms: unrelated pairs leave a weight unchanged on average. []
+window-2--60 | This pair changes the weight by −0.052 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to −1.0 A₊·ms: unrelated spike pairs weaken a weight on average. []
+window-2-60 | This pair changes the weight by +0.050 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to −1.0 A₊·ms: unrelated spike pairs weaken a weight on average. []
+window-3--60 | This pair changes the weight by −0.055 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to −2.0 A₊·ms: unrelated spike pairs weaken a weight on average. []
+window-3-60 | This pair changes the weight by +0.050 A₊ (τ₊ = τ₋ = 20 ms). The whole window adds up to −2.0 A₊·ms: unrelated spike pairs weaken a weight on average. []
+echo-open | STDP pushes the echoes down (up in 0 of 10 choirs) and the leaders up (up in 10 of 10). The rate rule with 50 ms bins pushes the echoes up (up in 10 of 10) and the leaders up (up in 10 of 10). []
+nod-open | Voice 3 ends with the largest weight in 20 of 20 choirs; its weight stands a median 10.5 standard deviations above the other voices' (2,000 bars). []
+lab states tried 423 new faults in them 0
+hebb-brakes-lab: drawing 374 px; drawing bottom to last control 805 px; drawing top to end of controls 1179 px; drawing top to end of result 1409 px; window 844 px
+hebb-window-lab: drawing 685 px; drawing bottom to last control 307 px; drawing top to end of controls 992 px; drawing top to end of result 1221 px; window 844 px
+hebb-echo-lab: drawing 346 px; drawing bottom to last control 579 px; drawing top to end of controls 925 px; drawing top to end of result 1207 px; window 844 px
+hebb-nod-lab: drawing 536 px; drawing bottom to last control 159 px; drawing top to end of controls 695 px; drawing top to end of result 871 px; window 844 px
+keyboard [
+  'hebb-brakes-lab slider 19 -> 18 -> 19 ok',
+  'hebb-window-lab slider 60 -> 58 -> 60 ok'
+] controls outside the tab order: 0
+console errors 0 []

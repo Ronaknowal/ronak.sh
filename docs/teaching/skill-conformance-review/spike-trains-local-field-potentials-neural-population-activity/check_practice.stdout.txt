@@ -1,0 +1,9 @@
+1. 30/h: mean gap 120 s, CV = 1 - 40/120 = 0.667
+1. 10/h: mean gap 360 s, CV = 1 - 40/360 = 0.889
+2. CV 0.9325; CV^2 0.8696; simulated FF in 2 ms 0.916, in 2 s 0.924
+3. half way after 27.7 ms; share of the step reached after 50 ms 0.713; a centred Gaussian of 40 ms needs about 2 x 40 = 80 ms of future spikes
+4. pooled CV by hand 2.247; simulated CV 2.048, LV 1.033
+5. seed 5: volleys at 227, 481, 910 ms in cells [3, 6, 9, 13, 15, 18, 28, 32, 35, 39]; slow rise from 289 ms in cells [8, 11, 14, 23, 26, 27, 29, 30, 34, 38]
+   10 ms: busiest bins of the volley cells at 910, 220, 480 ms (counts 26, 26, 25); 100 ms: slow cells' mean count per bin before / after 289 ms 0.80 / 3.10
+6. mean gain 0.750; cross-trial pairs carry 0.5613 where the session mean squared is 0.5625: factor 0.9978
+7. leave-one-trial-out picks the same width as the cross-trial cost in 40 of 40 data sets, within one step of the list in 40

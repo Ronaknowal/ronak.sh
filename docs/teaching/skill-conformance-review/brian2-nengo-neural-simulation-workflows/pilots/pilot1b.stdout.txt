@@ -1,0 +1,21 @@
+euler-grid
+  dt 1.000 vs 0.5: mean true -0.4485 Hz, mean est -0.4160; max|true| 8.649, max|est| 10.526; pass<0.5% yet err>1%: 22 of 88 bad; identical rates 0.41
+  dt 0.500 vs 0.2: mean true -0.2405 Hz, mean est -0.2567; max|true| 4.544, max|est| 6.944; pass<0.5% yet err>1%: 2 of 48 bad; identical rates 0.17
+  dt 0.200 vs 0.1: mean true -0.0865 Hz, mean est -0.0570; max|true| 2.212, max|est| 2.612; pass<0.5% yet err>1%: 0 of 7 bad; identical rates 0.19
+  dt 0.100 vs 0.05: mean true -0.0580 Hz, mean est -0.0582; max|true| 1.097, max|est| 1.329; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.28
+  dt 0.050 vs 0.025: mean true -0.0290 Hz, mean est -0.0285; max|true| 0.493, max|est| 0.640; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.18
+  dt 0.025 vs 0.01: mean true -0.0147 Hz, mean est -0.0174; max|true| 0.248, max|est| 0.307; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.11
+exact-grid
+  dt 1.000 vs 0.5: mean true -1.1309 Hz, mean est -1.0205; max|true| 10.987, max|est| 10.526; pass<0.5% yet err>1%: 21 of 63 bad; identical rates 0.59
+  dt 0.500 vs 0.2: mean true -0.6206 Hz, mean est -0.5586; max|true| 5.723, max|est| 5.721; pass<0.5% yet err>1%: 5 of 40 bad; identical rates 0.25
+  dt 0.200 vs 0.1: mean true -0.2854 Hz, mean est -0.2945; max|true| 2.291, max|est| 2.612; pass<0.5% yet err>1%: 0 of 15 bad; identical rates 0.21
+  dt 0.100 vs 0.05: mean true -0.1382 Hz, mean est -0.1457; max|true| 1.122, max|est| 1.329; pass<0.5% yet err>1%: 0 of 1 bad; identical rates 0.35
+  dt 0.050 vs 0.025: mean true -0.0653 Hz, mean est -0.0712; max|true| 0.541, max|est| 0.640; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.20
+  dt 0.025 vs 0.01: mean true -0.0297 Hz, mean est -0.0310; max|true| 0.248, max|est| 0.294; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.16
+euler-interp
+  dt 1.000 vs 0.5: mean true +0.6627 Hz, mean est +0.6613; max|true| 1.196, max|est| 1.173; pass<0.5% yet err>1%: 2 of 119 bad; identical rates 0.00
+  dt 0.500 vs 0.2: mean true +0.3320 Hz, mean est +0.3318; max|true| 0.613, max|est| 0.609; pass<0.5% yet err>1%: 0 of 79 bad; identical rates 0.00
+  dt 0.200 vs 0.1: mean true +0.1329 Hz, mean est +0.1329; max|true| 0.248, max|est| 0.247; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.00
+  dt 0.100 vs 0.05: mean true +0.0665 Hz, mean est +0.0665; max|true| 0.124, max|est| 0.124; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.00
+  dt 0.050 vs 0.025: mean true +0.0332 Hz, mean est +0.0332; max|true| 0.062, max|est| 0.062; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.00
+  dt 0.025 vs 0.01: mean true +0.0166 Hz, mean est +0.0166; max|true| 0.031, max|est| 0.031; pass<0.5% yet err>1%: 0 of 0 bad; identical rates 0.00

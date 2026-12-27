@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { acc, ARMS, cellOf, ClaimsFigure, LeakFigure, PsychometricFigure, RocFigure, SHORT, SpreadsFigure, TrialsFigure } from '../../components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx';
+import { acc, ARMS, cellOf, ChainFigure, ClaimsFigure, LeakFigure, PsychometricFigure, StepsFigure, TimelinesFigure, RocFigure, SHORT, SpreadsFigure, TrialsFigure } from '../../components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx';
 import { SpreadsLab, StaircaseLab } from '../../components/lesson-labs/psychophysics-reading-flow/PsyLabs.jsx';
 import { Table } from '../../components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx';
 import { results } from '../psychophysics-results.js';
@@ -68,6 +68,10 @@ export default {
 
 <Prose>Start with the biology, briefly. A sense does not deliver a verdict; it delivers a signal that varies from moment to moment even when nothing is there. <a href={signalling}>Neurons, Synapses &amp; Neural Signaling</a> showed the same thing in a recording, which is noisy with no input at all, and <a href={plasticity}>Plasticity, Sensory Systems &amp; Motor Systems</a> what a sense hands on to a device at the sensing end. On this page that variability sits inside the taster: a pinch of salt adds a little to a sensation that already wobbles, and she has to decide whether what she tastes is enough to call salty. That decision is the part that can change without her tongue changing.</Prose>
 
+<ChainFigure />
+
+<Prose>Follow one spoon down the chain. The tongue and the nerve add their wobble, so what arrives is one number, the white dot, drawn from the blue spread if the spoon was salted and from the grey one if it was blank. She compares that number with her line, the amber mark, and answers. Two things in the drawing can change from one week to the next: how far apart the spreads are, which is settled above the line, and where the line stands. The rest of the page gives them names and keeps them apart.</Prose>
+
 <Prose>Each spoon ends in one of four ways. A salted spoon called salty is a <strong>hit</strong>; called not salty, a <strong>miss</strong>. A blank spoon called salty is a <strong>false alarm</strong>; called not salty, a <strong>correct rejection</strong>. The drawing counts twelve invented spoons into the four cells.</Prose>
 
 <TrialsFigure />
@@ -110,7 +114,11 @@ export default {
 <li><strong>C4</strong>: she only grows more cautious; her line rises to 1.5.</li>
 </ul>
 
-<Prose>Each week has 200 salted and 200 blank spoons, and on every spoon she also says how sure she is, on six steps from “sure it is salty” to “sure it is not”. Her six steps are cut at her line and at 0.5 and 1 widths either side of it, so that her whole scale moves with her line [choice]. The measures, each named after what it computes:</Prose>
+<Prose>Each week has 200 salted and 200 blank spoons, and on every spoon she also says how sure she is, on six steps from “sure it is salty” to “sure it is not”. Her six steps are cut at her line and at 0.5 and 1 widths either side of it, so that her whole scale moves with her line [choice].</Prose>
+
+<StepsFigure />
+
+<Prose>In the drawing the solid amber cut is her line and the dashed ones stand 0.5 and 1 widths either side of it; a sensation falling between two cuts gets that step’s number. The measures, each named after what it computes:</Prose>
 
 <ul>
 <li><strong>the yes share</strong> p<sub>hit</sub>: the only number an experiment without blank spoons has;</li>
@@ -139,7 +147,13 @@ export default {
 
 <H2>{"4. Two spoons: change the task, not the formula"}</H2>
 
-<Prose>A cleverer formula is one way out. Changing the question is another. Give her two spoons, one salted, and ask only which is saltier. There is no “yes” to be willing about. Her sensations are S from the salted spoon and B from the blank one, and she is right when S &gt; B. S − B is normal with mean μ and variance 1 + σ<sub>sig</sub><sup>2</sup>, so</Prose>
+<Prose>A cleverer formula is one way out. Changing the question is another. Give her two spoons, one salted, and ask only which is saltier. There is no “yes” to be willing about.</Prose>
+
+<TimelinesFigure />
+
+<Prose>Read the two timelines from left to right. In yes/no she tastes one spoon and must decide whether it earns a yes, and that is where her line acts. With two spoons she tastes both and names the saltier; the question never asks how willing she is, and the only bias left is a lean towards the first spoon, the salmon note, which the statement below deals with.</Prose>
+
+<Prose>Her sensations are S from the salted spoon and B from the blank one, and she is right when S &gt; B. S − B is normal with mean μ and variance 1 + σ<sub>sig</sub><sup>2</sup>, so</Prose>
 
 <Equation>{"p_{\\text{correct}} = \\Phi\\!\\left(\\frac{\\mu}{\\sqrt{1+\\sigma_{\\text{sig}}^2}}\\right),"}</Equation>
 
@@ -224,6 +238,10 @@ export default {
 <Prose><strong>Rats, a yes/no task.</strong> Chandra and colleagues (2021) stimulated the sciatic nerve of rats through an implanted electrode. The rats held a nose-poke and withdrew when they detected a stimulus: a yes/no design. Some trials were not stimulated; the paper defines the stimulation rate as “the proportion of trials out of the total in which the rat was stimulated”. Withdrawals before the stimulus “did not contribute to detection statistics”. Thresholds were 50% detection points of fitted psychometric curves (“This study used the Quick function”), with a guess rate and a lapse rate, of which the paper says “γ was pegged to the rat’s detection performance level”; “the number of trials per amplitude varied from 10 to 106 trials” [source; animal]. That is the guess-corrected yes/no fit of section 6, a 50% level of a yes/no task.</Prose>
 
 <Prose><strong>Monkeys, two intervals.</strong> Kim and colleagues (2015) stimulated somatosensory cortex in two macaques. Each trial had two intervals, and “the animal indicated which of the two stimulus intervals contained the stimulus”: the two-spoon choice. Threshold was “defined as the ICMS amplitude that yielded 75% detection performance”, from “a standard sigmoid function”, and the amplitude “was 5, 10, 15, 20, 30, 40, 50, or 80 μA and varied from trial to trial in pseudorandom order” [source; animal].</Prose>
+
+<Prose>Drawn on the templates of section 4, the rats’ task is the top timeline and the monkeys’ the bottom one:</Prose>
+
+<TimelinesFigure which="designs" />
 
 <Prose>Both report thresholds in microamps, yet a 50% point of a yes/no task in one species and a 75% point of a two-interval task in another are not two readings of one quantity. Before the two could be set side by side one would need the same task and level, or a model that converts between them with its assumptions stated. We read no study in people with implants, and the page claims nothing about them. How a current reaches the fibres it excites belongs to <a href={stimulation}>Electrical Neural Stimulation: Recruitment, Charge and Model Limits</a>, and devices at the sensing end to <a href={prostheses}>Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback</a>.</Prose>
 

@@ -1,0 +1,3 @@
+A input up (excitation x2)           field change +35%  pop rate   5.0 ->  48.3 Hz (+869%)  corr(field, rate) over the run +0.98
+B both up (exc x2, inh balanced)     field change +98%  pop rate   4.5 ->   2.8 Hz (-39%)  corr(field, rate) over the run -0.57
+C threshold down, input unchanged    field change -0%  pop rate   5.0 ->   7.1 Hz (+44%)  corr(field, rate) over the run -0.23

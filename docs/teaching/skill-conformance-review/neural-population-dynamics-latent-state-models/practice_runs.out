@@ -1,0 +1,4 @@
+lag 2: shrink 0.995, turn 0.106 rad per bin, strength 25.7
+lag 3: shrink 0.993, turn 0.103 rad per bin, strength 25.3
+plain regression: shrink 0.623, turn 0.000
+cpu_s 1.2

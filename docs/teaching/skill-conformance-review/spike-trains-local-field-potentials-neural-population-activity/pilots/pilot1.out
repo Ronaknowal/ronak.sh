@@ -1,0 +1,50 @@
+check: flat 20 Hz, 400 trials
+  poisson  rate  20.12 Hz  CV 1.003  LV 0.988  Fano(1 s) 1.076
+  dead     rate  19.74 Hz  CV 0.964  LV 0.866  Fano(1 s) 0.904
+  regular  rate  20.05 Hz  CV 0.502  LV 0.334  Fano(1 s) 0.273
+  bursty   rate  19.62 Hz  CV 1.411  LV 1.506  Fano(1 s) 2.008
+  gain     rate  20.27 Hz  CV 1.094  LV 1.008  Fano(1 s) 2.887
+world 1 done, cpu 34 s
+world 2 done, cpu 66 s
+world 3 done, cpu 107 s
+world 4 done, cpu 156 s
+world 5 done, cpu 196 s
+tuned hand rules on worlds 1-2: sigma 20 ms, bin 40 ms
+
+== kernel: median over reps of ISE / oracle ISE; picks in ms (median); flat ISE / oracle
+kind     n   poisson-cost   cross-trial   hand-fixed  hand-tuned  flat   | pick P  pick X  pick oracle
+poisson    5    1.16          1.18        1.13       1.13      nan |    35     40     30
+poisson   20    1.04          1.05        1.01       1.01      nan |    20     20     20
+poisson   80    1.00          1.00        1.38       1.38      nan |    10     10     10
+dead       5    1.09          1.12        1.13       1.13      nan |    35     30     30
+dead      20    1.05          1.06        1.01       1.01      nan |    20     20     15
+dead      80    1.00          1.00        1.44       1.44      nan |    10     10     10
+regular    5    1.33          1.06        1.00       1.00      nan |    40     20     20
+regular   20    1.14          1.04        1.11       1.11      nan |    20     15     15
+regular   80    1.01          1.00        1.81       1.81      nan |    15     10     10
+bursty     5    1.33          1.15        1.26       1.26      nan |    20     40     40
+bursty    20    1.18          1.09        1.00       1.00      nan |    15     20     20
+bursty    80    1.10          1.03        1.23       1.23      nan |    10     15     15
+gain       5    1.09          1.12        1.14       1.14      nan |    30     30     30
+gain      20    1.04          1.05        1.00       1.00      nan |    20     20     20
+gain      80    1.03          1.02        1.40       1.40      nan |    10     10     10
+
+== bins: median over reps of ISE / oracle ISE; picks in ms (median); flat ISE / oracle
+kind     n   poisson-cost   cross-trial   hand-fixed  hand-tuned  flat   | pick P  pick X  pick oracle
+poisson    5    1.17          1.21        1.17       1.39     1.94 |   100    100    100
+poisson   20    1.08          1.07        1.05       1.17     5.11 |    50     50     50
+poisson   80    1.00          1.00        1.58       1.76    10.72 |    20     20     20
+dead       5    1.11          1.19        1.11       1.41     2.28 |   100    100    100
+dead      20    1.11          1.13        1.05       1.18     5.29 |    45     40     50
+dead      80    1.01          1.00        1.65       1.93    11.49 |    20     20     20
+regular    5    1.00          1.10        1.01       1.40     3.73 |   100     50     50
+regular   20    1.13          1.13        1.08       1.15     6.94 |    50     40     40
+regular   80    1.00          1.00        1.83       2.08    13.99 |    20     20     20
+bursty     5    1.38          1.35        1.27       1.51     1.67 |    50    125    100
+bursty    20    1.28          1.11        1.06       1.20     3.90 |    40     50     50
+bursty    80    1.07          1.10        1.34       1.60     8.23 |    20     25     20
+gain       5    1.09          1.21        1.14       1.37     2.10 |   100    100    100
+gain      20    1.12          1.14        1.06       1.21     4.62 |    40     40     50
+gain      80    1.02          1.03        1.54       1.80    10.70 |    20     20     20
+
+cpu total 196 s

@@ -1,0 +1,7 @@
+inhibition factor for B, chosen on seed 2 to hold the output rate: x1.85
+medians over seeds 1801-1810 (change from 0.2-0.8 s to 1.2-1.8 s)
+scenario                                 sum|I|   weighted   output rate (Hz)        corr(sum|I|, rate)
+A: excitation doubled                     +34.6%   +24.4%      4.9 ->  48.0 (+882.0%)   +0.98
+B: excitation doubled, inhibition x1.85   +90.0%   +88.4%      5.0 ->   4.4 (-12.1%)   -0.20
+C: threshold lowered, input unchanged      -0.3%    -0.3%      4.8 ->   7.1 (+49.1%)   -0.17
+L8 FAILED: B field >= +50 % with rate within 10 %; C rate >= +30 % with field within 5 %

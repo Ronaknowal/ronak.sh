@@ -1,0 +1,101 @@
+Browser checks of the built lesson (check_page.mjs), final source, 27 Dec 2026. One size per call.
+
+== 390-16
+390-16 root 16px
+dr-keep-lab: drawing 360 px; drawing bottom to last control 274 px; drawing top to end of controls 634 px; drawing top to end of result 1045 px; window 844 px
+dr-ring-lab: drawing 253 px; drawing bottom to last control 128 px; drawing top to end of controls 381 px; drawing top to end of result 496 px; window 844 px
+dr-structure-lab: drawing 294 px; drawing bottom to last control 97 px; drawing top to end of controls 391 px; drawing top to end of result 505 px; window 844 px
+dr-structure-lab: drawing 294 px; drawing bottom to last control 97 px; drawing top to end of controls 391 px; drawing top to end of result 532 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+== 390-32
+390-32 root 32px
+dr-keep-lab: drawing 369 px; drawing bottom to last control 328 px; drawing top to end of controls 697 px; drawing top to end of result 1619 px; window 844 px
+dr-ring-lab: drawing 260 px; drawing bottom to last control 148 px; drawing top to end of controls 408 px; drawing top to end of result 904 px; window 844 px
+dr-structure-lab: drawing 301 px; drawing bottom to last control 100 px; drawing top to end of controls 401 px; drawing top to end of result 897 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+== 768-16
+768-16 root 16px
+dr-keep-lab: drawing 360 px; drawing bottom to last control 227 px; drawing top to end of controls 587 px; drawing top to end of result 944 px; window 844 px
+dr-ring-lab: drawing 253 px; drawing bottom to last control 128 px; drawing top to end of controls 381 px; drawing top to end of result 496 px; window 844 px
+dr-structure-lab: drawing 294 px; drawing bottom to last control 50 px; drawing top to end of controls 344 px; drawing top to end of result 458 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+== 768-32
+768-32 root 32px
+dr-keep-lab: drawing 422 px; drawing bottom to last control 380 px; drawing top to end of controls 802 px; drawing top to end of result 1567 px; window 844 px
+dr-ring-lab: drawing 422 px; drawing bottom to last control 180 px; drawing top to end of controls 602 px; drawing top to end of result 884 px; window 844 px
+dr-structure-lab: drawing 422 px; drawing bottom to last control 116 px; drawing top to end of controls 538 px; drawing top to end of result 767 px; window 844 px
+dr-structure-lab: drawing 422 px; drawing bottom to last control 116 px; drawing top to end of controls 538 px; drawing top to end of result 820 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+== 1280-16
+1280-16 root 16px
+dr-keep-lab: drawing 360 px; drawing bottom to last control 199 px; drawing top to end of controls 559 px; drawing top to end of result 863 px; window 844 px
+dr-ring-lab: drawing 253 px; drawing bottom to last control 63 px; drawing top to end of controls 316 px; drawing top to end of result 378 px; window 844 px
+dr-structure-lab: drawing 294 px; drawing bottom to last control 50 px; drawing top to end of controls 344 px; drawing top to end of result 405 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+== 1280-32
+1280-32 root 32px
+dr-keep-lab: drawing 422 px; drawing bottom to last control 325 px; drawing top to end of controls 747 px; drawing top to end of result 1512 px; window 844 px
+dr-ring-lab: drawing 422 px; drawing bottom to last control 180 px; drawing top to end of controls 602 px; drawing top to end of result 831 px; window 844 px
+dr-structure-lab: drawing 422 px; drawing bottom to last control 61 px; drawing top to end of controls 483 px; drawing top to end of result 712 px; window 844 px
+errors []
+kept-count slider by keyboard: 4 -> 3 -> 4
+lab controls that cannot take keyboard focus: 0
+lab states tried 309 new faults in them 0
+opening state []
+programs still loading: 0
+structure-0 | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+structure-1 | rain gun: held-out gain .378, largest of the 19 slid copies .018: the real gain is above every slid copy. The first axis holds .233 of the variance of the square-root counts. []
+structure-2 | gun + clogging: held-out gain .327, largest of the 19 slid copies .045: the real gain is above every slid copy. The first axis holds .229 of the variance of the square-root counts. []
+structure-open | clogging only: held-out gain .206, largest of the 19 slid copies .228: the real gain is not above every slid copy. The first axis holds .182 of the variance of the square-root counts. []
+
+After the closure corrections: 390/32, 768/32 and 1280/32 each opened with no fault, ran 309 lab states with no new fault and logged no console errors.

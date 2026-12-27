@@ -126,3 +126,98 @@ Evidence: scratchpad/closure/systems/r2, r2b, gd.py.
 - r2: section 6's repeated listing of the three tissue-loss numbers is dropped; the first statement stays.
 - r3: "at the six rates" is dropped from the S1 sentence.
 Nothing else changed.
+
+## Diagrams added (27 December 2026)
+
+Owner's request: draw the objects the lesson explains, and let the prose walk through each drawing. New drawings are in `SysFigures.jsx`, original SVG on the lesson's primitives and ink meanings (neutral: what really happens; amber: what runs while recording and the rest response; blue: what runs afterwards; salmon: what is invented or lost).
+
+- **ChainFigure** quick fix (`chain`): a small drawing of each object in its box (a synaptic terminal, a membrane patch with a channel, an electrode by a cell, an amplifier), a shared time line under the four sketches ("time, same span"; the sketches carry no times) and H = H₁·H₂·H₃·H₄.
+- **WindowFigure** (`window`), §6 before SpikeFigure (audit item 2): the causal run's input window looking back from t only, the forward-backward run's window reaching past t (two passes, two arrows), and the precursor the second run puts before the spike. One walk-through paragraph follows.
+- **PatchFigure** (`patch`), §7 right after the box that introduces g_e (audit item 1): outside and inside joined by three branches side by side, the capacitance, the leak with its battery at −65 mV and the switched synaptic conductance with its battery at 0 mV and the inward current; under it the driving force as two bars, 65 mV to climb at rest and 50 mV left 15 mV above rest, the lost 15 mV dashed in salmon. A walk-through paragraph follows.
+- **TireFigure** (`tire`), §8 after the paragraph that defines the model (audit item 3): a terminal with its vesicles, a spike train, and each answer shrinking, with the unrecovered part dashed; drawn with φ = 0.5 [choice], τP = 500 ms [source] and spikes 60 ms apart [choice] (not practice 5's 300 ms and 8 Hz); P → (1 − φ)·P at each spike, recovery with τP between. A walk-through sentence follows.
+- **LoopFigure** (`loop`), §9 after the stability paragraph (audit item 4): input, sum, output and the fed-back share a; bars 1, a, a², … dying away below 1 and growing above it; no values (practice 7's 0.8 and 1.1 are not drawn). A walk-through sentence follows.
+
+Nothing else in the lesson exists only in words beyond these; the car, the frequency response, the spike through the band, the over-prediction and the tiring share were drawn already.
+
+Checks on the build `dist-diag-multi` (`scripts/build-one-lesson.mjs` with this and the three other lessons):
+- `check_page.mjs` at 1280/16, 390/32, 768/32 and 390/16: no fault in the opening state, 157 lab states with no new fault, no console errors. A first 768/32 run found the precursor arrow crossing the "t" and "precursor" labels; it was moved and 768/32 rerun clean. I looked at every new figure at 390/32, 768/32 and 1280/16.
+- `check_claims.py` on the page text re-rendered at 1280/16: 0 faults, including the practice answers against the drawing labels. The checker was not changed.
+
+## Diagram review (27 December 2026)
+
+Independent reviewer; did not draw these. Build `dist-drev-sys`, port 7761. `check_page.mjs` at 390/32, 768/32 and 1280/16 (shots), and 1280/16 (text): no fault in the opening state, 157 lab states with no new fault at each size, no errors. I looked at ChainFigure, WindowFigure, PatchFigure, TireFigure and LoopFigure at all three sizes.
+
+`git diff` of `systems.jsx`: insertions only, namely the four walk-through passages. No claim, number, condition, mark, link, practice or program output changed. `check_claims.py <fresh page.txt>`, rendered at 1280/16 from this build: FAULTS 0. This covers the printed numbers, the practice answers (6.37, 0.126, 0.564, "3, 2, 7, 4, 2", 1/(1 − 0.8)) and the labels.
+
+Per figure:
+- **ChainFigure**: the icons are small but readable at 390/32. The shared time line is unlabelled, as "same span" says, and H = H₁·H₂·H₃·H₄ is shown.
+- **WindowFigure**: right. The causal window ends at t. The forward-backward window reaches past t, with arrows for its two passes, and the precursor is marked before the spike, which is drawn negative-first.
+- **PatchFigure**: right.
+  - Three branches sit between outside and inside: Cm; gL with EL −65 mV; and switched ge with Ee 0 mV, its current arrow pointing inward.
+  - The driving-force bars are 65 mV, and 50 mV with 15 mV dashed, matching section 7's sources.
+  - See change 1.
+- **TireFigure**: right. Each bar is P before the spike. P → (1 − φ)P at each spike, then recovery towards rest with τP between spikes. φ = 0.5 [choice] (the page tries 0.2, 0.5, 0.8), τP = 500 ms [source: figure 3.3] and the 60 ms gap [choice] are marked. It is not practice 5's train.
+- **LoopFigure**: right. The share a is fed back after the sum. The bars show the pattern only, with no practice values.
+
+Verdict: **REQUIRED CHANGES** (one, small):
+1. **PatchFigure**: the leak's labels use the Unicode subscript ₗ ("leak gₗ", "Eₗ −65 mV"). In the page's monospace font this renders like a 1, so at 768/32 and 1280/16 it reads "g₁" and "E₁", as if it were an index.
+   - Fix: write the subscript as an SVG `<tspan baseline-shift="sub">L</tspan>` (as the page's math writes g_L, E_L), or as plain "gL" and "EL".
+
+Still only in words:
+- Section 2's three tests: doubling, adding and delay. Each is an input and output pair and would draw as three small panels. Not required.
+
+## Diagram changes after the diagram review (27 December 2026)
+
+1. **PatchFigure.**
+   - C_m, g_L, E_L, g_e and E_e are now drawn as a letter plus an SVG `<tspan baseline-shift="sub">` subscript at 75 %. The Unicode subscript characters, which read as "1", are gone.
+   - The column line step went from 13 to 16 units so that the subscripts do not touch the line below.
+2. **New figure: TestsFigure (section 2, "Two rules, three tests").**
+   - Three rows each show inputs on the left and outputs on the right: doubling (twice the input gives twice the output), adding (the answers to A and to B alone, dotted, and the answer to both, which is their sum) and delay (the same input later gives the same output, later).
+   - The figure is marked "Sketches, not simulations" and uses no numbers. It sits after the list of tests, with a walk-through sentence.
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 157 lab states with 0 new faults; no errors.
+- The first run caught the subscripts touching the line below at 16 px; the line step was changed to 16 and the run repeated.
+- `check_claims.py` on the freshly rendered page.txt: FAULTS 0.
+- integrate touch done.
+
+## Diagram recheck (27 December 2026)
+
+Same reviewer. Build `dist-drev-sys`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32, 768/32 and 1280/16 (shots), and 1280/16 (text): no fault in the opening state, 157 lab states with no new fault, no errors. `check_claims.py <fresh page.txt>`: FAULTS 0. The lesson diff is still insertions only.
+
+1. **PatchFigure**: fixed. Cm, gL, EL, ge and Ee now carry real subscripts, read correctly at all three sizes, and do not touch the line below.
+2. **TestsFigure** (new, section 2): the adding and delay rows are right, and the walk-through follows. One fault in the doubling row:
+   - Position on the input axis means time: the delay row uses it to show "later". But in the doubling row the doubled (amber) input is drawn at t = 0.55, well after the neutral input at 0.2, while both outputs start at the same moment (0.05).
+   - Read by the delay row's convention, the doubled input comes later and its output does not, which is a breach of the delay test.
+
+Verdict: **REQUIRED CHANGES** (one):
+1. **TestsFigure, doubling row**: draw the two inputs at the same time, for example a neutral impulse of 1 and an amber impulse of 2 overlaid, or side by side within a pixel or two. Keep the two outputs overlaid as now. Alternatively, start each output at its own input's time.
+
+## Diagram change after the diagram recheck (27 December 2026)
+
+**TestsFigure, doubling row.**
+- The single input and the doubled input are now drawn at the same time (t = 0.2), overlaid. Before, the doubled input was drawn later. This now agrees with the delay row's meaning of position: left to right is time, and each output starts when its input arrives.
+- The caption and aria description now say so. The adding and delay rows were already consistent, each output starting 0.15 after its input.
+
+No number, claim, mark or link changed.
+
+**Checks**
+- check_page at 1280/16 (text), 390/32, 768/32 and 390/16: opening state [] and 157 lab states with 0 new faults; no errors.
+- `check_claims.py` on the fresh page.txt: FAULTS 0.
+- integrate touch done.
+
+## Diagram recheck 2 (27 December 2026)
+
+Same reviewer. Build `dist-drev-sys`, port 7761, browsers run through `browser.sh`. `check_page.mjs` at 390/32, 1280/16 (shots) and 1280/16 (text): no fault in the opening state, 157 lab states with no new fault, no errors. `check_claims.py <fresh page.txt>`: FAULTS 0. The lesson diff is still insertions only.
+
+**TestsFigure**: fixed. In the doubling row both inputs now arrive at t = 0.2, and both outputs start together. The caption says that left to right is time in every row and that each output starts when its input arrives.
+
+Optional: the neutral input of 1 lies exactly under the amber input of 2, so only one stroke shows. A one- or two-pixel offset would make both visible.
+
+No regression.
+
+Verdict: **ACCEPT**.
+
+- TestsFigure, doubling row (27 December 2026): the input of 1 is offset 3 units right of the input of 2, so both strokes are visible. check_page 390/32 and 1280/16 found no faults: opening state [] and 0 new faults in lab states. check_claims FAULTS 0. integrate touch done.

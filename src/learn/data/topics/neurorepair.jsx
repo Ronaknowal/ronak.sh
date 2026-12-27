@@ -2,7 +2,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { acc, CalendarFigure, PruneFigure, RoutesFigure } from '../../components/lesson-labs/neurorepair-reading-flow/RepairFigures.jsx';
+import { acc, CalendarFigure, CountFigure, LatencyFigure, NervesFigure, PruneFigure, RaceFigure, RoutesFigure } from '../../components/lesson-labs/neurorepair-reading-flow/RepairFigures.jsx';
 import { RaceLab, ReadingsLab, RoutesLab } from '../../components/lesson-labs/neurorepair-reading-flow/RepairLabs.jsx';
 import { Table } from '../../components/lesson-labs/neurorepair-reading-flow/RepairShared.jsx';
 import { detect, knob, lines, race, run, share, split } from '../neurorepair-results.js';
@@ -16,7 +16,7 @@ const Program = ({ file }) => <RemoteCodeBlock source={files + file} filename={f
 const Output = ({ file, children }) => <CodeBlock kind="output" language="text" filename={file}>{children}</CodeBlock>;
 const Equation = ({ children }) => <div className="neural-equation" tabIndex={0} role="region" aria-label="Equation"><MathBlock>{children}</MathBlock></div>;
 const topic = id => `/learn/topic/${id}`;
-const anatomy = topic('functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways'), glia = topic('neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier'), plasticity = topic('plasticity-sensory-systems-motor-systems'), opening = topic('neural-engineering-from-biological-questions-to-engineered-systems'), materials = topic('neural-interface-materials-mechanics-and-foreign-body-response'), emg = topic('emg-peripheral-nerve-recordings-and-motor-unit-signals'), comparative = topic('comparative-neural-systems-model-organisms-and-translation'), design = topic('neuroscience-experimental-design-pseudoreplication-and-statistical-power'), responsible = topic('responsible-animal-human-tissue-and-preclinical-neural-research'), tissue = topic('neural-tissue-engineering-organoids-and-biohybrid-interfaces'), rehab = topic('neurofeedback-rehabilitation-learning-and-evidence-of-transfer'), intervals = topic('hypothesis-testing-confidence-intervals');
+const anatomy = topic('functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways'), glia = topic('neural-cell-biology-glia-myelin-metabolism-and-the-blood-brain-barrier'), plasticity = topic('plasticity-sensory-systems-motor-systems'), opening = topic('neural-engineering-from-biological-questions-to-engineered-systems'), materials = topic('neural-interface-materials-mechanics-and-foreign-body-response'), emg = topic('emg-peripheral-nerve-recordings-and-motor-unit-signals'), comparative = topic('comparative-neural-systems-model-organisms-and-translation'), design = topic('neuroscience-experimental-design-pseudoreplication-and-statistical-power'), responsible = topic('responsible-animal-human-tissue-and-preclinical-neural-research'), tissue = topic('neural-tissue-engineering-organoids-and-biohybrid-interfaces'), rehab = topic('neurofeedback-rehabilitation-learning-and-evidence-of-transfer'), intervals = topic('hypothesis-testing-confidence-intervals'), propagation = topic('action-potential-propagation-and-myelinated-axon-conduction');
 
 /* Every simulated number is read from the data module and rounded once, here. */
 const pm = c => `${acc(c.mean)} ± ${acc(c.half)}`;
@@ -90,6 +90,10 @@ export default {
 
 <Prose>In a nerve of a limb, the cut end regrows. A paper’s introduction states that “peripheral nerves regenerate at 1–3 mm/day, resulting in delays of months and, in humans, even years” [source: Gordon, Wood and Sulaiman 2019]; a review writes of “the slow rate of 1 mm/day regeneration rate in human” [source: Gordon 2020]. That is the crew’s metres a day. Note the two speeds on this page: a signal crosses a nerve at tens of metres a <em>second</em> (<a href={glia}>Neural Cell Biology</a> uses <em>v</em> for it); an axon grows at a millimetre or so a <em>day</em>. We write the second <em>v</em><sub>grow</sub>, in mm/day.</Prose>
 
+<RaceFigure />
+
+<Prose>Follow the drawing from left to right. The motor neuron sits in the spinal cord, and its axon runs down to the injury. Past it the growth cone advances into the far stump, down empty tubes that still hold debris, with <em>d</em> millimetres to go to the muscle. While it travels, the clock under the muscle runs: the longer the wait, the lower the chance that the muscle accepts it, down to a floor but not to zero. The next paragraphs put numbers on that clock.</Prose>
+
 <Prose>Meanwhile the far end stops waiting. In rats whose tibial nerve was joined to the common peroneal nerve, the number of motor neurons that regenerated into the muscle fell from {G.immediate} ± {G.immediateSe} after immediate repair to {G.stump} ± {G.stumpSe} when the repair was delayed and the distal stump and the muscle were left denervated together [source: Gordon, Tyreman and Raji 2011; ± as printed there]. With a denervated graft instead the count settled at {G.graft} ± {G.graftSe}, with a time constant of {G.tauGraft} days in the paper’s results. A figure legend calls the time constants of the fall with the graft denervated and with the muscle denervated “the same ({G.tauLegend[0]} and {G.tauLegend[1]} d)”, without saying which number belongs to which condition; with only the motor neurons kept cut it settled at {G.axotomy} ± {G.axotomySe}, with a time constant of {G.tauAxotomy} days. In the village, houses are given up.</Prose>
 
 <Prose><strong>Our step, said once and repeated wherever a number below concludes:</strong> the paper counted motor neurons that regenerated after a <em>delayed repair</em>. We read that count as the chance that an axon arriving after the far end has waited <em>t</em> days reconnects, the <strong>acceptance</strong> <em>a</em>(<em>t</em>):</Prose>
@@ -113,11 +117,15 @@ export default {
 
 <RaceLab />
 
-<Prose>The regrown fibre itself differs from the one it replaces. <a href={glia}>Neural Cell Biology</a> met a mouse mutant whose short internodes conducted at under half the normal speed at 3 weeks; for regrown nerves the sources we read point both ways. <a href={glia}>Neural Cell Biology</a> showed that a myelinated fibre conducts by hops from node to node. In a regrown nerve the wrapping cells leave short stretches: “regenerated and remyelinated peripheral nerves in rodents have uniformly short internodal lengths” [source: Wu and colleagues 2012]. Whether that makes the fibre slower is not settled by what we could read. The same paper quotes an earlier study in rabbits in which internodes were reduced, “nevertheless, nerve conduction velocities were normal” [source, as quoted by Wu and colleagues]. A published simulation finds the speed falls as more internodes are replaced by short ones, by about a tenth when a third are replaced at random, and by 11% for a fully remyelinated thin fibre [source: model, Scurfield and Latimer 2018]. In the village, re-laid line has more joints; whether the ping answers later depends on whether the joints cost time.</Prose>
+<Prose>The regrown fibre itself differs from the one it replaces. <a href={glia}>Neural Cell Biology</a> met a mouse mutant whose short internodes conducted at under half the normal speed at 3 weeks; for regrown nerves the sources we read point both ways. <a href={glia}>Neural Cell Biology</a> showed that a myelinated fibre conducts by hops from node to node. In a regrown nerve the wrapping cells leave short stretches: “regenerated and remyelinated peripheral nerves in rodents have uniformly short internodal lengths” [source: Wu and colleagues 2012]. Whether that makes the fibre slower is not settled by what we could read. <a href={propagation}>Action Potential Propagation and Myelinated Axon Conduction</a> bounds this in its model: with identical nodes, halving the spacing cost at most a factor √2 in speed, so short internodes alone cannot explain a loss larger than that. The same paper quotes an earlier study in rabbits in which internodes were reduced, “nevertheless, nerve conduction velocities were normal” [source, as quoted by Wu and colleagues]. A published simulation finds the speed falls as more internodes are replaced by short ones, by about a tenth when a third are replaced at random, and by 11% for a fully remyelinated thin fibre [source: model, Scurfield and Latimer 2018]. In the village, re-laid line has more joints; whether the ping answers later depends on whether the joints cost time.</Prose>
 
 <H2>{"5. Where nothing regrows"}</H2>
 
-<Prose>In the brain and spinal cord the crew barely moves. A review of the human nervous system says neurons there “have severely limited abilities to regenerate” and names three kinds of reason [source: Kvistad and colleagues 2024]. The neurons themselves: a sensory neuron’s branch into the spinal cord fails to regrow where its branch into a limb nerve succeeds. The myelin of the brain: “MAG, NOGO, OMgp and the astroglial CSPG all activate RhoA, thereby preventing neural regrowth”. And the scar the astrocytes build, which in the review’s words is thought to “protect the surrounding tissue but comes at the cost of axonal regrowth”; preventing it “may also lead to increased lesion size”. The scar has two faces: the same tissue that blocks regrowth also walls off the damage.</Prose>
+<Prose>In the brain and spinal cord the crew barely moves.</Prose>
+
+<NervesFigure />
+
+<Prose>In the top drawing the regrowing axon has a cleared tube ahead of it; in the bottom one the cut axon ends in a bulb, with debris around it and a scar across its path. A review of the human nervous system says neurons there “have severely limited abilities to regenerate” and names three kinds of reason [source: Kvistad and colleagues 2024]. The neurons themselves: a sensory neuron’s branch into the spinal cord fails to regrow where its branch into a limb nerve succeeds. The myelin of the brain: “MAG, NOGO, OMgp and the astroglial CSPG all activate RhoA, thereby preventing neural regrowth”. And the scar the astrocytes build, which in the review’s words is thought to “protect the surrounding tissue but comes at the cost of axonal regrowth”; preventing it “may also lead to increased lesion size”. The scar has two faces: the same tissue that blocks regrowth also walls off the damage.</Prose>
 
 <Prose>Debris is cleared slowly too: the review writes that macrophages and Schwann cells clear myelin “more efficiently than microglia in the CNS”. The review also describes surviving neurons reorganising their synapses and unaffected axons sprouting. In the village, this is a part of town where the ducts collapsed and filled with rubble.</Prose>
 
@@ -145,6 +153,10 @@ export default {
 <li><strong>late motor units</strong>: 20 motor units sampled, each with its latency from a shock 20 mm above the injury; a <strong>late motor unit</strong> is one beyond the 99th percentile of the uninjured side at the same distance. A regrown fibre conducts at a <strong>speed share</strong> ψ of normal over its regrown stretch: 0.3 on arrival [choice], maturing towards a value between 0.7 and 1.0 with a time constant of 60 days [choice]. A sprouted terminal adds up to 0.3 ms to a surviving motor unit’s latency, in proportion to how far it has grown [choice]. This reading assumes single motor units read one by one, each with its latency to 0.03 ms and with their size. That is an idealisation; the methods belong to <a href={emg}>EMG, Peripheral Nerve Recordings and Motor-Unit Signals</a>, and a compound response of the whole muscle was not simulated.</li>
 </ul>
 
+<Prose>The drawing sets out the late-motor-unit reading: the shock 20 mm above the injury, the stretch that regrew, and the record at the muscle.</Prose>
+
+<LatencyFigure />
+
 <Prose>How much later is a regrown motor unit? A stretch of <em>d</em> mm at speed ψ<em>v</em> instead of <em>v</em> adds</Prose>
 
 <Equation>{'\\Delta L = \\frac{d}{v}\\left(\\frac{1}{\\psi} - 1\\right)'}</Equation>
@@ -156,6 +168,10 @@ export default {
 <RoutesLab />
 
 <Prose>Set a cut of half: take-over refills the muscle whatever regrowth does, and the score, the amplitude and the score bar’s height stop telling the routes apart. Only the motor-unit count and the late share move with regrowth. With sprouts pushed out the same score ends up carried by regrowth alone.</Prose>
+
+<CountFigure />
+
+<Prose>The drawing shows why, on a muscle small enough to count: three survivors that adopt the orphaned fibres drive all of them, so the response of the whole muscle is unchanged, while the number of motor units has halved. Take-over makes motor units larger; only regrowth adds motor units back.</Prose>
 
 <H3>{"Has regrowth arrived?"}</H3>
 

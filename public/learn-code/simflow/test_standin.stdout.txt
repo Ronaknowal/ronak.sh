@@ -1,0 +1,7 @@
+stand-in step against the quoted LIF.step lines, 200 cells x 3000 steps: identical = True
+spike counts over 2 s, stand-in against the quoted lines: identical = True
+max rate 200 Hz, intercept -0.5: J at the intercept 1.000000000000 (threshold 1), rate at x = 1 200.000000000 Hz
+max rate 300 Hz, intercept +0.0: J at the intercept 1.000000000000 (threshold 1), rate at x = 1 300.000000000 Hz
+max rate 400 Hz, intercept +0.8: J at the intercept 1.000000000000 (threshold 1), rate at x = 1 400.000000000 Hz
+gain and bias reproduce both settings at all three points: True
+ensemble(50, seed 3): every cell's rate at its own preferred end below 1/tau_ref = 500 Hz: True

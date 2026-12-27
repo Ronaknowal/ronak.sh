@@ -1,0 +1,6 @@
+sigma 6.0 step 16.0->20.0: steady 14.9->28.6 Hz (formula 15.9->30.0); first 100 ms rms: instant 2.53, tau_m 20 ms 3.57, best tau 4.0 ms 1.84; peak in window 31.8; first 10 ms bins [19.6 20.2 21.7 19.8 23.6 26.9 29.2 23.6 26.  27.4]
+sigma 6.0 step 20.0->16.0: steady 28.7->14.9 Hz (formula 30.0->15.9); first 100 ms rms: instant 1.91, tau_m 20 ms 3.76, best tau 2.5 ms 1.24; peak in window 25.2; first 10 ms bins [25.2 21.1 21.9 19.7 16.  14.4 15.8 17.1 15.8 17. ]
+sigma 4.0 step 16.0->20.0: steady 8.2->23.5 Hz (formula 8.9->24.6); first 100 ms rms: instant 2.39, tau_m 20 ms 4.23, best tau 3.0 ms 1.55; peak in window 29.4; first 10 ms bins [12.  14.3 16.7 16.3 18.8 21.3 21.8 26.1 19.6 23.9]
+sigma 4.0 step 20.0->16.0: steady 23.7->8.3 Hz (formula 24.6->8.9); first 100 ms rms: instant 1.87, tau_m 20 ms 4.14, best tau 2.5 ms 0.91; peak in window 19.9; first 10 ms bins [19.9 17.8 13.3 11.  10.8 10.7 10.2 10.8  7.   8.8]
+sigma 1.5 step 16.0->20.0: steady 0.1->16.3 Hz (formula 0.1->16.8); first 100 ms rms: instant 5.56, tau_m 20 ms 4.60, best tau 9.0 ms 3.48; peak in window 23.6; first 10 ms bins [0.  0.1 0.3 0.7 0.9 1.4 2.8 4.3 3.7 4.8]
+sigma 1.5 step 20.0->16.0: steady 16.3->0.0 Hz (formula 16.8->0.1); first 100 ms rms: instant 1.08, tau_m 20 ms 4.46, best tau 1.5 ms 0.49; peak in window 7.4; first 10 ms bins [7.4 6.1 3.4 2.  1.8 1.2 1.2 1.2 0.7 0.8]

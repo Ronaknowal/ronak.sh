@@ -1,0 +1,6 @@
+seed 1101: exact|0.025 5.5922, exact|0.05 5.6600, exact|0.1 5.6244, exact|0.2 5.7031, exact|0.5 5.5786, exact|1.0 5.6881, euler|0.1 5.4661, euler|1.0 5.8992; nudge 1e-6 identical True, nudge 1 mV identical True matched 1.000; step pair matched after 200 ms max 0.001
+seed 1102: exact|0.025 5.5050, exact|0.05 5.4958, exact|0.1 5.5314, exact|0.2 5.6564, exact|0.5 5.6000, exact|1.0 5.5286, euler|0.1 5.5475, euler|1.0 5.7747; nudge 1e-6 identical True, nudge 1 mV identical False matched 0.000; step pair matched after 200 ms max 0.001
+seed 1103: exact|0.025 5.4972, exact|0.05 5.5150, exact|0.1 5.3936, exact|0.2 5.5869, exact|0.5 5.5133, exact|1.0 5.4206, euler|0.1 5.6397, euler|1.0 5.5428; nudge 1e-6 identical True, nudge 1 mV identical False matched 0.001; step pair matched after 200 ms max 0.004
+seed 1104: exact|0.025 5.8917, exact|0.05 5.7572, exact|0.1 5.6775, exact|0.2 5.7667, exact|0.5 5.6672, exact|1.0 5.8033, euler|0.1 5.8275, euler|1.0 5.8583; nudge 1e-6 identical True, nudge 1 mV identical True matched 1.000; step pair matched after 200 ms max 0.002
+seed 1105: exact|0.025 5.8269, exact|0.05 5.7475, exact|0.1 5.8628, exact|0.2 5.8608, exact|0.5 5.8158, exact|1.0 5.8750, euler|0.1 5.8283, euler|1.0 6.0806; nudge 1e-6 identical True, nudge 1 mV identical True matched 1.000; step pair matched after 200 ms max 0.003
+processor s 73.2

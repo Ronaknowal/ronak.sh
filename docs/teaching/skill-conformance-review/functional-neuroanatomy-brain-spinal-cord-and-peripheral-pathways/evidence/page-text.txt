@@ -29,6 +29,10 @@ g
 
 where g is the acceleration of gravity, 9.80665 m/s², a standard value that is exact by definition. The formula holds for a ruler that starts from rest and is not slowed by the air; over these distances the air changes the answer by a fraction of a millimetre. After 100 ms the ruler has fallen 49 mm, after 150 ms 110 mm, after 200 ms 196 mm [ours]. The longer it falls, the faster it goes, so late milliseconds take up more ruler than early ones.
 
+Schematic, not to scale. The ruler starts from rest the moment it is let go; how far it falls before the pinch is the clock.
+
+In the drawing the ruler hangs with its zero at the fingers, is let go, falls a distance d, and is caught at the example’s 175 mm.
+
 the example catch, 175 mm = 188.9 ms
 
 At the example catch of 188.9 ms the ruler is moving 1.85 mm in every millisecond. So one more millisecond of delay is 1.85 mm further down the ruler, and one millimetre of ruler is 0.54 ms. Keep that rate; section 6 sets it beside the rate at which the body turns length into time.
@@ -41,15 +45,31 @@ The usual picture of the nervous system is a diagram of named parts. For the cat
 
 That diagram is correct, and it is how the literature is indexed. It carries no sizes, so it cannot say how long anything takes. For that we need two more words. A station is a place on the route where the arrival of a signal has been timed. A leg is the stretch between two stations. The stations with their times, in order, are the ladder of the route. Neural Engineering: From Biological Questions to Engineered Systems used a chain of five places on the arm, each given a shock; a station is different, because nothing is done there except reading a clock.
 
+a leg a source timed; arrowheads give the direction, in up the arm and cord, out down them
+not timed by any source used here
+brain and spinal cord: central nervous system
+
+Schematic, not to scale. The way in starts at the fingertip and ends at the sensory cortex; its times are arrivals after a stimulus on the median nerve [source]. The way out starts at the motor cortex; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull.
+
+Follow the drawing in both directions. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.
+
 The way in
 
 [source] In one study, the control group of 50 healthy people (average height 170 cm) was given small electrical stimuli on the median nerve, one of the nerves of the arm, and the arrival was recorded at three stations: over the brachial plexus after 9.77 ms, over the spinal cord in the neck after 13.14 ms, and over the sensory cortex after 19.27 ms. These are group averages. People differed at the last station with an SD of 1.08 ms. The paper does not say where on the arm the stimulus was given, so we do not say it either. The study is about a disease; we use only its healthy controls.
+
+Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in; the white bracket is where the stimulus may have been, since the source does not state the place.
+
+In the drawing each recording site shows its deflection later the further up the route it sits: first the plexus, then the neck cord, then the sensory cortex.
 
 So the first leg of our ladder is “stimulus to sensory cortex, 19.27 ms”. It is not quite the way in of the catch. The catch starts at the skin of the fingertip, and the stretch from there to wherever the stimulus was given is not timed by this source. Section 5 comes back to that gap.
 
 The way out
 
 [source] A second study timed the way out in 587 people, 145 to 197 cm tall and 18 to 87 years old. A magnetic pulse over the motor cortex makes a hand muscle twitch; the delay is the time from cortex to muscle. A second pulse, with the coil over the seventh vertebra of the neck where the roots leave the spine, gives the time from roots to muscle, and the difference is the time from cortex to roots. The authors fitted each time as a straight-line formula in height, age and sex. For a person of 170 cm and 30 years, coded female, the formulas give 6.09 ms from motor cortex to roots and 13.01 ms from roots to hand muscle [ours, from their coefficients].
+
+Schematic body and waveforms. Both twitches are recorded at the same hand muscle (blue); the amber arrow is the command travelling out. The two times are for the person of the table below [ours, from the source’s formulas].
+
+Both twitches in the drawing are read at the same hand muscle. A pulse at the neck starts the command nearer the muscle, so its twitch comes sooner; the gap between the two twitches is the leg from motor cortex to roots.
 
 The three timed legs of the catch, for a person of 170 cm and 30 years
 leg	time	SD between people	where the number comes from
@@ -63,6 +83,10 @@ One check on the second source. Its table gives a formula for the whole time fro
 3. The leg nobody timed for us, and what a catch leaves over
 
 The ladder is not finished at the muscle. A muscle first shows an electrical signal and only then pulls, and the fingers then have to close. The time from a hand muscle’s electrical signal to its pull is not timed by any source we may use. We looked and found no value for a hand muscle. So on this page the fourth leg, the muscle leg, has no number. Where a number is needed we say which one we chose and mark it [choice].
+
+Schematic, no times: the muscle shows its electrical signal first and pulls only afterwards. That gap is the fourth leg of the ladder, and no source this page may use gives it for a hand muscle.
+
+In the drawing the electrical signal comes first and the pull follows; the dashed gap between them is the muscle leg.
 
 Whatever a catch takes beyond the legs in the ladder is the unaccounted part. It is not one thing, and it is not “the decision”. It may hold the receptor in the skin and the untimed stretch from fingertip to the first station; whatever happens in the brain between the arrival and the command, preparation of the movement included; the fingers closing the gap; and the error of reading the ruler. Plasticity, Sensory Systems & Motor Systems takes up what a sense delivers and what a muscle needs.
 
@@ -110,6 +134,10 @@ The map. The three legs for this person’s height, age and sex, plus a constant
 One catch, as read. The rival with no model.
 The catch pulled towards the average. A single catch is partly luck, so a very slow catch is probably a somewhat slow person on a bad day. The remedy is to move the reading part of the way towards the group’s average. How far is learned from the past group: it is the slope of their second catch on their first, 0.63 at this setting.
 The catch pulled towards the map’s value instead of the average, with the strengths learned the same way.
+
+Schematic. A very slow catch is probably a somewhat slow person on a bad day, so the reading is moved part of the way back towards the past group’s average; how far is learned from the past group [ours].
+
+In the drawing the pulled reading keeps 0.63 of the gap between one catch and the past group’s average.
 
 Each bar is the mean of three seeds; the short white lines are the seeds.
 
@@ -161,6 +189,13 @@ Four readings, no map. Read every leg and compare the readings as they are. This
 Four readings, with the map. Read every leg and pull each reading towards its map value, strongly where the map is sure and hardly at all where it is not.
 
 The simulated cases, all [choice]. The group value of the muscle leg is drawn evenly from a range; the main range is 10 to 60 ms. A person’s own muscle leg lies around that value with an SD of 15% of it. A reading has an error with an SD of 2 ms. Ties are broken at random. The three nerve legs of the cases are drawn from the map, so for them the map is right by construction. The second table below makes it wrong on purpose.
+
+a leg the map knows: its value, give or take one SD between people
+the muscle leg: the map has only a range [choice]
+
+The three nerve legs come with short whiskers; the muscle leg is a long dashed range. A reading tells the map most where it knows least, which is why the single reading goes to the muscle leg and not to the longest well-known leg.
+
+The drawing shows what the map holds before any reading. The three nerve legs are short whiskers: the map knows each of them to about a millisecond. The muscle leg is a long dashed range. That is where one reading can change the answer.
 
 uses the map
 uses no map
@@ -267,13 +302,28 @@ The legs above were forgiving: nothing depended on knowing a length to the milli
 
 [ours] Set it beside the ruler’s rate. The body needs 147 mm of height for one millisecond. The ruler needs 1.85 mm. The two differ by a factor of 79: one millimetre on the ruler is worth 7.9 cm of person. Height is a stand-in for the length of the route, not the length itself; nobody in that study measured an arm. 0.068 ms per centimetre is 6.8 microseconds per millimetre of body height, and it must not be read as a time per millimetre of nerve. A signal at 50 to 70 metres per second [choice, speeds for illustration] takes 14 to 20 microseconds for one millimetre of nerve. Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier explains what makes a fibre fast.
 
+Drawn to one scale. The ruler’s millimetre is a sliver beside the body’s: a ruler reading moves with every millisecond of the catch, while body height has to change by a hand’s width to move the nerve legs by one.
+
+In the drawing the two millimetres are set on one scale: the ruler’s is a sliver beside the body’s.
+
 To compare two kinds of precision, use one measure for both: the tolerance, the error that fills the room a question leaves. For timing, take as the room one SD of the cortex-to-muscle time between people of the same height, age and sex, 1.115 ms. That table row has a slope of 0.072 ms per centimetre, so an error in body height fills the room at 1.115 ÷ 0.072 = 15.5 cm: 155 mm [ours; the choice of room is ours].
 
 A question that forgives less than half a millimetre
 
 The outer sheet of the brain, the cortex, is a folded ribbon a few millimetres thick. Suppose a point should lie in the middle third of that ribbon, counted from the surface. This is geometry on chosen values, all [choice]: a ribbon 2.5 mm thick on average, with a spread of 0.7 mm from site to site, never under 1 mm or over 4.5 mm. No figure here is attributed to a paper, and nothing is said about any device, procedure or person. We had read values of this kind in one paper but could not read it a second time, so we print none as its finding, and we do not know whether such a spread is one between sites, between people or both.
 
+grey ribbon: the cortex
+its middle third
+tip inside the middle third
+tip outside it
+
+Schematic, not to scale; the thicknesses are this page’s choices [choice]. One common depth lands inside the middle third where the ribbon is thick and below it where the ribbon is thin.
+
+In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice].
+
 In a ribbon 2.5 mm thick the middle third is 0.83 mm wide, so a point aimed at its middle may be off by 0.42 mm: half of the middle third’s width, which is 2.5 ÷ 6. That is the tolerance: 0.42 mm of depth, against 155 mm of body height for timing. Both rooms are our choices, so the two numbers show a difference of kind, not a measured ratio.
+
+Logarithmic scale. Both rooms are this page’s choices [ours], so the gap between the bars shows a difference of kind: timing forgives centimetres, depth forgives less than half a millimetre.
 
 the middle third of the ribbon at that site
 a point 1.25 mm deep, inside the middle third

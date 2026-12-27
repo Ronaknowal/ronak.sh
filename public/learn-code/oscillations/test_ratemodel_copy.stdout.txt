@@ -1,0 +1,3 @@
+sha256 of ratemodel.py here: f61194576708b0efa7b1f5cfe4ad0d902c56c4b53e5f2cd119247c098a1df5e9
+byte for byte equal to ../ratenet/ratemodel.py: True
+PASS

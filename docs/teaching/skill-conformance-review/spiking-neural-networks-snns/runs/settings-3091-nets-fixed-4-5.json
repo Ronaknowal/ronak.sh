@@ -1,0 +1,17 @@
+{
+ "world": 3091,
+ "nets": [
+  {
+   "cfg": {
+    "tau_syn": 0.25,
+    "tau_m": 1.25,
+    "lr": 0.01,
+    "k_psi": 1.0,
+    "mode": "fixed"
+   },
+   "acc": 0.692,
+   "spikes_per_cell": 2.34078125
+  }
+ ],
+ "cpu_s": 70.203125
+}

@@ -1,0 +1,7 @@
+PASS sigmoid defaults give three fixed points [array([0., 0.]), array([0.3369, 0.1684]), array([0.9384, 0.6725])]
+PASS outer two stable, middle a saddle ['ring', 'run away', 'settle']
+PASS numerical Jacobian equals analytic
+PASS drive response equals finite difference [-0.01023  0.0553 ] vs [-0.01023  0.05529]
+PASS paradox sign = sign(1 - Gamma_E)
+PASS simulation settles on the high fixed point [0.93843 0.67248]
+PASS both nullclines pass through a fixed point

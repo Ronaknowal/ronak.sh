@@ -163,3 +163,150 @@ export function TimelineFigure() {
     </Canvas>
   </Figure>;
 }
+
+/* ------------------------------------------------------------------ drawings of the processes
+ * A study's path from animals to the record, who must agree where, and the path of human tissue.
+ * Amber: what the checklist asks for; blue: registration; warn: design bias.  Boxes holding a
+ * label are paths. */
+
+const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const oval = (cx, cy, rx, ry = rx, n = 36) => Array.from({ length: n + 1 }, (_, i) => [cx + rx * Math.cos(2 * Math.PI * i / n), cy + ry * Math.sin(2 * Math.PI * i / n)]);
+const Shape = ({ p, c = ink.line, fill = ink.fill, o, sw = 1.3, dash }) => <L plain close p={p} c={c} fill={fill} o={o} sw={sw} dash={dash} />;
+const Caption = ({ children }) => <figcaption className="neuro-caption-note">{children}</figcaption>;
+const rat = (x, y, c, key) => [
+  <L key={`${key}t`} plain c={c} sw={1.2} p={[[x - 10, y + 1], [x - 15, y - 2], [x - 19, y]]} />,
+  <Shape key={`${key}b`} p={oval(x, y, 10, 5)} c={c} fill={c} o={0.25} sw={1.2} />,
+  <Shape key={`${key}h`} p={oval(x + 11, y - 1, 4.5, 3.5)} c={c} fill={c} o={0.25} sw={1.2} />,
+];
+
+/** Sections 4 and 5: where bias enters one study, where each repair blocks it, and the filter to the record. */
+export function BiasPathFigure() {
+  const steps = ['animals', 'allocation', 'implant', 'outcome reading', 'analysis', 'report'];
+  return <Figure id="bias-path">
+    <Canvas max={236} height={318} label="The path of one rat study, top to bottom: animals, allocation to groups, implant, reading the outcome, analysis, report. At allocation a coin (randomisation) or the experimenter's choice; choosing adds design bias, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. At the outcome reading, a reader who does not know the groups (blinding) or one who does. After the report, a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always. The record a reader sees holds only what passed.">
+      {() => {
+        const out = [], y0 = 6, gap = 32;
+        steps.forEach((name, i) => {
+          const y = y0 + gap * i;
+          out.push(<Shape key={`s${i}`} p={box(4, y, 104, 20)} c={ink.neutral} fill={ink.neutral} o={0.08} sw={1.2} />);
+          out.push(<T key={`l${i}`} x={56} y={y + 14}>{name}</T>);
+          if (i < steps.length - 1) out.push(<L key={`a${i}`} c={ink.line} sw={1.3} head={4} p={[[56, y + 20], [56, y + gap]]} />);
+        });
+        const note = (i, a, b) => {
+          const y = y0 + gap * i;
+          out.push(<L key={`n${i}`} plain c={ink.axis} sw={1} p={[[108, y + 10], [116, y + 10]]} />);
+          out.push(<T key={`na${i}`} x={120} y={y + 7} a="start" c={ink.shared}>{a[0]}</T>, <T key={`nb${i}`} x={120} y={y + 19} a="start" c={ink.warn}>{b[0]}</T>);
+        };
+        note(1, ['coin: randomised'], ['choice: +0.07 SMD']);
+        note(3, ['blinded reader'], ['reader who knows']);
+        // the publication filter
+        const r = y0 + gap * 5 + 20, ys = [r + 22, r + 48, r + 74];
+        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[56, r], [56, ys[2]]]} />);
+        [['significantly positive:', ink.neutral], ['dull: 1 in 10 published', ink.muted], ['registered: always', ink.adapted]].forEach(([t, c], i) => {
+          if (i === 0) out.push(<T key="ft0b" x={78} y={ys[0] + 16} a="start" c={c}>published</T>);
+          out.push(<L key={`f${i}`} c={c} sw={1.3} head={4} p={[[56, ys[i]], [74, ys[i]]]} />);
+          out.push(<T key={`ft${i}`} x={78} y={ys[i] + 4} a="start" c={c}>{t}</T>);
+        });
+        out.push(<T key="dr" x={78} y={ys[1] + 16} a="start" c={ink.muted}>9 in 10: the drawer</T>);
+        out.push(<T key="rec" x={2} y={314} a="start" c={ink.text} b>the record = what was published</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>The two repairs that act inside the study stand where the bias enters: the coin at allocation, the blinded reader at the outcome. Hirst and colleagues’ 0.07 SMD (0.16 in a secondary analysis) is the difference they found for failing to randomise [source]. Registration acts after the report: a registered study is published whatever it found. The 1 in 10 is one of the record’s settings [choice].</Caption>
+  </Figure>;
+}
+
+/** Section 3: one rat study, and what each text we read says about it, with dates. */
+const PLACES = [
+  ['EU', 'EC web page (no date given)', ['the “Three Rs”; a final goal of', 'full replacement']],
+  ['USA', 'AWA 2132(g), as read 27 Dec 2026', ['“animal” excludes rats (Rattus),', 'mice (Mus) bred for research']],
+  ['USA', 'FDA BCI guidance, May 2021', ['supports the 3Rs (nonbinding);', 'GLP studies, 21 CFR Part 58']],
+  ['Great Britain', 'guidance, updated 13 July 2026', ['3 Home Office licences: place,', 'project and person']],
+  ['UK government technical advice', 'updated 25 March 2026', ['inspectors judge whether harms', 'can be justified by benefits']],
+  ['before people', 'Helsinki (WMA), October 2024', ['¶21: animal work as appropriate;', '¶23: ethics committee first']],
+];
+export function JurisdictionFigure() {
+  return <Figure id="jurisdiction">
+    <Canvas max={236} height={58 + PLACES.length * 54} label={`One rat study meets different texts in different places. ${PLACES.map(([p, t, l]) => `${p}, ${t}: ${l.join(' ')}`).join('. ')}.`}>
+      {() => {
+        const out = [];
+        out.push(...rat(30, 16, ink.neutral, 'r'));
+        out.push(<T key="lr" x={56} y={20} a="start" c={ink.text} b>the same rat study</T>);
+        const last = 50 + (PLACES.length - 1) * 54 - 4;
+        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[8, 26], [8, last]]} />);
+        PLACES.forEach(([place, text, lines], i) => {
+          const y = 50 + i * 54;
+          out.push(<L key={`b${i}`} c={ink.line} sw={1.2} head={4} p={[[8, y - 4], [16, y - 4]]} />);
+          out.push(<T key={`p${i}`} x={18} y={y} a="start" c={ink.text} b>{place}</T>);
+          out.push(<T key={`t${i}`} x={18} y={y + 12} a="start" c={ink.muted}>{text}</T>);
+          lines.forEach((l, j) => out.push(<T key={`l${i}${j}`} x={18} y={y + 24 + 12 * j} a="start">{l}</T>));
+        });
+        return out;
+      }}
+    </Canvas>
+    <Caption>Each branch holds only what that text says, with its date as the page gives it; none is a summary of the law of its place. The US branches together still say nothing about whether a rat study is overseen there: other US rules, which we did not read, may cover rats and mice. The last branch is an ethics statement, not a law, and governs the step to people; its ¶21 also asks that the welfare of research animals be respected.</Caption>
+  </Figure>;
+}
+
+/** Section 9: the path of tissue and data from a patient to research. */
+export function ConsentPathFigure() {
+  const stages = [
+    ['patient', []],
+    ['surgery: tissue removed', ['Human Tissue Act, as the HRA', 'summarises it (1 September 2025):', 'living donors: may be used without', 'consent if ethically approved and', 'the researcher cannot identify', 'them; deceased: consent always']],
+    ['biobank', ['Taipei (WMA, revised Oct 2016):', 'consent valid only if informed;', 'an independent ethics committee', 'approves, with a right to monitor']],
+    ['research: tissue and data', ['Helsinki ¶32 (WMA, October 2024):', 'consent to collect, process, store', 'identifiable data and material']],
+  ];
+  let y = 4; const at = stages.map(([, notes]) => { const top = y; y += 22 + notes.length * 12 + (notes.length ? 14 : 10); return top; });
+  return <Figure id="consent-path">
+    <Canvas max={236} height={y} label={`The path of human tissue and data from a patient to research, with the text that speaks at each step. ${stages.map(([s, n]) => `${s}${n.length ? `: ${n.join(' ')}` : ''}`).join('. ')}.`}>
+      {() => {
+        const out = [];
+        stages.forEach(([name, notes], i) => {
+          const top = at[i];
+          out.push(<Shape key={`s${i}`} p={box(4, top, 160, 18)} c={i === 0 ? ink.shared : ink.neutral} fill={i === 0 ? ink.shared : ink.neutral} o={0.1} sw={1.2} />);
+          out.push(<T key={`l${i}`} x={10} y={top + 13} a="start" c={ink.text} b>{name}</T>);
+          notes.forEach((t, j) => out.push(<T key={`n${i}${j}`} x={16} y={top + 32 + 12 * j} a="start" c={j === 0 ? ink.muted : ink.neutral}>{t}</T>));
+          if (i < stages.length - 1) out.push(<L key={`a${i}`} c={ink.line} sw={1.3} head={4} p={[[11, top + 18], [11, at[i + 1]]]} />);
+        });
+        return out;
+      }}
+    </Canvas>
+    <Caption>Each text speaks at one step, and each only in its own words: the Human Tissue Act through the HRA’s summary, and only in England, Wales and Northern Ireland; the two declarations are ethics statements of the World Medical Association, not laws.</Caption>
+  </Figure>;
+}
+
+/** Section 8, Deeper: why the two funnel corrections are outside their condition on this record.
+ *  Points are drawn, not taken from the record. */
+export function FunnelFigure() {
+  let seed = 811; const r = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const many = Array.from({ length: 22 }, () => { const se = 0.08 + 0.9 * r() ** 1.3, z = 2 * r() - 1; return [0.35 + 1.1 * se * z, se]; }).filter(([x, se]) => x - 0.35 > -0.25 - 0.4 * se);
+  const narrow = Array.from({ length: 18 }, () => { const se = 0.72 + 0.16 * r(), z = 2 * r() - 1; return [0.35 + 0.7 * z + 0.25, se]; });
+  const panel = (out, key, top, pts, title, fill) => {
+    const left = 20, right = 228, h = 96, X = v => left + (right - left) * (v + 0.9) / 2.6, Y = se => top + 12 + (h - 12) * se;
+    out.push(<T key={`${key}t`} x={2} y={top} a="start" c={ink.text} b>{title}</T>);
+    out.push(<L key={`${key}ax`} plain c={ink.axis} sw={1.1} p={[[left, top + 12], [left, top + h], [right, top + h]]} />);
+    out.push(<L key={`${key}f1`} plain c={ink.axis} sw={1} dash="3 3" p={[[X(0.35), Y(0)], [X(0.35 - 1.1), Y(1)]]} />, <L key={`${key}f2`} plain c={ink.axis} sw={1} dash="3 3" p={[[X(0.35), Y(0)], [X(0.35 + 1.1), Y(1)]]} />);
+    pts.forEach(([x, se], i) => out.push(<Mark key={`${key}p${i}`} x={X(x)} y={Y(se)} size={2.4} c={ink.neutral} />));
+    if (fill) pts.filter(([x, se]) => x - 0.35 > 0.55 * se).forEach(([x, se], i) => out.push(<Mark key={`${key}m${i}`} x={X(0.7 - x)} y={Y(se)} size={2.4} c={ink.muted} hollow />));
+    return { X, Y };
+  };
+  return <Figure id="funnel">
+    <Canvas max={236} height={250} label="Two funnel sketches, drawn, not taken from the record. Each study is a point: its estimate across, its standard error down, so precise studies are at the top. Above, studies of many sizes form a funnel; the missing studies on the lower left can be mirrored in (hollow), and a line through the points can be read at the top, where the standard error is zero. Below, this record: every study has 5 to 10 animals per group, so all the points lie in one narrow horizontal band of standard error. A line through them can tilt either way, and there is little to mirror.">
+      {() => {
+        const out = [];
+        const a = panel(out, 'a', 10, many, 'studies of many sizes', true);
+        out.push(<L key="pet" c={ink.warn} sw={1.4} head={4} p={[[a.X(0.9), a.Y(0.95)], [a.X(0.42), a.Y(0.02)]]} />);
+        const b = panel(out, 'b', 132, narrow, 'this record: 5 to 10 per group', false);
+        out.push(<L key="pb1" plain c={ink.warn} sw={1.2} dash="4 3" p={[[b.X(0.1), b.Y(0.95)], [b.X(1.3), b.Y(0.02)]]} />, <L key="pb2" plain c={ink.warn} sw={1.2} dash="4 3" p={[[b.X(1.0), b.Y(0.95)], [b.X(-0.5), b.Y(0.02)]]} />);
+        out.push(<T key="lx" x={228} y={246} a="end" c={ink.muted}>estimate across; error down</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'a published study', shape: 'circle', c: ink.neutral },
+      { name: 'a study trim and fill would mirror in', shape: 'circle', c: ink.muted, hollow: true },
+      { name: 'the precision-effect line, read at the top; below, two lines the narrow band allows', line: true, c: ink.warn },
+    ]} />
+    <Caption>Drawn to show the shapes only; no point is from the record. The precision-effect test reads its line where the error is zero, which needs points spread down the funnel. Trim and fill mirrors the most extreme studies across the middle, which needs a funnel to mirror. A record whose studies all have 5 to 10 animals per group gives neither.</Caption>
+  </Figure>;
+}

@@ -1,0 +1,305 @@
+The beacon keepers. Three hills, each with a beacon fire and a pole with a mark. Dashed sight lines with arrows show that a flare on one hill adds fuel to the fires of the hills that can see it. Below, the log-keeper's timeline: the looks are ticks every ten minutes; a flare happens between two looks and is written down at the next look, late by the shaded gap.
+mark
+flare
+sight lines: a flare feeds a fire
+0 min
+10 min
+20 min
+30 min
+40 min
+flare
+written down
+the log-keeper looks only at ticks
+
+The cell being simulated, as a circuit between inside and outside. An input current I flows in. Across the membrane sit a capacitor C m of 1 microfarad per square centimetre and a leak conductance g L of 0.05 millisiemens per square centimetre in series with a battery E L of minus 60 millivolts. A comparator watches the voltage V; when V passes the mark of minus 50 millivolts it records a spike, and an arrow back to the inside rail sets V to the reset value of minus 60 millivolts and holds it there for 5 milliseconds.
+inside: V
+outside: 0 mV
+I
+Cm
+gL
+EL
+V > mark?
+spike,
+then hold
+at reset
+Cm 1 µF/cm², gL 0.05 mS/cm²
+EL −60 mV, mark −50 mV
+reset −60 mV for 5 ms
+
+One trace of the cell at the opening's current, 2.26 microamperes per square centimetre. The voltage rises from reset towards a level above the mark, crosses the mark, is held at reset for 5 milliseconds and rises again. Dots mark the ticks, 1 millisecond apart, at which a program computes the voltage. Labels name the parts: the rise, the mark, the 5 millisecond hold, the ticks.
+−60
+−50
+the mark
+rise
+hold 5 ms
+dots: ticks 1 ms apart
+24 ms shown; voltage in mV
+
+What a unit check compares. Top row, a correct equation: the left side, the change of voltage per time, has units of volt per second; the right side, a voltage difference divided by a time constant, also has volt per second: accepted. Bottom row, the time constant left out: the left side is volt per second, the right side is volt: rejected before any step is taken.
+dv/dt
+V/s
+=
+(El − v)/tau
+V/s
+units agree: accepted
+dv/dt
+V/s
+≠
+El − v
+V
+units differ: stopped
+
+One step of a clock-driven simulator, in Brian2's default order: monitors record, the state is updated over one step, the threshold is tested, synapses add the weights of the cells that spiked to their targets, spiking cells are reset; then the clock advances by dt and the loop repeats. Below, a timeline of three ticks shows that a spike found in one step reaches its target's voltage only in the update of the next step.
+1 monitors
+record
+2 update
+V and inputs
+3 threshold
+V > mark?
+4 synapses
+add weights
+5 reset
+V to reset
+t + dt
+step 0
+step 1
+step 2
+step 3
+A spikes
+B feels it
+the step is also a delay of one dt
+
+One step of 5 milliseconds from reset, drawn large. The true voltage curves towards its settling level above the mark. The exact update lands on the curve at the end of the step. Forward Euler follows the starting slope in a straight line and lands above the curve: it rises too fast. The gap is Euler's error for this step.
+0
+5
+−60
+−50
+ms after reset
+voltage (mV)
+exact
+Euler
+mark
+
+Between two ticks, at a current where the cell needs 4.400 milliseconds from reset to the mark. The voltage, computed exactly, crosses the mark between the ticks at 4 and 5 milliseconds. A program that checks only at the ticks finds the spike at the tick at 5 and starts the 5 millisecond hold there. The straight-line repair joins the two tick voltages and takes the point where that line meets the mark. The exact repair works back from the voltage at the tick: the crossing lay a time s before the tick; Nengo's t_spike is the same moment counted from the start of the step. The shaded gap is lost on every interval by the program that uses the tick.
+4
+5
+true crossing
+tick
+mark
+t_spike
+s
+ms after reset
+dots: the tick voltages
+dashed: straight line
+shaded: lost on the tick
+
+Rate error against the formula's rate, every third of the 150 currents, for four programs at a step of 0.1 millisecond. The exact update with the spike on the tick lies at or below zero inside the shaded band of the tick rule, by up to about one percent; Euler on the tick scatters on both sides; Euler with a straight line between ticks lies a little above zero; the exact update with the crossing solved inside the step lies on zero.
+0
+50
+100
+−1.2
+0
++0.4
+rate by the formula (Hz)
+rate error (%), dt 0.1 ms
+
+The same at a step of 1 millisecond. The exact update on the tick reaches about minus nine percent at the highest rates, still inside the shaded band; Euler on the tick scatters on both sides of zero; Euler with a straight line lies near plus two percent; the program that solves the crossing inside the step stays on zero.
+0
+50
+100
+−10
+0
++3.3
+rate by the formula (Hz)
+rate error (%), dt 1 ms
+
+The voltage over about two and a half intervals at 100 hertz by the formula, stepped at 1 millisecond. Grey dots are the ticks of the program that stamps spikes on the tick; its spikes are the light dashed bars. Amber bars are the spike times solved inside the step.
+−60
+−50
+26.0 ms shown; mV
+grey dots: ticks
+
+The staircase. For one current of the experiment the voltage needs 3.661 milliseconds from reset to the mark. A tick-stamped program rounds this up to a whole number of steps, so the logged time against the step size is a staircase above the true value. At steps of 1 and 0.5 milliseconds it logs 4.0 and 4.0 milliseconds: halving the step changes nothing, though both are 0.339 milliseconds too long.
+0.2
+0.5
+1
+3.5
+4.0
+4.5
+step dt (ms)
+logged time to the mark (ms)
+true time
+
+Rate error of the exact update with spikes on the tick, at 1 millisecond and at 0.5 millisecond, for 150 currents. Ringed currents: the two steps agree to within half a percent, so the halving check says converged, while the error at 1 millisecond exceeds one percent; there are 25 of them.
+0
+50
+100
+−10
+−5
+0
+rate by the formula (Hz)
+rate error (%)
+
+How a simulator holds a network. Left: one array per state variable (V, the two inputs ge and gi, and r, the refractory clock), one entry per cell, for 4,000 cells; the first 3,200 are excitatory, the last 800 inhibitory (shaded). Middle: the synapses as lists of target cells, one list per source cell, about 80 targets each. Right: one step's delivery: an excitatory cell passes the mark, its target list is looked up, and 1.62 millivolts is added to the excitatory input of each target; for an inhibitory cell it is minus 9 millivolts on the inhibitory input.
+V
+ge
+gi
+r
+0–3199 exc.
+3200– inh.
+targets
+0
+1
+2
+3
+4
+5
+…
+about 80
+per source
+one step
+cell 2
+spikes
+look up
+list 2
+ge += 1.62
+each target
+inhibitory:
+gi += −9
+4,000 cells; weights in mV
+of input (the CUBA example)
+
+What a seed fixes. One seed feeds the random draws of a run: which pairs are wired, the starting voltages, and any noise. Not fixed by the seed: the step size, the library version, the code target, and the order in which numbers are added; change any of these and the spike list changes even with the same seed.
+seed
+wiring
+start V
+noise
+fixed by the seed: these draws
+not fixed by it:
+the step dt
+library version
+code target
+order of sums
+change one: the spike list changes
+
+Mean rate per cell from 0.1 to 1 second in the 4,000-cell network, 20 seeds as dots, at six steps with the exact update and two with Euler. The band is the mean plus and minus one standard deviation over seeds at 0.025 milliseconds: 5.588 plus or minus 0.192 hertz. The exact-update columns sit at the same height; the Euler column at 1 millisecond sits higher.
+5.0
+5.6
+6.0
+step (ms); E: Euler
+mean rate per cell (Hz)
+.025
+.05
+.1
+.2
+.5
+1
+E.1
+E1
+
+Spike rasters of cells 0 to 149 over one second for seed 1102: the run at 0.1 millisecond and a second run with start moved 1 mV. Amber dots are spikes found in both runs at the same cell and tick; light dots only in the first run; blue only in the second. Below, the share of the first run's spikes that the second repeats, per 100 milliseconds; after 200 milliseconds it is 0.004.
+0
+149
+1
+0
+0
+500
+1000
+ms; bars: share repeated
+repeated per 100 ms
+
+Two pipelines. Brian2, left: you write equations with units; the tool checks units, chooses an integration method among exact, Euler and Heun, generates code and runs a fixed-step loop, 0.1 millisecond by default; you read a spike monitor. Nengo, right: you say what a group of cells should represent and compute; the tool draws each cell's tuning at random, evaluates a rate formula at sample points, solves read-out weights by least squares and runs a spiking loop at 1 millisecond by default; you read the decoded output.
+Brian2
+Nengo
+equations
+with units
+unit check
+method: exact,
+euler or heun
+generated
+code
+fixed-step loop
+0.1 ms default
+spike
+monitor
+represent x,
+compute f(x)
+random tuning
+of each cell
+rate formula
+at sample x
+least-squares
+weights
+spiking loop
+1 ms default
+decoded
+output
+grey: the tool decides
+
+One ensemble. Top: tuning curves of twelve illustrative cells, firing rate against the represented value x from minus 1 to 1; six prefer positive x, six negative; each is silent on the far side of its intercept and reaches between 200 and 400 hertz at its preferred end. Bottom: the weighted sum of all cells' rates, with weights solved by least squares, against the target x squared, for an ensemble of 100 cells.
+−1
+0
+1
+0
+200
+400
+rate (Hz) against x
+0
+1
+−1
+0
+1
+weighted sum, 100 cells
+represented value x
+
+The tuning check, for one cell that is silent below x = 0 and reaches 380 hertz at x = 1. The amber line is its rate by Nengo's formula, which the read-out weights are solved on. The light line is the rate the same cell actually produces in a program with spikes on the tick at a 1 millisecond step, counted over two seconds at each x. The two agree at low rates and part as the rate rises: the measured curve falls below the formula. Below, the two paths to read-out weights: from the formula, as Nengo does, and from the measured rates, the repair.
+0
+0.5
+1
+0
+200
+400
+represented value x
+rate (Hz)
+weights from
+the formula
+weights from
+measured rates
+Nengo’s path
+the repair
+
+Error of x squared, root mean square over 41 test points, against the number of cells, median over ten seeds, both axes logarithmic. The rate read-out and the Nengo-style step at 1 millisecond lie on top of each other and fall with more cells; spikes on the tick at 1 millisecond stay between 0.055 and 0.060 from 100 cells on, and are at 0.079 at 30 cells; on the tick at 0.1 millisecond lies a little above the rate read-out; on the tick at 1 millisecond with repaired weights falls with the others and lies below them from 100 cells on.
+30
+100
+300
+1000
+.005
+.01
+.05
+.1
+cells (log scale)
+RMSE of x² (log scale)
+
+Decoded value against x for 100 cells, seed 1101: the program on the tick, 1 ms, the rate read-out with no spikes, and the target x squared. Root mean square error 0.0608.
+0
+1
+−1
+0
+1
+represented value x
+
+The workflow as a loop of checks: 1 write the model and its prediction; 2 write the code with units checked; 3 run the exact case through the same program; 4 choose the step from the number you report and check it over many inputs; 5 run several seeds and report the spread; 6 report with versions. A failed check sends you back to the layer it points at.
+1 model and
+prediction
+2 code, units
+checked
+3 exact case,
+same program
+4 step from the
+reported number
+5 seeds and
+spread
+6 report with
+versions
+failed check: back to its layer
+amber model, grey solver, light code

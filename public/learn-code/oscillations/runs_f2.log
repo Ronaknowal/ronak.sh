@@ -1,0 +1,18 @@
+A drives B: weight 0.4151
+hidden source, 2 and 7 ms: weight 0.5783
+hidden source, 4 and 4 ms: weight 0.5746
+combined: link 0.2636, source 0.3672
+check run (tuning seed): {'A drives B': 0.8, 'hidden source, 2 and 7 ms': 0.805, 'hidden source, 4 and 4 ms': 0.806, 'no link': 0.053, 'A drives B and hidden source': 0.802}
+  processor s so far 206
+A drives B                     pulses off: PLV 0.808 lag +4.65 ms, B after pulse (20 ms) median 0.101, above 0.189 in 0 of 20
+A drives B                     pulses on : PLV 0.808 lag +4.72 ms, B after pulse (20 ms) median 0.631, above 0.189 in 20 of 20
+hidden source, 2 and 7 ms      pulses off: PLV 0.791 lag +4.35 ms, B after pulse (20 ms) median 0.093, above 0.189 in 0 of 20
+hidden source, 2 and 7 ms      pulses on : PLV 0.784 lag +4.25 ms, B after pulse (20 ms) median 0.093, above 0.189 in 0 of 20
+hidden source, 4 and 4 ms      pulses off: PLV 0.792 lag -0.67 ms, B after pulse (20 ms) median 0.086, above 0.189 in 1 of 20
+hidden source, 4 and 4 ms      pulses on : PLV 0.781 lag -0.76 ms, B after pulse (20 ms) median 0.086, above 0.189 in 1 of 20
+no link                        pulses off: PLV 0.037 lag -1.72 ms, B after pulse (20 ms) median 0.129, above 0.189 in 1 of 20
+no link                        pulses on : PLV 0.039 lag +3.14 ms, B after pulse (20 ms) median 0.129, above 0.189 in 1 of 20
+A drives B and hidden source   pulses off: PLV 0.786 lag +4.12 ms, B after pulse (20 ms) median 0.098, above 0.189 in 1 of 20
+A drives B and hidden source   pulses on : PLV 0.773 lag +4.10 ms, B after pulse (20 ms) median 0.144, above 0.189 in 6 of 20
+wrote runs/f2_locking_T30s_runs20.json; processor s 323
+EXIT 0

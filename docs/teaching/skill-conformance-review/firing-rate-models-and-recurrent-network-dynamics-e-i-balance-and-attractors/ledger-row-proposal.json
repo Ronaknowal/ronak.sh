@@ -1,0 +1,47 @@
+{
+  "topicId": "firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T13:50:02.448273+00:00",
+      "manuscript": "src/learn/data/topics/ratenet.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ratenet-reading-flow/RntFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ratenet.jsx": "2457702c38d806ad0cb1308587b9e98b04727514e54f8027526408bc8eb04cdd",
+        "src/learn/components/lesson-labs/ratenet-reading-flow/RntShared.jsx": "66b947c0b7dd093f9d391e39f5cf63c88797b0af444aa6eafa61bc071fe42a19",
+        "src/learn/components/lesson-labs/ratenet-reading-flow/RntDrawings.jsx": "9a02be3274b9948570deeae89da0886de33c5e0a84e4c31bb3eaf10ed8f111eb",
+        "src/learn/components/lesson-labs/ratenet-reading-flow/RntFigures.jsx": "94de6d98c46db3775bc3adfe60bf2723695b74c2e841cf6bbed4d85c6c8ec5ab",
+        "src/learn/components/lesson-labs/ratenet-reading-flow/RntLabs.jsx": "4b977e66b8f608589717975d8bee27fadad4a7e05254657a4d1ac28e687440cf",
+        "src/learn/components/lesson-labs/ratenet-reading-flow/rnt-reader.css": "30c3323adfb310a7e5c0a461c21edb3c19014854b6b60da271b54887d56a29ca",
+        "src/learn/data/ratenet-model.js": "05c9e5838eb4cef8287ce3179e7f2b5a06b3f449c0414fa80c1af21b00a9ce25",
+        "src/learn/data/ratenet-results.js": "1ac4220b073956c608c78cdbceb3e08b4d03c3d90de0841df5ba399a6a34170b",
+        "public/learn-code/ratenet/README.md": "b6130b30e9053a4c713da6b1557bf70b8a05771eff6e2fb7adb3f21eaa2a835f",
+        "public/learn-code/ratenet/after-check.stdout.txt": "d3e4b771a16c97e9a931c5739c4e809da9027487ed997986c539e98f62c5f1c1",
+        "public/learn-code/ratenet/after_check.py": "05f0f35e1f3661f15d01fd38928386d504e1b44fc47fe5eb7debdb658f15fd93",
+        "public/learn-code/ratenet/data-provenance.md": "52c08582f66f9a95505fb5a61bae2460a00bd40bf2d46f87aabb838f6d15a2bd",
+        "public/learn-code/ratenet/demos.py": "4d60961639dd8fbe0f2a67eea046551c9fd6462e14eb2eb041827590dc938dd6",
+        "public/learn-code/ratenet/finals.json": "ec2611e2e607a793db5fd1d512aafbad09d4e8ead3e982939a916da36986facf",
+        "public/learn-code/ratenet/finals_bal.py": "75d6101739db174c9814979ac6fa16c2e4a2eb0b3f579f79e4081d4a40a14fe4",
+        "public/learn-code/ratenet/finals_half.py": "55d91cdcf0fa3a5bbbba97a2498d1e21dba8abf2db8eeeec692a48dadd84a64f",
+        "public/learn-code/ratenet/finals_osc.py": "0ee5feb3e02f9828e53d2191097805b238bce65d4256f4c32989f8657280ab75",
+        "public/learn-code/ratenet/finals_par.py": "c220da9c5e7a389352e91326470298e8b796178baff8e00314a59e44a223b907",
+        "public/learn-code/ratenet/finals_ring.py": "7e5e0e33118cd918dbe519fad1791de395990fad9ac2ed797717d1bb191f628b",
+        "public/learn-code/ratenet/finals_step.py": "9d894a50465097c9c4f4f76e29990150afce6fd3a9c4eb11598b4650206d8e5d",
+        "public/learn-code/ratenet/judge.py": "10622d7f69fc5b2ad3767841b00c73db4e44a6ad8e9d7f8effb6b9b4b042b6cb",
+        "public/learn-code/ratenet/judge.stdout.txt": "8af35db089fe2eb908f570c22a800b85891d1f7b724aac614ff3fc26d894d19a",
+        "public/learn-code/ratenet/lifcurve.py": "3e50a7e7be9da1089ee4fdeda81e3b3c475f5dceb7716caf2dec1b6699949c0f",
+        "public/learn-code/ratenet/netlib.py": "a04aabbc162d21520041272a54ab0afa121611fa9eeca24ec8e47347d33fa9ec",
+        "public/learn-code/ratenet/ratemodel.py": "f61194576708b0efa7b1f5cfe4ad0d902c56c4b53e5f2cd119247c098a1df5e9",
+        "public/learn-code/ratenet/test_ratemodel.py": "8e15eac673c3046f2339b017b02bbb5da5b4f7cadd9774e26d092054645c047b",
+        "public/learn-code/ratenet/test_ratemodel.stdout.txt": "ff3b6b00ee8f08908dee0de17ec9c6c4f0c117d9444919712ae6b87fa508fc10"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

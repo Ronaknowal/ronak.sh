@@ -20,6 +20,7 @@ export const readerOrder = {
       "Hodgkin-Huxley & Leaky Integrate-and-Fire Models",
       "Brian2, Nengo & Neural Simulation Workflows",
       "Cable Theory and Multicompartment Neuron Models",
+      "Action Potential Propagation and Myelinated Axon Conduction",
     ]],
     ["Experimental Reasoning & Responsible Research", [
       "Neuroscience Experimental Design, Pseudoreplication and Statistical Power",
@@ -34,9 +35,10 @@ export const readerOrder = {
       "Internally Generated States & Neural Correlates of Behavior",
       "Dimensionality Reduction & Manifold Analysis for Neural Data",
       "State Estimation and System Identification for Neural Dynamics",
+      "Firing-Rate Models and Recurrent Network Dynamics: E/I Balance and Attractors",
       "Neural Population Dynamics & Latent-State Models",
-      "Neural Oscillations & Attention in the Brain",
       "Spectral and Time-Frequency Analysis of Neural Signals",
+      "Neural Oscillations & Attention in the Brain",
       "Neural Information Measures and Communication Metrics",
     ]],
     ["Neural Computation", [
@@ -102,6 +104,7 @@ export const readerOrder = {
       "Neuromorphic Neural Interfaces: Event Processing and Deployment Tradeoffs",
     ]],
     ["Closed-Loop Neurotechnology, Prostheses and Rehabilitation", [
+      "Clinical Evidence for Neurotechnology: Endpoints, Trials and Generalization",
       "Electrical Neural Stimulation: Recruitment, Charge and Model Limits",
       "Noninvasive Neuromodulation: TMS, Electrical and Ultrasound Concepts",
       "DBS and Responsive Neuromodulation: Biomarkers and Adaptive Control",
@@ -110,7 +113,6 @@ export const readerOrder = {
       "Neurofeedback, Rehabilitation Learning and Evidence of Transfer",
     ]],
     ["Responsible Neurotechnology and Translation", [
-      "Clinical Evidence for Neurotechnology: Endpoints, Trials and Generalization",
       "Neurotechnology Risk Management, Regulation and Quality Systems",
       "Neural Data Privacy, Consent, Agency and Long-Term Stewardship",
       "Accessible Neurotechnology, Participatory Design and Human Factors",

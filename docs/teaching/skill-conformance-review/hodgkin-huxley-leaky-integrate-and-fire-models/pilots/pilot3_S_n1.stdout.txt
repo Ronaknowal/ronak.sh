@@ -1,0 +1,9 @@
+squid (shifted to rest -65 mV), noise sigma 2.526 uA/cm2: rest -65.00 mV, g0 1.1671 mS/cm2, tau0 0.86 ms, I_rh 6.5, theta -59.43, LIF g 0.243 th -40.28 vr -105.00 tref 8.08 (fit rms 2.79 Hz)
+ shunt 0.5 gL: best subtract 1.500 (rms 5.34 Hz), divide current 1.195 (4.47), divide rate 1.065 (4.66); implied subtract/gc = 10.0 mV
+   rules rms Hz: ignore 6.96, divide current by (g0+gc)/g0 4.78, divide rate by (g0+gc)/g0 6.27, subtract gc(theta-E) 5.89, subtract gc(mean V-E) 4.67, LIF fitted 13.77
+ shunt 1.0 gL: best subtract 5.000 (rms 6.74 Hz), divide current 1.480 (8.90), divide rate 1.160 (9.32); implied subtract/gc = 16.7 mV
+   rules rms Hz: ignore 14.74, divide current by (g0+gc)/g0 10.10, divide rate by (g0+gc)/g0 10.77, subtract gc(theta-E) 10.82, subtract gc(mean V-E) 8.90, LIF fitted 15.25
+ shunt 2.0 gL: best subtract 12.000 (rms 7.71 Hz), divide current 2.420 (17.59), divide rate 1.505 (17.60); implied subtract/gc = 20.0 mV
+   rules rms Hz: ignore 32.72, divide current by (g0+gc)/g0 22.84, divide rate by (g0+gc)/g0 17.61, subtract gc(theta-E) 24.68, subtract gc(mean V-E) 19.00, LIF fitted 17.14
+  mean V during firing at 25/50/100% of grid: [-56.37, -53.28, -50.2]
+cpu s 90.0

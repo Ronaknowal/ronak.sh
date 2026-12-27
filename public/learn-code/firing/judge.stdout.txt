@@ -1,0 +1,70 @@
+== squid axon set, steady: mark -59.22 mV (first firing current 6.75), knee None
+  shunt 0.7 x g_L: best shift 1.10 Hz (dial 4.505 uA/cm2, 21.5 mV x g_c), divide current 9.67, divide rate 21.57; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 24.29; divide the current 19.61; divide the rate 21.71; subtract at the mark 20.03; subtract at the mean voltage 17.66; the I-V rule does not apply; LIF fitted 9.90
+     the fitted integrator's own curves: shift 6.74, divide current 13.39, divide rate 20.69
+  shunt 1.4 x g_L: best shift 3.21 Hz (dial 9.971 uA/cm2, 23.7 mV x g_c), divide current 15.23, divide rate 31.20; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 40.06; divide the current 32.56; divide the rate 31.23; subtract at the mark 34.27; subtract at the mean voltage 29.72; the I-V rule does not apply; LIF fitted 21.69
+     the fitted integrator's own curves: shift 12.87, divide current 23.13, divide rate 32.56
+  shunt 2.8 x g_L: best shift 7.97 Hz (dial 21.962 uA/cm2, 26.1 mV x g_c), divide current 26.13, divide rate 34.89; dial at a list end: {'shift': False, 'divide_current': True, 'divide_rate': False}
+     rules: ignore the shunt 67.66; divide the current 54.65; divide the rate 40.43; subtract at the mark 60.88; subtract at the mean voltage 52.47; the I-V rule does not apply; LIF fitted 53.24
+     the fitted integrator's own curves: shift 21.86, divide current 34.45, divide rate 43.90
+== squid axon set, noise2: mark -59.22 mV (first firing current 6.75), knee None
+  shunt 0.7 x g_L: best shift 6.48 Hz (dial 2.981 uA/cm2, 14.2 mV x g_c), divide current 6.12, divide rate 6.32; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 9.89; divide the current 6.76; divide the rate 8.02; subtract at the mark 7.80; subtract at the mean voltage 6.52; the I-V rule does not apply; LIF fitted 14.38
+     the fitted integrator's own curves: shift 4.77, divide current 9.45, divide rate 12.55
+  shunt 1.4 x g_L: best shift 7.55 Hz (dial 7.983 uA/cm2, 19.0 mV x g_c), divide current 12.52, divide rate 13.20; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 21.88; divide the current 15.05; divide the rate 13.90; subtract at the mark 16.09; subtract at the mean voltage 13.01; the I-V rule does not apply; LIF fitted 16.71
+     the fitted integrator's own curves: shift 8.44, divide current 16.62, divide rate 23.66
+  shunt 2.8 x g_L: best shift 8.75 Hz (dial 20.471 uA/cm2, 24.4 mV x g_c), divide current 22.51, divide rate 19.73; dial at a list end: {'shift': False, 'divide_current': True, 'divide_rate': False}
+     rules: ignore the shunt 49.29; divide the current 35.15; divide the rate 22.44; subtract at the mark 38.91; subtract at the mean voltage 29.04; the I-V rule does not apply; LIF fitted 25.24
+     the fitted integrator's own curves: shift 13.70, divide current 24.09, divide rate 35.84
+== squid axon set, noise4: mark -59.22 mV (first firing current 6.75), knee None
+  shunt 0.7 x g_L: best shift 6.33 Hz (dial 0.000 uA/cm2, 0.0 mV x g_c), divide current 4.76, divide rate 2.20; dial at a list end: {'shift': True, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 6.33; divide the current 4.83; divide the rate 6.97; subtract at the mark 8.15; subtract at the mean voltage 6.27; the I-V rule does not apply; LIF fitted 15.46
+     the fitted integrator's own curves: shift 3.74, divide current 7.13, divide rate 8.28
+  shunt 1.4 x g_L: best shift 11.85 Hz (dial 2.981 uA/cm2, 7.1 mV x g_c), divide current 7.01, divide rate 4.60; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 13.69; divide the current 7.73; divide the rate 10.01; subtract at the mark 11.95; subtract at the mean voltage 9.07; the I-V rule does not apply; LIF fitted 19.90
+     the fitted integrator's own curves: shift 6.08, divide current 13.97, divide rate 17.43
+  shunt 2.8 x g_L: best shift 16.90 Hz (dial 11.494 uA/cm2, 13.7 mV x g_c), divide current 12.96, divide rate 8.44; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 31.35; divide the current 18.91; divide the rate 9.45; subtract at the mark 22.94; subtract at the mean voltage 15.66; the I-V rule does not apply; LIF fitted 24.70
+     the fitted integrator's own curves: shift 9.17, divide current 23.20, divide rate 30.33
+== interneuron (Wang-Buzsaki), steady: mark -61.42 mV (first firing current 0.17500000000000002), knee (0.16008628758768406, -59.96756490963473)
+  shunt 0.7 x g_L: best shift 2.02 Hz (dial 0.300 uA/cm2, 4.3 mV x g_c), divide current 9.14, divide rate 10.00; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 14.59; divide the current 28.56; divide the rate 36.13; subtract at the mark 6.35; subtract at the mean voltage 16.48; the I-V rule 3.84; LIF fitted 10.37
+     the fitted integrator's own curves: shift 8.10, divide current 10.27, divide rate 10.41
+  shunt 1.4 x g_L: best shift 4.47 Hz (dial 0.726 uA/cm2, 5.2 mV x g_c), divide current 17.55, divide rate 19.22; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 32.70; divide the current 32.53; divide the rate 38.71; subtract at the mark 18.02; subtract at the mean voltage 36.51; the I-V rule 8.80; LIF fitted 23.45
+     the fitted integrator's own curves: shift 14.84, divide current 20.08, divide rate 20.72
+  shunt 2.8 x g_L: best shift 10.22 Hz (dial 1.941 uA/cm2, 6.9 mV x g_c), divide current 21.65, divide rate 20.24; dial at a list end: {'shift': False, 'divide_current': True, 'divide_rate': True}
+     rules: ignore the shunt 73.77; divide the current 19.54; divide the rate 19.77; subtract at the mark 53.10; subtract at the mean voltage 53.78; the I-V rule 18.09; LIF fitted 70.03
+     the fitted integrator's own curves: shift 26.85, divide current 34.44, divide rate 35.83
+== interneuron (Wang-Buzsaki), noise2: mark -61.42 mV (first firing current 0.17500000000000002), knee (0.16008628758768406, -59.96756490963473)
+  shunt 0.7 x g_L: best shift 1.14 Hz (dial 0.293 uA/cm2, 4.2 mV x g_c), divide current 7.92, divide rate 8.59; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 13.36; divide the current 27.56; divide the rate 34.87; subtract at the mark 5.30; subtract at the mean voltage 15.35; the I-V rule 3.64; LIF fitted 9.46
+     the fitted integrator's own curves: shift 4.89, divide current 6.77, divide rate 6.81
+  shunt 1.4 x g_L: best shift 2.97 Hz (dial 0.709 uA/cm2, 5.1 mV x g_c), divide current 15.94, divide rate 17.50; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 30.94; divide the current 30.72; divide the rate 37.19; subtract at the mark 16.51; subtract at the mean voltage 32.21; the I-V rule 7.88; LIF fitted 20.09
+     the fitted integrator's own curves: shift 10.11, divide current 15.55, divide rate 15.99
+  shunt 2.8 x g_L: best shift 6.18 Hz (dial 1.902 uA/cm2, 6.8 mV x g_c), divide current 18.45, divide rate 18.28; dial at a list end: {'shift': False, 'divide_current': True, 'divide_rate': True}
+     rules: ignore the shunt 70.59; divide the current 16.88; divide the rate 18.00; subtract at the mark 50.15; subtract at the mean voltage 42.13; the I-V rule 14.51; LIF fitted 52.65
+     the fitted integrator's own curves: shift 18.69, divide current 28.37, divide rate 30.02
+== interneuron (Wang-Buzsaki), noise4: mark -61.42 mV (first firing current 0.17500000000000002), knee (0.16008628758768406, -59.96756490963473)
+  shunt 0.7 x g_L: best shift 1.56 Hz (dial 0.280 uA/cm2, 4.0 mV x g_c), divide current 6.52, divide rate 6.92; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 12.20; divide the current 27.52; divide the rate 34.33; subtract at the mark 4.52; subtract at the mean voltage 14.51; the I-V rule 4.26; LIF fitted 9.21
+     the fitted integrator's own curves: shift 3.00, divide current 4.03, divide rate 4.07
+  shunt 1.4 x g_L: best shift 2.17 Hz (dial 0.682 uA/cm2, 4.9 mV x g_c), divide current 13.82, divide rate 14.77; dial at a list end: {'shift': False, 'divide_current': False, 'divide_rate': False}
+     rules: ignore the shunt 28.85; divide the current 30.64; divide the rate 36.22; subtract at the mark 13.78; subtract at the mean voltage 28.88; the I-V rule 7.94; LIF fitted 18.75
+     the fitted integrator's own curves: shift 6.12, divide current 10.90, divide rate 11.29
+  shunt 2.8 x g_L: best shift 2.96 Hz (dial 1.832 uA/cm2, 6.5 mV x g_c), divide current 16.73, divide rate 15.95; dial at a list end: {'shift': False, 'divide_current': True, 'divide_rate': True}
+     rules: ignore the shunt 67.26; divide the current 16.34; divide the rate 16.34; subtract at the mark 45.94; subtract at the mean voltage 33.35; the I-V rule 12.76; LIF fitted 40.51
+     the fitted integrator's own curves: shift 10.75, divide current 22.80, divide rate 23.96
+half step: {'S': {'order_unchanged': [True, True, True], 'max_error_change': 0.0, 'max_rate_change': 0.0, 'n_currents': 20}, 'W': {'order_unchanged': [True, True, True], 'max_error_change': 0.33032530175230335, 'max_rate_change': 0.3333333333333428, 'n_currents': 15}}
+simulated integrator against its formula, largest gap (Hz): {'S': 0.426, 'W': 0.462}
+L1: FAILED
+L2: passed
+L3: FAILED
+L4: FAILED
+L5: passed
+L6: FAILED
+L7: passed
+processor time of the twelve final parts: 1094.8 s

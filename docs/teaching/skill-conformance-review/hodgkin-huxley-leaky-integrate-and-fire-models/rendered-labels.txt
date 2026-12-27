@@ -1,0 +1,405 @@
+The gallery with a head-count limit. Visitors walk in through an opening on the left; each leaves on their own at random. A counter on the right-hand wall shows the head count against the room's limit. When the count reaches the limit, the guard leads a group out through the door on the right and a few visitors stay. A side door in the bottom wall lets visitors drift out too: that is the shunt.
+the gallery = the cell
+walk in
+= current
+limit = θ
+group out
+= spike
++ reset
+each leaves at random = leak
+side door = shunt
+door shut while away = tref
+
+The leaky integrate-and-fire model as a circuit. Between an inside rail at the top and an outside rail at the bottom stand four branches: an injected current flowing inward, the membrane capacitor C m, the leak (a resistor of conductance g L in a row with a battery at E L), and a dashed shunt branch, a resistor of conductance g c with its own battery at the resting voltage. On the right a comparator watches the voltage; when it reaches theta it closes a reset switch that sets the voltage to V reset and holds it there for t ref.
+inside (V)
+outside
+Iinj
+Cm
+gL
+EL
+gc
+V ≥ θ ?
+count
+reset
+to Vreset, tref
+
+The integrator's voltage for a steady current of 1.2 microamperes per square centimetre: it charges towards a level above the mark, touches the mark at minus 50, is set to minus 65 and held for 2 milliseconds, then charges again.
+0
+20
+40
+60
+−65
+θ
+time (ms)
+V (mV)
+dotted: spike counted
+
+Rate against current for the example integrator: zero below the rheobase of 0.75 microamperes per square centimetre, then rising steeply and bending over, far below the ceiling of 500 hertz set by the refractory period.
+0
+1
+2
+3
+4
+0
+50
+100
+150
+Iinj (µA/cm²)
+rate (Hz)
+Irh
+
+Voltage of the example integrator at 2.00 microamperes per square centimetre with a shunt of 1.0 times the leak, first 150 milliseconds: 9 spikes.
+0
+50
+100
+150
+−65
+−50
+time (ms)
+V (mV)
+
+Rate against current: without the shunt, with it, and the unshunted curve divided by 2.0. The chosen current 2.00 is marked.
+0
+1
+2
+3
+4
+0
+50
+100
+150
+Iinj (µA/cm²)
+rate (Hz)
+
+The membrane at rest, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −1 and potassium current 4 microamperes per square centimetre; arrow lengths are drawn in proportion.
+at rest: 0.0 ms, −65 mV
+outside
+inside
+Na⁺ shut
+K⁺ shut
+Na⁺ high outside
+K⁺ high inside
+
+The membrane rising, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −420 and potassium current 137 microamperes per square centimetre; arrow lengths are drawn in proportion.
+rising: 3.7 ms, 19 mV
+outside
+inside
+Na⁺ open
+in
+K⁺ open
+out
+
+The membrane falling, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −773 and potassium current 805 microamperes per square centimetre; arrow lengths are drawn in proportion.
+falling: 4.8 ms, −3 mV
+outside
+inside
+Na⁺ open
+in
+K⁺ open
+out
+
+Gates on one sodium channel and one potassium channel, as the model draws them. The sodium channel has three activation gates m and one inactivation gate h; the potassium channel has four activation gates n. Shares open at rest, at the spike's peak and in the undershoot: m 0.05, 0.91, 0.02; h 0.60, 0.32, 0.15; n 0.32, 0.52, 0.68.
+outside
+Na⁺ channel
+m m m
+h
+K⁺ channel
+n n n n
+model gates, not protein parts
+
+rest
+peak
+under
+m
+0.05
+0.91
+0.02
+h
+0.60
+0.32
+0.15
+n
+0.32
+0.52
+0.68
+
+The equivalent circuit of the Hodgkin-Huxley membrane: the capacitor C m and three branches between inside and outside, each a resistor in a row with a battery: sodium with a variable conductance g Na equal to g bar Na times m cubed times h, battery E Na at plus 50 millivolts; potassium with variable g K equal to g bar K times n to the fourth, battery E K at minus 77; and the leak, fixed g L, battery E L at minus 54.4.
+inside
+outside
+Cm
+gNa
+ENa
++50
+gK
+EK
+−77
+gL
+EL
+−54.4
+
+Steady share open of the gates m, h and n against voltage, squid set: m rises steeply above about minus 50 millivolts, h falls over the same range, n rises more gently.
+−100
+−65
+−40
+0
+20
+0.0
+0.5
+1.0
+V (mV)
+steady share open
+
+Time constants of the three gates against voltage, squid set at 6.3 degrees: m is fastest, below half a millisecond; h and n peak at several milliseconds near minus 65 to minus 60 millivolts.
+−100
+−65
+−40
+0
+20
+0
+5
+10
+V (mV)
+time constant (ms)
+
+One time step of the solver, drawn ten times longer than the real 0.01 millisecond step so that the curves show: at the start of the step the gate x is at x(t) and its steady value for the present voltage is x infinity; it moves along an exponential towards it. Then the voltage moves the same way towards the level the new conductances settle at, V infinity.
+t
+t + dt
+one step (drawn stretched)
+a gate share, then V
+x∞ for V at t
+x(t)
+V∞ from the new conductances
+V(t)
+
+One spike of the squid set at 6.3 degrees, from rest at minus 65 millivolts: the voltage rises to a peak of 38.2 millivolts, below the sodium reversal potential of plus 50, falls, undershoots to −76.2 millivolts near the potassium reversal potential of minus 77, and recovers.
+0
+4
+8
+12
+16
+−77
+−65
+0
+50
+time (ms)
+V (mV)
+ENa
+EK
+rise
+peak
+fall
+undershoot
+recovery
+
+The gates during the same spike: m opens within a fraction of a millisecond, h closes over about a millisecond, n opens more slowly and stays open into the undershoot.
+0
+4
+8
+12
+16
+0.0
+0.5
+1.0
+time (ms)
+share open
+
+The currents during the same spike, outward positive: the sodium current is a deep inward dip during the rise; the potassium current is outward, rising later and lasting longer. Most of the sodium enters while potassium already flows out.
+0
+4
+8
+12
+16
+−800
+0
+800
+time (ms)
+current (µA/cm²)
+INa (inward)
+IK (outward)
+
+Sodium that enters in one spike against the capacitive minimum, the charge needed only to raise the membrane from rest to the peak. Squid at 6.3 degrees: 1403 against 103 nanocoulombs per square centimetre. Squid at 18 degrees: 428 against 91. Interneuron: 123 against 88.
+squid, 6.3 °C: 13.59 times
+squid, 18 °C: 4.70 times
+interneuron: 1.41 times
+
+The smallest pulse that makes a spike, against the pulse's length, squid set at 6.3 degrees, both axes logarithmic: for short pulses the current falls as the length grows, keeping the charge near 6.5 nanocoulombs per square centimetre; for long pulses it levels off at 2.24 microamperes per square centimetre.
+0.1
+1
+10
+50
+1
+10
+100
+pulse length (ms)
+threshold current (µA/cm²)
+fixed charge 6.5 nC/cm²
+
+How large a second half-millisecond pulse must be to make a second spike, as a multiple of the first pulse's threshold, against the gap between them. At 6.3 degrees no pulse up to 30 times fires within 5 milliseconds; the need falls to about 1 by 20 milliseconds. At 18 degrees it falls to 1 by 6 milliseconds.
+0
+5
+10
+15
+20
+25
+30
+1
+10
+20
+30
+gap between pulses (ms)
+second pulse ÷ threshold
+
+Voltage of the squid set at 6.3 degrees for one pulse of 16 microamperes per square centimetre: 1 spike.
+0
+10
+20
+30
+40
+−65
+0
+50
+time (ms)
+V (mV)
+
+The gates m, h and n during the same run.
+0
+10
+20
+30
+40
+0
+1
+time (ms)
+share open
+
+The protocol of every run: the cell sits at rest, a current step starts at time zero and lasts 3200 milliseconds; spikes are counted only from 200 to 3200 milliseconds. In the noisy runs the step carries a fluctuating current around the same mean. A shunt, when present, is held open for the whole run.
+0
+1000
+2000
+3200
+time (ms)
+injected current
+counted from 200 ms
+rest
+grey: a noisy run
+shunt gc, whole run
+
+Rate against steady current, squid set at 6.3 degrees, each current a step from rest: zero up to about 6.3 microamperes per square centimetre, then a jump to over 50 hertz.
+0
+10
+20
+30
+40
+0
+50
+100
+Iinj (µA/cm²)
+rate, squid set (Hz)
+
+Rate against steady current, interneuron model, each current a step from rest: zero below about 0.17 microamperes per square centimetre, then rising from a few hertz.
+0
+1
+2
+3
+0
+50
+100
+150
+Iinj (µA/cm²)
+rate, interneuron (Hz)
+
+How a steady current-voltage curve is measured: a pipette holds the cell's voltage at a command value that is ramped very slowly; the amplifier reports the current it must inject to hold each voltage. With every gate at its steady value, that current is the steady current.
+cell
+hold V
+read I
+command V: a slow ramp
+
+Steady current against voltage, interneuron model: it rises from zero at rest, reaches a local peak, the knee, of 0.160 microamperes per square centimetre at −60.0 millivolts, then falls steeply as sodium's steady current grows.
+−75
+−65
+−60
+−55
+−1.5
+0.0
+0.5
+V (mV)
+steady current, interneuron (µA/cm²)
+knee 0.160 µA/cm²
+
+Steady current against voltage, squid set: it rises all the way, with no knee.
+−75
+−65
+−55
+−50
+0
+35
+70
+V (mV)
+steady current, squid set (µA/cm²)
+no knee
+
+The interneuron model firing at a steady current of 2 microamperes per square centimetre, without the shunt (12 spikes in 120 milliseconds) and with a shunt of 1.4 times the leak held at rest (9 spikes).
+0
+40
+80
+120
+−65
+−20
+0
+time (ms)
+V (mV)
+
+The current through the shunt during the same run, outward positive: between spikes it ramps up from −0.12 (slightly inward, in the undershoot) to 3.35 microamperes per square centimetre, with a brief peak during each spike.
+0
+40
+80
+120
+0
+13
+time (ms)
+shunt current (µA/cm²)
+
+Rate against steady current for the squid set with shunts of 0, 0.7, 1.4 and 2.8 times the leak: each curve lies to the right of the last. For the 1.4 shunt, the unshunted curve shifted right by 9.97 microamperes per square centimetre lies close to it (3.2 hertz root mean square); the unshunted curve divided by 1.39 lies further off (31.2 hertz).
+0
+10
+20
+30
+40
+0
+50
+100
+Iinj (µA/cm²)
+rate, squid set (Hz)
+
+Rate against steady current for the interneuron with shunts of 0, 0.7, 1.4 and 2.8 times the leak: each curve lies to the right of the last. For the 1.4 shunt, the unshunted curve shifted right by 0.73 microamperes per square centimetre lies close to it (4.5 hertz root mean square); the unshunted curve divided by 1.43 lies further off (19.2 hertz).
+0
+1
+2
+3
+0
+50
+100
+150
+Iinj (µA/cm²)
+rate, interneuron (Hz)
+
+Spike times of the example integrator with adaptation at a steady current of 2 microamperes per square centimetre, first 300 milliseconds: the intervals lengthen from 12.0 milliseconds.
+0
+100
+200
+300
+time (ms)
+spikes at 2 µA/cm² (adapting)
+
+Rate against current for the example integrator, plain and with adaptation: the adapting curve is lower and its slope at high current is smaller.
+0
+1
+2
+3
+4
+0
+50
+100
+150
+Iinj (µA/cm²)
+rate (Hz)

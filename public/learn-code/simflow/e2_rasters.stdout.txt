@@ -1,0 +1,4 @@
+seed 1101: saved 3414 spikes of cells 0-149
+seed 1102: saved 3400 spikes of cells 0-149
+seed 1103: saved 3047 spikes of cells 0-149
+processor s 20.1

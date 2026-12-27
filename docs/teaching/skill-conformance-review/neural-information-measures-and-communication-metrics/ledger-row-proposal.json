@@ -1,0 +1,36 @@
+{
+  "topicId": "neural-information-measures-and-communication-metrics",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-information-measures-and-communication-metrics/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T10:15:37.770150+00:00",
+      "manuscript": "src/learn/data/topics/neuro-information.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuro-information-reading-flow/InfoFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-information.jsx": "1fff9b4e2e97a7a65db507f4440b193d2795149dd8981c42b3f6ba699046f02f",
+        "src/learn/components/lesson-labs/neuro-information-reading-flow/InfoShared.jsx": "26cfebfcfecb0deafeb8910821e87115921f736c80a626a2d0ecc80c291cf7b3",
+        "src/learn/components/lesson-labs/neuro-information-reading-flow/InfoFigures.jsx": "052b36e61ec897de80c87afe71387a20ec9a4afbbe8fdd2aba274f8d3c4af347",
+        "src/learn/components/lesson-labs/neuro-information-reading-flow/InfoPlots.jsx": "ab6395bcb274263eb3b350a399a0bf3001ed4e31ebbc8a4846d352462d72a19f",
+        "src/learn/components/lesson-labs/neuro-information-reading-flow/InfoLabs.jsx": "781484f1dd57fcaed622cf254f98f0493f1878743c72901c29ad4e450c41f343",
+        "src/learn/components/lesson-labs/neuro-information-reading-flow/ninfo-reader.css": "faf2b252c822850d67056fad1ee0a77cdbc119f0991b299bd66085a5e031cca6",
+        "src/learn/data/neuro-information-model.js": "50604b90a5d5da197260c7b9d8beab280a5f218e63931914f4d1e38849e94b75",
+        "src/learn/data/neuro-information-results.js": "36a03974ad6cd72dced152216d07984efe9da2b355e9261bfad4260f9462e2c0",
+        "public/learn-code/neuro-information/README.md": "a6d28934aa905468e71afe8232a14ce982ba109f1a41a1f28a3d051316addeec",
+        "public/learn-code/neuro-information/data-provenance.md": "83209ee6c1fe554515f91a124c70c1f6f286bb4bf392a5298a77ce8da386cd54",
+        "public/learn-code/neuro-information/finals.py": "3fc25001fc193d8dd7bc0ff973708e155bbee7fe70d823b7d010705fe68c74ff",
+        "public/learn-code/neuro-information/judge.py": "d33e61df5ee4f6a82f1f57c8675a168adeeb17845efacd944bc7e19becbebfbb",
+        "public/learn-code/neuro-information/judge.stdout.txt": "15c7c2d2ffe061e461f91cd7d7706df7105fea32d5babe0a037bc0f43a44c865",
+        "public/learn-code/neuro-information/one_table.py": "60dd78eda737b7988a10079b32cb76732bd15dd672f33de3c9940628fb10693f",
+        "public/learn-code/neuro-information/one_table.stdout.txt": "2eec1ebeaae0b0920e50bcc161c26faeadad27946db263853df28a38d9f7342f",
+        "public/learn-code/neuro-information/world.py": "3afee2c4bfbae632b6827f680b9e87d292a7235598beb440e55a84f53dd5b3bd"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

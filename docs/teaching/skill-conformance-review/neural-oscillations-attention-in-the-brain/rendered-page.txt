@@ -1,0 +1,647 @@
+Two swings hang side by side in a playground. Some afternoons they swing in step for minutes on end; on others they drift apart. On the afternoons when the parent watches the left-hand child closely, the two swings move more in step. Is the left swing pulling the right one along through the shared crossbar? Is the parent, standing between them, simply pushing both? Or did the parent push harder that day, so that both swings went higher and their swaying was easier to see?
+
+In the drawing, the crossbar is the only path by which swing A could pull swing B. The parent pushes both and links neither. The gusts push at random. Each of the three questions above names one of these parts.
+
+A recording asks the same three questions. A monkey keeps its eyes on a dot and attends to one of two drifting gratings while electrodes in two visual areas, V1 and V4, record the local field and spikes. When the grating that drives a V1 site is attended, the gamma rhythm of that site and of the V4 site move more in step [source: Bosman et al. 2012, abstract]. Does the shared rhythm carry the attended signal from V1 to V4, or does it only come with it? And what would an engineer have to measure before building on the rhythm, for example a stimulator timed to its phase?
+
+Nothing on this page is about a real patient or a real device. The networks, recordings and experiments here are simulations whose rules are printed on the page. Each number says where it comes from: [source] for a paper, [choice] for a setting we picked, [ours] for our own arithmetic or simulation. A simulated number is never called measured, and a number from a paper never stands in a sentence with one of ours.
+
+In brief, with our simulated numbers [ours]. A loop of excitatory and inhibitory cells makes a rhythm either as a sustained rhythm that runs by itself or as a damped ring that noise keeps kicking. Both give a clear spectral peak, and the simplest rival, filtered noise (a two-number linear resonator fitted to the trace), puts its peak within 6 Hz of the network's for both (in median). At low noise (SD 0.1) the steadiness of the amplitude told them apart: envelope CV .205 to .401 for the sustained runs against .470 to .622 for the damped ones; from noise SD 0.3 on the ranges overlap. The rhythm's frequency followed the drive and the speed of inhibition, as an E/I loop predicts. Two sites locked by a hidden source with unequal delays showed a lag within 0.3 ms of a real link's, so the lag rule (“the leader drives”) names the wrong wiring, and with equal delays the source still made a “leader” because the two sites differ; the no-model check, a brief pulse into one site, found the link in 20 of 20 runs and no link in 20 of 20 for the hidden source, though beside a common source it found a weaker link in only 6 of 20. With every spike's timing fixed, raising the rate by 20 % raised spike-field coherence (1.137 to 1.252 times base) while pairwise phase consistency stayed level; a stronger rhythm raised the phase consistency too (1.220 to 1.265 times). The plain rivals are the rate difference itself and a comparison matched for power and spike count; in our design the matching kept a real change of timing but was too noisy to show the power effect gone (interval .982 to 1.367). A common test for rhythms in detection called 41.3% to 80.8% of simulated experiments rhythmic when there was no rhythm and each person had a course over delays; a test against an aperiodic surrogate called 3.8% to 6.3%.
+
+1. What an oscillation is
+
+Start with the thing itself. An electrode in the brain sits among many cells. The local field it records is mostly the sum of synaptic currents flowing near its tip; Spike Trains, Local Field Potentials & Neural Population Activity builds that field from currents. A rhythm appears in the field when many cells receive their inputs at the same moment of every cycle, so that their currents add up instead of cancelling.
+
+Walk through it by its labels. The E cells (amber triangles) are excitatory pyramidal cells; the grey circles are inhibitory basket cells whose axons wrap the bodies of the pyramidal cells. The small arrows are synaptic currents, all drawn at the same moment of one cycle. The field electrode sums them. Below, on one time axis of 100 ms, the field rises and falls about four times (a rhythm near 40 Hz), and the spikes of the four cells fall mostly near its troughs: the cells fire when inhibition has worn off. The drawing is schematic; its trace is drawn, not recorded.
+
+Because spikes gather at one part of the cycle, it helps to name where in a cycle a moment lies. That is the phase φ, in radians.
+
+Phase φ in radians; 0 is the field's peak here and π its trough. The counts are a drawn example.
+
+One cycle of the field is unrolled above a circle. Walking once round the circle is walking once through the cycle: 0, π/2, π, 3π/2 and back to 2π. The excitable half (shaded) is the part of the cycle when inhibition is lowest; the bars round the circle count spikes in each eighth of the cycle, and most stand in the excitable half. How phase is computed from a recorded trace (a band-pass filter and the analytic signal), how power is estimated and how window length trades time against frequency are taught in Spectral and Time-Frequency Analysis of Neural Signals; this page uses those measurements and asks what produces the rhythm and what it can be taken to mean.
+
+Rhythms are named by frequency band, and the names are ranges that authors choose. Gamma is “30-90 Hz” in one review [source: Fries 2015, abstract], 30–100 Hz in another [source: Jensen and Mazaheri 2010, abstract], 30–80 Hz in one study of monkey V1 [source: Ray and Maunsell 2010, abstract], 25–90 Hz in another [source: Burns, Xing and Shapley 2011, abstract] and 20–80 Hz in a study of mouse barrel cortex [source: Cardin et al. 2009, abstract]. Alpha is 8–13 Hz in Jensen and Mazaheri; Fries groups “alpha-beta” at 8–20 Hz. A band name is a range somebody chose, not a mechanism and not a mental function. Two rhythms in one band may come from different circuits, and one circuit may move from one band to another, as section 3 shows.
+
+2. How a loop makes a rhythm
+
+What makes many cells receive their inputs at the same moment of every cycle? The commonest answer for fast rhythms is a loop between excitation and inhibition: in a review of gamma rhythms, “gamma-band rhythmogenesis is inextricably tied to perisomatic inhibition”, and gamma oscillations “are short-lived and typically emerge from the coordinated interaction of excitation and inhibition” [source: Buzsáki and Wang 2012, abstract].
+
+The drawing shows the loop as two populations. E excites itself (coupling wEE) and excites I (wIE); I inhibits E (wEI, flat arrowhead) and itself (wII). Couplings are written target first: wEI is from I onto E. The external drive μext,E and noise enter E; noise enters I. The four small panels trace one cycle: (1) E rises; (2) E drives I up, which takes I's time constant τI; (3) I silences E; (4) I decays, E is free again, and the cycle repeats. The time one turn of the loop takes sets the rhythm's period.
+
+Firing-Rate Models and Recurrent Network Dynamics writes this loop as two equations for the population rates RE and RI, finds their fixed point and classifies it from the Jacobian. We use its equations and its program unchanged:
+
+τ
+E
+	​
+
+dt
+dR
+E
+	​
+
+	​
+
+=−R
+E
+	​
+
++F
+E
+	​
+
+(μ
+E
+	​
+
+)
+μ
+E
+	​
+
+=μ
+ext,E
+	​
+
++w
+EE
+	​
+
+R
+E
+	​
+
+−w
+EI
+	​
+
+R
+I
+	​
+
++noise
+τ
+I
+	​
+
+dt
+dR
+I
+	​
+
+	​
+
+=−R
+I
+	​
+
++F
+I
+	​
+
+(μ
+I
+	​
+
+)
+μ
+I
+	​
+
+=μ
+ext,I
+	​
+
++w
+IE
+	​
+
+R
+E
+	​
+
+−w
+II
+	​
+
+R
+I
+	​
+
++noise
+
+Here the rate curve F is a sigmoid shifted to 0 at zero input, so rates and drive have no unit on this page (the rate-model lesson also runs the same program with a curve in Hz and mV). The couplings, gains and thresholds are the oscillatory set of the Neuromatch Academy tutorial on this model (wEE 6.4, wEI 4.8, wIE 6.0, wII 1.2) [source: Neuromatch W2D5 Tutorial 3, the tutorial's choice]; τE = 2 ms and τI = 4 ms are our choice [choice], so that the rhythms fall at about 20 to 55 Hz. The noise is an Ornstein–Uhlenbeck input with a 2 ms time constant [choice]. Near the fixed point the loop has a pair of complex eigenvalues −γd ± i·2πfd; whether it rings or keeps going depends on the sign of the real part.
+
+Read the four panels from the top. On the left, damped: in the plane of the two rates the path is a spiral winding into the fixed point (a stable focus, which the rate-model program calls “ring”); every noise kick restarts it, so the trace below has bursts that start and fade. On the right, sustained: past the point where the real part changes sign (the Hopf point) the path is a closed loop (a limit cycle, “oscillate”), which noise only jitters; its trace keeps a steady height. The two traces are 200 ms of our simulated runs. The third panel is the rival: the linear resonator, white noise passed through a two-number filter (an AR(2) process: its pole radius sets how fast a ring dies, its pole angle the frequency). It makes a peak, and because its output is Gaussian its envelope varies by a fixed amount: an envelope CV (SD of the amplitude ÷ its mean) of √(4/π − 1) ≈ 0.523. The fourth panel is cycles kept: many repeats of a damped ring started in step spread into a fan after about 1/γd, so its phase can be forecast only about fd/γd cycles ahead; with weak noise a limit cycle's phase drifts slowly and is kept for many more. How weak the noise must be is a question for the runs below.
+
+This program classifies one network of each kind with the rate-model program, runs each for 20 s with noise and fits the resonator to each trace.
+
+python
+one_rhythm.py
+Copy
+Download
+"""One sustained and one damped E/I network, 20 s each, and the linear resonator fitted to each.
+Run from this folder:  python -B one_rhythm.py   (NumPy and SciPy; about half a minute)"""
+import sys
+
+import numpy as np
+
+import engine as eng
+import ratemodel as rm
+
+sys.stdout.reconfigure(encoding="utf-8")
+drives = [0.8, 1.05]                       # mu_ext_E: one past the Hopf point, one before it
+for d in drives:
+    p = eng.params(d)
+    R = rm.fixed_points(p, eng.CURVE, 1.0, 1.0)[0]
+    J = rm.jacobian(R, p, eng.CURVE)
+    lam = np.linalg.eigvals(J)
+    lam = lam[np.argmax(lam.real)]
+    print(f"drive {d}: fixed point R_E {R[0]:.3f}, R_I {R[1]:.3f}; ratemodel says '{rm.classify(J)}'; "
+          f"eigenvalue real part {lam.real * 1000:+.1f} per s, frequency {abs(lam.imag) / (2 * np.pi) * 1000:.1f} Hz")
+
+x = eng.run_sites(drives, [0.1, 0.1], [27601, 27601], 20000.0)   # noise SD 0.1, same noise stream
+print()
+for j, d in enumerate(drives):
+    m = eng.measures(x[:, j].astype(float))
+    rival, info = eng.ar2_rival(x[:, j].astype(float), 27602)
+    mr = eng.measures(rival)
+    print(f"drive {d}: peak {m['f_peak']:.0f} Hz, envelope CV {m['env_cv']:.3f}, share above 6 x median {m['share6']:.3f}, "
+          f"cycles kept {m['cycles_kept']:.1f}")
+    print(f"   linear resonator fitted to it: pole radius {info['pole_radius']:.4f}, peak {mr['f_peak']:.0f} Hz, "
+          f"envelope CV {mr['env_cv']:.3f}, share above 6 x median {mr['share6']:.3f}")
+
+text
+one_rhythm.stdout.txt
+Copy
+Download
+drive 0.8: fixed point R_E 0.570, R_I 0.271; ratemodel says 'oscillate'; eigenvalue real part +53.4 per s, frequency 44.7 Hz
+drive 1.05: fixed point R_E 0.675, R_I 0.381; ratemodel says 'ring'; eigenvalue real part -14.1 per s, frequency 55.0 Hz
+
+drive 0.8: peak 24 Hz, envelope CV 0.219, share above 6 x median 0.000, cycles kept 2.0
+   linear resonator fitted to it: pole radius 0.9845, peak 29 Hz, envelope CV 0.511, share above 6 x median 0.013
+drive 1.05: peak 39 Hz, envelope CV 0.607, share above 6 x median 0.047, cycles kept 1.8
+   linear resonator fitted to it: pole radius 0.9792, peak 40 Hz, envelope CV 0.530, share above 6 x median 0.014
+
+
+Both networks have a clear peak, and so does the resonator fitted to each. The difference is in the envelope. Over the final runs (20 runs of 60 s per setting [ours]), every run had a peak far above its background (peak power 28 to 14,122 times the median power outside it), and the resonator's peak lay within 6 Hz of the network's in median. The plot gathers the envelope CV of every run.
+
+sustained, drive 0.8
+sustained, drive 0.95
+damped, drive 1.05
+damped, drive 1.2
+linear resonator fitted to each (median)
+Gaussian value 0.523
+
+At noise SD 0.1 the sustained runs (amber) lie between .205 and .401, the damped runs (blue) between .470 and .622, and the resonator fitted to each run sits near the Gaussian line (medians .516 to .529 over all settings). At noise SD 0.3 and above the two ranges overlap: with strong noise the limit cycle is pushed about so much that its amplitude varies almost as much as a damped ring's, and the damped network's amplitude varies less than filtered noise (seen after the final runs; we did not test why). The share of time with power above 6 × its median, the burst statistic of the spectral lesson (1/64 ≈ .016 for any Gaussian rhythm), was .000 in every sustained setting at noise 0.1, and medians .002 and .048 for the two damped drives, with runs from .000 to .059: a steady amplitude almost never jumps to six times its median, while the damped networks scatter around the Gaussian value too widely for one run to show that they are Gaussian. Seen after the final runs: cycles kept did not separate the regimes at noise 0.1: about 1.9 to 2.1 cycles for the sustained runs and 0.9 to 2.1 for the damped ones (our measure counts whole cycles: the first autocorrelation peak below 1/e). Only at the weakest noise did the sustained rhythm keep clearly more (4.9 to 7.9 at drive 0.8, noise 0.05). In this model, even a self-sustained rhythm lost its phase within a few cycles at moderate noise. With only 20 s of recording the envelope CV ranges still did not overlap at noise 0.1 (sustained .185 to .413, damped .472 to .659).
+
+Try it in the lab. Which settings give a peak that a filtered-noise rival also gives, and which give a rhythm whose amplitude stays steady?
+
+Drive
+0.8
+0.95
+1.05
+1.2
+Noise SD
+.05
+.1
+.2
+.3
+
+At drive 1.2 the network is damped (a stable focus kicked by noise). Its spectrum peaks at a median 37 Hz, and the fitted linear resonator (dashed salmon) peaks at a median 39 Hz. Envelope CV over 20 runs: .459 to .495 (resonator median .519, Gaussian value .523); share of time with power above 6 × its median: median .000 (Gaussian 1/64 ≈ .016).
+
+Solid line: the excitatory rate of run 1, mean removed; dashed: its envelope in the band ±10 Hz around the peak. Below: the run's spectrum (solid) and the resonator's (dashed salmon), log scale, 5 decades.
+
+At every setting the dashed resonator spectrum peaks within 6 Hz of the solid one (in median): a peak alone does not say that an oscillator is there. The envelope says more, and only while the noise is weak. What did recorded gamma look like? In monkey V1, “Gamma-band bursts in LFP data were statistically indistinguishable from those found in filtered broadband noise”, so that the recordings “did not contain clock-like gamma-band signals” [source: Burns, Xing and Shapley 2011, abstract]; in awake and anaesthetized monkeys, gamma came in “brief oscillatory epochs (<100 ms on average)” with “stochastic statistics of the incidence and duration of oscillatory events” [source: Xing et al. 2012, abstract]. That is consistent with the damped kind; other generators, nonlinear networks among them, would look the same, so it does not prove it. In the playground: gusts on a swing that would stop by itself give the damped kind; a child pumping gives the sustained kind.
+
+3. What the mechanism predicts
+
+If the rhythm comes from the loop, its frequency should move with whatever changes the time a turn takes. Two dials do that: the drive into E and the time constant of inhibition.
+
+damped (rings)
+sustained
+right: drive 0.8
+right: drive 1.05
+
+The top of the drawing puts a dial on each. Below, on the left, each mark is the median peak frequency of 20 runs at one drive (noise 0.1): it rose from 20 Hz at drive 0.75 to 53 Hz at 1.3 and then fell back slightly, to 52 Hz at 1.4 [ours]. The network changed from sustained (hollow) to damped (filled) between drives 0.95 and 1, and the frequency kept rising across that change. On the right, making inhibition slower lowered the frequency at both drives: from 30 Hz to 20 Hz at drive 0.8 and from 56 Hz to 28 Hz at 1.05, as τI went from 3 to 6 ms. At drive 1.05 the slower inhibition also tipped the damped network into a sustained rhythm (3 ms: damped; 4 ms: damped; 5 ms: sustained; 6 ms: sustained). So a change in frequency can come with a change of regime.
+
+In model networks of spiking cells the frequency is “determined essentially by the ratio of time scales of excitatory and inhibitory currents” and by “the balance between the mean recurrent excitation and inhibition” [source: Brunel and Wang 2003, abstract]. In monkey V1, “gamma frequency increases monotonically with contrast”, and sites as little as 400 µm apart oscillated at different frequencies [source: Ray and Maunsell 2010, abstract; the second part as their abstract summarises it]. A locally generated E/I rhythm predicts exactly this, a frequency that follows local drive; a clock of fixed frequency shared across cortex would not. (A common input whose own frequency moved with contrast is not excluded.) Here the playground stops: a swing's period is set by its chain and hardly changes with the push, while a network's frequency moves with its drive.
+
+That the inhibitory cells set the rhythm has also been tested by setting them. Driving fast-spiking interneurons with light in mouse barrel cortex, at frequencies from 8 to 200 Hz, “amplified gamma”, and “the timing of a sensory input relative to a gamma cycle determined the amplitude and precision of evoked responses” [source: Cardin et al. 2009, abstract]. The second half of that sentence leads to the next question.
+
+4. Phase as a window: candidate mechanisms
+
+If a cell is more excitable in one half of every cycle, the moment at which an input arrives matters. Two hypotheses build on that.
+
+Hypotheses, drawn: communication through coherence (rows 1 and 2) and alpha as pulsed inhibition (row 3). Section 6 gives a rival reading of the evidence for row 2.
+
+In the first row, the receiver's excitability rises and falls each cycle. A volley that arrives in the window gets a large response; one that arrives out of the window gets a small one. The second row is the proposal called communication through coherence: when two senders converge on one receiver, the one whose rhythm is in step with the receiver's excitable half gets through, the one out of step does not. In its author's words, “I propose that synchronization affects communication between neuronal groups”, and attention makes the attended stimulus's representation show “stronger and higher-frequency gamma-band synchronization”, so that it “selectively entrains postsynaptic neurons” [source: Fries 2015, abstract]. The third row is a second hypothesis: a slow alpha rhythm as “pulsed inhibition reducing the processing capabilities of a given area”, so that “information is gated by inhibiting task-irrelevant regions” [source: Jensen and Mazaheri 2010, abstract]. Both are hypotheses. Cardin's sentence shows that the timing of an input within a cycle can matter; it does not show that the brain routes signals this way.
+
+Rhythms of different frequencies are also said to be coupled, for example the amplitude of gamma rising and falling with the phase of a slower rhythm. Such coupling is easy to find by accident: “apparent CFC can appear because of spectral correlations due to common non-stationarities” [source: Aru et al. 2015, abstract; CFC is cross-frequency coupling]. This page does not take it further. Every hypothesis in the drawing needs two rhythms in step, so the next question is what being in step shows.
+
+5. Phase locking does not name a wiring
+
+Two recorded sites, A and B, whose rhythms keep a steady phase difference are phase locked. The phase-locking value (PLV) measures it: the length of the mean of the unit arrows ei(φA − φB), 1 for a fixed difference, near 0 for none. How coherence between two signals is estimated, its bias with few trials, and the zero-lag locking that one source seen by two electrodes produces are taught in the spectral lesson. Here the question is the one the catalogue asks: does phase locking imply that one region controls another?
+
+Lag: how far B's rhythm runs behind A's, in ms (positive: A ahead), median of 20 simulated runs. PLV: phase-locking value of the two rhythms.
+
+The drawing holds the two recorded sites fixed and changes only the wiring. In wiring 1, A drives B with a 5 ms delay. In wiring 2, a hidden source S (dashed) that no electrode records drives A after 2 ms and B after 7 ms, and nothing links A and B. In wiring 3, S reaches both after 4 ms. Wiring 4 has no link; wiring 5 has both the link and the source. Each site is an E/I network of section 2 (drives 0.90 for A, 0.95 for B, 0.92 for S [choice]); the weights were set on a separate tuning run so that every locked wiring has a PLV of 0.80 (A drives B: .415; hidden source: .578 and .575) [ours]. Under each panel stands the median over 20 runs of 30 s.
+
+The tempting rule reads the wiring from the lag: the site that leads drives the other. For linear followers, a source that reaches A after dA and B after dB puts B behind A by dB − dA whatever links them; a link from A to B with delay dAB puts B behind by dAB:
+
+lag
+source
+	​
+
+=d
+B
+	​
+
+−d
+A
+	​
+
+,lag
+link
+	​
+
+=d
+AB
+	​
+
+
+With 2 and 7 ms the source fakes exactly the link's 5 ms. In our networks the lag was +4.6 ms for the link and +4.3 ms for the hidden source (medians; gap 0.30 ms) [ours]. And the equal-delay source, which by the formula should give no lag, gave −0.7 ms: when the two followers differ (here in their drives), each adds its own phase shift at the rhythm's frequency, and a “leader” appears with no delay difference at all. The lag rule fails twice over. This is the point made in Internally Generated States & Neural Correlates of Behavior: a correlation does not say which way it was made, and setting one of the variables does; here it returns with phases.
+
+The setting here is a brief pulse into A at random times (2 ms long, every 250 to 450 ms, 84 pulses in 30 s [choice]). A pulse resets A's phase by an amount that depends on where in the cycle it lands. If A drives B, B's phase a fixed time after the pulses is pulled together across pulses; if B is independent of A, B's phase at those times is as scattered as 84 random angles, whose concentration exceeds .19 only 5 % of the time.
+
+Traces: 400 ms of simulated run 1 (rates, no unit). Dots: one per pulse over the whole 30 s run.
+
+The dashed lines mark the pulses. In the top panel (the link) A's rhythm resets at each pulse and B's follows a few milliseconds later. In the panel below (the hidden source) A resets and B carries on as before. The circles gather B's phase 20 ms after every pulse of the run: bunched on the left, scattered on the right. This program runs both wirings once, prints the lag and the concentration:
+
+python
+pulse_test.py
+Copy
+Download
+"""The lag rule and the pulse test on two wirings: A drives B (5 ms), and a hidden source S drives A
+(2 ms) and B (7 ms) with no link. Weights are the ones f2_locking.py calibrated (phase-locking value
+0.80 on its tuning run). 15 s, pulses into A every 250 to 450 ms.
+Run from this folder:  python -B pulse_test.py   (about half a minute)"""
+import sys
+
+import numpy as np
+
+import engine as eng
+
+sys.stdout.reconfigure(encoding="utf-8")
+rng = np.random.default_rng(27701)
+times, t = [], 300.0
+while t < 15000.0 - 300.0:
+    times.append(t)
+    t += rng.uniform(250.0, 450.0)
+times = np.array(times)
+null95 = np.sqrt(-np.log(0.05) / len(times))      # 95 % chance level for the concentration of n random angles
+
+# sites: 0 A, 1 B (link) | 2 A, 3 B, 4 S (hidden source)
+drives = [0.90, 0.95, 0.90, 0.95, 0.92]
+links = [(1, 0, 0.4151, 5.0), (2, 4, 0.5783, 2.0), (3, 4, 0.5783, 7.0)]
+x = eng.run_sites(drives, 0.1, [27702 * 10 + k for k in range(5)], 15000.0, links=links,
+                  pulses=dict(sites=[0, 2], times=times))
+for name, a, b in (("A drives B", 0, 1), ("hidden source", 2, 3)):
+    xa, xb = x[:, a].astype(float), x[:, b].astype(float)
+    f0 = eng.peak(xb)[0]
+    pa, pb = eng.phases(xa, f0), eng.phases(xb, f0)
+    d = np.exp(1j * (pa[500:-500] - pb[500:-500]))
+    lag = np.angle(d.mean()) / (2 * np.pi * f0) * 1000.0
+    conc = abs(np.exp(1j * pb[np.round(times + 20).astype(int)]).mean())
+    print(f"{name:14s}: PLV {abs(d.mean()):.2f}, B behind A by {lag:+.1f} ms; "
+          f"B's phase 20 ms after {len(times)} pulses: concentration {conc:.2f} (chance level {null95:.2f})")
+
+text
+pulse_test.stdout.txt
+Copy
+Download
+A drives B    : PLV 0.78, B behind A by +4.8 ms; B's phase 20 ms after 41 pulses: concentration 0.51 (chance level 0.27)
+hidden source : PLV 0.78, B behind A by +4.0 ms; B's phase 20 ms after 41 pulses: concentration 0.13 (chance level 0.27)
+
+
+Over 20 runs [ours], B's concentration 20 ms after the pulses rose above the chance level in 20 of 20 runs with the link (95 % interval 84 to 100 %), in 6 of 20 with the link plus the source, and in 0, 1 and 1 of 20 for the two hidden sources and for no link. So the pulse found a link that acted alone, every time, and never invented one. When a common source also locked the two sites, the pulse found the link in only 6 of 20 runs (95 % interval 15 to 52 %; median concentration .14 against the chance level .19). Seen after the final runs: in that wiring the link was weaker (.264 against .415), because the source provided part of the locking; we did not test whether a longer run or stronger pulses would find it. Explore every wiring, with and without the pulses:
+
+Wiring
+1
+2
+3
+4
+5
+Pulses into A
+off
+on
+
+Wiring 5, A drives B and hidden source: phase-locking value median .77, lag (B behind A; negative: B ahead) median +4.1 ms (20 runs). B's phase 20 ms after the 84 pulses: concentration median .14, above the chance level .19 in 6 of 20 runs.
+
+Wiring 2 and wiring 1 differ in the lab only once the pulses are on. Wiring 3 shows a lag although its delays are equal. Wiring 5 shows the limit: with a common input doing part of the locking, a weak link is easy to miss in 30 s. In the playground: tap swing A and watch swing B. If the crossbar links them, B's swing shifts; if the parent alone keeps them together, B goes on as before.
+
+6. When attention raises coherence: what else rises
+
+The attention results quoted in the opening and section 4 are measured as a rise in synchrony: between spikes and the field, or between the fields of two areas. A rise in a synchrony measure is not yet a change in the timing of spikes. The same attention also raises firing rates (in V4 by 23 %, as Internally Generated States quotes from Buffalo and colleagues), and it may raise the rhythm's power. Each of those can raise a synchrony measure by itself.
+
+The drawing keeps the locking of spikes to the rhythm fixed in all three rows: the phase histograms on the right have the same shape. In the second row there are more spikes. In the third the rhythm is stronger under the same noise, so the phase read from the field (the grey band of its error) is more accurate. A measure of timing should move in neither row. Three common measures count differently:
+
+PLV is the length of the mean of the spike-phase arrows. With Nsp independent spike phases whose true locking value is Lφ, its square has the expected value
+
+E[PLV
+2
+]=L
+φ
+2
+	​
+
++
+N
+sp
+	​
+
+1−L
+φ
+2
+	​
+
+	​
+
+
+so a few spikes always look locked. PPC, the pairwise phase consistency, averages the cosine of the angle between pairs of spikes; it removes that term and is unbiased for Lφ², and “the sample estimate of the PPC is a bias-free and consistent estimator” [source: Vinck et al. 2010, abstract]. We use only pairs of spikes from different trials, so that an error of the phase shared within a trial cannot create locking. Spike-field coherence divides the cross-spectrum of spike train and field by both spectra; for a broad class of spiking models it “depends on the expected rate of spiking”, and “This rate dependence confounds the phase locking of spike events” [source: Lepage, Kramer and Eden 2011, abstract]. A last measure is a procedure, not a formula:
+
+Base: the base condition of the simulation; stronger rhythm: the same with rhythm power +69 %. The bars are a drawn example.
+
+The matched comparison sorts the trials of both conditions into ten bins of band power, keeps the same number of trials from each bin in both conditions (dark bars), draws the spikes down to one count, and only then computes PPC. Whatever differs after that is not the power and not the count.
+
+Our simulation [ours]: each trial of 1 s has a field made of a 40 Hz rhythm (rms 1) plus white noise (rms 4, or 1 as a second level) [choice]; spikes arrive at 10 Hz as a Poisson process whose rate rises and falls with the rhythm's true phase, with a locking concentration νφ = 0.5 (true Lφ² = .059) [choice]; every measure reads the phase from the field, as a recording must. All conditions share their random numbers and differ only in the named factor; 300 trials per condition, 20 runs. The control that needs the effect is a real change of timing (νφ 0.5 → 0.6).
+
+Ratio of each measure to the base condition (rate 10 Hz, rhythm rms 1, locking 0.5), field noise rms 4: mean over 20 runs with its 95 % t interval
+Change from base	PLV ratio	PPC ratio	Spike-field coherence ratio	Matched PPC ratio
+rate +20 %	.967 to 1.003	.937 to 1.010	1.137 to 1.252	.890 to 1.011
+rhythm power +69 %	1.103 to 1.122	1.220 to 1.265	1.148 to 1.190	.982 to 1.367
+both	1.079 to 1.119	1.173 to 1.262	1.326 to 1.468	.930 to 1.384
+timing (locking 0.6)	1.161 to 1.203	1.356 to 1.458	1.346 to 1.458	1.360 to 1.461
+
+Read the table by rows. A 20 % higher rate left PPC level (its interval inside 0.9 to 1.1) and raised spike-field coherence. A stronger rhythm raised PPC clearly although no spike moved: the base PPC was only .017 against the true .059, because the phase read from a noisy field is wrong by a spread that shrinks as the rhythm strengthens; after matching on power and spike count the ratio was .982 to 1.367: the rise was smaller on average, but the interval is too wide to show it gone. Matching keeps only the trials whose power the other condition also reaches (about 140 of 300 here) and so pays for its fairness in noise. The real change of timing raised PPC and kept a rise after matching (1.360 to 1.461): the matched measure keeps a true effect. In the quieter field (noise rms 1) the base PPC was .032 and the power effect on PPC 1.010 to 1.022. PLV, with about 3,027 spikes per condition here, behaved like PPC; its bias matters at small counts (seen after the final runs): subsampled to 30 spikes, base PLV was .201 and at 100 spikes .153 (medians over runs of the mean of 50 subsamples), while PPC from the same subsamples stayed near its full-count value (.017 and .017 against .017): with few spikes PLV looks locked, PPC does not.
+
+Change from base
+rate +20 %
+power +69 %
+both
+timing
+Field noise rms
+1
+4
+
+Only the locking of spikes to the rhythm changed. Ratios to base, mean over 20 runs with its 95 % t interval: PLV 1.161 to 1.203; PPC 1.356 to 1.458; spike-field coherence 1.346 to 1.458; PPC after matching on power and spike count 1.360 to 1.461.
+
+One mark per run; dashed line: no change; grey band: 0.9 to 1.1, the margin within which a ratio counts as level.
+
+Between two areas, the same arithmetic holds for the coherence of two fields. Draw the link first:
+
+The sender's field reaches the receiver through a link of gain 0.4 and 8 ms delay; the receiver adds its own rhythm and noise [choice]. If Ssend(f) is the sender's power density at the rhythm's frequency (as measured, with the noise it transmits) and Snoise(f) the receiver's own, the coherence |C|² is g²Ssend/(g²Ssend + Snoise): it rises with the sender's power at a fixed link, while the transfer, cross-spectrum ÷ sender spectrum, reads g itself. Over 20 runs of 60 s [ours], raising the sender's rhythm from rms 1 to 1.3 raised coherence from .205 to .297 (median; difference .090 to .093), while the transfer moved by −.010 to −.001 (true gain 0.4); raising the link to 0.5 moved both. A published reading of inter-areal coherence says the same of real recordings: coherence is “not the cause but the consequence of communication”, and it “depends in a lawful manner on power and phase-locking in the sender and connectivity” [source: Schneider et al. 2021, abstract].
+
+One more thing rises in some attention experiments: the eyes move.
+
+Even during fixation the eyes make small, involuntary saccades. Their rate dips after a stimulus and then rebounds; each one comes with a brief electrical spike from the eye muscles that scalp electrodes, above all those near the eye, pick up as a broadband burst. The induced gamma response of scalp EEG is “tightly time locked to the onset of involuntary miniature eye movements” and “reflects properties of miniature saccade dynamics rather than neuronal oscillations” [source: Yuval-Greenberg et al. 2008, abstract]. If attention changes how the eyes move, it changes this signal too. Measuring the eyes, and how to clean such signals, belongs to EEG, Event-Related Potentials and MEG Measurement.
+
+7. Rhythms in behaviour: attention that samples
+
+Rhythms are also claimed in behaviour itself. After a flash at one of two places, the chance of detecting a faint target at each place was reported to fluctuate: “a 4 Hz rhythm was directly visible in the time courses of behavioral performance at both stimulus locations”, and “the two rhythms were in antiphase” [source: Landau and Fries 2012, abstract]. A review puts it as “Attention itself samples stimuli at a 7-8 Hz theta rhythm” [source: Fries 2015, abstract]. Before EEG, phase alone “accounted for at least 16% of variability in detection performance”, strongest “in the theta and alpha frequency bands” [source: Busch, Dubois and VanRullen 2009, abstract; flashes at each person's threshold].
+
+The timeline is the usual design. A flash at one place resets attention; after a delay drawn from a grid (here 50 delays, 100 to 1,080 ms in 20 ms steps [choice]) a target appears and the person reports it. The curve below is the group's detection rate against delay in one of our simulated experiments that contains no rhythm, only each person's own slow course over the delays. A test asks whether the curve has more 4–8 Hz amplitude than chance would give. The question is what “chance” keeps. The common test shuffles each person's trials across delays: its null is a flat band, binomial scatter only. Any variation over delays beyond that, slow or not, then counts as a rhythm. The aperiodic surrogate instead fits an AR(1) series (one carry-over from each delay to the next) to the detrended curve and asks whether 4–8 Hz exceeds what such slow wandering gives. The spectral lesson makes the same point for field spectra: an aperiodic background is not a rhythm.
+
+Our simulation [ours]: 12 people, 30 trials per delay; each person's log-odds of detecting is 0.4 plus their own course over the delays, an AR(1) series with SD 0.6 and carry-over ρAR, fixed across their trials, plus a 6 Hz rhythm in some rows [choice]; 400 experiments per row, 300 null draws each. A third, plainer rival removes a fourth-order polynomial instead of a second-order one before shuffling (detrend-only).
+
+Share of 400 simulated experiments called rhythmic at p < .05 (95 % Wilson interval). Without a rhythm a correct test calls 3.0 % to 7.25 % (the 2.5 % and 97.5 % binomial quantiles of 400 experiments at 5 %)
+Experiments	Shuffle-in-time	Detrend-only	AR(1) surrogate
+no course, no rhythm	4.0% (2.5% to 6.4%)	4.0% (2.5% to 6.4%)	6.3% (4.3% to 9.1%)
+ρ 0, no rhythm	62.5% (57.7% to 67.1%)	63.0% (58.2% to 67.6%)	5.3% (3.5% to 7.9%)
+ρ 0.5, no rhythm	80.8% (76.6% to 84.3%)	80.8% (76.6% to 84.3%)	5.8% (3.9% to 8.5%)
+ρ 0.8, no rhythm	62.5% (57.7% to 67.1%)	62.0% (57.2% to 66.6%)	4.3% (2.7% to 6.7%)
+ρ 0.9, no rhythm	41.3% (36.5% to 46.1%)	41.0% (36.3% to 45.9%)	3.8% (2.3% to 6.1%)
+ρ 0.8, 6 Hz rhythm 0.15	97.3% (95.1% to 98.5%)	97.3% (95.1% to 98.5%)	25.0% (21.0% to 29.5%)
+ρ 0.8, 6 Hz rhythm 0.25	100.0% (99.0% to 100.0%)	100.0% (99.0% to 100.0%)	77.0% (72.6% to 80.9%)
+ρ 0.8, 6 Hz rhythm 0.5	100.0% (99.0% to 100.0%)	100.0% (99.0% to 100.0%)	100.0% (99.0% to 100.0%)
+
+With no course at all the shuffle held its rate (4.0%). As soon as each person had a course over delays, it called 41.3% to 80.8% of rhythm-free experiments rhythmic, including at ρAR = 0, where the course has no slowness at all and is simply different at each delay: the shuffle tests for any structure over delays, not for a rhythm. The stronger detrend did not repair it (41.0% to 80.8%). The aperiodic surrogate called 3.8% to 6.3% of the rhythm-free experiments rhythmic and still found the real rhythm: in 25.0%, 77.0% and 100.0% of experiments at the three rhythm sizes.
+
+Each person's own course
+ρAR 0
+ρAR .5
+ρAR .8
+ρAR .9
+no course
+6 Hz rhythm (only with .8)
+none
+.15
+.25
+.5
+
+There is no rhythm in these experiments. (The rhythm rows were run with ρAR .8 only, so none is added here.) Called rhythmic at p < .05: shuffle-in-time 41.3%, AR(1) surrogate 3.8%, detrend-only 41.0% of 400 experiments.
+
+8. The measurements that make a claim strong
+
+Each section ended with a plain reading that competes with the rhythm story and a measurement that separates them. The map gathers them.
+
+What each claim needs, the rival that competes, our simulated result and what it cannot settle
+
+Claim
+a spectral peak is an oscillator
+Plain reading (rival)
+filtered noise (the linear resonator)
+What separates them
+envelope CV, share above 6 × median
+Our result [ours]
+envelope CV at noise 0.1: .205 to .401 sustained, .470 to .622 damped
+What it cannot settle
+with strong noise the regimes overlap; cycles kept did not separate them; a recording is not our model
+Claim
+the rhythm is a local E/I loop
+Plain reading (rival)
+a clock of fixed frequency
+What separates them
+frequency against drive and against τI
+Our result [ours]
+20 Hz to 53 Hz across drive
+What it cannot settle
+a common input with a moving frequency
+Claim
+A drives B
+Plain reading (rival)
+a hidden source (lag rule fooled)
+What separates them
+pulse one site, read the other’s phase
+Our result [ours]
+link alone found in 20 of 20; hidden source flagged in 0 of 20; link beside a source found in 6 of 20
+What it cannot settle
+a weak link beside a common source; needs a way to set one site
+Claim
+attention changes timing
+Plain reading (rival)
+rate or power rose
+What separates them
+PPC, matched for power and spike count
+Our result [ours]
+rate +20 %: spike-field coherence 1.137 to 1.252 times, PPC level; power +69 %: PPC 1.220 to 1.265 times
+What it cannot settle
+matching costs trials: here too noisy to show the power effect gone
+Claim
+attention samples rhythmically
+Plain reading (rival)
+slow (aperiodic) course over delays
+What separates them
+aperiodic surrogate
+Our result [ours]
+shuffle 41.3% to 80.8%; surrogate 3.8% to 6.3%
+What it cannot settle
+a rhythm much weaker than the course
+
+For an engineer the plan follows. Record two sites with spikes and fields, and the eyes. Report rate and band power for each condition beside every synchrony number, and compare synchrony with PPC after matching. Never read a wiring from a lag. Test behavioural rhythms against an aperiodic surrogate. Before building a stimulator that fires at a rhythm's phase, measure how many cycles its phase is kept: a damped ring's phase can be forecast only about fd/γd cycles ahead, and in our model even the sustained rhythm kept only about two cycles at moderate noise. Ask also whether its frequency moves with drive, as section 3 found. And the no-model check stands last: perturb one rhythm and look at the other, as the pulse test did here and as light-driven interneurons did in Cardin's study. How such designs are built and controlled belongs to Causal Neural Inference, Confounding and Perturbation Evidence.
+
+9. What the final runs were held to
+
+The success lines were written down before the final runs, with the seeds (27000 + 100 × part + run for the network runs). Rates of “held” refer to the line as written; a line that failed is printed as failed. Intervals are 95 % t intervals over runs (Hypothesis Testing & Confidence Intervals); counts carry 95 % Wilson intervals. A ratio counts as level only if its whole interval lies within 0.9 to 1.1, and a transfer change only within ±0.03.
+
+Success lines fixed before the final runs and what the runs gave
+Line	What it required	Result
+1	at noise 0.1, every sustained run’s envelope CV below every damped run’s	held (.205 to .401 against .470 to .622)
+2	at noise 0.1, the damped networks’ median envelope CV within ±.06 of the fitted resonator’s	failed: drive 1.05: +.037; drive 1.2: +.076 (the damped network’s envelope varies more than filtered noise)
+3	the noise at which the two regimes’ ranges first overlap is printed, whatever it is	noise SD 0.3
+4	peak frequency rises with drive across 0.75 to 1.4 (Spearman above .9 on the medians)	held (Spearman .980; the medians fall back from 53 Hz to 52 Hz at the top of the range)
+5	slower inhibition lowers the peak frequency at both drives	held
+6	the lag of the unequal hidden source within ±1 ms of the link’s (median)	held (0.30 ms)
+7	pulse-locked concentration above chance in at least 19 of 20 runs with a link, at most 3 of 20 without (a check)	failed (20, 0, 1, 1, 6 of 20 for wirings 1 to 5; fails only through wiring 5, which is line 8)
+8	with link and hidden source, the pulse still finds the link in at least 19 of 20	failed
+9	rate +20 %: spike-field coherence ratio clear above 1, PPC ratio inside 0.9 to 1.1 (both noise levels)	held (noise 4: 1.137 to 1.252 and .937 to 1.010; noise 1: 1.139 to 1.254 and .951 to 1.020)
+10	power +69 %: PPC ratio clear above 1, matched PPC ratio inside 0.9 to 1.1 (both noise levels)	failed (noise 4: 1.220 to 1.265 and .982 to 1.367; noise 1: 1.010 to 1.022 and .681 to 1.312)
+11	a real timing change raises PPC, also after matching (both noise levels)	held (noise 4: 1.356 to 1.458, matched 1.360 to 1.461)
+12	field-field: coherence rises with sender power; transfer change inside ±0.03; a larger link moves both	held
+
+12 of 17 rows shown. Show all
+
+Line 12b was mis-specified twice. It used the true locking of the spikes, while every measure reads the phase from the noisy field, which lowers the locking it can see (section 6); and it compared the mean PLV of the subsamples with √(Lφ² + (1 − Lφ²)/Nsp), which is the root mean square √E[PLV²], always a little larger than the mean. With the locking of the read phases (the full-count PPC), the expected mean PLV of 30 phases is .202 and .231 (400,000 simulated sets of 30 von Mises phases in plv_mean_check.py, seen after the final runs), within .001 of the observed values; the line's formula gives .224 and .254. We print the line as written. The step-halving check (dt 0.05 against 0.1 ms, 20 s, drive 1.05) gave peaks of 42 Hz and 44 Hz and envelope CVs of .531 and .472; the two steps draw different noise sequences, and both differences lie within the run-to-run spread at that setting (.470 to .590 over 20 runs of 60 s), so the step does not decide any result. All final runs together used 15.7 processor minutes. The programs and their data are listed in the README and data provenance; the rate equations come from ratemodel.py, the file of the rate-model lesson, copied unchanged and checked by test_ratemodel_copy.py.
+
+Practice
+
+Tasks 1, 2, 3, 5 and 6 need paper only. Task 4 needs Python with NumPy. Every study in these tasks is invented.
+
+1. Two lock-ins
+
+In two experiments, sites X and Y lock with a phase-locking value of .7, and Y lags X by 3 ms. In the first, brief stimulation of X shifts Y's phase; in the second it does not. Draw a wiring for each, and say what a third experiment could add if X could not be stimulated at all.
+
+Hint
+
+Which wiring of section 5 gives a lag without any link? What else could be set or recorded?
+
+Solution
+
+First experiment: X drives Y (or a path through X reaches Y), since setting X's phase moves Y's. Second: a common source reaches both, X earlier than Y by about 3 ms in effect, or the two differ enough that a source with equal delays still puts X ahead; nothing from X reaches Y. Without stimulating X: stimulate Y and check that X does not follow (it would if Y drove X); record a third candidate site and test whether conditioning on it removes the locking; or record across states in which the candidate source is silenced or changes frequency and see whether X and Y follow it together. None of these is as direct as setting X.
+
+2. Cycles kept
+
+A damped ring at 30 Hz has a decay rate γd = 45 per second. About how many cycles ahead can its phase be forecast usefully? A stimulator reads the phase and must fire 50 ms later: how much of the phase information is left by then?
+
+Hint
+
+Cycles kept ≈ fd/γd; the phase's predictability decays like e−γdt.
+
+Solution
+
+30/45 ≈ 0.67 cycles: less than one cycle. After 50 ms (1.5 cycles), e−45 × 0.05 = e−2.25 ≈ 0.11 of the forecast's concentration is left: the stimulator would fire at a phase barely better than random. It needs a shorter delay, a sustained rhythm, or a design that does not depend on forecasting the phase.
+
+3. A coherence rise
+
+A study reports that attention raised spike-field coherence by 15 % and the firing rate by 18 %. List what you would ask for before accepting a change of timing. Then compute the expected PLV with no locking at all for 40 and for 400 spikes.
+
+Hint
+
+With no locking, E[PLV²] = 1/Nsp; for large Nsp the mean length of the resultant of Nsp random unit arrows is about √(π/(4Nsp)).
+
+Solution
+
+Ask for: PPC (or another unbiased measure) instead of spike-field coherence; the comparison repeated with spikes subsampled to equal counts and trials matched on band power; the band power in each condition; eye movements in each condition; and a control showing that the analysis detects a real timing change. With no locking: √(π/160) ≈ 0.140 for 40 spikes and √(π/1600) ≈ 0.044 for 400. A difference in spike count alone moves PLV.
+
+4. Two nulls in code
+
+Simulate one experiment: 10 people, 36 delays in 25 ms steps, 40 trials per delay; each person's log-odds of detecting is 0.3 plus their own AR(1) course over the delays (SD 0.5, carry-over 0.7), and no rhythm. Compute the largest 4–8 Hz amplitude of the group curve after removing a second-order polynomial, and its p value against 500 shuffles of each person's trials across delays and against 500 AR(1) surrogates fitted to the detrended curve. Repeat for 200 experiments and report how often each test says p < .05.
+
+Hint
+
+Shuffling a person's trials across delays keeps their total hits and spreads them evenly: rng.multivariate_hypergeometric([40] * 36, hits, size=500) draws it directly. For the surrogate, estimate the lag-1 correlation of the detrended curve and generate series with that carry-over and the same SD.
+
+Solution
+
+The shuffle's null keeps only binomial scatter, so the person-level courses push the observed amplitude above it in most experiments. This program does the task as written:
+
+practice_4_solution.py
+
+Loading program…
+
+Download practice_4_solution.py
+
+practice_4_solution.stdout.txt
+
+Loading program…
+
+Download practice_4_solution.stdout.txt
+
+The shuffle called 63.0 % of the 200 rhythm-free experiments rhythmic; the AR(1) surrogate called 8.5 % (17 of 200; a 95 % Wilson interval runs from 5.4 % to 13.2 %), somewhat above its nominal 5 %. How the AR(1) is fitted matters with only 36 delays: the carry-over estimated from one detrended curve is uncertain, and another fit (another detrend, a window, a corrected p value) can give another rate; we did not test which choice holds 5 % best. The shuffle answers “is there any structure over delays?”, the surrogate “is there more 4–8 Hz than slow wandering gives?”. Only the second is a question about a rhythm.
+
+5. Transfer: a stimulator timed to a rhythm
+
+A team plans to stimulate at the trough of a 6 Hz rhythm read from a surface electrode, in a simulation of a closed-loop device. Name the checks you would run first, and for each, the result that would stop the plan.
+
+Hint
+
+Sections 2, 3 and 6: what kind of rhythm, how stable its frequency, what else the electrode sees, and what a sham must control.
+
+Solution
+
+Sustained or damped: the envelope's steadiness and the cycles kept; a ring that keeps less than the delay between reading and firing stops the plan. Frequency stability: how the peak moves with drive or state; a frequency that drifts by more than the forecast can follow stops it. Other sources: eye and muscle signals at the electrode; a rhythm that follows saccades or movement stops it. Sham: stimulation at random phases with the same count and timing statistics; no difference from the sham means no phase-specific effect. Each check gives a number that a rule of the plan can be written against.
+
+6. The swings
+
+On days the parent watches the left child closely, both swings go higher and move more in step. Name one change to the playground that would tell whether the crossbar or the parent makes them move together, and one reason why “they go higher” alone could make them look more in step.
+
+Hint
+
+Section 5 for the first part, section 6 for the second.
+
+Solution
+
+Tap one swing (or hold it still for a moment) while the parent keeps pushing, and watch whether the other swing's timing changes: through the crossbar it would, through the parent alone it would not. Or ask the parent to stop pushing for a while and see whether the swings stay in step. Higher swings are easier to time against the wind's random pushes, just as a stronger rhythm gives a more accurate phase; a measure of being in step can rise without any change in how they are linked.
+
+Further learning
+Fries (2015), Rhythms for cognition: communication through coherence, the hypothesis of section 4 in full, by its author.
+Schneider and colleagues (2021), A mechanism for inter-areal coherence through communication based on connectivity and oscillatory power, the rival reading of section 6.
+Burns, Xing and Shapley (2011), Is gamma-band activity in the local field potential of V1 cortex a “clock” or filtered noise?, the question of section 2 asked of real recordings.
+Fries, Reynolds, Rorie and Desimone (2001), Modulation of oscillatory neuronal synchronization by selective visual attention, Science 291:1560, an early report on attention and gamma synchronization in V4 (not read by us beyond its record).
+Technical references
+
+Read on 27 December 2026 as abstracts served by the Europe PMC search service, unless stated. Every quotation comes from an abstract or running text; no number on this page was taken from a table or a figure of a paper.
+
+Aru et al. (2015), Untangling cross-frequency coupling in neuroscience, Current Opinion in Neurobiology 31:51.
+Bosman et al. (2012), Attentional stimulus selection through selective synchronization between monkey visual areas, Neuron 75:875 (PMC3457649).
+Brunel and Wang (2003), What determines the frequency of fast network oscillations with irregular neural discharges? I, Journal of Neurophysiology 90:415.
+Burns, Xing and Shapley (2011), Journal of Neuroscience 31:9658 (PMC3518456).
+Busch, Dubois and VanRullen (2009), The phase of ongoing EEG oscillations predicts visual perception, Journal of Neuroscience 29:7869.
+Buzsáki and Wang (2012), Mechanisms of gamma oscillations, Annual Review of Neuroscience 35:203 (abstract only).
+Cardin et al. (2009), Driving fast-spiking cells induces gamma rhythm and controls sensory responses, Nature 459:663.
+Fries (2015), Rhythms for cognition: communication through coherence, Neuron 88:220 (PMC4605134).
+Jensen and Mazaheri (2010), Shaping functional architecture by oscillatory alpha activity: gating by inhibition, Frontiers in Human Neuroscience 4:186.
+Landau and Fries (2012), Attention samples stimuli rhythmically, Current Biology 22:1000.
+Lepage, Kramer and Eden (2011), The dependence of spike field coherence on expected intensity, Neural Computation 23:2209.
+Ray and Maunsell (2010), Differences in gamma frequencies across visual cortex restrict their possible use in computation, Neuron 67:885 (PMC3001273).
+Schneider et al. (2021), Neuron 109:4050 (PMC8691951).
+Vinck, van Wingerden, Womelsdorf, Fries and Pennartz (2010), The pairwise phase consistency: a bias-free measure of rhythmic neuronal synchronization, NeuroImage 51:112.
+Xing et al. (2012), Stochastic generation of gamma-band activity in primary visual cortex of awake and anesthetized monkeys, Journal of Neuroscience 32:13873.
+Yuval-Greenberg, Tomer, Keren, Nelken and Deouell (2008), Transient induced gamma-band response in EEG as a manifestation of miniature saccades, Neuron 58:429.
+Neuromatch Academy, Computational Neuroscience, W2D5 Tutorial 3 (Wilson–Cowan model): equations and the oscillatory parameter set.
+Readiness and next study
+
+You can now draw what makes a field rhythm (cells, synaptic currents, an electrode) and say what phase is. You can draw the E/I loop, say why it makes a rhythm in two ways, sustained and damped, and tell them apart by the envelope while noise is weak (not by how many cycles the phase is kept, which was about two in both at moderate noise); you know that a spectral peak alone does not, because filtered noise, the simplest rival, makes the same peak. You expect a loop's frequency to follow drive and inhibition. You know that a lag between two locked rhythms does not name a wiring, that a hidden source fakes a leader even with equal delays, and that pulsing one site and reading the other's phase found a link acting alone every time, but missed a weaker link beside a common source in most runs. You report rate and power beside any synchrony number, prefer PPC to PLV and spike-field coherence, match on power and spike count when the data allow it (matching costs trials: in our runs it was too noisy to show the power effect removed), and treat the rate difference as the plain rival for an attention effect. You test a rhythm in behaviour against an aperiodic surrogate, not a shuffle, and you record the eyes.
+
+In one line: a peak is not a clock, a lag is not a wire, a rise in coherence is not yet a change of timing, and only perturbing one rhythm shows what it drives.
+
+Lessons that continue from here: Neural Information Measures and Communication Metrics asks how much a signal carries, in bits; Causal Neural Inference, Confounding and Perturbation Evidence builds the perturbation designs of section 8; EEG, Event-Related Potentials and MEG Measurement treats scalp rhythms and their artifacts as measurements; Closed-Loop Neurotechnology, Prostheses and Rehabilitation and Brain-Computer Interfaces (BCI) use rhythms in devices. Firing-Rate Models and Recurrent Network Dynamics holds the loop's equations, Spectral and Time-Frequency Analysis of Neural Signals the measurements, Brian2, Nengo & Neural Simulation Workflows the habits of checking a simulation, and Neuroscience Experimental Design, Pseudoreplication and Statistical Power what counts as a sample.

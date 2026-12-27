@@ -1,0 +1,57 @@
+{
+  "topicId": "internally-generated-states-neural-correlates-of-behavior",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/internally-generated-states-neural-correlates-of-behavior/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T04:19:46.725884+00:00",
+      "manuscript": "src/learn/data/topics/neurostates.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurostates-reading-flow/NeurostatesFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neurostates.jsx": "cf7270dc43962c7e96a80bd19b38097e3243540079fda2cc62db7f7760d3e99a",
+        "src/learn/components/lesson-labs/neurostates-reading-flow/NeurostatesShared.jsx": "a826e5c548f99a1e6d7e609b453e48e88aea9a03c483b07421a408cccf843b57",
+        "src/learn/components/lesson-labs/neurostates-reading-flow/NeurostatesFigures.jsx": "85fc319db9c2ab56386a94e813536b569e098397794a8404d7059d11cb1b8b9d",
+        "src/learn/components/lesson-labs/neurostates-reading-flow/NeurostatesLabs.jsx": "5c981c03d334122aca8ed16e57193f11689d70d30dc39678a1e27371decbfa14",
+        "src/learn/components/lesson-labs/neurostates-reading-flow/nst-reader.css": "358652d3b526eb4a6396a956f18cca183a100e32ed565551468054ef4d879ff6",
+        "src/learn/data/neurostates-results.js": "2099b5a5394a81ef9fc54afad3d1b3326e19dbc6d033a8bd4aa507811877d149",
+        "public/learn-code/neurostates/README.md": "7ad810376c337a4d19a3196f3a6d2da2b7848bb9953f32f7019d8ebd39fad8a1",
+        "public/learn-code/neurostates/data-provenance.md": "b380557136ecf67e1180d46145b6647742bb45d87c2188dd83b7e198adbb8267",
+        "public/learn-code/neurostates/drift_rule.py": "df376879c1caf5b0844cf668ae42d80f5e03df64fd32d259c1d9b3fdb3495833",
+        "public/learn-code/neurostates/drift_rule.stdout.txt": "303e3f3cef6a1b439c81088761f3089e3f6854dfb18136b9cd11cc1378e94aec",
+        "public/learn-code/neurostates/f1_readings.py": "be6ab4c957e0b6518db0364f3c825e9be98f84169820462781604c6a6518a552",
+        "public/learn-code/neurostates/f2_wirings.py": "887035c795969faf8efbe146fa11c37595285199413c8053b7c70acdcab7a451",
+        "public/learn-code/neurostates/f3_regress_out.py": "70ecc84c1f340108dd2c38fcaa0f99b2649071d8bea11f3965387adfe8ad7647",
+        "public/learn-code/neurostates/f4_drift.py": "f02c1b63774a5aba8f1bfd1904ae9295dbcef7a801bf523b5f7375d9ecf9cd70",
+        "public/learn-code/neurostates/figure_data.py": "048814aea540608209799d6398bd3e161a018911705c5174f87a5b5238fe3b50",
+        "public/learn-code/neurostates/make_results.py": "7a52953acea981bebd13ad6cf1a135fea6d03f63f1ee8237ddd1d17d8ff95361",
+        "public/learn-code/neurostates/one_recording.py": "aaad7ae101b96d61d90001386c893d29505bf74e65757bc6be8cfcf0028f3bca",
+        "public/learn-code/neurostates/one_recording.stdout.txt": "736b47c86c178520463c5c929890593d08894e6d41000358523032c04909f65b",
+        "public/learn-code/neurostates/regress_out.py": "ffa13ada71dd83b53015413f51fa2c77334adbbaec901a4691134807872414f5",
+        "public/learn-code/neurostates/regress_out.stdout.txt": "c1a7d6030853439af45763f834672540718d23957a5fe7142719a432d86fcd34",
+        "public/learn-code/neurostates/runs/budget.txt": "de1b3e32d6cfc1f389e27eabdbc9f82aa02b1250920fd02f98f6f2591d375ae8",
+        "public/learn-code/neurostates/runs/f1_check.json": "a886e49b19d5c2602b0a6dd96854c3884d45b8f1fb58df2607b0d05d6e3131a5",
+        "public/learn-code/neurostates/runs/f1_extras.json": "98d7eab92625d718a2fc91e2a7046e2128320c69fe99aafbdf6fc313750ac4de",
+        "public/learn-code/neurostates/runs/f1_lab.json": "5ed9212fc62341bc8c447cb7fe0ab512feb30e934be72cb9f2fb862749f21e3f",
+        "public/learn-code/neurostates/runs/f1_main.json": "eb720575b8e91fd4b910d1436906e16498b1187a49ad603dae56c61b21e91f07",
+        "public/learn-code/neurostates/runs/f2_wirings.json": "6dcb6e9d5cb9c423e9c88c50c6e13f97dc23f080ab9c44183e2be6f6d399b0c4",
+        "public/learn-code/neurostates/runs/f3_regress_out.json": "8a1d9e82cfc9ec8969bfdbf88d680c0561eb0699fb4a9c1240a7651c11c7bb16",
+        "public/learn-code/neurostates/runs/f4_coupled.json": "2db8bf6edf826ef26d546e7928c43e5ea557d6e680b1734557bb53afbec48dac",
+        "public/learn-code/neurostates/runs/f4_tau0.json": "153a3d33006ec88df71d8eb90330fe4ff8b2bee8f5f11bfae9d9e55ad689fac2",
+        "public/learn-code/neurostates/runs/f4_tau100.json": "a33c1b81c14e195eb5fecdef9dd6bb4a9997517ef4e109a906fe79a7027342e6",
+        "public/learn-code/neurostates/runs/f4_tau2.json": "7969c62a6efddcaa2ef4de5fd0f896c9ce5b179ac6da4b750897f0bce5b4d8f2",
+        "public/learn-code/neurostates/runs/f4_tau20.json": "9e61fbdfbc14853c934106af9b8f2f91ea1ab706491b56b7aaeb83013441bd53",
+        "public/learn-code/neurostates/runs/f4_tau5.json": "35dabc20f5cc600ec40bfd7fad540695447bc8db47b5c8f0d0e9453b57c1ffac",
+        "public/learn-code/neurostates/runs/f4_trend.json": "50ec3aa795ceddb13230bbbd8fbf63b61df0b9a51e515e6c1e341ab3c1701b61",
+        "public/learn-code/neurostates/runs/f4_walk.json": "b6abb33099ede469fd62b05672519f55d0996807ad175b0dacb6c0bf47ddc896",
+        "public/learn-code/neurostates/runs/figure_data.json": "fc6069f87c0bc0d2d7e29bee7e70a5c5c4a718c724c85124bbdb69137fc159d0",
+        "public/learn-code/neurostates/world.py": "f294b4f125a10e102c360a71bc9f1cd57a52c0d11dc6b756642f596980921470"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

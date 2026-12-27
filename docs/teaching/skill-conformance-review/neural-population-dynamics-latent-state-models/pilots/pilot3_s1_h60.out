@@ -1,0 +1,16 @@
+persist_latent 1.9701
+linear 0.2052
+switching 0.3484
+flow_net 0.2013
+limit 0.0238
+flow_fixed_points [[0.045, 0.008]]
+flow_fp_[0.04, 0.01] |ev| [1.0187, 1.0187] period_s [2.68, 2.68]
+cloud_sd [0.987, 0.981]
+linear_eig |ev| [0.9989, 0.9989] period_s [3.34, 3.34]
+slds_eig_0 |ev| [0.999, 0.999] period_s [3.22, 3.22]
+slds_eig_1 |ev| [0.9987, 0.9987] period_s [3.58, 3.58]
+true_coast_per_bin 0.9967
+true_pump_per_bin 1.0063
+pump_share 0.469
+cpu_s 7.9
+peak_mb 122

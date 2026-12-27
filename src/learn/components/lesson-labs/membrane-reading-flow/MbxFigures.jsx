@@ -271,3 +271,215 @@ export function MapFigure() {
     <Key items={MAP_KEY} />
   </Figure>;
 }
+
+/* ---------------------------------------------------------------- F7: one channel, two places */
+
+/** A ring drawn as a path, so that the layout checks treat it as a stroke and not as a box. */
+const ring = (x, y, r, n = 48) => Array.from({ length: n + 1 }, (_, k) => [x + r * Math.cos(2 * Math.PI * k / n), y + r * Math.sin(2 * Math.PI * k / n)]);
+
+/** The same light-gated chloride channel at the soma and at a presynaptic terminal, with opposite effects. */
+export function TwoPlacesFigure() {
+  return <Figure id="two-places">
+    <Canvas label="A schematic neuron, not to scale: cell body on the left, axon running right to a presynaptic terminal. The same light-gated chloride channel sits in the membrane at both places. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized." height={178} max={300}>
+      {E => {
+        const out = [], cy = 70, cx = Math.max(54, E * 0.22), tx = E - Math.max(34, E * 0.14), r = 16;
+        out.push(<T key="top" x={E / 2} y={12} c={ink.text} b>light opens the same Cl⁻ channel</T>);
+        // dendrites, soma, axon, terminal
+        [[[cx - 11, cy - 11], [cx - 36, cy - 30]], [[cx - 15, cy + 3], [cx - 44, cy + 8]], [[cx - 9, cy + 12], [cx - 30, cy + 28]]].forEach((p, i) => out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={p} />));
+        out.push(<L key="soma" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(cx, cy, r)} />);
+        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[cx + r, cy], [tx - 10, cy]]} />);
+        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(tx, cy, 10)} />);
+        // the channel at both places, and which way chloride goes
+        out.push(<R key="chs" x={cx - 3} y={cy - r - 3} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        out.push(<R key="cht" x={tx - 3} y={cy - 13} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        out.push(<L key="ins" c={ink.Cl} sw={2} p={[[cx, cy - r - 30], [cx, cy - 4]]} />);
+        out.push(<T key="inst" x={cx + 6} y={cy - r - 18} a="start" c={ink.Cl}>Cl⁻ in</T>);
+        out.push(<L key="outt" c={ink.Cl} sw={2} p={[[tx, cy - 2], [tx, cy - 46]]} />);
+        out.push(<T key="outtt" x={tx - 6} y={cy - 28} a="end" c={ink.Cl}>Cl⁻ out</T>);
+        // what follows at each place
+        const col = (x, rows, lo, hi) => rows.forEach(([text, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={cy + 42 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{text}</Tc>));
+        col(cx, [['soma', ink.text, true], ['E Cl below V', ink.Cl], ['V pulled down', ink.neutral], ['inhibited', ink.neutral, true]], 2, E / 2 - 2);
+        col(tx, [['terminal', ink.text, true], ['E Cl above V', ink.Cl], ['V pulled up', ink.neutral], ['depolarized', ink.neutral, true]], E / 2 + 2, E - 2);
+        out.push(<T key="sch" x={2} y={cy + 102} a="start" c={ink.muted}>schematic, not to scale</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mbx-caption-note">Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the abstract we read gives no concentrations, so none is drawn. The effects are those Messier and colleagues report [source]; why the two places differ is what sections 1 to 6 build up.</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- F8: a patch of membrane with three ions and the pump */
+
+/** Inside and outside concentrations as bars to scale, a channel per ion, and the pump's exchange. */
+export function PatchFigure() {
+  const ions = [['K⁺', ink.K, 140, 5], ['Na⁺', ink.Na, 10, 145], ['Cl⁻', ink.Cl, 7, 120]];
+  return <Figure id="patch">
+    <Canvas label="A schematic patch of membrane, inside on the left and outside on the right, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel through the membrane. Below, the pump: three sodium ions out and two potassium ions in for each ATP." height={188} max={300}>
+      {E => {
+        const out = [], mx = E / 2, w = c => (mx - 52) * c / 145;
+        out.push(<T key="in" x={mx / 2} y={12} c={ink.text} b>inside</T>);
+        out.push(<T key="out" x={mx + mx / 2} y={12} c={ink.text} b>outside</T>);
+        out.push(<R key="mem" x={mx - 5} y={20} w={10} h={130} c={ink.neutral} fill={ink.neutral} o={0.25} sw={1.4} r={1} />);
+        ions.forEach(([name, c, ci, co], i) => {
+          const y = 38 + 28 * i;
+          out.push(<T key={`n${i}`} x={2} y={y + 4} a="start" c={c} b>{name}</T>);
+          out.push(<R key={`bi${i}`} x={mx - 5 - w(ci)} y={y - 4} w={w(ci)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
+          out.push(<R key={`bo${i}`} x={mx + 5} y={y - 4} w={w(co)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
+          out.push(<T key={`ti${i}`} x={mx - 9 - w(ci)} y={y + 4} a="end" c={c}>{String(ci)}</T>);
+          out.push(<T key={`to${i}`} x={mx + 9 + w(co)} y={y + 4} a="start" c={c}>{String(co)}</T>);
+          out.push(<R key={`ch${i}`} x={mx - 5} y={y - 3} w={10} h={6} c={c} fill={ink.ground} sw={1.4} r={1} />);
+        });
+        out.push(<T key="unit" x={mx + 9} y={124} a="start" c={ink.muted}>mM</T>);
+        // the pump
+        const py = 134;
+        out.push(<L key="pump" plain close c={ink.text} fill={ink.fill} sw={1.6} p={ring(mx, py, 8)} />);
+        out.push(<L key="pna" c={ink.Na} sw={2} p={[[mx - 32, py - 4], [mx + 32, py - 4]]} />);
+        out.push(<L key="pk" c={ink.K} sw={2} p={[[mx + 32, py + 4], [mx - 32, py + 4]]} />);
+        out.push(<T key="pnat" x={mx + 36} y={py} a="start" c={ink.Na}>3 Na⁺ out</T>);
+        out.push(<T key="pkt" x={mx - 36} y={py + 8} a="end" c={ink.K}>2 K⁺ in</T>);
+        out.push(<T key="atp" x={mx} y={164} c={ink.text}>pump: 1 ATP per cycle</T>);
+        out.push(<T key="sch" x={2} y={180} a="start" c={ink.muted}>schematic membrane; bars to scale</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mbx-caption-note">Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: Gerstner and colleagues]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: Forrest 2014].</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- F9: driving forces on one voltage axis */
+
+/** For each ion an arrow from its reversal potential to V = rest: length is the driving force, rightward is outward. */
+export function DriveFigure() {
+  const vmin = -100, vmax = 80;
+  const rows = [['K', N37.K, 34], ['Cl', N37.Cl, 70], ['Na', N37.Na, 106]];
+  const df = e => EL - e, word = e => (df(e) > 0 ? 'outward' : 'inward');
+  return <Figure id="drive">
+    <Canvas label={`One voltage axis from minus 100 to plus 80 millivolts at 37 degrees Celsius, with the resting voltage V at minus 65 marked. For each ion an arrow starts at V and points at its reversal potential, the way the open channel pulls the voltage; the arrow's length is the size of the driving force V minus E. Potassium: towards ${mv(N37.K)}, driving force ${fixed(df(N37.K), 1)} millivolts, pointing left, an outward current that pulls V down. Chloride: towards ${mv(N37.Cl)}, ${fixed(df(N37.Cl), 1)} millivolts, pointing left, an outward current carried by chloride ions moving in. Sodium: towards ${mv(N37.Na)}, ${fixed(df(N37.Na), 1)} millivolts, pointing right, an inward current that pulls V up. Rest sits between them as their weighted average.`} height={226} max={300}>
+      {E => {
+        const out = [], left = 10, right = E - 10, ax = 146, x = v => left + (right - left) * (v - vmin) / (vmax - vmin), xv = x(EL);
+        out.push(<Tc key="vt" x={xv} y={12} c={ink.text} b lo={2} hi={E - 2}>{`V = ${fixed(EL, 0)} mV`}</Tc>);
+        out.push(<L key="vl" plain c={ink.text} sw={1} dash="3 3" p={[[xv, 18], [xv, ax]]} />);
+        rows.forEach(([ion, e, y]) => {
+          const c = ink[ion], d = df(e);
+          out.push(<T key={`l${ion}`} x={xv + 6} y={y - 8} a="start" c={c}>{`${ion}: ${d > 0 ? '+' : ''}${fixed(d, 1)} mV, ${word(e)}`}</T>);
+          out.push(<C key={`e${ion}`} x={x(e)} y={y} r={2.6} c={c} fill={c} sw={1} />);
+          out.push(<L key={`a${ion}`} c={c} sw={2.2} p={[[xv, y], [x(e) + (e < EL ? 3 : -3), y]]} />);
+          out.push(<Tc key={`n${ion}`} x={x(e)} y={y + 14} c={c} lo={2} hi={E - 2}>{`E ${ion}`}</Tc>);
+        });
+        out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, ax], [right, ax]]} />);
+        [-100, -50, 0, 50].forEach(v => {
+          out.push(<L key={`k${v}`} plain c={ink.axis} sw={1.2} p={[[x(v), ax], [x(v), ax + 4]]} />);
+          out.push(<Tc key={`kt${v}`} x={x(v)} y={ax + 16} c={ink.axis} lo={2} hi={E - 2}>{v > 0 ? `+${v}` : fixed(v, 0)}</Tc>);
+        });
+        out.push(<T key="axt" x={E / 2} y={ax + 30} c={ink.muted}>membrane voltage (mV)</T>);
+        out.push(<T key="dir" x={E / 2} y={ax + 44} c={ink.muted}>arrow to the left: outward current,</T>);
+        out.push(<T key="dir2" x={E / 2} y={ax + 57} c={ink.muted}>pulls V down</T>);
+        out.push(<T key="w" x={E / 2} y={ax + 74} c={ink.text}>V: a weighted average of the three E</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mbx-caption-note">Notice that sodium’s arrow is the longest and the only one pointing right, up the axis. Each arrow starts at the resting voltage and points at the ion’s reversal potential, the way that open channel pulls V; its length is the size of the driving force V − E, and an arrow to the left means V − E is positive, an outward current. Values at 37 °C on the textbook’s sodium and potassium concentrations and our chosen chloride ones [ours]. Chloride’s outward current is carried by chloride ions moving in.</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- F10: how few ions charge the membrane */
+
+/** The sphere of section 2 with its film of excess charge on the two faces and potassium filling the inside. */
+export function SphereFigure() {
+  const s = byhand.sphere, ch = s.charge['65.0'];
+  return <Figure id="sphere">
+    <Canvas label={`A sphere 20 micrometres across, drawn as a circle. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds ${(ch.ions / 1e6).toFixed(2)} million ions, against ${(s.K_ions_inside / 1e9).toFixed(0)} billion potassium ions inside: ${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000.`} height={176} max={300}>
+      {E => {
+        const out = [], cx = E / 2, cy = 66, r = 44;
+        out.push(<T key="d" x={cx} y={12} c={ink.text} b>a sphere 20 µm across</T>);
+        out.push(<L key="mem" plain close c={ink.neutral} fill={ink.fill} sw={2} p={ring(cx, cy, r, 72)} />);
+        for (let i = -4; i <= 4; i += 1) for (let j = -4; j <= 4; j += 1) {
+          const x = cx + 8 * i + (j % 2 ? 4 : 0), y = cy + 8 * j;
+          if (Math.hypot(x - cx, y - cy) < r - 11) out.push(<C key={`k${i}${j}`} x={x} y={y} r={1.6} c={ink.K} fill={ink.K} sw={0.6} />);
+        }
+        for (let k = 0; k < 16; k += 1) {
+          const a = 2 * Math.PI * k / 16, ux = Math.cos(a), uy = Math.sin(a), pi = [cx + (r - 5) * ux, cy + (r - 5) * uy], po = [cx + (r + 5) * ux, cy + (r + 5) * uy];
+          out.push(<L key={`m${k}`} plain c={ink.neutral} sw={1.4} p={[[pi[0] - 2, pi[1]], [pi[0] + 2, pi[1]]]} />);
+          out.push(<L key={`p${k}`} plain c={ink.neutral} sw={1.4} p={[[po[0] - 2, po[1]], [po[0] + 2, po[1]]]} />);
+          out.push(<L key={`q${k}`} plain c={ink.neutral} sw={1.4} p={[[po[0], po[1] - 2], [po[0], po[1] + 2]]} />);
+        }
+        out.push(<T key="f" x={cx} y={130} c={ink.neutral}>{`film of charge: ${(ch.ions / 1e6).toFixed(2)} million ions`}</T>);
+        out.push(<T key="k" x={cx} y={143} c={ink.K}>{`K⁺ inside: ${(s.K_ions_inside / 1e9).toFixed(0)} billion`}</T>);
+        out.push(<T key="r" x={cx} y={156} c={ink.text}>{`${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000`}</T>);
+        out.push(<T key="sch" x={cx} y={170} c={ink.muted}>film drawn far thicker than it is</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mbx-caption-note">Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours].</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- F11 (extra): the simulated trial */
+
+/** The two conductances of one trial of section 7 on a shared time axis: the input at 0 and the opening at two onsets. */
+export function TrialFigure() {
+  const tmin = -45, tmax = 35, alpha = (t, tau) => (t <= 0 ? 0 : (t / tau) * Math.exp(1 - t / tau));
+  const early = grid.onset_ms[0], late = 0;
+  return <Figure id="trial">
+    <Canvas label={`One simulated trial on a time axis from minus 45 to plus 35 milliseconds. Top row: the excitatory input, a conductance that rises and falls with a time constant of 2 milliseconds, starting at 0. Bottom row: the extra opening, a conductance with a time constant of 10 milliseconds, drawn at two onsets: ${fixed(early, 1)} milliseconds, early, and 0, together with the input. For each case the program finds the smallest input that brings the voltage to the mark at minus 50 millivolts, with and without the opening, and prints the natural log of their ratio.`} height={196} max={300}>
+      {E => {
+        const out = [], left = 6, right = E - 6, x = t => left + (right - left) * (t - tmin) / (tmax - tmin);
+        const curve = (key, y0, h, tau, on, c, dash) => out.push(<L key={key} plain c={c} sw={2} dash={dash} p={Array.from({ length: 161 }, (_, k) => { const t = tmin + (tmax - tmin) * k / 160; return [x(t), y0 - h * alpha(t - on, tau)]; })} />);
+        out.push(<T key="h1" x={2} y={12} a="start" c={ink.text}>input: g e, τ 2 ms, E e 0 mV</T>);
+        out.push(<L key="b1" plain c={ink.axis} sw={0.8} p={[[left, 62], [right, 62]]} />);
+        curve('ge', 62, 36, 2, 0, ink.text);
+        out.push(<T key="h2" x={2} y={80} a="start" c={ink.Cl}>opening: g c, τ 10 ms, E c</T>);
+        out.push(<L key="b2" plain c={ink.axis} sw={0.8} p={[[left, 130], [right, 130]]} />);
+        curve('ce', 130, 36, 10, early, ink.Cl);
+        curve('ct', 130, 36, 10, late, ink.Cl, '4 3');
+        [[20, 66], [86, 134]].forEach(([a, b], i) => out.push(<L key={`zero${i}`} plain c={ink.text} sw={1} dash="2 3" p={[[x(0), a], [x(0), b]]} />));
+        out.push(<Tc key="le" x={x(early)} y={144} c={ink.Cl} lo={2} hi={E - 2}>{`early, ${fixed(early, 1)}`}</Tc>);
+        out.push(<Tc key="lt" x={x(late) + 4} y={144} a="start" c={ink.Cl} lo={2} hi={E - 2}>together, 0</Tc>);
+        out.push(<T key="ax" x={E / 2} y={160} c={ink.muted}>time from the input (ms)</T>);
+        out.push(<T key="q1" x={E / 2} y={176} c={ink.text}>smallest input reaching −50 mV,</T>);
+        out.push(<T key="q2" x={E / 2} y={189} c={ink.text}>with and without the opening</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[{ name: 'opening early', line: true, c: ink.Cl }, { name: 'opening together with the input', line: true, c: ink.Cl, dash: '4 3' }]} />
+    <p className="mbx-caption-note">Notice that the early opening is past its peak and closing when the input begins, while the coinciding one opens as the input acts. Both are drawn at the same height; strength is a separate setting of the grid. Shapes and time constants are our choices [choice]. The input is drawn in white and the opening in the lavender this page keeps for chloride and the extra opening; neither colour names an ion current here.</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- F12: where the channel sits, and when */
+
+/** The somatodendritic targeting fix, and chloride inside falling with age. */
+export function PlacesFigure() {
+  const e37 = byhand.cl_development['37'], e12 = byhand.cl_development['12'];
+  return <Figure id="places">
+    <Canvas label={`A schematic neuron, not to scale. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from ${mv(e37)} to ${mv(e12)} with 120 millimolar outside.`} height={186} max={300}>
+      {E => {
+        const out = [], cy = 44, cx = Math.max(50, E * 0.2), tx = E - Math.max(30, E * 0.12), r = 14;
+        out.push(<T key="h" x={2} y={12} a="start" c={ink.text} b>where the channel is kept</T>);
+        [[[cx - 10, cy - 10], [cx - 34, cy - 26]], [[cx - 14, cy + 3], [cx - 44, cy + 6]], [[cx - 8, cy + 11], [cx - 30, cy + 26]]].forEach((p, i) => {
+          out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={p} />);
+          const [x2, y2] = p[1], [x1, y1] = p[0];
+          out.push(<R key={`dc${i}`} x={(x1 + x2) / 2 - 2.5} y={(y1 + y2) / 2 - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        });
+        out.push(<L key="soma" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(cx, cy, r)} />);
+        out.push(<R key="sc" x={cx - 2.5} y={cy - r - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[cx + r, cy], [tx - 9, cy]]} />);
+        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(tx, cy, 9)} />);
+        [[(cx + tx) / 2, cy - 2], [tx, cy - 11]].forEach(([x, y], i) => {
+          out.push(<L key={`xo${i}`} plain c={ink.Cl} sw={1.2} p={[[x - 3, y - 3], [x + 3, y - 3], [x + 3, y + 3], [x - 3, y + 3], [x - 3, y - 3]]} />);
+          out.push(<L key={`xa${i}`} plain c={ink.muted} sw={1.4} p={[[x - 5, y - 5], [x + 5, y + 5]]} />);
+          out.push(<L key={`xb${i}`} plain c={ink.muted} sw={1.4} p={[[x - 5, y + 5], [x + 5, y - 5]]} />);
+        });
+        const col = (x, rows, lo, hi) => rows.forEach(([t, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={88 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{t}</Tc>));
+        col(cx, [['soma, dendrites', ink.text, true], ['channel kept here', ink.Cl], ['inhibits', ink.neutral]], 2, E / 2 - 2);
+        col(tx, [['axon, terminal', ink.text, true], ['channel kept out', ink.muted], ['less release', ink.neutral]], E / 2 + 2, E - 2);
+        out.push(<T key="age" x={2} y={140} a="start" c={ink.text} b>chloride inside falls with age</T>);
+        out.push(<T key="age1" x={2} y={154} a="start" c={ink.Cl}>37 mM at E18 → 12 mM at P16</T>);
+        out.push(<T key="age2" x={2} y={168} a="start" c={ink.Cl}>{`E Cl: ${mv(e37)} → ${mv(e12)} at 37 °C`}</T>);
+        out.push(<T key="sch" x={2} y={182} a="start" c={ink.muted}>schematic, not to scale</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mbx-caption-note">Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source, abstract]; the two ages are from Hui and colleagues, species not stated in the part we read [source]; the reversal potentials use our chosen 120 mM outside [ours].</p>
+  </Figure>;
+}

@@ -1,0 +1,42 @@
+{
+  "topicId": "state-estimation-and-system-identification-for-neural-dynamics",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/state-estimation-and-system-identification-for-neural-dynamics/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T12:38:21.554159+00:00",
+      "manuscript": "src/learn/data/topics/state-estimation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/state-estimation-reading-flow/SestFigures.jsx",
+      "files": {
+        "src/learn/data/topics/state-estimation.jsx": "7c7b82d10d1c6ddc1762c665292ce2093eeb155e35c2525cd93496f79ad77b35",
+        "src/learn/components/lesson-labs/state-estimation-reading-flow/SestShared.jsx": "b8818c849144cf324546c01ba29ac80782f0d78947993e5072c9cde661c1abed",
+        "src/learn/components/lesson-labs/state-estimation-reading-flow/SestFigures.jsx": "8ac166303412c56e85042348dcc5f33fd8ecb3afdbea1270f46d82b4255bdcc6",
+        "src/learn/components/lesson-labs/state-estimation-reading-flow/SestPlots.jsx": "b73bad624f778a2ab6884f1913b98074742e4d62fc2b454e3ed1a1c1e358a0d3",
+        "src/learn/components/lesson-labs/state-estimation-reading-flow/SestLabs.jsx": "cf500f3fc86c9d7973f97300c70f65167cfaeef4cb811a72ef73a60cc940f02a",
+        "src/learn/components/lesson-labs/state-estimation-reading-flow/sest-reader.css": "0422fe71c8476b38705900486e43be480fcae6432802021eea2b45e913e7c5cd",
+        "src/learn/data/state-estimation-model.js": "7142ca22ffbdd7c68aeb1b6c67d2254c68f0ff2d3e6b732f4b62348f709b6fd8",
+        "src/learn/data/state-estimation-results.js": "db8eaf62442e9f453bb3593ef3b52f93c3c82130c69b7eed708b981e749ad29b",
+        "public/learn-code/state-estimation/README.md": "2f9bbaeade0aeb68980636e6249ffec439b52aa8b6e5cb6b1a4d3a21fcbe1b4e",
+        "public/learn-code/state-estimation/data-provenance.md": "0ce27764d7fe4ae42875e141d9d043627d34f20b137e9183eb3ea4b6318d85a8",
+        "public/learn-code/state-estimation/finals.json": "fae1ed0396b38786d7455cc03072ee28f5f7ab6e317b946f8a33bed33ca7e087",
+        "public/learn-code/state-estimation/finals.py": "e62491d597e67a5eab4f6d477995995427b716e7f57eca1acbd3a35d28cd45ad",
+        "public/learn-code/state-estimation/lab_data.json": "acb6e4c63eac828996cac86b23ba5b7359935badaaba26a255ea328339dfe6c9",
+        "public/learn-code/state-estimation/lab_data.py": "4e69d0fbdcf76eebbbcfb898b6bfdba28dd4da26bee41a0b379566a17cf220ff",
+        "public/learn-code/state-estimation/lab_data.stdout.txt": "902fa43118a5300ac16e92233473df5782dd9f0e635e8c43a8d4b127a8879430",
+        "public/learn-code/state-estimation/lds.py": "3bd4e4a15e55bb56133bd9f86257027c8d0469e5ab6b6d8df8034e305e9163cc",
+        "public/learn-code/state-estimation/make_results.py": "d457c7749bb693db2f08070a4521090dd3bc60da601c1f7dff8a4da993ecb582",
+        "public/learn-code/state-estimation/test_lds.py": "f6208c99b0bde63df20c1fd05d854d68daa95b84e16eea59a30bf06bc5fb7c46",
+        "public/learn-code/state-estimation/test_lds.stdout.txt": "c950943fe1b606fe51913cf36b86d0cde43056b251de206bd766f7c7881f21e6",
+        "public/learn-code/state-estimation/worked.json": "095a43fb3993563b46e9fbde85fcb37e2c2f74fec1a0e985ca6dc46454ab60b0",
+        "public/learn-code/state-estimation/worked.py": "a5ca9d1a3d40fd5c9525d63f2a32ea6e54fc99d333d5ea6a28d37b4e17cc96ed",
+        "public/learn-code/state-estimation/worked.stdout.txt": "abb8d2c4c887752fe2bd99b78f1afb6e1dd599cc650fe9273fce6c052b9e09d5"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

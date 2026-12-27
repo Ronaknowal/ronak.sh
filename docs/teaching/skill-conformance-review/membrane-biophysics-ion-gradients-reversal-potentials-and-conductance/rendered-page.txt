@@ -2,6 +2,10 @@ An engineer wants to quiet a group of neurons. The plan is to put into their mem
 
 A published study says: not everywhere in the cell. In its own words, “Here we characterized a light-gated chloride channel, GtACR2, in mouse cortical neurons”, and “GtACR2 activation inhibited the soma, but unexpectedly depolarized the presynaptic terminals” enough to release transmitter [source: Messier and colleagues 2018, from the abstract; whether the cells were in a dish or a slice is not stated there]. The same channel, in the same cell, quieted one part and drove another. So the question of this lesson is: what do you have to know about a channel, and about the moment it opens, to say whether opening it makes a cell harder or easier to drive to its firing point?
 
+Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the abstract we read gives no concentrations, so none is drawn. The effects are those Messier and colleagues report [source]; why the two places differ is what sections 1 to 6 build up.
+
+The drawing puts the same channel in two places. Under the soma on the left, chloride flows in and pulls the voltage down; under the terminal on the right, it flows out and pulls the voltage up. What differs between the two columns is one comparison, the second line under each place: where chloride’s reversal potential, ECl, lies against the voltage V that part of the cell would otherwise have. The rest of the page builds that comparison up, one term at a time.
+
 Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing ourselves.
 
 In brief. Not the channel’s name. Each kind of ion has a voltage at which its flow through an open channel stops and turns round, its reversal potential. An open channel always pulls the membrane voltage towards that value. Whether that helps or hinders depends on where the reversal potential lies against the voltage the cell would otherwise have at that moment. In our simulation of a passive membrane, an opening that comes together with an excitatory input hinders whenever its reversal potential lies below a line about 2 mV under the firing mark: that line sat 1.92 to 2.43 mV below a mark at −50 mV. An opening that came 37.5 ms earlier helped once its reversal potential lay more than 1.47 to 7.37 mV above rest (−65 mV, the figure depending on strength and time constant), because the charge it left on the membrane outlasts it. A channel whose reversal potential equals rest moves nothing at rest, yet with a conductance equal to the rest of the membrane’s it halves the steady response to any other input; a brief input’s peak is divided by less, 1.28 in our case [ours].
@@ -13,6 +17,10 @@ The page uses one picture throughout, a canal lock [every number in it is a choi
 1. Why a membrane has a voltage at all
 
 Neurons, Synapses & Neural Signaling says a neuron at rest sits near −65 mV inside relative to outside, and that the cell keeps this up all the time. Here is why there is a voltage at all. It starts with concentrations. In the words of one textbook, “the sodium concentration inside a mammalian neuron (≈ 10 mM) is lower than that in the extracellular liquid (≈ 145 mM)”, and “the potassium concentration inside is higher (≈ 140 mM) than in the surround (≈ 5 mM)” [source: Gerstner and colleagues, Neuronal Dynamics; mM is millimoles per litre].
+
+Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: Gerstner and colleagues]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: Forrest 2014].
+
+Read the patch row by row. Each bar’s length is a concentration, inside to the left of the membrane and outside to the right: potassium is crowded inside, sodium and chloride outside. Each ion has its own channel through the membrane, so each can leak down its own difference. Under the rows is the pump, which carries sodium back out and potassium back in (section 2 quotes its exchange); it is what keeps the bars from levelling out. The next drawing opens only the potassium channel.
 
 Now suppose the membrane lets only potassium through. Potassium ions wander out, down their concentration difference, more often than they wander in. Each one carries a positive charge, so every ion that leaves makes the outside a little more positive and leaves the inside a little more negative. That charge pushes back: it pulls potassium in. As the charge builds, the pull grows, until at one voltage the outward wandering and the inward pull balance exactly and the net flow stops. That voltage is potassium’s reversal potential, E
 K
@@ -136,6 +144,10 @@ How many ions does it take?
 
 Neural Engineering: From Biological Questions to Engineered Systems worked with a bare sphere 20 µm across, with 0.9 µF of capacitance per cm² [source: Gentet and colleagues 2000]. Its capacitance is 11.31 pF. To charge it to −65 mV takes, by Q = CV, 0.735 pC: 4.59 million ions. The sphere holds 4.19 pL of cytoplasm with about 353 billion potassium ions. So the charge that makes the voltage is 1.3 in every 100 000 of the potassium inside, a change of 1.82 µM in 140 mM [ours]. Charging the membrane does not use up the gradient. The gradient is the fuel; the charge is a thin film on the two faces.
 
+Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours].
+
+In the drawing the potassium ions fill the whole sphere, while the charge that makes the voltage sits only as a film on the membrane’s two faces, minus inside and plus outside. Even drawn far thicker than it is, the film is a rim around a full interior: the three lines under the sphere are the same comparison in numbers.
+
 The fuel is kept topped up by a pump that, in one opinion article’s words, uses “the energy of one ATP molecule to exchange three intracellular Na+ ions for two extracellular K+ ions”, and “is electrogenic, extruding one net charge per cycle” [source: Forrest 2014]. These are the lock’s keepers.
 
 The opening lesson of this module left one line for this page: “during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands”. That claim is about a spike, and how much more crosses then belongs to Hodgkin-Huxley & Leaky Integrate-and-Fire Models. The same thing already holds at rest, and section 4 shows it with a number.
@@ -253,6 +265,10 @@ X
 	​
 
  is the driving force, always with this sign. The sign convention, once: membrane current is positive when positive charge leaves the cell (outward), so a positive current lowers V. For potassium at −65 mV the driving force is −65 − (−89.1) = +24.1 mV: outward. For chloride on our chosen concentrations it is +10.9 mV: also an outward current, carried by chloride ions moving in. In the lock: water flows from the higher level to the lower, and the flow reverses when the chamber passes the basin’s level.
+
+Notice that sodium’s arrow is the longest and the only one pointing right, up the axis. Each arrow starts at the resting voltage and points at the ion’s reversal potential, the way that open channel pulls V; its length is the size of the driving force V − E, and an arrow to the left means V − E is positive, an outward current. Values at 37 °C on the textbook’s sodium and potassium concentrations and our chosen chloride ones [ours]. Chloride’s outward current is carried by chloride ions moving in.
+
+Read each arrow from the dashed line at V to the ion’s dot, its reversal potential: that is the way an open channel of that ion pulls the voltage, and the arrow’s length is the size of the driving force. Potassium’s and chloride’s arrows point left: V − E is positive, the current is outward, and it pulls V down. Sodium’s is the longest and points right: an inward current that pulls V up. The sign of the current comes from V − E, not from which way the ion itself moves, which is why chloride’s outward current is carried by ions moving in. And V itself sits between the three dots, where their pulls cancel; the equation below writes that down.
 
 With several channels open and no net current, the currents must cancel: ∑
 X
@@ -575,6 +591,13 @@ c
 
  [all choices except the capacitance and rest]. Nothing fires: “reaching the mark” means the voltage touches −50 mV. For each case we find the smallest excitatory input that reaches the mark, with and without the opening, and print the natural log of their ratio. Positive means the opening hinders (a ratio of 1.22 is a natural log of 0.20); negative means it helps. Cases with a natural log between −0.02 and +0.02 are set aside as “hardly matters”: 19 of 720 at 10 ms.
 
+opening early
+opening together with the input
+
+Notice that the early opening is past its peak and closing when the input begins, while the coinciding one opens as the input acts. Both are drawn at the same height; strength is a separate setting of the grid. Shapes and time constants are our choices [choice]. The input is drawn in white and the opening in the lavender this page keeps for chloride and the extra opening; neither colour names an ion current here.
+
+The drawing is one trial. The top row is the excitatory input, which always starts at 0; the bottom row is the opening, drawn at the earliest onset of the grid and at 0. The program raises the input until the voltage just touches the mark, once without the opening and once with it, and the ratio of those two inputs is the effect.
+
 The grid was fixed before the run, on values not used while designing: 20 reversal potentials from −83.75 to −36.25 mV, opening strengths of 0.7, 1.4, 2.8, 5.6 times the leak, and 9 onsets of the opening from −37.5 to +2.5 ms relative to the input. In 90 of the 720 cases at 10 ms the opening alone carries the voltage to the mark (its reversal potential above the mark and the opening strong), and the input needed falls below 1 % of its usual size.
 
 true boundary (where the effect changes sign)
@@ -728,6 +751,10 @@ Move the onset from right to left at a reversal potential a few millivolts below
 Back to the chloride channel. A name tells you nothing about the sign of its effect; its reversal potential, where it sits, does. So the engineer measures or estimates the reversal potential in the part of the cell where the channel will be, rather than taking it from a label. A review of chloride regulation reports intracellular chloride falling “from 37 mM at E18, to 12 mM at P16” during development (the species is not stated in the part we read), and that GABA “may still act to reduce postsynaptic activity by shunting” [source: Hui and colleagues 2022]. With our chosen 120 mM outside, the Nernst equation puts chloride’s reversal potential, at 37 °C, at −31.4 mV with 37 mM inside and −61.5 mV with 12 mM [ours]: a move of −30.1 mV between two ages.
 
 Second, a test of an “inhibitory” tool that only looks at the resting voltage cannot see shunting: an opening at the resting level moves nothing at rest and still divides other inputs. Measuring the input resistance as well as the voltage shows it; how that is done with a pipette is the subject of Intracellular Electrophysiology: Current Clamp, Voltage Clamp and Model Validation. Third, the timing of an opening against the input it is meant to oppose decides the sign when its reversal potential lies between rest and the mark. Fourth, where one part of the cell has a different reversal potential, the channel can be kept out of that part: Messier and colleagues report that “Reducing the chloride concentrations in the axon and presynaptic terminals diminished” the release, and that “A novel hybrid somatodendritic targeting motif reduced the GtACR2-induced neurotransmitter release” [source, from the abstract]. The tools themselves belong to Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation.
+
+Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source, abstract]; the two ages are from Hui and colleagues, species not stated in the part we read [source]; the reversal potentials use our chosen 120 mM outside [ours].
+
+The drawing gathers the first and fourth points. In the neuron, the channel is kept in the soma and dendrites, where it inhibits, and kept out of the axon and terminal, where it drove release. Below it, the same compartment changes with age: as chloride inside falls from 37 to 12 mM, its reversal potential falls with it, so a channel’s sign at one age says nothing about another.
 
 Ways to predict an opening’s effect, and where each is enough [ours, on the simulation of section 7; shares on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms]
 

@@ -1,0 +1,44 @@
+{
+  "topicId": "hebbian-learning-synaptic-plasticity",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/hebbian-learning-synaptic-plasticity/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T11:42:26.394441+00:00",
+      "manuscript": "src/learn/data/topics/hebbian.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/hebbian-reading-flow/HebbSchematics.jsx",
+      "files": {
+        "src/learn/data/topics/hebbian.jsx": "0adfae31370227f92cd52d3bc4e6a38f63435e8faed7a1b0bdd15c1801521689",
+        "src/learn/components/lesson-labs/hebbian-reading-flow/HebbShared.jsx": "b59d300959167b5a7a0e8d5306c9f50cb819c5e6da7c417db63192ec4cfd7f00",
+        "src/learn/components/lesson-labs/hebbian-reading-flow/HebbSchematics.jsx": "3b63d7d897b9015d78d96e8487fd62a1406913cf2cf299cb934205d632053d3c",
+        "src/learn/components/lesson-labs/hebbian-reading-flow/HebbPlots.jsx": "df826a4d5a8948289c9183186ef95a91f8c76c034ef17515e259780d0050f187",
+        "src/learn/components/lesson-labs/hebbian-reading-flow/HebbLabs.jsx": "82bfe6fcb0a3932b6659dbcd77d94fc8a493680e1e0ec9acf4ed7ec935a30f63",
+        "src/learn/components/lesson-labs/hebbian-reading-flow/hebb-reader.css": "2a26095b3ecb539debb09c0bf68fa0393e41468b517b769e763744c4da80889b",
+        "src/learn/data/hebbian-results.js": "33c0136d9471bfcc28983d7f45e8f973ddaf2c526424bbb44aff787b0e52c670",
+        "public/learn-code/hebbian/README.md": "201deb6d5cb6c0eea3789a78a9801965fd40548948a58569234ff0406ad503cb",
+        "public/learn-code/hebbian/choir.py": "2d1156f490804be97686d42d7326181493355f3b6c7397142ed2da95eb9c7a15",
+        "public/learn-code/hebbian/data-provenance.md": "cabac08b81e033e123f62e7262bb132f732b109b1ae93a2b9fe38141b219da18",
+        "public/learn-code/hebbian/e1_brakes.py": "0a0e230a29a9438c3abd5c6bf342cda897163afd1e83b3b0943b344f0845d1a2",
+        "public/learn-code/hebbian/e2_songs.py": "fdbdcf8b99c50e4e5059009f33f1d21573b73e24b9a0027f756ebf09d79d941a",
+        "public/learn-code/hebbian/e3_timing.py": "0db53eb73294c86ea9b1cef761e66ccd86478eab9735dc4317fc4ee56de695f3",
+        "public/learn-code/hebbian/e4_nod.py": "dba99a063220e3d8afe3c4e6c2f6dcd9afcd8e6e07fabb274753edd71c7308c2",
+        "public/learn-code/hebbian/gather.py": "e349cf8a18345baff0ff1b68d35b7121162f7b47013a82661efdbc02bd207663",
+        "public/learn-code/hebbian/hebb_by_hand.py": "61b90cb0e2d561ee8db56134faf410841cbc52948f4801ebe7568784b1900142",
+        "public/learn-code/hebbian/hebb_by_hand.stdout.txt": "4382807f53ccd7eb839a49f45d85378ddee51d3feffba0372a7e54afd8181d9d",
+        "public/learn-code/hebbian/hhlib.py": "053a37fde0b3f31622afeabb5c188031e7106d0a3a2659d209ed0748f1e4a373",
+        "public/learn-code/hebbian/library_route.py": "339ce668556e7bf46cd8af8dcd346d893275df79bbfb6142c3cdc25fd52841d7",
+        "public/learn-code/hebbian/library_route.stdout.txt": "7250f330cfd419e51f40f6ca16ec2336ba798c5ebd961de6f16e35356ead8d77",
+        "public/learn-code/hebbian/results.json": "3b9335a0f45e274d62aa1daa5abdd7ac00ec854b34a4c564fb115dd0bb3a7055",
+        "public/learn-code/hebbian/rules.py": "68a7296be477395ab6c15b21773f4be2fb65dd4febd26e5581f9a257529a8cb7",
+        "public/learn-code/hebbian/runs.stdout.txt": "f5959be4e46e0b18fc7748246464e8bf99dddae9aec6ab9ee4f297ce3b8f3585",
+        "public/learn-code/hebbian/stdp.py": "14f88924ef1323c1b0955f866f868e29464383319c5686e0424367550df2ac33"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

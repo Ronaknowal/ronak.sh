@@ -1,0 +1,71 @@
+sims cpu 29.765625
+
+noise 0.0 mV (OU 20 ms); window 115 ms; clean somatic peaks 0.036-1.743 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.232  within 20% 0.365  90th 0.713
+    area read at soma            median |ln| 0.123  within 20% 0.877  90th 0.207
+    shape lookup (right cell)    median |ln| 0.018  within 20% 1.000  90th 0.070
+    shape lookup (S10 table)     median |ln| 1.247  within 20% 0.000  90th 1.392
+    S10 table + tuned scale      median |ln| 0.074  within 20% 0.917  90th 0.171
+    told the place (limit)       median |ln| 0.017  within 20% 1.000  90th 0.019
+
+noise 0.02 mV (OU 20 ms); window 40 ms; clean somatic peaks 0.040-1.144 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.262  within 20% 0.328  90th 0.658
+    area read at soma            median |ln| 0.183  within 20% 0.497  90th 0.485
+    shape lookup (right cell)    median |ln| 0.301  within 20% 0.260  90th 0.656
+    shape lookup (S10 table)     median |ln| 0.931  within 20% 0.015  90th 1.292
+    S10 table + tuned scale      median |ln| 0.169  within 20% 0.532  90th 0.526
+    told the place (limit)       median |ln| 0.309  within 20% 0.180  90th 0.623
+  [peak/noise <4: 74 cases]
+    peak read at soma            median |ln| 0.240  within 20% 0.378  90th 0.489
+    area read at soma            median |ln| 0.343  within 20% 0.311  90th 1.072
+    shape lookup (right cell)    median |ln| 0.370  within 20% 0.311  90th 1.261
+    shape lookup (S10 table)     median |ln| 1.099  within 20% 0.041  90th 1.591
+    S10 table + tuned scale      median |ln| 0.334  within 20% 0.216  90th 0.932
+    told the place (limit)       median |ln| 0.316  within 20% 0.270  90th 1.250
+  [4-20: 274 cases]
+    peak read at soma            median |ln| 0.253  within 20% 0.343  90th 0.573
+    area read at soma            median |ln| 0.168  within 20% 0.562  90th 0.416
+    shape lookup (right cell)    median |ln| 0.309  within 20% 0.241  90th 0.600
+    shape lookup (S10 table)     median |ln| 0.922  within 20% 0.011  90th 1.241
+    S10 table + tuned scale      median |ln| 0.142  within 20% 0.588  90th 0.418
+    told the place (limit)       median |ln| 0.321  within 20% 0.168  90th 0.570
+  [>20: 52 cases]
+    peak read at soma            median |ln| 0.437  within 20% 0.173  90th 0.976
+    area read at soma            median |ln| 0.213  within 20% 0.423  90th 0.370
+    shape lookup (right cell)    median |ln| 0.229  within 20% 0.288  90th 0.375
+    shape lookup (S10 table)     median |ln| 0.876  within 20% 0.000  90th 1.131
+    S10 table + tuned scale      median |ln| 0.134  within 20% 0.692  90th 0.282
+    told the place (limit)       median |ln| 0.261  within 20% 0.115  90th 0.374
+
+noise 0.05 mV (OU 20 ms); window 20 ms; clean somatic peaks 0.040-1.144 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.343  within 20% 0.282  90th 0.717
+    area read at soma            median |ln| 0.335  within 20% 0.290  90th 0.817
+    shape lookup (right cell)    median |ln| 0.798  within 20% 0.052  90th 1.524
+    shape lookup (S10 table)     median |ln| 0.427  within 20% 0.198  90th 1.047
+    S10 table + tuned scale      median |ln| 0.285  within 20% 0.360  90th 0.834
+    told the place (limit)       median |ln| 0.833  within 20% 0.028  90th 1.529
+  [peak/noise <4: 221 cases]
+    peak read at soma            median |ln| 0.328  within 20% 0.276  90th 0.731
+    area read at soma            median |ln| 0.389  within 20% 0.267  90th 1.631
+    shape lookup (right cell)    median |ln| 0.847  within 20% 0.081  90th 2.296
+    shape lookup (S10 table)     median |ln| 0.491  within 20% 0.167  90th 1.383
+    S10 table + tuned scale      median |ln| 0.384  within 20% 0.276  90th 1.418
+    told the place (limit)       median |ln| 0.895  within 20% 0.045  90th 2.286
+  [4-20: 174 cases]
+    peak read at soma            median |ln| 0.338  within 20% 0.299  90th 0.687
+    area read at soma            median |ln| 0.269  within 20% 0.328  90th 0.588
+    shape lookup (right cell)    median |ln| 0.760  within 20% 0.017  90th 1.170
+    shape lookup (S10 table)     median |ln| 0.362  within 20% 0.241  90th 0.687
+    S10 table + tuned scale      median |ln| 0.211  within 20% 0.454  90th 0.520
+    told the place (limit)       median |ln| 0.793  within 20% 0.006  90th 1.096
+  [>20: 5 cases]
+    peak read at soma            median |ln| 0.696  within 20% 0.000  90th 0.887
+    area read at soma            median |ln| 0.465  within 20% 0.000  90th 0.549
+    shape lookup (right cell)    median |ln| 0.476  within 20% 0.000  90th 0.577
+    shape lookup (S10 table)     median |ln| 0.518  within 20% 0.000  90th 0.563
+    S10 table + tuned scale      median |ln| 0.162  within 20% 0.800  90th 0.207
+    told the place (limit)       median |ln| 0.504  within 20% 0.000  90th 0.589
+cpu 34.75

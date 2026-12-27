@@ -1,0 +1,5 @@
+None 300 4 last reading:1.822/13.044 smoother:0.956/0.598 PCA then smoother:0.968/0.749 AR(2) per neuron:0.993/nan window regression:0.973/nan two-step model:0.979/1.082 fitted model (EM):0.964/0.783 true model (limit):0.926/0.146
+None 300 5 last reading:1.750/11.360 smoother:0.923/0.485 PCA then smoother:0.927/0.531 AR(2) per neuron:0.980/nan window regression:0.985/nan two-step model:0.966/0.829 fitted model (EM):0.917/0.410 true model (limit):0.894/0.125
+None 1000 4 last reading:1.747/6.815 smoother:0.916/0.347 PCA then smoother:0.886/0.115 AR(2) per neuron:0.958/nan window regression:0.900/nan two-step model:0.909/0.276 fitted model (EM):0.885/0.107 true model (limit):0.883/0.088
+None 1000 5 last reading:1.731/7.285 smoother:0.906/0.355 PCA then smoother:0.881/0.156 AR(2) per neuron:0.965/nan window regression:0.906/nan two-step model:0.923/0.344 fitted model (EM):0.879/0.138 true model (limit):0.871/0.086
+cpu s 71.1

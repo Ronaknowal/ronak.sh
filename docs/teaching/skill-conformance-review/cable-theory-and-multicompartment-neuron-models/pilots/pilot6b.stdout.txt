@@ -1,0 +1,74 @@
+sims cpu 33.25
+chosen (window, log scale): {'peak read at soma': (None, np.float64(-1.074)), 'area read at soma': (115, np.float64(-0.283)), 'shape lookup (right cell)': (115, np.float64(-0.015)), 'shape lookup (S10 table)': (40, np.float64(0.935)), 'told the place (limit)': (115, np.float64(-0.016))}
+
+noise 0.0 mV (OU 20 ms); clean somatic peaks 0.036-1.743 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.232  within 20% 0.365  90th 0.713
+    area read at soma            median |ln| 0.123  within 20% 0.877  90th 0.207
+    shape lookup (right cell)    median |ln| 0.007  within 20% 1.000  90th 0.056
+    shape lookup (S10 table)     median |ln| 0.051  within 20% 0.875  90th 0.191
+    told the place (limit)       median |ln| 0.002  within 20% 1.000  90th 0.004
+    S10 table, untuned           median |ln| 1.247  within 20% 0.000  90th 1.392
+chosen (window, log scale): {'peak read at soma': (None, np.float64(-0.989)), 'area read at soma': (40, np.float64(-0.578)), 'shape lookup (right cell)': (40, np.float64(-0.285)), 'shape lookup (S10 table)': (20, np.float64(0.432)), 'told the place (limit)': (40, np.float64(-0.3))}
+
+noise 0.02 mV (OU 20 ms); clean somatic peaks 0.040-1.144 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.262  within 20% 0.328  90th 0.658
+    area read at soma            median |ln| 0.183  within 20% 0.497  90th 0.485
+    shape lookup (right cell)    median |ln| 0.136  within 20% 0.610  90th 0.506
+    shape lookup (S10 table)     median |ln| 0.166  within 20% 0.540  90th 0.460
+    told the place (limit)       median |ln| 0.113  within 20% 0.682  90th 0.443
+    S10 table, untuned           median |ln| 1.251  within 20% 0.018  90th 2.050
+  [peak/noise <4: 74 cases]
+    peak read at soma            median |ln| 0.240  within 20% 0.378  90th 0.489
+    area read at soma            median |ln| 0.343  within 20% 0.311  90th 1.072
+    shape lookup (right cell)    median |ln| 0.333  within 20% 0.257  90th 0.976
+    shape lookup (S10 table)     median |ln| 0.281  within 20% 0.284  90th 0.852
+    told the place (limit)       median |ln| 0.312  within 20% 0.297  90th 0.950
+    S10 table, untuned           median |ln| 1.885  within 20% 0.027  90th 13.217
+  [4-20: 274 cases]
+    peak read at soma            median |ln| 0.253  within 20% 0.343  90th 0.573
+    area read at soma            median |ln| 0.168  within 20% 0.562  90th 0.416
+    shape lookup (right cell)    median |ln| 0.129  within 20% 0.653  90th 0.386
+    shape lookup (S10 table)     median |ln| 0.147  within 20% 0.577  90th 0.391
+    told the place (limit)       median |ln| 0.108  within 20% 0.734  90th 0.321
+    S10 table, untuned           median |ln| 1.232  within 20% 0.018  90th 1.770
+  [>20: 52 cases]
+    peak read at soma            median |ln| 0.437  within 20% 0.173  90th 0.976
+    area read at soma            median |ln| 0.213  within 20% 0.423  90th 0.370
+    shape lookup (right cell)    median |ln| 0.091  within 20% 0.885  90th 0.194
+    shape lookup (S10 table)     median |ln| 0.097  within 20% 0.712  90th 0.270
+    told the place (limit)       median |ln| 0.067  within 20% 0.962  90th 0.133
+    S10 table, untuned           median |ln| 1.128  within 20% 0.000  90th 1.406
+chosen (window, log scale): {'peak read at soma': (None, np.float64(-0.796)), 'area read at soma': (20, np.float64(-1.06)), 'shape lookup (right cell)': (20, np.float64(-0.764)), 'shape lookup (S10 table)': (20, np.float64(0.355)), 'told the place (limit)': (20, np.float64(-0.781))}
+
+noise 0.05 mV (OU 20 ms); clean somatic peaks 0.040-1.144 mV
+  [all: 400 cases]
+    peak read at soma            median |ln| 0.343  within 20% 0.282  90th 0.717
+    area read at soma            median |ln| 0.335  within 20% 0.290  90th 0.817
+    shape lookup (right cell)    median |ln| 0.284  within 20% 0.340  90th 0.860
+    shape lookup (S10 table)     median |ln| 0.285  within 20% 0.360  90th 0.834
+    told the place (limit)       median |ln| 0.242  within 20% 0.390  90th 0.791
+    S10 table, untuned           median |ln| 1.494  within 20% 0.033  90th 13.818
+  [peak/noise <4: 221 cases]
+    peak read at soma            median |ln| 0.328  within 20% 0.276  90th 0.731
+    area read at soma            median |ln| 0.389  within 20% 0.267  90th 1.631
+    shape lookup (right cell)    median |ln| 0.370  within 20% 0.276  90th 1.532
+    shape lookup (S10 table)     median |ln| 0.384  within 20% 0.276  90th 1.418
+    told the place (limit)       median |ln| 0.347  within 20% 0.281  90th 1.505
+    S10 table, untuned           median |ln| 2.116  within 20% 0.036  90th 13.947
+  [4-20: 174 cases]
+    peak read at soma            median |ln| 0.338  within 20% 0.299  90th 0.687
+    area read at soma            median |ln| 0.269  within 20% 0.328  90th 0.588
+    shape lookup (right cell)    median |ln| 0.205  within 20% 0.425  90th 0.466
+    shape lookup (S10 table)     median |ln| 0.211  within 20% 0.454  90th 0.520
+    told the place (limit)       median |ln| 0.174  within 20% 0.534  90th 0.408
+    S10 table, untuned           median |ln| 1.175  within 20% 0.029  90th 1.991
+  [>20: 5 cases]
+    peak read at soma            median |ln| 0.696  within 20% 0.000  90th 0.887
+    area read at soma            median |ln| 0.465  within 20% 0.000  90th 0.549
+    shape lookup (right cell)    median |ln| 0.288  within 20% 0.200  90th 0.331
+    shape lookup (S10 table)     median |ln| 0.162  within 20% 0.800  90th 0.207
+    told the place (limit)       median |ln| 0.277  within 20% 0.200  90th 0.318
+    S10 table, untuned           median |ln| 1.057  within 20% 0.000  90th 1.264
+cpu 41.9375

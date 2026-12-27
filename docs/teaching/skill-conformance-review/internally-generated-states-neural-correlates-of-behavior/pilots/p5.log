@@ -1,0 +1,3 @@
+seed 41: raw counts: calm->aroused 0.840, calm->calm 0.862 | divided by population total: calm->aroused 0.858, calm->calm 0.862 | raw + behaviour columns: calm->aroused 0.837, calm->calm 0.855 | raw counts trained on mixed states -> aroused 0.855
+seed 42: raw counts: calm->aroused 0.911, calm->calm 0.936 | divided by population total: calm->aroused 0.904, calm->calm 0.939 | raw + behaviour columns: calm->aroused 0.923, calm->calm 0.933 | raw counts trained on mixed states -> aroused 0.911
+seed 43: raw counts: calm->aroused 0.804, calm->calm 0.818 | divided by population total: calm->aroused 0.787, calm->calm 0.834 | raw + behaviour columns: calm->aroused 0.794, calm->calm 0.799 | raw counts trained on mixed states -> aroused 0.815
