@@ -1,0 +1,311 @@
+Whole-Brain Emulation & Connectomics: final runs (seeds 3501 to 3520 at base, 3501 to 3510 elsewhere)
+Scores per run: mean over 12 test stimulations of the correlation (predicted vs true rate change, 100 cells) and
+ROC areas (rises > 1 Hz; falls > 1 Hz; rises among cells the look-up expects not to move). Medians over runs.
+
+== base: 20 runs, cpu 64 s; share rising 0.301, falling 0.116, active at rest 0.815
+   one hop                    corr 0.367  rise 0.605  fall 0.583  unexpected 0.585
+   walks                      corr 0.389  rise 0.663  fall 0.684  unexpected 0.641
+   bare map                   corr 0.471  rise 0.714  fall 0.711  unexpected 0.643
+   map + rates                corr 0.626  rise 0.776  fall 0.746  unexpected 0.728
+   map + half rates           corr 0.472  rise 0.711  fall 0.720  unexpected 0.660
+   shuffled map + rates       corr 0.128  rise 0.609  fall 0.491  unexpected 0.536
+   training average           corr 0.489  rise 0.827  fall 0.585  unexpected 0.793
+   look-up                    corr 0.634  rise 0.844  fall 0.723  unexpected 0.509
+   blend                      corr 0.736  rise 0.863  fall 0.781  unexpected 0.735
+   map + rates re-measured    corr 0.626  rise 0.776  fall 0.746  unexpected 0.728
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 4, 'bare map': 0, 'map + rates': 1, 'map + half rates': 11, 'shuffled map + rates': 7}
+== spread0_gap: 10 runs, cpu 34 s; share rising 0.265, falling 0.135, active at rest 0.815
+   one hop                    corr 0.371  rise 0.618  fall 0.596  unexpected 0.549
+   walks                      corr 0.390  rise 0.663  fall 0.704  unexpected 0.600
+   bare map                   corr 0.699  rise 0.797  fall 0.784  unexpected 0.720
+   map + rates                corr 0.722  rise 0.809  fall 0.797  unexpected 0.721
+   map + half rates           corr 0.471  rise 0.719  fall 0.738  unexpected 0.696
+   shuffled map + rates       corr 0.151  rise 0.620  fall 0.463  unexpected 0.594
+   training average           corr 0.478  rise 0.795  fall 0.616  unexpected 0.793
+   look-up                    corr 0.655  rise 0.835  fall 0.718  unexpected 0.491
+   blend                      corr 0.800  rise 0.880  fall 0.804  unexpected 0.725
+   map + rates re-measured    corr 0.722  rise 0.809  fall 0.797  unexpected 0.721
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 1, 'bare map': 0, 'map + rates': 0, 'map + half rates': 3, 'shuffled map + rates': 6}
+== spread0_nogap: 10 runs, cpu 30 s; share rising 0.220, falling 0.138, active at rest 0.780
+   one hop                    corr 0.327  rise 0.613  fall 0.588  unexpected 0.632
+   walks                      corr 0.350  rise 0.672  fall 0.673  unexpected 0.650
+   bare map                   corr 0.690  rise 0.836  fall 0.823  unexpected 0.836
+   map + rates                corr 0.629  rise 0.816  fall 0.760  unexpected 0.703
+   map + half rates           corr 0.439  rise 0.724  fall 0.723  unexpected 0.665
+   shuffled map + rates       corr 0.141  rise 0.604  fall 0.472  unexpected 0.594
+   training average           corr 0.534  rise 0.745  fall 0.692  unexpected 0.725
+   look-up                    corr 0.663  rise 0.816  fall 0.757  unexpected 0.396
+   blend                      corr 0.754  rise 0.867  fall 0.791  unexpected 0.701
+   map + rates re-measured    corr 0.629  rise 0.816  fall 0.760  unexpected 0.703
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 1, 'bare map': 0, 'map + rates': 1, 'map + half rates': 4, 'shuffled map + rates': 3}
+== spread05_nogap: 10 runs, cpu 31 s; share rising 0.220, falling 0.118, active at rest 0.795
+   one hop                    corr 0.314  rise 0.612  fall 0.590  unexpected 0.641
+   walks                      corr 0.338  rise 0.674  fall 0.670  unexpected 0.736
+   bare map                   corr 0.481  rise 0.728  fall 0.696  unexpected 0.731
+   map + rates                corr 0.598  rise 0.809  fall 0.734  unexpected 0.713
+   map + half rates           corr 0.404  rise 0.728  fall 0.700  unexpected 0.776
+   shuffled map + rates       corr 0.144  rise 0.555  fall 0.487  unexpected 0.573
+   training average           corr 0.513  rise 0.766  fall 0.538  unexpected 0.759
+   look-up                    corr 0.586  rise 0.805  fall 0.676  unexpected 0.463
+   blend                      corr 0.710  rise 0.856  fall 0.729  unexpected 0.737
+   map + rates re-measured    corr 0.598  rise 0.809  fall 0.734  unexpected 0.713
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 6, 'shuffled map + rates': 4}
+== spread1_gap: 10 runs, cpu 33 s; share rising 0.298, falling 0.115, active at rest 0.810
+   one hop                    corr 0.362  rise 0.599  fall 0.569  unexpected 0.596
+   walks                      corr 0.383  rise 0.644  fall 0.659  unexpected 0.671
+   bare map                   corr 0.380  rise 0.651  fall 0.671  unexpected 0.669
+   map + rates                corr 0.563  rise 0.756  fall 0.667  unexpected 0.719
+   map + half rates           corr 0.455  rise 0.694  fall 0.670  unexpected 0.699
+   shuffled map + rates       corr 0.107  rise 0.586  fall 0.442  unexpected 0.578
+   training average           corr 0.462  rise 0.820  fall 0.594  unexpected 0.791
+   look-up                    corr 0.586  rise 0.821  fall 0.668  unexpected 0.630
+   blend                      corr 0.682  rise 0.852  fall 0.719  unexpected 0.743
+   map + rates re-measured    corr 0.563  rise 0.756  fall 0.667  unexpected 0.719
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 2, 'map + half rates': 3, 'shuffled map + rates': 5}
+== spread1_nogap: 10 runs, cpu 33 s; share rising 0.219, falling 0.133, active at rest 0.785
+   one hop                    corr 0.318  rise 0.640  fall 0.575  unexpected 0.595
+   walks                      corr 0.329  rise 0.679  fall 0.641  unexpected 0.633
+   bare map                   corr 0.357  rise 0.696  fall 0.627  unexpected 0.648
+   map + rates                corr 0.556  rise 0.784  fall 0.662  unexpected 0.705
+   map + half rates           corr 0.404  rise 0.734  fall 0.645  unexpected 0.686
+   shuffled map + rates       corr 0.099  rise 0.607  fall 0.487  unexpected 0.570
+   training average           corr 0.453  rise 0.746  fall 0.603  unexpected 0.729
+   look-up                    corr 0.585  rise 0.823  fall 0.703  unexpected 0.609
+   blend                      corr 0.683  rise 0.859  fall 0.740  unexpected 0.721
+   map + rates re-measured    corr 0.556  rise 0.784  fall 0.662  unexpected 0.705
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 1, 'map + rates': 2, 'map + half rates': 4, 'shuffled map + rates': 7}
+== modular0: 10 runs, cpu 33 s; share rising 0.289, falling 0.135, active at rest 0.865
+   one hop                    corr 0.361  rise 0.615  fall 0.593  unexpected 0.565
+   walks                      corr 0.376  rise 0.661  fall 0.700  unexpected 0.573
+   bare map                   corr 0.450  rise 0.677  fall 0.717  unexpected 0.654
+   map + rates                corr 0.706  rise 0.803  fall 0.757  unexpected 0.698
+   map + half rates           corr 0.483  rise 0.717  fall 0.715  unexpected 0.633
+   shuffled map + rates       corr 0.139  rise 0.598  fall 0.471  unexpected 0.595
+   training average           corr 0.438  rise 0.799  fall 0.609  unexpected 0.796
+   look-up                    corr 0.507  rise 0.799  fall 0.640  unexpected 0.570
+   blend                      corr 0.735  rise 0.859  fall 0.726  unexpected 0.708
+   map + rates re-measured    corr 0.706  rise 0.803  fall 0.757  unexpected 0.698
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 1, 'bare map': 0, 'map + rates': 1, 'map + half rates': 4, 'shuffled map + rates': 3}
+== train1: 10 runs, cpu 29 s; share rising 0.294, falling 0.129, active at rest 0.810
+   one hop                    corr 0.353  rise 0.600  fall 0.584  unexpected 0.661
+   walks                      corr 0.384  rise 0.647  fall 0.680  unexpected 0.676
+   bare map                   corr 0.502  rise 0.735  fall 0.726  unexpected 0.703
+   map + rates                corr 0.625  rise 0.773  fall 0.754  unexpected 0.715
+   map + half rates           corr 0.453  rise 0.679  fall 0.720  unexpected 0.667
+   shuffled map + rates       corr 0.077  rise 0.588  fall 0.514  unexpected 0.458
+   training average           corr 0.463  rise 0.792  fall 0.605  unexpected 0.701
+   look-up                    corr 0.552  rise 0.785  fall 0.740  unexpected 0.464
+   blend                      corr 0.691  rise 0.836  fall 0.768  unexpected 0.688
+   map + rates re-measured    corr 0.625  rise 0.773  fall 0.754  unexpected 0.715
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 1, 'bare map': 0, 'map + rates': 1, 'map + half rates': 4, 'shuffled map + rates': 4}
+== train5: 10 runs, cpu 44 s; share rising 0.281, falling 0.138, active at rest 0.810
+   one hop                    corr 0.368  rise 0.610  fall 0.585  unexpected 0.589
+   walks                      corr 0.396  rise 0.659  fall 0.688  unexpected 0.603
+   bare map                   corr 0.508  rise 0.724  fall 0.701  unexpected 0.687
+   map + rates                corr 0.634  rise 0.783  fall 0.744  unexpected 0.632
+   map + half rates           corr 0.460  rise 0.705  fall 0.711  unexpected 0.558
+   shuffled map + rates       corr 0.099  rise 0.618  fall 0.464  unexpected 0.634
+   training average           corr 0.496  rise 0.805  fall 0.624  unexpected 0.685
+   look-up                    corr 0.701  rise 0.879  fall 0.739  unexpected 0.709
+   blend                      corr 0.776  rise 0.899  fall 0.767  unexpected 0.674
+   map + rates re-measured    corr 0.634  rise 0.783  fall 0.744  unexpected 0.632
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 2, 'map + half rates': 5, 'shuffled map + rates': 4}
+== err_miss12: 10 runs, cpu 31 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.353  rise 0.599  fall 0.583  unexpected 0.572
+   walks                      corr 0.360  rise 0.653  fall 0.662  unexpected 0.641
+   bare map                   corr 0.439  rise 0.708  fall 0.697  unexpected 0.630
+   map + rates                corr 0.602  rise 0.774  fall 0.716  unexpected 0.650
+   map + half rates           corr 0.443  rise 0.692  fall 0.712  unexpected 0.614
+   shuffled map + rates       corr 0.126  rise 0.593  fall 0.514  unexpected 0.523
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.726  rise 0.863  fall 0.781  unexpected 0.676
+   map + rates re-measured    corr 0.602  rise 0.774  fall 0.716  unexpected 0.650
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 4, 'shuffled map + rates': 5}
+== err_miss25: 10 runs, cpu 33 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.353  rise 0.600  fall 0.582  unexpected 0.575
+   walks                      corr 0.360  rise 0.649  fall 0.659  unexpected 0.646
+   bare map                   corr 0.410  rise 0.707  fall 0.682  unexpected 0.676
+   map + rates                corr 0.610  rise 0.775  fall 0.711  unexpected 0.651
+   map + half rates           corr 0.446  rise 0.691  fall 0.699  unexpected 0.635
+   shuffled map + rates       corr 0.127  rise 0.589  fall 0.499  unexpected 0.570
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.732  rise 0.877  fall 0.776  unexpected 0.655
+   map + rates re-measured    corr 0.610  rise 0.775  fall 0.711  unexpected 0.651
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 3, 'shuffled map + rates': 2}
+== err_false1: 10 runs, cpu 33 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.360  rise 0.598  fall 0.582  unexpected 0.573
+   walks                      corr 0.366  rise 0.649  fall 0.666  unexpected 0.640
+   bare map                   corr 0.502  rise 0.724  fall 0.711  unexpected 0.656
+   map + rates                corr 0.615  rise 0.766  fall 0.743  unexpected 0.628
+   map + half rates           corr 0.444  rise 0.703  fall 0.707  unexpected 0.632
+   shuffled map + rates       corr 0.115  rise 0.613  fall 0.500  unexpected 0.557
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.724  rise 0.863  fall 0.787  unexpected 0.651
+   map + rates re-measured    corr 0.615  rise 0.766  fall 0.743  unexpected 0.628
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 5, 'shuffled map + rates': 6}
+== err_sign6: 10 runs, cpu 33 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.360  rise 0.599  fall 0.583  unexpected 0.574
+   walks                      corr 0.365  rise 0.647  fall 0.656  unexpected 0.596
+   bare map                   corr 0.381  rise 0.661  fall 0.685  unexpected 0.618
+   map + rates                corr 0.582  rise 0.750  fall 0.709  unexpected 0.657
+   map + half rates           corr 0.431  rise 0.696  fall 0.672  unexpected 0.641
+   shuffled map + rates       corr 0.114  rise 0.597  fall 0.511  unexpected 0.523
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.729  rise 0.861  fall 0.765  unexpected 0.675
+   map + rates re-measured    corr 0.582  rise 0.750  fall 0.709  unexpected 0.657
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 2, 'bare map': 0, 'map + rates': 2, 'map + half rates': 3, 'shuffled map + rates': 6}
+== err_realistic: 10 runs, cpu 33 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.353  rise 0.599  fall 0.584  unexpected 0.574
+   walks                      corr 0.357  rise 0.641  fall 0.659  unexpected 0.644
+   bare map                   corr 0.367  rise 0.646  fall 0.675  unexpected 0.688
+   map + rates                corr 0.582  rise 0.753  fall 0.691  unexpected 0.678
+   map + half rates           corr 0.406  rise 0.673  fall 0.681  unexpected 0.635
+   shuffled map + rates       corr 0.124  rise 0.583  fall 0.498  unexpected 0.534
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.726  rise 0.866  fall 0.775  unexpected 0.651
+   map + rates re-measured    corr 0.582  rise 0.753  fall 0.691  unexpected 0.678
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 1, 'bare map': 1, 'map + rates': 1, 'map + half rates': 2, 'shuffled map + rates': 2}
+== err_heavy: 10 runs, cpu 40 s; share rising 0.283, falling 0.128, active at rest 0.810
+   one hop                    corr 0.341  rise 0.584  fall 0.574  unexpected 0.567
+   walks                      corr 0.342  rise 0.617  fall 0.640  unexpected 0.576
+   bare map                   corr 0.345  rise 0.611  fall 0.627  unexpected 0.585
+   map + rates                corr 0.489  rise 0.679  fall 0.613  unexpected 0.643
+   map + half rates           corr 0.385  rise 0.637  fall 0.621  unexpected 0.614
+   shuffled map + rates       corr 0.098  rise 0.583  fall 0.494  unexpected 0.568
+   training average           corr 0.493  rise 0.832  fall 0.585  unexpected 0.845
+   look-up                    corr 0.624  rise 0.828  fall 0.745  unexpected 0.454
+   blend                      corr 0.699  rise 0.852  fall 0.741  unexpected 0.624
+   map + rates re-measured    corr 0.489  rise 0.679  fall 0.613  unexpected 0.643
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 4, 'bare map': 1, 'map + rates': 1, 'map + half rates': 3, 'shuffled map + rates': 5}
+== state03: 10 runs, cpu 40 s; share rising 0.121, falling 0.016, active at rest 0.810, rest moved 0.625, calls changed 0.288
+   one hop                    corr 0.339  rise 0.642  fall nan  unexpected 0.612
+   walks                      corr 0.303  rise 0.607  fall nan  unexpected 0.515
+   bare map                   corr 0.219  rise 0.542  fall nan  unexpected 0.442
+   map + rates                corr 0.315  rise 0.609  fall nan  unexpected 0.454
+   map + half rates           corr 0.266  rise 0.594  fall nan  unexpected 0.516
+   shuffled map + rates       corr 0.033  rise 0.458  fall nan  unexpected 0.431
+   training average           corr 0.035  rise 0.564  fall nan  unexpected 0.538
+   look-up                    corr 0.114  rise 0.554  fall nan  unexpected 0.431
+   blend                      corr 0.260  rise 0.610  fall nan  unexpected 0.463
+   map + rates re-measured    corr 0.785  rise 0.768  fall nan  unexpected 0.736
+   limit, training state      corr 0.242  rise 0.589  fall nan  unexpected 0.466
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 5, 'shuffled map + rates': 5}
+== state06: 10 runs, cpu 41 s; share rising 0.230, falling 0.083, active at rest 0.810, rest moved 0.540, calls changed 0.221
+   one hop                    corr 0.368  rise 0.612  fall 0.599  unexpected 0.566
+   walks                      corr 0.366  rise 0.624  fall 0.733  unexpected 0.533
+   bare map                   corr 0.355  rise 0.605  fall 0.696  unexpected 0.518
+   map + rates                corr 0.476  rise 0.669  fall 0.745  unexpected 0.528
+   map + half rates           corr 0.401  rise 0.626  fall 0.756  unexpected 0.541
+   shuffled map + rates       corr 0.056  rise 0.541  fall 0.497  unexpected 0.513
+   training average           corr 0.106  rise 0.654  fall 0.479  unexpected 0.675
+   look-up                    corr 0.235  rise 0.642  fall 0.629  unexpected 0.392
+   blend                      corr 0.413  rise 0.690  fall 0.650  unexpected 0.545
+   map + rates re-measured    corr 0.738  rise 0.776  fall 0.797  unexpected 0.709
+   limit, training state      corr 0.414  rise 0.677  fall 0.750  unexpected 0.516
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 1, 'map + half rates': 5, 'shuffled map + rates': 5}
+== base_dt05: 1 runs, cpu 7 s; share rising 0.258, falling 0.136, active at rest 0.880
+   one hop                    corr 0.319  rise 0.597  fall 0.584  unexpected 0.568
+   walks                      corr 0.349  rise 0.641  fall 0.683  unexpected 0.526
+   bare map                   corr 0.331  rise 0.699  fall 0.687  unexpected 0.659
+   map + rates                corr 0.617  rise 0.737  fall 0.769  unexpected 0.644
+   map + half rates           corr 0.439  rise 0.713  fall 0.717  unexpected 0.692
+   shuffled map + rates       corr 0.070  rise 0.510  fall 0.628  unexpected 0.607
+   training average           corr 0.492  rise 0.667  fall 0.682  unexpected 0.856
+   look-up                    corr 0.514  rise 0.752  fall 0.706  unexpected 0.316
+   blend                      corr 0.705  rise 0.824  fall 0.790  unexpected 0.642
+   map + rates re-measured    corr 0.617  rise 0.737  fall 0.769  unexpected 0.644
+   limit, training state      corr 1.000  rise 1.000  fall 1.000  unexpected 1.000
+   grid-edge choices: {'walks': 0, 'bare map': 0, 'map + rates': 0, 'map + half rates': 1, 'shuffled map + rates': 1}
+
+== every base run, correlation
+   one hop                    0.32 0.40 0.37 0.37 0.26 0.24 0.36 0.39 0.33 0.36 0.35 0.42 0.42 0.43 0.44 0.39 0.36 0.37 0.28 0.40
+   walks                      0.35 0.41 0.39 0.39 0.29 0.31 0.37 0.41 0.35 0.37 0.38 0.42 0.47 0.44 0.47 0.44 0.36 0.44 0.28 0.41
+   bare map                   0.33 0.48 0.58 0.54 0.65 0.43 0.52 0.48 0.53 0.37 0.38 0.43 0.47 0.62 0.47 0.44 0.45 0.44 0.49 0.41
+   map + rates                0.62 0.60 0.57 0.62 0.63 0.56 0.66 0.61 0.70 0.59 0.68 0.74 0.72 0.70 0.56 0.64 0.69 0.69 0.57 0.61
+   map + half rates           0.44 0.46 0.46 0.44 0.45 0.42 0.50 0.38 0.56 0.42 0.48 0.48 0.58 0.54 0.54 0.52 0.41 0.62 0.30 0.51
+   shuffled map + rates       0.07 0.13 0.10 0.08 0.19 0.24 0.13 0.07 0.19 0.08 0.19 0.18 0.16 0.13 0.15 0.07 0.10 0.12 0.05 0.20
+   training average           0.49 0.58 0.46 0.34 0.82 0.82 0.47 0.31 0.67 0.49 0.55 0.47 0.49 0.47 0.46 0.42 0.36 0.59 0.51 0.55
+   look-up                    0.51 0.77 0.60 0.34 0.83 0.83 0.54 0.52 0.79 0.65 0.57 0.59 0.69 0.71 0.49 0.62 0.55 0.69 0.66 0.67
+   blend                      0.71 0.79 0.68 0.60 0.87 0.82 0.74 0.64 0.83 0.70 0.75 0.80 0.77 0.80 0.62 0.71 0.72 0.79 0.72 0.73
+   map + rates re-measured    0.62 0.60 0.57 0.62 0.63 0.56 0.66 0.61 0.70 0.59 0.68 0.74 0.72 0.70 0.56 0.64 0.69 0.69 0.57 0.61
+   limit, training state      1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+
+== paired differences (95% t interval over runs)
+   base: map + rates − bare map                         +0.163 (+0.117 to +0.208), positive in 0.90 of 20
+   base: map + rates − walks                            +0.251 (+0.221 to +0.281), positive in 1.00 of 20
+   base: bare map − walks                               +0.088 (+0.041 to +0.135), positive in 0.85 of 20
+   base: walks − one hop                                +0.025 (+0.015 to +0.034), positive in 1.00 of 20
+   base: map + rates − shuffled map + rates             +0.506 (+0.474 to +0.539), positive in 1.00 of 20
+   base: look-up − map + rates (rise area)              +0.062 (+0.033 to +0.090), positive in 0.90 of 20
+   base: training average − map + rates (rise area)     +0.040 (+0.006 to +0.075), positive in 0.65 of 20
+   base: map + rates − look-up                          +0.008 (-0.054 to +0.070), positive in 0.50 of 20
+   base: blend − map + rates                            +0.101 (+0.069 to +0.133), positive in 0.95 of 20
+   base: blend − look-up                                +0.109 (+0.075 to +0.143), positive in 0.95 of 20
+   base: blend − look-up (rise area)                    +0.023 (+0.002 to +0.044), positive in 0.80 of 20
+   base: map + rates − map + half rates                 +0.162 (+0.132 to +0.193), positive in 1.00 of 20
+   base: map + half rates − bare map                    +0.000 (-0.048 to +0.049), positive in 0.50 of 20
+   err_realistic: map + rates − bare map                +0.235 (+0.177 to +0.293), positive in 1.00 of 10
+   err_realistic: map + half rates − bare map           +0.058 (+0.019 to +0.098), positive in 0.90 of 10
+   state03: map + rates re-measured − map + rates       +0.455 (+0.365 to +0.545), positive in 1.00 of 10
+   state06: map + rates re-measured − map + rates       +0.254 (+0.199 to +0.309), positive in 1.00 of 10
+
+== drop in correlation from the exact map, paired by seed with base (median; 95% t interval of the mean)
+   err_miss12     map + rates +0.005 (-0.010 to +0.032); map + half rates +0.012 (-0.001 to +0.025); bare map +0.034 (+0.009 to +0.080); walks +0.003 (-0.002 to +0.010)
+   err_miss25     map + rates +0.009 (-0.030 to +0.057); map + half rates +0.018 (-0.004 to +0.033); bare map +0.117 (+0.034 to +0.130); walks +0.006 (-0.005 to +0.013)
+   err_false1     map + rates +0.000 (-0.003 to +0.002); map + half rates +0.001 (+0.000 to +0.002); bare map +0.001 (-0.004 to +0.003); walks +0.000 (+0.000 to +0.001)
+   err_sign6      map + rates +0.029 (+0.000 to +0.053); map + half rates +0.005 (-0.002 to +0.031); bare map +0.134 (+0.053 to +0.181); walks +0.003 (+0.000 to +0.008)
+   err_realistic  map + rates +0.029 (+0.019 to +0.049); map + half rates +0.041 (+0.017 to +0.078); bare map +0.106 (+0.052 to +0.234); walks +0.015 (+0.002 to +0.021)
+   err_heavy      map + rates +0.145 (+0.084 to +0.190); map + half rates +0.078 (+0.040 to +0.130); bare map +0.169 (+0.085 to +0.230); walks +0.040 (+0.027 to +0.059)
+
+== dt 0.5 ms minus dt 1 ms, world 3501 (corr, rise, fall, unexpected)
+   one hop                    +0.0001 -0.0006 +0.0000 +0.0000
+   walks                      +0.0000 -0.0005 +0.0000 +0.0000
+   bare map                   +0.0003 +0.0005 -0.0003 +0.0077
+   map + rates                -0.0009 -0.0024 +0.0004 -0.0051
+   map + half rates           +0.0003 -0.0006 +0.0001 -0.0030
+   shuffled map + rates       -0.0010 -0.0006 +0.0026 -0.0095
+   training average           +0.0008 -0.0018 -0.0001 +0.0000
+   look-up                    -0.0009 -0.0018 -0.0006 +0.0000
+   blend                      -0.0012 -0.0024 -0.0006 -0.0011
+   map + rates re-measured    -0.0009 -0.0024 +0.0004 -0.0051
+   limit, training state      +0.0000 +0.0000 +0.0000 +0.0000
+
+== the five-cell circuit (hub.json)
+   slow tiring 0.6 s: periods fast 0.789 s, slow 1.667 s; calls {'fast': 36, 'slow': 132, 'mixed': 0, 'steady': 1}
+   slow tiring 1.2 s: periods fast 0.789 s, slow 3.333 s; calls {'fast': 36, 'slow': 33, 'mixed': 99, 'steady': 1}
+   slow tiring 2.4 s: periods fast 0.789 s, slow 6.000 s; calls {'fast': 36, 'slow': 0, 'mixed': 132, 'steady': 1}
+   dt 0.5 ms check: 48 points, 0 calls changed
+
+== success lines
+   A1 held: map + rates above the bare map in correlation at base (interval excludes 0)
+   A2 FAILED: |bare map − walks| ≤ .03 (median correlation) at base
+   A3 held: shuffled map + rates below map + rates by ≥ .30 (median correlation) at base
+   A4 held: look-up above map + rates on the rise area at base (interval excludes 0)
+   A5 held: blend above map + rates and above the look-up in correlation at base (both intervals exclude 0)
+   A6 FAILED: spread 0 with gap junctions: bare map within .05 of map + rates; spread 0.5 without: bare map at least .2 below
+   B1 held: realistic errors cost map + rates < .10 (median paired drop) and map + rates stays above the bare map (interval excludes 0)
+   C1 held: state 0.3: the true network simulated in the training state below .5 correlation (median)
+   C2 held: state 0.3: rates re-measured in the test state above training-state rates (interval excludes 0)
+   D1 held: hub: at least one setting follows the fast rhythm (share > .8) and one the slow (share > .8), wiring unchanged
+
+processor time of the saved runs: 10.4 min

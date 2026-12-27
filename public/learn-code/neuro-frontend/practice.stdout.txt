@@ -1,0 +1,13 @@
+1. auto-zero halves the error every 3 s; 200 g knock; OVERLOAD above 50 g: 6.0 s
+2. smallest G1 within 2 %: 74.63 -> 75; at G1 = 4: 11.64 uV
+3. bits needed 14.065; gain at most 25.00; step there 7.32 uV
+4. current 9.52 uV, voltage 1.19 uV, ratio 8.00, both 9.60
+5. blind 1.0116 s; reset hold 0.50 ms
+6. slot 0.7812 us; half 0.3906 us = 3.255 tau; crosstalk 28.3 dB; ghost of 4 mV 154.3 uV
+7a. sheet A on 1.5 Mohm, 300-5000 Hz: voltage 0.41, current 51.42, both 51.42 uV; offset 4.500 mV to 3000 mV
+7a. sheet B on 1.5 Mohm, 300-5000 Hz: voltage 2.74, current 5.14, both 5.83 uV; offset 0.150 mV to 100 mV
+7a. sheet C: 3 uV as printed; shot bound 3.10 fA/rtHz -> 0.319 uV; offset at most 30 mV
+7c. sheet A on 10 kohm, 1-40 Hz: voltage 0.0375, current 0.0312 uV; offset 30.00 uV
+7c. sheet B on 10 kohm, 1-40 Hz: voltage 0.2498, current 0.0031 uV; offset 1.00 uV
+8. world 3801, 20 jumps (offset seed 99), AC 1 Hz: rule 24.2 % of the time, simulated 24.0 %
+9. NEF 2.832; current for 1.5 uV at the same NEF 25.6 uA

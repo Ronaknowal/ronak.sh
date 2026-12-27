@@ -1,0 +1,1401 @@
+The eye does not send the brain its raw light levels. In the retina, cells with an antagonistic surround subtract “a weighted mean of the signals in neighbouring receptors” from the centre, so that “the entire dynamic range of the interneuron can be devoted to encoding a small range of intensities” (Srinivasan, Laughlin and Dubs 1982) [source: abstract]. That is predictive coding in its first sense: send what you did not expect. Rao and Ballard (1999) carried the idea into cortex: “feedback connections from a higher- to a lower-order visual cortical area carry predictions of lower-level neural activities, whereas the feedforward connections carry the residual errors” [source: abstract]. Friston (2005) went much further: perception and learning both minimise one quantity, “the free energy induced by a stimulus” [source: abstract]; later the same quantity was said to account for “action, perception and learning” (Friston 2010) [source: abstract].
+
+The question. A cell that reports only what it did not expect: can a network of such cells work out a hidden cause, learn the rules of its world and steer, using only signals each synapse can see? And when someone says “the brain minimises free energy”, which part is a proven piece of mathematics, which part is a model that could be wrong, and which part is a contested theory?
+
+Plain rivals win where they can be afforded, and the page says so first. In our simulations the exact answer on a grid has a smaller error than the network’s answer at every noise level; the counted rule (store every reading, fit by maximum likelihood) learns what the network’s local rules get wrong; and a proportional controller ends at exactly where the network’s steering ends, and gets there faster. What predictive coding buys is a circuit that needs no normalising integral and no stored data, built from signals each synapse can see, and a message format (send the residual) that saves range.
+
+In brief, from our simulations [ours]. Sending the residual through a channel of few levels cut the error to about a third when successive readings were well correlated and clean, and stopped paying when the readings were noisy. A network of prediction and error nodes settled exactly on the most probable cause, the mode, in every one of 60,000 crossings, but the mode is not the mean, and the mean had the smaller error. Stacked linear levels gave the exact answer. The free energy is a bound in nats; the network minimises it only after throwing away an infinite constant, and that is where its local learning goes wrong: the rule for the plan’s spread fell to zero whenever the true spread was below three times the reading noise. Acting on the error is a proportional controller. And a larger response to a rare sound is predicted by plain adaptation as well as by prediction error; the published tests are mixed.
+
+1. The ferry crossing in fog
+
+One world carries the page. A small ferry crosses a harbour in fog. The drawing shows who is on board and what each of them does.
+
+The pier horn on the left blasts every half minute; its loudness heard on deck falls with distance, as the square of it, and is 1 horn unit at 400 m [choice]. The lookout at the bow hears each blast, muffled by gusts: that is the reading y. The ferry’s distance from the pier is the hidden cause χ, in hundreds of metres; nobody sees it in fog. The mate keeps the running belief 
+χ
+^
+	​
+
+. The skipper holds the plan: where the ferry should be by now, χ
+p
+	​
+
+, and how far the log usually drifts. The lookout calls back through a voice pipe that carries only a few distinct levels over the engine’s noise. The helmsman steers against a cross-current. On some days the breakwater horn blasts too. Every number about the harbour is invented.
+
+The world stops in two places. A crew argues, knows the plan and chooses; nodes in a circuit only add, subtract and multiply what reaches them. And real distances in a harbour do not have bell-shaped priors; ours do, because that is what the models below assume.
+
+2. Send what you did not expect
+
+Start with the biology. A light receptor in the eye has a limited range of outputs, and the cells after it add noise of their own. The drawing is a schematic of a cell with a centre and a surround.
+
+surround weight (subtracted)
+centre weight
+
+Read it from the top. Seven receptors catch light. The surround cells feed a node that takes their weighted mean: neighbouring points of a natural scene are usually alike, so that mean is a prediction of the centre (amber). The cell sends on the centre minus the prediction (blue), a small number most of the time, so its whole range can be spent on small differences. Srinivasan and colleagues derived how wide and strong the surround should be from “statistical estimation theory”, and found that it should depend “strongly upon the signal: noise ratio”: “the inhibitory surround should become weaker and more diffuse at low intensities”, which they report for “the first-order interneurons of the fly’s compound eye” [source: abstract]. The bottom of the drawing shows that change. Retinal ganglion cells also re-tune their prediction “after a few seconds in a new environment” (Hosoya, Baccus and Meister 2005) [source: abstract].
+
+The engineering question is the voice pipe: a channel with a few levels over a fixed range. The drawing is the chain an engineer would build.
+
+The sender subtracts a prediction made from the last reconstruction, sends the residual through the pipe, and the receiver adds the same prediction back. Both ends keep an identical copy of the predictor, fed by the same reconstruction, so they never drift apart. The pipe carries 2
+B
+ levels between −R and +R; Sampling, Aliasing and Quantization in Neural Recordings explains bits and levels. In our test the loudness wanders around 3 horn units with successive readings correlated .95 or .5, the lookout’s gusts add noise of SD 0, 0.5, 1 or 2, and every arm gets the same search for its range on separate tuning seeds [choice]. The prediction weight of the tuned arm is searched too; the clean-air arm keeps it equal to the correlation, the best weight when there are no gusts.
+
+Error of the reconstructed reading (RMS, horn units), median of 20 seeds, 20,000 readings each [ours]
+
+correlation, gust SD, bits
+0.95, 0, 3
+send raw
+0.209
+subtract the mean
+0.195
+clean-air weight
+0.062
+tuned residual (its weight)
+0.062 (0.96)
+bits raw needs to match
+5
+correlation, gust SD, bits
+0.95, 0, 5
+send raw
+0.058
+subtract the mean
+0.058
+clean-air weight
+0.019
+tuned residual (its weight)
+0.019 (0.96)
+bits raw needs to match
+8
+correlation, gust SD, bits
+0.95, 0.5, 3
+send raw
+0.221
+subtract the mean
+0.218
+clean-air weight
+0.146
+tuned residual (its weight)
+0.142 (0.76)
+bits raw needs to match
+4
+correlation, gust SD, bits
+0.95, 0.5, 5
+send raw
+0.069
+subtract the mean
+0.066
+clean-air weight
+0.045
+tuned residual (its weight)
+0.043 (0.74)
+bits raw needs to match
+6
+correlation, gust SD, bits
+0.95, 1, 3
+send raw
+0.280
+subtract the mean
+0.274
+clean-air weight
+0.272
+tuned residual (its weight)
+0.241 (0.48)
+bits raw needs to match
+4
+correlation, gust SD, bits
+0.95, 1, 5
+send raw
+0.123
+subtract the mean
+0.084
+clean-air weight
+0.084
+tuned residual (its weight)
+0.074 (0.46)
+bits raw needs to match
+more than 12
+correlation, gust SD, bits
+0.95, 2, 3
+send raw
+0.623
+subtract the mean
+0.435
+clean-air weight
+0.536
+tuned residual (its weight)
+0.426 (0.20)
+bits raw needs to match
+7
+correlation, gust SD, bits
+0.95, 2, 5
+send raw
+0.454
+subtract the mean
+0.132
+clean-air weight
+0.165
+tuned residual (its weight)
+0.130 (0.18)
+bits raw needs to match
+more than 12
+correlation, gust SD, bits
+0.5, 0, 3
+send raw
+0.207
+subtract the mean
+0.194
+clean-air weight
+0.169
+tuned residual (its weight)
+0.169 (0.50)
+bits raw needs to match
+4
+correlation, gust SD, bits
+0.5, 0, 5
+send raw
+0.060
+subtract the mean
+0.059
+clean-air weight
+0.051
+tuned residual (its weight)
+0.051 (0.50)
+bits raw needs to match
+6
+correlation, gust SD, bits
+0.5, 0.5, 3
+send raw
+0.221
+subtract the mean
+0.216
+clean-air weight
+0.202
+tuned residual (its weight)
+0.201 (0.38)
+bits raw needs to match
+4
+correlation, gust SD, bits
+0.5, 0.5, 5
+send raw
+0.070
+subtract the mean
+0.066
+clean-air weight
+0.061
+tuned residual (its weight)
+0.061 (0.42)
+bits raw needs to match
+6
+
+12 of 16 rows shown. Show all
+
+Three lines were fixed before the runs. R1: with correlation .95, no gusts and 3 bits, the tuned residual’s error is at most half of sending raw in all 20 seeds; it was 0.062 against 0.209, at most half in 20 of 20: passed. R2: the tuned weight falls as the gusts grow, Srinivasan’s direction; at correlation .95 and 3 bits it went 0.96, 0.76, 0.48, 0.20 (one weight per condition, chosen on the tuning seeds), and at .5: 0.50, 0.38, 0.28, 0.10: passed. R3: with gust SD 2 the clean-air weight is worse than sending raw in at least 18 of 20 seeds (correlation .95, 3 bits); it was worse in 0 of 20: failed. The reason is our raw arm, not the residual: the plan said its window’s range and offset would both be searched, but the program searched only the top of a window that starts at 0 (a slip found after the runs), so with strong gusts every reading below 0 is clipped and more bits never help (the last column says “more than 12”). The arm that subtracts the long-run mean is the raw arm with its window centred, and against it the clean-air weight is worse in 20 of 20 seeds (0.536 against 0.435), as R3 meant. So a prediction that is right for clean readings is wrong for noisy ones: the weight must follow the signal-to-noise ratio, as the fly’s surround does. And with correlation .5 there is little to predict: the tuned residual beat subtracting the mean by at most 13 % at 3 bits.
+
+Residuals save range only when there is a prediction. In the harbour the thing worth predicting, the distance, is never heard directly. Where does a prediction come from when the cause is hidden?
+
+3. One hidden cause, one ambiguous reading
+
+Write down how a reading is made. The drawing is the model the crew carries in its head.
+
+The plan draws a distance from a bell curve, χ∼N(χ
+p
+	​
+
+,σ
+χ
+2
+	​
+
+), here 400 m with variance 1 (hundreds of metres squared) [choice]. The loudness rule turns it into a predicted loudness y
+pred
+	​
+
+(χ)=k
+horn
+	​
+
+/χ
+2
+ with k
+horn
+	​
+
+=16, so 1 horn unit at 400 m. Gusts add noise of variance σ
+y
+2
+	​
+
+. The arrows mean “generates”; working out the distance from a reading runs them backwards. Bayesian Inference & Conjugate Priors teaches that step: the posterior is the prior times the likelihood, divided by the probability of the reading. Here is one crossing, computed on a fine grid: the lookout hears 16/9 horn units, the loudness the rule predicts at 300 m, with gust variance 0.2.
+
+plan (prior)
+reading (likelihood, scaled)
+posterior
+mean 3.41
+mode 3.15
+
+The plan (amber) says 400 m. The reading (white) is lopsided: loudness falls steeply close to the pier and flatly far away, so a reading pins a short distance more tightly than a long one. Their product, the posterior, is lopsided too: its peak, the mode, is at 3.151, and its mean is further out, at 3.408 (hundreds of metres) [ours]. A circuit cannot easily do this. The posterior is not a bell, so two numbers do not describe it; and dividing by the probability of the reading needs an integral over every distance.
+
+A good guess without the integral would do. The integral only rescales the curve; it does not move its peak. So climb the curve without it.
+
+4. Settling on the best guess: prediction and error nodes
+
+The logarithm of the prior times the likelihood, the log joint, has the same peak as the posterior and needs no integral:
+
+lnp(y,χ)=−
+2σ
+χ
+2
+	​
+
+(χ−χ
+p
+	​
+
+)
+2
+	​
+
+−
+2σ
+y
+2
+	​
+
+(y−y
+pred
+	​
+
+(χ))
+2
+	​
+
++const
+
+Its slope in χ has two parts, each a difference divided by a variance. Give them names: the reading error ε
+y
+	​
+
+ and the prior error ε
+χ
+	​
+
+. Dividing by a variance is multiplying by its inverse, the precision: an error counts more when its source is more reliable.
+
+ε
+y
+	​
+
+=
+σ
+y
+2
+	​
+
+y−y
+pred
+	​
+
+(
+χ
+^
+	​
+
+)
+	​
+
+,ε
+χ
+	​
+
+=
+σ
+χ
+2
+	​
+
+χ
+^
+	​
+
+−χ
+p
+	​
+
+	​
+
+dt
+d
+χ
+^
+	​
+
+	​
+
+=ε
+y
+	​
+
+y
+pred
+′
+	​
+
+(
+χ
+^
+	​
+
+)−ε
+χ
+	​
+
+
+The last equation climbs the log joint: the estimate 
+χ
+^
+	​
+
+ moves in the direction its slope points. It is a derivation, true for any model of this form: Gaussian prior, Gaussian noise, a smooth loudness rule. The network that computes it is the one Oliviers, Bogacz and Meulemans (2024) write down in their equations 14 and 15 [source: full text]: a value node for the estimate and an error node for each difference. The drawing is that circuit for one cause.
+
+carries a prediction
+carries an error
+carries the estimate or the reading
+
+Follow the wires by their signs. The error node ε
+χ
+	​
+
+ at the top takes the estimate (+) and the plan (−), carried from a tonic unit of constant activity 1 through a wire of strength χ
+p
+	​
+
+; it holds itself down with strength σ
+χ
+2
+	​
+
+, and that self-inhibition is what divides its difference by the variance when it settles. The error node ε
+y
+	​
+
+ at the bottom takes the reading (+) and the prediction y
+pred
+	​
+
+(
+χ
+^
+	​
+
+) sent down from the value node (−), and holds itself down with strength σ
+y
+2
+	​
+
+. The value node in the middle is pushed down by ε
+χ
+	​
+
+ and pushed by ε
+y
+	​
+
+ through the slope of the loudness rule. Predictions travel on the amber wires, errors on the blue ones. Nothing in the drawing names a cell type: the circuit is a model of computation, not a map of tissue.
+
+Here is the settle of the crossing above, as a walk downhill on minus the log joint, and as three traces against time.
+
+estimate χ̂ (hundreds of m)
+reading error εy
+prior error εχ
+estimate after 0, 0.2, 0.5, 1, 2, 6 units
+
+At the start the estimate is the plan, 4, and the reading error is large and positive: the horn is louder than expected, so the ferry must be closer. The estimate moves in; the prior error grows negative, pulling it back towards the plan. It stops where the two pulls balance, at 3.151, the bottom of the landscape and the peak of the posterior: the mode. The program below does the same in plain Python, then the same crossing with SciPy, the ordinary library route.
+
+python
+pc_by_hand.py
+Copy
+Download
+text
+pc_by_hand.stdout.txt
+Copy
+Download
+python
+library_route.py
+Copy
+Download
+text
+library_route.stdout.txt
+Copy
+Download
+
+SciPy’s minimiser finds the same mode as the network and the grid, and its integral gives the same evidence as the grid. A computer would use the library; the network is interesting because it reaches the same place with only local additions and multiplications. Try it: change how wide the plan is, how gusty it is and what the lookout hears.
+
+plan (prior)
+reading (likelihood, scaled)
+posterior
+mean
+mode
+Laplace width (mode ± sd)
+Plan variance σ²χ
+1.0
+Gust variance σ²y
+0.20
+Reading y (horn units)
+1.78
+reading error εy
+prior error εχ
+estimate χ̂ (hundreds of m)
+
+Exact answer: mean 3.41, mode 3.15, spread (sd) 0.54 hundred metres. The network settles at 3.15, the mode. Reading the loudness rule backwards gives 3.00; the plan alone says 4.
+
+Things to look for. With a narrow plan the estimate barely leaves 400 m. With calm air (small gust variance) it goes close to the distance read straight off the loudness rule. With a reading the plan did not expect, the posterior becomes lopsided and the mode and the mean part. The width bar around the mode is the Laplace width, the spread a bell centred on the mode with the same curvature would have; keep it in mind for section 8.
+
+5. Mode, not mean, and the time it takes
+
+How good is the settled mode, against the exact answer and against things you could do with no network at all? For each of three gust levels and 20 seeds we drew 1,000 crossings from the plan, made the readings, and compared five answers [ours]: the settled mode; the grid’s posterior mean (exact in one dimension, a limit rather than a rival, since it needs the integral); the prior alone (always say 400 m); invert the reading (the distance at which the rule predicts exactly the reading heard); and the straightened average (replace the loudness rule by its straight tangent at 400 m, read a distance off it and combine that with the plan by precision).
+
+settled mode
+grid mean (limit)
+the prior alone
+invert the reading
+straightened average
+
+RMS error of each answer (hundreds of metres), median of 20 seeds × 1,000 crossings [ours]
+
+gust variance
+0.05
+settled mode
+0.457
+grid mean (limit)
+0.436
+the prior alone
+1.005
+invert the reading
+0.898
+straightened average
+2.104
+gust variance
+0.2
+settled mode
+0.662
+grid mean (limit)
+0.627
+the prior alone
+1.005
+invert the reading
+1.943
+straightened average
+1.433
+gust variance
+1
+settled mode
+0.859
+grid mean (limit)
+0.822
+the prior alone
+1.005
+invert the reading
+3.477
+straightened average
+0.902
+
+The mean had the smaller error in 20 of 20 seeds at 0.05, 20 of 20 seeds at 0.2, 20 of 20 seeds at 1: on squared error the mean is the best possible answer, and the network does not report it. Against the rivals the mode did better at every level here; the straightened average comes closest when the gusts are strong (0.902 against 0.859 at variance 1) and is the worst of all in calm air (2.104 at 0.05), where the tangent is a poor stand-in for a steep curve; inverting the reading is the opposite, good in calm air (0.898) and poor in gusts. Line M1 asked that the settled value equal the grid’s mode within 0.001 in at least 99.5 % of crossings; it did in 20,000 of 20,000, 20,000 of 20,000, 20,000 of 20,000: passed.
+
+How long does it take? The estimate settles at the rate set by the flattest direction of the landscape and may only step as far as the steepest direction allows. In a linear model the curvature of minus the log joint (its second derivative) is a fixed number per direction; a simple step of size dt converges if and only if dt is below 2 divided by the largest curvature, and the slowest error shrinks at the rate of the smallest. Near the pier the loudness rule bends sharply and the curvature grows, more so when the reading is precise. Our first version used a fixed step of 0.005 and it ran away: in a pilot at gust variance 0.05 its error was 13.1 hundred metres. The finals keep that arm and add a step cut to 0.5 divided by the local curvature where that is smaller. The fixed step ran away (ended more than 100 m from the mode) in 241 of 20,000 crossings at 0.05, 78 of 20,000 crossings at 0.2, 32 of 20,000 crossings at 1; the bound cut the step at some point in 1,992 at 0.05, 627 at 0.2, 180 at 1. Halving the step changed no estimate by more than 3.6 × 10⁻¹⁴ hundred metres [ours]. A circuit made of real cells has no step size, but it has the same problem as speed: precise inputs make a network stiff, and a stiff network needs fast error nodes or it overshoots.
+
+One level hears; the plan sits above it. What happens when levels are stacked?
+
+6. Stacking levels: predictions down, errors up
+
+Put the plan in a node of its own, let it predict the distance, and let the distance predict two lookouts’ readings. The drawing shows the wiring that results.
+
+Every level does the same thing: it sends a prediction down (amber) and receives the error between what arrived and what it predicted (blue); its value node moves by the error from below that it can explain, minus its own error from above. That is Rao and Ballard’s scheme. Trained on natural images, their network “developed simple-cell-like receptive fields”, and “a subset of neurons responsible for carrying the residual errors showed endstopping and other extra-classical receptive-field effects” [source: abstract]; we do not reproduce their image experiment. The column at the right is a model: Bastos and colleagues (2012) propose a “correspondence between the microcircuitry of the cortical column and the connectivity implied by predictive coding” [source: abstract]; it is proposed, not settled.
+
+The catalogue’s question for this page is the one in the lab: what changes when an unexpected observation arrives? Both lookouts call 600 and 640 m where the plan said 400. Move the time slider and change how much each level is trusted.
+
+readings (bottom)
+distance (middle)
+plan (top)
+distance estimate
+plan estimate
+Time after the readings
+0.5
+Plan variance
+1.0
+Reading variance
+0.5
+
+At time 0.5: the distance estimate is 5.67 and the plan estimate 4.40 (exact settled values 5.96 and 4.98). The largest error is now at the readings.
+
+The errors appear at the bottom first, then the distance error rises as the distance node moves, then the plan’s error. As the network settles they shrink, but not to zero: at rest each error is exactly what the precision-weighted compromise leaves. With a very reliable plan the plan barely moves and the distance stays near 400; with unreliable lookouts the readings barely count.
+
+When everything is linear and Gaussian, the settled network gives the exact answer [ours]. In 20 random chains (2 to 8 readings, variances between 0.25 and 4) the largest difference between the settled values and Gaussian conditioning was 3.6 × 10⁻¹⁵; the free energy (section 7) never rose along the settle in 20 of 20; and a step of 1.2 times the stability bound diverged in 20 of 20. Lines H1 and H2: passed. One step of a Kalman filter is the same thing, drawn below.
+
+State Estimation and System Identification for Neural Dynamics teaches the filter: predict, then correct by the innovation (State Estimation calls it the surprise: reading minus prediction) times a gain. Put the prediction in a prior node and the reading below it; the settled value node is the corrected state, the reading error is that innovation divided by its variance, and the gain is the share of the precisions. Over 20 random draws the settled two-level network and the filter’s step differed by at most 4.4 × 10⁻¹⁶ (line H3, passed) [ours].
+
+So far the network climbs a log joint. Why do papers call the quantity it descends a free energy?
+
+7. The free energy, without heat
+
+Variational Inference builds an objective without the evidence (its section 2). Take any distribution q(χ) over the hidden cause. The free energy 𝓕 of q is
+
+F(q)=E
+q
+	​
+
+[lnq(χ)−lnp(y,χ)]
+F(q)=−lnp(y)+KL(q∥p(χ∣y))≥−lnp(y)
+
+The second form follows by writing p(y,χ)=p(χ∣y)p(y) inside the expectation. The divergence KL is never negative and is zero only when q is the posterior, so the free energy 𝓕 is never below the surprise in the information sense, −lnp(y) (not the filter’s surprise of section 6): a derivation, true for any model and any q. It is the negative of what Variational Inference calls the ELBO. Its unit is the nat (natural-log units of information). The drawing gives four choices of q for the crossing of section 3.
+
+surprise −ln p(y) = 1.309 nats
+KL(q ‖ posterior)
+
+The surprise is 1.309 nats. The best bell-shaped q (mean 3.38, SD 0.42) reaches 1.400; the Laplace q, a bell at the mode with the Laplace width (0.429), reaches 1.610; narrower bells at the mode climb, 2.37 at SD 0.1, 3.05 at SD 0.05, 3.96 at SD 0.02, 4.65 at SD 0.01 [ours]. The identity was checked: the free energy minus the surprise minus a separately computed KL was at most 5.8 × 10⁻⁵ on our grid; the plan asked for 10⁻⁶, so the check reached only the looser value. We did not test why (a finer grid is the obvious suspect).
+
+Where the network fits. The network of section 4 keeps one number, 
+χ
+^
+	​
+
+: its q is a point. A point has entropy −∞, so
+
+F(δ
+χ
+^
+	​
+
+	​
+
+)=−lnp(y,
+χ
+^
+	​
+
+)+
++∞, the same for every 
+χ
+^
+	​
+
+E
+q
+	​
+
+[lnq]
+	​
+
+	​
+
+
+[ours, derived]. Moving 
+χ
+^
+	​
+
+ to lower the free energy 𝓕 is the same as climbing the log joint, so the settle of section 4 is free-energy descent, but only after an infinite constant that does not depend on 
+χ
+^
+	​
+
+ has been dropped. The Laplace q keeps a finite version: 𝓕 ≈ −lnp(y,
+χ
+^
+	​
+
+)−
+2
+1
+	​
+
+ln(2πe/curvature), and in a linear-Gaussian model that is exact.
+
+Not heat. The name comes from statistical physics, where a free energy has the form “energy minus temperature times entropy”. Here the “energy” is −lnp(y,χ), the temperature is 1, and the unit is the nat. Nothing is burnt: the free energy 𝓕 is not the metabolic energy a brain spends, which is a separate quantity in joules (see Neural Cell Biology for metabolism, and Boltzmann Machines for the physics sense of the word in a model).
+
+During inference the dropped constant looks harmless: it does not move the estimate. During learning it is not harmless.
+
+8. Learning with local rules, and what a point estimate gets wrong
+
+Over many crossings the crew should learn the horn’s loudness and how far the log drifts. The free energy 𝓕 of a point q gives a rule for each by its slope: for the loudness weight, Δk
+horn
+	​
+
+=η
+syn
+	​
+
+ε
+y
+	​
+
+/
+χ
+^
+	​
+
+2
+; for the plan’s variance, a change driven by ε
+χ
+2
+	​
+
+−1/σ
+χ
+2
+	​
+
+ [derived]. The drawing shows which synapse sees what.
+
+The loudness weight sits on the wire from the value node to the reading’s error node; its change is the receiving end’s activity times the sending end’s, a Hebbian product in the sense of Hebbian Learning & Synaptic Plasticity, using only what is inside the dashed box. The plan’s variance is the strength of the prior error node’s self-connection; its change uses that node’s activity and the strength itself. Both are local. Both use the settled point 
+χ
+^
+	​
+
+ and nothing about how uncertain it is.
+
+To see what that costs, use the simplest case, where everything can be checked: a lookout who calls the distance directly, with call noise of variance 1, and a plan of known mean 4 whose true variance is s
+2
+ [choice]. Here the settled estimate is exact (section 6) and can be written down: 
+χ
+^
+	​
+
+−4=
+σ
+χ
+2
+	​
+
++1
+σ
+χ
+2
+	​
+
+	​
+
+(y−4). Four arms learn σ
+χ
+2
+	​
+
+, one call at a time, rate 0.002, 20 seeds, starts 0.5, 1 and 4: the point rule (the local rule above); the floor (the point rule, never below 1 [choice]); the Laplace rule (the same rule plus the posterior’s variance, the term the Laplace q keeps); and the counted rule (store all 20,000 calls and take their variance minus the call noise’s, the maximum-likelihood answer). The rules are written as the slope times 2σ
+χ
+4
+	​
+
+, which keeps their resting points and keeps their steps finite near zero [choice].
+
+Learned plan variance after 20,000 calls, median of 20 seeds starting at 1 (call-noise variance 1) [ours]
+
+true variance s²
+0.5
+the point rule
+0.000
+the floor
+1.000
+the Laplace rule
+0.503
+the counted rule
+0.495
+true variance s²
+1
+the point rule
+0.000
+the floor
+1.000
+the Laplace rule
+0.997
+the counted rule
+0.995
+true variance s²
+2
+the point rule
+0.000
+the floor
+1.005
+the Laplace rule
+1.983
+the counted rule
+1.995
+true variance s²
+3
+the point rule
+0.000
+the floor
+1.121
+the Laplace rule
+2.967
+the counted rule
+2.999
+true variance s²
+4
+the point rule
+2.575
+the floor
+2.575
+the Laplace rule
+3.954
+the counted rule
+4.000
+true variance s²
+8
+the point rule
+6.770
+the floor
+6.770
+the Laplace rule
+7.920
+the counted rule
+7.993
+
+The point rule lost the spread completely below a true variance of 4. Why? The drawing shows it.
+
+Each settled estimate is pulled towards the plan by the share σ
+χ
+2
+	​
+
+/(σ
+χ
+2
+	​
+
++1), so the estimates are less spread than the true distances. The point rule sets the plan’s variance to the spread of the estimates, which shrinks the estimates further next time. Averaged over calls, it rests where
+
+σ
+χ
+2
+	​
+
+=
+(σ
+χ
+2
+	​
+
++1)
+2
+σ
+χ
+4
+	​
+
+(s
+2
++1)
+	​
+
+σ
+χ
+2
+	​
+
+=0orσ
+χ
+2
+	​
+
+=
+2
+1
+	​
+
+[(s
+2
+−1)±
+(s
+2
+−3)(s
+2
++1)
+	​
+
+]
+
+[ours, derived], in units of the call noise’s variance. The square root is real only if s
+2
+≥3: when the true spread is below three times the reading noise, zero is the only resting point; above it, the larger root is stable but lies below the truth. Conditions: a linear reading, a known plan mean and call noise, and the rule averaged over calls (single calls jitter around that average). The program checked the roots numerically before this page printed them: for s
+2
+ = 4 it found 0.3820 and 2.6180 against the formula’s 0.3820 and 2.6180, and for 8, 0.1459 and 6.8541 against 0.1459 and 6.8541; for 0.5, 1 and 2 it found no positive root, and for 3 the formula’s double root at 1 is a point where the drift touches zero without crossing it, so the scan found none. Lines fixed before the runs: L1, the point rule below 0.05 for every true variance below 3, every seed and start: 180 of 180, passed. L2, the point rule within 10 % of the larger root at 4 and 8: 57 of 60 at 4, 60 of 60 at 8. L3, the Laplace rule within 5 % of the truth: 306 of 360; the counted rule within 5 %: 119 of 120. L4, the floor at 1.00 ± .05 below 3: 180 of 180. The floor hides the collapse by holding the variance at 1, which is wrong in the other direction for a true variance of 0.5 or 2.
+
+true variance
+the point rule
+the floor
+the Laplace rule
+spread of settled estimates
+diagonal (no change)
+True plan variance
+0.5
+1
+2
+3
+4
+8
+
+After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.005, Laplace rule 1.983; the counted rule from all stored calls gives 1.995. True value 2.
+
+The same happens to a weight. With y=kχ+noise, χ∼N(0,1), noise variance 1 and a true k of 2, the point rule’s weight reached a median of 5.18 after 20,000 readings and 6.88 after 60,000, still climbing; the Laplace rule ended at 2.002 and the counted rule at 2.004 [ours]. Line L5 (the point rule above 1.5 times the truth in every run at 20,000) passed; L6 (the counted rule within 5 %) passed. Oliviers and colleagues (2024) report the same failure in their linear model, “PC’s weight to ±∞”, and name the cause: predictive coding “uses the maximum a-posteriori estimate of xl in its parameter updates, instead of the full posterior distribution” [source: full text]. Their repair adds noise to the settle so that the value nodes sample the posterior (Monte Carlo predictive coding); ours adds the posterior variance. Either way, the uncertainty that the point estimate throws away is exactly what learning needs.
+
+9. Deeper: prediction errors as a teaching signal
+
+The same local errors can train a network on a task. Hold the output of a small network at a target and let the hidden value nodes settle; the drawing shows the wiring.
+
+The hidden errors settle to a share of the output error sent back through W
+out
+T
+	​
+
+, and the local updates (error × activity) can be compared with the backprop gradient of Backpropagation & Automatic Differentiation on the same input. Whittington and Bogacz (2017) show that, under conditions they set out, the weight change in a predictive-coding network converges to backprop’s [source: abstract]. Which conditions matter here can be read off the settled network itself [ours, derived]: near its resting point, with hidden variance 1, the hidden error settles to
+
+ε
+h
+	​
+
+=(σ
+out
+2
+	​
+
+I+W
+out
+T
+	​
+
+W
+out
+	​
+
+)
+−1
+W
+out
+T
+	​
+
+(target−output)
+
+which points along backprop’s direction, W
+out
+T
+	​
+
+(target−output), only when the output variance is large compared with the hidden variance; a smaller output variance bends it away. Note what this network still needs: the error wires use W
+out
+T
+	​
+
+, the same numbers as the forward weights, so the weight-transport problem of Biologically Plausible Learning Rules is not removed here.
+
+Predictive-coding update against the backprop gradient, 20 random 4-8-2 networks, output variance 1 [ours]
+
+target offset
+1
+cosine, first layer (median, lowest)
+0.989, 0.786
+cosine, second layer (median)
+0.930
+size ratio, first layer (median)
+0.302
+target offset
+0.1
+cosine, first layer (median, lowest)
+0.989, 0.786
+cosine, second layer (median)
+0.979
+size ratio, first layer (median)
+0.302
+target offset
+0.01
+cosine, first layer (median, lowest)
+0.989, 0.786
+cosine, second layer (median)
+0.979
+size ratio, first layer (median)
+0.302
+
+The directions agree closely on average but not in every network: line B1 asked for a first-layer cosine of at least .99 at the smallest offset in all 20 networks, and only 10 of 20 reached it (0.786 at worst): failed. The size of the update is about a third of backprop’s here. The first-layer cosine is the same in all three rows by construction: this settle is linear in the offset, so the offset scales every error and every update by the same factor, and a cosine ignores scale. With the output variance set to 0.1, the planned step of 0.05 diverged in every network: ten times the precision is ten times the curvature (section 5). A check run after the final runs at a step of 0.005 shows the direction the formula predicts: at the smallest offset the first-layer cosine fell from 0.989 (median; lowest 0.786) at output variance 1 to 0.975 (median; lowest 0.568) at 0.1, with a size ratio of 0.444 [ours].
+
+10. Acting to make the prediction come true
+
+So far the crew only listened. The helmsman can also change what the lookout hears, by steering. In active inference the same error drives both the belief and the action. The drawing shows the loop beside a proportional controller.
+
+The plan says “on the line”, an offset of 0. A cross-current pushes the ferry off. The reading error goes two ways: the belief moves towards the reading, and the helm turns against the error, a
+helm
+	​
+
+=−k
+helm
+	​
+
+ε
+y
+	​
+
+. At rest both errors are equal, so
+
+χ
+^
+	​
+
+=x
+σ
+χ
+2
+	​
+
++σ
+y
+2
+	​
+
+σ
+χ
+2
+	​
+
+	​
+
+,ε
+y
+	​
+
+=
+σ
+χ
+2
+	​
+
++σ
+y
+2
+	​
+
+x
+	​
+
+x
+rest
+	​
+
+=push×
+k
+helm
+	​
+
+σ
+χ
+2
+	​
+
++σ
+y
+2
+	​
+
+	​
+
+
+[ours, derived]: exactly what a proportional controller with gain k
+helm
+	​
+
+/(σ
+χ
+2
+	​
+
++σ
+y
+2
+	​
+
+) does. The vaguer the plan, the more of the push the helmsman “explains away” by believing the ferry is off course, and the less he steers. Baltieri and Buckley (2019) show “how PID controllers can fit a more general theory of life and cognition under the principle of (variational) free energy minimisation when using approximate linear generative models” [source: abstract].
+
+Offset after the push (hundreds of metres; push 1, reading variance 1, helm gain 2) [ours]
+
+plan variance
+0.1
+active inference
+0.550
+proportional, matched gain
+0.550
+formula
+0.550
+largest gap along the way
+0.003
+time to stay within 10 %: active / matched / gain 2
+2.3 / 2.3 / 2.1
+plan variance
+0.3
+active inference
+0.650
+proportional, matched gain
+0.650
+formula
+0.650
+largest gap along the way
+0.023
+time to stay within 10 %: active / matched / gain 2
+2.7 / 2.5 / 2.1
+plan variance
+1
+active inference
+1.000
+proportional, matched gain
+1.000
+formula
+1.000
+largest gap along the way
+0.134
+time to stay within 10 %: active / matched / gain 2
+4.6 / 3.3 / 2.1
+plan variance
+3
+active inference
+2.000
+proportional, matched gain
+2.000
+formula
+2.000
+largest gap along the way
+0.508
+time to stay within 10 %: active / matched / gain 2
+11.3 / 5.6 / 2.1
+plan variance
+10
+active inference
+5.492
+proportional, matched gain
+5.500
+formula
+5.500
+largest gap along the way
+1.851
+time to stay within 10 %: active / matched / gain 2
+35.1 / 13.7 / 2.1
+active inference
+proportional, matched gain
+shared steady offset
+
+Line A1 (steady offsets equal within 1 %) passed at every plan variance; at variance 10 the active helmsman was still 0.1 % short of its rest after 100 time units. Line A2 (the gap along the way grows with the plan’s variance) passed: 0.003, 0.023, 0.134, 0.508, 1.851. The belief lags, so active inference settles more slowly than the matched controller, and the controller with a fixed gain of 2, an engineer’s ordinary choice, holds the ferry closest to the line. Halving the step changed the largest gap by at most 0.001. Where the two descriptions agree, as here, the free-energy wording adds no prediction a controller does not already make.
+
+Deeper. Planning further ahead is formulated in active inference with an expected free energy over future outcomes; Friston and colleagues (2017) derive neuronal dynamics from “the premise that all neuronal processing (and action selection) can be explained by maximizing Bayesian model evidence—or minimizing variational free energy” [source: abstract]. This page does not compute it.
+
+Is any of this what neurons do? A theory earns belief by predicting something its rivals do not.
+
+11. What would show it: adaptation, prediction and the designs that tell them apart
+
+Play a sound often and a rare one now and then; neurons and scalp recordings answer the rare one more strongly. That “mismatch” is often read as a prediction error. But a cell that simply tires of what it hears often does the same. The drawing shows three sequence designs on the two horns.
+
+In the oddball design pitch 0 plays nine times in ten and pitch 5 is the rare deviant. In the many-standards design ten pitches play equally often: pitch 5 is just as rare, but it breaks no pattern, so it is the control. In the alternation the two pitches take turns, and now and then one repeats: the surprise is a repetition. The drawing below is three ways a response can depend on what came before.
+
+Adaptation alone: each pitch has a freshness; a blast answers with its pitch’s freshness, then uses up a share of it, and a smaller share (the cross share) of every other pitch’s; freshness recovers over a few blasts [choice]. No prediction anywhere. The frequency counter predicts each pitch by its recent share and answers with the Euclidean length of (what came − what it predicted). The transition counter predicts from what followed the last pitch before, and answers the same way. The error measure was fixed before the runs. The contrasts, with 95 % t intervals over 20 seeds (the t interval for a mean from few samples, as in Neuroscience Experimental Design), at a share of .4, a recovery time of 3 blasts, a cross share of .3 and a leak of .95 [ours]:
+
+Contrasts in each design, mean over 20 seeds [95 % t interval] [ours]
+
+model
+adaptation alone
+oddball: deviant − standard
++0.213 [0.212, 0.213]
+deviant − control (many-standards)
+0.000 [−0.001, 0.001]
+alternation: repetition − change
+−0.084 [−0.084, −0.084]
+model
+the frequency counter
+oddball: deviant − standard
++1.134 [1.131, 1.136]
+deviant − control (many-standards)
++0.314 [0.313, 0.316]
+alternation: repetition − change
+−0.040 [−0.041, −0.040]
+model
+the transition counter
+oddball: deviant − standard
++1.134 [1.131, 1.136]
+deviant − control (many-standards)
++0.314 [0.313, 0.316]
+alternation: repetition − change
++1.132 [1.129, 1.134]
+
+The oddball cannot tell them apart: all three answer the deviant more strongly (line S1: positive at every setting, 44 of 44 settings). The many-standards control separates adaptation from both counters: adaptation alone gives a deviant-minus-control contrast between −0.001 and 0.003 over its 36 settings (line S3, within ±0.02: 36 of 36), while the counters give positive contrasts. The alternation separates the counters from each other: a repetition is answered less by adaptation (36 of 36 settings negative, line S2) and by the frequency counter, and more by the transition counter (4 of 4 leaks positive). If the cross share depends on how close two pitches are, adaptation alone gives deviant-minus-control contrasts from −0.001 to 0.266: the control is only clean when the pitches are evenly spaced, which is why published studies space them so.
+
+adaptation alone
+frequency counter
+transition counter
+Contrast
+oddball: deviant − standard
+deviant − control
+alternation: repetition − change
+Share a blast uses
+0.2
+0.4
+0.6
+Cross share
+0
+0.3
+0.6
+0.9
+Counters' leak
+0.8
+0.9
+0.95
+0.99
+
+Adaptation alone gives −0.084 (−0.084 to −0.084), the frequency counter −0.040, the transition counter 1.132. Recovery time of the freshness: 3 blasts.
+
+Deeper. With another error measure, the sum of absolute differences, the frequency counter’s deviant-minus-control contrast is exactly 0 [ours, derived: the deviant at share .1 in the oddball gives 0.9 + 0.9, and the control at share .1 among ten gives 0.9 + 9 × 0.1], so the many-standards control separates adaptation from a frequency counter only for some ways of measuring the error. It was not run.
+
+The published record, each with its conditions. Parras and colleagues (2017) recorded single neurons in the auditory midbrain, thalamus and cortex of anaesthetised rats, and multi-units in awake mice, with pure-tone oddballs and both the cascade and the many-standards controls; they report that “prediction error is organized hierarchically along the central auditory pathway”, growing from midbrain to cortex [source: full text]. Their prediction-error index (deviant against control, on normalised responses) went from −0.08 in the lemniscal midbrain to 0.27 in the non-lemniscal auditory cortex of the rats, as their text gives it [source: full text, prose values]; most of the mismatch below cortex was repetition suppression rather than prediction error, in their words “responses of lemniscal neurons were mostly dependent on tone frequency, with little sensitivity to the different conditions”, “particularly … at subcortical levels” [source: full text]. Solomon and colleagues (2021) showed macaques and people a fixed sequence of images and violated it on a few trials: “spiking, LFP and EEG responses to expected and pattern-violating stimuli were nearly identical” in V1, V4 and the scalp [source: abstract]. A review by Walsh and colleagues (2020) concludes that, although many studies report expectation effects, “a significant contingent failed to replicate these effects”, with direct neuronal recordings less often positive than global measures [source: full text].
+
+Other tests, each limited to what its abstract states [source: abstracts]
+
+study
+Summerfield and colleagues 2008
+finding
+repetition suppression “was reduced when stimulus repetitions were improbable”
+method and species
+fMRI, people (face area)
+condition
+the probability of a repetition was varied
+study
+Todorovic and de Lange 2012
+finding
+repetition attenuates at 40–60 ms, expectation at 100–200 ms
+method and species
+MEG, people, sounds
+condition
+repetition and expectation varied separately
+study
+Horváth and Winkler 2004
+finding
+occasional repetitions among changing sounds evoke a “repetition negativity”, with three rival readings
+method and species
+EEG, people, tones
+condition
+global repetition probability 5, 20, 50 %
+study
+Keller, Bonhoeffer and Hübener 2012
+finding
+layer 2/3 of V1 driven by “mismatch between actual and expected visual feedback”
+method and species
+two-photon imaging, mice in virtual reality
+condition
+during locomotion; flow halted at times
+study
+Kok, Jehee and de Lange 2012
+finding
+expectation lowers V1 response amplitude but improves its decoding
+method and species
+fMRI and pattern analysis, people
+condition
+gratings, expected orientation cued
+study
+Garrido and colleagues 2009
+finding
+the mismatch negativity: “adaptation hypothesis” against “model adjustment hypothesis”
+method and species
+review, people
+condition
+auditory oddball paradigms
+
+So the evidence question is a design question: which prediction (of frequency, or of order) a design can tell from adaptation, in which species and under which state. Keller and Mrsic-Flogel (2018) discuss “how its implementation could be falsified experimentally” [source: abstract]. Oscillation-band claims of predictive coding are left to Neural Oscillations & Attention in the Brain.
+
+12. Derivation, model, principle
+
+“The brain minimises free energy” bundles three kinds of claim. The drawing puts them on three rungs.
+
+The bottom rung is a derivation. The free energy bounds the surprise for any model and any q (section 7), and under a Gaussian model with a point or Laplace q, descending it is the prediction-error dynamics (sections 4 and 7). That is mathematics; our programs check it, and it cannot be wrong given its assumptions, only inapplicable when they fail.
+
+The middle rung is a model: cortex computes this, with separate prediction and error cells in particular layers. It could be wrong and can be tested one design at a time (section 11): Parras and colleagues found a prediction-error part beyond adaptation in rodent auditory neurons; Solomon and colleagues found none for sequence violations in macaque visual cortex and human EEG; the review by Walsh and colleagues finds the record mixed.
+
+The top rung is a principle: any system that persists can be described as minimising free energy. That claim is contested on its own mathematics. Aguilera, Millidge, Tschantz and Buckley (2022) worked through linear stochastic systems and found that “the statistical structure required by the FEP only arises in a very narrow class of systems, requiring stringent conditions such as fully symmetric agent-environment interactions” [source: full text, conclusion]. Biehl, Pollock and Kanai (2021) “prove by counterexamples that the original free energy lemma, when taken at face value, is wrong” [source: abstract]. Friston replied to Aguilera and colleagues in a comment titled “Very particular” (2022); the reply exists and is not summarised here. This page does not settle the dispute. It notes that the derivation on the bottom rung does not need the principle on the top one.
+
+13. The answer, and what an engineer does with it
+
+Back to the question. Yes: a network that sends only what it did not expect can work out a hidden cause. Its value and error nodes settle on the most probable cause, the mode, with no normalising integral and only local signals; stacked linear levels give the exact answer, and one Kalman step is such a settle. Sending residuals saves range when a prediction is available and the readings are clean, and the prediction must follow the noise. Learning with the same local signals goes wrong where it needs the uncertainty the point estimate throws away: the plan’s spread collapsed to zero below three times the reading noise and the horn’s weight ran upwards, unless the posterior’s variance was added back. Steering with the error is proportional control. On the second half of the question: that the free energy bounds the surprise, and that the settle descends it, are derivations; that cortex computes this way is a model with mixed evidence; that every persisting system minimises free energy is a principle whose derivation is disputed.
+
+The plain rivals. The grid’s posterior mean had a smaller error than the settled mode; the counted rule learned the spread and the weight correctly where the point rule failed; a proportional controller reached the same offset sooner. Predictive coding is a way to compute locally, not the best way to compute.
+
+What the engineer does differently. Someone building a low-power sensor link, an inference circuit, a neuromorphic model or an experiment: (1) sends residuals over a channel of few levels and sets the prediction weight from the measured signal-to-noise ratio, not once for all conditions; (2) treats a predictive-coding network as an iterative solver for the mode, budgets its settle time and bounds its step by the curvature; (3) never learns a spread or a gain from point estimates alone, but adds the posterior variance (or samples) and checks against the counted rule; (4) tunes a linear active-inference controller as the proportional controller it is; (5) does not read a mismatch response as prediction error until adaptation is controlled, and says which prediction the design can tell apart. Whether any of this suits a particular device was not tested here.
+
+The page in one table [ours unless marked]
+
+question
+does sending the residual pay?
+what held in our runs
+yes when clean: 0.062 against 0.209 (3 bits, correlation .95); not with strong gusts
+the plain rival and how it did
+subtract the mean: 0.435 at gust SD 2, close to the tuned residual 0.426
+planned line
+R1 passed, R2 passed, R3 failed (our raw arm clipped readings below 0)
+question
+does the network find the mode?
+what held in our runs
+yes, in every crossing; the step bound was needed
+the plain rival and how it did
+the grid mean has the smaller error
+planned line
+M1 passed
+question
+do stacked levels give the exact answer?
+what held in our runs
+yes in the linear-Gaussian case; one Kalman step is a settle
+the plain rival and how it did
+—
+planned line
+H1–H3 passed
+question
+is the free energy heat?
+what held in our runs
+no: a bound on the surprise, in nats
+the plain rival and how it did
+—
+planned line
+identity within 5.8 × 10⁻⁵ (planned 10⁻⁶)
+question
+can local rules learn the spread?
+what held in our runs
+not from point estimates: zero below 3× the reading noise
+the plain rival and how it did
+the counted rule and the Laplace rule: correct
+planned line
+L1 passed; L3, L5 as in section 8
+question
+do errors carry the backprop signal?
+what held in our runs
+on average (first-layer cosine 0.989), not in every network
+the plain rival and how it did
+backprop itself
+planned line
+B1 failed
+question
+is active inference a new controller?
+what held in our runs
+here it is proportional control at rest, slower on the way
+the plain rival and how it did
+proportional control: same rest, sooner
+planned line
+A1, A2 passed
+question
+does a mismatch show prediction?
+what held in our runs
+not in an oddball; many-standards and alternation designs separate the models
+the plain rival and how it did
+adaptation alone explains the oddball
+planned line
+S1–S3 as in section 11
+What the plan said and what was run
+
+The plan allowed 20 processor minutes for the final runs, with a stop to ask at 16. The final runs used about 5 processor minutes. Before any final run, after timing one seed, the one-cause runs were cut from 2,000 to 1,000 crossings per seed and the settle from 6,000 to 3,000 steps, and the ferry-rule version of the weight experiment was dropped; the record of these choices lies beside the programs. The backprop check at a step of 0.005 was added after the final runs, to test the cause of the divergence at output variance 0.1. Seeds were chosen before the runs: 3201 to 3220 for every final run, 101 to 110 for tuning the residual coder.
+
+Run it yourself
+
+Every program is in the program folder, with the settings and seeds in data-provenance.md; all printed lines of the final runs are in runs.stdout.txt and every saved number in results.json. The shared pieces:
+
+python
+pclib.py
+Copy
+Download
+Practice
+1. A straight rule by hand
+
+A lookout calls a distance directly (reading = distance + noise). The plan says 5 with variance 2; the call noise has variance 0.5; the call is 7. Where does the network settle, what are the two errors there, and do they balance?
+
+Hint
+
+With a straight rule the slope is 1, so at rest the reading error equals the prior error. Write both in terms of the settled value and solve.
+
+Solution
+
+At rest (7 − χ̂)/0.5 = (χ̂ − 5)/2, so 4(7 − χ̂) = χ̂ − 5 and χ̂ = 33/5 = 6.6. Reading error (7 − 6.6)/0.5 = 0.8; prior error (6.6 − 5)/2 = 0.8: they balance. It is the precision-weighted average, (5/2 + 7/0.5)/(1/2 + 1/0.5). A tempting wrong route averages 5 and 7 with the variances as weights instead of the precisions, which gives 5.4.
+
+2. The step bound
+
+A two-level linear chain has plan variance 2, distance variance 1 and three readings of variance 0.5 each. Write the curvature matrix of minus the log joint, find the largest stable step and the slowest settling rate, then run chain.py’s settle_chain with a step 10 % above the bound and describe what happens.
+
+Hint
+
+The matrix is [[1/2 + 1, −1], [−1, 1 + 3/0.5]]. The bound is 2 divided by its largest eigenvalue.
+
+Solution
+
+The matrix [[1.5, −1], [−1, 7]] has eigenvalues 1.32 and 7.18 (trace 8.5, determinant 9.5), so steps below 2/7.18 ≈ 0.279 converge and the slowest error decays like e−1.32 t. At 1.1 × 0.279 the component along the steep direction is multiplied by about 1 − 1.1 × 2 = −1.2 each step: it flips sign and grows, so the estimates oscillate with growing size and the free energy rises. Not run by us at these values.
+
+3. Where the point rule rests
+
+With call-noise variance 1 and a true plan variance of 5, where does the point rule rest, and where does the Laplace rule rest? Check one of them by running learning.py’s spread_run with that true variance.
+
+Hint
+
+Use the resting-point formula of section 8 and take the larger root; for the Laplace rule add the posterior’s variance before averaging.
+
+Solution
+
+Point rule: ½[(5 − 1) + √((5 − 3)(5 + 1))] = ½(4 + √12) ≈ 3.732 (the smaller root, 0.268, is unstable; 0 is also stable, so a start below 0.268 collapses). Laplace rule: 5, since at σ²χ = 5 the shrunk spread 25/6 plus the posterior variance 5/6 is exactly 5. Not run by us at 5.
+
+4. A design critique
+
+A study plays an oddball of two tones to awake animals, finds larger responses to the rare tone, and concludes that the neurons signal prediction error. Which control would you add, what would adaptation alone, a frequency counter and a transition counter each predict in it, and which outcome would support the claim?
+
+Hint
+
+Think of a sequence in which the rare tone is equally rare but breaks no rule, and one in which the surprise is a repetition.
+
+Solution
+
+Add a many-standards control (or cascades) with evenly spaced tones, and an alternation with occasional repetitions. Adaptation alone predicts deviant ≈ control and a smaller response to a repetition; a frequency counter predicts deviant above control (with a Euclidean error) and no larger response to a repetition; a transition counter predicts deviant above control and a larger response to a repetition. A deviant clearly above the control supports a prediction component beyond adaptation; a larger response to repetitions in an alternation supports a prediction of order. State the species, the anaesthesia and the spacing of the tones with the result. Acceptable answers name at least one control that holds rarity fixed and say what adaptation predicts in it.
+
+5. A claim critique
+
+Take the sentence: “The brain minimises free energy, so attention is precision.” Mark which part is a derivation, which a model and which a principle, and name one observation that would count against the model part.
+
+Hint
+
+Which part is true for any probability model? Which part says what cells do? Which part says what every system does?
+
+Solution
+
+Derivation: in a Gaussian model, raising an input’s precision raises the weight its errors get in the settle (section 4); that holds for any such model. Model: that attention in cortex works by changing the gain of prediction-error cells for the attended input; it could be wrong. Principle: “the brain minimises free energy”, as a statement about every persisting system, is contested (section 12). Against the model part: attending to an input without any change in the gain of the cells that carry its errors, or error cells whose gain does not follow the reliability of the input. A good answer keeps the three apart and does not let the derivation stand as evidence for the model.
+
+6. Repair the weight
+
+In learning.py, the point rule for the horn weight runs upwards. Using the free energy of the Laplace q, derive the term that the weight’s rule is missing, and compare your corrected rule with the counted rule over 20,000 readings.
+
+Hint
+
+Average −(y − kχ)²/2 over a bell with mean χ̂ and variance v: the result has an extra −k²v/2.
+
+Solution
+
+The expected log likelihood is −[(y − kχ̂)² + k²v]/2 (noise variance 1), whose slope in k is εyχ̂ − kv. The extra −kv pulls the weight back; with v = 1/(k² + 1) this is the Laplace rule already in weight_run, which ended near 2 in our runs, as the counted rule did. Writing it yourself and running it is the exercise; the program’s Laplace arm is the check.
+
+Further learning
+Parr, Pezzulo and Friston (2022), Active Inference: The Free Energy Principle in Mind, Brain, and Behavior (MIT Press, open access): the framework from its authors, including expected free energy. Not read by us for this page.
+Millidge, Seth and Buckley (2021), Predictive coding: a theoretical and experimental review: algorithms, relations to backprop and the empirical record. Not read by us for this page.
+Friston (2008), Hierarchical models in the brain, PLoS Computational Biology 4:e1000211: generalised filtering in hierarchical models. Not read by us (the copy we tried was unavailable).
+Oliviers, Bogacz and Meulemans (2024), Learning probability distributions of sensory inputs with Monte Carlo predictive coding: the sampling repair of section 8.
+Aguilera, Millidge, Tschantz and Buckley (2022), How particular is the physics of the free energy principle?: the principle tested on linear systems.
+Technical references
+
+Read on 27 December 2026, through Europe PMC unless stated.
+
+Srinivasan, Laughlin and Dubs (1982), Predictive coding: a fresh view of inhibition in the retina, Proc. R. Soc. Lond. B 216:427–459. Abstract only.
+Hosoya, Baccus and Meister (2005), Dynamic predictive coding by the retina, Nature 436:71–77. Abstract only.
+Rao and Ballard (1999), Predictive coding in the visual cortex, Nature Neuroscience 2:79–87. Abstract only.
+Friston (2005), A theory of cortical responses, Phil. Trans. R. Soc. B 360:815–836; Friston (2010), The free-energy principle: a unified brain theory?, Nature Reviews Neuroscience 11:127–138. Abstracts only.
+Oliviers, Bogacz and Meulemans (2024), PLoS Computational Biology 20:e1012532. Full text: section 2.3, equations 14–15 and 19, the comparison with predictive coding.
+Whittington and Bogacz (2017), Neural Computation 29:1229–1262. Abstract only.
+Baltieri and Buckley (2019), PID control as a process of active inference with linear generative models, Entropy 21:257. Full text: abstract, section 4.1, conclusions.
+Friston, FitzGerald, Rigoli, Schwartenbeck and Pezzulo (2017), Active inference: a process theory, Neural Computation 29:1–49. Abstract only.
+Bastos, Usrey, Adams, Mangun, Fries and Friston (2012), Canonical microcircuits for predictive coding, Neuron 76:695–711. Abstract only.
+Parras and colleagues (2017), Nature Communications 8:2148. Full text; values printed from its prose, not its table.
+Walsh, McGovern, Clark and O’Connell (2020), Annals of the New York Academy of Sciences 1464:242–268. Full text: summaries of hypotheses 1 to 4.
+Solomon, Tang, Sussman and Kohn (2021), Cerebral Cortex 31:3136–3152. Abstract only.
+Aguilera, Millidge, Tschantz and Buckley (2022), Physics of Life Reviews 40:24–50. Full text: highlights and conclusion. Friston (2022), Very particular, Physics of Life Reviews 41:58–60: title only.
+Biehl, Pollock and Kanai (2021), A technical critique of some parts of the free energy principle, Entropy 23:293. Abstract only.
+Summerfield and colleagues (2008), Nature Neuroscience 11:1004–1006; Todorovic and de Lange (2012), Journal of Neuroscience 32:13389–13395; Horváth and Winkler (2004), Neuroscience Letters 368:157–161; Keller, Bonhoeffer and Hübener (2012), Neuron 74:809–815; Keller and Mrsic-Flogel (2018), Neuron 100:424–435; Kok, Jehee and de Lange (2012), Neuron 75:265–270; Garrido, Kilner, Stephan and Friston (2009), Clinical Neurophysiology 120:453–463. Abstracts only.
+Readiness and next study
+
+You can now write the reading and prior errors of a one-cause model, say why their balance is the mode and not the mean, draw the circuit with the sign of every wire, bound the settling step by the curvature, show that a Kalman step is a settled two-level network, write the free energy as surprise plus KL and say why it is in nats, explain why a point estimate makes local learning collapse a variance below three times the reading noise (and how the posterior’s variance repairs it), recognise linear active inference as proportional control, and choose a sequence design that tells adaptation from prediction. You can also say plainly where the plain rivals won: the grid mean, the counted rule and the proportional controller.
+
+From here: Computational Models of Memory for networks that store and recall; Neuromorphic Computing for chips that run local rules; Biologically Plausible Learning Rules for credit assignment without weight transport; Contrastive learning for Contrastive Predictive Coding, a training loss that shares the name but not the idea; Neural Population Dynamics & Latent-State Models for hidden states that move in time; Plasticity, Sensory Systems & Motor Systems for adaptation as a measurement.

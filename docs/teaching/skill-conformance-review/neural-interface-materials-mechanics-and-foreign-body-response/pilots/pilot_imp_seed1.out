@@ -1,0 +1,7 @@
+seed 1, tuning seed 1001, f from 10 Hz to 10000 Hz
+day  30 pos   53 neg 1896 | median |Z1k| ratio 1.47 | 1 kHz below day 1 0.613 | 1 kHz fall from own peak 0.630 | phase at 1 kHz, change 0.560 | lowest frequency below day 1 0.763 | calendar 0.500* | logistic all 0.849
+day  60 pos  237 neg 1682 | median |Z1k| ratio 1.31 | 1 kHz below day 1 0.604 | 1 kHz fall from own peak 0.709 | phase at 1 kHz, change 0.633 | lowest frequency below day 1 0.733 | calendar 0.500* | logistic all 0.859
+day  90 pos  435 neg 1486 | median |Z1k| ratio 1.20 | 1 kHz below day 1 0.608 | 1 kHz fall from own peak 0.702 | phase at 1 kHz, change 0.642 | lowest frequency below day 1 0.755 | calendar 0.500* | logistic all 0.870
+day 120 pos  618 neg 1315 | median |Z1k| ratio 1.15 | 1 kHz below day 1 0.632 | 1 kHz fall from own peak 0.688 | phase at 1 kHz, change 0.665 | lowest frequency below day 1 0.745 | calendar 0.500* | logistic all 0.879
+day 180 pos  948 neg  975 | median |Z1k| ratio 1.09 | 1 kHz below day 1 0.632 | 1 kHz fall from own peak 0.713 | phase at 1 kHz, change 0.668 | lowest frequency below day 1 0.747 | calendar 0.500* | logistic all 0.883
+day-1 median |Z| at 10 Hz, 1 kHz, top f (kOhm): [9797.2, 240.9, 55.3]

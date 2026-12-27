@@ -1,0 +1,1290 @@
+In human MEG and mouse field recordings over the touch area of cortex, power at 15–29 Hz (beta) averaged over trials looks like a band that lasts the whole second before a touch. Shin and colleagues looked at the single trials and found something else: in almost all trials fewer than four brief events in that second, with mean durations of 167 ms (human detection task), 145 ms (mouse detection task) and 153 ms (human attention task), each 8.6, 10.6 and 8.9 Hz wide [source: Shin et al. 2017]. Averaged, such events are, in their words, “often misinterpreted as a sustained rhythm”. And spectra of human cortex fall with frequency as a power law over a wide range, with an exponent near 4 between 80 and 500 Hz [source: Miller et al. 2009, recordings from the brain surface], so a change in that background moves the power in every named band. Two questions follow for anyone who reads a spectrum. When a frequency band is bright, is there a sustained rhythm? And when a band’s power changes, did a rhythm change at all? Underneath both: which window and which estimator answer a stated question?
+
+Every number on this page carries a mark. [source] is a number read in a paper or a manual. [choice] is a setting we picked. [ours] is our own arithmetic or simulation. We measured no brain ourselves, and nothing here is a claim about a patient or a device.
+
+The short answer, which the page earns. The average cannot tell brief bursts from a sustained rhythm, exactly: 20 Hz bursts at random times and the same burst shape driven by continuous noise have the same expected spectrum (Campbell’s rule from Signals and Systems for Neuroengineering), so peak width called bursty sessions bursty in at most 0.10 of sessions in any cell (0.10 [0.06, 0.17] at its highest, near the 5 % a Gaussian rhythm gives), and band power, whose average is the same, flagged rare bursts only because one session’s band power scatters more, in both directions (up to 0.41 of sessions; the line we wrote expecting at most .10 failed) [ours]. What differs is how the power is spread in time: a rhythm made of many small independent pieces spends 1/64 of its time above 6 times its median, bursts spend more, a steady rhythm less. Measured against copies of the same trials with scrambled phases, that share found bursts at one or two per second in 98 % of sessions or more whenever the rhythm was at least as strong as the background; at 32 per second, when bursts overlap, it found them in 7 to 16 %: the share falls toward chance, but with the rhythm four times the background it stays above it (0.16 [0.10, 0.24]). The published event rule, counting peaks above 6 times the median, found 0.67 to 0.77 “events” per one-second trial in a rhythm that has no bursts at all [ours].
+
+A changed background reads as a changed rhythm. Flattening the background’s exponent from 2.0 to 1.7, with the alpha peak untouched, moved band power at 8–12 Hz by −0.96 dB and relative power there by +2.11 dB. A plain flank rule, the peak band against a line through its neighbours, moved by +0.02 dB, as little as a fitted model of the background (−0.07 dB) [ours]. And one spectrum never settles: each frequency of a periodogram scatters by 5.57 dB however long the record. Averaging over segments (Welch), over tapers (multitaper) or over neighbouring frequencies buys a steadier estimate at the price of resolution; at the same steadiness multitaper kept two peaks 4 Hz apart visible in 94 % of records, Welch in 71 %, a smoothed periodogram in 36 % [ours].
+
+The simple rivals stand beside every conclusion: band power (the counted rule), relative band power, the peak-width rule (“bursts make wider peaks”), the event rule, the flank rule, recording longer, zero padding, the smoothed periodogram, the trial-shuffled level of coherence, its imaginary part, and, always on screen, the raw single trials. Where a simple rival wins or ties, the page says so.
+
+1. Bursts or a hum: the question on one electrode
+
+Start with the object. An electrode sits in cortex and records the field, the slow part of the voltage that summed synaptic currents make (Spike Trains, Local Field Potentials & Neural Population Activity explains where it comes from). Here are five single trials of one second, and what happens when their power at 20 Hz is averaged over trials.
+
+a brief 20 Hz event in one trial
+the electrode (the recording choice)
+
+On the left, the electrode among the cells, drawn as a schematic, not to scale. On the right, each trial has one or two brief events, marked by an amber bar, each at a different moment. Below, their power averaged across trials: because power is never negative, the events pile up into a band that seems to last the whole second, although no single trial holds a rhythm for that long. Every tool on this page is judged by one question: can it tell the top of this drawing from the bottom?
+
+2. The runner’s shoe pod
+
+The same question in an everyday trace. A club runner clips a small motion sensor to one shoe; it stores the shoe’s up-and-down acceleration, in m/s², many times a second. The coach downloads a session and asks: did she hold her stride rate the whole time, or only in bursts?
+
+Three sessions, top to bottom: a steady run; a run whose stride force waxes and wanes, on uneven ground; and interval sprints with walking between. Their spectra, at the bottom, can be the same, with the stride band at about 1.4 strides per second. The world has five more pieces, one for each section to come. The coach averages laps to steady a spectrum (section 5). She reads one stretch through several gentle weightings (section 5 again). The shoe also fidgets — kerbs, shuffles at a crossing — with more slow movement than fast: a background that is not a rhythm (section 8). Two pods on the two shoes of one runner agree perfectly at zero delay, although neither shoe drives the other (section 10). And a short reading window catches the start of a sprint but cannot tell two close stride rates apart, while a long window can and smears the start (section 6). Where the world stops: a field potential has no runner and no intended rate; many sources add and partly cancel. All numbers in the world are invented.
+
+3. From samples to µV² per hertz
+
+Complex Numbers, Fourier & Laplace Transforms, section 8, derives every step of a density from a finite record; here is the path in one drawing, in the units of a field recording.
+
+Read it top to bottom. The samples x[ℓ] in µV, taken f
+s
+	​
+
+ times a second as Sampling, Aliasing and Quantization in Neural Recordings describes, are multiplied by a window w[ℓ] (drawn blue: it is a choice). The discrete Fourier transform turns them into coefficients X(f). Their squared size, divided by f
+s
+	​
+
+∑w
+2
+, is a density in µV² per hertz; doubling every frequency except 0 Hz and half the rate folds the negative frequencies onto the positive side:
+
+X
+w
+	​
+
+(f)
+S
+^
+x
+	​
+
+(f)
+	​
+
+=
+ℓ
+∑
+	​
+
+w[ℓ]x[ℓ]e
+−i2πfℓ/f
+s
+	​
+
+,
+=
+f
+s
+	​
+
+∑
+ℓ
+	​
+
+w[ℓ]
+2
+c(f)∣X
+w
+	​
+
+(f)∣
+2
+	​
+
+	​
+
+
+Here c(f) is 2 between 0 Hz and half the rate f
+N
+	​
+
+, and 1 at those two ends. The hat says it is an estimate of the true density S
+x
+	​
+
+(f). The side branch is for a single steady tone, where the meaningful number is its amplitude in µV: divide ∣X∣ by the sum of the weights, not of their squares, and double. The two denominators answer different questions, and a plotted “spectrum” without its scaling says neither.
+
+rectangular: narrow lobe, high slow side lobes (leakage)
+Hann: wider lobe, side lobes falling fast
+
+The window decides how a single tone spreads. On the left are the weights; on the right, the spread of one tone over neighbouring frequencies, in dB. The rectangular window (orange) has the narrowest centre and side lobes that fall slowly: power leaks far away. Hann (blue) has a wider centre and side lobes that fall fast. On a spectrum that falls steeply, leakage from the strong low frequencies can bury everything above them, as section 5 measures.
+
+measured points
+display points added by padding
+
+The top two rows answer a common question. Padding the record with zeros to four times its length (top) adds display points between the measured ones: the same transform drawn on a finer grid, nothing more measured. Recording four times longer (second row) gives four times as many measured points, each one fresh, and — the surprise of the next section — each as scattered as before.
+
+4. One spectrum does not settle
+
+Look at the bottom of the last drawing. For a stationary rhythm made of many small independent pieces, one bin’s coefficient over many records scatters as a round cloud in the complex plane (bottom left). Its squared size, the power, then follows an exponential distribution around the true density; on a log scale (bottom right), 10log
+10
+	​
+
+(
+S
+^
+x
+	​
+
+/S
+x
+	​
+
+) has a mean of −2.51 dB and a standard deviation of 5.57 dB:
+
+mean
+SD
+	​
+
+=−γ
+ln10
+10
+	​
+
+=−2.51 dB,
+=
+6
+	​
+
+π
+	​
+
+ln10
+10
+	​
+
+=5.57 dB
+	​
+
+
+Here γ is Euler’s constant, 0.5772. The bias is a property of the log scale: the power estimate itself is unbiased, but the average of its logarithm sits 2.51 dB low. Neither number depends on the record’s length. The conditions: a Gaussian, stationary signal, a frequency away from 0 Hz and half the rate (there the spread is larger), and a window narrow against how fast the density changes. In our simulated world, a periodogram scattered by 5.60 dB with 4 s records and 5.46 dB with 16 s records, with mean errors of −2.48 and −2.49 dB [ours]. Recording longer narrowed the bins and did nothing for their scatter; zero padding did nothing at all (5.58 dB). To steady a spectrum, something has to be averaged.
+
+5. Averaging three ways: segments, tapers, neighbours
+
+There are three common things to average, and each pays in resolution. The first is Welch’s method.
+
+The record (top) is cut into segments that overlap by half, each weighted by a Hann window (blue humps). Each segment gives its own scattered spectrum (grey); their average (amber) scatters less. The price is in the bottom-right label: a segment of length Δt resolves only 1/Δt hertz, not 1/T
+rec
+	​
+
+. Averaging N
+avg
+	​
+
+ independent exponential estimates would shrink the log spread to 
+ln10
+10
+	​
+
+ψ
+′
+(N
+avg
+	​
+
+)
+	​
+
+, with ψ
+′
+ the trigamma function: 2.73, 2.04, 1.70 and 1.14 dB for 3, 5, 7 and 15 of them, with biases −0.76, −0.45, −0.32 and −0.15 dB [ours, arithmetic]. Overlapping segments are not independent, so Welch gains a little less than its count suggests.
+
+The second is multitaper. Instead of cutting the record, weight the whole record several times, each time differently.
+
+k = 0: 100.000 % inside
+k = 1: 99.999 % inside
+k = 2: 99.972 % inside
+k = 3: 99.492 % inside
+k = 4: 94.618 % inside
+
+The top shows the first five Slepian tapers (discrete prolate spheroidal sequences) over one record. They are orthogonal: each picks out a different part of the record’s variation. Below, each taper’s spectral window: all five keep almost all their power inside a band of width 2W
+hb
+	​
+
+, the shaded box, where W
+hb
+	​
+
+ is the half-bandwidth in hertz. The key lists how much of each taper’s power stays inside. Software names the band by NW=T
+rec
+	​
+
+W
+hb
+	​
+
+, and about 2NW−1 tapers fit. Their spectra are nearly independent estimates of the same band, so their average has 2(2NW−1) degrees of freedom, and its resolution is 2W
+hb
+	​
+
+ [source: nitime documentation, for the degrees of freedom; scipy documentation, for NW]. The condition: the true density is nearly flat across 2W
+hb
+	​
+
+; otherwise the estimate is the density smoothed over that band.
+
+The third is the plainest: take one Hann periodogram and average each frequency with its neighbours, m on each side. That is the smoothed periodogram, our simple rival to the other two. The three at about the same spread look like this:
+
+multitaper NW 4
+Welch, 1 s segments
+Hann periodogram smoothed over 9 bins
+two peaks 4 Hz apart
+
+Each curve is how the estimator spreads one frequency. At the same spread, the multitaper window (amber) is flattest across its band and falls most steeply at its edges; Welch with 1 s segments (blue dashes) is rounder; the smoothed periodogram (grey dots) has a flat top but soft shoulders. Two peaks 4 Hz apart (orange triangles) are told apart if the window lets the dip between them show.
+
+Lab B shows what that means in a world whose true density is known: a background plus two narrow peaks at 18 and 22 Hz [choice]. Pick an estimator and watch eight records of the same world.
+
+the true density (dB)
+eight estimates
+Estimator
+periodogram
+periodogram, 16 s
+Welch 2 s
+Welch 1 s
+Welch 0.5 s
+multitaper NW 2
+multitaper NW 4
+multitaper NW 8
+smoothed m 2
+smoothed m 4
+smoothed m 8
+
+Over 1,000 records of 4 s (200 in each of five worlds): spread 5.60 dB, the two peaks seen as two in 100 % of records, mean error 2–100 Hz −2.48 dB.
+
+With the plain periodogram the eight estimates scatter widely around the amber truth; with Welch at 0.5 s they hug a smooth curve that has merged the two peaks into one. Try the 16 s periodogram: a finer grid, the same scatter. Over five worlds of 200 records each:
+
+One 4 s record, many estimators, against the exact density (five worlds of 200 records of 4 s; the 16 s row: 30 records of 16 s per world, 150 in all; [ours])
+
+estimator
+periodogram, rectangular window
+spread at 50–70 Hz, dB
+5.58
+mean error 2–100 Hz, dB
+−1.89
+two peaks seen (share)
+1.00
+estimator
+periodogram, Hann window
+spread at 50–70 Hz, dB
+5.60
+mean error 2–100 Hz, dB
+−2.48
+two peaks seen (share)
+1.00
+estimator
+the same, record 4 × longer
+spread at 50–70 Hz, dB
+5.46
+mean error 2–100 Hz, dB
+−2.49
+two peaks seen (share)
+1.00
+estimator
+the same, padded to 4 × the length
+spread at 50–70 Hz, dB
+5.58
+mean error 2–100 Hz, dB
+−2.48
+two peaks seen (share)
+1.00
+estimator
+Welch, 2 s segments
+spread at 50–70 Hz, dB
+2.78
+mean error 2–100 Hz, dB
+−0.75
+two peaks seen (share)
+0.99
+estimator
+Welch, 1 s segments
+spread at 50–70 Hz, dB
+1.76
+mean error 2–100 Hz, dB
+−0.26
+two peaks seen (share)
+0.90
+estimator
+Welch, 0.5 s segments
+spread at 50–70 Hz, dB
+1.19
+mean error 2–100 Hz, dB
+0.00
+two peaks seen (share)
+0.20
+estimator
+multitaper NW 2 (3 tapers)
+spread at 50–70 Hz, dB
+2.75
+mean error 2–100 Hz, dB
+−0.65
+two peaks seen (share)
+1.00
+estimator
+multitaper NW 3 (5 tapers)
+spread at 50–70 Hz, dB
+2.07
+mean error 2–100 Hz, dB
+−0.31
+two peaks seen (share)
+0.99
+estimator
+multitaper NW 4 (7 tapers)
+spread at 50–70 Hz, dB
+1.73
+mean error 2–100 Hz, dB
+−0.14
+two peaks seen (share)
+0.98
+estimator
+multitaper NW 6 (11 tapers)
+spread at 50–70 Hz, dB
+1.37
+mean error 2–100 Hz, dB
++0.04
+two peaks seen (share)
+0.87
+estimator
+multitaper NW 8 (15 tapers)
+spread at 50–70 Hz, dB
+1.17
+mean error 2–100 Hz, dB
++0.17
+two peaks seen (share)
+0.23
+
+12 of 15 rows shown. Show all
+
+multitaper (NW 2, 3, 4, 6, 8)
+Welch (2, 1, 0.5 s segments)
+smoothed periodogram (m 1 to 8)
+up: two peaks 4 Hz apart seen as two (share of records)
+
+Each family’s dial trades spread for resolution: move left (steadier) and the share of records in which the two peaks stay apart falls. At the same spread of 1.6 dB, read along the dashed line, multitaper kept the two peaks apart in 94 % of records, Welch in 71 % (difference +0.24 [+0.21, +0.27], five worlds, settled) [ours]. The smoothed periodogram reached 36 %: worse than Welch — the plan had expected a tie within .05, and that line, E1-d, failed. The multitaper spreads matched the χ² arithmetic (within 10 % at NW 3 to 8): the tapers really are nearly independent.
+
+Leakage needs a steep spectrum to show. On a second background, falling as 1/f⁴ above its knee — Miller and colleagues report an exponent near 4 at high frequencies [source]. On that background we measured each estimator’s error at 200–400 Hz, far from the strong low frequencies, and compared it with what its own log bias predicts [ours]:
+
+Steep background, error at 200–400 Hz in dB: measured, and above each estimator's own expected log error ([ours])
+
+estimator
+periodogram, rectangular
+error against the truth
++6.43
+above its expected log error
++8.93
+estimator
+periodogram, Hann
+error against the truth
+−2.50
+above its expected log error
++0.01
+estimator
+Welch, 1 s segments
+error against the truth
+−0.32
+above its expected log error
+0.00
+estimator
+multitaper NW 4, all 7 tapers
+error against the truth
++3.14
+above its expected log error
++3.45
+estimator
+multitaper NW 4, the 6 tapers concentrated at least 99 %
+error against the truth
++0.50
+above its expected log error
++0.88
+
+The rectangular window read +8.9 dB above its expected error: power from the low frequencies leaking through its slow side lobes. Hann and Welch read what their log bias predicts. Multitaper with all seven tapers read +3.5 dB high, and keeping only the 6 best-concentrated tapers brought that to +0.9 dB. Our explanation, not separately tested: Slepian tapers do not reach zero at the ends of the record, so their far side lobes fall at only 6 dB per octave, while this background falls at 12; the least concentrated tapers leak most. MNE’s multitaper, by default, keeps only tapers “with more than 90% spectral concentration” [source: MNE documentation].
+
+6. Windows that slide: spectrograms and wavelets
+
+Everything so far averages over the whole record, and so hides when. To see time, slide a short window along the record and take a spectrum at each position, as Audio Sampling, Spectrograms & Speech Data Pipelines does for sound (its sections 5 to 7 build a spectrogram step by step). Each reading covers a patch of the time-frequency plane:
+
+A short window (left) gives tall thin tiles: sharp in time, blurred in frequency. A long window (middle) gives short wide tiles. Wavelets with a fixed number of cycles (right) change the tile with frequency: short in time at high frequencies, long at low ones. The tiles have about the same area in every panel, because no window can be narrow in both.
+
+The wavelet most used for field potentials is the Morlet wavelet: a carrier at frequency f under a Gaussian envelope (top). Its width is set by the number of cycles n
+cyc
+	​
+
+:
+
+ψ(t)
+σ
+wav
+	​
+
+FWHM
+	​
+
+=e
+−t
+2
+/2σ
+wav
+2
+	​
+
+e
+i2πft
+,
+=
+2πf
+n
+cyc
+	​
+
+	​
+
+,
+=2
+2ln2
+	​
+
+σ
+wav
+	​
+
+	​
+
+
+[source: MNE documentation of its morlet function]. At 20 Hz with 7 cycles, σ
+wav
+	​
+
+ is 55.7 ms and the full width at half maximum 131 ms [ours, arithmetic]: a burst of 150 ms is about one wavelet long. The wavelet’s spectrum is a Gaussian of standard deviation f/n
+cyc
+	​
+
+, 2.86 Hz here. For power, both widths shrink by √2 and their product is 1/(4π), the smallest any window can reach. Slid along the trace (bottom), the wavelet gives one complex number at each moment: drawn as an arrow, its length is the amplitude and its angle the phase. The condition: the frequency is well above the wavelet’s own spread, so that the negative-frequency side does not matter.
+
+At the ends of a record the wavelet hangs over samples that do not exist, and the longer the wavelet, the further in that reaches. Torrence and Compo call the region where edge effects matter the cone of influence and define it so that the power of an edge discontinuity drops by a factor of e⁻² outside it [source: Torrence & Compo 1998]. On every map on this page the edges are cut off or shaded grey.
+
+7. Does a bright band mean a sustained rhythm?
+
+Back to the question of section 1, now with the tools. The experiment needs rhythms with the same band power and different structure in time. Here is the generator.
+
+the drive (impulses or noise)
+the output, and the shape’s spectrum
+the steady rhythm (not drawn) is matched in band power only
+
+One burst shape (left): a 20 Hz carrier under a Gaussian envelope 150 ms wide [choice]. That width sits inside the 145–167 ms average durations Shin and colleagues report [source]. Drive A is a few impulses at random times, at R
+b
+	​
+
+ per second: each one starts a burst. Drive B is continuous noise of the same strength. Both drives pass through the same shape. Campbell’s rule, from Signals and Systems for Neuroengineering, gives the expected density of the result in both cases:
+
+bursts:S
+x
+	​
+
+(f)
+noise drive:S
+x
+	​
+
+(f)
+	​
+
+=R
+b
+	​
+
+E[s
+2
+]∣B(f)∣
+2
+,
+=σ
+drive
+2
+	​
+
+∣B(f)∣
+2
+	​
+
+
+with B(f) the shape’s transform. With equal drive strength the two are identical: no spectrum, however well estimated, can separate them. We call the result of drive B the Gaussian rhythm: always on, its size wandering. A third generator, the steady rhythm, has constant amplitude; it is matched to the other two in band power only, and its spectrum is a narrow line, not the bursts’ shape. Each rhythm sits on a background falling as 1/f², at a stated ratio of rhythm to background power in 15–29 Hz [choice].
+
+What differs is in time. These are the powers at 20 Hz over seven seconds, each divided by its own median, with a dashed line at 6 times the median. The steady rhythm (top) stays near its median. The Gaussian rhythm (middle) wanders and crosses the line now and then. The bursts (bottom) sit low and jump far above it. For any Gaussian rhythm, background included, the wavelet’s output at one frequency is a circular complex Gaussian number, so its power is exponential, and an exponential’s median is its mean times ln 2:
+
+P(power>6med)
+mean/med
+	​
+
+=e
+−6ln2
+=
+64
+1
+	​
+
+,
+=1/ln2=1.443
+	​
+
+
+This 1/64 law holds whatever the ratio of rhythm to background — but for the process’s true median. With the median taken from one session of 20 one-second trials, the share scatters: over 100 sessions of a Gaussian rhythm its standard deviation was 0.0103, 0.0107 and 0.0089 at the three ratios, around a mean of 0.0162, 0.0167 and 0.0151 [ours]. One session is never read against 1/64 alone; it is read against a reference distribution.
+
+power above 6 × its frequency's median
+below
+an "event": a local maximum above the line
+
+The published event rule works on the whole time-frequency map. Divide each pixel by its frequency’s median, outline pixels above 6 times it, and mark local maxima among them as events [source: Shin et al. 2017, who report it captured about 20 % of beta-band local maxima in their data]. Here it runs on a Gaussian rhythm, which contains no bursts — and marks events. That is no fault of the rule: a wandering rhythm does exceed 6 times its median now and then. It means an event count is informative only against the count the same rule gives on a burst-free rhythm with the same spectrum.
+
+the session’s statistic
+one copy’s statistic
+
+Such a reference can be made from the data itself. Transform each trial, keep the amplitudes, draw fresh phases at random, and transform back: the copy has the trial’s spectrum and no bursts — it is a Gaussian rhythm. Compute the statistic on the session and on 19 copies; if the session’s value is above all 19, call it bursty at the 5 % level. In our finals we made the reference from 500 simulated Gaussian sessions per ratio [ours]; on 40 sessions we checked that phase-scrambled copies give a threshold within 15 % of it: the largest of 19 copies had a median of 0.0413, against the reference threshold 0.0361 (14 % higher), and the two kinds of verdict agreed in 38 of 40 sessions [ours].
+
+Lab A puts the three views side by side — the raw trace, its spectrum, its time-frequency map — for one simulated 10-second trace. Change the burst duration from 100 ms to a steady rhythm: the band power and the spectrum hardly change, the map and the share above 6 times the median do. Then shorten the wavelet to 3 cycles and lengthen it to 15: with 3 cycles each burst becomes a tall bar, sharp in time but spread over many frequencies; with 15 cycles each blob is narrow in frequency and stretched in time, wider than the burst itself. The background buttons change how much of the map stands above the background, and the band-power reading with it.
+
+power above 6 × its frequency's median
+below it, brighter = more
+Burst duration
+100 ms
+150 ms
+300 ms
+600 ms
+1.2 s
+steady
+Wavelet cycles
+7
+Background
+weak
+equal
+strong
+
+Band power 15–29 Hz is 6.7 dB above the background’s alone: the burst duration hardly moves it, the background does. Over the 8.3 s inside the edges, power at 20 Hz is above 6 × its median 40.5 % of the time; a Gaussian rhythm would give about 1.6 %, with a wide scatter in one short trace. The event rule marks 8 events.
+
+One trace of 10 seconds is a small sample, and the share in the readout scatters as the reference distribution above warns. The finals used sessions of 20 trials, 100 sessions per cell, rates of 1 to 32 bursts per second, and three ratios of rhythm to background: 4 (the rhythm four times the background in 15–29 Hz), 1 and 0.25 [choice].
+
+rhythm 4 × the background
+equal
+a quarter
+band power and peak width (all ratios)
+5 %: what a Gaussian rhythm gives
+
+Share of bursty sessions called bursty at the 5 % level (100 sessions each; 95 % Wilson intervals; [ours])
+
+bursts per second
+1
+share test, ratio 4
+1.00 [0.96, 1.00]
+share test, ratio 1
+1.00 [0.96, 1.00]
+share test, ratio 0.25
+0.66 [0.56, 0.75]
+event rule, ratio 1
+0.44
+band power, ratio 4 (either side)
+0.41
+peak width, ratio 4 (either side)
+0.09
+bursts per second
+2
+share test, ratio 4
+1.00 [0.96, 1.00]
+share test, ratio 1
+0.98 [0.93, 0.99]
+share test, ratio 0.25
+0.35 [0.26, 0.45]
+event rule, ratio 1
+0.61
+band power, ratio 4 (either side)
+0.30
+peak width, ratio 4 (either side)
+0.03
+bursts per second
+4
+share test, ratio 4
+0.96 [0.90, 0.98]
+share test, ratio 1
+0.76 [0.67, 0.83]
+share test, ratio 0.25
+0.15 [0.09, 0.23]
+event rule, ratio 1
+0.14
+band power, ratio 4 (either side)
+0.23
+peak width, ratio 4 (either side)
+0.03
+bursts per second
+8
+share test, ratio 4
+0.62 [0.52, 0.71]
+share test, ratio 1
+0.20 [0.13, 0.29]
+share test, ratio 0.25
+0.09 [0.05, 0.16]
+event rule, ratio 1
+0.09
+band power, ratio 4 (either side)
+0.14
+peak width, ratio 4 (either side)
+0.04
+bursts per second
+16
+share test, ratio 4
+0.32 [0.24, 0.42]
+share test, ratio 1
+0.09 [0.05, 0.16]
+share test, ratio 0.25
+0.09 [0.05, 0.16]
+event rule, ratio 1
+0.06
+band power, ratio 4 (either side)
+0.12
+peak width, ratio 4 (either side)
+0.03
+bursts per second
+32
+share test, ratio 4
+0.16 [0.10, 0.24]
+share test, ratio 1
+0.09 [0.05, 0.16]
+share test, ratio 0.25
+0.07 [0.03, 0.14]
+event rule, ratio 1
+0.04
+band power, ratio 4 (either side)
+0.06
+peak width, ratio 4 (either side)
+0.03
+
+At one or two bursts per second the share test found the bursts in at least 98 % of sessions when the rhythm was at least as strong as the background; with the rhythm a quarter of the background it found them in 66 % of sessions at one burst per second and 35 % at two. As the rate rises the bursts overlap and the sum becomes a Gaussian rhythm by the central limit theorem: at 32 per second the share test called 7 to 16 % of sessions bursty (line E2-d passed): falling toward the 5 % a Gaussian rhythm gives, but at ratio 4 still above it, 0.16 [0.10, 0.24]. The peak-width rule stayed near chance everywhere (at most 0.10; 0.10 [0.06, 0.17] in that cell), as Campbell’s rule says it must. The counted rule, band power, did not quite: its average is the same, but with one burst per second a session holds about 20 bursts, and how many it happens to hold makes its band power scatter 2.2 times as much from session to session as a Gaussian rhythm’s at ratio 4 (seen after the finals). A test of one session’s band power against Gaussian sessions therefore flagged up to 0.41 of sessions, in both directions — over all cells 150 flagged sessions were too low and 127 too high, 26 and 15 in the cell at 0.41 (counts seen after the final runs) — and line E2-a, which expected at most .10 for both rules, failed. Band power still cannot say which way a session differs, and so cannot say “bursty”; a scatter over many sessions could, but that is a test of the distribution in time again, by another road. The event rule, read against the same reference, found bursts less often than the share test at every cell shown here. The three rhythms with no bursts, read the same way:
+
+Rhythms without bursts: 100 sessions per row ([ours])
+
+rhythm and ratio
+Gaussian rhythm, ratio 4
+share above 6 × median, mean [95 % t]
+0.0162 [0.0141, 0.0182]
+its SD per session
+0.0103
+mean ÷ median
+1.438
+events per 1 s trial
+0.67
+peak width, Hz
+4.29
+rhythm and ratio
+Gaussian rhythm, ratio 1
+share above 6 × median, mean [95 % t]
+0.0167 [0.0146, 0.0188]
+its SD per session
+0.0107
+mean ÷ median
+1.442
+events per 1 s trial
+0.76
+peak width, Hz
+3.92
+rhythm and ratio
+Gaussian rhythm, ratio 0.25
+share above 6 × median, mean [95 % t]
+0.0151 [0.0133, 0.0168]
+its SD per session
+0.0089
+mean ÷ median
+1.437
+events per 1 s trial
+0.77
+peak width, Hz
+3.62
+rhythm and ratio
+steady rhythm, ratio 4
+share above 6 × median, mean [95 % t]
+0.0000 [0.0000, 0.0000]
+its SD per session
+0.0000
+mean ÷ median
+1.047
+events per 1 s trial
+0.32
+peak width, Hz
+1.57
+rhythm and ratio
+steady rhythm, ratio 1
+share above 6 × median, mean [95 % t]
+0.0000 [-0.0000, 0.0001]
+its SD per session
+0.0003
+mean ÷ median
+1.159
+events per 1 s trial
+0.54
+peak width, Hz
+1.68
+rhythm and ratio
+steady rhythm, ratio 0.25
+share above 6 × median, mean [95 % t]
+0.0081 [0.0065, 0.0096]
+its SD per session
+0.0078
+mean ÷ median
+1.358
+events per 1 s trial
+0.75
+peak width, Hz
+3.14
+
+The Gaussian rhythm sat on the 1/64 law (line E2-b passed) and its mean ÷ median on 1.443; the steady rhythm sat below both, as a rhythm of constant size must. The event rule found 0.67 to 0.77 events per trial in the Gaussian rhythm, against 1.79 in bursts at two per second and ratio 4: counted alone, these numbers say little. The steady rhythm’s peak is the narrowest (the line widened only by the one-second trial), the bursts’ is 4.36 Hz wide at ratio 4 — and the Gaussian rhythm, with the bursts’ own spectrum, is just as wide, so peak width cannot separate the two that matter.
+
+What an engineer does with this: before calling a band “bursty” or “sustained”, compute the share above 6 times the median (or the event count) and compare it with phase-scrambled copies of the same trials; say the burst rate and duration at which the answer would vanish; and never read burstiness from an averaged spectrogram or from band power.
+
+8. Rhythm or background?
+
+The second question of the opening. A spectrum on log-log axes is often close to a straight line plus bumps.
+
+line + bump, exponent 2.0
+the same bump, exponent 1.7
+the aperiodic line alone
+band boxes θ 4–8, α 8–12, β 13–30, γ 30–45 Hz
+
+The straight line is the aperiodic part, written S
+x
+	​
+
+∝f
+−χ
+ap
+	​
+
+ with exponent χ
+ap
+	​
+
+ and an offset; the bump at 10 Hz is the alpha peak. The dashed orange curve has the same bump on a flatter line, exponent 1.7 instead of 2.0, turned about 20 Hz. Every band box below 20 Hz loses power, every band above gains it — although no rhythm changed. In numbers, a change of the exponent by Δχ
+ap
+	​
+
+ changes the background at frequency f by −10Δχ
+ap
+	​
+
+log
+10
+	​
+
+(f/f
+piv
+	​
+
+) dB. Donoghue and colleagues make the general point in their abstract: standard analyses “can conflate periodic parameters” with aperiodic ones [source: Donoghue et al. 2020, abstract]. Whether the exponent itself reflects the balance of excitation and inhibition is a hypothesis we do not test here.
+
+the spectrum
+the background line (flank rule or fit)
+flanking bands 5–7 and 13–15 Hz (thick, at the bottom)
+6–14 Hz, left out of the fit
+arrow: the peak’s height above the line
+
+Two readings measure the peak above the background instead of the band’s total. The flank rule draws a straight line in log-log through the flanks, 5–7 and 13–15 Hz, and takes the average height of 8–12 Hz above it. The fitted line fits 2–45 Hz with 6–14 Hz left out and takes the largest height in 8–12 Hz above it [choice, both fixed before the runs]. Any change that is a straight line in log-log — an offset or a turn — cancels in both. A full published method, specparam (formerly FOOOF), fits the aperiodic part and Gaussian peaks together, with defaults such as a peak threshold of 2 standard deviations and peak widths between 0.5 and 12 Hz [source: FOOOF documentation]. Our fitted line is a reduced form of its first step [choice].
+
+Lab C uses the exact spectrum, no noise. Move the exponent, the offset and the peak height, and watch the five readings.
+
+now
+start: exponent 2.0, offset 0, peak 0.5
+bars: change from the start (±4 dB shown), orange beyond 0.5 dB
+Aperiodic exponent
+2.00
+Offset (dB)
+0
+Peak height (log10)
+0.50
+
+band power, α 0.00 dB; relative power, α 0.00 dB; relative power, 30–45 Hz 0.00 dB; flank rule, α 0.00 dB; fitted line, α 0.00 dB. The fitted exponent reads 2.00.
+
+Turn the exponent down to 1.6: band power at 8–12 Hz falls, relative power rises — opposite signs for one change — and the flank rule and the fitted line barely move. Raise the offset: band power follows, relative power and the two peak readings do not. Only the peak slider moves all of them. With noise, over five worlds of 50 sessions per condition:
+
+exponent 2.0 → 1.7
+offset +3 dB
+peak +3 dB
+
+Change each reading reports, in dB, mean [95 % t over five worlds] ([ours])
+
+reading
+band power, 8–12 Hz
+exponent 2.0 → 1.7
+−0.96 [−1.03, −0.89]
+offset +3 dB
++3.00 [+2.92, +3.08]
+peak +3 dB at its centre
++2.20 [+2.11, +2.28]
+exponent 1.7 and peak +3 dB
++1.22 [+1.14, +1.29]
+reading
+relative power, 8–12 Hz
+exponent 2.0 → 1.7
++2.11 [+2.00, +2.23]
+offset +3 dB
+−0.03 [−0.13, +0.07]
+peak +3 dB at its centre
++1.97 [+1.84, +2.10]
+exponent 1.7 and peak +3 dB
++4.00 [+3.87, +4.12]
+reading
+relative power, 30–45 Hz
+exponent 2.0 → 1.7
++3.86 [+3.76, +3.96]
+offset +3 dB
+−0.02 [−0.13, +0.08]
+peak +3 dB at its centre
+−0.22 [−0.33, −0.10]
+exponent 1.7 and peak +3 dB
++3.54 [+3.45, +3.64]
+reading
+flank rule, 8–12 Hz
+exponent 2.0 → 1.7
++0.02 [−0.05, +0.10]
+offset +3 dB
++0.07 [+0.04, +0.10]
+peak +3 dB at its centre
++1.97 [+1.88, +2.05]
+exponent 1.7 and peak +3 dB
++1.91 [+1.80, +2.01]
+reading
+fitted line, 8–12 Hz
+exponent 2.0 → 1.7
+−0.07 [−0.12, −0.02]
+offset +3 dB
+−0.04 [−0.19, +0.12]
+peak +3 dB at its centre
++2.78 [+2.66, +2.90]
+exponent 1.7 and peak +3 dB
++2.76 [+2.72, +2.80]
+
+Under the exponent change band power moved by −0.96 dB, relative alpha by +2.11 and relative 30–45 Hz power by +3.86: three “findings”, none of them a rhythm. The flank rule (+0.02 [−0.05, +0.10]) and the fitted line (−0.07 [−0.12, −0.02]) stayed near zero (line E3-a passed). Under a real 3 dB change of the peak the fitted line read +2.78 dB and the flank rule +1.97: the flank rule averages over the whole band and under-reads the peak’s centre, but it is not fooled by the background, and it needs no fitting. For a wide peak, 3 Hz SD, the flank rule read +1.44 against the fit’s +2.70: its flanks then sit inside the peak (as expected beforehand). The engineer’s rule: no claim about a band before the background is taken out, at least by the flank rule.
+
+9. Spikes in the field band
+
+Spike Trains, Local Field Potentials & Neural Population Activity left one question here: what spikes do to the high end of the field band. A spike is brief, so its spectrum is broad.
+
+field band from 20 Hz; top: the spike’s spectrum from 1 Hz to 5 kHz (log)
+no firing
+five cells at 40 Hz: a broad rise
+a 50 Hz rhythm added (10 Hz firing): a peak
+
+Top left, a cell beside the electrode (a schematic). Its spike, in the shape of Neurons, Synapses & Neural Signaling (copied unchanged, trough-to-peak 0.565 ms), has a spectrum that reaches kilohertz (top right). A low-pass filter at 300 Hz, which makes the field band, keeps the part to the left of the blue dashed line at 300 Hz, including a tail in 80–200 Hz. Below are field-band densities from our simulation: no firing (grey); five nearby cells each firing at 40 Hz (amber), a broad rise over the high frequencies with no peak; and a 50 Hz rhythm added with the cells at 10 Hz (orange dashes), a narrow peak. Over five worlds, 80–200 Hz power rose 2.2 to 3.9 times from no firing to 40 Hz, in proportion to the rate (R² at least 0.998), while 4–30 Hz moved by at most 0.22 % [ours]. One line, E5-c, failed: we had asked that no point of the rise stand more than 1.5 times above a smooth curve fitted to it, and the largest point stood 4.79 times above. Seen after the finals: the largest departures sit at the low end of 60–250 Hz, where the field is many times larger than the spikes’ share and the difference of two estimated densities is mostly their scatter; the 50 Hz rhythm, by contrast, raised its band 19.8 to 29.1 times.
+
+In two monkeys’ primary visual cortex, with static gratings of six sizes, Ray and Maunsell found the same distinction in real recordings: a gamma rhythm at 30–80 Hz appeared as a bump about 20 Hz wide that grew with the grating’s size, while power above about 100 Hz was broadband, “remained tightly correlated with spiking activity” and fell as the grating grew [source: Ray & Maunsell 2011]. They also found that sites with almost no isolated spikes still showed the high-frequency change, and conclude it reflects a larger pool of nearby neurons, not only the cells one could isolate. A broad high-frequency rise is evidence about spiking, not about a rhythm.
+
+10. Phase, and coherence, cautiously
+
+A wavelet or a band-pass filter gives an amplitude and a phase at every moment. Before reading a phase, see what a filter does to noise.
+
+White noise goes in (top). An 8–12 Hz band-pass filter (blue box) lets out a trace that looks like an alpha rhythm, with a smoothly wandering envelope (dashed) and a phase at every moment, drawn as the rotating arrow on the right. Nothing in the input was rhythmic. Its envelope follows the same law as the Gaussian rhythm of section 7: in a long simulated record of filtered pink noise, the share of time above 6 times the median power was 0.0146 and mean ÷ median 1.412 [ours]. A phase always exists after filtering; it means something only where there is a rhythm, which section 7’s test can check. For timing, the filter must not shift the phase: run it forward and backward, as Signals and Systems for Neuroengineering shows in its section 6.
+
+one trial’s arrow
+their average: its length is the coherence
+arrows of one source seen twice
+
+Coherence asks whether two channels keep a consistent phase relation across trials. For each trial, the cross-spectrum X
+tr
+	​
+
+Y
+tr
+∗
+	​
+
+ at one frequency is an arrow (blue); the coherency C is their average, normalised by the power, and the coherence ∣C∣ is its length:
+
+C
+E∣C∣
+2
+	​
+
+=
+∑
+tr
+	​
+
+∣X
+tr
+	​
+
+∣
+2
+∑
+tr
+	​
+
+∣Y
+tr
+	​
+
+∣
+2
+	​
+
+∑
+tr
+	​
+
+X
+tr
+	​
+
+Y
+tr
+∗
+	​
+
+	​
+
+,
+=1/N
+tr
+	​
+
+ (independent)
+	​
+
+
+Aligned arrows (first panel) give a long average. Random arrows mostly cancel (second) — but not completely: with five trials (third) the average is clearly longer than zero. That is the bias with few trials, and its size is exact for independent Gaussian signals. Bastos and Schoffelen list it first among the pitfalls, with field spread and common input [source: Bastos & Schoffelen 2016]. The fourth panel is field spread: one source seen by both electrodes at the same moment gives arrows along the real axis, at zero lag. The imaginary part of C ignores such arrows — and, as the same tutorial says, the price is “not being able to detect true interactions occurring at near zero-phase” [source]. Lab D lets you make coherence out of nothing.
+
+one trial's cross-spectrum (direction)
+their normalised average: coherency
+circle: the trial-shuffled level
+Trials
+10
+Share of one source in both
+0.00
+Data
+draw 1
+draw 2
+draw 3
+
+Coherence 0.190 against a trial-shuffled level of 0.253: no more than unrelated trials give. The imaginary part is +0.120.
+
+With no shared source and five trials, coherence near 0.4 is common; with 200 trials it shrinks towards zero. The trial-shuffled level, coherence after pairing each trial of one channel with a different trial of the other, tracks that bias without any formula. Add a shared source: coherence rises, and the imaginary part stays near zero. Our simulations, 2,000 sets per case, 20 trials each unless stated:
+
+Coherence at 20 Hz, one Hann taper, 1 s trials (2,000 sets per case; [ours])
+
+case
+independent, 20 trials
+mean |C|
+0.198
+mean |C|²
+0.0496
+mean |Im C|
+0.1238
+angle of the mean C
++3.6°
+case
+coupled at zero lag
+mean |C|
+0.711
+mean |C|²
+0.5114
+mean |Im C|
+0.0898
+angle of the mean C
++0.1°
+case
+coupled, trials shuffled
+mean |C|
+0.205
+mean |C|²
+0.0524
+mean |Im C|
+0.1232
+angle of the mean C
+0.0°
+case
+one source mixed into both (a = 0.5)
+mean |C|
+0.637
+mean |C|²
+0.4159
+mean |Im C|
+0.0982
+angle of the mean C
+0.0°
+case
+coupled with a 5 ms lag
+mean |C|
+0.713
+mean |C|²
+0.5146
+mean |Im C|
+0.4126
+angle of the mean C
++35.9°
+
+For independent signals the mean of ∣C∣
+2
+ was 0.1997 with 5 trials, 0.1035 with 10 trials, 0.0511 with 20 trials, 0.0201 with 50 trials, 0.0102 with 100 trials, on 1/N
+tr
+	​
+
+ each time (line E4-a passed); shuffling the trials of a truly coupled pair gave 0.0524, the same level. One source in both electrodes gave a large coherence with a smaller imaginary part than independent signals (0.0982 against 0.1238); a 5 ms lag at 20 Hz turned the arrows by about 36° and lifted the imaginary part to 0.4126; a true coupling at zero lag left it at 0.0898, below the independent level — missed [ours]. Two simple rules follow: print the trial-shuffled level beside every coherence, and treat zero-lag coherence as possibly one source seen twice. Whether a consistent phase relation means one region drives another, or both follow a third, is the subject of Neural Oscillations & Attention in the Brain, which also treats phase-locking measures for spikes; a shared reference electrode is a cause of zero-lag coherence treated in Neural Recording Noise, Referencing, Grounding and Interference.
+
+11. The answer
+
+When a band is bright, is there a sustained rhythm, and when its power changes, did a rhythm change? The answer is a chain of decisions, drawn here and then given with its numbers.
+
+First the question: a peak’s frequency, a burst’s timing, burstiness, coupling. Then what must be resolved: two rhythms how many hertz apart, events how many milliseconds long. That fixes the window (1/Δt hertz of resolution), the multitaper half-bandwidth or the wavelet cycles, and the number of averages. Then a reference with the same spectrum or background: phase-scrambled copies for burstiness, the flank line for a peak, shuffled trials for coherence. Only then the claim, with its settings and the simple rival beside it.
+
+What each reading can and cannot tell, with the simple rival beside it (numbers from sections 4 to 10; [ours])
+
+question
+is the band bursty or sustained?
+reading that works here
+share above 6 × median against Gaussian copies: found bursts at 1–2 per second in 98 % of sessions or more (ratio 1 or 4)
+simple rival and how it did
+peak width: near chance (at most 0.10); band power: same average, only more scatter (up to 0.41 flagged, either side); event count alone: 0.67–0.77 events per trial with no bursts
+question
+did the rhythm change, or the background?
+reading that works here
+fitted line: −0.07 dB under an exponent change, +2.78 for a 3 dB peak
+simple rival and how it did
+flank rule: +0.02 and +1.97 dB — as safe, less exact; band power −0.96, relative +2.11 dB under the exponent change
+question
+how steady is one spectrum?
+reading that works here
+average: multitaper kept close peaks apart in 94 % at 1.6 dB spread
+simple rival and how it did
+record longer, zero padding: still 5.57 dB; Welch 71 %, smoothed periodogram 36 %
+question
+is a broad 80–200 Hz rise a rhythm?
+reading that works here
+it scales with firing (R² at least 0.998); a rhythm raises a narrow band 19.8× or more (our smoothness line failed on estimation scatter)
+simple rival and how it did
+calling every high-band rise “gamma”: wrong for spikes
+question
+are two channels coupled?
+reading that works here
+coherence against its trial-shuffled level; imaginary part for zero-lag mixing
+simple rival and how it did
+raw coherence: mean |C|² 0.200 with 5 independent trials; imaginary part: misses true zero-lag coupling
+
+What cannot be read from a spectrum at all: whether power came from bursts or a wandering rhythm (only time can say), whether a bump is a rhythm or a background feature (only the background’s line can say), and whether coherent channels are wired together (only an experiment can say).
+
+12. Deeper: many pixels, many tests
+
+A time-frequency comparison between two conditions tests every pixel. The reminder is in Multiple Comparisons (Bonferroni, Holm-Bonferroni, Benjamini-Hochberg FDR); the idea added here is clusters.
+
+a pixel past the 5 % threshold
+one shuffle's largest cluster
+
+A map with no effect at all (top) still shows filled pixels past the 5 % level, and because neighbouring pixels are correlated they come in blobs. In 200 simulated data sets with no effect, each of 3,000 pixels, 0.051 of pixels passed the 5 % level, and 100 % of data sets had at least one such pixel [ours]. Bonferroni’s correction made a false call in 0.020 [0.008, 0.050] of data sets; a cluster test — sum the statistic in each blob, compare the largest with the largest found after shuffling the condition labels 500 times — in 0.035 [0.017, 0.070] (line E7-c passed). A cluster test controls the chance of any false call, but, as the MNE tutorial warns, once a cluster is significant “no further inference on the cluster (e.g., peak location) can be made” [source: MNE documentation]: it does not say where in the blob the effect is.
+
+Run it yourself
+
+Everything runs on one processor thread with Python, NumPy and SciPy. world.py holds the estimators, the wavelet and every simulated world; spikeshape.py is the spike shape of Neurons, Synapses & Neural Signaling, copied unchanged and checked; estimators.py is section 5, bursts.py section 7, aperiodic.py section 8, extras.py sections 9 and 10 and the Deeper part; judge.py reads every saved run and judges the lines written down before the finals. The README lists every file and command, and data-provenance.md says where each number comes from.
+
+python
+world.py
+Copy
+Download
+python
+spikeshape.py
+Copy
+Download
+python
+estimators.py
+Copy
+Download
+python
+bursts.py
+Copy
+Download
+python
+aperiodic.py
+Copy
+Download
+python
+extras.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+The finals took about 10 minutes of processor time. Of 29 lines, 26 passed; E1-d, E2-a, E5-c failed, as the sections say.
+
+text
+finals.txt
+Copy
+Download
+
+The library route is short. scipy.signal.periodogram, welch and windows.dpss give the same densities as the scratch functions; spectrogram is the sliding-window route; coherence averages Welch segments of one record rather than trials. MNE’s multitaper and Morlet functions do the same for many channels at once; they are not installed here, so they are named, not run.
+
+python
+library_route.py
+Copy
+Download
+text
+library_route.stdout.txt
+Copy
+Download
+What the first plan got wrong
+
+The first design printed two biases of the χ² arithmetic in its second decimal wrongly (−0.72 and −0.43 dB for 3 and 5 averages; they are −0.76 and −0.45) and read one session’s share against 1/64 directly; both were corrected before the finals, and the share is now always read against a reference distribution. A timing run on a seed that is not among the finals showed two lines worded too loosely, and they were made precise before any final seed was opened: the padding line now says “spread within 2 %”, and the zero-lag line says the imaginary part is “not above” the independent level, because a strong coupling makes it fall below. The plan expected the smoothed periodogram to tie Welch at the same spread; it did not, and the page says so.
+
+Practice
+
+The first six need paper and a calculator; the last two need the programs. Every answer was worked out by a program before it was printed.
+
+1. Two stride rates
+
+The coach wants to tell a runner’s 1.40 from 1.45 strides per second within one session. About how long must the record be, at least? And in a 300 s session, how many Slepian tapers fit a half-bandwidth of 0.025 Hz?
+
+Hint
+
+Resolution is about one over the record length. For tapers use NW=T
+rec
+	​
+
+W
+hb
+	​
+
+ and the count 2NW−1.
+
+Solution
+
+The rates differ by 0.05 per second, so the record must be at least 1 ÷ 0.05 = 20 s (longer in practice, since a window widens the peak). NW = 300 × 0.025 = 7.5, so 2 × 7.5 − 1 = 14 tapers.
+
+2. Amplitude or density
+
+A 2 s record taken 1,000 times a second is weighted by a periodic Hann window. At the 10 Hz bin the transform’s size is 3,000 µV. If a steady tone sits exactly there, what is its amplitude? If the record were noise instead, what would the one-sided density be at that bin? Which of the two numbers means something, and what would you need to know to say?
+
+Hint
+
+For a periodic Hann window of N points, the sum of the weights is N/2 and the sum of their squares 3N/8.
+
+Solution
+
+N = 2,000, so Σw = 1,000 and Σw² = 750. Amplitude: 2 × 3,000 ÷ 1,000 = 6 µV. Density: 2 × 3,000² ÷ (1,000 × 750) = 24 µV²/Hz. Which is meaningful depends on what is there: for a tone, the amplitude (its density grows with the record length); for noise, the density (its “amplitude” grows with the square root of the length). One bin of one record cannot say which; a second, longer record, or several records, can. And one noise density from one record scatters by 5.57 dB.
+
+3. A burst hidden in noise
+
+Make one session with world.burst_trial: 20 trials of bursts at 3 per second, ratio 0.5, from numpy.random.default_rng(3), and draw the copies from the same generator afterwards. Compute its time-frequency power with 3-cycle and with 12-cycle wavelets (change NCYC in a copy of the program), report the settings and each wavelet’s time and frequency width at 20 Hz, and decide whether the session is bursty with the share above 6 times the median against 19 phase-scrambled copies.
+
+Hint
+
+Use world.morlet_bank with your cycles, world.session_measures for the statistic and world.surrogate for the copies. The widths come from σ
+wav
+	​
+
+=n
+cyc
+	​
+
+/(2πf) and a spectral SD of f/n
+cyc
+	​
+
+.
+
+Solution
+
+At 20 Hz, 3 cycles give an envelope SD of 23.9 ms (FWHM 56 ms) and a spectral SD of 6.67 Hz; 12 cycles give 95.5 ms (FWHM 225 ms) and 1.67 Hz. With this seed (trials drawn first, then the copies from the same generator) the share above 6 times the median was 0.0228 with 3 cycles against a largest copy of 0.0283 — not shown bursty — and 0.0585 with 12 cycles against 0.0308 — bursty at the 5 % level. A likely reason, not tested: the short wavelet spreads each burst over the whole 15–29 Hz band, where the background competes, while the long one gathers a 150 ms burst’s power into a narrow band. The report names both settings and both verdicts; the averaged spectrum alone would not have decided anything.
+
+4. Alpha fell, gamma rose
+
+A study reports that after a drug, alpha power fell and 30–45 Hz power rose, and its spectra look flatter. Which two numbers would you compute first, and what result would show that no rhythm changed?
+
+Hint
+
+Section 8 has a reading that cancels any straight-line change in log-log.
+
+Solution
+
+The aperiodic exponent (the slope of a line fitted in log-log away from the peak) before and after, and the alpha peak above that line (the flank rule or a fitted line). If the exponent fell and the peak above the line stayed the same within its interval, the band changes are the background turning, not a rhythm changing: band power below the pivot falls and above it rises with no change of any peak.
+
+5. Coherence from eight trials
+
+A paper reports a coherence of 0.35 at 20 Hz between two electrodes, from 8 trials. Compare it with what independent signals give, and say what you would add before believing it.
+
+Hint
+
+The expected squared coherence of independent signals is 1/N
+tr
+	​
+
+; compare squared with squared.
+
+Solution
+
+For independent signals the expected ∣C∣
+2
+ is 1/8 = 0.125, so a typical |C| is about 0.35 (the square root, roughly): the reported value is what nothing at all gives. Add the trial-shuffled level, more trials (with 100 trials the independent level of |C|² is 0.01), the phase of C (zero lag suggests one source seen twice) and the reference scheme.
+
+6. Cycles for a fixed width
+
+You want wavelets with a temporal FWHM of 200 ms at 6 Hz and at 60 Hz. How many cycles does each need, and what is each one’s spectral SD? Which could tell 58 from 62 Hz?
+
+Hint
+
+FWHM=2
+2ln2
+	​
+
+σ
+wav
+	​
+
+ and σ
+wav
+	​
+
+=n
+cyc
+	​
+
+/(2πf).
+
+Solution
+
+The envelope SD is 0.2 ÷ 2.355 = 84.9 ms. At 6 Hz that takes 2π × 6 × 0.0849 = 3.2 cycles; at 60 Hz, 32 cycles. Both have the same spectral SD, 1 ÷ (2π × 0.0849) = 1.87 Hz, since the width in time is the same. At 60 Hz, 58 and 62 Hz are about two SDs apart: separable, but only just; the 6 Hz wavelet is irrelevant there.
+
+7. More tapers
+
+Using the functions of world.py and estimators.py, draw 100 records of 8 s (twice the length used on this page) from the shallow world with seed 43, and run only multitaper with NW 5, 10 and 16. Predict first how the spread and the two-peak share change, then measure them.
+
+Hint
+
+The spread should follow the χ² arithmetic for 2NW − 1 tapers; resolution is 2NW/T
+rec
+	​
+
+ hertz.
+
+Solution
+
+NW 5, 10 and 16 give 9, 19 and 31 tapers, so the predicted spreads are 1.49, 1.01 and 0.79 dB. Measured with seed 43: 1.48, 1.01 and 0.80 dB, and two-peak shares 1.00, 0.96 and 0.15. The resolution 2NW/T
+rec
+	​
+
+ is 1.25, 2.5 and 4 Hz on an 8 s record: at NW 16 the band is as wide as the 4 Hz gap, and the two peaks merge in most records.
+
+8. A large map
+
+A comparison tests a time-frequency map of 40 × 250 pixels at the 5 % level each. How many false pixels do you expect with no effect? Why is the chance of at least one not 1 − 0.95 to the power 10,000? What does a cluster test tell you, and what not?
+
+Hint
+
+The formula assumes independent pixels.
+
+Solution
+
+0.05 × 10,000 = 500 false pixels on average. The formula assumes independent tests; neighbouring pixels are correlated, so false pixels come in blobs and the chance of at least one is high but below that formula’s near-certainty. A cluster test controls the chance of any false cluster at 5 %; it says that the data contain an effect somewhere in a significant cluster, not where its peak is or how far it extends.
+
+Further learning
+Torrence and Compo (1998), A Practical Guide to Wavelet Analysis, Bulletin of the American Meteorological Society 79, 61–78, paos.colorado.edu. Wavelet power, the cone of influence and significance against a red-noise background, worked on climate series: the same steps as section 6 on another signal.
+Bastos and Schoffelen (2016), A Tutorial Review of Functional Connectivity Analysis Methods and Their Interpretational Pitfalls, Frontiers in Systems Neuroscience 9, 175. Coherence, its biases, field spread, common reference and common input, with simulations; read it with section 10.
+The FOOOF (specparam) documentation, fooof-tools.github.io: the full method behind section 8’s fitted line, with tutorials on its settings.
+Technical references
+
+Read on 27 December 2026.
+
+Shin, Law, Tsutsui, Moore and Jones (2017), The rate of transient beta frequency events predicts behavior across tasks and species, eLife 6, e29086; full text read through Europe PMC (PMC5683757), first part of the text. Read as text: events as local maxima of 15–29 Hz power above 6 times the median, capturing about 20 % of local maxima; mean durations 167, 145 and 153 ms and spans 8.6, 10.6 and 8.9 Hz (human detection, mouse detection, human attention); fewer than four events per prestimulus second in almost all trials; MEG at 600 Hz, mouse field potentials resampled to 1000 Hz; a 7-cycle Morlet wavelet in the caption of figure 1.
+Ray and Maunsell (2011), Different origins of gamma rhythm and high-gamma activity in macaque visual cortex, PLoS Biology 9, e1000610. Read as text: two rhesus macaques, primary visual cortex, a 96-electrode array, static gratings of six sizes; gamma 30–80 Hz as a band-limited bump about 20 Hz wide; high-gamma broadband and correlated with spiking; spike-locked broadband power above about 100 Hz.
+Miller, Sorensen, Ojemann and den Nijs (2009), Power-law scaling in the brain surface electric potential, PLoS Computational Biology 5, e1000609. Read as text: an exponent near 4 between 80 and 500 Hz in human recordings from the brain surface.
+Bastos and Schoffelen (2016), Frontiers in Systems Neuroscience 9, 175. Read as text: coherence and coherency, sample-size bias, field spread at zero lag, the imaginary part and its price, common reference, common input.
+Donoghue and colleagues (2020), Parameterizing neural power spectra into periodic and aperiodic components, Nature Neuroscience 23, 1655–1665. Abstract only (its full text was not served): standard approaches can conflate periodic and aperiodic parameters.
+Torrence and Compo (1998), Bulletin of the American Meteorological Society 79, 61–78. Read as text extracted from the authors’ PDF, page 67: the cone of influence and its e⁻² definition.
+MNE documentation: mne.time_frequency.morlet (sigma equal to n_cycles ÷ 2πf, and the FWHM), psd_array_multitaper (“more than 90% spectral concentration”), and the background statistics tutorial (cluster tests and their limits), mne.tools. SciPy documentation: welch, windows.dpss, docs.scipy.org. nitime documentation, multitaper example (twice as many degrees of freedom as tapers), nipy.org. FOOOF documentation (default settings, the knee form), fooof-tools.github.io.
+Readiness and next study
+
+You can now take a recording from samples to a density in µV² per hertz with its scaling stated; say why one periodogram scatters by 5.57 dB however long the record, and why padding adds nothing; choose between Welch, multitaper and a smoothed periodogram by the resolution and steadiness a question needs (at the same spread, multitaper kept close peaks apart most often here, and the smoothed periodogram fell behind Welch); pick wavelet cycles for a burst’s duration and keep away from the edges; test burstiness against phase-scrambled copies instead of reading it from band power, peak width or an event count alone — and say at which burst rate the question stops having an answer; separate a peak from its background before claiming a band changed (the flank rule is as safe as a fitted model and less exact); read a broad high-frequency rise as spiking; and read coherence against its trial-shuffled level and its imaginary part.
+
+Lessons that continue from here: Neural Oscillations & Attention in the Brain for what makes a rhythm and how phase and coupling claims are tested; State Estimation and System Identification for Neural Dynamics for model-based (autoregressive) spectra; Neural Information Measures and Communication Metrics for what a signal carries; Neural Recording Noise, Referencing, Grounding and Interference (planned) for where shared references and line noise come from; EEG, Event-Related Potentials and MEG Measurement (planned) for the field at the scalp; and Intracranial Recording: ECoG, Depth Electrodes and High-Density Probes (planned) for the electrodes behind these signals. Earlier: Sampling, Aliasing and Quantization in Neural Recordings, Complex Numbers, Fourier & Laplace Transforms, Signals and Systems for Neuroengineering, Spike Trains, Local Field Potentials & Neural Population Activity, Neurons, Synapses & Neural Signaling, Audio Sampling, Spectrograms & Speech Data Pipelines, Multiple Comparisons (planned), Hypothesis Testing & Confidence Intervals and Physical Units and Circuit Foundations for Neural Engineering.

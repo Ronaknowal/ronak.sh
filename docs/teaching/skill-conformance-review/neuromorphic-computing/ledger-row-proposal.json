@@ -1,0 +1,43 @@
+{
+  "topicId": "neuromorphic-computing",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neuromorphic-computing/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T16:07:39.798737+00:00",
+      "manuscript": "src/learn/data/topics/neuromorph.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuromorph-reading-flow/NmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuromorph.jsx": "76c37556006d536477d7a1f79c9fc2c9e196612f6b00e30fc97b7a584a17071d",
+        "src/learn/components/lesson-labs/neuromorph-reading-flow/NmShared.jsx": "b8ff4e7fc5ba6a36233259462f1eebcbeae98126c1506cd4b45f0dbad2a6fc5a",
+        "src/learn/components/lesson-labs/neuromorph-reading-flow/NmFigures.jsx": "1e3b84b2dd7bc8c881f7aa8ff9df57794a0c8ddafbb3907872d7f11d277c282d",
+        "src/learn/components/lesson-labs/neuromorph-reading-flow/NmLabs.jsx": "6025eef1359d6faab39afb84b472829f06bd4a756aff94dacc832db50c5c40ba",
+        "src/learn/components/lesson-labs/neuromorph-reading-flow/nm-reader.css": "240e5eacc94c2f6e55a6bcd288a971f38875f736f51cc9ac7c01e573d6f932e7",
+        "src/learn/data/neuromorph-model.js": "b5fbb3ab5e0b7bd070bf2c3f321db70b1a9a9edcd6221a617eed0de02257af93",
+        "src/learn/data/neuromorph-results.js": "ca9d8cc38f7ad2165f631e6efc942ad32ac2b3f2ccac88ef3c45a1abe095ba9e",
+        "public/learn-code/neuromorph/README.md": "3f0408a64eb2555dede42261c6739a47410dc846f3ed156aaa51842bb245a7de",
+        "public/learn-code/neuromorph/chiplib.py": "6828c5a60dc366df36fa6027d259e7b1cd828cf9291d18cf7bbfd89d992c9be6",
+        "public/learn-code/neuromorph/choose.py": "10a86313eb929e1a98ac9d5c37b1f78351af12017bf4a4a75a440814b5c22df7",
+        "public/learn-code/neuromorph/choose.stdout.txt": "9938c3086b196cc6d1baad86df2f298686393143ca94cd55c649d03687ecadd3",
+        "public/learn-code/neuromorph/data-provenance.md": "b6c865ccd10acf37d3b5f9d3a09dc5f896d5ebf6861ed8a4930ffb92fcc07dd2",
+        "public/learn-code/neuromorph/energy.py": "ba17cafddd35e79898685799cdf6d8790a79294a26b403851eb0e2efcfe5bdb9",
+        "public/learn-code/neuromorph/energy.stdout.txt": "67275598c682a5e6050c8f7f02e16f0c9016f3195c11a985360c6779fd382e69",
+        "public/learn-code/neuromorph/finals.py": "329a40392631dbdc0cdfdb21f8c07fe643944697effee41ed4d51e2e30cdb7df",
+        "public/learn-code/neuromorph/judge.py": "70488aa43f9a6a5bca1c8f70a1bea6df220d513595433deefec318ca355c2612",
+        "public/learn-code/neuromorph/judge.stdout.txt": "27c3d7270669d21d965630ceab82a06c73b8374996ff4f38a399f496a88fb15f",
+        "public/learn-code/neuromorph/plan.py": "4ff99aa9d16356ce0a78977d6839306a8ea8ef1e6ebd618314fc69415d78a40b",
+        "public/learn-code/neuromorph/practice_spread.py": "aa276680ddbede7ae7a89948c7074895b2aba0581cac376d3ea16cd77d5af10d",
+        "public/learn-code/neuromorph/practice_spread.stdout.txt": "d6c4c086a152bfaabd67ee68a53f006cc085dc9422cba4a5ccd15cac299de347",
+        "public/learn-code/neuromorph/rivals.py": "ff74690339d286f67c0b14d5377c7c0bed771183763eb93a62a683789daa8111",
+        "public/learn-code/neuromorph/settings.py": "0784a95c78876c19607844f8525ccb4e2451c8e026efc7210dbd80919b97fc27",
+        "public/learn-code/neuromorph/snnlib.py": "862cafe1aed4ee81f5d6d93dc784fb6e8dd9b3219062bf14c237b879e5d09aaa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

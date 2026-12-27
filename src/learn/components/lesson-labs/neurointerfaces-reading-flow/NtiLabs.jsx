@@ -24,7 +24,7 @@ export function SpectrumLab() {
   const e = electrodeOf({ radius, roughness, leakArea, share });
   const z1k = randles(1000, e), dl1k = abs(cpe(1000, e.zC, e.n));
   const fct = cornerOf(e), rdc = e.rS + e.rCt + e.rD;
-  const label = `Spectrum of a disc of radius ${Math.round(radius * 1e6)} micrometres, real area ${roughness} times the geometric area, leak times area ${Number(leakArea.toPrecision(2))} ohm square centimetres, diffusion part ${share.toFixed(2)} of the leak. Series resistance ${ohms(e.rS)}; at 1 kilohertz the magnitude is ${ohms(abs(z1k))} with phase ${phaseDeg(z1k).toFixed(0)} degrees; the leak's corner is at ${hertz(fct)}; the DC resistance is ${ohms(rdc)}.`;
+  const label = `Spectrum of a disc of radius ${Math.round(radius * 1e6)} micrometres, real area ${roughness} times the geometric area, leak times area ${Number(leakArea.toPrecision(2))} ohm square centimetres, diffusion part ${share.toFixed(2)} of the leak. Series resistance ${ohms(e.rS)}; at 1 kilohertz the magnitude is ${ohms(abs(z1k))} with phase ${phaseDeg(z1k).toFixed(0).replace('-', 'minus ')} degrees; the leak's corner is at ${hertz(fct)}; the DC resistance is ${ohms(rdc)}.`;
   return <FlowLab id="nti-spectrum-lab" label="The spectrum reader: which part does the 1 kHz number see?">
     <Bode e={e} fit label={label} />
     <Key items={BODE_KEY} />
@@ -35,8 +35,8 @@ export function SpectrumLab() {
       <FlowSlider name="Diffusion part ÷ leak" value={share} min={0} max={1} step={0.05} onChange={setShare} format={v => v.toFixed(2)} />
     </FlowControls>
     <FlowReadout>
-      Series resistance <strong>{ohms(e.rS)}</strong>; double layer at 1 kHz {ohms(dl1k)}. The 1 kHz reading is <strong>{ohms(abs(z1k))}</strong> at {phaseDeg(z1k).toFixed(0)}°, so at 1 kHz it sees mostly {e.rS > dl1k ? 'the salt water' : 'the double layer'}.
-      {' '}The leak’s corner is at {hertz(fct)}; the DC resistance is <strong>{ohms(rdc)}</strong>, {Number((rdc / abs(z1k)).toPrecision(3))} times the 1 kHz reading.
+      Series resistance <strong>{ohms(e.rS)}</strong>; double layer at 1 kHz {ohms(dl1k)}. The 1 kHz reading is <strong>{ohms(abs(z1k))}</strong> at {phaseDeg(z1k).toFixed(0).replace('-', '−')}°, so at 1 kHz it sees mostly {e.rS > dl1k ? 'the salt water' : 'the double layer'}.
+      {' '}The leak’s corner is at {hertz(fct)}; the DC resistance is <strong>{ohms(rdc)}</strong>, {rdc / abs(z1k) >= 1e4 ? sci(rdc / abs(z1k)) : Number((rdc / abs(z1k)).toPrecision(3))} times the 1 kHz reading.
       {' '}Fixed here: double layer 20 µF per cm² of real area read at 1 kHz, exponent 0.9, liquid 0.6 Ω·m, diffusion time 10 s.
     </FlowReadout>
   </FlowLab>;
@@ -62,7 +62,7 @@ export function RecordingLab() {
       <FlowSlider name="Input’s DC path" value={rin} min={0} max={1} step={0.02} onChange={setRin} format={u => ohms(fromLog(u, 1e6, 1e11))} />
     </FlowControls>
     <FlowReadout>
-      The input receives <strong>{(100 * s4).toFixed(1)} %</strong> of the 4 Hz wave and <strong>{(100 * s1k).toFixed(1)} %</strong> at 1 kHz, where the spikes live.
+      The input receives <strong>{(100 * s4).toFixed(1)} %</strong> of the 4 Hz wave and <strong>{(100 * s1k).toFixed(1)} %</strong> at 1 kHz, where the spikes live.
       {' '}Electrode at 4 Hz {ohms(abs(randles(4, e)))}, at 1 kHz {ohms(abs(randles(1000, e)))}.
       {' '}Fixed here: input capacitance 12 pF, smooth surface, diffusion part half the leak. A pure capacitance with no DC path would pass slow and fast alike; the DC path is what makes slow waves shrink.
     </FlowReadout>
@@ -94,7 +94,7 @@ export function PulseLab() {
           <T key="xl" x={right} y={bottom + 28} a="end" c={ink.muted}>time, 0 to 2 pulse widths</T>,
           <Tc key="el" x={x(60)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>current stops</Tc>,
         ];
-        [0, 1, vmax].forEach(u => { out.push(<L key={`y${u}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(u)], [left, y(u)]]} />); out.push(<T key={`yt${u}`} x={left - 5} y={y(u) + 3.5} a="end" c={ink.axis}>{u.toFixed(1)}</T>); });
+        (vmax <= 4 ? [0, 1, vmax] : [0, vmax / 2, vmax]).forEach(u => { out.push(<L key={`y${u}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(u)], [left, y(u)]]} />); out.push(<T key={`yt${u}`} x={left - 5} y={y(u) + 3.5} a="end" c={ink.axis}>{u.toFixed(1)}</T>); });
         return out;
       }}
     </Canvas>

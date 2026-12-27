@@ -68,7 +68,7 @@ const useScale = () => {
   return value => Math.round(value * s * 100) / 100;
 };
 
-const SUB = /_([A-Za-z]+)/g;
+const SUB = /_([A-Za-z0-9]+)/g;
 /** "G_D" -> G with a real subscript D, for SVG text (tspans) or HTML (sub). */
 export function subs(text, html = false) {
   if (typeof text !== 'string' || !text.includes('_')) return text;

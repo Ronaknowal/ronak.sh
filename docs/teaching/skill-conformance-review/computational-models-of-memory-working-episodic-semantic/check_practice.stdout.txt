@@ -1,0 +1,8 @@
+Practice 1: mean ping-window rate (Hz) of the first, second, third cued item and the uncued one; share of trials each is the largest; share each is above the uncued one
+  persistent rates   0.07   0.07  79.81   0.07  largest 0.00 0.00 1.00  above uncued 0.49 0.52 1.00
+  silent     rates   5.51  11.65  20.08   1.19  largest 0.10 0.30 0.59  above uncued 0.83 0.87 0.93
+Practice 2: lifetime 1.364 s; with the weaker cue 0.879 s
+Practice 4: code overlap at coding level 0.05, input overlap 0.7: 0.359
+Practice 5: by the scaling, a_code 0.01 stores 3.25 times as many patterns as 0.05
+Practice 6: old wrong before 0.000; focused (55 epochs) old 0.000 new 0.000; interleaved old 0.000 new 0.000
+  broken by focused: []

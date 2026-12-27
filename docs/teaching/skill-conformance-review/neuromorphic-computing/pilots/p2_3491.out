@@ -1,0 +1,8 @@
+float chip model 0.9085
+bits 8: SNN nearest w-only 0.9075 int 0.9055 | zero w-only 0.9100 int 0.9115 | twin nearest w-only 0.9105
+bits 6: SNN nearest w-only 0.9040 int 0.9110 | zero w-only 0.8940 int 0.8935 | twin nearest w-only 0.9090
+bits 5: SNN nearest w-only 0.9110 int 0.9045 | zero w-only 0.8355 int 0.8365 | twin nearest w-only 0.9060
+bits 4: SNN nearest w-only 0.8645 int 0.8505 | zero w-only 0.7845 int 0.7985 | twin nearest w-only 0.8910
+bits 3: SNN nearest w-only 0.9000 int 0.7275 | zero w-only 0.5125 int 0.5080 | twin nearest w-only 0.8150
+bits 2: SNN nearest w-only 0.5080 int 0.5080 | zero w-only 0.5080 int 0.5080 | twin nearest w-only 0.5080
+cpu_s 5.890625

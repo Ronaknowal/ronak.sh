@@ -2552,6 +2552,69 @@
       "completedOn": "2026-12-27",
       "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/firing-rate-models-and-recurrent-network-dynamics-e-i-balance-and-attractors/review.md"
+    },
+    "spectral-and-time-frequency-analysis-of-neural-signals": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/spectral-and-time-frequency-analysis-of-neural-signals/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/spectral-and-time-frequency-analysis-of-neural-signals/review.md"
+    },
+    "computational-models-of-memory-working-episodic-semantic": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/computational-models-of-memory-working-episodic-semantic/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/computational-models-of-memory-working-episodic-semantic/review.md"
+    },
+    "neuromorphic-computing": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neuromorphic-computing/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neuromorphic-computing/review.md"
+    },
+    "whole-brain-emulation-connectomics": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/whole-brain-emulation-connectomics/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/whole-brain-emulation-connectomics/review.md"
+    },
+    "neural-interface-materials-mechanics-and-foreign-body-response": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/neural-interface-materials-mechanics-and-foreign-body-response/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-interface-materials-mechanics-and-foreign-body-response/review.md"
+    },
+    "biologically-plausible-learning-rules-feedback-alignment-equilibrium-propagation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/biologically-plausible-learning-rules-feedback-alignment-equilibrium-propagation/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/biologically-plausible-learning-rules-feedback-alignment-equilibrium-propagation/review.md"
+    },
+    "predictive-coding-free-energy-principle": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/predictive-coding-free-energy-principle/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/predictive-coding-free-energy-principle/review.md"
+    },
+    "biopotential-amplifiers-analog-front-ends-and-adc-design": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/biopotential-amplifiers-analog-front-ends-and-adc-design/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/biopotential-amplifiers-analog-front-ends-and-adc-design/review.md"
+    },
+    "electrode-tissue-interfaces-impedance-and-electrochemistry": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/electrode-tissue-interfaces-impedance-and-electrochemistry/research.md",
+      "completedOn": "2026-12-27",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/electrode-tissue-interfaces-impedance-and-electrochemistry/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

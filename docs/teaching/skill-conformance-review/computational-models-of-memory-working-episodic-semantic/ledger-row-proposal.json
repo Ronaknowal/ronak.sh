@@ -1,0 +1,37 @@
+{
+  "topicId": "computational-models-of-memory-working-episodic-semantic",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/computational-models-of-memory-working-episodic-semantic/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T15:44:41.531669+00:00",
+      "manuscript": "src/learn/data/topics/memory-models.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/memory-models-reading-flow/MemDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/memory-models.jsx": "6b5fe20818077fe621c4a8fc2ac88ef80323fb7393c82cacee1eee087822a574",
+        "src/learn/components/lesson-labs/memory-models-reading-flow/MemShared.jsx": "a429b175fe92c0a68f7a025adaeb7d5f891ff4579bcbd34ed60bd488c3444feb",
+        "src/learn/components/lesson-labs/memory-models-reading-flow/MemDrawings.jsx": "706f187de488329369261e54c9d597963ebadc2244934370a3d9b3a758bb237d",
+        "src/learn/components/lesson-labs/memory-models-reading-flow/MemFigures.jsx": "0ce1a7cc21b5a89f2c4987886a793b8ccaa2df5464ee2f86c3b545456a6688e6",
+        "src/learn/components/lesson-labs/memory-models-reading-flow/MemLabs.jsx": "703f109fef3bcf11fad5145d3b606457ca7b067295721d32d01c6849f6a3904d",
+        "src/learn/components/lesson-labs/memory-models-reading-flow/mem-reader.css": "86e45efad549c22f685c2353acca41db44f922cfe38f01d5e3228b62e397916e",
+        "src/learn/data/memory-models-model.js": "74c7dcfb91780cc414d31a07ebfd6d022ebd4fc8ba5316b3c6a9de184cb8794b",
+        "src/learn/data/memory-models-results.js": "b51f4c47173e5a2eaeba6694c9580ca5a3a9b1e6b4358ce8edbea4a4e2da9011",
+        "public/learn-code/memory-models/README.md": "9bc4505cb8eb011bb783f0abf806c11ba40845e6b663cc562ee4d3dfbf961e4b",
+        "public/learn-code/memory-models/capacity.py": "c930e7dcf77b0fd3baa7c14f5631f7a4526eed9182c0561d7d9c557273286e53",
+        "public/learn-code/memory-models/data-provenance.md": "32c42f69af735bafe37c863b0269af78d3949511bf1e610ff1f49c06bb38ef54",
+        "public/learn-code/memory-models/episodic.py": "d0e49517bd7637317c853d5b0638918ed8b5cd60931dd0f42e011243fa048c19",
+        "public/learn-code/memory-models/finals.json": "24d0763d5d971e342ea2deec07c645aff64e0634bd1186a0cc358c0536f01c1b",
+        "public/learn-code/memory-models/judge.py": "e9fc37d7120a28ca48fa356ded26903430cb9e31abc4f676553d65b670b6be2d",
+        "public/learn-code/memory-models/judge.stdout.txt": "22e1f9bc3357b0ebda64b6c2dc6f42ed581a2b14401d53f3a1d0e16849e4986d",
+        "public/learn-code/memory-models/semantic.py": "197a9dbd1772a13fbcc05d4039c37172bd51d54794593e0aed4f3897be59e329",
+        "public/learn-code/memory-models/wm.py": "73902f851ebca5a84f3a108e747525a41a0513fbcaceda7373b9dd6099f5f6ce"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

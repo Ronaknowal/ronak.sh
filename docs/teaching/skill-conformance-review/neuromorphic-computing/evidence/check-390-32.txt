@@ -1,0 +1,18 @@
+390-32 root 32px
+programs still loading: 0
+opening state []
+nm-odin-lab: drawing 266 px; drawing bottom to last control 219 px; drawing top to end of controls 485 px; drawing top to end of result 981 px; window 844 px
+nm-layer-lab: drawing 295 px; drawing bottom to last control 324 px; drawing top to end of controls 619 px; drawing top to end of result 1541 px; window 844 px
+nm-precision-lab: drawing 337 px; drawing bottom to last control 171 px; drawing top to end of controls 507 px; drawing top to end of result 1003 px; window 844 px
+nm-learning-lab: drawing 295 px; drawing bottom to last control 155 px; drawing top to end of controls 450 px; drawing top to end of result 999 px; window 844 px
+nm-odin-lab-open | The chip draws 50.4 µW; divided by the rate, that is 79.9 pJ per synaptic operation, of which the operation itself is 8.43 pJ (11 % of the power), the clock 35 % and leakage 54 %. []
+nm-layer-lab-open | Events beat the dense pass below 43.9 % of inputs spiking. With no routing cost, event-driven and zero-skipping differ only by the zero-skipper’s checks: event-driven is cheaper here. The spiking-network lesson’s input layer (2 % spiking, 32 targets) would need 0.31 nJ event-driven against 6.76 nJ dense per step, plus 0.74 nJ of updates. []
+nm-precision-lab-open | At 4 bits the chip with six extra state bits averages 0.864 and the best chip arm per world 0.900, against 0.912 in floating point; the coincidence table, rounded the same way, averages 0.936. []
+nm-learning-lab-open | At 8 bits, each with its chosen step, the final worlds gave 0.907 rounding to the nearest and 0.907 stochastically (mean of ten worlds); off-chip training with the weights rounded to 8 bits gave 0.917. []
+lab states tried 187 new faults in them 0
+nm-odin-lab: drawing 266 px; drawing bottom to last control 219 px; drawing top to end of controls 485 px; drawing top to end of result 981 px; window 844 px
+nm-layer-lab: drawing 295 px; drawing bottom to last control 324 px; drawing top to end of controls 619 px; drawing top to end of result 1488 px; window 844 px
+nm-precision-lab: drawing 301 px; drawing bottom to last control 171 px; drawing top to end of controls 472 px; drawing top to end of result 968 px; window 844 px
+nm-learning-lab: drawing 295 px; drawing bottom to last control 155 px; drawing top to end of controls 450 px; drawing top to end of result 999 px; window 844 px
+controls outside the tab order: 0
+console errors 0 []

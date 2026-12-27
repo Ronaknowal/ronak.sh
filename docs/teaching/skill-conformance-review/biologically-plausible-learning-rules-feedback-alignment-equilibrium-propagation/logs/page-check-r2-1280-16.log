@@ -1,0 +1,18 @@
+1280-16 root 16px
+programs still loading: 0
+opening state []
+credit-synapse-lab: drawing 216 px; drawing bottom to last control 177 px; drawing top to end of controls 393 px; drawing top to end of result 455 px; window 844 px
+credit-alignment-lab: drawing 245 px; drawing bottom to last control 150 px; drawing top to end of controls 394 px; drawing top to end of result 458 px; window 844 px
+credit-settle-lab: drawing 245 px; drawing bottom to last control 95 px; drawing top to end of controls 340 px; drawing top to end of result 428 px; window 844 px
+credit-nudge-lab: drawing 245 px; drawing bottom to last control 186 px; drawing top to end of controls 431 px; drawing top to end of result 492 px; window 844 px
+credit-synapse-lab-open | This update needed 2 copied forward weights. Change of the weight with a learning rate of 0.1: 0.0060. []
+credit-alignment-lab-open | After epoch 200: the hidden signal is 42.7° from backprop’s, Wout is 57.2° from Bfbᵀ, test accuracy 0.905 (saved from the final run, world 3101). []
+credit-nudge-lab-open | Relative error 0.7435, cosine 0.6689 (world 3101, the settling network after 20 epochs of training; saved from the final run). []
+credit-settle-lab-open | Hidden unit h1: 0.933 free, 1.000 nudged; its input x₁ = 1.0. Equilibrium propagation’s update for that synapse, (nudged product − free product) ÷ β: 0.1331. Unit h2 sits on the clip at 0 and gets no update. []
+lab states tried 86 new faults in them 0
+credit-synapse-lab: drawing 216 px; drawing bottom to last control 175 px; drawing top to end of controls 391 px; drawing top to end of result 452 px; window 844 px
+credit-alignment-lab: drawing 245 px; drawing bottom to last control 150 px; drawing top to end of controls 394 px; drawing top to end of result 458 px; window 844 px
+credit-settle-lab: drawing 245 px; drawing bottom to last control 95 px; drawing top to end of controls 340 px; drawing top to end of result 428 px; window 844 px
+credit-nudge-lab: drawing 245 px; drawing bottom to last control 186 px; drawing top to end of controls 431 px; drawing top to end of result 492 px; window 844 px
+controls outside the tab order: 0
+console errors 0 []

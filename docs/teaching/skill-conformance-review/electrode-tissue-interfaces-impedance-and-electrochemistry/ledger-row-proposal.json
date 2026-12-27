@@ -1,0 +1,39 @@
+{
+  "topicId": "electrode-tissue-interfaces-impedance-and-electrochemistry",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/electrode-tissue-interfaces-impedance-and-electrochemistry/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T17:12:47.683733+00:00",
+      "manuscript": "src/learn/data/topics/neuro-interfaces.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurointerfaces-reading-flow/NtiFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-interfaces.jsx": "30cfc52479ca9fa4235e4cbd2e9ab62818e8bccef70be21fdaaed6d3fafd84da",
+        "src/learn/components/lesson-labs/neurointerfaces-reading-flow/NtiShared.jsx": "385f917e3f4c000d788dab62764fc3979ba84d7086e7371b557172499104ef8c",
+        "src/learn/components/lesson-labs/neurointerfaces-reading-flow/NtiFigures.jsx": "504e83645fcb3722b30989f97a6ba0b3239e6855444bef2f6c932af6652a1333",
+        "src/learn/components/lesson-labs/neurointerfaces-reading-flow/NtiLabs.jsx": "cca7e8ba0cbe417d4b029b805121929be1e1488124dc9f33ef6f79f6d5b9937e",
+        "src/learn/components/lesson-labs/neurointerfaces-reading-flow/nti-reader.css": "41b3083c73e482904b4dec144259f122362305024809796dd52f308b07243ff1",
+        "src/learn/data/neuro-interfaces-model.js": "9ad8072ee04d5b18da55e174faa1097d16aa642c53f97f99d59ea2cf9c22f682",
+        "src/learn/data/neuro-interfaces-results.js": "50c00eaba99ad3d56f9d03b40e98928928aa971f8b3a0a481287889c80df3479",
+        "public/learn-code/neuro-interfaces/README.md": "7ffbf9be36511bf4afb2d24efcb306fe1e52c0791b272a9769afcd3e89c3d785",
+        "public/learn-code/neuro-interfaces/data-provenance.md": "8cbb5d40f2132b9f600f2e43923d58ce5cfec45f4dd911ef4ce640b0667dd3f0",
+        "public/learn-code/neuro-interfaces/fit.py": "9f4b11ddc8377165fbc70084e3b9e1179bc6cc34efd65292b5f501d447057806",
+        "public/learn-code/neuro-interfaces/interface.py": "c3b1d38a893af56be0a6795c2e7bd5b49073f9e69823cbaf8b70b9883c76cc82",
+        "public/learn-code/neuro-interfaces/interface.stdout.txt": "6a1dcd028ea72c37b960e0fac735e6ab650833c2177955140a8c678af55179e0",
+        "public/learn-code/neuro-interfaces/library_route.py": "0350dbecbe228451da5235232cf2c6cd3f27e09c90f65350cec646cad6950d19",
+        "public/learn-code/neuro-interfaces/library_route.stdout.txt": "3f0765f9806f71ad17f7378293a23b4faf94a69c5879b8aabd122cbc10a59900",
+        "public/learn-code/neuro-interfaces/pores.py": "3b7d1e3ef16d0affdb234bf65ff754599ce31bf0817c4573fc723dc6dea3dda7",
+        "public/learn-code/neuro-interfaces/pores.stdout.txt": "05abfcc0b10a51f09061220162134cb22b446d6dfdcc778d3a0934f16f0b9d61",
+        "public/learn-code/neuro-interfaces/results.json": "da39ed97160eefca2a61490bb3bd72626f9343d4639140b4930b1f4d17b71dd9",
+        "public/learn-code/neuro-interfaces/summarize.py": "aa07fce3c2d3fecc2cf98d3d1f14966028dafad6e1873a38099a904445f663c5",
+        "public/learn-code/neuro-interfaces/summarize.stdout.txt": "9f542ae523c4aa856adb030df236628c7c51ba2f4097c5a28ea2d89fd14a15aa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

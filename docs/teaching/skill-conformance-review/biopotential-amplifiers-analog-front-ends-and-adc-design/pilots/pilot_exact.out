@@ -1,0 +1,99 @@
+== 1. two stages, total gain 192, first stage 2.4 uV, second 20 uV, ADC 16 bit over 2.4 V
+converter's own sigma_q at its input: 10.572 uV; referred to electrode at gain 192: 0.0551 uV
+  G1=   1  input-referred 20.144 uV  (+739.3 % over first stage alone)
+  G1=   2  input-referred 10.284 uV  (+328.5 % over first stage alone)
+  G1=   5  input-referred 4.665 uV  (+94.4 % over first stage alone)
+  G1=  10  input-referred 3.125 uV  (+30.2 % over first stage alone)
+  G1=  20  input-referred 2.601 uV  (+8.4 % over first stage alone)
+  G1=  50  input-referred 2.434 uV  (+1.4 % over first stage alone)
+  G1= 100  input-referred 2.409 uV  (+0.4 % over first stage alone)
+  G1= 192  input-referred 2.403 uV  (+0.1 % over first stage alone)
+  first-stage-alone within 1 % needs G1 >= 14.7 when the second stage is 5.0 uV
+  first-stage-alone within 1 % needs G1 >= 58.8 when the second stage is 20.0 uV
+  first-stage-alone within 1 % needs G1 >= 293.9 when the second stage is 100.0 uV
+
+== 2. the gain window and the bits rule
+  floor  12.9 uV, AC-coupled: +-5 mV of signal and artifact : span/floor =       775, bits needed  9.60
+  floor  12.9 uV, DC: offset to +-50 mV                     : span/floor =      7752, bits needed 12.92
+  floor  12.9 uV, DC: +-100 mV                              : span/floor =     15504, bits needed 13.92
+  floor  12.9 uV, DC: +-0.4 V                               : span/floor =     62016, bits needed 15.92
+  floor  10.0 uV, AC-coupled: +-5 mV of signal and artifact : span/floor =      1000, bits needed  9.97
+  floor  10.0 uV, DC: offset to +-50 mV                     : span/floor =     10000, bits needed 13.29
+  floor  10.0 uV, DC: +-100 mV                              : span/floor =     20000, bits needed 14.29
+  floor  10.0 uV, DC: +-0.4 V                               : span/floor =     80000, bits needed 16.29
+  floor   2.4 uV, AC-coupled: +-5 mV of signal and artifact : span/floor =      4167, bits needed 12.02
+  floor   2.4 uV, DC: offset to +-50 mV                     : span/floor =     41667, bits needed 15.35
+  floor   2.4 uV, DC: +-100 mV                              : span/floor =     83333, bits needed 16.35
+  floor   2.4 uV, DC: +-0.4 V                               : span/floor =    333333, bits needed 18.35
+  span +-5.0 mV at the electrode: gain   240.0, 16-bit step 0.153 uV, 12-bit 2.44 uV
+  span +-6.39 mV at the electrode: gain   187.8, 16-bit step 0.195 uV, 12-bit 3.12 uV
+  span +-100.0 mV at the electrode: gain    12.0, 16-bit step 3.052 uV, 12-bit 48.83 uV
+  span +-200.0 mV at the electrode: gain     6.0, 16-bit step 6.104 uV, 12-bit 97.66 uV
+  span +-400.0 mV at the electrode: gain     3.0, 16-bit step 12.207 uV, 12-bit 195.31 uV
+
+== 3. current noise through the electrode
+  INA128 fitted: e_w 7.977 nV, f_k 5.71 Hz; i_w 0.2876 pA, f_k 87.9 Hz
+  shot noise of 20 pA: 2.532 fA/rtHz
+  band 300-5000 Hz
+    10 kohm scalp (resistance)   INA128 (bipolar)             voltage   0.548  current    0.202  both    0.584 uV rms
+    10 kohm scalp (resistance)   INA333 (CMOS, zero-drift)    voltage   3.428  current    0.069  both    3.429 uV rms
+    10 kohm scalp (resistance)   CMOS input, shot of 20 pA    voltage   1.645  current    0.002  both    1.645 uV rms
+    67 kohm site                 INA128 (bipolar)             voltage   0.548  current    1.115  both    1.242 uV rms
+    67 kohm site                 INA333 (CMOS, zero-drift)    voltage   3.428  current    0.363  both    3.447 uV rms
+    67 kohm site                 CMOS input, shot of 20 pA    voltage   1.645  current    0.009  both    1.645 uV rms
+    1.2 Mohm wire                INA128 (bipolar)             voltage   0.548  current   18.403  both   18.411 uV rms
+    1.2 Mohm wire                INA333 (CMOS, zero-drift)    voltage   3.428  current    5.980  both    6.893 uV rms
+    1.2 Mohm wire                CMOS input, shot of 20 pA    voltage   1.645  current    0.151  both    1.652 uV rms
+    5 Mohm tip                   INA128 (bipolar)             voltage   0.548  current   61.183  both   61.186 uV rms
+    5 Mohm tip                   INA333 (CMOS, zero-drift)    voltage   3.428  current   19.858  both   20.152 uV rms
+    5 Mohm tip                   CMOS input, shot of 20 pA    voltage   1.645  current    0.503  both    1.720 uV rms
+  band 1-300 Hz
+    10 kohm scalp (resistance)   INA128 (bipolar)             voltage   0.145  current    0.081  both    0.167 uV rms
+    10 kohm scalp (resistance)   INA333 (CMOS, zero-drift)    voltage   0.865  current    0.017  both    0.865 uV rms
+    10 kohm scalp (resistance)   CMOS input, shot of 20 pA    voltage   0.415  current    0.000  both    0.415 uV rms
+    67 kohm site                 INA128 (bipolar)             voltage   0.145  current   65.841  both   65.841 uV rms
+    67 kohm site                 INA333 (CMOS, zero-drift)    voltage   0.865  current    3.598  both    3.700 uV rms
+    67 kohm site                 CMOS input, shot of 20 pA    voltage   0.415  current    0.091  both    0.425 uV rms
+    1.2 Mohm wire                INA128 (bipolar)             voltage   0.145  current 1160.385  both 1160.385 uV rms
+    1.2 Mohm wire                INA333 (CMOS, zero-drift)    voltage   0.865  current   63.218  both   63.224 uV rms
+    1.2 Mohm wire                CMOS input, shot of 20 pA    voltage   0.415  current    1.600  both    1.653 uV rms
+    5 Mohm tip                   INA128 (bipolar)             voltage   0.145  current 4251.177  both 4251.177 uV rms
+    5 Mohm tip                   INA333 (CMOS, zero-drift)    voltage   0.865  current  229.796  both  229.797 uV rms
+    5 Mohm tip                   CMOS input, shot of 20 pA    voltage   0.415  current    5.817  both    5.832 uV rms
+
+== 4. 1/f: sigma^2 = e_w^2 [(f2-f1) + f_k ln(f2/f1)]
+  e_w 24 nV, f_k    0.00 Hz, 1.0-300.0 Hz: 0.415 uV rms
+  e_w 24 nV, f_k    0.00 Hz, 300.0-5000.0 Hz: 1.645 uV rms
+  e_w 24 nV, f_k    0.00 Hz, 0.1-7500.0 Hz: 2.078 uV rms
+  e_w 24 nV, f_k    5.71 Hz, 1.0-300.0 Hz: 0.437 uV rms
+  e_w 24 nV, f_k    5.71 Hz, 300.0-5000.0 Hz: 1.648 uV rms
+  e_w 24 nV, f_k    5.71 Hz, 0.1-7500.0 Hz: 2.087 uV rms
+  e_w 24 nV, f_k  100.00 Hz, 1.0-300.0 Hz: 0.708 uV rms
+  e_w 24 nV, f_k  100.00 Hz, 300.0-5000.0 Hz: 1.694 uV rms
+  e_w 24 nV, f_k  100.00 Hz, 0.1-7500.0 Hz: 2.229 uV rms
+  e_w 24 nV, f_k 1000.00 Hz, 1.0-300.0 Hz: 1.859 uV rms
+  e_w 24 nV, f_k 1000.00 Hz, 300.0-5000.0 Hz: 2.080 uV rms
+  e_w 24 nV, f_k 1000.00 Hz, 0.1-7500.0 Hz: 3.284 uV rms
+
+== 5. multiplexer settling: crosstalk = exp(-t/tau)
+  40 dB needs t/tau = 4.61
+  54 dB needs t/tau = 6.22
+  68 dB needs t/tau = 7.83
+  80 dB needs t/tau = 9.21
+  96.3 dB needs t/tau = 11.09
+  full scale 6.39 mV at -68 dB leaves 2.54 uV; 200 uV spike leaves 0.080 uV
+  isolation for full scale below a 12.9 uV floor: 53.9 dB
+  one conversion slot at 1.05 MHz: 0.952 us
+
+== 6. noise and current (NEF)
+  f_BW 7500 Hz, 2.4 uV, NEF 2.02: I = 3.82 uA
+  f_BW 7500 Hz, 2.4 uV, NEF 4.0: I = 14.98 uA
+  f_BW 7500 Hz, 1.2 uV, NEF 2.02: I = 15.28 uA
+  f_BW 7500 Hz, 1.2 uV, NEF 4.0: I = 59.92 uA
+  f_BW 10000 Hz, 2.4 uV, NEF 2.02: I = 5.09 uA
+  f_BW 10000 Hz, 2.4 uV, NEF 4.0: I = 19.97 uA
+  f_BW 10000 Hz, 1.2 uV, NEF 2.02: I = 20.38 uA
+  f_BW 10000 Hz, 1.2 uV, NEF 4.0: I = 79.90 uA
+  Intan at fH 7.5 kHz: 57.0 uA; NEF if 2.4 uV were over a one-pole 7.5 kHz band: 7.80
+
+processor time 0.02 s

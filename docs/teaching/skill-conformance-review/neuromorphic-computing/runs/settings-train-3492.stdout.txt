@@ -1,0 +1,2 @@
+world 3492: validation accuracy 0.9140, hidden spikes per cell 0.674
+processor seconds 49.2

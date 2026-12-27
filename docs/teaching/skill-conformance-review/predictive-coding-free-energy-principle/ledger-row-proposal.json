@@ -1,0 +1,46 @@
+{
+  "topicId": "predictive-coding-free-energy-principle",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/predictive-coding-free-energy-principle/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T16:50:16.912226+00:00",
+      "manuscript": "src/learn/data/topics/predcode.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/predcode-reading-flow/PcFigures.jsx",
+      "files": {
+        "src/learn/data/topics/predcode.jsx": "75b9ca3db15a6f78b09aa26535d0271ae5907b63014c8409eb89fc313c3a0c90",
+        "src/learn/components/lesson-labs/predcode-reading-flow/PcShared.jsx": "7d1309c51e61fa8a782eb3547f0273a321eca80cb53ade443214aa0fcf5b13ba",
+        "src/learn/components/lesson-labs/predcode-reading-flow/PcFigures.jsx": "5b219357d5a17fb7c99e459e3b3463af4bc5213c1abb24f32582e8104ac7adb4",
+        "src/learn/components/lesson-labs/predcode-reading-flow/PcPlots.jsx": "bd4cf982ad5c6e4157966a6c4393329bafe4e22eb4e6355459fec5a6732a535d",
+        "src/learn/components/lesson-labs/predcode-reading-flow/PcLabs.jsx": "5e55fd4d3ab470e677847e36c585b64fc07fe1f714100c1626534a0c9b58ef73",
+        "src/learn/components/lesson-labs/predcode-reading-flow/PcModel.js": "c6bbc487b4b25061bd80b9397ed35d6b4e75aae3dfb24a8c6f5e1a9b2061a62a",
+        "src/learn/components/lesson-labs/predcode-reading-flow/pc-reader.css": "9ed1462a6e3e096796778849e3f0c42a136677fe72dd7f0b23ca789bc56dcc74",
+        "src/learn/data/predcode-results.js": "92374fb7babc340a52bf64356261dd5feed9db9e328301eb64a85ff95d2bf216",
+        "public/learn-code/predcode/README.md": "5be3938624d9cb5e4e9caa3e7c72cd06bccfe73c254779dce4ee2362973923cf",
+        "public/learn-code/predcode/action.py": "c2a7911ee1c532daf6c8329f4d470274d8497ba4fc653ec71d7f9710efdf6d07",
+        "public/learn-code/predcode/backprop_link.py": "8e8e43fc2356557084ea49418f04ab032580762a6a15f83de1617bcae90ac3c6",
+        "public/learn-code/predcode/chain.py": "8027149ed3ae313b9a10e66485c8f9b2426a14a81248fa145f1eed31a7891354",
+        "public/learn-code/predcode/data-provenance.md": "7689d8d5e4888bbe5995d800c772eb78782e9595ddbbbb0732d41e9fb347c855",
+        "public/learn-code/predcode/freeenergy.py": "7ca342175e450a5381c368361e75f27d797cb77cf1309c86e6ffb8f411c1e196",
+        "public/learn-code/predcode/gather.py": "89c1e2a6f36e8687fe53da740a37201f988966937e7aaae769790520c61fd0d6",
+        "public/learn-code/predcode/learning.py": "65de9f846b1def41f2219bf5ed23a716f74c2ba0412d169a47283c9c416be07a",
+        "public/learn-code/predcode/library_route.py": "42a81a9f6a5e3525c8a097a04ed4debbf90c628bae0c7bba61a732e23fad520e",
+        "public/learn-code/predcode/library_route.stdout.txt": "8c0c333bebe9199e3c0482a5e5c297db6a13a838b83bb0d9d41ea8e0d9ec10a2",
+        "public/learn-code/predcode/onecause.py": "a0e825ec8d273def56eedd595f8cd1772c916145a9c67186564cfaf77a19f180",
+        "public/learn-code/predcode/pc_by_hand.py": "0acf364884c00fd176d762c7c462a096f48bde3db7299e7b1b59fde661a72cf2",
+        "public/learn-code/predcode/pc_by_hand.stdout.txt": "b6bdeb85e885bbb92d738a2af18a960d85a0820c4a5837d700d65f533689810b",
+        "public/learn-code/predcode/pclib.py": "2a5af77b0872046ff2991318cc70ca1ca946a8a65bfe788692427f0f69a09e36",
+        "public/learn-code/predcode/residual.py": "6be85b6ec90f5f87d753f134dd4e095bf200782fd6307df32afa736bbc8b5c26",
+        "public/learn-code/predcode/results.json": "dbba1d8779e5f123a8b0b776e99f731f94a3b54dd524e91880244a8b56ebb3cf",
+        "public/learn-code/predcode/runs.stdout.txt": "f3ca0c5201db050a5e196aa49c35c65d67bf8ba19053102c9fd042dbc22f7b4f",
+        "public/learn-code/predcode/sequences.py": "07f4bedf60622f05e6494612bfcbdc49e194ef7f232e15dc1e1138371e1c181a"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

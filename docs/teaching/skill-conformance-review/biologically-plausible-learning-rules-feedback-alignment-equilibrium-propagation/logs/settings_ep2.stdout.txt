@@ -1,0 +1,1 @@
+EP, symmetric: chosen {'beta': 1.0, 'lrs': (0.1, 0.05)} (mean validation 0.8480); edge {'beta': 'highest', 'lrs': 'inside'}; scores on 3191 along the list: 0.796 0.796 0.794 0.766 0.832 0.836 0.830 0.792 0.844 0.834 0.834 0.794 0.758 0.854 0.864 0.810; cpu 90 s

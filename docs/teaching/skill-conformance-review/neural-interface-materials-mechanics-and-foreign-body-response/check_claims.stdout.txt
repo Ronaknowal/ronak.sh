@@ -1,0 +1,77 @@
+Programs and their saved output (re-run in a temporary copy)
+  ok    bend.py runs
+  ok    bend.stdout.txt is exactly what bend.py prints
+  ok    runs/bend.json is what bend.py writes
+  ok    readings.py lab runs
+  ok    lab.stdout.txt is exactly what it prints
+  ok    runs/lab.json is what it writes
+  ok    judge.py runs
+  ok    judge.stdout.txt is exactly what judge.py prints
+  ok    runs/judge.json is what judge.py writes
+  ok    final run 1 of the default setting repeats exactly
+
+The data module
+  ok    make_results.py rebuilds the shipped data module byte for byte
+
+The lab's exact slip (JavaScript) against bend.py
+  ok    lab slip equals bend.py at the table's points (within 1e-6)
+
+Success lines as the page states them
+  ok    readings lines: five passed, one failed (L1 to L5 passed, L6 failed)
+  ok    L1: every day at least .080 with interval above 0
+  ok    L2: every day at least .050
+  ok    L3: every day at least .100
+  ok    L4: every day at or below .700
+  ok    L5: never lower by more than .030
+  ok    L6: all frequencies more than .030 ahead (failed)
+  ok    M3 at every tissue setting: tip stiffness >= .90 and check = 1 (passed); modulus above .60 (the part that failed, as the page says)
+  ok    M3's modulus rule is Spearman with tied values averaged (scipy's spearmanr on the 21 rows)
+  ok    page: M3 failure stated in the opening, section 4, the closing table and Readiness
+  ok    page: L6 carried into the opening and the months row
+  ok    page: no “(planned)” for rows 36 and 38
+  ok    mean slip falls at every step
+  ok    the best one-number reading is 10 Hz on every day (page says so)
+  ok    sweep sentence: 1 kHz rule at 30 kΩ encapsulation on day 180 above .70
+  ok    sweep sentence: label 0.2 raises and 0.05 lowers every reading on day 30
+  ok    sweep sentence: 10 % scatter lowers every reading on every day
+  ok    sweep sentence: 25 frequencies move the one-number readings by at most .015
+  ok    the 'either' rule put its 1 kHz threshold at the top in most cells
+  ok    lab cancellation: 1 kHz equal to day one within 0.1 %
+
+Typed figures: the sources module against the page's sentences
+  ok    sources module holds modulus: 179e9
+  ok    sources module holds kTip: 0.01, weeks: 2
+  ok    sources module holds gfap: { stiffness: [0.89, 0.001]
+  ok    sources module holds neun: { stiffness: [-0.92, 0.01]
+  ok    sources module holds failMedian: 133
+  ok    sources module holds connectors: 83
+  ok    sources module holds meningeal: 14.5
+  ok    sources module holds depth: 38.8
+  ok    sources module holds median37: 363, median57: 138, ratio: 2.63
+  ok    sources module holds df: 256
+  ok    sources module holds rabbits: 4
+  ok    72-fold = 179 / 2.5 rounded
+
+Practice solutions, recomputed
+  ok    practice 1 numbers
+  ok    practice 4 numbers (9,790 / 219 / 32.0; 6,920 / 228 / 70.6; +4 %, × 2.21, −29 %)
+  ok    practice 5 numbers (.553 .722 .793; .612 .721 .844)
+
+Practice answers appear only in their solutions
+  ok    “0.53 mm” is not in the body, the outputs or the drawings
+  ok    “0.045 mN” is not in the body, the outputs or the drawings
+  ok    “0.0055 mN” is not in the body, the outputs or the drawings
+  ok    “20.1 mm” is not in the body, the outputs or the drawings
+  ok    “6,920” is not in the body, the outputs or the drawings
+  ok    “6920” is not in the body, the outputs or the drawings
+  ok    “70.6 kΩ” is not in the body, the outputs or the drawings
+  ok    no 5 % scatter setting is run or printed
+  ok    “.553” is not in the body or the drawings
+  ok    “.722” is not in the body or the drawings
+  ok    “.793” is not in the body or the drawings
+  ok    “.612” is not in the body or the drawings
+  ok    “.844” is not in the body or the drawings
+  ok    practice 1's material (4 GPa) is not in the lab's list
+  ok    practice 4's encapsulation (40 kΩ) is not a lab state
+
+62 of 62 checks passed

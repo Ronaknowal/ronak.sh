@@ -1,0 +1,1 @@
+{"world": 3101, "acc": {"backprop": 0.847, "feedback alignment": 0.9065, "EP, one-sided": 0.885, "exact gradient": 0.84, "exact gradient skip share": 0.004326666666666667}, "ep_arm": "EP, one-sided"}

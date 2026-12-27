@@ -1,0 +1,8 @@
+768-16 root 16px
+programs still loading: 0
+opening state []
+spx-shake-lab: drawing 242 px; drawing bottom to last control 270 px; drawing top to end of controls 512 px; drawing top to end of result 600 px; window 844 px
+spx-triptych-lab: drawing 389 px; drawing bottom to last control 274 px; drawing top to end of controls 662 px; drawing top to end of result 857 px; window 844 px
+spx-background-lab: drawing 386 px; drawing bottom to last control 278 px; drawing top to end of controls 664 px; drawing top to end of result 752 px; window 844 px
+spx-coherence-lab: drawing 216 px; drawing bottom to last control 267 px; drawing top to end of controls 483 px; drawing top to end of result 571 px; window 844 px
+quick: no sweep; console errors 0 []

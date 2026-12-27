@@ -1,0 +1,13 @@
+E1 electrode 0: 5 cells, 9.8 processor seconds
+E1 electrode 1: 5 cells, 10.4 processor seconds
+C:\Personal Projects and files\Portfolio\Portfolio\public\learn-code\neuro-interfaces\fit.py:122: RuntimeWarning: overflow encountered in exp
+  return dict(r_dc=float(r_dc), low=float(r_dc * np.exp(-1.96 * sd)), high=float(r_dc * np.exp(1.96 * sd)),
+E1 electrode 2: 5 cells, 9.6 processor seconds
+E1 electrode 3: 5 cells, 11.0 processor seconds
+E1 electrode 4: 5 cells, 9.1 processor seconds
+E1 electrode 5: 5 cells, 10.6 processor seconds
+E1 electrode 6: 5 cells, 12.0 processor seconds
+E1 electrode 7: 5 cells, 9.7 processor seconds
+E1 electrode 8: 5 cells, 13.0 processor seconds
+E1 electrode 9: 5 cells, 12.6 processor seconds
+E1 electrode 10: 5 cells, 11.3 processor seconds

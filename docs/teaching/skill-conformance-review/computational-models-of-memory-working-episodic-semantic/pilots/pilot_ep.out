@@ -1,0 +1,10 @@
+keep 0.0 per_ctx 5 P 50 | direct: ov 1.000 id 1.000 | proj_a0.1: ov 0.956 id 0.990 | proj_a0.02: ov 1.000 id 1.000 | random: ov 1.000 id 1.000 | lookup id 1.000
+keep 0.0 per_ctx 10 P 100 | direct: ov 0.998 id 1.000 | proj_a0.1: ov 0.160 id 0.015 | proj_a0.02: ov 1.000 id 1.000 | random: ov 1.000 id 1.000 | lookup id 1.000
+keep 0.0 per_ctx 20 P 200 | direct: ov 0.888 id 1.000 | proj_a0.1: ov 0.139 id 0.005 | proj_a0.02: ov 0.965 id 0.988 | random: ov 1.000 id 1.000 | lookup id 1.000
+keep 0.6 per_ctx 5 P 50 | direct: ov 0.644 id 0.270 | proj_a0.1: ov 0.252 id 0.040 | proj_a0.02: ov 0.999 id 1.000 | random: ov 1.000 id 1.000 | lookup id 1.000
+keep 0.6 per_ctx 10 P 100 | direct: ov 0.617 id 0.100 | proj_a0.1: ov 0.233 id 0.005 | proj_a0.02: ov 0.582 id 0.345 | random: ov 1.000 id 1.000 | lookup id 1.000
+keep 0.6 per_ctx 20 P 200 | direct: ov 0.615 id 0.050 | proj_a0.1: ov 0.219 id 0.005 | proj_a0.02: ov 0.425 id 0.030 | random: ov 0.980 id 0.980 | lookup id 1.000
+keep 0.8 per_ctx 5 P 50 | direct: ov 0.805 id 0.210 | proj_a0.1: ov 0.666 id 0.180 | proj_a0.02: ov 0.769 id 0.180 | random: ov 0.982 id 0.950 | lookup id 1.000
+keep 0.8 per_ctx 10 P 100 | direct: ov 0.803 id 0.100 | proj_a0.1: ov 0.497 id 0.055 | proj_a0.02: ov 0.796 id 0.095 | random: ov 0.938 id 0.810 | lookup id 1.000
+keep 0.8 per_ctx 20 P 200 | direct: ov 0.804 id 0.050 | proj_a0.1: ov 0.544 id 0.040 | proj_a0.02: ov 0.733 id 0.045 | random: ov 0.783 id 0.305 | lookup id 1.000
+cpu s 17.453125

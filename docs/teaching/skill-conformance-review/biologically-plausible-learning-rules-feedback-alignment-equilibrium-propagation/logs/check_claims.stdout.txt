@@ -1,0 +1,69 @@
+ok    ten final worlds 3101-3110
+ok    linear readout: mean 0.5002 [0.4860, 0.5144]
+ok    random features, 32: mean 0.5237 [0.5102, 0.5373]
+ok    random features, 1024: mean 0.7274 [0.7180, 0.7367]
+ok    pairwise rule: mean 0.9269 [0.9188, 0.9350]
+ok    limit: mean 0.9889 [0.9857, 0.9920]
+ok    backprop: mean 0.8981 [0.8872, 0.9089]
+ok    feedback alignment: mean 0.8894 [0.8778, 0.9010]
+ok    sign symmetry: mean 0.8927 [0.8810, 0.9044]
+ok    Kolen-Pollack: mean 0.9082 [0.9017, 0.9146]
+ok    feedback alignment, readout frozen: mean 0.5538 [0.4894, 0.6182]
+ok    backprop, readout frozen: mean 0.8862 [0.8726, 0.8998]
+ok    EP, one-sided: mean 0.8793 [0.8573, 0.9013]
+ok    EP, symmetric: mean 0.8712 [0.8634, 0.8790]
+ok    exact gradient: mean 0.8310 [0.8234, 0.8387]
+ok    FA - random features 1024: +0.1620 [+0.1526, +0.1715]
+ok    BP - FA: +0.0087 [-0.0025, +0.0198]
+ok    BP frozen - FA frozen: +0.3324 [+0.2769, +0.3879]
+ok    pairwise - BP: +0.0288 [+0.0188, +0.0389]
+ok    EP - exact gradient: +0.0483 [+0.0274, +0.0691]
+ok    line L1: True
+ok    line L3: True
+ok    line L4: False
+ok    line L6: True
+ok    line L5: first 78.2-95.4, last 23.7-49.7
+ok    weak reference worlds (skips > 5 % in an epoch): max share 0.0150
+ok    settings linear readout: chosen {'C': 1.0}, edge {'C': 'inside'}
+ok    settings random features, 32: chosen {'s_b': 0.5, 'ridge': 0.0001}, edge {'s_b': 'inside', 'ridge': 'lowest'}
+ok    settings random features, 1024: chosen {'s_b': 1.0, 'ridge': 100.0}, edge {'s_b': 'inside', 'ridge': 'inside'}
+ok    settings pairwise rule: chosen {'C': 10.0}, edge {'C': 'inside'}
+ok    settings backprop: chosen {'lr': 0.02}, edge {'lr': 'inside'}
+ok    settings feedback alignment: chosen {'lr': 0.01}, edge {'lr': 'inside'}
+ok    settings sign symmetry: chosen {'lr': 0.1}, edge {'lr': 'inside'}
+ok    settings Kolen-Pollack: chosen {'lr': 0.02, 'lam_kp': 0.03}, edge {'lr': 'inside', 'lam_kp': 'inside'}
+ok    settings EP, one-sided: chosen {'beta': 0.5, 'lrs': [0.1, 0.05]}, edge {'beta': 'inside', 'lrs': 'inside'}
+ok    settings EP, symmetric: chosen {'beta': 1.0, 'lrs': [0.1, 0.05]}, edge {'beta': 'highest', 'lrs': 'inside'}
+ok    settings exact gradient: chosen {'lrs': [0.1, 0.05]}, edge {'lrs': 'inside'}
+wrote <temp>\tmp1u66rxtg\credit-results.js 66820 bytes
+ok    credit-results.js equals a fresh build from the runs
+ok    Lab A feed-forward numbers (angle 91.44 degrees)
+ok    Lab D at beta 1: the JavaScript model equals creditlib.settle (update 0.0666)
+ok    Lab D at beta 0.05: the JavaScript model equals creditlib.settle (update 0.2462)
+ok    Lab D at beta 0.5: the JavaScript model equals creditlib.settle (update 0.1331)
+ok    one threshold along u1 + u2: 0.6252 (review: about .625)
+ok    flow field: kept quantity drifted 9.45e-04
+ok    page shows backprop 0.898
+ok    page shows feedback alignment 0.889
+ok    page shows pairwise rule 0.927
+ok    page shows EP, one-sided 0.879
+ok    page shows random features, 1024 0.727
+ok    page shows the one-threshold accuracy
+ok    page states L1 passed
+ok    page states L2 passed
+ok    page states L3 passed
+ok    page states L4 failed
+ok    page states L5 passed
+ok    page states L6 passed
+ok    page states L7 passed
+ok    page states L9 failed
+ok    page states L10 passed
+ok    page states L11 failed
+ok    practice answer not in the body: (−0.5, 0.5)
+ok    practice answer not in the body: (−0.5, −0.25)
+ok    practice answer not in the body: 71.6°
+ok    practice answer not in the body: 0.316
+ok    practice answer not in the body: (1 − c²)/(1 + β − c²)
+ok    practice answer not in the body: 1 + β²/
+ok    practice answer not in the body: slope(h₁)
+0 failures

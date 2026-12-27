@@ -1,0 +1,45 @@
+ok    E2 powers recomputed from raw-runs.json (largest difference 0.0e+00)
+ok    E2 control shares recomputed
+ok    E1 spread of periodogram, Hann recomputed (5.6047)
+ok    E1 spread of multitaper NW 4 recomputed (1.7313)
+ok    E1 spread of Welch 1 s recomputed (1.7567)
+ok    E3 flank change recomputed (0.0249)
+ok    E4 value carried
+ok    failed lines are E1-d, E2-a, E5-c (['E1-d', 'E2-a', 'E5-c'])
+ok    spectral-results.js carries the judged lines unchanged
+ok    spectral-results.js carries E1 (rounded to 5 digits)
+ok    band power's low and high counts in spectral-results.js recomputed (150 low, 127 high)
+ok    spectral-results.js carries E2
+ok    lab C readings equal world.readings on the exact density (largest difference 8.0e-15)
+ok    5.57 dB and -2.51 dB
+ok    chi-square spread and bias for 3 averages: 2.73, -0.76
+ok    chi-square spread and bias for 5 averages: 2.04, -0.45
+ok    chi-square spread and bias for 7 averages: 1.70, -0.32
+ok    chi-square spread and bias for 15 averages: 1.14, -0.15
+ok    Morlet at 20 Hz, 7 cycles: 55.7 ms, 131 ms, 2.86 Hz
+ok    1/64 and 1.443
+ok    spikeshape.template equals the published function in text and output
+ok    trough-to-peak at width 0.6: 0.565 ms
+ok    section 4 spreads: “scattered by 5.60 dB with 4 s records and 5.46 dB with 16 s records”
+ok    section 5 matched spread: “multitaper kept the two peaks apart in 94 % of records, Welch in 71 %”
+ok    E1-d failed, said: “The smoothed periodogram reached 36 %: worse than Welch”
+ok    leakage: “The rectangular window read +8.9 dB above its expected error”
+ok    multitaper leakage: “Multitaper with all seven tapers read +3.5 dB high”
+ok    surrogates: “the largest of 19 copies had a median of 0.0413, against the reference threshold 0.0361”
+ok    surrogate agreement: “agreed in 38 of 40 sessions”
+ok    E2-a failed, said: “line E2-a, which expected at most .10 for both rules, failed”
+ok    opening, band power: “moved band power at 8-12 Hz by -0.96 dB”
+ok    E5-c failed, said: “One line, E5-c, failed: we had asked that no point of the rise stand more than 1.5 times above a smooth curve”
+ok    E5-c value: “the largest point stood 4.79 times above”
+ok    spike width: “trough-to-peak 0.565 ms”
+ok    line count: “Of 29 lines, 26 passed; E1-d, E2-a, E5-c failed”
+ok    band power directions: “over all cells 150 flagged sessions were too low and 127 too high, 26 and 15 in the cell at 0.41 (counts seen after the final runs)”
+ok    32 per second, ratio 4: “it stays above it (0.16 [0.10, 0.24])”
+ok    surrogate threshold difference: “(14 % higher)”
+ok    16 s row count: “the 16 s row: 30 records of 16 s per world, 150 in all”
+ok    lab B record count: “Over 1,000 records of 4 s (200 in each of five worlds)”
+ok    no “undefined” in the page text
+ok    no “NaN” in the page text
+ok    no “Infinity” in the page text
+ok    no “[object” in the page text
+0 failures

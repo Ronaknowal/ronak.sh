@@ -108,9 +108,12 @@ if os.path.exists(TEXT):
     says('switching "did worse" qualified as searched', r"switching model did worse as searched \(its stickiness was at the top of its list in 17 of 20 runs\)")
     check('B5 carried into the kick claims (opening, answer, closing table, readiness)', text.count('line B5 failed') >= 4, text.count('line B5 failed'))
     check('A4 carried into the forecast claims (opening, closing table, readiness, answer)', text.count('line A4 failed') + text.count('line A4 failed)') >= 3, text.count('line A4 failed'))
-    for name in ['Multi-Dimensional Output Prediction & Closed-Loop Decoding', 'Movement, Speech & Sensory-State Decoding', 'Computational Models of Memory']:
+    for name in ['Multi-Dimensional Output Prediction & Closed-Loop Decoding', 'Movement, Speech & Sensory-State Decoding']:
         found = [m.group(1) is not None for m in re.finditer(re.escape(name) + r'(?: \((?!planned)[^)]*\))?( \(planned\))?', text)]
         check(f'“{name}” is marked (planned) wherever it is named ({len(found)} times)', found and all(found), found)
+    name = 'Computational Models of Memory'  # published since: never marked (planned)
+    found = [m.group(1) is not None for m in re.finditer(re.escape(name) + r'(?: \((?!planned)[^)]*\))?( \(planned\))?', text)]
+    check(f'“{name}” is named and never marked (planned) ({len(found)} times)', found and not any(found), found)
     for word in ['undefined', 'NaN', 'Infinity']:
         check(f'page text holds no {word}', word not in text)
 else:

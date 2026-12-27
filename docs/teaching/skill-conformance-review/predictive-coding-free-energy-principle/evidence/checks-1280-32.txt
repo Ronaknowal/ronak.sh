@@ -1,0 +1,38 @@
+1280-32 root 32px
+programs still loading: 0
+opening state []
+pc-onecause-lab: largest control-to-drawing-or-readout distance 841 px; window 844 px
+pc-hierarchy-lab: largest control-to-drawing-or-readout distance 819 px; window 844 px
+pc-spread-lab: largest control-to-drawing-or-readout distance 732 px; window 844 px
+pc-design-lab: largest control-to-drawing-or-readout distance 404 px; window 844 px
+onecause-open | Exact answer: mean 3.41, mode 3.15, spread (sd) 0.54 hundred metres. The network settles at 3.15, the mode. Reading the loudness rule backwards gives 3.00; the plan alone says 4. []
+onecause-corner-000 | Exact answer: mean 4.77, mode 4.76, spread (sd) 0.23 hundred metres. The network settles at 4.76, the mode. Reading the loudness rule backwards gives 8.94; the plan alone says 4. []
+onecause-corner-001 | Exact answer: mean 2.03, mode 2.03, spread (sd) 0.04 hundred metres. The network settles at 2.03, the mode; its step was cut by the bound on the way. Reading the loudness rule backwards gives 2.00; the plan alone says 4. []
+onecause-corner-010 | Exact answer: mean 4.02, mode 4.02, spread (sd) 0.31 hundred metres. The network settles at 4.02, the mode. Reading the loudness rule backwards gives 8.94; the plan alone says 4. []
+onecause-corner-011 | Exact answer: mean 3.92, mode 3.92, spread (sd) 0.32 hundred metres. The network settles at 3.92, the mode. Reading the loudness rule backwards gives 2.00; the plan alone says 4. []
+onecause-corner-100 | Exact answer: mean 6.93, mode 6.65, spread (sd) 0.91 hundred metres. The network settles at 6.65, the mode. Reading the loudness rule backwards gives 8.94; the plan alone says 4. []
+onecause-corner-101 | Exact answer: mean 2.00, mode 2.00, spread (sd) 0.04 hundred metres. The network settles at 2.00, the mode; its step was cut by the bound on the way. Reading the loudness rule backwards gives 2.00; the plan alone says 4. []
+onecause-corner-110 | Exact answer: mean 4.80, mode 4.37, spread (sd) 1.31 hundred metres. The network settles at 4.35, not yet at the mode after 6 units. Reading the loudness rule backwards gives 8.94; the plan alone says 4. []
+onecause-corner-111 | Exact answer: mean 2.92, mode 2.10, spread (sd) 1.12 hundred metres. The network settles at 2.10, the mode. Reading the loudness rule backwards gives 2.00; the plan alone says 4. []
+hier-open | At time 0.5: the distance estimate is 5.67 and the plan estimate 4.40 (exact settled values 5.96 and 4.98). The largest error is now at the readings. []
+hier-0.1-0.1-10 | At time 10.0: the distance estimate is 6.10 and the plan estimate 4.19 (exact settled values 6.10 and 4.19). The largest error is now at the readings. []
+hier-1-1-10 | At time 10.0: the distance estimate is 5.76 and the plan estimate 4.88 (exact settled values 5.76 and 4.88). The largest error is now at the readings. []
+hier-4-4-10 | At time 10.0: the distance estimate is 5.54 and the plan estimate 5.22 (exact settled values 5.57 and 5.26). The largest error is now at the readings. []
+spread-open | After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.005, Laplace rule 1.983; the counted rule from all stored calls gives 1.995. True value 2. []
+spread-0 | After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.000, Laplace rule 0.503; the counted rule from all stored calls gives 0.495. True value 0.5. []
+spread-1 | After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.000, Laplace rule 0.997; the counted rule from all stored calls gives 0.995. True value 1. []
+spread-2 | After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.005, Laplace rule 1.983; the counted rule from all stored calls gives 1.995. True value 2. []
+spread-3 | After 20,000 crossings (median of 20 seeds, start 1): point rule 0.000, floor 1.121, Laplace rule 2.967; the counted rule from all stored calls gives 2.999. True value 3. []
+spread-4 | After 20,000 crossings (median of 20 seeds, start 1): point rule 2.575, floor 2.575, Laplace rule 3.954; the counted rule from all stored calls gives 4.000. True value 4. []
+spread-5 | After 20,000 crossings (median of 20 seeds, start 1): point rule 6.770, floor 6.770, Laplace rule 7.920; the counted rule from all stored calls gives 7.993. True value 8. []
+design-open | Adaptation alone gives −0.084 (−0.084 to −0.084), the frequency counter −0.040, the transition counter 1.132. Recovery time of the freshness: 3 blasts. []
+lab states tried 329 new faults in them 0
+pc-onecause-lab: largest control-to-drawing-or-readout distance 841 px; window 844 px
+pc-hierarchy-lab: largest control-to-drawing-or-readout distance 819 px; window 844 px
+pc-spread-lab: largest control-to-drawing-or-readout distance 732 px; window 844 px
+pc-design-lab: largest control-to-drawing-or-readout distance 404 px; window 844 px
+keyboard [
+  'pc-onecause-lab slider 1 -> 1.1 -> 1 ok',
+  'pc-hierarchy-lab slider 5 -> 5.1 -> 5 ok'
+]
+console errors 0 []

@@ -1,0 +1,24 @@
+1280-16 root 16px
+programs still loading: 0
+opening state []
+spx-shake-lab: drawing 242 px; drawing bottom to last control 176 px; drawing top to end of controls 418 px; drawing top to end of result 479 px; window 844 px
+spx-triptych-lab: drawing 389 px; drawing bottom to last control 199 px; drawing top to end of controls 588 px; drawing top to end of result 702 px; window 844 px
+spx-background-lab: drawing 386 px; drawing bottom to last control 123 px; drawing top to end of controls 509 px; drawing top to end of result 570 px; window 844 px
+spx-coherence-lab: drawing 216 px; drawing bottom to last control 175 px; drawing top to end of controls 391 px; drawing top to end of result 452 px; window 844 px
+triptych-open | Band power 15–29 Hz is 6.7 dB above the background’s alone: the burst duration hardly moves it, the background does. Over the 8.3 s inside the edges, power at 20 Hz is above 6 × its median 40.5 % of the time; a Gaussian rhythm would give about 1.6 %, with a wide scatter in one short trace. The event rule marks 8 events. []
+shake-open | Over 1,000 records in five worlds: spread 5.60 dB, the two peaks seen as two in 100 % of records, mean error 2–100 Hz −2.48 dB. []
+background-open | band power, α 0.00 dB; relative power, α 0.00 dB; relative power, 30–45 Hz 0.00 dB; flank rule, α 0.00 dB; fitted line, α 0.00 dB. The fitted exponent reads 2.00. []
+coherence-open | Coherence 0.190 against a trial-shuffled level of 0.253: no more than unrelated trials give. The imaginary part is +0.120. []
+lab states tried 979 new faults in them 0
+spx-shake-lab: drawing 242 px; drawing bottom to last control 176 px; drawing top to end of controls 418 px; drawing top to end of result 479 px; window 844 px
+spx-triptych-lab: drawing 389 px; drawing bottom to last control 199 px; drawing top to end of controls 588 px; drawing top to end of result 702 px; window 844 px
+spx-background-lab: drawing 386 px; drawing bottom to last control 123 px; drawing top to end of controls 509 px; drawing top to end of result 570 px; window 844 px
+spx-coherence-lab: drawing 216 px; drawing bottom to last control 175 px; drawing top to end of controls 391 px; drawing top to end of result 452 px; window 844 px
+keyboard [
+  'spx-triptych-lab slider 15 -> 14 -> 15 ok',
+  'spx-background-lab slider 2.6 -> 2.55 -> 2.6 ok',
+  'spx-coherence-lab slider 200 -> 195 -> 200 ok',
+  'spx-shake-lab choice 3 by Enter: pressed=true ok',
+  'spx-shake-lab choice 5 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []

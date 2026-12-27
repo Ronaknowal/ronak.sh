@@ -1,0 +1,414 @@
+The waiter with no notepad, three panels. Left: on the way to the kitchen the waiter holds table 7's order for seconds; this is working memory. Middle: from a cue, a ring in the dessert, the waiter recalls one whole evening, the engagement at table 3; this is recall of an event. Right: the waiter knows that the soup has stock in it, learned from every evening and from no single one; this is a fact, semantic memory.
+hold: seconds
+table 7: soup,
+two lamb, water
+working memory
+to the kitchen
+recall: one evening
+cue: ring in dessert
+→ table 3, engaged
+episodic memory
+know: every evening
+"the soup has
+stock in it"
+semantic memory
+
+Three memory tasks with their timescale, exposures, cue and typical failure. Below them, schematic patches of brain regions that take part: prefrontal and parietal cortex for holding, the hippocampus for recalling an event, wider cortex for knowing a fact; the patches overlap, because a region takes part in several tasks.
+hold
+seconds
+one or a few items
+cue: the item itself
+lost to a distractor
+recall an event
+hours to years
+one exposure
+cue: a fragment
+blends with similar ones
+know a fact
+years
+many exposures
+cue: a question
+damaged by fast learning
+regions that take part (schematic)
+frontal,
+parietal
+hippocampus
+wider
+cortex
+tasks, not boxes
+
+One trial of the oculomotor delayed-response task, after Funahashi and colleagues' description (schematic, not their data). Top: a time line with fixation for 1 second, a brief cue at one of eight places, a delay of a few seconds with nothing on the screen, then the eye moves to the remembered place. Below: tick marks of one delay cell in three trials; for its preferred direction it fires through the delay, for another direction it does not.
+one trial, schematic
+fixation
+cue
+delay
+look
+preferred direction
+another direction
+0
+1
+2
+3
+4
+5
+time (s); tick = spike
+
+The working-memory circuit. Four item populations, numbered 1 to 4, each with an arrow back onto itself, the self-coupling w ii. All four send arrows into one inhibitory pool (w Ii), and the pool sends a blunt-ended line back onto every population (w iI). Left: at rest each population fires 0.5 hertz. Right: after a cue to item 2, population 2 holds 79 hertz and the others fall to ≈0 hertz. Rates from the page's model without noise.
+at rest
+pool
+1
+0.5
+2
+0.5
+3
+0.5
+4
+0.5
+wii
+wIi ↓
+wiI ⊣
+item 2 held
+pool
+1
+≈0
+2
+79
+3
+≈0
+4
+≈0
+rates in Hz, model without noise
+
+A facilitating synapse. Left: the presynaptic terminal with vesicles and leftover calcium, and a gauge of release probability p rel. Right, on one time axis of 3 seconds: a burst of spikes at the start; p rel (lavender) steps up with each spike and then decays back to its resting value p 0 over about tau F, 1.5 seconds; the available resources x av (grey) step down with each spike and recover within about tau D, 0.2 seconds.
+terminal
+leftover Ca²⁺
+vesicles = xav
+next cell
+spikes
+prel: τF ≈ 1.5 s
+p0
+xav: τD ≈ 0.2 s
+0
+1
+2
+3
+time (s)
+
+One trial of the activity-silent model, computed by the page's own model with the noise switched off. Top: the inputs, a cue to item 2 from 0.2 to 0.45 seconds and a ping to all items at 2.0 seconds. Middle: the four populations' rates; item 2 fires during the cue, falls back to about half a hertz like the others, and answers the ping more strongly than the others. Bottom: p rel of the four synapse groups; item 2's rises during the cue and decays slowly, still above the others at the ping.
+input
+cue 2
+ping
+rate (Hz)
+80
+0
+all ≈ 0.5 Hz: silent
+prel
+1
+0
+item 2 still high
+0
+1
+2
+time (s)
+
+The recording readout drawn as a pipeline. Four populations, each recorded as 20 cells firing Poisson spikes at the population's rate. A window collects spike counts: 300 milliseconds before the probe time for the delay decoder, 100 milliseconds from the ping's onset for the ping decoder. That gives 80 counts per trial. Training trials give the mean count vector of each item; a test trial is given the item whose mean is nearest.
+4 populations: rates Ri (Hz)
+20 cells each, Poisson spikes
+→ 80 spike trains
+count in a window:
+300 ms before | 100 ms of ping
+80 counts per trial
+nearest training mean → item
+
+Share of test trials whose item the reader names, against the delay, median over five seeds. persistent, delay decoder: 0.5 s 100 %, 1.5 s 100 %, 2.5 s 100 %, 3.5 s 100 %; silent, delay decoder: 0.5 s 25 %, 1.5 s 26 %, 2.5 s 26 %, 3.5 s 27 %, 5.0 s 26 %, 7.0 s 25 %; silent, ping (τ F 1.5 s): 0.5 s 100 %, 1.5 s 91 %, 2.5 s 66 %, 3.5 s 42 %, 5.0 s 30 %, 7.0 s 27 %; silent, ping (τ F 3 s): 0.5 s 100 %, 1.5 s 99 %, 2.5 s 91 %, 3.5 s 75 %, 5.0 s 52 %, 7.0 s 34 %. Chance is 25 %.
+0
+1
+2
+3
+4
+5
+6
+7
+0
+25
+50
+75
+100
+delay (s)
+named right (%)
+
+One trial, silent mechanism, cue to item 2, delay 1.5 s: rates of the four populations.
+0
+1
+2
+0
+80
+time (s)
+rate (Hz)
+
+The same trial: release probability p rel of the four synapse groups.
+0
+1
+2
+0
+1
+time (s)
+prel
+
+Three probes as time lines, each from 0 to 2.1 seconds with the cue at 0.2 to 0.45 seconds. Ping: a brief input to all four populations at the read time, 2.0 seconds. Wipe: 200 milliseconds of strong inhibition to all populations at 1.0 second, then the ping at 2.0. Distractor: a cue of some strength to another item at 1.0 second for 250 milliseconds, then the ping at 2.0. In each the readers report which item they find.
+ping
+wipe
+inhibit all
+distractor
+other item
+cue
+read
+0
+1
+2
+time (s)
+
+Share of trials in which the ping decoder still names the first item after a distractor of growing strength, median over five seeds. persistent: 0 → 100 %, 5 → 100 %, 10 → 100 %, 15 → 82 %, 20 → 0 %, 25 → 0 %; silent: 0 → 93 %, 5 → 64 %, 10 → 27 %, 15 → 19 %, 20 → 22 %, 25 → 20 %.
+0
+5
+10
+15
+20
+25
+0
+50
+100
+distractor strength (cue = 25)
+first item named (%)
+
+Two stored patterns of 10 units, with 3 of 10 active (coding level 0.3), and their covariance weights: each pair of units gets the sum over patterns of (unit i minus 0.3) times (unit j minus 0.3); amber cells are positive, blue negative, the diagonal is zero. A cue with two of pattern 1's three units on gives each unit a field; the three units with the largest fields are kept: units 1, 4, 9, which is pattern 1.
+m¹
+m²
+W
+cue
+field
+kept
++ agree
+− differ
+
+The hippocampal circuit as a loop, schematic and not to scale. Entorhinal cortex sends input to the dentate gyrus, many small cells of which few are active; mossy fibres carry the dentate code on to CA3, a recurrent network whose cells connect to each other; CA3 sends on to CA1, which returns to entorhinal cortex. A second, direct path runs from entorhinal cortex straight to CA3. Below, two panels: at storage the dentate path sets the CA3 code; at recall a cue reaches CA3 by the direct path and CA3 completes it.
+entorhinal
+dentate
+CA3
+CA1
+sparse
+mossy
+fibres
+direct
+path
+recurrent collaterals
+storage
+new event
+dentate sets
+the CA3 code
+CA3 stores it
+recall
+damaged cue
+direct path
+CA3 completes
+event read back
+
+A context's typical pattern and three events in it, as strips of 20 units (8 active). Each event keeps half of the typical pattern's active units, drawn striped, and has the other half of its own, drawn plain. The kept half differs from event to event.
+typical
+event 1
+event 2
+event 3
+striped = kept from typical
+
+Where recall ends, drawn as two overlaps: across, the overlap of the state with the true event; up, the overlap with the context's typical pattern. A damaged cue starts low on both. Recall in the direct store climbs to the typical pattern, high up and about half way across: a blend. Recall with separated codes moves right, to the event itself.
+overlap with the event
+overlap with the typical pattern
+0
+0
+0.5
+0.5
+1
+1
+cue
+blend
+event
+
+Overlap of two input patterns against the overlap of their CA3 codes, 200 pairs per point. Dense stage (coding level 0.1): 0.07, 0.10, 0.14, 0.18, 0.23, 0.29, 0.36, 0.44, 0.54, 0.67, 1.00; sparse stage (0.02): 0.01, 0.02, 0.03, 0.06, 0.09, 0.13, 0.19, 0.29, 0.40, 0.55, 1.00, for input overlaps 0 to 1 in steps of 0.1. Points under the diagonal are pulled apart.
+0.0
+0.5
+1.0
+0.0
+0.5
+1.0
+overlap of the inputs
+overlap of the codes
+no change
+
+Identity recall per arm in each of the 8 final settings (shared share / events per context / damage), mean over 10 worlds with 95 % t intervals. 0.5/5/0.2: the lookup 1.00, direct store 0.62, dense expansion 1.00, sparse expansion 1.00, fresh random code 1.00; 0.5/10/0.2: the lookup 1.00, direct store 0.12, dense expansion 0.81, sparse expansion 1.00, fresh random code 1.00; 0.5/20/0.2: the lookup 1.00, direct store 0.05, dense expansion 0.06, sparse expansion 0.90, fresh random code 1.00; 0.7/5/0.2: the lookup 1.00, direct store 0.21, dense expansion 0.29, sparse expansion 0.95, fresh random code 1.00; 0.7/10/0.2: the lookup 1.00, direct store 0.10, dense expansion 0.10, sparse expansion 0.15, fresh random code 0.99; 0.7/20/0.2: the lookup 1.00, direct store 0.05, dense expansion 0.05, sparse expansion 0.05, fresh random code 0.92; 0.5/10/0.4: the lookup 1.00, direct store 0.12, dense expansion 0.70, sparse expansion 1.00, fresh random code 1.00; 0.5/5/0.4: the lookup 1.00, direct store 0.54, dense expansion 1.00, sparse expansion 1.00, fresh random code 1.00.
+setting
+0.0
+0.5
+1.0
+0.5/5/0.2
+0.5/10/0.2
+0.5/20/0.2
+0.7/5/0.2
+0.7/10/0.2
+0.7/20/0.2
+0.5/10/0.4
+0.5/5/0.4
+
+Event 1 of 100 (10 contexts of 10 events), first 100 of 400 input units: the event, the cue with 30 % of its active units moved, what the direct arm returns, and the context's typical pattern. Over all 100 events the arm returns the right event for 10 %.
+event
+cue
+recalled
+typical
+
+The semantic network, after Rumelhart's. Left column: ten item units, one per dish, one switched on (salmon). They feed 8 representation units. Representation and three relation units (is a, contains, is served; 'contains' switched on) feed 15 hidden units, which feed the 23 attribute units (12 drawn); for 'salmon contains' the switched-on attributes are fish, bones and dairy.
+item
+repr.
+hidden
+attributes
+fish
+bones
+dairy
+item on: salmon
+relation on: contains
+
+The menu as a tree. Dish at the top, shared by all. Below: soup (tomato soup, onion soup), main (with fish dishes cod and salmon, and meat dishes lamb and beef), dessert (cheesecake, sorbet). Attributes sit at the level where they are shared: soups are hot and served in a bowl with bread, mains are hot and eaten with a knife, desserts are cold and sweet; the new gazpacho is a soup served cold.
+dish
+soup
+main
+dessert
+hot, bowl
+hot, knife
+cold, sweet
+tomato
+onion
+gazpacho
+(cold!)
+fish
+meat
+cod
+salmon
+lamb
+beef
+cheese-
+cake
+sorbet
+attributes sit where they are shared
+
+Distances between the eight dishes' learned representations (seed 3301): a grid, darker for closer. Each dish's nearest other dish: tomato soup → onion soup; onion soup → tomato soup; cod → salmon; salmon → cod; lamb → beef; beef → lamb; cheesecake → sorbet; sorbet → cheesecake.
+tomato soup
+1
+onion soup
+2
+cod
+3
+salmon
+4
+lamb
+5
+beef
+6
+cheesecake
+7
+sorbet
+8
+columns: same order
+
+One epoch of each schedule as a row of blocks. Focused: only the new dish's facts, repeated. Interleaved: the new facts with all 24 old facts. Small store: the new facts with the facts of two old dishes drawn at random. Own answers: the new facts with the old questions, answered by the network itself before it learned the new dish.
+focused
+interleaved
+small store
+own answers
+red: new
+grey: old facts
+lavender: own answers
+
+Wrong attributes per old question after gazpacho is learned, per schedule, ten seeds each (dots) and the median (bar): focused median 0.250; interleaved median 0.000; small-store replay median 0.000; own-answer replay median 0.000; hybrid median 0.000.
+0.0
+0.75
+1.5
+focused
+interleaved
+small-store replay
+own-answer replay
+hybrid
+
+Seed 3301, focused: wrong attributes per old question every 10 epochs, 0.83, 0.83, 0.79, 0.83, 0.83.
+0
+20
+40
+0.00
+0.50
+1.00
+epochs of learning gazpacho
+wrong per old question
+
+Complementary learning systems. A new event enters a fast store (one exposure, sparse codes) at once. At night the fast store replays its contents, mixed with old knowledge, to a slow learner below it that changes a little each time. Questions are answered by the slow learner, or by the fast store while the new item is not yet absorbed. The hybrid rival on this page is the fast store alone, with the slow learner frozen.
+new event
+fast store
+one exposure
+sparse codes
+replay at night,
+with old knowledge
+slow learner
+small changes,
+shared structure
+answers
+hybrid rival = fast store
+alone, slow learner frozen
+
+The engineer's decision chain. First ask which task: holding, recalling an event or adding a fact. For holding: is there delay activity? If yes, a wipe tests whether the item depends on it; if no, probe with a ping before calling it lost. For recalling: measure how similar the stored items are, keep the lookup as the rival, and separate or index similar items. For adding a fact: interleave, replay, or keep a fast store beside the slow learner. Under all: a model's success supports a mechanism; it does not prove the brain uses it.
+which task?
+hold
+delay activity? yes → wipe it;
+no → ping before calling it lost
+recall
+measure how similar items are;
+beat the lookup; separate them
+add a fact
+interleave, replay, or keep a
+fast store beside the learner
+a model that works supports a
+mechanism; it does not show
+that the brain uses it
+
+Largest number of patterns recalled, P max, against coding level, N = 1,000 units, three seeds each: coding level 0.5: 150, 150, 150; coding level 0.2: 200, 200, 200; coding level 0.1: 400, 400, 400; coding level 0.05: 800, 800, 800; coding level 0.02: 1600, 1600, 1600.
+10
+100
+1k
+4k
+grid edge
+0.5
+0.2
+0.1
+0.05
+0.02
+coding level acode
+Pmax (log scale)
+
+One weight as patterns arrive, 60 steps. Each pattern adds or subtracts a little. The unbounded weight wanders without limit; the clipped weight stays between minus w max and plus w max, so a push from an old pattern is soon lost at a bound: old patterns fade, the newest stay.
++wmax
+−wmax
+grey: unbounded
+amber: clipped
+patterns →
+
+Share of patterns recalled against age (patterns written since), 1,000 patterns at coding level 0.1, mean over three seeds. unbounded: age 0 0 %, age 10 0 %, age 30 0 %, age 60 0 %, age 100 0 %, age 150 0 %, age 200 0 %, age 300 0 %, age 500 0 %, age 999 0 %; clipped at ±1: age 0 100 %, age 10 100 %, age 30 100 %, age 60 100 %, age 100 87 %, age 150 0 %, age 200 0 %, age 300 0 %, age 500 0 %, age 999 0 %; clipped at ±1.5: age 0 100 %, age 10 100 %, age 30 100 %, age 60 100 %, age 100 100 %, age 150 73 %, age 200 0 %, age 300 0 %, age 500 0 %, age 999 0 %; clipped at ±3: age 0 100 %, age 10 100 %, age 30 100 %, age 60 73 %, age 100 40 %, age 150 7 %, age 200 0 %, age 300 0 %, age 500 0 %, age 999 0 %.
+0
+10
+30
+60
+100
+150
+200
+300
+500
+999
+0
+50
+100
+age (patterns written since)
+recalled (%)

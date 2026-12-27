@@ -1,0 +1,52 @@
+{
+  "topicId": "neural-interface-materials-mechanics-and-foreign-body-response",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/neural-interface-materials-mechanics-and-foreign-body-response/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T16:27:38.001570+00:00",
+      "manuscript": "src/learn/data/topics/materials.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/materials-reading-flow/MaterialsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/materials.jsx": "3356ea367d7e25d8e59ea22654576b286d7e3042050d99935cd1f1d9233394fc",
+        "src/learn/components/lesson-labs/materials-reading-flow/MaterialsShared.jsx": "e885f7f42cb1a7b7a5375818963df0c21d494b0c2a663a3151eb44b0fc1f14c5",
+        "src/learn/components/lesson-labs/materials-reading-flow/MaterialsFigures.jsx": "f2ba332e7d820dc758686d12b59bfa73c54beb86af93015fcc93e391b2f4c83c",
+        "src/learn/components/lesson-labs/materials-reading-flow/MaterialsLabs.jsx": "7edfeb561d710357c1bb98a654bae2c07848ff54b080c2b166e1f64525813051",
+        "src/learn/components/lesson-labs/materials-reading-flow/mat-reader.css": "0f3c11ed41a25473f5d794c188f8c799cdcf5fb4ee2d0c0b67fd88a718eff704",
+        "src/learn/data/materials-sources.js": "a6add7c6f66c51bb25e936ea0e48394d94553ec0b88345dcdcb7b2b04f7327b7",
+        "src/learn/data/materials-results.js": "91b400f2127a5a49c3cde699e5566e67153d20d6db211b63ff64d02eddc60a11",
+        "public/learn-code/materials/README.md": "e298a2dda1704d730830420d5d8742ce0b38d6b2762ed8465cea105890ff2969",
+        "public/learn-code/materials/bend.py": "f0e254d8dfd32265166378a5d9cdbc97cc00136ee215e7743808ccf0645b4c30",
+        "public/learn-code/materials/bend.stdout.txt": "30ca46eaa5d2bec2fbe0b850fbdb2d4f565b1b4edea6c3e7095c00638c775ebb",
+        "public/learn-code/materials/data-provenance.md": "37175470122e6f53df636ad26554d6f6bff80ab7db7950ff2f1a5486055630d2",
+        "public/learn-code/materials/judge.py": "2b5590f5e063bd2524e1bc6112e46893452458e75460bf8e7ef1c0fd6cb04b41",
+        "public/learn-code/materials/judge.stdout.txt": "0148d1fc0877937be7396f00ae1981cdb1c42072f55e5d5417f627e9b9be05fb",
+        "public/learn-code/materials/lab.stdout.txt": "bb7285d81de63321550da2c9c5ebedab7543b09363e8d673898662af15fc26cc",
+        "public/learn-code/materials/readings.py": "4b25c44f346302a529b8691240ca9f92219977086f9857489aba276d59a4aecc",
+        "public/learn-code/materials/runs/bend.json": "bcc774c794986c4a9995b34206948e3395b907d12143172e4c752bce5ef28697",
+        "public/learn-code/materials/runs/default.json": "8b8e5130b07551226a31bdc3d2bcac40f95069411a43ba7d8bc27a0f963e5887",
+        "public/learn-code/materials/runs/enc_300k.json": "ff0c2ff5f7e8a4d4ef30274fd95502cd8b7c6caaae7269eafc76f5bbf3c687c2",
+        "public/learn-code/materials/runs/enc_30k.json": "fbb3937f42def721abf859e21914c07250e5c07910194fd11fd656c1d6a185dd",
+        "public/learn-code/materials/runs/fmax_2k.json": "8a67e6b51702570906bfaf325ea7fb6d8332441c58b814b9014060216fc8b16c",
+        "public/learn-code/materials/runs/judge.json": "18ee88ce15d89168e76f2ca81434d18f85c3af4034347fbbb284d909ba2b3450",
+        "public/learn-code/materials/runs/lab.json": "ae55ba14081a9a8910d06056daa646e712516ca28b5e5bf56ea859eae89b5704",
+        "public/learn-code/materials/runs/label_0.05.json": "f1a56cddbb10deb0745d7bc5fd6488f857e27346aeee77422457e5b85c886421",
+        "public/learn-code/materials/runs/label_0.2.json": "0c6cf4e210e3998e355793644bf6cba1e47344cc87dca0eb672a3d6cd6b63c16",
+        "public/learn-code/materials/runs/leak_0.2.json": "4787dad003edaa646019ae2f02d78d9be993d40071ffcd4f4ee3cdcc59d27e69",
+        "public/learn-code/materials/runs/leak_1.0.json": "53a852ccc7eb17b348776162772402aad6eced99b896b5256c8d3d28d5a182b0",
+        "public/learn-code/materials/runs/nfreq_25.json": "9564b6c03cb615cc1b3838d9d1a45339179752f762a9ef152f3837930e659010",
+        "public/learn-code/materials/runs/noise_0.01.json": "22420244d8a8937a0923a98a93abdb9e8e5cb41442f04aa6a1a5526d5dc4dfce",
+        "public/learn-code/materials/runs/noise_0.10.json": "855b46b4cfc2f150675f670efdcc1bfabe59b478b4bd212bb5c99fb72b8a36af",
+        "public/learn-code/materials/runs/rough_off.json": "2ba385b40e11fc447c570760702aad5ec13a4b34adfe1f0df7618e999fa4ff1b",
+        "public/learn-code/materials/runs/share_0.25.json": "8821a3380cb00993df150689c451ead07a131c7ac1a4a892f54610e83f8646cf",
+        "public/learn-code/materials/runs/share_0.75.json": "825ef1385fe572870be929bece4794ce73d7fbb5472400da7f2db3d360ed3e6f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

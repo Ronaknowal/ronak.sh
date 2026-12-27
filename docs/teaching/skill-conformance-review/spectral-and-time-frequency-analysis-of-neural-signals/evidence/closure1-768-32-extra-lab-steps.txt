@@ -1,0 +1,8 @@
+768-32 root 32px
+programs still loading: 0
+opening state []
+spx-shake-lab: drawing 422 px; drawing bottom to last control 342 px; drawing top to end of controls 764 px; drawing top to end of result 994 px; window 844 px
+spx-triptych-lab: drawing 422 px; drawing bottom to last control 380 px; drawing top to end of controls 802 px; drawing top to end of result 1245 px; window 844 px
+spx-background-lab: drawing 422 px; drawing bottom to last control 490 px; drawing top to end of controls 912 px; drawing top to end of result 1141 px; window 844 px
+spx-coherence-lab: drawing 422 px; drawing bottom to last control 409 px; drawing top to end of controls 831 px; drawing top to end of result 1006 px; window 844 px
+extra lab states tried 1020 new faults in them 0 console errors 0 []

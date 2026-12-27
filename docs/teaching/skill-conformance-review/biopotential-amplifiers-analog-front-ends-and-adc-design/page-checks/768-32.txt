@@ -1,0 +1,20 @@
+768-32 root 32px
+programs still loading: 0
+opening state []
+nfe-budget-lab: drawing 265 px; drawing bottom to last control 574 px; drawing top to end of controls 839 px; drawing top to end of result 1339 px; window 844 px
+nfe-ladder-lab: drawing 422 px; drawing bottom to last control 470 px; drawing top to end of controls 892 px; drawing top to end of result 1175 px; window 844 px
+nfe-settle-lab: drawing 300 px; drawing bottom to last control 205 px; drawing top to end of controls 505 px; drawing top to end of result 628 px; window 844 px
+ladder-open | The span at the electrode is ±6.25 mV and the converter’s step there is 0.191 µV, below a 10 µV floor. The jump clips the output; the recovery rule gives 2.50 s: 227 of 264 spikes lost. []
+settle-open | Crosstalk 52.1 dB: the neighbour leaves 15.8 µV, above the floor. []
+budget-open | The datasheet voltage figure alone says 0.548 µV; with the electrode the floor is 21.2 µV, and the largest instrument term is amplifier current × |electrode ∥ input|. Offset from the bias current, Ib × Rdc with Rdc from its lowest reading to 1 GΩ: typical 2.40 mV to 2.00 V (at the maximum 6.00 mV to 5.00 V), against an input range of ±5 mV after coupling and an allowed offset of ±0.4 V. []
+lab states tried 340 new faults in them 0
+nfe-budget-lab: drawing 265 px; drawing bottom to last control 574 px; drawing top to end of controls 839 px; drawing top to end of result 1392 px; window 844 px
+nfe-ladder-lab: drawing 422 px; drawing bottom to last control 470 px; drawing top to end of controls 892 px; drawing top to end of result 1121 px; window 844 px
+nfe-settle-lab: drawing 300 px; drawing bottom to last control 205 px; drawing top to end of controls 505 px; drawing top to end of result 628 px; window 844 px
+keyboard [
+  'nfe-ladder-lab slider 8 -> 7 -> 8 ok',
+  'nfe-settle-lab slider 12 -> 11.5 -> 12 ok',
+  'nfe-ladder-lab choice 1 by Enter: pressed=true ok',
+  'nfe-budget-lab choice 1 by Space: pressed=true ok'
+] controls outside the tab order: 0
+console errors 0 []

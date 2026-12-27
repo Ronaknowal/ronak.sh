@@ -1,0 +1,129 @@
+== 3. common voltage left per volt: 1/CMRR + |dZ| / |Z_in| (worst case, signs unknown)
+  dZ       1 kohm at 50 Hz against 265 Mohm:     83.2 uV per V, 81.6 dB
+  dZ     100 kohm at 50 Hz against 265 Mohm:    456.4 uV per V, 66.8 dB
+  dZ    1000 kohm at 50 Hz against 265 Mohm:   3849.3 uV per V, 48.3 dB
+
+== 4. two stages: first 2.4 uV, second 20 uV [choice], converter 16 bits over 2.4 V [choice], total gain 192
+  G1 =    1:  20.144 uV r.m.s. at the input,  +739.3 % over the first stage alone
+  G1 =    2:  10.284 uV r.m.s. at the input,  +328.5 % over the first stage alone
+  G1 =    5:   4.665 uV r.m.s. at the input,   +94.4 % over the first stage alone
+  G1 =   10:   3.125 uV r.m.s. at the input,   +30.2 % over the first stage alone
+  G1 =   20:   2.601 uV r.m.s. at the input,    +8.4 % over the first stage alone
+  G1 =   50:   2.434 uV r.m.s. at the input,    +1.4 % over the first stage alone
+  G1 =  100:   2.409 uV r.m.s. at the input,    +0.4 % over the first stage alone
+  G1 =  192:   2.403 uV r.m.s. at the input,    +0.1 % over the first stage alone
+  first stage alone within 1 %: G1 >= {'5': np.float64(14.7), '20': np.float64(58.8), '100': np.float64(293.9)}
+
+== 5. amplifier noise on four electrodes (uV r.m.s.), each amplifier with its own input capacitance
+  INA128 fit: e_w 7.977 nV/rtHz, f_fl 5.71 Hz; i_w 0.2876 pA/rtHz, corner 87.9 Hz; shot bound 2.532 fA/rtHz
+  300-5000  10 kohm scalp  leak none     INA128  voltage  0.548  current     0.202  electrode  0.897  share 1.0000
+  300-5000  10 kohm scalp  leak none     INA333  voltage  3.428  current     0.069  electrode  0.897  share 1.0000
+  300-5000  10 kohm scalp  leak none     Intan   voltage  2.400  current     0.002  electrode  0.897  share 1.0000
+  300-5000  67 kohm site   leak none     INA128  voltage  0.548  current     1.116  electrode  1.138  share 0.9961
+  300-5000  67 kohm site   leak none     INA333  voltage  3.428  current     0.365  electrode  1.141  share 0.9987
+  300-5000  67 kohm site   leak none     Intan   voltage  2.400  current     0.009  electrode  1.136  share 0.9948
+  300-5000  67 kohm site   leak 100 Mohm INA128  voltage  0.548  current     1.116  electrode  1.139  share 0.9961
+  300-5000  67 kohm site   leak 100 Mohm INA333  voltage  3.428  current     0.365  electrode  1.142  share 0.9987
+  300-5000  67 kohm site   leak 100 Mohm Intan   voltage  2.400  current     0.009  electrode  1.137  share 0.9948
+  300-5000  1.2 Mohm wire  leak none     INA128  voltage  0.548  current    18.775  electrode  3.399  share 0.9326
+  300-5000  1.2 Mohm wire  leak none     INA333  voltage  3.428  current     6.361  electrode  3.553  share 0.9765
+  300-5000  1.2 Mohm wire  leak none     Intan   voltage  2.400  current     0.151  electrode  3.326  share 0.9120
+  300-5000  1.2 Mohm wire  leak 100 Mohm INA128  voltage  0.548  current    18.757  electrode  3.487  share 0.9326
+  300-5000  1.2 Mohm wire  leak 100 Mohm INA333  voltage  3.428  current     6.354  electrode  3.645  share 0.9765
+  300-5000  1.2 Mohm wire  leak 100 Mohm Intan   voltage  2.400  current     0.151  electrode  3.413  share 0.9121
+  300-5000  5 Mohm tip     leak none     INA128  voltage  0.548  current    65.534  electrode  5.060  share 0.7674
+  300-5000  5 Mohm tip     leak none     INA333  voltage  3.428  current    24.816  electrode  5.950  share 0.9084
+  300-5000  5 Mohm tip     leak none     Intan   voltage  2.400  current     0.503  electrode  4.708  share 0.7121
+  300-5000  5 Mohm tip     leak 100 Mohm INA128  voltage  0.548  current    65.326  electrode  5.754  share 0.7676
+  300-5000  5 Mohm tip     leak 100 Mohm INA333  voltage  3.428  current    24.695  electrode  6.746  share 0.9085
+  300-5000  5 Mohm tip     leak 100 Mohm Intan   voltage  2.400  current     0.502  electrode  5.359  share 0.7122
+  1-300     10 kohm scalp  leak none     INA128  voltage  0.145  current     0.081  electrode  0.226  share 1.0000
+  1-300     10 kohm scalp  leak none     INA333  voltage  0.865  current     0.017  electrode  0.226  share 1.0000
+  1-300     10 kohm scalp  leak none     Intan   voltage  2.400  current     0.000  electrode  0.226  share 1.0000
+  1-300     67 kohm site   leak none     INA128  voltage  0.145  current    65.883  electrode  0.846  share 0.9971
+  1-300     67 kohm site   leak none     INA333  voltage  0.865  current     3.605  electrode  0.847  share 0.9990
+  1-300     67 kohm site   leak none     Intan   voltage  2.400  current     0.091  electrode  0.845  share 0.9961
+  1-300     67 kohm site   leak 100 Mohm INA128  voltage  0.145  current    62.368  electrode  0.952  share 0.9971
+  1-300     67 kohm site   leak 100 Mohm INA333  voltage  0.865  current     3.474  electrode  0.954  share 0.9990
+  1-300     67 kohm site   leak 100 Mohm Intan   voltage  2.400  current     0.088  electrode  0.952  share 0.9961
+  1-300     1.2 Mohm wire  leak none     INA128  voltage  0.145  current  1173.604  electrode  3.387  share 0.9490
+  1-300     1.2 Mohm wire  leak none     INA333  voltage  0.865  current    65.576  electrode  3.490  share 0.9824
+  1-300     1.2 Mohm wire  leak none     Intan   voltage  2.400  current     1.600  electrode  3.338  share 0.9332
+  1-300     1.2 Mohm wire  leak 100 Mohm INA128  voltage  0.145  current   370.586  electrode  4.965  share 0.9518
+  1-300     1.2 Mohm wire  leak 100 Mohm INA333  voltage  0.865  current    31.949  electrode  5.064  share 0.9834
+  1-300     1.2 Mohm wire  leak 100 Mohm Intan   voltage  2.400  current     0.790  electrode  4.917  share 0.9367
+  1-300     5 Mohm tip     leak none     INA128  voltage  0.145  current  4434.417  electrode  6.034  share 0.8163
+  1-300     5 Mohm tip     leak none     INA333  voltage  0.865  current   264.313  electrode  6.762  share 0.9302
+  1-300     5 Mohm tip     leak none     Intan   voltage  2.400  current     5.817  electrode  5.727  share 0.7692
+  1-300     5 Mohm tip     leak 100 Mohm INA128  voltage  0.145  current   515.586  electrode  9.275  share 0.8518
+  1-300     5 Mohm tip     leak 100 Mohm INA333  voltage  0.865  current    68.095  electrode  9.897  share 0.9448
+  1-300     5 Mohm tip     leak 100 Mohm Intan   voltage  2.400  current     1.584  electrode  9.003  share 0.8123
+  offset I_b x R_dc (R_dc from its lowest reading to 1 Gohm):
+    10 kohm scalp  INA128 typical 0.02 to 0.02 mV            at the bound 0.05 to 0.05 mV
+    10 kohm scalp  INA333 typical 0.0007 to 0.0007 mV        at the bound 0.002 to 0.002 mV
+    10 kohm scalp  Intan  typical not stated                 at the bound 0.0002 to 0.0002 mV
+    67 kohm site   INA128 typical 0.134 to 2000 mV           at the bound 0.335 to 5000 mV
+    67 kohm site   INA333 typical 0.00469 to 70 mV           at the bound 0.0134 to 200 mV
+    67 kohm site   Intan  typical not stated                 at the bound 0.00134 to 20 mV
+    1.2 Mohm wire  INA128 typical 2.4 to 2000 mV             at the bound 6 to 5000 mV
+    1.2 Mohm wire  INA333 typical 0.084 to 70 mV             at the bound 0.24 to 200 mV
+    1.2 Mohm wire  Intan  typical not stated                 at the bound 0.024 to 20 mV
+    5 Mohm tip     INA128 typical 10 to 2000 mV              at the bound 25 to 5000 mV
+    5 Mohm tip     INA333 typical 0.35 to 70 mV              at the bound 1 to 200 mV
+    5 Mohm tip     Intan  typical not stated                 at the bound 0.1 to 20 mV
+
+== 5b. 1/f over a band: sigma^2 = e_w^2 [(f2 - f1) + f_fl ln(f2/f1)], e_w 20 nV/rtHz [choice]
+  f_fl      0 Hz, 1-300 Hz: 0.346 uV r.m.s.
+  f_fl      0 Hz, 300-5000 Hz: 1.371 uV r.m.s.
+  f_fl     10 Hz, 1-300 Hz: 0.377 uV r.m.s.
+  f_fl     10 Hz, 300-5000 Hz: 1.375 uV r.m.s.
+  f_fl    100 Hz, 1-300 Hz: 0.590 uV r.m.s.
+  f_fl    100 Hz, 300-5000 Hz: 1.412 uV r.m.s.
+  f_fl   1000 Hz, 1-300 Hz: 1.550 uV r.m.s.
+  f_fl   1000 Hz, 300-5000 Hz: 1.734 uV r.m.s.
+
+== 6. current for a noise at a given NEF (Hall et al. eq. 1), one-pole band f_BW
+  NEF 2.02, 2.4 uV over 7.5 kHz: 3.82 uA
+  NEF 2.02, 1.2 uV over 7.5 kHz: 15.28 uA
+  NEF 4.0, 2.4 uV over 7.5 kHz: 14.98 uA
+  NEF 4.0, 1.2 uV over 7.5 kHz: 59.92 uA
+  Intan at f_H 7.5 kHz: 57.0 uA (7.6 uA per kHz, p. 22); its NEF needs the band of its 2.4 uV, which the sheet does not give
+
+== 7. bits needed: B >= log2(2 V_largest / floor); gain and step at V_conv 2.4 V
+  floor  12.9 uV, +-    5 mV:   9.60 bits
+  floor  12.9 uV, +-   50 mV:  12.92 bits
+  floor  12.9 uV, +-  100 mV:  13.92 bits
+  floor  12.9 uV, +-  175 mV:  14.73 bits
+  floor  12.9 uV, +-  400 mV:  15.92 bits
+  floor  10.0 uV, +-    5 mV:   9.97 bits
+  floor  10.0 uV, +-   50 mV:  13.29 bits
+  floor  10.0 uV, +-  100 mV:  14.29 bits
+  floor  10.0 uV, +-  175 mV:  15.10 bits
+  floor  10.0 uV, +-  400 mV:  16.29 bits
+  floor   2.4 uV, +-    5 mV:  12.02 bits
+  floor   2.4 uV, +-   50 mV:  15.35 bits
+  floor   2.4 uV, +-  100 mV:  16.35 bits
+  floor   2.4 uV, +-  175 mV:  17.15 bits
+  floor   2.4 uV, +-  400 mV:  18.35 bits
+  span +-6.4 mV: gain 187.5, steps (uV) 12/14/16/20 bits: 3.125 / 0.7812 / 0.1953 / 0.01221
+  span +-50 mV: gain 24.0, steps (uV) 12/14/16/20 bits: 24.41 / 6.104 / 1.526 / 0.09537
+  span +-100 mV: gain 12.0, steps (uV) 12/14/16/20 bits: 48.83 / 12.21 / 3.052 / 0.1907
+  span +-200 mV: gain 6.0, steps (uV) 12/14/16/20 bits: 97.66 / 24.41 / 6.104 / 0.3815
+  span +-400 mV: gain 3.0, steps (uV) 12/14/16/20 bits: 195.3 / 48.83 / 12.21 / 0.7629
+
+== 8. high-pass gain on slow signals |H| = f / sqrt(f^2 + f_L^2), and the recovery rule
+  f_L   0.1 Hz: gain at 1 / 10 / 100 Hz 0.9950 / 1.0000 / 1.0000; blind after 10 / 30 / 50 / 100 mV: 710.3 / 2459 / 3272 / 4375 ms
+  f_L     1 Hz: gain at 1 / 10 / 100 Hz 0.7071 / 0.9950 / 1.0000; blind after 10 / 30 / 50 / 100 mV: 71.03 / 245.9 / 327.2 / 437.5 ms
+  f_L    10 Hz: gain at 1 / 10 / 100 Hz 0.0995 / 0.7071 / 0.9950; blind after 10 / 30 / 50 / 100 mV: 7.103 / 24.59 / 32.72 / 43.75 ms
+  f_L   300 Hz: gain at 1 / 10 / 100 Hz 0.0033 / 0.0333 / 0.3162; blind after 10 / 30 / 50 / 100 mV: 0.2368 / 0.8196 / 1.091 / 1.458 ms
+
+== 11. settling: crosstalk e^(-t/tau)
+  40 dB needs 4.61 tau
+  54 dB needs 6.22 tau
+  68 dB needs 7.83 tau
+  80 dB needs 9.21 tau
+  96.3 dB needs 11.09 tau
+  full scale 6.390 mV at -68 dB leaves 2.544 uV; isolation below a 12.9 uV floor 53.9 dB = 6.21 tau
+  one slot at 1.05 MHz: 0.9524 us; kT/C of 1 pF: 65.4 uV
+
+lab A: 264 module-range spikes of world 3801 between 2 and 5 s

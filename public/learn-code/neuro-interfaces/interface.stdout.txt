@@ -1,0 +1,12 @@
+thermal voltage 26.73 mV; Debye length 0.778 nm; diffuse layer 84.2 uF/cm2
+Helmholtz 10.6 to 29.5 uF/cm2; with the diffuse layer in series 9.4 to 21.9
+5 mm disc: 127 uF/cm2 (4.3 to 12.0 times the Helmholtz range); rho_el 0.60 ohm m (PBS), 0.55 (saline)
+25 um disc 6000 ohm; hemisphere 3820 ohm (integral 3820)
+nonlinearity: 5 mV 0.146 %, 10 mV 0.584 %, 25 mV 3.686 %, 50 mV 15.234 %, 100 mV 69.432 %
+k 0.566: recomputed 0.5659, area 0.1963 cm2, real k recomputed 0.456
+k 1.25: recomputed 1.2408, area 0.1966 cm2, real k recomputed 1.130
+k 1.55: recomputed 1.5500, area 0.1964 cm2, real k recomputed 1.439
+k 1.66: recomputed 1.6607, area 0.1966 cm2, real k recomputed 1.550
+k 1.75: recomputed 1.7495, area 0.1962 cm2, real k recomputed 1.639
+k 1.85: recomputed 1.8502, area 0.1964 cm2, real k recomputed 1.740
+k 2: recomputed 1.9999, area 0.1963 cm2, real k recomputed 1.889

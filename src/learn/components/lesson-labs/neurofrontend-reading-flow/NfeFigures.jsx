@@ -89,14 +89,14 @@ function ChainSymbol({ k, x, y }) {
 }
 
 export function ChainFigure() {
-  const row = 34;
+  const row = 38;
   return <Figure id="chain">
-    <Canvas label="The recording chain from top to bottom: electrode in tissue, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter. Each stage is labelled with what it does and the sizes it handles." height={CHAIN.length * row + 8} max={320}>
+    <Canvas label="The recording chain from top to bottom: electrode in tissue, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter. Each stage is labelled with what it does and the sizes it handles." height={CHAIN.length * row + 12} max={320}>
       {E => CHAIN.flatMap((s, i) => {
-        const y = 14 + i * row, out = [<ChainSymbol key={`s${i}`} k={s.k} x={20} y={y} />];
+        const y = 18 + i * row, out = [<ChainSymbol key={`s${i}`} k={s.k} x={20} y={y} />];
         if (i < CHAIN.length - 1) out.push(<L key={`a${i}`} c={ink.axis} sw={1.1} p={[[20, y + 12], [20, y + row - 12]]} />);
-        out.push(<T key={`n${i}`} x={40} y={y - 3} a="start" c={s.c === ink.shared ? ink.shared : ink.text}>{s.name}</T>);
-        out.push(<T key={`z${i}`} x={40} y={y + 12} a="start" c={ink.muted}>{s.size}</T>);
+        out.push(<T key={`n${i}`} x={40} y={y - 5} a="start" c={s.c === ink.shared ? ink.shared : ink.text}>{s.name}</T>);
+        out.push(<T key={`z${i}`} x={40} y={y + 13} a="start" c={ink.muted}>{s.size}</T>);
         return out;
       })}
     </Canvas>
@@ -113,7 +113,7 @@ export function LadderCanvas({ gain, fL, jump, reset, label }) {
     {E => {
       const left = 4, right = E - 4, X = t => left + (right - left) * t / LAB_T, out = [];
       const rows = [
-        { name: `1 electrode: ${V0} mV + jump ${jump}`, f: m.electrodeMv, lo: Math.min(0, V0 + Math.min(jump, 0)) - 5, hi: V0 + Math.max(jump, 0) + 5, c: ink.shared },
+        { name: `1 electrode: ${V0} mV + jump ${jump} mV`, f: m.electrodeMv, lo: Math.min(0, V0 + Math.min(jump, 0)) - 5, hi: V0 + Math.max(jump, 0) + 5, c: ink.shared },
         { name: fL === null ? '2 no high-pass: offset stays' : `2 after the high-pass, ${fL} Hz`, f: m.afterHp, lo: -Math.max(Math.abs(jump), m.lim) * 1.1, hi: Math.max(Math.abs(jump), m.lim) * 1.1, c: ink.adapted, lim: true },
         { name: `3 after gain ×${gain}: clips ±${f1(m.lim * gain / 1000)} V`, f: m.out, lo: -m.lim * 1.15, hi: m.lim * 1.15, c: ink.adapted, lim: true, clipRow: true },
       ];
@@ -158,7 +158,7 @@ export function LadderFigure() {
 export function DiffFigure() {
   const k = budget.cmrr;
   return <Figure id="diff">
-    <Canvas label={`Two inputs: each carries the common voltage and one carries the small difference. The amplifier passes the difference with gain G_D and the common voltage with gain G_CM; their ratio is the CMRR, ${k.amp_db} dB typical for the chip we quote. Electrodes that differ by delta Z turn some common voltage into a difference before the amplifier sees it.`} height={150} max={300}>
+    <Canvas label={`Two inputs: each carries the common voltage and one carries the small difference. The amplifier passes the difference with a large differential gain and the common voltage with a small common-mode gain; their ratio is the CMRR, ${k.amp_db} dB typical for the chip we quote. Electrodes that differ by delta Z turn some common voltage into a difference before the amplifier sees it.`} height={150} max={300}>
       {E => {
         const out = [], ax = Math.min(E - 112, 150);
         out.push(<T key="cm" x={4} y={10} a="start" c={ink.shared}>common voltage V_cm on both</T>);
@@ -169,8 +169,8 @@ export function DiffFigure() {
         out.push(<T key="d" x={ax - 24} y={57} a="end" c={ink.shared}>V_diff</T>);
         out.push(<L key="da" c={ink.shared} sw={1.2} p={[[ax - 18, 70], [ax - 18, 38]]} />);
         out.push(<L key="amp" plain c={ink.adapted} sw={1.6} close fill={ink.fill} p={[[ax - 8, 18], [ax - 8, 86], [ax + 30, 52]]} />);
-        out.push(<T key="p" x={ax + 1} y={40} a="start" c={ink.adapted}>+</T>);
-        out.push(<T key="m" x={ax + 1} y={72} a="start" c={ink.adapted}>−</T>);
+        out.push(<T key="p" x={ax + 3} y={46} a="start" c={ink.adapted}>+</T>);
+        out.push(<T key="m" x={ax + 3} y={63} a="start" c={ink.adapted}>−</T>);
         out.push(<L key="o" c={ink.adapted} sw={1.6} p={[[ax + 30, 52], [ax + 44, 52]]} />);
         out.push(<T key="ot" x={ax + 46} y={46} a="start" c={ink.adapted}>G_D·V_diff</T>);
         out.push(<T key="ot2" x={ax + 46} y={66} a="start" c={ink.warn}>+ G_CM·V_cm</T>);
@@ -260,7 +260,8 @@ export function NefFigure() {
         [[2.02, ink.adapted, ''], [4, ink.neutral, '5 3']].forEach(([nef, c, dash]) => {
           const at = rows.find(r => r.nef === nef && r.sigma === 2.4);
           const k = at.sigma * Math.sqrt(at.current_ua);   // sigma ∝ 1 / sqrt(I)
-          out.push(<L key={`n${nef}`} plain c={c} sw={1.8} dash={dash} p={[[X(ilo), Y(k / Math.sqrt(ilo))], [X(ihi), Y(k / Math.sqrt(ihi))]].map(([x, y]) => [x, Math.max(top, Math.min(top + h, y))])} />);
+          const iEnd = Math.min(ihi, (k / slo) ** 2);   // the line ends where it meets the bottom of the axis (0.3 µV)
+          out.push(<L key={`n${nef}`} plain c={c} sw={1.8} dash={dash} p={[[X(ilo), Y(k / Math.sqrt(ilo))], [X(iEnd), Y(k / Math.sqrt(iEnd))]]} />);
           rows.filter(r => r.nef === nef).forEach((r, j) => out.push(<Mark key={`m${nef}${j}`} x={X(r.current_ua)} y={Y(r.sigma)} c={c} size={3.2} shape={nef === 4 ? 'square' : 'circle'} />));
         });
         const xi = X(budget.nef.intan_ua_at_7k5);
@@ -307,14 +308,14 @@ export function WindowFigure() {
 export function CouplingFigure() {
   const step = 30, corners = [[0.1, ink.adapted, ''], [1, ink.neutral, '6 3'], [10, ink.shared, '2 3']];
   return <Figure id="coupling">
-    <Canvas label={`Top: the coupling amplifier, an input capacitor C_in into an amplifier with a feedback capacitor C_f and a very large feedback element beside it; its gain is C_in over C_f, and the feedback element and C_f set f_L. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for f_L of 0.1, 1 and 10 Hz; each curve crosses the clip level of ${SPAN_AC} mV at its blind time.`} height={244} max={320}>
+    <Canvas label={`Top: the coupling amplifier, an input capacitor into an amplifier with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of ${SPAN_AC} mV at its blind time.`} height={244} max={320}>
       {E => {
         const out = [], ax = Math.min(E / 2, 120);
         out.push(<T key="in" x={4} y={36} a="start" c={ink.shared}>in</T>);
         out.push(<L key="w0" plain c={ink.neutral} sw={1.4} p={[[20, 32], [ax - 44, 32]]} />);
         out.push(<L key="c1" plain c={ink.adapted} sw={2} p={[[ax - 44, 24], [ax - 44, 40]]} />);
         out.push(<L key="c2" plain c={ink.adapted} sw={2} p={[[ax - 39, 24], [ax - 39, 40]]} />);
-        out.push(<T key="cin" x={ax - 41} y={18} c={ink.adapted}>C_in</T>);
+        out.push(<T key="cin" x={ax - 41} y={13} c={ink.adapted}>C_in</T>);
         out.push(<L key="w1" plain c={ink.neutral} sw={1.4} p={[[ax - 39, 32], [ax - 10, 32]]} />);
         out.push(<L key="amp" plain c={ink.adapted} sw={1.6} close fill={ink.fill} p={[[ax - 10, 20], [ax - 10, 52], [ax + 20, 36]]} />);
         out.push(<L key="w2" plain c={ink.neutral} sw={1.4} p={[[ax + 20, 36], [ax + 50, 36]]} />);
@@ -359,7 +360,7 @@ export function FinalsFigure() {
   const S = finals.summary;
   const lo = -0.85, hi = 0.1;
   return <Figure id="finals">
-    <Canvas label="For each front end, the change in spikes found among module-range cells against the reference, at the reference's threshold: one dot per world, a bar for the 95 % t interval of the mean. Removing the offset first at 0.1 Hz without a reset loses most; a reset, turning the gain down to ±50 mV and converting the offset with 16 bits stay at the reference." height={PLANS.length * 26 + 50} max={320}>
+    <Canvas label="For each front end, the change in spikes found among shared-range cells against the reference, at the reference's threshold: one dot per world, a bar for the 95 % t interval of the mean. Removing the offset first at 0.1 Hz without a reset loses most; a reset, turning the gain down to ±50 mV and converting the offset with 16 bits stay at the reference." height={PLANS.length * 26 + 50} max={320}>
       {E => {
         const left = 6, right = E - 6, X = v => left + (right - left) * (v - lo) / (hi - lo), out = [];
         out.push(<L key="z" plain c={ink.neutral} sw={1} dash="3 3" p={[[X(0), 4], [X(0), PLANS.length * 26 + 8]]} />);
@@ -404,12 +405,12 @@ export function RuleFigure() {
 export function MuxFigure() {
   const st = budget.settle;
   return <Figure id="mux">
-    <Canvas label={`One multiplexer slot of ${st.slot_us.toFixed(3)} µs: the switch moves from channel k to channel k+1, the hold capacitor's voltage moves from the old channel's value towards the new one along an exponential, and the converter samples at the end of the settle time. What is left of the old value then is the crosstalk: ${st.rows['68'].toFixed(2)} time constants leave −68 dB.`} height={150} max={320}>
+    <Canvas label={`One multiplexer slot of ${st.slot_us.toFixed(3)} µs: the switch moves from channel k to channel k+1, the hold capacitor's voltage moves from the old channel's value towards the new one along an exponential, and the converter samples at the end of the settle time. What is left of the old value then is the crosstalk: ${st.rows['68'].toFixed(2)} time constants leave −68 dB.`} height={156} max={320}>
       {E => {
         const left = 8, right = E - 6, top = 26, h = 70, X = u => left + (right - left) * u, out = [];
         const vOld = 0.85, vNew = 0.2, tau = 0.11, ts = 0.82;
-        out.push(<T key="k" x={X(0.05)} y={14} a="start" c={ink.neutral}>channel k</T>);
-        out.push(<T key="k1" x={X(0.3)} y={14} a="start" c={ink.adapted}>switch → channel k+1</T>);
+        out.push(<T key="k" x={X(0.25) - 6} y={14} a="end" c={ink.neutral}>channel k</T>);
+        out.push(<T key="k1" x={X(0.25) + 6} y={14} a="start" c={ink.adapted}>switch → channel k+1</T>);
         out.push(<L key="sw" plain c={ink.adapted} sw={1} dash="2 2" p={[[X(0.25), 18], [X(0.25), top + h]]} />);
         const Y = v => top + h * (1 - v), pts = [];
         for (let k = 0; k <= 200; k += 1) { const u = k / 200, v = u < 0.25 ? vOld : vNew + (vOld - vNew) * Math.exp(-(u - 0.25) / tau); pts.push([X(u), Y(v)]); }
@@ -418,10 +419,10 @@ export function MuxFigure() {
         out.push(<L key="s" plain c={ink.warn} sw={1.2} p={[[X(ts), top], [X(ts), top + h]]} />);
         out.push(<T key="st" x={X(ts) - 2} y={top + h + 14} a="end" c={ink.warn}>sample</T>);
         out.push(<T key="vn" x={X(ts) - 4} y={Y(vNew) + 14} a="end" c={ink.neutral}>new channel</T>);
-        out.push(<T key="vo" x={X(0.02)} y={Y(vOld) - 8} a="start" c={ink.neutral}>old value</T>);
+        out.push(<T key="vo" x={X(0.02)} y={Y(vOld) + 14} a="start" c={ink.neutral}>old</T>);
         out.push(<T key="ts" x={X(0.25)} y={top + h + 30} a="start" c={ink.muted}>settle time t_s</T>);
         out.push(<L key="tsa" c={ink.muted} sw={1} p={[[X(0.25), top + h + 20], [X(ts), top + h + 20]]} />);
-        out.push(<T key="lf" x={X(1)} y={top + h + 46} a="end" c={ink.warn}>left of the old: e^(−t_s/τ_mux)</T>);
+        out.push(<T key="lf" x={X(1)} y={top + h + 48} a="end" c={ink.warn}><>left of the old: e<tspan baselineShift="super" fontSize="72%">−t<tspan baselineShift="sub" fontSize="80%">s</tspan>/τ<tspan baselineShift="sub" fontSize="80%">mux</tspan></tspan></></T>);
         return out;
       }}
     </Canvas>

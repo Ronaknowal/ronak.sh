@@ -1,0 +1,989 @@
+The question. Monkeys holding a remembered place in mind for a few seconds have prefrontal cells that change their firing through the delay: Funahashi, Bruce and Goldman-Rakic recorded “288 neurons in the prefrontal cortex”, of which “87 showed significant excitation or inhibition of activity during the delay period”, most of them for some directions only [source, abstract]. But in people, Rose and colleagues found that an item set aside for later “drops to baseline when attention shifts away” in decoded brain activity, and a pulse of magnetic stimulation “produced a brief reemergence of the item” [source, abstract]. A neural engineer who decodes what someone holds in mind, or who stimulates during a delay, needs to know which of these to expect. Three questions follow, one for each kind of memory:
+
+1. The delay is silent in the recording. Is the item gone? 2. A partial cue arrives. Does a store return the right event, or a blend of similar ones? 3. Can a new fact that breaks a rule be added without damaging old ones?
+
+In brief (simulations of ours; the sections give conditions). A network that keeps an item in facilitated synapses is silent in the delay: a reader of its spike counts names the item at chance (26 %, chance 25 %), yet a brief uniform “ping” names it in 91 % after 1.5 s. A network that keeps the item in persistent firing is read at 100 %, and a 200 ms burst of inhibition removes it (26 %), while the silent one survives it (92 %). For events that share half their features with others, a store of the events themselves returns the right one for 0.12 of them and otherwise their common pattern; the same store behind a sparse random expansion returns 1.00. A plain list of the events, searched for the nearest one, returns the right event every time: on recall alone no network here beats it. Teaching a small network a rule-breaking dish alone damaged its old facts in 10 of 10 seeds (median 0.250 wrong attributes per question; the line fixed beforehand asked for at least 0.30 and failed); interleaving it with old facts damaged nothing. And a new dish told only its category was answered better by copying its category’s attributes (0.00 wrong per question) than by the network (0.50), which had to find the menu’s structure itself.
+
+1. A world: the waiter with no notepad
+
+A waiter takes orders without writing them down. On the way to the kitchen they hold table 7’s order for a few seconds. Months later a ring hidden in a dessert brings back a whole evening, the engagement at table 3. And they know that the soup has stock in it, which no single evening taught them. The drawing shows the three, with the name each kind of memory has.
+
+The world carries further. Repeating the order under the breath all the way is persistent activity. Not repeating it, yet recalling it the moment the chef asks “table 7?”, is a memory that is silent until probed. A shout from table 9 on the way is a distractor; a crash of plates that blanks the mind for a moment is a wipe. Every birthday at table 5 blurring into one is the blend of similar events. A new cold soup on the menu breaks the rule that soups are hot; cramming it alone the night before is focused learning, revising old dishes with it is interleaved learning. The world stops at the head: a waiter can choose a strategy and could write things down, and the world says nothing about where in a brain any of this happens. All its numbers are invented.
+
+2. Three tasks, three timescales
+
+Before mechanisms, the tasks. Holding lasts seconds, concerns one or a few items, uses the item itself as its cue and is lost to a distraction. Recalling an event follows one exposure, starts from a fragment and can last years; it fails by blending similar events. Knowing a fact needs many exposures, answers a question and generalises; it can be damaged by learning something new too fast. The drawing puts the three side by side, with the brain regions that take part in each.
+
+The patches overlap on purpose. These are three tasks, not three storage boxes, and a region can take part in more than one. Behaviour gives the tasks numbers with their conditions. In Luck and Vogel’s change-detection task, people held “only four colours or orientations” at once, and they kept both the colour and the orientation of four objects [source, abstract]. That limit belongs to that task and those displays.
+
+3. Holding an item: persistent activity
+
+The classic experiment is a delayed response. A monkey fixes its gaze; a light flashes at one of eight places; the screen stays empty for a few seconds; then the eyes move to the remembered place. The drawing is one trial and one cell’s spikes in it, schematic.
+
+For its preferred direction the cell fires through the delay; for another it does not. The place is held in which cells fire. A circuit that does this is the bistable switch of Firing-Rate Models and Recurrent Network Dynamics: a population that excites itself has a low and a high stable state, and a brief cue moves it from one to the other. Our model has four such item populations sharing one inhibitory pool, so that one held item silences the others.
+
+Each population i has an input μ
+i
+	​
+
+ (no unit; the threshold θ is 10) and a rate R
+i
+	​
+
+ in Hz, read from a smooth step with ceiling R
+max
+	​
+
+ = 80 Hz and slope k
+R
+	​
+
+ = 2:
+
+τ
+dt
+dμ
+i
+	​
+
+	​
+
+=−μ
+i
+	​
+
++w
+ii
+	​
+
+p
+0
+	​
+
+R
+i
+	​
+
+−w
+iI
+	​
+
+R
+pool
+	​
+
++I
+i
+	​
+
+(t)+noise
+R
+i
+	​
+
+=
+1+e
+−(μ
+i
+	​
+
+−θ)/k
+R
+	​
+
+R
+max
+	​
+
+	​
+
+,R
+pool
+	​
+
+=w
+Ii
+	​
+
+j
+∑
+	​
+
+R
+j
+	​
+
+
+The first term is the leak with time constant τ = 10 ms. The second is self-excitation: w
+ii
+	​
+
+ = 2 times a fixed synaptic strength p
+0
+	​
+
+ = 0.2 (the reason for the letter comes in section 4). The third is the pool’s inhibition (w
+iI
+	​
+
+ = 0.15, w
+Ii
+	​
+
+ = 1, the pool following its inputs at once). I
+i
+	​
+
+ is the cue, a push of 25 for 250 ms. All values are our choices. With them, each population sits near half a hertz at rest; after its cue, one population holds itself near its 80 Hz ceiling while the pool presses the other three almost to silence: the two states the drawing shows (its numbers are computed by the page’s model with the noise switched off). Averaged over the four populations, the delay rate in the final runs was 19.8 Hz, one population on and three off. The held item can be read from the activity at any moment of the delay.
+
+Neural Population Dynamics & Latent-State Models asked which fixed points hold information. Here the answer is direct: the held item is a fixed point of the activity. Compte, Brunel, Goldman-Rakic and Wang built a spiking model of this kind that “reproduces the phenomenology of the oculomotor delayed-response experiment”, with recurrent excitation carried mainly by slow NMDA receptors [source, abstract].
+
+4. Holding an item without activity: facilitating synapses
+
+Rose and colleagues’ items came back after a silence. Something other than firing must have kept them. A candidate is a property of synapses that Plasticity, Sensory Systems & Motor Systems did not need: over a second or so, a synapse that has just been used releases transmitter more readily. The drawing is one such synapse.
+
+Each spike leaves calcium behind in the terminal, and the probability that the next spike releases a vesicle, p
+rel
+	​
+
+, steps up. Between spikes it decays back to its resting value p
+0
+	​
+
+ with a slow time constant τ
+F
+	​
+
+. Each release also uses up some of the ready vesicles x
+av
+	​
+
+ (available resources, between 0 and 1), which recover with a fast time constant τ
+D
+	​
+
+. Barak and Tsodyks describe the two variables this way: one “is facilitated every time a spike arrives, and decays to its baseline level”, the other “is utilized by each spike in proportion to u and recovers to its baseline value of 1” [source, PLoS Comput Biol 2007]. Mongillo, Barak and Tsodyks proposed that working memory lives in “calcium-mediated synaptic facilitation in the recurrent connections of neocortical networks” [source, abstract]. The equations we use, in our notation:
+
+dt
+dp
+rel,i
+	​
+
+	​
+
+=
+τ
+F
+	​
+
+p
+0
+	​
+
+−p
+rel,i
+	​
+
+	​
+
++p
+0
+	​
+
+(1−p
+rel,i
+	​
+
+)R
+i
+	​
+
+dt
+dx
+av,i
+	​
+
+	​
+
+=
+τ
+D
+	​
+
+1−x
+av,i
+	​
+
+	​
+
+−p
+rel,i
+	​
+
+x
+av,i
+	​
+
+R
+i
+	​
+
+
+and the self-excitation of section 3 becomes w
+ii
+	​
+
+p
+rel,i
+	​
+
+x
+av,i
+	​
+
+R
+i
+	​
+
+ with w
+ii
+	​
+
+ = 1. This form is ours, written to match that description; τ
+F
+	​
+
+ = 1.5 s, τ
+D
+	​
+
+ = 0.2 s and p
+0
+	​
+
+ = 0.2 are our choices. With these values no population can hold itself on at rest: the network has no persistent state. Here is one trial of it with the noise switched off.
+
+During the cue, item 2 fires hard and its p
+rel
+	​
+
+ climbs to 0.95. After the cue, every population falls back to about half a hertz: the network is silent. But item 2’s synapses stay facilitated, decaying over seconds. At 2.0 s a ping, a push of 10 to all four populations for 50 ms, reaches them all equally; item 2 answers most, because its synapses are readiest. The item was held in the synapses and read out by the probe.
+
+How long does it last? With the activity near zero, the first equation loses its last term, and p
+rel
+	​
+
+’s distance above rest decays exactly exponentially:
+
+p
+rel
+	​
+
+(t)−p
+0
+	​
+
+=(p
+rel
+	​
+
+(0)−p
+0
+	​
+
+)e
+−t/τ
+F
+	​
+
+
+If the ping finds the item while that distance exceeds some margin Δ set by the noise, the item lasts τ
+F
+	​
+
+ln((p
+rel
+	​
+
+(0)−p
+0
+	​
+
+)/Δ): proportional to τ
+F
+	​
+
+ if the start and the noise stay put. The condition “activity near zero” is not exact here: the program finds that the half-hertz delay activity adds 5.1 % of the starting distance over 1.5 s (0.516 against 0.478 from the formula), a small correction.
+
+Reading it as a recording would. A real experiment sees spikes of some cells, not rates. Our readers see the same: each population is recorded as 20 cells firing at random (Poisson) at its rate, the spikes are counted in a window, and a test trial is given the item whose average count pattern, learned from training trials, is nearest. The drawing is the pipeline.
+
+The delay decoder counts the 300 ms before the probe time; it is the reader of the plain rule “no delay activity, no memory”, which we call the hand rule. The ping decoder counts the 100 ms from the ping’s onset. Both learn from 100 trials and are scored on 200 others, five seeds each, the same for both mechanisms. Chance is 25 %.
+
+persistent, delay decoder
+silent, delay decoder
+silent, ping (τF 1.5 s)
+silent, ping (τF 3 s)
+chance, 25 %
+
+The persistent network is read at 100 % by either reader at every delay. The silent network’s delay activity names the item at chance (25 to 28 % across delays): by the hand rule it has forgotten. The ping says otherwise: 100 % at 0.5 s, 91 % at 1.5 s, 66 % at 2.5 s, 42 % at 3.5 s, and near chance from 5 s (30 %). The line fixed before the runs (silent at 1.5 s: delay decoder at most 40 % and ping at least 80 %; persistent: both at least 95 %) passed. With τ
+F
+	​
+
+ doubled to 3 s the ping stays above 60 % until 4.45 s instead of 2.75 s, a ratio of 1.62. The formula predicts 2 if the starting p
+rel
+	​
+
+ stayed the same, which it does not (a slower decay also lets more facilitation build during the cue); the line, a ratio between 1.6 and 2.4, passed, close to its lower end. Halving the time step to 0.5 ms moved no reported share by more than 4.5 points.
+
+Try it in the lab. Choose the mechanism and the delay; a distractor and a wipe come in the next section. The plots show one trial; the sentence under them scores the two readers on 50 fresh trials, after they learn from 50 others.
+
+item 2 (cued)
+ping time (dashed)
+Mechanism
+persistent
+silent
+Delay (s)
+1.5
+Distractor strength (cue = 25)
+0
+Wipe in mid-delay
+off
+on
+
+Over 50 test trials (50 others to learn from) the delay decoder names the cued item in 38 %, the ping decoder in 92 %; chance is 25 %. These are 100 trials of one draw, so they move by several points from the five-seed table.
+
+5. Telling them apart: wipe, ping and distractor
+
+Both networks hold the item through a few seconds of delay, so the behaviour alone cannot tell them apart. Probes can. The drawing shows the three used here, each with the cue at the start and a read at 2.0 s.
+
+The wipe pushes all populations down hard (by 40) for 200 ms at 1.0 s. The persistent network’s held population falls to its low state and stays there: afterwards the ping names the cued item in 26 % of trials, chance. The silent network loses nothing it needed, because its activity was already low and its synapses do not care: 92 %. This line was fixed as a check, true by construction once the two mechanisms are written down, and it passed. What is not by construction is the lesson for an experiment: a brief silencing that removes an item points to activity-based storage, and one that does not points away from it.
+
+The distractor is a second cue, to another item, at 1.0 s for 250 ms, at a strength from 0 to the cue’s own 25. The readers are trained without distractors and asked which item they find at 2.0 s.
+
+persistent
+silent
+
+The two mechanisms fail differently. The persistent network is all or nothing: up to a strength of 10 the held item keeps the pool on its side and the distractor never gets in (100 %); at 15 it breaks in on 18 % of trials; from 20 it replaces the item every time. The silent network is graded: a distractor of 5 already costs the first item (64 %), and from 10 the ping mostly finds the newer item, which has the fresher facilitation (73 % distractor at 10). Neither preserves an item against a strong second input; the persistent one ignores weak ones.
+
+What the human experiments read. Wolff and colleagues found that “by ‘pinging’ the brain during maintenance” with a neutral flash, “memory-item-specific information is decodable from the impulse response” of the EEG, and “the strength of hidden-state coding predicts the accuracy of working-memory-guided behavior” [source, abstract]. Rose and colleagues’ magnetic pulse brought an item back “only when the item was potentially relevant later in the trial” [source, abstract]. These are measurements of decodable information, not observations of facilitated synapses: they fit the silent model, and they do not prove it. A model that reproduces a result does not identify the brain’s mechanism; both kinds of storage may run together: in Mongillo and colleagues’ proposal the facilitation is “loaded, refreshed, and read out by spiking activity” [source, abstract]. Capacity is a separate question: Mi, Katkov and Tsodyks note that working memory is “limited to four items for most people” and derive a capacity in the synaptic theory that scales “with characteristic time of short-term synaptic depression relative to synaptic current time constant” [source, abstract]. Our four-population model does not test capacity.
+
+6. Recall from a fragment
+
+Seconds are done. An event must last after one exposure and come back from a fragment. Modern Hopfield Networks built the basic machine: store patterns of ±1 signs by adding their outer products into a weight matrix, then let a damaged cue settle, each unit taking the sign of its summed input, until the stored pattern is completed. That lesson also showed the energy that this settling lowers, the spurious states it can end in, and how many random patterns it holds. We keep the machine and change two things that brains suggest.
+
+Most units of a brain are silent most of the time. So patterns here are 0/1 with only a share a
+code
+	​
+
+ of units active (the coding level), and the weights use the covariance rule of Hebbian Learning & Synaptic Plasticity:
+
+W=
+μ
+∑
+	​
+
+(m
+μ
+−a
+code
+	​
+
+)(m
+μ
+−a
+code
+	​
+
+)
+⊤
+,W
+ii
+	​
+
+=0
+
+Here m
+μ
+ is stored pattern number μ, a column of 0s and 1s. Two units that are active together in a pattern gain weight; one active and one silent lose some. To recall, the cue is multiplied by W, and the k
+on
+	​
+
+ units with the largest input are kept active (this fixes the coding level, and stands for inhibition). The drawing is a ten-unit example, traced once.
+
+The cue has two of pattern 1’s three active units. Their weights to pattern 1’s third unit are positive, so it receives the largest input after them; the three kept units are pattern 1. A real store repeats this step until nothing changes.
+
+The circuit. The hippocampus is drawn below as a loop, schematic and not to scale. Input from entorhinal cortex reaches the dentate gyrus, many small cells of which only a few are active; their mossy fibres drive CA3, whose cells excite each other through recurrent collaterals; CA3 projects to CA1 and back to entorhinal cortex. A second, direct path runs from entorhinal cortex to CA3. Treves and Rolls proposed that “CA3 pyramidal cells operate as a single autoassociation network”, storing each episode, and that the dentate system “is important, particularly during learning”, producing a new firing pattern in CA3 for each episode [source, abstract].
+
+The two lower panels show the division of labour that proposal implies, and that our model follows: when an event is stored, the dentate path sets its CA3 code; when a damaged cue arrives, it reaches CA3 by the direct path, CA3 completes it, and the event is read back towards entorhinal cortex. Why bother with the dentate step at all? Because real events are similar to each other.
+
+7. Similar events, and pulling them apart
+
+Events happen in contexts. Every evening at table 5 has the same room, the same waiter, often a cake. Our world has 10 contexts, each with a typical pattern of 40 active units out of 400; each event keeps a share of its context’s active units (the shared share) and draws the rest at random. The drawing shows a small version.
+
+Write such events directly into the store and their common part is written again and again. In the weights, the typical pattern then appears once per event times the square of the shared share, while each event’s own part appears once. With 10 events per context and a shared share of 0.5, the typical pattern’s term is 10 × 0.5² = 2.5 times an event’s own: recall falls into the typical pattern instead of the event. The drawing shows where recall ends, measured as two overlaps.
+
+Separation. Before storing, give each event a new code: project its 400 input units randomly onto 1,000 units and keep only the most driven ones. How similar do two codes stay? The plot measures it for two coding levels of the code: 10 % active (a dense expansion) and 2 % active (a sparse expansion).
+
+dense stage, coding level 0.1
+sparse stage, coding level 0.02
+
+Both stages pull similar inputs apart (above an input overlap of about 0.1 the curves lie under the diagonal; for nearly unrelated inputs the dense codes overlap a little more than the inputs), and the sparse one pulls harder: two inputs that share 70 % of their active units get codes sharing 0.44 (dense) and 0.29 (sparse). Leutgeb, Leutgeb, Moser and Moser saw something like this in rats: “minimal changes in the shape of the environment” shifted the firing of dentate cells, while larger changes meant that “new cell populations are recruited in CA3” [source, abstract].
+
+The experiment. Five ways to recall, each told only the events at storage and the damaged cue at recall. The lookup keeps the list of events and returns the one nearest to the cue: no network, the rival a network must beat. The direct store writes the events themselves. The dense and sparse expansions give each event the code of the plot above and store that, with input-to-code and code-to-input weights learned by the same covariance rule. The fresh random code gives each event a random code not computed from it at all: the limit of separation, which nothing in a cue could compute. Scores are the share of the 50 to 200 events whose recall is nearer to the right event than to any other, in ten new worlds (seeds 3301 to 3310), with 95 % t intervals over the worlds.
+
+Right event recalled, mean [95 % t interval] over 10 worlds; settings are shared share / events per context / damage (share of the cue’s active units moved). The cue itself overlaps its event by 0.80 at damage 0.2. Last columns: what the direct store returns overlaps the typical pattern by this much; chance = 1 / number of events.
+
+setting
+0.5 / 5 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.62 [0.55, 0.69]
+dense expansion
+1.00 [1.00, 1.00]
+sparse expansion
+1.00 [1.00, 1.00]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.69
+chance
+0.020
+setting
+0.5 / 10 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.12 [0.10, 0.14]
+dense expansion
+0.81 [0.74, 0.88]
+sparse expansion
+1.00 [1.00, 1.00]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.91
+chance
+0.010
+setting
+0.5 / 20 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.05 [0.05, 0.05]
+dense expansion
+0.06 [0.06, 0.07]
+sparse expansion
+0.90 [0.88, 0.93]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.99
+chance
+0.005
+setting
+0.7 / 5 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.21 [0.19, 0.22]
+dense expansion
+0.29 [0.24, 0.34]
+sparse expansion
+0.95 [0.91, 0.98]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.93
+chance
+0.020
+setting
+0.7 / 10 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.10 [0.10, 0.10]
+dense expansion
+0.10 [0.10, 0.11]
+sparse expansion
+0.15 [0.13, 0.17]
+fresh random code
+0.99 [0.99, 1.00]
+direct store: overlap with typical
+0.99
+chance
+0.010
+setting
+0.7 / 20 / 0.2
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.05 [0.05, 0.05]
+dense expansion
+0.05 [0.05, 0.05]
+sparse expansion
+0.05 [0.05, 0.05]
+fresh random code
+0.92 [0.90, 0.94]
+direct store: overlap with typical
+1.00
+chance
+0.005
+setting
+0.5 / 10 / 0.4
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.12 [0.10, 0.13]
+dense expansion
+0.70 [0.63, 0.78]
+sparse expansion
+1.00 [1.00, 1.00]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.90
+chance
+0.010
+setting
+0.5 / 5 / 0.4
+the lookup
+1.00 [1.00, 1.00]
+direct store
+0.54 [0.47, 0.61]
+dense expansion
+1.00 [1.00, 1.00]
+sparse expansion
+1.00 [1.00, 1.00]
+fresh random code
+1.00 [1.00, 1.00]
+direct store: overlap with typical
+0.71
+chance
+0.020
+the lookup
+direct store
+dense expansion
+sparse expansion
+fresh random code
+
+At a shared share of 0.5 with 100 events, the direct store recalls 0.12 and returns patterns that overlap the typical pattern by 0.91: the blend. The sparse expansion recalls 1.00. Two lines were fixed before the runs. Sparse minus direct, 0.88 [0.86, 0.90], had to exceed 0.30 with its interval above 0: passed. Is it the sparseness or only the larger number of units? The dense expansion has the same 1,000 units; sparse minus dense is 0.19 [0.12, 0.26], above 0: passed. With 200 events the gap widens (dense 0.06, sparse 0.90). When events keep 70 % of their context, every code computed from the input fails at 100 events (0.15 for the sparse expansion), and only the fresh code survives (0.99).
+
+The lookup recalled the right event in all eight settings of the table (the third line, lookup at least as good as every network in those settings, passed). In the recall lab below, which goes further, the lookup drops at the most extreme settings, to 73 % at shared share 0.9 and damage 0.6, yet no network beats it in any of the lab’s 70 states. On recall alone, a list beats every network here. What the networks add is what they compute: they complete a pattern from a fragment using weights changed by local, pairwise rules, with no list kept and no search; whether a brain stores events this way for that reason is not something these runs test. We planned to show a cost of separation: a code that pulls similar events apart should also pull a damaged cue away from its own event. At damage 0.4 the sparse store did not show it (it still recalled 1.00), while the dense expansion fell to 0.70; larger damage was not run.
+
+A change made during development, before any final run. The first version projected the input without subtracting its mean. Every input then shared a component, and the dense expansion did worse than no expansion at all: with entirely unrelated events (shared share 0) and 100 of them it recalled 0.015 against the direct store’s 1.000 (two worlds). The projection now subtracts the mean (0.1) from every input; both versions are in the record.
+
+In the lab, choose the separation stage, the shared share and the damage, and watch event 1 of one world: the event, its cue, what comes back, and the typical pattern.
+
+Separation stage
+direct store
+dense expansion
+sparse expansion
+fresh random code
+Shared share of the context
+0.6
+Cue damage
+0.3
+
+Over the 100 stored events, the direct store returns the right event for 10 %; what it returns overlaps the event by 0.62 and the typical pattern by 0.97. The lookup returns the right event for 100 %. One world (3301); the table above averages ten.
+
+How many fit? A store of sparse patterns holds more: at 1,000 units, the number of random patterns recalled grew from 150 at coding level 0.5 to 1,600 at 0.02. Weights without a bound, written past that number, lose every pattern at once; weights clipped at a bound keep the newest and forget the oldest. The part “Deeper: capacity and forgetting” after the answer measures both.
+
+8. Facts: a slow learner that generalises
+
+A store that forgets old events cannot be where facts end up. A fact is what many events share, so it needs a learner that extracts the shared part. The classic model is Rumelhart’s semantic network, here for the waiter’s menu of eight dishes. The drawing shows its parts, with one question traced: “salmon contains?”.
+
+A dish switches on one item unit; it drives eight representation units, the network’s own code for the dish. The representation and a relation (“is a”, “contains”, “is served”) drive 15 hidden units, which drive 23 attribute units; for “salmon contains” the right attributes are fish, bones and dairy. The network is trained by backpropagation on 24 facts (8 dishes × 3 relations) until every attribute is right; cross-entropy on the asked relation’s attributes, plain gradient steps of 0.1, one fact at a time. The menu has a structure the network is never told:
+
+After training, the representations show it. The grid below is the distance between every two dishes’ representations, darker for closer (seed 3301).
+
+Saxe, McClelland and Ganguli analysed why such networks learn a hierarchy, broad categories first, in “hierarchical differentiation of concepts through rapid developmental transitions” [source, abstract]; that theory is not taught here. A network that generalises is also no evidence that cortex learns by backpropagation; Biologically Plausible Learning Rules (Feedback Alignment, Equilibrium Propagation) asks what a brain could use instead.
+
+Generalisation. Teach the trained network one fact about a new dish, “haddock is a fish dish”, changing only haddock’s own representation weights. Then ask what it contains and how it is served. Three rivals answer the same questions: the lookup, which never saw haddock’s other facts and so answers nothing; the category copy, which copies the attributes most fish dishes have (told the category, as the network is); and nearest item, which copies the first dish with the same category (cod).
+
+Haddock’s two unseen questions: wrong attributes per question, median over 10 seeds.
+answerer	told	wrong attributes per question
+the network	“is a fish dish” only	0.50
+the category copy	the category, and the menu	0.00
+nearest item (cod)	the category, and the menu	0.00
+the lookup	nothing beyond the list	2.00
+
+The network answers with 0.50 wrong attributes per question; the lookup with 2.00 (it misses every true attribute). The line fixed beforehand (network at most 1.0, lookup at least 2.0) passed. The category copy does better than the network, 0.00, as expected: it is handed the menu’s structure, while the network had to find that structure itself from 24 facts. In seed 3301 the network’s one error was to give haddock dairy, which salmon has and cod does not.
+
+9. The rule-breaking fact: interference and consolidation
+
+Now the cold soup. Gazpacho is a soup, contains tomato and stock, and is served in a bowl with a spoon and bread, first, but cold: every other soup is hot. Five schedules teach it, drawn as one epoch each.
+
+Focused: gazpacho’s three facts only, until they are right and 50 epochs more (in every seed this took 52 to 56 epochs). Interleaved: gazpacho with all 24 old facts, for the same number of epochs; this needs every old fact kept, the store-everything limit. Small store: gazpacho with the facts of two old dishes drawn at random each epoch. Own answers: gazpacho with the old questions answered by the network itself before it learned gazpacho; this needs the list of old dishes, not their facts. The hybrid: the network is frozen and gazpacho is answered from a separate lookup entry.
+
+Focused learning damaged old facts in 10 of 10 seeds, from 0.08 to 0.83 wrong attributes per old question (median 0.250; answering “no attributes” to everything would get 2.71 wrong). Interleaving, the small store and own answers damaged nothing in any seed, and the hybrid by construction damages nothing. Every schedule learned gazpacho itself. The line fixed before the runs asked for a median damage of at least 0.30 under focused learning and at most 0.05 under interleaving, and it failed: the interleaved half held, the focused median was 0.250. In the development runs focused learning ran 300 epochs and damaged more (0.71 to 1.25); the final rule stops 50 epochs after gazpacho is right. With a step of 0.05 and twice the epochs (three seeds), focused learning damaged 0.083 and interleaving 0.000: the same verdicts. Own answers beat focused learning in 10 of 10 seeds (the third line, at least 8, passed). Seen after the final runs: the facts broken most often under focused learning were beef’s “is served” (7 of 10 seeds) and cheesecake’s “is served” (7 of 10 seeds), not the hot soups’ serving facts (4 of 10 seeds for tomato soup’s); the damage did not follow the menu’s categories in any obvious way, an observation we did not test further. Watch it happen in the lab.
+
+Schedule
+focused
+interleaved
+small store
+own answers
+
+After 54 epochs gazpacho is answered with 0.00 wrong attributes per question and the old dishes with 0.83. Broken old facts: salmon (is a), salmon (is served), lamb (contains), beef (is a), beef (contains), beef (is served), cheesecake (contains), cheesecake (is served).
+
+Two systems. McClelland, McNaughton and O’Reilly argued that cortex learns structure best when “learning of each item is gradual and interleaved with learning about other items”, and that “the hippocampal system permits rapid learning of new items” without disrupting it; replayed from the hippocampus, “neocortical synapses change a little on each reinstatement” [source, abstract]. The drawing puts the two together.
+
+Our hybrid is the fast store alone; our replay schedules are the slow learner’s nights. Kumaran, Hassabis and McClelland later added that “neocortical learning can be rapid for information that is consistent with known structure” [source, abstract]: the cold soup was inconsistent on purpose. Rats show replay: after a task, place cells that fired together “exhibited an increased tendency to fire together during subsequent sleep” (Wilson and McNaughton) [source, abstract]. How memories move, and whether they leave the hippocampus at all, is disputed. Squire and Alvarez describe consolidation in which “medial temporal lobe structures direct the gradual establishment of memory representations in neocortex” [source, abstract]. Nadel and Moscovitch argue that after hippocampal damage the loss “may depend upon the type of memory assessed”, and that the hippocampal formation supports autobiographical and spatial memories “for as long as they exist” [source, abstract]. Our runs test neither view. The same idea runs through engineering: replay of stored experience in DQN & Rainbow Extensions, and methods against forgetting in Meta-Learning for Continual Learning.
+
+10. What the engineer does differently
+
+Back to the three questions. A silent delay is not a lost item: before calling it forgotten, probe it (a ping, a brief perturbation) and run the control without the probe. A brief silencing that removes an item points to activity-based storage; one that leaves it points away; neither proves a mechanism. For a store of similar items, measure how similar they are before trusting recall, decorrelate or index them, and keep the plain list as the rival a network must beat. Add a rule-breaking item to a slow learner by interleaving, by replay, or beside it in a fast store, never alone. The table sums up every method on this page.
+
+Every method on this page: what it needs, where it was enough, and where it misled (simulations of ours).
+
+method
+delay decoder (read the activity)
+needs
+a recording of the delay
+enough where
+persistent storage: 100 %
+misleads where
+silent storage: 26 % (chance 25 %) although the ping finds the item
+method
+ping decoder
+needs
+a brief uniform probe
+enough where
+silent storage up to about τF: 91 % at 1.5 s
+misleads where
+long delays: 30 % at 5 s (τF 1.5 s)
+method
+the wipe
+needs
+a brief global inhibition
+enough where
+tells the two apart: 26 % against 92 %
+misleads where
+proves no mechanism by itself; real cells may use both
+method
+the lookup
+needs
+the whole list of events
+enough where
+recalls every event in the eight table settings; 73 % at the recall lab’s most extreme setting, still above every network
+misleads where
+stores everything and computes nothing it was not given
+method
+direct store
+needs
+the events themselves
+enough where
+unrelated events; with similar ones only few (0.62 at 50 events)
+misleads where
+similar events blend: 0.12 at 100
+method
+sparse expansion
+needs
+a random projection, 2 % active
+enough where
+1.00 at shared share 0.5, 100 events
+misleads where
+very similar events: 0.15 at shared share 0.7
+method
+fresh random code
+needs
+an index not computed from the cue
+enough where
+the limit of separation
+misleads where
+nothing in a cue could compute it
+method
+focused learning
+needs
+the new facts only
+enough where
+learns the new dish
+misleads where
+damages old facts in 10 of 10 seeds (median 0.250 wrong per question; the line fixed beforehand, at least 0.30, failed)
+method
+interleaving / replay
+needs
+old facts, a small store or its own answers
+enough where
+no damage in any seed
+misleads where
+needs old facts, a store, or the list of old items
+method
+the category copy
+needs
+the new dish’s category
+enough where
+haddock: 0.00 wrong per question, the network 0.50
+misleads where
+told the category; learns nothing
+11. Where the description stops
+
+The working-memory model has rate units, not spikes, four populations and our own synapse values; the readers see Poisson counts of 20 cells per population, a generous recording. The episodic store has random binary events, one region per stage and a fixed number of active units in place of real inhibition. The semantic network is trained by backpropagation and has eight dishes. Capacities are those of models with 1,000 units, not of a hippocampus. No result here says that a brain uses one mechanism alone, and nothing here is about any patient, device or therapy.
+
+12. The answer
+
+Is a silent delay a lost item? Not in a network that holds it in facilitated synapses: its delay activity is read at chance (26 %) while a ping finds the item (91 % at 1.5 s), for as long as the facilitation lasts, a time set by τ
+F
+	​
+
+. A persistent network is read from its activity (100 %) and loses the item to a 200 ms wipe (26 %); the silent one does not (92 %). Does a partial cue return the right event? Not when events are similar and stored directly (0.12 at shared share 0.5, 100 events): recall ends in their common pattern. A sparse expansion recovers 1.00; very similar events defeat every code computed from the input. The plain lookup recalled every event in the eight settings of the table, and in the lab’s more extreme settings, where it dropped as low as 73 %, it still beat every network. Can a rule-breaking fact be added safely? Taught alone, it damaged old facts in 10 of 10 seeds, less than the line fixed beforehand required (median 0.250, line failed); interleaved, replayed or kept in a separate store, it damaged none. For a new dish’s unseen facts, copying its category beat the network. A model that does any of this supports a mechanism; it does not show that a brain uses it.
+
+From here: Neuromorphic Computing for chips that keep state in synapses; Memory-Augmented Neural Networks (MANN) and Neural Turing Machines & Differentiable Memory for machines with an explicit memory to read and write; Neural Oscillations & Attention in the Brain for the rhythms during which replay is recorded.
+
+Deeper: capacity and forgetting. This part can be left out on a first reading; nothing after it depends on it.
+
+Why sparse codes hold more. In the covariance store, the input to an active unit of pattern ν has a signal from pattern ν itself, about (1−a
+code
+	​
+
+)⋅a
+code
+	​
+
+N(1−a
+code
+	​
+
+), and crosstalk from every other pattern, each adding a random amount with variance about a
+code
+3
+	​
+
+(1−a
+code
+	​
+
+)
+2
+N. With P
+mem
+	​
+
+ patterns the squared ratio of signal to crosstalk is about N/(P
+mem
+	​
+
+a
+code
+	​
+
+), so the number of patterns that keep that ratio fixed grows as N/a
+code
+	​
+
+: halve the coding level, double the store. Tsodyks and Feigel’man’s analysis, which also handles the threshold that decides recall, gives the scaling “αc(p) ∼ (p|ln p|)-1” for activity p ≪ 1 [source, abstract], an extra logarithm that our two-line estimate does not show and that we do not derive. It is a scaling, not a constant.
+
+We measured it at N = 1,000: the largest grid value of P
+mem
+	​
+
+ at which at least 90 % of tested patterns came back with overlap at least 0.9 from a 10 %-damaged cue, three seeds. Every seed gave the same values.
+
+150 at coding level 0.5, 200 at 0.2, 400 at 0.1, 800 at 0.05 and 1,600 at 0.02. The line fixed beforehand, that the capacity grows at every step down in coding level, passed. From 0.05 to 0.02 it doubled, a little less than the factor 2.5 of 1/a
+code
+	​
+
+; the grid (25 to 4,000) is coarse, so these are grid values, not exact capacities.
+
+Forgetting. A store keeps learning. Write 1,000 patterns at coding level 0.1 one after another into the same weights and test recall by age (patterns written since). If the weights are unbounded, 1,000 patterns are far past capacity and every pattern is lost, the newest too: a blackout. If each weight is clipped at ±w
+max
+	​
+
+ after every pattern (the hard bound of Hebbian Learning), an old pattern’s push is soon lost at a bound, as the drawing shows for one weight.
+
+unbounded
+clipped at ±1
+clipped at ±1.5
+clipped at ±3
+
+Unbounded weights recalled nothing at any age. Clipped at ±1.5, the store recalled every pattern up to age 100, 73 % at 150 and none from 200: a palimpsest, which keeps the newest and overwrites the oldest. A tighter bound (±1) forgets sooner (87 % at age 100); a looser one (±3) let old patterns linger enough to crowd the new ones (73 % at age 60). Fusi, Drew and Abbott describe the general problem: a synapse that switches easily is “good at storing but bad at retaining memories”, and they propose synapses with many states on different timescales [source, abstract], not modelled here.
+
+End of the deeper part.
+
+Run it yourself
+
+Every number on this page comes from these programs (Python 3 with NumPy, one processor thread). wm.py is the working-memory model and its readers; episodic.py the event store, the separation curve and the recall lab’s grid; capacity.py the deeper part; semantic.py the menu network; judge.py scores the lines fixed beforehand. The results of every run are merged into finals.json.
+
+python
+wm.py
+Copy
+Download
+python
+episodic.py
+Copy
+Download
+python
+semantic.py
+Copy
+Download
+python
+capacity.py
+Copy
+Download
+python
+judge.py
+Copy
+Download
+
+What judge.py printed:
+
+text
+judge.stdout.txt
+Copy
+Download
+What the plan said and what was run
+
+The plan fixed the settings, seeds (3301 to 3310), arms and lines before any final run. Two changes were made before the finals and are stated where they matter: the episodic projection subtracts the input’s mean (section 7), and the silent arm’s delays (for both τ
+F
+	​
+
+ = 1.5 s and 3 s) were extended with 5 and 7 s so that the ping could fall below 60 % inside the grid. A demonstration of temporally graded loss after removing the fast store was planned and dropped before any run. One line failed (focused damage, section 9) and is printed as failed.
+
+Practice
+1. Two mechanisms, three items
+
+Cue three different items one after another, each at the usual strength for 250 ms, starting at 0.2, 0.6 and 1.0 s, into each mechanism, and ping at 2.0 s. Which items stand above the one that was never cued, and in what order? Say which task each model explains and one thing about a brain it cannot show.
+
+Hint
+
+Copy the loop of wm.simulate and give it three cue windows instead of one; compare each population’s mean rate in the 100 ms from the ping with the uncued population’s, over a few hundred trials.
+
+Solution
+
+Over 200 trials (seed 3391): in the persistent network only the last item answers the ping, in every trial; the first two are back at the uncued level, each switched off by the pool when the next came in. In the silent network all three stand above the uncued item in most trials (83, 87 and 93 %), ordered by recency: mean ping responses of about 5.5, 11.7 and 20.1 Hz for the first, second and third, against 1.2 Hz uncued. The persistent model explains holding one item and replacing it; the silent one explains several items held without activity, weighted by how recent they are. Neither shows that a brain holds items this way: a ping response is decodable information, not an observed synapse, and persistent firing in a recording could reflect storage elsewhere.
+
+2. By hand
+
+Take τ
+F
+	​
+
+ = 0.8 s, p
+rel
+	​
+
+ = 0.7 at the end of the cue, p
+0
+	​
+
+ = 0.15, and suppose the ping finds the item while p
+rel
+	​
+
+−p
+0
+	​
+
+ exceeds 0.1. How long does the item last? And after a weaker cue that leaves p
+rel
+	​
+
+ at 0.45?
+
+Hint
+
+Section 4’s lifetime: τ
+F
+	​
+
+ln((p
+rel
+	​
+
+(0)−p
+0
+	​
+
+)/Δ).
+
+Solution
+
+0.8 × ln(0.55 / 0.1) = 0.8 × 1.705 = 1.36 s. After the weaker cue, 0.8 × ln(0.3 / 0.1) = 0.8 × 1.099 = 0.88 s: the starting distance enters only through a logarithm, so a cue that leaves about half the facilitation shortens the memory by less than half.
+
+3. Design a probe
+
+A recording shows no delay activity while an animal does a delayed task well. Design an experiment that tells activity-silent storage from forgetting: what to perturb or probe, when, what to read, and the control.
+
+Hint
+
+Section 5: the ping and the wipe, and what each reads. Think about trials without the probe.
+
+Solution
+
+Give a brief, item-neutral probe during the delay (a flash, a tone, a weak stimulation of the region) on a random half of trials, and read the item with a decoder trained beforehand, in the window just after the probe; on the other half read the same window without the probe. Silent storage predicts item information after the probe and none without it; forgetting predicts none in either. Behaviour should stay good on trials without the probe (the item was not lost). Controls: the probe must carry no item information itself (a decoder trained on probe-only trials), and the same number of trials and cells in both halves (see Neuroscience Experimental Design for what counts as independent). Even a positive result shows decodable information, not its synaptic basis. (An open task; no program run.)
+
+4. Separation at another coding level
+
+With episodic.py, measure the overlap of the codes of two inputs that share 70 % of their active units, for a stage with 5 % of 1,000 units active. Predict first from the separation plot.
+
+Hint
+
+Use kwta with k = 50 on the centred projection, as in separation_curve, over 200 pairs.
+
+Solution
+
+Our run (seed 3394, 200 pairs) gives a code overlap of 0.36: between the dense stage’s and the sparse stage’s values at input overlap 0.7, as the plot predicts for a coding level between theirs.
+
+5. Capacity by the scaling
+
+For a large network, by Tsodyks and Feigel’man’s scaling, how many times as many patterns does a coding level of 0.01 store as one of 0.05?
+
+Hint
+
+The capacity per unit goes as 1/(a
+code
+	​
+
+ln(1/a
+code
+	​
+
+)); the unknown constant cancels in a ratio.
+
+Solution
+
+(0.05 × ln 20) / (0.01 × ln 100) = 0.1498 / 0.0461 = 3.25 times. The factor 5 of 1/a
+code
+	​
+
+ alone is cut by the logarithm. At small N the measured ratio need not follow the scaling.
+
+6. A fish soup
+
+Teach the trained menu network a fish soup (a soup containing fish and stock, served hot like the other soups), focused and then interleaved. Predict which old facts break, then run it, and compare with gazpacho.
+
+Hint
+
+Add the dish to ITEMS and FACTS before building the network; use section 9’s stopping rule.
+
+Solution
+
+In our run (seed 3391, one seed) focused learning took 55 epochs and broke no old fact at all, and interleaving none either. Unlike gazpacho, the fish soup breaks no rule: it is a soup served like the other soups, and it contains what fish dishes contain. A new fact consistent with the structure the network has learned can be taught fast without damage, as Kumaran and colleagues say of cortex (section 9). One seed does not show it never breaks anything; gazpacho’s damage varied from seed to seed.
+
+7. Critique
+
+“Decoding failed during the delay, so the monkey had forgotten the place.” What would you need before believing it?
+
+Hint
+
+Behaviour, the size of the recording, and a probe.
+
+Solution
+
+First, behaviour: if the monkey still looks to the right place, the place was not forgotten. Second, the recording: a decoder with few cells, short windows or the wrong region may miss information that is there. Third, a probe: section 4’s silent network was read at chance from its activity while a ping found the item. The claim needs a failed probe as well, and even then says only that the information was not decodable where and how it was recorded.
+
+Further learning
+
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, section 17.2: the Hopfield model with overlaps, capacity at 0.105 and 0.138 for half-active patterns, and low-activity patterns with centred weights. Read after section 6.
+
+McClelland, McNaughton and O’Reilly (1995), Psychological Review 102:419: the original argument for complementary learning systems. Read after section 9.
+
+Technical references
+
+Funahashi, Bruce & Goldman-Rakic (1989), J Neurophysiol 61:331 · Compte, Brunel, Goldman-Rakic & Wang (2000), Cereb Cortex 10:910 · Tsodyks, Pawelzik & Markram (1998), Neural Comput 10:821 · Barak & Tsodyks (2007), PLoS Comput Biol 3:e35 · Mongillo, Barak & Tsodyks (2008), Science 319:1543 · Rose et al. (2016), Science 354:1136 · Wolff, Jochim, Akyürek & Stokes (2017), Nat Neurosci 20:864 · Mi, Katkov & Tsodyks (2017), Neuron 93:323 · Luck & Vogel (1997), Nature 390:279 · Hopfield (1982), PNAS 79:2554 · Tsodyks & Feigel’man (1988), Europhys Lett 6:101 · Treves & Rolls (1994), Hippocampus 4:374 · Leutgeb, Leutgeb, Moser & Moser (2007), Science 315:961 · Fusi, Drew & Abbott (2005), Neuron 45:599 · McClelland, McNaughton & O’Reilly (1995), Psychol Rev 102:419 · Kumaran, Hassabis & McClelland (2016), Trends Cogn Sci 20:512 · Saxe, McClelland & Ganguli (2019), PNAS 116:11537 · Wilson & McNaughton (1994), Science 265:676 · Squire & Alvarez (1995), Curr Opin Neurobiol 5:169 · Nadel & Moscovitch (1997), Curr Opin Neurobiol 7:217. Abstracts read 27 December 2026; marked [source, abstract] where quoted.
+
+Readiness and next study
+
+You are ready to move on when you can say what a ping and a wipe would show for persistent and for silent storage, derive how long a facilitated item lasts, explain why similar events blend in a direct store and what sparse separation buys, and why a new rule-breaking fact must be interleaved or kept apart. You can also say plainly that a list of events recalled every event in the table’s settings and beat every network even where it faltered, that the category copy answered haddock better than the network, and that the focused-damage line failed at its threshold while the damage itself appeared in 10 of 10 seeds.
+
+Further: Neuromorphic Computing, Memory-Augmented Neural Networks (MANN), or for the decoders this page used, in their general form, Neural Population Coding & Tuning Curves.

@@ -1,0 +1,8 @@
+linear readout: chosen {'C': 1.0} (mean validation 0.5110); edge {'C': 'inside'}; scores on 3191 along the list: 0.506 0.508 0.508; cpu 3 s
+random features, 32: chosen {'s_b': 0.5, 'ridge': 0.01} (mean validation 0.5380); edge {'s_b': 'lowest', 'ridge': 'lowest'}; scores on 3191 along the list: 0.542 0.542 0.526 0.512 0.516 0.508 0.530 0.514 0.536 0.550 0.556 0.514; cpu 0 s
+random features, 1024: chosen {'s_b': 1.0, 'ridge': 100.0} (mean validation 0.7060); edge {'s_b': 'inside', 'ridge': 'inside'}; scores on 3191 along the list: 0.596 0.620 0.646 0.516 0.636 0.650 0.690 0.522 0.656 0.676 0.652 0.528; cpu 3 s
+pairwise rule: chosen {'C': 10.0} (mean validation 0.8980); edge {'C': 'inside'}; scores on 3191 along the list: 0.880 0.890 0.884 0.884 0.884; cpu 0 s
+backprop: chosen {'lr': 0.02} (mean validation 0.8900); edge {'lr': 'inside'}; scores on 3191 along the list: 0.868 0.888 0.876 0.876 0.836; cpu 9 s
+feedback alignment: chosen {'lr': 0.01} (mean validation 0.8870); edge {'lr': 'lowest'}; scores on 3191 along the list: 0.894 0.876 0.864 0.864 0.832; cpu 9 s
+sign symmetry: chosen {'lr': 0.1} (mean validation 0.8550); edge {'lr': 'inside'}; scores on 3191 along the list: 0.852 0.836 0.846 0.850 0.806; cpu 8 s
+Kolen-Pollack: chosen {'lr': 0.01, 'lam_kp': 0.01} (mean validation 0.8970); edge {'lr': 'lowest', 'lam_kp': 'highest'}; scores on 3191 along the list: 0.872 0.872 0.890 0.894 0.898 0.886 0.902 0.898 0.900 0.870 0.868 0.894 0.844 0.828 0.854; cpu 29 s

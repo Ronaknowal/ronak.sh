@@ -1,0 +1,12 @@
+world 3801, 16 bits, offset +0.00 step: floor 0.751 uV r.m.s., modal-code share 0.961
+world 3801, 16 bits, offset +0.25 step: floor 1.462 uV r.m.s., modal-code share 0.849
+world 3801, 16 bits, offset +0.50 step: floor 2.096 uV r.m.s., modal-code share 0.502
+world 3801, 20 bits, offset +0.00 step: floor 1.099 uV r.m.s., modal-code share 0.105
+world 3801, 20 bits, offset +0.25 step: floor 1.098 uV r.m.s., modal-code share 0.104
+world 3801, 20 bits, offset +0.50 step: floor 1.099 uV r.m.s., modal-code share 0.103
+world 3802, 16 bits, offset +0.00 step: floor 0.750 uV r.m.s., modal-code share 0.961
+world 3802, 16 bits, offset +0.25 step: floor 1.462 uV r.m.s., modal-code share 0.849
+world 3802, 16 bits, offset +0.50 step: floor 2.101 uV r.m.s., modal-code share 0.500
+world 3802, 20 bits, offset +0.00 step: floor 1.099 uV r.m.s., modal-code share 0.103
+world 3802, 20 bits, offset +0.25 step: floor 1.098 uV r.m.s., modal-code share 0.103
+world 3802, 20 bits, offset +0.50 step: floor 1.099 uV r.m.s., modal-code share 0.103

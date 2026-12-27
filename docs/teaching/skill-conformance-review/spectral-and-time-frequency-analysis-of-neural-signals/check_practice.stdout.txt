@@ -1,0 +1,10 @@
+1. record >= 20 s; tapers 14
+2. sum w 1000.0, sum w^2 750.0; amplitude 6.00 uV; density 24.00 uV^2/Hz
+3.  3 cycles: sigma 23.9 ms, FWHM 56 ms, spectral SD 6.67 Hz; share 0.0228, largest of 19 copies 0.0283 -> not shown bursty
+3. 12 cycles: sigma 95.5 ms, FWHM 225 ms, spectral SD 1.67 Hz; share 0.0585, largest of 19 copies 0.0308 -> bursty
+5. 1/8 = 0.125, sqrt 0.354; 1/100 = 0.010
+6. sigma 84.9 ms; cycles at 6 Hz 3.20, at 60 Hz 32.0; spectral SD 1.87 Hz
+7. NW 5: predicted 1.49 dB, measured 1.48 dB, two peaks 1.00
+7. NW 10: predicted 1.01 dB, measured 1.01 dB, two peaks 0.96
+7. NW 16: predicted 0.79 dB, measured 0.80 dB, two peaks 0.15
+8. expected false pixels 500

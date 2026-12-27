@@ -1,0 +1,178 @@
+Schematic, not to scale. A fly brain seen from the front: two optic lobes on the sides and the central brain between them. One neuron is traced from the right optic lobe into the central brain. A small square marks one image tile; the whole brain was cut into thousands of thin sections and every section imaged in an electron microscope.
+schematic, not to scale
+central brain
+optic lobe
+optic lobe
+one neuron, traced
+one image tile
+
+From tissue to graph in six steps. 1: the block of tissue is cut into thin sections. 2: each section is imaged; membranes mark the boundaries between cells. 3: segmentation gives every cell its own colour. 4: synapses are detected: vesicles on the presynaptic side, a dense cleft, and the partner after it. 5: proofreading joins a cell that was split and cuts two cells that were merged. 6: the graph: cells as nodes, edges carrying synapse counts, an arrowhead for an excitatory cell and a bar for an inhibitory one.
+1. cut
+thin sections
+2. image
+boundaries
+3. segment
+a colour each
+4. synapses
+pre → post
+5. proofread
+join
+join, cut
+6. graph
+7
+3
+2
+counts, signs
+
+Five ways a map can be wrong. 1: a split, one cell given two identities. 2: a merge, two cells given one identity. 3: a missed synapse, real but not found. 4: a false synapse, found but not real. 5: a wrong sign: the map guesses from images whether a cell excites or inhibits.
+1. split
+one cell, two IDs
+2. merge
+two cells, one ID
+3. missed synapse
+real, not found
+4. false synapse
+found, not real
+5. wrong sign
+which sign?
+
+One connection at the scale of a synapse, schematic. The presynaptic ending holds vesicles; across the cleft the postsynaptic side carries receptors. Beside them a gap junction joins the two cells directly. A cloud of neuromodulator from a third cell bathes the whole contact. The map records the two partners and counts the synapses; it predicts the sign from the images; it does not record the strength of each synapse, the receptors' kinetics, the gap junction, the modulator or the cells' own currents.
+presynaptic
+postsynaptic
+vesicles
+receptors
+gap junction
+modulator
+
+The five-cell circuit. Left, the fast pair: two cells that inhibit each other and tire. Right, the slow pair: the same, but they tire more slowly. Below, the hub, inhibited by one cell of the fast pair (strength g fast) and one cell of the slow pair (strength g slow). Every connection here is inhibitory and ends in a bar. The wiring never changes; only the strengths and the slow pair's tiring time do.
+fast pair
+slow pair
+g fast
+g slow
+hub
+
+The fixed five-cell circuit and the last 10 s of three cells: one cell of the fast pair, one of the slow pair, and the hub. Inhibition from the fast pair 0.50, from the slow pair 0.00, slow pair's tiring time 1.2 s. The hub follows the fast pair: fast share .975, slow share .001.
+fast pair
+slow pair
+g fast 0.50
+g slow 0.00
+hub
+fast pair
+slow pair
+hub
+last 10 s
+
+The firm's email log, as a drawing. Four departments, each a group of desks. Arrows between desks carry the number of emails logged from one person to another. A manager's arrows end in bars: their emails say no. A memo, in blue, lands with two people in one department. A dashed line to the coffee machine marks conversations the log never sees.
+sales
+legal
+design
+ops
+7
+3
+2
+5
+4
+memo
+coffee: not logged
+
+The simulated mini-brain, 11 of its 120 cells drawn (4 sensory, 5 interneurons, 2 output cells), in two panels. The first panel, the map, shows: sensory cells of four senses, interneurons and output cells, connections with their synapse counts, and a sign per cell (bar ends for the inhibitory interneurons). The second panel, what it hides, shows the same cells with each connection's real efficacy (line width), each interneuron's own threshold (a level mark inside the cell), a gap junction between two interneurons (zigzag), and the dial that scales all inhibition.
+the map
+6
+4
+5
+3
+sensory
+inter
+output
+what it hides
+gap
+dial
+sensory
+inter
+output
+
+What each way of predicting is told. Columns: stimulated cells; the map; resting rates; past experiments on this brain; the sense of the stimulated cells; the true network. A filled mark means the arm is told it, a half mark resting rates of half the cells, an empty ring that it is not. one hop: stimulated cells, the map. walks: stimulated cells, the map. bare map: stimulated cells, the map. map + rates: stimulated cells, the map, resting rates. map + half rates: stimulated cells, the map, resting rates. look-up: stimulated cells, past experiments on this brain, the sense of the stimulated cells. training average: past experiments on this brain. blend: stimulated cells, the map, resting rates, past experiments on this brain, the sense of the stimulated cells. limit: stimulated cells, the true network. Every arm except the training average is told which cells were stimulated; the look-up and the average need past experiments on this same brain, and only the look-up and the blend are told the sense; only the limit sees the true network.
+1
+2
+3
+4
+5
+6
+one hop
+walks
+bare map
+map + rates
+map + half rates
+look-up
+training average
+blend
+limit
+1 stimulated cells
+2 the map
+3 resting rates
+4 past experiments on this brain
+5 the sense of the stimulated cells
+6 the true network
+
+Every run of every arm, 20 runs, correlation of predicted and true rate change. one hop: median .367; walks: median .389; bare map: median .471; map + rates: median .626; map + half rates: median .472; shuffled map + rates: median .128; training average: median .489; look-up: median .634; blend: median .736.
+0
+.5
+1
+one hop
+walks
+bare map
+map + rates
+map + half rates
+shuffled map + rates
+training average
+look-up
+blend
+correlation (0 = nothing)
+
+World 3501, test stimulation 1 of 12 (sense 1, sensory cells 0 and 2). Each of the 100 non-sensory cells is a mark: across, the map + rates prediction (its own scale); up, the true change in rate (Hz). Correlation .766, rise area .598.
+78
+0
+-38
+prediction (low → high)
+true change (Hz)
+
+Median correlation over runs for each arm, with an exact map (outline) and with the map all three (filled), worlds 3501 to 3510. map + rates: .626 exact, .582 with errors; map + half rates: .472 exact, .406 with errors; bare map: .471 exact, .367 with errors; walks: .389 exact, .357 with errors; look-up: .634 exact, .624 with errors. The look-up uses no map and does not change.
+0
+.5
+1
+map + rates
+.582
+map + half rates
+.406
+bare map
+.367
+walks
+.357
+look-up
+.624
+
+World 3501, test stimulation 1, the same network and the same map in two states. Each of the 100 non-sensory cells is one mark in a grid of 10 by 10. Filled circle: rises by more than 1 Hz in both states (0 cells). Ring: rises only in the ordinary state (27). Triangle: rises only with inhibition scaled to 0.3 (3). Small dot: rises in neither.
+100 cells, one stimulation, two states
+
+The evidence ladder for an emulation claim, from the bottom: anatomy reconstructed, with its error rates; parameters chosen; parameters measured; responses to new stimulations predicted and checked at the level of neurons; behaviour reproduced in a body and an environment; and, above the ladder, claims about a mind, outside what this page can test. Each rung needs the ones below it. Markers place this page's map plus resting rates, the published fly brain model with one hand-set strength, and the fly visual-system models trained on a task.
+anatomy reconstructed
+parameters chosen
+parameters measured
+new stimulations predicted
+behaviour in a body
+outside what this page can test
+
+Numbers of neurons on a logarithmic axis from 100 to 100 billion. worm (hermaphrodite): 302 (quoted); first-instar larva: 3,000 (quoted); human cortex, 1 mm³ †: 16,087 (mapped); adult fly brain: 127,978 (mapped); mouse brain: 70,000,000 (quoted); human brain: 86,000,000,000 (counted). Squares are counts from an electron-microscope map, the circle a count by cell-nucleus counting, triangles numbers quoted by another source. The human cortex count (marked with a dagger) is from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy.
+10²
+10⁵
+10⁸
+10¹¹
+worm (hermaphrodite)
+first-instar larva
+human cortex, 1 mm³ †
+adult fly brain
+mouse brain
+human brain
+EM map
+counted
+quoted

@@ -1,0 +1,2 @@
+EP, one-sided: chosen {'beta': 0.5, 'lrs': (0.1, 0.05)} (mean validation 0.8530); edge {'beta': 'inside', 'lrs': 'lowest'}; scores on 3191 along the list: 0.650 0.508 0.736 0.760 0.794 0.790 0.848 0.802 0.806 0.842 0.836 0.818; cpu 207 s
+EP, symmetric: chosen {'beta': 1.0, 'lrs': (0.1, 0.05)} (mean validation 0.8480); edge {'beta': 'highest', 'lrs': 'lowest'}; scores on 3191 along the list: 0.796 0.794 0.766 0.836 0.830 0.792 0.834 0.834 0.794 0.854 0.864 0.810; cpu 276 s

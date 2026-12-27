@@ -1,0 +1,264 @@
+An electrode in cortex records the field. Five single one-second trials each show one or two brief 20 Hz events at different times; the average of their power over trials is a smooth band that seems to last the whole second. The cortex is drawn as a schematic, not to scale.
+cortex
+electrode
+five trials, 1 s each
+their average power, 20 Hz:
+a band that seems to last
+schematic, not to scale
+
+A motion sensor clipped to a running shoe records up-and-down acceleration. Three sessions — a steady run, strides that wax and wane, and interval sprints with walking between — all have their stride band at the same place, and can have the same spectrum.
+shoe pod
+m/s², up
+steady run
+strides wax and wane
+interval sprints
+one spectrum for all three
+0
+1
+2
+3
+4
+strides per second
+
+The path from samples to a density: samples, multiplied by a window, transformed, squared, divided by the sample rate times the sum of squared weights, and doubled on one side except at zero and at half the rate. A side branch divides by the sum of the weights and doubles to give a tone's amplitude in microvolts.
+samples, µV
+× window w[ℓ]
+DFT → X(f)
+|X|² ÷ (rate × Σw²)
+×2 except 0 Hz, top
+density, µV²/Hz
+for a tone's size instead:
+2|X| ÷ Σw, in µV
+
+Left, the weights of a rectangular window and of a Hann window over one record. Right, how each spreads a single tone over neighbouring frequencies, in dB: the rectangular window has a narrow main lobe and high side lobes falling slowly; the Hann window has a wider main lobe and side lobes that fall much faster.
+rectangular
+Hann
+-12
+0
+12
+bins from the tone
+dB: 0 at the top, −80 at the axis
+
+Top: zero padding puts extra display points between the old ones on the same transform, while a record four times longer gives four times as many independent points, each as scattered as before. Bottom left: one bin's coefficient over many records scatters as a round cloud in the complex plane. Bottom right: its power in dB relative to the true density has mean −2.51 dB and standard deviation 5.57 dB, whatever the record length.
+padded ×4: points in between
+4 × longer record: more points
+one bin's X
+over records
+mean −2.51 dB
+blue arrow: SD 5.57 dB
+-20
+-10
+0
+10
+dB from the truth
+
+Welch's method: the record is cut into segments that overlap by half; each segment is weighted by a Hann window and gives its own scattered spectrum; their average scatters less, at the coarser frequency spacing of one segment.
+one record
+Hann segments, half overlap
+7 scattered
+average
+coarser spacing
+
+The first five Slepian tapers for a record with NW = 3, drawn over the same record: each weights the record differently, and they are mutually orthogonal. Below, each taper's spectral window in dB: all five keep almost all their power inside plus or minus W_hb, the box of width 2 W_hb, so their five spectra are nearly independent estimates of the same band.
+tapers k = 0 to 4 over one record
+2 × half-bandwidth
+frequency, in bins of the record
+-12
+12
+
+The spectral windows of three estimators that give about the same spread on a 4 s record: Welch with 1 s segments, multitaper with NW = 4, and a Hann periodogram smoothed over 9 bins. Two peaks 4 Hz apart sit beneath. Multitaper's window is flattest across its band and steepest at its edges.
+4 Hz
+-5
+0
+5
+Hz from the centre
+0 dB
+−40
+
+Eight estimates by periodogram of the density between 10 and 40 Hz, over the true density with peaks at 18 and 22 Hz. Spread 5.60 dB; two peaks seen in 100 % of records.
+10
+18
+22
+30
+40
+Hz
+31
+−9
+
+Share of records in which the two peaks 4 Hz apart are seen as two, against the spread of the estimate in dB, for each family of estimators as its dial changes. Lower spread costs resolution in every family; at the same spread, multitaper keeps the two peaks apart most often.
+1.6 dB
+1
+1.5
+2
+2.5
+3
+0
+0.5
+1
+spread of the estimate, dB
+
+Three ways to tile the time-frequency plane, each tile one reading. A short window gives tall thin tiles: sharp in time, blurred in frequency. A long window gives short wide tiles. Morlet wavelets with a fixed number of cycles give tiles that are narrow in time at high frequency and wide at low frequency. Every tile has about the same area.
+short
+long
+Morlet
+time →  (frequency ↑ in each)
+
+A Morlet wavelet: a Gaussian envelope of standard deviation sigma_wav times a 20 Hz carrier, seven cycles. Its full width at half maximum is marked. Slid along the trace, at each moment it gives one complex number, drawn as an arrow: its length is the amplitude, its angle the phase.
+FWHM 131 ms
+envelope SD 55.7 ms, 7 cycles, 20 Hz
+wavelet slides →
+length = size
+angle = phase
+
+At the end of a record a wavelet hangs over samples that do not exist. The region where this matters grows with the wavelet's length, so on a time-frequency map it is a cone: narrow at high frequencies, wide at low ones. Values inside the cone are not trusted.
+trusted
+40 Hz at the top, 4 Hz at the bottom
+shaded: the cone, where edges reach in
+time across the record
+
+The generator of section 7. Row A: a few impulses at random times, each passed through one burst shape (a 20 Hz carrier under a Gaussian envelope 150 ms wide), give separate bursts. Row B: continuous noise of the same strength through the same shape gives a rhythm whose size wanders. By Campbell's rule both have the same expected spectrum, the shape's own, drawn at the bottom. The steady rhythm is a third generator, matched to them in band power only.
+A: a few impulses
+∗ shape
+separate bursts
+B: continuous noise
+∗ shape
+a wandering rhythm
+0
+20
+40
+both rows: the same expected
+spectrum, rate × |B(f)|², Hz
+
+Power at 20 Hz over seven seconds for three rhythms with the same band power, each divided by its own median, with a line at 6 times the median. The steady rhythm stays near its median; the Gaussian rhythm wanders and crosses the line now and then; bursts sit low and jump far above it. Beside each, the share of time above the line; a Gaussian rhythm's share is 1 in 64 when the median is the true one.
+steady rhythm
+above: 0.000
+Gaussian rhythm
+above: 0.020
+bursts, 1 per s
+above: 0.334
+dashed: 6 × the median (cut at 15 ×)
+
+The event rule on the time-frequency power of a Gaussian rhythm, which contains no bursts. Each pixel is divided by its frequency's median; pixels above 6 times the median are outlined, and local maxima among them are marked as events. The rule finds events here although nothing in the generator is a burst.
+32
+12
+4 s of a Gaussian rhythm (Hz up)
+events marked: 2
+
+The surrogate test, step by step. A trial is transformed; its amplitudes are kept and its phases drawn afresh; the inverse transform gives a copy with the same spectrum and no bursts, a Gaussian rhythm. The statistic is computed on the session and on 19 such copies; if the session's value is above all 19, it is called bursty at the 5 % level.
+a trial
+amplitudes and phases
+phases drawn afresh
+back: a copy, no bursts
+× 19 copies
+share above 6 × median →
+above all 19 copies: bursty, 5 % level
+
+Ten seconds of bursts of 150 ms, about 1 per second at 20 Hz with weak background. Top, the raw trace with the rhythm alone beneath it. Middle, its spectrum. Bottom, its time-frequency power with 7-cycle wavelets. Share of time above 6 times the median at 20 Hz: 0.405; events found: 8.
+raw trace; the rhythm alone below it
+spectrum above, 2–40 Hz; tick at 20 Hz
+map: 4–40 Hz up, 0–10 s across;
+grey edges left out
+
+Share of bursty sessions that the share test calls bursty, against the burst rate, at three rhythm-to-background ratios, with 95 % intervals. Below about four bursts per second the test finds them when the rhythm is at least as strong as the background; as bursts overlap the share falls towards the 5 % of a Gaussian rhythm. Grey crosses: band power and peak width, read two-sided; peak width stays near chance, band power flags rare bursts from either side because it scatters more.
+1
+2
+4
+8
+16
+32
+0
+0.5
+1
+bursts per second, 150 ms each
+
+A spectrum on log-log axes as a straight aperiodic line plus a bump at 10 Hz. Rotating the line about 20 Hz, from exponent 2.0 to 1.7, with the bump unchanged, lowers every band below 20 Hz and raises every band above it: the band boxes change although no rhythm did.
+θ
+α
+β
+γ
+1
+10
+40
+Hz (log)
+dB
+circle: the pivot, 20 Hz
+
+Two ways to measure the alpha peak above the background, on one spectrum in log-log. The flank rule draws a straight line through the 5–7 Hz and 13–15 Hz flanks and takes the average height of 8–12 Hz above it. The fitted line uses 2–45 Hz with 6–14 Hz left out and takes the largest height in 8–12 Hz above it.
+2
+10
+45
+Hz (log)
+
+The exact spectrum with exponent 2.00, offset 0 dB and peak height 0.50, over the starting spectrum. Changes from the start: band power, α 0.00 dB, relative power, α 0.00 dB, relative power, 30–45 Hz 0.00 dB, flank rule, α 0.00 dB, fitted line, α 0.00 dB.
+2
+10
+20
+45
+band power, α
+relative power, α
+relative power, 30–45 Hz
+flank rule, α
+fitted line, α
+
+The change each reading reports, in dB, under three conditions that each change one thing, with 95 % intervals over five worlds. Only the peak change is a change of the rhythm. Band power and relative power move under the background changes; the flank rule and the fitted line stay near zero there and move only with the peak.
+band power, α
+relative power, α
+relative power, 30–45 Hz
+flank rule, α
+fitted line, α
+−4
+−2
+0
+2
+4
+reported change, dB
+
+A cell beside an electrode fires spikes of the module's shape (trough-to-peak 0.565 ms). Its spectrum is broad, reaching kilohertz. A low-pass filter at 300 Hz keeps a tail of it in 80–200 Hz. Below, the field band's density with no firing, with five cells firing at 40 Hz (a broad rise, no peak), and with a 50 Hz rhythm added (a narrow peak).
+cell and
+electrode
+spike, 2.2 ms
+300 Hz
+80–200 Hz
+0
+100
+200
+Hz; density in dB of µV²/Hz
+
+White noise in, through an 8 to 12 Hz band-pass filter, out comes a trace that looks like a rhythm, with an envelope and a phase at every moment. The analytic signal is drawn as a rotating arrow whose length is the envelope. Nothing in the input was rhythmic: a filter can make a rhythm out of noise.
+white noise in
+band-pass 8–12 Hz
+out: looks like a rhythm
+dashed: its envelope
+arrow: envelope, phase
+
+Coherence as an average of arrows. Each trial's cross-spectrum at one frequency is an arrow; coherence is the length of their average, after normalising by the power. Aligned arrows give a long average. Random arrows mostly cancel, but with five trials the average is still clearly longer than zero: that is the bias. One source picked up by both electrodes gives arrows along the real axis, at zero lag; their imaginary part is near zero.
+aligned phases
+20 trials
+random phases
+20 trials
+random phases
+5 trials
+one source in both
+zero lag
+
+10 trials with a shared source of share 0.00. Coherence 0.190, imaginary part +0.120, trial-shuffled level 0.253.
+|C| = 0.190
+Im C = +0.120
+shuffled 0.253
+trials: 10
+
+The decision chain of the answer: state the question; say what must be resolved in frequency and time; choose the window and estimator from that; compare with a reference that has the same spectrum or background; make the claim with its settings and the simple rival beside it.
+the question
+peak? timing? bursts? coupling?
+what must be resolved
+Hz apart, ms long
+window and estimator
+window, half-bandwidth, cycles
+a reference
+Gaussian copies, flanks, shuffles
+the claim
+with its settings and rival
+
+A time-frequency map of a comparison between two conditions, with no effect at all. Every pixel gets its own test; pixels past the threshold are filled. Neighbouring pixels are correlated, so false ones come in blobs: clusters. A cluster test sums each cluster's statistic and compares the largest with the largest found after shuffling the condition labels many times.
+a test per pixel, no effect anywhere
+largest cluster per shuffle

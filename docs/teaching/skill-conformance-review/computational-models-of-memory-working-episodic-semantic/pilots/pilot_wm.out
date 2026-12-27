@@ -1,0 +1,15 @@
+persistent delay 1.0s  delay-activity acc 1.00 (max rate  79.4 Hz)  ping acc 1.00 (rate  79.8)
+persistent delay 2.0s  delay-activity acc 1.00 (max rate  79.4 Hz)  ping acc 1.00 (rate  79.8)
+persistent delay 3.0s  delay-activity acc 1.00 (max rate  79.4 Hz)  ping acc 1.00 (rate  79.8)
+persistent delay 4.0s  delay-activity acc 1.00 (max rate  79.4 Hz)  ping acc 1.00 (rate  79.8)
+persistent WIPE   delay acc 0.28  ping acc 0.21
+persistent DISTRACTOR  ping picks first 0.00  picks distractor 1.00
+persistent rest rate 0.54 Hz
+silent     delay 1.0s  delay-activity acc 0.59 (max rate   0.6 Hz)  ping acc 0.97 (rate  31.1)
+silent     delay 2.0s  delay-activity acc 0.41 (max rate   0.6 Hz)  ping acc 0.83 (rate  28.8)
+silent     delay 3.0s  delay-activity acc 0.28 (max rate   0.6 Hz)  ping acc 0.54 (rate  26.5)
+silent     delay 4.0s  delay-activity acc 0.27 (max rate   0.6 Hz)  ping acc 0.41 (rate  26.3)
+silent     WIPE   delay acc 0.48  ping acc 0.93
+silent     DISTRACTOR  ping picks first 0.17  picks distractor 0.82
+silent     rest rate 0.52 Hz
+cpu s 2.234375

@@ -1,0 +1,23 @@
+ODIN's power model at six operating points
+  clock 75 MHz, 3.75e+07 operations/s: 476.93 uW, global energy per operation 12.72 pJ (leakage 6%, clock 28%, operations 66%)
+  clock 1.3 MHz, 6.5e+05 operations/s: 35.09 uW, global energy per operation 53.99 pJ (leakage 78%, clock 7%, operations 16%)
+  clock 10 MHz, 5e+06 operations/s: 87.25 uW, global energy per operation 17.45 pJ (leakage 31%, clock 20%, operations 48%)
+  clock 75 MHz, 5e+06 operations/s: 202.95 uW, global energy per operation 40.59 pJ (leakage 13%, clock 66%, operations 21%)
+  clock 10 MHz, 6.5e+05 operations/s: 50.58 uW, global energy per operation 77.81 pJ (leakage 54%, clock 35%, operations 11%)
+  clock 75 MHz, 6.5e+05 operations/s: 166.28 uW, global energy per operation 255.81 pJ (leakage 16%, clock 80%, operations 3%)
+keyword spotter, energy per inference (mJ) under three boundaries; real time = 100 per second
+  GPU: dynamic 29.673 (Table 1: 29.80), total while running 49.105, total at 100/s 179.373
+  CPU: dynamic 6.324 (Table 1: 6.30), total while running 15.703, total at 100/s 176.424
+  Jetson: dynamic 5.585 (Table 1: 5.60), total while running 11.885, total at 100/s 31.985
+  Movidius: dynamic 1.457 (Table 1: 1.50), total while running 2.157, total at 100/s 3.557
+  Loihi: dynamic 0.274 (Table 1: 0.27), total while running 0.372, total at 100/s 0.564
+  CPU / Loihi: dynamic 23.1, total while running 42.3, total at 100/s 313.0
+  GPU / Loihi: dynamic 108.4, total while running 132.1, total at 100/s 318.2
+  Jetson / Loihi: dynamic 20.4, total while running 32.0, total at 100/s 56.7
+  Movidius / Loihi: dynamic 5.3, total while running 5.8, total at 100/s 6.3
+ODIN-like core, network as float: 0.6207 hidden spikes per cell, 1063.7 synaptic operations per trial, 8.97 nJ of them; real time (100 ms, clock 1.3 MHz): leakage 2.730 uJ, clock 0.231 uJ, operations 0.30% of the total; accelerated (75 MHz, busiest rate): 28.4 us, total 13.53 nJ
+ODIN-like core, network as 3 bits: 0.7856 hidden spikes per cell, 1074.3 synaptic operations per trial, 9.06 nJ of them; real time (100 ms, clock 1.3 MHz): leakage 2.730 uJ, clock 0.231 uJ, operations 0.30% of the total; accelerated (75 MHz, busiest rate): 28.6 us, total 13.66 nJ
+32-bit table, one trial: dense clocked 760.3 nJ; event-driven synaptic work 32.02 nJ; zero-skipping adds 0.16 nJ of checks; per-step neuron updates 78.54 nJ (both ways)
+8-bit table, one trial: dense clocked 589.3 nJ; event-driven synaptic work 31.94 nJ; zero-skipping adds 0.05 nJ of checks; per-step neuron updates 68.68 nJ (both ways)
+crossover activity (32-bit table, memory counted once per weight and per state read or write): 0.4385
+activity of the network's input layer: 0.020 spikes per input per step

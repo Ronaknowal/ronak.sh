@@ -1,0 +1,11 @@
+world 3001: table float 0.9430; 8 bits 0.9425; 6 bits 0.9415; 5 bits 0.9395; 4 bits 0.9385; 3 bits 0.9370; 2 bits 0.9370
+world 3002: table float 0.9330; 8 bits 0.9325; 6 bits 0.9320; 5 bits 0.9320; 4 bits 0.9295; 3 bits 0.9280; 2 bits 0.9280
+world 3003: table float 0.9360; 8 bits 0.9365; 6 bits 0.9385; 5 bits 0.9370; 4 bits 0.9370; 3 bits 0.9380; 2 bits 0.9380
+world 3004: table float 0.9385; 8 bits 0.9395; 6 bits 0.9400; 5 bits 0.9415; 4 bits 0.9435; 3 bits 0.9435; 2 bits 0.9435
+world 3005: table float 0.9380; 8 bits 0.9385; 6 bits 0.9365; 5 bits 0.9370; 4 bits 0.9400; 3 bits 0.9365; 2 bits 0.9365
+world 3006: table float 0.9330; 8 bits 0.9345; 6 bits 0.9335; 5 bits 0.9350; 4 bits 0.9345; 3 bits 0.9325; 2 bits 0.9325
+world 3007: table float 0.9335; 8 bits 0.9335; 6 bits 0.9350; 5 bits 0.9345; 4 bits 0.9320; 3 bits 0.9355; 2 bits 0.9355
+world 3008: table float 0.9345; 8 bits 0.9345; 6 bits 0.9335; 5 bits 0.9335; 4 bits 0.9320; 3 bits 0.9330; 2 bits 0.9330
+world 3009: table float 0.9370; 8 bits 0.9375; 6 bits 0.9385; 5 bits 0.9370; 4 bits 0.9385; 3 bits 0.9415; 2 bits 0.9415
+world 3010: table float 0.9360; 8 bits 0.9365; 6 bits 0.9375; 5 bits 0.9355; 4 bits 0.9310; 3 bits 0.9375; 2 bits 0.9375
+processor seconds 5.6

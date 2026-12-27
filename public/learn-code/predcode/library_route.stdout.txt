@@ -1,0 +1,2 @@
+SciPy 1.16.2: mode 3.150722; grid mode 3.150722
+-ln p(y): quad 1.309332 nats (error estimate 6.6e-11); grid 1.309332 nats

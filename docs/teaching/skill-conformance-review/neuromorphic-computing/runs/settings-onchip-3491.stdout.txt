@@ -1,0 +1,8 @@
+off-chip C 0.01: 0.9330
+off-chip C 0.1: 0.9250
+off-chip C 1.0: 0.9250
+off-chip C 10.0: 0.9250
+largest weight 0.5 done
+largest weight 1.0 done
+largest weight 2.0 done
+processor seconds 38.0

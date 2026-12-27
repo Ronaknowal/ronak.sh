@@ -1,0 +1,40 @@
+{
+  "topicId": "biologically-plausible-learning-rules-feedback-alignment-equilibrium-propagation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/biologically-plausible-learning-rules-feedback-alignment-equilibrium-propagation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T16:56:55.634415+00:00",
+      "manuscript": "src/learn/data/topics/credit.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/credit-reading-flow/CreditFigures.jsx",
+      "files": {
+        "src/learn/data/topics/credit.jsx": "f0fe21f49732884928a8ef9481f0e15d55be219d1b20ba415f4029818743f1c1",
+        "src/learn/components/lesson-labs/credit-reading-flow/CreditShared.jsx": "5a79030061930ee85015118e8129a2548703f1f101093cce80d9222be1524265",
+        "src/learn/components/lesson-labs/credit-reading-flow/CreditFigures.jsx": "e2b5c8ebabfcad0402f613a0dbaeecfcf7f69cc4c453335ba7808b02fc8ab33a",
+        "src/learn/components/lesson-labs/credit-reading-flow/CreditLabs.jsx": "7b7f706bd94ca0797a46d4973de4c17b31af53d9d00367ae6307feb39458ed6b",
+        "src/learn/components/lesson-labs/credit-reading-flow/credit-reader.css": "8d28629a4fa47fb2f78fa20a681ba26043dc68e71b67b96d2876e7c747ccdc62",
+        "src/learn/data/credit-model.js": "971ba8ca275b1db993716075d6d6b755b143c6ce81d025e3cadc5019ee58ebe8",
+        "src/learn/data/credit-results.js": "628f6d81ddf460f2b835ea0c78c94afc1b7f6829ab08254215e13f4b2b5c6e41",
+        "public/learn-code/credit/README.md": "333535a7f9cf853e2dbe9ca19bd1dccb9ed155083fbc2f1b15eeac8049ce4a53",
+        "public/learn-code/credit/checks.py": "05de32c878c5aeabc2defc7a2f6cfbb20b5330c6b4332be4536daf15d519bac2",
+        "public/learn-code/credit/creditlib.py": "4788d2f09ce8968396159e7ac50bf39612252eaa1cebbea16bcc7009aaf9e25b",
+        "public/learn-code/credit/data-provenance.md": "085d7f6115499e62c96796ac425a968e773fa3bb5be6bded3b07cd148e76f923",
+        "public/learn-code/credit/finals.py": "c2244fd0274b13fbdd9bb4d9398c6a322381c0879ccfc31526ce09821846b37e",
+        "public/learn-code/credit/judge.json": "6b7e1fdda9d9fb2adfc7b5bb5787ad54b0a8f93bc376dc19ebda7efb7c8928f0",
+        "public/learn-code/credit/judge.py": "91c4fd399f739e44f56e9f10a98195b69f474279fca4096da51a92521d92f28b",
+        "public/learn-code/credit/judge.stdout.txt": "f46dc06c7819b3ce778af0c15fb2180decc56236c477bef1da1256a72aca9a9c",
+        "public/learn-code/credit/settings.py": "7c1e94546f605a4cd1a42ae59fa1de32069941fe0acdb56a4ba9d44bd1760c2c",
+        "public/learn-code/credit/settings_cheap.json": "c5ea7af78715dbd088e459cd455200652580babd6b01c2086349cb507125c0cc",
+        "public/learn-code/credit/settings_ep1.json": "80af4dc2c3e7b0520408da42622e6e56a4f5100b9a00af8c013b2327c9a488be",
+        "public/learn-code/credit/settings_ep2.json": "f4f320cccd14ea84067fb6c6ecda107c0ed09e75f797ee9dad81160bad201b77",
+        "public/learn-code/credit/settings_exact.json": "bbff91dd600596414e6e01f9d2d71591d6a37dea1215ce0e1c97b609cf24bd9c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

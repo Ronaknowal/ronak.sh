@@ -1,0 +1,9 @@
+t = 0.00  chi_hat = 4.0000  eps_y = +3.8889  eps_chi = +0.0000
+t = 0.01  chi_hat = 3.9806  eps_y = +3.8399  eps_chi = -0.0194
+t = 0.02  chi_hat = 3.9613  eps_y = +3.7906  eps_chi = -0.0387
+t = 0.10  chi_hat = 3.8131  eps_y = +3.3868  eps_chi = -0.1869
+t = 0.50  chi_hat = 3.3057  eps_y = +1.5680  eps_chi = -0.6943
+t = 1.00  chi_hat = 3.1624  eps_y = +0.8893  eps_chi = -0.8376
+t = 2.00  chi_hat = 3.1508  eps_y = +0.8303  eps_chi = -0.8492
+t = 6.00  chi_hat = 3.1507  eps_y = +0.8301  eps_chi = -0.8493
+at rest the two pulls balance: eps_y * slope = -0.8493, eps_chi = -0.8493

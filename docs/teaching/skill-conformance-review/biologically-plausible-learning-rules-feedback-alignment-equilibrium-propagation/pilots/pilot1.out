@@ -1,0 +1,21 @@
+class share test 0.486
+linear logreg 0.4975
+quad logreg C 0.01 0.8255
+quad logreg C 0.1 0.87
+quad logreg C 1.0 0.9095
+limit (told u) 0.995
+t 2.609375
+shallow 0.02 train 0.552 test 0.491 t 0.3 
+shallow 0.05 train 0.548 test 0.496 t 0.3 
+shallow 0.1 train 0.535 test 0.493 t 0.3 
+bp 0.02 train 0.783 test 0.721 t 0.5 
+bp 0.05 train 0.958 test 0.898 t 0.5 
+bp 0.1 train 0.973 test 0.899 t 0.5 
+fa 0.02 train 0.960 test 0.885 t 0.6  angles first/last 83 37
+fa 0.05 train 0.973 test 0.902 t 0.6  angles first/last 83 39
+fa 0.1 train 0.970 test 0.863 t 0.6  angles first/last 83 45
+ss 0.02 train 0.965 test 0.880 t 0.6 
+ss 0.05 train 0.979 test 0.867 t 0.6 
+ss 0.1 train 0.989 test 0.890 t 0.6 
+fa frozen out 0.5515
+bp frozen out 0.805

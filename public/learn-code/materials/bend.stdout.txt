@@ -1,0 +1,54 @@
+check l_s/l_bend = 0.5: exact against finite differences, largest gap 2.8e-07
+check l_s/l_bend = 1.0: exact against finite differences, largest gap 1.4e-06
+check l_s/l_bend = 2.0: exact against finite differences, largest gap 5.5e-06
+check l_s/l_bend = 5.0: exact against finite differences, largest gap 3.2e-05
+
+l_s/l_bend | slip at the tip / delta_b | mean slip over the shank / delta_b
+ 0.5 | +0.969 | +0.988
+   1 | +0.624 | +0.849
+   2 | -0.219 | +0.463
+   4 | -0.048 | +0.250
+   6 | +0.010 | +0.167
+mean slip falls at every one of 199 steps from 0.25 to 8: True (0.999 to 0.125)
+
+brain about 1 kPa, k_w = Y_t (c_w = 1), l_s = 2 mm, delta_b = 10 µm
+design | Y J_s (N m²) | l_bend (mm) | l_s/l_bend | tip slip (µm) | mean slip (µm) | k_tip (N/m) | P_cr K_e 0.7 (mN) | P_cr K_e 2 (mN)
+silicon shank 15 × 100 µm | 5.03e-09 | 2.118 | 0.94 | +6.85 | 8.73 | 1.89 | 25.4 | 3.11
+polyimide shank 15 × 100 µm | 7.03e-11 | 0.728 | 2.75 | -2.33 | 3.54 | 0.0264 | 0.354 | 0.0434
+polyimide shank 5 × 100 µm | 2.6e-12 | 0.319 | 6.26 | +0.08 | 1.60 | 0.000977 | 0.0131 | 0.00161
+carbon fibre 7 µm | 2.76e-11 | 0.576 | 3.47 | -1.17 | 2.87 | 0.0103 | 0.139 | 0.017
+tungsten wire 50 µm | 1.26e-07 | 4.739 | 0.42 | +9.84 | 9.94 | 47.3 | 635 | 77.8
+parylene C shank 20 × 35 µm | 6.53e-11 | 0.715 | 2.80 | -2.26 | 3.49 | 0.0245 | 0.329 | 0.0403
+soft polymer (6 MPa) 20 × 280 µm | 1.12e-12 | 0.259 | 7.73 | +0.00 | 1.29 | 0.00042 | 0.00564 | 0.000691
+
+brain 0.1 MPa, k_w = Y_t (c_w = 1), l_s = 2 mm, delta_b = 10 µm
+design | Y J_s (N m²) | l_bend (mm) | l_s/l_bend | tip slip (µm) | mean slip (µm) | k_tip (N/m) | P_cr K_e 0.7 (mN) | P_cr K_e 2 (mN)
+silicon shank 15 × 100 µm | 5.03e-09 | 0.670 | 2.99 | -1.97 | 3.29 | 1.89 | 25.4 | 3.11
+polyimide shank 15 × 100 µm | 7.03e-11 | 0.230 | 8.68 | -0.00 | 1.15 | 0.0264 | 0.354 | 0.0434
+polyimide shank 5 × 100 µm | 2.6e-12 | 0.101 | 19.80 | +0.00 | 0.51 | 0.000977 | 0.0131 | 0.00161
+carbon fibre 7 µm | 2.76e-11 | 0.182 | 10.97 | -0.00 | 0.91 | 0.0103 | 0.139 | 0.017
+tungsten wire 50 µm | 1.26e-07 | 1.499 | 1.33 | +2.27 | 6.84 | 47.3 | 635 | 77.8
+parylene C shank 20 × 35 µm | 6.53e-11 | 0.226 | 8.85 | -0.00 | 1.13 | 0.0245 | 0.329 | 0.0403
+soft polymer (6 MPa) 20 × 280 µm | 1.12e-12 | 0.082 | 24.45 | +0.00 | 0.41 | 0.00042 | 0.00564 | 0.000691
+
+M1: (179/2.5)^(1/4) = 2.9089; c_w from 1 to 3 moves l_bend by 3^(1/4) = 1.3161; brain 1 kPa to 0.1 MPa by 100^(1/4) = 3.1623, to 1.2 MPa by 1200^(1/4) = 5.8857
+M2: P_cr / k_tip = pi^2 l_s / (3 K_e^2) for every design and support: largest relative gap 3.3e-16
+M4: buckling load of a shank with k_tip 0.01 and 0.1 N/m (mN), by free length and support:
+  1mm_K0.5: P_cr/k_tip = 13.16 mm -> 0.1316 to 1.316 mN
+  1mm_K0.7: P_cr/k_tip = 6.71 mm -> 0.0671 to 0.671 mN
+  1mm_K1.0: P_cr/k_tip = 3.29 mm -> 0.0329 to 0.329 mN
+  1mm_K2.0: P_cr/k_tip = 0.82 mm -> 0.0082 to 0.082 mN
+  2mm_K0.5: P_cr/k_tip = 26.32 mm -> 0.2632 to 2.632 mN
+  2mm_K0.7: P_cr/k_tip = 13.43 mm -> 0.1343 to 1.343 mN
+  2mm_K1.0: P_cr/k_tip = 6.58 mm -> 0.0658 to 0.658 mN
+  2mm_K2.0: P_cr/k_tip = 1.64 mm -> 0.0164 to 0.164 mN
+  4mm_K0.5: P_cr/k_tip = 52.64 mm -> 0.5264 to 5.264 mN
+  4mm_K0.7: P_cr/k_tip = 26.86 mm -> 0.2686 to 2.686 mN
+  4mm_K1.0: P_cr/k_tip = 13.16 mm -> 0.1316 to 1.316 mN
+  4mm_K2.0: P_cr/k_tip = 3.29 mm -> 0.0329 to 0.329 mN
+M3 brain about 1 kPa, c_w 1: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000
+M3 brain about 1 kPa, c_w 2: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000
+M3 brain about 1 kPa, c_w 3: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000
+M3 brain 0.1 MPa, c_w 1: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000
+M3 brain 0.1 MPa, c_w 2: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000
+M3 brain 0.1 MPa, c_w 3: modulus rule 0.659, area rule 0.194, tip stiffness 0.990, bending length / shank length (check) 1.000

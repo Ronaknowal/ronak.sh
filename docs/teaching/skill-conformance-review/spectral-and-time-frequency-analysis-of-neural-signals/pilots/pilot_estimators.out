@@ -1,0 +1,43 @@
+seed 1
+  periodogram rect     mse dB2  34.82  bias dB -1.83  sd@50-70 dB  5.52  two-peaks 1.00
+  periodogram hann     mse dB2  37.34  bias dB -2.49  sd@50-70 dB  5.43  two-peaks 1.00
+  welch 0.5 s          mse dB2   2.44  bias dB -0.01  sd@50-70 dB  1.03  two-peaks 0.19
+  welch 1 s            mse dB2   3.28  bias dB -0.27  sd@50-70 dB  1.59  two-peaks 0.92
+  welch 2 s            mse dB2   8.43  bias dB -0.78  sd@50-70 dB  2.61  two-peaks 1.00
+  multitaper NW 2      mse dB2   7.99  bias dB -0.66  sd@50-70 dB  2.60  two-peaks 1.00
+  multitaper NW 3      mse dB2   4.44  bias dB -0.31  sd@50-70 dB  1.93  two-peaks 0.99
+  multitaper NW 4      mse dB2   3.13  bias dB -0.14  sd@50-70 dB  1.60  two-peaks 0.99
+  multitaper NW 8      mse dB2   2.12  bias dB +0.17  sd@50-70 dB  1.01  two-peaks 0.20
+  smoothed hann m 2    mse dB2   7.76  bias dB -0.71  sd@50-70 dB  2.49  two-peaks 0.98
+  smoothed hann m 4    mse dB2   4.51  bias dB -0.34  sd@50-70 dB  1.82  two-peaks 0.89
+  smoothed hann m 8    mse dB2   3.22  bias dB -0.02  sd@50-70 dB  1.24  two-peaks 0.09
+  periodogram hann     mse dB2  38.18  bias dB -2.57  sd@50-70 dB  5.71  two-peaks 1.00  (16 s records)
+seed 2
+  periodogram rect     mse dB2  34.81  bias dB -1.97  sd@50-70 dB  5.46  two-peaks 1.00
+  periodogram hann     mse dB2  37.13  bias dB -2.45  sd@50-70 dB  5.52  two-peaks 1.00
+  welch 0.5 s          mse dB2   2.40  bias dB +0.02  sd@50-70 dB  1.02  two-peaks 0.23
+  welch 1 s            mse dB2   3.22  bias dB -0.25  sd@50-70 dB  1.59  two-peaks 0.88
+  welch 2 s            mse dB2   8.14  bias dB -0.74  sd@50-70 dB  2.63  two-peaks 0.99
+  multitaper NW 2      mse dB2   7.88  bias dB -0.66  sd@50-70 dB  2.63  two-peaks 1.00
+  multitaper NW 3      mse dB2   4.34  bias dB -0.32  sd@50-70 dB  1.93  two-peaks 0.99
+  multitaper NW 4      mse dB2   3.07  bias dB -0.16  sd@50-70 dB  1.58  two-peaks 0.99
+  multitaper NW 8      mse dB2   2.05  bias dB +0.16  sd@50-70 dB  1.01  two-peaks 0.23
+  smoothed hann m 2    mse dB2   7.42  bias dB -0.66  sd@50-70 dB  2.48  two-peaks 0.98
+  smoothed hann m 4    mse dB2   4.33  bias dB -0.31  sd@50-70 dB  1.82  two-peaks 0.90
+  smoothed hann m 8    mse dB2   3.13  bias dB +0.01  sd@50-70 dB  1.25  two-peaks 0.06
+  periodogram hann     mse dB2  37.10  bias dB -2.50  sd@50-70 dB  5.49  two-peaks 1.00  (16 s records)
+seed 3
+  periodogram rect     mse dB2  34.91  bias dB -1.92  sd@50-70 dB  5.39  two-peaks 1.00
+  periodogram hann     mse dB2  36.97  bias dB -2.49  sd@50-70 dB  5.42  two-peaks 1.00
+  welch 0.5 s          mse dB2   2.38  bias dB +0.01  sd@50-70 dB  1.02  two-peaks 0.20
+  welch 1 s            mse dB2   3.16  bias dB -0.26  sd@50-70 dB  1.60  two-peaks 0.94
+  welch 2 s            mse dB2   8.25  bias dB -0.76  sd@50-70 dB  2.70  two-peaks 0.99
+  multitaper NW 2      mse dB2   7.84  bias dB -0.65  sd@50-70 dB  2.64  two-peaks 1.00
+  multitaper NW 3      mse dB2   4.32  bias dB -0.31  sd@50-70 dB  1.93  two-peaks 0.99
+  multitaper NW 4      mse dB2   3.04  bias dB -0.15  sd@50-70 dB  1.57  two-peaks 0.98
+  multitaper NW 8      mse dB2   2.09  bias dB +0.16  sd@50-70 dB  1.01  two-peaks 0.25
+  smoothed hann m 2    mse dB2   7.56  bias dB -0.72  sd@50-70 dB  2.52  two-peaks 0.95
+  smoothed hann m 4    mse dB2   4.36  bias dB -0.37  sd@50-70 dB  1.85  two-peaks 0.90
+  smoothed hann m 8    mse dB2   3.10  bias dB -0.05  sd@50-70 dB  1.28  two-peaks 0.10
+  periodogram hann     mse dB2  36.73  bias dB -2.51  sd@50-70 dB  5.45  two-peaks 1.00  (16 s records)
+processor s 19.3

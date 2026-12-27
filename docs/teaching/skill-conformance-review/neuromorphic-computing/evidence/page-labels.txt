@@ -1,0 +1,259 @@
+The milk van's round. A street of eight houses. The full round, drawn as a dashed blue loop, stops at every house. Three houses have a note in a bottle, drawn amber; the van with notes drives only to those three, but looks each note up in the order book in its cab. Every house has a cool box topped up each morning. The van's battery feeds a fridge unit and lights while it is switched on.
+the full round: every house
+notes (events): three houses
+a cool box at every house
+van
+order book
+battery: fridge, lights
+
+Two machines. Top: a conventional computer, one processor and one memory joined by a bus, driven by a clock; every weight crosses the bus to be used. Bottom: a neuromorphic layout, four cells each with its own synapse memory beside it; spikes travel between cells as events; there is no shared bus to the weights.
+conventional: memory across a bus
+processor
+clock
+memory
+all weights
+every weight crosses the bus
+neuromorphic: memory beside each cell
+a cell
+synapse memory under each cell
+spikes move as events, no bus
+
+A digital neuromorphic core, drawn after ODIN. An input event arrives as the address of the cell that spiked. The scheduler queues it. The synapse memory holds one row of weights per source cell; the row is read. For each target cell, the update logic reads that cell's state from the neuron memory, adds the weight, compares with the threshold and writes the state back. A cell that crosses the threshold sends its own address out as an event, to the router and other cores.
+input event
+address of the source
+scheduler
+queue of events
+synapse memory
+one row per source
+update logic
+add, test, write
+output event
+address, to the router
+state
+memory
+
+One event traced through the core, four stages. 1: the address of source cell 3 arrives. 2: row 3 of the synapse memory is read, giving the weights to cells 0, 1 and 2. 3: for each of the three targets the state is read, the weight added, the threshold compared and the state written back: three state reads and three writes. 4: target 1 crossed its threshold, so its address leaves as an event. Memory accesses: one row read, three state reads, three state writes.
+1  address 3 arrives
+3
+2  row 3 of the weights is read
+to cell 0
+to cell 1
+to cell 2
+3  each target: read+add+test+write
+below θ
+crosses θ
+below θ
+4  cell 1 sends its address out
+1
+memory: 1 row read,
+3 state reads, 3 state writes
+silent sources cost nothing
+
+One time step of a chip that works in steps. Along a time line, events arrive at irregular moments and each triggers synaptic work, drawn amber. At the end of every step, every cell's leak is applied, drawn grey, whether or not anything arrived. Then all cores wait at a barrier until every core has finished the step.
+events: synaptic work
+every cell leaks, every step
+dashed: barrier between steps
+three steps of 1 ms
+
+Two ways to build the same cell. Top, analog: a capacitor holds the voltage, a transistor lets a small leak current out, a comparator fires when the voltage passes the threshold; eight copies made on one chip have slightly different thresholds, drawn as a spread of ticks. Bottom, digital: a register holds the voltage as an integer, a multiplier applies the decay, an adder adds the weight, a comparator checks the threshold; every copy computes the same numbers.
+analog: physics does the sum
+capacitor
+holds V
+transistor
+leaks charge
+comparator
+fires at θ
+θ of 8 copies: device spread
+digital: same numbers every copy
+register
+V
+multiply
+decay
+add
+weight
+compare
+θ
+schematic, no measured values
+
+ODIN's measured power model at four operating points: 75 MHz and busiest operations per second, 12.7 picojoules per operation; 10 MHz and 5 M/s operations per second, 17.5 picojoules per operation; 1.3 MHz and 650 k/s operations per second, 54.0 picojoules per operation; 75 MHz and 650 k/s operations per second, 255.8 picojoules per operation. Each bar splits the energy per operation into leakage, clock and the operation itself.
+75 MHz
+busiest
+12.7 pJ
+10 MHz
+5 M/s
+17.5 pJ
+1.3 MHz
+650 k/s
+54.0 pJ
+75 MHz
+650 k/s
+255.8 pJ
+0
+100
+200
+pJ per synaptic operation
+
+At 10 megahertz and 631 thousand operations per second, ODIN's model gives 50.4 microwatts and 79.9 picojoules per operation: operation 8.43, clock 28.2, leakage 43.3.
+pJ per operation (log)
+operation
+8.43
+clock
+28.2
+leakage
+43.3
+total
+79.9
+1
+10
+100
+1000
+
+One layer for one time step, three ways. Eight inputs, two of which spiked (amber), each connected to six targets. Dense clocked: every one of the 48 weights is read and multiplied. Zero-skipping: every input is checked, and only the 12 weights of the two spiking inputs are read. Event-driven: only the two spikes arrive, and their 12 weights are read; each also reads and writes its target's state. Beside each, every target is updated once for the step either way.
+dense clocked
+48 weights read
+48 multiply-adds
+zero-skipping clocked
+12 weights read
++ 8 checks
+event-driven
+12 weights read
++ state read, write
+all three: 6 target updates per step
+
+One step of a layer of 16 inputs, each feeding 32 targets, with 10 percent of inputs spiking and a routing cost of 0 picojoules per event. Dense clocked 6.76 nanojoules, zero-skipping 1.54, event-driven 1.54; every target's update adds 0.74 nanojoules to each.
+dense clocked
+7.50 nJ
+zero-skipping
+2.28 nJ
+event-driven
+2.28 nJ
+energy for one step (nJ)
+
+The grid of a 3-bit weight: seven levels, minus 3 to plus 3 weight steps. A weight of 1.7 steps rounds to the nearest level, 2, an error of 0.3 steps; rounded toward zero it becomes 1, an error of 0.7 steps.
+−3
+−2
+−1
+0
+1
+2
+3
+weight 1.7
+nearest: 2
+toward 0: 1
+in weight steps; 3 bits give 7 levels
+
+The precision experiment. The ten trained networks of the spiking-network lesson, one per final world, are rounded in several ways and run on the chip model, each tested on its world's 2000 test trials. Settings such as the clip fraction and the fine-tuning steps were chosen on two separate settings worlds. Beside them, the non-spiking twin and the coincidence table are rounded the same way.
+ten trained networks
+worlds 3001–3010, floating point
+round the weights
+8, 6, 5, 4, 3, 2 bits
+run on the chip model
+state bits, rounding, clipping
+test: 2000 trials each
+accuracy per world
+settings chosen on worlds 3491, 3492
+rivals: the twin and the table, rounded
+
+The integer neuron, one step. The voltage register, 24 bits, is multiplied by the decay fraction, a 12-bit number out of 4096, and rounded; the current register is added; the result is compared with the threshold, which is held six bits above the weight's step; on a spike the register is reset to zero.
+voltage register
+24-bit integer
+× Ddec, round
+12-bit fraction of 4096
++ Ireg
+current register
+compare with θ
+θ held 6 bits finer
+spike: reset to 0
+else keep
+
+A voltage of 6 units left alone for 12 steps with the decay fraction 3354 out of 4096. Exact decay falls smoothly towards 0. Rounded to the nearest integer each step it goes 6, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2: it stops at 2. Rounded toward zero it goes 6, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0.
+0
+2
+4
+6
+steps of 1 ms
+V in units
+
+Mean test accuracy over the ten worlds against weight bits, from 8 down to 2. chip, 6 extra state bits: 8 bits 0.913, 6 bits 0.909, 5 bits 0.904, 4 bits 0.864, 3 bits 0.823, 2 bits 0.502. chip, state at the weight step: 8 bits 0.912, 6 bits 0.911, 5 bits 0.898, 4 bits 0.837, 3 bits 0.618, 2 bits 0.505. rounded toward zero: 8 bits 0.909, 6 bits 0.888, 5 bits 0.829, 4 bits 0.723, 3 bits 0.508, 2 bits 0.496. coincidence table: 8 bits 0.937, 6 bits 0.937, 5 bits 0.936, 4 bits 0.936, 3 bits 0.936, 2 bits 0.936. Floating point: 0.912.
+.5
+.7
+.9
+8
+6
+5
+4
+3
+2
+weight bits
+accuracy, mean of 10 worlds
+
+At 4 bits: weights only, mean 0.864; state at step, mean 0.837; 6 state bits, mean 0.864; toward zero, mean 0.723; clipped scale, mean 0.884; fine-tuned, mean 0.898; table, mean 0.936. Floating point 0.912.
+.5
+.7
+.9
+weights only
+state at step
+6 state bits
+toward zero
+clipped scale
+fine-tuned
+table
+test accuracy
+
+Learning the readout on the chip. Spikes come in; the hidden layer, trained beforehand and frozen at 8 bits, counts its spikes for the trial. The readout cell adds its weights for those counts. A teacher signal gives the right answer. Each readout weight changes by the step size times its cell's count times the error, target minus output: only signals that reach that synapse. A rounding unit puts the new weight back on the grid, by rounding to the nearest level or stochastically with a random number. The dashed path is the alternative: a computer learns the weights and downloads them.
+input spikes
+one trial
+hidden layer, frozen
+spike count per cell
+readout cell
+sum of weight × count
+teacher: target − output
+the error at the cell
+rounding unit
+nearest, or random
+synapse memory
+weight written back
+or: learned on a computer, downloaded
+
+A weight on the grid at level 2 receives an update of 0.2 weight steps. Rounded to the nearest level it returns to 2: the update is lost. Rounded stochastically it moves to 3 with probability 0.2 and stays at 2 with probability 0.8, so on average it moves by 0.2 steps.
+level 1
+level 2
+level 3
+nearest: back
+stochastic: 0.2
+2 + 0.2 steps
+stochastic stays at 2 with 0.8
+
+At 8 bits, validation accuracy on the settings worlds against the step size from 0.0003 to 3. Rounding to the nearest: 0.495, 0.495, 0.600, 0.908, 0.893, 0.865, 0.729, 0.495, 0.495. Stochastic rounding: 0.909, 0.914, 0.905, 0.885, 0.867, 0.798, 0.509, 0.495, 0.495.
+.5
+.7
+.9
+0.0003
+0.003
+0.03
+0.3
+3
+step size η (log spacing)
+
+Four nested boxes, each a boundary for an energy figure. Innermost: one synaptic operation, where an incremental energy per operation is measured. Around it: the chip, where a global energy per operation includes leakage and the clock. Around that: the board, with embedded processors and the input and output links. Outermost: the whole computer or system, with its idle power.
+system: idle power
+board: host, I/O
+chip: leak, clock
+one operation
+incremental energy
+global energy:
+chip power ÷ rate
+
+One measurement under three boundaries: the energy per inference of the CPU divided by Loihi's is 23.1 dynamic, 42.3 total while running, 313.0 total at 100 per s; of the Movidius stick divided by Loihi's, 5.3 dynamic, 5.8 total while running, 6.3 total at 100 per s. Bars on a logarithmic scale from 1 to 1000.
+CPU ÷ Loihi
+dynamic: 23.1×
+total while running: 42.3×
+total at 100 per s: 313.0×
+Movidius ÷ Loihi
+dynamic: 5.3×
+total while running: 5.8×
+total at 100 per s: 6.3×
+1
+10
+100
+1000

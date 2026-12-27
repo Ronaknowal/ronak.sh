@@ -1,0 +1,8 @@
+PASS P1 silent rates 5.5 / 11.7 / 20.1
+PASS P1 shares 83 / 87 / 93
+PASS P1 three items in order of recency
+PASS P2 1.36 s, 0.88 s
+CHECK P4 0.36 (0.359): '0.36' in a recall-lab state (a different quantity: identity, overlap or blend)
+PASS P5 3.25
+PASS P6 fish soup, 55 epochs, nothing broken
+no leak in page, drawings or outputs

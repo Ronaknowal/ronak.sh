@@ -1,0 +1,29 @@
+WM-L1 passed: silent at 1.5 s delay decoder 0.255, ping 0.905; persistent 1.000 / 1.000 (medians over 5 seeds)
+WM-L2 (check by construction) passed: after the wipe persistent ping 0.255, silent 0.920
+WM-L3 passed: ping falls below 0.6 at 2.75 s (tau_F 1.5) and 4.445652173913044 s (tau_F 3.0); ratio 1.6166007905138342
+L-dt passed: largest change at dt 0.5 ms 0.045
+EP-L1 passed: sparse - direct 0.881 [0.863, 0.899]
+EP-L2 passed: sparse - dense 0.187 [0.119, 0.255]
+EP-L3 passed: lookup at least every network arm in all 8 settings
+  shared 0.5 events/context 5 damage 0.2: lookup 1.000, direct 0.622, dense 1.000, sparse 1.000, fresh 1.000
+  shared 0.5 events/context 10 damage 0.2: lookup 1.000, direct 0.119, dense 0.813, sparse 1.000, fresh 1.000
+  shared 0.5 events/context 20 damage 0.2: lookup 1.000, direct 0.050, dense 0.063, sparse 0.903, fresh 1.000
+  shared 0.7 events/context 5 damage 0.2: lookup 1.000, direct 0.206, dense 0.290, sparse 0.948, fresh 1.000
+  shared 0.7 events/context 10 damage 0.2: lookup 1.000, direct 0.099, dense 0.104, sparse 0.149, fresh 0.995
+  shared 0.7 events/context 20 damage 0.2: lookup 1.000, direct 0.050, dense 0.050, sparse 0.050, fresh 0.920
+  shared 0.5 events/context 10 damage 0.4: lookup 1.000, direct 0.115, dense 0.702, sparse 1.000, fresh 1.000
+  shared 0.5 events/context 5 damage 0.4: lookup 1.000, direct 0.538, dense 1.000, sparse 1.000, fresh 1.000
+CAP-L1 passed: a_code 0.5: [150, 150, 150]; a_code 0.2: [200, 200, 200]; a_code 0.1: [400, 400, 400]; a_code 0.05: [800, 800, 800]; a_code 0.02: [1600, 1600, 1600]
+  forgetting w_max None: 0:0.00 10:0.00 30:0.00 60:0.00 100:0.00 150:0.00 200:0.00 300:0.00 500:0.00 999:0.00
+  forgetting w_max 1.0: 0:1.00 10:1.00 30:1.00 60:1.00 100:0.87 150:0.00 200:0.00 300:0.00 500:0.00 999:0.00
+  forgetting w_max 1.5: 0:1.00 10:1.00 30:1.00 60:1.00 100:1.00 150:0.73 200:0.00 300:0.00 500:0.00 999:0.00
+  forgetting w_max 3.0: 0:1.00 10:1.00 30:1.00 60:0.73 100:0.40 150:0.07 200:0.00 300:0.00 500:0.00 999:0.00
+SEM-L1 failed: focused old 0.250, interleaved 0.000 (medians, 10 seeds)
+SEM-L2 passed: haddock network 0.50, lookup 2.00, category copy 0.00, nearest item 0.00
+SEM-L3 passed: own-answer replay below focused in 10 of 10 seeds
+  focused              old 0.250 new 0.000
+  interleaved          old 0.000 new 0.000
+  small-store replay   old 0.000 new 0.000
+  own-answer replay    old 0.000 new 0.000
+  hybrid               old 0.000 new 0.000
+SEM learning-rate check (lr 0.05, 3 seeds) passed: focused old 0.083, interleaved 0.000, haddock 0.50

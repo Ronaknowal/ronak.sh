@@ -1,0 +1,9 @@
+bits 3 world 3491 lr 0.001 steps 300: 0.9110
+bits 3 world 3492 lr 0.001 steps 300: 0.6900
+bits 3 world 3491 lr 0.001 steps 600: 0.9000
+bits 3 world 3492 lr 0.001 steps 600: 0.7420
+bits 3 world 3491 lr 0.001 steps 1200: 0.8980
+bits 3 world 3492 lr 0.001 steps 1200: 0.7760
+bits 3 world 3491 lr 0.001 steps 2400: 0.8740
+bits 3 world 3492 lr 0.001 steps 2400: 0.7080
+processor seconds 71.3

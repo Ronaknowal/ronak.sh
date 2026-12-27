@@ -1,0 +1,33 @@
+E1-a  passed  periodogram spread 5.605 dB (4 s) and 5.464 dB (16 s) against 5.570; mean error -2.481 and -2.495 against -2.507
+E1-b  passed  multitaper spread within 10 % of the chi-square value: NW 3: 2.072 against 2.043; NW 4: 1.731 against 1.702; NW 6: 1.372 against 1.340; NW 8: 1.175 against 1.140
+E1-c  passed  two peaks seen at a spread of 1.6 dB: multitaper 0.941, Welch 0.706, difference +0.236 [+0.205, +0.266]
+E1-d  FAILED  smoothed periodogram 0.358 against Welch 0.706 at a spread of 1.6 dB, difference -0.348 [-0.424, -0.272]
+E1-e  passed  steep background, 200-400 Hz, above each arm's own expected log error: rectangular +8.93 dB, Hann +0.01, Welch 1 s +0.00
+      multitaper NW 4 +3.45 dB, low-bias (6 tapers kept) +0.88 dB: leakage finding printed
+E1-f  passed  padded 4x: spread 5.579 against 5.605 dB, two peaks 1.000 against 0.999
+E2-a  FAILED  band power and peak width call bursty sessions bursty at most 0.41 of the time (every cell)
+E2-b  passed  Gaussian rhythm, mean over 100 sessions: share 0.0162 [0.0141, 0.0182] (SD per session 0.0103), 0.0167 [0.0146, 0.0188] (SD per session 0.0107), 0.0151 [0.0133, 0.0168] (SD per session 0.0089) against 0.0156; mean/median 1.4384, 1.4424, 1.4371 against 1.4427
+E2-c  passed  events per 1 s trial found in the Gaussian rhythm: 0.67, 0.76, 0.77 (ratios 4, 1, 0.25)
+E2-d  passed  share test: power at R_b 1-2, ratio 4 and 1: 1.00, 1.00, 1.00, 0.98; at R_b 32: 0.16 [0.10, 0.24], 0.09 [0.05, 0.16], 0.07 [0.03, 0.14]
+E2-e  passed  fresh Gaussian sessions called bursty: band 0.09, 0.06, 0.06; fwhm 0.07, 0.07, 0.03; events 0.09, 0.03, 0.02; share 0.06, 0.02, 0.04; ratio 0.03, 0.04, 0.03
+E2-f  passed  steady rhythm, ratio 4: share 0.0000, mean/median 1.047
+E2-g  passed  largest of 19 surrogates (median 0.0413) against the reference threshold 0.0361: ratio 1.145; verdicts agree in 38 of 40
+E3-a  passed  exponent 2.0 to 1.7: band alpha -0.96, relative 30-45 Hz +3.86, flank +0.02 [-0.05, +0.10], fit -0.07 [-0.12, -0.02] dB
+E3-b  passed  offset +3 dB: band alpha +3.00, relative alpha [-0.13, +0.07], flank [+0.04, +0.10], fit [-0.19, +0.12] dB
+E3-c  passed  peak +3 dB at its centre: fit +2.78, flank +1.97, band alpha +2.20 dB
+E3-d  single pairs of sessions with |change| > 1 dB under the exponent change: band alpha 8-12 0.460; relative alpha 8-12 0.988; flank alpha 0.056; fit alpha 0.188
+E3-e  passed  wide peak +3 dB: flank +1.44 against fit +2.70 dB (ratio 0.53)
+E4-a  passed  independent signals, mean |C|^2: 5 trials 0.1997, 10 trials 0.1035, 20 trials 0.0511, 50 trials 0.0201, 100 trials 0.0102
+E4-b  passed  coupled pairs with trials shuffled: mean |C|^2 0.0524 against 1/20
+E4-c  passed  one source in both: mean |C| 0.637, mean |Im C| 0.0982 against 0.1238 for independent signals
+E4-d  passed  5 ms lag: mean |Im C| 0.4126, angle 35.9 deg
+E4-e  passed  true coupling at zero lag: mean |Im C| 0.0898 (not above 0.1238): the imaginary part misses it
+E5-a  passed  80-200 Hz power against firing rate: R^2 0.9982 to 0.9994 over 5 worlds
+E5-b  passed  4-30 Hz power moved by at most 0.22 %
+E5-c  FAILED  spike excess over 60-250 Hz: largest point 4.79 times a smooth curve
+E5-d  passed  a 50 Hz rhythm: density 19.8 to 29.1 times the density without it, in 45-55 Hz
+E6-a  passed  pink noise through 8-12 Hz: share 0.01460 against 0.01563, mean/median 1.4118
+E7-a  passed  share of pixels below the 5 % level in data without an effect: 0.0506
+E7-c  passed  sets with any false call: Bonferroni 0.020 [0.008, 0.050], cluster test 0.035 [0.017, 0.070]; any single pixel 1.000
+26 lines passed, 3 failed: E1-d, E2-a, E5-c
+processor time of the runs judged here: 590 s

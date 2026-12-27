@@ -1,0 +1,15 @@
+== ferry one-cause: dp=4 (400 m), Sp=1, true d=3 -> L=16/9=1.78
+ SL=0.05: mean 3.096 mode 3.036 sd 0.214 PC 3.036 (90% settled by t=0.14); invert 3.000
+ SL=0.2: mean 3.408 mode 3.151 sd 0.540 PC 3.151 (90% settled by t=0.62); invert 3.000
+ SL=1.0: mean 3.883 mode 3.624 sd 0.849 PC 3.624 (90% settled by t=2.09); invert 3.000
+ SL=0.05 RMSE (hundreds of m): {'PC mode': 13.14, 'post mean': 0.381, 'prior': 0.952, 'invert': 0.909, 'lin avg': 0.737}
+ SL=0.2 RMSE (hundreds of m): {'PC mode': 1.517, 'post mean': 0.63, 'prior': 1.02, 'invert': 2.237, 'lin avg': 1.217}
+ SL=1.0 RMSE (hundreds of m): {'PC mode': 0.933, 'post mean': 0.88, 'prior': 1.031, 'invert': 3.605, 'lin avg': 1.01}
+== PC weight change vs backprop gradient, one small net (4-8-2), output clamped
+ target offset x1.0: cos(W1) 0.9985 cos(W2) 0.9557  |pW1|/|gW1| 0.519
+ target offset x0.1: cos(W1) 0.9985 cos(W2) 0.9985  |pW1|/|gW1| 0.519
+ target offset x0.01: cos(W1) 0.9985 cos(W2) 0.9989  |pW1|/|gW1| 0.519
+== active inference vs P control with the same steady gain
+ Sp=0.1: steady AI 0.550 P 0.550 (theory 0.550); max |AI - P| along the run 0.003
+ Sp=1.0: steady AI 1.000 P 1.000 (theory 1.000); max |AI - P| along the run 0.134
+ Sp=10.0: steady AI 4.719 P 5.472 (theory 5.500); max |AI - P| along the run 1.851

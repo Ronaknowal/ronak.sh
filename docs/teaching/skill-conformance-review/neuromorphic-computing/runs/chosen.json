@@ -1,0 +1,91 @@
+{
+ "clip": {
+  "8": 1.0,
+  "6": 1.0,
+  "5": 1.0,
+  "4": 0.45,
+  "3": 0.35,
+  "2": 0.35
+ },
+ "tune": {
+  "4": {
+   "lr": 0.003,
+   "steps": 1200,
+   "score": 0.9135
+  },
+  "3": {
+   "lr": 0.001,
+   "steps": 1200,
+   "score": 0.837
+  },
+  "2": {
+   "lr": 0.001,
+   "steps": 300,
+   "score": 0.4955
+  }
+ },
+ "onchip": {
+  "offchip_C": 0.01,
+  "float": {
+   "eta": 0.0003,
+   "wmax": 0.5,
+   "score": 0.917
+  },
+  "nearest": {
+   "8": {
+    "eta": 0.01,
+    "wmax": 1.0,
+    "score": 0.9085000000000001
+   },
+   "6": {
+    "eta": 0.1,
+    "wmax": 2.0,
+    "score": 0.8975
+   },
+   "4": {
+    "eta": 0.1,
+    "wmax": 1.0,
+    "score": 0.8374999999999999
+   },
+   "3": {
+    "eta": 0.1,
+    "wmax": 0.5,
+    "score": 0.8334999999999999
+   }
+  },
+  "stochastic": {
+   "8": {
+    "eta": 0.001,
+    "wmax": 0.5,
+    "score": 0.914
+   },
+   "6": {
+    "eta": 0.01,
+    "wmax": 2.0,
+    "score": 0.9045000000000001
+   },
+   "4": {
+    "eta": 0.01,
+    "wmax": 1.0,
+    "score": 0.87
+   },
+   "3": {
+    "eta": 0.003,
+    "wmax": 2.0,
+    "score": 0.852
+   }
+  }
+ },
+ "edges": [
+  "fine-tuning at 3 bits: rate at the end of its list (0.001)",
+  "fine-tuning at 2 bits: rate at the end of its list (0.001)",
+  "off-chip C at the end of its list (0.01)",
+  "on-chip float at 0 bits: rate at the end of its list (0.0003)",
+  "on-chip float at 0 bits: largest weight at the end of its list (0.5)",
+  "on-chip nearest at 6 bits: largest weight at the end of its list (2.0)",
+  "on-chip nearest at 3 bits: largest weight at the end of its list (0.5)",
+  "on-chip stochastic at 8 bits: largest weight at the end of its list (0.5)",
+  "on-chip stochastic at 6 bits: largest weight at the end of its list (2.0)",
+  "on-chip stochastic at 3 bits: largest weight at the end of its list (2.0)"
+ ]
+}

@@ -1,0 +1,9 @@
+C:\Personal Projects and files\Portfolio\Portfolio\public\learn-code\neuro-interfaces\fit.py:122: RuntimeWarning: overflow encountered in exp
+  return dict(r_dc=float(r_dc), low=float(r_dc * np.exp(-1.96 * sd)), high=float(r_dc * np.exp(1.96 * sd)),
+E2 electrode 3: 20 cells, 90.3 processor seconds
+C:\Personal Projects and files\Portfolio\Portfolio\public\learn-code\neuro-interfaces\fit.py:122: RuntimeWarning: overflow encountered in exp
+  return dict(r_dc=float(r_dc), low=float(r_dc * np.exp(-1.96 * sd)), high=float(r_dc * np.exp(1.96 * sd)),
+E2 electrode 4: 20 cells, 142.0 processor seconds
+C:\Personal Projects and files\Portfolio\Portfolio\public\learn-code\neuro-interfaces\fit.py:122: RuntimeWarning: overflow encountered in exp
+  return dict(r_dc=float(r_dc), low=float(r_dc * np.exp(-1.96 * sd)), high=float(r_dc * np.exp(1.96 * sd)),
+E2 electrode 9: 20 cells, 69.4 processor seconds

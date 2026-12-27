@@ -11,11 +11,16 @@ export const f1 = v => v.toFixed(1);
 export const f2 = v => v.toFixed(2);
 export const f3 = v => v.toFixed(3);
 /** Ohms with a prefix, three significant figures. */
-export const ohms = v => (v >= 1e9 ? `${Number((v / 1e9).toPrecision(3))} GΩ` : v >= 1e6 ? `${Number((v / 1e6).toPrecision(3))} MΩ` : v >= 1e3 ? `${Number((v / 1e3).toPrecision(3))} kΩ` : `${Number(v.toPrecision(3))} Ω`);
-export const hertz = v => (v >= 1e3 ? `${Number((v / 1e3).toPrecision(3))} kHz` : v >= 1 ? `${Number(v.toPrecision(3))} Hz` : `${Number(v.toPrecision(2))} Hz`);
-export const micros = v => (v >= 1e-3 ? `${Number((v * 1e3).toPrecision(3))} ms` : `${Number((v * 1e6).toPrecision(3))} µs`);
+export const ohms = v => (v >= 1e12 ? `${Number((v / 1e12).toPrecision(3))} TΩ` : v >= 1e9 ? `${Number((v / 1e9).toPrecision(3))} GΩ` : v >= 1e6 ? `${Number((v / 1e6).toPrecision(3))} MΩ` : v >= 1e3 ? `${Number((v / 1e3).toPrecision(3))} kΩ` : `${Number(v.toPrecision(3))} Ω`);
+export const hertz = v => (v >= 1e3 ? `${Number((v / 1e3).toPrecision(3))} kHz` : v >= 1 ? `${Number(v.toPrecision(3))} Hz` : `${Number(v.toPrecision(2))} Hz`);
+export const micros = v => (v >= 0.9995e-3 ? `${Number((v * 1e3).toPrecision(3))} ms` : `${Number((v * 1e6).toPrecision(3))} µs`);
 /** A subscript inside an SVG label. */
 export const sub = (base, low) => <>{base}<tspan baselineShift="sub" fontSize="72%">{low}</tspan><tspan fontSize="72%">{'\u200a'}</tspan></>;
+
+/** An outline drawn as a path, for boxes that hold a label (a filled shape must not sit under text). */
+function Box({ x, y, w, h, c = ink.line, sw = 1.4, dash }) {
+  return <L plain close c={c} sw={sw} dash={dash} p={[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]} />;
+}
 
 function Resistor({ x1, x2, y, c = ink.shared }) {
   return <R x={x1} y={y - 5} w={x2 - x1} h={10} c={c} fill={ink.fill} sw={1.8} r={1} />;
@@ -36,15 +41,15 @@ export function CrossingFigure() {
         const out = [
           <T key="h1" x={left} y={11} a="start" c={ink.shared}>metal: electrons</T>,
           <T key="h2" x={right} y={11} a="end" c={ink.adapted}>salt water: ions</T>,
-          <R key="m" x={left} y={20} w={mid - left} h={70} c={ink.shared} fill={ink.shared} o={0.12} />,
-          <R key="w" x={mid} y={20} w={right - mid} h={70} c={ink.adapted} fill={ink.adapted} o={0.08} />,
+          <Box key="m" x={left} y={20} w={mid - left} h={70} c={ink.shared} />,
+          <Box key="w" x={mid} y={20} w={right - mid} h={70} c={ink.adapted} />,
           <L key="s" plain c={ink.text} sw={2.4} p={[[mid, 16], [mid, 94]]} />,
         ];
-        [34, 56, 78].forEach((y, i) => {
+        [42, 62, 82].forEach((y, i) => {
           out.push(<L key={`e${i}`} c={ink.shared} sw={1.6} p={[[left + 10, y], [mid - 12, y]]} />);
-          out.push(<T key={`el${i}`} x={left + 6 + i * 14} y={y - 3} a="start" c={ink.shared}>e⁻</T>);
-          out.push(<L key={`i${i}`} c={ink.adapted} sw={1.6} p={[[mid + 12, y], [right - 10, y]]} />);
-          out.push(<T key={`il${i}`} x={right - 8 - i * 12} y={y - 3} a="end" c={ink.adapted}>{i === 1 ? 'Cl⁻' : 'Na⁺'}</T>);
+          out.push(<T key={`el${i}`} x={left + 6 + i * 14} y={y - 6} a="start" c={ink.shared}>e⁻</T>);
+          out.push(<L key={`i${i}`} c={ink.adapted} sw={1.6} p={i === 1 ? [[right - 10, y], [mid + 12, y]] : [[mid + 12, y], [right - 10, y]]} />);
+          out.push(<T key={`il${i}`} x={right - 8 - i * 12} y={y - 6} a="end" c={ink.adapted}>{i === 1 ? 'Cl⁻' : 'Na⁺'}</T>);
         });
         out.push(<T key="x" x={mid} y={106} c={ink.warn}>nothing crosses this line</T>);
         out.push(<T key="w1" x={left} y={126} a="start" c={ink.neutral}>1: charge piles up on both sides</T>);
@@ -65,7 +70,7 @@ export function TicketOfficeFigure() {
           <T key="t1" x={4} y={11} a="start" c={ink.shared}>clerks</T>,
           <T key="t2" x={right} y={11} a="end" c={ink.adapted}>hall</T>,
           <L key="g" plain c={ink.text} sw={3} p={[[glass, 18], [glass, 104]]} />,
-          <T key="gl" x={glass} y={118} c={ink.text}>glass screen</T>,
+          <T key="gl" x={glass} y={11} c={ink.text}>glass screen</T>,
           <R key="tray" x={glass - 10} y={92} w={20} h={8} c={ink.warn} fill={ink.warn} o={0.3} />,
         ];
         for (let k = 0; k < 4; k += 1) {
@@ -74,11 +79,11 @@ export function TicketOfficeFigure() {
         }
         out.push(<T key="dl" x={glass + 14} y={36} a="start" c={ink.neutral}>pressed to the glass:</T>);
         out.push(<T key="dl2" x={glass + 14} y={48} a="start" c={ink.neutral}>the double layer</T>);
-        out.push(<T key="tr" x={glass + 14} y={74} a="start" c={ink.neutral}>tray: reactions</T>);
+        out.push(<T key="tr" x={glass} y={118} c={ink.warn}>tray: reactions</T>);
         out.push(<L key="q" c={ink.adapted} sw={1.4} dash="3 3" p={[[right - 30, 88], [glass + 16, 96]]} />);
         out.push(<T key="ql" x={right} y={86} a="end" c={ink.neutral}>queue: diffusion</T>);
         out.push(<L key="door" plain c={ink.axis} sw={2} p={[[right, 18], [right, 60]]} />);
-        out.push(<T key="dr" x={right - 4} y={64} a="end" c={ink.muted}>walk: resistance</T>);
+        out.push(<T key="dr" x={right} y={132} a="end" c={ink.muted}>walk: resistance</T>);
         // the passage of side windows
         const py = 150;
         out.push(<L key="pa" plain c={ink.text} sw={2} p={[[glass, py - 10], [right - 20, py - 10]]} />);
@@ -87,8 +92,8 @@ export function TicketOfficeFigure() {
           const x = glass + 10 + k * (right - 40 - glass) / 6;
           out.push(<R key={`w${k}`} x={x} y={py - 12} w={10} h={4} c={ink.text} fill={ink.text} o={0.6} />);
         }
-        out.push(<T key="pl" x={glass} y={py + 26} a="start" c={ink.neutral}>side windows down a passage:</T>);
-        out.push(<T key="pl2" x={glass} y={py + 40} a="start" c={ink.neutral}>a porous coating</T>);
+        out.push(<T key="pl" x={4} y={py + 26} a="start" c={ink.neutral}>side windows down a passage:</T>);
+        out.push(<T key="pl2" x={4} y={py + 40} a="start" c={ink.neutral}>a porous coating</T>);
         out.push(<T key="ent" x={4} y={py + 4} a="start" c={ink.muted}>passage mouth</T>);
         return out;
       }}
@@ -100,21 +105,29 @@ export function TicketOfficeFigure() {
 export function DoubleLayerFigure() {
   const b = byhand;
   return <Figure id="nti-layer">
-    <Canvas max={320} height={232} label={`The double layer, schematic but to scale in nanometres. On the metal, a sheet of charge. Facing it, one layer of water molecules and then solvated ions, at the inner and outer Helmholtz planes, about 0.3 to 0.5 nanometres away. Beyond, a diffuse cloud of ions over about one Debye length, ${f2(b.debye_nm)} nanometres. The potential falls in a straight line across the compact layer and then decays. At the bottom, a 4 nanometre membrane at the same scale. The compact and diffuse layers are two capacitors in series.`}>
+    <Canvas max={320} height={262} label={`The double layer, schematic but to scale in nanometres. On the metal, a sheet of charge. Facing it, one layer of water molecules and then solvated ions, at the inner and outer Helmholtz planes, about 0.3 to 0.5 nanometres away. Beyond the outer plane, a diffuse cloud of ions with more positive than negative ones, facing the negative metal, over about one Debye length, ${f2(b.debye_nm)} nanometres. The potential falls in a straight line across the compact layer and then decays. At the bottom, a 4 nanometre membrane at the same scale. The compact and diffuse layers are two capacitors in series.`}>
       {E => {
         const left = 30, right = E - 6, nm = (right - left) / 4.6, x = d => left + d * nm;
         const out = [
-          <R key="m" x={4} y={14} w={left - 4} h={92} c={ink.shared} fill={ink.shared} o={0.2} />,
-          <T key="ml" x={6} y={124} a="start" c={ink.shared}>metal</T>,
+          <Box key="m" x={4} y={14} w={left - 4} h={92} c={ink.shared} />,
+          <T key="ml" x={4} y={10} a="start" c={ink.shared}>metal</T>,
+          <T key="cl" x={right} y={10} a="end" c={ink.adapted}>diffuse cloud: more + than −</T>,
         ];
-        for (let k = 0; k < 6; k += 1) out.push(<T key={`mm${k}`} x={left - 6} y={24 + k * 15} a="end" c={ink.shared}>−</T>);
-        for (let k = 0; k < 5; k += 1) out.push(<C key={`w${k}`} x={x(0.15)} y={22 + k * 18} r={2.6} c={ink.adapted} fill="none" sw={1.2} />);
-        for (let k = 0; k < 4; k += 1) out.push(<T key={`c${k}`} x={x(0.45)} y={30 + k * 22} c={ink.adapted}>+</T>);
-        [[1.2, 34], [1.6, 70], [2.4, 52], [3.3, 86], [3.9, 30]].forEach(([d, y], k) => out.push(<T key={`d${k}`} x={x(d)} y={y} c={ink.adapted}>{k % 2 ? '+' : '−'}</T>));
+        for (let k = 0; k < 6; k += 1) out.push(<L key={`mm${k}`} plain c={ink.shared} sw={2} p={[[left - 12, 21 + k * 15], [left - 5, 21 + k * 15]]} />);
+        for (let k = 0; k < 5; k += 1) out.push(<C key={`w${k}`} x={x(0.25)} y={22 + k * 18} r={2.6} c={ink.adapted} fill="none" sw={1.2} />);
+        for (let k = 0; k < 4; k += 1) out.push(<C key={`c${k}`} x={x(0.5)} y={27 + k * 22} r={3.4} c={ink.adapted} fill={ink.adapted} />);
+        // the diffuse cloud: an excess of positive ions facing the negative metal, thinning with distance
+        [[1.0, 34, '+'], [1.3, 70, '+'], [1.7, 50, '+'], [2.2, 88, '+'], [2.6, 32, '−'], [3.0, 64, '+'], [3.9, 46, '−'], [4.2, 84, '+']].forEach(([d, y, q], k) => out.push(<T key={`d${k}`} x={x(d)} y={y} c={ink.adapted}>{q}</T>));
         out.push(<L key="ihp" plain c={ink.muted} sw={1} dash="2 2" p={[[x(0.25), 14], [x(0.25), 106]]} />);
         out.push(<L key="ohp" plain c={ink.muted} sw={1} dash="2 2" p={[[x(0.5), 14], [x(0.5), 106]]} />);
+        // the gap d_H from the metal surface to the outer plane
+        out.push(<L key="gap" plain c={ink.text} sw={1.4} p={[[left, 110], [left, 116], [left, 113], [x(0.5), 113], [x(0.5), 110], [x(0.5), 116]]} />);
+        out.push(<T key="gapl" x={x(0.5) + 6} y={117} a="start" c={ink.text}>{sub('d', 'H')}{' ≈ 0.3–0.5 nm'}</T>);
+        out.push(<T key="hc" x={x(0.5) - 6} y={134} a="end" c={ink.neutral}>compact</T>);
+        out.push(<T key="hbar" x={x(0.5)} y={134} c={ink.neutral}>|</T>);
+        out.push(<T key="hd" x={x(0.5) + 6} y={134} a="start" c={ink.neutral}>diffuse</T>);
         // potential against distance, below
-        const py = 168, top = 128;
+        const py = 194, top = 152;
         out.push(<L key="pax" plain c={ink.axis} sw={1.2} p={[[left, top], [left, py], [right, py]]} />);
         const pts = [[left, top + 4], [x(0.5), top + 22]];
         for (let d = 0.5; d <= 4.5; d += 0.1) pts.push([x(d), py - (py - top - 22) * Math.exp(-(d - 0.5) / b.debye_nm)]);
@@ -122,36 +135,39 @@ export function DoubleLayerFigure() {
         out.push(<T key="pl" x={left + 4} y={top + 2} a="start" c={ink.muted}>potential</T>);
         [0, 1, 2, 3, 4].forEach(d => { out.push(<L key={`t${d}`} plain c={ink.axis} sw={1} p={[[x(d), py], [x(d), py + 3]]} />); out.push(<T key={`tl${d}`} x={x(d)} y={py + 14} c={ink.axis}>{String(d)}</T>); });
         out.push(<T key="nm" x={right} y={py + 28} a="end" c={ink.muted}>distance from metal (nm)</T>);
-        out.push(<T key="h" x={x(0.5)} y={122} a="start" c={ink.neutral}>compact | diffuse</T>);
         // the membrane at the same scale
-        out.push(<R key="mem" x={x(0.3)} y={208} w={4 * nm} h={10} c={ink.neutral} fill={ink.neutral} o={0.25} />);
-        out.push(<T key="meml" x={x(0.3)} y={230} a="start" c={ink.neutral}>a 4 nm membrane, same scale</T>);
+        out.push(<R key="mem" x={x(0.3)} y={234} w={4 * nm} h={10} c={ink.neutral} fill={ink.neutral} o={0.25} />);
+        out.push(<T key="meml" x={x(0.3)} y={258} a="start" c={ink.neutral}>a 4 nm membrane, same scale</T>);
         return out;
       }}
     </Canvas>
+    <Key items={[{ name: 'the water layer: centres on the inner Helmholtz plane (left dashed line)', shape: 'circle', c: ink.adapted, hollow: true }, { name: 'solvated ions: centres on the outer Helmholtz plane (right dashed line), the edge of the compact layer', shape: 'circle', c: ink.adapted }, { name: 'metal surface charge', line: true, c: ink.shared }]} />
   </Figure>;
 }
 
 /* ---------------------------------------------------------------- D11: the three-electrode set-up */
 export function SetupFigure() {
   return <Figure id="nti-setup">
-    <Canvas max={320} height={196} label="The measurement set-up, schematic. A beaker of saline holds three electrodes: the working electrode under test, a large counter electrode that closes the current loop, and a reference electrode through which no current flows. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.">
+    <Canvas max={320} height={206} label="The measurement set-up, schematic. A beaker of saline holds three electrodes: the working electrode under test, a large counter electrode that closes the current loop, and a reference electrode through which no current flows. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.">
       {E => {
         const left = 20, right = E - 20, top = 70, bottom = 170, wx = left + (right - left) * 0.25, rx = left + (right - left) * 0.5, cx = left + (right - left) * 0.78;
         const out = [
-          <R key="inst" x={left + 10} y={6} w={right - left - 20} h={26} c={ink.text} />,
+          <Box key="inst" x={left + 10} y={6} w={right - left - 20} h={26} c={ink.text} />,
           <T key="il" x={(left + right) / 2} y={23} c={ink.text}>instrument: sine or sweep</T>,
           <L key="beak" plain c={ink.neutral} sw={1.6} p={[[left, top - 10], [left, bottom], [right, bottom], [right, top - 10]]} />,
-          <R key="sal" x={left + 1} y={top + 8} w={right - left - 2} h={bottom - top - 9} c={ink.adapted} fill={ink.adapted} o={0.1} sw={0} />,
-          <T key="sl" x={right - 4} y={bottom - 6} a="end" c={ink.adapted}>saline</T>,
+          <L key="sal" plain c={ink.adapted} sw={1.2} dash="4 3" p={[[left + 1, top + 8], [right - 1, top + 8]]} />,
+          <T key="sl" x={right} y={top + 2} a="end" c={ink.adapted}>saline</T>,
         ];
         [[wx, 'working', ink.shared, 4], [rx, 'reference', ink.neutral, 3], [cx, 'counter', ink.muted, 12]].forEach(([x, name, c, w], i) => {
           out.push(<L key={`w${i}`} plain c={c} sw={1.6} p={[[x, 32], [x, top + 50]]} />);
           out.push(<R key={`r${i}`} x={x - w / 2} y={top + 50} w={w} h={i === 2 ? 40 : 18} c={c} fill={c} o={0.7} />);
-          out.push(<T key={`n${i}`} x={x} y={top - 16 + (i === 1 ? -12 : 0)} c={c}>{name}</T>);
+          out.push(<T key={`n${i}`} x={x} y={bottom + (i === 1 ? 30 : 15)} c={c}>{name}</T>);
         });
-        out.push(<T key="v" x={(wx + rx) / 2} y={48} c={ink.neutral}>V</T>);
-        out.push(<T key="i" x={(rx + cx) / 2 + 10} y={48} c={ink.neutral}>I</T>);
+        // V is measured between working and reference; I flows in at the working electrode and out at the counter
+        out.push(<L key="vb" plain c={ink.neutral} sw={1.2} p={[[wx, 44], [wx, 50], [wx, 47], [rx, 47], [rx, 44], [rx, 50]]} />);
+        out.push(<T key="v" x={(wx + rx) / 2} y={43} c={ink.neutral}>V</T>);
+        out.push(<L key="ia" c={ink.neutral} sw={1.4} p={[[cx + 8, 64], [cx + 8, 40]]} />);
+        out.push(<T key="i" x={cx + 13} y={56} a="start" c={ink.neutral}>I</T>);
         return out;
       }}
     </Canvas>
@@ -184,8 +200,8 @@ export function ButlerVolmerFigure() {
           <L key="li" plain c={ink.muted} sw={1.4} p={line} />,
           <L key="net" plain c={ink.text} sw={2.4} p={net} />,
           <T key="vl" x={right} y={bottom + 28} a="end" c={ink.muted}>overpotential (mV)</T>,
-          <T key="il" x={x(0) + 4} y={top + 2} a="start" c={ink.muted}>current</T>,
-          <T key="bl" x={x(-25)} y={bottom - 4} a="start" c={ink.neutral}>±25 mV</T>,
+          <T key="il" x={x(25) + 4} y={top + 2} a="start" c={ink.muted}>current</T>,
+          <T key="bl" x={x(-27)} y={bottom - 4} a="end" c={ink.neutral}>±25 mV</T>,
         ];
         [-100, -50, 0, 50, 100].forEach(v => { out.push(<L key={`t${v}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`tl${v}`} x={x(v)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{String(v).replace('-', '−')}</Tc>); });
         return out;
@@ -206,7 +222,7 @@ export function DiffusionLayerFigure() {
           <T key="yl" x={left + 4} y={top - 8} a="start" c={ink.muted}>concentration</T>,
           <T key="xl" x={right} y={bottom + 28} a="end" c={ink.muted}>distance from the surface</T>,
           <L key="bulk" plain c={ink.axis} sw={1} dash="2 3" p={[[left, y(1)], [right, y(1)]]} />,
-          <T key="bk" x={right} y={y(1) - 4} a="end" c={ink.axis}>bulk</T>,
+          <T key="bk" x={right} y={y(1) - 8} a="end" c={ink.axis}>bulk</T>,
         ];
         [0.12, 0.3, 0.7].forEach((w, k) => {
           const pts = [];
@@ -227,7 +243,7 @@ export function DiffusionLayerFigure() {
 /* ---------------------------------------------------------------- D5: the Randles circuit on its object */
 export function RandlesFigure() {
   return <Figure id="nti-randles">
-    <Canvas max={320} height={176} label="The Randles circuit drawn on the electrode it comes from, schematic. From the metal, current reaches the surface; there it either charges the double layer, a constant-phase element, or passes through the reaction, the leak resistance, followed by the diffusion part. Both paths then cross the salt water, the series resistance, to the far electrode.">
+    <Canvas max={320} height={186} label="The Randles circuit drawn on the electrode it comes from, schematic. From the metal, current reaches the surface; there it either charges the double layer, a constant-phase element, or passes through the reaction, the leak resistance, followed by the diffusion part. Both paths then cross the salt water, the series resistance, to the far electrode.">
       {E => {
         const left = 6, right = E - 6, y1 = 40, y2 = 100, a = left + 26, b = a + 22, c = right - 70, d = right - 40;
         return [
@@ -245,7 +261,7 @@ export function RandlesFigure() {
           <L key="w2" plain c={ink.neutral} sw={1.6} p={[[b + 36, y2], [b + 50, y2]]} />,
           <L key="w3" plain c={ink.neutral} sw={1.6} p={[[b + 84, y2], [c, y2], [c, 70], [c + 6, 70]]} />,
           <Resistor key="rs" x1={c + 6} x2={d + 10} y={70} c={ink.adapted} />,
-          <T key="rsl" x={(c + d + 16) / 2} y={60} c={ink.adapted}>{sub('R', 's')}</T>,
+          <T key="rsl" x={(c + d + 16) / 2} y={54} c={ink.adapted}>{sub('R', 's')}</T>,
           <L key="w4" plain c={ink.neutral} sw={1.6} p={[[d + 10, 70], [right, 70]]} />,
           <T key="p1" x={left} y={140} a="start" c={ink.neutral}>top path: charge piles up</T>,
           <T key="p2" x={left} y={156} a="start" c={ink.neutral}>bottom path: reaction, then supply</T>,
@@ -264,9 +280,9 @@ export function spectrumOf(e) {
 export function Bode({ e, fit = false, label }) {
   const pts = spectrumOf(e), fct = cornerOf(e);
   const mags = pts.map(p => p.mag), lo = Math.floor(Math.log10(Math.min(...mags))), hi = Math.ceil(Math.log10(Math.max(...mags)));
-  return <Canvas max={320} height={262} fit={fit} label={label}>
+  return <Canvas max={320} height={274} fit={fit} label={label}>
     {E => {
-      const left = 38, right = E - 8, top = 22, bottom = 120, top2 = 160, bottom2 = 222;
+      const left = 38, right = E - 8, top = 34, bottom = 132, top2 = 172, bottom2 = 234;
       const x = f => left + (right - left) * (Math.log10(f) + 2) / 7;
       const y = m => bottom - (bottom - top) * (Math.log10(m) - lo) / Math.max(1, hi - lo);
       const y2 = p => top2 + (bottom2 - top2) * (-p) / 90;
@@ -275,13 +291,14 @@ export function Bode({ e, fit = false, label }) {
         <L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />,
         <L key="k1" plain c={ink.axis} sw={1} dash="2 3" p={[[x(1000), top], [x(1000), bottom2]]} />,
         <L key="m" plain c={ink.shared} sw={2.2} p={pts.map(p => [x(p.f), y(p.mag)])} />,
-        <T key="t1" x={2} y={150} a="start" c={ink.muted}>phase (degrees)</T>,
+        <T key="t1" x={2} y={162} a="start" c={ink.muted}>phase (degrees)</T>,
         <L key="ax2" plain c={ink.axis} sw={1.2} p={[[left, top2 - 4], [left, bottom2], [right, bottom2]]} />,
         <L key="p" plain c={ink.text} sw={2.2} p={pts.map(p => [x(p.f), y2(p.ph)])} />,
       ];
       if (fct > 0.01 && fct < 1e5) out.push(<L key="fc" plain c={ink.warn} sw={1.2} dash="3 3" p={[[x(fct), top], [x(fct), bottom]]} />);
+      else out.push(<T key="fc" x={fct <= 0.01 ? left + 4 : right} y={25} a={fct <= 0.01 ? 'start' : 'end'} c={ink.warn}>{fct <= 0.01 ? `◂ corner ${hertz(fct)}` : `corner ${hertz(fct)} ▸`}</T>);
       const step = hi - lo > 4 ? 2 : 1;
-      for (let k = lo; k <= hi; k += step) { out.push(<L key={`y${k}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(10 ** k)], [left, y(10 ** k)]]} />); out.push(<T key={`yl${k}`} x={left - 5} y={y(10 ** k) + 3.5} a="end" c={ink.axis}>{ohms(10 ** k).replace(' ', '')}</T>); }
+      for (let k = lo; k <= hi; k += step) { out.push(<L key={`y${k}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(10 ** k)], [left, y(10 ** k)]]} />); out.push(<T key={`yl${k}`} x={left - 5} y={y(10 ** k) + 3.5} a="end" c={ink.axis}>{ohms(10 ** k).replace(' ', '')}</T>); }
       [0, -45, -90].forEach(p => { out.push(<L key={`p${p}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y2(p)], [left, y2(p)]]} />); out.push(<T key={`pl${p}`} x={left - 5} y={y2(p) + 3.5} a="end" c={ink.axis}>{String(p).replace('-', '−')}</T>); });
       [[0.01, '0.01'], [1, '1'], [100, '100'], [1e4, '10k']].forEach(([f, name]) => {
         [bottom, bottom2].forEach((b, i) => out.push(<L key={`x${f}${i}`} plain c={ink.axis} sw={1.2} p={[[x(f), b], [x(f), b + 3]]} />));
@@ -295,7 +312,7 @@ export function Bode({ e, fit = false, label }) {
 }
 export const BODE_KEY = [{ name: 'magnitude', line: true, c: ink.shared }, { name: 'phase', line: true, c: ink.text }, { name: 'the leak’s corner', line: true, c: ink.warn, dash: '3 3' }, { name: '1 kHz', line: true, c: ink.axis, dash: '2 3' }];
 export function Nyquist({ e, fit = false, label }) {
-  const pts = spectrumOf(e).filter(p => p.f >= 0.01);
+  const pts = Array.from({ length: 221 }, (_, i) => 10 ** (-6 + 11 * i / 220)).map(f => ({ f, z: randles(f, e) }));
   const reMax = Math.max(...pts.map(p => p.z.re)), imMax = Math.max(...pts.map(p => -p.z.im));
   const span = Math.max(reMax, imMax) * 1.05;
   return <Canvas max={320} height={200} fit={fit} label={label}>
@@ -307,9 +324,8 @@ export function Nyquist({ e, fit = false, label }) {
         <L key="c" plain c={ink.shared} sw={2.2} p={pts.map(p => [x(p.z.re), y(-p.z.im)])} />,
         <T key="xl" x={left + side} y={bottom + 28} a="end" c={ink.muted}>real part (Ω)</T>,
         <T key="yl" x={left + 4} y={top - 6} a="start" c={ink.muted}>− imaginary part (Ω)</T>,
-        <T key="hf" x={x(pts[pts.length - 1].z.re) + 4} y={bottom - 6} a="start" c={ink.neutral}>100 kHz</T>,
       ];
-      [0, span / 2].forEach((v, i) => { out.push(<L key={`tx${i}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`txl${i}`} x={x(v)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{ohms(v).replace(' ', '')}</Tc>); });
+      [0, span / 2].forEach((v, i) => { out.push(<L key={`tx${i}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`txl${i}`} x={x(v)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{ohms(v).replace(' ', '')}</Tc>); });
       return out;
     }}
   </Canvas>;
@@ -319,28 +335,28 @@ export function SpectrumFigure({ e }) {
   return <Figure id="nti-spectrum">
     <Bode e={e} label={`Bode plot of one Randles electrode: magnitude and phase from 0.01 hertz to 100 kilohertz. At the top the magnitude flattens at the series resistance, ${ohms(e.rS)}, with phase near zero; below, a slope with the constant-phase element's phase; the leak's corner at ${hertz(cornerOf(e))}; then the diffusion part; then a flat DC value of ${ohms(e.rS + e.rCt + e.rD)}.`} />
     <Key items={BODE_KEY} />
-    <Nyquist e={e} label="Nyquist plot of the same electrode: minus the imaginary part against the real part. High frequencies start near the series resistance on the left; the double layer and the leak make an arc; the diffusion part bends the end; at the lowest frequency the curve returns to the real axis at the DC resistance." />
+    <Nyquist e={e} label="Nyquist plot of the same electrode, from 100 kilohertz down to a millionth of a hertz: minus the imaginary part against the real part. High frequencies start near the series resistance on the left; the double layer and the leak make an arc; the diffusion part bends the end; at the lowest frequency the curve returns to the real axis at the DC resistance." />
   </Figure>;
 }
 
 /* ---------------------------------------------------------------- D6: spreading resistance */
 export function SpreadingFigure() {
   return <Figure id="nti-spreading">
-    <Canvas max={320} height={170} label={`Schematic. Current leaving a small disc electrode spreads out into the liquid; most of the resistance lies within a few radii of the disc. For a hemisphere of radius a the liquid splits into thin shells of thickness dr, each with resistance rho dr over 2 pi r squared; adding them from a to far away gives rho over 2 pi a. For a ${byhand.r_s_disc_25um.toFixed(0)} ohm disc example, see the text.`}>
+    <Canvas max={320} height={192 + 20} label={`Schematic. Current leaving a small disc electrode spreads out into the liquid; most of the resistance lies within a few radii of the disc. For a hemisphere of radius a-disc the liquid splits into thin shells of thickness dr, each with resistance rho-el dr over 2 pi r squared, where rho-el is the liquid's resistivity; adding them from a-disc to far away gives rho-el over 2 pi a-disc; for a flat disc the result is rho-el over 4 a-disc.`}>
       {E => {
-        const cx = E * 0.3, cy = 120, r0 = 14, out = [
+        const cx = E * 0.4, cy = 150, r0 = 14, out = [
           <L key="pl" plain c={ink.neutral} sw={2} p={[[4, cy], [E - 4, cy]]} />,
-          <T key="ins" x={E - 4} y={cy + 16} a="end" c={ink.muted}>insulating surface</T>,
+          <T key="ins" x={E - 4} y={cy + 32} a="end" c={ink.muted}>insulating surface</T>,
         ];
         [r0, 2 * r0, 3.5 * r0, 5.5 * r0].forEach((r, k) => {
           const pts = []; for (let t = 0; t <= Math.PI + 1e-9; t += Math.PI / 40) pts.push([cx + r * Math.cos(t), cy - r * Math.sin(t)]);
           out.push(<L key={`sh${k}`} plain c={k === 0 ? ink.shared : ink.adapted} sw={k === 0 ? 2.4 : 1.2} dash={k ? '3 3' : undefined} fill={k === 0 ? ink.shared : 'none'} o={k === 0 ? 0.35 : undefined} p={pts} />);
         });
         [0.2, 0.5, 0.8].forEach((t, k) => out.push(<L key={`ar${k}`} c={ink.adapted} sw={1.4} p={[[cx + r0 * Math.cos(t * Math.PI), cy - r0 * Math.sin(t * Math.PI)], [cx + 6 * r0 * Math.cos(t * Math.PI), cy - 6 * r0 * Math.sin(t * Math.PI)]]} />));
-        out.push(<T key="a" x={cx} y={cy + 16} c={ink.shared}>radius a</T>);
-        out.push(<T key="dr" x={E * 0.62} y={30} a="start" c={ink.neutral}>shell: ρ dr / (2π r²)</T>);
-        out.push(<T key="sum" x={E * 0.62} y={50} a="start" c={ink.neutral}>sum from a: ρ / (2π a)</T>);
-        out.push(<T key="disc" x={E * 0.62} y={70} a="start" c={ink.neutral}>flat disc: ρ / (4a)</T>);
+        out.push(<T key="a" x={cx} y={cy + 16} c={ink.shared}>{'radius '}{sub('a', 'disc')}</T>);
+        out.push(<T key="dr" x={4} y={12} a="start" c={ink.neutral}>{'shell: '}{sub('ρ', 'el')}{' dr / (2π r²)'}</T>);
+        out.push(<T key="sum" x={4} y={28} a="start" c={ink.neutral}>{'hemisphere: '}{sub('ρ', 'el')}{' / (2π '}{sub('a', 'disc')}{')'}</T>);
+        out.push(<T key="disc" x={4} y={44} a="start" c={ink.neutral}>{'flat disc: '}{sub('ρ', 'el')}{' / (4'}{sub('a', 'disc')}{')'}</T>);
         return out;
       }}
     </Canvas>
@@ -350,14 +366,13 @@ export function SpreadingFigure() {
 /* ---------------------------------------------------------------- D7: the fit and its interval */
 export function FitLoopFigure() {
   return <Figure id="nti-fit-loop">
-    <Canvas max={320} height={150} label="The fitting loop, schematic. Measured points of a spectrum; a model with a few parameters gives a curve; the differences between points and curve (the residuals) are squared and added; the parameters are changed to make that sum smaller, from several starting points; at the end, the spread of the parameters that fit almost as well gives an interval.">
+    <Canvas max={320} height={150} label="The fitting loop, schematic. Measured points of a spectrum; a model with a few parameters gives a curve; the differences between points and curve (the residuals) are squared and added (the squares box); the parameters are changed to make that sum smaller, from several starting points; at the end, the spread of the parameters that fit almost as well gives an interval.">
       {E => {
-        const w = (E - 16) / 4, y = 40, names = ['points', 'model curve', 'residuals²', 'new parameters'];
-        const out = names.map((n, i) => <g key={n}><R x={4 + i * (w + 2.6)} y={y} w={w - 2} h={30} c={i === 3 ? ink.shared : ink.text} /><Tc x={4 + i * (w + 2.6) + w / 2 - 1} y={y + 19} c={ink.text} lo={4 + i * (w + 2.6) + 1} hi={4 + i * (w + 2.6) + w - 3}>{n.split(' ')[0]}</Tc></g>);
+        const w = (E - 16) / 4, y = 40, names = ['points', 'model', 'squares', 'update'];
+        const out = names.map((n, i) => <g key={n}><Box x={4 + i * (w + 2.6)} y={y} w={w - 2} h={30} c={i === 3 ? ink.shared : ink.text} /><Tc x={4 + i * (w + 2.6) + w / 2 - 1} y={y + 19} c={ink.text} lo={4 + i * (w + 2.6) + 1} hi={4 + i * (w + 2.6) + w - 3}>{n}</Tc></g>);
         out.push(<L key="back" c={ink.shared} sw={1.4} p={[[4 + 3.5 * (w + 2.6), y + 32], [4 + 3.5 * (w + 2.6), y + 52], [4 + 1.5 * (w + 2.6), y + 52], [4 + 1.5 * (w + 2.6), y + 34]]} />);
         out.push(<T key="rep" x={E / 2} y={y + 68} c={ink.muted}>repeat until the sum stops falling</T>);
-        out.push(<T key="h" x={4} y={14} a="start" c={ink.neutral}>points → model → residuals → parameters</T>);
-        out.push(<T key="int" x={4} y={y + 96} a="start" c={ink.neutral}>end: near-best parameters give the interval</T>);
+        out.push(<T key="int" x={4} y={y + 96} a="start" c={ink.neutral}>end: an interval from near-best fits</T>);
         return out;
       }}
     </Canvas>
@@ -377,10 +392,12 @@ export function IntervalFigure({ electrode, share, tauD }) {
         out.push(<T key={`n${i}`} x={left} y={y} a="start" c={ink.neutral}>{`lowest ${c.f_low} Hz`}</T>);
         [['four', ink.text, 10], ['six', ink.shared, 20]].forEach(([k, col, dy]) => {
           const m = c[k];
-          out.push(<L key={`${k}${i}`} plain c={col} sw={2.2} p={[[x(m.ratio_low), y + dy], [x(m.ratio_high), y + dy]]} />);
+          const over = m.ratio_high > 10 ** hi, under = m.ratio_low < 10 ** lo;   // an arrowhead marks a range that leaves the frame
+          out.push(<L key={`${k}${i}`} plain={!over && !under} c={col} sw={2.2} p={under && !over ? [[x(m.ratio_high), y + dy], [x(m.ratio_low), y + dy]] : [[x(m.ratio_low), y + dy], [x(m.ratio_high), y + dy]]} />);
           out.push(<C key={`${k}c${i}`} x={x(m.ratio_median)} y={y + dy} r={3} c={col} fill={col} />);
         });
-        out.push(<L key={`lw${i}`} plain c={ink.adapted} sw={2.4} p={[[x(c.lowest_over_truth_median), y + 4], [x(c.lowest_over_truth_median), y + 26]]} />);
+        if (c.lowest_over_truth_median >= 10 ** lo) out.push(<L key={`lw${i}`} plain c={ink.adapted} sw={2.4} p={[[x(c.lowest_over_truth_median), y + 4], [x(c.lowest_over_truth_median), y + 26]]} />);
+        else out.push(<T key={`lw${i}`} x={left} y={y + 24} a="start" c={ink.adapted}>{`◂ off the frame: ${c.lowest_over_truth_median.toFixed(2)}`}</T>);
       });
       const ay = 40 + cells.length * 40;
       out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, ay], [right, ay]]} />);
@@ -390,12 +407,12 @@ export function IntervalFigure({ electrode, share, tauD }) {
     }}
   </Canvas>;
 }
-export const INTERVAL_KEY = [{ name: 'four-part fit: range of 20 draws, dot = median', line: true, c: ink.text }, { name: 'six-part fit: the same', line: true, c: ink.shared }, { name: 'lowest-frequency reading (median)', line: true, c: ink.adapted }];
+export const INTERVAL_KEY = [{ name: 'four-part fit: range of 20 draws, dot = median; an arrowhead: the range leaves the frame', line: true, c: ink.text }, { name: 'six-part fit: the same', line: true, c: ink.shared }, { name: 'lowest-frequency reading (median)', line: true, c: ink.adapted }];
 
 /* ---------------------------------------------------------------- D8: a pulse */
 export function PulseFigure() {
   return <Figure id="nti-pulse">
-    <Canvas max={320} height={232} label="Schematic of one biphasic current pulse and the electrode's voltage. Top: the current, cathodic first, a short gap, then the anodic phase of equal charge. Bottom: the measured voltage. At each switch it jumps by the access voltage, current times series resistance; between jumps it ramps as the double layer charges. Ten microseconds after the current stops, the access voltage has vanished and what is left is the polarisation, which is compared with the water window's edge.">
+    <Canvas max={320} height={242} label="Schematic of one biphasic current pulse and the electrode's voltage. Top: the current, cathodic first, a short gap, then the anodic phase of equal charge. Bottom: the measured voltage. At each switch it jumps by the access voltage, current times series resistance; between jumps it ramps as the double layer charges. Ten microseconds after the current stops, the access voltage has vanished and what is left is the polarisation, which is compared with the water window's edge.">
       {E => {
         const left = 30, right = E - 8, t = u => left + (right - left) * u;
         const out = [
@@ -412,7 +429,7 @@ export function PulseFigure() {
           <L key="acc" c={ink.shared} sw={1.2} p={[[t(0.06), 142], [t(0.06), 158]]} />,
           <T key="accl" x={t(0.06) - 2} y={130} a="end" c={ink.shared}>access</T>,
           <C key="emc" x={t(0.42)} y={172} r={3.2} c={ink.shared} fill={ink.shared} />,
-          <T key="emcl" x={t(0.44)} y={186} a="start" c={ink.shared}>polarisation, 10 µs after</T>,
+          <T key="emcl" x={t(0.44)} y={188} a="start" c={ink.shared}>{sub('V', 'mc')}</T>,
           <T key="tl" x={right} y={230} a="end" c={ink.muted}>time</T>,
         ];
         return out;
@@ -424,7 +441,7 @@ export function PulseFigure() {
 /* ---------------------------------------------------------------- D12: the slow-sweep voltammogram */
 export function VoltammogramFigure() {
   return <Figure id="nti-cv">
-    <Canvas max={320} height={210} label="Schematic of a slow-sweep voltammogram of platinum in saline: current against potential versus silver–silver chloride. The potential sweeps from the cathodic edge of the water window to the anodic edge and back. The upper branch is the anodic sweep, the lower the cathodic sweep. Near the cathodic edge, hydrogen peaks; near the anodic edge, oxide formation and on the way back an oxide reduction peak. The charge under the cathodic branch between the edges is the storage capacity. Beyond each edge, water reacts and the current grows steeply.">
+    <Canvas max={320} height={210} label="Schematic of a slow-sweep voltammogram of platinum in saline: current against potential versus silver–silver chloride. The potential sweeps from the cathodic edge of the water window to the anodic edge and back. The upper branch is the anodic sweep, the lower the cathodic sweep. Near the cathodic edge, hydrogen peaks; near the anodic edge, oxide formation and on the way back an oxide reduction peak. The charge under the cathodic branch between the edges, its peaks included, is the storage capacity; it is shaded, between the zero-current line and that branch. Beyond each edge, water reacts and the current grows steeply.">
       {E => {
         const left = 30, right = E - 8, mid = 96, x = v => left + (right - left) * (v + 0.6) / 1.4;
         const up = [], dn = [];
@@ -435,14 +452,14 @@ export function VoltammogramFigure() {
         }
         const fill = [...dn, [x(0.8), mid], [x(-0.6), mid]];
         return [
-          <L key="fill" plain c="none" fill={ink.adapted} o={0.18} close p={fill} />,
+          <L key="fill" plain c="none" fill={ink.adapted} o={0.3} close p={fill} />,
           <L key="ax" plain c={ink.axis} sw={1.2} p={[[left, mid], [right, mid]]} />,
           <L key="up" plain c={ink.shared} sw={2.2} p={up} />,
           <L key="dn" plain c={ink.adapted} sw={2.2} p={dn} />,
           <L key="e1" plain c={ink.warn} sw={1.2} dash="3 3" p={[[x(-0.6), 16], [x(-0.6), 172]]} />,
           <L key="e2" plain c={ink.warn} sw={1.2} dash="3 3" p={[[x(0.8), 16], [x(0.8), 172]]} />,
-          <T key="h" x={x(-0.45)} y={30} c={ink.neutral}>hydrogen</T>,
-          <T key="o" x={x(0.6)} y={30} c={ink.neutral}>oxide</T>,
+          <T key="h" x={x(-0.58)} y={30} a="start" c={ink.neutral}>hydrogen</T>,
+          <T key="o" x={x(0.78)} y={30} a="end" c={ink.neutral}>oxide</T>,
           <T key="r" x={x(0.3)} y={166} c={ink.neutral}>oxide reduced</T>,
           <T key="s" x={x(-0.05)} y={150} c={ink.adapted}>shaded: storage</T>,
           <T key="xl" x={right} y={204} a="end" c={ink.muted}>potential vs Ag|AgCl (V)</T>,
@@ -492,28 +509,28 @@ export function PoreLadderFigure() {
 export function PoreCurvesFigure() {
   const c = e3.curve;
   const ymax = 8;
-  const label = `Each reading's charge divided by the true limit, against pore time constant over pulse width, from 0.001 to 1000, in the pore model. The storage rule rises from 1 to ${f1(Math.max(...c.storage))} at the right end; it passes 2 at a ratio of ${f2(e3.storage_crosses_2)}. The reading at 1 over 2 pi t_w rises to at most ${f2(Math.max(...c.naive))}; the reading at 4 over pi squared t_w stays between 1 and ${f3(Math.max(...c.matched))}.`;
+  const label = `Each reading's charge divided by the true limit, against pore time constant over pulse width, from 0.001 to 1000, in the pore model. The storage rule rises from 1 to ${f1(Math.max(...c.storage))} at the right end; it passes 2 at a ratio of ${f2(e3.storage_crosses_2)}. The reading at 1 over 2 pi times the pulse width rises to at most ${f2(Math.max(...c.naive))}; the reading at 4 over pi squared times the pulse width stays between 1 and ${f3(Math.max(...c.matched))}.`;
   return <Figure id="nti-pore-curves">
     <Canvas max={320} height={200} label={label}>
       {E => {
         const left = 30, right = E - 8, top = 16, bottom = 160;
         const x = v => left + (right - left) * (Math.log10(v) + 3) / 6, y = v => bottom - (bottom - top) * (Math.min(ymax, v) - 0.8) / (ymax - 0.8);
-        const line = (vals, col, dash) => <L key={col + dash} plain c={col} sw={2.2} dash={dash} p={c.x.map((v, i) => [x(v), y(vals[i])])} />;
+        const line = (vals, col, dash) => <L key={col + dash} plain c={col} sw={2.2} dash={dash} p={c.x.map((v, i) => [v, vals[i]]).filter(([, w], i) => w <= ymax || (i > 0 && vals[i - 1] <= ymax)).map(([v, w]) => [x(v), y(w)])} />;
         const out = [
           <L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />,
           <L key="one" plain c={ink.axis} sw={1} dash="2 3" p={[[left, y(1)], [right, y(1)]]} />,
           line(c.storage, ink.adapted), line(c.naive, ink.neutral, '6 3'), line(c.matched, ink.shared),
         ];
         const off = c.x.findIndex((v, i) => c.storage[i] > ymax);
-        if (off > 0) out.push(<T key="off" x={x(c.x[off])} y={top + 4} a="end" c={ink.adapted}>{`off the frame ↑ (to ${f1(Math.max(...c.storage))})`}</T>);
+        if (off > 0) out.push(<L key="off" c={ink.adapted} sw={1.6} p={[[x(c.x[off]) + 6, top + 14], [x(c.x[off]) + 6, top - 2]]} />);
         [1, 2, 4, 8].forEach(v => { out.push(<L key={`y${v}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(v)], [left, y(v)]]} />); out.push(<T key={`yl${v}`} x={left - 5} y={y(v) + 3.5} a="end" c={ink.axis}>{String(v)}</T>); });
-        [[0.001, '0.001'], [0.1, '0.1'], [10, '10'], [1000, '1000']].forEach(([v, n]) => { out.push(<L key={`x${v}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`xl${v}`} x={x(v)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{n}</Tc>); });
+        [[0.001, '0.001'], [0.1, '0.1'], [10, '10'], [1000, '1000']].forEach(([v, n]) => { out.push(<L key={`x${v}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`xl${v}`} x={x(v)} y={bottom + 14} a={v === 0.001 ? 'start' : 'middle'} c={ink.axis} lo={x(0.001)} hi={E - 1}>{n}</Tc>); });
         out.push(<T key="xt" x={right} y={bottom + 30} a="end" c={ink.muted}>pore time ÷ pulse width</T>);
         out.push(<T key="yt" x={left + 4} y={top - 6} a="start" c={ink.muted}>reading ÷ true limit</T>);
         return out;
       }}
     </Canvas>
-    <Key items={[{ name: 'storage rule (slow sweep)', line: true, c: ink.adapted }, { name: 'C read at 1 ÷ (2π × width)', line: true, c: ink.neutral, dash: '6 3' }, { name: 'C read at 4 ÷ (π² × width)', line: true, c: ink.shared }]} />
+    <Key items={[{ name: `storage rule (slow sweep); the arrow: it leaves the frame, reaching ${f1(Math.max(...e3.curve.storage))} at 1000`, line: true, c: ink.adapted }, { name: 'C read at 1 ÷ (2π × width)', line: true, c: ink.neutral, dash: '6 3' }, { name: 'C read at 4 ÷ (π² × width)', line: true, c: ink.shared }]} />
   </Figure>;
 }
 
@@ -522,7 +539,7 @@ export function MeasuredCurveFigure() {
   const curves = e3.measured_curves, widths = Object.keys(curves);
   const ymax = Math.ceil(10 * Math.max(...widths.flatMap(w => curves[w].map(r => r.ratio)))) / 10;
   const m = e3.measured_max;
-  const label = `The measured rule's charge divided by the true limit, against the 10 microsecond delay over the pore time constant, for pulses of ${widths.join(', ')} microseconds, in the pore model. Each curve is 1 when the pores are much faster than the delay, rises when the delay and pore time are alike, and returns towards a constant for very slow pores. The largest value on the grid is ${f2(m.value)}, for a ${(m.t_w * 1e6).toFixed(0)} microsecond pulse, where the delay is half the pulse.`;
+  const label = `The measured rule's charge divided by the true limit, against the 10 microsecond delay over the pore time constant, for pulses of ${widths.join(', ')} microseconds, in the pore model. Each curve is 1 when the pores are much faster than the delay (right) and rises, as the pores slow, to a level set by how the delay compares with the pulse (left). The largest value on the grid is ${f2(m.value)}, for a ${(m.t_w * 1e6).toFixed(0)} microsecond pulse, where the delay is half the pulse.`;
   return <Figure id="nti-measured">
     <Canvas max={320} height={190} label={label}>
       {E => {
@@ -532,7 +549,7 @@ export function MeasuredCurveFigure() {
         const out = [<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />];
         widths.forEach((w, k) => out.push(<L key={w} plain c={cols[k]} sw={2.2} dash={dashes[k]} p={curves[w].filter(r => r.delay_over_tau >= 1e-4 && r.delay_over_tau <= 10).map(r => [x(r.delay_over_tau), y(r.ratio)])} />));
         [1, 1 + (ymax - 1) / 2, ymax].forEach(v => { out.push(<L key={`y${v}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(v)], [left, y(v)]]} />); out.push(<T key={`yl${v}`} x={left - 5} y={y(v) + 3.5} a="end" c={ink.axis}>{v.toFixed(1)}</T>); });
-        [[1e-4, '0.0001'], [0.01, '0.01'], [1, '1'], [10, '10']].forEach(([v, n]) => { out.push(<L key={`x${v}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`xl${v}`} x={x(v)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{n}</Tc>); });
+        [[1e-4, '0.0001'], [0.01, '0.01'], [1, '1'], [10, '10']].forEach(([v, n]) => { out.push(<L key={`x${v}`} plain c={ink.axis} sw={1} p={[[x(v), bottom], [x(v), bottom + 3]]} />); out.push(<Tc key={`xl${v}`} x={x(v)} y={bottom + 14} a={v === 1e-4 ? 'start' : 'middle'} c={ink.axis} lo={x(1e-4)} hi={E - 1}>{n}</Tc>); });
         out.push(<T key="xt" x={right} y={bottom + 30} a="end" c={ink.muted}>delay ÷ pore time</T>);
         out.push(<T key="yt" x={left + 4} y={top - 6} a="start" c={ink.muted}>measured rule ÷ true limit</T>);
         return out;
@@ -547,26 +564,24 @@ export function ShannonFigure() {
   const rows = byhand.shannon_table1;
   const label = `Shannon's criterion drawn on logarithmic axes: charge density per phase against charge per phase. Lines of k-Sh = 1.5, 1.75 and 1.8 run diagonally. The seven settings of one 2024 study's table, for a 5 millimetre platinum disc with 100 microsecond pulses, lie on k-Sh from ${rows[0].k_printed} to ${rows[rows.length - 1].k_printed}. The criterion was drawn from cat cortex with platinum electrodes of about 1 millimetre and larger, using geometric area.`;
   return <Figure id="nti-shannon">
-    <Canvas max={320} height={214} label={label}>
+    <Canvas max={320} height={226} label={label}>
       {E => {
-        const left = 34, right = E - 8, top = 14, bottom = 170, lx = [-0.5, 1.5], ly = [0, 2];
+        const left = 34, right = E - 8, top = 26, bottom = 182, lx = [-0.5, 1.5], ly = [0, 2];
         const x = q => left + (right - left) * (Math.log10(q) - lx[0]) / (lx[1] - lx[0]), y = d => bottom - (bottom - top) * (Math.log10(d) - ly[0]) / (ly[1] - ly[0]);
         const out = [<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />];
         [1.5, 1.75, 1.8].forEach((k, i) => {
-          const q1 = 10 ** lx[0], q2 = 10 ** lx[1];
-          out.push(<L key={`k${k}`} plain c={ink.warn} sw={i === 1 ? 2 : 1.2} dash={i === 1 ? undefined : '3 3'} p={[[x(q1), y(10 ** (k - lx[0]))], [x(q2), y(10 ** (k - lx[1]))]]} />);
+          const q1 = Math.max(10 ** lx[0], 10 ** (k - ly[1])), q2 = 10 ** lx[1];
+          out.push(<L key={`k${k}`} plain c={ink.warn} sw={i === 1 ? 2 : 1.2} dash={i === 1 ? undefined : '3 3'} p={[[x(q1), y(10 ** k / q1)], [x(q2), y(10 ** k / q2)]]} />);
         });
-        out.push(<T key="kl" x={x(10 ** -0.45)} y={y(10 ** 1.75) - 40} a="start" c={ink.warn}>{'k'}<tspan baselineShift="sub" fontSize="72%">Sh</tspan>{' = 1.5, 1.75, 1.8'}</T>);
         rows.forEach((r, i) => out.push(<C key={`p${i}`} x={x(r.q_uC)} y={y(r.d)} r={3.2} c={ink.shared} fill={ink.shared} />));
         [[0.5, '0.5'], [1, '1'], [10, '10']].forEach(([q, n]) => { out.push(<L key={`x${q}`} plain c={ink.axis} sw={1} p={[[x(q), bottom], [x(q), bottom + 3]]} />); out.push(<Tc key={`xl${q}`} x={x(q)} y={bottom + 14} c={ink.axis} lo={1} hi={E - 1}>{n}</Tc>); });
         [1, 10, 100].forEach(d => { out.push(<L key={`y${d}`} plain c={ink.axis} sw={1.2} p={[[left - 3, y(d)], [left, y(d)]]} />); out.push(<T key={`yl${d}`} x={left - 5} y={y(d) + 3.5} a="end" c={ink.axis}>{String(d)}</T>); });
         out.push(<T key="xt" x={right} y={bottom + 30} a="end" c={ink.muted}>charge per phase (µC)</T>);
-        out.push(<T key="yt" x={left + 4} y={top - 2} a="start" c={ink.muted}>µC/cm² per phase</T>);
-        out.push(<T key="cond" x={right} y={bottom + 44} a="end" c={ink.muted}>cat cortex, Pt ≥ about 1 mm, geometric</T>);
+        out.push(<T key="yt" x={left + 4} y={12} a="start" c={ink.muted}>µC/cm² per phase</T>);
         return out;
       }}
     </Canvas>
-    <Key items={[{ name: 'Shannon lines (1.75 solid)', line: true, c: ink.warn }, { name: 'one 2024 study’s seven settings', shape: 'circle', c: ink.shared }]} />
+    <Key items={[{ name: 'Shannon lines: 1.5 and 1.8 dashed, 1.75 solid', line: true, c: ink.warn }, { name: 'one 2024 study’s seven settings', shape: 'circle', c: ink.shared }]} />
   </Figure>;
 }
 

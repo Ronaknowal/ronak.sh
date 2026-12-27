@@ -1,0 +1,6 @@
+guard -inf epochs 3 train 0.671 test 0.631 max|W_out| 0.33 skipped 0 of 6000 t 1.4
+guard -inf epochs 10 train 0.515 test 0.509 max|W_out| 5.78 skipped 0 of 20000 t 4.0
+guard -inf epochs 30 train 0.515 test 0.509 max|W_out| 5.78 skipped 0 of 60000 t 12.8
+guard 0.01 epochs 3 train 0.671 test 0.631 max|W_out| 0.33 skipped 0 of 6000 t 1.5
+guard 0.01 epochs 10 train 0.753 test 0.719 max|W_out| 0.50 skipped 8 of 20000 t 4.2
+guard 0.01 epochs 30 train 0.916 test 0.824 max|W_out| 0.53 skipped 104 of 60000 t 14.4

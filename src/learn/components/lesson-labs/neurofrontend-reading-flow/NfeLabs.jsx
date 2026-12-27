@@ -96,13 +96,14 @@ export function BudgetLab() {
   const hashIn = r.share * HASH;
   const parts = [
     { name: 'the hash at the input', v: hashIn, c: ink.shared },
-    { name: 'electrode thermal', v: r.thermal, c: ink.shared },
+    { name: 'electrode thermal', v: r.thermal, c: ink.neutral },
     { name: a === 'Intan' ? 'amplifier voltage (as printed, band unstated)' : 'amplifier voltage', v: r.voltage, c: ink.adapted },
     { name: 'amplifier current × |electrode ∥ input|', v: r.current, c: ink.warn },
   ];
   const total = Math.sqrt(parts.reduce((s, p) => s + p.v ** 2, 0));
   const worst = parts.slice(1).reduce((m, p) => (p.v > m.v ? p : m));
-  const mv = v => (v >= 1e-3 ? `${sig(v * 1e3)} mV` : `${sig(v * 1e6)} µV`);
+  const mv = v => (v >= 1 ? `${sig(v)} V` : v >= 1e-3 ? `${sig(v * 1e3)} mV` : `${sig(v * 1e6)} µV`);
+  const rng = (lo, hi) => (mv(lo) === mv(hi) ? mv(lo) : `${mv(lo)} to ${mv(hi)}`);
   return <FlowLab id="nfe-budget-lab" label="Which datasheet number limits you? Electrode, amplifier and band">
     <Canvas fit label={`${ELECTRODES.find(x => x[0] === e)[1]}, ${a}, ${BANDS.find(x => x[0] === b)[1]}: floor ${sig(total)} µV r.m.s.; the largest instrument term is ${worst.name} at ${sig(worst.v)} µV.`} height={92} max={320}>
       {E => {
@@ -110,7 +111,7 @@ export function BudgetLab() {
         let x = 4;
         parts.forEach((p, i) => {
           const s = Math.min(cap, Math.max(1, p.v * scale));
-          out.push(<R key={`r${i}`} x={x} y={52 - s} w={s} h={s} c={p.c} fill={p.c} o={0.55} r={0} />);
+          out.push(<R key={`r${i}`} x={x} y={52 - s} w={s} h={s} c={p.c} fill={p.c} o={1} r={0} />);
           out.push(<T key={`v${i}`} x={x} y={66} a="start" c={ink.muted}>{sig(p.v)}</T>);
           x += Math.max(s, 34) + 8;
         });
@@ -119,7 +120,7 @@ export function BudgetLab() {
       }}
     </Canvas>
     <Key items={parts.map(p => ({ name: p.name, c: p.c, shape: 'square' }))} />
-    <p className="nfe-caption-note">Squares’ sides in µV r.m.s., drawn at most 18 µV; their areas add up to the floor’s square.</p>
+    <p className="nfe-caption-note">Squares’ sides in µV r.m.s., drawn at most 18 µV; the floor is the square root of the sum of their areas.</p>
     <FlowControls>
       <FlowChoice label="Electrode" value={e} onChange={setE} options={ELECTRODES} />
       <FlowChoice label="Amplifier" value={a} onChange={setA} options={AMPLIFIERS} />
@@ -127,7 +128,7 @@ export function BudgetLab() {
     </FlowControls>
     <FlowReadout>
       The datasheet voltage figure alone says {sig(r.voltage)} µV; with the electrode the floor is <strong>{sig(total)} µV</strong>, and the largest instrument term is {subs(worst.name, true)}.
-      {' '}Offset from the bias current, I<sub>b</sub> × R<sub>dc</sub> with R<sub>dc</sub> from its lowest reading to 1 GΩ: {o.lo_typ === null ? <>typical not stated; at the bound (inputs within ±0.2 V) <strong>{mv(o.lo_max)} to {mv(o.hi_max)}</strong></> : <>typical <strong>{mv(o.lo_typ)} to {mv(o.hi_typ)}</strong> (at the maximum {mv(o.lo_max)} to {mv(o.hi_max)})</>}, against an input range of ±5 mV after coupling and an allowed offset of ±0.4 V.
+      {' '}Offset from the bias current, I<sub>b</sub> × R<sub>dc</sub> with R<sub>dc</sub> from its lowest reading to 1 GΩ{e === '10 kohm scalp' ? ' (the scalp contact taken at 10 kΩ only)' : ''}: {o.lo_typ === null ? <>whether typical or guaranteed not stated (inputs within ±0.2 V) <strong>{rng(o.lo_max, o.hi_max)}</strong></> : <>typical <strong>{rng(o.lo_typ, o.hi_typ)}</strong> (at the maximum {rng(o.lo_max, o.hi_max)})</>}, against an input range of ±5 mV after coupling and an allowed offset of ±0.4 V.
     </FlowReadout>
   </FlowLab>;
 }

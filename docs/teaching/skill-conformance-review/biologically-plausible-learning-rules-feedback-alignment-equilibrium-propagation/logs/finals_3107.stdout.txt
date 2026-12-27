@@ -1,0 +1,15 @@
+linear readout: test 0.4940
+random features, 32: test 0.5200
+random features, 1024: test 0.7180
+pairwise rule: test 0.9175
+limit: test 0.9925
+backprop: test 0.8720, train 0.9630
+feedback alignment: test 0.8600, train 0.9480
+sign symmetry: test 0.8845, train 0.9940
+Kolen-Pollack: test 0.8885, train 0.9570
+feedback alignment, readout frozen: test 0.4950, train 0.4905
+backprop, readout frozen: test 0.8605, train 0.9325
+EP, one-sided: test 0.8780, train 0.9895
+EP, symmetric: test 0.8545, train 0.9835
+exact gradient: test 0.8315, train 0.9230
+cpu seconds: {'rivals': 3.6, 'backprop': 1.9, 'feedback alignment': 2.3, 'sign symmetry': 2.6, 'Kolen-Pollack': 2.2, 'EP, one-sided': 20.5, 'EP, symmetric': 24.9, 'exact gradient': 49.8}

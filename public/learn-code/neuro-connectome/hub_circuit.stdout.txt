@@ -1,0 +1,3 @@
+grid points 507 calls {'fast': 108, 'slow': 165, 'mixed': 231, 'steady': 3}
+periods (s) at tau_slow 1.2: fast 0.789 slow 3.333
+dt 0.5 ms check: 48 points, 0 calls changed []

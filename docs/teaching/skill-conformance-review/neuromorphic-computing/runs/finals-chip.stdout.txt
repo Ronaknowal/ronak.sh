@@ -1,0 +1,11 @@
+world 3001: float 0.9160; 8 bits B_V 6 0.9175; 6 bits B_V 6 0.9070; 5 bits B_V 6 0.9090; 4 bits B_V 6 0.9025; 3 bits B_V 6 0.8375; 2 bits B_V 6 0.4945
+world 3002: float 0.9055; 8 bits B_V 6 0.9060; 6 bits B_V 6 0.8985; 5 bits B_V 6 0.8975; 4 bits B_V 6 0.8725; 3 bits B_V 6 0.8660; 2 bits B_V 6 0.5190
+world 3003: float 0.9255; 8 bits B_V 6 0.9255; 6 bits B_V 6 0.9200; 5 bits B_V 6 0.9230; 4 bits B_V 6 0.8715; 3 bits B_V 6 0.9140; 2 bits B_V 6 0.5020
+world 3004: float 0.9105; 8 bits B_V 6 0.9080; 6 bits B_V 6 0.9055; 5 bits B_V 6 0.8960; 4 bits B_V 6 0.8915; 3 bits B_V 6 0.8685; 2 bits B_V 6 0.5010
+world 3005: float 0.9185; 8 bits B_V 6 0.9230; 6 bits B_V 6 0.9200; 5 bits B_V 6 0.8855; 4 bits B_V 6 0.8760; 3 bits B_V 6 0.6755; 2 bits B_V 6 0.4865
+world 3006: float 0.9010; 8 bits B_V 6 0.9035; 6 bits B_V 6 0.9025; 5 bits B_V 6 0.8900; 4 bits B_V 6 0.8760; 3 bits B_V 6 0.8715; 2 bits B_V 6 0.5185
+world 3007: float 0.9100; 8 bits B_V 6 0.9110; 6 bits B_V 6 0.9120; 5 bits B_V 6 0.9040; 4 bits B_V 6 0.8715; 3 bits B_V 6 0.8840; 2 bits B_V 6 0.4920
+world 3008: float 0.9140; 8 bits B_V 6 0.9125; 6 bits B_V 6 0.9110; 5 bits B_V 6 0.9180; 4 bits B_V 6 0.7910; 3 bits B_V 6 0.8910; 2 bits B_V 6 0.5055
+world 3009: float 0.9145; 8 bits B_V 6 0.9125; 6 bits B_V 6 0.9110; 5 bits B_V 6 0.9125; 4 bits B_V 6 0.8775; 3 bits B_V 6 0.8045; 2 bits B_V 6 0.4900
+world 3010: float 0.9070; 8 bits B_V 6 0.9085; 6 bits B_V 6 0.9040; 5 bits B_V 6 0.9070; 4 bits B_V 6 0.8090; 3 bits B_V 6 0.6150; 2 bits B_V 6 0.5125
+processor seconds 61.5

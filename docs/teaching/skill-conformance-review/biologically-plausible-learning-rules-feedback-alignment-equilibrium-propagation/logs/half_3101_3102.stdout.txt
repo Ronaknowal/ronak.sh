@@ -1,0 +1,2 @@
+world 3101: EP, one-sided at settling step 0.25 with 80 + 20 steps: test 0.8665; at 0.5 with 40 + 10 (finals): 0.8755
+world 3102: EP, one-sided at settling step 0.25 with 80 + 20 steps: test 0.9095; at 0.5 with 40 + 10 (finals): 0.9150

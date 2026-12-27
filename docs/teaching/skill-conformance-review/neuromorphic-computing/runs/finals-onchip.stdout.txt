@@ -1,0 +1,11 @@
+world 3001: off-chip 0.9195, on-chip float 0.9095; 8 bits nearest 0.9055 stochastic 0.9092; 6 bits nearest 0.8835 stochastic 0.9022; 4 bits nearest 0.8625 stochastic 0.8655; 3 bits nearest 0.7420 stochastic 0.7593
+world 3002: off-chip 0.9125, on-chip float 0.9020; 8 bits nearest 0.8920 stochastic 0.8908; 6 bits nearest 0.8830 stochastic 0.8892; 4 bits nearest 0.8545 stochastic 0.8033; 3 bits nearest 0.5575 stochastic 0.7195
+world 3003: off-chip 0.9235, on-chip float 0.9095; 8 bits nearest 0.9195 stochastic 0.9162; 6 bits nearest 0.9240 stochastic 0.9148; 4 bits nearest 0.9045 stochastic 0.8900; 3 bits nearest 0.7290 stochastic 0.7470
+world 3004: off-chip 0.9110, on-chip float 0.9030; 8 bits nearest 0.9025 stochastic 0.8955; 6 bits nearest 0.8965 stochastic 0.8985; 4 bits nearest 0.8550 stochastic 0.8352; 3 bits nearest 0.8495 stochastic 0.7828
+world 3005: off-chip 0.9210, on-chip float 0.9180; 8 bits nearest 0.9155 stochastic 0.9167; 6 bits nearest 0.9190 stochastic 0.9120; 4 bits nearest 0.8815 stochastic 0.8632; 3 bits nearest 0.8395 stochastic 0.7378
+world 3006: off-chip 0.9140, on-chip float 0.9045; 8 bits nearest 0.9140 stochastic 0.9017; 6 bits nearest 0.8840 stochastic 0.9017; 4 bits nearest 0.8850 stochastic 0.8753; 3 bits nearest 0.8375 stochastic 0.7783
+world 3007: off-chip 0.9185, on-chip float 0.9090; 8 bits nearest 0.9115 stochastic 0.9102; 6 bits nearest 0.9160 stochastic 0.9108; 4 bits nearest 0.9020 stochastic 0.8985; 3 bits nearest 0.8810 stochastic 0.7858
+world 3008: off-chip 0.9215, on-chip float 0.9185; 8 bits nearest 0.9075 stochastic 0.9118; 6 bits nearest 0.9170 stochastic 0.8940; 4 bits nearest 0.7680 stochastic 0.8553; 3 bits nearest 0.7695 stochastic 0.7667
+world 3009: off-chip 0.9140, on-chip float 0.9145; 8 bits nearest 0.8975 stochastic 0.9165; 6 bits nearest 0.8010 stochastic 0.9105; 4 bits nearest 0.7985 stochastic 0.8908; 3 bits nearest 0.8635 stochastic 0.7887
+world 3010: off-chip 0.9115, on-chip float 0.9030; 8 bits nearest 0.9005 stochastic 0.9000; 6 bits nearest 0.8885 stochastic 0.8923; 4 bits nearest 0.8570 stochastic 0.8490; 3 bits nearest 0.8400 stochastic 0.6967
+processor seconds 42.3

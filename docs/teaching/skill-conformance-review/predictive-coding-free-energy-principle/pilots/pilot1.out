@@ -1,0 +1,11 @@
+== variance learning, linear y = chi + n, reading variance known = 1, true prior variance in list, point rule vs EM
+  true 1.0: point rule -> 0.0000
+  true 1.0: EM -> 0.9772
+  true 2.0: point rule -> 0.0000
+  true 2.0: EM -> 1.9636
+  true 3.0: point rule -> 0.0000
+  true 3.0: EM -> 2.9525
+  true 4.0: point rule -> 2.5507
+  true 4.0: EM -> 3.9427
+  true 8.0: point rule -> 6.7620
+  true 8.0: EM -> 7.9099

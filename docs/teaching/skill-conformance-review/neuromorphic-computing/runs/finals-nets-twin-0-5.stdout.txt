@@ -1,0 +1,6 @@
+world 3001: test accuracy 0.9175, hidden spikes per cell per trial 0.000
+world 3002: test accuracy 0.9130, hidden spikes per cell per trial 0.000
+world 3003: test accuracy 0.9355, hidden spikes per cell per trial 0.000
+world 3004: test accuracy 0.9050, hidden spikes per cell per trial 0.000
+world 3005: test accuracy 0.9240, hidden spikes per cell per trial 0.000
+processor seconds 176.6

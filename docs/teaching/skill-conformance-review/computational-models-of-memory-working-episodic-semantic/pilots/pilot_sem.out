@@ -1,0 +1,11 @@
+seed 1: old err after training 0.000 | haddock unseen facts wrong attrs per query 0.50 | focused: new 0.00 old 1.04 | interleaved: new 0.00 old 0.00
+   broken by focused: [('tomato soup', 'is served'), ('onion soup', 'contains'), ('salmon', 'is a'), ('salmon', 'contains'), ('salmon', 'is served'), ('lamb', 'contains'), ('beef', 'is a'), ('beef', 'contains')]
+seed 2: old err after training 0.000 | haddock unseen facts wrong attrs per query 0.50 | focused: new 0.00 old 0.88 | interleaved: new 0.00 old 0.00
+   broken by focused: [('tomato soup', 'is served'), ('onion soup', 'contains'), ('onion soup', 'is served'), ('salmon', 'contains'), ('salmon', 'is served'), ('beef', 'is a'), ('beef', 'contains'), ('beef', 'is served')]
+seed 3: old err after training 0.000 | haddock unseen facts wrong attrs per query 0.50 | focused: new 0.00 old 1.25 | interleaved: new 0.00 old 0.00
+   broken by focused: [('tomato soup', 'is served'), ('onion soup', 'is served'), ('cod', 'is a'), ('cod', 'contains'), ('salmon', 'is a'), ('salmon', 'contains'), ('salmon', 'is served'), ('lamb', 'contains')]
+seed 4: old err after training 0.000 | haddock unseen facts wrong attrs per query 0.00 | focused: new 0.00 old 0.71 | interleaved: new 0.00 old 0.00
+   broken by focused: [('onion soup', 'contains'), ('onion soup', 'is served'), ('salmon', 'contains'), ('lamb', 'contains'), ('lamb', 'is served'), ('beef', 'is a'), ('beef', 'is served')]
+seed 5: old err after training 0.000 | haddock unseen facts wrong attrs per query 0.50 | focused: new 0.00 old 0.71 | interleaved: new 0.00 old 0.00
+   broken by focused: [('tomato soup', 'is served'), ('onion soup', 'contains'), ('onion soup', 'is served'), ('salmon', 'contains'), ('lamb', 'contains'), ('beef', 'is a'), ('beef', 'is served'), ('cheesecake', 'is served')]
+cpu s 25.765625

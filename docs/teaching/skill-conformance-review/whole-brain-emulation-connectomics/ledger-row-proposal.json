@@ -1,0 +1,39 @@
+{
+  "topicId": "whole-brain-emulation-connectomics",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/whole-brain-emulation-connectomics/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T16:09:52.598819+00:00",
+      "manuscript": "src/learn/data/topics/neuro-connectome.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neuro-connectome-reading-flow/CxFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-connectome.jsx": "7bb9b9fd0fa11dc7b9c7aef1cc18c2a517076bf0fd297820681b23d21f83b6ab",
+        "src/learn/components/lesson-labs/neuro-connectome-reading-flow/CxShared.jsx": "440ddfe8c431f3bedbe5afc4ea83556f4523f97465edb3e7bf9eea92eff3f4a4",
+        "src/learn/components/lesson-labs/neuro-connectome-reading-flow/CxFigures.jsx": "014d53edf8f922e8ee18cd658bfe4f9fd868bb3da28c7b2c44e220328d6d45e2",
+        "src/learn/components/lesson-labs/neuro-connectome-reading-flow/CxLabs.jsx": "a227800539b960b865cd24e9aea684b3cb6dda6b1d4d1f0a60612eeb9170cd16",
+        "src/learn/components/lesson-labs/neuro-connectome-reading-flow/cx-reader.css": "9da7a23c15d88e5661bfd7cc3d3fc95dbd36bea86a7dbff98b2e0d710e846785",
+        "src/learn/data/neuro-connectome-hub.js": "65afb6407d35707a90faafd14a6e6725916386f50f75b614c8cf016eb0e12f90",
+        "src/learn/data/neuro-connectome-results.js": "bef0bf59d3b8604168d5d7385966ff5e2409e03a09df2c1a1b92e47b17a0ddb5",
+        "src/learn/data/neuro-connectome-lab2.js": "805f8127ca5ea51076d7a84d02f72f3b417b8e3f3be6c80574b267fdb2d82a74",
+        "public/learn-code/neuro-connectome/README.md": "effc0622686208087f57325e2d735ddcb85e4e54fbb2a7664b44819aeefbdc0e",
+        "public/learn-code/neuro-connectome/connectome_sim.py": "59d2f85cf4e0ddcf2c4046705a63810dbdddeb8b8bf8a242b88490daf507eafe",
+        "public/learn-code/neuro-connectome/data-provenance.md": "14157b9f9561703926b15292af2e01e91cfbae3887e8a827139c53d9f9a0b4f5",
+        "public/learn-code/neuro-connectome/hub.json": "6c74a625dc356c7fc3a4992eb2d78598aaef2020b25ab9f1a21519783bbe276d",
+        "public/learn-code/neuro-connectome/hub_circuit.py": "7530833997852f89b2e9dec0e7909301c3322623c94a95600e6b4dd9c9be57f9",
+        "public/learn-code/neuro-connectome/hub_circuit.stdout.txt": "640a20ffc15316ae1e37fce6c3496fcc350f8ae3611ae97b3c910a27d6f8c52a",
+        "public/learn-code/neuro-connectome/judge.py": "6d4e19d16728d20978a07697e19b90cf334604f427b313244e2a5fc5420eb19c",
+        "public/learn-code/neuro-connectome/judge.stdout.txt": "38cc7977b58918b3f67fbe23c3dd320ee720d625e0c57476da74ea73c7b51556",
+        "public/learn-code/neuro-connectome/practice_mixed.py": "41a2cf2348b3a949aaa280efe3cc7137d7b86178e4c8204c9231fba2620edeb2",
+        "public/learn-code/neuro-connectome/practice_mixed.stdout.txt": "4f8d053a0b850930cd19f5e88b25a617f160c182e45285d94916dbe21f8da80d",
+        "public/learn-code/neuro-connectome/runs.json": "db699dc28ab5b1788fb703392982f6f6994e80b720b3db64510527a20b8a6ab3"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the lesson, then close implementation."
+  }
+}

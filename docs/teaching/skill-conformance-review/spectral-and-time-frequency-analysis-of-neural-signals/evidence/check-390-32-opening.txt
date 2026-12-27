@@ -1,0 +1,8 @@
+390-32 root 32px
+programs still loading: 0
+opening state [ 'Top: zero padding puts new d: outside “blue arrow: SD 5.57 dB”' ]
+spx-shake-lab: drawing 248 px; drawing bottom to last control 359 px; drawing top to end of controls 607 px; drawing top to end of result 942 px; window 844 px
+spx-triptych-lab: drawing 399 px; drawing bottom to last control 326 px; drawing top to end of controls 724 px; drawing top to end of result 1593 px; window 844 px
+spx-background-lab: drawing 396 px; drawing bottom to last control 353 px; drawing top to end of controls 749 px; drawing top to end of result 1191 px; window 844 px
+spx-coherence-lab: drawing 222 px; drawing bottom to last control 302 px; drawing top to end of controls 524 px; drawing top to end of result 859 px; window 844 px
+quick: no sweep; console errors 0 []

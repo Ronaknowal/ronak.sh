@@ -1,0 +1,53 @@
+check_page.mjs on dist-materials at port 7766 after the closure round 1 repairs, 27 December 2026; one size per call; every lab state swept (302 per size); 768 px with a 1024 px window
+
+== check-390-32
+390-32 root 32px
+programs still loading: 0
+opening state []
+mat-bend-lab: drawing 281 px; drawing bottom to last control 584 px; drawing top to end of controls 865 px; drawing top to end of result 1734 px; window 844 px
+mat-spectrum-lab: drawing 340 px; drawing bottom to last control 290 px; drawing top to end of controls 630 px; drawing top to end of result 1019 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+thickness slider by keyboard: 15 -> 20 -> 15
+lab states tried 302 new faults in them 0
+mat-bend-lab: drawing 281 px; drawing bottom to last control 584 px; drawing top to end of controls 865 px; drawing top to end of result 1734 px; window 844 px
+mat-spectrum-lab: drawing 340 px; drawing bottom to last control 290 px; drawing top to end of controls 630 px; drawing top to end of result 1126 px; window 844 px
+errors []
+
+== check-768-32
+768-32 root 32px
+programs still loading: 0
+opening state []
+mat-bend-lab: drawing 512 px; drawing bottom to last control 561 px; drawing top to end of controls 1073 px; drawing top to end of result 1515 px; window 1024 px
+mat-spectrum-lab: drawing 662 px; drawing bottom to last control 242 px; drawing top to end of controls 905 px; drawing top to end of result 1081 px; window 1024 px
+lab controls that cannot take keyboard focus: 0
+thickness slider by keyboard: 15 -> 20 -> 15
+lab states tried 302 new faults in them 0
+mat-bend-lab: drawing 512 px; drawing bottom to last control 561 px; drawing top to end of controls 1073 px; drawing top to end of result 1515 px; window 1024 px
+mat-spectrum-lab: drawing 662 px; drawing bottom to last control 242 px; drawing top to end of controls 905 px; drawing top to end of result 1134 px; window 1024 px
+errors []
+
+== check-1280-16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+mat-bend-lab: drawing 274 px; drawing bottom to last control 246 px; drawing top to end of controls 520 px; drawing top to end of result 634 px; window 844 px
+mat-spectrum-lab: drawing 331 px; drawing bottom to last control 186 px; drawing top to end of controls 517 px; drawing top to end of result 579 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+thickness slider by keyboard: 15 -> 20 -> 15
+lab states tried 302 new faults in them 0
+mat-bend-lab: drawing 274 px; drawing bottom to last control 246 px; drawing top to end of controls 520 px; drawing top to end of result 634 px; window 844 px
+mat-spectrum-lab: drawing 331 px; drawing bottom to last control 186 px; drawing top to end of controls 517 px; drawing top to end of result 579 px; window 844 px
+errors []
+
+== closure round 2, 390/32 on port 7766
+390-32 root 32px
+programs still loading: 0
+opening state []
+mat-bend-lab: drawing 281 px; drawing bottom to last control 584 px; drawing top to end of controls 865 px; drawing top to end of result 1734 px; window 844 px
+mat-spectrum-lab: drawing 340 px; drawing bottom to last control 290 px; drawing top to end of controls 630 px; drawing top to end of result 1019 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+thickness slider by keyboard: 15 -> 20 -> 15
+lab states tried 302 new faults in them 0
+mat-bend-lab: drawing 281 px; drawing bottom to last control 584 px; drawing top to end of controls 865 px; drawing top to end of result 1734 px; window 844 px
+mat-spectrum-lab: drawing 340 px; drawing bottom to last control 290 px; drawing top to end of controls 630 px; drawing top to end of result 1126 px; window 844 px
+errors []

@@ -1,0 +1,5 @@
+R_s (ohm)   true 5e+04   by hand 5e+04   scipy 5e+04
+Z_c (ohm)   true 1.193e+06   by hand 1.19e+06   scipy 1.19e+06
+n           true 0.9   by hand 0.8996   scipy 0.8996
+R_ct (ohm)  true 1e+08   by hand 9.996e+07   scipy 9.996e+07
+half sum of squares: by hand 0.00187034, scipy 0.00187034

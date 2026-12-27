@@ -1,0 +1,20 @@
+PASS judge.py on the saved runs gives the shipped judge.json
+PASS judge.stdout.txt is what judge.py prints
+PASS development note: dense 0.015 against direct 1.000 (pilot_ep.out, uncentred)
+PASS development focused damage 0.71 to 1.25 (pilot_sem.out)
+PASS development focused learning ran 300 epochs
+PASS blend arithmetic 10 × 0.5² = 2.5
+PASS capacity from 0.05 to 0.02 doubled (800 → 1600), every seed the same
+PASS factor 2.5 of 1/a_code
+PASS no capacity value at the grid edge (page prints ≥ only if one is)
+PASS practice 2: 1.36 s and 0.88 s
+PASS practice 5: 3.25
+PASS practice 4: 0.36
+PASS practice 1: silent rates and shares
+PASS practice 1: persistent answers with the last item only, every trial
+PASS practice 6: fish soup, 55 epochs, nothing broken
+PASS practice 4 answer lies between the page’s two values
+PASS T3 correction is small (share added below 10 %)
+PASS results file carries the judge lines
+PASS results file equals finals.json to twelve significant digits
+all PASS

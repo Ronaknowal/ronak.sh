@@ -1,0 +1,993 @@
+1. A cane in a mudflat
+
+A ranger marks a channel in a tidal mudflat with a cane pushed into the mud and lashed to a boardwalk. With every wave the mud sways sideways. A broom handle lashed to the boardwalk does not sway: the mud grinds a hollow around its whole buried length. A thin garden cane bends with the mud a short way below the boardwalk and rides with it further down. A cane left unlashed sways with the mud and grinds nothing. But a cane thin enough to ride with the mud folds when the ranger pushes it in, so she pushes it in inside a pipe and pulls the pipe out. Over months weed crusts the cane, its varnish cracks and water reaches the wood, and its foot frays. The ranger can only tap the cane from the boardwalk and listen.
+
+A probe in the brain is that cane. Silicon is about a hundred million times stiffer than brain, so the obvious move is to build the probe from something soft. An engineer choosing a material and a shape for a probe that must work for months wants to know three things: what about the probe decides how hard the tissue is pushed, can the gentler probe still be put in, and once it is in, how would anyone know from the outside which part has started to fail?
+
+Nothing on this page is a claim about a device’s safety, a treatment or any patient, and nothing here is a recipe for making or implanting anything. The mudflat is a picture with invented numbers. The page marks where each number comes from: [source] for a paper, with what it was measured in; [choice] for a value we picked; [ours] for a calculation or simulation of ours. The three are never mixed in one sentence.
+
+In brief. Stiffness, not softness, is the number: a shank’s resistance to bending is its material’s modulus times the cube of its thickness, so a thin carbon fibre bends as easily as a thick polymer. A simple number, the tip stiffness, ranks our seven designs almost exactly as our full model does (.990 on a rank scale where 1 is the same order), while the modulus alone ranks them much worse (.659; we had written beforehand that it would score at most .600, and that line failed: the modulus rule is poor, but less poor than we expected). A shank slides against tissue over about one “bending length”, which grows only with the fourth root of stiffness, and an untethered probe rides with the brain whatever it is made of. The same stiffness decides whether a shank can be pushed in, and the ratio between the two contains no material at all. Over months probes fail at connectors, in the tissue and in their insulation. In our simulation of wire electrodes, the usual habit of watching the impedance at 1 kHz tells a cracked insulation barely (balanced accuracy .556 to .619, where a coin scores .500), the impedance at 10 Hz tells it better (.730 to .750), and all frequencies together best (.834 to .886), at the price of electrodes inspected after removal to learn from. Something cheaper did not come close: the best rule on two readings stayed .138 behind on day 180, a line written beforehand that failed.
+
+2. Where a probe fails
+
+The tissue’s side of this story is told in Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier: microglia react at once, astrocytes form a shell in the 50–150 µm around the probe within weeks, fewer neuron bodies are counted within 50 µm, and the number of cells a recording shows can fall over months. That page also shows that a falling count alone does not say why. This page adds the device’s side. A probe can fail in four kinds of place: in the tissue, in its materials (insulation, recording sites), in its mechanics (how it moves against the tissue), and at its connectors.
+
+One study followed 78 silicon arrays of the Utah type in 27 rhesus macaques for up to 2104 days [source: Barrese et al. 2013, abstract]. 62 arrays failed completely, after a median of 133 days (mean 332); 56% of failures came within a year; the commonest class was acute mechanical failure (48%), mostly at connectors (83% of those). Failures visible as biology made up 24%, the commonest a growth of the brain’s coverings that lifted the array off the tissue (14.5% of arrays). The drawing places these failures on one probe.
+
+Salmon tags are failures of the device, blue tags responses of the tissue. Shares: 78 Utah-type silicon arrays in 27 rhesus macaques [source: Barrese et al. 2013]; the other places carry no share in what we read.
+
+Read it from the top: the connector above the skull, the coverings under the array, the insulation along the shank, the tissue around it and the recording site at the tip. The mechanical place, how the shank moves against the tissue, is where the choice of material enters first.
+
+3. Stiff, soft, and the shape between
+
+The mudflat has two numbers for “stiff”. The broom handle’s wood is a stiff material; the cane is thin. Engineers keep them apart. Young’s modulus, written Y (unit pascal, Pa = N/m²), belongs to the material: the stress needed for a given stretch. The stiffness of a part belongs to the material and its shape together.
+
+Bend a shank and look at a cut across it, as in the drawing. The middle line does not stretch. Material above it is stretched and material below it squeezed, by an amount that grows with the distance from the middle line. Each slice pushes back with stress = Y × stretch, and its push turns the shank with a lever as long as its distance. Distance enters twice, and the slice’s own share of the thickness a third time: that is why thickness enters the stiffness cubed. Adding up the slices gives the second moment of area Js (m⁴), and the shank’s resistance to bending is the product Y Js (N m²):
+
+J
+s
+	​
+
+=
+12
+b
+s
+	​
+
+h
+s
+3
+	​
+
+	​
+
+,J
+s
+	​
+
+=
+64
+πD
+s
+4
+	​
+
+	​
+
+
+The first is for a rectangle of width bs and thickness hs in the bending direction, the second for a round wire of diameter Ds.
+
+1. silicon 15 × 100 µm: Y Js = 5.03 × 10⁻⁹ N m²
+2. polyimide 15 × 100 µm: Y Js = 7.03 × 10⁻¹¹ N m²
+3. carbon fibre 7 µm: Y Js = 2.76 × 10⁻¹¹ N m²
+4. tungsten 50 µm: Y Js = 1.26 × 10⁻⁷ N m²
+
+Pushed sideways at its free end, a shank of length ℓs clamped at the other end gives way like a spring of tip stiffness
+
+k
+tip
+	​
+
+=
+ℓ
+s
+3
+	​
+
+3YJ
+s
+	​
+
+	​
+
+(N/m)
+
+[standard beam theory: small bending, a material that springs back, the same cut along the whole shank]. Now compare. A carbon fibre 7 µm across, of modulus 234 GPa, has Y Js = 2.76 × 10⁻¹¹ N m²; a polyimide shank 15 × 100 µm of 2.5 GPa has 7.03 × 10⁻¹¹ N m² [ours]. The moduli differ 94-fold; the bending stiffnesses 2.5-fold, and the stiff material bends more easily. Halving a shank’s thickness divides its tip stiffness by 8.
+
+Does the tissue care which number? A meta-analysis gathered ten devices from nine studies that reported the material, the size and the tissue around the probe, and computed each device’s tip stiffness with the formula above [source: Stiller et al. 2018]. The drawing lists the ten twice, ordered by modulus and ordered by tip stiffness, with lines joining each device.
+
+The lines cross: carbon fibre, among the stiffest materials, is among the least stiff devices; the 200 µm steel wire and the bundle of tungsten wires stay at the top of both. Against the tissue scored from the published pictures within 50 µm of the device, the tip stiffness followed the astrocyte marker (GFAP) with Spearman’s ρ = 0.89 and the neuron marker (NeuN) with ρ = -0.92; the modulus alone gave 0.62 (p = 0.06) and -0.09, the cross-section alone 0.42 and -0.5, none of them significant [source: Stiller et al. 2018, Table 2; 10 devices for GFAP, 7 for NeuN]. Outcomes “appeared to level off” near 0.01 to 0.1 N/m in the authors’ words.
+
+Read it with its conditions. This is a correlation across studies, not an experiment: the devices differ in species, implant time (1 to 12 weeks), insertion, tethering and staining, ten points carry it, and stiffness and size travel together. It points the same way as the arithmetic, and it is the strongest comparison of its kind we read. The first simple rival, the modulus rule (“softer is better”), is wrong as a ranking; the tip stiffness is a simple number that does far better. In the mudflat: the wood matters less than how thick the cane is.
+
+4. A shank in a moving brain
+
+A number for a probe on a bench is not yet a probe in a brain. The brain moves inside the skull with breath and heartbeat, and a review reports that probes move “2–25 µm during respiration and 1–3 µm during cardiac pumping” [source: as reported by Weltman et al. 2016; the paper it cites could not be read by us and the species is not in what we read]. A shank fixed to the skull meets that motion along its whole length.
+
+In the drawing, the tethered shank on the left is held at the skull while the cortex moves, so the two slide against each other, most of all just under the dura. The untethered shank on the right rides with the cortex. To say how much a shank slides, we need a picture of the tissue around it.
+
+The simplest bed that has a length scale
+
+Picture the tissue as springs joining the shank to the brain all along its length, kw newtons per metre of displacement for each metre of shank (unit Pa), and let the brain move sideways by δb relative to the skull. Call the slip ζ(x) the brain’s position minus the shank’s at depth x below the tether. The shank bends where the springs pull on it. Balancing the springs’ pull against the bending of each short piece gives a fourth-order equation; Ordinary Differential Equations & Linear Systems explains how such equations are solved with exponentials:
+
+YJ
+s
+	​
+
+ζ
+′′′′
+(x)+k
+w
+	​
+
+ζ(x)=0
+ζ(0)=δ
+b
+	​
+
+,ζ
+′
+(0)=0,ζ
+′′
+(ℓ
+s
+	​
+
+)=0,ζ
+′′′
+(ℓ
+s
+	​
+
+)=0
+
+The first two conditions say the shank is clamped at the tether (it neither moves nor turns there, so the slip equals the brain’s whole movement); the last two that the tip is free. Measure depth in units of the bending length
+
+ℓ
+bend
+	​
+
+=(
+k
+w
+	​
+
+4YJ
+s
+	​
+
+	​
+
+)
+1/4
+
+and the equation becomes ζ'''' + 4ζ = 0 in the variable x/ℓbend, whose solutions are e±x/ℓbend times cos or sin of x/ℓbend. Four conditions fix four coefficients. Nothing else is left: the slip as a share of δb depends only on how many bending lengths long the shank is.
+
+Statement, with its conditions. For a shank clamped at a tether and free at its tip, in tissue pictured as springs kw = cw Yt (Yt the brain’s modulus), ζ/δb is a function of ℓs/ℓbend alone [ours, exact; checked against a finite-difference solution to 3.2 × 10⁻⁵]. It holds for small bending, uniform sideways brain motion, a clamped tether and a linear bed. The bed is the simplest bed that has a length scale, our [choice]: no shear between neighbouring layers of tissue, no slow give (the tissue is not viscoelastic here), and motion slow enough to treat as still (quasi-static: not tested). The factor cw is a [choice] between 1 and 3, with no source read for it; across that range ℓbend moves only by 31/4 = 1.32.
+
+shank of 0.5 bending lengths
+shank of 1 bending length
+shank of 2 bending lengths
+shank of 4 bending lengths
+
+Slip along a tethered shank, as a share of the brain’s movement [ours, exact]
+
+shank length ÷ bending length
+0.5
+slip at the tip, as a share of the brain’s movement
+0.969
+mean slip over the shank, as a share of the brain’s movement
+0.988
+shank length ÷ bending length
+1
+slip at the tip, as a share of the brain’s movement
+0.624
+mean slip over the shank, as a share of the brain’s movement
+0.849
+shank length ÷ bending length
+2
+slip at the tip, as a share of the brain’s movement
+−0.219
+mean slip over the shank, as a share of the brain’s movement
+0.463
+shank length ÷ bending length
+4
+slip at the tip, as a share of the brain’s movement
+−0.048
+mean slip over the shank, as a share of the brain’s movement
+0.250
+shank length ÷ bending length
+6
+slip at the tip, as a share of the brain’s movement
+0.010
+mean slip over the shank, as a share of the brain’s movement
+0.167
+
+In the drawing and the table: a shank shorter than its bending length slips by nearly δb along its whole length, like the broom handle. A shank several bending lengths long bends with the brain a short way below the tether and rides with it further down, like the garden cane; its tip even overshoots a little (the small negative values). The mean slip over the shank falls at every one of 199 steps from 0.25 to 8 bending lengths, from 0.999 to 0.125 [ours]. Two lessons follow. The tether always slips by the brain’s whole movement: a compliant shank moves the problem to the entry point; it does not remove it. And because of the fourth root, a 72-fold softer material, polyimide instead of silicon in the same shape, shortens the bending length only 2.91-fold [ours, exact].
+
+The brain’s own modulus decides a great deal, and the review we read gives two figures for it: “around 10−6 GPa”, which is about 1 kPa, and “in rats can range from 0.1 to 1.2 MPa” [source: Weltman et al. 2016], 100 to 1,200 times apart. We give no default. Between 1 kPa and 0.1 MPa every bending length shrinks by 1001/4 = 3.16, far more than the bed factor moves it. Seven shanks, 2 mm long, at both figures, with δb = 10 µm [choice, inside the reported 2–25 µm] and cw = 1:
+
+Seven 2 mm shanks at the two reported brain moduli, δb = 10 µm, cw = 1 [ours, exact; shapes are choices]
+
+design
+silicon shank 15 × 100 µm
+bending length, brain about 1 kPa
+2.12 mm
+mean slip, about 1 kPa
+8.73 µm
+bending length, brain 0.1 MPa
+0.67 mm
+mean slip, 0.1 MPa
+3.29 µm
+tip stiffness (N/m)
+1.89
+design
+polyimide shank 15 × 100 µm
+bending length, brain about 1 kPa
+0.728 mm
+mean slip, about 1 kPa
+3.54 µm
+bending length, brain 0.1 MPa
+0.23 mm
+mean slip, 0.1 MPa
+1.15 µm
+tip stiffness (N/m)
+0.0264
+design
+polyimide shank 5 × 100 µm
+bending length, brain about 1 kPa
+0.319 mm
+mean slip, about 1 kPa
+1.60 µm
+bending length, brain 0.1 MPa
+0.101 mm
+mean slip, 0.1 MPa
+0.51 µm
+tip stiffness (N/m)
+9.77 × 10⁻⁴
+design
+carbon fibre 7 µm
+bending length, brain about 1 kPa
+0.576 mm
+mean slip, about 1 kPa
+2.87 µm
+bending length, brain 0.1 MPa
+0.182 mm
+mean slip, 0.1 MPa
+0.91 µm
+tip stiffness (N/m)
+0.0103
+design
+tungsten wire 50 µm
+bending length, brain about 1 kPa
+4.74 mm
+mean slip, about 1 kPa
+9.94 µm
+bending length, brain 0.1 MPa
+1.5 mm
+mean slip, 0.1 MPa
+6.84 µm
+tip stiffness (N/m)
+47.3
+design
+parylene C shank 20 × 35 µm
+bending length, brain about 1 kPa
+0.715 mm
+mean slip, about 1 kPa
+3.49 µm
+bending length, brain 0.1 MPa
+0.226 mm
+mean slip, 0.1 MPa
+1.13 µm
+tip stiffness (N/m)
+0.0245
+design
+soft polymer (6 MPa) 20 × 280 µm
+bending length, brain about 1 kPa
+0.259 mm
+mean slip, about 1 kPa
+1.29 µm
+bending length, brain 0.1 MPa
+0.0818 mm
+mean slip, 0.1 MPa
+0.41 µm
+tip stiffness (N/m)
+4.2 × 10⁻⁴
+
+At about 1 kPa the silicon shank is 0.944 bending lengths long and slips 8.73 µm on average; at 0.1 MPa it is 2.99 bending lengths long and slips 3.29 µm. So “silicon is rigid in brain” holds at the softer figure and not at the stiffer one: the uncertainty about brain tissue, not the probe, changes that verdict. The order of the seven designs does not change. Which simple number would have ranked them? Over the seven designs at lengths 1, 2 and 4 mm (21 shanks), the rank correlation with the mean slip is .659 for the modulus rule, .194 for the area rule (“thinner is better”, by cross-section), .990 for the tip stiffness, and 1 for the bending length per shank length, which is a check by construction, since the slip is a function of it alone [ours; Spearman’s correlation, tied values given their average rank]. We had written beforehand that the tip stiffness would reach at least .900 (it did) and the modulus rule at most .600: that part failed, at .659. The modulus rule is far behind the tip stiffness, but not as far as we expected. The tip stiffness differs from that check only through kwℓs, and these ranks are the same at both brain moduli and every cw, because both scale every bending length alike. The simple rival nearly wins.
+
+Try it. The lab draws the slip along a shank at both brain moduli, with its bending length, tip stiffness and buckling load (the next section explains the last).
+
+brain about 1 kPa
+brain 0.1 MPa
+Material
+silicon 179 GPa
+polyimide 2.5 GPa
+soft polymer 6 MPa
+carbon fibre 234 GPa
+tungsten 411 GPa
+Thickness
+15 µm
+Width
+100 µm
+Length
+2 mm
+Tethered to the skull
+yes
+no
+
+Bending length 0.728 mm at about 1 kPa and 0.23 mm at 0.1 MPa; the shank is 2.75 and 8.68 bending lengths long; mean slip .354 and .115 of the brain’s movement. Tip stiffness 0.0264 N/m; buckling load 0.354 mN clamped-pinned, 0.0434 mN clamped-free, against 0.54–2.48 mN reported to enter rat cortex with probes of 50 µm and more.
+
+Set “Tethered” to no: the curves lie flat at zero: in this picture an unlashed shank does not slip at all. One study tested tethering directly. In 24 rats, each carrying one implant fixed to the skull and one separated from it, the tethered implants gave a stronger astrocyte reaction (GFAP: F(1,256) = 38.24, partial η² = 0.13) and microglial reaction, and implants of 50 µm less than of 200 µm (GFAP η² = 0.3); “Fixation mode did not affect the density of neurons” [source: Thelin et al. 2011; stainless-steel implants without electronics, 6 and 12 weeks]. Two cautions. The tethered implants were 3 mm long and the untethered 1.8 mm, so length travels with tethering. And 256 degrees of freedom from 24 rats mean that sections or regions, not animals, were counted as samples; section 5 draws that design. In the mudflat: the unlashed cane grinds nothing. The probe still has to get in.
+
+5. Getting in: the insertion window
+
+Pushed from its end, a straight shank stays straight until the push reaches a critical load, then bows sideways and folds: it buckles. Euler’s formula gives that load, Pcr, from the same bending stiffness and the free length, scaled by an effective-length factor Ke that depends on how the two ends are held. The drawing shows the four usual cases.
+
+Under each shank: its effective-length factor Ke, how the top and the bottom are held, and its effective length Keℓs (ℓs the free length). The dotted line is the straight shank.
+
+P
+cr
+	​
+
+=
+(K
+e
+	​
+
+ℓ
+s
+	​
+
+)
+2
+π
+2
+YJ
+s
+	​
+
+	​
+
+
+with Ke = 0.5 for a shank clamped at both ends, 0.7 clamped at one and pinned at the other, 1 pinned at both, and 2 clamped at one end and free at the other.
+
+A review writes it for a rectangular shank as π²Y b h³/(5.88 ℓ²), which is Ke = 0.7 (0.7² × 12 = 5.88) [source: Weltman et al. 2016]. Now divide by the tip stiffness of section 3. Y Js cancels:
+
+k
+tip
+	​
+
+P
+cr
+	​
+
+	​
+
+=
+3K
+e
+2
+	​
+
+π
+2
+ℓ
+s
+	​
+
+	​
+
+
+No material and no cross-section is left, only the free length and how the ends are held [ours, exact; bend.py confirms it for every design and support to a relative 3.3 × 10⁻¹⁶]. For a 2 mm shank held clamped-pinned the ratio is 13.4 mm: a shank with tip stiffness 0.1 N/m buckles at 1.34 mN, one of 0.01 N/m at 0.134 mN; held clamped-free, at 0.164 mN and 0.0164 mN. The review reports forces to enter rat cortex of 0.54 to 2.48 mN for silicon probes through the pia (mean 1.25), 0.85 ± 0.33 mN for tungsten 50 µm and 1.15 ± 0.51 mN for 150 µm, and “orders of magnitude larger” with the dura present [source: as reported by Weltman et al. 2016; rat; the primary papers not read by us].
+
+any shank, clamped below, pinned above
+any shank, clamped below, free above
+salmon band: 0.54–2.48 mN to enter rat cortex, as reported
+blue band: 0.01–0.1 N/m, where outcomes levelled off
+silicon shank 15 × 100 µm
+polyimide shank 15 × 100 µm
+polyimide shank 5 × 100 µm
+carbon fibre 7 µm
+tungsten wire 50 µm
+parylene C shank 20 × 35 µm (drawn on the polyimide 15 × 100 µm square)
+soft polymer (6 MPa) 20 × 280 µm
+
+In the drawing both straight lines hold for any material. The salmon band marks the reported forces, the blue band the tip stiffness where the meta-analysis saw outcomes level off. For the reported probe sizes (50 µm and more) and rat cortex with the dura absent: held clamped-pinned, a 2 mm shank in the blue band buckles at up to 1.34 mN, so the solid line enters the salmon band from a tip stiffness of about 0.04 N/m and is inside it at the band’s stiff edge (0.1 N/m), below it for softer shanks; held clamped-free, it buckles at 0.164 mN at most and stays below the band everywhere in the blue band. A softer material does not change this; only a shorter free length, support during insertion, or a smaller, sharper tip changes it, and the penetration force of tips much smaller than 50 µm is not in what we read. This is a picture of the trade, not a design target.
+
+Buckling load of shanks with tip stiffness 0.01 and 0.1 N/m, by free length and support [ours, exact]
+
+free length
+1 mm
+clamped–clamped (0.5)
+0.132 to 1.32 mN
+clamped–pinned (0.7)
+0.0671 to 0.671 mN
+pinned–pinned (1)
+0.0329 to 0.329 mN
+clamped–free (2)
+0.00822 to 0.0822 mN
+free length
+2 mm
+clamped–clamped (0.5)
+0.263 to 2.63 mN
+clamped–pinned (0.7)
+0.134 to 1.34 mN
+pinned–pinned (1)
+0.0658 to 0.658 mN
+clamped–free (2)
+0.0164 to 0.164 mN
+free length
+4 mm
+clamped–clamped (0.5)
+0.526 to 5.26 mN
+clamped–pinned (0.7)
+0.269 to 2.69 mN
+pinned–pinned (1)
+0.132 to 1.32 mN
+clamped–free (2)
+0.0329 to 0.329 mN
+
+Soft probes are put in with shuttles or coatings, which, in the review’s words, “increase the acute damage during insertion”; one shuttle it describes brings “a 70-fold increase in cross-sectional area” [source: Weltman et al. 2016]. The page gives no reason of its own for either practice.
+
+How the evidence for “flexible is gentler” was made
+
+A study in 4 rabbits compared a flexible probe of parylene C (20 × 35 µm, with a wavy shaft) with straight tungsten microwires of 50 µm and found less astrocyte and microglial reaction around the flexible probe at 52 and 96 weeks [source: Sohal et al. 2016]. The authors list the limits themselves: a “small number of animals”, a flexible probe inserted with “a stiff, sharp carrier”, and a larger footprint for the flexible probe at its lower end. Material, shape, insertion and footprint changed together. The drawing sets this design beside Thelin’s.
+
+Top boxes, blue: the animals, the independent unit. Middle, amber: the implants. Bottom, dashed: the measurements the statistics counted.
+
+In both, the animal is the unit that was independently assigned; anything measured many times within one animal is not a new sample. Neuroscience Experimental Design, Pseudoreplication and Statistical Power explains why that matters for every p value above. In the mudflat: the cane went in inside a pipe, and the pipe made its own hole.
+
+6. What fails over months, and what a reading can see
+
+Signals and Systems for Neuroengineering ended with a coupling between electrode and tissue that changes over weeks, which makes the recording a time-varying system. Here is what changes. In the 78 arrays above, impedance rose early, “which did not appear to affect recording quality”, then fell slowly over years, and the authors read the fall as failing insulation [source: Barrese et al. 2013]. In one rat with 16 tungsten wires of 50 µm under polyimide, the 1 kHz impedance showed “an average increase of 100%” and later fell to a value “25–50% lower than the initial value”; after 216 days every wire’s tip was corroded, to an average depth of 38.8 µm (standard deviation 9.4 µm), every wire had damaged insulation, mostly peeling, and two had cracks reaching 30 µm below the recording surface [source: Sankar et al. 2014; one rat]. Those authors also wrote that “it is unclear which factor, abiotic or biotic, contributes most to this trend.” So which outside reading tells that the insulation has failed?
+
+The circuit, with its failures
+
+An electrode in tissue behaves like a small circuit (Physical Units and Circuit Foundations for Neural Engineering introduced it; Electrode-Tissue Interfaces, Impedance and Electrochemistry explains each part). Four elements are enough here. A spreading resistance Rs for the salt water near the tip. A constant-phase element (CPE) for the charged layer on the metal: an almost-capacitor whose impedance is 1/(QCPE(j2πf)n) at frequency f (Electrode-Tissue Interfaces writes the same element as Zc(f0/f)n; QCPE = 1/(Zc(2πf0)n)), with n a little below 1 and QCPE growing with the metal’s wetted area; its size falls with frequency, so it dominates at low frequency and fades at high. A leak resistance Rct beside it for slow reactions. And the insulation’s own small capacitance Cins. The algebra of impedances in series and in parallel is that of complex numbers (Complex Numbers, Fourier & Laplace Transforms).
+
+Three failures add or change elements. Encapsulation adds a resistance Ren in series and a cell layer, Rcell beside Ccell: the form Sankar and colleagues used [source]. A crack in the insulation exposes more metal: a second path, a resistance Rsp in series with a CPE scaled by the crack’s area Scr, measured in tip areas [choice: form ours]. Roughening of the site by corrosion multiplies its wetted area by rg [choice].
+
+Read the drawing from the wire down: Rs, the encapsulation in blue, then three paths side by side to the tissue, the site in amber, the crack in salmon, the insulation. Now the key step. At low frequency the site’s CPE is megohms and dominates, so anything that adds metal area, a crack or roughening, lowers |Z| by up to the area ratio, while a series Ren of 100 kΩ hardly shows. At high frequency the CPE is small and the series resistances dominate, so encapsulation shows and area does not. At 1 kHz both act, and they can cancel.
+
+day one
+encapsulation 100 kΩ
+crack of 0.5 tip areas
+site roughened × 1.8
+encapsulation 30 kΩ with a crack of 0.477 tip areas: its value at 10 Hz and at 1 kHz
+
+One middle electrode of the simulation [ours; every value a choice]. At 1 kHz encapsulation of 30 kΩ and a crack of 0.477 tip areas cancel exactly (219 kΩ against 219 kΩ on day one), while at 10 Hz the same electrode reads 7650 kΩ against 9790 kΩ.
+
+The curves in the drawing confirm it for one middle electrode of our simulation: encapsulation lifts the right-hand end, a crack and roughening pull down the left-hand end. In this electrode no crack up to 5 tip areas cancels 100 kΩ of encapsulation at 1 kHz (a crack can remove at most about the site’s own impedance); at 30 kΩ, a crack of 0.477 tip areas does, and then 1 kHz reads exactly as on day one while 10 Hz has fallen by 22% [ours].
+
+The experiment
+
+[ours; simulated; every value a choice] 2,000 wire electrodes, each with its own site size (spread 0.3 on a log scale), CPE exponent between 0.8 and 0.9, spreading resistance 5–20 kΩ and insulation capacitance 0.1–0.3 nF. Every electrode is encapsulated, rising over the first weeks to a peak of median 100 kΩ (spread 0.6 on a log scale) between days 7 and 31 and settling to 30–70% of it, as the sources describe in words. Half of the electrodes crack at a day between 14 and 180, and the crack grows to a median of 0.5 tip areas within 10 to 60 days. Every site roughens by up to × 1.8 over 30 to 200 days. Impedance is measured at 13 frequencies from 10 Hz to 10 kHz on day 1 and on the check day, with 3% scatter. The question on days 30, 60, 90, 120 and 180: does this electrode have a crack of at least 0.1 tip areas? Electrodes with a smaller crack are left out of the scoring.
+
+The readings, each with one threshold chosen on other simulated electrodes (seed 3700 + run) and scored on these (seed 3750 + run), ten runs: the 1 kHz watch (1 kHz below its day-one value, the habit the sources describe); the 1 kHz fall from its own highest value so far; the change of phase at 1 kHz; 10 Hz below day one; 10 kHz below day one; two readings together (10 Hz or the 1 kHz fall, two thresholds; and a logistic rule on the two); and all 13 frequencies, magnitude and phase, in a logistic rule with its ridge searched. The calendar (one date per check day) and never failed score .500 by construction: printed as checks, not results. The limit adds the hidden roughening to the logistic rule: it reads the simulation, so it is printed and never ranked. Success lines were written down before the runs.
+
+all frequencies (logistic)
+10 Hz below day one
+10 Hz or 1 kHz fall from peak (under the 10 Hz squares)
+1 kHz below day one
+calendar (a check: .500)
+
+Balanced accuracy: the mean of the share of cracked electrodes called cracked and the share of intact ones called intact; a coin scores .500. Bars: 95 % t intervals over the ten runs [ours; simulated].
+
+Has the insulation cracked? Balanced accuracy, mean ± 95% t half-width over ten simulated runs of 2,000 electrodes [ours]
+
+reading
+1 kHz below day one
+day 30
+.556 ± .024
+day 60
+.575 ± .017
+day 90
+.598 ± .009
+day 120
+.610 ± .007
+day 180
+.619 ± .007
+reading
+1 kHz fall from its own peak
+day 30
+.511 ± .008
+day 60
+.698 ± .012
+day 90
+.704 ± .010
+day 120
+.697 ± .007
+day 180
+.693 ± .007
+reading
+phase change at 1 kHz
+day 30
+.601 ± .026
+day 60
+.626 ± .011
+day 90
+.641 ± .008
+day 120
+.652 ± .008
+day 180
+.663 ± .005
+reading
+10 Hz below day one
+day 30
+.750 ± .030
+day 60
+.748 ± .011
+day 90
+.740 ± .007
+day 120
+.739 ± .008
+day 180
+.730 ± .007
+reading
+10 kHz below day one
+day 30
+.482 ± .015
+day 60
+.508 ± .010
+day 90
+.511 ± .010
+day 120
+.516 ± .006
+day 180
+.521 ± .005
+reading
+10 Hz or 1 kHz fall
+day 30
+.748 ± .029
+day 60
+.747 ± .013
+day 90
+.743 ± .006
+day 120
+.735 ± .005
+day 180
+.732 ± .006
+reading
+the two, logistic
+day 30
+.745 ± .030
+day 60
+.763 ± .014
+day 90
+.761 ± .008
+day 120
+.758 ± .007
+day 180
+.747 ± .006
+reading
+all frequencies, logistic
+day 30
+.834 ± .023
+day 60
+.866 ± .009
+day 90
+.879 ± .008
+day 120
+.886 ± .003
+day 180
+.886 ± .005
+reading
+calendar and never failed (checks)
+day 30
+.500
+day 60
+.500
+day 90
+.500
+day 120
+.500
+day 180
+.500
+reading
+limit: with the hidden roughening
+day 30
+.954 ± .015
+day 60
+.972 ± .004
+day 90
+.977 ± .003
+day 120
+.977 ± .004
+day 180
+.975 ± .004
+reading
+cracked / intact electrodes scored
+day 30
+453 / 18984
+day 60
+2127 / 17232
+day 90
+3874 / 15478
+day 120
+5639 / 13654
+day 180
+9268 / 10023
+
+The lines written beforehand, all at the default setting:
+
+Passed: 10 Hz beats the 1 kHz watch by at least .080 on every day, interval above 0 (day 30 +.194 ± .024, day 60 +.172 ± .024, day 90 +.143 ± .010, day 120 +.129 ± .006, day 180 +.111 ± .007).
+Passed: all frequencies beat the best single reading, which is 10 Hz on every day, by at least .050 (+.084 ± .030 on day 30 to +.156 ± .006 on day 180).
+Passed: without roughening, 10 Hz improves by at least .100 on every day (.101 to .211): roughening is what holds it back. This is the control for that reason; with roughening off 10 Hz reaches .851 to .941.
+Passed: the 1 kHz watch stays at or below .700 on every day (.556 to .619).
+Passed: measuring only up to 2 kHz, as Sankar’s instrument did in the one-rat study, changes the all-frequency rule by +.003 to +.008.
+Failed, as expected: two readings did not come within .030 of all frequencies on day 180 (all frequencies ahead by .138). The “either” rule mostly set its 1 kHz threshold at the very top, that is, it chose to ignore the 1 kHz reading and became 10 Hz alone.
+
+So in this simulation the 1 kHz habit barely tells a crack, because encapsulation pushes the same number up that a crack pulls down; 10 Hz tells it better, because there a crack adds metal area and encapsulation adds little; roughening is the remaining confusion, since it also adds area; and all frequencies together read the shape of the curve and do best. The limit shows what would remain if roughening could be seen separately: .954 to .977. That best rule has a cost: it learned from electrodes whose cracks were known, which in practice means electrodes taken out and inspected, as Sankar and colleagues did with a microscope (in one rat).
+
+The same comparison when one choice changes: balanced accuracy on day 30 and day 180 (mean over ten runs) [ours]
+
+setting
+as described
+1 kHz watch, day 30
+.556
+1 kHz watch, day 180
+.619
+10 Hz, day 30
+.750
+10 Hz, day 180
+.730
+all frequencies, day 30
+.834
+all frequencies, day 180
+.886
+setting
+no roughening
+1 kHz watch, day 30
+.558
+1 kHz watch, day 180
+.682
+10 Hz, day 30
+.851
+10 Hz, day 180
+.941
+all frequencies, day 30
+.971
+all frequencies, day 180
+.993
+setting
+measured only up to 2 kHz
+1 kHz watch, day 30
+.551
+1 kHz watch, day 180
+.627
+10 Hz, day 30
+.750
+10 Hz, day 180
+.730
+all frequencies, day 30
+.837
+all frequencies, day 180
+.889
+setting
+scatter 1 %
+1 kHz watch, day 30
+.548
+1 kHz watch, day 180
+.618
+10 Hz, day 30
+.798
+10 Hz, day 180
+.737
+all frequencies, day 30
+.944
+all frequencies, day 180
+.963
+setting
+scatter 10 %
+1 kHz watch, day 30
+.549
+1 kHz watch, day 180
+.599
+10 Hz, day 30
+.646
+10 Hz, day 180
+.690
+all frequencies, day 30
+.736
+all frequencies, day 180
+.791
+setting
+cracks smaller (median 0.2)
+1 kHz watch, day 30
+.529
+1 kHz watch, day 180
+.570
+10 Hz, day 30
+.702
+10 Hz, day 180
+.630
+all frequencies, day 30
+.747
+all frequencies, day 180
+.807
+setting
+cracks larger (median 1.0)
+1 kHz watch, day 30
+.575
+1 kHz watch, day 180
+.668
+10 Hz, day 30
+.795
+10 Hz, day 180
+.837
+all frequencies, day 30
+.869
+all frequencies, day 180
+.939
+setting
+encapsulation 30 kΩ
+1 kHz watch, day 30
+.641
+1 kHz watch, day 180
+.715
+10 Hz, day 30
+.757
+10 Hz, day 180
+.728
+all frequencies, day 30
+.840
+all frequencies, day 180
+.894
+setting
+encapsulation 300 kΩ
+1 kHz watch, day 30
+.530
+1 kHz watch, day 180
+.594
+10 Hz, day 30
+.724
+10 Hz, day 180
+.728
+all frequencies, day 30
+.797
+all frequencies, day 180
+.863
+setting
+a quarter of electrodes crack
+1 kHz watch, day 30
+.543
+1 kHz watch, day 180
+.616
+10 Hz, day 30
+.744
+10 Hz, day 180
+.733
+all frequencies, day 30
+.823
+all frequencies, day 180
+.885
+setting
+three quarters crack
+1 kHz watch, day 30
+.557
+1 kHz watch, day 180
+.621
+10 Hz, day 30
+.753
+10 Hz, day 180
+.728
+all frequencies, day 30
+.845
+all frequencies, day 180
+.884
+setting
+failed from 0.05 tip areas
+1 kHz watch, day 30
+.535
+1 kHz watch, day 180
+.614
+10 Hz, day 30
+.692
+10 Hz, day 180
+.720
+all frequencies, day 30
+.761
+all frequencies, day 180
+.874
+setting
+failed from 0.2 tip areas
+1 kHz watch, day 30
+.578
+1 kHz watch, day 180
+.632
+10 Hz, day 30
+.835
+10 Hz, day 180
+.761
+all frequencies, day 30
+.885
+all frequencies, day 180
+.927
+setting
+25 frequencies instead of 13
+1 kHz watch, day 30
+.543
+1 kHz watch, day 180
+.618
+10 Hz, day 30
+.765
+10 Hz, day 180
+.731
+all frequencies, day 30
+.856
+all frequencies, day 180
+.907
+
+Where the description stops. With small encapsulation (30 kΩ) the 1 kHz watch reaches .715 on day 180, and with large cracks (median 1.0 tip areas) .668: the habit works better when one failure dominates. At 10% scatter every reading falls. Counting a crack as failure from 0.2 tip areas instead of 0.1 raises every reading on day 30; from 0.05, lowers it. Twenty-five frequencies instead of 13 change the one-number readings little and raise the all-frequency rule by up to .021: the frequency grid does not move a conclusion. The logistic rules’ ridge sometimes chose an end of its list, so their scores are “as searched” and could only be higher. A fit of the true circuit form to each spectrum was not tried: it would know the form, which makes it closer to the limit than to a rival. Nothing here is a statement about a real electrode; it shows which frequencies can see which failure, under a circuit whose form is partly a choice.
+
+day one
+now
+Encapsulation
+none
+100 kΩ
+300 kΩ
+Crack (tip areas)
+none
+0.1
+0.5
+1.0
+Site roughening
+none
+× 1.4
+× 1.8
+
+At 10 Hz: 4790 kΩ, −51 % against day one. At 1 kHz: 445 kΩ, +103 %. There is a crack; the 1 kHz value is not below its day-one value, so the 1 kHz habit would miss it here.
+
+Try a crack of 0.5 with 100 kΩ encapsulation and no roughening: 1 kHz rises above day one while 10 Hz falls, so the 1 kHz habit misses the crack. Then add roughening without a crack: 10 Hz falls although nothing cracked. The program that made the lab’s spectra uses 10⁻¹² Ω for “no encapsulation”, so that the cell layer, set at twice Ren, is never zero.
+
+One more caution belongs to Neural Device Packaging, Reliability and Design Verification (planned): how long an insulation lasts is often estimated by testing it hot. The rule that life doubles for every 10 °C predicted a four-fold difference between 37 °C and 57 °C; polyimide-coated test structures in Ringer’s solution lasted a median 363 and 138 days, a 2.63-fold difference [source: Guljakow and Lang 2023, Table 1; 16 and 23 samples]. The rule would have overestimated life at body temperature. In the mudflat: the weed, the cracked varnish and the frayed foot all change the sound of a tap, and only listening to several pitches tells them apart.
+
+7. What changes for the engineer
+
+Four decisions, the number that answers each, the simple rival, and where our description stops
+
+decision
+compare materials and shapes
+compute or read
+bending stiffness Y Js and tip stiffness (rank correlation .990 with our model’s slip)
+simple rival
+the modulus rule (.659; the line “at most .600” failed), the area rule (.194)
+where it stops
+a correlation across ten devices in nine studies; size and stiffness travel together
+decision
+choose length and tether
+compute or read
+bending length (4Y Js/kw)1/4 at both reported brain moduli; untethered probes ride along
+simple rival
+the tip stiffness gives nearly the same order
+where it stops
+bed factor and quasi-static motion untested; brain modulus uncertain 100 to 1,200-fold
+decision
+plan the insertion
+compute or read
+Pcr/ktip = π²ℓs/(3Ke²): 13.4 mm for a 2 mm shank, clamped-pinned
+simple rival
+a softer material changes nothing here
+where it stops
+penetration forces reported only for rat cortex and probes of 50 µm and more
+decision
+watch the device for months
+compute or read
+all frequencies (.834 to .886); 10 Hz alone (.730 to .750)
+simple rival
+the 1 kHz watch (.556 to .619); two readings, .138 behind all frequencies on day 180 (a line that failed); calendar .500
+where it stops
+our simulation; labels need electrodes inspected after removal; roughening confuses 10 Hz
+Run it yourself
+
+Everything runs on one processor thread with NumPy and SciPy. The mechanics, exactly, in about a second:
+
+python
+bend.py
+Copy
+Download
+text
+bend.stdout.txt
+Copy
+Download
+
+The simulated electrodes, one setting per call (about 25 s for ten runs), and the lab’s spectra:
+
+python
+readings.py
+Copy
+Download
+text
+lab.stdout.txt
+Copy
+Download
+
+Every readings table and the success lines; the final runs took 5.8 processor minutes in all. With the pilots, the exact programs, the practice runs and the checking runs, this lesson used about 10.3 processor minutes of the 10 agreed: the 8-minute mark at which we had promised to stop and ask was passed without asking, and two reruns after a correction, approved beforehand, took it past 10.
+
+python
+judge.py
+Copy
+Download
+text
+judge.stdout.txt
+Copy
+Download
+Practice
+
+Tasks 1 to 4 need paper only. Task 5 needs the programs.
+
+1. A shank of another polymer
+
+A shank of a polymer with Y = 4 GPa (a value given for this task only), 10 µm thick and 60 µm wide, is 3 mm long. Find its bending length in tissue with kw = 1 kPa, its tip stiffness, and its buckling load held clamped-pinned and clamped-free. Could it enter rat cortex at about 1 mN without help?
+
+Hint
+
+Find Js first; then every other number is one formula of sections 3 to 5. Check the buckling loads with the ratio Pcr/ktip.
+
+Solution
+
+Js = 60 × 10⁻⁶ × (10 × 10⁻⁶)³/12 = 5.0 × 10⁻²¹ m⁴, so Y Js = 2.0 × 10⁻¹¹ N m². Bending length (4 × 2.0 × 10⁻¹¹/1000)1/4 = (8.0 × 10⁻¹⁴)1/4 = 0.53 mm, so the shank is about 5.6 bending lengths long. Tip stiffness 3 × 2.0 × 10⁻¹¹/(3 × 10⁻³)³ = 2.2 × 10⁻³ N/m. Buckling clamped-pinned: π² × 2.0 × 10⁻¹¹/(0.7 × 3 × 10⁻³)² = 4.5 × 10⁻⁵ N = 0.045 mN; clamped-free: π² × 2.0 × 10⁻¹¹/(6 × 10⁻³)² = 0.0055 mN. Check: the ratio π² × 3 mm/(3 × 0.49) = 20.1 mm times 2.2 × 10⁻³ N/m gives 0.045 mN. Both are far below 1 mN: on the reported forces, which were measured with larger probes, it could not enter on its own.
+
+2. A trade-off matrix
+
+Two hypothetical materials. A: modulus 3 GPa (measured, datasheet), water uptake 0.5% (measured), a 90-day soak at 57 °C with no failure (measured, 6 samples), “biocompatible” (manufacturer’s statement). B: modulus 50 MPa (measured), water uptake 4% (measured), no soak test, “used in implants” (a news article). Make a matrix with rows electrical, mechanical, biological and durability, and columns measured, computed from a measurement, and assumed. What evidence is missing before either could be compared for a probe meant to last a year?
+
+Hint
+
+Mechanics needs a shape before a modulus says anything; durability needs the mechanism and the temperature rule, not only one soak.
+
+Solution
+
+Mechanical: the moduli are measured, but no shape is given, so neither tip stiffness nor buckling load can be computed; B’s low modulus would need a large thickness to be insertable, and section 5 says the material does not change the trade itself. Electrical: nothing is given for either (insulation resistance, capacitance per area, behaviour when wet); water uptake is measured, and its electrical effect is assumed. Biological: both rows are assumed; a statement and a news article are not measurements, and the tissue result depends on shape, tethering and insertion as much as on material. Durability: A has one soak at one temperature with six samples and no failures, which bounds nothing at 37 °C without an acceleration rule, and the doubling rule overestimated life in the one study read here; B has nothing. Missing: a shape and the resulting tip stiffness and buckling load; electrical properties wet; soak tests at more than one temperature with failures observed; a tissue comparison in which only the material changes, with the animal as the unit.
+
+3. A fictional headline
+
+“Flexible probe halves scarring.” The study behind this invented headline used 3 rats with one flexible and one stiff probe each; the flexible probe was also thinner and was not fixed to the skull, and it was inserted with a stiff carrier. Twelve sections per probe were analysed as 36 samples per group. Which variables are confounded with flexibility? What is the independent sample? What design would separate the variables?
+
+Hint
+
+List everything that differs between the two probes, then ask what was assigned to what.
+
+Solution
+
+Flexibility travels with thickness (tip stiffness falls with its cube, and size alone changed the reaction in the rat study of section 4), with tethering (tethered implants reacted more in that study), and with the carrier, which made its own hole. Each probe type was assigned to a rat side, and sections of one probe share everything that probe and rat bring, so the independent sample is the rat (3 per group), or at most the probe, not the 36 sections. To separate: probes of equal size and equal tip stiffness in two materials; then two tip stiffnesses in one material at equal size; tethering the same for both; the same insertion method for both; several animals per group, with the animal as the unit and the measurement planned beforehand.
+
+4. A history of one electrode
+
+One simulated electrode, made with the circuit of section 6: on day 1 it reads 9,790 kΩ at 10 Hz, 219 kΩ at 1 kHz and 32.0 kΩ at 10 kHz; on day 120 it reads 6,920 kΩ, 228 kΩ and 70.6 kΩ. What does the 1 kHz watch say? Which failures are consistent with the three readings together? What would separate a crack from roughening?
+
+Hint
+
+Take the three frequencies one at a time and ask which element dominates at each.
+
+Solution
+
+At 1 kHz the value has hardly moved (+4%), so the 1 kHz watch calls the electrode intact. At 10 kHz it has more than doubled (× 2.21): series resistance has grown, which is encapsulation. At 10 Hz it has fallen by 29%: metal area has grown, which is a crack, roughening, or both. So at least encapsulation plus added area; the 1 kHz value is the two cancelling. (We made it with encapsulation of 40 kΩ and a crack of 0.7 tip areas, no roughening.) The three numbers cannot separate a crack from roughening: both add area. The shape between 10 Hz and 1 kHz can help, because a crack’s area sits behind its own spreading resistance; in the simulation, a rule trained on all frequencies did better than 10 Hz alone. Inspecting the electrode after removal would settle it.
+
+5. More scatter
+
+Add a setting with 5% measurement scatter to readings.py (between the 3% default and the 10% of the sweep), run it for runs 1 to 10, and report the 1 kHz watch, 10 Hz and the all-frequency rule on days 30 and 180. Before running, predict which of the three loses most.
+
+Hint
+
+Look at the sweep table’s 1% and 10% rows: which reading moved most between them?
+
+Solution
+
+Prediction from the sweep table: the all-frequency rule loses most, because it reads small differences in the curve’s shape, which scatter hides; the 1 kHz watch hardly moves, because it carries little to begin with. We ran it: on day 30 the 1 kHz watch .553, 10 Hz .722 and all frequencies .793; on day 180 .612, .721 and .844. Against the default (3%) the all-frequency rule fell most, by about .04 on both days, and still came first.
+
+Further learning
+Weltman, Yoo and Meng (2016), Flexible, penetrating brain probes enabled by advances in polymer microfabrication. A long review of soft probes, their insertion and their moduli.
+Stiller and colleagues (2018), A meta-analysis of intracortical device stiffness and its correlation with histological outcomes. The ten devices of section 3, with the studies they come from.
+Campbell and Wu (2018), Chronically implanted intracranial electrodes: tissue reaction and electrical changes. The tissue’s side, week by week, with the electrical changes.
+Not read by us, because the copy we found was not available: Muthuswamy and colleagues (2003), a conference paper on probes that move to follow the brain, cited by the review for the motion figures.
+Technical references
+
+Read on 27 December 2026. Table values (Stiller et al. Tables 1 and 2; Guljakow and Lang Table 1) were checked on the page image.
+
+Stiller, Black, Kung and colleagues (2018), A meta-analysis of intracortical device stiffness and its correlation with histological outcomes, Micromachines 9:443.
+Weltman, Yoo and Meng (2016), Flexible, penetrating brain probes enabled by advances in polymer microfabrication, Micromachines 7:180. Brain moduli, motion, penetration forces, the buckling formula, insertion aids.
+Barrese and colleagues (2013), Failure mode analysis of silicon-based intracortical microelectrode arrays in non-human primates, Journal of Neural Engineering 10:066014. Abstract.
+Sankar, Patrick, Dieme and colleagues (2014), Electrode impedance analysis of chronic tungsten microwire neural implants: understanding abiotic vs. biotic contributions, Frontiers in Neuroengineering 7:13.
+Thelin and colleagues (2011), Implant size and fixation mode strongly influence tissue reactions in the CNS, PLoS ONE 6:e16267.
+Sohal and colleagues (2016), Mechanical flexibility reduces the foreign body response to long-term implanted microelectrodes in rabbit cortex, PLoS ONE 11:e0165606.
+Campbell and Wu (2018), Chronically implanted intracranial electrodes: tissue reaction and electrical changes, Micromachines 9:430.
+Guljakow and Lang (2023), Analysis of the lifetime of neural implants using in vitro test structures, Sensors 23:6263.
+Readiness and next study
+
+You can now tell a material’s modulus from a part’s stiffness and compute the tip stiffness, bending length and buckling load of a shank; say why the tip stiffness, a simple number, ranks shanks almost as our full model does (.990) while the modulus ranks them much worse (.659); say why an untethered probe rides with the brain and why the tether always slips; show that the ratio of buckling load to tip stiffness contains no material, and what that means for soft probes; place a probe’s failures in tissue, materials, mechanics and connectors; and say which impedance reading tells a crack in our simulation: the 1 kHz watch barely (.556 to .619), 10 Hz better (.730 to .750), all frequencies best (.834 to .886) at the price of inspected electrodes. Of the lines written beforehand, five passed and two failed: the modulus rule scored .659, above the .600 we had set as its ceiling, and two readings did not come close to all frequencies (.138 behind on day 180).
+
+In one line: compare probes by bending stiffness, design the insertion with the probe, and watch the whole spectrum, not one frequency.
+
+Lessons that continue from here: Biopotential Amplifiers, Analog Front Ends and ADC Design for what the impedance does to the signal chain; Neural Device Packaging, Reliability and Design Verification (planned) for insulation and testing; Intracranial Recording: ECoG, Depth Electrodes and High-Density Probes (planned) for the probes themselves; Neural Tissue Engineering, Organoids and Biohybrid Interfaces (planned) for engineered tissue at the interface; and Neural Development, Injury and Repair as Engineering Constraints for what injured tissue does.

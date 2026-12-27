@@ -1,0 +1,79 @@
+ok    judge.py reprints judge.stdout.txt byte for byte
+ok    judge.py rewrites the results module byte for byte
+ok    connectome_sim.py reproduces world 3501 (base) exactly
+ok    lab 2 means equal world 3501 of runs.json
+ok    lab 2 per-stimulation correlations average to the run (rounding only)
+ok    JavaScript circuit equals hub_circuit.py on 21 points
+ok    page body prints bare map, base = .471
+ok    page body prints walks, base = .389
+ok    page body prints one hop, base = .367
+ok    page body prints map + rates, base = .626
+ok    page body prints half rates, base = .472
+ok    page body prints shuffled, base = .128
+ok    page body prints look-up, base = .634
+ok    page body prints blend, base = .736
+ok    page body prints look-up rise = .844
+ok    page body prints map + rates rise = .776
+ok    page body prints train5 look-up = .701
+ok    page body prints modular0 look-up = .507
+ok    page body prints spread0 gap bare = .699
+ok    page body prints state03 limit = .242
+ok    page body prints state03 re-measured = .785
+ok    page body prints state03 one hop = .339
+ok    page body prints realistic drop = .029
+ok    page body prints heavy map + rates = .489
+ok    line A1 printed as held
+ok    line A2 printed as failed
+ok    line A3 printed as held
+ok    line A4 printed as held
+ok    line A5 printed as held
+ok    line A6 printed as failed
+ok    line B1 printed as held
+ok    line C1 printed as held
+ok    line C2 printed as held
+ok    line D1 printed as held
+ok    section 7 box: 0.271 and 0.987 as computed
+ok    source figure “127,978” on the page
+ok    source figure “53 million” on the page
+ok    source figure “∼130 million” on the page
+ok    source figure “0.72” on the page
+ok    source figure “0.77” on the page
+ok    source figure “between 92% and 96%” on the page
+ok    source figure “87%” on the page
+ok    source figure “94%” on the page
+ok    source figure “185 neurons” on the page
+ok    source figure “12%” on the page
+ok    source figure “1.5%” on the page
+ok    source figure “57,216” on the page
+ok    source figure “16,087” on the page
+ok    source figure “133.7 million” on the page
+ok    source figure “149.8 M” on the page
+ok    source figure “104 cells” on the page
+ok    source figure “75,909” on the page
+ok    source figure “601 neurons” on the page
+ok    source figure “86 billion” on the page
+ok    source figure “3,000 neurons” on the page
+ok    source figure “302” on the page
+ok    source figure “385” on the page
+ok    source figure “91%” on the page
+ok    source figure “164” on the page
+ok    source figure “84%” on the page
+ok    source figure “734” on the page
+ok    source figure “31 cell types” on the page
+ok    source figure “127,400” on the page
+ok    the practice section was found, so the leak checks below look at the body only
+ok    practice answer “0.655” not in the body before the practice section
+ok    practice answer “.655” not in the body before the practice section
+ok    practice answer “0.3932” not in the body before the practice section
+ok    practice answer “0.2621” not in the body before the practice section
+ok    practice answer “by about 0.05” not in the body before the practice section
+ok    practice answer “about 0.02 higher” not in the body before the practice section
+ok    practice answer “8 of the 10 worlds” not in the body before the practice section
+ok    practice number 0.655 is no lab 2 state
+ok    practice number 0.655 is no median the labs or tables can show
+ok    the practice script and its output are linked only from the practice section
+ok    practice 3 solution (8 of the 10 worlds, about 0.05) agrees with practice_mixed.stdout.txt
+ok    practice answer “0.655” not in drawing labels
+ok    practice answer “.655” not in drawing labels
+
+0 failures

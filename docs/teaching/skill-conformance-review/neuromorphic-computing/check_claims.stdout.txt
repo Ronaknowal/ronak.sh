@@ -1,0 +1,120 @@
+PASS snnlib.py equals the SNN lesson's copy
+PASS rivals.py equals the SNN lesson's copy
+PASS page shows mean of float: 0.912
+PASS page shows mean of chip B_V 6|8: 0.913
+PASS page shows mean of chip B_V 6|3: 0.823
+PASS page shows mean of chip B_V 0|3: 0.618
+PASS page shows mean of B_V 0, decay toward zero|3: 0.571
+PASS page shows mean of clipped|4: 0.884
+PASS page shows mean of clipped|3: 0.864
+PASS page shows mean of clipped|2: 0.793
+PASS page shows mean of fine-tuned|4: 0.898
+PASS page shows mean of fine-tuned|3: 0.842
+PASS page shows mean of table|8: 0.937
+PASS page shows mean of table|2: 0.936
+PASS page shows mean of best chip|4: 0.900
+PASS page shows mean of best chip|3: 0.882
+PASS page shows mean of on nearest|8: 0.907
+PASS page shows mean of on stochastic|8: 0.907
+PASS page shows mean of on nearest|4: 0.857
+PASS page shows mean of on stochastic|4: 0.863
+PASS page shows mean of on offchip|8: 0.917
+PASS page shows mean of on offchip|4: 0.913
+PASS page shows mean of on offchip|3: 0.895
+PASS page shows mean of onchip float: 0.909
+PASS page shows mean of on nearest|3: 0.791
+PASS page shows mean of on stochastic|3: 0.756
+PASS page shows mean of on nearest at stochastic's rate|8: 0.526
+PASS page shows difference L1: +0.001 (95 % t interval -0.001 to +0.002)
+PASS page shows difference L2: +0.205 (95 % t interval +0.145 to +0.265)
+PASS page shows difference L3: +0.075 (95 % t interval +0.050 to +0.100)
+PASS page shows difference L4: -0.004 (95 % t interval -0.025 to +0.017)
+PASS page shows difference L6: +0.019 (95 % t interval +0.005 to +0.033)
+PASS page shows difference L8: -0.381 (95 % t interval -0.412 to -0.349)
+PASS page shows difference L9: -0.000 (95 % t interval -0.006 to +0.006)
+PASS page shows difference L10: +0.006 (95 % t interval -0.028 to +0.039)
+PASS page shows difference L11: -0.008 (95 % t interval -0.011 to -0.005)
+PASS page shows difference L2 at 4: +0.027 (95 % t interval +0.002 to +0.053)
+PASS page shows difference L5' 8: +0.024 (95 % t interval +0.019 to +0.028)
+PASS page shows difference L5' 3: +0.055 (95 % t interval +0.041 to +0.068)
+PASS page shows difference table 2 vs chip 8: +0.024 (95 % t interval +0.018 to +0.029)
+PASS page shows difference offchip - nearest 8: +0.010 (95 % t interval +0.006 to +0.015)
+PASS page shows difference offchip - stochastic 8: +0.010 (95 % t interval +0.005 to +0.015)
+PASS page shows difference offchip - nearest 4: +0.056 (95 % t interval +0.025 to +0.087)
+PASS page shows difference offchip - stochastic 4: +0.050 (95 % t interval +0.032 to +0.068)
+PASS page shows toward-zero loss at 5 bits: 0.075
+PASS page shows toward-zero loss at 4 bits: 0.141
+PASS page shows twin ahead at 6 bits: 0.0075
+PASS page shows on-chip float below off-chip: 0.0078
+PASS page shows 3-bit chip range low: 0.615
+PASS page shows 3-bit chip range high: 0.914
+PASS page shows L7 count: in 9 of 10 worlds
+PASS page shows line L1 as judged in the body: L1, passed
+PASS page shows line L2 as judged in the body: L2, passed
+PASS page shows line L3 as judged in the body: L3, passed
+PASS page shows line L4 as judged in the body: L4, passed
+PASS page shows line L6 as judged in the body: L6, passed
+PASS page shows line L7 as judged in the body: L7, passed
+PASS page shows line L8 as judged in the body: L8, passed
+PASS page shows line L9 as judged in the body: L9, passed
+PASS page shows line L10 as judged in the body: L10, passed
+PASS page shows line L11 as judged in the body: L11, which allowed a loss of at most 0.01, passed
+PASS page shows line L0 as judged: (line L0, passed)
+PASS page shows lines L5 and L5' as judged: (lines L5 and L5′, passed)
+PASS practice answer 10.24 absent from the body
+PASS practice answer 7 million absent from the body
+PASS practice answer 50 million absent from the body
+PASS practice answer 0.504 absent from the body
+PASS practice answer √(100 absent from the body
+PASS practice answer 17.3 absent from the body
+PASS L5' passed at every width
+PASS page shows operations per trial: 1074 synaptic operations
+PASS page shows their energy: 9.06 nJ
+PASS page shows leakage per trial: 2.73 µJ
+PASS page shows operations' share: 0.3 %
+PASS page shows accelerated time: 28.6 µs
+PASS page shows accelerated total: 13.7 nJ
+PASS page shows crossover: 0.44
+PASS page shows dense 32-bit: 760 nJ
+PASS page shows dense 8-bit: 589 nJ
+PASS page shows event 32-bit: 32.0 nJ
+PASS page shows updates: 78.5 nJ
+PASS page shows checks: 0.16 nJ
+PASS page shows CPU/Loihi dynamic: 23.1
+PASS page shows CPU/Loihi running: 42.3
+PASS page shows CPU/Loihi real time: 313
+PASS page shows Movidius/Loihi real time: 6.3
+PASS page shows ODIN busy power: 476.9 µW
+PASS page shows ODIN busy pJ: 12.72 pJ
+PASS page shows ODIN slow pJ: 53.99 pJ
+PASS ODIN model matches the paper's 477 µW and 12.7 pJ
+PASS ODIN model matches the paper's 35 µW and 54 pJ
+PASS Table 1 dynamic energy of GPU recomputes to its printed value
+PASS Table 1 dynamic energy of CPU recomputes to its printed value
+PASS Table 1 dynamic energy of Jetson recomputes to its printed value
+PASS Table 1 dynamic energy of Movidius recomputes to its printed value
+PASS Table 1 dynamic energy of Loihi recomputes to its printed value
+PASS Lab A model equals energy.py at six points
+PASS Lab B crossover equals energy.py
+PASS Lab B layer of 16 x 32 matches the network's input layer under the table
+PASS L1 bound: every world within 0.01 (unrounded)
+PASS L4 bound: interval inside ±0.03 (unrounded)
+PASS L9 bound: interval inside ±0.02 (unrounded)
+PASS L11 bound: mean loss at most 0.01 (unrounded)
+PASS the page's 'three hundred times' leakage over operations
+PASS page shows practice 4 base: rounded networks average 0.913
+PASS page shows practice 4 loss at 0.05: 0.004
+PASS page shows practice 4 count at 0.05: 1 of 50
+PASS page shows practice 4 loss at 0.1: 0.015
+PASS page shows practice 4 count at 0.1: 11 of 50
+PASS page shows practice 4 loss at 0.2: 0.049
+PASS page shows practice 4 count at 0.2: 47 of 50
+PASS page shows practice 4 loss at 0.4: 0.144
+PASS page shows practice 4 count at 0.4: all 50
+PASS off-chip beat both rounded on-chip arms at 8 bits, settled
+PASS 'about 1 point' matches the off-chip margins at 8 bits
+PASS five rounded on-chip arms and the float arm at a largest-weight list end
+PASS page shows largest weight qualified: largest weight as searched
+PASS page shows 3-bit rate qualified: fine-tuning's 3-bit rate as searched
+PASS the shipped practice program's output equals the page's source
+failures: 0

@@ -1,0 +1,4 @@
+bits 4: rounded after training 0.9025  fine-tuned 600 steps lr 0.003: 0.8965
+bits 3: rounded after training 0.8375  fine-tuned 600 steps lr 0.003: 0.8810
+bits 2: rounded after training 0.4945  fine-tuned 600 steps lr 0.003: 0.4945
+cpu_s 31.28125

@@ -1,0 +1,2 @@
+one threshold on (u1 + u2)/sqrt 2: {'accuracy': 0.6252, 'threshold': -0.67, 'rule': 'class 1 above t', 'draws': 2000000, 'class_share': 0.499613}
+path from the origin ends at W_in 1.2602, W_out 0.7935; product 1.0000; 2 B_fb W_out - W_in^2 drifted by at most 9.45e-04 (Euler step 0.001)

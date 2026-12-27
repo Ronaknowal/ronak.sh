@@ -1,0 +1,9 @@
+storage rule at tau_p = 3 t_w: 1.9773; crosses 2 at tau_p/t_w = 3.076
+storage   porous 1.000 to 79.788; flat 1.000000 to 1.000000
+c_e_1k    porous 0.126 to 3.117; flat 0.133879 to 0.803757
+imag_1k   porous 0.450 to 4.859; flat 1.000000 to 1.000000
+naive     porous 1.000 to 1.742; flat 1.000000 to 1.000000
+matched   porous 1.000 to 1.163; flat 1.000000 to 1.000000
+measured  porous 1.000 to 1.932; flat 1.000000 to 1.000000
+measured rule largest 1.932 at t_w = 20 us, tau_p = 10 ms
+matched reading worst 1.163 at tau_p/t_w = 1.58

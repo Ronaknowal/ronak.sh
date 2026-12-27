@@ -1,0 +1,81 @@
+snapshot test acc (with zero biases not exact) 0.6355
+free steps 2000 residual change after 10 more 0.0
+free 2000 nudge 2000 sym 0 beta 1.00 cos 0.9493 relerr 0.4907
+free 2000 nudge 2000 sym 0 beta 0.50 cos 0.9620 relerr 0.3421
+free 2000 nudge 2000 sym 0 beta 0.20 cos 0.9863 relerr 0.1884
+free 2000 nudge 2000 sym 0 beta 0.10 cos 0.9942 relerr 0.1172
+free 2000 nudge 2000 sym 0 beta 0.05 cos 0.9992 relerr 0.0601
+free 2000 nudge 2000 sym 0 beta 0.01 cos 1.0000 relerr 0.0127
+free 2000 nudge 2000 sym 1 beta 1.00 cos 0.4321 relerr 0.9073
+free 2000 nudge 2000 sym 1 beta 0.50 cos 0.9279 relerr 0.4970
+free 2000 nudge 2000 sym 1 beta 0.20 cos 0.9869 relerr 0.1663
+free 2000 nudge 2000 sym 1 beta 0.10 cos 0.9940 relerr 0.1092
+free 2000 nudge 2000 sym 1 beta 0.05 cos 0.9982 relerr 0.0613
+free 2000 nudge 2000 sym 1 beta 0.01 cos 1.0000 relerr 0.0022
+free 2000 nudge   10 sym 0 beta 1.00 cos 0.9502 relerr 0.4908
+free 2000 nudge   10 sym 0 beta 0.50 cos 0.9638 relerr 0.3411
+free 2000 nudge   10 sym 0 beta 0.20 cos 0.9851 relerr 0.2019
+free 2000 nudge   10 sym 0 beta 0.10 cos 0.9918 relerr 0.1443
+free 2000 nudge   10 sym 0 beta 0.05 cos 0.9957 relerr 0.1157
+free 2000 nudge   10 sym 0 beta 0.01 cos 0.9967 relerr 0.0920
+free 2000 nudge   10 sym 1 beta 1.00 cos 0.7542 relerr 0.7797
+free 2000 nudge   10 sym 1 beta 0.50 cos 0.9563 relerr 0.4436
+free 2000 nudge   10 sym 1 beta 0.20 cos 0.9877 relerr 0.1685
+free 2000 nudge   10 sym 1 beta 0.10 cos 0.9936 relerr 0.1178
+free 2000 nudge   10 sym 1 beta 0.05 cos 0.9971 relerr 0.0803
+free 2000 nudge   10 sym 1 beta 0.01 cos 0.9967 relerr 0.0873
+free steps 40 residual change after 10 more 0.0007656955877211741
+free   40 nudge 2000 sym 0 beta 1.00 cos 0.9493 relerr 0.4908
+free   40 nudge 2000 sym 0 beta 0.50 cos 0.9620 relerr 0.3422
+free   40 nudge 2000 sym 0 beta 0.20 cos 0.9863 relerr 0.1887
+free   40 nudge 2000 sym 0 beta 0.10 cos 0.9941 relerr 0.1177
+free   40 nudge 2000 sym 0 beta 0.05 cos 0.9992 relerr 0.0613
+free   40 nudge 2000 sym 0 beta 0.01 cos 0.9998 relerr 0.0229
+free   40 nudge 2000 sym 1 beta 1.00 cos 0.4321 relerr 0.9073
+free   40 nudge 2000 sym 1 beta 0.50 cos 0.9279 relerr 0.4970
+free   40 nudge 2000 sym 1 beta 0.20 cos 0.9869 relerr 0.1663
+free   40 nudge 2000 sym 1 beta 0.10 cos 0.9940 relerr 0.1092
+free   40 nudge 2000 sym 1 beta 0.05 cos 0.9982 relerr 0.0613
+free   40 nudge 2000 sym 1 beta 0.01 cos 1.0000 relerr 0.0022
+free   40 nudge   10 sym 0 beta 1.00 cos 0.9501 relerr 0.4909
+free   40 nudge   10 sym 0 beta 0.50 cos 0.9638 relerr 0.3412
+free   40 nudge   10 sym 0 beta 0.20 cos 0.9851 relerr 0.2021
+free   40 nudge   10 sym 0 beta 0.10 cos 0.9917 relerr 0.1449
+free   40 nudge   10 sym 0 beta 0.05 cos 0.9956 relerr 0.1171
+free   40 nudge   10 sym 0 beta 0.01 cos 0.9959 relerr 0.1002
+free   40 nudge   10 sym 1 beta 1.00 cos 0.7542 relerr 0.7797
+free   40 nudge   10 sym 1 beta 0.50 cos 0.9563 relerr 0.4436
+free   40 nudge   10 sym 1 beta 0.20 cos 0.9877 relerr 0.1685
+free   40 nudge   10 sym 1 beta 0.10 cos 0.9936 relerr 0.1177
+free   40 nudge   10 sym 1 beta 0.05 cos 0.9971 relerr 0.0804
+free   40 nudge   10 sym 1 beta 0.01 cos 0.9967 relerr 0.0874
+free steps 20 residual change after 10 more 0.010515988602998405
+free   20 nudge 2000 sym 0 beta 1.00 cos 0.9490 relerr 0.4903
+free   20 nudge 2000 sym 0 beta 0.50 cos 0.9616 relerr 0.3418
+free   20 nudge 2000 sym 0 beta 0.20 cos 0.9857 relerr 0.1893
+free   20 nudge 2000 sym 0 beta 0.10 cos 0.9932 relerr 0.1218
+free   20 nudge 2000 sym 0 beta 0.05 cos 0.9972 relerr 0.0789
+free   20 nudge 2000 sym 0 beta 0.01 cos 0.9678 relerr 0.2855
+free   20 nudge 2000 sym 1 beta 1.00 cos 0.4321 relerr 0.9073
+free   20 nudge 2000 sym 1 beta 0.50 cos 0.9279 relerr 0.4970
+free   20 nudge 2000 sym 1 beta 0.20 cos 0.9869 relerr 0.1663
+free   20 nudge 2000 sym 1 beta 0.10 cos 0.9940 relerr 0.1092
+free   20 nudge 2000 sym 1 beta 0.05 cos 0.9982 relerr 0.0613
+free   20 nudge 2000 sym 1 beta 0.01 cos 1.0000 relerr 0.0022
+free   20 nudge   10 sym 0 beta 1.00 cos 0.9498 relerr 0.4904
+free   20 nudge   10 sym 0 beta 0.50 cos 0.9634 relerr 0.3408
+free   20 nudge   10 sym 0 beta 0.20 cos 0.9844 relerr 0.2027
+free   20 nudge   10 sym 0 beta 0.10 cos 0.9905 relerr 0.1489
+free   20 nudge   10 sym 0 beta 0.05 cos 0.9928 relerr 0.1290
+free   20 nudge   10 sym 0 beta 0.01 cos 0.9677 relerr 0.2705
+free   20 nudge   10 sym 1 beta 1.00 cos 0.7542 relerr 0.7797
+free   20 nudge   10 sym 1 beta 0.50 cos 0.9563 relerr 0.4434
+free   20 nudge   10 sym 1 beta 0.20 cos 0.9877 relerr 0.1681
+free   20 nudge   10 sym 1 beta 0.10 cos 0.9937 relerr 0.1168
+free   20 nudge   10 sym 1 beta 0.05 cos 0.9971 relerr 0.0812
+free   20 nudge   10 sym 1 beta 0.01 cos 0.9966 relerr 0.0883
+fd -0.004222219307514763 exact -0.004222219308977263
+fd 0.0022264165289165305 exact 0.0022264165321006562
+fd 0.0007703616355936304 exact 0.0007703616363149947
+fd 0.0019265703088411355 exact 0.0019265703086416394
+fd 0.0024136227100290952 exact 0.0024136227083761436

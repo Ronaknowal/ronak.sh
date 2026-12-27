@@ -1,0 +1,100 @@
+===== residual
+correlation 0.5, gust SD 0.0, 3 bits: median RMSE raw 0.207, minus mean 0.194, clean-air weight 0.169, tuned residual 0.169 (w 0.50); raw needs 4 bits to match
+correlation 0.5, gust SD 0.0, 5 bits: median RMSE raw 0.060, minus mean 0.059, clean-air weight 0.051, tuned residual 0.051 (w 0.50); raw needs 6 bits to match
+correlation 0.5, gust SD 0.5, 3 bits: median RMSE raw 0.221, minus mean 0.216, clean-air weight 0.202, tuned residual 0.201 (w 0.38); raw needs 4 bits to match
+correlation 0.5, gust SD 0.5, 5 bits: median RMSE raw 0.070, minus mean 0.066, clean-air weight 0.061, tuned residual 0.061 (w 0.42); raw needs 6 bits to match
+correlation 0.5, gust SD 1.0, 3 bits: median RMSE raw 0.278, minus mean 0.273, clean-air weight 0.274, tuned residual 0.267 (w 0.28); raw needs 4 bits to match
+correlation 0.5, gust SD 1.0, 5 bits: median RMSE raw 0.122, minus mean 0.084, clean-air weight 0.085, tuned residual 0.083 (w 0.26); raw needs None bits to match
+correlation 0.5, gust SD 2.0, 3 bits: median RMSE raw 0.623, minus mean 0.435, clean-air weight 0.465, tuned residual 0.431 (w 0.10); raw needs 7 bits to match
+correlation 0.5, gust SD 2.0, 5 bits: median RMSE raw 0.456, minus mean 0.132, clean-air weight 0.144, tuned residual 0.131 (w 0.08); raw needs None bits to match
+correlation 0.95, gust SD 0.0, 3 bits: median RMSE raw 0.209, minus mean 0.195, clean-air weight 0.062, tuned residual 0.062 (w 0.96); raw needs 5 bits to match
+correlation 0.95, gust SD 0.0, 5 bits: median RMSE raw 0.058, minus mean 0.058, clean-air weight 0.019, tuned residual 0.019 (w 0.96); raw needs 8 bits to match
+correlation 0.95, gust SD 0.5, 3 bits: median RMSE raw 0.221, minus mean 0.218, clean-air weight 0.146, tuned residual 0.142 (w 0.76); raw needs 4 bits to match
+correlation 0.95, gust SD 0.5, 5 bits: median RMSE raw 0.069, minus mean 0.066, clean-air weight 0.045, tuned residual 0.043 (w 0.74); raw needs 6 bits to match
+correlation 0.95, gust SD 1.0, 3 bits: median RMSE raw 0.280, minus mean 0.274, clean-air weight 0.272, tuned residual 0.241 (w 0.48); raw needs 4 bits to match
+correlation 0.95, gust SD 1.0, 5 bits: median RMSE raw 0.123, minus mean 0.084, clean-air weight 0.084, tuned residual 0.074 (w 0.46); raw needs None bits to match
+correlation 0.95, gust SD 2.0, 3 bits: median RMSE raw 0.623, minus mean 0.435, clean-air weight 0.536, tuned residual 0.426 (w 0.20); raw needs 7 bits to match
+correlation 0.95, gust SD 2.0, 5 bits: median RMSE raw 0.454, minus mean 0.132, clean-air weight 0.165, tuned residual 0.130 (w 0.18); raw needs None bits to match
+processor time 120.0 s
+
+===== onecause
+reading variance 0.05: median RMSE over 20 seeds (hundreds of m): mode 0.457, mean 0.436, prior 1.005, invert 0.898, straightened 2.104
+  settled = grid mode (within 0.001) in 20000 of 20000; step bound used in 1992; half step changes the estimate by at most 1.87e-14; fixed step 0.005 ran away in 241 (median RMSE 0.850)
+reading variance 0.2: median RMSE over 20 seeds (hundreds of m): mode 0.662, mean 0.627, prior 1.005, invert 1.943, straightened 1.433
+  settled = grid mode (within 0.001) in 20000 of 20000; step bound used in 627; half step changes the estimate by at most 2.40e-14; fixed step 0.005 ran away in 78 (median RMSE 0.797)
+reading variance 1.0: median RMSE over 20 seeds (hundreds of m): mode 0.859, mean 0.822, prior 1.005, invert 3.477, straightened 0.902
+  settled = grid mode (within 0.001) in 20000 of 20000; step bound used in 180; half step changes the estimate by at most 3.55e-14; fixed step 0.005 ran away in 32 (median RMSE 0.902)
+example, reading 1.7778 (true 300 m), reading variance 0.05: mean 3.096, mode 3.036, sd 0.214, settled after 6 units 3.036
+example, reading 1.7778 (true 300 m), reading variance 0.2: mean 3.408, mode 3.151, sd 0.540, settled after 6 units 3.151
+example, reading 1.7778 (true 300 m), reading variance 1.0: mean 3.883, mode 3.624, sd 0.849, settled after 6 units 3.624
+processor time 108.1 s
+
+===== chain
+20 chains with 2 to 8 readings: largest |settled - exact| 3.55e-15; at half the step 7.11e-15
+free energy never rose along the settle in 20 of 20; a step of 1.2 x the bound diverged in 20 of 20
+one Kalman step against a settled two-level network: largest difference 4.44e-16 over 20 draws
+processor time 0.6 s
+
+===== freeenergy
+reading 1.7778 horn units; posterior mean 3.408, sd 0.540, mode 3.151 (hundreds of m)
+surprise -ln p(y) = 1.3093 nats
+best Gaussian q (mean 3.381, sd 0.420): F = 1.4002 nats, KL = 0.0909
+Laplace q (Gaussian at the mode, sd 0.429): F = 1.6103 nats, KL = 0.3009
+q of sd 0.1 at the mode: F = 2.3740 nats
+q of sd 0.05 at the mode: F = 3.0463 nats
+q of sd 0.02 at the mode: F = 3.9569 nats
+q of sd 0.01 at the mode: F = 4.6492 nats
+F - (-ln p(y)) - KL, largest: 5.8e-05  (the identity F = surprise + KL)
+
+===== learning
+true spread 0.5: medians after 20,000 crossings (start 1): point 0.0000, floor 1.0000, Laplace 0.5030, counted 0.4949; resting points numeric [] closed []
+true spread 1.0: medians after 20,000 crossings (start 1): point 0.0000, floor 1.0000, Laplace 0.9966, counted 0.9946; resting points numeric [] closed []
+true spread 2.0: medians after 20,000 crossings (start 1): point 0.0000, floor 1.0047, Laplace 1.9835, counted 1.9954; resting points numeric [] closed []
+true spread 3.0: medians after 20,000 crossings (start 1): point 0.0000, floor 1.1214, Laplace 2.9668, counted 2.9986; resting points numeric [] closed [1.0, 1.0]
+true spread 4.0: medians after 20,000 crossings (start 1): point 2.5753, floor 2.5753, Laplace 3.9543, counted 4.0001; resting points numeric [0.382, 2.618] closed [0.382, 2.618]
+true spread 8.0: medians after 20,000 crossings (start 1): point 6.7703, floor 6.7703, Laplace 7.9205, counted 7.9934; resting points numeric [0.1459, 6.8541] closed [0.1459, 6.8541]
+horn weight (true 2) after 20000 crossings: point rule median 5.179 (range 5.087 to 5.635); Laplace median 2.002; counted median 1.997
+horn weight (true 2) after 60000 crossings: point rule median 6.884 (range 6.821 to 7.099); Laplace median 1.996; counted median 2.004
+processor time 37.5 s
+
+===== backprop_link
+output variance 1.0, target offset 1.0: cosine first layer median 0.9886 (min 0.7857), second layer 0.9297 (min 0.6976); size ratio first 0.302 (0.136-0.544), second 0.344; largest last step 1.5e-16
+output variance 1.0, target offset 0.1: cosine first layer median 0.9886 (min 0.7857), second layer 0.9790 (min 0.8585); size ratio first 0.302 (0.136-0.544), second 0.324; largest last step 1.4e-16
+output variance 1.0, target offset 0.01: cosine first layer median 0.9886 (min 0.7857), second layer 0.9791 (min 0.8593); size ratio first 0.302 (0.136-0.544), second 0.325; largest last step 1.1e-16
+output variance 0.1, target offset 1.0: cosine first layer median nan (min nan), second layer nan (min nan); size ratio first nan (nan-nan), second nan; largest last step inf
+output variance 0.1, target offset 0.1: cosine first layer median nan (min nan), second layer nan (min nan); size ratio first nan (nan-nan), second nan; largest last step inf
+output variance 0.1, target offset 0.01: cosine first layer median nan (min nan), second layer nan (min nan); size ratio first nan (nan-nan), second nan; largest last step inf
+processor time 5.3 s
+
+===== action
+prior variance 0.1: steady offset active inference 0.5500, matched P 0.5500 (theory 0.5500), P with gain 2 0.5000; largest path gap 0.003; time to stay within 10 %: AI 2.27, matched P 2.25, P gain 2 2.13; half step: gap 0.003, AI final 0.5500
+  with reading noise: mean offset over the last 20 units, median of 20 seeds: AI 0.550, matched P 0.550
+prior variance 0.3: steady offset active inference 0.6500, matched P 0.6500 (theory 0.6500), P with gain 2 0.5000; largest path gap 0.023; time to stay within 10 %: AI 2.67, matched P 2.48, P gain 2 2.13; half step: gap 0.023, AI final 0.6500
+  with reading noise: mean offset over the last 20 units, median of 20 seeds: AI 0.650, matched P 0.650
+prior variance 1.0: steady offset active inference 1.0000, matched P 1.0000 (theory 1.0000), P with gain 2 0.5000; largest path gap 0.134; time to stay within 10 %: AI 4.64, matched P 3.29, P gain 2 2.13; half step: gap 0.133, AI final 1.0000
+  with reading noise: mean offset over the last 20 units, median of 20 seeds: AI 1.000, matched P 1.000
+prior variance 3.0: steady offset active inference 2.0000, matched P 2.0000 (theory 2.0000), P with gain 2 0.5000; largest path gap 0.508; time to stay within 10 %: AI 11.27, matched P 5.59, P gain 2 2.13; half step: gap 0.507, AI final 2.0000
+  with reading noise: mean offset over the last 20 units, median of 20 seeds: AI 2.000, matched P 2.000
+prior variance 10.0: steady offset active inference 5.4923, matched P 5.5000 (theory 5.5000), P with gain 2 0.5000; largest path gap 1.851; time to stay within 10 %: AI 35.12, matched P 13.65, P gain 2 2.13; half step: gap 1.850, AI final 5.4923
+  with reading noise: mean offset over the last 20 units, median of 20 seeds: AI 5.484, matched P 5.500
+processor time 3.9 s
+
+===== sequences
+adaptation               dev_std   : setting means from +0.008 to +0.500; interval ends from +0.008 to +0.502
+adaptation               dev_ctr   : setting means from -0.000 to +0.002; interval ends from -0.002 to +0.006
+adaptation               rep_change: setting means from -0.166 to -0.004; interval ends from -0.166 to -0.004
+adaptation_by_distance   dev_std   : setting means from +0.078 to +0.500; interval ends from +0.078 to +0.502
+adaptation_by_distance   dev_ctr   : setting means from -0.000 to +0.265; interval ends from -0.002 to +0.267
+adaptation_by_distance   rep_change: setting means from -0.166 to -0.051; interval ends from -0.166 to -0.050
+frequency_counter        dev_std   : setting means from +1.133 to +1.134; interval ends from +1.131 to +1.136
+frequency_counter        dev_ctr   : setting means from +0.280 to +0.323; interval ends from +0.277 to +0.325
+frequency_counter        rep_change: setting means from -0.172 to -0.008; interval ends from -0.173 to -0.008
+transition_counter       dev_std   : setting means from +1.133 to +1.134; interval ends from +1.131 to +1.137
+transition_counter       dev_ctr   : setting means from +0.280 to +0.323; interval ends from +0.278 to +0.324
+transition_counter       rep_change: setting means from +1.132 to +1.133; interval ends from +1.129 to +1.135
+processor time 17.9 s
+
+===== backprop_check
+check, output variance 0.1, step 0.005, target offset 1.0: cosine first layer median 0.9750 (min 0.5679); second layer median 0.8352; size ratio first 0.444; largest last step 1.5e-16
+check, output variance 0.1, step 0.005, target offset 0.1: cosine first layer median 0.9750 (min 0.5679); second layer median 0.9577; size ratio first 0.444; largest last step 1.2e-16
+check, output variance 0.1, step 0.005, target offset 0.01: cosine first layer median 0.9750 (min 0.5679); second layer median 0.9589; size ratio first 0.444; largest last step 9.1e-17

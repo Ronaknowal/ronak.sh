@@ -1,0 +1,11 @@
+periodogram: largest relative difference to the scratch function 1.0e-12
+welch, 1 s segments: 501 frequencies, spacing 1.00 Hz; density at 18 Hz 124.7
+multitaper NW 4, 7 tapers: largest relative difference to the scratch function 5.6e-16
+spectrogram, 0.5 s windows: 251 frequencies x 15 times
+coherence of x with x plus white noise of the same variance, 0.5 s segments (about 15 segments, so even unrelated signals give about 1/15 = 0.07 on average, with a wide scatter):
+    2 Hz: 0.665
+   10 Hz: 0.606
+   18 Hz: 0.986
+   60 Hz: 0.004
+  100 Hz: 0.096
+  300 Hz: 0.011

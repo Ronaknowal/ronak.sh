@@ -1,0 +1,89 @@
+
+=== seed 1: jumps (mV) [18.6, -6.3, 49.6, -40.3]
+  reference: no jumps, AC 0.1 Hz     hits module 0.787 ext 0.783 other 0.00/s thr 77.5 uV clipped 0.00 % resets 0
+  AC 0.1 Hz                          hits module 0.757 ext 0.781 other 0.60/s thr 56.0 uV clipped 18.82 % resets 0 shared-threshold hits 0.625 other 0.40/s
+  AC 0.1 Hz + reset                  hits module 0.786 ext 0.781 other 0.50/s thr 77.7 uV clipped 0.00 % resets 5 shared-threshold hits 0.786 other 0.50/s
+  AC 1 Hz                            hits module 0.794 ext 0.793 other 0.50/s thr 69.3 uV clipped 7.90 % resets 0 shared-threshold hits 0.725 other 0.50/s
+  AC 1 Hz + reset                    hits module 0.786 ext 0.780 other 0.50/s thr 77.7 uV clipped 0.00 % resets 5 shared-threshold hits 0.786 other 0.50/s
+  AC 10 Hz                           hits module 0.776 ext 0.782 other 0.50/s thr 77.1 uV clipped 0.80 % resets 0 shared-threshold hits 0.775 other 0.50/s
+  AC 10 Hz + reset                   hits module 0.785 ext 0.780 other 0.50/s thr 77.7 uV clipped 0.00 % resets 5 shared-threshold hits 0.785 other 0.50/s
+  AC 300 Hz                          hits module 0.727 ext 0.771 other 1.20/s thr 68.3 uV clipped 0.03 % resets 0 shared-threshold hits 0.638 other 0.80/s
+  AC 300 Hz + reset                  hits module 0.728 ext 0.774 other 1.00/s thr 68.2 uV clipped 0.00 % resets 5 shared-threshold hits 0.639 other 0.60/s
+  AC 0.1 Hz, gain lowered (+-50 mV)  hits module 0.778 ext 0.779 other 0.50/s thr 77.4 uV clipped 0.63 % resets 0 shared-threshold hits 0.777 other 0.50/s
+  DC +-200 mV, 16 bits               hits module 0.780 ext 0.769 other 0.70/s thr 78.4 uV clipped 0.00 % resets 0 shared-threshold hits 0.784 other 0.80/s
+  DC +-400 mV, 16 bits               hits module 0.767 ext 0.755 other 0.80/s thr 80.7 uV clipped 0.00 % resets 0 shared-threshold hits 0.791 other 0.80/s
+  DC +-200 mV, 12 bits               hits module 0.869 ext 0.900 other 83.20/s thr 68.4 uV clipped 0.00 % resets 0 shared-threshold hits 0.798 other 51.80/s
+  DC +-200 mV, 20 bits               hits module 0.784 ext 0.777 other 0.70/s thr 78.0 uV clipped 0.00 % resets 0 shared-threshold hits 0.785 other 0.80/s
+  DC at the AC gain (+-6.4 mV)       hits module 0.158 ext 0.148 other 110.50/s thr 0.0 uV clipped 100.00 % resets 0 shared-threshold hits 0.000 other 0.00/s
+  recovery f_L 0.1 Hz jump +18.6 mV (output after it 18.7 mV): simulated 212.8 ms, rule 1705.7 ms
+  recovery f_L 0.1 Hz jump -6.3 mV (output after it 10.1 mV): simulated 732.5 ms, rule 722.6 ms
+  recovery f_L 0.1 Hz jump +49.6 mV (output after it 51.8 mV): simulated 724.4 ms, rule 3329.5 ms
+  recovery f_L 0.1 Hz jump -40.3 mV (output after it 7.4 mV): simulated 235.0 ms, rule 222.9 ms
+  recovery f_L 1 Hz jump +18.6 mV (output after it 18.8 mV): simulated 172.9 ms, rule 171.6 ms
+  recovery f_L 1 Hz jump -6.3 mV (output after it 1.3 mV): simulated 0.0 ms, rule 0.0 ms
+  recovery f_L 1 Hz jump +49.6 mV (output after it 49.3 mV): simulated 325.6 ms, rule 324.9 ms
+  recovery f_L 1 Hz jump -40.3 mV (output after it 39.7 mV): simulated 292.0 ms, rule 290.5 ms
+  recovery f_L 10 Hz jump +18.6 mV (output after it 18.1 mV): simulated 16.5 ms, rule 16.5 ms
+  recovery f_L 10 Hz jump -6.3 mV (output after it 6.1 mV): simulated 0.0 ms, rule 0.0 ms
+  recovery f_L 10 Hz jump +49.6 mV (output after it 47.9 mV): simulated 32.1 ms, rule 32.0 ms
+  recovery f_L 10 Hz jump -40.3 mV (output after it 39.1 mV): simulated 28.7 ms, rule 28.8 ms
+
+=== seed 2: jumps (mV) [34.1, -20.2, 21.9, -40.3]
+  reference: no jumps, AC 0.1 Hz     hits module 0.880 ext 0.913 other 0.10/s thr 75.5 uV clipped 0.00 % resets 0
+  AC 0.1 Hz                          hits module 0.374 ext 0.405 other 200.20/s thr 0.0 uV clipped 59.68 % resets 0 shared-threshold hits 0.347 other 0.60/s
+  AC 0.1 Hz + reset                  hits module 0.878 ext 0.913 other 0.60/s thr 75.7 uV clipped 0.00 % resets 6 shared-threshold hits 0.878 other 0.60/s
+  AC 1 Hz                            hits module 0.826 ext 0.852 other 0.70/s thr 65.9 uV clipped 9.40 % resets 0 shared-threshold hits 0.798 other 0.50/s
+  AC 1 Hz + reset                    hits module 0.878 ext 0.913 other 0.50/s thr 75.7 uV clipped 0.00 % resets 6 shared-threshold hits 0.878 other 0.50/s
+  AC 10 Hz                           hits module 0.872 ext 0.906 other 0.50/s thr 74.9 uV clipped 0.94 % resets 0 shared-threshold hits 0.871 other 0.50/s
+  AC 10 Hz + reset                   hits module 0.878 ext 0.912 other 0.50/s thr 75.5 uV clipped 0.00 % resets 6 shared-threshold hits 0.878 other 0.50/s
+  AC 300 Hz                          hits module 0.833 ext 0.910 other 1.60/s thr 66.8 uV clipped 0.04 % resets 0 shared-threshold hits 0.753 other 0.80/s
+  AC 300 Hz + reset                  hits module 0.834 ext 0.910 other 1.40/s thr 66.7 uV clipped 0.00 % resets 6 shared-threshold hits 0.753 other 0.60/s
+  AC 0.1 Hz, gain lowered (+-50 mV)  hits module 0.876 ext 0.913 other 0.70/s thr 75.9 uV clipped 0.00 % resets 0 shared-threshold hits 0.878 other 0.70/s
+  DC +-200 mV, 16 bits               hits module 0.875 ext 0.908 other 0.80/s thr 76.2 uV clipped 0.00 % resets 0 shared-threshold hits 0.878 other 0.80/s
+  DC +-400 mV, 16 bits               hits module 0.868 ext 0.890 other 0.80/s thr 79.3 uV clipped 0.00 % resets 0 shared-threshold hits 0.880 other 0.80/s
+  DC +-200 mV, 12 bits               hits module 0.930 ext 0.953 other 105.50/s thr 44.3 uV clipped 0.00 % resets 0 shared-threshold hits 0.860 other 42.60/s
+  DC +-200 mV, 20 bits               hits module 0.877 ext 0.913 other 0.80/s thr 75.9 uV clipped 0.00 % resets 0 shared-threshold hits 0.877 other 0.80/s
+  DC at the AC gain (+-6.4 mV)       hits module 0.150 ext 0.146 other 112.10/s thr 0.0 uV clipped 100.00 % resets 0 shared-threshold hits 0.000 other 0.00/s
+  recovery f_L 0.1 Hz jump +34.1 mV (output after it 34.1 mV): simulated 2055.1 ms, rule 2661.0 ms
+  recovery f_L 0.1 Hz jump -20.2 mV (output after it 10.9 mV): simulated 880.6 ms, rule 841.3 ms
+  recovery f_L 0.1 Hz jump +21.9 mV (output after it 19.7 mV): simulated 728.0 ms, rule 1787.4 ms
+  recovery f_L 0.1 Hz jump -40.3 mV (output after it 27.9 mV): simulated 2378.5 ms, rule 2341.7 ms
+  recovery f_L 1 Hz jump +34.1 mV (output after it 34.0 mV): simulated 269.7 ms, rule 265.7 ms
+  recovery f_L 1 Hz jump -20.2 mV (output after it 20.1 mV): simulated 182.8 ms, rule 182.2 ms
+  recovery f_L 1 Hz jump +21.9 mV (output after it 21.8 mV): simulated 195.4 ms, rule 195.3 ms
+  recovery f_L 1 Hz jump -40.3 mV (output after it 40.0 mV): simulated 291.3 ms, rule 291.6 ms
+  recovery f_L 10 Hz jump +34.1 mV (output after it 33.0 mV): simulated 26.1 ms, rule 26.1 ms
+  recovery f_L 10 Hz jump -20.2 mV (output after it 19.5 mV): simulated 17.6 ms, rule 17.8 ms
+  recovery f_L 10 Hz jump +21.9 mV (output after it 21.2 mV): simulated 19.1 ms, rule 19.1 ms
+  recovery f_L 10 Hz jump -40.3 mV (output after it 39.1 mV): simulated 28.8 ms, rule 28.8 ms
+
+=== seed 3: jumps (mV) [30.4, -20.9, -14.8, -23.6]
+  reference: no jumps, AC 0.1 Hz     hits module 0.775 ext 0.786 other 0.10/s thr 76.9 uV clipped 0.00 % resets 0
+  AC 0.1 Hz                          hits module 0.361 ext 0.401 other 194.20/s thr 0.0 uV clipped 60.97 % resets 0 shared-threshold hits 0.293 other 0.50/s
+  AC 0.1 Hz + reset                  hits module 0.775 ext 0.783 other 0.40/s thr 77.2 uV clipped 0.00 % resets 6 shared-threshold hits 0.775 other 0.40/s
+  AC 1 Hz                            hits module 0.730 ext 0.792 other 0.60/s thr 68.4 uV clipped 7.94 % resets 0 shared-threshold hits 0.699 other 0.50/s
+  AC 1 Hz + reset                    hits module 0.775 ext 0.785 other 0.40/s thr 77.1 uV clipped 0.00 % resets 5 shared-threshold hits 0.775 other 0.40/s
+  AC 10 Hz                           hits module 0.761 ext 0.788 other 0.50/s thr 76.5 uV clipped 0.78 % resets 0 shared-threshold hits 0.761 other 0.50/s
+  AC 10 Hz + reset                   hits module 0.772 ext 0.784 other 0.40/s thr 77.0 uV clipped 0.00 % resets 5 shared-threshold hits 0.772 other 0.40/s
+  AC 300 Hz                          hits module 0.753 ext 0.770 other 1.10/s thr 68.5 uV clipped 0.03 % resets 0 shared-threshold hits 0.705 other 1.00/s
+  AC 300 Hz + reset                  hits module 0.753 ext 0.774 other 0.50/s thr 68.4 uV clipped 0.00 % resets 4 shared-threshold hits 0.706 other 0.30/s
+  AC 0.1 Hz, gain lowered (+-50 mV)  hits module 0.774 ext 0.780 other 0.80/s thr 77.5 uV clipped 0.00 % resets 0 shared-threshold hits 0.774 other 0.80/s
+  DC +-200 mV, 16 bits               hits module 0.775 ext 0.780 other 0.80/s thr 78.0 uV clipped 0.00 % resets 0 shared-threshold hits 0.774 other 0.80/s
+  DC +-400 mV, 16 bits               hits module 0.769 ext 0.750 other 0.70/s thr 80.5 uV clipped 0.00 % resets 0 shared-threshold hits 0.777 other 0.80/s
+  DC +-200 mV, 12 bits               hits module 0.916 ext 0.950 other 65.20/s thr 22.8 uV clipped 0.00 % resets 0 shared-threshold hits 0.819 other 22.90/s
+  DC +-200 mV, 20 bits               hits module 0.774 ext 0.781 other 0.80/s thr 77.5 uV clipped 0.00 % resets 0 shared-threshold hits 0.774 other 0.80/s
+  DC at the AC gain (+-6.4 mV)       hits module 0.128 ext 0.136 other 115.60/s thr 0.0 uV clipped 100.00 % resets 0 shared-threshold hits 0.000 other 0.00/s
+  recovery f_L 0.1 Hz jump +30.4 mV (output after it 30.3 mV): simulated 2495.4 ms, rule 2472.5 ms
+  recovery f_L 0.1 Hz jump -20.9 mV (output after it 18.1 mV): simulated 423.7 ms, rule 1650.5 ms
+  recovery f_L 0.1 Hz jump -14.8 mV (output after it 28.6 mV): simulated 2208.5 ms, rule 2384.0 ms
+  recovery f_L 0.1 Hz jump -23.6 mV (output after it 30.8 mV): simulated 1015.5 ms, rule 2499.2 ms
+  recovery f_L 1 Hz jump +30.4 mV (output after it 30.1 mV): simulated 247.6 ms, rule 246.6 ms
+  recovery f_L 1 Hz jump -20.9 mV (output after it 20.9 mV): simulated 188.4 ms, rule 188.1 ms
+  recovery f_L 1 Hz jump -14.8 mV (output after it 16.2 mV): simulated 148.0 ms, rule 147.8 ms
+  recovery f_L 1 Hz jump -23.6 mV (output after it 23.7 mV): simulated 210.1 ms, rule 208.1 ms
+  recovery f_L 10 Hz jump +30.4 mV (output after it 29.3 mV): simulated 24.2 ms, rule 24.2 ms
+  recovery f_L 10 Hz jump -20.9 mV (output after it 20.3 mV): simulated 18.3 ms, rule 18.4 ms
+  recovery f_L 10 Hz jump -14.8 mV (output after it 14.3 mV): simulated 12.8 ms, rule 12.8 ms
+  recovery f_L 10 Hz jump -23.6 mV (output after it 22.8 mV): simulated 20.3 ms, rule 20.2 ms
+
+processor time 12.5 s

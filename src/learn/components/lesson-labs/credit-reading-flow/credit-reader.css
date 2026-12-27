@@ -1,0 +1,65 @@
+/* Biologically Plausible Learning Rules.
+   Inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in CreditShared.jsx; every colour also has a printed name. */
+
+.credit-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.credit-lesson.lesson-flow ul:not([class]):not(.credit-table ul) { padding-left: 1.1em; }
+.credit-lesson.lesson-flow ol:not([class]) { padding-left: 2.2em; }
+.credit-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.credit-lesson .neural-equation .katex-display { margin: .7em 0; }
+.credit-lesson .credit-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.credit-lesson .credit-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.credit-lesson .credit-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.credit-lesson .credit-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.credit-lesson .credit-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.credit-lesson .credit-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.credit-lesson .credit-key li::before { content: none; }
+.credit-lesson .credit-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.credit-lesson .credit-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.credit-lesson .flow-controls button { min-height: 2.5rem; }
+
+.credit-lesson .credit-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.credit-lesson .credit-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.credit-lesson .credit-table .credit-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.credit-lesson .credit-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.credit-lesson .credit-table thead th { color: #b3ada2; }
+.credit-lesson .credit-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.credit-lesson .credit-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.credit-lesson .credit-table li::before { content: none; }
+.credit-lesson .credit-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.credit-lesson .credit-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.credit-lesson .credit-table dt { color: #b3ada2; }
+.credit-lesson .credit-table dt::after { content: ':'; }
+.credit-lesson .credit-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.credit-lesson .credit-more { margin: .6rem 0; line-height: 1.6; }
+.credit-lesson .credit-more button,
+.credit-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.credit-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.credit-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.credit-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.credit-lesson .credit-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+
+/* Branches that a first reading can leave out. */
+.credit-lesson p.credit-deeper { margin: 1.4rem 0; line-height: 1.75; color: #b9b9b9; border-left: 2px solid #4a4640; padding-left: .8rem; }
+/* Lines above and below, not beside, so that drawings inside keep their full width. */
+.credit-lesson .credit-branch { margin: 1.8rem 0; border-top: 2px solid #4a4640; border-bottom: 2px solid #4a4640; }
+.credit-lesson .credit-branch-head { margin: .9rem 0 1rem; line-height: 1.75; color: #b9b9b9; }
+.credit-lesson .credit-branch-end { margin: 1rem 0 .7rem; font-size: .92rem; color: #b9b9b9; }
+
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.credit-lesson ul:where(:not([class])) { padding-left: 1.2em; }
+/* At large text the controls keep a size at which a change and its effect fit on one screen. The result sentence stays large. */
+.credit-lesson .flow-lab .flow-controls { gap: 12px 20px; margin-block: 10px 8px; }
+.credit-lesson .flow-lab :is(.flow-slider, .flow-choice, .credit-key) { font-size: min(.92rem, 4.8cqi); }
+.credit-lesson .flow-lab .flow-choice { gap: 7px; }
+.credit-lesson .flow-lab .flow-choice-label { font-size: 1em; }
+.credit-lesson .flow-lab .flow-choice button { font-size: 1em; min-height: 40px; padding: 4px 10px; }
+.credit-lesson .flow-lab .flow-slider input[type='range'] { min-height: 30px; }
+.credit-lesson .flow-lab .credit-key { margin: 6px 0; gap: 2px 18px; }

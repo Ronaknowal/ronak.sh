@@ -1,0 +1,12 @@
+bits 6: chip f0 0.9090 f3 0.9090 f6 0.9070 | clip frac 0.8 test 0.9085
+bits 5: chip f0 0.9075 f3 0.9115 f6 0.9090 | clip frac 0.8 test 0.9060
+bits 4: chip f0 0.8800 f3 0.9040 f6 0.9025 | clip frac 0.8 test 0.8880
+bits 3: chip f0 0.5330 f3 0.8445 f6 0.8375 | clip frac 0.45 test 0.8690
+table float 0.943
+table 8 bits 0.9425
+table 6 bits 0.9415
+table 5 bits 0.9395
+table 4 bits 0.9385
+table 3 bits 0.937
+table 2 bits 0.937
+cpu_s 6.0

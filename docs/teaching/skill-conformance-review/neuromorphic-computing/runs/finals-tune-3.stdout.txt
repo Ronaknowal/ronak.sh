@@ -1,0 +1,11 @@
+world 3001: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8845
+world 3002: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8700
+world 3003: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.9130
+world 3004: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8755
+world 3005: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.6955
+world 3006: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8780
+world 3007: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8985
+world 3008: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8935
+world 3009: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.8530
+world 3010: fine-tuned at 3 bits (1200 steps, rate 0.001): 0.6580
+processor seconds 128.8

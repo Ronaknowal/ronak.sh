@@ -530,14 +530,49 @@ Length after 20,000 bars: 3.09 × 10¹²⁴ (it started at 0.175). Direction: co
 Plain Hebb and the fixed leak at 0.98 λ₁(Qₓ) end pointing at the drone; the covariance rule at the altos, at an enormous length; hard bounds at everyone; Oja’s rule at the drone or the altos depending on whether it centres.
 
 Four brakes in the choir with sections apart, 20 choirs, 20,000 bars [ours]
-rule	length after 20,000 bars	direction
-plain Hebb	beyond 10⁶ × start in 20 of 20	mean-rate (drone) direction, cosine ≥ 0.9994 after 1,000 bars
-covariance rule	beyond 10⁶ × start in 20 of 20	PC1, cosine median 0.991
-fixed leak, 0.98 λ₁(Qₓ)	grew in 20 of 20	drone
-fixed leak, 1.02 λ₁(Qₓ)	below 1/100 of start in 20 of 20	(shrinks to nothing)
-hard bounds (0 to 1)	every weight at the top	all 12 at the bound in 20 of 20
-Oja's rule, raw	1.0002 to 1.0003	drone, cosine ≥ 0.9993
-Oja's rule, centred	1.0016 to 1.0020	PC1, cosine median 0.9960
+
+rule
+plain Hebb
+length after 20,000 bars
+beyond 10⁶ × start in 20 of 20
+direction
+mean-rate (drone) direction, cosine ≥ 0.9994 after 1,000 bars
+rule
+covariance rule
+length after 20,000 bars
+beyond 10⁶ × start in 20 of 20
+direction
+PC1, cosine median 0.991
+rule
+fixed leak, 0.98 λ₁(Qₓ)
+length after 20,000 bars
+grew in 20 of 20
+direction
+drone
+rule
+fixed leak, 1.02 λ₁(Qₓ)
+length after 20,000 bars
+below 1/100 of start in 20 of 20
+direction
+(shrinks to nothing)
+rule
+hard bounds (0 to 1)
+length after 20,000 bars
+every weight at the top
+direction
+all 12 at the bound in 20 of 20
+rule
+Oja's rule, raw
+length after 20,000 bars
+1.0002 to 1.0003
+direction
+drone, cosine ≥ 0.9993
+rule
+Oja's rule, centred
+length after 20,000 bars
+1.0016 to 1.0020
+direction
+PC1, cosine median 0.9960
 
 Deeper: why subtraction ends at the bounds. Taking the mean change from every free synapse keeps ∑
 i
@@ -569,12 +604,49 @@ The counted rule keeps every bar, n rows of 12 numbers, builds the covariance ma
 
 the counted rule (store, covariance, eigenvector)
 Oja's rule, one pass, its better tuned step
+
 Angle to PC1 in degrees, 20 choirs (seeds 2901 to 2920), median [ours]
-bars (n)	Oja's rule, its better step	the counted rule	counted minus Oja: mean and 95 % t interval	verdict
-50	17.39 (constant step)	14.99	−1.74 [−5.71, +2.24]	not settled
-200	15.20 (falling step)	7.80	−7.25 [−13.16, −1.33]	counted rule better
-1,000	11.07 (falling step)	3.69	−5.88 [−7.98, −3.78]	counted rule better
-5,000	2.70 (falling step)	1.69	−1.17 [−1.78, −0.57]	counted rule better
+
+bars (n)
+50
+Oja's rule, its better step
+17.39 (constant step)
+the counted rule
+14.99
+counted minus Oja: mean and 95 % t interval
+−1.74 [−5.71, +2.24]
+verdict
+not settled
+bars (n)
+200
+Oja's rule, its better step
+15.20 (falling step)
+the counted rule
+7.80
+counted minus Oja: mean and 95 % t interval
+−7.25 [−13.16, −1.33]
+verdict
+counted rule better
+bars (n)
+1,000
+Oja's rule, its better step
+11.07 (falling step)
+the counted rule
+3.69
+counted minus Oja: mean and 95 % t interval
+−5.88 [−7.98, −3.78]
+verdict
+counted rule better
+bars (n)
+5,000
+Oja's rule, its better step
+2.70 (falling step)
+the counted rule
+1.69
+counted minus Oja: mean and 95 % t interval
+−1.17 [−1.78, −0.57]
+verdict
+counted rule better
 
 At 50 bars the difference is not settled; from 200 bars on the counted rule is better at every count, and Oja’s rule was worse in 18, 19 and 17 of the 20 choirs. Giving Oja the true means instead of running ones, once, as a side row: 7.36° at 1,000 bars against 11.07° with running means and 3.69° for the counted rule. The library route is the counted rule with a familiar call: scikit-learn’s PCA gives the same axis as NumPy’s eigenvector, to the printed digits.
 
@@ -911,11 +983,39 @@ The balance of the window. The same section choir for 300 s, two choirs per sett
 :
 
 Final mean weight as a share of the bound, 300 s, two choirs each [ours]
-A₋τ₋ ÷ A₊τ₊	the section	voices alone	singer (Hz)
-0.95	0.995, 0.996	0.995, 0.996	113.4, 113.6
-1.00	0.994, 0.995	0.990, 0.991	102.5, 102.6
-1.05	0.991, 0.992	0.476, 0.502	57.6, 60.4
-1.10	0.995, 0.994	0.173, 0.184	27.6, 29.7
+
+A₋τ₋ ÷ A₊τ₊
+0.95
+the section
+0.995, 0.996
+voices alone
+0.995, 0.996
+singer (Hz)
+113.4, 113.6
+A₋τ₋ ÷ A₊τ₊
+1.00
+the section
+0.994, 0.995
+voices alone
+0.990, 0.991
+singer (Hz)
+102.5, 102.6
+A₋τ₋ ÷ A₊τ₊
+1.05
+the section
+0.991, 0.992
+voices alone
+0.476, 0.502
+singer (Hz)
+57.6, 60.4
+A₋τ₋ ÷ A₊τ₊
+1.10
+the section
+0.995, 0.994
+voices alone
+0.173, 0.184
+singer (Hz)
+27.6, 29.7
 
 The lone voices end lower at every step up of the weakening side, and at 0.95 and 1.00, where the window adds up to a strengthening or to nothing, they go to the top with the section, as the average-change formula predicts; the section stays near the top in every row. Only two choirs per setting and 300 s: read the direction, not the digits.
 
@@ -939,10 +1039,43 @@ The leaders’ pairs pile up just right of zero, under the strengthening side; t
 Over ten choirs, 40 s each with the weights held, and the rate rule beside it at bins from 5 to 100 ms:
 
 Drift with weights held, echo delay 10 ms, median of ten choirs [ours]
-group	STDP drift (A₊ per voice per s)	STDP drift above 0	rate rule, 50 ms bins	rate rule above 0 (50 ms)	rate rule above 0 (5 ms)
-leaders	+0.903	10 of 10	+0.0514	10 of 10	10 of 10
-echoes	−0.196	0 of 10	+0.0321	10 of 10	10 of 10
-alone	+0.165	10 of 10	+0.0115	10 of 10	10 of 10
+
+group
+leaders
+STDP drift (A₊ per voice per s)
++0.903
+STDP drift above 0
+10 of 10
+rate rule, 50 ms bins
++0.0514
+rate rule above 0 (50 ms)
+10 of 10
+rate rule above 0 (5 ms)
+10 of 10
+group
+echoes
+STDP drift (A₊ per voice per s)
+−0.196
+STDP drift above 0
+0 of 10
+rate rule, 50 ms bins
++0.0321
+rate rule above 0 (50 ms)
+10 of 10
+rate rule above 0 (5 ms)
+10 of 10
+group
+alone
+STDP drift (A₊ per voice per s)
++0.165
+STDP drift above 0
+10 of 10
+rate rule, 50 ms bins
++0.0115
+rate rule above 0 (50 ms)
+10 of 10
+rate rule above 0 (5 ms)
+10 of 10
 
 STDP pushed the echoes down in 10 of 10 choirs and the leaders up in 10 of 10. The rate rule with 50 ms bins pushed the echoes up in 10 of 10: echoes are also positively correlated with the singer in 50 ms counts (+0.0321 against +0.0514 for the leaders). With 5 ms bins, narrower than the echo’s delay, the rate rule no longer pairs an echo with the spike it copies; it then treats the echoes like the lone voices (+0.0003 against +0.0003), but it does not push them down. Choose the delay and the bin below.
 
@@ -1080,19 +1213,103 @@ The plain rival. When the inputs can be stored, the counted rule beat Oja’s ru
 What the engineer does differently. Someone building a model network, a chip that learns on the device, or an adaptive decoder: (1) never runs a bare Hebbian rule, and chooses the brake knowing it chooses the answer; (2) centres the inputs unless “the loudest wins” is wanted; (3) checks the sign convention of the timing window and its integral, since that sign decides whether unrelated inputs fade; (4) stores and computes wherever memory allows, and uses a local rule where it does not; (5) does not take one window measured in a dish as the brain’s rule. Whether a local rule is right for a given device was not tested here.
 
 The page in one table [ours unless marked]
-question	what holds in our runs	the plain rival and how it did	planned line
-where do bare Hebbian weights point?	to the loud (mean-rate) direction; runaway in 20 of 20	the loudest voice: that is the answer it reaches	passed
-does centring fix it?	covariance rule points at PC1 but runs away	—	cosine ≥ .98 in 19 of 20 (planned 20): failed narrowly
-a fixed leak?	grows at 0.98 λ₁(Qₓ) in 20 of 20; below 1/100 of start at 1.02 λ₁(Qₓ) in 20 and at 1.1 in 20	—	passed
-hard bounds?	all 12 weights at the top	clip: stops growth, loses the sections	passed
-Oja's rule (centred)?	PC1, length 1	—	cosine ≥ .99 in 18 of 20 (planned 20): failed narrowly
-graded or sharpened?	graded (Oja); sharpened, four at the top (within 10 %), in 20 of 20	—	altos within 1 % of the bound, tenors below 5 %: 9 of 20 (planned 18): failed; 14 by a looser count chosen after the runs
-is learning needed to find PC1?	no: the counted rule is better at 200 bars and more	the counted rule wins	passed (level at 50 not reached: not settled)
-selectivity among songs?	sliding threshold 0.85	the imprint 0.52; Oja 0.10	passed; fixed-threshold line failed at 1 (17 of 20)
-STDP and a correlated section?	the section wins, weights split to the bounds	—	passed, 10 of 10
-STDP and the output rate?	20 Hz ÷ 10 Hz input: 0.99 settled	weights held: 7.77	passed
-STDP and echoes?	drift pushes echoes down (weights held); after 900 s at a 0.5 ms step they stayed near mid-range, and the step itself moves the outcome	the rate rule (50 ms) pushes them up	drift: passed; echoes below 0.1: 0 of 10, failed
-a late reward?	found when the trace is at least as long as the delay	plain Hebb and nod × now: chance	passed
+
+question
+where do bare Hebbian weights point?
+what holds in our runs
+to the loud (mean-rate) direction; runaway in 20 of 20
+the plain rival and how it did
+the loudest voice: that is the answer it reaches
+planned line
+passed
+question
+does centring fix it?
+what holds in our runs
+covariance rule points at PC1 but runs away
+the plain rival and how it did
+—
+planned line
+cosine ≥ .98 in 19 of 20 (planned 20): failed narrowly
+question
+a fixed leak?
+what holds in our runs
+grows at 0.98 λ₁(Qₓ) in 20 of 20; below 1/100 of start at 1.02 λ₁(Qₓ) in 20 and at 1.1 in 20
+the plain rival and how it did
+—
+planned line
+passed
+question
+hard bounds?
+what holds in our runs
+all 12 weights at the top
+the plain rival and how it did
+clip: stops growth, loses the sections
+planned line
+passed
+question
+Oja's rule (centred)?
+what holds in our runs
+PC1, length 1
+the plain rival and how it did
+—
+planned line
+cosine ≥ .99 in 18 of 20 (planned 20): failed narrowly
+question
+graded or sharpened?
+what holds in our runs
+graded (Oja); sharpened, four at the top (within 10 %), in 20 of 20
+the plain rival and how it did
+—
+planned line
+altos within 1 % of the bound, tenors below 5 %: 9 of 20 (planned 18): failed; 14 by a looser count chosen after the runs
+question
+is learning needed to find PC1?
+what holds in our runs
+no: the counted rule is better at 200 bars and more
+the plain rival and how it did
+the counted rule wins
+planned line
+passed (level at 50 not reached: not settled)
+question
+selectivity among songs?
+what holds in our runs
+sliding threshold 0.85
+the plain rival and how it did
+the imprint 0.52; Oja 0.10
+planned line
+passed; fixed-threshold line failed at 1 (17 of 20)
+question
+STDP and a correlated section?
+what holds in our runs
+the section wins, weights split to the bounds
+the plain rival and how it did
+—
+planned line
+passed, 10 of 10
+question
+STDP and the output rate?
+what holds in our runs
+20 Hz ÷ 10 Hz input: 0.99 settled
+the plain rival and how it did
+weights held: 7.77
+planned line
+passed
+question
+STDP and echoes?
+what holds in our runs
+drift pushes echoes down (weights held); after 900 s at a 0.5 ms step they stayed near mid-range, and the step itself moves the outcome
+the plain rival and how it did
+the rate rule (50 ms) pushes them up
+planned line
+drift: passed; echoes below 0.1: 0 of 10, failed
+question
+a late reward?
+what holds in our runs
+found when the trace is at least as long as the delay
+the plain rival and how it did
+plain Hebb and nod × now: chance
+planned line
+passed
 What the plan said and what was run
 
 The plan allowed 20 processor minutes for the final runs, with a stop to ask at 16. Before any final run the spiking time step was raised from 0.25 to 0.5 ms because a timed job projected the spiking parts alone past the mark; section 10 shows what that changed. After the first parts the drift runs were cut from 60 to 40 s per delay and the balance runs from three choirs for 600 s to two for 300 s, and the optional weight-dependent STDP run was dropped. Our notes say these cuts were written down before those parts ran; the files’ times cannot show that order. The song program was run twice because its last lines first printed “nan” for runs with no finite weights; only the printing changed. The final runs came to about 16 processor minutes: 826 s of spiking runs, recorded in results.json, and about 140 s of the other runs and timing jobs, recorded in data-provenance.md. They passed the mark of 16 minutes by about 5 seconds, and we did not stop to ask. One more check, the echoes’ end point at a step of 0.25 ms, was timed (about 14 s) and not run, because it would have passed the limit of 20 minutes. Every final run used seeds chosen before it ran: 2901 to 2920 (2901 to 2910 for spikes); tuning used 101 to 110.
@@ -1248,4 +1465,4 @@ Readiness and next study
 
 You can now write a Hebbian update and compute it by hand, say why it runs away and how fast, tell the loud direction from PC1, name four brakes and what each learns (knife edge, all at the top, graded, sharpened), explain why a sliding threshold makes a cell selective, read a timing window with its sign convention and its integral, and say why a late reward needs a trace. You can also say plainly that the counted rule beats a Hebbian rule at equal stored data from 200 bars on, and what a local rule buys instead.
 
-From here: Spiking Neural Networks (SNNs) for networks of spiking cells and how they are trained; Biologically Plausible Learning Rules (planned) for what a local rule can and cannot do when a whole network must learn a task; Computational Models of Memory (planned) and Modern Hopfield Networks for storing patterns with products of activities; Neuromorphic Computing (planned) for chips that run such rules; K-Means & Hierarchical Clustering for competitive learning seen from statistics; Brian2, Nengo & Neural Simulation Workflows for building simulations like ours.
+From here: Spiking Neural Networks (SNNs) for networks of spiking cells and how they are trained; Biologically Plausible Learning Rules for what a local rule can and cannot do when a whole network must learn a task; Computational Models of Memory and Modern Hopfield Networks for storing patterns with products of activities; Neuromorphic Computing for chips that run such rules; K-Means & Hierarchical Clustering for competitive learning seen from statistics; Brian2, Nengo & Neural Simulation Workflows for building simulations like ours.

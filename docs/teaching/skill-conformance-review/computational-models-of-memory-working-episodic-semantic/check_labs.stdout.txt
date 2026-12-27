@@ -1,0 +1,6 @@
+PASS persistent: largest difference 3.72e-6 (rates in Hz, p_rel)
+PASS silent: largest difference 3.45e-6 (rates in Hz, p_rel)
+PASS silent wipe: largest difference 3.80e-6 (rates in Hz, p_rel)
+PASS persistent distractor 15: largest difference 3.79e-6 (rates in Hz, p_rel)
+PASS silent distractor 15: largest difference 3.64e-6 (rates in Hz, p_rel)
+all PASS

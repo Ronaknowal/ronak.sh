@@ -1,0 +1,1 @@
+world 3102, three times the training: {'backprop': 0.8995, 'feedback alignment': 0.881, 'EP, one-sided': 0.9005, 'exact gradient': 0.841, 'exact gradient skip share': 0.0042}

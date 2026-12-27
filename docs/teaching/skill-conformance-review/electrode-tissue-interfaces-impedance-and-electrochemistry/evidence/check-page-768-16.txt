@@ -1,0 +1,19 @@
+768-16 root 16px
+programs still loading: 0
+opening state []
+nti-spectrum-lab: drawing 377 px; drawing bottom to last control 317 px; drawing top to end of controls 694 px; drawing top to end of result 889 px; window 844 px
+nti-recording-lab: drawing 245 px; drawing bottom to last control 252 px; drawing top to end of controls 497 px; drawing top to end of result 692 px; window 844 px
+nti-pulse-lab: drawing 253 px; drawing bottom to last control 187 px; drawing top to end of controls 441 px; drawing top to end of result 636 px; window 844 px
+spectrum-open | Series resistance 6 kΩ; double layer at 1 kHz 405 kΩ. The 1 kHz reading is 406 kΩ at −80°, so at 1 kHz it sees mostly the double layer. The leak’s corner is at 0.36 Hz; the DC resistance is 764 MΩ, 1880 times the 1 kHz reading. Fixed here: double layer 20 µF per cm² of real area read at 1 kHz, exponent 0.9, liquid 0.6 Ω·m, diffusion time 10 s. []
+recording-open | The input receives 96.8 % of the 4 Hz wave and 97.1 % at 1 kHz, where the spikes live. Electrode at 4 Hz 56.9 MΩ, at 1 kHz 406 kΩ. Fixed here: input capacitance 12 pF, smooth surface, diffusion part half the leak. A pure capacitance with no DC path would pass slow and fast alike; the DC path is what makes slow waves shrink. []
+pulse-open | Each reading ÷ the true limit: storage rule 2.53; capacitance from the spectrum at 1 kHz 1.54, at 1 ÷ (2π × width) 1.74, at 4 ÷ (π² × width) 1.009; measured rule (10 µs after) 1.247. In this model only the ratio of pore time to pulse width matters for all but the 1 kHz reading. Fixed here: a 25 µm disc, 1 mF per cm² of geometric area. []
+lab states tried 205 new faults in them 0
+nti-spectrum-lab: drawing 377 px; drawing bottom to last control 317 px; drawing top to end of controls 694 px; drawing top to end of result 889 px; window 844 px
+nti-recording-lab: drawing 245 px; drawing bottom to last control 252 px; drawing top to end of controls 497 px; drawing top to end of result 692 px; window 844 px
+nti-pulse-lab: drawing 253 px; drawing bottom to last control 187 px; drawing top to end of controls 441 px; drawing top to end of result 636 px; window 844 px
+keyboard [
+  'nti-spectrum-lab slider 1 -> 0.99 -> 1 ok',
+  'nti-recording-lab slider 1 -> 0.99 -> 1 ok',
+  'nti-pulse-lab slider 1 -> 0.98 -> 1 ok'
+] controls outside the tab order: 0
+console errors 0 []

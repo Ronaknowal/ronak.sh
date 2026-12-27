@@ -1,0 +1,159 @@
+{
+ "odin": [
+  {
+   "f_mhz": 75,
+   "rate": 37500000.0,
+   "power_uW": 476.925,
+   "global_pJ": 12.718,
+   "leak_share": 0.05724170467054568,
+   "idle_share": 0.2799182261361849,
+   "sop_share": 0.6628400691932693
+  },
+  {
+   "f_mhz": 1.3,
+   "rate": 650000.0,
+   "power_uW": 35.0935,
+   "global_pJ": 53.99,
+   "leak_share": 0.7779218373772921,
+   "idle_share": 0.06593813669198,
+   "sop_share": 0.1561400259307279
+  },
+  {
+   "f_mhz": 10,
+   "rate": 5000000.0,
+   "power_uW": 87.25,
+   "global_pJ": 17.450000000000003,
+   "leak_share": 0.3128939828080229,
+   "idle_share": 0.20401146131805156,
+   "sop_share": 0.48309455587392547
+  },
+  {
+   "f_mhz": 75,
+   "rate": 5000000.0,
+   "power_uW": 202.95,
+   "global_pJ": 40.589999999999996,
+   "leak_share": 0.1345158906134516,
+   "idle_share": 0.6577974870657797,
+   "sop_share": 0.20768662232076868
+  },
+  {
+   "f_mhz": 10,
+   "rate": 650000.0,
+   "power_uW": 50.579499999999996,
+   "global_pJ": 77.81461538461538,
+   "leak_share": 0.5397443628347453,
+   "idle_share": 0.35192123291056654,
+   "sop_share": 0.10833440425468817
+  },
+  {
+   "f_mhz": 75,
+   "rate": 650000.0,
+   "power_uW": 166.2795,
+   "global_pJ": 255.81461538461542,
+   "leak_share": 0.16418139337681434,
+   "idle_share": 0.8028650555239821,
+   "sop_share": 0.03295355109920345
+  }
+ ],
+ "kws": {
+  "GPU": {
+   "dynamic_mJ": 29.67328236347824,
+   "table_mJ": 29.8,
+   "running_mJ": 49.104998766858344,
+   "realtime_mJ": 179.37328236347824
+  },
+  "CPU": {
+   "dynamic_mJ": 6.324332967584346,
+   "table_mJ": 6.3,
+   "running_mJ": 15.703313244708125,
+   "realtime_mJ": 176.42433296758438
+  },
+  "Jetson": {
+   "dynamic_mJ": 5.58472553699284,
+   "table_mJ": 5.6,
+   "running_mJ": 11.885441527446302,
+   "realtime_mJ": 31.984725536992837
+  },
+  "Movidius": {
+   "dynamic_mJ": 1.4566666666666668,
+   "table_mJ": 1.5,
+   "running_mJ": 2.1566666666666667,
+   "realtime_mJ": 3.5566666666666666
+  },
+  "Loihi": {
+   "dynamic_mJ": 0.2736486486486487,
+   "table_mJ": 0.27,
+   "running_mJ": 0.3716216216216216,
+   "realtime_mJ": 0.5636486486486486
+  }
+ },
+ "kws_ratios": {
+  "CPU": {
+   "dynamic_mJ": 23.111142696357607,
+   "running_mJ": 42.25618836757823,
+   "realtime_mJ": 313.00409109569034
+  },
+  "GPU": {
+   "dynamic_mJ": 108.43569851345133,
+   "running_mJ": 132.13708759081882,
+   "realtime_mJ": 318.2359840541211
+  },
+  "Jetson": {
+   "dynamic_mJ": 20.40837974012198,
+   "running_mJ": 31.982642655673686,
+   "realtime_mJ": 56.74585686256222
+  },
+  "Movidius": {
+   "dynamic_mJ": 5.32312757201646,
+   "running_mJ": 5.80339393939394,
+   "realtime_mJ": 6.3100775193798455
+  }
+ },
+ "trial_odin": {
+  "float": {
+   "hidden_spikes_per_cell": 0.6207421875000001,
+   "sops": 1063.7275,
+   "dynamic_nJ": 8.967222825,
+   "leak_realtime_uJ": 2.73,
+   "clock_realtime_uJ": 0.2314,
+   "sop_share_realtime": 0.0030188936762073565,
+   "accelerated_us": 28.366066666666665,
+   "accelerated_total_nJ": 13.528486345
+  },
+  "3 bits": {
+   "hidden_spikes_per_cell": 0.7855515625,
+   "sops": 1074.2753,
+   "dynamic_nJ": 9.056140779,
+   "leak_realtime_uJ": 2.73,
+   "clock_realtime_uJ": 0.2314,
+   "sop_share_realtime": 0.0030487374160067665,
+   "accelerated_us": 28.647341333333333,
+   "accelerated_total_nJ": 13.6626332654
+  }
+ },
+ "table": {
+  "add32": 0.1,
+  "mul32": 3.1,
+  "rd": 10.0,
+  "add8": 0.030303030303030307,
+  "mul8": 0.2
+ },
+ "bills": {
+  "32": {
+   "dense_nJ": 760.32,
+   "event_nJ": 32.01819775,
+   "skip_checks_nJ": 0.16,
+   "updates_nJ": 78.54
+  },
+  "8": {
+   "dense_nJ": 589.2654545454545,
+   "event_nJ": 31.944059166666666,
+   "skip_checks_nJ": 0.04848484848484849,
+   "updates_nJ": 68.68
+  }
+ },
+ "crossover": 0.4385382059800664,
+ "updates": 3400,
+ "dense_macs": 57600,
+ "input_activity": 0.02
+}

@@ -1,0 +1,56 @@
+worlds 3801-3810; module-range hits at the reference's threshold, minus the reference, mean [95 % t interval]
+  reference                          +0.000 [+0.000, +0.000]  clipped   0.00 %  other   0.04/s (shared   0.04)  thr  77.1 uV
+  AC 0.1 Hz                          -0.423 [-0.496, -0.350]  clipped  55.79 %  other 149.93/s (shared   0.61)  thr   7.3 uV
+  AC 0.1 Hz reset                    -0.001 [-0.001, -0.000]  clipped   0.00 %  other   0.59/s (shared   0.59)  thr  77.4 uV
+  AC 1 Hz                            -0.070 [-0.085, -0.056]  clipped   9.20 %  other   0.67/s (shared   0.62)  thr  67.4 uV
+  AC 1 Hz reset                      -0.001 [-0.001, +0.000]  clipped   0.00 %  other   0.55/s (shared   0.55)  thr  77.3 uV
+  AC 10 Hz                           -0.009 [-0.011, -0.007]  clipped   0.98 %  other   0.65/s (shared   0.64)  thr  76.6 uV
+  AC 10 Hz reset                     -0.003 [-0.004, -0.003]  clipped   0.00 %  other   0.55/s (shared   0.55)  thr  77.2 uV
+  AC 300 Hz                          -0.154 [-0.189, -0.120]  clipped   0.04 %  other   1.38/s (shared   0.85)  thr  68.2 uV
+  AC 300 Hz reset                    -0.154 [-0.189, -0.119]  clipped   0.00 %  other   1.19/s (shared   0.66)  thr  68.2 uV
+  AC 0.1 Hz reset 10 ms late         -0.002 [-0.004, -0.001]  clipped   0.39 %  other   1.28/s (shared   1.28)  thr  77.6 uV
+  AC 1 Hz reset 10 ms late           -0.002 [-0.004, -0.000]  clipped   0.39 %  other   1.28/s (shared   1.28)  thr  77.6 uV
+  AC 0.1 Hz span 20 mV               -0.158 [-0.188, -0.128]  clipped  20.90 %  other   2.69/s (shared   0.72)  thr  52.9 uV
+  AC 0.1 Hz span 50 mV               -0.002 [-0.006, +0.002]  clipped   0.24 %  other   0.78/s (shared   0.78)  thr  77.4 uV
+  AC 0.1 Hz span 100 mV              -0.001 [-0.003, +0.001]  clipped   0.00 %  other   0.78/s (shared   0.78)  thr  77.7 uV
+  AC 300 Hz no jumps                 -0.153 [-0.189, -0.118]  clipped   0.00 %  other   0.64/s (shared   0.12)  thr  67.9 uV
+  DC 200 mV 12 bits                  +0.054 [+0.028, +0.080]  clipped   0.00 %  other  40.95/s (shared  21.15)  thr  77.7 uV
+  DC 200 mV 14 bits                  +0.006 [+0.002, +0.011]  clipped   0.00 %  other   0.73/s (shared   0.76)  thr  85.5 uV
+  DC 200 mV 16 bits                  +0.000 [-0.003, +0.003]  clipped   0.00 %  other   0.78/s (shared   0.78)  thr  78.1 uV
+  DC 200 mV 20 bits                  -0.001 [-0.002, +0.000]  clipped   0.00 %  other   0.78/s (shared   0.78)  thr  77.6 uV
+  DC 100 mV 16 bits                  -0.454 [-0.577, -0.331]  clipped  69.45 %  other 122.16/s (shared   0.32)  thr  10.5 uV
+  DC 400 mV 16 bits                  +0.002 [-0.001, +0.005]  clipped   0.00 %  other   0.75/s (shared   0.77)  thr  80.2 uV
+  DC at the AC gain                  -0.754 [-0.789, -0.719]  clipped 100.00 %  other  73.49/s (shared   0.00)  thr   0.0 uV
+  1 jump: AC 0.1 Hz                  -0.124 [-0.170, -0.077]  clipped  15.86 %  other   1.35/s (shared   0.27)  thr  58.8 uV
+  1 jump: AC 0.1 Hz reset            -0.000 [-0.001, +0.000]  clipped   0.00 %  other   0.19/s (shared   0.19)  thr  77.2 uV
+  1 jump: AC 1 Hz                    -0.013 [-0.018, -0.007]  clipped   1.56 %  other   0.20/s (shared   0.20)  thr  75.5 uV
+  1 jump: AC 1 Hz reset              +0.000 [+0.000, +0.000]  clipped   0.00 %  other   0.16/s (shared   0.16)  thr  77.2 uV
+  10 jumps: AC 0.1 Hz                -0.488 [-0.524, -0.451]  clipped  64.94 %  other 186.18/s (shared   1.13)  thr   0.0 uV
+  10 jumps: AC 0.1 Hz reset          +0.000 [-0.001, +0.002]  clipped   0.00 %  other   1.35/s (shared   1.35)  thr  77.8 uV
+  10 jumps: AC 1 Hz                  -0.127 [-0.152, -0.102]  clipped  17.41 %  other   2.07/s (shared   1.36)  thr  58.2 uV
+  10 jumps: AC 1 Hz reset            +0.000 [-0.001, +0.002]  clipped   0.00 %  other   1.26/s (shared   1.26)  thr  77.7 uV
+  10 mV jumps: AC 0.1 Hz             -0.162 [-0.205, -0.119]  clipped  21.82 %  other   6.85/s (shared   0.60)  thr  51.3 uV
+  10 mV jumps: AC 0.1 Hz reset       -0.000 [-0.000, +0.000]  clipped   0.00 %  other   0.44/s (shared   0.44)  thr  77.4 uV
+  10 mV jumps: AC 1 Hz               -0.020 [-0.025, -0.015]  clipped   2.56 %  other   0.58/s (shared   0.58)  thr  74.8 uV
+  10 mV jumps: AC 1 Hz reset         -0.000 [-0.001, +0.000]  clipped   0.00 %  other   0.44/s (shared   0.44)  thr  77.3 uV
+  50 mV jumps: AC 0.1 Hz             -0.395 [-0.513, -0.277]  clipped  52.64 %  other 138.38/s (shared   0.67)  thr  14.0 uV
+  50 mV jumps: AC 0.1 Hz reset       -0.000 [-0.001, +0.001]  clipped   0.00 %  other   0.44/s (shared   0.44)  thr  77.3 uV
+  50 mV jumps: AC 1 Hz               -0.087 [-0.101, -0.073]  clipped  11.59 %  other   0.67/s (shared   0.58)  thr  64.8 uV
+  50 mV jumps: AC 1 Hz reset         -0.000 [-0.001, +0.001]  clipped   0.00 %  other   0.44/s (shared   0.44)  thr  77.3 uV
+template check (trough depth after the band, 300 Hz over reference): 0.329 ms 0.849, 0.567 ms 0.797, 0.846 ms 0.759
+300 Hz control, loss by trough-to-peak: narrower than 0.33 ms -0.0645 (161 cells), 0.33 to 0.6 ms -0.1401 (72 cells), 0.6 ms or more -0.1654 (87 cells)
+floors (uV r.m.s., 300-6000 Hz): {'tissue': {'DC 200 mV 14 bits': 10.91, 'DC 200 mV 16 bits': 10.09, 'DC 200 mV 20 bits': 10.038, 'AC 16 bits': 10.038}, 'saline': {'DC 200 mV 14 bits': 0.0, 'DC 200 mV 16 bits': 0.75, 'DC 200 mV 20 bits': 1.101, 'AC 16 bits': 1.099}}
+L1   passed  AC 0.1 Hz, 4 jumps: shared-threshold module hits - reference <= -0.10, interval below 0  ->  -0.423 [-0.496, -0.350]
+L2   FAILED  reset at every corner: |mean difference| <= 0.01  ->  AC 0.1 Hz reset: -0.0006, AC 1 Hz reset: -0.0005, AC 10 Hz reset: -0.0035, AC 300 Hz reset: -0.1539
+L3   FAILED  recovery rule within 3 % on every uncensored jump at f_L 1 and 10 Hz  ->  largest relative gap 0.1822 over 73 jumps
+L4   passed  AC 1 Hz blind share per world: rule within 10 % of the simulation  ->  largest relative gap 0.0274
+L5   passed  DC 200 mV 16 bits: |difference| <= 0.02  ->  +0.0002
+L6   passed  bits rule at its boundary: 14 bits own threshold > 10 % off; 16 bits within 6 %  ->  14 bits +0.1091, 16 bits +0.0126
+L7   passed  12 bits: other detections >= 10 x the reference  ->  40.95 against 0.04 per s
+L8   passed  turn the gain down to 50 mV: clipped <= 1 % and |difference| <= 0.02  ->  clipped 0.238 %, difference -0.0024
+L9   passed  AC 300 Hz without jumps loses >= 0.03  ->  -0.1535
+L10  FAILED  floor rise of 16 over 20 bits at 200 mV: saline >= 5 %, tissue < 1 %  ->  saline -31.85 %, tissue +0.511 %
+L11  passed  jump rate: AC 0.1 Hz loss grows 1 < 4 < 10 jumps; reset within 0.01 at every rate  ->  1: -0.124, 4: -0.423, 10: -0.488
+L12  passed  jump size: AC 0.1 Hz loss larger at 50 mV than at 10 mV; reset within 0.01 at both  ->  10 mV: -0.162, 50 mV: -0.395
+L13  passed  300 Hz cause: trough loss larger for broader cells, and the control's hit loss broad > narrow  ->  trough kept 0.849 / 0.797 / 0.759; hit loss narrow -0.0645, broad -0.1654
+processor time 95.5 s

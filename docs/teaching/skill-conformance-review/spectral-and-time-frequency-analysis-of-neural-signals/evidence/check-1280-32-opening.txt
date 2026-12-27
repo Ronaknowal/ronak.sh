@@ -1,0 +1,10 @@
+1280-32 root 32px
+programs still loading: 0
+opening state [
+  'A time-frequency map of a co: outside “largest cluster, labels shuffled”'
+]
+spx-shake-lab: drawing 422 px; drawing bottom to last control 287 px; drawing top to end of controls 709 px; drawing top to end of result 885 px; window 844 px
+spx-triptych-lab: drawing 422 px; drawing bottom to last control 380 px; drawing top to end of controls 802 px; drawing top to end of result 1192 px; window 844 px
+spx-background-lab: drawing 422 px; drawing bottom to last control 436 px; drawing top to end of controls 858 px; drawing top to end of result 1087 px; window 844 px
+spx-coherence-lab: drawing 422 px; drawing bottom to last control 409 px; drawing top to end of controls 831 px; drawing top to end of result 1006 px; window 844 px
+quick: no sweep; console errors 0 []

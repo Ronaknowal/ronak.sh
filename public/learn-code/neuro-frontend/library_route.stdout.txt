@@ -1,0 +1,3 @@
+high-pass: largest difference lfilter - loop 1.22e-07 uV; output just after the jump 29.9988 mV; at the end 16.0049 mV
+           lfilter 0.7 ms, loop 79 ms for 48000 samples
+noise integral: quad 18.7737 uV r.m.s. (error estimate 2.8e-11 V^2), grid 18.7737 uV r.m.s.

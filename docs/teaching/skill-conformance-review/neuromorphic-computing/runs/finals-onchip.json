@@ -1,0 +1,528 @@
+{
+ "part": "onchip",
+ "worlds": [
+  3001,
+  3002,
+  3003,
+  3004,
+  3005,
+  3006,
+  3007,
+  3008,
+  3009,
+  3010
+ ],
+ "rows": [
+  {
+   "world": 3001,
+   "offchip_float": 0.9195,
+   "widths": {
+    "8": {
+     "offchip": 0.9195,
+     "nearest": 0.9055,
+     "stochastic seeds": [
+      0.9125,
+      0.9105,
+      0.9045
+     ],
+     "stochastic": 0.9091666666666667,
+     "nearest at stochastic's rate": 0.4945
+    },
+    "6": {
+     "offchip": 0.918,
+     "nearest": 0.8835,
+     "stochastic seeds": [
+      0.9035,
+      0.9005,
+      0.9025
+     ],
+     "stochastic": 0.9021666666666666,
+     "nearest at stochastic's rate": 0.4945
+    },
+    "4": {
+     "offchip": 0.9085,
+     "nearest": 0.8625,
+     "stochastic seeds": [
+      0.8695,
+      0.8625,
+      0.8645
+     ],
+     "stochastic": 0.8655,
+     "nearest at stochastic's rate": 0.4945
+    },
+    "3": {
+     "offchip": 0.8525,
+     "nearest": 0.742,
+     "stochastic seeds": [
+      0.7455,
+      0.737,
+      0.7955
+     ],
+     "stochastic": 0.7593333333333333,
+     "nearest at stochastic's rate": 0.4945
+    }
+   },
+   "onchip_float": 0.9095
+  },
+  {
+   "world": 3002,
+   "offchip_float": 0.9125,
+   "widths": {
+    "8": {
+     "offchip": 0.9125,
+     "nearest": 0.892,
+     "stochastic seeds": [
+      0.8885,
+      0.8955,
+      0.8885
+     ],
+     "stochastic": 0.8908333333333333,
+     "nearest at stochastic's rate": 0.5015
+    },
+    "6": {
+     "offchip": 0.9145,
+     "nearest": 0.883,
+     "stochastic seeds": [
+      0.8995,
+      0.871,
+      0.897
+     ],
+     "stochastic": 0.8891666666666667,
+     "nearest at stochastic's rate": 0.4985
+    },
+    "4": {
+     "offchip": 0.905,
+     "nearest": 0.8545,
+     "stochastic seeds": [
+      0.8235,
+      0.787,
+      0.7995
+     ],
+     "stochastic": 0.8033333333333333,
+     "nearest at stochastic's rate": 0.4985
+    },
+    "3": {
+     "offchip": 0.9025,
+     "nearest": 0.5575,
+     "stochastic seeds": [
+      0.775,
+      0.7385,
+      0.645
+     ],
+     "stochastic": 0.7195,
+     "nearest at stochastic's rate": 0.4985
+    }
+   },
+   "onchip_float": 0.902
+  },
+  {
+   "world": 3003,
+   "offchip_float": 0.9235,
+   "widths": {
+    "8": {
+     "offchip": 0.924,
+     "nearest": 0.9195,
+     "stochastic seeds": [
+      0.9175,
+      0.9105,
+      0.9205
+     ],
+     "stochastic": 0.9161666666666667,
+     "nearest at stochastic's rate": 0.486
+    },
+    "6": {
+     "offchip": 0.9255,
+     "nearest": 0.924,
+     "stochastic seeds": [
+      0.9145,
+      0.9155,
+      0.9145
+     ],
+     "stochastic": 0.9148333333333333,
+     "nearest at stochastic's rate": 0.4865
+    },
+    "4": {
+     "offchip": 0.92,
+     "nearest": 0.9045,
+     "stochastic seeds": [
+      0.905,
+      0.8795,
+      0.8855
+     ],
+     "stochastic": 0.89,
+     "nearest at stochastic's rate": 0.4865
+    },
+    "3": {
+     "offchip": 0.9205,
+     "nearest": 0.729,
+     "stochastic seeds": [
+      0.717,
+      0.7665,
+      0.7575
+     ],
+     "stochastic": 0.7469999999999999,
+     "nearest at stochastic's rate": 0.4865
+    }
+   },
+   "onchip_float": 0.9095
+  },
+  {
+   "world": 3004,
+   "offchip_float": 0.911,
+   "widths": {
+    "8": {
+     "offchip": 0.912,
+     "nearest": 0.9025,
+     "stochastic seeds": [
+      0.8935,
+      0.9025,
+      0.8905
+     ],
+     "stochastic": 0.8954999999999999,
+     "nearest at stochastic's rate": 0.5585
+    },
+    "6": {
+     "offchip": 0.9115,
+     "nearest": 0.8965,
+     "stochastic seeds": [
+      0.8995,
+      0.901,
+      0.895
+     ],
+     "stochastic": 0.8985,
+     "nearest at stochastic's rate": 0.501
+    },
+    "4": {
+     "offchip": 0.9095,
+     "nearest": 0.855,
+     "stochastic seeds": [
+      0.8425,
+      0.8375,
+      0.8255
+     ],
+     "stochastic": 0.8351666666666667,
+     "nearest at stochastic's rate": 0.501
+    },
+    "3": {
+     "offchip": 0.906,
+     "nearest": 0.8495,
+     "stochastic seeds": [
+      0.78,
+      0.7655,
+      0.803
+     ],
+     "stochastic": 0.7828333333333334,
+     "nearest at stochastic's rate": 0.501
+    }
+   },
+   "onchip_float": 0.903
+  },
+  {
+   "world": 3005,
+   "offchip_float": 0.921,
+   "widths": {
+    "8": {
+     "offchip": 0.921,
+     "nearest": 0.9155,
+     "stochastic seeds": [
+      0.9155,
+      0.918,
+      0.9165
+     ],
+     "stochastic": 0.9166666666666666,
+     "nearest at stochastic's rate": 0.5355
+    },
+    "6": {
+     "offchip": 0.9225,
+     "nearest": 0.919,
+     "stochastic seeds": [
+      0.9095,
+      0.9135,
+      0.913
+     ],
+     "stochastic": 0.9119999999999999,
+     "nearest at stochastic's rate": 0.4865
+    },
+    "4": {
+     "offchip": 0.921,
+     "nearest": 0.8815,
+     "stochastic seeds": [
+      0.8455,
+      0.8845,
+      0.8595
+     ],
+     "stochastic": 0.8631666666666667,
+     "nearest at stochastic's rate": 0.4865
+    },
+    "3": {
+     "offchip": 0.9165,
+     "nearest": 0.8395,
+     "stochastic seeds": [
+      0.773,
+      0.579,
+      0.8615
+     ],
+     "stochastic": 0.7378333333333332,
+     "nearest at stochastic's rate": 0.4865
+    }
+   },
+   "onchip_float": 0.918
+  },
+  {
+   "world": 3006,
+   "offchip_float": 0.914,
+   "widths": {
+    "8": {
+     "offchip": 0.916,
+     "nearest": 0.914,
+     "stochastic seeds": [
+      0.8995,
+      0.898,
+      0.9075
+     ],
+     "stochastic": 0.9016666666666667,
+     "nearest at stochastic's rate": 0.4915
+    },
+    "6": {
+     "offchip": 0.914,
+     "nearest": 0.884,
+     "stochastic seeds": [
+      0.9055,
+      0.893,
+      0.9065
+     ],
+     "stochastic": 0.9016666666666667,
+     "nearest at stochastic's rate": 0.4915
+    },
+    "4": {
+     "offchip": 0.913,
+     "nearest": 0.885,
+     "stochastic seeds": [
+      0.8825,
+      0.8715,
+      0.872
+     ],
+     "stochastic": 0.8753333333333333,
+     "nearest at stochastic's rate": 0.4915
+    },
+    "3": {
+     "offchip": 0.909,
+     "nearest": 0.8375,
+     "stochastic seeds": [
+      0.7755,
+      0.775,
+      0.7845
+     ],
+     "stochastic": 0.7783333333333333,
+     "nearest at stochastic's rate": 0.4915
+    }
+   },
+   "onchip_float": 0.9045
+  },
+  {
+   "world": 3007,
+   "offchip_float": 0.9185,
+   "widths": {
+    "8": {
+     "offchip": 0.918,
+     "nearest": 0.9115,
+     "stochastic seeds": [
+      0.908,
+      0.9075,
+      0.915
+     ],
+     "stochastic": 0.9101666666666667,
+     "nearest at stochastic's rate": 0.5235
+    },
+    "6": {
+     "offchip": 0.9195,
+     "nearest": 0.916,
+     "stochastic seeds": [
+      0.9115,
+      0.91,
+      0.911
+     ],
+     "stochastic": 0.9108333333333333,
+     "nearest at stochastic's rate": 0.492
+    },
+    "4": {
+     "offchip": 0.915,
+     "nearest": 0.902,
+     "stochastic seeds": [
+      0.8925,
+      0.905,
+      0.898
+     ],
+     "stochastic": 0.8985,
+     "nearest at stochastic's rate": 0.492
+    },
+    "3": {
+     "offchip": 0.914,
+     "nearest": 0.881,
+     "stochastic seeds": [
+      0.819,
+      0.7575,
+      0.781
+     ],
+     "stochastic": 0.7858333333333333,
+     "nearest at stochastic's rate": 0.492
+    }
+   },
+   "onchip_float": 0.909
+  },
+  {
+   "world": 3008,
+   "offchip_float": 0.9215,
+   "widths": {
+    "8": {
+     "offchip": 0.9205,
+     "nearest": 0.9075,
+     "stochastic seeds": [
+      0.9085,
+      0.9145,
+      0.9125
+     ],
+     "stochastic": 0.9118333333333334,
+     "nearest at stochastic's rate": 0.588
+    },
+    "6": {
+     "offchip": 0.92,
+     "nearest": 0.917,
+     "stochastic seeds": [
+      0.8965,
+      0.883,
+      0.9025
+     ],
+     "stochastic": 0.894,
+     "nearest at stochastic's rate": 0.4945
+    },
+    "4": {
+     "offchip": 0.915,
+     "nearest": 0.768,
+     "stochastic seeds": [
+      0.879,
+      0.7955,
+      0.8915
+     ],
+     "stochastic": 0.8553333333333333,
+     "nearest at stochastic's rate": 0.5055
+    },
+    "3": {
+     "offchip": 0.8175,
+     "nearest": 0.7695,
+     "stochastic seeds": [
+      0.811,
+      0.703,
+      0.786
+     ],
+     "stochastic": 0.7666666666666666,
+     "nearest at stochastic's rate": 0.5055
+    }
+   },
+   "onchip_float": 0.9185
+  },
+  {
+   "world": 3009,
+   "offchip_float": 0.914,
+   "widths": {
+    "8": {
+     "offchip": 0.915,
+     "nearest": 0.8975,
+     "stochastic seeds": [
+      0.9145,
+      0.9195,
+      0.9155
+     ],
+     "stochastic": 0.9165000000000001,
+     "nearest at stochastic's rate": 0.49
+    },
+    "6": {
+     "offchip": 0.913,
+     "nearest": 0.801,
+     "stochastic seeds": [
+      0.909,
+      0.9085,
+      0.914
+     ],
+     "stochastic": 0.9105,
+     "nearest at stochastic's rate": 0.49
+    },
+    "4": {
+     "offchip": 0.9175,
+     "nearest": 0.7985,
+     "stochastic seeds": [
+      0.884,
+      0.884,
+      0.9045
+     ],
+     "stochastic": 0.8908333333333333,
+     "nearest at stochastic's rate": 0.49
+    },
+    "3": {
+     "offchip": 0.909,
+     "nearest": 0.8635,
+     "stochastic seeds": [
+      0.752,
+      0.7865,
+      0.8275
+     ],
+     "stochastic": 0.7886666666666667,
+     "nearest at stochastic's rate": 0.49
+    }
+   },
+   "onchip_float": 0.9145
+  },
+  {
+   "world": 3010,
+   "offchip_float": 0.9115,
+   "widths": {
+    "8": {
+     "offchip": 0.911,
+     "nearest": 0.9005,
+     "stochastic seeds": [
+      0.903,
+      0.9,
+      0.897
+     ],
+     "stochastic": 0.9,
+     "nearest at stochastic's rate": 0.5925
+    },
+    "6": {
+     "offchip": 0.91,
+     "nearest": 0.8885,
+     "stochastic seeds": [
+      0.892,
+      0.8975,
+      0.8875
+     ],
+     "stochastic": 0.8923333333333332,
+     "nearest at stochastic's rate": 0.5125
+    },
+    "4": {
+     "offchip": 0.9055,
+     "nearest": 0.857,
+     "stochastic seeds": [
+      0.841,
+      0.8765,
+      0.8295
+     ],
+     "stochastic": 0.8489999999999999,
+     "nearest at stochastic's rate": 0.5125
+    },
+    "3": {
+     "offchip": 0.901,
+     "nearest": 0.84,
+     "stochastic seeds": [
+      0.6915,
+      0.648,
+      0.7505
+     ],
+     "stochastic": 0.6966666666666667,
+     "nearest at stochastic's rate": 0.5125
+    }
+   },
+   "onchip_float": 0.903
+  }
+ ],
+ "cpu_s": 42.265625
+}

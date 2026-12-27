@@ -1,0 +1,365 @@
+The ferry crossing in fog, schematic. On the left the pier with its foghorn; sound arcs spread to the right through bands of fog. A second horn stands on the breakwater above it. The ferry is on the right; an arrow from the pier to the ferry's bow is the distance chi, 400 metres in this picture. At the bow the lookout hears the horn's loudness y. On board, the mate keeps the belief chi hat, the skipper holds the plan chi p with its spread, and the helmsman steers with a helm action against a cross-current drawn as arrows under the ferry. A dashed voice pipe runs from the lookout to the mate.
+breakwater horn
+pier
+pier horn
+fog
+lookout hears y
+voice pipe
+χ = distance
+(here 400 m)
+cross-current
+mate: belief χ^​
+skipper: plan χₚ ± σχ
+helmsman: ahelm
+
+Schematic of a centre-surround interneuron. A row of seven light receptors at the top; the middle one is the centre. The six neighbours feed a node that takes their weighted mean: the prediction of the centre, in amber. A subtraction node takes centre minus prediction and sends only that difference on, in blue. Below, two weight profiles drawn as bars: in bright light the surround is strong and narrow; in dim light it is weak and wide, as Srinivasan, Laughlin and Dubs predicted. Schematic, not to scale.
+light on seven receptors
+weighted mean
+= prediction
+−
+centre −
+prediction
+sent on
+bright: strong, narrow surround
+dim: weak, wide surround
+
+The coding chain, top to bottom. The reading y enters. A prediction, made from the last reconstruction, is subtracted. The difference goes through the voice pipe, which carries 2 to the power B levels between minus R and plus R. At the far end the same prediction is added back to give the reconstruction. Both ends keep an identical copy of the predictor, fed by the reconstruction, drawn as loops on the left (sender) and right (receiver).
+reading y
+− prediction
+residual
+voice pipe
+2ᴮ levels, −R…R
++ prediction
+reconstruction
+copy
+copy
+both copies see the reconstruction
+sender
+receiver
+
+The model that makes a reading, top to bottom. The plan says the distance chi is drawn from a Normal distribution with mean chi p and variance sigma chi squared. The distance goes through the loudness rule, predicted loudness equals k horn over chi squared. Gusts add noise of variance sigma y squared. Out comes the reading y. Each arrow means generates. Inference runs the other way: from y back to chi.
+plan
+χ ~ N(χₚ, σ²χ)
+χ
+distance
+loudness rule
+ypred = khorn / χ²
++ gusts
+noise variance σ²y
+reading y
+
+One crossing on a grid. The plan, a bell centred at 400 m; the reading 16/9 horn units, whose likelihood as a function of distance is lopsided because loudness falls with the square of distance; their product, the posterior, peaks at 3.15 hundred metres (the mode) and has its mean at 3.41.
+1
+2
+3
+4
+6
+8
+0.0
+0.5
+1.0
+distance χ (hundreds of m)
+density
+
+The circuit of one hidden cause, as Oliviers, Bogacz and Meulemans write it: a value node chi hat in the middle, an error node epsilon chi above it and an error node epsilon y below it. A tonic unit with constant activity 1 feeds epsilon chi through a weight chi p with a minus sign; chi hat feeds epsilon chi with a plus sign. Epsilon chi inhibits itself with strength sigma chi squared, and inhibits chi hat. The reading y excites epsilon y; chi hat sends the prediction y pred of chi hat to epsilon y with a minus sign; epsilon y inhibits itself with strength sigma y squared and excites chi hat through the slope y pred prime of chi hat. Plus and minus signs are printed on every wire. No cell type is implied.
+1
+tonic unit
+εχ
+χ^​
+εy
+y
+−
+χₚ
++
+−
+−
+σ²χ
+−
+σ²y
+−
+ypred(χ^​)
++
+× ypred′(χ^​)
++
+value node
+error node
+
+The landscape the network walks on: minus the log joint probability against distance, for the reading of the example. Rings mark the estimate after 0, 0.2, 0.5, 1, 2 and 6 units of the nodes' time; it starts at the plan, 4, rolls downhill and stops at the bottom, 3.151.
+2
+3
+4
+5
+1
+76
+distance χ (hundreds of m)
+−ln p(y, χ) (nats)
+
+The same settle against time: the estimate falls from 4 to 3.151; the reading error starts large and positive and the prior error grows negative until the two pulls balance.
+0
+1
+2
+3
+-2
+0
+2
+4
+time (node time constants)
+value
+
+Densities over the distance, 50 to 800 metres. Plan (prior) centred at 400 m with variance 1.00; likelihood of the reading 1.78 horn units, scaled to the posterior's height; posterior with mean 3.41 and mode 3.15 hundred metres. The Laplace width around the mode is 0.43.
+1
+2
+4
+6
+8
+0.0
+1.0
+distance χ (hundreds of m)
+density
+
+The network settling over 6 units of its own time: the estimate chi hat starts at the plan, 4, and ends at 3.149 hundred metres; the reading error and the prior error end at 0.83 and −0.85.
+0
+2
+4
+6
+−4
+0
+4
+8
+time (node time constants)
+value
+
+Error of each estimate (root mean square, hundreds of metres), median of 20 seeds with 1,000 crossings each, at gust variances 0.05, 0.2 and 1. 0.05: settled mode 0.457, grid mean (limit) 0.436, the prior alone 1.005, invert the reading 0.898, straightened average 2.104; 0.2: settled mode 0.662, grid mean (limit) 0.627, the prior alone 1.005, invert the reading 1.943, straightened average 1.433; 1: settled mode 0.859, grid mean (limit) 0.822, the prior alone 1.005, invert the reading 3.477, straightened average 0.902.
+0.05
+0.2
+1
+0.0
+1.8
+3.5
+gust variance σ²y
+RMSE (hundreds of m)
+
+Stacked levels. At the top the plan node, below it the distance node, at the bottom two lookouts' readings y1 and y2. Amber arrows run down: each level sends a prediction to the level below. Blue arrows run up: each level sends the error between what arrived and what was predicted. To the right, a cortical column drawn as layers: error cells in superficial layers send up, prediction cells in deep layers send down. Marked proposed, not settled (Bastos and colleagues, 2012).
+plan
+χ
+y₁
+y₂
+↓ prediction
+↑ error
+cortex
+superficial:
+error cells ↑
+deep:
+prediction ↓
+proposed,
+not settled
+(Bastos et al.
+2012)
+
+Errors at the three levels after both lookouts call 600 and 640 metres where 400 were expected. At time 0.5: summed reading error 2.12, distance error 1.27, plan error 0.40.
+0
+2
+4
+6
+8
+10
+0
+9
+time (node time constants)
+error
+
+Estimates: distance 5.67 and plan 4.40 at time 0.5; exact settled values 5.96 and 4.98.
+0
+5
+10
+4
+5
+6
+7
+time
+hundreds of m
+
+One Kalman step drawn as two levels. Left column, the filter's words: predicted state with its variance, the surprise e equal to the reading minus the prediction, the gain equal to the predicted variance over the sum of predicted and reading variances, the corrected state. Right column, the network: prior node with mean equal to the prediction and variance equal to the predicted variance, error node epsilon y, value node chi hat after settling. Lines join each filter quantity to the network part that holds it.
+Kalman filter
+two-level network
+predicted state
+prior node
+surprise e
+error εy
+gain
+precision share
+corrected state
+settled χ^​
+
+The free energy of four choices of q for one crossing, as stacked bars: the surprise, 1.309 nats, is the same bottom part of every bar; the KL divergence from the posterior is the part on top. Best Gaussian q: 1.400; Laplace q: 1.610; q of sd 0.05: 3.046; q of sd 0.01: 4.649 nats. A point q would have an infinitely tall bar.
+best Gaussian q
+1.400 nats
+Laplace q
+1.610 nats
+q of sd 0.05
+3.046 nats
+q of sd 0.01
+4.649 nats
+0
+5
+
+Learning at two synapses. Top: the synapse that carries the loudness weight k horn sits between the value node chi hat and the error node epsilon y; a dashed box around it lists what it can see: the activity at its sending end, the loudness shape of chi hat, and at its receiving end, epsilon y. Its change is eta times epsilon y times that shape. Bottom: the self-connection of epsilon chi, whose strength is sigma chi squared; its box lists epsilon chi and its own strength. Both changes use only the two ends of the synapse and the synapse itself.
+χ^​
+εy
+khorn
+Δkhorn = ηsyn · εy · (1/χ^​²)
+receiving end × sending end
+εχ
+strength σ²χ
+Δσ²χ uses εχ and σ²χ
+dashed box: what the synapse sees
+
+Why the point rule loses the spread. Top row: true distances around the plan, spread s squared equal to 2. Middle row: the settled estimates of the same crossings with the call noise of variance 1 and a learned plan variance of 2: each is pulled towards the plan by the share two thirds, so their spread is smaller. Bottom row: the next learned variance is the spread of those estimates, smaller again; the estimates then shrink further, and so on towards zero.
+true
+settled
+later
+plan
+
+Learned plan variance against crossings, median of 20 seeds starting at 1, true variance 2: the point rule ends at 0.000, the floor at 1.005, the Laplace rule at 1.983.
+0
+10,000
+20,000
+0.0
+3.0
+crossings
+learned σ²χ
+
+Where the point rule rests: the spread of the settled estimates against the learned variance, true variance 2, with the diagonal. Resting points are where the curve meets the diagonal.
+0
+2
+4
+6
+8
+0
+4
+8
+learned σ²χ now
+next
+
+A small network: four inputs x at the bottom, eight hidden value nodes h with error nodes e h in the middle, two outputs at the top held at the target, with output errors e out. Forward wires W in and W out run up. The output errors come back down to the hidden value nodes through W out transposed: the same numbers as W out, so the weight-transport problem is still there.
+out
+h
+x
+Win
+Wout
+eout via Woutᵀ
+held at target
+errors eh
+weight transport: still needed
+
+The action loop. The helm changes the ferry's offset x from the planned line; the cross-current adds a push. The lookout's reading y follows x. The reading error epsilon y goes two ways: to the belief chi hat, which moves towards the reading, and to the helm, which turns against the error. The prior's precision, one over sigma chi squared, decides how much the belief resists moving. Below, a proportional controller drawn with the same wiring: error times gain K gives the helm, where K equals k helm over the sum of the two variances.
+helm
+offset x
+reading y
+push
+error εy
+belief χ^​
+helm turns by −khelm · εy
+prior precision 1/σ²χ:
+how hard the belief resists
+proportional control, same wiring:
+error
+gain K
+helm
+K = khelm / (σ²χ + σ²y)
+
+Offset from the planned line after the cross-current starts at time 1, prior variance 10: the active-inference helmsman and a proportional controller with the matched gain reach the same offset, 5.50 hundred metres, but along different paths (largest gap 1.85).
+0
+10
+20
+30
+0
+2
+4
+6
+time
+offset x
+
+Three sequence designs, each a row of ten horn blasts with their pitch numbers. Oddball: pitch 0 again and again, pitch 5 once, ringed as the deviant. Many-standards: ten pitches in random order, pitch 5 ringed as the control; it is as rare as the deviant but breaks no rule. Alternation: 0 and 5 take turns; one 5 follows a 5, ringed as the repetition; a repeat is the surprise here.
+oddball
+0
+0
+0
+0
+5
+0
+0
+0
+0
+0
+deviant
+many-standards
+3
+7
+1
+9
+5
+2
+8
+0
+6
+4
+control
+alternation
+0
+5
+0
+5
+5
+0
+5
+0
+5
+0
+repetition
+
+Three ways a response can depend on the past. Adaptation alone: one freshness bar per pitch; pitch 0, heard often, is low; pitch 5 is high; a blast answers with its pitch's freshness. The frequency counter: bars of the shares it predicts for each pitch, high for 0; a blast answers with how far it is from that prediction. The transition counter: a small table of what follows what; the row after a 0 predicts 5 in an alternation; a blast answers with how far it is from that row.
+adaptation alone: freshness
+0
+5
+answer = its pitch’s freshness
+frequency counter: shares
+0
+5
+answer = distance from the shares
+transition counter: what follows
+after 0
+after 5
+→0
+→5
+answer = distance from the row
+
+alternation: repetition − change, mean over 20 seeds with 95 % t intervals: adaptation alone −0.084, frequency counter −0.040, transition counter 1.132.
+adapt
+freq
+trans
+−1.2
+0.0
+1.2
+
+contrast
+
+The claim ladder: two rails and three rungs. Bottom rung, derivation: the free energy is at least the surprise, and under a Gaussian model with a point or Laplace q, descending it is the prediction-error dynamics; status: true given its assumptions. Middle rung, model: cortex computes this with separate prediction and error cells; tested: Parras and colleagues found a prediction-error part beyond adaptation in rat and mouse auditory neurons; Solomon and colleagues found nearly identical responses to violations in macaque V1 and V4 and human EEG; Walsh and colleagues' review finds mixed results; status: testable, partly tested, mixed. Top rung, principle: any persisting system can be described as minimising free energy; Aguilera and colleagues find its assumptions hold in linear systems only with fully symmetric agent-environment interactions; Biehl and colleagues give counterexamples to the original lemma; status: disputed.
+principle
+persisting system ≈ minimises 𝓕
+Aguilera: needs fully symmetric
+  agent–environment coupling
+Biehl: lemma has counterexamples
+status: disputed
+model
+cortex: prediction + error cells
+Parras: + (rat, mouse, tones)
+Solomon: no effect (macaque, EEG)
+Walsh: mixed (review)
+status: testable, mixed
+derivation
+𝓕 ≥ surprise, always
+Gaussian + point/Laplace q:
+  descending 𝓕 = PC dynamics
+checked in our programs
+status: true given assumptions

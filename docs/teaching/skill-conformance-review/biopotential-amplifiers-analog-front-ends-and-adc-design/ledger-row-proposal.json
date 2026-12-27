@@ -1,0 +1,45 @@
+{
+  "topicId": "biopotential-amplifiers-analog-front-ends-and-adc-design",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/biopotential-amplifiers-analog-front-ends-and-adc-design/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T17:06:39.910490+00:00",
+      "manuscript": "src/learn/data/topics/neuro-frontend.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/neurofrontend-reading-flow/NfeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/neuro-frontend.jsx": "794f9e5750cdc53c376778e3cab18734e612f5cee1bdfd8b1782e8eaf5742e19",
+        "src/learn/components/lesson-labs/neurofrontend-reading-flow/NfeShared.jsx": "605fb42373fd75327082c4c07a3b7279c972e4e1abf94da6d80252b9e185b7ac",
+        "src/learn/components/lesson-labs/neurofrontend-reading-flow/NfeFigures.jsx": "a3432df5519b545aea7a63835336695116431666c23f9452fb1c3db020b21067",
+        "src/learn/components/lesson-labs/neurofrontend-reading-flow/NfeLabs.jsx": "0fdf4b2decad6aaa7b712abc9d25cc56cb7c0ba10f823248f1ab139b89e83bb2",
+        "src/learn/components/lesson-labs/neurofrontend-reading-flow/nfe-reader.css": "394b4a12ad9ec7d13a21e191b9f45217b7d728c32aaba0d90b0a8366a24a3c2b",
+        "src/learn/data/neuro-frontend-model.js": "da6d9fe352df467809a2f3f3e08ae0c56565eccb140843ccaa05713c6af61e87",
+        "src/learn/data/neuro-frontend-results.js": "468a49546f0781a87b6f5901a8322371b4745c796c0add5500ddbe6d9cb83d7f",
+        "public/learn-code/neuro-frontend/README.md": "5942758a3b9f4c20d0e46f81bf7f39635a29a76865fc5554afa4c49a06269d1f",
+        "public/learn-code/neuro-frontend/bench_check.json": "457bac1c5c5b4506b34185ccfc3230e2c8458c1fb6dc1a7592b75186fe0ff3c2",
+        "public/learn-code/neuro-frontend/bench_check.py": "c9065c23346e54ff6cd1675ac4843372c93108803b811e6dbcb51a803f4c968a",
+        "public/learn-code/neuro-frontend/bench_check.stdout.txt": "f02d573a41d139e4d37a80ff778c540618119c066d7dc885f3ad2f6be31d9488",
+        "public/learn-code/neuro-frontend/budget.json": "122642eab5a0af51dc5db6d4145a1a7f797ad51b0b9e14e38eaeedec05514de9",
+        "public/learn-code/neuro-frontend/budget.py": "497002a25963f68b1655d06a8bfbf852c40a0882971539a829e7ad067b1e834a",
+        "public/learn-code/neuro-frontend/budget.stdout.txt": "0bc9352702d610a662df10b19a9dc06ec7641dc1caa382bc3e9e544fe8de8b77",
+        "public/learn-code/neuro-frontend/circuits.py": "4841b1f3105931d4d493a7b916102809b61a68516c2e5b4eb0bf0af9822d5031",
+        "public/learn-code/neuro-frontend/data-provenance.md": "279d8575545d2e6eb249bed571533e3897ad38b896425113a7c7cdb323dbffe9",
+        "public/learn-code/neuro-frontend/finals.json": "b46a72243d909162cdc36c2a85d37ffff94e3ccf1ca47f39e8d6795ae8b368ab",
+        "public/learn-code/neuro-frontend/finals.py": "a4de3df873a83d364ed0f4469d8924391e1870cea26960a0f43a27f9a001acff",
+        "public/learn-code/neuro-frontend/finals.txt": "9d79fb313b5ea68d0bac93a248d695cf95f7d94162fbb7318c9d5b60edbba74b",
+        "public/learn-code/neuro-frontend/frontend.py": "521926807363e2203fc0c37ad9518549d7bfa270d095a010d1c03f345cb7d561",
+        "public/learn-code/neuro-frontend/library_route.py": "a9d9609fc1148106ce65356d016a329a57aedaaf8db2431883d66aaf8af470f0",
+        "public/learn-code/neuro-frontend/library_route.stdout.txt": "cc08571dc8c5921ac96b9da7676f57a95b12fc31ac38a73c27762a485fee3e18",
+        "public/learn-code/neuro-frontend/practice.py": "e4848625a3fd2cff6eec6f032734bc3ab9079283fa44351ea46faa58200cdf51",
+        "public/learn-code/neuro-frontend/practice.stdout.txt": "d1540db23529b5d6cd7a0f234884df181ce7c08b16d98b1355429600ad0ca228",
+        "public/learn-code/neuro-frontend/world.py": "b0912d4d831648b771352203734ee44948765f69499706eb2dab2ade2745345e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

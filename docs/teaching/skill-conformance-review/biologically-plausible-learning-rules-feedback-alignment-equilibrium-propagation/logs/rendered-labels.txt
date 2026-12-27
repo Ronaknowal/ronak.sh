@@ -1,0 +1,190 @@
+Three panels of the newsroom. Wire feeds on the left, reporters in the middle, the editor on the right, complaints coming back. In the first panel the complaints come back along copies of the editor's blending weights; in the second along a fixed random slip; in the third there is no separate return path: everyone talks both ways and the editor leans the page.
+backprop:
+editor’s sheet copied downstairs
+ed
+feedback alignment:
+a fixed, random routing slip
+ed
+equilibrium propagation:
+talk both ways, settle, lean
+ed
+
+Schematic of two cortical areas, not to scale. A pyramidal cell in the lower area sends a forward axon up to a cell in the higher area, where the forward synapse and its strength sit. A different axon from the higher area comes back down and ends on the apical dendrite of the lower cell, at the feedback synapse.
+higher area
+lower area
+forward
+synapse
+feedback synapse
+apical dendrite
+
+The network: twenty inputs, thirty-two hidden tanh units, two linear outputs compared with a one-hot target. One input synapse onto hidden unit i, drawn bold, is circled; the box below lists what it can see: its input x j, its own cell's activity y hid,i, and whatever signal reaches its cell.
+Win,ij
+x (20)
+yhid (32)
+yout
+y*
+δout
+sees: xj, yhid,i, signal at i
+
+Two copies of the network side by side. Left, backprop: the output error goes back through the transpose of W out, and the feedback synapses must hold copies of the forward weights (red copy arrows). Right, feedback alignment: the error goes back through a fixed random matrix B fb (dashed blue); nothing is copied.
+backprop
+WoutT
+feedback alignment
+Bfb
+
+A three-input, three-hidden, two-output network. The synapse from input 1 to hidden cell 1 is circled. Rule bp, step 4 of 4: update of the synapse. Numbers reaching the synapse are listed below the drawing.
+δ1
+δ2
+step 4: update of the synapse
+
+The plane of the two hidden directions. Class 1 fills the two quadrants where exactly one of u1·x and u2·x is positive; class 0 the other two. Left: logistic regression on x chooses weight 0 and calls one class everywhere. Right: the single threshold chosen for accuracy, a line across the diagonal at −0.67 along (u1+u2)/√2, scores 0.625.
+u1·x
+u2·x
+logistic: w = 0
+one class
+u1·x
+u2·x
+threshold 0.625
+upper right: 1
+
+Flow field of the expected feedback-alignment update for a one-cell chain with B fb = 1 and target 1, in the plane of W in (across) and W out (up), both from −2 to 2. Arrows show the direction of change. The solid curve is the set W in times W out = 1 (zero error). The path from the origin rises along the parabola 2 W out − W in squared = 0 and ends at W in 1.26, W out 0.79.
+−2
+−2
+0
+0
+2
+2
+Win →
+Wout ↑
+
+Two small networks. Left: the readout W out learns, and feedback alignment trains the hidden layer. Right: the readout is locked at its random start; feedback alignment's random feedback never becomes useful.
+readout learns
+readout locked
+
+World 3101, readout learning, after epoch 200: the angle between feedback alignment's hidden signal and backprop's is 42.7 degrees, the angle between W out and B fb transposed 57.2 degrees, and test accuracy 0.905.
+0°
+90°
+0.5
+1
+epoch 1
+200
+
+The settling network: inputs clamped (squares), hidden and output units each between 0 and 1. Every connection between hidden and output units is two-way with one weight, the same number in both directions. An inset shows the unit's curve: zero below 0, rising, flat at 1.
+x clamped
+yhid
+yout
+same weight
+both ways
+clip₀¹
+
+Schematic time line of one training example. Free phase: the energy falls and the state comes to rest at the free state. Then the nudge is switched on: a small force pulls the outputs toward the target, the change spreads back to the hidden units, and the network rests again at the nudged state. Each synapse stores its product of activities at the free state and compares it with the product at the nudged state.
+time
+nudge on
+free phase
+free state
+nudged state
+energy
+
+Activities of three hidden and two output units over 30 free steps and then 30 nudged steps at nudge 0.5. Output 1 moves from 0.723 to 0.844 toward its target 1; hidden unit 1 from 0.933 to 1.
+0
+1
+h1
+o1
+h3
+o2
+h2
+free
+nudged
+
+Relative error of the estimate against the exact gradient, by nudge size, free phase 2000 steps, one-sided nudge, nudged phase settled for 2000 steps. At nudge 0.1: relative error 0.7435, cosine 0.6689.
+10⁻⁴
+0.01
+1
+100
+1
+0.1
+0.01
+nudge size β (log)
+
+The experiment: settings chosen on worlds 3191 and 3192 (a 500-example validation split), frozen, then every arm trained once on each of ten final worlds 3101 to 3110 with 2000 training and 2000 test examples. A list of the arms with what each sees and what each is told.
+settings
+worlds
+frozen
+settings
+ten final
+worlds
+arm, then what it is told or trains
+linear readout
+nothing
+random features (32, 1024)
+nothing
+pairwise rule
+pairs matter
+backprop, FA, SS, KP
+feed-forward network
+EP, exact gradient
+settling network
+limit
+the directions
+
+Two training loops side by side. Feed-forward: minibatch of 32, then forward pass, then output error δ, then hidden signal, then update weights. Settling network: minibatch of 32, then free, 40 steps, then nudged, 10 steps, then products ÷ β, then update weights.
+feed-forward
+minibatch of 32
+forward pass
+output error δ
+hidden signal
+update weights
+settling
+minibatch of 32
+free, 40 steps
+nudged, 10 steps
+products ÷ β
+update weights
+
+Feed-forward network: test accuracy of each arm in each of the ten final worlds (dots) and the mean (bar). backprop: mean 0.898; feedback alignment: mean 0.889; sign symmetry: mean 0.893; Kolen-Pollack: mean 0.908; feedback alignment, readout frozen: mean 0.554; backprop, readout frozen: mean 0.886.
+Feed-forward network
+0.4
+0.7
+1
+backprop
+feedback align.
+sign symmetry
+Kolen–Pollack
+FA, locked
+BP, locked
+
+Settling network: test accuracy of each arm in each of the ten final worlds (dots) and the mean (bar). EP, one-sided: mean 0.879; EP, symmetric: mean 0.871; exact gradient: mean 0.831.
+Settling network
+0.4
+0.7
+1
+EP, one-sided
+EP, symmetric
+exact (guarded)
+
+Share of each hidden unit's squared input weight that lies in the plane of the two hidden directions, averaged over units and the ten worlds. untrained 0.1; backprop 0.25; feedback alignment 0.27; sign symmetry 0.32; Kolen-Pollack 0.28; EP, one-sided 0.27; exact gradient 0.35. A random direction puts 2 of 20 dimensions, 0.1, in the plane.
+untrained
+0.1
+backprop
+0.25
+feedback align.
+0.27
+sign symmetry
+0.32
+Kolen–Pollack
+0.28
+EP, one-sided
+0.27
+exact (guarded)
+0.35
+0.1 random
+
+What reaches one input synapse under each rule. backprop: x j, own cell, a copied column of W out. feedback alignment: x j, own cell, B fb times delta out. Kolen–Pollack: as feedback alignment, and B fb learns too. equilibrium prop.: x j, own cell, at two times.
+backprop
+xj, own cell, Wout column (copied)
+feedback alignment
+xj, own cell, Bfb·δout
+Kolen–Pollack
+as FA; Bfb learns too
+equilibrium prop.
+xj, own cell, at two times

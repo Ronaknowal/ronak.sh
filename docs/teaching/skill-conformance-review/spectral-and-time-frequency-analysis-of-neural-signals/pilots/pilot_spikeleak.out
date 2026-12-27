@@ -1,0 +1,13 @@
+seed 1 R  0 Hz: 80-200 Hz 0.0826 uV2/Hz (x1.0 of R=0)  4-30 Hz x1.000  excess CV over 60-250 Hz nan
+seed 1 R  2 Hz: 80-200 Hz 0.1008 uV2/Hz (x1.2 of R=0)  4-30 Hz x1.002  excess CV over 60-250 Hz 0.59
+seed 1 R  5 Hz: 80-200 Hz 0.1277 uV2/Hz (x1.5 of R=0)  4-30 Hz x1.002  excess CV over 60-250 Hz 0.56
+seed 1 R 10 Hz: 80-200 Hz 0.1709 uV2/Hz (x2.1 of R=0)  4-30 Hz x1.001  excess CV over 60-250 Hz 0.58
+seed 1 R 20 Hz: 80-200 Hz 0.2555 uV2/Hz (x3.1 of R=0)  4-30 Hz x1.002  excess CV over 60-250 Hz 0.56
+seed 1 R 40 Hz: 80-200 Hz 0.4069 uV2/Hz (x4.9 of R=0)  4-30 Hz x1.000  excess CV over 60-250 Hz 0.56
+seed 2 R  0 Hz: 80-200 Hz 0.0842 uV2/Hz (x1.0 of R=0)  4-30 Hz x1.000  excess CV over 60-250 Hz nan
+seed 2 R  2 Hz: 80-200 Hz 0.0958 uV2/Hz (x1.1 of R=0)  4-30 Hz x0.999  excess CV over 60-250 Hz 0.70
+seed 2 R  5 Hz: 80-200 Hz 0.1174 uV2/Hz (x1.4 of R=0)  4-30 Hz x1.000  excess CV over 60-250 Hz 0.56
+seed 2 R 10 Hz: 80-200 Hz 0.1496 uV2/Hz (x1.8 of R=0)  4-30 Hz x1.000  excess CV over 60-250 Hz 0.57
+seed 2 R 20 Hz: 80-200 Hz 0.2121 uV2/Hz (x2.5 of R=0)  4-30 Hz x1.005  excess CV over 60-250 Hz 0.59
+seed 2 R 40 Hz: 80-200 Hz 0.3366 uV2/Hz (x4.0 of R=0)  4-30 Hz x1.004  excess CV over 60-250 Hz 0.53
+processor s 0.8

@@ -156,8 +156,9 @@ ok('140' in prov and '14 s' in prov, 'data-provenance.md records the 140 s outsi
 has('the files’ times cannot show that order', 'cut order stated as not shown by file times')
 
 # ------------------------------------------------------------------ symbols and wording added in closure
-for t in ('Biologically Plausible Learning Rules (planned)', 'Computational Models of Memory (planned)', 'Neuromorphic Computing (planned)'):
-    has(t, f'planned link marked: {t}')
+for t in ('Biologically Plausible Learning Rules', 'Computational Models of Memory', 'Neuromorphic Computing'):  # published since: no longer marked planned
+    has(t, f'link shown: {t}')
+    ok(f'{t} (planned)' not in page, f'published link not marked planned: {t}')
 jsx = open(os.path.join(ROOT, 'src', 'learn', 'data', 'topics', 'hebbian.jsx'), encoding='utf-8').read()
 ok('read sections 1 to 11 and the answer in section 13' in jsx and '<H2>{"13. The answer' in jsx, 'reader route (an opening note, outside the extracted text) includes sections 9 to 11 and names section 13')
 has('fixed leak at 0.98 λ₁(Qₓ)', 'leak named by the eigenvalue of Q_x', where=page + labels)

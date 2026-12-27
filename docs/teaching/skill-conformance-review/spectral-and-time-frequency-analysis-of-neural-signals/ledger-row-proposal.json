@@ -1,0 +1,41 @@
+{
+  "topicId": "spectral-and-time-frequency-analysis-of-neural-signals",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/spectral-and-time-frequency-analysis-of-neural-signals/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-27T14:24:59.520062+00:00",
+      "manuscript": "src/learn/data/topics/spectral.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/spectral-reading-flow/SpxFiguresA.jsx",
+      "files": {
+        "src/learn/data/topics/spectral.jsx": "a5a2b78fbcb2f560e9b63f4b6332f713a4b41e128c3cffe63f2858f25e275fb5",
+        "src/learn/components/lesson-labs/spectral-reading-flow/SpxShared.jsx": "06f7b22d5a800e62ac832a6d9caf9b1cff09926453d0b43baa9c24e4a9686d05",
+        "src/learn/components/lesson-labs/spectral-reading-flow/SpxFiguresA.jsx": "22755dbfd1d08c33dc9332d588f2e16953bb2e757e1e27a8d5c625b595ec8947",
+        "src/learn/components/lesson-labs/spectral-reading-flow/SpxFiguresB.jsx": "20a9849b3cdcb9756b43fba421d2350e1a2b754da5a57ee37917fa45c941b685",
+        "src/learn/components/lesson-labs/spectral-reading-flow/SpxLabs.jsx": "7a3c22c37a3a191be3e2e15e9b15b74b2ec2c2a09660486f58a1f4fd14975b84",
+        "src/learn/components/lesson-labs/spectral-reading-flow/spx-reader.css": "42780af517907e90244285024f55ad05d482da883f4d1bf9e0ad99bb2393833a",
+        "src/learn/data/spectral-model.js": "9caa63f296303e690116a556d45438dc145894e9efbc9d9506afcdd3bfeec549",
+        "src/learn/data/spectral-results.js": "7146ca6e02fec840bebaa8c52d1dc3089048728761b2998afc4475e5726182b9",
+        "public/learn-code/spectral/README.md": "35b6aae1c5537d935e3e6c925a2badbb407b77ffc662e0032ffbb03506ac151e",
+        "public/learn-code/spectral/aperiodic.py": "07fccf38973c78ce365bced5508e64557d6a7ccbd0c88270aea247622b6f92d6",
+        "public/learn-code/spectral/bursts.py": "5180534bb3b5c0270c228e2cf5bd83c2ae1b704028033772945be49dcbfa69fd",
+        "public/learn-code/spectral/data-provenance.md": "d676009b1cc518e89170d332ae9ede93f7c438c91853b20e94eda5de973fcff9",
+        "public/learn-code/spectral/estimators.py": "e72a80e068d971f5f2a79ecdaa58234d0452e9ec09bb1f6a17805176fb94a052",
+        "public/learn-code/spectral/extras.py": "2c4ec22f17ef03e624ee1e6709c75fffc473833c07dac212cac470b092690572",
+        "public/learn-code/spectral/finals.txt": "162c3ea42ee206f3450c59ed536de02fd411fc0bce0786a437c1d780e3d859f6",
+        "public/learn-code/spectral/judge.py": "6ff245a15900bb50e29234ff8cc35336c35d2be7f43cf1dbd3a594fb47eea068",
+        "public/learn-code/spectral/library_route.py": "6016486054aa48aba47f32b889b9dc246cea18739cbc83415e5c5d7e1c22b4d8",
+        "public/learn-code/spectral/library_route.stdout.txt": "89817b17069b44cb9c7d1b78a328a78385d8a74b971c38294f89d7b5de728e7b",
+        "public/learn-code/spectral/results.json": "55805dc2c8fdb4eec4cd635ab98c3776576eac3268d2dc557122ff293302e00c",
+        "public/learn-code/spectral/spikeshape.py": "8f1ccf4af4593f8f2aa767bc83ed66e7e7ab4b77c3c45a7a160c448f706ae943",
+        "public/learn-code/spectral/world.py": "aff8d896e4ff73c197eef77ae94f3ee1cdc34d138c30d039fbe4bcf880befa6d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

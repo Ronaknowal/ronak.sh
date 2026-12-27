@@ -1,0 +1,203 @@
+Schematic of the spice stall. Left: the fine scale with the brass bowl on it shows OVERLOAD. Middle: the market scale holds the bowl and reads 450 g; the pinch of saffron is below its step. Below: one display shared by four scales through a knob, the tare button, the auto-zero and the breeze.
+OVERLOAD
+fine: 50 g
+450 g
+market: 5 kg
+one display, four scales
+tare
+subtracts the bowl first
+auto-zero creeps back
+a breeze: the last digit dances
+
+The recording chain from top to bottom: electrode in tissue, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter. Each stage is labelled with what it does and the sizes it handles.
+electrode in tissue
+spikes in µV, offset ≤ 100 mV
++
+−
+differential input
++ and reference; bias current
+first stage G1, sets fL
+removes offset; sets the noise
+band filter, corner fH
+before the converter
+second stage G2
+brings the signal to volts
+multiplexer: 32 in turn
+one slot 0.952 µs
+hold capacitor
+settles to the new channel
+B
+converter: B bits, a span
+16 bits: 0.195 µV at input
+
+The waveform ladder: a 30 mV jump at 0.5 s on a 100 mV offset, a high-pass at 0.1 Hz and a gain of 192. After the gain the output is clipped from 0.5 s to 3.00 s, and every spike in that stretch is lost.
+1 electrode: 100 mV + jump 30 mV
+2 after the high-pass, 0.1 Hz
+3 after gain ×192: clips ±1.2 V
+4 spikes of world 3801: kept / lost
+0 s
+1 s
+2 s
+3 s
+
+Two inputs: each carries the common voltage and one carries the small difference. The amplifier passes the difference with a large differential gain and the common voltage with a small common-mode gain; their ratio is the CMRR, 82 dB typical for the chip we quote. Electrodes that differ by delta Z turn some common voltage into a difference before the amplifier sees it.
+common voltage Vcm on both
+Z
+Z + ΔZ
+Vdiff
++
+−
+GD·Vdiff
++ GCM·Vcm
+CMRR = GD / GCM: 82 dB, 12589 : 1
+an unequal pair adds |ΔZ| / |Zin|
+left per volt ≈ 1/CMRR + |ΔZ|/|Zin|
+
+Noise referred to the input for a first-stage gain of 2, 20 and 192 at a total gain of 192: the first stage's 2.4 µV square stays the same; the second stage's 20 µV square shrinks by the first-stage gain; the converter's square is too small to see. The fourth square in each row, the total, approaches the first stage's.
+G1 = 2
+2.40
+10.00
+0.055
+10.28
+G1 = 20
+2.40
+1.00
+0.055
+2.60
+G1 = 192
+2.40
+0.10
+0.055
+2.40
+
+Noise densities against frequency on log axes, 1 Hz to 10 kHz, in nanovolts per root hertz. The INA128's voltage noise is about 8 and rises slowly below 6 Hz; the INA333's is flat at 50. Their current noise flowing through a 1.2 megohm wire is far larger: thousands of nanovolts at low frequency for the INA128, hundreds for the INA333.
+1
+10
+100
+1k
+10k
+100k
+spike band
+1
+10
+100
+1k
+10k
+Hz
+
+1.2 MΩ wire, INA128, 300–5000 Hz: floor 21.2 µV r.m.s.; the largest instrument term is amplifier current × |electrode ∥ input| at 18.8 µV.
+9.33
+3.40
+0.548
+18.8
+floor 21.2 µV r.m.s.
+
+Input-referred noise against amplifier current on log axes, for a one-pole band of 7.5 kHz: two lines, at a noise efficiency factor of 2.02 and of 4. Halving the noise moves four times to the right. The chip we quote draws 57.0 µA at that band, marked as a current only, because its noise band is not stated.
+0.3 µV
+1 µV
+3 µV
+10 µV
+57.0 µA
+1
+10
+100
+1k
+µA
+
+The gain window on a log gain axis from 1 to 10,000, at a floor of 10 µV r.m.s. and a converter of 2.4 V. For each largest excursion and number of bits, a bar runs from the smallest gain whose step is below the floor to the largest gain that does not clip. With the offset removed every converter has a window; at ±0.4 V 12 and 16 bits have none.
+±5 mV: offset removed
+12 bits
+16 bits
+20 bits
+±100 mV: offset kept
+12 bits: none
+16 bits
+20 bits
+±0.4 V: offset kept
+12 bits: none
+16 bits: none
+20 bits
+1
+10
+100
+1k
+10k
+gain (V/V)
+
+Top: the coupling amplifier, an input capacitor into an amplifier with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of 6.4 mV at its blind time.
+in
+Cin
+out
+Cf
+feedback element
+gain Cin / Cf
+1 ms
+10 ms
+100 ms
+1 s
+10 s
+time after the jump (s)
+
+Gain 192, high-pass 0.1 Hz, jump 30 mV: clipped for 2.50 of the 3 s shown; 227 of 264 spikes lost.
+1 electrode: 100 mV + jump 30 mV
+2 after the high-pass, 0.1 Hz
+3 after gain ×192: clips ±1.2 V
+4 spikes of world 3801: kept / lost
+0 s
+1 s
+2 s
+3 s
+
+For each front end, the change in spikes found among shared-range cells against the reference, at the reference's threshold: one dot per world, a bar for the 95 % t interval of the mean. Removing the offset first at 0.1 Hz without a reset loses most; a reset, turning the gain down to ±50 mV and converting the offset with 16 bits stay at the reference.
+removed first, fL 0.1 Hz
+removed first, fL 1 Hz
+removed first, fL 10 Hz
+removed first, fL 300 Hz
+fL 300 Hz, no jumps
+0.1 Hz, reset (best case)
+0.1 Hz, reset 10 ms late
+gain turned down: ±20 mV
+gain turned down: ±50 mV
+converted: ±200 mV, 16 bits
+converted: ±200 mV, 12 bits
+converted at gain 187
+−0.8
+−0.6
+−0.4
+−0.2
+0.0
+share of spikes, minus the reference
+
+Simulated blind time against the recovery rule for every jump of the ten worlds, on log axes from 1 ms to 10 s; filled marks for jumps whose recovery finished before the next jump, hollow marks for those cut short. Most filled marks lie on the diagonal.
+1 ms
+10 ms
+100 ms
+1 s
+10 s
+1 ms
+10 ms
+100 ms
+1 s
+10 s
+by the rule (s)
+
+One multiplexer slot of 0.952 µs: the switch moves from channel k to channel k+1, the hold capacitor's voltage moves from the old channel's value towards the new one along an exponential, and the converter samples at the end of the settle time. What is left of the old value then is the crosstalk: 7.83 time constants leave −68 dB.
+channel k
+switch → channel k+1
+sample
+new channel
+old
+settle time ts
+left of the old: e−ts/τmux
+
+Settle time 6 time constants: 52.1 dB of crosstalk; a neighbour of 6.39 mV leaves a ghost of 15.8 µV against a 10 µV floor.
+floor 10 µV
+0
+2
+4
+6
+8
+10
+12
+settle time in time constants
+left of the neighbour, µV (log)

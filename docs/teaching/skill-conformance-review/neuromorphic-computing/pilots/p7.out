@@ -1,0 +1,23 @@
+ODIN f 75 MHz r 3.75e+07 SOP/s: P 476.93 uW, global E/SOP 12.72 pJ, leak share 0.06, idle share 0.28
+ODIN f 1.3 MHz r 6.5e+05 SOP/s: P 35.09 uW, global E/SOP 53.99 pJ, leak share 0.78, idle share 0.07
+ODIN f 10 MHz r 5e+06 SOP/s: P 87.25 uW, global E/SOP 17.45 pJ, leak share 0.31, idle share 0.20
+ODIN f 75 MHz r 5e+06 SOP/s: P 202.95 uW, global E/SOP 40.59 pJ, leak share 0.13, idle share 0.66
+ODIN f 10 MHz r 6.5e+05 SOP/s: P 50.58 uW, global E/SOP 77.81 pJ, leak share 0.54, idle share 0.35
+ODIN f 75 MHz r 6.5e+05 SOP/s: P 166.28 uW, global E/SOP 255.81 pJ, leak share 0.16, idle share 0.80
+
+KWS energy per inference under three boundaries (mJ):
+  GPU       dynamic 29.673 (table 29.800)  total while running 49.105  total at 100/s 179.373
+  CPU       dynamic 6.324 (table 6.300)  total while running 15.703  total at 100/s 176.424
+  Jetson    dynamic 5.585 (table 5.600)  total while running 11.885  total at 100/s 31.985
+  Movidius  dynamic 1.457 (table 1.500)  total while running 2.157  total at 100/s 3.557
+  Loihi     dynamic 0.274 (table 0.270)  total while running 0.372  total at 100/s 0.564
+  ratio CPU/Loihi: dynamic 23.1  total running 42.3  real time 313.0
+  ratio Movidius/Loihi: dynamic 5.3  total running 5.8  real time 6.3
+  ratio GPU/Loihi: dynamic 108.4  total running 132.1  real time 318.2
+  ratio Jetson/Loihi: dynamic 20.4  total running 32.0  real time 56.7
+
+row 30 network per trial: synaptic events 1063.7, neuron updates 3400, dense MACs 57600
+ODIN-like: dynamic 8.97 nJ; leakage over a real-time trial 2.730 uJ; idle at 1.3 MHz 0.231 uJ
+  accelerated (75 MHz, max rate): time 28.4 us, leak 0.774 nJ, idle 3.787 nJ, total 13.53 nJ
+32-bit: dense clocked 760.3 nJ | event synaptic 32.02 nJ + per-step neuron updates 78.54 nJ
+8-bit: dense clocked 589.3 nJ | event synaptic 31.94 nJ + per-step neuron updates 68.68 nJ

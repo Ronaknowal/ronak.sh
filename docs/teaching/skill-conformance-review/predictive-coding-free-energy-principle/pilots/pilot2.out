@@ -1,0 +1,24 @@
+== E1 residual coding: AR(1) rho=.95 unit var, wind noise sd sn on the reading, B bits, range chosen per arm
+ sn=0.0 w*=0.950 sd(r)=0.98 [(3, {'raw': np.float64(0.1873), 'res w*': np.float64(0.0608), 'res w.95': np.float64(0.0608)}), (5, {'raw': np.float64(0.0593), 'res w*': np.float64(0.0185), 'res w.95': np.float64(0.0185)})]
+ sn=0.5 w*=0.760 sd(r)=1.08 [(3, {'raw': np.float64(0.2044), 'res w*': np.float64(0.14), 'res w.95': np.float64(0.1464)}), (5, {'raw': np.float64(0.0612), 'res w*': np.float64(0.0427), 'res w.95': np.float64(0.0446)})]
+ sn=1.0 w*=0.475 sd(r)=1.42 [(3, {'raw': np.float64(0.2774), 'res w*': np.float64(0.2422), 'res w.95': np.float64(0.2723)}), (5, {'raw': np.float64(0.0863), 'res w*': np.float64(0.0745), 'res w.95': np.float64(0.0851)})]
+ sn=2.0 w*=0.190 sd(r)=2.25 [(3, {'raw': np.float64(0.4334), 'res w*': np.float64(0.4268), 'res w.95': np.float64(0.5373)}), (5, {'raw': np.float64(0.1333), 'res w*': np.float64(0.1316), 'res w.95': np.float64(0.1671)})]
+== E3 hierarchy exactness (linear Gaussian, 3 levels)
+ exact mean [10.96296 11.2037 ] PC [10.96296 11.2037 ]  F monotone: True
+ curvature eigenvalues [0.87 3.88] stable dt < 0.515  settle time const ~ 1.15
+== free energy (nats), ferry one-cause problem
+ -ln p(y) = 1.3093; best Gaussian q: F=1.4002 m=3.380 s=0.420; Laplace q (mode 3.151, sd 0.425): F=1.5998
+  narrow q s=0.05: F=3.0463  (grows as the spread shrinks: a point q has F = +inf)
+  narrow q s=0.01: F=4.6492  (grows as the spread shrinks: a point q has F = +inf)
+== E4b learn theta (true 2), prior v~N(0,1), Su=1; PC rule d theta = eta*eu*phi
+  start 0.5: PC -> 5.110; ML (counted) -> 1.991
+  start 2.0: PC -> 5.172; ML (counted) -> 1.991
+  start 4.0: PC -> 5.605; ML (counted) -> 1.991
+== E5 active inference (belief + action) vs P controller, disturbance step
+  Sp=0.1: AI final offset 0.5500; P control K=2 final 0.5000; K=2*Sp/(Sp+1)? 0.5500
+  Sp=1.0: AI final offset 1.0000; P control K=2 final 0.5000; K=2*Sp/(Sp+1)? 1.0000
+  Sp=10.0: AI final offset 3.9876; P control K=2 final 0.5000; K=2*Sp/(Sp+1)? 5.3273
+== E6 sequences
+  adaptation    oddball DEV-STD +0.212; DEV-CTR(many standards) -0.001; alternation repeat-change -0.084
+  freq PE       oddball DEV-STD +1.129; DEV-CTR(many standards) +0.308; alternation repeat-change -0.039
+  transition PE oddball DEV-STD +1.127; DEV-CTR(many standards) +0.306; alternation repeat-change +1.132

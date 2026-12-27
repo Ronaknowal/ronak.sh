@@ -1,0 +1,1849 @@
+{
+ "setting": "leak_0.2",
+ "change": {
+  "leak_median": 0.2
+ },
+ "defaults": {
+  "noise": 0.03,
+  "fmax": 10000.0,
+  "nfreq": 13,
+  "rough": 1.0,
+  "leak_median": 0.5,
+  "leak_share": 0.5,
+  "enc_median": 100000.0,
+  "label": 0.1
+ },
+ "runs": [
+  {
+   "setting": "leak_0.2",
+   "run": 1,
+   "tuning_seed": 3701,
+   "scoring_seed": 3751,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5525622904021507,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.6332557301626895,
+      "lowest frequency below day one": 0.751267980377484,
+      "highest frequency below day one": 0.4814861007178293,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7488983121310385,
+      "two readings, logistic": 0.7528477592084477,
+      "all frequencies, logistic": 0.7181480557634212,
+      "limit: all frequencies and the hidden roughening": 0.8668412738006153
+     },
+     "threshold_index": {
+      "1 kHz below day one": 147,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 75,
+      "lowest frequency below day one": 161,
+      "highest frequency below day one": 128,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       32,
+       40
+      ],
+      "two readings, logistic": 162,
+      "all frequencies, logistic": 191,
+      "limit: all frequencies and the hidden roughening": 198
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 19,
+     "scored_intact": 1899,
+     "left_out_small": 82
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5334375826603805,
+      "1 kHz fall from its own peak": 0.6369322690566215,
+      "phase change at 1 kHz": 0.5767710715897245,
+      "lowest frequency below day one": 0.6836577510152639,
+      "highest frequency below day one": 0.48919385706950475,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6949851405809955,
+      "two readings, logistic": 0.7127775443837621,
+      "all frequencies, logistic": 0.8401328789929826,
+      "limit: all frequencies and the hidden roughening": 0.9563786584511973
+     },
+     "threshold_index": {
+      "1 kHz below day one": 160,
+      "1 kHz fall from its own peak": 117,
+      "phase change at 1 kHz": 99,
+      "lowest frequency below day one": 108,
+      "highest frequency below day one": 7,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       23,
+       40
+      ],
+      "two readings, logistic": 132,
+      "all frequencies, logistic": 157,
+      "limit: all frequencies and the hidden roughening": 182
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 111,
+     "scored_intact": 1737,
+     "left_out_small": 152
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5709190938511327,
+      "1 kHz fall from its own peak": 0.6414757281553398,
+      "phase change at 1 kHz": 0.5769514563106797,
+      "lowest frequency below day one": 0.6623883495145632,
+      "highest frequency below day one": 0.5071779935275081,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6678252427184466,
+      "two readings, logistic": 0.679042071197411,
+      "all frequencies, logistic": 0.8177669902912621,
+      "limit: all frequencies and the hidden roughening": 0.9430809061488674
+     },
+     "threshold_index": {
+      "1 kHz below day one": 165,
+      "1 kHz fall from its own peak": 113,
+      "phase change at 1 kHz": 88,
+      "lowest frequency below day one": 121,
+      "highest frequency below day one": 158,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       24,
+       37
+      ],
+      "two readings, logistic": 128,
+      "all frequencies, logistic": 149,
+      "limit: all frequencies and the hidden roughening": 165
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 250,
+     "scored_intact": 1545,
+     "left_out_small": 205
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.550059892815888,
+      "1 kHz fall from its own peak": 0.6220496336125958,
+      "phase change at 1 kHz": 0.601542796220256,
+      "lowest frequency below day one": 0.6412980989148098,
+      "highest frequency below day one": 0.5014372495937434,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6671410035294933,
+      "two readings, logistic": 0.6605732623518921,
+      "all frequencies, logistic": 0.8155052088061128,
+      "limit: all frequencies and the hidden roughening": 0.9618973118537939
+     },
+     "threshold_index": {
+      "1 kHz below day one": 159,
+      "1 kHz fall from its own peak": 127,
+      "phase change at 1 kHz": 116,
+      "lowest frequency below day one": 89,
+      "highest frequency below day one": 147,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       28,
+       31
+      ],
+      "two readings, logistic": 119,
+      "all frequencies, logistic": 139,
+      "limit: all frequencies and the hidden roughening": 154
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 411,
+     "scored_intact": 1367,
+     "left_out_small": 222
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.557247150997151,
+      "1 kHz fall from its own peak": 0.6202177452177452,
+      "phase change at 1 kHz": 0.5896418396418397,
+      "lowest frequency below day one": 0.6293625356125356,
+      "highest frequency below day one": 0.501551689051689,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6276200651200652,
+      "two readings, logistic": 0.6384818884818885,
+      "all frequencies, logistic": 0.8141152828652829,
+      "limit: all frequencies and the hidden roughening": 0.9458435083435084
+     },
+     "threshold_index": {
+      "1 kHz below day one": 141,
+      "1 kHz fall from its own peak": 94,
+      "phase change at 1 kHz": 127,
+      "lowest frequency below day one": 108,
+      "highest frequency below day one": 149,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       21,
+       32
+      ],
+      "two readings, logistic": 111,
+      "all frequencies, logistic": 124,
+      "limit: all frequencies and the hidden roughening": 120
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 702,
+     "scored_intact": 1008,
+     "left_out_small": 290
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 2,
+   "tuning_seed": 3702,
+   "scoring_seed": 3752,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.4817530993539375,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.500174611489436,
+      "lowest frequency below day one": 0.6531342762353762,
+      "highest frequency below day one": 0.5638204993888598,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6531342762353762,
+      "two readings, logistic": 0.6573249519818404,
+      "all frequencies, logistic": 0.7002211745532856,
+      "limit: all frequencies and the hidden roughening": 0.8883650544205809
+     },
+     "threshold_index": {
+      "1 kHz below day one": 124,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 67,
+      "lowest frequency below day one": 125,
+      "highest frequency below day one": 86,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       25,
+       40
+      ],
+      "two readings, logistic": 127,
+      "all frequencies, logistic": 192,
+      "limit: all frequencies and the hidden roughening": 198
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 9,
+     "scored_intact": 1909,
+     "left_out_small": 82
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5560979454086931,
+      "1 kHz fall from its own peak": 0.661970590416852,
+      "phase change at 1 kHz": 0.5789339489689957,
+      "lowest frequency below day one": 0.688640409434802,
+      "highest frequency below day one": 0.5315976858032933,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6932854917668002,
+      "two readings, logistic": 0.7249805295950156,
+      "all frequencies, logistic": 0.8180722444741135,
+      "limit: all frequencies and the hidden roughening": 0.9584955867082035
+     },
+     "threshold_index": {
+      "1 kHz below day one": 153,
+      "1 kHz fall from its own peak": 159,
+      "phase change at 1 kHz": 90,
+      "lowest frequency below day one": 107,
+      "highest frequency below day one": 132,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       36,
+       32
+      ],
+      "two readings, logistic": 151,
+      "all frequencies, logistic": 153,
+      "limit: all frequencies and the hidden roughening": 183
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 126,
+     "scored_intact": 1712,
+     "left_out_small": 162
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5786347160692711,
+      "1 kHz fall from its own peak": 0.6748942811115586,
+      "phase change at 1 kHz": 0.5905910189287152,
+      "lowest frequency below day one": 0.641532420459122,
+      "highest frequency below day one": 0.5141008860249698,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6425745066451873,
+      "two readings, logistic": 0.679762384212646,
+      "all frequencies, logistic": 0.8169200563834071,
+      "limit: all frequencies and the hidden roughening": 0.9594542891663311
+     },
+     "threshold_index": {
+      "1 kHz below day one": 153,
+      "1 kHz fall from its own peak": 118,
+      "phase change at 1 kHz": 92,
+      "lowest frequency below day one": 133,
+      "highest frequency below day one": 166,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       26,
+       32
+      ],
+      "two readings, logistic": 117,
+      "all frequencies, logistic": 156,
+      "limit: all frequencies and the hidden roughening": 170
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 260,
+     "scored_intact": 1528,
+     "left_out_small": 212
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5783989807376695,
+      "1 kHz fall from its own peak": 0.6387179321067634,
+      "phase change at 1 kHz": 0.5920089401399327,
+      "lowest frequency below day one": 0.6528839509372031,
+      "highest frequency below day one": 0.5276572082577524,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6468536753908611,
+      "two readings, logistic": 0.6752343007687656,
+      "all frequencies, logistic": 0.8119115487604733,
+      "limit: all frequencies and the hidden roughening": 0.9561522847024272
+     },
+     "threshold_index": {
+      "1 kHz below day one": 168,
+      "1 kHz fall from its own peak": 93,
+      "phase change at 1 kHz": 98,
+      "lowest frequency below day one": 133,
+      "highest frequency below day one": 177,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       32,
+       26
+      ],
+      "two readings, logistic": 119,
+      "all frequencies, logistic": 130,
+      "limit: all frequencies and the hidden roughening": 152
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 408,
+     "scored_intact": 1362,
+     "left_out_small": 230
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5920587131057586,
+      "1 kHz fall from its own peak": 0.6398912666782186,
+      "phase change at 1 kHz": 0.5970636227112573,
+      "lowest frequency below day one": 0.6403959452434587,
+      "highest frequency below day one": 0.528361635765032,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.644983538381563,
+      "two readings, logistic": 0.6586676197077341,
+      "all frequencies, logistic": 0.8128588344018945,
+      "limit: all frequencies and the hidden roughening": 0.9509443770577023
+     },
+     "threshold_index": {
+      "1 kHz below day one": 130,
+      "1 kHz fall from its own peak": 84,
+      "phase change at 1 kHz": 101,
+      "lowest frequency below day one": 124,
+      "highest frequency below day one": 164,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       36,
+       18
+      ],
+      "two readings, logistic": 108,
+      "all frequencies, logistic": 107,
+      "limit: all frequencies and the hidden roughening": 120
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 696,
+     "scored_intact": 995,
+     "left_out_small": 309
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 3,
+   "tuning_seed": 3703,
+   "scoring_seed": 3753,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.659714889123548,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.515311510031679,
+      "lowest frequency below day one": 0.6880147835269272,
+      "highest frequency below day one": 0.5785638859556494,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.733790918690602,
+      "two readings, logistic": 0.6922386483632523,
+      "all frequencies, logistic": 0.7635691657866948,
+      "limit: all frequencies and the hidden roughening": 0.8918162618796199
+     },
+     "threshold_index": {
+      "1 kHz below day one": 64,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 113,
+      "lowest frequency below day one": 118,
+      "highest frequency below day one": 50,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       23,
+       40
+      ],
+      "two readings, logistic": 119,
+      "all frequencies, logistic": 186,
+      "limit: all frequencies and the hidden roughening": 196
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 10,
+     "scored_intact": 1894,
+     "left_out_small": 96
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5427398520374213,
+      "1 kHz fall from its own peak": 0.6349228872274632,
+      "phase change at 1 kHz": 0.6110404352761577,
+      "lowest frequency below day one": 0.6954730496731514,
+      "highest frequency below day one": 0.5057736720554272,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7126913140486163,
+      "two readings, logistic": 0.7182790542920892,
+      "all frequencies, logistic": 0.8047520256781618,
+      "limit: all frequencies and the hidden roughening": 0.9730398872666066
+     },
+     "threshold_index": {
+      "1 kHz below day one": 158,
+      "1 kHz fall from its own peak": 97,
+      "phase change at 1 kHz": 150,
+      "lowest frequency below day one": 110,
+      "highest frequency below day one": 4,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       27,
+       33
+      ],
+      "two readings, logistic": 118,
+      "all frequencies, logistic": 167,
+      "limit: all frequencies and the hidden roughening": 186
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 118,
+     "scored_intact": 1732,
+     "left_out_small": 150
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5509469669113141,
+      "1 kHz fall from its own peak": 0.6310248716704173,
+      "phase change at 1 kHz": 0.5836716233508361,
+      "lowest frequency below day one": 0.6755406511837699,
+      "highest frequency below day one": 0.4900596665146813,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6685505498438473,
+      "two readings, logistic": 0.6941576333426486,
+      "all frequencies, logistic": 0.8030477969475454,
+      "limit: all frequencies and the hidden roughening": 0.944619717895542
+     },
+     "threshold_index": {
+      "1 kHz below day one": 160,
+      "1 kHz fall from its own peak": 127,
+      "phase change at 1 kHz": 104,
+      "lowest frequency below day one": 96,
+      "highest frequency below day one": 116,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       30,
+       31
+      ],
+      "two readings, logistic": 115,
+      "all frequencies, logistic": 139,
+      "limit: all frequencies and the hidden roughening": 170
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 262,
+     "scored_intact": 1557,
+     "left_out_small": 181
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5423350448941486,
+      "1 kHz fall from its own peak": 0.6179842023852018,
+      "phase change at 1 kHz": 0.5892034377660013,
+      "lowest frequency below day one": 0.6527160731120203,
+      "highest frequency below day one": 0.49933642695662517,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6586845694097403,
+      "two readings, logistic": 0.6735000961036821,
+      "all frequencies, logistic": 0.8121529970619732,
+      "limit: all frequencies and the hidden roughening": 0.9479301097412522
+     },
+     "threshold_index": {
+      "1 kHz below day one": 175,
+      "1 kHz fall from its own peak": 101,
+      "phase change at 1 kHz": 136,
+      "lowest frequency below day one": 82,
+      "highest frequency below day one": 133,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       17,
+       35
+      ],
+      "two readings, logistic": 94,
+      "all frequencies, logistic": 130,
+      "limit: all frequencies and the hidden roughening": 148
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 395,
+     "scored_intact": 1383,
+     "left_out_small": 222
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5697065507360932,
+      "1 kHz fall from its own peak": 0.6208202182167206,
+      "phase change at 1 kHz": 0.592528265134727,
+      "lowest frequency below day one": 0.645005434245628,
+      "highest frequency below day one": 0.5097922283230059,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6395973012265869,
+      "two readings, logistic": 0.6493330698547575,
+      "all frequencies, logistic": 0.8055902155348851,
+      "limit: all frequencies and the hidden roughening": 0.9533007749093116
+     },
+     "threshold_index": {
+      "1 kHz below day one": 120,
+      "1 kHz fall from its own peak": 89,
+      "phase change at 1 kHz": 102,
+      "lowest frequency below day one": 99,
+      "highest frequency below day one": 181,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       35,
+       25
+      ],
+      "two readings, logistic": 142,
+      "all frequencies, logistic": 122,
+      "limit: all frequencies and the hidden roughening": 121
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 698,
+     "scored_intact": 1015,
+     "left_out_small": 287
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 4,
+   "tuning_seed": 3704,
+   "scoring_seed": 3754,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5437665431445209,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.5582451032292218,
+      "lowest frequency below day one": 0.754923239809423,
+      "highest frequency below day one": 0.5224457384859714,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7416887241926946,
+      "two readings, logistic": 0.7517469560614082,
+      "all frequencies, logistic": 0.7732662784542086,
+      "limit: all frequencies and the hidden roughening": 0.8649417681312863
+     },
+     "threshold_index": {
+      "1 kHz below day one": 185,
+      "1 kHz fall from its own peak": 200,
+      "phase change at 1 kHz": 133,
+      "lowest frequency below day one": 123,
+      "highest frequency below day one": 166,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       24,
+       40
+      ],
+      "two readings, logistic": 122,
+      "all frequencies, logistic": 190,
+      "limit: all frequencies and the hidden roughening": 195
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 20,
+     "scored_intact": 1889,
+     "left_out_small": 91
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5692780337941629,
+      "1 kHz fall from its own peak": 0.6653417818740399,
+      "phase change at 1 kHz": 0.5824308755760369,
+      "lowest frequency below day one": 0.6748271889400922,
+      "highest frequency below day one": 0.5403609831029186,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6595238095238096,
+      "two readings, logistic": 0.6940860215053763,
+      "all frequencies, logistic": 0.8049539170506912,
+      "limit: all frequencies and the hidden roughening": 0.9636712749615975
+     },
+     "threshold_index": {
+      "1 kHz below day one": 168,
+      "1 kHz fall from its own peak": 118,
+      "phase change at 1 kHz": 132,
+      "lowest frequency below day one": 124,
+      "highest frequency below day one": 179,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       28,
+       35
+      ],
+      "two readings, logistic": 141,
+      "all frequencies, logistic": 153,
+      "limit: all frequencies and the hidden roughening": 183
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 105,
+     "scored_intact": 1736,
+     "left_out_small": 159
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5568577485656223,
+      "1 kHz fall from its own peak": 0.6383266790265649,
+      "phase change at 1 kHz": 0.5790297568540247,
+      "lowest frequency below day one": 0.6615666570021839,
+      "highest frequency below day one": 0.5276794335371742,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6560299723099267,
+      "two readings, logistic": 0.6879493652030739,
+      "all frequencies, logistic": 0.8114295366102137,
+      "limit: all frequencies and the hidden roughening": 0.947189364458288
+     },
+     "threshold_index": {
+      "1 kHz below day one": 160,
+      "1 kHz fall from its own peak": 92,
+      "phase change at 1 kHz": 127,
+      "lowest frequency below day one": 117,
+      "highest frequency below day one": 168,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       23,
+       39
+      ],
+      "two readings, logistic": 125,
+      "all frequencies, logistic": 149,
+      "limit: all frequencies and the hidden roughening": 165
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 239,
+     "scored_intact": 1573,
+     "left_out_small": 188
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5779839830008083,
+      "1 kHz fall from its own peak": 0.6452278629287299,
+      "phase change at 1 kHz": 0.587987441694263,
+      "lowest frequency below day one": 0.6542462627957326,
+      "highest frequency below day one": 0.5276122212264412,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6552466086650781,
+      "two readings, logistic": 0.6758067259166971,
+      "all frequencies, logistic": 0.799916494528194,
+      "limit: all frequencies and the hidden roughening": 0.95403090657897
+     },
+     "threshold_index": {
+      "1 kHz below day one": 142,
+      "1 kHz fall from its own peak": 87,
+      "phase change at 1 kHz": 116,
+      "lowest frequency below day one": 106,
+      "highest frequency below day one": 162,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       21,
+       39
+      ],
+      "two readings, logistic": 134,
+      "all frequencies, logistic": 135,
+      "limit: all frequencies and the hidden roughening": 153
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 373,
+     "scored_intact": 1403,
+     "left_out_small": 224
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5589599172073398,
+      "1 kHz fall from its own peak": 0.6206016399315368,
+      "phase change at 1 kHz": 0.5933805676073718,
+      "lowest frequency below day one": 0.6453050989133463,
+      "highest frequency below day one": 0.5298232695139912,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6437527365362417,
+      "two readings, logistic": 0.6588385145086175,
+      "all frequencies, logistic": 0.8013772240576365,
+      "limit: all frequencies and the hidden roughening": 0.9489014050869721
+     },
+     "threshold_index": {
+      "1 kHz below day one": 134,
+      "1 kHz fall from its own peak": 112,
+      "phase change at 1 kHz": 112,
+      "lowest frequency below day one": 107,
+      "highest frequency below day one": 180,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       21,
+       38
+      ],
+      "two readings, logistic": 102,
+      "all frequencies, logistic": 116,
+      "limit: all frequencies and the hidden roughening": 120
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 679,
+     "scored_intact": 1036,
+     "left_out_small": 285
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 5,
+   "tuning_seed": 3705,
+   "scoring_seed": 3755,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5362433862433862,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.5275132275132275,
+      "lowest frequency below day one": 0.6142857142857143,
+      "highest frequency below day one": 0.43915343915343913,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.608994708994709,
+      "two readings, logistic": 0.5878306878306878,
+      "all frequencies, logistic": 0.8365079365079365,
+      "limit: all frequencies and the hidden roughening": 0.8568783068783068
+     },
+     "threshold_index": {
+      "1 kHz below day one": 167,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 135,
+      "lowest frequency below day one": 97,
+      "highest frequency below day one": 85,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       19,
+       40
+      ],
+      "two readings, logistic": 98,
+      "all frequencies, logistic": 165,
+      "limit: all frequencies and the hidden roughening": 197
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 18,
+     "scored_intact": 1890,
+     "left_out_small": 92
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5243061202363528,
+      "1 kHz fall from its own peak": 0.6242071881606766,
+      "phase change at 1 kHz": 0.5260475958150377,
+      "lowest frequency below day one": 0.6348118935328237,
+      "highest frequency below day one": 0.503421965631268,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6654469561446306,
+      "two readings, logistic": 0.6757196292080013,
+      "all frequencies, logistic": 0.8175516344120994,
+      "limit: all frequencies and the hidden roughening": 0.9696359841708679
+     },
+     "threshold_index": {
+      "1 kHz below day one": 131,
+      "1 kHz fall from its own peak": 130,
+      "phase change at 1 kHz": 150,
+      "lowest frequency below day one": 134,
+      "highest frequency below day one": 173,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       26,
+       36
+      ],
+      "two readings, logistic": 155,
+      "all frequencies, logistic": 161,
+      "limit: all frequencies and the hidden roughening": 184
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 129,
+     "scored_intact": 1716,
+     "left_out_small": 155
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.54294534494209,
+      "1 kHz fall from its own peak": 0.6274348102143437,
+      "phase change at 1 kHz": 0.5477425930926438,
+      "lowest frequency below day one": 0.6353033189075313,
+      "highest frequency below day one": 0.4875677805915795,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6357606630517019,
+      "two readings, logistic": 0.6596435148357088,
+      "all frequencies, logistic": 0.7915155363211529,
+      "limit: all frequencies and the hidden roughening": 0.9678910353249698
+     },
+     "threshold_index": {
+      "1 kHz below day one": 85,
+      "1 kHz fall from its own peak": 122,
+      "phase change at 1 kHz": 115,
+      "lowest frequency below day one": 136,
+      "highest frequency below day one": 40,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       27,
+       37
+      ],
+      "two readings, logistic": 134,
+      "all frequencies, logistic": 155,
+      "limit: all frequencies and the hidden roughening": 166
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 263,
+     "scored_intact": 1563,
+     "left_out_small": 174
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.550876695889863,
+      "1 kHz fall from its own peak": 0.6219290643021435,
+      "phase change at 1 kHz": 0.5777275909196973,
+      "lowest frequency below day one": 0.618473393557563,
+      "highest frequency below day one": 0.5169977888151828,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6213957131904397,
+      "two readings, logistic": 0.6562857650810583,
+      "all frequencies, logistic": 0.8032101070035668,
+      "limit: all frequencies and the hidden roughening": 0.9603709012522639
+     },
+     "threshold_index": {
+      "1 kHz below day one": 124,
+      "1 kHz fall from its own peak": 117,
+      "phase change at 1 kHz": 107,
+      "lowest frequency below day one": 107,
+      "highest frequency below day one": 169,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       23,
+       37
+      ],
+      "two readings, logistic": 109,
+      "all frequencies, logistic": 122,
+      "limit: all frequencies and the hidden roughening": 154
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 393,
+     "scored_intact": 1374,
+     "left_out_small": 233
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5567782280791218,
+      "1 kHz fall from its own peak": 0.619152419549639,
+      "phase change at 1 kHz": 0.5848922408008803,
+      "lowest frequency below day one": 0.6037870044821385,
+      "highest frequency below day one": 0.5155532891381948,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6278885638369254,
+      "two readings, logistic": 0.6341286668992727,
+      "all frequencies, logistic": 0.782911511312703,
+      "limit: all frequencies and the hidden roughening": 0.9579967256233393
+     },
+     "threshold_index": {
+      "1 kHz below day one": 115,
+      "1 kHz fall from its own peak": 87,
+      "phase change at 1 kHz": 106,
+      "lowest frequency below day one": 103,
+      "highest frequency below day one": 159,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       34,
+       31
+      ],
+      "two readings, logistic": 125,
+      "all frequencies, logistic": 122,
+      "limit: all frequencies and the hidden roughening": 121
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 703,
+     "scored_intact": 1007,
+     "left_out_small": 290
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 6,
+   "tuning_seed": 3706,
+   "scoring_seed": 3756,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5668695673956063,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.6692467623556524,
+      "lowest frequency below day one": 0.7327471756719521,
+      "highest frequency below day one": 0.4929360486961749,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7240675333784223,
+      "two readings, logistic": 0.7139350216677939,
+      "all frequencies, logistic": 0.7667768843465845,
+      "limit: all frequencies and the hidden roughening": 0.9259412339370257
+     },
+     "threshold_index": {
+      "1 kHz below day one": 132,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 74,
+      "lowest frequency below day one": 134,
+      "highest frequency below day one": 140,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       26,
+       40
+      ],
+      "two readings, logistic": 135,
+      "all frequencies, logistic": 190,
+      "limit: all frequencies and the hidden roughening": 198
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 21,
+     "scored_intact": 1901,
+     "left_out_small": 78
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5408811821698148,
+      "1 kHz fall from its own peak": 0.6408943257351009,
+      "phase change at 1 kHz": 0.5854801156633744,
+      "lowest frequency below day one": 0.6727299185098952,
+      "highest frequency below day one": 0.5177860603101881,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6654634045589395,
+      "two readings, logistic": 0.7004299823500695,
+      "all frequencies, logistic": 0.8231533290773216,
+      "limit: all frequencies and the hidden roughening": 0.9506553006121146
+     },
+     "threshold_index": {
+      "1 kHz below day one": 141,
+      "1 kHz fall from its own peak": 131,
+      "phase change at 1 kHz": 127,
+      "lowest frequency below day one": 109,
+      "highest frequency below day one": 87,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       34,
+       30
+      ],
+      "two readings, logistic": 148,
+      "all frequencies, logistic": 167,
+      "limit: all frequencies and the hidden roughening": 182
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 124,
+     "scored_intact": 1718,
+     "left_out_small": 158
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5408388908388908,
+      "1 kHz fall from its own peak": 0.6298087048087049,
+      "phase change at 1 kHz": 0.6002808002808002,
+      "lowest frequency below day one": 0.6717795717795718,
+      "highest frequency below day one": 0.5068181818181818,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6215952965952967,
+      "two readings, logistic": 0.6539224289224289,
+      "all frequencies, logistic": 0.8349508599508599,
+      "limit: all frequencies and the hidden roughening": 0.9644612144612145
+     },
+     "threshold_index": {
+      "1 kHz below day one": 150,
+      "1 kHz fall from its own peak": 112,
+      "phase change at 1 kHz": 100,
+      "lowest frequency below day one": 130,
+      "highest frequency below day one": 116,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       38,
+       24
+      ],
+      "two readings, logistic": 152,
+      "all frequencies, logistic": 150,
+      "limit: all frequencies and the hidden roughening": 162
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 259,
+     "scored_intact": 1540,
+     "left_out_small": 201
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5753646010414616,
+      "1 kHz fall from its own peak": 0.6308000644203067,
+      "phase change at 1 kHz": 0.6098196231412057,
+      "lowest frequency below day one": 0.6521446593776283,
+      "highest frequency below day one": 0.5025526546534724,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6575291233469929,
+      "two readings, logistic": 0.6655986614891827,
+      "all frequencies, logistic": 0.822607054023585,
+      "limit: all frequencies and the hidden roughening": 0.9564151888767604
+     },
+     "threshold_index": {
+      "1 kHz below day one": 139,
+      "1 kHz fall from its own peak": 90,
+      "phase change at 1 kHz": 109,
+      "lowest frequency below day one": 123,
+      "highest frequency below day one": 109,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       33,
+       24
+      ],
+      "two readings, logistic": 127,
+      "all frequencies, logistic": 138,
+      "limit: all frequencies and the hidden roughening": 148
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 410,
+     "scored_intact": 1363,
+     "left_out_small": 227
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.574925759004996,
+      "1 kHz fall from its own peak": 0.6222688048073228,
+      "phase change at 1 kHz": 0.5988086503860531,
+      "lowest frequency below day one": 0.6373406002166091,
+      "highest frequency below day one": 0.5180064982706215,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6402124165880585,
+      "two readings, logistic": 0.6657513188694406,
+      "all frequencies, logistic": 0.8090102365230758,
+      "limit: all frequencies and the hidden roughening": 0.9548440065681445
+     },
+     "threshold_index": {
+      "1 kHz below day one": 120,
+      "1 kHz fall from its own peak": 112,
+      "phase change at 1 kHz": 125,
+      "lowest frequency below day one": 71,
+      "highest frequency below day one": 158,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       31,
+       25
+      ],
+      "two readings, logistic": 116,
+      "all frequencies, logistic": 122,
+      "limit: all frequencies and the hidden roughening": 119
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 705,
+     "scored_intact": 1015,
+     "left_out_small": 280
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 7,
+   "tuning_seed": 3707,
+   "scoring_seed": 3757,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.4944209785286871,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.6020239352340725,
+      "lowest frequency below day one": 0.7010207673354453,
+      "highest frequency below day one": 0.47601196761703624,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6917810630059837,
+      "two readings, logistic": 0.7044526575149596,
+      "all frequencies, logistic": 0.7469376979936642,
+      "limit: all frequencies and the hidden roughening": 0.9301654347060895
+     },
+     "threshold_index": {
+      "1 kHz below day one": 103,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 68,
+      "lowest frequency below day one": 109,
+      "highest frequency below day one": 82,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       21,
+       40
+      ],
+      "two readings, logistic": 111,
+      "all frequencies, logistic": 175,
+      "limit: all frequencies and the hidden roughening": 198
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 15,
+     "scored_intact": 1894,
+     "left_out_small": 91
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5402774566473989,
+      "1 kHz fall from its own peak": 0.6340809248554913,
+      "phase change at 1 kHz": 0.5938843930635838,
+      "lowest frequency below day one": 0.6607630057803469,
+      "highest frequency below day one": 0.5210057803468208,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6544393063583815,
+      "two readings, logistic": 0.6718034682080924,
+      "all frequencies, logistic": 0.8166011560693642,
+      "limit: all frequencies and the hidden roughening": 0.9658381502890173
+     },
+     "threshold_index": {
+      "1 kHz below day one": 167,
+      "1 kHz fall from its own peak": 113,
+      "phase change at 1 kHz": 153,
+      "lowest frequency below day one": 127,
+      "highest frequency below day one": 123,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       31,
+       33
+      ],
+      "two readings, logistic": 119,
+      "all frequencies, logistic": 170,
+      "limit: all frequencies and the hidden roughening": 182
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 125,
+     "scored_intact": 1730,
+     "left_out_small": 145
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5757470220068646,
+      "1 kHz fall from its own peak": 0.6393044619422572,
+      "phase change at 1 kHz": 0.5912527760952957,
+      "lowest frequency below day one": 0.649030890369473,
+      "highest frequency below day one": 0.5260725822733696,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6644104583080961,
+      "two readings, logistic": 0.678371693922875,
+      "all frequencies, logistic": 0.8188850191802948,
+      "limit: all frequencies and the hidden roughening": 0.9469866747425802
+     },
+     "threshold_index": {
+      "1 kHz below day one": 156,
+      "1 kHz fall from its own peak": 96,
+      "phase change at 1 kHz": 125,
+      "lowest frequency below day one": 139,
+      "highest frequency below day one": 151,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       28,
+       36
+      ],
+      "two readings, logistic": 131,
+      "all frequencies, logistic": 152,
+      "limit: all frequencies and the hidden roughening": 171
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 254,
+     "scored_intact": 1560,
+     "left_out_small": 186
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5704144381572488,
+      "1 kHz fall from its own peak": 0.6197581582823037,
+      "phase change at 1 kHz": 0.5938816112446064,
+      "lowest frequency below day one": 0.6519326667183423,
+      "highest frequency below day one": 0.5167041314626774,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6542386895072734,
+      "two readings, logistic": 0.6645415084102008,
+      "all frequencies, logistic": 0.8147042864894194,
+      "limit: all frequencies and the hidden roughening": 0.9529106270831718
+     },
+     "threshold_index": {
+      "1 kHz below day one": 160,
+      "1 kHz fall from its own peak": 87,
+      "phase change at 1 kHz": 115,
+      "lowest frequency below day one": 131,
+      "highest frequency below day one": 151,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       26,
+       35
+      ],
+      "two readings, logistic": 99,
+      "all frequencies, logistic": 136,
+      "limit: all frequencies and the hidden roughening": 154
+     },
+     "ridge_all": 0.01,
+     "scored_cracked": 399,
+     "scored_intact": 1358,
+     "left_out_small": 243
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5670892597968069,
+      "1 kHz fall from its own peak": 0.6263795355587809,
+      "phase change at 1 kHz": 0.6016959361393324,
+      "lowest frequency below day one": 0.6332583454281568,
+      "highest frequency below day one": 0.510822206095791,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6383207547169811,
+      "two readings, logistic": 0.6587547169811321,
+      "all frequencies, logistic": 0.8342402031930334,
+      "limit: all frequencies and the hidden roughening": 0.9453751814223512
+     },
+     "threshold_index": {
+      "1 kHz below day one": 157,
+      "1 kHz fall from its own peak": 94,
+      "phase change at 1 kHz": 109,
+      "lowest frequency below day one": 117,
+      "highest frequency below day one": 161,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       24,
+       35
+      ],
+      "two readings, logistic": 113,
+      "all frequencies, logistic": 118,
+      "limit: all frequencies and the hidden roughening": 118
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 689,
+     "scored_intact": 1000,
+     "left_out_small": 311
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 8,
+   "tuning_seed": 3708,
+   "scoring_seed": 3758,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.4881827731092437,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.5729166666666666,
+      "lowest frequency below day one": 0.6815476190476191,
+      "highest frequency below day one": 0.5015756302521008,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.71875,
+      "two readings, logistic": 0.7748599439775911,
+      "all frequencies, logistic": 0.6518732492997199,
+      "limit: all frequencies and the hidden roughening": 0.8658088235294117
+     },
+     "threshold_index": {
+      "1 kHz below day one": 148,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 160,
+      "lowest frequency below day one": 188,
+      "highest frequency below day one": 1,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       37,
+       40
+      ],
+      "two readings, logistic": 144,
+      "all frequencies, logistic": 178,
+      "limit: all frequencies and the hidden roughening": 196
+     },
+     "ridge_all": 0.01,
+     "scored_cracked": 12,
+     "scored_intact": 1904,
+     "left_out_small": 84
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.540058521267485,
+      "1 kHz fall from its own peak": 0.624457607764773,
+      "phase change at 1 kHz": 0.6166809401465411,
+      "lowest frequency below day one": 0.680599961937387,
+      "highest frequency below day one": 0.47506185174612237,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6929964792082977,
+      "two readings, logistic": 0.6803002188600247,
+      "all frequencies, logistic": 0.8018388999904844,
+      "limit: all frequencies and the hidden roughening": 0.9433533162051575
+     },
+     "threshold_index": {
+      "1 kHz below day one": 137,
+      "1 kHz fall from its own peak": 102,
+      "phase change at 1 kHz": 112,
+      "lowest frequency below day one": 125,
+      "highest frequency below day one": 117,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       25,
+       36
+      ],
+      "two readings, logistic": 135,
+      "all frequencies, logistic": 172,
+      "limit: all frequencies and the hidden roughening": 186
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 124,
+     "scored_intact": 1695,
+     "left_out_small": 181
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5514600454624934,
+      "1 kHz fall from its own peak": 0.6411785277146355,
+      "phase change at 1 kHz": 0.5722416506382235,
+      "lowest frequency below day one": 0.6298391327155097,
+      "highest frequency below day one": 0.4881010666200385,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6308183248819723,
+      "two readings, logistic": 0.6567406889316314,
+      "all frequencies, logistic": 0.8048347613219095,
+      "limit: all frequencies and the hidden roughening": 0.9546424200034971
+     },
+     "threshold_index": {
+      "1 kHz below day one": 150,
+      "1 kHz fall from its own peak": 126,
+      "phase change at 1 kHz": 88,
+      "lowest frequency below day one": 143,
+      "highest frequency below day one": 129,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       29,
+       37
+      ],
+      "two readings, logistic": 148,
+      "all frequencies, logistic": 150,
+      "limit: all frequencies and the hidden roughening": 170
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 266,
+     "scored_intact": 1505,
+     "left_out_small": 229
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5679024327122153,
+      "1 kHz fall from its own peak": 0.6344893029675638,
+      "phase change at 1 kHz": 0.5950493875086267,
+      "lowest frequency below day one": 0.6190044858523119,
+      "highest frequency below day one": 0.4822614734299517,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6419189958592133,
+      "two readings, logistic": 0.6697884316770186,
+      "all frequencies, logistic": 0.8124406918564527,
+      "limit: all frequencies and the hidden roughening": 0.9585436076604554
+     },
+     "threshold_index": {
+      "1 kHz below day one": 155,
+      "1 kHz fall from its own peak": 110,
+      "phase change at 1 kHz": 97,
+      "lowest frequency below day one": 156,
+      "highest frequency below day one": 108,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       31,
+       35
+      ],
+      "two readings, logistic": 108,
+      "all frequencies, logistic": 144,
+      "limit: all frequencies and the hidden roughening": 153
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 414,
+     "scored_intact": 1344,
+     "left_out_small": 242
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5646664321427715,
+      "1 kHz fall from its own peak": 0.6209253239184704,
+      "phase change at 1 kHz": 0.5698725800595351,
+      "lowest frequency below day one": 0.6178072863466122,
+      "highest frequency below day one": 0.5028368914564075,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6268414010966111,
+      "two readings, logistic": 0.6435823101168805,
+      "all frequencies, logistic": 0.7956646986438585,
+      "limit: all frequencies and the hidden roughening": 0.9503981961439185
+     },
+     "threshold_index": {
+      "1 kHz below day one": 123,
+      "1 kHz fall from its own peak": 96,
+      "phase change at 1 kHz": 75,
+      "lowest frequency below day one": 91,
+      "highest frequency below day one": 108,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       27,
+       26
+      ],
+      "two readings, logistic": 127,
+      "all frequencies, logistic": 121,
+      "limit: all frequencies and the hidden roughening": 121
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 723,
+     "scored_intact": 979,
+     "left_out_small": 298
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 9,
+   "tuning_seed": 3709,
+   "scoring_seed": 3759,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.4803543336579519,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.5248333208480036,
+      "lowest frequency below day one": 0.7251104951681774,
+      "highest frequency below day one": 0.4129522810697431,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7190800809049367,
+      "two readings, logistic": 0.7274702224885758,
+      "all frequencies, logistic": 0.8128886058880815,
+      "limit: all frequencies and the hidden roughening": 0.9577309161734961
+     },
+     "threshold_index": {
+      "1 kHz below day one": 118,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 93,
+      "lowest frequency below day one": 123,
+      "highest frequency below day one": 164,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       24,
+       40
+      ],
+      "two readings, logistic": 124,
+      "all frequencies, logistic": 168,
+      "limit: all frequencies and the hidden roughening": 196
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 14,
+     "scored_intact": 1907,
+     "left_out_small": 79
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5209378179271279,
+      "1 kHz fall from its own peak": 0.6281396502098638,
+      "phase change at 1 kHz": 0.5818673537726926,
+      "lowest frequency below day one": 0.6942352622403543,
+      "highest frequency below day one": 0.49245665966268415,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.671822518059539,
+      "two readings, logistic": 0.6887215431256166,
+      "all frequencies, logistic": 0.7950184813116363,
+      "limit: all frequencies and the hidden roughening": 0.9655475631764339
+     },
+     "threshold_index": {
+      "1 kHz below day one": 58,
+      "1 kHz fall from its own peak": 115,
+      "phase change at 1 kHz": 163,
+      "lowest frequency below day one": 129,
+      "highest frequency below day one": 100,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       29,
+       33
+      ],
+      "two readings, logistic": 114,
+      "all frequencies, logistic": 153,
+      "limit: all frequencies and the hidden roughening": 182
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 113,
+     "scored_intact": 1731,
+     "left_out_small": 156
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5305042613636364,
+      "1 kHz fall from its own peak": 0.6347402597402597,
+      "phase change at 1 kHz": 0.601851663961039,
+      "lowest frequency below day one": 0.6857700892857144,
+      "highest frequency below day one": 0.5077465503246753,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6860998376623377,
+      "two readings, logistic": 0.7023285308441558,
+      "all frequencies, logistic": 0.8139965503246753,
+      "limit: all frequencies and the hidden roughening": 0.9619267451298701
+     },
+     "threshold_index": {
+      "1 kHz below day one": 107,
+      "1 kHz fall from its own peak": 97,
+      "phase change at 1 kHz": 154,
+      "lowest frequency below day one": 111,
+      "highest frequency below day one": 157,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       22,
+       40
+      ],
+      "two readings, logistic": 115,
+      "all frequencies, logistic": 155,
+      "limit: all frequencies and the hidden roughening": 173
+     },
+     "ridge_all": 0.01,
+     "scored_cracked": 256,
+     "scored_intact": 1540,
+     "left_out_small": 204
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5752090083961403,
+      "1 kHz fall from its own peak": 0.6055165685028375,
+      "phase change at 1 kHz": 0.6260495175352225,
+      "lowest frequency below day one": 0.6822848600941657,
+      "highest frequency below day one": 0.5223741921624089,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.631721835335398,
+      "two readings, logistic": 0.6682575771138044,
+      "all frequencies, logistic": 0.8051746361374175,
+      "limit: all frequencies and the hidden roughening": 0.9555631142698581
+     },
+     "threshold_index": {
+      "1 kHz below day one": 105,
+      "1 kHz fall from its own peak": 143,
+      "phase change at 1 kHz": 139,
+      "lowest frequency below day one": 133,
+      "highest frequency below day one": 148,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       36,
+       29
+      ],
+      "two readings, logistic": 142,
+      "all frequencies, logistic": 133,
+      "limit: all frequencies and the hidden roughening": 152
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 415,
+     "scored_intact": 1346,
+     "left_out_small": 239
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5743350042902948,
+      "1 kHz fall from its own peak": 0.6167778756266089,
+      "phase change at 1 kHz": 0.6026904665131193,
+      "lowest frequency below day one": 0.6271818407623176,
+      "highest frequency below day one": 0.5200063225398546,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.657586483313011,
+      "two readings, logistic": 0.6565788285236869,
+      "all frequencies, logistic": 0.807729869484713,
+      "limit: all frequencies and the hidden roughening": 0.9481354152553855
+     },
+     "threshold_index": {
+      "1 kHz below day one": 126,
+      "1 kHz fall from its own peak": 108,
+      "phase change at 1 kHz": 130,
+      "lowest frequency below day one": 81,
+      "highest frequency below day one": 189,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       27,
+       34
+      ],
+      "two readings, logistic": 100,
+      "all frequencies, logistic": 109,
+      "limit: all frequencies and the hidden roughening": 120
+     },
+     "ridge_all": 0.1,
+     "scored_cracked": 732,
+     "scored_intact": 968,
+     "left_out_small": 300
+    }
+   }
+  },
+  {
+   "setting": "leak_0.2",
+   "run": 10,
+   "tuning_seed": 3710,
+   "scoring_seed": 3760,
+   "days": {
+    "30": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.48768390281305407,
+      "1 kHz fall from its own peak": 0.5,
+      "phase change at 1 kHz": 0.5475152154118944,
+      "lowest frequency below day one": 0.7165620357502276,
+      "highest frequency below day one": 0.5069966933435568,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.7120812766569224,
+      "two readings, logistic": 0.717879906071788,
+      "all frequencies, logistic": 0.7018258494273254,
+      "limit: all frequencies and the hidden roughening": 0.9025015574831073
+     },
+     "threshold_index": {
+      "1 kHz below day one": 105,
+      "1 kHz fall from its own peak": 0,
+      "phase change at 1 kHz": 129,
+      "lowest frequency below day one": 137,
+      "highest frequency below day one": 23,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       27,
+       40
+      ],
+      "two readings, logistic": 138,
+      "all frequencies, logistic": 175,
+      "limit: all frequencies and the hidden roughening": 197
+     },
+     "ridge_all": 0.01,
+     "scored_cracked": 11,
+     "scored_intact": 1897,
+     "left_out_small": 92
+    },
+    "60": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.548932322829411,
+      "1 kHz fall from its own peak": 0.6288392500997209,
+      "phase change at 1 kHz": 0.5640393564685547,
+      "lowest frequency below day one": 0.6468607897885919,
+      "highest frequency below day one": 0.5106315649514692,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.641377476399415,
+      "two readings, logistic": 0.6674006116207951,
+      "all frequencies, logistic": 0.821350884190932,
+      "limit: all frequencies and the hidden roughening": 0.9651801622124718
+     },
+     "threshold_index": {
+      "1 kHz below day one": 170,
+      "1 kHz fall from its own peak": 120,
+      "phase change at 1 kHz": 130,
+      "lowest frequency below day one": 133,
+      "highest frequency below day one": 125,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       30,
+       26
+      ],
+      "two readings, logistic": 106,
+      "all frequencies, logistic": 160,
+      "limit: all frequencies and the hidden roughening": 182
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 109,
+     "scored_intact": 1725,
+     "left_out_small": 166
+    },
+    "90": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5796506062539886,
+      "1 kHz fall from its own peak": 0.6452142828653478,
+      "phase change at 1 kHz": 0.5688105755424377,
+      "lowest frequency below day one": 0.643328464023612,
+      "highest frequency below day one": 0.5000511028238672,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6564494256541161,
+      "two readings, logistic": 0.6633719886726228,
+      "all frequencies, logistic": 0.8114829291640077,
+      "limit: all frequencies and the hidden roughening": 0.9453025287172943
+     },
+     "threshold_index": {
+      "1 kHz below day one": 150,
+      "1 kHz fall from its own peak": 115,
+      "phase change at 1 kHz": 132,
+      "lowest frequency below day one": 108,
+      "highest frequency below day one": 56,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       37,
+       23
+      ],
+      "two readings, logistic": 103,
+      "all frequencies, logistic": 143,
+      "limit: all frequencies and the hidden roughening": 165
+     },
+     "ridge_all": 1.0,
+     "scored_cracked": 256,
+     "scored_intact": 1567,
+     "left_out_small": 177
+    },
+    "120": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5799766035213317,
+      "1 kHz fall from its own peak": 0.6250615460364353,
+      "phase change at 1 kHz": 0.5945095544606052,
+      "lowest frequency below day one": 0.6312440026307562,
+      "highest frequency below day one": 0.503453765898644,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.641461543161292,
+      "two readings, logistic": 0.6614401952222306,
+      "all frequencies, logistic": 0.821416762804271,
+      "limit: all frequencies and the hidden roughening": 0.9548584531010218
+     },
+     "threshold_index": {
+      "1 kHz below day one": 143,
+      "1 kHz fall from its own peak": 103,
+      "phase change at 1 kHz": 150,
+      "lowest frequency below day one": 143,
+      "highest frequency below day one": 101,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       30,
+       25
+      ],
+      "two readings, logistic": 138,
+      "all frequencies, logistic": 126,
+      "limit: all frequencies and the hidden roughening": 153
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 411,
+     "scored_intact": 1354,
+     "left_out_small": 235
+    },
+    "180": {
+     "balanced_accuracy": {
+      "1 kHz below day one": 0.5868626220362622,
+      "1 kHz fall from its own peak": 0.6225697350069735,
+      "phase change at 1 kHz": 0.594873779637378,
+      "lowest frequency below day one": 0.6197845188284519,
+      "highest frequency below day one": 0.512247559274756,
+      "calendar": 0.5,
+      "never failed": 0.5,
+      "two readings, either": 0.6403995815899581,
+      "two readings, logistic": 0.6515439330543933,
+      "all frequencies, logistic": 0.8049630404463041,
+      "limit: all frequencies and the hidden roughening": 0.9567900976290098
+     },
+     "threshold_index": {
+      "1 kHz below day one": 134,
+      "1 kHz fall from its own peak": 85,
+      "phase change at 1 kHz": 105,
+      "lowest frequency below day one": 149,
+      "highest frequency below day one": 165,
+      "calendar": null,
+      "never failed": null,
+      "two readings, either": [
+       32,
+       23
+      ],
+      "two readings, logistic": 101,
+      "all frequencies, logistic": 112,
+      "limit: all frequencies and the hidden roughening": 118
+     },
+     "ridge_all": 0.0001,
+     "scored_cracked": 717,
+     "scored_intact": 1000,
+     "left_out_small": 283
+    }
+   }
+  }
+ ],
+ "cpu_seconds": 22.421875
+}

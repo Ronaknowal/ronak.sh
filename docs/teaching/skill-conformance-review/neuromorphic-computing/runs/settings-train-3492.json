@@ -1,0 +1,7 @@
+{
+ "part": "train",
+ "world": 3492,
+ "acc": 0.914,
+ "spikes_per_cell": 0.67409375,
+ "cpu_s": 49.25
+}

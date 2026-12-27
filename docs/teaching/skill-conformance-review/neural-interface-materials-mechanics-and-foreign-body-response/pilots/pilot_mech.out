@@ -1,0 +1,60 @@
+check l/lam=0.5: tip exact 0.96938, FD 0.96938, max gap 2.79e-07
+check l/lam=1.0: tip exact 0.62381, FD 0.62381, max gap 1.35e-06
+check l/lam=2.0: tip exact -0.21855, FD -0.21855, max gap 5.46e-06
+check l/lam=5.0: tip exact 0.00764, FD 0.00764, max gap 3.19e-05
+
+l/lam   s_tip/delta   mean s/delta over shank
+ 0.25   +0.9980      +0.9992
+ 0.50   +0.9694      +0.9877
+ 1.00   +0.6238      +0.8485
+ 1.50   +0.0601      +0.6114
+ 2.00   -0.2186      +0.4630
+ 3.00   -0.1948      +0.3281
+ 4.00   -0.0478      +0.2499
+ 6.00   +0.0095      +0.1667
+
+Y_t = 1 kPa, k_w = 1 x Y_t, l = 2 mm, delta = 10 um
+design | YJ (N m^2) | lam (mm) | l/lam | s_tip (um) | k_b (N/m) | P_cr K=0.7 (mN) | P_cr K=2 (mN)
+silicon shank 15 x 100 um | 5.034e-09 | 2.118 | 0.94 | 6.85 | 1.89e+00 | 25.351 | 3.1055
+polyimide shank 15 x 100 um | 7.031e-11 | 0.728 | 2.75 | -2.33 | 2.64e-02 | 0.354 | 0.0434
+polyimide shank 5 x 100 um | 2.604e-12 | 0.319 | 6.26 | 0.08 | 9.77e-04 | 0.013 | 0.0016
+carbon fibre 7 um | 2.758e-11 | 0.576 | 3.47 | -1.17 | 1.03e-02 | 0.139 | 0.0170
+tungsten wire 50 um | 1.261e-07 | 4.739 | 0.42 | 9.84 | 4.73e+01 | 634.944 | 77.7806
+parylene C 20 x 35 um | 6.533e-11 | 0.715 | 2.80 | -2.26 | 2.45e-02 | 0.329 | 0.0403
+soft polymer 6 MPa, 20 x 280 um | 1.120e-12 | 0.259 | 7.73 | 0.00 | 4.20e-04 | 0.006 | 0.0007
+
+Y_t = 1 kPa, k_w = 3 x Y_t, l = 2 mm, delta = 10 um
+design | YJ (N m^2) | lam (mm) | l/lam | s_tip (um) | k_b (N/m) | P_cr K=0.7 (mN) | P_cr K=2 (mN)
+silicon shank 15 x 100 um | 5.034e-09 | 1.610 | 1.24 | 3.34 | 1.89e+00 | 25.351 | 3.1055
+polyimide shank 15 x 100 um | 7.031e-11 | 0.553 | 3.61 | -0.96 | 2.64e-02 | 0.354 | 0.0434
+polyimide shank 5 x 100 um | 2.604e-12 | 0.243 | 8.24 | -0.00 | 9.77e-04 | 0.013 | 0.0016
+carbon fibre 7 um | 2.758e-11 | 0.438 | 4.57 | -0.06 | 1.03e-02 | 0.139 | 0.0170
+tungsten wire 50 um | 1.261e-07 | 3.601 | 0.56 | 9.54 | 4.73e+01 | 634.944 | 77.7806
+parylene C 20 x 35 um | 6.533e-11 | 0.543 | 3.68 | -0.86 | 2.45e-02 | 0.329 | 0.0403
+soft polymer 6 MPa, 20 x 280 um | 1.120e-12 | 0.197 | 10.17 | -0.00 | 4.20e-04 | 0.006 | 0.0007
+
+Y_t = 3 kPa, k_w = 1 x Y_t, l = 2 mm, delta = 10 um
+design | YJ (N m^2) | lam (mm) | l/lam | s_tip (um) | k_b (N/m) | P_cr K=0.7 (mN) | P_cr K=2 (mN)
+silicon shank 15 x 100 um | 5.034e-09 | 1.610 | 1.24 | 3.34 | 1.89e+00 | 25.351 | 3.1055
+polyimide shank 15 x 100 um | 7.031e-11 | 0.553 | 3.61 | -0.96 | 2.64e-02 | 0.354 | 0.0434
+polyimide shank 5 x 100 um | 2.604e-12 | 0.243 | 8.24 | -0.00 | 9.77e-04 | 0.013 | 0.0016
+carbon fibre 7 um | 2.758e-11 | 0.438 | 4.57 | -0.06 | 1.03e-02 | 0.139 | 0.0170
+tungsten wire 50 um | 1.261e-07 | 3.601 | 0.56 | 9.54 | 4.73e+01 | 634.944 | 77.7806
+parylene C 20 x 35 um | 6.533e-11 | 0.543 | 3.68 | -0.86 | 2.45e-02 | 0.329 | 0.0403
+soft polymer 6 MPa, 20 x 280 um | 1.120e-12 | 0.197 | 10.17 | -0.00 | 4.20e-04 | 0.006 | 0.0007
+
+Y_t = 3 kPa, k_w = 3 x Y_t, l = 2 mm, delta = 10 um
+design | YJ (N m^2) | lam (mm) | l/lam | s_tip (um) | k_b (N/m) | P_cr K=0.7 (mN) | P_cr K=2 (mN)
+silicon shank 15 x 100 um | 5.034e-09 | 1.223 | 1.64 | -0.48 | 1.89e+00 | 25.351 | 3.1055
+polyimide shank 15 x 100 um | 7.031e-11 | 0.420 | 4.76 | 0.02 | 2.64e-02 | 0.354 | 0.0434
+polyimide shank 5 x 100 um | 2.604e-12 | 0.184 | 10.84 | -0.00 | 9.77e-04 | 0.013 | 0.0016
+carbon fibre 7 um | 2.758e-11 | 0.333 | 6.01 | 0.09 | 1.03e-02 | 0.139 | 0.0170
+tungsten wire 50 um | 1.261e-07 | 2.736 | 0.73 | 8.69 | 4.73e+01 | 634.944 | 77.7806
+parylene C 20 x 35 um | 6.533e-11 | 0.413 | 4.84 | 0.04 | 2.45e-02 | 0.329 | 0.0403
+soft polymer 6 MPa, 20 x 280 um | 1.120e-12 | 0.149 | 13.39 | 0.00 | 4.20e-04 | 0.006 | 0.0007
+
+P_cr / k_b = pi^2 l / (3 K^2): material-free. l = 2 mm:
+K = 0.5: 26.319 mm -> at k_b = 0.1 N/m P_cr = 2.632 mN; at 0.01 N/m 0.2632 mN
+K = 0.7: 13.428 mm -> at k_b = 0.1 N/m P_cr = 1.343 mN; at 0.01 N/m 0.1343 mN
+K = 1.0: 6.580 mm -> at k_b = 0.1 N/m P_cr = 0.658 mN; at 0.01 N/m 0.0658 mN
+K = 2.0: 1.645 mm -> at k_b = 0.1 N/m P_cr = 0.164 mN; at 0.01 N/m 0.0164 mN

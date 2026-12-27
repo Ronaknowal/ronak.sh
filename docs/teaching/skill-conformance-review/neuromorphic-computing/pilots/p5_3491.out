@@ -1,0 +1,16 @@
+chip readout as trained (8 bits) 0.908
+mean hidden count per cell 0.823640625 max 6.0
+off-chip logistic on counts C 0.01: 0.9200  max|w| 1.298
+off-chip logistic on counts C 0.1: 0.9190  max|w| 2.254
+off-chip logistic on counts C 1.0: 0.9210  max|w| 2.704
+off-chip logistic on counts C 10.0: 0.9210  max|w| 2.777
+bits None float: 0.917 0.916 0.913 0.910 0.900 0.867
+bits 8 nearest: 0.508 0.676 0.912 0.910 0.900 0.867
+bits 8 stochastic: 0.915 0.915 0.915 0.911 0.899 0.871
+bits 6 nearest: 0.508 0.508 0.563 0.914 0.901 0.871
+bits 6 stochastic: 0.893 0.910 0.909 0.906 0.894 0.875
+bits 4 nearest: 0.508 0.508 0.508 0.508 0.902 0.879
+bits 4 stochastic: 0.824 0.881 0.875 0.837 0.880 0.877
+bits 3 nearest: 0.508 0.508 0.508 0.508 0.812 0.573
+bits 3 stochastic: 0.748 0.783 0.817 0.687 0.793 0.872
+cpu_s 7.765625

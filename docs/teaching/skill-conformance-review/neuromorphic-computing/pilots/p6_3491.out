@@ -1,0 +1,11 @@
+V decay factor 0.81884765625 values v with rnd(v*B)==v: [1, 2]
+bits 4 f 0 decay nearest: acc 0.8505 hidden spikes/cell 0.729
+bits 4 f 0 decay zero: acc 0.6380 hidden spikes/cell 0.237
+bits 4 f 6 decay nearest: acc 0.8640 hidden spikes/cell 0.868
+bits 4 f 6 decay zero: acc 0.8615 hidden spikes/cell 0.853
+bits 3 f 0 decay nearest: acc 0.7275 hidden spikes/cell 0.643
+bits 3 f 0 decay zero: acc 0.5055 hidden spikes/cell 0.065
+bits 3 f 6 decay nearest: acc 0.9005 hidden spikes/cell 0.889
+bits 3 f 6 decay zero: acc 0.9025 hidden spikes/cell 0.859
+float: hidden spikes/cell 0.82178125
+cpu_s 2.15625

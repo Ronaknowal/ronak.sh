@@ -1,0 +1,6 @@
+map + rates        correlation 0.608  rise area 0.780
+look-up            correlation 0.586  rise area 0.810
+training average   correlation 0.499  rise area 0.819
+blend              correlation 0.722  rise area 0.870
+bare map           correlation 0.457  rise area 0.727
+look-up minus map + rates, rise area: mean +0.048, positive in 8 of 10

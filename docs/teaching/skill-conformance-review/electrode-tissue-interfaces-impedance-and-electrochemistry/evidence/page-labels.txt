@@ -1,0 +1,235 @@
+Schematic. On the left a metal wire, in which electrons carry the current; on the right the salt water of the tissue, in which sodium and chloride ions carry it. At the surface between them electrons stop and ions stop. The two ways a current can still cross are marked: charge piling up on both sides of the surface, and a reaction at the surface.
+metal: electrons
+salt water: ions
+e⁻
+Na⁺
+e⁻
+Cl⁻
+e⁻
+Na⁺
+nothing crosses this line
+1: charge piles up on both sides
+2: a reaction carries it across
+
+The ticket office, schematic. Travellers in the hall on the right, clerks behind a glass screen on the left. Travellers press against the glass and clerks lean opposite: the double layer. Under the glass a tray where cash and tickets change hands: the reactions. The walk from the hall doors on the far right is the salt water's resistance. A queue from the back of the hall feeds the tray: diffusion. Down a narrow passage at the bottom, small side windows: a porous coating.
+clerks
+hall
+glass screen
+pressed to the glass:
+the double layer
+tray: reactions
+queue: diffusion
+walk: resistance
+side windows down a passage:
+a porous coating
+passage mouth
+
+The double layer, schematic but to scale in nanometres. On the metal, a sheet of charge. Facing it, one layer of water molecules and then solvated ions, at the inner and outer Helmholtz planes, about 0.3 to 0.5 nanometres away. Beyond the outer plane, a diffuse cloud of ions with more positive than negative ones, facing the negative metal, over about one Debye length, 0.78 nanometres. The potential falls in a straight line across the compact layer and then decays. At the bottom, a 4 nanometre membrane at the same scale. The compact and diffuse layers are two capacitors in series.
+metal
+diffuse cloud: more + than −
++
++
++
++
+−
++
+−
++
+dH  ≈ 0.3–0.5 nm
+compact
+|
+diffuse
+potential
+0
+1
+2
+3
+4
+distance from metal (nm)
+a 4 nm membrane, same scale
+
+The measurement set-up, schematic. A beaker of saline holds three electrodes: the working electrode under test, a large counter electrode that closes the current loop, and a reference electrode through which no current flows. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.
+instrument: sine or sweep
+saline
+working
+reference
+counter
+V
+I
+
+Faradaic current against overpotential for a symmetric one-electron reaction at 37 degrees. The anodic and cathodic parts are exponentials; their difference is the net current. Near zero the net current is a straight line whose slope is one over the leak resistance. At 10 millivolts the line is 0.6 percent below the curve, at 50 millivolts 15.2 percent, at 100 millivolts 69.4 percent.
+overpotential (mV)
+current
+±25 mV
+−100
+−50
+0
+50
+100
+
+Schematic. Current leaving a small disc electrode spreads out into the liquid; most of the resistance lies within a few radii of the disc. For a hemisphere of radius a-disc the liquid splits into thin shells of thickness dr, each with resistance rho-el dr over 2 pi r squared, where rho-el is the liquid's resistivity; adding them from a-disc to far away gives rho-el over 2 pi a-disc; for a flat disc the result is rho-el over 4 a-disc.
+insulating surface
+radius adisc 
+shell: ρel  dr / (2π r²)
+hemisphere: ρel  / (2π adisc )
+flat disc: ρel  / (4adisc )
+
+The diffusion layer, schematic. Concentration of a reactant against distance from the surface. A reaction uses it up at the surface. With no limit on the liquid, the depleted zone keeps growing as time passes: semi-infinite diffusion. With a layer of fixed thickness beyond which the liquid is stirred, the profile settles to a straight line: finite diffusion, which ends in a plain resistance at the slowest frequencies.
+concentration
+distance from the surface
+bulk
+layer edge
+low
+
+The Randles circuit drawn on the electrode it comes from, schematic. From the metal, current reaches the surface; there it either charges the double layer, a constant-phase element, or passes through the reaction, the leak resistance, followed by the diffusion part. Both paths then cross the salt water, the series resistance, to the far electrode.
+metal
+salt water
+double layer (n)
+Rct 
+Zd 
+Rs 
+top path: charge piles up
+bottom path: reaction, then supply
+then the liquid: Rs 
+
+Bode plot of one Randles electrode: magnitude and phase from 0.01 hertz to 100 kilohertz. At the top the magnitude flattens at the series resistance, 6 kΩ, with phase near zero; below, a slope with the constant-phase element's phase; the leak's corner at 0.36 Hz; then the diffusion part; then a flat DC value of 764 MΩ.
+magnitude |Z| (Ω)
+phase (degrees)
+1kΩ
+100kΩ
+10MΩ
+1GΩ
+0
+−45
+−90
+0.01
+0.01
+1
+1
+100
+100
+10k
+10k
+frequency (Hz)
+
+Nyquist plot of the same electrode, from 100 kilohertz down to a millionth of a hertz: minus the imaginary part against the real part. High frequencies start near the series resistance on the left; the double layer and the leak make an arc; the diffusion part bends the end; at the lowest frequency the curve returns to the real axis at the DC resistance.
+real part (Ω)
+− imaginary part (Ω)
+0Ω
+401MΩ
+
+Spectrum of a disc of radius 25 micrometres, real area 1 times the geometric area, leak times area 10000 ohm square centimetres, diffusion part 0.50 of the leak. Series resistance 6 kΩ; at 1 kilohertz the magnitude is 406 kΩ with phase minus 80 degrees; the leak's corner is at 0.36 Hz; the DC resistance is 764 MΩ.
+magnitude |Z| (Ω)
+phase (degrees)
+1kΩ
+100kΩ
+10MΩ
+1GΩ
+0
+−45
+−90
+0.01
+0.01
+1
+1
+100
+100
+10k
+10k
+frequency (Hz)
+
+Tissue voltage (a 4 hertz wave of 300 microvolts and two spikes) and the voltage at the input, through a disc of radius 25 micrometres into 12 picofarads in parallel with a DC path of 1000 MΩ. The input receives 96.8 percent at 4 hertz and 97.1 percent at 1 kilohertz.
+µV
+time (s), 0 to 0.25
+386
+−386
+
+The fitting loop, schematic. Measured points of a spectrum; a model with a few parameters gives a curve; the differences between points and curve (the residuals) are squared and added (the squares box); the parameters are changed to make that sum smaller, from several starting points; at the end, the spread of the parameters that fit almost as well gives an interval.
+points
+model
+squares
+update
+repeat until the sum stops falling
+end: an interval from near-best fits
+
+Fitted DC resistance divided by the true one, for the electrode with leak 100 MΩ and a diffusion part of 1 times the leak with time constant 10 seconds, at five lowest frequencies. Lowest 100 hertz: four-part median 0.51, covering in 0 of 20; six-part median 0.52, covering in 7 of 20; lowest-frequency reading 0.05. Lowest 10 hertz: four-part median 0.51, covering in 0 of 20; six-part median 0.58, covering in 12 of 20; lowest-frequency reading 0.28. Lowest 1 hertz: four-part median 0.53, covering in 0 of 20; six-part median 0.73, covering in 12 of 20; lowest-frequency reading 0.51. Lowest 0.1 hertz: four-part median 0.57, covering in 0 of 20; six-part median 1.01, covering in 20 of 20; lowest-frequency reading 0.65. Lowest 0.01 hertz: four-part median 0.67, covering in 0 of 20; six-part median 1.00, covering in 18 of 20; lowest-frequency reading 0.98.
+truth
+lowest 100 Hz
+◂ off the frame: 0.05
+lowest 10 Hz
+lowest 1 Hz
+lowest 0.1 Hz
+lowest 0.01 Hz
+0.1
+0.3
+1
+2
+fitted ÷ true DC resistance
+
+Schematic of one biphasic current pulse and the electrode's voltage. Top: the current, cathodic first, a short gap, then the anodic phase of equal charge. Bottom: the measured voltage. At each switch it jumps by the access voltage, current times series resistance; between jumps it ramps as the double layer charges. Ten microseconds after the current stops, the access voltage has vanished and what is left is the polarisation, which is compared with the water window's edge.
+current
+cathodic
+anodic
+measured voltage
+window edge
+access
+Vmc 
+time
+
+Schematic of a slow-sweep voltammogram of platinum in saline: current against potential versus silver–silver chloride. The potential sweeps from the cathodic edge of the water window to the anodic edge and back. The upper branch is the anodic sweep, the lower the cathodic sweep. Near the cathodic edge, hydrogen peaks; near the anodic edge, oxide formation and on the way back an oxide reduction peak. The charge under the cathodic branch between the edges, its peaks included, is the storage capacity; it is shaded, between the zero-current line and that branch. Beyond each edge, water reacts and the current grows steeply.
+hydrogen
+oxide
+oxide reduced
+shaded: storage
+potential vs Ag|AgCl (V)
+−0.6
++0.8
+current
+
+A pore as a ladder, schematic: liquid resistance along the pore (rungs in a row) and double-layer capacitance to the wall (rungs to ground), from the mouth to the sealed bottom. Below, the double-layer voltage along the pore after a constant current for one hundredth, one tenth and one pore time constant. Early on only the part near the mouth is charged; the mouth is always the most polarised point.
+mouth
+sealed bottom
+wall (double layer)
+double-layer voltage
+mouth → bottom
+
+Each reading's charge divided by the true limit, against pore time constant over pulse width, from 0.001 to 1000, in the pore model. The storage rule rises from 1 to 35.7 at the right end; it passes 2 at a ratio of 3.08. The reading at 1 over 2 pi times the pulse width rises to at most 1.74; the reading at 4 over pi squared times the pulse width stays between 1 and 1.176.
+1
+2
+4
+8
+0.001
+0.1
+10
+1000
+pore time ÷ pulse width
+reading ÷ true limit
+
+The measured rule's charge divided by the true limit, against the 10 microsecond delay over the pore time constant, for pulses of 20, 200, 2000 microseconds, in the pore model. Each curve is 1 when the pores are much faster than the delay (right) and rises, as the pores slow, to a level set by how the delay compares with the pulse (left). The largest value on the grid is 1.93, for a 20 microsecond pulse, where the delay is half the pulse.
+1.0
+1.5
+2.0
+0.0001
+0.01
+1
+10
+delay ÷ pore time
+measured rule ÷ true limit
+
+Pulse width 200 µs, pore time 1 ms. With the charge the storage rule allows, the mouth reaches 2.53 times the window. Each reading divided by the true limit: storage 2.53, the 1 kilohertz capacitance 1.54, the reading at 1 over 2 pi times the width 1.74, at 4 over pi squared times the width 1.009, the measured rule 1.247.
+mouth ÷ window
+time, 0 to 2 pulse widths
+current stops
+0.0
+1.0
+2.6
+
+Shannon's criterion drawn on logarithmic axes: charge density per phase against charge per phase. Lines of k-Sh = 1.5, 1.75 and 1.8 run diagonally. The seven settings of one 2024 study's table, for a 5 millimetre platinum disc with 100 microsecond pulses, lie on k-Sh from 0.566 to 2. The criterion was drawn from cat cortex with platinum electrodes of about 1 millimetre and larger, using geometric area.
+0.5
+1
+10
+1
+10
+100
+charge per phase (µC)
+µC/cm² per phase
