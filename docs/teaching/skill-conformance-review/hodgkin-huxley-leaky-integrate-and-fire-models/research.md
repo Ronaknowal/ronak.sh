@@ -193,7 +193,7 @@ through holes is N9's lock arithmetic again.
    axon model at 6.3 °C ("efficiency … 9%") and near 100 % for some mammalian models, 75 % for
    their rat hippocampal interneuron [source, PLoS Comput Biol]. Ours for the interneuron model:
    1.40 times (71 %) [ours]. At 18 °C the squid set needs 4.6 times (Sengupta et al.: 331 nC/cm²,
-   about 24 %; ours 422 nC/cm², 22 %). Our figures and theirs differ by up to 27 % (422 against 331 nC/cm²); their stimulus
+   3.85× the capacitive load of 86 nC/cm², about 26 % [corrected 29 Dec 2026; this record first said "about 24 %", which the paper does not print]; ours 422 nC/cm², 22 %). Our figures and theirs differ by up to 27 % (422 against 331 nC/cm²); their stimulus
    protocol is checked in stage 2 and stated; we do not tune ours to theirs.
    *Need:* answers N1; shows the second misconception (parameters are not constants: temperature
    alone moves the cost threefold; two membranes differ tenfold).
@@ -530,7 +530,7 @@ Validation; Dynamical Systems Theory & Chaos; Itô Calculus & Stochastic Differe
 | COBAHH benchmark membrane | Brian 2 documentation example `COBAHH` (Brette et al. benchmark 3) | fetched; dropped (no rest in isolation) |
 | shunting subtractive on rate "in most circumstances"; "effectively clamps the somatic membrane potential"; distal case condition | Holt & Koch 1997, *Neural Comput* 9:1001 | Caltech record abstract, fragments |
 | shunting "fails to divisively modulate firing rate" alone; divisive "requires synaptic noise"; "only a modest divisive effect"; dendritic saturation enhances | Prescott & De Koninck 2003, *PNAS* 100:2076 | PMC abstract (served), fragments |
-| squid model 6.3 °C: Na load "11.2 times" capacitive; efficiency 9 %; 18 °C 331 nC/cm², about 24 %; RHI 75 %; some mammalian near 100 %; capacitive minimum definition; overlap "the major determinant" | Sengupta, Stemmler, Laughlin & Niven 2010, *PLoS Comput Biol* 6:e1000840 | PMC full text, first 100 000 of 123 017 characters; stimulus protocol and RHI's model not yet located → stage 2 |
+| squid model 6.3 °C: Na load "11.2 times" capacitive; efficiency 9 %; 18 °C 331 nC/cm², 3.85× the capacitive load of 86 nC/cm², about 26 % [corrected 29 Dec 2026; this record first said "about 24 %", which the paper does not print]; RHI 75 %; some mammalian near 100 %; capacitive minimum definition; overlap "the major determinant" | Sengupta, Stemmler, Laughlin & Niven 2010, *PLoS Comput Biol* 6:e1000840 | PMC full text, first 100 000 of 123 017 characters; stimulus protocol and RHI's model not yet located → stage 2 |
 | Q₁₀ = 3 for the squid gates | — | **not yet sourced**; [choice] unless found |
 | Hodgkin & Huxley 1952 | — | unread by rule |
 
@@ -645,3 +645,32 @@ sodium load over one period of repetitive firing; amplitude not stated, the 20 �
 results being the current of their optimisation runs, per recheck round 2) is taken from the closure reviewer's quotation of the article's methods and results;
 the article was not fetched again by the author. Holt & Koch and Prescott & De Koninck could not be
 re-read by the reviewer (coverage limit), so their quotations rest on the author's reading of 27 Dec.
+
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawn before | Added / changed |
+|---|---|---|---|
+| gallery room (analogy) | process | GalleryFigure | — |
+| the integrator as a circuit with comparator and reset switch; its trace | thing itself (circuit), timeline | IntegratorFigure | — |
+| LIF rate curve, shunted vs divided | data plot, changed case | RateFigure, IntegratorLab | — |
+| membrane with Na and K channels at rest / rising / falling | cut-away, process step by step | MembraneFigure | — |
+| gates on the channels; HH circuit | thing itself, cut-away | GatesFigure | — |
+| gate curves; exponential Euler step | data plot, process | GateCurvesFigure, StepFigure | — |
+| the squid and its giant axon (the preparation of the squid set) | thing itself, system in context | none | **SquidFigure** (section 3.2): new kit component Squid (dorsal view, stellate ganglia, stellar nerves, giant axon marked) |
+| the hippocampal fast-spiking basket cell (the preparation of the interneuron model) | system in context, zoom levels | none | **InterneuronFigure** (section 4): Hippocampus with CA1 marked, zoom box onto CA1's cell layer with three Pyramidal cells and a Basket cell wrapping two of their bodies |
+| one spike taken apart; charge per spike | process step by step, data | SpikeFigure, ChargeFigure | — |
+| threshold vs pulse length; refractory recovery | data plot | ThresholdFigure, RefractoryFigure, GatedLab | — |
+| run protocol; onset types; steady I–V with its clamp measurement | timeline, data, setup | ProtocolFigure, StartFigure, IVFigure (top: pipette) | — |
+| shunt current in a firing cell; shunted rate curves | timeline, data | ShuntTracesFigure, ShuntFigure | — |
+| adaptation | data | AdaptFigure | — |
+| maths and data plots (marked separately) | — | Rate, GateCurves, Step, Spike, Charge, Threshold, Refractory, Start, IV plots, Shunt, Adapt, two labs | unchanged |
+
+New kit component: **anatomy/Squid.jsx** — exports `Squid`, `squidPoint`; landmarks armTip, tentacleClub, head, eye ({side}), brain, collar, mantle, fin, tip, ganglion, giantAxon ({t}), giantAxonEnd. Not added to anatomy/index.js (imported by file path, as the brief requires).
+
+### Source log (full pass, 29 Dec 2026)
+- Sengupta et al. 2010, PLoS Comput Biol 6:e1000840, PMC2895638: full text read via Claude in Chrome. CONFIRMS 11.2× and 331 nC/cm²; **CORRECTS**: at 18 °C the paper gives "3.85 times the capacitive load of 86 nC cm−2", i.e. about 26 % (86/331), not "about 24 %". Page, public/learn-code/firing/data-provenance.md and this record corrected; no program printed the figure, so nothing was rerun. check_claims now tests the 26 % and the absence of "about 24 %". (Earlier text in §5 and the claim ledger saying "about 24 %" is superseded by this entry.)
+- Wang & Buzsáki 1996, J Neurosci 16:6402, PMC6578902: read via Claude in Chrome. CONFIRMS every parameter; cited directly (was "as transcribed in Brian 2"; was "refused").
+- Prescott & De Koninck 2003, PNAS 100:2076, PMC149961: read via Claude in Chrome. CONFIRMS the abstract reading.
+- Hodgkin & Huxley 1952, J Physiol 117:500, PMC1392413, pp. 519 and 540–544 page images (read 29 Dec for the propagation lesson's findings, reused here): Q10 = 3 from 6.3 °C confirmed, the sign convention (depolarization negative, V + 25 for this page's V + 40), the authors' "empirical description" caveat. Added to sections 3.2 and the temperature paragraph; reference entry added; "not used" note removed. The model's numbers still come from neurodynex3 and Bertram.
+- Holt & Koch 1997: UNAVAILABLE (not on PMC, subscription). Kept: abstract only, with a note of what the full text would have checked.

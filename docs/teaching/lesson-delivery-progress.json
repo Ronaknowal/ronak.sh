@@ -105685,9 +105685,9 @@
         "manuscript": "src/learn/data/topics/membrane.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx",
         "files": {
-          "src/learn/data/topics/membrane.jsx": "c7388c4d85aa41864958db224a387b1130bafa9f4b464338fb4758b9aaa7e2b2",
-          "src/learn/components/lesson-labs/membrane-reading-flow/MbxShared.jsx": "dfd76b585faab90143312e1161bb0200228ed94707ccb24c01b6e9b113be5c1c",
-          "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx": "993cb18d132ffb944de28c2a740274ddc2f426673ba7a9a5b96541deba405175",
+          "src/learn/data/topics/membrane.jsx": "4095a1aeae85f8752a77e208033973d4ef3a99c460ff682bc511c8d98cc2e528",
+          "src/learn/components/lesson-labs/membrane-reading-flow/MbxShared.jsx": "bd13267760840304940c3ee695352f6180dd82ce617494ccb4abdeb501f1250f",
+          "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx": "a0d89ce6733058f437a64e752ebdfcc0985f1326c57ca07db4cc323a68b985f8",
           "src/learn/components/lesson-labs/membrane-reading-flow/MbxLabs.jsx": "02bffbce014fee1a00b0c509efece4715638a50303b81537e9609de9e31e19ca",
           "src/learn/components/lesson-labs/membrane-reading-flow/mbx-reader.css": "5acabc8b38c2b3841dd40fafbeb81e4df37f9709d8ad6455e996794e83638025",
           "src/learn/data/membrane-model.js": "74d6b6ea1d3b5c59110e2e3871f26b09f67cbea1d6e1b78857583b6a7a93c9de",
@@ -105716,9 +105716,9 @@
         "status": "complete",
         "completedAt": "2026-12-26T21:22:45.289459+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/membrane.jsx": "c7388c4d85aa41864958db224a387b1130bafa9f4b464338fb4758b9aaa7e2b2",
-          "src/learn/components/lesson-labs/membrane-reading-flow/MbxShared.jsx": "dfd76b585faab90143312e1161bb0200228ed94707ccb24c01b6e9b113be5c1c",
-          "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx": "993cb18d132ffb944de28c2a740274ddc2f426673ba7a9a5b96541deba405175",
+          "src/learn/data/topics/membrane.jsx": "4095a1aeae85f8752a77e208033973d4ef3a99c460ff682bc511c8d98cc2e528",
+          "src/learn/components/lesson-labs/membrane-reading-flow/MbxShared.jsx": "bd13267760840304940c3ee695352f6180dd82ce617494ccb4abdeb501f1250f",
+          "src/learn/components/lesson-labs/membrane-reading-flow/MbxFigures.jsx": "a0d89ce6733058f437a64e752ebdfcc0985f1326c57ca07db4cc323a68b985f8",
           "src/learn/components/lesson-labs/membrane-reading-flow/MbxLabs.jsx": "02bffbce014fee1a00b0c509efece4715638a50303b81537e9609de9e31e19ca",
           "src/learn/components/lesson-labs/membrane-reading-flow/mbx-reader.css": "5acabc8b38c2b3841dd40fafbeb81e4df37f9709d8ad6455e996794e83638025",
           "src/learn/data/membrane-model.js": "74d6b6ea1d3b5c59110e2e3871f26b09f67cbea1d6e1b78857583b6a7a93c9de",
@@ -105741,7 +105741,7 @@
           "public/learn-code/membrane/judge.stdout.txt": "75b8d74c574764e4308dedf1041629129e18bab8f6b94ea56e8ec0b166b79c43",
           "public/learn-code/membrane/library_route.py": "b555186af2bf68a0c20dc837f60639a6d7c4c49e2702ad3b81ead4b212257813",
           "public/learn-code/membrane/library_route.stdout.txt": "ede4ec487f2b58f8bdec4ad8d98b92b23d2f1f8aaf72afcb855c5cd6cecb4a45",
-          "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/review.md": "375d8d9065e15775f015eeb41a8911500925dbd007ecba5aa9c4f562749e7479"
+          "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/review.md": "03c6ca25d0afeaba2a20f085a00e56e952f1bdd784d60834fcf35fc87c88004c"
         },
         "independentReview": "docs/teaching/skill-conformance-review/membrane-biophysics-ion-gradients-reversal-potentials-and-conductance/review.md"
       },
@@ -105949,9 +105949,9 @@
         "manuscript": "src/learn/data/topics/psychophysics.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx",
         "files": {
-          "src/learn/data/topics/psychophysics.jsx": "3d74e4cd1ac10d40b42e525eafd7f19714ae60881d22c01f756d5ff2b4449bb4",
-          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx": "4f22a941032c054285aabfbf8f225629396751795702bbd56d1e33f66008fa03",
-          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx": "a4eaf9a088e3126950a1e34b8874b7fc642c07cefffd58e338ae1b739a55cc33",
+          "src/learn/data/topics/psychophysics.jsx": "bc0957ba459fe97cd61782a6a74306cfe86a7c535aff46a97a378ee21152a4c7",
+          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx": "d223a0830f805950dee6f9d4ad292eb4c252db558534896dd9e9523a2306aa84",
+          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx": "f3b7642dac08c4583a4fe2bd45acd1ca89b7d188ac744586bec3909791fc9efb",
           "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyLabs.jsx": "82519c8d12bfd6f0ef79f4bbab40d75784e31d61e686bdb186545172835299a7",
           "src/learn/components/lesson-labs/psychophysics-reading-flow/psy-reader.css": "1aea776fd4f837b4cc13d21b3e5de37092f0b962501dafd9598acf366503d6b6",
           "src/learn/data/psychophysics-model.js": "e94b112ea4757f728b9d58f82579382c210416e6ffa24697e5decb208defd70c",
@@ -105989,9 +105989,9 @@
         "status": "complete",
         "completedAt": "2026-12-26T22:02:11.268465+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/psychophysics.jsx": "3d74e4cd1ac10d40b42e525eafd7f19714ae60881d22c01f756d5ff2b4449bb4",
-          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx": "4f22a941032c054285aabfbf8f225629396751795702bbd56d1e33f66008fa03",
-          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx": "a4eaf9a088e3126950a1e34b8874b7fc642c07cefffd58e338ae1b739a55cc33",
+          "src/learn/data/topics/psychophysics.jsx": "bc0957ba459fe97cd61782a6a74306cfe86a7c535aff46a97a378ee21152a4c7",
+          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyShared.jsx": "d223a0830f805950dee6f9d4ad292eb4c252db558534896dd9e9523a2306aa84",
+          "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyFigures.jsx": "f3b7642dac08c4583a4fe2bd45acd1ca89b7d188ac744586bec3909791fc9efb",
           "src/learn/components/lesson-labs/psychophysics-reading-flow/PsyLabs.jsx": "82519c8d12bfd6f0ef79f4bbab40d75784e31d61e686bdb186545172835299a7",
           "src/learn/components/lesson-labs/psychophysics-reading-flow/psy-reader.css": "1aea776fd4f837b4cc13d21b3e5de37092f0b962501dafd9598acf366503d6b6",
           "src/learn/data/psychophysics-model.js": "e94b112ea4757f728b9d58f82579382c210416e6ffa24697e5decb208defd70c",
@@ -106023,7 +106023,7 @@
           "public/learn-code/psychophysics/runs/b_1413_160.json": "f19adb4c5bcfc64fcbd50e3f7aba181aa197f2b7c782fab638062266bac747d8",
           "public/learn-code/psychophysics/runs/b_1413_640.json": "cc80886c3806de5fa37d89df122c918366d92fbed36b2c6785edcddb425718c6",
           "public/learn-code/psychophysics/world.py": "e343eef4653d9b415d73901c76ee7258639d9fbbe3ba9fcecaba616ffbffb2a8",
-          "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/review.md": "837705a7b9bc54f2b7f62bca7595c1443effcd2e0f13a40219578e624ffe1c42"
+          "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/review.md": "bb6d4853d4b676fda96cb2f33874a005100244fda9a72af39da1d708924c6a56"
         },
         "independentReview": "docs/teaching/skill-conformance-review/psychophysics-and-signal-detection-for-neural-engineering/review.md"
       },
@@ -106039,9 +106039,9 @@
         "manuscript": "src/learn/data/topics/neuro-sampling.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx",
         "files": {
-          "src/learn/data/topics/neuro-sampling.jsx": "e89424251dac53d35c346fac4cea022ab5ab10755a561283a54744eb0235fbbd",
-          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspShared.jsx": "0f9a15b7f4ab3a00e82ae635b28acb4bb283a8edd25581519c620f26aef08b08",
-          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx": "a1693cb74916e73cb72beaf5b6d2b74349b754e332f97369ec0c4db8b79e4c93",
+          "src/learn/data/topics/neuro-sampling.jsx": "80ebdc94c248b4ebc3de814c1aa06c339e50c7d23d979500cdb00653d9e0ceb8",
+          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspShared.jsx": "aa77e25455784ecbc4d5b719da7ff7a59343cf289d8c4df0c41851e932bb92b4",
+          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx": "d0e0a2fb2eca11f5164688a63de7de73487265e066e4dcfe71a296cc8e043f47",
           "src/learn/components/lesson-labs/neurosampling-reading-flow/NspLabs.jsx": "98612b2b42d56743757130e6c4e14c504c20b0ee0d3d5cd988823113eed2c64f",
           "src/learn/components/lesson-labs/neurosampling-reading-flow/nsp-reader.css": "4b9565116be491a9b2a9d61c62a7b4f63d8ebb5f79d544c7e35fc7b70b791945",
           "src/learn/data/neuro-sampling-model.js": "0dbf7711efae2791eb245ea62b14ff49cfb16df16c00982a96383b3001fad651",
@@ -106069,9 +106069,9 @@
         "status": "complete",
         "completedAt": "2026-12-26T22:06:59.282698+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/neuro-sampling.jsx": "e89424251dac53d35c346fac4cea022ab5ab10755a561283a54744eb0235fbbd",
-          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspShared.jsx": "0f9a15b7f4ab3a00e82ae635b28acb4bb283a8edd25581519c620f26aef08b08",
-          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx": "a1693cb74916e73cb72beaf5b6d2b74349b754e332f97369ec0c4db8b79e4c93",
+          "src/learn/data/topics/neuro-sampling.jsx": "80ebdc94c248b4ebc3de814c1aa06c339e50c7d23d979500cdb00653d9e0ceb8",
+          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspShared.jsx": "aa77e25455784ecbc4d5b719da7ff7a59343cf289d8c4df0c41851e932bb92b4",
+          "src/learn/components/lesson-labs/neurosampling-reading-flow/NspFigures.jsx": "d0e0a2fb2eca11f5164688a63de7de73487265e066e4dcfe71a296cc8e043f47",
           "src/learn/components/lesson-labs/neurosampling-reading-flow/NspLabs.jsx": "98612b2b42d56743757130e6c4e14c504c20b0ee0d3d5cd988823113eed2c64f",
           "src/learn/components/lesson-labs/neurosampling-reading-flow/nsp-reader.css": "4b9565116be491a9b2a9d61c62a7b4f63d8ebb5f79d544c7e35fc7b70b791945",
           "src/learn/data/neuro-sampling-model.js": "0dbf7711efae2791eb245ea62b14ff49cfb16df16c00982a96383b3001fad651",
@@ -106093,7 +106093,7 @@
           "public/learn-code/neuro-sampling/spike_sampling.py": "08fe9e4fc2842dcb9a0869d37dc76520a04b2b43260411e860d7395bec3ef0d4",
           "public/learn-code/neuro-sampling/spike_sampling.stdout.txt": "770f6421f802db12e1fc58e2ce27a6cbb06a704e0322c9988fc044a736de8a42",
           "public/learn-code/neuro-sampling/world.py": "b0912d4d831648b771352203734ee44948765f69499706eb2dab2ade2745345e",
-          "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/review.md": "52edcdeba94eb4bafb57f7a0a6e7404f3e031d75341bed583b1255ee134b8cbd"
+          "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/review.md": "2d8f30d7f4ae8ddc571109126a34b535d4df12b9470d2a406b48305e23a955db"
         },
         "independentReview": "docs/teaching/skill-conformance-review/sampling-aliasing-and-quantization-in-neural-recordings/review.md"
       },
@@ -106561,9 +106561,9 @@
         "manuscript": "src/learn/data/topics/spike-trains.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx",
         "files": {
-          "src/learn/data/topics/spike-trains.jsx": "0aeee4eb140b929a67017f967d73ac480e19b3cc4bd2eb9e87a55e67493eda8c",
-          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrShared.jsx": "5b5157c5a85df0e151c53c79a9cdc5401e9ec24da7c6905fe43573f585d56c1f",
-          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx": "41e810e8c94247d33a32d5bf306774ea5fddf51545af50b553ada452ad89d47b",
+          "src/learn/data/topics/spike-trains.jsx": "df1c02441b2fbc23d10c62cec296a3f6bd15622a1d5a5e0c9f8ba1e5d8c2605a",
+          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrShared.jsx": "5d8fac00448e695db093e47af1fe438321a2533603fc357b135955e44682e9ce",
+          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx": "cac27895050f4bc1a90d0757580da71af22f9ed31d47454162905a1fc5585bc7",
           "src/learn/components/lesson-labs/spiketrains-reading-flow/StrLabs.jsx": "5616be8f1f547f59b81b4306b2a5b436b7d5b0aa12dbe4a395805d1c505b9ab3",
           "src/learn/components/lesson-labs/spiketrains-reading-flow/str-reader.css": "1217cf7d726865a4078bac0190fe3eb909822a83985ac2d8fc1023fc971780bd",
           "src/learn/data/spike-trains-model.js": "394ec402173c9ca0da7cc91eab91af317fcddbca515050c69e5e4508a5964342",
@@ -106591,9 +106591,9 @@
         "status": "complete",
         "completedAt": "2026-12-27T05:48:05.202977+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/spike-trains.jsx": "0aeee4eb140b929a67017f967d73ac480e19b3cc4bd2eb9e87a55e67493eda8c",
-          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrShared.jsx": "5b5157c5a85df0e151c53c79a9cdc5401e9ec24da7c6905fe43573f585d56c1f",
-          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx": "41e810e8c94247d33a32d5bf306774ea5fddf51545af50b553ada452ad89d47b",
+          "src/learn/data/topics/spike-trains.jsx": "df1c02441b2fbc23d10c62cec296a3f6bd15622a1d5a5e0c9f8ba1e5d8c2605a",
+          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrShared.jsx": "5d8fac00448e695db093e47af1fe438321a2533603fc357b135955e44682e9ce",
+          "src/learn/components/lesson-labs/spiketrains-reading-flow/StrFigures.jsx": "cac27895050f4bc1a90d0757580da71af22f9ed31d47454162905a1fc5585bc7",
           "src/learn/components/lesson-labs/spiketrains-reading-flow/StrLabs.jsx": "5616be8f1f547f59b81b4306b2a5b436b7d5b0aa12dbe4a395805d1c505b9ab3",
           "src/learn/components/lesson-labs/spiketrains-reading-flow/str-reader.css": "1217cf7d726865a4078bac0190fe3eb909822a83985ac2d8fc1023fc971780bd",
           "src/learn/data/spike-trains-model.js": "394ec402173c9ca0da7cc91eab91af317fcddbca515050c69e5e4508a5964342",
@@ -106615,7 +106615,7 @@
           "public/learn-code/spike-trains/stats.py": "3688add056a38e86d4cab68c1c8259af1d82cd787f7bcff71b22ff2571f58636",
           "public/learn-code/spike-trains/stats.stdout.txt": "dafee370f57dd35feb2767f691f3d841d3a251c3dda35607a76674008171ca96",
           "public/learn-code/spike-trains/world.py": "b8e04d952dc3b20c0d4243fb87e8ca177869c1d7208aae47f6fda15fb7c9928f",
-          "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/review.md": "39f512956296a683afa2f6d0ee6d009215f6cd4dbab42b10582f07945eafc03b"
+          "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/review.md": "62c2a10522e5ab0f43699a419ae649cba2d9672c33bc7b6a36d028088d4c0b99"
         },
         "independentReview": "docs/teaching/skill-conformance-review/spike-trains-local-field-potentials-neural-population-activity/review.md"
       },
@@ -106631,15 +106631,15 @@
         "manuscript": "src/learn/data/topics/firing.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx",
         "files": {
-          "src/learn/data/topics/firing.jsx": "79b466ce30fea94236a003075f34954e09834dc92381c76008808a2df6248b0b",
-          "src/learn/components/lesson-labs/firing-reading-flow/FirShared.jsx": "9857ca7fb7f199fa83684012a5584097dc9d39570ac8ab5ff57eedbffe0e8ab4",
-          "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx": "b59082922e5ef35688b06b45a295745b096151b76b11671b0dd94eec1fd0addf",
+          "src/learn/data/topics/firing.jsx": "edc62d5e0fcfbd0a9cd550c54b7e6fe77985033dcc441f898de132b77a57db55",
+          "src/learn/components/lesson-labs/firing-reading-flow/FirShared.jsx": "a6c308ef00a5a88bfa2a28848fbeda99f9cab7c57857dd5abb41db0535c09939",
+          "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx": "f1a7734e4a2a103c092d1703917e7e9792566252dd1bad1ad69233403274369f",
           "src/learn/components/lesson-labs/firing-reading-flow/FirLabs.jsx": "09eb4f4f0bd91058745992f129eab4cdf0451932043cdeeba99bfadc98564f63",
           "src/learn/components/lesson-labs/firing-reading-flow/fir-reader.css": "94b8530cc15ea3c923b9973edaa0a027cfc6f509bb0431ae6767d5ea577a7af2",
           "src/learn/data/firing-model.js": "8d267341eb9aacd673f5870a6dff4d2ad7e62ed4e43e4bf3a510ba42302a44cb",
           "src/learn/data/firing-results.js": "a2479f1ee99c87924281c6e48539e6d3a15a8ebacc83b19b71b898377d022c0b",
           "public/learn-code/firing/README.md": "0b798aca01184609948d57d4c33ac0223b6b68429149ec4638b0f05f6fa1f1f7",
-          "public/learn-code/firing/data-provenance.md": "42b0446189fa3e80e57361a6e9df245cf3d2af8633efe66c623a18aac80b41e5",
+          "public/learn-code/firing/data-provenance.md": "5bf3b5e68d494d643c95ef4a9371cf8b7d76509f4cdf9a3f25da7ad94e7d9c1f",
           "public/learn-code/firing/demos.json": "d1a6510439c913354676baf2de110e87df03c07818dc3efb093d25242f21a547",
           "public/learn-code/firing/demos.py": "7d241637c5350a37972a28c31937acb4018ecf28f71c08e1cbc306c12c2deab3",
           "public/learn-code/firing/demos.stdout.txt": "064126e22ea8a91fcfb5a086ca2f468088c05a44992c74c98dcadad04c7e5871",
@@ -106680,15 +106680,15 @@
         "status": "complete",
         "completedAt": "2026-12-27T05:52:00.379991+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/firing.jsx": "79b466ce30fea94236a003075f34954e09834dc92381c76008808a2df6248b0b",
-          "src/learn/components/lesson-labs/firing-reading-flow/FirShared.jsx": "9857ca7fb7f199fa83684012a5584097dc9d39570ac8ab5ff57eedbffe0e8ab4",
-          "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx": "b59082922e5ef35688b06b45a295745b096151b76b11671b0dd94eec1fd0addf",
+          "src/learn/data/topics/firing.jsx": "edc62d5e0fcfbd0a9cd550c54b7e6fe77985033dcc441f898de132b77a57db55",
+          "src/learn/components/lesson-labs/firing-reading-flow/FirShared.jsx": "a6c308ef00a5a88bfa2a28848fbeda99f9cab7c57857dd5abb41db0535c09939",
+          "src/learn/components/lesson-labs/firing-reading-flow/FirFigures.jsx": "f1a7734e4a2a103c092d1703917e7e9792566252dd1bad1ad69233403274369f",
           "src/learn/components/lesson-labs/firing-reading-flow/FirLabs.jsx": "09eb4f4f0bd91058745992f129eab4cdf0451932043cdeeba99bfadc98564f63",
           "src/learn/components/lesson-labs/firing-reading-flow/fir-reader.css": "94b8530cc15ea3c923b9973edaa0a027cfc6f509bb0431ae6767d5ea577a7af2",
           "src/learn/data/firing-model.js": "8d267341eb9aacd673f5870a6dff4d2ad7e62ed4e43e4bf3a510ba42302a44cb",
           "src/learn/data/firing-results.js": "a2479f1ee99c87924281c6e48539e6d3a15a8ebacc83b19b71b898377d022c0b",
           "public/learn-code/firing/README.md": "0b798aca01184609948d57d4c33ac0223b6b68429149ec4638b0f05f6fa1f1f7",
-          "public/learn-code/firing/data-provenance.md": "42b0446189fa3e80e57361a6e9df245cf3d2af8633efe66c623a18aac80b41e5",
+          "public/learn-code/firing/data-provenance.md": "5bf3b5e68d494d643c95ef4a9371cf8b7d76509f4cdf9a3f25da7ad94e7d9c1f",
           "public/learn-code/firing/demos.json": "d1a6510439c913354676baf2de110e87df03c07818dc3efb093d25242f21a547",
           "public/learn-code/firing/demos.py": "7d241637c5350a37972a28c31937acb4018ecf28f71c08e1cbc306c12c2deab3",
           "public/learn-code/firing/demos.stdout.txt": "064126e22ea8a91fcfb5a086ca2f468088c05a44992c74c98dcadad04c7e5871",
@@ -106723,7 +106723,7 @@
           "public/learn-code/firing/judge.stdout.txt": "476965b8ff86615202d09e205bf5206326e6870400991848d8e72ef516cf3fda",
           "public/learn-code/firing/library_route.py": "872c10761e828d7d190ff1b049ee899545b8695a974df3307fb8a440b630feb7",
           "public/learn-code/firing/library_route.stdout.txt": "b9b089d08a2b9dcb0188fcfeec9a1f487d2fe4d6fa30289cfd5cac914c225032",
-          "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/review.md": "0379fe2d6f4a7a58a22263280e04edc18b984d71b347568ae58736372c81d4a7"
+          "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/review.md": "d4171739dc2d2b3c3cc380e202dea9508802dedc40af7b5638e71647afe30cb2"
         },
         "independentReview": "docs/teaching/skill-conformance-review/hodgkin-huxley-leaky-integrate-and-fire-models/review.md"
       },
@@ -107982,7 +107982,7 @@
       "nextAction": "Closure recheck round 2 ACCEPT (27 Dec 2026); lines 1,2,5 failed and printed"
     }
   },
-  "updatedAt": "2026-12-29T15:04:41.221843+00:00",
+  "updatedAt": "2026-12-29T16:55:56.302816+00:00",
   "artifactRetirement": {
     "date": "2026-10-10",
     "record": "docs/engineering/evidence/authoring-artifact-retirement-2026-10-10.json",

@@ -232,3 +232,23 @@ Checks on the rebuilt page (dist-trains, port 7734):
 
 My browser profiles are deleted.
 - Round 2 leftover: row 8 of the eight-lines table now has a no-break space in "50 %"; check_claims 101/0 on fresh page text, check_page 768/32 clean (408 states, 0 faults, 0 console errors), ledger proposal regenerated.
+
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)".
+
+**Drawing added** (spiketrains-reading-flow/StrSetupFigures.jsx): ProbeRowsFigure (section 8) — a silicon probe through cortex, six cells beside six sites, each cell's simulated spikes (two cells per group from spike-trains-results.js) as one raster row on one clock. Drawing changed: ElectrodeFigure's reach label names its source (Łęski 2013).
+
+**Text changes:** section 1 adds Henze et al.'s measured distances where the page says only cells close to the tip give large spikes; section 6 says the Poisson-based kernel cost is Shimazaki & Shinomoto's own equation 10; section 8 walks through the new probe drawing before the count matrix.
+
+**Source changes:**
+- Confirmed: Shimazaki & Shinomoto 2010 Eq. 10 = the page's Poisson-based kernel cost; "[ours]" on it replaced by the citation (the cross-trial cost stays ours).
+- Added: Henze et al. 2000 (>60 µV within ~50 µm, nothing beyond ~140 µm, ~1,100 and 120–140 neurons; rat CA1). This page never carried the "attributed to Pedreira, not opened" caveat (it is in Neurons, Synapses & Neural Signaling); it now cites Henze directly.
+- Notes removed: "Not used: Shimazaki and Shinomoto's 2010 paper … and Omi and Shinomoto's 2011 paper". Note kept: Omi & Shinomoto 2011 (unavailable: not on PMC, subscription), with what it would have checked.
+- Bare or vague tags replaced: 1 bare "[source]" (ElectrodeFigure label), "[source: same, …]" ×3, "[source, model: …]"; every page tag links to an id in Technical references.
+- check_claims.py: new checks for the Henze numbers, the Eq. 10 citation, the withdrawn [ours] and bare tags.
+
+**Finishing (29 December 2026):** No change after the author pass; the saved page text was retaken at 1280/16 (the earlier copy was taken at 390/32, where tables lay out as cards).
+
+**Checks:** check_claims 105 of 105 (page text saved at 1280/16); check_page 390/32 and 1280/16: opening state clean, 408 lab states with 0 new faults, console errors 0. `npm run check:content` and `node scripts/find-jsx-comma-text.mjs` pass.

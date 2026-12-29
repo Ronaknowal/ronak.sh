@@ -1,4 +1,6 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, num, R, T, Tc } from './StrShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, num, R, T, Tc, Units } from './StrShared.jsx';
+import { Basket, basketPoint, Microwire, place, Pyramidal, Stellate, stellatePoint } from '../anatomy/index.js';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
 import { results } from '../../../data/spike-trains-results.js';
 import { barRate, kernelRate, template } from '../../../data/spike-trains-model.js';
 
@@ -10,52 +12,49 @@ const LAB = results.finals.lab, ST = results.stats, POP = results.population;
 export const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
 const spikeInk = ink.shared, inputInk = ink.adapted, trueInk = ink.warn;
 
-/* A pyramidal cell drawn schematically: a triangular body, an apical dendrite up, a short axon down. */
-function Cell({ x, y, s = 1, c = ink.neutral, flip = false }) {
-  const d = flip ? -1 : 1;
-  return <g>
-    <L plain close c={c} fill={ink.fill} sw={1.6} p={[[x - 6 * s, y + 5 * s * d], [x + 6 * s, y + 5 * s * d], [x, y - 7 * s * d]]} />
-    <L plain c={c} sw={1.6} p={[[x, y - 7 * s * d], [x, y - 40 * s * d]]} />
-    <L plain c={c} sw={1.2} p={[[x, y - 30 * s * d], [x - 9 * s, y - 42 * s * d]]} />
-    <L plain c={c} sw={1.2} p={[[x, y - 30 * s * d], [x + 9 * s, y - 42 * s * d]]} />
-    <L plain c={c} sw={1.2} p={[[x, y + 5 * s * d], [x, y + 14 * s * d]]} />
-  </g>;
-}
+/* Cells and electrode are drawn with the anatomy kit (in units, inside <Units>). */
+const tuftSyn = (at, apical) => place([-5.6, -apical - 8], at);   // a point on the tuft's left branch
+/** Boxes left free of texture under labels: [x, baseline y, anchor, text] in canvas units, moved into a slab placed at (ox, oy). */
+const clearOf = (labels, ox, oy) => labels.map(([x, y, a, t]) => { const w = String(t).length * 6.2, x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return [x0 - 2 - ox, y - 11 - oy, x0 + w + 2 - ox, y + 4 - oy]; });
 
 /* ---------------------------------------------------------------- M1 */
 export function ElectrodeFigure() {
   return <Figure id="electrode">
-    <Canvas label="Schematic: an electrode tip among cells. A near cell fires a brief spike current; an input axon makes slow synaptic current loops in the cells it reaches, even a silent one; a far group of aligned cells adds a slow contribution from far away." height={330} max={320}>
+    <Canvas label="Schematic: a microwire electrode pushed down through the brain's surface into a slab of cortex, its bare tip among pyramidal cells. A near pyramidal cell fires a brief spike current; an input axon running under the surface ends with boutons on the apical tufts of two cells, making slow synaptic current loops in the cells it reaches, even a silent one; a far group of aligned pyramidal cells adds a slow contribution from far away." height={330} max={320}>
       {E => {
-        const tip = [0.5 * E, 150], out = [];
-        out.push(<L key="shaft" plain c={ink.text} sw={2.4} p={[[tip[0], 14], tip]} />);
-        out.push(<T key="el" x={tip[0] + 5} y={24} a="start" c={ink.text}>electrode</T>);
-        out.push(<C key="tipc" x={tip[0]} y={tip[1]} r={2.5} c={ink.text} fill={ink.text} />);
-        const nx = 0.27 * E, ny = 168;
-        out.push(<Cell key="near" x={nx} y={ny} c={spikeInk} />);
+        const tip = [0.5 * E, 150], out = [], pia = 40;
+        const nx = 0.27 * E, ny = 168, mx = 0.8 * E, my = 186, fx = 0.47 * E, fy = 268;
+        const near = { x: nx, y: ny, scale: 0.6 }, mid = { x: mx, y: my, scale: 0.6 };
+        const apN = (ny - pia - 34) / 0.6, apM = (my - pia - 34) / 0.6;
+        const sy = tuftSyn(near, apN), sy2 = tuftSyn(mid, apM);
+        const labels = [[nx, ny + 38, 'middle', 'fires: ~1 ms'], [nx, ny + 50, 'middle', '30 µm away'], [mx, my + 38, 'middle', 'out: ms-long'], [mx, my + 50, 'middle', '80 µm, silent'], [sy2[0] - 18, sy2[1] + 16, 'end', 'in'], [fx, fy + 26, 'middle', 'far group, aligned']];
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 2, y: pia }} width={E - 4} depth={244} white={0} boundaries={false} texture={0.55} vessels={false} clear={clearOf(labels, 2, pia)} />
+          {[0, 1, 2].map(i => <Pyramidal key={i} at={{ x: fx - 10 + 10 * i, y: fy, scale: 0.28 }} apical={52} length={14} collaterals={false} stroke={inputInk} />)}
+          <Pyramidal at={mid} apical={apM} length={30} collaterals={false} />
+          <Pyramidal at={near} apical={apN} length={30} collaterals={false} stroke={spikeInk} somaFill={ink.fill} />
+          <Microwire at={{ x: tip[0], y: tip[1] }} length={tip[1] - 8} bare={10} width={4.4} />
+        </Units>);
+        out.push(<T key="el" x={tip[0] + 6} y={22} a="start" c={ink.text}>electrode</T>);
         for (let k = 0; k < 6; k += 1) { const a = Math.PI * 2 * k / 6; out.push(<L key={`b${k}`} plain c={spikeInk} sw={1.4} p={[[nx + 9 * Math.cos(a), ny + 9 * Math.sin(a)], [nx + 14 * Math.cos(a), ny + 14 * Math.sin(a)]]} />); }
-        out.push(<L key="d30" plain c={ink.muted} sw={1} dash="2 2" p={[[nx + 10, ny - 4], [tip[0] - 3, tip[1]]]} />);
-        out.push(<T key="l30" x={nx} y={ny + 30} a="middle" c={spikeInk}>fires: ~1 ms</T>);
-        out.push(<T key="l30b" x={nx} y={ny + 42} a="middle" c={ink.muted}>30 µm away</T>);
-        const mx = 0.8 * E, my = 186;
-        out.push(<Cell key="mid" x={mx} y={my} />);
-        out.push(<Tc key="l80o" x={mx} y={my + 30} c={inputInk} lo={2} hi={E - 2}>out: ms-long</Tc>);
-        out.push(<Tc key="l80" x={mx} y={my + 42} c={ink.muted} lo={2} hi={E - 2}>80 µm, silent</Tc>);
-        const sy = [nx - 9, ny - 42], sy2 = [mx - 9, my - 42];
-        out.push(<L key="ax" plain c={inputInk} sw={1.6} p={[[4, 62], [sy[0] - 10, 62], [sy[0], sy[1] - 3]]} />);
-        out.push(<L key="ax2" plain c={inputInk} sw={1.6} p={[[sy[0] - 10, 62], [sy2[0] - 10, 66], [sy2[0], sy2[1] - 3]]} />);
+        out.push(<L key="d30" plain c={ink.muted} sw={1} dash="2 2" p={[[nx + 12, ny - 3], [tip[0] - 2, tip[1] - 2]]} />);
+        out.push(<T key="l30" x={nx} y={ny + 38} a="middle" c={spikeInk}>fires: ~1 ms</T>);
+        out.push(<T key="l30b" x={nx} y={ny + 50} a="middle" c={ink.muted}>30 µm away</T>);
+        out.push(<Tc key="l80o" x={mx} y={my + 38} c={inputInk} lo={2} hi={E - 2}>out: ms-long</Tc>);
+        out.push(<Tc key="l80" x={mx} y={my + 50} c={ink.muted} lo={2} hi={E - 2}>80 µm, silent</Tc>);
+        const ay = pia + 12;
+        out.push(<L key="ax" plain c={inputInk} sw={1.6} p={[[4, ay], [sy[0] - 8, ay], [sy[0], sy[1] - 2.6]]} />);
+        out.push(<L key="ax2" plain c={inputInk} sw={1.6} p={[[sy[0] - 8, ay], [sy2[0] - 8, ay + 3], [sy2[0], sy2[1] - 2.6]]} />);
         out.push(<C key="s1" x={sy[0]} y={sy[1]} r={2.6} c={inputInk} fill={inputInk} />);
         out.push(<C key="s2" x={sy2[0]} y={sy2[1]} r={2.6} c={inputInk} fill={inputInk} />);
-        out.push(<T key="lax" x={6} y={54} a="start" c={inputInk}>input axon</T>);
-        out.push(<L key="in" c={inputInk} sw={1.4} p={[[sy2[0] - 14, sy2[1] + 2], [sy2[0] - 3, sy2[1] + 1]]} />);
-        out.push(<L key="outc" c={inputInk} sw={1.4} p={[[mx + 7, my + 2], [mx + 16, my + 10]]} />);
-        out.push(<T key="lin" x={sy2[0] - 16} y={sy2[1] + 18} a="end" c={inputInk}>in</T>);
-        const fx = 0.62 * E;
-        [0, 1, 2].forEach(i => out.push(<Cell key={`f${i}`} x={fx - 12 + 12 * i} y={270} s={0.7} c={inputInk} />));
-        out.push(<L key="far" plain c={inputInk} sw={1.2} dash="5 4" p={[[fx - 2, 238], [tip[0] + 3, tip[1] + 4]]} />);
-        out.push(<Tc key="lfar" x={fx} y={292} c={inputInk} lo={2} hi={E - 2}>far group, aligned</Tc>);
+        out.push(<T key="lax" x={6} y={pia - 6} a="start" c={inputInk}>input axon</T>);
+        out.push(<L key="in" c={inputInk} sw={1.4} p={[[sy2[0] - 16, sy2[1] + 6], [sy2[0] - 3.5, sy2[1] + 1.5]]} />);
+        out.push(<L key="outc" c={inputInk} sw={1.4} p={[[mx + 8, my + 2], [mx + 18, my + 10]]} />);
+        out.push(<T key="lin" x={sy2[0] - 18} y={sy2[1] + 16} a="end" c={inputInk}>in</T>);
+        out.push(<L key="far" plain c={inputInk} sw={1.2} dash="5 4" p={[[fx + 2, fy - 26], [tip[0] + 1, tip[1] + 4]]} />);
+        out.push(<Tc key="lfar" x={fx} y={fy + 26} c={inputInk} lo={2} hi={E - 2}>far group, aligned</Tc>);
         out.push(<T key="lreach" x={4} y={312} a="start" c={ink.muted}>field reach: a few hundred µm</T>);
-        out.push(<T key="lreach2" x={4} y={326} a="start" c={ink.muted}>to several mm [source]</T>);
+        out.push(<T key="lreach2" x={4} y={326} a="start" c={ink.muted}>to several mm [source: Łęski 2013]</T>);
         return out;
       }}
     </Canvas>
@@ -413,29 +412,30 @@ export function FinalsFigure({ fam = 'kernel' }) {
 /* ---------------------------------------------------------------- M7 */
 export function FieldGeometryFigure() {
   return <Figure id="field-geometry">
-    <Canvas label="Schematic. Top: aligned cells with input on their upper dendrites; every current loop points the same way and the loops add at the electrode. Middle: dendrites arranged around one centre; their loops point every way and largely cancel at a distance. Bottom: a pavement sensor only adds weight, where currents can cancel." height={430} max={320}>
+    <Canvas label="Schematic. Top: four pyramidal cells side by side in a slab of cortex, apical dendrites aligned towards the surface, with input on their upper dendrites; every current loop points the same way and the loops add at the electrode. Middle: a stellate cell whose dendrites radiate from its body, with input on each; their loops point every way and largely cancel at a distance. Bottom: a pavement sensor only adds weight, where currents can cancel." height={430} max={320}>
       {E => {
-        const out = [], mid = E / 2;
+        const out = [], mid = E / 2, pia = 22, cy = 116, sc = 0.5, ap = (cy - pia - 20) / sc;
         out.push(<T key="h1" x={6} y={12} a="start" c={ink.text}>aligned cells: currents add</T>);
+        out.push(<Units key="slab">
+          <CortexSlab at={{ x: 2, y: pia }} width={E - 4} depth={118} white={0} boundaries={false} texture={0.5} vessels={false} />
+          {[0, 1, 2, 3].map(i => <Pyramidal key={i} at={{ x: 30 + i * 34, y: cy, scale: sc }} apical={ap} length={22} collaterals={false} />)}
+          <Microwire at={{ x: 30 + 4 * 34, y: 120 }} length={86} bare={8} width={3.4} />
+        </Units>);
         [0, 1, 2, 3].forEach(i => {
-          const cx = 24 + i * 34, cy = 116;
-          out.push(<Cell key={`a${i}`} x={cx} y={cy} />);
-          out.push(<C key={`as${i}`} x={cx} y={cy - 36} r={2.4} c={inputInk} fill={inputInk} />);
-          out.push(<L key={`ai${i}`} c={inputInk} sw={1.2} p={[[cx + 6, cy - 38], [cx + 6, cy - 8]]} />);
+          const cx = 30 + i * 34;
+          out.push(<C key={`as${i}`} x={cx} y={cy - 40} r={2.4} c={inputInk} fill={inputInk} />);
+          out.push(<L key={`ai${i}`} c={inputInk} sw={1.2} p={[[cx + 6, cy - 42], [cx + 6, cy - 9]]} />);
         });
-        out.push(<L key="tipa" plain c={ink.text} sw={2} p={[[24 + 4 * 34, 40], [24 + 4 * 34, 120]]} />);
-        out.push(<C key="tipb" x={24 + 4 * 34} y={120} r={2.4} c={ink.text} fill={ink.text} />);
         out.push(<T key="la" x={6} y={154} a="start" c={inputInk}>loops all point down:</T>);
         out.push(<T key="la2" x={6} y={168} a="start" c={inputInk}>a large field</T>);
         out.push(<T key="h2" x={6} y={196} a="start" c={ink.text}>around a centre: cancel</T>);
-        const cx = mid, cy = 252;
-        [0, 1, 2, 3, 4, 5].forEach(i => {
-          const a = Math.PI * 2 * i / 6 + Math.PI / 6, dx = Math.cos(a), dy = Math.sin(a);
-          out.push(<L key={`r${i}`} plain c={ink.neutral} sw={1.4} p={[[cx + 8 * dx, cy + 8 * dy], [cx + 40 * dx, cy + 40 * dy]]} />);
-          out.push(<C key={`rs${i}`} x={cx + 37 * dx} y={cy + 37 * dy} r={2.2} c={inputInk} fill={inputInk} />);
-          out.push(<L key={`ri${i}`} c={inputInk} sw={1.1} p={[[cx + 33 * dx + 4 * dy, cy + 33 * dy - 4 * dx], [cx + 13 * dx + 4 * dy, cy + 13 * dy - 4 * dx]]} />);
+        const cx = mid, cy2 = 250, st = { x: cx, y: cy2, scale: 1.4 };
+        out.push(<Units key="stellate"><Stellate at={st} length={14} /></Units>);
+        [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => {
+          const [tx, ty] = stellatePoint(`tip${i}`, st), dx = (tx - cx) / Math.hypot(tx - cx, ty - cy2), dy = (ty - cy2) / Math.hypot(tx - cx, ty - cy2), R = Math.hypot(tx - cx, ty - cy2), rr = 0.86 * R, o = 4.5;
+          out.push(<C key={`rs${i}`} x={cx + rr * dx} y={cy2 + rr * dy} r={1.8} c={inputInk} fill={inputInk} />);
+          out.push(<L key={`ri${i}`} c={inputInk} sw={1.1} p={[[cx + 0.8 * R * dx + o * dy, cy2 + 0.8 * R * dy - o * dx], [cx + 8 * dx + o * dy, cy2 + 8 * dy - o * dx]]} head={4} />);
         });
-        out.push(<C key="soma" x={cx} y={cy} r={7} c={ink.neutral} />);
         out.push(<T key="lb" x={6} y={318} a="start" c={inputInk}>loops point every way:</T>);
         out.push(<T key="lb2" x={6} y={332} a="start" c={inputInk}>little reaches far</T>);
         out.push(<L key="sep" plain c={ink.axis} sw={0.8} dash="2 3" p={[[6, 344], [E - 6, 344]]} />);
@@ -454,7 +454,7 @@ export function FieldGeometryFigure() {
 export function FieldModelFigure() {
   const FD = results.field;
   return <Figure id="field-model">
-    <Canvas label="The demonstration's wiring: excitatory input from afar and inhibitory input from local cells reach 200 model cells; each cell fires by a rectified-linear rule; two read-outs are taken, the summed synaptic currents and the population rate." height={290} max={320}>
+    <Canvas label="The demonstration's wiring, cells drawn as small pyramidal cells and inhibitory interneurons: excitatory input from afar and inhibitory input from local interneurons reach 200 model cells; each cell fires by a rectified-linear rule; two read-outs are taken, the summed synaptic currents and the population rate." height={290} max={320}>
       {E => {
         const out = [], mid = E / 2;
         out.push(<T key="e" x={6} y={14} a="start" c={inputInk}>excitatory input</T>);
@@ -462,8 +462,11 @@ export function FieldModelFigure() {
         [0, 1, 2].forEach(i => out.push(<L key={`e${i}`} c={inputInk} sw={1.4} p={[[14 + 20 * i, 34], [mid - 30 + 20 * i, 86]]} />));
         out.push(<T key="i" x={E - 6} y={14} a="end" c={inputInk}>local inhibitory</T>);
         out.push(<T key="i2" x={E - 6} y={26} a="end" c={inputInk}>cells</T>);
-        [0, 1].forEach(i => { const cx = E - 20 - 26 * i; out.push(<C key={`ic${i}`} x={cx} y={42} r={6} c={inputInk} />); out.push(<L key={`ia${i}`} c={inputInk} sw={1.2} dash="4 3" p={[[cx - 4, 50], [mid + 14 + 12 * i, 88]]} />); });
-        [0, 1, 2, 3, 4].forEach(i => out.push(<Cell key={`c${i}`} x={mid - 40 + 20 * i} y={128} s={0.8} />));
+        out.push(<Units key="cells">
+          {[0, 1].map(i => <Basket key={`ic${i}`} at={{ x: E - 20 - 26 * i, y: 44, scale: 0.5 }} targets={[]} stroke={inputInk} />)}
+          {[0, 1, 2, 3, 4].map(i => <Pyramidal key={`c${i}`} at={{ x: mid - 40 + 20 * i, y: 128, scale: 0.36 }} apical={86} length={18} collaterals={false} />)}
+        </Units>);
+        [0, 1].forEach(i => { const cx = E - 20 - 26 * i; out.push(<L key={`ia${i}`} c={inputInk} sw={1.2} dash="4 3" p={[[cx - 4, 54], [mid + 20 * (i + 1) + 4, 123]]} />); });
         out.push(<L key="f" c={inputInk} sw={1.8} p={[[mid - 46, 142], [18, 172]]} />);
         out.push(<T key="fl" x={6} y={190} a="start" c={inputInk}>Σ|I|: every synaptic current</T>);
         out.push(<L key="o" c={spikeInk} sw={1.8} p={[[mid + 46, 142], [E - 14, 158], [E - 14, 200]]} />);

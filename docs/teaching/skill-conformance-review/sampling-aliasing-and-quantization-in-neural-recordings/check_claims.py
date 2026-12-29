@@ -166,6 +166,20 @@ assert len(p7) == 2 and "10.888, without 11.365 uV (+4.4 %)" in p7[1] and "(+1.1
 claim("With 6 µV of amplifier noise world 801’s floor rose from", "10.89 to 11.37 µV, by 4.4 %, against 1.1 % in the same world at 2.4 µV")
 claim("predicted which cells lose spikes when the rate drops (", f"{R['rule']['met']['mean']:.3f} lost where met, {R['rule']['unmet']['mean']:.3f} where missed")
 
+# full pass (29 Dec 2026): Sukman & Stark 2022 Table 1 widths, restored, and the width rule applied to them
+claim("had a median trough-to-peak of 0.29 ms (middle half 0.25 to 0.35 ms) and pyramidal cells", "0.77 ms [source: Sukman & Stark 2022, Table 1]")
+claim("By the width rule that asks for", f"{4.3 / 0.29:.1f} thousand samples per second to keep the median PV cell, {4.3 / 0.25:.1f} thousand to keep PV cells down to 0.25 ms, and {4.3 / 0.77:.1f} thousand for the median pyramidal cell")
+claim("for mouse PV interneurons, median 0.29 ms (Sukman & Stark 2022), it asks", f"{4.3 / 0.29:.1f} thousand per second")
+# Jun et al. 2017: the field band is the paper's, the datasheet keeps its own
+claim("each channel is split into a spike band and a field band (", "0.5–1000 Hz in that first paper)")
+claim("a field band of 0.5–500 Hz at 2,500 [source: imec Neuropixels 1.0 datasheet", "")
+count += 1
+if "a paper we could not read" in page or "which we could not source" in page:
+    fails.append("a withdrawn 'could not read / could not source' note is still on the page")
+
+count += 1
+if page.count("[source]") != 1:
+    fails.append(f"bare [source] tags outside the legend: {page.count('[source]') - 1}")
 # tables: every row of the rate table, the bits table, the field table
 for arm in ("20k", "15k", "12k", "10k", "10k no filter", "10k interpolated"):
     count += 1

@@ -187,3 +187,28 @@ Rebuilt alone (port 7762). Looked at DriveFigure, the new PlacesFigure and Trial
 - TrialFigure (optional): input now white; the caption explains the colours.
 
 **Verdict: ACCEPT.**
+
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)".
+
+**Drawings added** (membrane-reading-flow/MbxExtraFigures.jsx):
+- ConstantFieldFigure (section 3): the bilayer upright with the voltage drawn across it — flat in each solution, a straight line through the membrane — and boxes for the edge concentrations: the three GHK assumptions on the membrane itself.
+- TransporterFigure (section 8): NKCC1 loading and KCC2 removing chloride, a GABA-gated channel passing Cl⁻ and HCO₃⁻, and the two ages with E_Cl.
+Drawings changed: captions of TwoPlacesFigure, PatchFigure and PlacesFigure (sources named and linked; "the paper gives no concentrations").
+
+**Text changes:** section 2 prints Henley's textbook chloride beside our choice and says why the choice stays; section 3 walks through the constant-field drawing and adds Hodgkin & Katz's "found by trial and error"; section 6 adds Kilb's "not necessarily excitatory"; section 8 asks what moves chloride and walks through the transporter drawing; section 9's bicarbonate limit gets its numbers; the opening's Messier citation names the preparation instead of "dish or slice not stated".
+
+**Chloride decision:** kept the [choice] 120 mM out / 7 mM in; Henley 2021's 150/13 mM ("−65 mV") is printed beside it as a textbook value [source]. No program rerun; every printed E_Cl is unchanged.
+
+**Source changes:**
+- Added: Henley 2021 Table 3.1; Kilb 2021 (transporter stoichiometry, development, shunting, bicarbonate 0.18–0.44 and ≈ −10 mV); Hodgkin & Katz 1949 pp. 68–69 (ratios cited to the paper).
+- Confirmed: Messier et al. 2018 full text (was abstract only).
+- Notes removed: "We could not open a document with mammalian chloride concentrations"; the "Not used" item (Kilb, the open textbook, and "Hodgkin and Huxley (1952) is not used either"); "as quoted by Alvarez and Latorre" for the ratios. Notes kept: none needed.
+- Bare or unnamed tags replaced: 2 bare "[source]" (page and PlacesFigure caption), "[source, from the abstract]", "[source, abstract]", "[source: same chapter]"-style vague tags; every tag now links to an id in Technical references.
+- check_claims.py: new checks for Henley's values beside the choice, Kilb's numbers and stoichiometry, the Hodgkin & Katz quote, the withdrawn note and bare tags.
+
+**Finishing (29 December 2026):** TransporterFigure: "outside" and "inside" moved into the middle of their solution bands (at 390/32 the inside band's edge crossed "inside"). check_page.mjs skips paths with an empty d (they draw nothing; getPointAtLength threw on them), which is not a weakened check.
+
+**Checks:** check_claims 0 failures (page text saved at 1280/16); check_page 390/32 and 1280/16: opening state clean, 52 lab states with 0 new faults, console errors 0. `npm run check:content` and `node scripts/find-jsx-comma-text.mjs` pass.

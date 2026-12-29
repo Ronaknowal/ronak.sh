@@ -644,3 +644,28 @@ Minor items:
 - The experiment drawing's grid rows are named: Poisson, dead time, regular, bursty, trial gain.
 - str-reader.css header now names this lesson and StrShared.jsx.
 Not done (optional): PyNWB structure drawing, bin-cost recipe drawing.
+
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawn before | Added / changed |
+|---|---|---|---|
+| coffee cart, till roll, pavement sensor (analogy) | thing itself | CartFigure | — |
+| electrode among cells: near firing cell, silent cell, input axon, far aligned group | thing itself, flow, system in context | ElectrodeFigure | SVG label now names its source (Łęski 2013); prose adds Henze 2000's measured distances |
+| wide-band trace → spike band → times → counts → field band | process step by step | TraceToCountFigure | — |
+| raster and PSTH; kernels; widths | data plot, process | RasterPsthFigure, KernelFigure, WidthsFigure, PoissonLab | — |
+| train kinds; Fano; CV/LV | data plot, comparison | TrainKindsFigure, FanoFigure, CvLvFigure, TrainsLab | — |
+| pairs of spikes within and across trials | relation map | PairsFigure | — |
+| the width experiment and results | timeline, data | ExperimentFigure, FinalsFigure | — |
+| field geometry (open vs closed fields); the field model | thing itself, flow | FieldGeometryFigure, FieldModelFigure, FieldLab | — |
+| a population recording: probe through cortex, cells at several depths, each cell one row on one clock | thing itself, system in context, flow | none (section 8 went from prose straight to the count matrix) | **ProbeRowsFigure** (section 8): CortexSlab, ProbeShank 'np1' with six marked sites, six Pyramidal cells, dotted links, each cell's simulated spikes (spike-trains-results.js, two cells per group) as one raster row |
+| cells × bins matrix; trial-average ramp; timescales | data plot | MatrixFigure, RampFigure, TimescaleFigure | — |
+| maths and data plots (marked separately) | — | all plots and three labs above | unchanged |
+
+Kit components used: CortexSlab, ProbeShank/probePoint, Pyramidal. No new kit component.
+
+### Source log (full pass, 29 Dec 2026)
+- Shimazaki & Shinomoto 2010, J Comput Neurosci 29:171, PMC2940025: read via Claude in Chrome (equations as rendered images). CONFIRMS: the page's Poisson-based kernel cost is their Eq. 10. "[ours]" on that cost replaced by "[source: Shimazaki and Shinomoto 2010, equation 10]" (the cross-trial cost stays our derivation); "not used" note removed; reference entry added.
+- Henze et al. 2000, J Neurophysiol 84:390, publisher's free full text: read via Claude in Chrome (finding recorded for Neurons, Synapses & Neural Signaling). Used in section 1: >60 µV within ~50 µm, nothing beyond ~140 µm, ~1,100 neurons within 140 µm and 120–140 within 50 µm (rat CA1). This page never carried the "attributed to Pedreira, not opened" caveat itself (it lives in the signalling lesson); it now cites Henze directly.
+- Omi & Shinomoto 2011: UNAVAILABLE (not on PMC, subscription); kept as a named note.
+- Every [source] tag now names its source and links to its Technical-references entry.

@@ -138,6 +138,14 @@ g = FW["gc"][2]; idx = [i for i, r in enumerate(FW["rate"][2]) if r > 0]
 A = [g * (FW["mean_V"][2][i] - FW["rest"]) for i in idx]; Rr = [FW["rate"][2][i] for i in idx]
 need(f"({f(FW['I'][idx[0]], 3)} to {f(FW['I'][idx[-1]], 3)} µA/cm², rates from {f(min(Rr), 1)} to {f(max(Rr), 1)} Hz), the average shunt current", "shunt average range")
 need(f"stayed between {f(min(A), 2)} and {f(max(A), 2)} µA/cm² [ours]", "shunt average values")
+# Sengupta et al. 2010 at 18 °C, as read on 29 Dec 2026: 331 nC/cm2 is 3.85 times a capacitive load of 86 nC/cm2
+need(f"“3.85 times the capacitive load of 86 nC cm−2” (about {round(100 * 86 / 331)} %)", "Sengupta 18 °C efficiency")
+true(abs(331 / 86 - 3.85) < 0.005, "331 / 86 is the paper's 3.85")
+need("“must be scaled with a Q10 of 3” for other temperatures [source: Hodgkin and Huxley 1952, p. 519]", "Q10 from the 1952 paper")
+need("[source: Wang and Buzsáki 1996, Materials and Methods; the same values as Brian 2’s example]", "interneuron parameters cited to the paper")
+true("not used here; their numbers reach this page only" not in page, 'the withdrawn "1952 papers not used" note is gone')
+true(page.count("[source]") == 1, "no bare [source] tag outside the legend")
+true("about 24 %" not in page, 'the withdrawn "about 24 %" is gone')
 need("The amplitude behind these loads is not stated in the text; the 20 µA/cm² they name is the current of their later optimisation runs.", "Sengupta amplitude attributed")
 true("20 µA/cm2 constant current injection” [source]" not in page, "20 µA/cm² no longer given as the loads' protocol")
 true("_" not in re.sub(r"solve_ivp|hodgkin_huxley|[A-Za-z0-9_.]+\.(py|txt|json|mjs|js)", "", page), "no raw underscore in the rendered text (file and code names aside)")

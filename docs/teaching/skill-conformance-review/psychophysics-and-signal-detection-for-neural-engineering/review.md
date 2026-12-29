@@ -191,3 +191,22 @@ Scope: the staircase lab's rule line and the ChainFigure key. Rebuilt alone (por
 - ChainFigure key: c is now "measured from the point halfway between the two spreads", as section 2 defines it.
 
 No regressions found. **Verdict: ACCEPT.**
+
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)".
+
+**Drawing added** (psychophysics-reading-flow/PsySetupFigures.jsx): DesignsFigure (section 10) — the rat at its nose-poke port with the macro-sieve electrode on the sciatic nerve (enlarged), and the macaque beside a brain with the somatosensory strip and electrode dots. Simplifications named in the caption. Drawing changed: TimelinesFigure 'designs' caption names both papers.
+
+**Text changes:** section 7's lapse paragraph now reports Prins 2012 from the paper and adds his remedy; section 9's advice adds that remedy; section 10 walks through the new drawing (the rat decides whether a sensation earns a "yes"; the monkey only says which interval).
+
+**Source changes:**
+- Confirmed/added: Prins 2012 read in the journal's open full text ("[source, as quoted by Prins]" replaced; remedy added).
+- Notes kept, naming the sources: Hautus 1995 and Stanislaw & Todorov 1999 (UNAVAILABLE: Springer HTTP 503 on 29 Dec, not in PMC) with what they would have checked; the unread monkey studies (Cone et al., PMC6220593; Kim et al. 2015 PNAS, PMC4679002) and the human preprint, named, nothing resting on them. Note removed: the Prins research-page entry.
+- Bare tags replaced: 3 ("[source; animal]" ×2 on the page, 1 in the TimelinesFigure caption); every page tag links to an id in Technical references.
+- check_claims.py (reads the page source): new checks that the lapse claim cites the paper, that the two unavailable sources stay named, and that no bare tag remains.
+
+**Finishing (29 December 2026):** No change after the author pass.
+
+**Checks:** check_claims 68 of 68 (reads the page source); check_page 390/32 and 1280/16: opening state clean, 226 lab states with 0 new faults, errors none. `npm run check:content` and `node scripts/find-jsx-comma-text.mjs` pass.

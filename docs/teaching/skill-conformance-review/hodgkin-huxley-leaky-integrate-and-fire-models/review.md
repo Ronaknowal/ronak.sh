@@ -276,3 +276,25 @@ Build: dist-review-firing on :7731, build start 11:14:07. The newest sources (fi
   - The labs' source is unchanged since round 2, so no new sweep was needed.
 
 Evidence: scratchpad/closure/firing-c1/ (r3-390-32.log, r3-1280-16.log, r3/ screenshots). Browser profiles deleted.
+
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)".
+
+**Drawings added** (firing-reading-flow/FirSetupFigures.jsx):
+- SquidFigure (section 3.2): the squid from above, stellate ganglia, stellar nerves and the giant axon marked — the preparation the squid set models. New kit component anatomy/Squid.jsx (exports Squid, squidPoint; landmarks armTip, tentacleClub, head, eye, brain, collar, mantle, fin, tip, ganglion, giantAxon, giantAxonEnd), imported by path, not added to index.js.
+- InterneuronFigure (section 4): hippocampus with CA1 marked and a zoom onto its cell layer, pyramidal cells and a basket cell wrapping their bodies — the cell the interneuron model stands for.
+
+**Text changes:** section 3.2 adds what the 1952 paper's rate-function page says (sign convention, V + 25 against V + 40, the authors' empirical caveat) and walks through the squid drawing; the temperature paragraph adds the paper's own Q10 sentence; section 3.4 corrects the Sengupta figure; section 4 cites Wang & Buzsáki directly and walks through the interneuron drawing.
+
+**Source changes:**
+- Corrected: Sengupta et al. 2010 at 18 °C — "331 nC cm−2, 3.85 times the capacitive load of 86 nC cm−2 (about 26 %)", not "about 24 %". Corrected on the page, in public/learn-code/firing/data-provenance.md and in research.md (both places now give 3.85× and about 26 %, with a note that the record first said "about 24 %"). No program printed the figure; nothing rerun.
+- Added/confirmed: Wang & Buzsáki 1996 (every parameter); Prescott & De Koninck 2003 (full text agrees with the abstract reading); Hodgkin & Huxley 1952 pp. 519, 540–544 (Q10 = 3 from 6.3 °C, sign convention, empirical caveat).
+- Notes removed: "The 1996 paper itself refused our request and was not read"; "Hodgkin and Huxley's 1952 papers are not used here"; the "not used" reference item. Note kept: Holt & Koch 1997, abstract only (unavailable in full: not on PMC, subscription), with what the full text would have checked.
+- Bare or vague tags replaced: 2 bare "[source]" and "[source: same chapter]", "[source: chapter 6.1, eq. 6.4]"; every tag links to an id in Technical references.
+- check_claims.py: new checks for the 26 % (computed from 86/331), the 3.85 ratio, the absence of "about 24 %", the Q10 quote, the Wang & Buzsáki citation, withdrawn notes and bare tags.
+
+**Finishing (29 December 2026):** research.md: both places that carried "about 24 %" with an annotation now give 3.85× and about 26 %, noting what the record first said.
+
+**Checks:** check_claims all passed (page text saved at 1280/16); check_page 390/32 and 1280/16: opening state clean, 77 lab states with 0 new faults, console errors 0. `npm run check:content` and `node scripts/find-jsx-comma-text.mjs` pass.

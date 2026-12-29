@@ -444,3 +444,37 @@ AST comparison with docstrings blanked shows the code identical, so the run stan
 SHA-256 is in ledger-row-proposal.json.
 
 (Constants in sections 1, 2 and 4.4 above now read 4.3 and 2.8, the values fixed before the finals; the response to round 11 keeps the 4.2 it proposed.)
+
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the lesson names; the kinds of view it needs (of the 11 kinds); what showed it before this pass; what was added.
+
+| Named thing | Views it needs | Drawn before | Added / changed |
+|---|---|---|---|
+| shop camera and clock (analogy) | process step by step, changed case | ClockFigure (stills at 55 s and 20 s, long exposure) | none: an analogy; the stills carry it, a camera body would only decorate |
+| the recording set-up: probe in cortex, nearby and distant cells, headstage with chip, cable, computer | thing itself, system in context, flow | none (PathFigure named the stages in text rows only) | **RigFigure** (section 2): CortexSlab, passive ProbeShank ('column'), near Pyramidal (amber) and faint distant ones, flex cable, Headstage with its chip, cable, Monitor; then PathFigure as the signal view |
+| signal path through amplifier, filter, clock, rounding | flow, process step by step | PathFigure (signal at each stage) | caption source named (Intan datasheet) |
+| the amplifier chip: die with 32 amplifiers and one converter | thing itself, zoom levels | none | **ChannelFigure** (section 4), top: ChipPackage with die cut away, cores 8 × 4, one channel marked |
+| one channel as a circuit: differential amplifier, third-order low-pass, multiplexer, sample-and-hold with clock, converter | cut-away (inside the chip), flow | none (filter only as a gain equation; S/H nowhere) | **ChannelFigure**, bottom: OpAmp, Resistor/Capacitor first pole + Sallen–Key stage, SelectorSwitch, Switch + hold Capacitor, clock pulses, ADC; caption says the chip's own circuit is not published and the filter is one common topology |
+| folding / aliasing | data plot, changed case | FoldFigure, FoldLab | — |
+| the module's spike shape | data plot, comparison | ShapesFigure, SpikeLab | — |
+| the simulated electrode world: electrode, 32 nearby cells of two widths, distant cells (hash), movement artifacts | system in context, comparison | none (described in prose) | **ElectrodeWorldFigure** (section 6): Microwire in CortexSlab, dashed circle of nearby cells, Pyramidal (wider, amber) and Basket (narrower, pale), faint distant cells, three voltage kinds drawn from template(); caption: the simulation has no geometry or cell types |
+| rate vs detection results | data plot | RateFigure | — |
+| converter staircase and error | data plot | StaircaseFigure, StepLab | — |
+| thresholds vs bits | data plot | ThresholdFigure | — |
+| clipping | process, data plot | ClipFigure | — |
+| one probe site split into field and spike bands (Neuropixels base: two amplifiers, two 10-bit converters) | thing itself, flow, comparison | BandsFigure (signal only, "at the electrode" as text) | **BandsFigure rewritten** (now in NspSetupFigures.jsx): ProbeShank 'np1' with base chip, one site marked, two branches each an amplifier triangle feeding its sampled trace; old BandsFigure removed from NspFigures.jsx |
+| decimation | flow, changed case | DecimateFigure | — |
+| multiplexer timing | thing itself (symbols), timeline | MuxFigure | — |
+| clock jitter | process | JitterFigure | — |
+| maths and data plots (marked separately) | — | Fold, Shapes, Rate, Staircase, Threshold, Clip, Decimate, Jitter, three labs | unchanged |
+
+Kit components used: CortexSlab, ProbeShank/probePoint, Pyramidal, Basket, Headstage/headstagePoint, ChipPackage/chipPoint, Monitor/monitorPoint, Microwire, OpAmp, Resistor, Capacitor, Switch, SelectorSwitch, Ground, Dot, ADC, circuitPoint. No new kit component.
+
+### Source log (full pass, 29 Dec 2026)
+- Sukman & Stark 2022, eNeuro 9(6), PMC9744183: read via Claude in Chrome on PMC (eneuro.org had refused). Table 1: TTP pyramidal 0.77 [0.76–0.77] ms, PV 0.29 [0.25–0.35] ms; recordings 1–5000 Hz, 20 kHz. **Restored** on the page (opening, section 5, closing table) with the rule's constant 4.3: 14.8 kHz (median PV), 17.2 kHz (PV down to 0.25 ms), 5.6 kHz (median pyramidal) [ours]. The round-16 decision "not used" is withdrawn under the 29 Dec access ruling.
+- Jun et al. 2017, Nature 551:232, PMC5955206: read via Claude in Chrome on PMC. ADDS the makers' reasoning (10-bit converters "to minimize base area and power consumption"; band split with separate amplification). LFP band attributed separately: 0.5–1000 Hz in the 2017 paper, 0.5–500 Hz in the imec 1.0 datasheet.
+- Shin & Moore 2019, Neuron 103:1150, PMC6763387: read via Claude in Chrome on PMC. ADDS the FS classification threshold TTP ≤ 0.4 ms (mouse SI), cited in section 5.
+- Unchanged: Intan RHD2000 and imec Neuropixels 1.0 datasheets, Shannon 1949, MIT 6.441 (read 27 Dec).
+- Every [source] tag now names its source and links to its Technical-references entry (id="ref-…").

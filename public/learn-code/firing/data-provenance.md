@@ -43,7 +43,8 @@ picked by us, **[ours]** our simulation. Nothing was recorded from a cell.
 
 ## Published comparisons
 - Sengupta, Stemmler, Laughlin & Niven 2010, PLoS Comput Biol 6:e1000840: squid model at 6.3 °C
-  "11.2 times" the capacitive load, "efficiency … 9%"; at 18 °C "331 nC cm−2", about 24 %; capacitive
+  "11.2 times" the capacitive load, "efficiency … 9%"; at 18 °C "331 nC cm−2", "3.85 times the capacitive load of 86 nC cm−2" (about 26 %;
+  corrected 29 Dec 2026 from "about 24 %", which the paper does not print); capacitive
   minimum "the minimum influx that is required to charge the membrane capacitance to the peak of the
   AP" [source]. Their protocol, from the article's methods: "We compute this charge in response to
   a constant current injection", the Na+ load integrated over a single period of repetitive firing

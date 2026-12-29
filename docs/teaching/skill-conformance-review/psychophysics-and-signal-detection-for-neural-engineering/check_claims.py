@@ -152,6 +152,10 @@ labs_text = ''.join(read(os.path.join(LABS, n)) for n in os.listdir(LABS))
 for token in ['84.1', '1.258', '3.68', '1.010']:
     check(f'“{token}” is in no drawing or lab', token not in labs_text)
 
+print('\nSources named at the claim (full pass, 29 Dec 2026)')
+check('the lapse claim cites Prins 2012 itself, not his research page', 'as quoted by Prins' not in page and 'Src id="prins">Prins 2012' in page)
+check('Hautus 1995 and Stanislaw & Todorov 1999 stay named as unread', 'Hautus (1995)' in page and 'Stanislaw and Todorov (1999)' in page)
+check('no bare [source] tag outside the legend', page.count('[source]') == 1)
 print('\nThe labs compute what the page and the runs say')
 node = subprocess.run(['node', os.path.join(HERE, 'check_lab.mjs')], capture_output=True, text=True, encoding='utf-8', cwd=ROOT)
 print(node.stdout.rstrip())

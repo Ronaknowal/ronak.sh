@@ -2,7 +2,7 @@ Membrane Biophysics ended with an engineer who has a channel that, opened, holds
 
 One modelling paper says no. Holt and Koch report that shunting has “a subtractive effect on the firing rate in most circumstances”, because “the spiking mechanism effectively clamps the somatic membrane potential” [source: Holt and Koch 1997, abstract; their models were compartmental]. A later modelling paper adds a condition: “divisive modulation of firing rate by shunting inhibition requires synaptic noise”, and noise alone gives “only a modest divisive effect” [source: Prescott and De Koninck 2003, abstract; “a biophysically realistic neuron model”]. So this page asks two questions at once. What makes a membrane fire? And does the simple model with a painted threshold know enough to say how a conductance changes the rate, or do you need the channels’ gates?
 
-Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing from a cell. Our “truth” is two published membrane models that we simulate, not cells.
+Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, named where it is used and linked to its entry in the technical references, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing from a cell. Our “truth” is two published membrane models that we simulate, not cells.
 
 In brief. In both membrane models we ran, a squid-axon set at 6.3 °C and a hippocampal interneuron model, with a steady drive applied as a step from rest, a shunt at rest shifts the rate–current curve to the right: the best shift of the unshunted curve misses the shunted one by 1.1 to 10.2 Hz (root mean square), the best division by 9.1 to 26.1 Hz [ours]. Subtract, not divide, except at the largest shunt in the interneuron, where both forms miss by about 10 to 20 Hz. How large the shift is depends on how a cell starts to fire. The interneuron model starts from near 0 Hz at the knee of its steady current–voltage curve, and reading the shift off that curve (the I–V rule) predicted its shunted rates within 3.8, 8.8, 18.1 Hz at shunts of 0.7, 1.4 and 2.8 times the leak, better than every other rule, in the one class I model we ran. The squid set has no knee: it starts firing with a jump to 57 Hz, and none of the five simple rules (ignore the shunt, the two divisions, subtract at the mark, subtract at the mean voltage) came within 17.7, 29.7, 40.4 Hz of it at the three shunts. With a fluctuating drive of 4 mV, the squid set’s change becomes closer to a division than to a shift; the interneuron’s stays a shift.
 
@@ -51,7 +51,7 @@ L
 inj
 	​
 
- in µA/cm² and V in mV. It is the part of a firing model below the firing point. Add one rule: when V reaches θ, record a spike, set V to Vreset, and hold it there for tref. That is the leaky integrate-and-fire model (LIF). The textbook that writes it this way says plainly: “No attempt is made to describe the shape of an action potential” [source: Gerstner and colleagues, Neuronal Dynamics, chapter 1.3].
+ in µA/cm² and V in mV. It is the part of a firing model below the firing point. Add one rule: when V reaches θ, record a spike, set V to Vreset, and hold it there for tref. That is the leaky integrate-and-fire model (LIF). The textbook that writes it this way says plainly: “No attempt is made to describe the shape of an action potential” [source: Gerstner et al., Neuronal Dynamics, chapter 1.3].
 
 The example integrator of this page [choice]: Cm 1 µF/cm², gL 0.05 mS/cm² (τm 20 ms), EL −65 mV, θ −50 mV, Vreset −65 mV, tref 2 ms. The reset is a rule of the model: nothing in a membrane jumps.
 
@@ -275,7 +275,7 @@ In the lab, move the current up with the shunt at 1 × gL: the shunted curve run
 
 The integrator’s threshold was painted. In a membrane, what makes the voltage run away? Channels whose conductance depends on the voltage itself. Sodium is high outside and potassium high inside, as Membrane Biophysics showed; sodium’s reversal potential lies far above rest, potassium’s a little below.
 
-Three moments of one spike of the squid set at 6.3 °C, from the run of section 3.3. A channel is drawn open when its current is above 2 % of the largest current of the spike; the leak channel carries little and is left out. While the voltage rises sodium flows in; while it falls sodium still flows in, but potassium flows out faster, so the net current is outward.
+Three moments of one spike of the squid set at 6.3 °C, from the run of section 3.3. A channel is drawn open when its current is above 2 % of the largest current of the spike; the leak channel carries little and is left out. Each channel is drawn as two of its subunits seen in section; a shut channel's pore is pinched closed at its inner end. While the voltage rises sodium flows in; while it falls sodium still flows in, but potassium flows out faster, so the net current is outward.
 
 Read the three panels from the top. At rest both voltage-gated channels are mostly shut; small sodium, potassium and leak currents balance (the leak channel is not drawn). Rising: the sodium channel is open and sodium ions flow in, an inward current that raises V further, which opens more sodium channels. That loop of positive feedback is what the painted mark stood for. Falling: sodium still flows in, through fewer channels than at the peak because h is closing (h = 0.13 when V passes 0 mV on the way down), but potassium now flows out faster (805 against 773 µA/cm² inward), so the net current is outward and V falls. Two brakes stop the runaway, both slower than the sodium channel’s opening: sodium channels close again (inactivation), and potassium channels open.
 
@@ -357,7 +357,7 @@ x
 x
 	​
 
- the rate at which an open one shuts. In one textbook’s words, “For a fixed voltage u, the variable x approaches the target value x0(u) with a time constant τx(u)” [source: Gerstner and colleagues, chapter 2.2]. The membrane equation of section 1 then gains two currents:
+ the rate at which an open one shuts. In one textbook’s words, “For a fixed voltage u, the variable x approaches the target value x0(u) with a time constant τx(u)” [source: Gerstner et al., chapter 2.2]. The membrane equation of section 1 then gains two currents:
 
 C
 m
@@ -443,9 +443,9 @@ Na
 
 m
 3
-h. “The variable m is called an activation variable” [source: same chapter]: it opens with depolarization. h is the inactivation gate: it shuts with depolarization, more slowly. n activates potassium, more slowly still. The powers 3 and 4 were chosen to fit the shape of measured currents; they are not a count of protein parts.
+h. “The variable m is called an activation variable” [source: Gerstner et al., chapter 2.2]: it opens with depolarization. h is the inactivation gate: it shuts with depolarization, more slowly. n activates potassium, more slowly still. The powers 3 and 4 were chosen to fit the shape of measured currents; they are not a count of protein parts.
 
-Above, the channels as the model draws them, with the share of each gate open at three moments of the spike in section 3.3 [ours]. Below, the same membrane as a circuit: the arrows through two resistors mean that those conductances change with voltage and time.
+Above, the channels as the model draws them, each a protein in the bilayer with its model gates marked at the inner mouth (the gates are the model's, not drawn protein parts), with the share of each gate open at three moments of the spike in section 3.3 [ours]. Below, the same membrane as a circuit: the arrows through two resistors mean that those conductances change with voltage and time.
 
 The upper drawing puts the gates on the channels: three m gates and one h gate (the ball on a chain) on the sodium channel, four n gates on the potassium channel. The table under it gives each gate’s share open at rest, at the peak of the spike of section 3.3 and in the undershoot after it [ours]: m goes from 0.05 to 0.91 at the peak, h falls from 0.60 to 0.15 in the undershoot, n rises from 0.32 to 0.68. The lower drawing is the same membrane as a circuit, Membrane Biophysics’ batteries and resistors, with arrows through the sodium and potassium resistors because those conductances change with voltage and time.
 
@@ -453,7 +453,11 @@ m (Na⁺ activation)
 h (Na⁺ inactivation)
 n (K⁺ activation)
 
-The curves say the same in numbers: m’s steady share rises steeply over a few millivolts and its time constant is a fraction of a millisecond; h falls over the same range but takes milliseconds; n rises more gently and slowly. The model on this page is the squid giant axon set as printed in the exercise code that accompanies Neuronal Dynamics, with voltage measured from rest there [source: neurodynex3 code, ENa 115, EK −12, EL 10.6 mV from rest; ḡNa 120, ḡK 36, gL 0.3 mS/cm²; Cm 1 µF/cm²]. Both model sets use Cm = 1 µF/cm² [source], and so does our example integrator [choice]; Membrane Biophysics simulated 0.9 µF/cm², the measured value it cites, and each page keeps its own sources’ value. We shift every voltage by −65 mV so that rest is −65 mV, as in Neurons, Synapses & Neural Signaling and Membrane Biophysics: ENa = +50, EK = −77 and EL = −54.4 mV. One set of course notes prints the same rate functions already in that convention [source: Bertram, course notes on the Hodgkin-Huxley model, 2023]. Hodgkin and Huxley’s 1952 papers are not used here; their numbers reach this page only through those two sources.
+The curves say the same in numbers: m’s steady share rises steeply over a few millivolts and its time constant is a fraction of a millisecond; h falls over the same range but takes milliseconds; n rises more gently and slowly. The model on this page is the squid giant axon set, as printed in the exercise code that accompanies Neuronal Dynamics, with voltage measured from rest there [source: neurodynex3 code, ENa 115, EK −12, EL 10.6 mV from rest; ḡNa 120, ḡK 36, gL 0.3 mS/cm²; Cm 1 µF/cm²]. Both model sets use Cm = 1 µF/cm² [source: neurodynex3 code; Wang and Buzsáki 1996], and so does our example integrator [choice]; Membrane Biophysics simulated 0.9 µF/cm², the measured value it cites, and each page keeps its own sources’ value. We shift every voltage by −65 mV so that rest is −65 mV, as in Neurons, Synapses & Neural Signaling and Membrane Biophysics: ENa = +50, EK = −77 and EL = −54.4 mV. One set of course notes prints the same rate functions already in that convention [source: Bertram 2023, course notes on the Hodgkin-Huxley model]. We also read the page of Hodgkin and Huxley’s own 1952 paper that lists the rate functions: they are the same functions, written with the voltage measured from rest and a depolarization counted negative, so where this page has V+40 the paper has V+25 with the sign of V turned round [source: Hodgkin and Huxley 1952, p. 519]. Its authors call the equations an empirical description: that they fit the measurements is, in their words, not evidence for the mechanism they picture [source: Hodgkin and Huxley 1952, p. 541].
+
+Schematic, not to scale; the nerves are drawn far thicker than they are, and the giant axon is marked on one side only. The squid set is a model of a patch of this axon’s membrane, in one compartment: the whole patch at one voltage.
+
+The axon is the one in the drawing. Find the stellate ganglion on each side of the mantle, just behind the head: from it, nerves fan back along the mantle wall, and the hindmost and longest holds the largest axon, the giant axon, marked in amber on one side. Everything in the squid set, the gates and their rates, describes a patch of that axon’s membrane, all at one voltage. Keep the picture in mind when the page sets it beside the second model: they are different cells, of different animals, at different temperatures.
 
 Two traps when you program it. First, the sign: this page’s current is outward positive, and the voltage is inside minus outside; a source that measures voltage from rest needs the shift above before its numbers mean the same. Second, the rate functions divide zero by zero. For the squid set, α
 m
@@ -477,7 +481,7 @@ Temperature. The gate rates of the squid set belong to one temperature. Course n
 10
 	​
 
- for every 10 °C, “For the giant axon at 6° C, Q10 ≈ 3”, and that maximal conductances change much less (Q10 1.2 to 1.5) [source: Bertram 2023]. We multiply every α and β by the gate-rate factor, 3 raised to the power (temperature in °C − 6.3)/10, and hold the conductances fixed. Parameters measured in one preparation, at one temperature, are not constants of neurons.
+ for every 10 °C, “For the giant axon at 6° C, Q10 ≈ 3”, and that maximal conductances change much less (Q10 1.2 to 1.5) [source: Bertram 2023]. Hodgkin and Huxley’s paper says the same of its rates: they belong to 6.3 °C and “must be scaled with a Q10 of 3” for other temperatures [source: Hodgkin and Huxley 1952, p. 519]. We multiply every α and β by the gate-rate factor, 3 raised to the power (temperature in °C − 6.3)/10, and hold the conductances fixed. Parameters measured in one preparation, at one temperature, are not constants of neurons.
 
 Exponential Euler, the solver of every program on this page: within one step each gate is moved exactly as if the voltage were frozen at its value at the start of the step, then the voltage is moved exactly as if the new conductances were frozen. A spike is counted when V passes −20 mV upwards.
 
@@ -524,7 +528,7 @@ rest
 
 ) = 103 nC/cm², the capacitive minimum: 13.6 times as much sodium as the capacitance alone asks for [ours, squid set, 6.3 °C]. The rest is cancelled by potassium flowing out at the same time: 92 % of the sodium enters while the potassium current is above a tenth of its peak. At 18 °C the same set needs 4.7 times (428 nC/cm²), and the interneuron model of section 4 only 1.41 times [ours].
 
-A published comparison of model neurons computed the same quantity. For the squid axon model at 6.3 °C its authors give “11.2 times” the capacitive load (“efficiency … 9%”), at 18 °C “331 nC cm−2” (about 24 %), and for several mammalian models efficiencies near 100 % [source: Sengupta and colleagues 2010]. Ours are higher: 13.6 against 11.2 times at 6.3 °C (21 % higher), and 428 against 331 nC/cm² at 18 °C (29 % higher). The protocols differ. Their methods say “We compute this charge in response to a constant current injection”, integrating the sodium load over a single period of repetitive firing [source]. The amplitude behind these loads is not stated in the text; the 20 µA/cm² they name is the current of their later optimisation runs. Ours is one spike from rest, evoked by a half-millisecond pulse of 1.2 times its threshold. The 21 and 29 % differences are therefore between different protocols; we did not run theirs, and the difference is printed, not explained.
+A published comparison of model neurons computed the same quantity. For the squid axon model at 6.3 °C its authors give “11.2 times” the capacitive load (“efficiency … 9%”), at 18 °C “331 nC cm−2”, “3.85 times the capacitive load of 86 nC cm−2” (about 26 %), and for several mammalian models efficiencies near 100 % [source: Sengupta et al. 2010]. Ours are higher: 13.6 against 11.2 times at 6.3 °C (21 % higher), and 428 against 331 nC/cm² at 18 °C (29 % higher). The protocols differ. Their methods say “We compute this charge in response to a constant current injection”, integrating the sodium load over a single period of repetitive firing [source: Sengupta et al. 2010, Methods]. The amplitude behind these loads is not stated in the text; the 20 µA/cm² they name is the current of their later optimisation runs. Ours is one spike from rest, evoked by a half-millisecond pulse of 1.2 times its threshold. The 21 and 29 % differences are therefore between different protocols; we did not run theirs, and the difference is printed, not explained.
 
 3.5 Threshold is not one voltage; refractoriness has a time course
 
@@ -556,7 +560,11 @@ Try it in the lab: find the smallest single pulse that fires, then add a second 
 
 4. Two ways to start firing
 
-The integrator’s rate rose from zero. Does a gated membrane’s? We ran a second, independently published model beside the squid set: a hippocampal interneuron, with ḡNa 35, ḡK 9 and gL 0.1 mS/cm², ENa 55, EK −90 and EL −65 mV, the m gate at its steady value at every instant and h and n five times faster than their rate functions [source: Wang and Buzsáki 1996, as transcribed in Brian 2’s example]. A third set, the cortical set of Neuronal Dynamics’ table 2.1, was dropped because our program did not reproduce the firing range the book gives.
+The integrator’s rate rose from zero. Does a gated membrane’s? We ran a second, independently published model beside the squid set: a hippocampal interneuron, with ḡNa 35, ḡK 9 and gL 0.1 mS/cm², ENa 55, EK −90 and EL −65 mV, the m gate at its steady value at every instant and h and n five times faster than their rate functions [source: Wang and Buzsáki 1996, Materials and Methods; the same values as Brian 2’s example]. A third set, the cortical set of Neuronal Dynamics’ table 2.1, was dropped because our program did not reproduce the firing range the book gives.
+
+Schematic, not to scale: cells are far larger and fewer than in tissue, and a basket cell’s axon reaches many more cells than the two drawn. The interneuron model is one compartment, a patch of this cell’s membrane.
+
+Where that cell lives: on the left, the hippocampus cut across, with its CA1 field marked; on the right, CA1’s cell layer enlarged. The pyramidal cells stand in a row with their apical dendrites rising; between them sits a basket cell, an inhibitory interneuron whose axon (blue) ends in baskets around the pyramidal cells’ bodies. Wang and Buzsáki built their model for a network of such interneurons, and like the squid set it is a model of one patch of membrane. The two models therefore differ in everything at once, animal, cell, temperature and channels, and a result that holds in both is not a property of one preparation.
 
 Each current of the grid is one such run, applied as a step from rest; the rate is the number of upward crossings of −20 mV in the counting window divided by 3 s. Rates below one spike in 3 s (0.33 Hz) cannot be seen.
 
@@ -564,7 +572,7 @@ Every run of the rest of the page follows the protocol in the drawing: the cell 
 
 Under that protocol the squid set at 6.3 °C is silent at 6.25 µA/cm² and fires at 56.7 Hz at 6.75 µA/cm² [ours, grid 0.25 to 39.75 µA/cm² in steps of 0.5]: it starts with a jump. On a finer grid (steps of 0.05) it first fires at 6.30 µA/cm². This model is often described as able both to rest and to fire over a range of currents, so the onset can depend on how the current is applied. We tried a second protocol: the cell first fires at 10 µA/cm² for 300 ms and is then stepped down to each current; it kept firing from 6.30 µA/cm², the same onset to within the grid’s 0.05 µA/cm². A slow ramp from rest was not measured. The interneuron model is silent at 0.125 and fires at 5.0 Hz at 0.175 µA/cm² [ours, grid 0.025 to 2.975 µA/cm² in steps of 0.05, 3 s counted]: it starts from near 0 Hz.
 
-The difference shows in the steady current–voltage curve: the current needed to hold the membrane at each voltage with every gate at its steady value. The top drawing shows how it is measured: a pipette holds the voltage at a command that is ramped slowly, and the amplifier reports the current it injects; how this is done in practice is the subject of Intracellular Electrophysiology. For the interneuron the curve rises from rest to a knee, a local peak of 0.160 µA/cm² at −59.97 mV [ours], and then falls, because sodium’s steady current grows faster than the others. A steady drive above the knee has no voltage at which it can settle, and the cell fires, at first very slowly. The squid set’s curve has no knee: it rises everywhere, steady states never vanish, and, at the end of the range where rest stops being stable, firing begins as an oscillation that grows. The textbook names the two cases by the shape of the rate curve: “Gain functions with a discontinuity are called ’type II’” [source: Gerstner and colleagues, chapter 2.2]; the other is type I, and this page says class I and class II. Why the two arise (two kinds of bifurcation) is the subject of Dynamical Systems Theory & Chaos. The integrator is class I by construction.
+The difference shows in the steady current–voltage curve: the current needed to hold the membrane at each voltage with every gate at its steady value. The top drawing shows how it is measured: a pipette holds the voltage at a command that is ramped slowly, and the amplifier reports the current it injects; how this is done in practice is the subject of Intracellular Electrophysiology. For the interneuron the curve rises from rest to a knee, a local peak of 0.160 µA/cm² at −59.97 mV [ours], and then falls, because sodium’s steady current grows faster than the others. A steady drive above the knee has no voltage at which it can settle, and the cell fires, at first very slowly. The squid set’s curve has no knee: it rises everywhere, steady states never vanish, and, at the end of the range where rest stops being stable, firing begins as an oscillation that grows. The textbook names the two cases by the shape of the rate curve: “Gain functions with a discontinuity are called ’type II’” [source: Gerstner et al., chapter 2.2]; the other is type I, and this page says class I and class II. Why the two arise (two kinds of bifurcation) is the subject of Dynamical Systems Theory & Chaos. The integrator is class I by construction.
 
 5. The experiment: does a shunt divide or subtract the rate?
 
@@ -741,7 +749,7 @@ adaptation	an add-on: a second variable	not in these two models	below
 
 The decisive row for the engineer is the fourth. A fitted integrator reproduces the curve it was fitted to, but its leak is whatever made that fit work: 0.0291 mS/cm² for the interneuron, against the model’s leak of 0.1 and slope conductance of 0.0674. Adding a real, measured conductance to that number mixes two different kinds of quantity. Our line that the fitted integrator would lose to the I–V rule on the interneuron at every shunt passed.
 
-Adaptation as an add-on. Many cortical cells slow down during a long step; the textbook’s figure of “Multiple firing patterns in cortical neurons” shows several kinds [source: Gerstner and colleagues, chapter 6.1]. The integrator gains it with one more variable, an adaptation current I
+Adaptation as an add-on. Many cortical cells slow down during a long step; the textbook’s figure of “Multiple firing patterns in cortical neurons” shows several kinds [source: Gerstner et al., chapter 6.1]. The integrator gains it with one more variable, an adaptation current I
 adapt
 	​
 
@@ -819,7 +827,7 @@ w
 
 ∑δ(t−t
 (f)
-) [source: chapter 6.1, eq. 6.4], with w fed back “with resistance R”; its w and b are our Iadapt and ΔIadapt (with a voltage term a that we leave out). At a steady rate R the adaptation current settles near ΔI
+) [source: Gerstner et al., chapter 6.1, eq. 6.4], with w fed back “with resistance R”; its w and b are our Iadapt and ΔIadapt (with a voltage term a that we leave out). At a steady rate R the adaptation current settles near ΔI
 adapt
 	​
 
@@ -1063,16 +1071,17 @@ Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, chapter 2.2: the Hodgki
 The Brian 2 documentation’s Wang and Buzsáki example: the interneuron model of this page as runnable simulator code.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except where an entry gives 29 December 2026.
 
 Gerstner and colleagues, Neuronal Dynamics, online chapters 1.3, 2.2 and 6.1: the integrator and its reset, the gating equations, “type II”, the table of cortical parameters, adaptive integrate-and-fire.
 Neuronal Dynamics exercises, neurodynex3 hodgkin_huxley code: the squid set with voltage measured from rest.
 Bertram, course notes on the Hodgkin-Huxley model (Florida State University, 2023): the squid rate functions with rest at −65 mV; Q10 ≈ 3 for the rates, 1.2 to 1.5 for conductances.
-Brian 2 documentation, example after Wang and Buzsáki (1996): the interneuron model. The 1996 paper itself refused our request and was not read.
-Holt and Koch (1997), Shunting inhibition does not have a divisive effect on firing rates, Neural Computation 9:1001–1013. Abstract, from the Caltech repository.
-Prescott and De Koninck (2003), Gain control of firing rate by shunting inhibition: roles of synaptic noise and dendritic saturation, PNAS 100:2076–2081. Abstract.
-Sengupta, Stemmler, Laughlin and Niven (2010), Action potential energy efficiency varies among neuron types in vertebrates and invertebrates, PLoS Computational Biology 6:e1000840. Read in part: the efficiencies and sodium loads; their protocol (sodium load over one period of firing under a constant current, amplitude not stated; 20 µA/cm² was the current of their optimisation runs) as quoted from the methods and results.
-Hodgkin and Huxley (1952) are not used; their model reaches this page through the sources above.
+Brian 2 documentation, example after Wang and Buzsáki (1996): the interneuron model as simulator code, and the exprel function.
+Wang and Buzsáki (1996), Gamma oscillation by synaptic inhibition in a hippocampal interneuronal network model, Journal of Neuroscience 16:6402–6413, full text on PMC. Read 29 December 2026, Materials and Methods: Cm 1 µF/cm², gL 0.1, ḡNa 35 and ḡK 9 mS/cm², EL −65, ENa 55 and EK −90 mV, m instantaneous, h and n kinetics multiplied by 5: every value this page uses.
+Holt and Koch (1997), Shunting inhibition does not have a divisive effect on firing rates, Neural Computation 9:1001–1013. Abstract only, from the Caltech repository; the full text was not available to us (not on PMC, and the publisher’s copy is by subscription), so it would have let us check the models and conditions behind the abstract’s sentences.
+Prescott and De Koninck (2003), Gain control of firing rate by shunting inhibition: roles of synaptic noise and dendritic saturation, PNAS 100:2076–2081. Abstract, read again on 29 December 2026 in the full text on PMC, which agrees: shunting alone fails to divide the rate, noise is needed, and dendritic saturation strengthens the division.
+Sengupta, Stemmler, Laughlin and Niven (2010), Action potential energy efficiency varies among neuron types in vertebrates and invertebrates, PLoS Computational Biology 6:e1000840. Read again on 29 December 2026 in the full text on PMC: the squid model at 6.3 °C, 1098 nC/cm², 11.2 times the capacitive load, 9 %; at 18 °C, 331 nC/cm², 3.85 times the capacitive load of 86 nC/cm²; their protocol, the sodium load over one period of firing under a constant current (the currents per model are in a supplementary table we did not read; 20 µA/cm² was the current of their optimisation runs).
+Hodgkin and Huxley (1952), A quantitative description of membrane current and its application to conduction and excitation in nerve, Journal of Physiology 117:500–544, scanned on PMC. Read 29 December 2026 on the page images of pages 519 and 540–544: the rate functions, with voltage from rest and depolarization negative, “appropriate to a temperature of 6.3° C” and scaled with a Q10 of 3; the authors’ remark that agreement is not evidence for the mechanism. The model’s numbers on this page still come from the code and notes above.
 Readiness and next study
 
 You can now write the leaky integrate-and-fire model with its threshold, reset and refractory period, compute its rheobase and its rate for a steady current, and say why a shunt shifts its rate curve. You can describe the Hodgkin-Huxley membrane: what the m, h and n gates do, how their steady shares and time constants depend on voltage, how one spike rises, peaks, falls and undershoots, why it costs more sodium than the capacitance demands (13.6 times in the squid set at 6.3 °C, 1.41 in the interneuron model), why threshold depends on the stimulus and refractoriness on temperature, and where a program can divide zero by zero.

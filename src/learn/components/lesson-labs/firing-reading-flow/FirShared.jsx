@@ -66,6 +66,12 @@ const useScale = () => {
   return value => Math.round(value * s * 100) / 100;
 };
 
+/** Draws its children in units: for drawings made of paths in unit coordinates (the anatomy kit). */
+export function Units({ children }) {
+  const s = useContext(Scale);
+  return <g transform={`scale(${Math.round(s * 10000) / 10000})`}>{children}</g>;
+}
+
 /** "g_Na" is written g with a lowered, smaller "Na"; `sub` makes the lowered part. */
 const SUB = /([^\s_(]+)_([A-Za-z0-9]+)/g;
 export function rich(text, sub) {

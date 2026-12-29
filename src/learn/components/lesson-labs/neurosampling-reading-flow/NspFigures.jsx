@@ -1,4 +1,6 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './NspShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NspShared.jsx';
+import { line } from '../anatomy/palette.js';
+import { ADC, SelectorSwitch } from '../anatomy/CircuitSymbols.jsx';
 import { results } from '../../../data/neuro-sampling-results.js';
 import { seen, template, troughToPeak } from '../../../data/neuro-sampling-model.js';
 
@@ -99,7 +101,7 @@ export function PathFigure() {
         return out;
       }}
     </Canvas>
-    <p className="nsp-caption-note">{`Sketch, not a simulation: one spike with a ${trough} µV trough [choice], drawn at each stage. The samples are one every ${dtUs.toFixed(1)} µs at 30,000 per second [ours], drawn as stems; the rounding is drawn with coarse steps so that it can be seen, where the chip’s are ${step} µV [source]. Salmon marks what is lost: the faint trace at the filter is what it removed.`}</p>
+    <p className="nsp-caption-note">{`Sketch, not a simulation: one spike with a ${trough} µV trough [choice], drawn at each stage. The samples are one every ${dtUs.toFixed(1)} µs at 30,000 per second [ours], drawn as stems; the rounding is drawn with coarse steps so that it can be seen, where the chip’s are ${step} µV [source: Intan RHD2000 datasheet]. Salmon marks what is lost: the faint trace at the filter is what it removed.`}</p>
   </Figure>;
 }
 
@@ -294,38 +296,6 @@ export function ThresholdFigure() {
  * Schematic.  Colours keep the page's meanings: amber for what is wanted from the tissue, blue
  * for the recording set-up, warn for what is invented or lost. */
 
-/** One channel split into a field band and a spike band, each with its own gain, rate and span. */
-export function BandsFigure() {
-  return <Figure id="bands">
-    <Canvas max={236} height={232} label="One channel split into two bands, schematic. The voltage at the electrode holds a slow field potential, which can be a millivolt, with spikes of tens to hundreds of microvolts on it. The field branch keeps 0.5 to 500 hertz, samples it 2,500 times a second and uses a low gain, so that a millivolt fits its span. The spike branch keeps 0.3 to 10 kilohertz, samples it 30,000 times a second and uses a higher gain, so that the small spikes fill its span with a fine step. These are the bands and rates of the probe datasheet the page quotes.">
-      {E => {
-        const out = [], f = t => 0.9 * Math.sin(2 * Math.PI * t / 1.6), sp = t => [0.35, 0.95, 1.4].reduce((a, c) => a + (Math.abs(t - c) < 0.03 ? -0.5 * Math.cos(Math.PI * (t - c) / 0.06) : 0), 0);
-        const draw = (x0, w, y, g, c, key, scale) => out.push(<L key={key} plain c={c} sw={1.6} p={Array.from({ length: 161 }, (_, k) => { const t = 1.6 * k / 160; return [x0 + w * k / 160, y - scale * g(t)]; })} />);
-        out.push(<T key="in" x={4} y={12} a="start" c={ink.text} b>at the electrode</T>);
-        draw(4, 92, 46, t => f(t) + sp(t), ink.shared, 'raw', 14);
-        out.push(<L key="sp" plain c={ink.line} sw={1.3} p={[[100, 46], [110, 46], [110, 160]]} />);
-        out.push(<L key="f1" c={ink.line} sw={1.3} p={[[110, 46], [124, 46]]} />);
-        out.push(<L key="s1" c={ink.line} sw={1.3} p={[[110, 160], [124, 160]]} />);
-        const branch = (y, title, lines, g, every, scale, key, gap = 22) => {
-          out.push(<T key={`${key}t`} x={128} y={y - 28} a="start" c={ink.text} b>{title}</T>);
-          draw(128, 104, y, g, ink.shared, `${key}w`, scale);
-          for (let k = 0; k <= 160; k += 1) {
-            const t = 1.6 * k / 160, onSpike = key === 's' && g(t) !== 0;
-            if (k % every && !onSpike) continue;
-            out.push(<Mark key={`${key}d${k}`} x={128 + 104 * k / 160} y={y - scale * g(t)} shape="circle" size={onSpike ? 1 : 1.5} c={ink.adapted} />);
-          }
-          lines.forEach((s2, i) => out.push(<T key={`${key}l${i}`} x={128} y={y + gap + 13 * i} a="start" c={ink.adapted}>{s2}</T>));
-        };
-        branch(46, 'field: low gain', ['0.5–500 Hz', '2,500 per s', 'wide span'], f, 16, 9, 'a');
-        out.push(<L key="sz" plain c={ink.axis} sw={1} dash="2 3" p={[[128, 160], [232, 160]]} />);
-        branch(160, 'spikes: high gain', ['0.3–10 kHz', '30,000 per s', 'fine step'], t => sp(t) * 3, 8, 14, 's', 34);
-        return out;
-      }}
-    </Canvas>
-    <p className="nsp-caption-note">Schematic; bands and rates from the probe datasheet [source]. The field branch is drawn at low gain with few samples; the spike branch at high gain, so the spikes fill it, with many samples (only every few drawn between spikes, every one on them). Each branch’s span is set by its own gain.</p>
-  </Figure>;
-}
-
 /** Decimation two ways: keep every twelfth sample, or filter first and then keep. */
 export function DecimateFigure() {
   return <Figure id="decimate">
@@ -358,19 +328,22 @@ export function DecimateFigure() {
 export function MuxFigure() {
   const per = results.fold.intan.per_channel_s * 1e6, n = results.fold.intan.channels;
   return <Figure id="mux">
-    <Canvas max={236} height={192} label={`One converter for many channels, schematic. The channels enter a switch, the multiplexer, which connects one at a time to a single converter converting up to 1.05 million values a second, enough for ${n} channels at 30,000 samples per second each. So neighbouring channels are read ${per.toFixed(3)} microseconds apart, and each channel once every 33.3 microseconds.`}>
+    <Canvas max={236} height={192} label={`One converter for many channels, schematic. The channels enter a switch, the multiplexer, drawn as a selector switch whose blade rests on channel 2, which connects one at a time to a single converter, drawn as the converter symbol (a box split by a diagonal, a sine wave in, a staircase out), converting up to 1.05 million values a second, enough for ${n} channels at 30,000 samples per second each. So neighbouring channels are read ${per.toFixed(3)} microseconds apart, and each channel once every 33.3 microseconds.`}>
       {E => {
         const out = [], ys = [14, 30, 46, 62];
         ys.forEach((y, i) => {
           out.push(<T key={`c${i}`} x={4} y={y + 4} a="start" c={ink.shared}>{i < 3 ? `ch ${i + 1}` : '…'}</T>);
-          out.push(<L key={`w${i}`} plain c={ink.line} sw={1.2} p={[[40, y], [86, y]]} />);
-          out.push(<C key={`p${i}`} x={88} y={y} r={1.8} c={ink.line} fill={ink.fill} sw={1.2} />);
+          out.push(<L key={`w${i}`} plain c={ink.line} sw={1.2} p={[[40, y], [86.7, y]]} />);
         });
-        out.push(<L key="arm" plain c={ink.adapted} sw={2} p={[[112, 38], [90, 31]]} />);
-        out.push(<T key="ml" x={98} y={86} c={ink.adapted}>switch</T>);
-        out.push(<L key="w" plain c={ink.line} sw={1.3} p={[[112, 38], [136, 38]]} />);
-        out.push(<L key="adc" plain close c={ink.adapted} sw={1.6} fill={ink.fill} p={[[136, 24], [176, 24], [176, 52], [136, 52]]} />);
-        out.push(<T key="al" x={156} y={42} c={ink.adapted}>ADC</T>);
+        // the multiplexer: a selector switch whose blade rests on channel 2, then the converter symbol
+        const sw = { x: 88, y: 38 }, throws = ys.map(y => y - 38);
+        out.push(<Units key="sym">
+          <SelectorSwitch at={sw} len={24} throws={throws} selected={1} stroke={ink.line} blade={ink.adapted} fill={ink.fill} />
+          <path d="M112 38H136" stroke={ink.line} fill="none" {...line(1.3)} />
+          <ADC at={{ x: 136, y: 38 }} w={40} h={28} bus busLength={14} stroke={ink.adapted} fill={ink.fill} glyph={ink.neutral} />
+        </Units>);
+        out.push(<T key="ml" x={100} y={86} c={ink.adapted}>switch</T>);
+        out.push(<T key="al" x={156} y={18} c={ink.adapted}>ADC</T>);
         out.push(<T key="ar" x={234} y={70} a="end" c={ink.adapted}>1.05 million / s</T>);
         const top = 108, x0 = 40, dx = 22;
         out.push(<T key="tt" x={4} y={top - 8} a="start" c={ink.text} b>when each channel is read</T>);

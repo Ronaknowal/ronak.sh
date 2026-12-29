@@ -17,6 +17,20 @@ a long exposure
 the hand is a grey disc:
 no false motion is left
 
+The recording set-up, drawn as the objects, schematic and not to scale. At the bottom, a slab of cortex cut at right angles to its surface. A silicon probe stands in it, a flat shank with a row of recording sites near its tip; one nearby pyramidal cell, drawn in amber, lies beside the sites, and fainter distant cells lie further off. From the top of the shank a flexible cable runs up to the headstage, a small circuit board carrying the amplifier chip, which amplifies, filters, samples and rounds each channel. A cable runs from the headstage to a computer, which stores the numbers.
+headstage: a board with
+the amplifier chip
+computer
+stores integers
+cable
+probe: recording sites
+near its tip
+nearby cell:
+a spike of tens
+to hundreds of µV
+distant cells:
+the hash
+
 The recording path from top to bottom, with the signal sketched as it leaves each stage. Tissue and electrode: a spike, a voltage in microvolts defined at every instant. Amplifier: the same spike made larger, with the amplifier's own noise on it. Low-pass filter before the converter, here with its corner at a quarter of the rate, 7.5 kilohertz: the fastest wiggles are gone, and what lay above the corner is lost. Sample clock at 30,000 samples per second: one value every 33.3 microseconds; any component above half the rate would fold. Rounding to steps of 0.195 microvolts in a span of 12.78 millivolts: detail below a step and everything beyond the span is lost. Numbers: one integer per sample, nothing between them.
 tissue and electrode
 a voltage in microvolts,
@@ -46,6 +60,22 @@ A tone at 31 kHz sampled 30 thousand times a second, over twelve sample interval
 60
 kHz
 
+Inside the amplifier chip, schematic. Top: the chip with its lid cut away, showing the silicon die with an array of 32 amplifier channels and one shared converter; one channel is marked. Middle: that channel as a circuit. The electrode's voltage and the reference's enter an amplifier, which amplifies their difference. Its output passes a third-order low-pass filter, drawn as a resistor and capacitor followed by a second-order active stage: this is the filter before the converter. Bottom: a switch, the multiplexer, connects this channel or one of the other channels in turn to a sample-and-hold, a switch closed briefly by the clock and a capacitor that holds the value, and the converter turns the held value into a 16-bit integer. Neighbouring channels are visited 0.952 microseconds apart.
+the chip, lid cut away:
+32 amplifier channels
+and one converter;
+one channel, below
+electrode
+amplifier
+ref.
+third-order low-pass
+switch
+others
+clock
+hold
+converter
+integers
+
 Top: where a component is seen, against its true frequency, at 30,000 samples per second: a zigzag between 0 and 15 kHz that turns at every multiple of 15 kHz. A tone at 31 kHz is seen at 1 kHz, inside the spike band. Bottom: the gain of a third-order low-pass filter with its corner at 7.5 kHz (a quarter of the rate) and at 12 kHz (0.4 of the rate). At the frequencies that fold onto the corner, 22.5 and 18 kHz, the gains are 0.037 and 0.284.
 seen at (kHz), sampled 30,000 per s
 15
@@ -64,6 +94,17 @@ trough
 
 A spike with trough-to-peak 0.33 ms, filtered with the corner at a quarter of the rate and sampled 10 thousand times a second. The filter keeps 0.902 of the trough; the worst sampling phase shows 0.903 of the filtered trough; interpolation shows 1.000.
 1.8 ms shown
+
+What one simulated world stands for, schematic. A fine electrode stands in cortex. Within a dashed circle round its tip lie the nearby cells: pyramidal cells, drawn in amber, whose spikes are wider, and fast-spiking basket cells, drawn pale, whose spikes are narrower. Further out, faint distant cells add up to the hash. Below, the three kinds of voltage the world contains: a wider spike (width 0.6, trough-to-peak 0.57 ms), a narrower spike (width 0.25, trough-to-peak 0.23 ms), and a slow artifact of a few millivolts from movement.
+electrode
+nearby: 32 cells
+distant cells: the hash
+pyramidal:
+wider
+basket:
+narrower
+movement:
+1–4 mV
 
 Change in the share of spikes found, against the 30,000 per second reference, for rates of 10, 12, 15 and 20 thousand per second, with the filter's corner at a quarter of the rate, a common band of 300 to 4500 Hz and the reference's threshold. Each mark is the mean over ten worlds, with its 95 % interval; the vertical axis is the change in the share found. Cells in the module's range lose on average 0.011 at 10,000 per second; cells narrower than 0.25 ms lose 0.178.
 change in share of spikes found
@@ -123,16 +164,20 @@ other end
 clipped: lost
 dotted: what the voltage did
 
-One channel split into two bands, schematic. The voltage at the electrode holds a slow field potential, which can be a millivolt, with spikes of tens to hundreds of microvolts on it. The field branch keeps 0.5 to 500 hertz, samples it 2,500 times a second and uses a low gain, so that a millivolt fits its span. The spike branch keeps 0.3 to 10 kilohertz, samples it 30,000 times a second and uses a higher gain, so that the small spikes fill its span with a fine step. These are the bands and rates of the probe datasheet the page quotes.
-at the electrode
+One probe site split into two bands, schematic. Left, the tip of a probe shank with its checkerboard of recording sites, one marked, and the base of the probe, which carries the chip. The site's voltage holds a slow field potential, which can be a millivolt, with spikes of tens to hundreds of microvolts on it. On the base it splits into two branches, each with its own amplifier and its own 10-bit converter. The field branch keeps 0.5 to 500 hertz, uses a low gain so that a millivolt fits its span, and samples 2,500 times a second. The spike branch keeps 0.3 to 10 kilohertz, uses a high gain so that the small spikes fill its span with a fine step, and samples 30,000 times a second. These are the bands and rates of the probe datasheet the page quotes.
+at the site
+probe
+base: chip
+one site
 field: low gain
 0.5–500 Hz
-2,500 per s
-wide span
+2,500 per s, wide span
 spikes: high gain
 0.3–10 kHz
-30,000 per s
-fine step
+30,000 per s, fine step
+triangles:
+amplifier,
+10-bit ADC
 
 Decimation from 30,000 to 2,500 samples per second, sketched as spectra from 0 to 15 kilohertz. Top: keeping every twelfth sample. The new rate holds only 0 to 1,250 hertz, so everything between 1,250 and 15,000 hertz, the spikes and the hash, folds down into it, on top of the field band. Bottom: a low-pass filter first removes what lies above 1,250 hertz, and only then is every twelfth sample kept; what lands in 0 to 1,250 hertz is what was already there.
 every twelfth sample
@@ -143,7 +188,7 @@ kept: 0–1,250 Hz
 15 kHz
 amber: the field band
 
-One converter for many channels, schematic. The channels enter a switch, the multiplexer, which connects one at a time to a single converter converting up to 1.05 million values a second, enough for 35 channels at 30,000 samples per second each. So neighbouring channels are read 0.952 microseconds apart, and each channel once every 33.3 microseconds.
+One converter for many channels, schematic. The channels enter a switch, the multiplexer, drawn as a selector switch whose blade rests on channel 2, which connects one at a time to a single converter, drawn as the converter symbol (a box split by a diagonal, a sine wave in, a staircase out), converting up to 1.05 million values a second, enough for 35 channels at 30,000 samples per second each. So neighbouring channels are read 0.952 microseconds apart, and each channel once every 33.3 microseconds.
 ch 1
 ch 2
 ch 3

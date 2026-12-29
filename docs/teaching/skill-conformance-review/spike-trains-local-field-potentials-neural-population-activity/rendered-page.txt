@@ -1,6 +1,6 @@
 You have the spike times of one cell on 20 repeats of a stimulus, and a slow trace from the same electrode. A colleague’s figure shows the cell’s “firing rate” as a smooth curve with two bumps, and its caption says the slow trace “reflects local activity”. How much of that curve is the cell, and how much is the width somebody chose for it? And what does the slow trace actually add up?
 
-Every number on this page carries a mark. [source] is a number read in a document, with the kind of document. [choice] is a number we picked. [ours] is our own arithmetic or simulation. We recorded nothing ourselves, and nothing here is a claim about a patient or a device.
+Every number on this page carries a mark. [source] is a number read in a document, named where it is used and linked to its entry in the technical references at the end. [choice] is a number we picked. [ours] is our own arithmetic or simulation. We recorded nothing ourselves, and nothing here is a claim about a patient or a device.
 
 The short answer, which the page earns section by section. A spike train is a list of times; a rate is an estimate made from it, and the estimate has a width that somebody chose. Too narrow and the curve shows bumps that are chance; too wide and it flattens bumps that are real. The width can be chosen from the spikes themselves, and how depends on an assumption. The published bin-size method assumes the train is Poisson, which is a statement about pairs of spikes within one trial; using only pairs of spikes from different trials needs no such assumption. In our simulation the two choices agreed on Poisson trains, on trains with a dead time and on trains whose overall rate changes from trial to trial. On regular trains the Poisson-based choice smoothed too much (with 5 trials its error was 1.68 times the best possible, against 1.07 for the cross-trial choice), and on bursty trains too little (1.54 against 1.17). We had expected the two to agree with 80 trials, as the published authors argue; they did not (1.16 against 1.00 on regular trains) [ours].
 
@@ -18,7 +18,7 @@ spike current: brief, large only near the tip
 synaptic input and its slow current loop
 a contribution from far away
 
-Two kinds of current flow past the tip. The cell marked fires, 30 µm away, makes a brief, strong current at its body, about a millisecond long (amber); only cells close to the tip make it large there, which is why the electrode hears a few cells’ spikes and not thousands (Neurons, Synapses & Neural Signaling works out how close). The input axon (blue) ends on dendrites at synapses, the filled dots. At each one, current flows in and leaves the cell further along, out: a loop that lasts milliseconds, even in the cell marked silent, which does not fire at all. The dashed line from the far group stands for such loops from aligned cells some distance away. These slow loops, from many cells at once, add up to the second signal on the same wire; the label at the bottom gives how far it reaches in published estimates, “from a few hundred micrometers to several millimeters” [source: Łęski and colleagues 2013, quoting experimental estimates in cortex]. Section 7 comes back to it. First, the spikes.
+Two kinds of current flow past the tip. The cell marked fires, 30 µm away, makes a brief, strong current at its body, about a millisecond long (amber); only cells close to the tip make it large there, which is why the electrode hears a few cells’ spikes and not thousands. How close was measured in rat hippocampus by recording the same cells from inside and from outside at once: spikes larger than 60 µV came from cells within about 50 µm of the tip, and beyond about 140 µm no spike could be told from noise, a cylinder that holds about 1,100 neurons, of which about 120 to 140 lie within 50 µm [source: Henze et al. 2000] (Neurons, Synapses & Neural Signaling builds on the same numbers). The input axon (blue) ends on dendrites at synapses, the filled dots. At each one, current flows in and leaves the cell further along, out: a loop that lasts milliseconds, even in the cell marked silent, which does not fire at all. The dashed line from the far group stands for such loops from aligned cells some distance away. These slow loops, from many cells at once, add up to the second signal on the same wire; the label at the bottom gives how far it reaches in published estimates, “from a few hundred micrometers to several millimeters” [source: Łęski and colleagues 2013, quoting experimental estimates in cortex]. Section 7 comes back to it. First, the spikes.
 
 Read the strips from the top. Strip 1 is the one wide-band voltage the electrode writes. Strip 2 is the same voltage filtered to the spike band; a detector marks each place where it crosses the dashed threshold (the detector of Neurons, Synapses & Neural Signaling: 6 times the median absolute deviation scaled to a standard deviation). Strip 3 keeps of each detection only its time. Strip 4 counts the times in bins of width Δt, here 20 ms, giving a count K per bin. Strip 5 is the field band of the same electrode, a separate signal. How fast to sample each band is in Sampling, Aliasing and Quantization in Neural Recordings.
 
@@ -131,7 +131,7 @@ The lab’s “best width” reads the true rate, which no experimenter has; it 
 
 The simplest model of a spike train has no memory: in every short moment (an instant, written dt here as in Stochastic Processes; not a simulation step) a spike comes with probability Rdt, whatever happened before. That is the Poisson process of Stochastic Processes (Markov Chains, Brownian Motion, Poisson), which also shows how a changing rate is handled by stretching time (operational time); we use exactly that to simulate. Two of its properties are the yardsticks of this section. The count in a window is Poisson-distributed, so its variance equals its mean (Probability Distributions & Bayes’ Theorem); and the intervals between successive spikes, the ISIs, are exponential, so their standard deviation equals their mean. The first row of the next drawing is such a train.
 
-That gives two numbers to measure on any train. The Fano factor of the count in windows of width Δt, FF(Δt), is its variance over repeats divided by its mean; “for a Poisson process, the Fano factor is exactly one” [source: Gerstner and colleagues, section 7.2]. The coefficient of variation of the ISIs, CV, is their standard deviation divided by their mean, 1 for Poisson [source: same, section 7.3]. The same textbook warns against the opposite inference: “once we have measured a PSTH, we can always find an inhomogeneous Poisson process which reproduces the PSTH”, but that “does not imply that neuronal firing is Poisson-like” [source: same, section 7.2]. A rate curve says nothing about the train’s memory. Real cells have one.
+That gives two numbers to measure on any train. The Fano factor of the count in windows of width Δt, FF(Δt), is its variance over repeats divided by its mean; “for a Poisson process, the Fano factor is exactly one” [source: Gerstner and colleagues, section 7.2]. The coefficient of variation of the ISIs, CV, is their standard deviation divided by their mean, 1 for Poisson [source: Gerstner and colleagues, section 7.3]. The same textbook warns against the opposite inference: “once we have measured a PSTH, we can always find an inhomogeneous Poisson process which reproduces the PSTH”, but that “does not imply that neuronal firing is Poisson-like” [source: Gerstner and colleagues, section 7.2]. A rate curve says nothing about the train’s memory. Real cells have one.
 
 5. Four ways a train is not Poisson
 
@@ -185,77 +185,12 @@ Read it from the left. In a short window every train sits near 1: at most one sp
  [ours, derived from the renewal central limit]: the regular train falls towards its dotted limit, CV² = 0.25, and the bursty one climbs towards its limit, 2. The trial gain is the odd one out: flat until windows of about 100 ms, then rising, because the gain lasts the whole second. So the Fano factor without its window means little.
 
 Five kinds of train at 20 Hz, one recording of 4,000 s each: exact values from the formulas above and simulated values [ours]
-
-kind
-Poisson
-CV exact
-1.000
-CV simulated
-1.001
-LV exact
-1.000
-LV simulated
-1.000
-FF, Δt = 10 ms
-1.00
-FF, Δt = 1 s
-0.97
-kind
-dead time 2 ms
-CV exact
-0.960
-CV simulated
-0.961
-LV exact
-—
-LV simulated
-0.870
-FF, Δt = 10 ms
-0.93
-FF, Δt = 1 s
-0.95
-kind
-regular (shape 4)
-CV exact
-0.500
-CV simulated
-0.499
-LV exact
-0.333
-LV simulated
-0.332
-FF, Δt = 10 ms
-0.80
-FF, Δt = 1 s
-0.26
-kind
-bursty (shape 0.5)
-CV exact
-1.414
-CV simulated
-1.409
-LV exact
-1.500
-LV simulated
-1.490
-FF, Δt = 10 ms
-1.38
-FF, Δt = 1 s
-2.02
-kind
-gain per trial (CV 0.3)
-CV exact
-—
-CV simulated
-1.095
-LV exact
-1.000
-LV simulated
-1.002
-FF, Δt = 10 ms
-1.02
-FF, Δt = 1 s
-2.86
+kind	CV exact	CV simulated	LV exact	LV simulated	FF, Δt = 10 ms	FF, Δt = 1 s
+Poisson	1.000	1.001	1.000	1.000	1.00	0.97
+dead time 2 ms	0.960	0.961	—	0.870	0.93	0.95
+regular (shape 4)	0.500	0.499	0.333	0.332	0.80	0.26
+bursty (shape 0.5)	1.414	1.409	1.500	1.490	1.38	2.02
+gain per trial (CV 0.3)	—	1.095	1.000	1.002	1.02	2.86
 
 The local variation LV in that table compares each interval only with the next one, LV=
 n−1
@@ -334,7 +269,7 @@ tr
 
 Δt)
 2
-, and choose the width that makes it smallest [source: Shimazaki and Shinomoto 2006, their Table 1]. The derivation uses the Poisson property at one point: “Due to the assumed Poisson nature of the point process, the number of spikes k counted in each bin obeys a Poisson distribution: the variance of k is equal to the mean” [source: same, section 2.1]. What does that assumption amount to? It is easiest to see for the kernel, written as a sum over pairs of spikes.
+, and choose the width that makes it smallest [source: Shimazaki and Shinomoto 2006, their Table 1]. The derivation uses the Poisson property at one point: “Due to the assumed Poisson nature of the point process, the number of spikes k counted in each bin obeys a Poisson distribution: the variance of k is equal to the mean” [source: Shimazaki and Shinomoto 2006, section 2.1]. What does that assumption amount to? It is easiest to see for the kernel, written as a sum over pairs of spikes.
 
 a pair inside one trial: the Poisson-based cost counts it
 a pair from two trials: both costs count it
@@ -428,7 +363,7 @@ where the sum runs over ordered pairs: the spike s
 ′
  inside the scored window, s anywhere, in another trial; a pair with both spikes in the window is counted twice, once in each order. It estimates the error minus ∫R
 2
- without bias for any kind of train, as long as the trials are independent and alike. It is our derivation, following least-squares cross-validation with the trial as the held-out unit. The Poisson-based cost for a kernel, which we wrote from the same logic as the published bin method [ours], keeps the amber pairs too, every ordered pair except a spike with itself, and divides by N
+ without bias for any kind of train, as long as the trials are independent and alike. It is our derivation, following least-squares cross-validation with the trial as the held-out unit. The Poisson-based cost for a kernel, which we first wrote from the same logic as the published bin method, is the kernel cost that Shimazaki and Shinomoto themselves published, their equation 10, derived under the same Poisson assumption [source: Shimazaki and Shinomoto 2010, equation 10]. It keeps the amber pairs too, every ordered pair except a spike with itself, and divides by N
 tr
 2
 	​
@@ -489,79 +424,16 @@ We checked the printed formulas, not only the program: on one set of five regula
  should equal the mean error.
 
 Mean error against mean cost + ∫R², 5 trials, 400 data sets of worlds 1801–1810, Hz² s, ± standard error [ours]
-
-train and kernel width
-regular (shape 4), σ = 10 ms
-mean error
-55.2 ± 0.6
-Poisson-based cost + ∫R²
-192.7 ± 2.6
-cross-trial cost + ∫R²
-60.8 ± 2.7
-train and kernel width
-regular (shape 4), σ = 20 ms
-mean error
-24.1 ± 0.4
-Poisson-based cost + ∫R²
-119.8 ± 2.3
-cross-trial cost + ∫R²
-29.4 ± 2.5
-train and kernel width
-regular (shape 4), σ = 40 ms
-mean error
-24.1 ± 0.5
-Poisson-based cost + ∫R²
-82.5 ± 2.2
-cross-trial cost + ∫R²
-29.1 ± 2.3
-train and kernel width
-bursty (shape 0.5), σ = 10 ms
-mean error
-178.9 ± 3.1
-Poisson-based cost + ∫R²
-10.2 ± 8.5
-cross-trial cost + ∫R²
-178.0 ± 7.6
-train and kernel width
-bursty (shape 0.5), σ = 20 ms
-mean error
-100.6 ± 2.1
-Poisson-based cost + ∫R²
-−3.0 ± 8.2
-cross-trial cost + ∫R²
-99.7 ± 7.7
-train and kernel width
-bursty (shape 0.5), σ = 40 ms
-mean error
-68.0 ± 1.6
-Poisson-based cost + ∫R²
-6.5 ± 7.6
-cross-trial cost + ∫R²
-66.7 ± 7.4
-train and kernel width
-Poisson, σ = 10 ms
-mean error
-112.5 ± 1.6
-Poisson-based cost + ∫R²
-114.2 ± 5.0
-cross-trial cost + ∫R²
-116.4 ± 5.2
-train and kernel width
-Poisson, σ = 20 ms
-mean error
-60.8 ± 1.1
-Poisson-based cost + ∫R²
-61.7 ± 5.0
-cross-trial cost + ∫R²
-63.0 ± 5.1
-train and kernel width
-Poisson, σ = 40 ms
-mean error
-44.9 ± 0.9
-Poisson-based cost + ∫R²
-45.8 ± 4.7
-cross-trial cost + ∫R²
-46.9 ± 4.8
+train and kernel width	mean error	Poisson-based cost + ∫R²	cross-trial cost + ∫R²
+regular (shape 4), σ = 10 ms	55.2 ± 0.6	192.7 ± 2.6	60.8 ± 2.7
+regular (shape 4), σ = 20 ms	24.1 ± 0.4	119.8 ± 2.3	29.4 ± 2.5
+regular (shape 4), σ = 40 ms	24.1 ± 0.5	82.5 ± 2.2	29.1 ± 2.3
+bursty (shape 0.5), σ = 10 ms	178.9 ± 3.1	10.2 ± 8.5	178.0 ± 7.6
+bursty (shape 0.5), σ = 20 ms	100.6 ± 2.1	−3.0 ± 8.2	99.7 ± 7.7
+bursty (shape 0.5), σ = 40 ms	68.0 ± 1.6	6.5 ± 7.6	66.7 ± 7.4
+Poisson, σ = 10 ms	112.5 ± 1.6	114.2 ± 5.0	116.4 ± 5.2
+Poisson, σ = 20 ms	60.8 ± 1.1	61.7 ± 5.0	63.0 ± 5.1
+Poisson, σ = 40 ms	44.9 ± 0.9	45.8 ± 4.7	46.9 ± 4.8
 
 On Poisson trains both costs track the error. On regular trains the Poisson-based cost overstates the error of narrow kernels several times over, and on bursty trains it understates it, close to nothing; the cross-trial cost stays within about two standard errors of the error everywhere. In the three regular rows it sits above the error by about two standard errors each time, all on the same side; we did not find why, so read it as close to unbiased here, not as proven so. Does a biased cost choose a bad width? Here is the experiment.
 
@@ -570,55 +442,15 @@ The experiment
 Read the drawing from the top. Two worlds, 1 and 2, are used only to fit the hand widths below. Ten final worlds, numbered 1801 to 1810, are scored once; each has its own rate curve, a baseline of 5 to 10 Hz with a fast bump of 30 to 60 Hz at 150 to 350 ms and a slower one after it [choice]. Inside each world, every cell of the grid, one kind of train at 5, 20 or 80 trials, holds 40 data sets. Each data set is simulated from −0.5 to 1.7 s and scored on the shaded window, 0 to 1.2 s, so that a kernel near the edges sees spikes on both sides. Each way of choosing picks one width from the same list (kernels of 2 to 400 ms; bars of every width that divides 1.2 s, from 5 to 1,200 ms). The score is the error at the chosen width divided by the error at the best width in the list, which reads the true rate: 1 is perfect. Before any final world was opened we wrote down eight lines that would count as success, listed below with their thresholds; failures are printed as failures. “Difference” means the Poisson-based cost’s score minus the cross-trial cost’s, so a positive difference means the Poisson-based choice did worse.
 
 The eight lines, fixed before the final worlds were run; each is judged in the section named [ours]
-
-line
-1
-what it asked
-regular trains, kernels, 5 and 20 trials: the difference’s 95% interval lies above 0, and the Poisson-based pick is wider than the best width
-judged in
-section 6
-line
-2
-what it asked
-bursty trains, kernels, 5 and 20 trials: the difference’s interval lies above 0, and the Poisson-based pick is narrower than the best width
-judged in
-section 6
-line
-3
-what it asked
-Poisson and dead-time trains, kernels, 5, 20 and 80 trials: the mean difference within ±0.05 and its interval inside ±0.08
-judged in
-section 6
-line
-4
-what it asked
-every kind, kernels, 80 trials: the mean difference within ±0.05
-judged in
-section 6
-line
-5
-what it asked
-the fixed 20 ms kernel at 80 trials: at least 1.25 times the best error for every kind
-judged in
-section 6
-line
-6
-what it asked
-the flat line: at least 1.5 times the best error for every kind and trial count (bars)
-judged in
-section 6
-line
-7
-what it asked
-bursty trains, bars, 20 trials: the difference’s interval lies above 0
-judged in
-section 6
-line
-8
-what it asked
-the field model: in scenario B the field rises by at least 50 % while the output rate stays within ±10 %; in scenario C the rate rises by at least 30 % while the field stays within ±5 %
-judged in
-section 7
+line	what it asked	judged in
+1	regular trains, kernels, 5 and 20 trials: the difference’s 95% interval lies above 0, and the Poisson-based pick is wider than the best width	section 6
+2	bursty trains, kernels, 5 and 20 trials: the difference’s interval lies above 0, and the Poisson-based pick is narrower than the best width	section 6
+3	Poisson and dead-time trains, kernels, 5, 20 and 80 trials: the mean difference within ±0.05 and its interval inside ±0.08	section 6
+4	every kind, kernels, 80 trials: the mean difference within ±0.05	section 6
+5	the fixed 20 ms kernel at 80 trials: at least 1.25 times the best error for every kind	section 6
+6	the flat line: at least 1.5 times the best error for every kind and trial count (bars)	section 6
+7	bursty trains, bars, 20 trials: the difference’s interval lies above 0	section 6
+8	the field model: in scenario B the field rises by at least 50 % while the output rate stays within ±10 %; in scenario C the rate rises by at least 30 % while the field stays within ±5 %	section 7
 
 The rivals: the flat line (one bar for the whole window); the fixed hand width (20 ms Gaussian, 50 ms bars, round numbers); the tuned hand width (one width for everything, fitted on worlds 1 and 2: 20 ms for kernels, 80 ms for bars); and the scaled hand width, c×(N
 tr
@@ -629,217 +461,22 @@ tr
  with c and e fitted on the same two worlds (20 ms and 0.15 for kernels, so 24.6, 20.0 and 16.2 ms before rounding to the list; for bars the fit gave e = 0, the tuned width again).
 
 Gaussian kernel: median error ÷ best error over 400 data sets; Poisson-based minus cross-trial, median per world with a 95% t interval over 10 worlds; median picks in ms [ours]
-
-train, trials
-Poisson, 5 trials
-Poisson-based cost
-1.10
-cross-trial cost
-1.11
-fixed 20 ms
-1.39
-scaled hand width
-1.07
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-40 / 40 / 40
-train, trials
-Poisson, 20 trials
-Poisson-based cost
-1.03
-cross-trial cost
-1.04
-fixed 20 ms
-1.02
-scaled hand width
-1.02
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-20 / 30 / 20
-train, trials
-Poisson, 80 trials
-Poisson-based cost
-1.01
-cross-trial cost
-1.01
-fixed 20 ms
-1.08
-scaled hand width
-1.00
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-15 / 15 / 15
-train, trials
-dead time 2 ms, 5 trials
-Poisson-based cost
-1.10
-cross-trial cost
-1.12
-fixed 20 ms
-1.35
-scaled hand width
-1.05
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-40 / 40 / 40
-train, trials
-dead time 2 ms, 20 trials
-Poisson-based cost
-1.04
-cross-trial cost
-1.04
-fixed 20 ms
-1.00
-scaled hand width
-1.00
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-30 / 20 / 20
-train, trials
-dead time 2 ms, 80 trials
-Poisson-based cost
-1.01
-cross-trial cost
-1.01
-fixed 20 ms
-1.12
-scaled hand width
-1.00
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-15 / 15 / 15
-train, trials
-regular (shape 4), 5 trials
-Poisson-based cost
-1.68
-cross-trial cost
-1.07
-fixed 20 ms
-1.16
-scaled hand width
-1.00
-Poisson-based − cross-trial
-+0.555 [+0.439, +0.671]
-picks in ms: Poisson-based / cross-trial / best
-60 / 30 / 30
-train, trials
-regular (shape 4), 20 trials
-Poisson-based cost
-1.34
-cross-trial cost
-1.00
-fixed 20 ms
-1.00
-scaled hand width
-1.00
-Poisson-based − cross-trial
-+0.272 [+0.161, +0.382]
-picks in ms: Poisson-based / cross-trial / best
-30 / 20 / 20
-train, trials
-regular (shape 4), 80 trials
-Poisson-based cost
-1.16
-cross-trial cost
-1.00
-fixed 20 ms
-1.29
-scaled hand width
-1.00
-Poisson-based − cross-trial
-+0.122 [+0.064, +0.180]
-picks in ms: Poisson-based / cross-trial / best
-20 / 15 / 15
-train, trials
-bursty (shape 0.5), 5 trials
-Poisson-based cost
-1.54
-cross-trial cost
-1.17
-fixed 20 ms
-1.56
-scaled hand width
-1.16
-Poisson-based − cross-trial
-+0.384 [+0.251, +0.518]
-picks in ms: Poisson-based / cross-trial / best
-20 / 60 / 60
-train, trials
-bursty (shape 0.5), 20 trials
-Poisson-based cost
-1.29
-cross-trial cost
-1.07
-fixed 20 ms
-1.07
-scaled hand width
-1.07
-Poisson-based − cross-trial
-+0.244 [+0.149, +0.339]
-picks in ms: Poisson-based / cross-trial / best
-15 / 30 / 30
-train, trials
-bursty (shape 0.5), 80 trials
-Poisson-based cost
-1.18
-cross-trial cost
-1.02
-fixed 20 ms
-1.03
-scaled hand width
-1.02
-Poisson-based − cross-trial
-+0.164 [+0.100, +0.227]
-picks in ms: Poisson-based / cross-trial / best
-10 / 20 / 15
-train, trials
-gain per trial (CV 0.3), 5 trials
-Poisson-based cost
-1.12
-cross-trial cost
-1.12
-fixed 20 ms
-1.37
-scaled hand width
-1.05
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-40 / 40 / 40
-train, trials
-gain per trial (CV 0.3), 20 trials
-Poisson-based cost
-1.05
-cross-trial cost
-1.05
-fixed 20 ms
-1.02
-scaled hand width
-1.02
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-20 / 25 / 20
-train, trials
-gain per trial (CV 0.3), 80 trials
-Poisson-based cost
-1.02
-cross-trial cost
-1.01
-fixed 20 ms
-1.08
-scaled hand width
-1.00
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-picks in ms: Poisson-based / cross-trial / best
-15 / 15 / 15
+train, trials	Poisson-based cost	cross-trial cost	fixed 20 ms	scaled hand width	Poisson-based − cross-trial	picks in ms: Poisson-based / cross-trial / best
+Poisson, 5 trials	1.10	1.11	1.39	1.07	0.000 [0.000, 0.000]	40 / 40 / 40
+Poisson, 20 trials	1.03	1.04	1.02	1.02	0.000 [0.000, 0.000]	20 / 30 / 20
+Poisson, 80 trials	1.01	1.01	1.08	1.00	0.000 [0.000, 0.000]	15 / 15 / 15
+dead time 2 ms, 5 trials	1.10	1.12	1.35	1.05	0.000 [0.000, 0.000]	40 / 40 / 40
+dead time 2 ms, 20 trials	1.04	1.04	1.00	1.00	0.000 [0.000, 0.000]	30 / 20 / 20
+dead time 2 ms, 80 trials	1.01	1.01	1.12	1.00	0.000 [0.000, 0.000]	15 / 15 / 15
+regular (shape 4), 5 trials	1.68	1.07	1.16	1.00	+0.555 [+0.439, +0.671]	60 / 30 / 30
+regular (shape 4), 20 trials	1.34	1.00	1.00	1.00	+0.272 [+0.161, +0.382]	30 / 20 / 20
+regular (shape 4), 80 trials	1.16	1.00	1.29	1.00	+0.122 [+0.064, +0.180]	20 / 15 / 15
+bursty (shape 0.5), 5 trials	1.54	1.17	1.56	1.16	+0.384 [+0.251, +0.518]	20 / 60 / 60
+bursty (shape 0.5), 20 trials	1.29	1.07	1.07	1.07	+0.244 [+0.149, +0.339]	15 / 30 / 30
+bursty (shape 0.5), 80 trials	1.18	1.02	1.03	1.02	+0.164 [+0.100, +0.227]	10 / 20 / 15
+gain per trial (CV 0.3), 5 trials	1.12	1.12	1.37	1.05	0.000 [0.000, 0.000]	40 / 40 / 40
+gain per trial (CV 0.3), 20 trials	1.05	1.05	1.02	1.02	0.000 [0.000, 0.000]	20 / 25 / 20
+gain per trial (CV 0.3), 80 trials	1.02	1.01	1.08	1.00	0.000 [0.000, 0.000]	15 / 15 / 15
 Poisson-based cost
 cross-trial cost
 fixed hand width
@@ -850,217 +487,22 @@ In the drawing each panel is one kind of train; the hollow marks joined by lines
 The simple rivals. The fixed 20 ms kernel was 1.16 to 1.56 times the best at 5 trials and 1.03 to 1.29 at 80; we had written that it would be at least 1.25 at 80 trials for every kind, and line 5 failed: in our worlds the best width at 80 trials, about 15 ms, happens to lie near 20 ms. The flat line was at least 1.85 times the best (line 6 passed). And the scaled hand width was within 0.005 of the better cost in every row of the table (at worst 0.001 above it, bursty (shape 0.5) with 20 trials, before rounding). We noticed this only after the finals; it was not one of the eight lines, so it is an observation, not a tested result. That is not a failure of the costs: the rule was fitted on two worlds drawn the same way as the final ten, so it knows how fast these rates change. A recording whose rate changes on another timescale would need its own fit; we did not test such a change. With no earlier recordings of the same kind, the cross-trial cost is the choice that held on every kind of train here, its median within 0.17 of the best.
 
 Bars: median error ÷ best error over 400 data sets; Poisson-based (the published recipe) minus cross-trial, 95% t interval over 10 worlds [ours]
-
-train, trials
-Poisson, 5 trials
-Poisson-based cost (published recipe)
-1.36
-cross-trial cost
-1.41
-fixed 50 ms
-1.70
-tuned 80 ms
-1.28
-flat line
-2.53
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-Poisson, 20 trials
-Poisson-based cost (published recipe)
-1.25
-cross-trial cost
-1.26
-fixed 50 ms
-1.29
-tuned 80 ms
-1.40
-flat line
-5.44
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-Poisson, 80 trials
-Poisson-based cost (published recipe)
-1.16
-cross-trial cost
-1.17
-fixed 50 ms
-1.44
-tuned 80 ms
-2.02
-flat line
-11.52
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-dead time 2 ms, 5 trials
-Poisson-based cost (published recipe)
-1.31
-cross-trial cost
-1.36
-fixed 50 ms
-1.62
-tuned 80 ms
-1.24
-flat line
-2.61
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-dead time 2 ms, 20 trials
-Poisson-based cost (published recipe)
-1.18
-cross-trial cost
-1.22
-fixed 50 ms
-1.29
-tuned 80 ms
-1.39
-flat line
-5.86
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-dead time 2 ms, 80 trials
-Poisson-based cost (published recipe)
-1.14
-cross-trial cost
-1.15
-fixed 50 ms
-1.49
-tuned 80 ms
-2.11
-flat line
-12.31
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-regular (shape 4), 5 trials
-Poisson-based cost (published recipe)
-1.50
-cross-trial cost
-1.33
-fixed 50 ms
-1.52
-tuned 80 ms
-1.23
-flat line
-4.43
-Poisson-based − cross-trial
-+0.124 [−0.047, +0.295]
-train, trials
-regular (shape 4), 20 trials
-Poisson-based cost (published recipe)
-1.27
-cross-trial cost
-1.27
-fixed 50 ms
-1.32
-tuned 80 ms
-1.67
-flat line
-8.39
-Poisson-based − cross-trial
-+0.004 [−0.005, +0.013]
-train, trials
-regular (shape 4), 80 trials
-Poisson-based cost (published recipe)
-1.15
-cross-trial cost
-1.14
-fixed 50 ms
-1.71
-tuned 80 ms
-2.55
-flat line
-16.03
-Poisson-based − cross-trial
-+0.002 [−0.002, +0.006]
-train, trials
-bursty (shape 0.5), 5 trials
-Poisson-based cost (published recipe)
-1.61
-cross-trial cost
-1.43
-fixed 50 ms
-1.83
-tuned 80 ms
-1.37
-flat line
-1.85
-Poisson-based − cross-trial
-+0.041 [−0.010, +0.093]
-train, trials
-bursty (shape 0.5), 20 trials
-Poisson-based cost (published recipe)
-1.48
-cross-trial cost
-1.21
-fixed 50 ms
-1.31
-tuned 80 ms
-1.25
-flat line
-4.06
-Poisson-based − cross-trial
-+0.050 [−0.014, +0.115]
-train, trials
-bursty (shape 0.5), 80 trials
-Poisson-based cost (published recipe)
-1.29
-cross-trial cost
-1.14
-fixed 50 ms
-1.34
-tuned 80 ms
-1.75
-flat line
-9.08
-Poisson-based − cross-trial
-+0.004 [−0.002, +0.009]
-train, trials
-gain per trial (CV 0.3), 5 trials
-Poisson-based cost (published recipe)
-1.35
-cross-trial cost
-1.40
-fixed 50 ms
-1.61
-tuned 80 ms
-1.30
-flat line
-2.39
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-gain per trial (CV 0.3), 20 trials
-Poisson-based cost (published recipe)
-1.20
-cross-trial cost
-1.19
-fixed 50 ms
-1.27
-tuned 80 ms
-1.33
-flat line
-5.08
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
-train, trials
-gain per trial (CV 0.3), 80 trials
-Poisson-based cost (published recipe)
-1.16
-cross-trial cost
-1.16
-fixed 50 ms
-1.44
-tuned 80 ms
-2.03
-flat line
-11.14
-Poisson-based − cross-trial
-0.000 [0.000, 0.000]
+train, trials	Poisson-based cost (published recipe)	cross-trial cost	fixed 50 ms	tuned 80 ms	flat line	Poisson-based − cross-trial
+Poisson, 5 trials	1.36	1.41	1.70	1.28	2.53	0.000 [0.000, 0.000]
+Poisson, 20 trials	1.25	1.26	1.29	1.40	5.44	0.000 [0.000, 0.000]
+Poisson, 80 trials	1.16	1.17	1.44	2.02	11.52	0.000 [0.000, 0.000]
+dead time 2 ms, 5 trials	1.31	1.36	1.62	1.24	2.61	0.000 [0.000, 0.000]
+dead time 2 ms, 20 trials	1.18	1.22	1.29	1.39	5.86	0.000 [0.000, 0.000]
+dead time 2 ms, 80 trials	1.14	1.15	1.49	2.11	12.31	0.000 [0.000, 0.000]
+regular (shape 4), 5 trials	1.50	1.33	1.52	1.23	4.43	+0.124 [−0.047, +0.295]
+regular (shape 4), 20 trials	1.27	1.27	1.32	1.67	8.39	+0.004 [−0.005, +0.013]
+regular (shape 4), 80 trials	1.15	1.14	1.71	2.55	16.03	+0.002 [−0.002, +0.006]
+bursty (shape 0.5), 5 trials	1.61	1.43	1.83	1.37	1.85	+0.041 [−0.010, +0.093]
+bursty (shape 0.5), 20 trials	1.48	1.21	1.31	1.25	4.06	+0.050 [−0.014, +0.115]
+bursty (shape 0.5), 80 trials	1.29	1.14	1.34	1.75	9.08	+0.004 [−0.002, +0.009]
+gain per trial (CV 0.3), 5 trials	1.35	1.40	1.61	1.30	2.39	0.000 [0.000, 0.000]
+gain per trial (CV 0.3), 20 trials	1.20	1.19	1.27	1.33	5.08	0.000 [0.000, 0.000]
+gain per trial (CV 0.3), 80 trials	1.16	1.16	1.44	2.03	11.14	0.000 [0.000, 0.000]
 
 With bars the published recipe went the same way but less clearly: on bursty trains with 20 trials it lost +0.050 [−0.014, +0.115], and line 7 failed because the interval reaches below 0. Every way of choosing did worse with bars than with kernels on the same trains.
 
@@ -1099,46 +541,19 @@ What an engineer does with this: reports every rate with its estimator, its widt
 
 Back to strip 5 of section 1. The local field potential (LFP) is the electrode’s voltage below a few hundred hertz: a widely used data standard describes it as data “low-pass filtered, typically below 300 Hz” [source: PyNWB documentation]. It comes from transmembrane currents of the cells near the electrode [source: Mazzoni and colleagues 2015], and its size depends above all on how those currents are arranged in space: a review stresses that “the main factor defining the amplitude of LFPs is the geometry of the current sources” [source: Herreras 2016].
 
-At the top, four cells stand side by side, as pyramidal cells in cortex do, each with input (the blue dot) on its upper dendrite. The blue arrows show each current loop running down the cell: all point the same way, so they add, and the electrode beside them sees a large field. In the middle, six dendrites radiate from one body with input on each; the loops point in every direction, and seen from a distance they largely cancel. Below, the cart’s pavement sensor is the right picture for one part and wrong for the other: it feels every walker, buyers or not, the nearest the most, for the seconds each is on it, summed and slow, and mostly about the people passing, the input, rather than the sales. But weight only adds; currents can cancel.
+At the top, four cells stand side by side, as pyramidal cells in cortex do, each with input (the blue dot) on its upper dendrite. The blue arrows show each current loop running down the cell: all point the same way, so they add, and the electrode beside them sees a large field. In the middle, the dendrites of a stellate cell radiate from its body, with input on each; the loops point in every direction, and seen from a distance they largely cancel. Below, the cart’s pavement sensor is the right picture for one part and wrong for the other: it feels every walker, buyers or not, the nearest the most, for the seconds each is on it, summed and slow, and mostly about the people passing, the input, rather than the sales. But weight only adds; currents can cancel.
 
-Three consequences follow, each stated by our sources. The field is not local: “LFPs are anything but local”, and in many structures “most of the FP activity actually comes from remote sites” [source: Herreras 2016]. Its reach depends on how correlated the input is: for uncorrelated input it mostly reflects a few hundred micrometres around the contact, and correlated input on one side of the dendrites raises its low-frequency power and its reach [source: Łęski and colleagues 2013, a model study]. And it is not the firing rate: in a model of a cortical network with 4,000 excitatory and 1,000 inhibitory cells, the firing rate explained the simulated field poorly (R² = 0.51), the sum of the magnitudes of the synaptic currents well (0.83), and a weighted sum with the excitatory currents delayed by 6 ms over 90 % [source, model: Mazzoni and colleagues 2015]. That is a property of their model, but it agrees with the mechanism: spikes are brief and local, synaptic currents last milliseconds and come from many cells.
+Three consequences follow, each stated by our sources. The field is not local: “LFPs are anything but local”, and in many structures “most of the FP activity actually comes from remote sites” [source: Herreras 2016]. Its reach depends on how correlated the input is: for uncorrelated input it mostly reflects a few hundred micrometres around the contact, and correlated input on one side of the dendrites raises its low-frequency power and its reach [source: Łęski and colleagues 2013, a model study]. And it is not the firing rate: in a model of a cortical network with 4,000 excitatory and 1,000 inhibitory cells, the firing rate explained the simulated field poorly (R² = 0.51), the sum of the magnitudes of the synaptic currents well (0.83), and a weighted sum with the excitatory currents delayed by 6 ms over 90 % [source: Mazzoni and colleagues 2015, a model]. That is a property of their model, but it agrees with the mechanism: spikes are brief and local, synaptic currents last milliseconds and come from many cells.
 
 To see what that implies we built a model whose answer is decided by its construction: the field adds up synaptic currents, the cells fire on the difference between excitation and inhibition. Its scenarios show the ideas adding up, not anything about tissue.
 
 Follow the arrows. Excitatory input from afar (top left) and inhibitory input from local cells (top right, dashed) reach the model cells. Each of 200 cells gets 100 excitatory and 40 inhibitory inputs, random spike trains through synaptic currents that decay in 3 and 8 ms, and fires at random with a rate proportional to how far its excitation exceeds its inhibition plus a threshold [choice, all of it]. Two read-outs leave them: on the left Σ|I|, the summed magnitude of every synaptic current, our field; on the right the population rate. Three changes, each for one second in the middle of three:
 
 The field read-outs and the population rate, medians over runs 1801–1810 (change from 0.2–0.8 s to 1.2–1.8 s) [ours, a model built to show the idea]
-
-scenario
-A: excitation doubled
-Σ|I| (field)
-+35 %
-weighted, delayed form
-+24 %
-population rate (Hz)
-4.9 → 48.0 (+882 %)
-correlation of Σ|I| with the rate
-+0.98
-scenario
-B: excitation doubled, inhibition × 1.85
-Σ|I| (field)
-+90 %
-weighted, delayed form
-+88 %
-population rate (Hz)
-5.0 → 4.4 (−12 %)
-correlation of Σ|I| with the rate
-−0.20
-scenario
-C: threshold lowered, input unchanged
-Σ|I| (field)
-0 %
-weighted, delayed form
-0 %
-population rate (Hz)
-4.8 → 7.1 (+49 %)
-correlation of Σ|I| with the rate
-−0.17
+scenario	Σ|I| (field)	weighted, delayed form	population rate (Hz)	correlation of Σ|I| with the rate
+A: excitation doubled	+35 %	+24 %	4.9 → 48.0 (+882 %)	+0.98
+B: excitation doubled, inhibition × 1.85	+90 %	+88 %	5.0 → 4.4 (−12 %)	−0.20
+C: threshold lowered, input unchanged	0 %	0 %	4.8 → 7.1 (+49 %)	−0.17
 Scenario
 A: excitation ×2
 B: excitation and inhibition up
@@ -1153,7 +568,11 @@ Doubling the excitation raised both: the field by +35 %, the rate about tenfold.
 
 8. Population activity: from rasters to a matrix
 
-With many cells recorded at once, the trains are stacked. Cut into bins, they become a table of counts: one row per cell, one column per bin, and, over repeats, one sheet per trial. That table is what later lessons read: Neural Population Coding & Tuning Curves takes one column, the counts K of many cells in one window (and writes the window Δt in seconds where this page uses milliseconds), and Dimensionality Reduction & Manifold Analysis for Neural Data takes the whole matrix.
+With many cells recorded at once, the trains are stacked. Cut into bins, they become a table of counts: one row per cell, one column per bin, and, over repeats, one sheet per trial. That table is what later lessons read: Neural Population Coding & Tuning Curves takes one column, the counts K of many cells in one window (and writes the window Δt in seconds where this page uses milliseconds), and Dimensionality Reduction & Manifold Analysis for Neural Data takes the whole matrix. First, where the rows come from.
+
+Schematic, not to scale: a real shank carries hundreds of sites 20 µm apart and passes many more cells, and a cell is usually seen on several neighbouring sites, which is what spike sorting untangles. The rows are six of the simulated cells drawn in the table below, two of each group [ours].
+
+Follow one cell across the drawing. It sits beside the probe’s shank, closest to one recording site (the dotted line); its spikes, picked out of that site’s voltage as in section 1, become one row of ticks on the right, at the cell’s own height. Six cells at six depths give six rows, and every row shares one time axis because every site is sampled by the same clock. That is all a population recording adds to a single train: many lists of times on one clock. Cutting those rows into bins gives the table.
 
 The top panel is the raster of 40 cells, one row each, sorted into three groups named on the left (we know the groups because we simulated them). The two panels below are the same spikes as tables of counts, brighter for more spikes: one with Δt = 10 ms, 120 columns, and one with Δt = 100 ms, 12 columns. At 10 ms, 10 cells that fire together in brief volleys stand out as thin bright columns; at 100 ms the volleys smear into their bins, and instead a slow rise in another 10 cells, from about 560 ms, becomes easier to see. Neither is the true picture: the bin width decides which pattern the table shows, and a description of a population names it.
 
@@ -1174,55 +593,13 @@ A spike lasts under a millisecond (the band is the range of simulated waveforms 
 The colleague’s two-bump curve is a list of times smoothed with a width. Ask for the width, the estimator and the number of trials. With few trials a bump may be chance; check it on half of the trials. If the width was chosen by a formula that assumes Poisson, check the train: on regular or bursty trains that formula chose widths twice too wide or three times too narrow with 5 trials in our worlds, and was still off with 80. Choosing by pairs of spikes from different trials avoided that on every kind of train we simulated. A one-line rule fitted on earlier recordings of the same kind came within 0.005 of the better of the two costs, but we saw that only after the finals, it was not one of our eight lines, and it is untested on a rate that changes on another timescale. And the slow trace is not the cells’ rate: it adds up synaptic currents of many cells, near and far, so it says more about the input arriving than about the cells firing.
 
 Each way of choosing a width, and where it held in our simulation (Gaussian kernels unless said) [ours]
-
-way of choosing
-flat line (no time structure)
-what it needs
-nothing
-where it held
-nowhere here: every world had structure
-where it did not
-1.85 to 16.03 × the best error (bars)
-way of choosing
-fixed hand width, 20 ms
-what it needs
-a round number
-where it held
-20 and 80 trials in our worlds
-where it did not
-5 trials: 1.16 to 1.56 × the best
-way of choosing
-scaled hand width, fitted on two earlier worlds
-what it needs
-earlier recordings of the same kind
-where it held
-within 0.005 of the better cost for every kind and trial count here (seen after the finals, not one of the eight lines)
-where it did not
-untested on a rate that changes on another timescale
-way of choosing
-Poisson-based cost (published for bars; our kernel form [ours])
-what it needs
-Poisson trains
-where it held
-Poisson, dead time, trial gain
-where it did not
-regular and bursty, at 5, 20 and 80 trials
-way of choosing
-cross-trial cost (our derivation, following least-squares cross-validation)
-what it needs
-independent, alike trials
-where it held
-every kind here, median within 0.17 of the best
-where it did not
-not tested on trials that drift (practice 6)
-way of choosing
-best width, read from the true rate
-what it needs
-the true rate
-where it held
-a limit, not a method
-where it did not
-—
+way of choosing	what it needs	where it held	where it did not
+flat line (no time structure)	nothing	nowhere here: every world had structure	1.85 to 16.03 × the best error (bars)
+fixed hand width, 20 ms	a round number	20 and 80 trials in our worlds	5 trials: 1.16 to 1.56 × the best
+scaled hand width, fitted on two earlier worlds	earlier recordings of the same kind	within 0.005 of the better cost for every kind and trial count here (seen after the finals, not one of the eight lines)	untested on a rate that changes on another timescale
+Poisson-based cost (published for bars; our kernel form [ours])	Poisson trains	Poisson, dead time, trial gain	regular and bursty, at 5, 20 and 80 trials
+cross-trial cost (our derivation, following least-squares cross-validation)	independent, alike trials	every kind here, median within 0.17 of the best	not tested on trials that drift (practice 6)
+best width, read from the true rate	the true rate	a limit, not a method	—
 
 Our eight lines: 4 passed; line 4, line 5, line 7 and line 8 failed, as sections 6 and 7 say. The two that matter most cut against our own expectations: the Poisson assumption still cost something with 80 trials, and the round 20 ms width was not as bad at 80 trials as we had predicted.
 
@@ -1387,17 +764,19 @@ Herreras (2016), Local Field Potentials: Myths and Misunderstandings, Frontiers 
 NWB, training materials. How spike times, units and field potentials are stored together in one file.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except where an entry gives 29 December 2026.
 
 Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, online edition, sections 7.2 and 7.3 (neuronaldynamics.epfl.ch). Read as text: the three definitions of rate and their conditions, the Fano factor of a Poisson process, CV (equation 7.15), and the Poisson train with absolute refractoriness (equation 7.17).
 Shimazaki and Shinomoto (2006), A recipe for optimizing a time-histogram, Advances in Neural Information Processing Systems 19, 1289–1296; the conference version of their 2007 paper in Neural Computation 19, 1503–1527, which we did not open. Read on the page images: the cost (Table 1), the Poisson assumption (equation 12), the pooling argument (section 2) and the divergence of the best bin (abstract).
 Shinomoto and colleagues (2009), Relating neuronal firing patterns to functional differentiation of cerebral cortex, PLoS Computational Biology 5, e1000433. Read as text: LV, regular, random and bursty areas, 1,307 neurons.
 Maimon and Assad (2009), Beyond Poisson: increased spike-time regularity across primate parietal cortex, Neuron 62, 426–440. Abstract only.
 Mazzoni, Lindén, Cuntz, Lansner, Panzeri and Einevoll (2015), Computing the local field potential (LFP) from integrate-and-fire network models, PLoS Computational Biology 11, e1004584. Read as text: proxies and their R², the weight 1.65 and the 6 ms delay, the model network.
-Herreras (2016), see above. Read as text.
+Herreras (2016), Local Field Potentials: Myths and Misunderstandings, Frontiers in Neural Circuits 10:101. Read as text.
 Łęski, Lindén, Tetzlaff, Pettersen and Einevoll (2013), Frequency dependence of signal power and spatial reach of the local field potential, PLoS Computational Biology 9, e1003137. Read as text, introduction and results in part.
 Elephant documentation, elephant.statistics.instantaneous_rate and elephant.statistics.lv (which cites Shinomoto, Shima and Tanji 2003, Neural Computation 15, 2823–2842, for the LV formula); PyNWB documentation, extracellular electrophysiology tutorial. Read as text; the software was not run.
-Not used: Shimazaki and Shinomoto’s 2010 paper on kernel bandwidth and Omi and Shinomoto’s 2011 paper on histograms for non-Poisson trains, which the sites we tried did not serve. Nothing on this page is taken from either.
+Shimazaki and Shinomoto (2010), Kernel bandwidth optimization in spike rate estimation, Journal of Computational Neuroscience 29, 171–182, full text on PMC. Read 29 December 2026, equations 6–11 on the rendered page: the kernel cost of equation 10, derived for Poisson spikes with trials pooled as one inhomogeneous Poisson process, which is the Poisson-based cost of section 6.
+Henze, Borhegyi, Csicsvari, Mamiya, Harris and Buzsáki (2000), Intracellular features predicted by extracellular recordings in the hippocampus in vivo, Journal of Neurophysiology 84, 390–400, free full text. Read 29 December 2026: rat CA1, recorded inside and outside the same cells at once; spikes above 60 µV within about 50 µm, none distinguishable beyond about 140 µm; about 1,100 neurons within 140 µm and 120 to 140 within 50 µm, from a density of 300,000 per mm³.
+Not read: Omi and Shinomoto (2011), Neural Computation, on histograms for non-Poisson trains; it is not on PubMed Central and the publisher’s copy is by subscription. It would have let us compare our cross-trial choice with their published correction for non-Poisson trains.
 Readiness and next study
 
 You can now turn a voltage into spike times and counts and say what is kept; build a raster and a PSTH and state the estimator, width and number of trials behind it; give the lag of a causal kernel; measure CV, LV and the Fano factor with its window, and say which of a dead time, regularity, bursts or a trial gain each one detects; explain the Poisson assumption as a statement about pairs of spikes inside a trial; and choose a width by pairs from different trials. You can also say why the field adds up input rather than output, and why a bin width or a trial average can show a pattern that no single trial has.

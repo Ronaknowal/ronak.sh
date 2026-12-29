@@ -1,5 +1,9 @@
 import { useMemo } from 'react';
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc, fixed } from './FirShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Units, fixed } from './FirShared.jsx';
+import { MembranePatch } from '../anatomy/MembranePatch.jsx';
+import { IonChannel } from '../anatomy/IonChannel.jsx';
+import { Neuron, neuronPoint } from '../anatomy/Neuron.jsx';
+import { Micropipette, micropipettePoint } from '../anatomy/Electrodes.jsx';
 import { firing } from '../../../data/firing-results.js';
 import { interneuron, lifRate, lifTrace, simulate, squid, steadyGates } from '../../../data/firing-model.js';
 
@@ -170,6 +174,17 @@ export function moment(kind) {
   return ip;
 }
 
+/** A patch of bilayer (the anatomy kit's MembranePatch) across the drawing at `y` (the midplane), `k`
+ *  units per kit unit, with a channel for each of `channels` ({ x, c, state }); each channel is drawn
+ *  again on its own (the kit's IonChannel), in its ion's colour, over the patch. */
+function Bilayer({ E, y, k, channels, solutions = true }) {
+  const proteins = channels.map(ch => ({ x: ch.x / k, kind: 'channel', state: ch.state }));
+  return <g>
+    <MembranePatch at={{ x: 0, y, scale: k }} width={E / k} proteins={proteins} solutions={solutions} />
+    {channels.map((ch, i) => <IonChannel key={i} at={{ x: ch.x, y, scale: k }} stroke={ch.c} state={ch.state} />)}
+  </g>;
+}
+
 export function MembraneFigure() {
   const ks = ['rest', 'rise', 'fall'].map(moment);
   const big = Math.max(...SP.INa.map(Math.abs), ...SP.IK.map(Math.abs));
@@ -177,25 +192,23 @@ export function MembraneFigure() {
   return <Figure id="membrane">
     {['rest', 'rise', 'fall'].map((kind, j) => {
       const k = ks[j], ina = SP.INa[k], ik = SP.IK[k];
-      return <Canvas key={kind} label={`The membrane ${names[kind]}, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current ${fixed(ina, 0)} and potassium current ${fixed(ik, 0)} microamperes per square centimetre; arrow lengths are drawn in proportion.`} height={kind === 'rest' ? 132 : 116} max={300}>
+      return <Canvas key={kind} label={`The membrane ${names[kind]}, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, drawn as its two rows of head groups with their tails, outside above and inside below; each channel is a protein spanning the bilayer, its pore open or pinched shut at the inner end. Sodium current ${fixed(ina, 0)} and potassium current ${fixed(ik, 0)} microamperes per square centimetre; arrow lengths are drawn in proportion, each arrow running through its channel's pore.`} height={kind === 'rest' ? 132 : 126} max={300}>
         {E => {
           const out = [], m1 = 46, m2 = 66, ax = E * 0.34, kx = E * 0.68;
           out.push(<T key="h" x={4} y={12} a="start" c={ink.text} b>{`${names[kind]}: ${fixed(SP.t[k], 1)} ms, ${fixed(SP.V[k], 0)} mV`}</T>);
           out.push(<T key="o" x={4} y={m1 - 6} a="start" c={ink.muted}>outside</T>);
           out.push(<T key="i" x={4} y={m2 + 14} a="start" c={ink.muted}>inside</T>);
-          out.push(<R key="bl" x={0} y={m1} w={E} h={m2 - m1} c="none" fill={ink.neutral} o={0.12} sw={0} r={0} />);
-          out.push(<L key="b1" plain c={ink.axis} sw={1.2} p={[[0, m1], [E, m1]]} />);
-          out.push(<L key="b2" plain c={ink.axis} sw={1.2} p={[[0, m2], [E, m2]]} />);
+          const isOpen = cur => Math.abs(cur) > 0.02 * big;
+          out.push(<Units key="bl"><Bilayer E={E} y={(m1 + m2) / 2} k={(m2 - m1) / 9.9} solutions={false} channels={[[ax, ink.Na, ina], [kx, ink.K, ik]].map(([x, c, cur]) => ({ x, c, state: isOpen(cur) ? 'open' : 'closed' }))} /></Units>);
           [[ax, ink.Na, 'Na⁺ channel', ina], [kx, ink.K, 'K⁺ channel', ik]].forEach(([cx, c, label, cur], i) => {
-            const open = Math.abs(cur) > 0.02 * big;
-            out.push(<R key={`ch${i}`} x={cx - 9} y={m1 - 3} w={18} h={m2 - m1 + 6} c={c} fill={ink.fill} sw={1.8} r={3} />);
-            out.push(open ? <L key={`p${i}`} plain c={c} sw={1} dash="2 2" p={[[cx, m1], [cx, m2]]} /> : <L key={`p${i}`} plain c={c} sw={2} p={[[cx - 6, (m1 + m2) / 2], [cx + 6, (m1 + m2) / 2]]} />);
-            out.push(<T key={`l${i}`} x={cx} y={m2 + (kind === 'rest' ? 44 : 30)} c={c}>{`${label.split(' ')[0]} ${open ? 'open' : 'shut'}`}</T>);
+            const open = isOpen(cur);
+            out.push(<T key={`l${i}`} x={cx} y={m2 + (kind === 'rest' ? 44 : 40)} c={c}>{`${label.split(' ')[0]} ${open ? 'open' : 'shut'}`}</T>);
             const len = Math.max(0, 28 * Math.abs(cur) / big);
             if (open && len > 3) {
               const inward = cur < 0;
-              out.push(<L key={`a${i}`} c={c} sw={2.4} p={inward ? [[cx + 16, m1 - 4 - len / 2], [cx + 16, m2 + 4 + len / 2]] : [[cx + 16, m2 + 4 + len / 2], [cx + 16, m1 - 4 - len / 2]]} />);
-              out.push(<T key={`t${i}`} x={cx + 22} y={inward ? m2 + 14 : m1 - 8} a="start" c={c}>{inward ? 'in' : 'out'}</T>);
+              // the flux arrow runs through the channel's pore
+              out.push(<L key={`a${i}`} c={c} sw={2} p={inward ? [[cx, m1 - 10 - len / 2], [cx, m2 + 10 + len / 2]] : [[cx, m2 + 10 + len / 2], [cx, m1 - 10 - len / 2]]} />);
+              out.push(<T key={`t${i}`} x={cx + 8} y={inward ? m2 + 14 : m1 - 8} a="start" c={c}>{inward ? 'in' : 'out'}</T>);
             }
           });
           if (kind === 'rest') {
@@ -206,7 +219,7 @@ export function MembraneFigure() {
         }}
       </Canvas>;
     })}
-    <p className="fir-caption-note">Three moments of one spike of the squid set at 6.3 °C, from the run of section 3.3. A channel is drawn open when its current is above 2 % of the largest current of the spike; the leak channel carries little and is left out. While the voltage rises sodium flows in; while it falls sodium still flows in, but potassium flows out faster, so the net current is outward.</p>
+    <p className="fir-caption-note">Three moments of one spike of the squid set at 6.3 °C, from the run of section 3.3. A channel is drawn open when its current is above 2 % of the largest current of the spike; the leak channel carries little and is left out. Each channel is drawn as two of its subunits seen in section; a shut channel's pore is pinched closed at its inner end. While the voltage rises sodium flows in; while it falls sodium still flows in, but potassium flows out faster, so the net current is outward.</p>
   </Figure>;
 }
 
@@ -216,13 +229,12 @@ export function GatesFigure() {
   const g = D.squid.gates_at;
   const fr = v => fixed(v, 2);
   return <Figure id="gates">
-    <Canvas label={`Gates on one sodium channel and one potassium channel, as the model draws them. The sodium channel has three activation gates m and one inactivation gate h; the potassium channel has four activation gates n. Shares open at rest, at the spike's peak and in the undershoot: m ${fr(g.rest[0])}, ${fr(g.peak[0])}, ${fr(g.undershoot[0])}; h ${fr(g.rest[1])}, ${fr(g.peak[1])}, ${fr(g.undershoot[1])}; n ${fr(g.rest[2])}, ${fr(g.peak[2])}, ${fr(g.undershoot[2])}.`} height={214} max={300}>
+    <Canvas label={`Gates on one sodium channel and one potassium channel, as the model draws them: each channel is drawn as a protein spanning the lipid bilayer, with the model's gates marked at its inner mouth. The sodium channel has three activation gates m and one inactivation gate h; the potassium channel has four activation gates n. Shares open at rest, at the spike's peak and in the undershoot: m ${fr(g.rest[0])}, ${fr(g.peak[0])}, ${fr(g.undershoot[0])}; h ${fr(g.rest[1])}, ${fr(g.peak[1])}, ${fr(g.undershoot[1])}; n ${fr(g.rest[2])}, ${fr(g.peak[2])}, ${fr(g.undershoot[2])}.`} height={214} max={300}>
       {E => {
         const out = [], m1 = 34, m2 = 70, na = E * 0.27, k = E * 0.73;
-        out.push(<R key="bl" x={0} y={m1} w={E} h={m2 - m1} c="none" fill={ink.neutral} o={0.12} sw={0} r={0} />);
+        out.push(<Units key="bl"><Bilayer E={E} y={(m1 + m2) / 2} k={(m2 - m1) / 9.9} solutions={false} channels={[{ x: na, c: ink.Na, state: 'open' }, { x: k, c: ink.K, state: 'open' }]} /></Units>);
         out.push(<T key="o" x={E / 2} y={m1 - 4} c={ink.muted}>outside</T>);
         // sodium channel: body, three m gates at the inner mouth, one h ball on a chain
-        out.push(<R key="nab" x={na - 16} y={m1 - 4} w={32} h={m2 - m1 + 8} c={ink.Na} fill={ink.fill} sw={1.8} r={4} />);
         [-10, 0, 10].forEach((d, i) => out.push(<R key={`m${i}`} x={na + d - 4} y={m2 - 2} w={8} h={8} c={ink.Na} fill={ink.Na} o={0.45} sw={1.4} r={1} />));
         out.push(<L key="hc" plain c={ink.Na} sw={1.2} dash="2 2" p={[[na + 16, m2], [na + 26, m2 + 12]]} />);
         out.push(<C key="hb" x={na + 28} y={m2 + 16} r={5} c={ink.Na} fill={ink.fill} />);
@@ -230,7 +242,6 @@ export function GatesFigure() {
         out.push(<T key="mt" x={na - 16} y={m2 + 20} a="end" c={ink.Na}>m m m</T>);
         out.push(<T key="ht" x={na + 36} y={m2 + 20} a="start" c={ink.Na}>h</T>);
         // potassium channel with four n gates
-        out.push(<R key="kb" x={k - 16} y={m1 - 4} w={32} h={m2 - m1 + 8} c={ink.K} fill={ink.fill} sw={1.8} r={4} />);
         [-12, -4, 4, 12].forEach((d, i) => out.push(<R key={`n${i}`} x={k + d - 3.5} y={m2 - 2} w={7} h={8} c={ink.K} fill={ink.K} o={0.45} sw={1.4} r={1} />));
         out.push(<T key="kt" x={k} y={m1 - 19} c={ink.K} b>K⁺ channel</T>);
         out.push(<T key="nt" x={k} y={m2 + 20} c={ink.K}>n n n n</T>);
@@ -268,7 +279,7 @@ export function GatesFigure() {
         return out;
       }}
     </Canvas>
-    <p className="fir-caption-note">Above, the channels as the model draws them, with the share of each gate open at three moments of the spike in section 3.3 [ours]. Below, the same membrane as a circuit: the arrows through two resistors mean that those conductances change with voltage and time.</p>
+    <p className="fir-caption-note">Above, the channels as the model draws them, each a protein in the bilayer with its model gates marked at the inner mouth (the gates are the model's, not drawn protein parts), with the share of each gate open at three moments of the spike in section 3.3 [ours]. Below, the same membrane as a circuit: the arrows through two resistors mean that those conductances change with voltage and time.</p>
   </Figure>;
 }
 
@@ -433,13 +444,19 @@ export function IVFigure() {
   const wLo = Math.floor(Math.min(...W.map(p => p[1])) * 2) / 2, wHi = 0.5;
   const sHi = 10 * Math.ceil(Math.max(...S.map(p => p[1])) / 10 + 0.2), sLo = -5 * Math.ceil(-Math.min(...S.map(p => p[1])) / 5 + 0.2);
   return <Figure id="iv">
-    <Canvas label="How a steady current-voltage curve is measured: a pipette holds the cell's voltage at a command value that is ramped very slowly; the amplifier reports the current it must inject to hold each voltage. With every gate at its steady value, that current is the steady current." height={122} max={300}>
+    <Canvas label="How a steady current-voltage curve is measured: a neuron, drawn with its cell body and dendrites; a glass patch pipette is sealed onto the cell body, and its wire runs to an amplifier. The pipette holds the cell's voltage at a command value that is ramped very slowly; the amplifier reports the current it must inject to hold each voltage. With every gate at its steady value, that current is the steady current." height={128} max={300}>
       {E => {
-        const out = [], cx = 54, cy = 62;
-        out.push(<L key="cell" plain close c={ink.neutral} sw={1.6} p={Array.from({ length: 48 }, (_, i) => [cx + 30 * Math.cos(i * Math.PI / 24), cy + 30 * Math.sin(i * Math.PI / 24)])} />);
-        out.push(<T key="cellt" x={cx} y={cy + 4} c={ink.neutral}>cell</T>);
-        out.push(<L key="pip" plain c={ink.neutral} sw={1.6} p={[[cx + 22, cy - 22], [cx + 60, cy - 46], [E * 0.55, cy - 46]]} />);
-        const ax = E * 0.55;
+        const out = [], cx = 46, cy = 66, cell = { x: cx, y: cy, scale: 1.7 }, ax = E * 0.55;
+        const tip = neuronPoint('edge', cell, { angle: -45 }), pip = { x: tip[0], y: tip[1], rotate: 45 };
+        const top = micropipettePoint('top', pip, { length: 40, width: 8 });
+        out.push(<Units key="cell">
+          <Neuron at={cell} axon={160} length={12} myelin={false} terminals={false} dendrites={[[-150, 20, 2.0, 1], [-95, 18, 2.0, 1], [75, 18, 2.0, 1], [25, 20, 2.0, 1], [115, 14, 1.8, 0]].map(([d, ...r]) => [d - 150, ...r])} />
+          <Micropipette at={pip} kind="patch" length={40} width={8} seal />
+        </Units>);
+        out.push(<L key="cl" plain c={ink.line} sw={1} p={[[cx - 3, cy + 7], [12, cy + 47]]} />);
+        out.push(<T key="cellt" x={2} y={cy + 58} a="start" c={ink.neutral}>cell</T>);
+        out.push(<L key="pip" plain c={ink.neutral} sw={1.6} p={[[top[0], top[1]], [top[0] + 8, cy - 46], [ax, cy - 46]]} />);
+        out.push(<T key="pipt" x={top[0] + 4} y={top[1] + 24} a="start" c={ink.muted}>pipette</T>);
         out.push(<L key="amp" plain close c={ink.warn} fill={ink.fill} sw={1.6} p={[[ax, cy - 62], [ax, cy - 30], [ax + 26, cy - 46]]} />);
         out.push(<T key="ampt" x={ax + 32} y={cy - 50} a="start" c={ink.warn}>hold V</T>);
         out.push(<T key="ampt2" x={ax + 32} y={cy - 36} a="start" c={ink.warn}>read I</T>);

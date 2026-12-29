@@ -145,6 +145,15 @@ need(f"right in {s10['rest test']:.3f} at 10 ms", 'rest test in the closing tabl
 need(f"right in {s20['mark rule']:.3f} at 20 ms (a tie) and {s40['mark rule']:.3f} at 40 ms", 'mark rule in the closing table')
 true('recorded' not in page.split('What the plan said and what was run')[1].split('Practice')[0], 'no "recorded" in the budget paragraph')
 
+# ---- full pass (29 Dec 2026): sources read and named at the claim
+need("has 150 mM outside and 13 mM inside, which it gives as −65 mV, right at rest [source: Henley 2021, Table 3.1]", 'Henley chloride beside our choice')
+need("we chose 120 mM outside and 7 mM inside [choice]", 'chloride choice kept')
+need("its permeability is 0.18 to 0.44 of chloride’s and its reversal potential lies near −10 mV", 'Kilb bicarbonate')
+need("NKCC1 carries one sodium, one potassium and two chloride ions into the cell", 'NKCC1 stoichiometry')
+need("KCC2 carries one potassium and one chloride ion out", 'KCC2 stoichiometry')
+need("“found by trial and error”", 'Hodgkin & Katz on their ratios')
+true("We could not open a document with mammalian chloride" not in page, 'the withdrawn "could not open" note is gone')
+true(page.count('[source]') == 1, 'no bare [source] tag outside the legend')
 # ---- the generated results file matches the saved outputs
 r = subprocess.run([sys.executable, os.path.join(HERE, 'make_results.py'), '--check'], capture_output=True, text=True)
 true(r.returncode == 0, 'membrane-results.js equals what make_results.py builds from the saved outputs')

@@ -587,3 +587,28 @@ willingness, so "most often" is restricted on the page.
 summary are not printed on the page; the page quotes only fragments returned verbatim (stimulation
 rate, early withdrawals, the Quick function, the pegged guess rate, 10 to 106 trials; the two-interval
 task, the 75 % definition, the amplitude list, the sigmoid).
+
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawn before | Added / changed |
+|---|---|---|---|
+| the taster as a chain: spoon, tongue, taste nerve, sensation, line, answer | thing itself, flow | ChainFigure | — |
+| twelve spoons into the four outcome cells | process step by step | TrialsFigure | — |
+| two spreads and a line | data plot (model) | SpreadsFigure, SpreadsLab | — |
+| six sureness steps | data plot | StepsFigure | — |
+| scoreboard | data plot | ClaimsFigure | — |
+| yes/no vs two-spoon trial timelines | timeline, comparison | TimelinesFigure | — |
+| ROC and z-ROC | data plot | RocFigure | — |
+| psychometric functions; staircases; leak | data plot, process | PsychometricFigure, StaircaseLab, LeakFigure | — |
+| the two published set-ups: rat at a nose-poke port with a macro-sieve electrode on the sciatic nerve; macaque with electrodes in somatosensory cortex | thing itself, system in context, comparison | only as timelines (TimelinesFigure 'designs') | **DesignsFigure** (section 10): Rodent (rat) at a chamber wall with the port, ring on the thigh and enlarged PeripheralNerve through a drawn sieve disc; Macaque facing a BrainLateral with the sensory strip and four electrode dots; caption names the simplifications (sieve drawn as a disc with seven holes; electrode type and number not drawn) |
+| the "sensory implant" of the opening | — | none | covered by DesignsFigure (the page reads no human study and draws none) |
+| maths and data plots (marked separately) | — | Spreads, Steps, Claims, Roc, Psychometric, Leak, two labs | unchanged |
+
+Kit components used: Rodent, Macaque/macaquePoint, BrainLateral/brainPoint, PeripheralNerve. No new kit component (the sieve disc is a small lesson-local drawing).
+
+### Source log (full pass, 29 Dec 2026)
+- Prins 2012, J Vis 12(6):25: read via Claude in Chrome in the journal's open full text (the fetch tool had met 403). CONFIRMS; "[source, as quoted by Prins]" replaced by the paper; ADDS the remedy (trials at an asymptotic-performance intensity), used in sections 7 and 9.
+- Hautus 1995 and Stanislaw & Todorov 1999: UNAVAILABLE (link.springer.com HTTP 503 in Claude in Chrome on 29 Dec; not in PMC). Kept as a named note in Technical references with what they would have checked.
+- Osborn et al. preprint, Cone et al. (PMC6220593), Kim et al. 2015 PNAS (PMC4679002): not read; named in the note; nothing rests on them.
+- Every [source] tag now names its source and links to its Technical-references entry.

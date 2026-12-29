@@ -1,4 +1,4 @@
-A schematic neuron, not to scale: cell body on the left, axon running right to a presynaptic terminal. The same light-gated chloride channel sits in the membrane at both places. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized.
+A schematic neuron, not to scale: cell body on the left with branching dendrites, axon running right and swelling into a presynaptic terminal, a bouton full of vesicles facing a spine of the next cell. The same light-gated chloride channel sits in the membrane at both places, on top of the cell body and on top of the bouton. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized.
 light opens the same Cl⁻ channel
 Cl⁻ in
 Cl⁻ out
@@ -30,7 +30,7 @@ E Cl
 g Na
 E Na
 
-A schematic patch of membrane, inside on the left and outside on the right, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel through the membrane. Below, the pump: three sodium ions out and two potassium ions in for each ATP.
+A schematic patch of membrane, inside on the left and outside on the right: a lipid bilayer, drawn as its two rows of head groups with their fatty tails, standing upright, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel, a protein with a water-filled pore spanning the bilayer, with that ion in the pore. Below, the pump, a larger protein in the bilayer: three sodium ions out and two potassium ions in for each ATP.
 inside
 outside
 K⁺
@@ -48,7 +48,7 @@ mM
 pump: 1 ATP per cycle
 schematic membrane; bars to scale
 
-A membrane open only to potassium. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds 4.59 million ions out of 353 billion potassium ions inside.
+A membrane open only to potassium: a lipid bilayer, drawn upright as its head groups and tails, with two separate potassium channels through it, the diffusion arrow passing through the pore of one and the electric-pull arrow through the other. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds 4.59 million ions out of 353 billion potassium ions inside.
 inside
 outside
 −
@@ -79,12 +79,24 @@ E K −89.1
 E Cl −75.9
 both scales −95 to −45 mV
 
-A sphere 20 micrometres across, drawn as a circle. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds 4.59 million ions, against 353 billion potassium ions inside: 1.3 in every 100 000.
+On the left, a real cell drawn small, with a body, branching dendrites and an axon, labelled real cell; on the right the model, a sphere 20 micrometres across, drawn as a circle, which stands for the body alone. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds 4.59 million ions, against 353 billion potassium ions inside: 1.3 in every 100 000.
 a sphere 20 µm across
+real cell
+the model
 film of charge: 4.59 million ions
 K⁺ inside: 353 billion
 1.3 in every 100 000
 film drawn far thicker than it is
+
+The membrane as the constant-field equation pictures it, schematic. A lipid bilayer stands upright in the middle, the inside of the cell on the left and the outside on the right, drawn far thicker than its 4 nanometres. Over it, the voltage: flat at minus 65 millivolts in the cytoplasm, flat at 0 in the outside solution, and in between a straight line across the membrane, which is what a constant electric field means. At each face a small box marks the concentration of an ion just inside the membrane, taken to be in proportion to the concentration in the solution beside it. The membrane is drawn the same all the way across: homogeneous.
+inside
+outside
+−65 mV
+0 mV
+straight line across: a constant field
+boxes: edge concentrations, in
+proportion to the solutions’
+the same all across: homogeneous
 
 One voltage axis from minus 100 to plus 80 millivolts at 37 degrees Celsius, with the resting voltage V at minus 65 marked. For each ion an arrow starts at V and points at its reversal potential, the way the open channel pulls the voltage; the arrow's length is the size of the driving force V minus E. Potassium: towards −89.1 mV, driving force 24.1 millivolts, pointing left, an outward current that pulls V down. Chloride: towards −75.9 mV, 10.9 millivolts, pointing left, an outward current carried by chloride ions moving in. Sodium: towards 71.5 mV, −136.5 millivolts, pointing right, an inward current that pulls V up. Rest sits between them as their weighted average.
 V = −65 mV
@@ -158,7 +170,26 @@ The map of section 7 with the chosen cell outlined: E c −63.75 millivolts, ons
 −5
 opening’s onset, ms; input at 0
 
-A schematic neuron, not to scale. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from −31.4 mV to −61.5 mV with 120 millimolar outside.
+What sets chloride inside a neuron, schematic. A patch of membrane, outside above and inside below, with three proteins. On the left, the transporter NKCC1 carries one sodium, one potassium and two chloride ions into the cell together: it loads chloride. In the middle, the transporter KCC2 carries one potassium and one chloride ion out together: it removes chloride. On the right, a GABA-gated channel, open, through which chloride and bicarbonate both pass. Below: while NKCC1 dominates, as early in development, chloride inside is high, 37 millimolar at embryonic day 18; when KCC2 dominates it is low, 12 millimolar at postnatal day 16, which moves chloride's reversal potential at 37 degrees from −31.4 to −61.5 millivolts with 120 millimolar outside.
+outside
+inside
+NKCC1
+loads Cl⁻
+KCC2
+removes Cl⁻
+GABA channel
+Cl⁻, HCO₃⁻
+Na⁺ K⁺ 2Cl⁻
+K⁺ Cl⁻
+Cl⁻
+HCO₃⁻
+NKCC1 ahead: Cl⁻ inside high
+37 mM at E18, E Cl −31.4 mV
+KCC2 ahead: Cl⁻ inside low
+12 mM at P16, E Cl −61.5 mV
+schematic; ions drawn as arrows
+
+A schematic neuron, not to scale: a cell body with branching dendrites, an axon running right to a presynaptic bouton on a spine of the next cell. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from −31.4 mV to −61.5 mV with 120 millimolar outside.
 where the channel is kept
 soma, dendrites
 channel kept here

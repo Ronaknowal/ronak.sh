@@ -9,7 +9,7 @@ till roll: one printed time per sale
 minutes after 7:30
 pavement sensor: every walker presses
 
-Schematic: an electrode tip among cells. A near cell fires a brief spike current; an input axon makes slow synaptic current loops in the cells it reaches, even a silent one; a far group of aligned cells adds a slow contribution from far away.
+Schematic: a microwire electrode pushed down through the brain's surface into a slab of cortex, its bare tip among pyramidal cells. A near pyramidal cell fires a brief spike current; an input axon running under the surface ends with boutons on the apical tufts of two cells, making slow synaptic current loops in the cells it reaches, even a silent one; a far group of aligned pyramidal cells adds a slow contribution from far away.
 electrode
 fires: ~1 ms
 30 µm away
@@ -226,7 +226,7 @@ gain per trial
 20 trials
 80 trials
 
-Schematic. Top: aligned cells with input on their upper dendrites; every current loop points the same way and the loops add at the electrode. Middle: dendrites arranged around one centre; their loops point every way and largely cancel at a distance. Bottom: a pavement sensor only adds weight, where currents can cancel.
+Schematic. Top: four pyramidal cells side by side in a slab of cortex, apical dendrites aligned towards the surface, with input on their upper dendrites; every current loop points the same way and the loops add at the electrode. Middle: a stellate cell whose dendrites radiate from its body, with input on each; their loops point every way and largely cancel at a distance. Bottom: a pavement sensor only adds weight, where currents can cancel.
 aligned cells: currents add
 loops all point down:
 a large field
@@ -237,7 +237,7 @@ where the cart's sensor stops
 walkers press: weight only adds;
 currents in and out of cells cancel
 
-The demonstration's wiring: excitatory input from afar and inhibitory input from local cells reach 200 model cells; each cell fires by a rectified-linear rule; two read-outs are taken, the summed synaptic currents and the population rate.
+The demonstration's wiring, cells drawn as small pyramidal cells and inhibitory interneurons: excitatory input from afar and inhibitory input from local interneurons reach 200 model cells; each cell fires by a rectified-linear rule; two read-outs are taken, the summed synaptic currents and the population rate.
 excitatory input
 from afar
 local inhibitory

@@ -257,3 +257,27 @@ Same reviewer. Build `dist-drev-nsp`, port 7761, browsers run through `browser.s
 No regression.
 
 Verdict: **ACCEPT**.
+
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)".
+
+**Drawings added** (src/learn/components/lesson-labs/neurosampling-reading-flow/NspSetupFigures.jsx):
+- RigFigure (section 2): the set-up as objects — probe in cortex, nearby and distant cells, flex cable, headstage with the chip, cable, computer. PathFigure now follows it as the signal view.
+- ChannelFigure (section 4): the chip with its lid cut away (32 amplifiers, one converter) and one channel as a circuit — differential amplifier, third-order low-pass (RC pole + Sallen–Key), multiplexer, sample-and-hold with clock, converter.
+- ElectrodeWorldFigure (section 6): what one simulated world stands for — electrode, nearby wider (pyramidal) and narrower (basket) cells, distant cells, the three kinds of voltage.
+- BandsFigure rewritten: the Neuropixels probe tip and base, one site split into two amplifier/converter branches; old BandsFigure deleted from NspFigures.jsx.
+
+**Text changes:** section 2 walks through the rig and says what it makes clear (every loss is fixed on the headstage); section 4 walks through the channel circuit and ties the hold switch to the sample of section 3; section 5 matches the module's widths to real pyramidal and PV cells; section 6 walks through the world drawing; section 9 gives the probe makers' reason for 10 bits and the split, then walks through the new bands drawing; the closing-table row of the width rule now gives the real-tissue number; the marks legend says sources are named and linked.
+
+**Source changes:**
+- Restored: Sukman & Stark 2022 Table 1 widths (PV 0.29 [0.25–0.35] ms, pyramidal 0.77 ms) and the rates the width rule asks for: 14.8, 17.2 and 5.6 thousand per second [ours] (round 16 had removed them under the old rule). Caveat printed: widths from 1–5000 Hz, 20 kHz recordings.
+- Added: Jun et al. 2017 (10 bits for base area and power; band split), with the field band attributed separately (0.5–1000 Hz in the paper, 0.5–500 Hz in the imec datasheet); Shin & Moore 2019 (FS threshold ≤ 0.4 ms).
+- Notes removed: "Its makers' own reasoning is in a paper we could not read"; "We recommend no rate for real tissue … no source … we may use"; the "Not used" reference item. Notes kept: none needed.
+- Bare or ambiguous source tags replaced: 10 "[source: datasheet …]" now name the Intan or imec datasheet, 2 bare "[source]" in figure captions named; every page tag links to an id in Technical references.
+- check_claims.py: new checks for the restored widths and rates, the Jun band attribution, the absence of the withdrawn notes and of bare tags.
+
+**Finishing (29 December 2026):** RigFigure: the "distant cells: the hash" label moved to the bottom right of the slab (at 390/32 it crossed the shank's tip and a faint cell's dendrites); the left faint cell raised 14 units; the slab texture cleared under the new label place. No text referred to the label's position.
+
+**Checks:** check_claims 77 of 77 (page text saved at 1280/16 on 29 Dec); check_page 390/32 and 1280/16: opening state clean, 306 lab states with 0 new faults, console errors 0. `npm run check:content` and `node scripts/find-jsx-comma-text.mjs` pass.

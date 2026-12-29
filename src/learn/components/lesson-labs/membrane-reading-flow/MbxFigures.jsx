@@ -1,4 +1,9 @@
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc, fixed } from './MbxShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Units, fixed } from './MbxShared.jsx';
+import { place } from '../anatomy/geom.js';
+import { Neuron, neuronPoint } from '../anatomy/Neuron.jsx';
+import { Synapse } from '../anatomy/Synapse.jsx';
+import { MembranePatch } from '../anatomy/MembranePatch.jsx';
+import { IonChannel } from '../anatomy/IonChannel.jsx';
 import { EL, THETA, ghkCurrent, nernst } from '../../../data/membrane-model.js';
 import { byhand, grid, taus } from '../../../data/membrane-results.js';
 
@@ -100,27 +105,32 @@ export function LockFigure() {
 export function BalanceFigure() {
   const s = byhand.sphere, ch = s.charge['65.0'];
   return <Figure id="balance">
-    <Canvas label={`A membrane open only to potassium. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds ${(ch.ions / 1e6).toFixed(2)} million ions out of ${(s.K_ions_inside / 1e9).toFixed(0)} billion potassium ions inside.`} height={158} max={300}>
+    <Canvas label={`A membrane open only to potassium: a lipid bilayer, drawn upright as its head groups and tails, with two separate potassium channels through it, the diffusion arrow passing through the pore of one and the electric-pull arrow through the other. Inside, on the left, potassium is crowded; outside, on the right, it is sparse. An arrow pointing out is labelled diffusion; an arrow pointing in is labelled electric pull. A thin layer of negative charge lines the inside face and a thin layer of positive charge the outside face. At minus 65 millivolts the layer holds ${(ch.ions / 1e6).toFixed(2)} million ions out of ${(s.K_ions_inside / 1e9).toFixed(0)} billion potassium ions inside.`} height={172} max={300}>
       {E => {
         const out = [], mx = E / 2, top = 16, bot = 118;
         out.push(<T key="in" x={mx / 2} y={11} c={ink.text} b>inside</T>);
         out.push(<T key="out" x={mx + mx / 2} y={11} c={ink.text} b>outside</T>);
-        out.push(<R key="mem" x={mx - 5} y={top} w={10} h={bot - top} c={ink.neutral} fill={ink.neutral} o={0.25} sw={1.4} r={1} />);
+        // the bilayer, upright, with two open potassium channels where the arrows cross
+        // two separate open K⁺ channels, each pore on one of the two arrows
+        out.push(<Units key="mem">
+          <MembranePatch at={{ x: mx, y: top, rotate: 90, scale: 1.6 }} width={(bot + 18 - top) / 1.6} solutions={false} proteins={[90, 124].map(y => ({ x: (y - top) / 1.6, kind: 'channel', state: 'open' }))} />
+          {[90, 124].map(y => <IonChannel key={y} at={{ x: mx, y, rotate: 90, scale: 1.6 }} stroke={ink.K} />)}
+        </Units>);
         // ions: K+ dense left, sparse right (positions fixed, not random)
         const dot = (key, x, y) => out.push(<C key={key} x={x} y={y} r={2.6} c={ink.K} fill={ink.K} sw={1} />);
         for (let i = 0; i < 6; i += 1) for (let j = 0; j < 4; j += 1) dot(`a${i}${j}`, 12 + i * (mx - 30) / 6, 30 + j * 16);
         [[0.2, 34], [0.55, 62], [0.8, 46]].forEach(([f, y], i) => dot(`b${i}`, mx + 18 + f * (mx - 36), y));
         // charge films
         for (let k = 0; k < 5; k += 1) {
-          out.push(<T key={`m${k}`} x={mx - 10} y={top + 12 + k * 14} c={ink.neutral}>−</T>);
-          out.push(<T key={`p${k}`} x={mx + 10} y={top + 12 + k * 14} c={ink.neutral}>+</T>);
+          out.push(<T key={`m${k}`} x={mx - 14} y={top + 12 + k * 14} c={ink.neutral}>−</T>);
+          out.push(<T key={`p${k}`} x={mx + 14} y={top + 12 + k * 14} c={ink.neutral}>+</T>);
         }
-        out.push(<L key="diff" c={ink.K} sw={2} p={[[mx - 34, 100], [mx + 34, 100]]} />);
-        out.push(<T key="difft" x={mx + 38} y={104} a="start" c={ink.K}>diffusion</T>);
-        out.push(<L key="pull" c={ink.neutral} sw={2} p={[[mx + 34, 112], [mx - 34, 112]]} />);
-        out.push(<T key="pullt" x={mx - 38} y={116} a="end" c={ink.neutral}>electric pull</T>);
-        out.push(<T key="cnt" x={E / 2} y={136} c={ink.muted}>{`charge film: ${(ch.ions / 1e6).toFixed(2)} million ions`}</T>);
-        out.push(<T key="cnt2" x={E / 2} y={149} c={ink.muted}>{`potassium inside: ${(s.K_ions_inside / 1e9).toFixed(0)} billion`}</T>);
+        out.push(<L key="diff" c={ink.K} sw={2} p={[[mx - 34, 90], [mx + 34, 90]]} />);
+        out.push(<T key="difft" x={mx + 38} y={94} a="start" c={ink.K}>diffusion</T>);
+        out.push(<L key="pull" c={ink.neutral} sw={2} p={[[mx + 34, 124], [mx - 34, 124]]} />);
+        out.push(<T key="pullt" x={mx - 38} y={128} a="end" c={ink.neutral}>electric pull</T>);
+        out.push(<T key="cnt" x={E / 2} y={150} c={ink.muted}>{`charge film: ${(ch.ions / 1e6).toFixed(2)} million ions`}</T>);
+        out.push(<T key="cnt2" x={E / 2} y={163} c={ink.muted}>{`potassium inside: ${(s.K_ions_inside / 1e9).toFixed(0)} billion`}</T>);
         return out;
       }}
     </Canvas>
@@ -277,34 +287,55 @@ export function MapFigure() {
 /** A ring drawn as a path, so that the layout checks treat it as a stroke and not as a box. */
 const ring = (x, y, r, n = 48) => Array.from({ length: n + 1 }, (_, k) => [x + r * Math.cos(2 * Math.PI * k / n), y + r * Math.sin(2 * Math.PI * k / n)]);
 
+/* The neuron of sections 1 and 8, drawn with the anatomy kit: a cell body with tapering dendrites
+ * (none straight up, where the arrow comes in), an axon running right and a presynaptic bouton on a
+ * dendritic spine of the next cell (the kit's Synapse, turned so its axon comes from the left). */
+const DEND9 = [[-150, 24, 2.2, 2], [-125, 22, 2.0, 1], [-55, 14, 1.6, 0], [160, 22, 2.0, 1], [125, 18, 2.1, 1], [85, 11, 1.7, 0]];
+/** A point a fraction t along dendrite trunk i of the kit's Neuron (the same arithmetic as Neuron.jsx). */
+function trunkAt(i, t, at, axon = 0) {
+  const r = d => d * Math.PI / 180, a = DEND9[i][0] + axon - 10, bend = (((i + 2) * 37) % 11 - 5) * 1.6;
+  const x = 6.2 * Math.cos(r(a)) + t * DEND9[i][1] * Math.cos(r(a + bend * 1.6 * t)), y = 6.2 * Math.sin(r(a)) + t * DEND9[i][1] * Math.sin(r(a + bend * 1.6 * t));
+  return [at.x + x * at.scale, at.y + y * at.scale];
+}
+/** Draws the cell: soma at `cell`, the bouton's middle at bx; returns the landmarks used for labels. */
+function cellParts(cell, bx, k) {
+  const syn = { x: bx + 18 * k, y: cell.y, scale: k, rotate: -90 };
+  const start = place([0, -52], syn), length = (start[0] - cell.x) / cell.scale - 9 + 0.5;
+  return {
+    el: <g>
+      <Synapse at={syn} receptors={false} />
+      <Neuron at={cell} axon={0} length={length} myelin={false} terminals={false} dendrites={DEND9} />
+    </g>,
+    somaTop: neuronPoint('edge', cell, { angle: -90 }),
+    boutonTop: place([20.5, -18], syn), bouton: place([0, -18], syn),
+  };
+}
+
 /** The same light-gated chloride channel at the soma and at a presynaptic terminal, with opposite effects. */
 export function TwoPlacesFigure() {
   return <Figure id="two-places">
-    <Canvas label="A schematic neuron, not to scale: cell body on the left, axon running right to a presynaptic terminal. The same light-gated chloride channel sits in the membrane at both places. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized." height={178} max={300}>
+    <Canvas label="A schematic neuron, not to scale: cell body on the left with branching dendrites, axon running right and swelling into a presynaptic terminal, a bouton full of vesicles facing a spine of the next cell. The same light-gated chloride channel sits in the membrane at both places, on top of the cell body and on top of the bouton. At the cell body chloride's reversal potential lies below the voltage there, so chloride flows in and the voltage is pulled down: the soma is inhibited. At the terminal chloride's reversal potential lies above the voltage there, so chloride flows out and the voltage is pulled up: the terminal is depolarized." height={192} max={300}>
       {E => {
-        const out = [], cy = 70, cx = Math.max(54, E * 0.22), tx = E - Math.max(34, E * 0.14), r = 16;
+        const out = [], cy = 70, cx = Math.max(58, E * 0.22), tx = E - 40, cell = { x: cx, y: cy, scale: 1.55 };
         out.push(<T key="top" x={E / 2} y={12} c={ink.text} b>light opens the same Cl⁻ channel</T>);
-        // dendrites, soma, axon, terminal
-        [[[cx - 11, cy - 11], [cx - 36, cy - 30]], [[cx - 15, cy + 3], [cx - 44, cy + 8]], [[cx - 9, cy + 12], [cx - 30, cy + 28]]].forEach((p, i) => out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={p} />));
-        out.push(<L key="soma" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(cx, cy, r)} />);
-        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[cx + r, cy], [tx - 10, cy]]} />);
-        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(tx, cy, 10)} />);
+        const parts = cellParts(cell, tx, 0.5), st = parts.somaTop, bt = parts.boutonTop;
+        out.push(<Units key="cell">{parts.el}</Units>);
         // the channel at both places, and which way chloride goes
-        out.push(<R key="chs" x={cx - 3} y={cy - r - 3} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
-        out.push(<R key="cht" x={tx - 3} y={cy - 13} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
-        out.push(<L key="ins" c={ink.Cl} sw={2} p={[[cx, cy - r - 30], [cx, cy - 4]]} />);
-        out.push(<T key="inst" x={cx + 6} y={cy - r - 18} a="start" c={ink.Cl}>Cl⁻ in</T>);
-        out.push(<L key="outt" c={ink.Cl} sw={2} p={[[tx, cy - 2], [tx, cy - 46]]} />);
-        out.push(<T key="outtt" x={tx - 6} y={cy - 28} a="end" c={ink.Cl}>Cl⁻ out</T>);
+        out.push(<R key="chs" x={st[0] - 3} y={st[1] - 3} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        out.push(<R key="cht" x={bt[0] - 3} y={bt[1] - 3} w={6} h={6} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        out.push(<L key="ins" c={ink.Cl} sw={2} p={[[st[0], st[1] - 34], [st[0], st[1] + 6]]} />);
+        out.push(<T key="inst" x={st[0] + 6} y={st[1] - 22} a="start" c={ink.Cl}>Cl⁻ in</T>);
+        out.push(<L key="outt" c={ink.Cl} sw={2} p={[[bt[0], bt[1] + 6], [bt[0], bt[1] - 34]]} />);
+        out.push(<T key="outtt" x={bt[0] - 6} y={bt[1] - 18} a="end" c={ink.Cl}>Cl⁻ out</T>);
         // what follows at each place
-        const col = (x, rows, lo, hi) => rows.forEach(([text, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={cy + 42 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{text}</Tc>));
+        const col = (x, rows, lo, hi) => rows.forEach(([text, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={cy + 56 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{text}</Tc>));
         col(cx, [['soma', ink.text, true], ['E Cl below V', ink.Cl], ['V pulled down', ink.neutral], ['inhibited', ink.neutral, true]], 2, E / 2 - 2);
-        col(tx, [['terminal', ink.text, true], ['E Cl above V', ink.Cl], ['V pulled up', ink.neutral], ['depolarized', ink.neutral, true]], E / 2 + 2, E - 2);
-        out.push(<T key="sch" x={2} y={cy + 102} a="start" c={ink.muted}>schematic, not to scale</T>);
+        col(parts.bouton[0], [['terminal', ink.text, true], ['E Cl above V', ink.Cl], ['V pulled up', ink.neutral], ['depolarized', ink.neutral, true]], E / 2 + 2, E - 2);
+        out.push(<T key="sch" x={2} y={cy + 116} a="start" c={ink.muted}>schematic, not to scale</T>);
         return out;
       }}
     </Canvas>
-    <p className="mbx-caption-note">Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the abstract we read gives no concentrations, so none is drawn. The effects are those Messier and colleagues report [source]; why the two places differ is what sections 1 to 6 build up.</p>
+    <p className="mbx-caption-note">Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the paper gives no concentrations for the two places, so none is drawn. The effects are those Messier and colleagues report [source: <a href="#ref-messier">Messier et al. 2018</a>]; why the two places differ is what sections 1 to 6 build up.</p>
   </Figure>;
 }
 
@@ -314,25 +345,27 @@ export function TwoPlacesFigure() {
 export function PatchFigure() {
   const ions = [['K⁺', ink.K, 140, 5], ['Na⁺', ink.Na, 10, 145], ['Cl⁻', ink.Cl, 7, 120]];
   return <Figure id="patch">
-    <Canvas label="A schematic patch of membrane, inside on the left and outside on the right, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel through the membrane. Below, the pump: three sodium ions out and two potassium ions in for each ATP." height={188} max={300}>
+    <Canvas label="A schematic patch of membrane, inside on the left and outside on the right: a lipid bilayer, drawn as its two rows of head groups with their fatty tails, standing upright, with concentrations drawn as bars to scale. Potassium: 140 millimolar inside, 5 outside. Sodium: 10 inside, 145 outside. Chloride, our choice: 7 inside, 120 outside. Each ion has its own channel, a protein with a water-filled pore spanning the bilayer, with that ion in the pore. Below, the pump, a larger protein in the bilayer: three sodium ions out and two potassium ions in for each ATP." height={188} max={300}>
       {E => {
         const out = [], mx = E / 2, w = c => (mx - 52) * c / 145;
         out.push(<T key="in" x={mx / 2} y={12} c={ink.text} b>inside</T>);
         out.push(<T key="out" x={mx + mx / 2} y={12} c={ink.text} b>outside</T>);
-        out.push(<R key="mem" x={mx - 5} y={20} w={10} h={130} c={ink.neutral} fill={ink.neutral} o={0.25} sw={1.4} r={1} />);
         ions.forEach(([name, c, ci, co], i) => {
           const y = 38 + 28 * i;
           out.push(<T key={`n${i}`} x={2} y={y + 4} a="start" c={c} b>{name}</T>);
-          out.push(<R key={`bi${i}`} x={mx - 5 - w(ci)} y={y - 4} w={w(ci)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
-          out.push(<R key={`bo${i}`} x={mx + 5} y={y - 4} w={w(co)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
-          out.push(<T key={`ti${i}`} x={mx - 9 - w(ci)} y={y + 4} a="end" c={c}>{String(ci)}</T>);
-          out.push(<T key={`to${i}`} x={mx + 9 + w(co)} y={y + 4} a="start" c={c}>{String(co)}</T>);
-          out.push(<R key={`ch${i}`} x={mx - 5} y={y - 3} w={10} h={6} c={c} fill={ink.ground} sw={1.4} r={1} />);
+          out.push(<R key={`bi${i}`} x={mx - 8 - w(ci)} y={y - 4} w={w(ci)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
+          out.push(<R key={`bo${i}`} x={mx + 8} y={y - 4} w={w(co)} h={8} c={c} fill={c} o={0.35} sw={1.2} r={1} />);
+          out.push(<T key={`ti${i}`} x={mx - 12 - w(ci)} y={y + 4} a="end" c={c}>{String(ci)}</T>);
+          out.push(<T key={`to${i}`} x={mx + 12 + w(co)} y={y + 4} a="start" c={c}>{String(co)}</T>);
         });
-        out.push(<T key="unit" x={mx + 9} y={124} a="start" c={ink.muted}>mM</T>);
+        // the membrane: a lipid bilayer turned upright (outside to the right), a channel at each row, the pump below
+        const mk = 1.6, prot = [...ions.map((_, i) => ({ x: (38 + 28 * i - 20) / mk, kind: 'channel', state: 'open' })), { x: (134 - 20) / mk, kind: 'pump' }];
+        out.push(<Units key="mem"><MembranePatch at={{ x: mx, y: 20, rotate: 90, scale: mk }} width={130 / mk} solutions={false} proteins={prot} /></Units>);
+        // each ion in its own channel's pore
+        ions.forEach(([, c], i) => out.push(<C key={`ip${i}`} x={mx} y={38 + 28 * i} r={1.8} c={c} fill={c} sw={0.8} />));
+        out.push(<T key="unit" x={mx + 12} y={124} a="start" c={ink.muted}>mM</T>);
         // the pump
         const py = 134;
-        out.push(<L key="pump" plain close c={ink.text} fill={ink.fill} sw={1.6} p={ring(mx, py, 8)} />);
         out.push(<L key="pna" c={ink.Na} sw={2} p={[[mx - 32, py - 4], [mx + 32, py - 4]]} />);
         out.push(<L key="pk" c={ink.K} sw={2} p={[[mx + 32, py + 4], [mx - 32, py + 4]]} />);
         out.push(<T key="pnat" x={mx + 36} y={py} a="start" c={ink.Na}>3 Na⁺ out</T>);
@@ -342,7 +375,7 @@ export function PatchFigure() {
         return out;
       }}
     </Canvas>
-    <p className="mbx-caption-note">Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: Gerstner and colleagues]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: Forrest 2014].</p>
+    <p className="mbx-caption-note">Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: <a href="#ref-gerstner">Gerstner et al.</a>]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: <a href="#ref-forrest">Forrest 2014</a>]. The membrane is drawn about 4 nm thick against bars in mM, so its thickness is not to the bars' scale; ions are drawn larger than they are.</p>
   </Figure>;
 }
 
@@ -388,10 +421,14 @@ export function DriveFigure() {
 export function SphereFigure() {
   const s = byhand.sphere, ch = s.charge['65.0'];
   return <Figure id="sphere">
-    <Canvas label={`A sphere 20 micrometres across, drawn as a circle. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds ${(ch.ions / 1e6).toFixed(2)} million ions, against ${(s.K_ions_inside / 1e9).toFixed(0)} billion potassium ions inside: ${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000.`} height={176} max={300}>
+    <Canvas label={`On the left, a real cell drawn small, with a body, branching dendrites and an axon, labelled real cell; on the right the model, a sphere 20 micrometres across, drawn as a circle, which stands for the body alone. Potassium ions fill the inside. A thin film of negative charge lines the inner face of the membrane and a film of positive charge the outer face; the film is drawn far thicker than it is. At minus 65 millivolts the film holds ${(ch.ions / 1e6).toFixed(2)} million ions, against ${(s.K_ions_inside / 1e9).toFixed(0)} billion potassium ions inside: ${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000.`} height={202} max={300}>
       {E => {
-        const out = [], cx = E / 2, cy = 66, r = 44;
-        out.push(<T key="d" x={cx} y={12} c={ink.text} b>a sphere 20 µm across</T>);
+        const out = [], cx = E - 58, cy = 66, r = 44;
+        out.push(<T key="d" x={E / 2} y={12} c={ink.text} b>a sphere 20 µm across</T>);
+        // a real cell beside the model, drawn small
+        out.push(<Units key="real"><Neuron at={{ x: 48, y: 70, scale: 1.25 }} axon={115} length={14} myelin={false} /></Units>);
+        out.push(<T key="rc" x={48} y={136} c={ink.neutral}>real cell</T>);
+        out.push(<T key="rm" x={cx} y={136} c={ink.muted}>the model</T>);
         out.push(<L key="mem" plain close c={ink.neutral} fill={ink.fill} sw={2} p={ring(cx, cy, r, 72)} />);
         for (let i = -4; i <= 4; i += 1) for (let j = -4; j <= 4; j += 1) {
           const x = cx + 8 * i + (j % 2 ? 4 : 0), y = cy + 8 * j;
@@ -403,14 +440,14 @@ export function SphereFigure() {
           out.push(<L key={`p${k}`} plain c={ink.neutral} sw={1.4} p={[[po[0] - 2, po[1]], [po[0] + 2, po[1]]]} />);
           out.push(<L key={`q${k}`} plain c={ink.neutral} sw={1.4} p={[[po[0], po[1] - 2], [po[0], po[1] + 2]]} />);
         }
-        out.push(<T key="f" x={cx} y={130} c={ink.neutral}>{`film of charge: ${(ch.ions / 1e6).toFixed(2)} million ions`}</T>);
-        out.push(<T key="k" x={cx} y={143} c={ink.K}>{`K⁺ inside: ${(s.K_ions_inside / 1e9).toFixed(0)} billion`}</T>);
-        out.push(<T key="r" x={cx} y={156} c={ink.text}>{`${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000`}</T>);
-        out.push(<T key="sch" x={cx} y={170} c={ink.muted}>film drawn far thicker than it is</T>);
+        out.push(<T key="f" x={E / 2} y={156} c={ink.neutral}>{`film of charge: ${(ch.ions / 1e6).toFixed(2)} million ions`}</T>);
+        out.push(<T key="k" x={E / 2} y={169} c={ink.K}>{`K⁺ inside: ${(s.K_ions_inside / 1e9).toFixed(0)} billion`}</T>);
+        out.push(<T key="r" x={E / 2} y={182} c={ink.text}>{`${(ch.share_of_K * 1e5).toFixed(1)} in every 100 000`}</T>);
+        out.push(<T key="sch" x={E / 2} y={196} c={ink.muted}>film drawn far thicker than it is</T>);
         return out;
       }}
     </Canvas>
-    <p className="mbx-caption-note">Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours].</p>
+    <p className="mbx-caption-note">Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours]. The sphere models the cell body alone; the real cell beside it, drawn far smaller than the sphere, has much more membrane in its dendrites and axon.</p>
   </Figure>;
 }
 
@@ -452,34 +489,31 @@ export function TrialFigure() {
 export function PlacesFigure() {
   const e37 = byhand.cl_development['37'], e12 = byhand.cl_development['12'];
   return <Figure id="places">
-    <Canvas label={`A schematic neuron, not to scale. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from ${mv(e37)} to ${mv(e12)} with 120 millimolar outside.`} height={186} max={300}>
+    <Canvas label={`A schematic neuron, not to scale: a cell body with branching dendrites, an axon running right to a presynaptic bouton on a spine of the next cell. The light-gated chloride channel is kept in the cell body and dendrites, where it inhibits, and kept out of the axon and its terminal, where chloride's reversal potential lies above the voltage and the channel drove release; with the channel kept out, less transmitter is released. Below: chloride inside falls with age, from 37 millimolar at embryonic day 18 to 12 at postnatal day 16, which moves chloride's reversal potential at 37 degrees from ${mv(e37)} to ${mv(e12)} with 120 millimolar outside.`} height={206} max={300}>
       {E => {
-        const out = [], cy = 44, cx = Math.max(50, E * 0.2), tx = E - Math.max(30, E * 0.12), r = 14;
+        const out = [], cy = 58, cx = Math.max(54, E * 0.2), tx = E - 38, cell = { x: cx, y: cy, scale: 1.15 };
         out.push(<T key="h" x={2} y={12} a="start" c={ink.text} b>where the channel is kept</T>);
-        [[[cx - 10, cy - 10], [cx - 34, cy - 26]], [[cx - 14, cy + 3], [cx - 44, cy + 6]], [[cx - 8, cy + 11], [cx - 30, cy + 26]]].forEach((p, i) => {
-          out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={p} />);
-          const [x2, y2] = p[1], [x1, y1] = p[0];
-          out.push(<R key={`dc${i}`} x={(x1 + x2) / 2 - 2.5} y={(y1 + y2) / 2 - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
-        });
-        out.push(<L key="soma" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(cx, cy, r)} />);
-        out.push(<R key="sc" x={cx - 2.5} y={cy - r - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
-        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[cx + r, cy], [tx - 9, cy]]} />);
-        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={ring(tx, cy, 9)} />);
-        [[(cx + tx) / 2, cy - 2], [tx, cy - 11]].forEach(([x, y], i) => {
+        const parts = cellParts(cell, tx, 0.42), st = parts.somaTop, bt = parts.boutonTop;
+        out.push(<Units key="cell">{parts.el}</Units>);
+        // kept: on three dendrites and on the soma
+        [0, 3, 4].forEach(i => { const [x, y] = trunkAt(i, 0.55, cell); out.push(<R key={`dc${i}`} x={x - 2.5} y={y - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />); });
+        out.push(<R key="sc" x={st[0] - 2.5} y={st[1] - 2.5} w={5} h={5} c={ink.Cl} fill={ink.Cl} sw={1} r={1} />);
+        // kept out: of the axon and of the terminal
+        [[(cx + tx) / 2, cy - 1], [bt[0], bt[1]]].forEach(([x, y], i) => {
           out.push(<L key={`xo${i}`} plain c={ink.Cl} sw={1.2} p={[[x - 3, y - 3], [x + 3, y - 3], [x + 3, y + 3], [x - 3, y + 3], [x - 3, y - 3]]} />);
           out.push(<L key={`xa${i}`} plain c={ink.muted} sw={1.4} p={[[x - 5, y - 5], [x + 5, y + 5]]} />);
           out.push(<L key={`xb${i}`} plain c={ink.muted} sw={1.4} p={[[x - 5, y + 5], [x + 5, y - 5]]} />);
         });
-        const col = (x, rows, lo, hi) => rows.forEach(([t, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={88 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{t}</Tc>));
+        const col = (x, rows, lo, hi) => rows.forEach(([t, c, b], i) => out.push(<Tc key={`${x}${i}`} x={x} y={108 + 13 * i} c={c} b={b} lo={lo} hi={hi}>{t}</Tc>));
         col(cx, [['soma, dendrites', ink.text, true], ['channel kept here', ink.Cl], ['inhibits', ink.neutral]], 2, E / 2 - 2);
-        col(tx, [['axon, terminal', ink.text, true], ['channel kept out', ink.muted], ['less release', ink.neutral]], E / 2 + 2, E - 2);
-        out.push(<T key="age" x={2} y={140} a="start" c={ink.text} b>chloride inside falls with age</T>);
-        out.push(<T key="age1" x={2} y={154} a="start" c={ink.Cl}>37 mM at E18 → 12 mM at P16</T>);
-        out.push(<T key="age2" x={2} y={168} a="start" c={ink.Cl}>{`E Cl: ${mv(e37)} → ${mv(e12)} at 37 °C`}</T>);
-        out.push(<T key="sch" x={2} y={182} a="start" c={ink.muted}>schematic, not to scale</T>);
+        col(parts.bouton[0], [['axon, terminal', ink.text, true], ['channel kept out', ink.muted], ['less release', ink.neutral]], E / 2 + 2, E - 2);
+        out.push(<T key="age" x={2} y={160} a="start" c={ink.text} b>chloride inside falls with age</T>);
+        out.push(<T key="age1" x={2} y={174} a="start" c={ink.Cl}>37 mM at E18 → 12 mM at P16</T>);
+        out.push(<T key="age2" x={2} y={188} a="start" c={ink.Cl}>{`E Cl: ${mv(e37)} → ${mv(e12)} at 37 °C`}</T>);
+        out.push(<T key="sch" x={2} y={202} a="start" c={ink.muted}>schematic, not to scale</T>);
         return out;
       }}
     </Canvas>
-    <p className="mbx-caption-note">Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source, abstract]; the two ages are from Hui and colleagues, species not stated in the part we read [source]; the reversal potentials use our chosen 120 mM outside [ours].</p>
+    <p className="mbx-caption-note">Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source: <a href="#ref-messier">Messier et al. 2018</a>]; the two ages are from Hui and colleagues, species not stated in the part we read [source: <a href="#ref-hui">Hui et al. 2022</a>]; the reversal potentials use our chosen 120 mM outside [ours].</p>
   </Figure>;
 }

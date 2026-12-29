@@ -1,12 +1,12 @@
 An engineer wants to quiet a group of neurons. The plan is to put into their membranes a channel that opens on command and lets chloride through, because chloride channels are “the inhibitory ones”. Will opening it quiet the cells?
 
-A published study says: not everywhere in the cell. In its own words, “Here we characterized a light-gated chloride channel, GtACR2, in mouse cortical neurons”, and “GtACR2 activation inhibited the soma, but unexpectedly depolarized the presynaptic terminals” enough to release transmitter [source: Messier and colleagues 2018, from the abstract; whether the cells were in a dish or a slice is not stated there]. The same channel, in the same cell, quieted one part and drove another. So the question of this lesson is: what do you have to know about a channel, and about the moment it opens, to say whether opening it makes a cell harder or easier to drive to its firing point?
+A published study says: not everywhere in the cell. In its own words, “Here we characterized a light-gated chloride channel, GtACR2, in mouse cortical neurons”, and “GtACR2 activation inhibited the soma, but unexpectedly depolarized the presynaptic terminals” enough to release transmitter [source: Messier et al. 2018; layer 2/3 pyramidal cells of mouse visual or somatosensory cortex]. The same channel, in the same cell, quieted one part and drove another. So the question of this lesson is: what do you have to know about a channel, and about the moment it opens, to say whether opening it makes a cell harder or easier to drive to its firing point?
 
-Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the abstract we read gives no concentrations, so none is drawn. The effects are those Messier and colleagues report [source]; why the two places differ is what sections 1 to 6 build up.
+Notice that the channel is the same in both columns; only the comparison on the second line differs. V is the voltage that part of the cell would otherwise have. The drawing shows only the signs: the paper gives no concentrations for the two places, so none is drawn. The effects are those Messier and colleagues report [source: Messier et al. 2018]; why the two places differ is what sections 1 to 6 build up.
 
 The drawing puts the same channel in two places. Under the soma on the left, chloride flows in and pulls the voltage down; under the terminal on the right, it flows out and pulls the voltage up. What differs between the two columns is one comparison, the second line under each place: where chloride’s reversal potential, ECl, lies against the voltage V that part of the cell would otherwise have. The rest of the page builds that comparison up, one term at a time.
 
-Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing ourselves.
+Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks: [source] a number we read in a document, named where it is used and linked to its entry in the technical references, with its conditions; [choice] a number we picked; [ours] our own arithmetic or simulation. We recorded nothing ourselves.
 
 In brief. Not the channel’s name. Each kind of ion has a voltage at which its flow through an open channel stops and turns round, its reversal potential. An open channel always pulls the membrane voltage towards that value. Whether that helps or hinders depends on where the reversal potential lies against the voltage the cell would otherwise have at that moment. In our simulation of a passive membrane, an opening that comes together with an excitatory input hinders whenever its reversal potential lies below a line about 2 mV under the firing mark: that line sat 1.92 to 2.43 mV below a mark at −50 mV. An opening that came 37.5 ms earlier helped once its reversal potential lay more than 1.47 to 7.37 mV above rest (−65 mV, the figure depending on strength and time constant), because the charge it left on the membrane outlasts it. A channel whose reversal potential equals rest moves nothing at rest, yet with a conductance equal to the rest of the membrane’s it halves the steady response to any other input; a brief input’s peak is divided by less, 1.28 in our case [ours].
 
@@ -16,9 +16,9 @@ The page uses one picture throughout, a canal lock [every number in it is a choi
 
 1. Why a membrane has a voltage at all
 
-Neurons, Synapses & Neural Signaling says a neuron at rest sits near −65 mV inside relative to outside, and that the cell keeps this up all the time. Here is why there is a voltage at all. It starts with concentrations. In the words of one textbook, “the sodium concentration inside a mammalian neuron (≈ 10 mM) is lower than that in the extracellular liquid (≈ 145 mM)”, and “the potassium concentration inside is higher (≈ 140 mM) than in the surround (≈ 5 mM)” [source: Gerstner and colleagues, Neuronal Dynamics; mM is millimoles per litre].
+Neurons, Synapses & Neural Signaling says a neuron at rest sits near −65 mV inside relative to outside, and that the cell keeps this up all the time. Here is why there is a voltage at all. It starts with concentrations. In the words of one textbook, “the sodium concentration inside a mammalian neuron (≈ 10 mM) is lower than that in the extracellular liquid (≈ 145 mM)”, and “the potassium concentration inside is higher (≈ 140 mM) than in the surround (≈ 5 mM)” [source: Gerstner et al., Neuronal Dynamics; mM is millimoles per litre].
 
-Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: Gerstner and colleagues]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: Forrest 2014].
+Notice that every ion is out of balance: each bar is long on one side and short on the other. Concentrations in mM. Sodium and potassium are the textbook’s values for a mammalian neuron [source: Gerstner et al.]; chloride’s are our choice, explained in section 2 [choice]. The pump exchanges three sodium ions for two potassium ions per ATP [source: Forrest 2014]. The membrane is drawn about 4 nm thick against bars in mM, so its thickness is not to the bars' scale; ions are drawn larger than they are.
 
 Read the patch row by row. Each bar’s length is a concentration, inside to the left of the membrane and outside to the right: potassium is crowded inside, sodium and chloride outside. Each ion has its own channel through the membrane, so each can leak down its own difference. Under the rows is the pump, which carries sodium back out and potassium back in (section 2 quotes its exchange); it is what keeps the bars from levelling out. The next drawing opens only the potassium channel.
 
@@ -130,11 +130,11 @@ K
 Na
 	​
 
- = +71.5 mV [ours]. The same textbook prints “a Nernst potential ENa of about +67 mV” and “EK ≈ -83 mV at room temperature” [source]. Those are not wrong: they are the values at room temperature. At 20 °C we get −84.2 and +67.6 mV. Temperature moves a reversal potential by several millivolts, so a reversal potential is never printed without its temperature on this page.
+ = +71.5 mV [ours]. The same textbook prints “a Nernst potential ENa of about +67 mV” and “EK ≈ -83 mV at room temperature” [source: Gerstner et al.]. Those are not wrong: they are the values at room temperature. At 20 °C we get −84.2 and +67.6 mV. Temperature moves a reversal potential by several millivolts, so a reversal potential is never printed without its temperature on this page.
 
 The second trap is the logarithm’s base. Books often write the formula with log₁₀, multiplying by ln 10 ≈ 2.303: the factor becomes 61.54 mV per factor of ten at 37 °C, 58.17 at 20 °C and 55.45 at 6.3 °C [ours]. Mix the two bases and the result is wrong by a factor of 2.3.
 
-The ruler shows both traps at once for chloride too. We could not open a document with mammalian chloride concentrations, so we chose 120 mM outside and 7 mM inside [choice]. On our chosen concentrations E
+The ruler shows both traps at once for chloride too. For chloride we chose 120 mM outside and 7 mM inside [choice]. One open textbook’s “typical neuron at rest” has 150 mM outside and 13 mM inside, which it gives as −65 mV, right at rest [source: Henley 2021, Table 3.1]; it names no species or cell type. We keep our choice: what matters on this page is where chloride’s reversal potential lies against the voltage, and section 8 shows that chloride inside differs between cells and ages. On our chosen concentrations E
 Cl
 	​
 
@@ -142,9 +142,9 @@ Cl
 
 How many ions does it take?
 
-Neural Engineering: From Biological Questions to Engineered Systems worked with a bare sphere 20 µm across, with 0.9 µF of capacitance per cm² [source: Gentet and colleagues 2000]. Its capacitance is 11.31 pF. To charge it to −65 mV takes, by Q = CV, 0.735 pC: 4.59 million ions. The sphere holds 4.19 pL of cytoplasm with about 353 billion potassium ions. So the charge that makes the voltage is 1.3 in every 100 000 of the potassium inside, a change of 1.82 µM in 140 mM [ours]. Charging the membrane does not use up the gradient. The gradient is the fuel; the charge is a thin film on the two faces.
+Neural Engineering: From Biological Questions to Engineered Systems worked with a bare sphere 20 µm across, with 0.9 µF of capacitance per cm² [source: Gentet et al. 2000]. Its capacitance is 11.31 pF. To charge it to −65 mV takes, by Q = CV, 0.735 pC: 4.59 million ions. The sphere holds 4.19 pL of cytoplasm with about 353 billion potassium ions. So the charge that makes the voltage is 1.3 in every 100 000 of the potassium inside, a change of 1.82 µM in 140 mM [ours]. Charging the membrane does not use up the gradient. The gradient is the fuel; the charge is a thin film on the two faces.
 
-Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours].
+Notice that the ions that set the voltage are only a rim on the membrane, while the potassium that powers it fills the inside. The counts are the arithmetic of the paragraph above, at −65 mV [ours]. The sphere models the cell body alone; the real cell beside it, drawn far smaller than the sphere, has much more membrane in its dendrites and axon.
 
 In the drawing the potassium ions fill the whole sphere, while the charge that makes the voltage sits only as a film on the membrane’s two faces, minus inside and plus outside. Even drawn far thicker than it is, the film is a rim around a full interior: the three lines under the sphere are the same comparison in numbers.
 
@@ -222,6 +222,10 @@ i
 
 Each Π is a permeability (cm/s): how easily that ion crosses, independent of how many ions are there. Books write it P; this module keeps P for power. Chloride’s concentrations stand the other way round, because its charge is negative. The equation comes from Goldman (1943) and from Hodgkin and Katz (1949), whose assumptions a later review quotes: “the electric field may be regarded as constant throughout the membrane”, “the concentrations of ions at the edges of the membrane are directly proportional to those in the aqueous solutions”, and “the membrane is homogeneous” [source: as quoted by Alvarez and Latorre 2017]. It also assumes that the pump’s own current is left out and that ions cross independently.
 
+Schematic: the bilayer is about 4 nm thick and is drawn hugely enlarged; the voltage outside the membrane is drawn flat, as the equation takes it. Each label is one of the three assumptions quoted in the text.
+
+The drawing puts the three assumptions on the membrane itself. Follow the voltage from the left: flat at −65 mV in the cytoplasm, then a straight line across the bilayer to 0 mV outside. A straight line means the electric field is the same at every depth, the first assumption. The two small boxes at the faces stand for the concentration of an ion just inside the membrane, taken to be in proportion to the solution beside it, the second; and the bilayer is drawn alike all the way across, the third. Nothing in a real membrane forces any of the three; they are what make the equation solvable in closed form.
+
 Worked, for the squid’s giant axon, with concentrations read from one set of course notes (potassium 400 inside and 10 outside, sodium 50 and 460, chloride 40 and 540 mM) and permeability ratios Π
 K
 	​
@@ -234,7 +238,7 @@ Na
 Cl
 	​
 
- = 1 : 0.03 : 0.1: −70.6 mV at 20 °C, against the notes’ “-70 mV” [source: Ermentrout’s notes; the concentrations are our reading of the terms of its worked sum]. At 6.3 °C the same numbers give −67.3: the notes evidently worked at about room temperature. Hodgkin and Katz’s resting ratios, “PK/PNa/PCl = 1:0.04:0.45”, give −66.5 mV, and their ratios at the peak of the spike, “1:20:0.45”, give +43.6 mV [source: as quoted by Alvarez and Latorre; ours at 20 °C]. With the mammalian concentrations of section 1 and ratios 1 : 0.05 : 0 at 37 °C, GHK gives −65.2 mV [ours], the textbook’s resting value. Rest is a compromise weighted towards the ion that crosses most easily, and it is no ion’s reversal potential.
+ = 1 : 0.03 : 0.1: −70.6 mV at 20 °C, against the notes’ “-70 mV” [source: Ermentrout’s notes; the concentrations are our reading of the terms of its worked sum]. At 6.3 °C the same numbers give −67.3: the notes evidently worked at about room temperature. Hodgkin and Katz’s resting ratios, “PK/PNa/PCl = 1:0.04:0.45”, give −66.5 mV, and their ratios at the peak of the spike, “1:20:0.45”, give +43.6 mV [source: Hodgkin & Katz 1949, pp. 68–69, read on the page images; ours at 20 °C]. Those ratios were not measured one by one: Hodgkin and Katz write that they were “found by trial and error” to fit their resting potentials, and that values more than 50 % different fit seriously worse [source: Hodgkin & Katz 1949, p. 68]. With the mammalian concentrations of section 1 and ratios 1 : 0.05 : 0 at 37 °C, GHK gives −65.2 mV [ours], the textbook’s resting value. Rest is a compromise weighted towards the ion that crosses most easily, and it is no ion’s reversal potential.
 
 Section 3 speaks of permeabilities; circuits speak of conductances. Are they the same thing?
 
@@ -412,7 +416,7 @@ tot
 in
 	​
 
- the input resistance. For a typical neuron, one textbook puts the membrane time constant “in the range of 10ms” [source: Gerstner and colleagues]; the sphere at 10 ms has 1.131 nS and an input resistance of 884 MΩ [ours]. Opening any conductance, whatever its reversal potential, lowers the input resistance and shortens the time constant, as a chamber settles faster with any valve open. How the same equation filters a train of inputs is the subject of Signals and Systems for Neuroengineering; here τ
+ the input resistance. For a typical neuron, one textbook puts the membrane time constant “in the range of 10ms” [source: Gerstner et al.]; the sphere at 10 ms has 1.131 nS and an input resistance of 884 MΩ [ours]. Opening any conductance, whatever its reversal potential, lowers the input resistance and shortens the time constant, as a chamber settles faster with any valve open. How the same equation filters a train of inputs is the subject of Signals and Systems for Neuroengineering; here τ
 m
 	​
 
@@ -553,7 +557,7 @@ c
 c
 	​
 
- above the mark it can only help. That is the mark rule, and it is exact for steady inputs. An opening whose reversal potential lies between rest and the mark depolarizes the resting cell and still hinders.
+ above the mark it can only help. That is the mark rule, and it is exact for steady inputs. An opening whose reversal potential lies between rest and the mark depolarizes the resting cell and still hinders. A review of GABA reaches the same conclusion for real cells: a depolarizing GABA response is “not necessarily excitatory”, because its conductance also shunts other inputs [source: Kilb 2021].
 
 leak only
 with the channel held open
@@ -617,63 +621,14 @@ c
  and then closes, but the charge it moved stays on the membrane and drains away only with the time constant. A later input starts from that higher voltage, with no extra conductance left to shunt it. An opening that coincides with the input instead adds its conductance just when the input needs every bit of current, and the mark rule’s steady argument nearly holds.
 
 Share of cases in which each rule names the right sign, on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, all four strengths; cases with |natural log| below 0.02 set aside [ours]
-
-rule (what it is told)
-the label rule (only “chloride”)
-membrane time constant 10 ms
-0.582
-membrane time constant 20 ms
-0.552
-membrane time constant 40 ms
-0.530
-rule (what it is told)
-the rest test (which way the opening alone moves the resting cell)
-membrane time constant 10 ms
-0.829
-membrane time constant 20 ms
-0.861
-membrane time constant 40 ms
-0.885
-rule (what it is told)
-the mark rule (the opening’s reversal potential and the mark)
-membrane time constant 10 ms
-0.889
-membrane time constant 20 ms
-0.861
-membrane time constant 40 ms
-0.840
-rule (what it is told)
-the moment rule (the reversal potential against the voltage the cell would have when the opening peaks)
-membrane time constant 10 ms
-0.893
-membrane time constant 20 ms
-0.924
-membrane time constant 40 ms
-0.945
-rule (what it is told)
-the two-case rule (the mark rule if the opening peaks within 10 ms of the input, else the rest test)
-membrane time constant 10 ms
-0.874
-membrane time constant 20 ms
-0.887
-membrane time constant 40 ms
-0.895
-rule (what it is told)
-the smoothed pull, told the input
-membrane time constant 10 ms
-0.961
-membrane time constant 20 ms
-0.973
-membrane time constant 40 ms
-0.990
-rule (what it is told)
-the smoothed pull, from a recording
-membrane time constant 10 ms
-0.950
-membrane time constant 20 ms
-0.973
-membrane time constant 40 ms
-0.983
+rule (what it is told)	membrane time constant 10 ms	membrane time constant 20 ms	membrane time constant 40 ms
+the label rule (only “chloride”)	0.582	0.552	0.530
+the rest test (which way the opening alone moves the resting cell)	0.829	0.861	0.885
+the mark rule (the opening’s reversal potential and the mark)	0.889	0.861	0.840
+the moment rule (the reversal potential against the voltage the cell would have when the opening peaks)	0.893	0.924	0.945
+the two-case rule (the mark rule if the opening peaks within 10 ms of the input, else the rest test)	0.874	0.887	0.895
+the smoothed pull, told the input	0.961	0.973	0.990
+the smoothed pull, from a recording	0.950	0.973	0.983
 
 On our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms, the mark rule beats the rest test at 10 ms (0.889 against 0.829), ties it at 20 ms (0.861) and loses to it at 40 ms (0.840 against 0.885), because a slow membrane keeps an early opening’s charge longer and moves the line towards rest. The two-case rule, written down before the run as a one-line repair, did not beat the mark rule at 10 ms (0.874). The best simple rule is the moment rule, which compares the reversal potential and the voltage the cell would have without the opening at the moment the opening is most open: 0.893, 0.924 and 0.945 at 10, 20 and 40 ms on the same grid, ahead of the mark rule and the rest test at every time constant. It is the pull rule of section 6 applied once, at one instant.
 
@@ -748,67 +703,29 @@ Move the onset from right to left at a reversal potential a few millivolts below
 
 8. What the engineer does differently
 
-Back to the chloride channel. A name tells you nothing about the sign of its effect; its reversal potential, where it sits, does. So the engineer measures or estimates the reversal potential in the part of the cell where the channel will be, rather than taking it from a label. A review of chloride regulation reports intracellular chloride falling “from 37 mM at E18, to 12 mM at P16” during development (the species is not stated in the part we read), and that GABA “may still act to reduce postsynaptic activity by shunting” [source: Hui and colleagues 2022]. With our chosen 120 mM outside, the Nernst equation puts chloride’s reversal potential, at 37 °C, at −31.4 mV with 37 mM inside and −61.5 mV with 12 mM [ours]: a move of −30.1 mV between two ages.
+Back to the chloride channel. A name tells you nothing about the sign of its effect; its reversal potential, where it sits, does. So the engineer measures or estimates the reversal potential in the part of the cell where the channel will be, rather than taking it from a label. A review of chloride regulation reports intracellular chloride falling “from 37 mM at E18, to 12 mM at P16” during development (the species is not stated in the part we read), and that GABA “may still act to reduce postsynaptic activity by shunting” [source: Hui et al. 2022]. With our chosen 120 mM outside, the Nernst equation puts chloride’s reversal potential, at 37 °C, at −31.4 mV with 37 mM inside and −61.5 mV with 12 mM [ours]: a move of −30.1 mV between two ages. What moves chloride inside is a pair of transporters in the membrane.
 
-Second, a test of an “inhibitory” tool that only looks at the resting voltage cannot see shunting: an opening at the resting level moves nothing at rest and still divides other inputs. Measuring the input resistance as well as the voltage shows it; how that is done with a pipette is the subject of Intracellular Electrophysiology: Current Clamp, Voltage Clamp and Model Validation. Third, the timing of an opening against the input it is meant to oppose decides the sign when its reversal potential lies between rest and the mark. Fourth, where one part of the cell has a different reversal potential, the channel can be kept out of that part: Messier and colleagues report that “Reducing the chloride concentrations in the axon and presynaptic terminals diminished” the release, and that “A novel hybrid somatodendritic targeting motif reduced the GtACR2-induced neurotransmitter release” [source, from the abstract]. The tools themselves belong to Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation.
+Schematic: the two transporters are drawn as solid proteins and the channel in section; their shapes are not their real structures. The ions each transporter carries per cycle and the channel’s bicarbonate are from Kilb’s review [source: Kilb 2021]; the two ages are Hui and colleagues’ [source: Hui et al. 2022]; the reversal potentials use our chosen 120 mM outside [ours].
 
-Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source, abstract]; the two ages are from Hui and colleagues, species not stated in the part we read [source]; the reversal potentials use our chosen 120 mM outside [ours].
+Read the patch from the left. NKCC1 carries one sodium, one potassium and two chloride ions into the cell in each cycle: it loads chloride. KCC2 carries one potassium and one chloride ion out: it removes chloride. Which of the two is ahead sets chloride inside; early in development NKCC1 is high and KCC2 low, so chloride inside is high and GABA depolarizes [source: Kilb 2021], the 37 mM of the first row. On the right is the channel GABA opens, with chloride and bicarbonate both passing; section 9 comes back to bicarbonate. The drawing makes the engineer’s problem concrete: the reversal potential of a chloride channel is not a property of the channel but of the transporters around it, and those differ from one cell, one part of a cell and one age to another.
+
+Second, a test of an “inhibitory” tool that only looks at the resting voltage cannot see shunting: an opening at the resting level moves nothing at rest and still divides other inputs. Measuring the input resistance as well as the voltage shows it; how that is done with a pipette is the subject of Intracellular Electrophysiology: Current Clamp, Voltage Clamp and Model Validation. Third, the timing of an opening against the input it is meant to oppose decides the sign when its reversal potential lies between rest and the mark. Fourth, where one part of the cell has a different reversal potential, the channel can be kept out of that part: Messier and colleagues report that “Reducing the chloride concentrations in the axon and presynaptic terminals diminished” the release, and that “A novel hybrid somatodendritic targeting motif reduced the GtACR2-induced neurotransmitter release” [source: Messier et al. 2018]. The tools themselves belong to Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation.
+
+Notice that the fix changes where the channel is, not what it is: the same channel inhibits where it is kept and no longer reaches the part of the cell where it drove release. The targeting result, and that lowering chloride in the axon and terminals reduced the release, are what Messier and colleagues report [source: Messier et al. 2018]; the two ages are from Hui and colleagues, species not stated in the part we read [source: Hui et al. 2022]; the reversal potentials use our chosen 120 mM outside [ours].
 
 The drawing gathers the first and fourth points. In the neuron, the channel is kept in the soma and dendrites, where it inhibits, and kept out of the axon and terminal, where it drove release. Below it, the same compartment changes with age: as chloride inside falls from 37 to 12 mM, its reversal potential falls with it, so a channel’s sign at one age says nothing about another.
 
 Ways to predict an opening’s effect, and where each is enough [ours, on the simulation of section 7; shares on our grid of reversal potentials from −83.75 to −36.25 mV and onsets from −37.5 to +2.5 ms]
-
-way of answering
-the label rule
-what it needs
-the channel’s name
-where it is enough
-reversal potential below the dividing line (always below rest)
-where it misleads
-reversal potential above the line: early openings between rest and the mark, and anything above the mark; right in only 0.530 to 0.582 of cases
-way of answering
-the rest test
-what it needs
-one voltage reading with the channel open at rest
-where it is enough
-early openings with a slow membrane: ties the mark rule at 20 ms (0.861) and is ahead at 40 ms (0.885 against 0.840)
-where it misleads
-shunting (it sees nothing) and openings that coincide with the input; right in 0.829 at 10 ms
-way of answering
-the mark rule
-what it needs
-the reversal potential and the mark
-where it is enough
-openings that coincide with the input (line within 2.43 mV of the mark); 0.889 at 10 ms
-where it misleads
-early openings: the line falls to 1.47 to 7.37 mV above rest; right in 0.861 at 20 ms (a tie) and 0.840 at 40 ms
-way of answering
-the moment rule
-what it needs
-the reversal potential, and the voltage the cell would have without the opening when the opening is most open (one recording)
-where it is enough
-the best simple rule at every time constant: 0.893, 0.924, 0.945
-where it misleads
-right in 0.893 to 0.945 of cases; it looks at one instant only
-way of answering
-the smoothed pull
-what it needs
-reversal potential, timing, the membrane time constant and the path without the opening
-where it is enough
-the whole grid (0.950 to 0.983 from a recording)
-where it misleads
-it is this model’s own approximation; nothing about real cells
-way of answering
-try it
-what it needs
-the channel in place and the input given
-where it is enough
-always right for that site and timing
-where it misleads
-one site and one timing per trial; it does not say why
+way of answering	what it needs	where it is enough	where it misleads
+the label rule	the channel’s name	reversal potential below the dividing line (always below rest)	reversal potential above the line: early openings between rest and the mark, and anything above the mark; right in only 0.530 to 0.582 of cases
+the rest test	one voltage reading with the channel open at rest	early openings with a slow membrane: ties the mark rule at 20 ms (0.861) and is ahead at 40 ms (0.885 against 0.840)	shunting (it sees nothing) and openings that coincide with the input; right in 0.829 at 10 ms
+the mark rule	the reversal potential and the mark	openings that coincide with the input (line within 2.43 mV of the mark); 0.889 at 10 ms	early openings: the line falls to 1.47 to 7.37 mV above rest; right in 0.861 at 20 ms (a tie) and 0.840 at 40 ms
+the moment rule	the reversal potential, and the voltage the cell would have without the opening when the opening is most open (one recording)	the best simple rule at every time constant: 0.893, 0.924, 0.945	right in 0.893 to 0.945 of cases; it looks at one instant only
+the smoothed pull	reversal potential, timing, the membrane time constant and the path without the opening	the whole grid (0.950 to 0.983 from a recording)	it is this model’s own approximation; nothing about real cells
+try it	the channel in place and the input given	always right for that site and timing	one site and one timing per trial; it does not say why
 9. Where the description stops
 
-The largest thing left out is the cell’s own voltage-gated channels: our membrane is passive up to the drawn mark, and a real one starts to open sodium channels below it. Second, straight-line currents: rerunning every onset of the grid with a GHK chloride current, matched to the same conductance at −65 mV, moved the dividing line by at most 0.26 mV [ours]. Third, one compartment: in a real cell the opening and the input can sit in different places, which is the subject of Cable Theory and Multicompartment Neuron Models. Fourth, fixed concentrations: a strong, long chloride current in a thin process could change them; we did not test it. Fifth, the same channels pass bicarbonate as well as chloride in many cells; it is not modelled. And every number of the simulation except the capacitance and rest is a choice.
+The largest thing left out is the cell’s own voltage-gated channels: our membrane is passive up to the drawn mark, and a real one starts to open sodium channels below it. Second, straight-line currents: rerunning every onset of the grid with a GHK chloride current, matched to the same conductance at −65 mV, moved the dividing line by at most 0.26 mV [ours]. Third, one compartment: in a real cell the opening and the input can sit in different places, which is the subject of Cable Theory and Multicompartment Neuron Models. Fourth, fixed concentrations: a strong, long chloride current in a thin process could change them; we did not test it. Fifth, GABA-gated channels pass bicarbonate as well as chloride: by one review its permeability is 0.18 to 0.44 of chloride’s and its reversal potential lies near −10 mV, so such a channel reverses above chloride’s own reversal potential [source: Kilb 2021]; it is not modelled. And every number of the simulation except the capacitance and rest is a choice.
 
 10. The answer
 
@@ -960,18 +877,20 @@ Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, chapter 2.1. The Nernst
 Alvarez and Latorre (2017), The enduring legacy of the constant-field equation in membrane ion transport, Journal of General Physiology 149:911. Where GHK comes from, what it assumes and where it fails.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except where an entry gives 29 December 2026.
 
 NIST, Faraday constant and molar gas constant, CODATA 2022: 96 485.332 12… C mol⁻¹ and 8.314 462 618… J mol⁻¹ K⁻¹, both exact.
 Gerstner and colleagues, Neuronal Dynamics, online chapters 2.1 and 1.3: mammalian sodium and potassium concentrations, ENa about +67 mV and EK about −83 mV “at room temperature”, rest about −65 mV, the time constant “in the range of 10ms”.
-Alvarez and Latorre (2017), Journal of General Physiology 149:911–920: the assumptions of the constant-field equation and Hodgkin and Katz’s permeability ratios, quoted from Hodgkin and Katz (1949), which we did not read; failure modes of the equation; rectification from unequal concentrations.
+Alvarez and Latorre (2017), Journal of General Physiology 149:911–920: the assumptions of the constant-field equation, quoted from Hodgkin and Katz (1949); failure modes of the equation; rectification from unequal concentrations.
+Hodgkin and Katz (1949), The effect of sodium ions on the electrical activity of the giant axon of the squid, Journal of Physiology 108:37–77, scanned on PMC. Read 29 December 2026 on the page images of pages 68–69: the resting ratios 1 : 0.04 : 0.45 and the active ratios 1 : 20 : 0.45, “found by trial and error”, and values more than 50 % different fitting seriously worse.
 Ermentrout, course notes “passive2” (1998), ionic basis of the resting potential: squid concentrations (our reading of the worked sum), ratios 1 : 0.03 : 0.1 giving −70 mV and 1 : 15 : 0.1 giving +44 mV.
 Gentet, Stuart and Clements (2000), Biophysical Journal 79:314: 0.9 µF/cm² in three kinds of neuron, as used by the module’s opening lesson.
 Forrest (2014), The sodium-potassium pump is an information processing element in brain computation, Frontiers in Physiology 5:472: the pump’s exchange of three sodium for two potassium per ATP, electrogenic.
-Messier, Chen, Cai and Xue (2018), Targeting light-gated chloride channels to neuronal somatodendritic domain reduces their excitatory effect in the axon, eLife 7:e38506. Abstract only, read through Europe PMC; the publisher’s page served no text to us.
+Messier, Chen, Cai and Xue (2018), Targeting light-gated chloride channels to neuronal somatodendritic domain reduces their excitatory effect in the axon, eLife 7:e38506. Read 29 December 2026 in full on PMC: layer 2/3 pyramidal cells of mouse cortex; GtACR2 inhibited spiking at the soma, but light caused transmitter release onto neighbours; lowering chloride in the axon and terminals reduced the release; a somatodendritic targeting motif reduced it.
 Hui, Chater, Goda and Tanaka (2022), How staying negative is good for the (adult) brain, Frontiers in Molecular Neuroscience 15:893111. The first third of the text read.
 Holt and Koch (1997), Shunting inhibition does not have a divisive effect on firing rates, Neural Computation 9:1001–1013. Abstract, from the Caltech repository.
-Not used: a review on when depolarizing GABA responses excite, which a site refused to serve after a bot check, and an open textbook page that refused us. Hodgkin and Huxley (1952) is not used either.
+Kilb (2021), When are depolarizing GABAergic responses excitatory?, Frontiers in Molecular Neuroscience 14:747835, full text on PMC. Read 29 December 2026: NKCC1 loads chloride (one sodium, one potassium, two chloride per cycle) and KCC2 extrudes it (one potassium, one chloride); high NKCC1 and low KCC2 early in development raise chloride inside; depolarizing GABA is “not necessarily excitatory” because of shunting; bicarbonate carries 0.18 to 0.44 of the chloride permeability, with its reversal potential near −10 mV.
+Henley (2021), Foundations of Neuroscience, chapter “Membrane Potential”, Michigan State University open textbook. Read 29 December 2026, Table 3.1, “a typical neuron at rest”: chloride 150 mM outside and 13 mM inside, given as −65 mV; no species or cell type named.
 Readiness and next study
 
 You can now compute a reversal potential with its temperature and logarithm stated, explain why charging the membrane leaves the gradient almost untouched, use the GHK voltage equation and say what it assumes, write a channel’s current as conductance times driving force with the outward-positive sign, find the parallel-conductance resting voltage, and say why permeability ratios do not go into it. You can give a membrane’s time constant and input resistance from its conductances, and use the pull rule to sort an opening into depolarizing, hyperpolarizing and shunting.

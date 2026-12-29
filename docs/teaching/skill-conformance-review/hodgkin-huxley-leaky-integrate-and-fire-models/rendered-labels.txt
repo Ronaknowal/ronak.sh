@@ -71,7 +71,7 @@ Rate against current: without the shunt, with it, and the unshunted curve divide
 Iinj (µA/cm²)
 rate (Hz)
 
-The membrane at rest, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −1 and potassium current 4 microamperes per square centimetre; arrow lengths are drawn in proportion.
+The membrane at rest, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, drawn as its two rows of head groups with their tails, outside above and inside below; each channel is a protein spanning the bilayer, its pore open or pinched shut at the inner end. Sodium current −1 and potassium current 4 microamperes per square centimetre; arrow lengths are drawn in proportion, each arrow running through its channel's pore.
 at rest: 0.0 ms, −65 mV
 outside
 inside
@@ -80,7 +80,7 @@ K⁺ shut
 Na⁺ high outside
 K⁺ high inside
 
-The membrane rising, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −420 and potassium current 137 microamperes per square centimetre; arrow lengths are drawn in proportion.
+The membrane rising, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, drawn as its two rows of head groups with their tails, outside above and inside below; each channel is a protein spanning the bilayer, its pore open or pinched shut at the inner end. Sodium current −420 and potassium current 137 microamperes per square centimetre; arrow lengths are drawn in proportion, each arrow running through its channel's pore.
 rising: 3.7 ms, 19 mV
 outside
 inside
@@ -89,7 +89,7 @@ in
 K⁺ open
 out
 
-The membrane falling, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, outside above and inside below. Sodium current −773 and potassium current 805 microamperes per square centimetre; arrow lengths are drawn in proportion.
+The membrane falling, squid set at 6.3 degrees: a sodium channel and a potassium channel in the lipid bilayer, drawn as its two rows of head groups with their tails, outside above and inside below; each channel is a protein spanning the bilayer, its pore open or pinched shut at the inner end. Sodium current −773 and potassium current 805 microamperes per square centimetre; arrow lengths are drawn in proportion, each arrow running through its channel's pore.
 falling: 4.8 ms, −3 mV
 outside
 inside
@@ -98,7 +98,7 @@ in
 K⁺ open
 out
 
-Gates on one sodium channel and one potassium channel, as the model draws them. The sodium channel has three activation gates m and one inactivation gate h; the potassium channel has four activation gates n. Shares open at rest, at the spike's peak and in the undershoot: m 0.05, 0.91, 0.02; h 0.60, 0.32, 0.15; n 0.32, 0.52, 0.68.
+Gates on one sodium channel and one potassium channel, as the model draws them: each channel is drawn as a protein spanning the lipid bilayer, with the model's gates marked at its inner mouth. The sodium channel has three activation gates m and one inactivation gate h; the potassium channel has four activation gates n. Shares open at rest, at the spike's peak and in the undershoot: m 0.05, 0.91, 0.02; h 0.60, 0.32, 0.15; n 0.32, 0.52, 0.68.
 outside
 Na⁺ channel
 m m m
@@ -160,6 +160,13 @@ Time constants of the three gates against voltage, squid set at 6.3 degrees: m i
 10
 V (mV)
 time constant (ms)
+
+A squid seen from above, schematic and not to scale: the arms and the two longer tentacles in front, the head with an eye bulging on each side, and the mantle running back to a pointed tip, with the two fins forming an arrowhead over its last third. Seen through the mantle wall: on each side a stellate ganglion, fed by a nerve from the brain between the eyes, sends nerves fanning back along the mantle; the hindmost and longest holds the largest axon, the giant axon, drawn thickest. The squid set of this page is a model of that axon's membrane.
+giant axon
+stellate ganglion
+eye
+fins
+mantle
 
 One time step of the solver, drawn ten times longer than the real 0.01 millisecond step so that the curves show: at the start of the step the gate x is at x(t) and its steady value for the present voltage is x infinity; it moves along an exponential towards it. Then the voltage moves the same way towards the level the new conductances settle at, V infinity.
 t
@@ -272,6 +279,13 @@ The gates m, h and n during the same run.
 time (ms)
 share open
 
+Left: the hippocampus cut across, schematic, with the CA1 field marked. Right: an enlargement of CA1's cell layer: a row of pyramidal cells, their apical dendrites rising, and among them a basket cell, an inhibitory interneuron, whose axon ends in baskets around the bodies of the pyramidal cells. The interneuron model of this page is a model of such a fast-spiking basket cell's membrane.
+hippocampus
+CA1
+pyramidal cells
+basket cell: its axon
+wraps their bodies
+
 The protocol of every run: the cell sits at rest, a current step starts at time zero and lasts 3200 milliseconds; spikes are counted only from 200 to 3200 milliseconds. In the noisy runs the step carries a fluctuating current around the same mean. A shunt, when present, is held open for the whole run.
 0
 1000
@@ -308,8 +322,9 @@ Rate against steady current, interneuron model, each current a step from rest: z
 Iinj (µA/cm²)
 rate, interneuron (Hz)
 
-How a steady current-voltage curve is measured: a pipette holds the cell's voltage at a command value that is ramped very slowly; the amplifier reports the current it must inject to hold each voltage. With every gate at its steady value, that current is the steady current.
+How a steady current-voltage curve is measured: a neuron, drawn with its cell body and dendrites; a glass patch pipette is sealed onto the cell body, and its wire runs to an amplifier. The pipette holds the cell's voltage at a command value that is ramped very slowly; the amplifier reports the current it must inject to hold each voltage. With every gate at its steady value, that current is the steady current.
 cell
+pipette
 hold V
 read I
 command V: a slow ramp

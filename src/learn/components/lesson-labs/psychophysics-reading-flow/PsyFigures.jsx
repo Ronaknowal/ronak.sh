@@ -1,4 +1,5 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './PsyShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './PsyShared.jsx';
+import { line, smooth } from '../anatomy/index.js';
 import { Phi, aimLevel, mu, z } from '../../../data/psychophysics-model.js';
 import { results } from '../../../data/psychophysics-results.js';
 
@@ -283,6 +284,48 @@ const bell = (x0, w, y0, h, m, s, n = 40) => Array.from({ length: n + 1 }, (_, k
 /* ------------------------------------------------ 9. the observer as a chain */
 
 /** Spoon, tongue and nerve with their wobble, the sensation as a number, her line, her answer. */
+/* A spoon and a tongue, drawn as themselves (lesson-local; units, inside <Units>). */
+const rd = v => Math.round(v * 100) / 100;
+/** A soup spoon seen from above and a little to the side: an oval bowl with its rim and the soup in it,
+ *  a narrow neck and a handle that widens to a rounded end.  The bowl's centre at (x, y), `r` its half-length. */
+function Spoon({ x, y, r = 12, c, soup = true, reach = 3.6, rise = 0.55 }) {
+  const ry = r * 0.48, hx = x + r * reach, hy = y - r * reach * rise * 0.5;
+  const ux = (hx - x) / Math.hypot(hx - x, hy - y), uy = (hy - y) / Math.hypot(hx - x, hy - y), nx = -uy, ny = ux;
+  const p = (t, w) => [x + r * 0.92 * ux + (hx - x - r * 0.92 * ux) * t + nx * w, y + r * 0.92 * uy + (hy - y - r * 0.92 * uy) * t + ny * w];
+  const widths = [0.09, 0.06, 0.08, 0.13, 0.17, 0.18].map(v => v * r), ts = [0, 0.2, 0.45, 0.7, 0.9, 1];
+  const upper = ts.map((t, i) => p(t, widths[i])), lower = ts.map((t, i) => p(t, -widths[i])).reverse();
+  const handle = `${smooth(upper)}A${rd(widths[5])} ${rd(widths[5])} 0 0 0 ${rd(lower[0][0])} ${rd(lower[0][1])}${smooth(lower).replace(/^M[^C]*/, '')}Z`;
+  const bowl = `M${rd(x + r)} ${rd(y)}a${rd(r)} ${rd(ry)} 0 1 0 ${rd(-2 * r)} 0a${rd(r)} ${rd(ry)} 0 1 0 ${rd(2 * r)} 0`;
+  const rim = `M${rd(x + r * 0.82)} ${rd(y - ry * 0.12)}a${rd(r * 0.82)} ${rd(ry * 0.7)} 0 1 0 ${rd(-1.64 * r)} 0a${rd(r * 0.82)} ${rd(ry * 0.7)} 0 1 0 ${rd(1.64 * r)} 0`;
+  return <g>
+    <path d={handle} fill={ink.fill} stroke={c} {...line(1.3)} />
+    <path d={bowl} fill={ink.fill} stroke={c} {...line(1.4)} />
+    {soup && <path d={rim} fill={c} fillOpacity={0.28} stroke={c} strokeOpacity={0.6} {...line(0.8)} />}
+    <path d={`M${rd(x - r * 0.5)} ${rd(y + ry * 0.55)}q${rd(r * 0.5)} ${rd(ry * 0.3)} ${rd(r)} 0`} fill="none" stroke={c} strokeOpacity={0.45} {...line(0.8)} />
+  </g>;
+}
+/** A tongue seen from above, tip to the left at (x, y), `len` long: the midline groove, the bumps of its
+ *  papillae, and a nerve leaving its root to the right, carrying a wobbly trace out to `x1`. */
+function TongueAndNerve({ x, y, len = 34, x1, c, wobble }) {
+  const w = len * 0.4, root = x + len;
+  const side = [[root, y - w * 0.86], [x + len * 0.7, y - w * 1.0], [x + len * 0.38, y - w * 0.9], [x + len * 0.14, y - w * 0.7], [x + len * 0.03, y - w * 0.4]];
+  const outline = `${smooth([...side, [x, y], ...side.map(([px, py]) => [px, 2 * y - py]).reverse()])}Q${rd(root + 4)} ${rd(y)} ${rd(root)} ${rd(y - w * 0.86)}`;
+  // the V of large papillae near the root, at the back of the tongue
+  const vee = `M${rd(root - len * 0.3)} ${rd(y - w * 0.62)}L${rd(root - len * 0.1)} ${rd(y)}L${rd(root - len * 0.3)} ${rd(y + w * 0.62)}`;
+  const dots = [[0.18, -0.3], [0.3, 0.35], [0.42, -0.55], [0.48, 0.2], [0.56, 0.6], [0.6, -0.25], [0.34, -0.05], [0.24, 0.12]]
+    .map(([u, v]) => { const px = x + len * u, py = y + w * v; return `M${rd(px + 0.8)} ${rd(py)}a0.8 0.8 0 1 0 -1.6 0a0.8 0.8 0 1 0 1.6 0`; }).join('');
+  const nerve = smooth([[root - 2, y + 2], [root + 6, y + 4], [root + 14, y + 2], [x1, y]]);
+  const trace = Array.from({ length: 41 }, (_, k) => [root + 4 + (x1 - root - 4) * k / 40, y - 6 + wobble(k)]);
+  return <g>
+    <path d={`${outline}Z`} fill={ink.fill} stroke={c} {...line(1.3)} />
+    <path d={vee} fill="none" stroke={c} strokeOpacity={0.5} strokeDasharray="1 1.6" {...line(1.2)} />
+    <path d={`M${rd(x + len * 0.16)} ${rd(y)}Q${rd(x + len * 0.45)} ${rd(y - 0.6)} ${rd(root - len * 0.1)} ${rd(y)}`} fill="none" stroke={c} strokeOpacity={0.55} {...line(0.8)} />
+    <path d={dots} fill={c} fillOpacity={0.45} stroke="none" />
+    <path d={nerve} fill="none" stroke={c} strokeOpacity={0.6} {...line(2.4)} />
+    <path d={trace.map(([px, py], k) => `${k ? 'L' : 'M'}${rd(px)} ${rd(py)}`).join('')} fill="none" stroke={c} {...line(1.3)} />
+  </g>;
+}
+
 export function ChainFigure() {
   const rows = [
     ['a spoon', 'salted or blank'],
@@ -293,16 +336,15 @@ export function ChainFigure() {
   ];
   const pitch = 40;
   return <Figure id="chain">
-    <Canvas label="The taster as a chain, from top to bottom. A spoon, salted or blank, goes to the tongue and the nerve, which add a wobble even when the spoon is blank. What arrives is a sensation, one number drawn from one of two spreads: the blank spread around 0 and the salted spread further right. She compares it with her line; right of the line she says salty. The distance between the two spreads is d prime, her sense, set before the line; where the line stands is c, her willingness." max={300} height={rows.length * pitch + 8}>
+    <Canvas label="The taster as a chain, from top to bottom. A spoon of soup, salted or blank, goes to the tongue, drawn from above, and the taste nerve leaving its root, which add a wobble, drawn as a wavering trace along the nerve, even when the spoon is blank. What arrives is a sensation, one number drawn from one of two spreads: the blank spread around 0 and the salted spread further right. She compares it with her line; right of the line she says salty. The distance between the two spreads is d prime, her sense, set before the line; where the line stands is c, her willingness." max={300} height={rows.length * pitch + 8}>
       {E => {
         const out = [], ix = 6, iw = 70, tx = ix + iw + 12;
         rows.forEach(([name, note], i) => {
           const y0 = 4 + i * pitch, cy = y0 + 18;
           if (i === 0) {
-            out.push(<L key="sp" plain close c={ink.salted} fill={ink.fill} sw={1.6} p={Array.from({ length: 25 }, (_, k) => [ix + 18 + 12 * Math.cos(Math.PI * k / 12), cy + 5 * Math.sin(Math.PI * k / 12)])} />);
-            out.push(<L key="sph" plain c={ink.neutral} sw={1.6} p={[[ix + 30, cy], [ix + 62, cy - 8]]} />);
+            out.push(<Units key="sp"><Spoon x={ix + 17} y={cy + 1} r={13} c={ink.salted} reach={3.5} /></Units>);
           } else if (i === 1) {
-            out.push(<L key="nv" plain c={ink.neutral} sw={1.6} p={Array.from({ length: 61 }, (_, k) => [ix + iw * k / 60, cy + 6 * Math.sin(k * 1.3) * Math.sin(k * 0.37)])} />);
+            out.push(<Units key="nv"><TongueAndNerve x={ix} y={cy + 1} len={30} x1={ix + iw} c={ink.neutral} wobble={k => 3.2 * Math.sin(k * 1.3) * Math.sin(k * 0.37)} /></Units>);
           } else if (i === 2) {
             out.push(<L key="b0" plain c={ink.blank} sw={1.6} p={bell(ix, iw, cy + 10, 20, 0, 1)} />);
             out.push(<L key="b1" plain c={ink.salted} sw={1.6} p={bell(ix, iw, cy + 10, 20, 1.2, 1)} />);
@@ -328,32 +370,38 @@ export function ChainFigure() {
       { name: 'the salted spread: its distance from the blank one is d′, her sense', line: true, c: ink.salted },
       { name: 'her line: where it stands is c, her willingness, measured from the point halfway between the two spreads', line: true, c: ink.line },
     ]} />
-    <p className="psy-caption-note">Notice where each number lives: d′ is fixed before the line, by the spoon and the wobble, while c is the one part she can change without her tongue changing. A schematic of the page’s model, not of anatomy.</p>
+    <p className="psy-caption-note">Notice where each number lives: d′ is fixed before the line, by the spoon and the wobble, while c is the one part she can change without her tongue changing. A schematic of the page’s model: the spoon and the tongue are drawn as themselves, one nerve drawn for the taste nerves, the wobble as a trace along the nerve, not a recording.</p>
   </Figure>;
 }
 
 /* ------------------------------------------------ 10. trial timelines */
 
 /** One trial template: its intervals as boxes along time, the question, and what she answers. */
-function Template({ out, k, y0, E, title, boxes, ask, answer, note }) {
-  const bw = Math.max(boxes.length === 1 ? 108 : 52, ...boxes.map(([l]) => l.length * 6.2 + 10)), gap = 6;
+function Template({ out, k, y0, E, title, boxes, ask, answer, note, spoons = false }) {
+  const bw = Math.max(boxes.length === 1 ? 108 : 52, ...boxes.map(([l]) => l.length * 6.2 + 10)), gap = 6, below = spoons ? 13 : 0;
   out.push(<T key={`${k}t`} x={2} y={y0 + 10} a="start" c={ink.text} b>{title}</T>);
   boxes.forEach(([label, c], i) => {
     const x = 4 + i * (bw + gap);
+    if (spoons) {
+      // a spoon drawn in the place of the interval, its label underneath
+      out.push(<Units key={`${k}s${i}`}><Spoon x={x + bw / 2 - 12} y={y0 + 29} r={9} c={c} reach={3.2} /></Units>);
+      out.push(<T key={`${k}l${i}`} x={x + bw / 2} y={y0 + 49} c={c}>{label}</T>);
+      return;
+    }
     out.push(<L key={`${k}b${i}`} plain c={c} sw={1.6} p={boxPath(x, y0 + 17, bw, 20)} />);
     out.push(<T key={`${k}l${i}`} x={x + bw / 2} y={y0 + 31} c={c}>{label}</T>);
   });
   const xe = 4 + boxes.length * (bw + gap);
   out.push(<L key={`${k}a`} c={ink.rule} sw={1.2} head={4} p={[[xe, y0 + 27], [xe + 12, y0 + 27]]} />);
   out.push(<T key={`${k}q`} x={xe + 16} y={y0 + 31} a="start" c={ink.line}>{ask}</T>);
-  out.push(<T key={`${k}r`} x={2} y={y0 + 51} a="start" c={ink.neutral}>{answer}</T>);
-  if (note) out.push(<T key={`${k}n`} x={2} y={y0 + 64} a="start" c={ink.warn}>{note}</T>);
+  out.push(<T key={`${k}r`} x={2} y={y0 + 51 + below} a="start" c={ink.neutral}>{answer}</T>);
+  if (note) out.push(<T key={`${k}n`} x={2} y={y0 + 64 + below} a="start" c={ink.warn}>{note}</T>);
 }
 
 const TEMPLATES = {
   soup: [
-    { title: 'yes/no: one spoon', boxes: [['salted or blank', ink.salted]], ask: 'salty?', answer: 'answer: yes or no' },
-    { title: 'two spoons: one salted', boxes: [['spoon 1', ink.neutral], ['spoon 2', ink.neutral]], ask: 'which saltier?', answer: 'answer: 1 or 2; order by coin', note: 'a lean to spoon 1 enters here' },
+    { title: 'yes/no: one spoon', boxes: [['salted or blank', ink.salted]], ask: 'salty?', answer: 'answer: yes or no', spoons: true },
+    { title: 'two spoons: one salted', boxes: [['spoon 1', ink.neutral], ['spoon 2', ink.neutral]], ask: 'which saltier?', answer: 'answer: 1 or 2; order by coin', note: 'a lean to spoon 1 enters here', spoons: true },
   ],
   designs: [
     { title: 'rats, yes/no (Chandra 2021)', boxes: [['stimulus or none', ink.salted]], ask: 'withdraw?', answer: 'withdrawal = yes; none = no' },
@@ -363,9 +411,9 @@ const TEMPLATES = {
 
 /** The two task templates as trial timelines; `which` picks the soup or the two published designs. */
 export function TimelinesFigure({ which = 'soup' }) {
-  const rows = TEMPLATES[which], h = r => (r.note ? 72 : 60);
+  const rows = TEMPLATES[which], h = r => (r.note ? 72 : 60) + (r.spoons ? 13 : 0);
   const label = which === 'soup'
-    ? 'Two trial timelines. Yes/no: one spoon, salted or blank, then the question salty?, answered yes or no; her willingness decides how faint a sensation earns a yes. Two spoons: spoon 1 then spoon 2, one of them salted, in an order set by a coin, then the question which was saltier?, answered 1 or 2. There is no yes to be willing about; the only place a bias can enter is a lean towards spoon 1.'
+    ? 'Two trial timelines, each spoon drawn as a spoon. Yes/no: one spoon, salted or blank, then the question salty?, answered yes or no; her willingness decides how faint a sensation earns a yes. Two spoons: spoon 1 then spoon 2, one of them salted, in an order set by a coin, then the question which was saltier?, answered 1 or 2. There is no yes to be willing about; the only place a bias can enter is a lean towards spoon 1.'
     : 'The two published designs on the same templates. Rats, yes/no: on each trial a stimulus or none, and the rat withdraws from the nose-poke to say yes. Monkeys, two intervals: one of two intervals holds the stimulus, and the monkey indicates which.';
   return <Figure id={`timelines-${which}`}>
     <Canvas label={label} max={300} height={rows.reduce((s, r) => s + h(r), 0) + 4}>
@@ -378,7 +426,7 @@ export function TimelinesFigure({ which = 'soup' }) {
     </Canvas>
     <p className="psy-caption-note">{which === 'soup'
       ? 'Notice that her line, the willingness of section 2, has a place only in the top timeline: the bottom one asks a question with no “yes” in it. The salmon note is the condition of the result below.'
-      : 'Notice that the rat’s task is the top template and the monkey’s the bottom one, so the two thresholds belong to different tasks. Wording from the papers as quoted above [source; animal].'}</p>
+      : 'Notice that the rat’s task is the top template and the monkey’s the bottom one, so the two thresholds belong to different tasks. Wording from the papers as quoted above [source: Chandra et al. 2021; Kim et al. 2015; animal].'}</p>
   </Figure>;
 }
 

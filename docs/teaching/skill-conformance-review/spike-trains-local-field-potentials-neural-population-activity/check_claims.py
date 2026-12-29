@@ -181,6 +181,15 @@ count += 1
 if want not in gen:
     fails.append("spike-trains-results.js differs from the programs' JSON files (run make_results.py)")
 
+# full pass (29 Dec 2026): Henze et al. 2000 and Shimazaki & Shinomoto 2010, read
+claim("spikes larger than 60 µV came from cells within about", "50 µm of the tip, and beyond about 140 µm no spike could be told from noise, a cylinder that holds about 1,100 neurons, of which about 120 to 140 lie within 50 µm [source: Henze et al. 2000]")
+claim("is the kernel cost that Shimazaki and Shinomoto themselves published, their equation 10,", "[source: Shimazaki and Shinomoto 2010, equation 10]")
+count += 1
+if "which we wrote from the same logic as the published bin method [ours]" in page:
+    fails.append("the Poisson-based kernel cost is still marked [ours]")
+count += 1
+if page.count("[source]") != 1:
+    fails.append(f"bare [source] tags outside the legend: {page.count('[source]') - 1}")
 print(f"{count} claims checked, {len(fails)} failed")
 for f in fails:
     print("FAIL", f)

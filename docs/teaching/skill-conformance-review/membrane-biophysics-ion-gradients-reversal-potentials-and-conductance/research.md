@@ -516,3 +516,34 @@ mark was passed while the three parallel parts ran, because the GHK boundary sea
 about twice the estimate; the extra part was stopped, 3.5 more minutes were asked for and
 granted, with L6 cut. Practice checks (check_practice.py) and the library route used about
 25 s more. The page states the overrun, its reason and the cut.
+
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawn before | Added / changed |
+|---|---|---|---|
+| the same chloride channel at soma and terminal (GtACR2) | system in context, comparison | TwoPlacesFigure (Neuron + Synapse) | caption: source named; "the paper gives no concentrations" (full text now read) |
+| canal lock and membrane circuit (analogy + circuit) | thing itself, flow | LockFigure | — |
+| membrane patch: bilayer, one channel per ion, the pump | thing itself, cut-away, flow | PatchFigure (MembranePatch) | caption sources linked |
+| Nernst balance at a K-only membrane | process, cut-away | BalanceFigure | — |
+| reversal potentials vs temperature and log base | data plot / scale | RulerFigure | — |
+| sphere cell vs real cell, charge film | thing itself, scale, comparison | SphereFigure | — |
+| constant-field membrane (GHK assumptions: straight-line voltage across the bilayer, edge concentrations, homogeneity) | cut-away with the quantity drawn on it | none (assumptions only quoted) | **ConstantFieldFigure** (section 3): upright MembranePatch with the voltage profile across it and the two edge boxes |
+| squid giant axon (source of the worked GHK numbers) | — | none | none: named only as the source of one worked set of concentrations; the squid itself is drawn in Hodgkin-Huxley & LIF (SquidFigure), where the model of its membrane is used |
+| driving forces on one axis | data plot | DriveFigure | — |
+| GHK vs straight-line currents | data plot | CurrentFigure | — |
+| charging with and without a shunt | timeline / data | ChargingFigure, ChannelLab | — |
+| one simulated trial, the map, the timing lab | timeline, data plot | TrialFigure, MapFigure, TimingLab | — |
+| what sets chloride inside: NKCC1 (loads), KCC2 (extrudes); GABA-gated channel passing Cl⁻ and HCO₃⁻ | thing itself, flow, comparison (young vs mature) | none | **TransporterFigure** (section 8): MembranePatch with two 'pump' proteins and an IonChannel, ion arrows with stoichiometry [source: Kilb 2021], the two ages with E_Cl [source: Hui 2022; ours] |
+| channel kept in soma/dendrites, out of axon; chloride falling with age | system in context | PlacesFigure | caption sources linked |
+| maths and data plots (marked separately) | — | Ruler, Drive, Current, Charging, Map, Trial, two labs | unchanged |
+
+Kit components used: MembranePatch, IonChannel. No new kit component.
+
+### Source log (full pass, 29 Dec 2026)
+- Henley 2021, Foundations of Neuroscience (MSU open textbook), ch. "Membrane Potential", Table 3.1: read via Claude in Chrome. Chloride 150 out / 13 in mM, given as −65 mV; no species or cell type. **Decision: keep the [choice] 120/7 mM** (no program rerun) and print Henley's values beside it in section 2 [source]; the lesson's argument depends on E_Cl against V, which section 8 shows varies between cells and ages.
+- Messier et al. 2018, eLife 7:e38506, PMC6130974: full text read via Claude in Chrome. CONFIRMS; the "dish or slice not stated" caveat replaced by the preparation (L2/3 pyramidal cells, mouse visual/somatosensory cortex); reference entry updated.
+- Kilb 2021, Front Mol Neurosci 14:747835, PMC8651619: read via Claude in Chrome. ADDS: NKCC1/KCC2 stoichiometry and their developmental balance (new TransporterFigure), "not necessarily excitatory" (section 6), bicarbonate 0.18–0.44 of Cl⁻ permeability with E_HCO3 ≈ −10 mV (section 9). Was "not used, refused".
+- Hodgkin & Katz 1949, J Physiol 108:37, PMC1392331 pp. 68–69 page images: read via Claude in Chrome. CONFIRMS 1:0.04:0.45 and 1:20:0.45; ADDS "found by trial and error" and the 50 % sensitivity remark (section 3). The ratios are now cited to the paper, not "as quoted by Alvarez and Latorre".
+- "Hodgkin and Huxley (1952) is not used either" removed: the page never relied on it.
+- Every [source] tag now names its source and links to its Technical-references entry.
