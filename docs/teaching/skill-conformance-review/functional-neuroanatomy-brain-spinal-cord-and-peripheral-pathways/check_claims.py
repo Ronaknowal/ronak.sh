@@ -103,11 +103,12 @@ s2 = lambda d, s: mean([x[d][s] for x in R["sites2"]])
 # ------------------------------------------------------------------ sentences and rows
 COVERAGE = """Not claimed on purpose: headings ("1. A ruler as a clock"), section and rule numbers, table
 numbers of a paper, years and dates of the references, the "95% t interval" and "90th-percentile"
-names, lines of 16 characters or fewer (lab control values and KaTeX residue of the equations), and
+names, the names of spinal nerves (C5, T1), lines of 16 characters or fewer (lab control values and KaTeX residue of the equations), and
 the lab readouts, whose numbers change with the controls and are checked against the data modules
 by the lab scan further down."""
 STRUCTURAL = [r"^\d+\. ", r"\b[Ss]ections? \d+(?: to \d+)?(?: and \d+)?", r"\b[Rr]ules? \d+", r"\bTable \d+", r"\(\d{4}\)",
-              r"\d+ December \d{4}", r"\d+\(\d+\):\d+", r"\b\d+:\d{5,}", r"\b90th\b", r"\b95% t interval", r"\bseventh\b"]
+              r"\d+ December \d{4}", r"\d+\(\d+\):\d+", r"\b\d+:\d{5,}", r"\b90th\b", r"\b95% t interval", r"\bseventh\b",
+              r"\bC[5-8]\b|\bT1\b"]  # names of spinal nerves (C5 to T1), not quantities
 LAB_READOUTS = ("The three timed legs are", "A catch at ", "That leaves ", "Height and age move only",
                 "One reading where the map says is right in", "The single reading leads the four raw readings by 2",
                 "The four raw readings lead the single", "The single reading and the four raw readings are level",

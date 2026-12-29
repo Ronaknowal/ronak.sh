@@ -263,3 +263,6 @@ New figures:
 Nothing the lesson explains is left only in words.
 
 Verdict: **ACCEPT**.
+
+## Anatomy redraw (29 Dec 2026)
+Figures redrawn as true-outline anatomy using the shared components in src/learn/components/lesson-labs/anatomy/, at the user's request. Independent review: round 1 four blocking, round 2 one blocking, all fixed and verified. check_claims and check_page (390/32, 768/32, 1280/16) clean on the final build.

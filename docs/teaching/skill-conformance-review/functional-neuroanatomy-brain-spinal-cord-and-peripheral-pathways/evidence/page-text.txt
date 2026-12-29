@@ -29,7 +29,7 @@ g
 
 where g is the acceleration of gravity, 9.80665 m/s², a standard value that is exact by definition. The formula holds for a ruler that starts from rest and is not slowed by the air; over these distances the air changes the answer by a fraction of a millimetre. After 100 ms the ruler has fallen 49 mm, after 150 ms 110 mm, after 200 ms 196 mm [ours]. The longer it falls, the faster it goes, so late milliseconds take up more ruler than early ones.
 
-Schematic, not to scale. The ruler starts from rest the moment it is let go; how far it falls before the pinch is the clock.
+Schematic, not to scale; hands drawn from the thumb side. The ruler starts from rest the moment it is let go; how far it falls before the pinch is the clock.
 
 In the drawing the ruler hangs with its zero at the fingers, is let go, falls a distance d, and is caught at the example’s 175 mm.
 
@@ -49,15 +49,15 @@ a leg a source timed; arrowheads give the direction, in up the arm and cord, out
 not timed by any source used here
 brain and spinal cord: central nervous system
 
-Schematic, not to scale. The way in starts at the fingertip and ends at the sensory cortex; its times are arrivals after a stimulus on the median nerve [source]. The way out starts at the motor cortex; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull.
+Schematic, not to scale; the body is seen from the right, the head cut open to show the brain and the column cut down the middle. The way in starts at the fingertip and ends at the sensory cortex, the strip behind the central sulcus; its times are arrivals after a stimulus on the median nerve [source]. It enters the cord at the back, through a dorsal root, and the way out leaves at the front, through a ventral root. The way out starts at the motor cortex, the strip in front of the sulcus; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull. The roots of the plexus, C5 to T1, are drawn in the plane of the cut; in the body they leave the cord sideways.
 
-Follow the drawing in both directions. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.
+Follow the drawing in both directions. The two strips of cortex lie either side of the central sulcus, the groove that runs down the side of the brain from its top: the sensory cortex just behind it, the motor cortex just in front. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.
 
 The way in
 
 [source] In one study, the control group of 50 healthy people (average height 170 cm) was given small electrical stimuli on the median nerve, one of the nerves of the arm, and the arrival was recorded at three stations: over the brachial plexus after 9.77 ms, over the spinal cord in the neck after 13.14 ms, and over the sensory cortex after 19.27 ms. These are group averages. People differed at the last station with an SD of 1.08 ms. The paper does not say where on the arm the stimulus was given, so we do not say it either. The study is about a disease; we use only its healthy controls.
 
-Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in; the white bracket is where the stimulus may have been, since the source does not state the place.
+Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in, up the arm, into the back of the cord and up to the sensory cortex; the white bracket is where the stimulus may have been, since the source does not state the place.
 
 In the drawing each recording site shows its deflection later the further up the route it sits: first the plexus, then the neck cord, then the sensory cortex.
 
@@ -67,7 +67,7 @@ The way out
 
 [source] A second study timed the way out in 587 people, 145 to 197 cm tall and 18 to 87 years old. A magnetic pulse over the motor cortex makes a hand muscle twitch; the delay is the time from cortex to muscle. A second pulse, with the coil over the seventh vertebra of the neck where the roots leave the spine, gives the time from roots to muscle, and the difference is the time from cortex to roots. The authors fitted each time as a straight-line formula in height, age and sex. For a person of 170 cm and 30 years, coded female, the formulas give 6.09 ms from motor cortex to roots and 13.01 ms from roots to hand muscle [ours, from their coefficients].
 
-Schematic body and waveforms. Both twitches are recorded at the same hand muscle (blue); the amber arrow is the command travelling out. The two times are for the person of the table below [ours, from the source’s formulas].
+Schematic body and waveforms. The coil over the head is a figure-of-eight coil lying on the scalp above the motor strip. Both twitches are recorded at the same muscle at the base of the thumb (blue); the amber arrow is the command travelling out, down the front of the cord and out through the roots. The two times are for the person of the table below [ours, from the source’s formulas].
 
 Both twitches in the drawing are read at the same hand muscle. A pulse at the neck starts the command nearer the muscle, so its twitch comes sooner; the gap between the two twitches is the leg from motor cortex to roots.
 
@@ -317,9 +317,9 @@ its middle third
 tip inside the middle third
 tip outside it
 
-Schematic, not to scale; the thicknesses are this page’s choices [choice]. One common depth lands inside the middle third where the ribbon is thick and below it where the ribbon is thin.
+The fold’s outline is schematic; thicknesses and depths are drawn to the scale bar, and depth is counted straight down, which on the crown and in the fundus is at right angles to the surface. The ribbon is drawn thick on the crown and thin in the fundus, where cortex is usually thinner; the thicknesses are this page’s choices [choice]. One common depth lands inside the middle third where the ribbon is thick and below it where the ribbon is thin. The dots are a texture standing for cell bodies, not a count.
 
-In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice].
+In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, on the crown of a fold, below it at the 1.5 mm site, at the bottom of the groove [choice].
 
 In a ribbon 2.5 mm thick the middle third is 0.83 mm wide, so a point aimed at its middle may be off by 0.42 mm: half of the middle third’s width, which is 2.5 ÷ 6. That is the tolerance: 0.42 mm of depth, against 155 mm of body height for timing. Both rooms are our choices, so the two numbers show a difference of kind, not a measured ratio.
 

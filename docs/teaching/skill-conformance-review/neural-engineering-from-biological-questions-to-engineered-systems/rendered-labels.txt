@@ -1,4 +1,4 @@
-A schematic arm, not to scale, with the spinal cord at the left. A nerve leaves the cord at the root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on the muscle at the junction, link 2; the muscle itself is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits on the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows a nerve ending on a muscle fibre.
+A schematic arm, not to scale, held straight forwards and seen from the side, with the vertebral column and spinal cord, cut down the middle, at the left. A nerve leaves the cord at a root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on a muscle of the forearm at the junction, link 2; the muscle itself, a spindle-shaped belly with a tendon to the wrist, is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits over the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows the nerve ending: the axon loses its myelin and branches, each branch ending in a swelling pressed onto a striated muscle fibre.
 shock
 record
 5 root
@@ -170,7 +170,7 @@ across the membrane: 0.20 decades
 50 mV and 80 mV:
 two choices of ours, not a measurement
 
-Left: a cell body drawn as a bare sphere 20 micrometres across. Its membrane is a thin shell that holds 11.3 picofarads; swinging it by 80 millivolts takes Q = C times delta V = 0.905 picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting 20 picosiemens for about 1.0 millisecond; at a driving force of 50 millivolts it passes 1.00 picoamperes and one opening moves 1.00 femtocoulombs, about 6,242 ions. Dividing the floor by one opening gives about 905 openings, a count that depends on the driving force and is not a floor.
+Left: a cell body drawn as a bare sphere 20 micrometres across. Its membrane is a thin shell that holds 11.3 picofarads; swinging it by 80 millivolts takes Q = C times delta V = 0.905 picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting 20 picosiemens for about 1.0 millisecond; at a driving force of 50 millivolts it passes 1.00 picoamperes and one opening moves 1.00 femtocoulombs, about 6,242 ions. Dividing the floor by one opening gives about 905 openings, a count that depends on the driving force and is not a floor. Below, for comparison, a real cell drawn small, with a body, branching dendrites and an axon: the sphere is the model of its body alone.
 20 µm
 C 11.3 pF
 ΔV 80 mV
@@ -186,6 +186,9 @@ drive 50 mV
 ≈ 6,242 ions
 openings = Q ÷ 1.00 fC ≈ 905
 a count, not a floor
+real cell
+the model: the
+sphere above
 
 A sphere 60 micrometres across, swinging 120 millivolts, must be given 12.215 picocoulombs. One opening at a drive of 110 millivolts passes 2.2 femtocoulombs, so 5552 openings would carry it.
 charge needed (pC): a floor
@@ -206,7 +209,7 @@ openings to carry it: not a floor
 10k
 100k
 
-The same spike recorded in two places, schematic. An electrode inside the cell body sees a swing of about 80 millivolts; an electrode outside, near the cell, sees about 116 microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.
+The same spike recorded in two places, schematic. A neuron is drawn with its cell body, several branching dendrites, the axon hillock and a myelinated axon. A glass micropipette, the inside electrode, has its tip in the cell body and sees a swing of about 80 millivolts; a fine metal electrode outside, with its tip just beyond the cell's membrane, sees about 116 microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.
 inside
 outside
 a cell
@@ -227,24 +230,31 @@ As the spread of conduction speed between people rises from 0 to 30 per cent, th
 spread of speed between people
 upward: share of familiar cases located
 
-A cochlear implant, schematic and not to scale. The cochlea is drawn unrolled as a tapering strip from its base, which responds to high frequencies, to its apex, which responds to low ones. An array of contacts lies along it. Current from one contact spreads in a cloud that overlaps the clouds of its neighbours, so one electrode does not act on one band alone. The number of contacts drawn is not a device's.
-high frequency
-low frequency
+A cochlear implant, schematic and not to scale. Top: the cochlea seen down its axis, a tube coiled about two and a half turns in bone, wide at its base, which responds to high frequencies, and narrowing to its apex at the centre, which responds to low ones. An electrode array enters at the base through the round window and is threaded along the outer side of the tube, about one and a half turns, with contacts along it; one contact is active. Below: the same cochlea unrolled as a tapering strip from base to apex, with the array along it. Current from the active contact spreads in a cloud that overlaps the clouds of its neighbours, so one electrode does not act on one band alone. The number of contacts drawn is not a device's.
 base
+high frequency
+apex
+low frequency
+contact on
+round window
+unrolled: base
 apex
 one contact on: its field
 reaches its neighbours
 
-Stimulating a muscle through the skin, schematic and not to scale. An electrode pad on the skin sends current into the muscle below. The muscle holds motor units of two sizes; a motor unit is one branch of the nerve with the fibres it drives. Small units have a few small fibres on a thin branch, large units more and larger fibres on a thicker branch. Which units the current calls up first is still uncertain.
+Stimulating a muscle through the skin, schematic and not to scale. An electrode pad lies on the skin; below it are the skin and a layer of fat, and below them the muscle, cut across to show its fibres packed in bundles called fascicles. Current from the pad spreads down into the muscle. Five motor neurons in the spinal cord, at the left, three small and two large, each send an axon along the nerve; each axon leaves the nerve at its own unit and branches to the fibres it drives, and an axon with its fibres is a motor unit. Small units have a few small fibres on a thin axon, large units more and larger fibres on a thicker axon. Which units the current calls up first is still uncertain.
 electrode on the skin
+skin
+fat
 muscle
+spinal cord
+nerve
 small
 large
-nerve
 motor unit
 which first? still uncertain
 
-Deep brain stimulation, schematic and not to scale. A lead enters the brain from above and ends in a chosen nucleus, with contacts at its tip that deliver a train of pulses at high frequency. Signals arrive at the nucleus as input and leave it as output. The proposal of Chiken and Nambu is that stimulation dissociates inputs and outputs, so that signals no longer pass through the nucleus; the older reading was that it inhibits the cells near the electrode.
+Deep brain stimulation, schematic and not to scale. The head is cut across from ear to ear: scalp and skull, the folded cortex over the white matter, the two hemispheres, the lateral and third ventricles, the thalamus and the deep nuclei around them. A lead enters through a small hole in the skull at the top and runs down to a chosen small nucleus deep below the cortex, beneath the thalamus, with contacts at its tip that deliver a train of pulses at high frequency. Signals arrive at the nucleus as input, from above in the same hemisphere, and leave it as output. The proposal of Chiken and Nambu is that stimulation dissociates inputs and outputs, so that signals no longer pass through the nucleus; the older reading was that it inhibits the cells near the electrode.
 lead
 pulses
 input

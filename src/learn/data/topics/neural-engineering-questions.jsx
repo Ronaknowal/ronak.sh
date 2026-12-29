@@ -209,7 +209,7 @@ export default {
 
 <InsideOutsideFigure />
 
-<Prose>In the drawing one electrode sits inside the cell and one just outside it, and each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.</Prose>
+<Prose>In the drawing one electrode, a glass pipette, has its tip inside the cell body, and one, a fine wire, stands just outside it; each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.</Prose>
 
 <H3>{"Deeper: what the voltage bar cannot say"}</H3>
 
@@ -248,7 +248,7 @@ export default {
 
 <CochleaFigure />
 
-<Prose>In the drawing the cochlea is unrolled: its base answers high frequencies, its apex low ones, and the contacts of the array lie along it. The assumption is that each contact acts on the band beside it. The cloud around the one active contact shows what the measurements below are about: its current reaches its neighbours’ bands as well.</Prose>
+<Prose>In the drawing the cochlea is coiled as it sits in the ear, about two and a half turns, with the array threaded in from its base; below, the same cochlea is drawn unrolled. Its base answers high frequencies, its apex low ones, and the contacts of the array lie along it. The assumption is that each contact acts on the band beside it. The cloud around the one active contact shows what the measurements below are about: its current reaches its neighbours’ bands as well.</Prose>
 
 <Prose><strong>Measured.</strong> Berg and colleagues (2019) write that 5 to 10 independent channels “may be available” to recipients who have up to 12 to 22 electrodes. They attribute that to studies of 1997 to 2005, and add that the interaction between channels has been shown to span a third or more of the array. Their own listening study reports judged sound quality for music still improving up to 10 active electrodes, cites another group that found 22 active electrodes better than 12, and notes that recipients with pre-curved arrays may have more independent channels.</Prose>
 
@@ -260,7 +260,7 @@ export default {
 
 <SkinStimFigure />
 
-<Prose>In the drawing the pad sits on the skin above the muscle, which holds units of two sizes. A motor unit, boxed in the drawing, is one branch of the nerve and the fibres it drives: small units on thin branches, large ones on thick branches. The assumption is about which of them the current calls up first.</Prose>
+<Prose>In the drawing the pad sits on the skin, above a layer of fat, and the muscle below it is cut across, so that its fibres show packed in bundles; it holds units of two sizes. A motor unit, boxed in the drawing, is one branch of the nerve, coming from a motor neuron in the spinal cord, and the fibres it drives: small units on thin branches, large ones on thick branches. The assumption is about which of them the current calls up first.</Prose>
 
 <Prose><strong>Measured.</strong> Arpin and colleagues (2019) state that the order under such stimulation is “still uncertain”. They set out two readings from earlier work: that the order is random or not selective, and that larger units, which give more force, come first, the reverse of a voluntary contraction. That paper did not itself measure the order.</Prose>
 
@@ -272,7 +272,7 @@ export default {
 
 <DbsFigure />
 
-<Prose>In the drawing the lead ends inside the nucleus. Signals come in on one side and leave on the other, and the older reading above and the proposal below differ on what the pulses do to that passage.</Prose>
+<Prose>In the drawing the head is cut across from ear to ear, and the lead passes through a small hole in the skull and ends inside the nucleus, deep below the cortex. Signals come into the nucleus from above, from the same side of the brain, and leave it below, and the older reading above and the proposal below differ on what the pulses do to that passage.</Prose>
 
 <Prose><strong>Measured, and proposed.</strong> The same authors propose something else: that stimulation “dissociates inputs and outputs” of the nucleus, so that signals no longer pass through it. They add that this may explain why stimulation and a lesion resemble each other. So the mechanism is under argument, with a definite proposal on the table.</Prose>
 

@@ -103953,10 +103953,10 @@
         "manuscript": "src/learn/data/topics/neuroanatomy.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx",
         "files": {
-          "src/learn/data/topics/neuroanatomy.jsx": "2b83e99eca1b12ce8ebc620878ddb75f1f552ac29be867344d30bdc79cd68439",
-          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx": "d7c06aa61cf415c43732f886ddb9412f30e7f771cf44a2e796fdaae14006340c",
+          "src/learn/data/topics/neuroanatomy.jsx": "dc93b1cd65228575721a04c8c2649a1d89e8dcb08559e064647ccc3823c7ffdc",
+          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx": "0a0dbbbcbea26119478c9dd67ec09cf2b825d05fa86cb020dc34124b3c2ad89e",
           "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatLabs.jsx": "fe3da29d03d5ee1e5f309aebf122e49364a2f3601f0b22538662002c41253f7d",
-          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx": "e1356bb0a7c9ab16e16a7549dc25d2cb5c757535466b7cd5ac7d4d0efd1af1f7",
+          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx": "59b96c50012d559f51c85e9f52ff3bbb60ad6e299135f99d6c440c2ed9bba4a9",
           "src/learn/components/lesson-labs/neuroanat-reading-flow/nanat-reader.css": "42700d14eadd6d824cbbbac2fa49a7031c722cfee06b9b4441f81d95abaf06ab",
           "src/learn/data/neuroanat-ladder.js": "ac0ae8e7aa5b04dfb272c96e2a075e2711c32463a41edbd7ccf136ef66724f07",
           "src/learn/data/neuroanat-results.js": "a453c73a6ef27173c7f86a0b2cfd98f197f9c59c62cdb614c0656558aadff21a",
@@ -103976,10 +103976,10 @@
         "status": "complete",
         "completedAt": "2026-12-26T13:12:47.397593+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/neuroanatomy.jsx": "2b83e99eca1b12ce8ebc620878ddb75f1f552ac29be867344d30bdc79cd68439",
-          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx": "d7c06aa61cf415c43732f886ddb9412f30e7f771cf44a2e796fdaae14006340c",
+          "src/learn/data/topics/neuroanatomy.jsx": "dc93b1cd65228575721a04c8c2649a1d89e8dcb08559e064647ccc3823c7ffdc",
+          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatFigures.jsx": "0a0dbbbcbea26119478c9dd67ec09cf2b825d05fa86cb020dc34124b3c2ad89e",
           "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatLabs.jsx": "fe3da29d03d5ee1e5f309aebf122e49364a2f3601f0b22538662002c41253f7d",
-          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx": "e1356bb0a7c9ab16e16a7549dc25d2cb5c757535466b7cd5ac7d4d0efd1af1f7",
+          "src/learn/components/lesson-labs/neuroanat-reading-flow/NanatShared.jsx": "59b96c50012d559f51c85e9f52ff3bbb60ad6e299135f99d6c440c2ed9bba4a9",
           "src/learn/components/lesson-labs/neuroanat-reading-flow/nanat-reader.css": "42700d14eadd6d824cbbbac2fa49a7031c722cfee06b9b4441f81d95abaf06ab",
           "src/learn/data/neuroanat-ladder.js": "ac0ae8e7aa5b04dfb272c96e2a075e2711c32463a41edbd7ccf136ef66724f07",
           "src/learn/data/neuroanat-results.js": "a453c73a6ef27173c7f86a0b2cfd98f197f9c59c62cdb614c0656558aadff21a",
@@ -103993,7 +103993,7 @@
           "public/learn-code/neuroanatomy/ribbon.py": "9201b4cb275f9539663c970e0b496d9fba0bc2475b7b2c79f69569e3cd1bbcd1",
           "public/learn-code/neuroanatomy/total.py": "9051c65435fa643436b51514fdb0b0da83bd65b3763e6997a3430d090866e1e9",
           "public/learn-code/neuroanatomy/which_leg.py": "1c2df426dcb2bcba9865c3368d5013659092993625f6c6596c427c3bd9e5e2a6",
-          "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/review.md": "2890611cdf45fe48162625a5aacd50524914a24246cd8dfb27aec6fc6183162b"
+          "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/review.md": "7252f3c5cd9d5cdec66f78a308f1da78552cd6bbf08566028f537f46b09a68ab"
         },
         "independentReview": "docs/teaching/skill-conformance-review/functional-neuroanatomy-brain-spinal-cord-and-peripheral-pathways/review.md"
       },
@@ -104009,9 +104009,9 @@
         "manuscript": "src/learn/data/topics/neural-engineering-questions.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx",
         "files": {
-          "src/learn/data/topics/neural-engineering-questions.jsx": "237b450abe5fcd6eee94b66e44141aea3f853bc5090333f171534d84267344c8",
-          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx": "b38bba067a45e44182178e830bd12c393b09a7371082cb7a524b512b4f7716ac",
-          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx": "335915161c54fd91bc58e876d120263277da2f898a58367c91a03ca2f14cbc9f",
+          "src/learn/data/topics/neural-engineering-questions.jsx": "2dfdc810c65e53da5e420aceeaeace74201f4b8d305c95e6b4d2458753c5a6fe",
+          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx": "c1613ad9f7a2185d704feb1f4078ded36f8c404d026084470d7ba52cdaa1b3e5",
+          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx": "b1b8ecfb5195cbc257c21fec673adb6c148b926aa4d2fd435668cb88102629ed",
           "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroLabs.jsx": "f5c0836f95c3a1c198561ba11d11bf057ba494af2021b3182d510cefd158b1db",
           "src/learn/components/lesson-labs/neuroeng-reading-flow/neuro-reader.css": "d55d81e51b1234ab1a671d786b81a60a5e5a4e29e75c14a1db7bd721b3bd67ee",
           "src/learn/data/neuroeng-results.js": "b0338a1473ad1a67eb6b0c81e9e1d77347af2f35cc62814dae3582bfee261a4f",
@@ -104039,9 +104039,9 @@
         "status": "complete",
         "completedAt": "2026-12-26T13:13:53.000997+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/neural-engineering-questions.jsx": "237b450abe5fcd6eee94b66e44141aea3f853bc5090333f171534d84267344c8",
-          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx": "b38bba067a45e44182178e830bd12c393b09a7371082cb7a524b512b4f7716ac",
-          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx": "335915161c54fd91bc58e876d120263277da2f898a58367c91a03ca2f14cbc9f",
+          "src/learn/data/topics/neural-engineering-questions.jsx": "2dfdc810c65e53da5e420aceeaeace74201f4b8d305c95e6b4d2458753c5a6fe",
+          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroShared.jsx": "c1613ad9f7a2185d704feb1f4078ded36f8c404d026084470d7ba52cdaa1b3e5",
+          "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroFigures.jsx": "b1b8ecfb5195cbc257c21fec673adb6c148b926aa4d2fd435668cb88102629ed",
           "src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroLabs.jsx": "f5c0836f95c3a1c198561ba11d11bf057ba494af2021b3182d510cefd158b1db",
           "src/learn/components/lesson-labs/neuroeng-reading-flow/neuro-reader.css": "d55d81e51b1234ab1a671d786b81a60a5e5a4e29e75c14a1db7bd721b3bd67ee",
           "src/learn/data/neuroeng-results.js": "b0338a1473ad1a67eb6b0c81e9e1d77347af2f35cc62814dae3582bfee261a4f",
@@ -104063,7 +104063,7 @@
           "public/learn-code/neuroeng/worlds.stdout.txt": "69ee6dba94bf52c16fb2ca511a102e9897c0a2023fb70e96744e2cfdf588bef0",
           "public/learn-code/neuroeng/wrong_world_round3.py": "3a0872d4fc4d77e15ec714a77a90971417e4005f8212432843863fdbf572521d",
           "public/learn-code/neuroeng/wrong_world_round3.stdout.txt": "118a7c4b557166fbf5d569ef44401fbc719f49ce918931aee163b61cb0273535",
-          "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/review.md": "022496e344e5229a302c7c73c592c02c4e4d42a68a5fdc25156d6f222d01aa87"
+          "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/review.md": "f2019ec9e74d2e648c2b1e090e9ecef5f3233fc2a0b15d49cf9039b3dacaf040"
         },
         "independentReview": "docs/teaching/skill-conformance-review/neural-engineering-from-biological-questions-to-engineered-systems/review.md"
       },
@@ -107982,7 +107982,7 @@
       "nextAction": "Closure recheck round 2 ACCEPT (27 Dec 2026); lines 1,2,5 failed and printed"
     }
   },
-  "updatedAt": "2026-12-27T19:43:44.072011+00:00",
+  "updatedAt": "2026-12-28T22:22:03.422165+00:00",
   "artifactRetirement": {
     "date": "2026-10-10",
     "record": "docs/engineering/evidence/authoring-artifact-retirement-2026-10-10.json",

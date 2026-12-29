@@ -69,6 +69,12 @@ const useScale = () => {
   return value => Math.round(value * s * 100) / 100;
 };
 
+/** Draws its children in units: for drawings made of paths in unit coordinates (the anatomy kit). */
+export function Units({ children }) {
+  const s = useContext(Scale);
+  return <g transform={`scale(${Math.round(s * 10000) / 10000})`}>{children}</g>;
+}
+
 /** A label; `y` is its baseline. */
 export function T({ x, y, a = 'middle', c = ink.neutral, b = false, children }) {
   const k = useScale();

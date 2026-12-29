@@ -14,6 +14,8 @@ Preserve keyboard access, visible focus, readable labels, meaningful heading ord
 
 Validate mobile layouts and zoom: the controls, relevant input, visual consequence, and explanation should stay understandable together. Recompose or sequence a complex visual instead of merely shrinking its text. Avoid hover-only instructions. Use reduced-motion support and manual stepping when motion carries teaching information.
 
+Check that every drawing of a real object looks like the real thing, using [make it look like the real thing](visuals-and-labs.md#make-it-look-like-the-real-thing): recognisable at a glance, anatomically or physically correct (orientation, side, level, landmarks), nothing the text uses hidden, every leader on its part, small elements still legible. Look at screenshots at the narrowest and widest widths; a stand-in shape (oval brain, circle cell, box limb, strip for a coiled organ, labelled rectangle for a device) is a material defect.
+
 Visual polish serves comprehension: highlight the current relationship, minimize competing emphasis, keep explanations near the referenced element, and avoid a repeated wall of equally weighted boxes. Do not mistake a consistent component style for a consistent teaching experience.
 
 Review colour as an explanatory encoding using [colour carries conceptual meaning](visuals-and-labs.md#colour-carries-conceptual-meaning). Confirm that the entities being contrasted are visibly distinguishable and retain their mapping across connected views and meaningful edits. Check actual painted marks/text, separate identity from selection or state, and verify labelled scales when hue or intensity encodes quantity. A neutral theme is not a reason to erase useful colour correspondence.

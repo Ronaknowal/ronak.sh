@@ -1,4 +1,5 @@
-import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc } from './NanatShared.jsx';
+import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NanatShared.jsx';
+import { Arm, armHandPoints, brainPoint, Hand, HeadLateral, LEVELS, padGap, pinchAt, smooth, SpinalColumn, spinePoint, tone } from '../anatomy/index.js';
 import { choice, fallMm, fallMs, hand, legs, rates, wayIn } from '../../../data/neuroanat-ladder.js';
 import { curve, leg, ribbon, total } from '../../../data/neuroanat-results.js';
 
@@ -251,105 +252,141 @@ const offset = (p, d) => p.map((q, i) => {
 });
 const ms2 = v => v.toFixed(2);
 
-/** The catch: a ruler hanging with its zero at the fingers, and the same ruler caught. */
+/** The catch: a ruler hanging with its zero at the fingers, and the same ruler caught.  Your hand
+ *  pinches the ruler between the thumb and the index finger; a friend's hand holds it at the top. */
 export function CatchFigure() {
   const mm = choice.exampleMm, t = fallMs(mm), k = 0.3, len = 300 * k;
   return <Figure id="nanat-catch">
-    <Canvas label={`The ruler catch, schematic. Left: a friend holds a ruler from its top; it hangs between your thumb and index finger with its zero mark at your fingers. Right: the friend lets go, the ruler falls a distance d, and you pinch it. The example catch stops it at ${mm} millimetres, which by d = one half g t squared is ${t.toFixed(1)} milliseconds.`} height={204} max={236}>
+    <Canvas label={`The ruler catch, schematic. Left: a friend's hand holds a ruler at its top; it hangs between the thumb and index finger of your open hand, drawn from the thumb side, with its zero mark at your fingers. Right: the friend's fingers open, the ruler falls a distance d, and your thumb and index finger pinch it. The example catch stops it at ${mm} millimetres, which by d = one half g t squared is ${t.toFixed(1)} milliseconds.`} height={262} max={236}>
       {E => {
-        const out = [], fingers = 120, w = 12, a = 56, b = 168;
-        const ruler = (cx, top, key) => {
-          out.push(<R key={`${key}r`} x={cx - w / 2} y={top} w={w} h={len} c={ink.neutral} fill={ink.fill} sw={1.3} r={1} />);
-          for (let v = 0; v <= 300; v += 50) out.push(<L key={`${key}k${v}`} plain c={ink.axis} sw={1.1} p={[[cx - w / 2, top + len - v * k], [cx, top + len - v * k]]} />);
+        const out = [], fingers = 132, top = fingers - len, w = 12, a = 56, b = 166, s = 1.5, f = 0.8;
+        const ruler = (cx, y0, key) => {
+          out.push(<R key={`${key}r`} x={cx - w / 2} y={y0} w={w} h={len} c={ink.neutral} fill={ink.fill} sw={1.3} r={1} />);
+          for (let v = 0; v <= 300; v += 50) out.push(<L key={`${key}k${v}`} plain c={ink.axis} sw={1.1} p={[[cx - w / 2, y0 + len - v * k], [cx, y0 + len - v * k]]} />);
         };
-        const pinch = (cx, key) => {
-          out.push(<R key={`${key}f`} x={cx - w / 2 - 15} y={fingers - 5} w={14} h={10} c={ink.line} fill={ink.ground} sw={1.3} r={5} />);
-          out.push(<R key={`${key}t`} x={cx + w / 2 + 1} y={fingers - 5} w={14} h={10} c={ink.line} fill={ink.ground} sw={1.3} r={5} />);
-        };
+        const open = padGap(0) * s > w + 5 ? padGap(0) : (w + 5) / s;
         out.push(<T key="h1" x={a} y={10} c={ink.muted}>held</T>);
-        out.push(<R key="fr" x={a - 10} y={22} w={20} h={8} c={ink.line} fill={ink.ground} sw={1.3} r={4} />);
-        ruler(a, fingers - len, 'a');
-        pinch(a, 'a');
-        out.push(<T key="z" x={a} y={140} c={ink.neutral}>zero at</T>);
-        out.push(<T key="z2" x={a} y={153} c={ink.neutral}>the fingers</T>);
         out.push(<Tc key="h2" x={b} y={10} c={ink.muted} lo={1} hi={E - 1}>let go, caught</Tc>);
-        out.push(<R key="o1" x={b - 22} y={22} w={8} h={8} c={ink.line} fill={ink.ground} sw={1.3} r={4} />);
-        out.push(<R key="o2" x={b + 14} y={22} w={8} h={8} c={ink.line} fill={ink.ground} sw={1.3} r={4} />);
-        ruler(b, fingers - len + mm * k, 'b');
+        // left: held at the top by the friend, hanging between your open thumb and index finger
+        ruler(a, top, 'a');
+        out.push(<Units key="ha"><Hand at={pinchAt([a, top + 4], { scale: f, gap: w / f, turn: 180 })} gap={w / f} />
+          <Hand at={pinchAt([a, fingers], { scale: s, gap: open })} gap={open} /></Units>);
+        // right: the friend has let go; the ruler has fallen d and your fingers have closed on it
+        ruler(b, top + mm * k, 'b');
+        out.push(<Units key="hb"><Hand at={pinchAt([b, top + 4], { scale: f, grip: 0, turn: 180 })} grip={0} />
+          <Hand at={pinchAt([b, fingers], { scale: s, gap: w / s })} gap={w / s} /></Units>);
         out.push(<Mark key="m" x={b} y={fingers} shape="diamond" size={3.4} c={ink.shared} />);
-        pinch(b, 'b');
-        out.push(<L key="d" c={ink.adapted} sw={1.8} p={[[b - 30, fingers - len], [b - 30, fingers - len + mm * k]]} />);
-        out.push(<T key="dl" x={b - 36} y={fingers - len + mm * k / 2 + 4} a="end" c={ink.adapted}>falls d</T>);
-        out.push(<T key="c1" x={b - 12} y={140} a="end" c={ink.neutral}>caught at</T>);
-        out.push(<T key="c2" x={b - 12} y={153} a="end" c={ink.shared}>{`${mm} mm`}</T>);
-        out.push(<T key="f" x={E / 2} y={194} c={ink.text}>{`d = ½·g·t²: ${mm} mm is ${t.toFixed(1)} ms`}</T>);
+        out.push(<L key="d" c={ink.adapted} sw={1.8} p={[[b - 34, top], [b - 34, top + mm * k]]} />);
+        out.push(<T key="dl" x={b - 40} y={top + mm * k / 2 + 4} a="end" c={ink.adapted}>falls d</T>);
+        out.push(<T key="z" x={a} y={214} c={ink.neutral}>zero at</T>);
+        out.push(<T key="z2" x={a} y={227} c={ink.neutral}>the fingers</T>);
+        out.push(<T key="c1" x={b} y={214} c={ink.neutral}>caught at</T>);
+        out.push(<T key="c2" x={b} y={227} c={ink.shared}>{`${mm} mm`}</T>);
+        out.push(<T key="f" x={E / 2} y={253} c={ink.text}>{`d = ½·g·t²: ${mm} mm is ${t.toFixed(1)} ms`}</T>);
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic, not to scale. The ruler starts from rest the moment it is let go; how far it falls before the pinch is the clock.</p>
+    <p className="nanat-caption-note">Schematic, not to scale; hands drawn from the thumb side. The ruler starts from rest the moment it is let go; how far it falls before the pinch is the clock.</p>
   </Figure>;
 }
+
+/* ------------------------------------------------ the body the route is drawn on
+ * A head and neck seen from the right, cut open to show the brain; the vertebral column with
+ * the spinal cord, cut down the middle; the brachial plexus; and the right arm hanging from the
+ * shoulder with the forearm forwards; the route's hand pinches (thumb and index finger closed),
+ * the small bodies of the two timing drawings have the hand at rest.  All positions in units of the
+ * canvas; the parts come from the anatomy kit (../anatomy). */
+const COLUMN_LEVELS = LEVELS.slice(0, 13), PLEXUS_ROOTS = ['C5', 'C6', 'C7', 'C8', 'T1'];  // the spinal nerves that form the brachial plexus
+function bodyGeometry({ cordX, top, sh, cs, shoulder, elbow, wrist, hand: handPose = { pose: 'relaxed' } }) {
+  const headAt = { x: cordX + 75 * sh, y: top + 8.6 * sh, scale: sh, flip: true };
+  const columnAt = { x: cordX, y: headAt.y + 103.5 * sh, scale: cs, flip: true }, opt = { levels: COLUMN_LEVELS, bend: 2.5 };
+  const arm = { shoulder, elbow, wrist }, hand = armHandPoints(arm, handPose);
+  // parts of a root ('out', 'nerve') are named by spinal nerve, the rest by vertebral level
+  const cord = (level, part = 'cord') => spinePoint(level, part, columnAt, { ...opt, nerve: part === 'out' || part === 'nerve' });
+  return {
+    headAt, columnAt, arm, hand, handPose, cord, opt,
+    sensory: brainPoint('sensory', headAt), motor: brainPoint('motor', headAt),
+    sensoryTop: brainPoint('sensoryTop', headAt), motorTop: brainPoint('motorTop', headAt),
+    stem: brainPoint('stemBottom', headAt), deep: brainPoint('stemBottom', { ...headAt, y: headAt.y - 52 * sh }),
+  };
+}
+/** The body itself: brain and cord shaded (the central nervous system), nerves as thin lines. */
+function BodyDrawing({ g, roots = PLEXUS_ROOTS, plexus = [], nerve = [], trunk = 300 }) {
+  const strips = { motor: ink.text, sensory: ink.text };
+  return <Units>
+    <HeadLateral at={g.headAt} strips={strips} stripOpacity={0.32} trunk={trunk} />
+    <SpinalColumn at={g.columnAt} levels={COLUMN_LEVELS} bend={g.opt.bend} roots={roots} rootColour={tone.outline} fade={4} />
+    {plexus.map((p, i) => <path key={i} d={smooth(p)} fill="none" stroke={tone.outline} strokeWidth={1} vectorEffect="non-scaling-stroke" />)}
+    <Arm {...g.arm} front={-1} hand={{ ...g.handPose, fill: tone.skinNear }} fill={tone.skinNear} />
+    {nerve.length > 0 && <path d={smooth(nerve)} fill="none" stroke={tone.outline} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />}
+  </Units>;
+}
+const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /** The route of the catch drawn on a body: the way in and the way out, stations as clock marks. */
 export function RouteFigure() {
   const P = legs();
-  const label = `The route of the catch on a schematic head, spinal cord, arm and hand, not to scale. Brain and spinal cord, the central nervous system, are shaded; the nerves of the arm, the peripheral nervous system, are not. `
-    + `The way in runs from the fingertip up a nerve of the arm, through the brachial plexus near the shoulder and the roots into the spinal cord in the neck, up the cord and the lower brain to the sensory cortex. Its stations are timed after a stimulus on the median nerve: ${wayIn.plexus} milliseconds at the plexus, ${wayIn.cord} at the neck cord and ${wayIn.cortex} at the sensory cortex. `
+  const label = `The route of the catch on a schematic body seen from the right, not to scale: a head cut open to show the brain, with its lobes, the central sulcus, the cerebellum and the brainstem; the vertebral column with the spinal cord in the neck; the brachial plexus; and the right arm with the forearm forwards and the thumb and index finger pinching. Brain and spinal cord, the central nervous system, are shaded; the nerves of the arm, the peripheral nervous system, are not. `
+    + `The way in runs from the fingertip up the median nerve of the arm, through the brachial plexus near the shoulder and a dorsal root into the back of the spinal cord in the neck, up the cord and the lower brain to the sensory cortex, the strip behind the central sulcus. Its stations are timed after a stimulus on the median nerve: ${wayIn.plexus} milliseconds at the plexus, ${wayIn.cord} at the neck cord and ${wayIn.cortex} at the sensory cortex. `
     + `The stretch from the fingertip to the stimulus is not timed, and the source does not say where on the arm the stimulus was given. `
-    + `The way out runs from the motor cortex down the cord, out through the roots at the base of the neck, and down a nerve to a hand muscle: ${ms2(P.cortexToRoots)} milliseconds from motor cortex to the roots and ${ms2(P.rootsToMuscle)} from the roots to the muscle. `
+    + `The way out runs from the motor cortex, the strip in front of the central sulcus, down the front of the cord, out through a ventral root at the base of the neck, and down the nerve to a muscle at the base of the thumb: ${ms2(P.cortexToRoots)} milliseconds from motor cortex to the roots and ${ms2(P.rootsToMuscle)} from the roots to the muscle. `
     + `Not timed: the step across the brain from sensory to motor cortex, and the muscle leg from the muscle's electrical signal to its pull.`;
+  const g = bodyGeometry({ cordX: 110, top: 48, sh: 0.58, cs: 0.72, shoulder: [119, 182], elbow: [114, 270], wrist: [182, 268], hand: { grip: 1 } });
+  const H = g.hand, root = g.cord('C7', 'out'), plex = [131, 190], axilla = [126, 198], elbowFront = [128, 262];
+  // the median nerve: plexus, down the front of the upper arm, across the elbow, along the forearm, into the hand
+  const nerve = [plex, axilla, [125, 230], elbowFront, [146, 267], [170, 266.6], H.wrist, lerp2(H.wrist, H.thenar, 0.6)];
+  const plexus = PLEXUS_ROOTS.map(l => [g.cord(l, 'out'), lerp2(g.cord(l, 'out'), plex, 0.55), plex]);
   return <Figure id="nanat-route">
     <Canvas label={label} height={320} max={236}>
       {E => {
-        const out = [], cx = 78, cy = 80, rx = 56, ry = 38;
-        const on = (a, inset = 3) => { const r = a * Math.PI / 180; return [cx + (rx - inset) * Math.cos(r), cy + (ry - inset) * Math.sin(r)]; };
-        // the central nervous system: brain and cord, shaded
-        out.push(<L key="brain" plain close c={ink.line} sw={1.3} fill={ink.neutral} o={0.12} p={arc(cx, cy, rx, ry, 0, 360, 60)} />);
-        out.push(<L key="cord" plain close c={ink.line} sw={1.3} fill={ink.neutral} o={0.12} p={[[77, 116], [89, 116], [89, 262], ...arc(83, 262, 6, 6, 0, 180, 8), [77, 262]]} />);
-        // the two strips of cortex
-        out.push(<L key="mstrip" plain c={ink.text} sw={4} p={arc(cx, cy, rx - 3, ry - 3, -113, -97, 8)} />);
-        out.push(<L key="sstrip" plain c={ink.text} sw={4} p={arc(cx, cy, rx - 3, ry - 3, -85, -69, 8)} />);
-        out.push(<Tc key="mn" x={64} y={12} c={ink.neutral} lo={1} hi={78}>motor cortex</Tc>);
-        out.push(<T key="sn" x={84} y={12} a="start" c={ink.neutral}>sensory cortex</T>);
-        out.push(<T key="st" x={84} y={26} a="start" c={ink.shared}>{`in ${wayIn.cortex} ms`}</T>);
-        // arm and hand
-        const arm = [[98, 166], [168, 186], [196, 246], [204, 260]];
-        out.push(<L key="arm" plain close c={ink.axis} sw={1} fill={ink.neutral} o={0.05} p={[...offset(arm, 9), ...offset(arm, -9).reverse()]} />);
-        out.push(<L key="palm" plain close c={ink.axis} sw={1.1} fill={ink.neutral} o={0.05} p={[[195, 254], [213, 252], [218, 272], [214, 282], [200, 284], [194, 270]]} />);
-        out.push(<L key="finger" plain c={ink.axis} sw={5} p={[[214, 280], [220, 300]]} />);
-        out.push(<L key="thumb" plain c={ink.axis} sw={5} p={[[197, 278], [192, 294]]} />);
-        out.push(<C key="muscle" x={203} y={268} r={4} c={ink.neutral} fill={ink.ground} sw={1.4} />);
-        // the way in: fingertip to the stimulus (not timed), then the timed stations
-        const inArm = offset([[196, 246], [168, 186], [98, 166]], 4);
-        out.push(<L key="in0" plain c={ink.warn} sw={1.8} dash="3 3" p={[[220, 298], [210, 268], [200, 250], inArm[0]]} />);
-        out.push(<L key="in1" c={ink.shared} sw={2} p={[...inArm, [110, 160], [89, 160], [86, 160], [86, 112], [87, 70], on(-78, 6)]} />);
-        // where the stimulus may have been: a stretch, not a point
-        const br = offset([[196, 246], [168, 186]], 15);
-        out.push(<L key="br" plain c={ink.text} sw={1.3} p={[offset([[196, 246], [168, 186]], 11)[0], br[0], br[1], offset([[196, 246], [168, 186]], 11)[1]]} />);
-        out.push(<Tc key="bl" x={198} y={172} c={ink.text} lo={1} hi={E - 1}>stimulus?</Tc>);
+        const out = [<BodyDrawing key="body" g={g} plexus={plexus} nerve={nerve} trunk={286} />];
+        const back = (p, d) => [p[0] - d, p[1]], front = (p, d) => [p[0] + d, p[1]];
+        const neckIn = back(g.cord('C4'), 2.8), neckOut = front(g.cord('C6'), 2.8), plexIn = [133, 188];
+        // the way in: fingertip to the wrist (not timed: the stimulus was somewhere on the forearm), then timed
+        const w0 = [H.wrist[0], H.wrist[1] - 3];
+        out.push(<L key="in0" plain c={ink.warn} sw={1.8} dash="3 3" p={[H.indexPad, lerp2(H.indexPad, H.knuckle, 0.5), H.knuckle, w0]} />);
+        const inArm = [w0, [170, 263.8], [146, 264], [126, 258], [122, 230], [122, 204], plexIn];
+        const inCord = [g.cord('C7', 'nerve'), back(g.cord('C7'), 2.8), back(g.cord('C4'), 2.8), back(g.cord('C1'), 2.8), [g.stem[0] - 2, g.stem[1] - 6], g.deep, [g.sensory[0], g.sensory[1] + 4]];
+        out.push(<L key="in1" c={ink.shared} sw={2} p={[...inArm, ...inCord]} />);
+        // where the stimulus may have been: a stretch of the forearm, not a point
+        out.push(<L key="br" plain c={ink.text} sw={1.3} p={[[138, 249], [138, 245], [178, 245], [178, 249]]} />);
+        out.push(<T key="bl" x={163} y={238} c={ink.text}>stimulus?</T>);
         // across the brain: not timed
-        out.push(<L key="x" plain c={ink.warn} sw={1.6} dash="3 3" p={[on(-80, 10), [77, 66], on(-104, 10)]} />);
-        // the way out
-        const outArm = offset([[98, 166], [168, 186], [196, 246]], 4);
-        out.push(<L key="out" c={ink.shared} sw={2} p={[on(-105, 6), [72, 70], [80, 114], [80, 170], [96, 170], [108, 172], ...outArm.slice(1), [200, 262]]} />);
-        out.push(<L key="pull" c={ink.warn} sw={1.6} dash="3 3" p={[[207, 271], [214, 286]]} />);
-        const mid = (a, b, key) => out.push(<L key={key} c={ink.shared} sw={2.4} head={6} p={[[a[0] + 0.42 * (b[0] - a[0]), a[1] + 0.42 * (b[1] - a[1])], [a[0] + 0.62 * (b[0] - a[0]), a[1] + 0.62 * (b[1] - a[1])]]} />);
-        mid(inArm[0], inArm[1], 'mi1'); mid(inArm[1], inArm[2], 'mi2'); mid([86, 160], [86, 112], 'mi3');
-        mid([80, 114], [80, 170], 'mo1'); mid(outArm[0], outArm[1], 'mo2'); mid(outArm[1], outArm[2], 'mo3');
+        out.push(<L key="x" plain c={ink.warn} sw={1.6} dash="3 3" p={[[g.sensory[0] + 1.6, g.sensory[1] + 2], [(g.sensory[0] + g.motor[0]) / 2, Math.min(g.sensory[1], g.motor[1]) - 1.5], [g.motor[0] - 0.6, g.motor[1] + 2.6]]} />);
+        // the way out: motor cortex, down the front of the cord, out at the roots, down the arm to the muscle
+        const outPath = [[g.motor[0], g.motor[1] + 4], [g.deep[0] + 4, g.deep[1] + 2], [g.stem[0] + 2, g.stem[1] - 6], front(g.cord('C1'), 2.8), neckOut, front(g.cord('C7'), 2.6), root, [134, 194], [130, 204], [129, 230], [132, 258], [146, 270], [170, 269.6], H.wrist, lerp2(H.wrist, H.thenar, 0.75)];
+        out.push(<L key="out" c={ink.shared} sw={2} p={outPath} />);
+        out.push(<L key="pull" c={ink.warn} sw={1.6} dash="3 3" p={[H.thenar, lerp2(H.thenar, H.thumbTip, 0.45)]} />);
+        const mid = (a, b, key) => out.push(<L key={key} c={ink.shared} sw={2.4} head={6} p={[lerp2(a, b, 0.4), lerp2(a, b, 0.62)]} />);
+        mid([170, 263.8], [146, 264], 'mi1'); mid([122, 244], [122, 210], 'mi2'); mid(back(g.cord('C7'), 2.8), back(g.cord('C4'), 2.8), 'mi3');
+        mid(front(g.cord('C1'), 2.8), neckOut, 'mo1'); mid([129, 230], [132, 258], 'mo2'); mid([146, 270], [170, 269.6], 'mo3');
         // stations: clock marks
-        [[110, 160], [89, 160], on(-78, 6)].forEach(([x, y], i) => out.push(<C key={`si${i}`} x={x} y={y} r={2.6} c={ink.shared} fill={ink.ground} sw={1.6} />));
-        out.push(<C key="so" x={89} y={170} r={2.6} c={ink.shared} fill={ink.ground} sw={1.6} />);
-        // names and times
-        out.push(<T key="lb" x={72} y={130} a="end" c={ink.neutral}>lower brain</T>);
-        out.push(<T key="ic" x={72} y={164} a="end" c={ink.shared}>{`in ${wayIn.cord} ms`}</T>);
-        out.push(<T key="oc" x={72} y={200} a="end" c={ink.shared}>{`out ${ms2(P.cortexToRoots)} ms`}</T>);
-        out.push(<T key="sc" x={72} y={240} a="end" c={ink.neutral}>spinal cord</T>);
-        out.push(<T key="pl" x={100} y={136} a="start" c={ink.neutral}>brachial plexus</T>);
-        out.push(<T key="ip" x={100} y={150} a="start" c={ink.shared}>{`in ${wayIn.plexus} ms`}</T>);
-        out.push(<T key="rt" x={96} y={196} a="start" c={ink.neutral}>roots</T>);
-        out.push(<T key="oa" x={96} y={222} a="start" c={ink.shared}>{`out ${ms2(P.rootsToMuscle)} ms`}</T>);
-        out.push(<T key="hm" x={188} y={272} a="end" c={ink.neutral}>hand muscle</T>);
-        out.push(<T key="ft" x={212} y={312} a="end" c={ink.neutral}>fingertip</T>);
+        [plexIn, neckIn, [g.sensory[0], g.sensory[1] + 4]].forEach(([x, y], i) => out.push(<C key={`si${i}`} x={x} y={y} r={2.6} c={ink.shared} fill={ink.ground} sw={1.6} />));
+        out.push(<C key="so" x={root[0]} y={root[1]} r={2.6} c={ink.shared} fill={ink.ground} sw={1.6} />);
+        // names and times, with leader lines where the name stands away from its part
+        const lead = (p, q, key) => out.push(<L key={key} plain c={ink.axis} sw={1} p={[p, q]} />);
+        out.push(<T key="sn" x={2} y={12} a="start" c={ink.neutral}>sensory cortex</T>);
+        out.push(<T key="st" x={2} y={26} a="start" c={ink.shared}>{`in ${wayIn.cortex} ms`}</T>);
+        lead([90, 13], [g.sensoryTop[0] - 0.5, g.sensoryTop[1] - 1.5], 'snl');
+        out.push(<T key="mn" x={E - 2} y={12} a="end" c={ink.neutral}>motor cortex</T>);
+        lead([E - 72, 15], [g.motorTop[0] + 1, g.motorTop[1] - 1.5], 'mnl');
+        out.push(<T key="lb" x={72} y={114} a="end" c={ink.neutral}>lower brain</T>);
+        lead([74, 111], [g.stem[0] - 4, g.stem[1] - 4], 'lbl');
+        out.push(<T key="ic" x={72} y={150} a="end" c={ink.shared}>{`in ${wayIn.cord} ms`}</T>);
+        lead([74, 147], [neckIn[0] - 3, neckIn[1]], 'icl');
+        out.push(<T key="oc" x={82} y={198} a="end" c={ink.shared}>{`out ${ms2(P.cortexToRoots)} ms`}</T>);
+        out.push(<T key="sc" x={72} y={132} a="end" c={ink.neutral}>spinal cord</T>);
+        lead([74, 129], [g.cord('C3')[0] - 4.2, g.cord('C3')[1] - 2], 'scl');
+        out.push(<T key="rt" x={140} y={154} a="start" c={ink.neutral}>roots</T>);
+        lead([138, 151], [root[0] + 3, root[1] - 2], 'rtl');
+        out.push(<T key="pl" x={140} y={170} a="start" c={ink.neutral}>brachial plexus</T>);
+        out.push(<T key="ip" x={146} y={184} a="start" c={ink.shared}>{`in ${wayIn.plexus} ms`}</T>);
+        lead([144, 181], [plexIn[0] + 3, plexIn[1]], 'pll');
+        out.push(<T key="oa" x={E - 2} y={212} a="end" c={ink.shared}>{`out ${ms2(P.rootsToMuscle)} ms`}</T>);
+        out.push(<T key="hm" x={150} y={302} a="middle" c={ink.neutral}>hand muscle</T>);
+        lead([162, 292], [H.thenar[0], H.thenar[1] + 2], 'hml');
+        out.push(<T key="ft" x={E - 2} y={314} a="end" c={ink.neutral}>fingertip</T>);
+        lead([E - 20, 304], [H.indexPad[0], H.indexPad[1] + 2], 'ftl');
         return out;
       }}
     </Canvas>
@@ -358,7 +395,7 @@ export function RouteFigure() {
       { name: 'not timed by any source used here', line: true, c: ink.warn, dash: '4 3' },
       { name: 'brain and spinal cord: central nervous system', shape: 'square', c: ink.neutral },
     ]} />
-    <p className="nanat-caption-note">Schematic, not to scale. The way in starts at the fingertip and ends at the sensory cortex; its times are arrivals after a stimulus on the median nerve [source]. The way out starts at the motor cortex; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull.</p>
+    <p className="nanat-caption-note">Schematic, not to scale; the body is seen from the right, the head cut open to show the brain and the column cut down the middle. The way in starts at the fingertip and ends at the sensory cortex, the strip behind the central sulcus; its times are arrivals after a stimulus on the median nerve [source]. It enters the cord at the back, through a dorsal root, and the way out leaves at the front, through a ventral root. The way out starts at the motor cortex, the strip in front of the sulcus; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull. The roots of the plexus, C5 to T1, are drawn in the plane of the cut; in the body they leave the cord sideways.</p>
   </Figure>;
 }
 
@@ -376,30 +413,29 @@ const timeAxis = (out, x, y, E, title) => {
   });
   out.push(<T key="at" x={E - 4} y={y + 30} a="end" c={ink.muted}>{title}</T>);
 };
-/** A side view of head, neck, shoulder and arm, for the two timing drawings. */
-const body = (out, top) => {
-  out.push(<C key="head" x={40} y={top + 22} r={20} c={ink.line} fill={ink.fill} sw={1.3} />);
-  out.push(<L key="n1" plain c={ink.line} sw={1.3} p={[[33, top + 41], [33, top + 82]]} />);
-  out.push(<L key="n2" plain c={ink.line} sw={1.3} p={[[47, top + 41], [47, top + 74], [72, top + 82], [80, top + 160]]} />);
-  out.push(<L key="n3" plain c={ink.line} sw={1.3} p={[[33, top + 82], [62, top + 92], [68, top + 162]]} />);
-};
+/** The body of the two timing drawings: the same parts as the route's, smaller, the arm hanging. */
+const small = () => bodyGeometry({ cordX: 44, top: 14, sh: 0.36, cs: 0.46, shoulder: [51, 116], elbow: [49, 154], wrist: [64, 186] });
+const smallPlexus = g => { const plex = [56, 120]; return { plex, plexus: PLEXUS_ROOTS.map(l => [g.cord(l, 'out'), plex]), nerve: [plex, [55, 128], [56, 150], [60, 168], g.hand.wrist] }; };
+/** A point on the scalp straight above a point of the brain (the scalp lies about 9 brain units out). */
+const onScalp = (g, p, lift = 9) => [p[0], p[1] - lift * g.headAt.scale];
 
 /** How the way in is timed: a stimulus on the median nerve, three recording sites, three arrivals. */
 export function WayInTimingFigure() {
   const rows = [['sensory cortex', wayIn.cortex, 36], ['neck cord', wayIn.cord, 80], ['brachial plexus', wayIn.plexus, 124]];
+  const g = small(), { plex, plexus, nerve } = smallPlexus(g);
   return <Figure id="nanat-wayin">
-    <Canvas label={`How the way in is timed, schematic. A small electrical stimulus is given on the median nerve of the arm, at a place the source does not state. Recording sites over the brachial plexus, the spinal cord in the neck and the sensory cortex each show a deflection when the signal arrives: ${rows.slice().reverse().map(([n, t]) => `${n} after ${t} milliseconds`).join(', ')}. These are averages of ${wayIn.controls} healthy people.`} height={190} max={236}>
+    <Canvas label={`How the way in is timed, schematic. On a small body seen from the right, with the brain, the spinal cord and the right arm hanging, a small electrical stimulus is given on the median nerve of the forearm, at a place the source does not state. Recording sites over the brachial plexus at the base of the neck, over the spinal cord at the back of the neck and on the scalp over the sensory cortex each show a deflection when the signal arrives: ${rows.slice().reverse().map(([n, t]) => `${n} after ${t} milliseconds`).join(', ')}. These are averages of ${wayIn.controls} healthy people.`} height={214} max={236}>
       {E => {
-        const out = [], x = t => 96 + 132 * t / 25;
-        body(out, 18);
-        out.push(<L key="sig" c={ink.shared} sw={1.8} p={[[74, 168], [70, 124], [62, 110], [44, 98], [41, 80], [43, 42]]} />);
-        const sites = [[56, 36], [47, 80], [70, 124]];
+        const out = [<BodyDrawing key="body" g={g} plexus={plexus} nerve={nerve} trunk={290} />], x = t => 96 + 132 * t / 25;
+        const sens = onScalp(g, g.sensoryTop), neck = [g.cord('C4', 'spine')[0] - 3, g.cord('C4', 'spine')[1]], erb = [60, 112];
+        out.push(<L key="sig" c={ink.shared} sw={1.8} p={[[60, 172], [56, 150], [55, 128], plex, g.cord('C6', 'nerve'), [g.cord('C6')[0] - 1.6, g.cord('C6')[1]], [g.cord('C1')[0] - 1.6, g.cord('C1')[1]], [g.stem[0] - 1, g.stem[1] - 4], g.deep, [g.sensory[0], g.sensory[1] + 2]]} />);
+        const sites = [sens, neck, erb];
         sites.forEach(([sx, sy], i) => {
-          out.push(<L key={`w${i}`} plain c={ink.axis} sw={1} dash="1 3" p={[[sx + 4, sy], [x(0) - 2, rows[i][2]]]} />);
+          out.push(<L key={`w${i}`} plain c={ink.axis} sw={1} dash="1 3" p={[[sx + 3, sy], [x(0) - 2, rows[i][2]]]} />);
           out.push(<C key={`e${i}`} x={sx} y={sy} r={3} c={ink.adapted} fill={ink.ground} sw={1.6} />);
         });
-        out.push(<L key="br" plain c={ink.text} sw={1.3} p={[[61, 148], [57, 148], [58, 176], [62, 176]]} />);
-        out.push(<Tc key="bl" x={53} y={166} a="end" c={ink.text} lo={1} hi={54}>stimulus</Tc>);
+        out.push(<L key="br" plain c={ink.text} sw={1.3} p={[[44, 158], [40, 160], [47, 182], [51, 181]]} />);
+        out.push(<T key="bl" x={2} y={200} a="start" c={ink.text}>stimulus</T>);
         out.push(<L key="zero" plain c={ink.axis} sw={1} dash="2 3" p={[[x(0), 30], [x(0), 140]]} />);
         rows.forEach(([name, t, y], i) => {
           out.push(<T key={`n${i}`} x={x(0) + 4} y={y - 14} a="start" c={ink.neutral}>{name}</T>);
@@ -410,27 +446,33 @@ export function WayInTimingFigure() {
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in; the white bracket is where the stimulus may have been, since the source does not state the place.</p>
+    <p className="nanat-caption-note">Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in, up the arm, into the back of the cord and up to the sensory cortex; the white bracket is where the stimulus may have been, since the source does not state the place.</p>
   </Figure>;
 }
 
 /** How the way out is timed: a magnetic pulse over the motor cortex, a second over the neck, one recording at a hand muscle. */
 export function WayOutTimingFigure() {
   const P = legs(), whole = P.cortexToRoots + P.rootsToMuscle;
+  const g = bodyGeometry({ cordX: 44, top: 30, sh: 0.36, cs: 0.46, shoulder: [51, 132], elbow: [49, 170], wrist: [64, 202] });
+  const plex = [56, 136], plexus = PLEXUS_ROOTS.map(l => [g.cord(l, 'out'), plex]), nerve = [plex, [55, 144], [56, 166], [60, 184], g.hand.wrist];
   return <Figure id="nanat-wayout">
-    <Canvas label={`How the way out is timed, schematic. A magnetic coil over the motor cortex gives a pulse, and a recording at a hand muscle shows the twitch after ${ms2(whole)} milliseconds. A coil over the seventh vertebra of the neck, where the roots leave, gives a twitch after ${ms2(P.rootsToMuscle)} milliseconds. The difference, ${ms2(P.cortexToRoots)} milliseconds, is the time from motor cortex to the roots. Times for the person of the table below, from the source's fitted formulas.`} height={232} max={236}>
+    <Canvas label={`How the way out is timed, schematic. On a small body seen from the right, a magnetic coil, two loops side by side, lies on the scalp over the motor cortex and gives a pulse; a recording at a muscle at the base of the thumb shows the twitch after ${ms2(whole)} milliseconds. A coil over the seventh vertebra of the neck, where the roots leave, gives a twitch after ${ms2(P.rootsToMuscle)} milliseconds. The difference, ${ms2(P.cortexToRoots)} milliseconds, is the time from motor cortex to the roots. Times for the person of the table below, from the source's fitted formulas.`} height={246} max={236}>
       {E => {
-        const out = [], x = t => 96 + 132 * t / 25, r1 = 48, r2 = 110;
-        body(out, 30);
-        out.push(<C key="c1" x={34} y={24} r={6} c={ink.shared} fill={ink.ground} sw={1.6} />);
-        out.push(<C key="c2" x={46} y={24} r={6} c={ink.shared} fill={ink.ground} sw={1.6} />);
-        out.push(<T key="cl" x={56} y={14} a="start" c={ink.neutral}>coil</T>);
-        out.push(<C key="c3" x={24} y={94} r={5} c={ink.shared} fill={ink.ground} sw={1.6} />);
-        out.push(<C key="c4" x={24} y={106} r={5} c={ink.shared} fill={ink.ground} sw={1.6} />);
-        out.push(<T key="cl2" x={2} y={128} a="start" c={ink.neutral}>coil</T>);
-        out.push(<L key="sig" c={ink.shared} sw={1.8} p={[[42, 40], [40, 100], [58, 116], [72, 190]]} />);
-        out.push(<R key="emg" x={68} y={196} w={10} h={6} c={ink.adapted} fill={ink.ground} sw={1.6} r={1} />);
-        out.push(<T key="hl" x={4} y={214} a="start" c={ink.neutral}>hand muscle</T>);
+        const out = [<BodyDrawing key="body" g={g} plexus={plexus} nerve={nerve} trunk={290} />], x = t => 96 + 132 * t / 25, r1 = 48, r2 = 110;
+        // a figure-of-eight coil lies flat on the scalp over the motor strip; the second over the spine at C7
+        const m = onScalp(g, g.motorTop, 15), c7 = g.cord('C7', 'spine');
+        out.push(<C key="c1" x={m[0] - 5.5} y={m[1]} r={5.5} c={ink.shared} fill={ink.ground} sw={1.6} />);
+        out.push(<C key="c2" x={m[0] + 5.5} y={m[1]} r={5.5} c={ink.shared} fill={ink.ground} sw={1.6} />);
+        out.push(<T key="cl" x={m[0] + 14} y={14} a="start" c={ink.neutral}>coil</T>);
+        out.push(<C key="c3" x={c7[0] - 7} y={c7[1] - 5} r={4.5} c={ink.shared} fill={ink.ground} sw={1.6} />);
+        out.push(<C key="c4" x={c7[0] - 7} y={c7[1] + 4} r={4.5} c={ink.shared} fill={ink.ground} sw={1.6} />);
+        out.push(<T key="cl2" x={2} y={c7[1] + 24} a="start" c={ink.neutral}>coil</T>);
+        out.push(<L key="sig" c={ink.shared} sw={1.8} p={[[g.motor[0], g.motor[1] + 2], [g.deep[0] + 2, g.deep[1] + 2], [g.stem[0] + 1, g.stem[1] - 4], [g.cord('C1')[0] + 1.6, g.cord('C1')[1]], [g.cord('C6')[0] + 1.6, g.cord('C6')[1]], g.cord('C7', 'out'), plex, [56.5, 144], [57.5, 166], [61, 184], lerp2(g.hand.wrist, g.hand.thenar, 0.8)]} />);
+        const th = g.hand.thenar;
+        // the recording electrode lies on the ball of the thumb, over the muscle
+        out.push(<R key="emg" x={th[0] - 3.2} y={th[1] - 2.2} w={6.4} h={4.4} c={ink.adapted} fill={ink.ground} sw={1.6} r={1} />);
+        out.push(<T key="hl" x={4} y={238} a="start" c={ink.neutral}>hand muscle</T>);
+        out.push(<L key="hll" plain c={ink.axis} sw={1} p={[[52, 229], [th[0] - 1, th[1] + 2.4]]} />);
         out.push(<T key="t1" x={x(0) + 4} y={r1 - 14} a="start" c={ink.neutral}>pulse at motor cortex</T>);
         out.push(<T key="t2" x={x(0) + 4} y={r2 - 14} a="start" c={ink.neutral}>pulse at the neck</T>);
         out.push(<L key="zero" plain c={ink.axis} sw={1} dash="2 3" p={[[x(0), r1 - 8], [x(0), r2 + 34]]} />);
@@ -449,38 +491,63 @@ export function WayOutTimingFigure() {
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic body and waveforms. Both twitches are recorded at the same hand muscle (blue); the amber arrow is the command travelling out. The two times are for the person of the table below [ours, from the source’s formulas].</p>
+    <p className="nanat-caption-note">Schematic body and waveforms. The coil over the head is a figure-of-eight coil lying on the scalp above the motor strip. Both twitches are recorded at the same muscle at the base of the thumb (blue); the amber arrow is the command travelling out, down the front of the cord and out through the roots. The two times are for the person of the table below [ours, from the source’s formulas].</p>
   </Figure>;
 }
 
-/** The cortex as a folded ribbon, with one common depth at a thick and at a thin site. */
+/** The cortex cut across a fold: a gyrus crown where the ribbon is thick, a sulcus fundus where it
+ *  is thin, white matter beneath.  Thicknesses and depths are drawn to one scale (k units per mm). */
 export function FoldFigure() {
-  const depth = 1.25, k = 12, sites = [{ x: 65 }, { x: 171 }];
-  const th = x => 2 * Math.PI * (x - 12) / 212;
-  const surf = x => 34 + 20 * (1 - Math.cos(th(x)));
-  const mm = x => choice.ribbon + Math.sin(th(x));
-  const nrm = x => { const d = 0.593 * Math.sin(th(x)), n = Math.hypot(d, 1); return [-d / n, 1 / n]; };
-  const at = (x, f) => { const [nx, ny] = nrm(x), dd = typeof f === 'function' ? f(x) : f; return [x + k * dd * nx, surf(x) + k * dd * ny]; };
-  const xs = Array.from({ length: 107 }, (_, i) => 12 + 2 * i);
+  const depth = 1.25, k = 12, crown = 62, fundus = 168, D = 104, top = 36;
+  const u = x => (1 - Math.cos(2 * Math.PI * (x - crown) / (2 * (fundus - crown)))) / 2;  // 0 on the crown, 1 in the fundus
+  const surf = x => top + D * u(x);
+  const mm = x => choice.ribbon + 1 - 2 * u(x);                                          // 3.5 mm on the crown, 1.5 mm in the fundus
+  // Depth into the ribbon is counted straight down.  On the crown and in the fundus the surface is
+  // level, so there it is the true thickness; on the walls the ribbon is widened a little so that it
+  // keeps a natural width across the slope.
+  const slope = x => (surf(x + 0.01) - surf(x - 0.01)) / 0.02;
+  const deep = x => k * mm(x) * (1 + slope(x) ** 2) ** 0.4;
+  const at = (x, f) => [x, surf(x) + deep(x) * (typeof f === 'function' ? f(x) / mm(x) : f / mm(x))];
+  const xs = Array.from({ length: 241 }, (_, i) => -2 + i);
+  const sites = [{ x: crown }, { x: fundus }];
   sites.forEach(s => { s.t = mm(s.x); s.in = depth > s.t / 3 && depth < 2 * s.t / 3; });
+  const path = (pts, close) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join('') + (close ? 'Z' : '');
   return <Figure id="nanat-fold">
-    <Canvas label={`A slice through a fold of the cortex, schematic and not to scale. The grey ribbon lies between the surface and the white matter beneath it and changes thickness along the fold; its middle third is shaded. Two probes go in at right angles to the surface, each to a common depth of ${depth} millimetres. ${sites.map(s => `Where the ribbon is ${s.t.toFixed(1)} millimetres thick the tip is ${s.in ? 'inside' : 'outside'} the middle third`).join('. ')}. The thicknesses are this page's choices.`} height={150} max={236}>
+    <Canvas label={`A slice through a fold of the cortex, drawn to scale in depth: the pial surface on top, the grey ribbon of the cortex below it with faint cell bodies, and the white matter beneath. The fold has a crown, the top of a gyrus, where the ribbon is ${sites[0].t.toFixed(1)} millimetres thick, and a fundus, the bottom of a sulcus, where it is ${sites[1].t.toFixed(1)} millimetres thick; its middle third is shaded. Two probes go in straight down, at right angles to the level surface, one on the crown and one down the sulcus to the fundus, each to a common depth of ${depth} millimetres. ${sites.map(s => `Where the ribbon is ${s.t.toFixed(1)} millimetres thick the tip is ${s.in ? 'inside' : 'outside'} the middle third`).join('. ')}. A bar shows 1 millimetre. The thicknesses are this page's choices.`} height={206} max={236}>
       {E => {
-        const out = [];
-        const outer = xs.map(x => [x, surf(x)]), inner = xs.map(x => at(x, mm));
-        out.push(<L key="rib" plain close c="none" sw={0} fill={ink.neutral} o={0.16} p={[...outer, ...inner.slice().reverse()]} />);
-        out.push(<L key="mid" plain close c="none" sw={0} fill={ink.shared} o={0.32} p={[...xs.map(x => at(x, y => mm(y) / 3)), ...xs.map(x => at(x, y => 2 * mm(y) / 3)).reverse()]} />);
+        const out = [], outer = xs.map(x => [x, surf(x)]), bottom = 184;
+        const inner = xs.map(x => at(x, mm));
+        const cells = [], fibres = [];
+        // faint cell bodies through the depth of the ribbon, and fibres leaving it into the white matter
+        for (let x = 2; x < E - 2; x += 5.3) for (const f of [0.18, 0.42, 0.66, 0.86]) {
+          const jitter = ((x * 7.13 + f * 31) % 1) - 0.5, q = at(x + jitter * 3, y => f * mm(y));
+          cells.push(q);
+        }
+        for (let x = 6; x < E - 4; x += 9) { const a = at(x, mm), b = [a[0], a[1] + 11]; if (b[1] < bottom - 30) fibres.push([a, b]); }
+        out.push(<Units key="tissue">
+          <path d={path([...outer, [E + 2, bottom], [-2, bottom]], true)} fill={tone.white} stroke="none" />
+          <path d={path([...outer, ...inner.slice().reverse()], true)} fill={tone.grey} stroke="none" />
+          <path d={cells.map(([x, y]) => `M${(x - 0.7).toFixed(2)} ${y.toFixed(2)}a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0`).join('')} fill={tone.faint} stroke="none" />
+          <path d={fibres.map(([a, b]) => `M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}`).join('')} fill="none" stroke={tone.faint} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />
+        </Units>);
+        out.push(<L key="mid" plain close c="none" sw={0} fill={ink.shared} o={0.42} p={[...xs.map(x => at(x, y => mm(y) / 3)), ...xs.map(x => at(x, y => 2 * mm(y) / 3)).reverse()]} />);
+        out.push(<L key="mid1" plain c={ink.shared} sw={1} p={xs.map(x => at(x, y => mm(y) / 3))} />);
+        out.push(<L key="mid2" plain c={ink.shared} sw={1} p={xs.map(x => at(x, y => 2 * mm(y) / 3))} />);
         out.push(<L key="o" plain c={ink.neutral} sw={1.6} p={outer} />);
-        out.push(<L key="i" plain c={ink.line} sw={1.3} p={inner} />);
+        out.push(<L key="i" plain c={ink.line} sw={1.2} p={inner} />);
         sites.forEach((s, i) => {
-          const [nx, ny] = nrm(s.x), top = [s.x - 20 * nx, surf(s.x) - 20 * ny], tip = at(s.x, depth);
-          out.push(<L key={`p${i}`} plain c={ink.text} sw={1.5} p={[top, tip]} />);
+          const tip = at(s.x, depth), start = [s.x, 18];
+          out.push(<L key={`p${i}`} plain c={ink.text} sw={1.5} p={[start, tip]} />);
           out.push(<Mark key={`m${i}`} x={tip[0]} y={tip[1]} shape="circle" size={2.8} c={s.in ? ink.adapted : ink.warn} hollow={!s.in} />);
-          out.push(<Tc key={`l${i}`} x={top[0]} y={top[1] - 6} c={ink.neutral} lo={1} hi={E - 1}>{`${s.t.toFixed(1)} mm thick`}</Tc>);
+          out.push(<Tc key={`l${i}`} x={start[0]} y={12} c={ink.neutral} lo={1} hi={E - 1}>{`${s.t.toFixed(1)} mm thick`}</Tc>);
         });
-        out.push(<T key="s" x={118} y={58} c={ink.muted}>surface</T>);
-        out.push(<T key="w" x={118} y={124} c={ink.muted}>white matter</T>);
-        out.push(<T key="d" x={E / 2} y={143} c={ink.neutral}>{`both tips ${depth} mm deep`}</T>);
+        out.push(<T key="s" x={178} y={48} a="start" c={ink.muted}>surface</T>);
+        out.push(<T key="cr" x={crown - 6} y={30} a="end" c={ink.muted}>crown</T>);
+        out.push(<T key="fu" x={fundus + 8} y={176} a="start" c={ink.muted}>fundus</T>);
+        out.push(<T key="w" x={crown} y={150} c={ink.muted}>white matter</T>);
+        out.push(<L key="bar" plain c={ink.text} sw={2} p={[[10, 174], [10 + k, 174]]} />);
+        out.push(<T key="bl" x={10 + k + 4} y={178} a="start" c={ink.text}>1 mm</T>);
+        out.push(<T key="d" x={E / 2} y={199} c={ink.neutral}>{`both tips ${depth} mm deep`}</T>);
         return out;
       }}
     </Canvas>
@@ -490,7 +557,7 @@ export function FoldFigure() {
       { name: 'tip inside the middle third', shape: 'circle', c: ink.adapted },
       { name: 'tip outside it', shape: 'circle', c: ink.warn, hollow: true },
     ]} />
-    <p className="nanat-caption-note">Schematic, not to scale; the thicknesses are this page’s choices [choice]. One common depth lands inside the middle third where the ribbon is thick and below it where the ribbon is thin.</p>
+    <p className="nanat-caption-note">The fold’s outline is schematic; thicknesses and depths are drawn to the scale bar, and depth is counted straight down, which on the crown and in the fundus is at right angles to the surface. The ribbon is drawn thick on the crown and thin in the fundus, where cortex is usually thinner; the thicknesses are this page’s choices [choice]. One common depth lands inside the middle third where the ribbon is thick and below it where the ribbon is thin. The dots are a texture standing for cell bodies, not a count.</p>
   </Figure>;
 }
 

@@ -1,9 +1,9 @@
-The ruler catch, schematic. Left: a friend holds a ruler from its top; it hangs between your thumb and index finger with its zero mark at your fingers. Right: the friend lets go, the ruler falls a distance d, and you pinch it. The example catch stops it at 175 millimetres, which by d = one half g t squared is 188.9 milliseconds.
+The ruler catch, schematic. Left: a friend's hand holds a ruler at its top; it hangs between the thumb and index finger of your open hand, drawn from the thumb side, with its zero mark at your fingers. Right: the friend's fingers open, the ruler falls a distance d, and your thumb and index finger pinch it. The example catch stops it at 175 millimetres, which by d = one half g t squared is 188.9 milliseconds.
 held
-zero at
-the fingers
 let go, caught
 falls d
+zero at
+the fingers
 caught at
 175 mm
 d = ½·g·t²: 175 mm is 188.9 ms
@@ -22,23 +22,23 @@ time since it was let go
 300
 mm that slipped past
 
-The route of the catch on a schematic head, spinal cord, arm and hand, not to scale. Brain and spinal cord, the central nervous system, are shaded; the nerves of the arm, the peripheral nervous system, are not. The way in runs from the fingertip up a nerve of the arm, through the brachial plexus near the shoulder and the roots into the spinal cord in the neck, up the cord and the lower brain to the sensory cortex. Its stations are timed after a stimulus on the median nerve: 9.77 milliseconds at the plexus, 13.14 at the neck cord and 19.27 at the sensory cortex. The stretch from the fingertip to the stimulus is not timed, and the source does not say where on the arm the stimulus was given. The way out runs from the motor cortex down the cord, out through the roots at the base of the neck, and down a nerve to a hand muscle: 6.09 milliseconds from motor cortex to the roots and 13.01 from the roots to the muscle. Not timed: the step across the brain from sensory to motor cortex, and the muscle leg from the muscle's electrical signal to its pull.
-motor cortex
+The route of the catch on a schematic body seen from the right, not to scale: a head cut open to show the brain, with its lobes, the central sulcus, the cerebellum and the brainstem; the vertebral column with the spinal cord in the neck; the brachial plexus; and the right arm with the forearm forwards and the thumb and index finger pinching. Brain and spinal cord, the central nervous system, are shaded; the nerves of the arm, the peripheral nervous system, are not. The way in runs from the fingertip up the median nerve of the arm, through the brachial plexus near the shoulder and a dorsal root into the back of the spinal cord in the neck, up the cord and the lower brain to the sensory cortex, the strip behind the central sulcus. Its stations are timed after a stimulus on the median nerve: 9.77 milliseconds at the plexus, 13.14 at the neck cord and 19.27 at the sensory cortex. The stretch from the fingertip to the stimulus is not timed, and the source does not say where on the arm the stimulus was given. The way out runs from the motor cortex, the strip in front of the central sulcus, down the front of the cord, out through a ventral root at the base of the neck, and down the nerve to a muscle at the base of the thumb: 6.09 milliseconds from motor cortex to the roots and 13.01 from the roots to the muscle. Not timed: the step across the brain from sensory to motor cortex, and the muscle leg from the muscle's electrical signal to its pull.
+stimulus?
 sensory cortex
 in 19.27 ms
-stimulus?
+motor cortex
 lower brain
 in 13.14 ms
 out 6.09 ms
 spinal cord
+roots
 brachial plexus
 in 9.77 ms
-roots
 out 13.01 ms
 hand muscle
 fingertip
 
-How the way in is timed, schematic. A small electrical stimulus is given on the median nerve of the arm, at a place the source does not state. Recording sites over the brachial plexus, the spinal cord in the neck and the sensory cortex each show a deflection when the signal arrives: brachial plexus after 9.77 milliseconds, neck cord after 13.14 milliseconds, sensory cortex after 19.27 milliseconds. These are averages of 50 healthy people.
+How the way in is timed, schematic. On a small body seen from the right, with the brain, the spinal cord and the right arm hanging, a small electrical stimulus is given on the median nerve of the forearm, at a place the source does not state. Recording sites over the brachial plexus at the base of the neck, over the spinal cord at the back of the neck and on the scalp over the sensory cortex each show a deflection when the signal arrives: brachial plexus after 9.77 milliseconds, neck cord after 13.14 milliseconds, sensory cortex after 19.27 milliseconds. These are averages of 50 healthy people.
 stimulus
 sensory cortex
 19.27 ms
@@ -51,7 +51,7 @@ brachial plexus
 20
 ms after the stimulus
 
-How the way out is timed, schematic. A magnetic coil over the motor cortex gives a pulse, and a recording at a hand muscle shows the twitch after 19.10 milliseconds. A coil over the seventh vertebra of the neck, where the roots leave, gives a twitch after 13.01 milliseconds. The difference, 6.09 milliseconds, is the time from motor cortex to the roots. Times for the person of the table below, from the source's fitted formulas.
+How the way out is timed, schematic. On a small body seen from the right, a magnetic coil, two loops side by side, lies on the scalp over the motor cortex and gives a pulse; a recording at a muscle at the base of the thumb shows the twitch after 19.10 milliseconds. A coil over the seventh vertebra of the neck, where the roots leave, gives a twitch after 13.01 milliseconds. The difference, 6.09 milliseconds, is the time from motor cortex to the roots. Times for the person of the table below, from the source's fitted formulas.
 coil
 coil
 hand muscle
@@ -202,11 +202,14 @@ one millisecond is
 147 mm of body height
 same scale: 79 times apart
 
-A slice through a fold of the cortex, schematic and not to scale. The grey ribbon lies between the surface and the white matter beneath it and changes thickness along the fold; its middle third is shaded. Two probes go in at right angles to the surface, each to a common depth of 1.25 millimetres. Where the ribbon is 3.5 millimetres thick the tip is inside the middle third. Where the ribbon is 1.5 millimetres thick the tip is outside the middle third. The thicknesses are this page's choices.
+A slice through a fold of the cortex, drawn to scale in depth: the pial surface on top, the grey ribbon of the cortex below it with faint cell bodies, and the white matter beneath. The fold has a crown, the top of a gyrus, where the ribbon is 3.5 millimetres thick, and a fundus, the bottom of a sulcus, where it is 1.5 millimetres thick; its middle third is shaded. Two probes go in straight down, at right angles to the level surface, one on the crown and one down the sulcus to the fundus, each to a common depth of 1.25 millimetres. Where the ribbon is 3.5 millimetres thick the tip is inside the middle third. Where the ribbon is 1.5 millimetres thick the tip is outside the middle third. A bar shows 1 millimetre. The thicknesses are this page's choices.
 3.5 mm thick
 1.5 mm thick
 surface
+crown
+fundus
 white matter
+1 mm
 both tips 1.25 mm deep
 
 The room each question leaves, on one logarithmic scale of millimetres from 0.1 to 1000. Timing: an error of 155 millimetres of body height fills the room. Depth in the ribbon: 0.42 millimetres fills it. Both rooms are the page's choices, so the gap shows a difference of kind, not a measured ratio.

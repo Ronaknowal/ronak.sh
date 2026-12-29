@@ -329,3 +329,6 @@ Same reviewer. Build `dist-drev-neq`, port 7761, browsers run through `browser.s
 No regression in the other figures at 390/32 or 768/32.
 
 Verdict: **ACCEPT**.
+
+## Anatomy redraw (29 Dec 2026)
+Figures redrawn as true-outline anatomy using the shared components in src/learn/components/lesson-labs/anatomy/, at the user's request. Independent review: round 1 four blocking, round 2 one blocking, all fixed and verified. check_claims and check_page (390/32, 768/32, 1280/16) clean on the final build.

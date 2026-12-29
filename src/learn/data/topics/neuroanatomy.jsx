@@ -89,7 +89,7 @@ export default {
 
 <RouteFigure />
 
-<Prose>Follow the drawing in both directions. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.</Prose>
+<Prose>Follow the drawing in both directions. The two strips of cortex lie either side of the central sulcus, the groove that runs down the side of the brain from its top: the sensory cortex just behind it, the motor cortex just in front. The way in starts at the fingertip and climbs the arm, the cord and the lower brain to the sensory cortex; each ring on it is a station, with the time at which the signal arrived there. The way out starts at the motor cortex and runs down to the hand muscle, with the time of each of its two legs. The dashed stretches are not timed by any source of ours: from the fingertip to the stimulus, the step across the brain, and the muscle’s pull.</Prose>
 
 <H3>{"The way in"}</H3>
 
@@ -262,7 +262,7 @@ export default {
 
 <FoldFigure />
 
-<Prose>In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, below it at the 1.5 mm site [choice].</Prose>
+<Prose>In the drawing both tips are 1.25 mm deep: inside the shaded middle third at the 3.5 mm site, on the crown of a fold, below it at the 1.5 mm site, at the bottom of the groove [choice].</Prose>
 
 <Prose>In a ribbon {choice.ribbon} mm thick the middle third is {(choice.ribbon / 3).toFixed(2)} mm wide, so a point aimed at its middle may be off by {R.ribbonTolerance.toFixed(2)} mm: half of the middle third’s width, which is {choice.ribbon} ÷ 6. That is the tolerance: <strong>{R.ribbonTolerance.toFixed(2)} mm of depth, against {R.timingToleranceMm.toFixed(0)} mm of body height for timing.</strong> Both rooms are our choices, so the two numbers show a difference of kind, not a measured ratio.</Prose>
 

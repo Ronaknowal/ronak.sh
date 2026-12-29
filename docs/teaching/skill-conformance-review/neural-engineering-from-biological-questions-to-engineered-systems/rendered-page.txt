@@ -16,7 +16,7 @@ real reply: along the nerve, links 3 → 2 → 1
 faked reply: current spreads through the forearm to the muscle
 cross: a block at link 4, behind the shock
 
-Schematic, not to scale. A shock at link 3 tests only links 3, 2 and 1; a block further up the arm cannot stop this reply, so finding it needs a shock above it.
+Schematic, not to scale; the column is drawn cut down the middle, with the roots of three spinal nerves, C5 to C7. A shock at link 3 tests only links 3, 2 and 1; a block further up the arm cannot stop this reply, so finding it needs a shock above it.
 
 Follow the drawing from the spinal cord outwards: the nerve leaves at the root, link 5, runs through the upper arm and the forearm, and ends on the muscle at the junction, shown enlarged below it. The shock here is at link 3. It can reach the muscle along the nerve, through links 2 and 1 (the blue arrow), or straight through the tissue of the forearm (the dashed arc). And it tests only the links between it and the muscle: the block marked at link 4 lies behind it.
 
@@ -201,7 +201,7 @@ First the numbers from papers, each with its conditions [source]. One ion with a
 
 Then five numbers we chose [choice]: a driving force of 50 mV across one open channel; a cell body taken as a bare sphere 20 µm across; a spike that swings the membrane by 80 mV; 0.8 m from shoulder to hand; and about 1 nm for a pore. The 80 mV is the first measured spike above, to one digit.
 
-Schematic, not to scale. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.
+Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.
 
 The rest is arithmetic [ours]; the drawing above holds the sphere and channel parts of it. One open channel passes 1.00 pA, so one opening moves 1.00 fC, about 6,242 ions. The sphere has 11.3 pF of capacitance, so swinging it by 80 mV takes 0.905 pC, about 5.65 million ions. From shoulder to hand at 49 m/s takes 16.3 ms.
 
@@ -229,9 +229,9 @@ So the sentence to keep is: at least 0.905 pC, which is roughly a thousand openi
 
 The chart supports one inference, and it is about the voltage of a spike. Inside the cell it is about 80 mV. Outside, it is about a hundred microvolts. Those are the same event, 2.84 decades apart. The same event has a different size depending on where you stand, so say where you measured. Neurons, Synapses & Neural Signaling explains why. Note also where the charge bar ends: at one spike. Nothing here adds up the charge of a movement.
 
-Schematic; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.
+Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.
 
-In the drawing one electrode sits inside the cell and one just outside it, and each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.
+In the drawing one electrode, a glass pipette, has its tip inside the cell body, and one, a fine wire, stands just outside it; each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.
 
 Deeper: what the voltage bar cannot say
 
@@ -282,9 +282,9 @@ A cochlear implant
 
 The dial is current on one electrode inside the cochlea. The reading is what the listener reports hearing. Assumed: the cochlea is laid out by frequency, so each electrode can carry its own band of sound, one channel per electrode.
 
-Schematic, not to scale; the number of contacts drawn is not a device’s. The assumption is one band per contact. Berg and colleagues (2019) report that the interaction between channels spans a third or more of the array: the clouds overlap.
+Schematic, not to scale: the cochlea is drawn with two and a half turns and the array reaching about one and a half of them; the number of contacts drawn is not a device’s. The assumption is one band per contact. Berg and colleagues (2019) report that the interaction between channels spans a third or more of the array: the clouds overlap.
 
-In the drawing the cochlea is unrolled: its base answers high frequencies, its apex low ones, and the contacts of the array lie along it. The assumption is that each contact acts on the band beside it. The cloud around the one active contact shows what the measurements below are about: its current reaches its neighbours’ bands as well.
+In the drawing the cochlea is coiled as it sits in the ear, about two and a half turns, with the array threaded in from its base; below, the same cochlea is drawn unrolled. Its base answers high frequencies, its apex low ones, and the contacts of the array lie along it. The assumption is that each contact acts on the band beside it. The cloud around the one active contact shows what the measurements below are about: its current reaches its neighbours’ bands as well.
 
 Measured. Berg and colleagues (2019) write that 5 to 10 independent channels “may be available” to recipients who have up to 12 to 22 electrodes. They attribute that to studies of 1997 to 2005, and add that the interaction between channels has been shown to span a third or more of the array. Their own listening study reports judged sound quality for music still improving up to 10 active electrodes, cites another group that found 22 active electrodes better than 12, and notes that recipients with pre-curved arrays may have more independent channels.
 
@@ -294,9 +294,9 @@ Stimulating a muscle through the skin
 
 The dial is the amplitude and width of a pulse at an electrode on the skin. The reading is force and movement. Assumed, for the sake of the question: that a shock calls up the units of a muscle in the order a voluntary effort does.
 
-Schematic, not to scale. A motor unit (dashed box) is one nerve branch and the muscle fibres it drives. A voluntary effort calls up small units first; under stimulation the order is “still uncertain” (Arpin and colleagues, 2019), with two readings on the table: no selective order, or large units first.
+Schematic, not to scale; the muscle is cut across, so its fibres are seen end-on, and each unit’s fibres are drawn near its own branch although in a real muscle they lie scattered among other units’. A motor unit (dashed box) is one motor neuron’s axon and the muscle fibres it drives. A voluntary effort calls up small units first; under stimulation the order is “still uncertain” (Arpin and colleagues, 2019), with two readings on the table: no selective order, or large units first.
 
-In the drawing the pad sits on the skin above the muscle, which holds units of two sizes. A motor unit, boxed in the drawing, is one branch of the nerve and the fibres it drives: small units on thin branches, large ones on thick branches. The assumption is about which of them the current calls up first.
+In the drawing the pad sits on the skin, above a layer of fat, and the muscle below it is cut across, so that its fibres show packed in bundles; it holds units of two sizes. A motor unit, boxed in the drawing, is one branch of the nerve, coming from a motor neuron in the spinal cord, and the fibres it drives: small units on thin branches, large ones on thick branches. The assumption is about which of them the current calls up first.
 
 Measured. Arpin and colleagues (2019) state that the order under such stimulation is “still uncertain”. They set out two readings from earlier work: that the order is random or not selective, and that larger units, which give more force, come first, the reverse of a voluntary contraction. That paper did not itself measure the order.
 
@@ -306,9 +306,9 @@ Deep brain stimulation
 
 The dial is a train of pulses at high frequency on an electrode in a chosen nucleus. The reading is the movement signs by which the device is set. Assumed. Chiken and Nambu (2014) record that such stimulation “was originally considered to inhibit local neuronal elements”, and that the reason was a resemblance: stimulating a nucleus and making a lesion in it had been found to act alike.
 
-Schematic, not to scale. The dotted path through the nucleus is the passage the proposal says the stimulation breaks. What remains after the pulses stop is not drawn, because it is the open question.
+Schematic, not to scale: the section is simplified from an atlas, and the lead and its contacts are drawn thicker than they are. The nucleus is drawn where the subthalamic nucleus lies, one small nucleus below the thalamus; the argument does not depend on which. The dotted path through the nucleus is the passage the proposal says the stimulation breaks. What remains after the pulses stop is not drawn, because it is the open question.
 
-In the drawing the lead ends inside the nucleus. Signals come in on one side and leave on the other, and the older reading above and the proposal below differ on what the pulses do to that passage.
+In the drawing the head is cut across from ear to ear, and the lead passes through a small hole in the skull and ends inside the nucleus, deep below the cortex. Signals come into the nucleus from above, from the same side of the brain, and leave it below, and the older reading above and the proposal below differ on what the pulses do to that passage.
 
 Measured, and proposed. The same authors propose something else: that stimulation “dissociates inputs and outputs” of the nucleus, so that signals no longer pass through it. They add that this may explain why stimulation and a lesion resemble each other. So the mechanism is under argument, with a definite proposal on the table.
 

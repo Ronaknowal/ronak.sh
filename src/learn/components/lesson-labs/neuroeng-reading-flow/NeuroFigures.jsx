@@ -1,4 +1,5 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './NeuroShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NeuroShared.jsx';
+import { Arm, BrainCoronal, Cochlea, cochleaPoint, contactPoint, coronalPoint, coronalShape, fascicleLayout, LEVELS, MuscleBelly, MuscleCross, NerveTerminal, Neuron, neuronPoint, SkinLayers, smooth, SpinalColumn, spinePoint, StriatedFibre, tone } from '../anatomy/index.js';
 import { choices, constants, decades, ladder } from '../../../data/neuroeng-scales.js';
 import { arms, sweep, world } from '../../../data/neuroeng-results.js';
 
@@ -259,46 +260,48 @@ const ellipse = (cx, cy, rx, ry, a0 = 0, a1 = 360, n = 36) => Array.from({ lengt
 
 /** The arm with its five links, one shock at the forearm, and the two ways a reply can reach the muscle. */
 export function ArmFigure() {
-  const nodes = [[204, 66], [160, 61], [110, 56], [58, 54], [30, 52]];
+  const nodes = [[158, 63], [140, 61], [122, 56.5], [66, 54], [28, 55]];
+  const col = { x: 16, y: 12, scale: 0.75, flip: true }, levels = LEVELS.slice(2, 10), opt = { levels, bend: 0 };
+  const root = spinePoint('C7', 'out', col, { ...opt, nerve: true });
   return <Figure id="arm">
-    <Canvas label="A schematic arm, not to scale, with the spinal cord at the left. A nerve leaves the cord at the root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on the muscle at the junction, link 2; the muscle itself is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits on the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows a nerve ending on a muscle fibre." height={198} max={236}>
+    <Canvas label="A schematic arm, not to scale, held straight forwards and seen from the side, with the vertebral column and spinal cord, cut down the middle, at the left. A nerve leaves the cord at a root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on a muscle of the forearm at the junction, link 2; the muscle itself, a spindle-shaped belly with a tendon to the wrist, is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits over the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows the nerve ending: the axon loses its myelin and branches, each branch ending in a swelling pressed onto a striated muscle fibre." height={194} max={236}>
       {E => {
         const out = [];
-        out.push(<L key="cord" plain close c={ink.line} sw={1.3} fill={ink.neutral} o={0.12} p={[[8, 6], [20, 6], [20, 118], ...ellipse(14, 118, 6, 5, 0, 180, 8), [8, 118]]} />);
-        out.push(<L key="arm" plain close c={ink.axis} sw={1.1} fill={ink.neutral} o={0.05} p={[[22, 38], [80, 40], [206, 46], [228, 44], [233, 58], [228, 70], [206, 76], [80, 78], [22, 76]]} />);
-        out.push(<L key="muscle" plain close c={ink.neutral} sw={1.3} fill={ink.neutral} o={0.18} p={[[150, 67], [168, 62], [214, 62], [226, 67], [214, 72], [168, 72]]} />);
-        out.push(<L key="nerve" plain c={ink.neutral} sw={2} p={[[20, 52], [30, 52], [58, 54], [110, 56], [150, 57], [160, 61]]} />);
-        out.push(<L key="x1" plain c={ink.text} sw={2} p={[[54, 49], [62, 59]]} />);
-        out.push(<L key="x2" plain c={ink.text} sw={2} p={[[54, 59], [62, 49]]} />);
-        out.push(<L key="shock" c={ink.text} sw={2} p={[[110, 18], [110, 45]]} />);
-        out.push(<T key="sl" x={110} y={12} c={ink.text}>shock</T>);
-        out.push(<L key="real" c={ink.adapted} sw={2.2} p={[[113, 58], [150, 59], [160, 63], [198, 66]]} />);
-        out.push(<L key="fake" c={ink.warn} sw={1.8} dash="4 3" p={[[112, 47], [124, 64], [150, 75], [180, 76], [200, 71]]} />);
+        out.push(<Units key="body">
+          <SpinalColumn at={col} levels={levels} roots={['C5', 'C6', 'C7']} rootColour={tone.outline} />
+          <Arm shoulder={[40, 56]} elbow={[112, 58]} wrist={[176, 61]} front={-1} hand={{ pose: 'relaxed', flipY: true }} />
+          <MuscleBelly from={[114, 59]} to={[178, 61.6]} width={13} highlight={ink.neutral} highlightOpacity={0.22} />
+          <path d={smooth([root, [34, 54], [66, 54], [104, 55], [122, 56.5], [134, 58.6], [140, 61]])} fill="none" stroke={ink.neutral} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+        </Units>);
+        out.push(<L key="x1" plain c={ink.text} sw={2} p={[[62, 49], [70, 59]]} />);
+        out.push(<L key="x2" plain c={ink.text} sw={2} p={[[62, 59], [70, 49]]} />);
+        out.push(<L key="shock" c={ink.text} sw={2} p={[[122, 18], [122, 45]]} />);
+        out.push(<T key="sl" x={122} y={12} c={ink.text}>shock</T>);
+        out.push(<L key="real" c={ink.adapted} sw={2.2} p={[[125, 58.4], [138, 60.4], [144, 62], [154, 63.4]]} />);
+        out.push(<L key="fake" c={ink.warn} sw={1.8} dash="4 3" p={[[124, 47], [130, 68], [146, 75], [158, 74], [160, 68]]} />);
         nodes.forEach(([x, y], i) => { if (i !== 3) out.push(<C key={`n${i}`} x={x} y={y} r={2.8} c={ink.neutral} fill={ink.fill} sw={1.6} />); });
-        out.push(<L key="rec" plain c={ink.neutral} sw={1.4} p={[[218, 72], [218, 82]]} />);
-        out.push(<R key="recp" x={214} y={82} w={8} h={5} c={ink.neutral} fill={ink.ground} sw={1.4} r={1} />);
-        out.push(<T key="rl" x={232} y={100} a="end" c={ink.neutral}>record</T>);
+        out.push(<L key="rec" plain c={ink.neutral} sw={1.4} p={[[166, 70], [166, 84]]} />);
+        out.push(<R key="recp" x={162} y={84} w={8} h={5} c={ink.neutral} fill={ink.ground} sw={1.4} r={1} />);
+        out.push(<T key="rl" x={166} y={104} c={ink.neutral}>record</T>);
         const tag = (text, tx, ty, nx, ny, key, a = 'middle') => {
           out.push(<L key={`${key}l`} plain c={ink.axis} sw={1} p={[[nx, ny], [tx, ty > ny ? ty - 11 : ty + 3]]} />);
           out.push(<Tc key={key} x={tx} y={ty} a={a} c={ink.muted} lo={1} hi={E - 1}>{text}</Tc>);
         };
-        tag('5 root', 42, 96, 30, 55, 'l5');
-        tag('4 upper arm', 58, 14, 58, 47, 'l4');
-        tag('3 forearm', 96, 96, 108, 59, 'l3');
-        tag('2 junction', 168, 28, 160, 58, 'l2');
-        tag('1 muscle', 206, 14, 204, 62, 'l1');
-        out.push(<T key="cl" x={2} y={136} a="start" c={ink.muted}>spinal cord</T>);
-        out.push(<L key="lead" plain c={ink.axis} sw={1} dash="2 3" p={[[160, 64], [160, 120]]} />);
-        out.push(<T key="it" x={116} y={130} a="start" c={ink.muted}>link 2, enlarged</T>);
-        out.push(<L key="fib" plain c={ink.neutral} sw={2} p={[[176, 136], [176, 146]]} />);
-        [158, 176, 194].forEach((x, i) => {
-          out.push(<L key={`br${i}`} plain c={ink.neutral} sw={1.6} p={[[176, 146], [x, 152]]} />);
-          out.push(<C key={`b${i}`} x={x} y={155} r={3.4} c={ink.neutral} fill={ink.fill} sw={1.6} />);
-        });
-        out.push(<R key="mf" x={140} y={160} w={92} h={16} c={ink.neutral} fill={ink.neutral} o={0.12} sw={1.3} r={3} />);
-        for (let x = 148; x < 230; x += 8) out.push(<L key={`s${x}`} plain c={ink.axis} sw={1} p={[[x, 162], [x, 174]]} />);
-        out.push(<T key="ne" x={152} y={150} a="end" c={ink.neutral}>nerve ending</T>);
-        out.push(<T key="mfl" x={186} y={192} c={ink.neutral}>muscle fibre</T>);
+        tag('5 root', 48, 100, 30, 57, 'l5');
+        tag('4 upper arm', 66, 14, 66, 47, 'l4');
+        tag('3 forearm', 104, 100, 120, 59, 'l3');
+        tag('2 junction', 172, 28, 141, 58, 'l2');
+        tag('1 muscle', 210, 92, 161, 65, 'l1');
+        out.push(<T key="cl" x={2} y={120} a="start" c={ink.muted}>spinal cord</T>);
+        out.push(<L key="cll" plain c={ink.axis} sw={1} p={[[14, 110], [16, 92]]} />);
+        out.push(<L key="lead" plain c={ink.axis} sw={1} dash="2 3" p={[[140, 64], [140, 108]]} />);
+        out.push(<T key="it" x={112} y={120} a="start" c={ink.muted}>link 2, enlarged</T>);
+        out.push(<Units key="nmj">
+          <StriatedFibre x0={118} x1={234} y={161} r={8} pitch={3} />
+          <NerveTerminal from={[226, 128]} bare={[204, 142]} surface={153} x0={172} x1={214} boutons={6} />
+        </Units>);
+        out.push(<T key="ne" x={166} y={142} a="end" c={ink.neutral}>nerve ending</T>);
+        out.push(<T key="mfl" x={176} y={185} c={ink.neutral}>muscle fibre</T>);
         return out;
       }}
     </Canvas>
@@ -307,7 +310,7 @@ export function ArmFigure() {
       { name: 'faked reply: current spreads through the forearm to the muscle', line: true, c: ink.warn, dash: '4 3' },
       { name: 'cross: a block at link 4, behind the shock', shape: 'cross', c: ink.text },
     ]} />
-    <p className="neuro-caption-note">Schematic, not to scale. A shock at link 3 tests only links 3, 2 and 1; a block further up the arm cannot stop this reply, so finding it needs a shock above it.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; the column is drawn cut down the middle, with the roots of three spinal nerves, C5 to C7. A shock at link 3 tests only links 3, 2 and 1; a block further up the arm cannot stop this reply, so finding it needs a shock above it.</p>
   </Figure>;
 }
 
@@ -354,7 +357,7 @@ export function SphereFigure() {
   const pF = (L0.capacitance * 1e12).toFixed(1), pC = (L0.spikeCharge * 1e12).toFixed(3), pA = (L0.current * 1e12).toFixed(2), fC = (L0.perOpening * 1e15).toFixed(2);
   const pS = Math.round(constants.conductance.value * 1e12), open = (constants.openTime.value * 1e3).toFixed(1), ions = Math.round(L0.ionsPerOpening).toLocaleString('en-US');
   return <Figure id="sphere">
-    <Canvas label={`Left: a cell body drawn as a bare sphere ${um} micrometres across. Its membrane is a thin shell that holds ${pF} picofarads; swinging it by ${mVs} millivolts takes Q = C times delta V = ${pC} picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting ${pS} picosiemens for about ${open} millisecond; at a driving force of ${drive} millivolts it passes ${pA} picoamperes and one opening moves ${fC} femtocoulombs, about ${ions} ions. Dividing the floor by one opening gives about ${Math.round(L0.openings)} openings, a count that depends on the driving force and is not a floor.`} height={200} max={236}>
+    <Canvas label={`Left: a cell body drawn as a bare sphere ${um} micrometres across. Its membrane is a thin shell that holds ${pF} picofarads; swinging it by ${mVs} millivolts takes Q = C times delta V = ${pC} picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting ${pS} picosiemens for about ${open} millisecond; at a driving force of ${drive} millivolts it passes ${pA} picoamperes and one opening moves ${fC} femtocoulombs, about ${ions} ions. Dividing the floor by one opening gives about ${Math.round(L0.openings)} openings, a count that depends on the driving force and is not a floor. Below, for comparison, a real cell drawn small, with a body, branching dendrites and an axon: the sphere is the model of its body alone.`} height={262} max={236}>
       {E => {
         const out = [], cx = 56, cy = 82;
         out.push(<L key="o" plain close c={ink.neutral} sw={1.6} fill={ink.neutral} o={0.18} p={ellipse(cx, cy, 46, 46, 0, 360, 48)} />);
@@ -384,103 +387,152 @@ export function SphereFigure() {
         out.push(<T key="c4" x={124} y={134} a="start" c={ink.neutral}>{`≈ ${ions} ions`}</T>);
         out.push(<Tc key="n" x={E / 2} y={182} c={ink.text} lo={1} hi={E - 1}>{`openings = Q ÷ ${fC} fC ≈ ${Math.round(L0.openings)}`}</Tc>);
         out.push(<T key="nf" x={E / 2} y={196} c={ink.muted}>a count, not a floor</T>);
+        // a real cell beside the model
+        out.push(<Units key="real"><Neuron at={{ x: 46, y: 230, scale: 0.62 }} axon={8} length={70} /></Units>);
+        out.push(<T key="rc" x={128} y={226} a="start" c={ink.neutral}>real cell</T>);
+        out.push(<T key="rm" x={128} y={240} a="start" c={ink.muted}>the model: the</T>);
+        out.push(<T key="rm2" x={128} y={254} a="start" c={ink.muted}>sphere above</T>);
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.</p>
   </Figure>;
 }
 
-/** A cochlear implant: the cochlea unrolled, base to apex, an array of contacts whose fields overlap. */
+/** A cochlear implant: the cochlea coiled as it is in the ear, the array threaded in from the base;
+ *  below, the same cochlea unrolled, base to apex, with the field of one active contact. */
 export function CochleaFigure() {
+  const at = { x: 64, y: 76, scale: 1.04 }, n = 9, reach = 0.6, on = 4;
   return <Figure id="cochlea">
-    <Canvas label="A cochlear implant, schematic and not to scale. The cochlea is drawn unrolled as a tapering strip from its base, which responds to high frequencies, to its apex, which responds to low ones. An array of contacts lies along it. Current from one contact spreads in a cloud that overlaps the clouds of its neighbours, so one electrode does not act on one band alone. The number of contacts drawn is not a device's." height={124} max={236}>
+    <Canvas label="A cochlear implant, schematic and not to scale. Top: the cochlea seen down its axis, a tube coiled about two and a half turns in bone, wide at its base, which responds to high frequencies, and narrowing to its apex at the centre, which responds to low ones. An electrode array enters at the base through the round window and is threaded along the outer side of the tube, about one and a half turns, with contacts along it; one contact is active. Below: the same cochlea unrolled as a tapering strip from base to apex, with the array along it. Current from the active contact spreads in a cloud that overlaps the clouds of its neighbours, so one electrode does not act on one band alone. The number of contacts drawn is not a device's." height={214} max={236}>
       {E => {
-        const out = [], n = 9, x0 = 22, step = 20, y = 56;
+        const out = [], active = contactPoint(on, n, reach, at), base = cochleaPoint(0, at, -0.2), apex = cochleaPoint(1, at);
+        out.push(<Units key="coil"><Cochlea at={at} array={reach} contacts={n} active={on} activeColour={ink.text} arrayColour={ink.neutral} /></Units>);
+        out.push(<L key="cloud" plain close c={ink.text} sw={1} fill={ink.adapted} o={0.2} p={ellipse(active[0], active[1], 9, 6, 0, 360, 28)} />);
+        const lead = (p, q, key) => out.push(<L key={key} plain c={ink.axis} sw={1} p={[p, q]} />);
+        out.push(<T key="b" x={138} y={66} a="start" c={ink.muted}>base</T>);
+        lead([136, 63], [base[0] + 3, base[1] + 2], 'bl');
+        out.push(<T key="hf" x={138} y={80} a="start" c={ink.muted}>high frequency</T>);
+        out.push(<T key="ap" x={138} y={110} a="start" c={ink.muted}>apex</T>);
+        lead([136, 107], [apex[0] + 2, apex[1] + 1], 'al');
+        out.push(<T key="lf" x={138} y={124} a="start" c={ink.muted}>low frequency</T>);
+        out.push(<T key="on" x={138} y={20} a="start" c={ink.text}>contact on</T>);
+        const entry = cochleaPoint(0, at, 0.5);
+        out.push(<T key="rw" x={138} y={42} a="start" c={ink.muted}>round window</T>);
+        lead([136, 39], [entry[0] + 2.5, entry[1] - 3], 'rwl');
+        lead([136, 18], [active[0] + 6, active[1] - 3], 'onl');
+        // the same cochlea unrolled: a strip tapering from base to apex, the array along it
+        const y = 160, x0 = 20, step = 130 / (n - 1);
         for (let i = 0; i < 10; i += 1) {
-          const a = 10 + 21.6 * i, b = a + 21.6, h = v => 16 - 9 * (v - 10) / 216;
+          const a = 10 + 21.6 * i, b = a + 21.6, h = v => 9 - 5 * (v - 10) / 216;
           out.push(<L key={`g${i}`} plain close c="none" sw={0} fill={ink.neutral} o={0.06 + 0.025 * (9 - i)} p={[[a, y - h(a)], [b, y - h(b)], [b, y + h(b)], [a, y + h(a)]]} />);
         }
-        out.push(<L key="edge" plain close c={ink.line} sw={1.2} p={[[10, y - 16], [226, y - 7], [226, y + 7], [10, y + 16]]} />);
-        out.push(<T key="hf" x={10} y={16} a="start" c={ink.muted}>high frequency</T>);
-        out.push(<T key="lf" x={226} y={30} a="end" c={ink.muted}>low frequency</T>);
-        out.push(<T key="b" x={10} y={88} a="start" c={ink.muted}>base</T>);
-        out.push(<T key="ap" x={226} y={88} a="end" c={ink.muted}>apex</T>);
+        out.push(<L key="edge" plain close c={ink.line} sw={1.2} p={[[10, y - 9], [226, y - 4], [226, y + 4], [10, y + 9]]} />);
+        out.push(<T key="ub" x={10} y={142} a="start" c={ink.muted}>unrolled: base</T>);
+        out.push(<T key="ua" x={226} y={142} a="end" c={ink.muted}>apex</T>);
         out.push(<L key="arr" plain c={ink.neutral} sw={1.6} p={[[x0 - 8, y], [x0 + step * (n - 1), y]]} />);
         for (let i = 0; i < n; i += 1) {
-          const cx = x0 + step * i, on = i === 4;
-          out.push(<L key={`f${i}`} plain close c={on ? ink.text : ink.axis} sw={on ? 1.4 : 0.9} dash={on ? undefined : '2 3'} fill={ink.adapted} o={on ? 0.22 : 0.06} p={ellipse(cx, y, on ? 26 : 16, on ? 12 : 9)} />);
-          out.push(<R key={`c${i}`} x={cx - 2.5} y={y - 2.5} w={5} h={5} c={on ? ink.text : ink.neutral} fill={on ? ink.text : ink.fill} sw={1.2} r={1} />);
+          const cx = x0 + step * i, lit = i === on;
+          out.push(<L key={`f${i}`} plain close c={lit ? ink.text : ink.axis} sw={lit ? 1.4 : 0.9} dash={lit ? undefined : '2 3'} fill={ink.adapted} o={lit ? 0.22 : 0.06} p={ellipse(cx, y, lit ? 22 : 13, lit ? 9 : 7)} />);
+          out.push(<R key={`c${i}`} x={cx - 2.2} y={y - 2.2} w={4.4} h={4.4} c={lit ? ink.text : ink.neutral} fill={lit ? ink.text : ink.fill} sw={1.2} r={1} />);
         }
-        out.push(<T key="o" x={E / 2} y={104} c={ink.text}>one contact on: its field</T>);
-        out.push(<T key="o2" x={E / 2} y={117} c={ink.text}>reaches its neighbours</T>);
+        out.push(<T key="o" x={E / 2} y={192} c={ink.text}>one contact on: its field</T>);
+        out.push(<T key="o2" x={E / 2} y={205} c={ink.text}>reaches its neighbours</T>);
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale; the number of contacts drawn is not a device’s. The assumption is one band per contact. Berg and colleagues (2019) report that the interaction between channels spans a third or more of the array: the clouds overlap.</p>
+    <p className="neuro-caption-note">Schematic, not to scale: the cochlea is drawn with two and a half turns and the array reaching about one and a half of them; the number of contacts drawn is not a device’s. The assumption is one band per contact. Berg and colleagues (2019) report that the interaction between channels spans a third or more of the array: the clouds overlap.</p>
   </Figure>;
 }
 
 /** Stimulating a muscle through the skin: one pad, units of two sizes, an order nobody has settled. */
 export function SkinStimFigure() {
+  const x0 = 50, x1 = 228, y0 = 58, y1 = 104, layout = fascicleLayout({ x0, x1, y0, y1, count: 5, r: 1.45 });
+  const units = [[66, 'small'], [102, 'large'], [138, 'small'], [174, 'large'], [210, 'small']];
+  // each unit drives fibres spread over its part of the muscle: three small ones, or five large ones
+  const spots = { small: [[-6, 66], [6, 81], [-3, 96]], large: [[-9, 65], [7, 71], [-4, 82], [9, 90], [-8, 97]] };
+  const fibresOf = ([ux, kind]) => {
+    const used = new Set();
+    return spots[kind].map(([dx, y]) => {
+      const best = layout.fibres.map((f, i) => [i, Math.hypot(f[0] - ux - dx, f[1] - y)]).filter(([i]) => !used.has(i)).sort((p, q) => p[1] - q[1])[0][0];
+      used.add(best);
+      return layout.fibres[best];
+    });
+  };
+  const somaY = i => 113 + 11 * i, bundleY = i => 118.5 + 2 * i;
+  const short = [[-150, 9, 1.6, 0], [-95, 10, 1.7, 0], [-40, 8, 1.5, 0], [150, 8, 1.5, 0], [95, 10, 1.7, 0], [40, 8, 1.5, 0]];
   return <Figure id="skinstim">
-    <Canvas label="Stimulating a muscle through the skin, schematic and not to scale. An electrode pad on the skin sends current into the muscle below. The muscle holds motor units of two sizes; a motor unit is one branch of the nerve with the fibres it drives. Small units have a few small fibres on a thin branch, large units more and larger fibres on a thicker branch. Which units the current calls up first is still uncertain." height={162} max={236}>
+    <Canvas label="Stimulating a muscle through the skin, schematic and not to scale. An electrode pad lies on the skin; below it are the skin and a layer of fat, and below them the muscle, cut across to show its fibres packed in bundles called fascicles. Current from the pad spreads down into the muscle. Five motor neurons in the spinal cord, at the left, three small and two large, each send an axon along the nerve; each axon leaves the nerve at its own unit and branches to the fibres it drives, and an axon with its fibres is a motor unit. Small units have a few small fibres on a thin axon, large units more and larger fibres on a thicker axon. Which units the current calls up first is still uncertain." height={198} max={236}>
       {E => {
-        const out = [], skin = 32;
+        const out = [], skin = 31;
         out.push(<T key="pl" x={E / 2} y={12} c={ink.neutral}>electrode on the skin</T>);
+        out.push(<Units key="layers">
+          <SkinLayers x0={34} x1={E - 4} top={skin} epidermis={1.8} dermis={6} fat={13} />
+          <MuscleCross layout={layout} r={1.45} x0={x0} x1={x1} y0={y0} y1={y1} />
+        </Units>);
         out.push(<R key="pad" x={E / 2 - 26} y={skin - 9} w={52} h={8} c={ink.text} fill={ink.fill} sw={1.6} r={2} />);
-        out.push(<L key="skin" plain c={ink.line} sw={1.4} p={[[4, skin], [E - 4, skin]]} />);
-        out.push(<L key="mus" plain close c={ink.line} sw={1.1} fill={ink.neutral} o={0.08} p={[[10, 64], [E - 10, 64], [E - 10, 104], [10, 104]]} />);
-        out.push(<T key="musl" x={6} y={58} a="start" c={ink.neutral}>muscle</T>);
+        out.push(<T key="skl" x={2} y={39} a="start" c={ink.muted}>skin</T>);
+        out.push(<T key="fal" x={2} y={53} a="start" c={ink.muted}>fat</T>);
+        out.push(<T key="musl" x={4} y={86} a="start" c={ink.neutral}>muscle</T>);
         [16, 30].forEach((r, i) => out.push(<L key={`fld${i}`} plain c={ink.adapted} sw={1} dash="2 3" p={ellipse(E / 2, skin, r * 2.2, r * 1.3, 10, 170, 20)} />));
-        out.push(<L key="trunk" plain c={ink.neutral} sw={2} p={[[4, 118], [E - 4, 118]]} />);
-        const units = [[34, 'small'], [80, 'large'], [124, 'small'], [168, 'large'], [210, 'small']];
-        units.forEach(([x, kind], i) => {
-          const big = kind === 'large', r = big ? 4.2 : 2.4, gap = big ? 9 : 6;
-          out.push(<L key={`br${i}`} plain c={ink.neutral} sw={big ? 1.8 : 1} p={[[x, 118], [x, 98]]} />);
-          [[-1, 0], [1, 0], [0, -1], [-1, -2], [1, -2]].slice(0, big ? 5 : 3).forEach(([a, b], k) => {
-            out.push(<L key={`ax${i}-${k}`} plain c={ink.axis} sw={0.9} p={[[x, 98], [x + a * gap, 90 + b * gap]]} />);
-            out.push(<C key={`u${i}-${k}`} x={x + a * gap} y={90 + b * gap} r={r} c={ink.neutral} fill={ink.fill} sw={1.3} />);
+        // the spinal cord side: five motor neurons, one for each unit, small or large as their units
+        out.push(<L key="cord" plain close c={ink.line} sw={1.2} fill={ink.neutral} o={0.12} p={[[5, 106], [21, 106], [23, 136], [21, 166], [5, 166], [3, 136]]} />);
+        out.push(<Units key="mn">{units.map(([, kind], i) => <Neuron key={i} at={{ x: 11, y: somaY(i), scale: kind === 'large' ? 0.27 : 0.2 }} axon={0} length={4} myelin={false} terminals={false} dendrites={short} />)}</Units>);
+        out.push(<T key="sc" x={26} y={182} a="start" c={ink.muted}>spinal cord</T>);
+        units.forEach((u, i) => {
+          const [x, kind] = u, big = kind === 'large', fib = fibresOf(u), r = big ? 2.7 : 1.8, w = big ? 1.7 : 0.9;
+          // the axon: out of the cord, along the nerve with the others, then up to its own fibres
+          out.push(<L key={`ax${i}`} plain c={ink.neutral} sw={w} p={[[14.5, somaY(i)], [24, bundleY(i)], [x, bundleY(i)], [x, 101]]} />);
+          fib.forEach(([fx, fy], k) => {
+            out.push(<L key={`br${i}-${k}`} plain c={ink.neutral} sw={0.9} p={[[x, 101], [fx, fy]]} />);
+            out.push(<C key={`u${i}-${k}`} x={fx} y={fy} r={r} c={ink.neutral} fill={ink.neutral} sw={1} />);
           });
         });
-        out.push(<T key="s" x={34} y={134} c={ink.muted}>small</T>);
-        out.push(<T key="l" x={80} y={134} c={ink.muted}>large</T>);
-        out.push(<T key="nv" x={E - 4} y={134} a="end" c={ink.muted}>nerve</T>);
-        out.push(<R key="mu" x={154} y={64} w={28} h={58} c={ink.text} dash="3 3" sw={1} r={2} />);
-        out.push(<T key="mul" x={168} y={136} c={ink.text}>motor unit</T>);
-        out.push(<T key="q" x={E / 2} y={156} c={ink.text}>which first? still uncertain</T>);
+        out.push(<T key="nv" x={28} y={114.5} a="start" c={ink.muted}>nerve</T>);
+        out.push(<T key="s" x={66} y={140} c={ink.muted}>small</T>);
+        out.push(<L key="sl" plain c={ink.axis} sw={1} p={[[66, 131], [66, 121]]} />);
+        out.push(<T key="l" x={104} y={154} c={ink.muted}>large</T>);
+        out.push(<L key="ll" plain c={ink.axis} sw={1} p={[[104, 144], [102.5, 129]]} />);
+        out.push(<R key="mu" x={158} y={56} w={32} h={72} c={ink.text} dash="3 3" sw={1} r={2} />);
+        out.push(<T key="mul" x={174} y={142} c={ink.text}>motor unit</T>);
+        out.push(<T key="q" x={E / 2} y={194} c={ink.text}>which first? still uncertain</T>);
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale. A motor unit (dashed box) is one nerve branch and the muscle fibres it drives. A voluntary effort calls up small units first; under stimulation the order is “still uncertain” (Arpin and colleagues, 2019), with two readings on the table: no selective order, or large units first.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; the muscle is cut across, so its fibres are seen end-on, and each unit’s fibres are drawn near its own branch although in a real muscle they lie scattered among other units’. A motor unit (dashed box) is one motor neuron’s axon and the muscle fibres it drives. A voluntary effort calls up small units first; under stimulation the order is “still uncertain” (Arpin and colleagues, 2019), with two readings on the table: no selective order, or large units first.</p>
   </Figure>;
 }
 
 /** Deep brain stimulation: a lead in a nucleus, inputs in and outputs out, and the proposal that the two are cut apart. */
 export function DbsFigure() {
+  const at = { x: 118, y: 48, scale: 1.04 }, burr = 15;
   return <Figure id="dbs">
-    <Canvas label="Deep brain stimulation, schematic and not to scale. A lead enters the brain from above and ends in a chosen nucleus, with contacts at its tip that deliver a train of pulses at high frequency. Signals arrive at the nucleus as input and leave it as output. The proposal of Chiken and Nambu is that stimulation dissociates inputs and outputs, so that signals no longer pass through the nucleus; the older reading was that it inhibits the cells near the electrode." height={172} max={236}>
+    <Canvas label="Deep brain stimulation, schematic and not to scale. The head is cut across from ear to ear: scalp and skull, the folded cortex over the white matter, the two hemispheres, the lateral and third ventricles, the thalamus and the deep nuclei around them. A lead enters through a small hole in the skull at the top and runs down to a chosen small nucleus deep below the cortex, beneath the thalamus, with contacts at its tip that deliver a train of pulses at high frequency. Signals arrive at the nucleus as input, from above in the same hemisphere, and leave it as output. The proposal of Chiken and Nambu is that stimulation dissociates inputs and outputs, so that signals no longer pass through the nucleus; the older reading was that it inhibits the cells near the electrode." height={224} max={236}>
       {E => {
-        const out = [], cx = 118, cy = 86;
-        out.push(<L key="brain" plain c={ink.line} sw={1.3} p={ellipse(cx, 130, 112, 112, 215, 325, 40)} />);
-        out.push(<L key="nuc" plain close c={ink.neutral} sw={1.4} fill={ink.neutral} o={0.14} p={ellipse(cx, cy, 38, 20)} />);
-        out.push(<L key="lead" plain c={ink.text} sw={2.6} p={[[cx, 4], [cx, cy + 8]]} />);
-        [72, 80, 88].forEach((y, i) => out.push(<R key={`ct${i}`} x={cx - 3} y={y} w={6} h={4} c={ink.text} fill={ink.text} sw={1} r={1} />));
-        out.push(<T key="ll" x={cx + 8} y={40} a="start" c={ink.neutral}>lead</T>,
-        <T key="ll2" x={cx + 8} y={54} a="start" c={ink.neutral}>pulses</T>);
-        out.push(<L key="in" c={ink.adapted} sw={1.8} p={[[8, 58], [82, 82]]} />);
-        out.push(<T key="il" x={8} y={50} a="start" c={ink.adapted}>input</T>);
-        out.push(<L key="pass" plain c={ink.adapted} sw={1.4} dash="2 4" p={[[84, 84], [108, 86]]} />);
-        out.push(<L key="pass2" plain c={ink.adapted} sw={1.4} dash="2 4" p={[[128, 88], [152, 90]]} />);
-        out.push(<L key="out" c={ink.adapted} sw={1.8} p={[[154, 92], [228, 116]]} />);
-        out.push(<T key="ol" x={230} y={132} a="end" c={ink.adapted}>output</T>);
-        out.push(<T key="nl" x={60} y={122} c={ink.neutral}>nucleus</T>);
-        out.push(<T key="p1" x={E / 2} y={152} c={ink.text}>proposed: it “dissociates</T>);
-        out.push(<T key="p2" x={E / 2} y={165} c={ink.text}>inputs and outputs”</T>);
+        const out = [], nuc = coronalPoint('stn', at), top = [at.x + burr * at.scale, 2], cx = nuc[0], cy = nuc[1], rim = coronalShape('stn', at);
+        out.push(<Units key="head"><BrainCoronal at={at} target={ink.neutral} targetOpacity={0.45} burr={burr} /></Units>);
+        out.push(<L key="lead" plain c={ink.text} sw={2.4} p={[top, [cx, cy + 0.5]]} />);
+        // contacts about as wide as the lead, at its tip; the nucleus's rim is drawn again over them
+        [-4.4, -1.6, 1.2].forEach((d, i) => { const t = (cy + d - top[1]) / (cy + 0.5 - top[1]), x = top[0] + (cx - top[0]) * t; out.push(<R key={`ct${i}`} x={x - 1.3} y={cy + d - 0.9} w={2.6} h={1.8} c={ink.text} fill={ink.text} sw={0.8} r={0.5} />); });
+        out.push(<L key="rim" plain close c={ink.text} sw={1.2} p={rim} />);
+        out.push(<T key="ll" x={top[0] + 8} y={12} a="start" c={ink.neutral}>lead</T>,
+        <T key="ll2" x={top[0] + 8} y={26} a="start" c={ink.neutral}>pulses</T>);
+        // signals come in from the cortex of the same hemisphere and leave towards other nuclei
+        out.push(<L key="in" c={ink.adapted} sw={1.8} p={[[214, 52], [cx + 12, cy - 9]]} />);
+        out.push(<T key="il" x={E - 2} y={44} a="end" c={ink.adapted}>input</T>);
+        out.push(<L key="pass" plain c={ink.adapted} sw={1.4} dash="2 4" p={[[cx + 10, cy - 8], [cx + 2, cy - 2]]} />);
+        out.push(<L key="pass2" plain c={ink.adapted} sw={1.4} dash="2 4" p={[[cx + 3, cy + 2], [cx + 12, cy + 5]]} />);
+        out.push(<L key="out" c={ink.adapted} sw={1.8} p={[[cx + 14, cy + 6], [228, 150]]} />);
+        out.push(<T key="ol" x={230} y={166} a="end" c={ink.adapted}>output</T>);
+        out.push(<T key="nl" x={4} y={170} a="start" c={ink.neutral}>nucleus</T>);
+        const edge = rim.reduce((p, q) => (q[0] < p[0] ? q : p));
+        out.push(<L key="nll" plain c={ink.axis} sw={1} p={[[46, 162], [edge[0] - 0.8, edge[1] + 0.6]]} />);
+        out.push(<T key="p1" x={E / 2} y={203} c={ink.text}>proposed: it “dissociates</T>);
+        out.push(<T key="p2" x={E / 2} y={216} c={ink.text}>inputs and outputs”</T>);
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale. The dotted path through the nucleus is the passage the proposal says the stimulation breaks. What remains after the pulses stop is not drawn, because it is the open question.</p>
+    <p className="neuro-caption-note">Schematic, not to scale: the section is simplified from an atlas, and the lead and its contacts are drawn thicker than they are. The nucleus is drawn where the subthalamic nucleus lies, one small nucleus below the thalamus; the argument does not depend on which. The dotted path through the nucleus is the passage the proposal says the stimulation breaks. What remains after the pulses stop is not drawn, because it is the open question.</p>
   </Figure>;
 }
 
@@ -578,17 +630,22 @@ export function RefuseFigure() {
 /** The same spike, inside the cell and outside it. */
 export function InsideOutsideFigure() {
   const inside = Math.round(choices.swing.value * 1e3), outside = Math.round(constants.outsideSpike.value * 1e6);
+  const cell = { x: 46, y: 98, scale: 1.25 }, shape = { axon: 62, length: 40 };
   return <Figure id="insideout">
-    <Canvas max={236} height={176} label={`The same spike recorded in two places, schematic. An electrode inside the cell body sees a swing of about ${inside} millivolts; an electrode outside, near the cell, sees about ${outside} microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.`}>
+    <Canvas max={236} height={180} label={`The same spike recorded in two places, schematic. A neuron is drawn with its cell body, several branching dendrites, the axon hillock and a myelinated axon. A glass micropipette, the inside electrode, has its tip in the cell body and sees a swing of about ${inside} millivolts; a fine metal electrode outside, with its tip just beyond the cell's membrane, sees about ${outside} microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.`}>
       {E => {
-        const out = [];
-        out.push(<L key="soma" plain close c={ink.neutral} sw={1.5} fill={ink.neutral} o={0.12} p={ellipse(40, 92, 22, 18, 0, 360, 32)} />);
-        out.push(<L key="ax" plain c={ink.neutral} sw={1.5} p={[[62, 96], [92, 104]]} />);
-        out.push(<L key="pin" plain c={ink.adapted} sw={1.8} p={[[30, 30], [38, 88]]} />);
+        const out = [], soma = neuronPoint('soma', cell, shape), edge = [soma[0] + 13.5, soma[1] - 12];
+        out.push(<Units key="cell"><Neuron at={cell} {...shape} /></Units>);
+        // the glass micropipette: a long taper whose fine tip has gone through the membrane
+        const top = [16, 30], dx = soma[0] - top[0], dy = soma[1] - top[1], n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n;
+        out.push(<L key="pin" plain close c={ink.adapted} sw={1.3} fill={ink.ground} p={[[top[0] + 3 * nx, top[1] + 3 * ny], [soma[0] + 0.5 * nx, soma[1] + 0.5 * ny], [soma[0] - 0.5 * nx, soma[1] - 0.5 * ny], [top[0] - 3 * nx, top[1] - 3 * ny]]} />);
+        out.push(<L key="pinl" plain c={ink.adapted} sw={1} p={[top, [soma[0] - 0.08 * dx, soma[1] - 0.08 * dy]]} />);
         out.push(<T key="pil" x={4} y={24} a="start" c={ink.adapted}>inside</T>);
-        out.push(<L key="pout" plain c={ink.shared} sw={1.8} p={[[78, 30], [70, 76]]} />);
-        out.push(<T key="pol" x={70} y={24} a="start" c={ink.shared}>outside</T>);
-        out.push(<T key="cell" x={40} y={126} c={ink.muted}>a cell</T>);
+        // the outside electrode: a fine tapered wire with its tip just outside the membrane
+        out.push(<L key="pout" plain close c={ink.shared} sw={1.2} fill={ink.ground} p={[[84, 30], [88, 31], [edge[0] + 0.4, edge[1] + 0.3], [edge[0] - 0.4, edge[1] - 0.3]]} />);
+        out.push(<T key="pol" x={72} y={24} a="start" c={ink.shared}>outside</T>);
+        out.push(<T key="cell" x={4} y={172} a="start" c={ink.muted}>a cell</T>);
+        out.push(<L key="celll" plain c={ink.axis} sw={1} p={[[22, 162], [36, 128]]} />);
         const tin = Array.from({ length: 81 }, (_, k) => { const t = k / 80; return [120 + 108 * t, 70 - 46 * Math.exp(-(((t - 0.35) / 0.06) ** 2)) + 6 * Math.exp(-(((t - 0.5) / 0.1) ** 2))]; });
         out.push(<L key="tin" plain c={ink.adapted} sw={1.8} p={tin} />);
         out.push(<L key="sbi" plain c={ink.adapted} sw={2} p={[[230, 70], [230, 24]]} />);
@@ -600,6 +657,6 @@ export function InsideOutsideFigure() {
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.</p>
   </Figure>;
 }
