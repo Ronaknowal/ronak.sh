@@ -48,15 +48,19 @@ A topic may belong to several modules. Before writing or adding a topic, search 
 
 | Situation | What to do |
 | --- | --- |
-| Same goal | One lesson with one ID and one implementation, shown in each module |
+| Same goal, and it reads well at its place in each module | One lesson with one ID and one implementation, shown in each module |
+| Same subject, but the readers arrive knowing different things, or the module's storyline needs a different question | A separate lesson for that module, with its own question, title and examples; it reminds and links where the other lesson teaches |
 | Same core, different use | The core lesson, plus a second one that links to it and teaches only what is new |
 | Different goal | Separate lessons whose titles make the difference clear |
 | Only a definition is needed | A short glossary entry that links to the lesson |
 
 - Show a lesson in a second module only if that module would be incomplete without it. Otherwise link to it.
-- A different example, tool or audience is not by itself a different goal. Do not teach the shared core twice.
+- A different example or tool is not by itself a different goal. Do not teach the shared core twice.
+- **Before sharing, read the lesson as a reader of the other module would, at its place there.** Check four things: what it explains that this reader has just learned; symbols or words that mean something else in this module; whether its opening question follows from the lessons before it; whether its ending leads on from here. One or two small mismatches: share it and fix them with a link, a neutral sentence or a short symbol note. If whole sections would be repetition, or its question is not the one this module has been building toward, write a separate lesson. Continuity and storyline outrank having fewer lessons.
+- A separate lesson must earn its place: write its one question and what only it teaches before designing it, with a table of every overlapping idea (taught there, reminded here, new here). Give it a title that cannot be mistaken for the other one, and link both ways. If that table has almost nothing new, share instead.
+- Example: the RLHF lesson teaches a language-model reader policy gradients, GAE and PPO from the start. Readers who finish the Reinforcement Learning module know them already, so that module ends with "Learning from Comparisons: Reward Models, KL Control & Over-Optimization", which asks what happens when the reward itself is learned.
 - Record the matches found and the decision for each in the topic's design record. Link related lessons in both directions; when the other lesson is outside the authorized scope, record the needed link instead.
-- Merging, removing, renaming or sharing existing catalogue topics changes the curriculum. Propose it and wait for the user's decision.
+- Merging, removing, renaming or sharing existing catalogue topics changes the curriculum. Propose it, say what a reader of each module would notice, and wait for the user's decision.
 - After approval, list the shared topic under exactly the same title in each module, after its prerequisites there. Give a narrowed topic a title that names only what is new and record its core lesson as a prerequisite, unless that would pull a long unrelated chain into the module; then link it in the text. Map every retired ID in `src/learn/data/topic-aliases.js`, write the agreed scope in the destination-topic note, and run `node scripts/verify-curriculum.mjs`. Before writing a narrowed or shared topic, read that note and the related lesson in full.
 
 **Write text that is true in every module.** The reader's Next and Previous controls follow the module the learner came from, so the prose must not state a position. Do not write "the next lesson", "the previous lesson", "in this module" or "earlier in this module". Name and link the related lesson, and say what it adds or what is needed from it. This also applies when a sibling lesson used as a model does otherwise. Correct old position wording when a lesson is revised or becomes shared, not in a separate mass edit.
