@@ -107,8 +107,9 @@ names, the names of spinal nerves (C5, T1), lines of 16 characters or fewer (lab
 the lab readouts, whose numbers change with the controls and are checked against the data modules
 by the lab scan further down."""
 STRUCTURAL = [r"^\d+\. ", r"\b[Ss]ections? \d+(?: to \d+)?(?: and \d+)?", r"\b[Rr]ules? \d+", r"\bTable \d+", r"\(\d{4}\)",
-              r"\d+ December \d{4}", r"\d+\(\d+\):\d+", r"\b\d+:\d{5,}", r"\b90th\b", r"\b95% t interval", r"\bseventh\b",
-              r"\bC[5-8]\b|\bT1\b"]  # names of spinal nerves (C5 to T1), not quantities
+              r"\d+ December \d{4}", r"\d+\(\d+\):\d+", r"\b\d+:\d{5,}", r"\b\d{1,3}:\d{3,}\b", r"\b90th\b", r"\b95% t interval", r"\bseventh\b",
+              r"\bC[5-8]\b|\bT1\b",  # names of spinal nerves (C5 to T1), not quantities
+              r"\[source: [^\]]*\]", r"\[ours, from the formulas of [^\]]*\]"]  # a source named at its claim: author and year
 LAB_READOUTS = ("The three timed legs are", "A catch at ", "That leaves ", "Height and age move only",
                 "One reading where the map says is right in", "The single reading leads the four raw readings by 2",
                 "The four raw readings lead the single", "The single reading and the four raw readings are level",
@@ -200,6 +201,27 @@ def cell(row_start, col, *tokens):
         covered[k].append((0, len(cells[0])))
 
 
+# ------------------------------------------------------------ sources read again on 29 December 2026
+# The values as the papers print them (Begovic et al. 2014, Table 3; Fischl & Dale 2000, Table 1 and Results;
+# Gasser 1945, p. 37; Dziadkowiak et al. 2020, its table of evoked potentials).  The data module must hold
+# exactly these, and the ribbon program must use them.
+SRC = {"begovic": dict(emgForce=49.73, emgForceSd=6.99, emgUs=19.21, emgUsSd=6.79, usForce=30.52, usForceSd=8.85,
+                       emgMmg=20.5, emgMmgSd=4.73, mmgForce=28.63, mmgForceSd=6.31, people=14, knee=30, cited=(8.5, 125)),
+       "fischl": dict(mean=2.5, sd=0.7, gyri=2.7, gyriSd=0.3, sulci=2.2, sulciSd=0.3, within=(1, 4.5), subjects=30),
+       "hursh": dict(slope=6, range=(8, 117)), "dz20": dict(cortex=19.26, cortexSd=1.09, controls=35)}
+lj = read(LADDER_JS)
+def js_obj(name):
+    body = re.search(r"export const " + name + r" = \{(.*?)\};", lj, re.S).group(1)
+    out = {}
+    for k, v in re.findall(r"(\w+): (\[[^\]]*\]|[-\d.]+)", body):
+        out[k] = tuple(float(x) for x in v.strip("[]").split(",")) if v.startswith("[") else float(v)
+    return out
+for name, key in (("muscleDelay", "begovic"), ("cortex", "fischl"), ("hursh", "hursh"), ("wayInAgain", "dz20")):
+    got = js_obj(name)
+    check(f"neuroanat-ladder.js {name} holds exactly the source's values", all(got.get(k) == (tuple(float(x) for x in v) if isinstance(v, tuple) else float(v)) for k, v in SRC[key].items()), str(got))
+B, FD = SRC["begovic"], SRC["fischl"]
+check("Begovic Table 3: the ultrasound components add to the whole delay (19.21 + 30.52 = 49.73)", abs(B["emgUs"] + B["usForce"] - B["emgForce"]) < 1e-9)
+
 # ------------------------------------------------------------ files are what the programs print
 print("\nShipped files against the programs")
 check("neuroanat-results.js is what make_results.py builds from results.json",
@@ -219,6 +241,9 @@ c = total.cell(100, 100.0, 1.25)[0]
 check("total.py gives the saved main setting of seed 100 again", all(abs(c[a][2] - R["total"]["100|1.25"]["arms"][0][a][2]) < 1e-9 for a in total.ARMS))
 c = ribbon.row(100, 0.31, 0.0)
 check("ribbon.py gives the saved row of seed 100 again", abs(c["half_reading"] - R["ribbon"]["0.31|0"][0]["half_reading"]) < 1e-12)
+check("ribbon.py uses Fischl & Dale's values: mean, spread, the 1 to 4.5 mm bounds, and the gyral and sulcal sites",
+      (ribbon.MEAN, ribbon.SD, ribbon.LO, ribbon.HI) == (FD["mean"], FD["sd"], FD["within"][0], FD["within"][1])
+      and ribbon.SITES == {"thick": (FD["gyri"], FD["gyriSd"]), "thin": (FD["sulci"], FD["sulciSd"])})
 check("the final run used seeds 100, 101, 102 and the stated sizes", R["seeds"] == [100, 101, 102] and R["cases"] == 4000 and R["sites"] == 200000 and R["big"] == 400000)
 
 js = read(LADDER_JS)
@@ -301,19 +326,35 @@ claim("the control group of 50 healthy people", "group of 50 healthy", "plexus a
       literal=["average height 170 cm"])
 claim("People differed at the last station", "SD of 1.08 ms")
 claim("So the first leg of our ladder is", "19.27 ms")
+D2 = SRC["dz20"]
+claim("The same laboratory’s study of another disease had", f"{D2['controls']} other healthy controls", f"after {D2['cortex']} ± {D2['cortexSd']} ms",
+      bounds=[("a hundredth of a millisecond apart (19.27 against 19.26, unrounded)", abs(19.27 - D2["cortex"]) <= 0.01 + 1e-9)])
 claim("A second study timed the way out in", "587 people", "145 to 197 cm tall", "18 to 87 years old")
 claim("For a person of 170 cm and 30 years, coded female", "170 cm and 30 years", f"give {cm:.2f} ms", f"and {pm:.2f} ms")
 claim("The three timed legs of the catch, for a person of", "170 cm and 30 years")
 table("The three timed legs of the catch", ["leg", "time", "SD between people", "where the number comes from"], [
-    ["stimulus on the median nerve → sensory cortex", "19.27 ms", "1.08 ms", "[source] 50 healthy controls"],
-    ["motor cortex → roots in the neck", f"{cm:.2f} ms", "0.873 ms", "[source] formula fitted to 587 people"],
-    ["roots → hand muscle", f"{pm:.2f} ms", "0.954 ms", "[source] formula fitted to 587 people"],
+    ["stimulus on the median nerve → sensory cortex", "19.27 ms", "1.08 ms", "[source: Dziadkowiak et al. 2021] 50 healthy controls"],
+    ["motor cortex → roots in the neck", f"{cm:.2f} ms", "0.873 ms", "[source: Cantone et al. 2023] formula fitted to 587 people"],
+    ["roots → hand muscle", f"{pm:.2f} ms", "0.954 ms", "[source: Cantone et al. 2023] formula fitted to 587 people"],
     ["the three together", f"{three:.1f} ms", "not stated: two studies, two groups", "[ours] a sum"]])
 claim("For our person the two parts add to", f"add to {cm + pm:.2f} ms", f"gives {whole:.2f} ms")
 claim("They agree to under a tenth", bounds=[("the two differ by under 0.1 ms", abs(cm + pm - whole) < 0.1)])
 claim("That check caught a fault of ours", literal=["more than 2 ms"])   # our own copying fault, told as history
 
 print("\nSection 3")
+claim("Four instruments watched it while", f"{B['people']} young men", f"knee bent {B['knee']}°")
+claim("The electrical signal starts at", literal=["at 0"])
+claim("The fibres are first seen to move", f"move {B['emgUs']:.2f} ± {B['emgUsSd']:.2f} ms later", f"starts {B['emgMmg']:.1f} ± {B['emgMmgSd']:.2f} ms later")
+claim("The force starts", f"starts {B['usForce']:.2f} ± {B['usForceSd']:.2f} ms after the fibres move", f"{B['emgForce']:.2f} ± {B['emgForceSd']:.2f} ms after the electrical signal")
+claim("So the muscle leg of this thigh muscle is about", "about 50 ms", "about its first 20 ms",
+      bounds=[("about 50 ms: 49.73 rounds to 50", round(B["emgForce"] / 10) * 10 == 50), ("about its first 20 ms: fibres seen at 19.21 ms, vibration at 20.5 ms", abs(B["emgUs"] - 20) < 1 and abs(B["emgMmg"] - 20) < 1)])
+claim("The same paper lists values from", f"from {B['cited'][0]} ms", f"to {B['cited'][1]} ms")
+check("the page says that no source read times a hand muscle's muscle leg", "The time from a hand muscle’s electrical signal to its pull is timed by no source we read" in page)
+claim("a range that holds the thigh’s", f"thigh’s {B['emgForce']:.2f} ms", bounds=[("10 to 60 ms holds 49.73 ms", 10 <= B["emgForce"] <= 60)])
+claim("the muscle leg of this thigh muscle:", f"{B['emgForce']:.2f} ms")
+claim("ultrasound: the fibres are first seen to move", f"{B['emgUs']:.2f} ms")
+claim("MMG: the vibration starts", f"{B['emgMmg']:.1f} ms")
+claim("Schematic muscle, instruments and waveforms", f"means of {B['people']} young men", f"knee bent {B['knee']}°")
 claim("the example catch, 188.9 ms: the mark", f"{ex:.1f} ms")
 claim("The drawing shows the example catch with a muscle leg chosen between", literal=["between 10 and 60 ms"])
 check("the drawing of section 3 is drawn with that range", "<LadderFigure range={[10, 60]} />" in src)
@@ -464,7 +505,7 @@ claim("Averaged over the range it gives", f"{pct(R['closedForm']['10|120'])}%, {
       bounds=[("closed form within 1.5 points of the simulation at every range", all(abs(R["closedForm"][k] - leg(k + "|2|0", "order")) < 0.015 for k in ("10|120", "10|60", "10|30")))])
 
 print("\nSection 6")
-claim("grows with body height:", "0.059 ms per centimetre for the leg below", "0.009 for the leg above", f"{slope:.3f} ms per centimetre together",
+claim("grows with body height [source", "0.059 ms per centimetre for the leg below", "0.009 for the leg above", f"{slope:.3f} ms per centimetre together",
       f"{100 * 0.059 / slope:.0f}% of the effect")
 claim("For a muscle of the shin the figure is", f"{fslope:.3f} ms per centimetre", f"{100 * 0.067 / fslope:.0f}% of it below")
 claim("The body needs", f"{10 / slope:.0f} mm of height")
@@ -472,9 +513,16 @@ claim("The ruler needs", f"{speed:.2f} mm")
 claim("The two differ by a factor of", f"factor of {10 / slope / speed:.0f}", f"worth {1 / speed / slope:.1f} cm of person")
 claim("microseconds per millimetre of body height", f"{slope:.3f} ms per centimetre is {slope * 100:.1f} microseconds")
 claim("A signal at 50 to 70 metres per second", "50 to 70 metres per second", f"takes {1000 / 70:.0f} to {1000 / 50:.0f} microseconds")
+H6 = SRC["hursh"]
+claim("Comparing the nerves of mammals, Hursh found", f"close to {H6['slope']} times", f"from {H6['range'][0]} to {H6['range'][1]} m/s")
+claim("By that factor our two speeds belong", f"about {fx(50 / H6['slope'], 0)} to {fx(70 / H6['slope'], 0)} µm thick")
 claim("For timing, take as the room one SD", "1.115 ms")
 claim("That table row has a slope of", "slope of 0.072 ms", f"1.115 ÷ 0.072 = {tol_t / 10:.1f} cm: {tol_t:.0f} mm")
-claim("This is geometry on chosen values", f"ribbon {ribbon.MEAN} mm thick", f"spread of {ribbon.SD} mm", f"under {ribbon.LO:.0f} mm or over {ribbon.HI} mm")
+claim("Measured on MRI scans of", f"{FD['subjects']} adults", f"averaged {FD['mean']} ± {FD['sd']} mm", "over 99%", f"between {FD['within'][0]} and {FD['within'][1]} mm")
+claim("The paper does not say over what the", f"the {FD['sd']} mm")
+claim("We take a ribbon", f"ribbon {ribbon.MEAN} mm thick", f"spread of {ribbon.SD} mm", f"under {ribbon.LO:.0f} mm or over {ribbon.HI} mm")
+check("the ribbon's spread is said to be a choice as one between sites, and the paper's silence on it is stated",
+      "treating the whole spread as one between sites is our choice [choice]" in page and "sites, people or both" in page)
 claim("In a ribbon 2.5 mm thick the middle third is", f"{ribbon.MEAN} mm thick", f"third is {ribbon.MEAN / 3:.2f} mm wide", f"off by {tol_r:.2f} mm", f"{ribbon.MEAN} ÷ 6")
 claim("That is the tolerance:", f"{tol_r:.2f} mm of depth, against {tol_t:.0f} mm of body height")
 claim("a point 1.25 mm deep", "1.25 mm")
@@ -498,7 +546,7 @@ claim("It is still ", f"{pts(abs(rd('0.31|0.5', 'half_reading')))} point {ahead(
 claim("Pulled towards the average thickness first", f"{pts(abs(rd('0.31|0.6', 'half_pulled')))} points {ahead(rd('0.31|0.6', 'half_pulled'))} at 0.6 mm",
       f"{pts(abs(rd('0.31|0.7', 'half_pulled')))} {ahead(rd('0.31|0.7', 'half_pulled'))} at 0.7 mm")
 claim("So here too the measurement wins, on a condition", bounds=[("about half a millimetre: ahead at 0.5 mm, behind at 0.6 mm", rd("0.31|0.5", "half_reading") > 0 > rd("0.31|0.6", "half_reading"))])
-claim("Take a thick site", f"({ribbon.SITES['thick'][0]} ± {ribbon.SITES['thick'][1]} mm)", f"({ribbon.SITES['thin'][0]} ± {ribbon.SITES['thin'][1]} mm)")
+claim("The same paper found the ribbon thicker on the crowns", f"{ribbon.SITES['thick'][0]} ± {ribbon.SITES['thick'][1]} mm against {ribbon.SITES['thin'][0]} ± {ribbon.SITES['thin'][1]} mm")
 claim("At a common depth of 1.25 mm", "1.25 mm", f"at {pct(s2('1.25', 'thick'))}% of the thick", f"and {pct(s2('1.25', 'thin'))}% of the thin")
 claim("At 1.10 mm the two are", "1.10 mm", f"{pct(s2('1.10', 'thick'))}% and {pct(s2('1.10', 'thin'))}%")
 
@@ -529,6 +577,13 @@ print("\nReferences")
 claim("Methods and Table 3, control group of", "group of 50:", "9.77 ms at the plexus", "13.14 ms at the cervical cord", "19.27 ± 1.08 ms at the cortex")
 claim("the fitted coefficients for a hand muscle", "587 people", "145 to 197 cm", "18 to 87 years")
 claim("Standard acceleration of gravity", f"{g} m/s²")
+claim("Its table of evoked potentials, control group of", f"group of {D2['controls']} matched", f"cortex {D2['cortex']} ± {D2['cortexSd']} ms")
+claim("Methods and Table 3: 14 healthy young men", f"{B['people']} healthy young men", f"bent {B['knee']}°", f"force {B['emgForce']} ± {B['emgForceSd']} ms",
+      f"ultrasound {B['emgUs']} ± {B['emgUsSd']} ms", f"vibration {B['emgMmg']} ± {B['emgMmgSd']} ms")
+claim("The range 8.5 to 125 ms is from its introduction", f"range {B['cited'][0]} to {B['cited'][1]} ms")
+claim("Results and Table 1: 30 adults", f"{FD['subjects']} adults", f"{FD['mean']} ± {FD['sd']} mm overall", f"{FD['gyri']} ± {FD['gyriSd']} mm in gyri",
+      f"{FD['sulci']} ± {FD['sulciSd']} mm in sulci", "over 99%", f"between {FD['within'][0]} and {FD['within'][1]} mm")
+claim("Nobel lecture, page 37", f"slope of {H6['slope']}", f"over {H6['range'][0]} to {H6['range'][1]} m/s", literal=["page 37"])
 
 print("\nReadiness")
 claim("You can say which simple rival wins which question", f"({err(S, 'catch_to_avg')} ms of error against {err(S, 'map')} ms for the map",
@@ -618,15 +673,18 @@ check("the leg and depth labs show only cells of the final run (no practice answ
 
 # ------------------------------------------------------------ words the module rules out
 print("\nWords and sources")
-for word in ("segment", "49.73", "6.99", "8.5 ", "125 ms", "88.1", "14%", "14 %", "wrist", "Begovic", "Fischl", "Dale", "ISCEV",
+for word in ("segment", "88.1", "14%", "14 %", "wrist", "ISCEV", "Not used as sources", "second route",
              "device could", "L0", "L4", "knowable", "measured ribbon"):
     check(f"the page does not say “{word}”", word not in page and word not in labels)
 check("“decision” appears only where the page says the unaccounted part is not one, and where it reports its own first design",
       page.count("decision") == 2 and "it is not “the decision”" in page and "called what was left over “a decision step”" in page)
 check("“device” appears only in disclaimers", all("claim about" in s or "Nothing" in s or "nothing is said about" in s.lower() or "No figure" in s
                                                     for s in re.findall(r"[^.]*\bdevice\b[^.]*\.", page)))
-for mark in ("[source]", "[choice]", "[ours]"):
+for mark in ("[source: ", "[choice]", "[ours]"):
     check(f"the page uses the marker {mark}", mark in page)
+check("no bare [source] tag is left: every source is named at its claim", "[source]" not in page and "[source]" not in labels)
+for ref in ("dziadkowiak21", "dziadkowiak20", "cantone", "begovic", "fischl", "gasser"):
+    check(f"the reference #{ref} is listed and linked from a claim", f'<li id="ref-{ref}">' in src and (f'"#ref-{ref}"' in src or f'id="{ref}"' in src))
 check("the page says no catch was timed by us", "We timed no catch ourselves" in page)
 check("the page says “by construction” for both simulations", page.count("by construction") >= 2)
 

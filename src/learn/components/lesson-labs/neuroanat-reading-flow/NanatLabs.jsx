@@ -20,7 +20,7 @@ export function LadderLab() {
     <LadderCanvas person={person} catchMs={t} range={null} fit axisMax={250} />
     <Key items={[
       { name: 'a leg that a source timed', shape: 'square', c: ink.shared },
-      { name: 'not timed by any source used here', shape: 'square', c: ink.warn, hollow: true },
+      { name: 'not timed, for a hand, by any source used here', shape: 'square', c: ink.warn, hollow: true },
       { name: 'the catch: the mark on the axis', line: true, c: ink.adapted },
     ]} />
     <FlowControls>

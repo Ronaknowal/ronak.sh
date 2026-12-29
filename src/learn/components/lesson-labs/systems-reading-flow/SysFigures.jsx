@@ -1,4 +1,9 @@
-import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc } from './SysShared.jsx';
+import { useId } from 'react';
+import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './SysShared.jsx';
+import { Synapse, synapsePoint } from '../anatomy/Synapse.jsx';
+import { MembranePatch } from '../anatomy/MembranePatch.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
+import { Neuron } from '../anatomy/Neuron.jsx';
 import results from '../../../data/systems-results.js';
 
 /* Drawings for Signals and Systems for Neuroengineering.  Every trace is a drawing or a
@@ -58,47 +63,42 @@ const CHAIN = [
   ['band', 'swings back', t => (t < 0.05 ? 0 : Math.exp(-(t - 0.05) / 0.08) * Math.cos(2 * Math.PI * (t - 0.05) / 0.32))],
 ];
 
-/** Small drawings of the four objects of the chain, 18 by 12 units, top-left at (x, y). */
+/** Small drawings of the four objects of the chain, about 26 by 20 units, top-left at (x, y):
+ *  a bouton on a dendrite, a patch of bilayer with an open channel, a microwire's tip beside a
+ *  cell body, and the amplifier's symbol. */
 function chainIcon(i, x, y) {
   const k = `ic${i}`;
-  if (i === 0) return [
-    <L key={`${k}a`} plain close c={ink.neutral} sw={1.2} p={[[x, y], [x + 12, y], [x + 14, y + 4], [x + 12, y + 7], [x, y + 7]]} />,
-    <L key={`${k}b`} plain c={ink.neutral} sw={1.4} p={[[x + 16, y], [x + 16, y + 12]]} />,
-    <L key={`${k}c`} plain c={ink.shared} sw={1} p={[[x + 3, y + 3.5], [x + 9, y + 3.5]]} />,
-  ];
+  if (i === 0) return [<Units key={k}><Synapse at={{ x: x + 13, y: y + 14.5, scale: 0.27 }} post="shaft" vesicles={12} receptors={false} /></Units>];
   if (i === 1) return [
-    <L key={`${k}a`} plain c={ink.neutral} sw={1.4} p={[[x, y + 2], [x + 7, y + 2]]} />,
-    <L key={`${k}b`} plain c={ink.neutral} sw={1.4} p={[[x + 11, y + 2], [x + 18, y + 2]]} />,
-    <L key={`${k}c`} plain c={ink.neutral} sw={1.4} p={[[x, y + 10], [x + 7, y + 10]]} />,
-    <L key={`${k}d`} plain c={ink.neutral} sw={1.4} p={[[x + 11, y + 10], [x + 18, y + 10]]} />,
-    <L key={`${k}e`} c={ink.shared} sw={1.2} p={[[x + 9, y], [x + 9, y + 12]]} head={3} />,
+    <Units key={k}><MembranePatch at={{ x, y: y + 10, scale: 1.3 }} width={20} solutions={false} proteins={[{ x: 10, kind: 'channel', state: 'open' }]} /></Units>,
+    <L key={`${k}e`} c={ink.shared} sw={1.2} p={[[x + 13, y], [x + 13, y + 20]]} head={3} />,
   ];
-  if (i === 2) return [
-    <L key={`${k}a`} plain c={ink.neutral} sw={1.6} p={[[x + 4, y], [x + 9, y + 12]]} />,
-    <C key={`${k}b`} x={x + 15} y={y + 9} r={2.6} c={ink.neutral} fill={ink.fill} sw={1.1} />,
-  ];
+  if (i === 2) return [<Units key={k}>
+    <Neuron at={{ x: x + 8, y: y + 12, scale: 0.3 }} axon={150} length={6} myelin={false} terminals={false} />
+    <Microwire at={{ x: x + 19, y: y + 14, rotate: 14 }} length={15} width={2.4} bare={4} />
+  </Units>];
   return [
-    <L key={`${k}a`} plain close c={ink.adapted} sw={1.3} p={[[x + 1, y], [x + 1, y + 12], [x + 12, y + 6]]} />,
-    <L key={`${k}b`} plain c={ink.adapted} sw={1.2} p={[[x + 12, y + 6], [x + 18, y + 6]]} />,
+    <L key={`${k}a`} plain close c={ink.adapted} sw={1.3} p={[[x + 3, y + 3], [x + 3, y + 17], [x + 17, y + 10]]} />,
+    <L key={`${k}b`} plain c={ink.adapted} sw={1.2} p={[[x + 17, y + 10], [x + 25, y + 10]]} />,
   ];
 }
 
 export function ChainFigure() {
   return <Figure id="chain">
-    <Canvas label="Four systems in a row, from top to bottom: the synapse, the membrane, the electrode in the tissue and the amplifier with its band, each with a small drawing of the object. Beside each, a sketch of its answer to one brief event, all on the same span of time. A recording is the input passed through all four in turn; in frequency their responses multiply, H = H1 H2 H3 H4." height={4 * 46 + 50}>
+    <Canvas label="Four systems in a row, from top to bottom: the synapse, the membrane, the electrode in the tissue and the amplifier with its band, each with a small drawing of the object: a bouton on a dendrite, a patch of lipid bilayer with an open ion channel, a microwire's bare tip beside a cell body, and the amplifier's symbol. Beside each, a sketch of its answer to one brief event, all on the same span of time. A recording is the input passed through all four in turn; in frequency their responses multiply, H = H1 H2 H3 H4." height={4 * 50 + 50}>
       {E => {
         const out = [], sx = Math.max(E * 0.58, E - 110), right = E - 6;
         CHAIN.forEach(([name, what, f], i) => {
-          const y0 = 8 + i * 46;
-          out.push(<R key={`b${i}`} x={2} y={y0} w={sx - 14} h={36} c={ink.line} />);
-          out.push(...chainIcon(i, sx - 34, y0 + 4));
+          const y0 = 8 + i * 50;
+          out.push(<R key={`b${i}`} x={2} y={y0} w={sx - 14} h={40} c={ink.line} />);
+          out.push(...chainIcon(i, sx - 40, y0 + 2));
           out.push(<T key={`n${i}`} x={8} y={y0 + 15} a="start" c={ink.text} b>{name}</T>);
-          out.push(<Tc key={`w${i}`} x={8} y={y0 + 29} a="start" c={ink.muted} lo={4} hi={sx - 16}>{what}</Tc>);
-          out.push(<L key={`ax${i}`} plain c={ink.axis} sw={1} dash="2 3" p={[[sx, y0 + 24], [right, y0 + 24]]} />);
-          out.push(<L key={`h${i}`} plain c={i < 2 ? ink.shared : ink.adapted} sw={2} p={Array.from({ length: 80 }, (_, k) => { const t = k / 79; return [sx + (right - sx) * t, y0 + 24 - 18 * f(t)]; })} />);
-          if (i < 3) out.push(<L key={`ar${i}`} c={ink.line} sw={1.2} p={[[20, y0 + 37], [20, y0 + 45]]} head={4} />);
+          out.push(<Tc key={`w${i}`} x={8} y={y0 + 34} a="start" c={ink.muted} lo={4} hi={sx - 16}>{what}</Tc>);
+          out.push(<L key={`ax${i}`} plain c={ink.axis} sw={1} dash="2 3" p={[[sx, y0 + 28], [right, y0 + 28]]} />);
+          out.push(<L key={`h${i}`} plain c={i < 2 ? ink.shared : ink.adapted} sw={2} p={Array.from({ length: 80 }, (_, k) => { const t = k / 79; return [sx + (right - sx) * t, y0 + 28 - 18 * f(t)]; })} />);
+          if (i < 3) out.push(<L key={`ar${i}`} c={ink.line} sw={1.2} p={[[20, y0 + 41], [20, y0 + 49]]} head={4} />);
         });
-        const ty = 8 + 4 * 46 + 4;
+        const ty = 8 + 4 * 50 + 4;
         out.push(<L key="tl" c={ink.axis} sw={1.2} p={[[sx, ty], [right, ty]]} />);
         out.push(<T key="tll" x={right} y={ty + 14} a="end" c={ink.muted}>time, same span</T>);
         out.push(<T key="hh" x={2} y={ty + 14} a="start" c={ink.text}>H = H₁·H₂·H₃·H₄</T>);
@@ -318,14 +318,17 @@ export function TireFigure() {
   let P = 1;
   const heights = [];
   for (let i = 0; i < n; i += 1) { heights.push(P); P = 1 - (1 - (1 - phi) * P) * Math.exp(-gap / tau); }
+  const clip = useId().replace(/:/g, '');
   return <Figure id="tire">
-    <Canvas max={236} height={190} label={`A synapse that tires, schematic. A nerve terminal holds a pool of vesicles ready to release. A train of spikes arrives. Each spike releases transmitter in proportion to the release probability and then lowers it by a share phi, here ${phi}; between spikes it recovers towards rest with time constant tau P, here ${tau} milliseconds. So each answer in the train is smaller than the one before.`}>
+    <Canvas max={236} height={190} label={`A synapse that tires, schematic, drawn in section: an axon swells into a nerve terminal, a bouton holding a mitochondrion and a pool of round vesicles ready to release, facing a dendritic spine across the cleft. A train of spikes arrives. Each spike releases transmitter in proportion to the release probability and then lowers it by a share phi, here ${phi}; between spikes it recovers towards rest with time constant tau P, here ${tau} milliseconds. So each answer in the train is smaller than the one before.`}>
       {E => {
-        const out = out0.slice(), left = 70, right = E - 8, x = i => left + (right - left) * (i + 0.5) / n;
-        out.push(<L key="ax" plain close c={ink.neutral} sw={1.4} fill={ink.neutral} o={0.08} p={[[4, 30], [40, 30], [56, 46], [56, 80], [40, 96], [4, 96]]} />);
-        [[20, 48], [34, 46], [26, 60], [42, 62], [18, 74], [34, 78], [46, 78], [26, 88]].forEach(([cx, cy], i) => out.push(<C key={`v${i}`} x={cx} y={cy} r={4.2} c={ink.shared} fill={ink.fill} sw={1.3} />));
-        out.push(<T key="tl" x={4} y={20} a="start" c={ink.muted}>terminal</T>);
-        out.push(<T key="vl" x={4} y={112} a="start" c={ink.shared}>vesicles</T>);
+        const out = out0.slice(), left = 86, right = E - 8, x = i => left + (right - left) * (i + 0.5) / n;
+        const syn = { x: 44, y: 86, scale: 1 }, ves = synapsePoint('vesicle', syn);
+        out.push(<Units key="syn"><defs><clipPath id={clip}><path d="M2 0H78V190H2Z" /></clipPath></defs><g clipPath={`url(#${clip})`}><Synapse at={syn} /></g></Units>);
+        out.push(<T key="tl" x={4} y={12} a="start" c={ink.muted}>terminal</T>);
+        out.push(<L key="tll" plain c={ink.line} sw={1} p={[[56, 10], [59, 56]]} />);
+        out.push(<T key="vl" x={4} y={28} a="start" c={ink.neutral}>vesicles</T>);
+        out.push(<L key="vll" plain c={ink.neutral} sw={1} p={[[24, 32], [ves[0] - 1.5, ves[1] - 1.5]]} />);
         out.push(<T key="sl" x={left} y={12} a="start" c={ink.muted}>spikes in</T>);
         heights.forEach((h, i) => {
           out.push(<L key={`s${i}`} plain c={ink.neutral} sw={1.8} p={[[x(i), 18], [x(i), 32]]} />);
@@ -340,7 +343,7 @@ export function TireFigure() {
         return out;
       }}
     </Canvas>
-    <p className="sys-caption-note">{`Schematic, drawn with φ = ${phi} [choice] and τP = ${tau} ms [source] for spikes ${gap} ms apart [choice]. The dashed tops are what the synapse has not recovered by the next spike.`}</p>
+    <p className="sys-caption-note">{`Schematic, drawn with φ = ${phi} [choice] and τP = ${tau} ms [source: Neuronal Dynamics, figure 3.3] for spikes ${gap} ms apart [choice]. The dashed tops are what the synapse has not recovered by the next spike. The terminal is drawn in section, not to scale, with the cleft several times too wide.`}</p>
   </Figure>;
 }
 
@@ -402,5 +405,39 @@ export function TestsFigure() {
       }}
     </Canvas>
     <p className="sys-caption-note">Sketches, not simulations. In the top and bottom rows the dashed amber trace is what a linear, time-invariant system must give for the amber input; in the top row the two inputs arrive at the same time, one twice the other. Left to right is time in every row, and each output starts when its input arrives. In the middle row the dotted traces are the answers to A and to B alone, and the solid amber line, the answer to both together, is their sum.</p>
+  </Figure>;
+}
+
+/** Phase of a second-order Butterworth high-pass with corner fc (Hz) at frequency f (Hz): how far earlier a steady
+ *  wave comes out (ms) and the share of its size kept. [ours: the filter's formula, H(s) = s^2 / (s^2 + sqrt2 wc s + wc^2)] */
+export function phaseLead(f, fc) {
+  const r = f / fc, lead = Math.PI - Math.atan2(Math.SQRT2 * r, 1 - r * r);
+  return { rad: lead, ms: 1000 * lead / (2 * Math.PI * f), gain: r * r / Math.sqrt((1 - r * r) ** 2 + 2 * r * r) };
+}
+
+/** Section 6: a 5 Hz wave and spikes locked to its troughs, before and after a causal 2 Hz high-pass. */
+export function PhaseFigure() {
+  const { rad, gain, ms } = phaseLead(5, 2);
+  return <Figure id="phase">
+    <Canvas max={236} height={178} label={`A slow wave and spikes, simulated by us. The true 5 hertz wave, with a spike at each of its troughs. Below it the same wave after a second-order Butterworth high-pass filter at 2 hertz, run forward once: its troughs come ${ms.toFixed(1)} milliseconds before the spikes, which the filter leaves almost where they were.`}>
+      {E => {
+        const o = [], left = 6, right = E - 6, T0 = 400, x = t => left + (right - left) * t / T0, n = 200;
+        const wave = (base, amp, shift, c, key) => o.push(<L key={key} plain c={c} sw={1.6} p={Array.from({ length: n + 1 }, (_, i) => { const t = T0 * i / n; return [x(t), base - amp * Math.cos(2 * Math.PI * 5 * t / 1000 + shift)]; })} />);
+        wave(40, 18, 0, ink.neutral, 'true');
+        wave(124, 18 * gain, rad, ink.shared, 'filt');
+        for (let k = 0; k < 2; k++) {
+          const t = 100 + 200 * k;
+          o.push(<L key={`s${k}`} plain c={ink.text} sw={1.6} p={[[x(t), 62], [x(t), 74]]} />);
+          o.push(<L key={`d${k}`} plain c={ink.axis} sw={1} dash="2 3" p={[[x(t), 96], [x(t), 146]]} />);
+          o.push(<L key={`f${k}`} plain c={ink.shared} sw={1} dash="2 3" p={[[x(t - ms), 144], [x(t - ms), 154]]} />);
+        }
+        o.push(<T key="tl" x={left} y={12} a="start" c={ink.neutral}>the true 5 Hz wave</T>);
+        o.push(<T key="sl" x={x(200)} y={72} c={ink.text}>spikes</T>);
+        o.push(<T key="fl" x={left} y={90} a="start" c={ink.shared}>after a 2 Hz high-pass</T>);
+        o.push(<T key="ml" x={x(300 - ms) - 2} y={170} a="end" c={ink.shared}>{`trough ${ms.toFixed(1)} ms early`}</T>);
+        return o;
+      }}
+    </Canvas>
+    <p className="sys-caption-note">Computed by us from the filter’s formula, not recorded. The dashed lines drop from the spikes; the short amber marks show where the filtered wave’s troughs fell.</p>
   </Figure>;
 }

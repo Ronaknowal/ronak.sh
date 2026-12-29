@@ -385,3 +385,8 @@ Rebuilt alone (port 7762). Looked at SortingFigure, SynapseFigure, ReadingsFigur
 - New drawings: MergeEventFigure (no within-cell interval under 2 ms; the merged pair 1.2 ms apart; times marked invented). BenchFigure (dial, three tuning curves with the rates at setting 3 marked, learn/score split; 100 and 100 as on the page; rule marked [choice]). NeighbourhoodsFigure (spread, aligned, opposed). Each is correct, placed where its idea is explained, and has a walk-through.
 
 **Verdict: ACCEPT.**
+
+## Full pass (29 December 2026)
+- New drawing: ConnectionFigure (two pyramidal cells, axon of A branching to five contacts on B; spike, response at 1.47 ms, 0.43 mV bar, a failure row), with a two-paragraph walk-through replacing "two numbers missing on purpose".
+- Sources: Henze 2000 now carries the 60 µV and the density; Jouhanneau 2015, Markram 1997, Allen & Stevens 1994 and Hill 2011 added with conditions; every bare [source] and its variants named and linked (about 12).
+- check_claims: 7 new checks (Hill example solved, both connection studies, Henze count, Hill ratio).

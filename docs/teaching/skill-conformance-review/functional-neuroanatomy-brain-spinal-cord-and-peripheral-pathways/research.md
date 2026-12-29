@@ -822,7 +822,7 @@ batch rule.
 | 8 | *(dropped in the rework: the cat coefficients of Arbuthnott, Boyd & Kalu 1980 are used nowhere)* | | |
 | 9 | Hursh's regression slope of 6 for velocity against diameter | Gasser Nobel lecture PDF, nobelprize.org | **[refused]** (HTTP 403). Dropped. Nothing replaces it: row 8 is dropped too, and the page uses no rule that turns a fibre's diameter into a speed |
 | 10 | Head tissue electrical conductivity | McCann, Pisano & Beltrachini 2019, *Brain Topography* 32(5) | **[refused]** (repository 403; PMC bot check; Springer 503). Dropped, and the volume-conduction pilot that would have needed it was dropped with it |
-| 11 | SEP normative-values study with height nomograms | PMC7419376 | **[refused]** (bot check). Dropped; #3 used instead |
+| 11 | ~~SEP normative-values study with height nomograms~~ **Corrected label (29 Dec 2026):** PMC7419376 is Dziadkowiak, Ejma, Wieczorek, Pec, Słotwiński, Budrewicz, Zimny and Koszewicz 2020, *Neurol Sci* 41(9):2495–2501, a CIDP study with 35 healthy controls matched for age and sex; it has no height nomogram. Control SEP latencies: N9 9.76 ± 0.89, P10 11.31 ± 0.97, N13 13.16 ± 1.14, P16 16.25 ± 1.05, N20 19.26 ± 1.09, P22 22.26 ± 1.67 ms | PMC7419376 | **[full]**, read 29 Dec 2026 in Claude in Chrome (PMC's check cleared itself). Printed on the page only as a second control group beside #3 (N20 19.26 ± 1.09 ms, n = 35); no program uses it |
 | 12 | Begovic via PMC; Fischl & Dale via PMC book pages | PMC4274888, NCBI Bookshelf NBK544358 | **[refused]** (bot check). #5 was then read at the publisher's own page: a second route, see row 5. **What NBK544358 is:** an NCBI Bookshelf identifier, which names a book chapter and not the PNAS paper; the first author's record is that this chapter was refused and that the paper itself (#1/#2) was served by PMC. Neither statement could be confirmed in stage 2 (the fetch was stopped by a permission check), so #1/#2 are treated with the cautious status: not a source |
 | 13 | *(dropped in the rework: the ISCEV statement was known only from a search result; it was not read and the claim is off the page)* | | |
 | 14 | Simple reaction times by modality (Galton-era 140–200 ms) | BioNumbers, secondary | **[snippet]** — **not printed**. The page uses the reader's own catch instead |
@@ -1378,3 +1378,39 @@ answers are 67.5 % and 25.9 ms with the 15 % spread.
 **Computing.** About 3.2 processor minutes of 6 in all (limit to ask: 4.8): rework runs about
 0.5, the settings run twice about 1.5, the final run about 1.1; `check_claims.py` takes
 under 5 seconds a run.
+
+
+## Full pass (29 December 2026): sources read again, and the drawing plan
+
+### Source log (routes and dates)
+| # | source | route, date | verdict | what changed on the page |
+|---|---|---|---|---|
+| 1, 2 | Fischl & Dale 2000, PNAS 97(20):11050, PMC27146 | Claude in Chrome, PMC full text with Table 1 as HTML, 29 Dec 2026 (the browser check cleared itself) | CONFIRMS rows 1 and 2 as the first author recorded them | section 6 now gives 2.5 ± 0.7 mm (30 adults, left hemisphere), over 99 % between 1 and 4.5 mm (one subject), gyri 2.7 ± 0.3 and sulci 2.2 ± 0.3 mm, marked [source: Fischl and Dale 2000]; the paper does not say over what the 0.7 mm is taken, and the page says so and keeps "a spread between sites" as [choice]. The simulation was not rerun: its values were already these |
+| 5, 5a, 6 | Begovic et al. 2014, Front Physiol 5:494, PMC4274888 | Claude in Chrome, PMC full text, Tables 1 to 3, 29 Dec 2026 (the record's first route) | CONFIRMS 49.73 ± 6.99 ms, n = 14, rectus femoris, MVC as fast as possible, knee 30°; the cited 8.5–125 ms; ADDS: Table 3 (column headers, per-subject columns and 19.21 + 30.52 = 49.73) fixes the component order EMG–MMG 20.5 ± 4.73, MMG–force 28.63 ± 6.31, EMG–US 19.21 ± 6.79, US–force 30.52 ± 8.85 ms; the abstract's order swaps two labels | section 3 now draws and states the thigh muscle's delay and its components (Table 3 order), with conditions; the hand's muscle leg stays without a source and its range stays [choice]; the 8.5–125 ms is "as they cite them". No program changed its numbers; docstrings of which_leg.py, ribbon.py and ladder.py and data-provenance.md were brought up to date (outputs identical) |
+| 9 | Gasser, Nobel lecture 1945, nobelprize.org PDF | Claude in Chrome, PDF read as page images, p. 37, 29 Dec 2026 | CONFIRMS Hursh's slope of 6 (8–117 m/s, largest fibres, mammalian nerves), a secondary report; p. 38: later curve departs from a line | section 6: one sentence with the slope and its range, and our arithmetic (50–70 m/s ↔ about 8–12 µm) |
+| 10 | McCann, Pisano & Beltrachini 2019, PMC6708046 | Claude in Chrome, 29 Dec 2026 | ADDS only for the dropped volume-conduction pilot | nothing: no part of the page needs head conductivity |
+| 11 | PMC7419376 | Claude in Chrome, 29 Dec 2026 | label corrected (row 11 above); CONFIRMS row 3 across two control groups of one laboratory | section 2: one sentence, 19.26 ± 1.09 ms (n = 35) beside 19.27 ± 1.08 (n = 50) |
+| 13 | ISCEV statement | not identifiable from the records | UNAVAILABLE | nothing on the page rested on it; not named (no title to name) |
+
+The old rule "a refused source is named nowhere" is withdrawn; the page's note "Not used as sources" is removed, and every source is named at its claim and listed with a link.
+
+### Drawing plan (full pass, Dec 2026)
+| object or process (section) | views it needs | drawn now by | added or changed in this pass |
+|---|---|---|---|
+| the felt catch: ruler, fingers, fall (opening, 1) | thing itself; process | CatchFigure | nothing |
+| the ruler as a clock, d = ½gt² (1) | data plot (maths) | RulerFigure | nothing |
+| the route: skin, median nerve, brachial plexus, roots, cord, lower brain, sensory and motor cortex, hand muscle (2) | system in context; flow (in and out, with direction) | RouteFigure (head cut open, column cut down the middle, plexus, arm) | nothing |
+| **where the route meets the cord: dorsal root and ganglion in, ventral root out, grey and white matter, a motor neuron, the spinal nerve carrying both ways (2)** | **cut-away (cross-section); flow** | **none: RouteFigure shows the roots only as two lines in a sagittal cut, and the caption had to say in words that the way in enters at the back and the way out leaves at the front** | **CordCrossFigure: SpinalCordCross cut across at a neck segment, the way in along the spinal nerve, through the ganglion and dorsal root into the dorsal column (dot in a ring, going up); the command coming down the lateral column (cross in a ring) to a motor neuron in the ventral horn; the way out through the ventral root; prose walks through it by its labels** |
+| how the way in is timed: stimulus on the median nerve, recordings at plexus, neck, scalp (2) | setup; timeline | WayInTimingFigure | caption names its source at the claim |
+| how the way out is timed: magnetic coil over cortex and over C7, recording at a hand muscle (2) | setup; timeline | WayOutTimingFigure | caption names its source |
+| **the muscle leg: electrical signal, fibres moving, force (3)** | **thing itself (the muscle with its instruments); process step by step; timeline on a true axis** | **MuscleLegFigure was a schematic with no times and "untimed"** | **MuscleLegFigure redrawn: the rectus femoris (MuscleBelly) with EMG electrodes, MMG sensor, ultrasound probe and force; below it one true time axis in ms with EMG onset at 0, fibres seen to move at 19.21 ms (ultrasound) and vibration at 20.5 ms, force at 49.73 ms (= 19.21 + 30.52), Begovic Table 3; caption says the hand is not timed** |
+| the ladder of the catch, with the muscle leg as a range (3) | timeline; comparison across chosen values | LadderFigure, LadderLab | key wording "not timed, for a hand, by any source used here" |
+| one person's total, pulled catch (4) | process (the pull); data plot | PullFigure, TotalFigure | nothing |
+| what the map knows about each leg (5) | data plot (whiskers and a range) | MapKnowledgeFigure | nothing |
+| which leg to read; the map made wrong (5) | data plots | PickFigure, CurveFigure, LegLab | nothing |
+| exchange rates, mm of ruler against mm of height (6) | scale | RatesFigure | nothing |
+| fibre diameter and speed (Hursh) (6) | data relation | none | not drawn: one sentence with one slope; a plot of a straight line with its range would add nothing the sentence lacks |
+| the cortical ribbon, a fold with crown and fundus, a probe at a common depth (6) | cut-away; comparison (thick and thin site) | FoldFigure | nothing (its 3.5 and 1.5 mm stay illustrative choices inside the source's 1–4.5 mm) |
+| tolerance on one log scale; one depth against site thickness (6) | scale; data plot | ToleranceFigure, RibbonFigure, DepthLab | nothing |
+
+Maths and data plots: RulerFigure, PullFigure, TotalFigure, MapKnowledgeFigure, PickFigure, CurveFigure, RatesFigure, ToleranceFigure, RibbonFigure; the P(G) formula of the deeper part.

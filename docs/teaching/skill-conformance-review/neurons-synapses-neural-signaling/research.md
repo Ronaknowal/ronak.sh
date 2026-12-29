@@ -901,3 +901,29 @@ judged lines: `public/learn-code/signalling/finals.txt`.
 
 The coordinator was told of the two failures before the page was written and approved
 writing it on the plan's branches. Processor time: see `budget.tsv` (about 8.6 minutes of 12).
+
+## Full pass (29 December 2026)
+
+### Source log
+
+| source | route | date | what it gave | used |
+|---|---|---|---|---|
+| Markram et al. 1997, J Physiol | Claude in Chrome (abstract; methods page 410 as image) | 29 Dec 2026 | L5 pairs, rats 14–16 days, 32–34 °C; 4–8 contacts (mean 5.5); latency 1.7 ± 0.9 ms; 1.3 ± 1.1 mV; failures mean 14% | ConnectionFigure and its walk-through |
+| Jouhanneau et al. 2015 | Claude in Chrome, full text | 29 Dec 2026 | L2 pairs, anaesthetised mice, 37 °C; 1.47 ± 0.14 ms (SEM, 59 connections); 0.43 ± 0.07 mV; 21.91% failures | ConnectionFigure traces |
+| Henze et al. 2000 | Claude in Chrome | 29 Dec 2026 | CA1; spikes > 60 µV within ~50 µm, none beyond ~140 µm; ~1,100 neurons within 140 µm, 120–140 within 50 µm | replaces the earlier attribution of 60 µV and the density |
+| Allen & Stevens 1994 | Claude in Chrome | 29 Dec 2026 | release probability per terminal | sentence after Holderith |
+| Hill, Mehta & Kleinfeld 2011 | Claude in Chrome | 29 Dec 2026 | r = 2(τR − τC)N²(1 − f)f/T and its worked example | replaces "published form could not be opened" |
+| Buzsáki 2012 | not re-read | — | — | not named on the page |
+
+### Drawing plan (full pass, Dec 2026)
+
+| thing in the lesson | kinds of view | current drawing | added |
+|---|---|---|---|
+| the electrode in tissue, cells around it | setup, in situ | ElectrodesFigure, EarshotFigure | — |
+| one neuron and its parts | structure | NeuronFigure | — |
+| the synapse: terminal, vesicles, release | structure, process | SynapseFigure, EventFigure | — |
+| a connection between two cells: contacts, latency, failures | structure + timeline | none (two numbers were "missing on purpose") | ConnectionFigure: two pyramidal cells, 5 contacts, traces with the measured latency, size and a failure row |
+| the energy of a spike | relationship | BudgetFigure | — |
+| detection, band, sorting, refractory check | process | BandFigure, SortingFigure, MergeEventFigure, RefractoryFigure | — |
+| benchmark and readings | setup, comparison | BenchFigure, ReadingsFigure, SweepFigure, NeighbourhoodsFigure, KindsFigure | — |
+Maths and data plots are the existing sweep and kinds charts; none added. The reviewer's optional point (a leader landing where two lines run close) does not arise in ConnectionFigure: its leaders end on single strokes.

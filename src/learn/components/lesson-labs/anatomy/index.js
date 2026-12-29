@@ -12,3 +12,9 @@ export { Cochlea, cochleaAt, cochleaPoint, cochleaWidth, contactPoint, TURNS } f
 export { MuscleBelly, StriatedFibre, NerveTerminal } from './Muscle.jsx';
 export { BrainCoronal, coronalPoint, coronalShape } from './BrainCoronal.jsx';
 export { SkinLayers, MuscleCross, fascicleLayout } from './Tissue.jsx';
+export { Pyramidal, Stellate, Basket, pyramidalPoint, stellatePoint, basketPoint } from './NeuronTypes.jsx';
+export { Synapse, synapsePoint, GapJunction, gapJunctionPoint } from './Synapse.jsx';
+export { Micropipette, micropipettePoint, Microwire, microwirePoint, TetrodeFace } from './Electrodes.jsx';
+export { ProbeShank, ProbeSection, probePoint, probeSites, UtahArray, utahPoint, utahTip } from './Probes.jsx';
+export { MyelinatedAxon, myelinPoint, axonLayout } from './MyelinatedAxon.jsx';
+export { MembranePatch, membranePoint } from './MembranePatch.jsx';

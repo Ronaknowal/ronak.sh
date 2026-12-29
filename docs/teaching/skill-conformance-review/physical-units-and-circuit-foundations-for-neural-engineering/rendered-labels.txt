@@ -1,4 +1,4 @@
-The jar in section. Heat crosses the glass, worth 2, and then leaves the thermometer through the air, worth 3. A rise of 0.5 degrees inside falls to 0.30 degrees at the thermometer and to nothing in the room.
+The jar in section: a glass jar with a lid, half full of sourdough starter with bubbles in it, and a small digital thermometer taped to the outside of the glass. Heat crosses the glass, worth 2, and then leaves the thermometer through the air, worth 3. Below the jar, a line shows the temperature across the same places: a rise of 0.5 degrees inside falls to 0.30 degrees at the thermometer and to nothing in the room.
 inside the jar
 the room
 glass 2
@@ -20,7 +20,7 @@ the sun on the jar: does not
 0.6
 at the thermometer (°C)
 
-A recording set-up, schematic and not to scale. An electrode's tip sits in the tissue beside one cell, whose spike is the signal; the other cells around it make the hash. A reference electrode sits in the tissue further away. Both run to the headstage, an amplifier that records the voltage between them and adds its own noise, and a cable takes the result to a computer. The headstage is tied to ground. The electrode adds its own thermal noise.
+A recording set-up, schematic and not to scale. A fine insulated wire electrode enters a block of tissue; its bare tip sits beside one neuron, whose spike is the signal; the other neurons around it make the hash. A reference electrode, a wire with a longer bare end, sits in the tissue further away. Both run to the electrode connector of the headstage, a small circuit board whose amplifier, drawn as its symbol, records the voltage between them and adds its own noise; the board is tied to ground, and a cable takes the result to a computer. The electrode adds its own thermal noise.
 tissue
 spike
 hash
@@ -57,12 +57,13 @@ on the capacitor (µV)
 72.0
 time after the step (µs)
 
-The range chart: sizes on one logarithmic axis from a tenth of a microvolt to one volt. one converter count [ours]: 0.305 microvolts; the headstage’s noise [datasheet]: 2.4 microvolts r.m.s.; 1 MΩ over 10 kHz, thermal [ours]: 13.1 microvolts r.m.s.; two published whole floors [source]: 10 to 20 microvolts, kind not stated; spike beside the electrode [source]: 100 to 1000 microvolts peak; the input’s window [datasheet]: plus or minus 5 millivolts; allowed offset [datasheet]: plus or minus 0.4 volts.
+The range chart: sizes on one logarithmic axis from a tenth of a microvolt to one volt. one converter count [ours]: 0.305 microvolts; the headstage’s noise [datasheet]: 2.4 microvolts r.m.s.; 1 MΩ over 10 kHz, thermal [ours]: 13.1 microvolts r.m.s.; floor [source: Marblestone 2013]: more than 10 to 20 microvolts, kind not stated; floor [source: Greenhorn 2024]: 20 microvolts, kind not stated; spike close by [source: Marblestone]: 100 to 1000 microvolts peak; the input’s window [datasheet]: plus or minus 5 millivolts; allowed offset [datasheet]: plus or minus 0.4 volts.
 one converter count [ours]
 the headstage’s noise [datasheet]
 1 MΩ over 10 kHz, thermal [ours]
-two published whole floors [source]
-spike beside the electrode [source]
+floor [source: Marblestone 2013]
+floor [source: Greenhorn 2024]
+spike close by [source: Marblestone]
 the input’s window [datasheet]
 allowed offset [datasheet]
 0.1 µV
@@ -71,7 +72,7 @@ allowed offset [datasheet]
 0.1 V
 volts, each tick ten times the last
 
-The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.
+The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron, drawn with its cell body and dendrites, reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.
 a neuron
 wire to the input:
 12 pF to reference
@@ -183,6 +184,12 @@ the spike’s peak at the input
 50.0
 microvolts; squares: side = r.m.s.
 
+Scalp recording as it is wired, schematic. A head seen from the side, cut open to show the brain, with two metal cup electrodes pressed onto the scalp in paste, one on the top of the head and one further back. Each electrode's lead runs to one input of a single differential amplifier, which records the difference between them. The mains reaches both electrodes alike, as pickup common to both; the amplifier's reference is drawn below it. The first electrode presents an impedance Z, the second Z plus delta Z.
+recording
+Z
+Z + ΔZ
+mains, on both
+
 An unequal pair, schematic. Mains pickup puts the same voltage on both scalp electrodes. One electrode has impedance Z, the other Z plus delta Z. Each feeds one input of a differential amplifier, and each input has an impedance Z in to the reference, so each electrode and its input form a divider. Because the two dividers differ, the two inputs receive slightly different shares of the common voltage, and the amplifier, which subtracts them, puts a part of about delta Z over Z in into the recording, its output.
 mains
 same on both
@@ -193,3 +200,12 @@ Z in
 reference
 recording
 ≈ ΔZ ÷ Z in of it gets through
+
+Averaging, simulated by us. A response of 3 microvolts peak, the same in every trial, lies under a floor of 30 microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of 400 trials the floor has fallen to 1.5 microvolts and the response stands at twice it; in the average of 2500, 0.6 microvolts and five times. Each trace has its own scale bar.
+one trial
+±30 µV
+the average of 400
+±1.5 µV
+the average of 2500
+±0.6 µV
+the response

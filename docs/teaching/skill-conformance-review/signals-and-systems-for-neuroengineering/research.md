@@ -259,3 +259,30 @@ See review.md, "Corrections". In short:
 - The one-delay rule is recomputed per section, and E1a now counts 26 of 27.
 - E2 is rescored on what each arm could know, with the first scoring kept beside it. 1000 Hz is now "settled, but only just".
 - The opening and answer are restated as measured.
+
+## Full pass (29 December 2026)
+
+### Source log
+
+| source | route | date | what it gave | used |
+|---|---|---|---|---|
+| Tsodyks & Markram 1997, PNAS (PMC19580) | Claude in Chrome, PMC (pnas.org 403) | 29 Dec 2026 | three-state model, U_SE per spike; Fig 1 fits τrec 800 ms with U_SE 0.67, and 450 ms with 0.55 | section 8, beside the textbook model |
+| Yael, Vecht & Bar-Gad 2018, eNeuro (PMC5952323) | Claude in Chrome, PMC | 29 Dec 2026 | frequency-dependent phase shifts; 2 Hz high-pass: 5 Hz wave "tens of milliseconds" early vs ~1 kHz spikes; offline time-reversed filtering restores timing | section 6, new paragraph and PhaseFigure |
+| Neuromatch synapse tutorials | 404 | 27 Dec 2026 | — | unread note in Technical references |
+
+### Drawing plan (full pass, Dec 2026)
+
+| thing in the lesson | kinds of view | current drawing | added |
+|---|---|---|---|
+| input → synapse → membrane → electrode chain | process, setup | ChainFigure | — |
+| the car analogy | object, timeline | CarFigure | — |
+| the three tests | relationship | TestsFigure | — |
+| convolution | process | ConvolutionLab | — |
+| frequency response | plot | FrequencyFigure | — |
+| causal vs forward-backward window | process | WindowFigure | — |
+| a spike through the band | data (simulation) | SpikeFigure, BandLab | — |
+| a slow wave and spikes through a causal high-pass | data (computed) | none | PhaseFigure: 5 Hz wave with spikes at its troughs, and the wave after a causal 2 Hz high-pass, troughs 18.9 ms early |
+| membrane patch with leak and synapse | structure, circuit | PatchFigure | — |
+| over-prediction vs depolarization | plot | OverFigure, CarryLab | — |
+| the tiring synapse | process, plot | TireFigure, TiringFigure | — |
+| feedback loop | process | LoopFigure | — |

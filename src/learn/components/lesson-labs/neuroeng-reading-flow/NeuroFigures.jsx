@@ -1,5 +1,5 @@
 import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NeuroShared.jsx';
-import { Arm, BrainCoronal, Cochlea, cochleaPoint, contactPoint, coronalPoint, coronalShape, fascicleLayout, LEVELS, MuscleBelly, MuscleCross, NerveTerminal, Neuron, neuronPoint, SkinLayers, smooth, SpinalColumn, spinePoint, StriatedFibre, tone } from '../anatomy/index.js';
+import { Arm, BrainCoronal, Cochlea, cochleaPoint, contactPoint, coronalPoint, coronalShape, fascicleLayout, LEVELS, MembranePatch, membranePoint, MuscleBelly, MuscleCross, NerveTerminal, Neuron, neuronPoint, SkinLayers, smooth, SpinalColumn, spinePoint, StriatedFibre, tone } from '../anatomy/index.js';
 import { choices, constants, decades, ladder } from '../../../data/neuroeng-scales.js';
 import { arms, sweep, world } from '../../../data/neuroeng-results.js';
 
@@ -161,6 +161,69 @@ const AXES = [
     { at: decades.membraneVoltage, shape: 'diamond', text: 'two choices of ours, not a measurement' }] },
 ];
 const axisHeight = a => 24 + 12 * a.marks.length + 8;
+
+/** One ion to one hand, as three nested views: the arm with the spinal cord, one motor neuron whose
+ *  cell body sits in the cord, and a patch of that cell's membrane with one open channel. */
+export function ZoomFigure() {
+  const arm = Math.round(choices.armLength.value * 10) / 10, um = Math.round(choices.diameter.value * 1e6), nm = Math.round(choices.pore.value * 1e9);
+  const col = { x: 16, y: 12, scale: 0.6, flip: true }, levels = LEVELS.slice(2, 10), opt = { levels, bend: 0 };
+  const soma = spinePoint('T1', 'front', col, opt), root = spinePoint('T1', 'out', col, { ...opt, nerve: true });
+  const cell = { x: 46, y: 142, scale: 1 }, shape = { axon: 0, length: 60 }, edge = neuronPoint('edge', cell, { ...shape, angle: 82 });
+  const patch = { x: 8, y: 230, scale: 1.35 }, proteins = [{ x: 50, kind: 'channel', state: 'open' }];
+  const pore = membranePoint('protein', patch, { proteins });
+  const B = [4, 100, 232, 184], Cb = [4, 194, 232, 264];
+  return <Figure id="zoom">
+    <Canvas max={236} height={270} label={`One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about ${arm} metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere ${um} micrometres across, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about ${nm} nanometre wide, and one ion passing through it from outside to inside.`}>
+      {E => {
+        const out = [];
+        // the arm, with the cord and one motor neuron in it
+        out.push(<Units key="body">
+          <SpinalColumn at={col} levels={levels} roots={['C5', 'C7', 'T1']} rootColour={tone.outline} />
+          <Arm shoulder={[36, 32]} elbow={[104, 33]} wrist={[168, 35]} front={-1} hand={{ pose: 'relaxed', flipY: true }} />
+          <MuscleBelly from={[106, 34]} to={[170, 36.4]} width={10} highlight={ink.neutral} highlightOpacity={0.22} />
+          <path d={smooth([soma, root, [30, 40], [50, 33.6], [90, 33.4], [120, 34.6], [140, 35.6]])} fill="none" stroke={ink.neutral} strokeWidth={1.8} vectorEffect="non-scaling-stroke" />
+        </Units>);
+        out.push(<C key="soma" x={soma[0]} y={soma[1]} r={1.7} c={ink.text} fill={ink.text} sw={1} />);
+        out.push(<C key="ring1" x={soma[0]} y={soma[1]} r={4.6} c={ink.text} fill="none" sw={1.2} />);
+        out.push(<L key="dim" plain c={ink.axis} sw={1.1} p={[[36, 16], [210, 16]]} />);
+        out.push(<L key="dimA" plain c={ink.axis} sw={1.1} p={[[36, 12], [36, 20]]} />);
+        out.push(<L key="dimB" plain c={ink.axis} sw={1.1} p={[[210, 12], [210, 20]]} />);
+        out.push(<T key="dimT" x={123} y={10} c={ink.neutral}>{`shoulder to hand: ${arm} m`}</T>);
+        out.push(<T key="mus" x={150} y={58} c={ink.muted}>muscle</T>);
+        out.push(<L key="musl" plain c={ink.axis} sw={1} p={[[150, 48], [150, 39]]} />);
+        out.push(<T key="cord" x={14} y={92} a="start" c={ink.muted}>spinal cord</T>);
+        out.push(<L key="cordl" plain c={ink.axis} sw={1} p={[[16, 82], [14, 75]]} />);
+        // zoom guides to the neuron
+        out.push(<L key="zA1" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] - 3.4, soma[1] + 3.2], [B[0], B[1]]]} />);
+        out.push(<L key="zA2" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] + 3.4, soma[1] + 3.2], [B[2], B[1]]]} />);
+        out.push(<L key="pB" plain close c={ink.axis} sw={1} p={[[B[0], B[1]], [B[2], B[1]], [B[2], B[3]], [B[0], B[3]]]} />);
+        out.push(<Units key="cell"><Neuron at={cell} {...shape} /></Units>);
+        out.push(<T key="mn" x={140} y={116} a="start" c={ink.text}>motor neuron</T>);
+        out.push(<T key="cb" x={140} y={132} a="start" c={ink.neutral}>cell body:</T>);
+        out.push(<T key="cb2" x={140} y={146} a="start" c={ink.neutral}>{`a ${um} µm sphere`}</T>);
+        out.push(<T key="ax" x={92} y={134} c={ink.muted}>axon</T>);
+        out.push(<C key="ring2" x={edge[0]} y={edge[1]} r={3.4} c={ink.text} fill="none" sw={1.2} />);
+        // zoom guides to the membrane
+        out.push(<L key="zB1" plain c={ink.axis} sw={1} dash="2 3" p={[[edge[0] - 2.6, edge[1] + 2.2], [Cb[0], Cb[1]]]} />);
+        out.push(<L key="zB2" plain c={ink.axis} sw={1} dash="2 3" p={[[edge[0] + 2.6, edge[1] + 2.2], [Cb[2], Cb[1]]]} />);
+        out.push(<L key="pC" plain close c={ink.axis} sw={1} p={[[Cb[0], Cb[1]], [Cb[2], Cb[1]], [Cb[2], Cb[3]], [Cb[0], Cb[3]]]} />);
+        out.push(<Units key="patch"><MembranePatch at={patch} proteins={proteins} ions={[{ x: 50, y: 0, kind: 'a' }]} ionColour={{ a: ink.adapted, b: ink.adapted }} /></Units>);
+        out.push(<L key="ion0" plain c={ink.adapted} sw={1.8} p={[[pore[0], 203], [pore[0], pore[1] - 5]]} />);
+        out.push(<L key="ion" c={ink.adapted} sw={1.8} p={[[pore[0], pore[1] + 5], [pore[0], 257]]} />);
+        out.push(<T key="o" x={152} y={214} a="start" c={ink.muted}>outside</T>);
+        out.push(<T key="ch" x={152} y={230} a="start" c={ink.neutral}>open channel,</T>);
+        out.push(<T key="pw" x={152} y={243} a="start" c={ink.neutral}>{`pore ≈ ${nm} nm`}</T>);
+        out.push(<T key="i" x={152} y={258} a="start" c={ink.muted}>inside</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: `one ion, carrying ${constants.charge.value.toExponential(3).replace('e-19', ' × 10⁻¹⁹')} C, in the pore`, shape: 'circle', c: ink.adapted },
+      { name: 'its way: from outside to inside', line: true, c: ink.adapted },
+    ]} />
+    <p className="neuro-caption-note">Schematic. Each panel enlarges the ringed part of the one above, and no two panels share a scale: the sizes are written on them, and all three are this page’s choices [choice]. The cord is drawn cut down the middle; the cell bodies of the motor neurons for the hand lie in its front horn at the lowest neck and first chest segments, drawn here at the first thoracic root.</p>
+  </Figure>;
+}
 
 /** Five bars that start at the same place. A bar's length is its number of decades, and
  *  every decade has the same length on all five. */
@@ -395,7 +458,7 @@ export function SphereFigure() {
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source: <a href="#ref-kunze">Kunze and colleagues 1985</a>] at our chosen drive [choice], so the count of openings moves with the drive.</p>
   </Figure>;
 }
 
@@ -657,6 +720,6 @@ export function InsideOutsideFigure() {
         return out;
       }}
     </Canvas>
-    <p className="neuro-caption-note">Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.</p>
+    <p className="neuro-caption-note">Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source: <a href="#ref-okun">Okun and colleagues 2016</a>]. The event is the same; only where the electrode stands has changed.</p>
   </Figure>;
 }

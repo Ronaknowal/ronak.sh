@@ -231,3 +231,10 @@ Same reviewer. Build `dist-drev-ncx`, port 7761, browsers run through `browser.s
 No regression in the other figures.
 
 Verdict: **ACCEPT**.
+
+## Full pass (29 December 2026)
+- Restored: Woodman 2010 Figure 1 (3 µV / 30 µV scale bars; idealised) now grounds the averaging example, read as a [choice]; "both choices" removed. Lempka 2011 read: the hash paragraph now says the paper behind the review's phrase is a simulation (10.2 µV vs 6.23 µV in 450–5000 Hz), and the hash stays a [choice]. "Not used as sources" removed from the page and from data-provenance.md.
+- New drawings: ScalpFigure (section 9, before the unequal-pair circuit) and AveragingFigure (after the averaging paragraph), each with a walk-through.
+- Range chart: the two whole floors are now one row per source, so each row names its source; "seven sizes" → "eight sizes".
+- Every bare [source] (4) and every unnamed "[source: datasheet …]" form (about 14) named and linked.
+- check_claims: claims for Lempka and Woodman sentences and the averaging walk-through (floor/√N), registered source numbers, "Woodman" removed from the ban list and replaced by bans on the withdrawn notes, a bare-tag check and a named-twice check per source.

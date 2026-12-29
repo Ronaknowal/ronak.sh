@@ -19,10 +19,11 @@ file shows about itself:
 - **Greenhorn et al., "Ultrathin, flexible and MRI-compatible microelectrode array…"** — a manuscript in a journal's manuscript template, 28 pages (arXiv:2402.04389). Kind: published measurements. Pages 5 and 6 were read on rendered page images: about 44, 67 and 46 kΩ at 1 kHz in phosphate buffer under a 500 mV bias, spectra from 1 Hz to 500 kHz, a resistance in series with two parallel stages; exponents between 1 and 0.88; resistances 0.7 and 0.98 MΩ against 97 MΩ. Running text: rats, a 300 Hz–10 kHz band, background noise 20 µV of unstated kind, spikes of millisecond duration and 100–400 µV peak-to-peak, "S/N = 5–20".
 - **Tatum et al., "Minimum Technical Requirements for Performing Ambulatory EEG"** — a word-processor print of a manuscript, marked as an invited review for the Journal of Clinical Neurophysiology, running title "Guideline: Technical Requirements for Performing Ambulatory EEG". Kind: requirements, not measurements. Running text: electrode impedance below 10 kΩ; input impedance greater than 10 MΩ; common-mode rejection more than 90 dB; 16 bits giving 0.3 µV at ±10 mV.
 
-Not used: a paper a site refused to serve (bot check), and a tutorial on event-related
-potentials whose saved copy is the publisher's typeset article with no record of how it was
-obtained. Nothing on the page is attributed to either. No number of a neighbouring lesson is
-printed.
+Read on 29 December 2026, on PubMed Central:
+- **Lempka et al. 2011, "Theoretical analysis of intracortical microelectrode recordings"** (PMC3196618), the paper behind the review's "has been reported to exceed". Kind: a simulation. Results: 325 model neurons at 9.5 × 10⁶ per cm³ firing at 20 Hz, 450–5000 Hz: background from the neurons 10.2 µV and thermal noise 6.23 µV (standard deviations); 3.86 µV at 2.4 × 10⁶ per cm³; 17.7 µV in 100–10,000 Hz.
+- **Woodman 2010, "A brief introduction to the use of event-related potentials…"** (PMC3816929, author manuscript). Kind: a tutorial; Figure 1 is idealised. Scale bars of 3 µV (responses) and 30 µV (raw EEG); the background EEG at least an order of magnitude larger; hundreds or thousands of trials averaged.
+
+No number of a neighbouring lesson is printed.
 
 ## [choice]: picked by us, and said to be picked
 - **The hash: 10 and 20 µV r.m.s. after the band.** No document we read states the hash by
@@ -40,7 +41,7 @@ printed.
 - Temperature 37 °C (25 °C for the datasheet check). The central electrode: series resistance
   50 kΩ (10 kΩ for the 67 kΩ site), exponent 0.90, no leak. The claim's peak is taken as the
   voltage at the tip, before the share.
-- Every number of the jar. The scalp "suppose": 3 µV under 30 µV.
+- Every number of the jar. Reading Woodman's two scale bars, 3 µV and 30 µV, as a peak and an r.m.s. floor.
 
 ## [ours]: arithmetic
 - All tables come from `finals.py` on the grid above; `results.json` holds them at full

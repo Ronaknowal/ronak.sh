@@ -21,7 +21,7 @@ FOOT = {"roots to muscle": (0.206, 0.000, 0.067, 0.027, 1.278),
         "cortex to muscle": (7.748, 0.390, 0.102, 0.037, 1.905)}
 H, A = 170.0, 30.0                             # [choice] reference person, coded female
 EXAMPLE_MM = 175.0                             # [choice] an example catch; nobody was timed by us
-MUSCLE = [10.0, 20.0, 30.0, 60.0, 120.0]       # [choice] values for the leg no source of ours times
+MUSCLE = [10.0, 20.0, 30.0, 60.0, 120.0]       # [choice] values for the hand's muscle leg, which no source of ours times
 NERVE_SPEED = (50.0, 70.0)                     # [choice] m/s, for one comparison only
 RIBBON = 2.5                                   # [choice] mm
 

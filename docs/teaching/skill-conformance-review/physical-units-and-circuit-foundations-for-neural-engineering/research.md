@@ -1573,3 +1573,29 @@ the two 1928 abstracts at `journals.aps.org`, and the abstract page `arxiv.org/a
 
 18 processor minutes in all; 5.0 used by the design. The settings run cost 10.6 s (the two
 fine-grid checks are most of it). The line to stop and ask stays at 14.4 minutes.
+
+## Full pass (29 December 2026)
+
+### Source log
+
+| source | route | date | what it gave | used |
+|---|---|---|---|---|
+| Woodman 2010, APP (author manuscript, PMC3816929), Figure 1 | Claude in Chrome, figure image | 29 Dec 2026 | idealised ERP figure: 3 µV and 30 µV scale bars; background EEG at least an order of magnitude larger; hundreds or thousands of trials | grounds the scalp "suppose" (3 µV under 30 µV), read as a [choice] |
+| Lempka et al. 2011, J Neural Eng (PMC3196618) | WebFetch, PMC full text (abstract and results) | 29 Dec 2026 | simulation: 325 neurons, 9.5 × 10⁶/cm³, 20 Hz, 450–5000 Hz: biological 10.2 µV, thermal 6.23 µV (SDs); 3.86 µV at 2.4 × 10⁶/cm³; 17.7 µV at 100–10,000 Hz | names the paper behind Marblestone's "reported to exceed"; the hash stays a [choice] |
+
+The reader-facing "Not used as sources" note is removed; both sources are now read and listed.
+
+### Drawing plan (full pass, Dec 2026)
+
+| thing in the lesson | kinds of view | current drawing | added |
+|---|---|---|---|
+| the jar and thermometer (analogy) | object, cross-section | JarFigure, JarBars | — |
+| recording setup: electrode, headstage, monitor | setup | SetupFigure | — |
+| resistances in a row and side by side | circuit | RowSideFigure | — |
+| the RC step | timeline | StepFigure | — |
+| sizes on one axis | scale | RangeChart (floors now one row per source) | — |
+| electrode tip in tissue | structure, cross-section | TipFigure | — |
+| electrode circuit and spectrum | circuit, plot | ElectrodeFigure, SpectrumFigure, RealPartFigure, ImpedanceLab | — |
+| the noise budget | relationship | SquaresFigure, ClaimFigure, BudgetLab | — |
+| scalp electrodes on a head wired to one amplifier | setup, in situ | none (only the circuit, PairFigure) | ScalpFigure: head with two cup electrodes in paste, leads to one differential amplifier, mains on both |
+| averaging trials | process / data | none | AveragingFigure: one trial, average of 400, average of 2500 (seeded simulation of ours) |

@@ -332,3 +332,8 @@ Verdict: **ACCEPT**.
 
 ## Anatomy redraw (29 Dec 2026)
 Figures redrawn as true-outline anatomy using the shared components in src/learn/components/lesson-labs/anatomy/, at the user's request. Independent review: round 1 four blocking, round 2 one blocking, all fixed and verified. check_claims and check_page (390/32, 768/32, 1280/16) clean on the final build.
+
+## Full pass (29 December 2026)
+- New drawing: ZoomFigure (section 4), three nested panels: arm with the cord cut down the middle and a motor neuron ringed at the first thoracic root; that neuron (20 µm cell body, dendrites, axon); a membrane patch with one open channel and one ion. Walk-through and a ratio paragraph (40,000 cell bodies per arm, 20,000 pores per cell body [ours]) placed before the decade chart, whose distance bar now runs between the drawing's two ends.
+- Sources: every bare [source] replaced by a named, linked one (4); Carter & Bean 2009 added (sodium entry ratios, conditions); Friesen 2001 kept as an unread note.
+- check_claims: 5 new checks (zoom ratios, distance bar, Carter & Bean values and conditions, no bare tag, unread note). Final runs recorded in the batch report.

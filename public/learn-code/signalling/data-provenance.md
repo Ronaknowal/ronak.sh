@@ -5,8 +5,8 @@ Every result of this lesson that is not quoted from a paper is a simulation. No 
 ## Taken from papers
 | Number | Source | Conditions |
 | --- | --- | --- |
-| 300,000 cells per mm³ | Pedreira et al. 2012, citing Henze et al. 2000 (not opened by us) | rat hippocampus |
-| 60 µV at 50 µm | Pedreira et al. 2012 | an assumption of their simulation, not a measurement |
+| 300,000 cells per mm³ | Henze et al. 2000 (read 29 December 2026), citing an earlier count; quoted by Pedreira et al. 2012 | cell layer of CA1, rat hippocampus |
+| 60 µV at 50 µm | Henze et al. 2000: spikes above 60 µV only within about 50 µm, none told from noise beyond about 140 µm; taken as one point of the law by Pedreira et al. 2012 and by us | CA1, anaesthetised rats; the point itself is a choice |
 | band 300 to 6,000 Hz | Buccino et al. 2020 | a default of the framework |
 | threshold 6 × MAD | Yger et al. 2018 | "we set λ = 6" |
 | about 100 mV, 1 to 2 ms; rest −65 mV; threshold 20 to 30 mV above rest; 1 mV; 20 to 50 inputs; conductance time courses | Gerstner et al., *Neuronal Dynamics* 1.1, 1.2, 3.1 | textbook values |

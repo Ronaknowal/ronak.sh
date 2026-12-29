@@ -171,7 +171,19 @@ if len(sys.argv) > 1:
     edge = round(A["ratioAtEdge"] / 10) * 10
     neg = lambda k, a: " and ".join(("%.3f" % v).replace("0.", ".", 1) for v in c1[k][a]["worlds"] if v < 0)
     tieGap = R["check"]["alignedCrossTie"]["1"]["2"] - R["check"]["alignedCrossTie"]["1"]["3"]
+    # Hill, Mehta and Kleinfeld 2011 (read 29 Dec 2026): their worked example solved here, and their ratio 2f(1 - f) at purity .9
+    hill_n, hill_t, hill_gap = 10 * 1000, 1000.0, 0.003 - 0.001
+    hill_k = 2 * hill_gap * hill_n ** 2 / hill_t           # r = k (1 - f) f
+    hill_f = (1 - math.sqrt(1 - 4 * 20 / hill_k)) / 2
+    check(abs(hill_f - 0.05) < 0.005, f"Hill's worked example gives f of about 0.05 (solved: {hill_f:.4f})")
     wanted = {
+        # sources read on 29 December 2026: Markram 1997, Jouhanneau 2015, Henze 2000, Hill 2011
+        "Markram contacts": "a connection had 4 to 8 such contacts, 5.5 on average",
+        "Jouhanneau latency": "the response in B began 1.47 ± 0.14 ms later (mean ± SEM over 59 connections), was 0.43 ± 0.07 mV high on average, most of them under 0.5 mV, and 21.91% of A’s spikes gave no response at all",
+        "Markram latency": "a latency of 1.7 ± 0.9 ms, a response of 1.3 ± 1.1 mV and failures in 14% of trials on average (means ± SD)",
+        "Henze count": "a cylinder of 140 µm radius round the electrode holds about 1,100 neurons, and one of 50 µm, where spikes exceeded 60 µV, about 120 to 140",
+        "Hill example": "that shows 20 short intervals has f of about 0.05",
+        "Hill ratio": "for a unit of purity .9 that is %s, beside the" % two(2 * 0.1 * 0.9),
         # the opening
         "opening, one electrode": "wins clearly on one electrode (%s against %s for a bare level)" % (m(s1, "units"), m(s1, "level")),
         "opening, best no-sorting reading": "Against the best reading that sorts nothing, the depth bands with the level, the lead is smaller: %s (%s), and units were ahead on %d of %d electrodes"

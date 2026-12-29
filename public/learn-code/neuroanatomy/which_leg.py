@@ -6,8 +6,9 @@ this person?  (The same as: suppose one leg were 20 % shorter, which would save 
 What the map holds
   [source] three nerve legs: a group value and a spread between people, read at the
            person's height, age and sex (Dziadkowiak 2021; Cantone 2023).
-  [choice] the muscle leg (muscle signal to force): NOT TIMED by any source we may
-           use.  The map holds only a range for its group value, and the range is ours.
+  [choice] the muscle leg (muscle signal to force): NOT TIMED for a hand muscle by any
+           source we read (a thigh muscle: 49.73 ms, Begovic 2014).  The map holds only a
+           range for its group value, and the range is ours.
 
 The world, all [choice]
   the muscle leg's group value G is drawn from the range (uniform; log-uniform as a

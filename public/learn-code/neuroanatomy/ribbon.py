@@ -1,10 +1,11 @@
 """Is a point at this depth inside the middle third of the ribbon?  (section 6)
 
-Geometry on CHOSEN values.  No device, procedure, person or outcome is claimed, and
-no figure here is attributed to a paper.
-  [choice] ribbon thickness at a site: 2.5 mm on average, spread 0.7 mm over sites,
-           kept between 1 and 4.5 mm; a thick site 2.7 +/- 0.3 mm and a thin site
+Geometry on values from one paper.  No device, procedure, person or outcome is claimed.
+  [source] Fischl & Dale 2000 (MRI, 30 adults): thickness 2.5 +/- 0.7 mm; over 99 % of
+           measurements between 1 and 4.5 mm (one subject); gyri 2.7 +/- 0.3 mm, sulci
            2.2 +/- 0.3 mm
+  [choice] using them as a ribbon whose 0.7 mm spread is one between sites, kept between
+           1 and 4.5 mm; a thick site 2.7 +/- 0.3 mm and a thin site 2.2 +/- 0.3 mm
   [choice] a reading of the thickness at the site: error SD 0.31 mm, and a shift b of
            the same size at every site, upwards at half of them and downwards at half
   [choice] placement error SD 0.31 mm (or none), given to EVERY arm alike

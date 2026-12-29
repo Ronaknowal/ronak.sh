@@ -7,6 +7,26 @@
  * electrical stimulus on the median nerve.  The paper does not say where on the arm. */
 export const wayIn = { plexus: 9.77, cord: 13.14, cortex: 19.27, cortexSd: 1.08, controls: 50 };
 
+/* [source] Dziadkowiak et al. 2020, the same laboratory's control group of 35 in a study of CIDP:
+ * arrival at the cortex after a median-nerve stimulus, mean and SD. */
+export const wayInAgain = { cortex: 19.26, cortexSd: 1.09, controls: 35 };
+
+/* [source] Begovic et al. 2014, Table 3: 14 healthy young men, rectus femoris of the dominant leg,
+ * knee bent 30 degrees, maximal voluntary isometric contraction made as fast as possible.  Delays in ms
+ * from the onset of the electrical signal (EMG), mean and SD.  A thigh muscle: no hand muscle is timed.
+ * `cited`: the range the paper's introduction gives from other studies. */
+export const muscleDelay = {
+  emgForce: 49.73, emgForceSd: 6.99, emgUs: 19.21, emgUsSd: 6.79, usForce: 30.52, usForceSd: 8.85,
+  emgMmg: 20.5, emgMmgSd: 4.73, mmgForce: 28.63, mmgForceSd: 6.31, cited: [8.5, 125], people: 14, knee: 30,
+};
+
+/* [source] Fischl & Dale 2000: cortical thickness on MRI, 30 adults, left hemisphere; Table 1 and Results. */
+export const cortex = { mean: 2.5, sd: 0.7, gyri: 2.7, gyriSd: 0.3, sulci: 2.2, sulciSd: 0.3, within: [1, 4.5], subjects: 30 };
+
+/* [source] Gasser 1945, Nobel lecture p. 37, reporting Hursh 1939: the fastest speed of a mammalian
+ * nerve against the diameter of its largest fibres, slope 6 (m/s per micrometre), over 8 to 117 m/s. */
+export const hursh = { slope: 6, range: [8, 117] };
+
 /* [source] Cantone et al. 2023, Table 1, 587 people: intercept, male, per cm, per year, SD. */
 export const hand = {
   rootsToMuscle: [2.145, 0.794, 0.059, 0.028, 0.954],
@@ -25,7 +45,7 @@ export const choice = {
   g: 9.80665,            // m/s^2: standard gravity, exact by definition
   height: 170, age: 30,  // the reference person, coded female
   exampleMm: 175,        // an example catch; nobody was timed by us
-  muscle: [10, 20, 30, 60, 120],   // example values of the leg no source of ours times
+  muscle: [10, 20, 30, 60, 120],   // example values of the hand's muscle leg, which no source of ours times
   nerveSpeed: [50, 70],  // m/s, for one comparison
   ribbon: 2.5,           // mm
   catchSd: Math.hypot(15, 10),     // ms: day-to-day 15, reading 10

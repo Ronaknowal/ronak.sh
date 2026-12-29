@@ -2,7 +2,7 @@ A slide at a lab meeting reads: “spikes from single cells on 1.2 MΩ tungsten,
 
 To answer you need four numbers, each with its unit: the height of the spike in microvolts (µV, millionths of a volt), the size of everything else the electrode hears from the tissue, the noise the instrument makes itself, and the range of frequencies in which the last two were counted. The slide gives the first and the last. (Its other units, megohms and kilohertz, are explained in section 2.) This lesson teaches how to get the other two by hand, and what the electrode does to all of them.
 
-Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks. [source] is a number we read in a document, and we say which kind: a manufacturer’s datasheet, a published measurement, somebody else’s simulation, or a requirement in a guideline. [choice] is a number we picked. [ours] is our own arithmetic. We recorded nothing ourselves.
+Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries one of three marks. [source: …] is a number we read in a document, named where it is used and listed under Technical references, and we say which kind: a manufacturer’s datasheet, a published measurement, somebody else’s simulation, or a requirement in a guideline. [choice] is a number we picked. [ours] is our own arithmetic. We recorded nothing ourselves.
 
 In brief, and it starts against the electrode. The voltage made by all the other neurons near the tip is called the hash. We could not find a document that reports the hash by itself, so we chose two levels for it, 10 and 20 µV r.m.s., under two published totals. (R.m.s. is the usual way of giving the size of a noise; section 3 explains it.) With that choice, at a hash of 10 µV r.m.s. or more the instrument hardly matters: a perfect electrode would improve the slide’s ratio by 6.6 %, halving the hash by 63 %. The simplest sum, the spike’s peak divided by √(hash² + the datasheet’s noise²), with no model of the electrode at all, lands within 14 % of the full calculation on our three recordings in tissue. The circuit arithmetic of this page pays where there is little or no hash (on the bench, in salt water, a perfect electrode would improve the ratio by 87 %), at the extremes (a very fine tip), and whenever you must say which part to change.
 
@@ -18,6 +18,8 @@ the rise, from the inside to the room
 the thermometer
 the path through the air, which a foam pad lengthens
 
+Not to scale: the glass is drawn thicker than a jar’s, so that the fall across it shows.
+
 The drawing shows the rise falling across the two paths. Half a degree inside arrives at the thermometer as 0.30 °C. Notice that the share cannot be read off the glass alone. Tape a foam pad over the thermometer and the second path becomes 18 instead of 3; the share becomes 18 ÷ (2 + 18) = 0.9, with the same glass.
 
 Now the things that disturb the reading. One look at the display scatters by 0.2 °C, because draughts come and go. The display also moves in steps of 0.1 °C, which adds a little more. So Ines takes 20 readings before feeding and 20 after, and compares the two averages. Averaging helps: the difference of the two averages scatters by only 0.064 °C. Her 0.30 °C stands 4.7 times above that.
@@ -32,16 +34,16 @@ One more thing about the thermometer: it lags. After a sudden change it has cove
 
 Her degrees now become volts. Four rules carry almost every calculation in this field, and all four can be done on paper. A voltage (unit volt, V) is always a difference between two places, as a temperature rise is; a recording is the voltage between an electrode and a second, reference electrode. A current (ampere, A) is charge flowing per second. A resistance (ohm, Ω) says how much voltage it takes to push a current through something.
 
-Schematic, not to scale. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.
+Schematic, not to scale: the electrode is drawn many times thicker than a 25–50 µm wire, and the headstage’s amplifier is drawn as its symbol on the board. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.
 
 Follow the drawing from the tissue to the computer. The recording is the voltage between the electrode and the reference. Four things reach it: the spike of the cell beside the tip and the hash of all the others, both in the tissue; the electrode’s own noise; and the amplifier’s noise, added in the headstage. The rest of the page weighs them against one another, and the four rules below are all it takes.
 
 Ohm’s law, and the prefixes
 V=I×R,P=V×I
 
-Voltage equals current times resistance; power P (watt, W) equals voltage times current. Neural quantities are far from 1 in every unit, so the prefixes do the work: pico (p) is 10⁻¹², nano (n) 10⁻⁹, micro (µ) 10⁻⁶, milli (m) 10⁻³, kilo (k) 10³, mega (M) 10⁶, giga (G) 10⁹. To multiply, add the powers. The current through one ion channel is of order 1 pA and a resting neuron has a resistance of about 100 MΩ to 10 GΩ [source: lecture notes]. One picoampere through one gigaohm is 10⁻¹² × 10⁹ = 10⁻³ V = 1.0 mV. That one product explains why single channels can move a small cell’s voltage at all.
+Voltage equals current times resistance; power P (watt, W) equals voltage times current. Neural quantities are far from 1 in every unit, so the prefixes do the work: pico (p) is 10⁻¹², nano (n) 10⁻⁹, micro (µ) 10⁻⁶, milli (m) 10⁻³, kilo (k) 10³, mega (M) 10⁶, giga (G) 10⁹. To multiply, add the powers. The current through one ion channel is of order 1 pA and a resting neuron has a resistance of about 100 MΩ to 10 GΩ [source: Kleinfeld, lecture notes]. One picoampere through one gigaohm is 10⁻¹² × 10⁹ = 10⁻³ V = 1.0 mV. That one product explains why single channels can move a small cell’s voltage at all.
 
-Do this one yourself: an amplifier lets up to 20 pA leak through its input [source: datasheet, for inputs within ±0.2 V]. What voltage does that make across 100 MΩ?
+Do this one yourself: an amplifier lets up to 20 pA leak through its input [source: Intan RHD2000 datasheet, for inputs within ±0.2 V]. What voltage does that make across 100 MΩ?
 
 Result: 20 × 10⁻¹² × 100 × 10⁶ = 2000 × 10⁻⁶ V = 2.0 mV [ours]. A second one, which the datasheet itself prints: 5 nA through 1 MΩ is 5.0 mV.
 
@@ -116,7 +118,7 @@ change of V
 	​
 
 
-The second form says the same thing over time: to change the voltage on a capacitor you must deliver charge, and that takes current. The input of a recording amplifier has a capacitance of 12 pF [source: datasheet]. At 100 µV it holds 12 × 10⁻¹² × 100 × 10⁻⁶ = 1.2 fC, where f is femto, 10⁻¹⁵. Two products worth knowing by heart: 1 pF at 1 V holds 1 pC, and 1 nA flowing for 1 ms carries 1 pC. Neural Engineering: From Biological Questions to Engineered Systems counts the charge of one spike in the same unit, and Membrane Biophysics builds the cell’s membrane out of exactly this capacitor.
+The second form says the same thing over time: to change the voltage on a capacitor you must deliver charge, and that takes current. The input of a recording amplifier has a capacitance of 12 pF [source: Intan RHD2000 datasheet]. At 100 µV it holds 12 × 10⁻¹² × 100 × 10⁻⁶ = 1.2 fC, where f is femto, 10⁻¹⁵. Two products worth knowing by heart: 1 pF at 1 V holds 1 pC, and 1 nA flowing for 1 ms carries 1 pC. Neural Engineering: From Biological Questions to Engineered Systems counts the charge of one spike in the same unit, and Membrane Biophysics builds the cell’s membrane out of exactly this capacitor.
 
 A resistance, then a capacitor: nothing happens at once
 
@@ -140,7 +142,7 @@ the step put in: 100 µV
 what stands on the capacitor
 after one time constant (63.2 %) and after three (95.0 %)
 
-The drawing uses the numbers that matter later: 1.2 MΩ and 12 pF give 1.2 × 10⁶ × 12 × 10⁻¹² = 14.4 µs. A 100 µV step stands at 63.2 µV after 14.4 µs. A spike outside a cell lasts about a millisecond [source: measured, rat], roughly seventy of these time constants, so this pair would pass its shape almost untouched.
+The drawing uses the numbers that matter later: 1.2 MΩ and 12 pF give 1.2 × 10⁶ × 12 × 10⁻¹² = 14.4 µs. A 100 µV step stands at 63.2 µV after 14.4 µs. A spike outside a cell lasts about a millisecond [source: Greenhorn and colleagues 2024, measured in rats], roughly seventy of these time constants, so this pair would pass its shape almost untouched.
 
 The same capacitor, frequency by frequency
 
@@ -172,15 +174,15 @@ Result: a joule is a watt-second, and a watt is a volt times an ampere, so J = V
 
 3. Sizes: the range chart
 
-With the units in hand, here is what one amplifier input has to cope with. The chart puts seven sizes on one axis on which every tick is ten times the one before. The decade chart of Neural Engineering: From Biological Questions to Engineered Systems shows the span biology covers, from one ion to one spike; this one shows the span a single input must survive.
+With the units in hand, here is what one amplifier input has to cope with. The chart puts eight sizes on one axis on which every tick is ten times the one before. The decade chart of Neural Engineering: From Biological Questions to Engineered Systems shows the span biology covers, from one ion to one spike; this one shows the span a single input must survive.
 
 a signal from the tissue
 a floor
 a limit or a step of the instrument
 
-Read it from the right. Where metal meets salt water a standing voltage appears, and the input must allow up to ±0.4 V of it [source: datasheet]. That is 4000 times a 100 µV spike, or 72.0 dB. The amplifier works properly only inside a window of ±5 mV [source: datasheet], 80 times smaller than that offset, which is why the first thing every recording amplifier does is remove the steady part. A spike from a neuron right beside the electrode has a peak of 100 to 1000 µV (its source writes 0.1 to 1.0 mV; we converted) and falls by a factor of e, about 2.7, for every 28 µm of distance, as measured in salamander retina and cat cortex [source: a review; the temperature is not stated]. Voltages outside a cell are always given in microvolts on this page; across the membrane the same event is about a thousand times larger, and Neurons, Synapses & Neural Signaling says how much larger at which distance.
+Read it from the right. Where metal meets salt water a standing voltage appears, and the input must allow up to ±0.4 V of it [source: Intan RHD2000 datasheet]. That is 4000 times a 100 µV spike, or 72.0 dB. The amplifier works properly only inside a window of ±5 mV [source: Intan RHD2000 datasheet], 80 times smaller than that offset, which is why the first thing every recording amplifier does is remove the steady part. A spike from a neuron right beside the electrode has a peak of 100 to 1000 µV (its source writes 0.1 to 1.0 mV; we converted) and falls by a factor of e, about 2.7, for every 28 µm of distance, as measured in salamander retina and cat cortex [source: Marblestone and colleagues 2013, a review; the temperature is not stated]. Voltages outside a cell are always given in microvolts on this page; across the membrane the same event is about a thousand times larger, and Neurons, Synapses & Neural Signaling says how much larger at which distance.
 
-Then the floors. Two documents give a total for everything a recording shows when no spike is there. A review writes that noise and interference together “realistically” produce more than 10 to 20 µV of voltage fluctuations [source]. A paper on flexible electrode arrays in rats reports a background noise of 20 µV after filtering to 300 Hz–10 kHz [source: measured]. Neither says whether its figure is an r.m.s. or a peak-to-peak value, and both are the whole floor, instrument included. Keep that in mind; it comes back in sections 7 and 8. Below them sits the amplifier’s own noise, 2.4 µV r.m.s. [source: datasheet; “typical”; the conditions cell of the table is blank; the table is headed 25 °C; a comment says it varies slightly, by less than 15 %, with the amplifier’s bandwidth]. At the far left is the smallest step a 16-bit converter can show over ±10 mV: 20 mV ÷ 2¹⁶ = 0.305 µV [ours]. What that step does to a signal belongs to Sampling, Aliasing and Quantization in Neural Recordings.
+Then the floors. Two documents give a total for everything a recording shows when no spike is there. A review writes that noise and interference together “realistically” produce more than 10 to 20 µV of voltage fluctuations [source: Marblestone and colleagues 2013]. A paper on flexible electrode arrays in rats reports a background noise of 20 µV after filtering to 300 Hz–10 kHz [source: Greenhorn and colleagues 2024, measured]. Neither says whether its figure is an r.m.s. or a peak-to-peak value, and both are the whole floor, instrument included. Keep that in mind; it comes back in sections 7 and 8. Below them sits the amplifier’s own noise, 2.4 µV r.m.s. [source: Intan RHD2000 datasheet; “typical”; the conditions cell of the table is blank; the table is headed 25 °C; a comment says it varies slightly, by less than 15 %, with the amplifier’s bandwidth]. At the far left is the smallest step a 16-bit converter can show over ±10 mV: 20 mV ÷ 2¹⁶ = 0.305 µV [ours]. What that step does to a signal belongs to Sampling, Aliasing and Quantization in Neural Recordings.
 
 R.m.s. needs one sentence. A noise has no single height; its root-mean-square value is the square root of the average of its squared values, and for the bell-shaped noise met here it is the standard deviation. A “peak-to-peak” figure for the same noise is commonly taken as about six times the r.m.s. [choice: six standard deviations].
 
@@ -204,9 +206,9 @@ ct
 
 Why “almost”? An ideal capacitor’s impedance falls in proportion to 1/f. A real electrode surface falls a little more slowly, as 1/f
 n
- with an exponent n just under 1. On paper with logarithmic axes that is a straight line of slope −n. One paper that fitted this circuit to its electrodes reports n between 1 and 0.88 and leaks of 0.7 and 0.98 MΩ on flexible sites against 97 MΩ on a rigid one [source: measured, in salt solution, on sites reading 44 to 67 kΩ at 1 kHz, under a 500 mV bias]. We know of no such fit for a 1.2 MΩ wire or a 5 MΩ tip, so wherever this page puts those exponents and leaks on larger electrodes, that is a [choice], and we widen it: n from 0.80 to 1, leaks from 12 MΩ to none. The source fits two such stages in a row; we use one.
+ with an exponent n just under 1. On paper with logarithmic axes that is a straight line of slope −n. One paper that fitted this circuit to its electrodes reports n between 1 and 0.88 and leaks of 0.7 and 0.98 MΩ on flexible sites against 97 MΩ on a rigid one [source: Greenhorn and colleagues 2024, measured in salt solution, on sites reading 44 to 67 kΩ at 1 kHz, under a 500 mV bias]. We know of no such fit for a 1.2 MΩ wire or a 5 MΩ tip, so wherever this page puts those exponents and leaks on larger electrodes, that is a [choice], and we widen it: n from 0.80 to 1, leaks from 12 MΩ to none. The source fits two such stages in a row; we use one.
 
-An electrode is usually described by one number, the size of its impedance at 1 kHz. A whole family of electrodes shares any such number, and a source says of the practice that a single-frequency reading “does not offer sufficient spectral impedance information”. Sections 5 and 6 compute how much that matters, and section 7 shows that in tissue, at a hash of 10 µV r.m.s. or more the instrument hardly matters, so the family’s differences are small beside what the tissue adds. What the surface is chemically, and how materials change it, belongs to Electrode-Tissue Interfaces, Impedance and Electrochemistry.
+An electrode is usually described by one number, the size of its impedance at 1 kHz. A whole family of electrodes shares any such number, and a source says of the practice [source: Akwaboah and Etienne-Cummings 2024] that a single-frequency reading “does not offer sufficient spectral impedance information”. Sections 5 and 6 compute how much that matters, and section 7 shows that in tissue, at a hash of 10 µV r.m.s. or more the instrument hardly matters, so the family’s differences are small beside what the tissue adds. What the surface is chemically, and how materials change it, belongs to Electrode-Tissue Interfaces, Impedance and Electrochemistry.
 
 Deeper: the almost-capacitor in symbols. A first reading can skip to section 5.
 
@@ -324,12 +326,77 @@ share lost
 Both lines fall with frequency, almost in parallel, so the loss is nearly the same across three powers of ten of frequency. The table gives it for four electrodes that all read 1.2 MΩ at 1 kHz with a series resistance of 50 kΩ.
 
 Share of the tissue’s voltage lost before the input: four electrodes reading 1.2 MΩ at 1 kHz, series resistance 50 kΩ, input 12 pF [ours]
-frequency	electrode’s size (n 0.9, no leak)	input’s size	lost: n 0.9, no leak	lost: n 0.9, 100 MΩ leak	lost: n 0.8, no leak	lost: n 1.0, no leak
-10 Hz	75.2 MΩ	1.33 GΩ	5.30 %	3.05 %	3.27 %	8.29 %
-100 Hz	9.47 MΩ	133 MΩ	6.59 %	6.37 %	5.10 %	8.29 %
-1 kHz	1.2 MΩ	13.3 MΩ	8.16 %	8.14 %	7.86 %	8.29 %
-5 kHz	292 kΩ	2.65 MΩ	9.48 %	9.49 %	10.60 %	8.30 %
-10 kHz	165 kΩ	1.33 MΩ	10.16 %	10.17 %	12.08 %	8.35 %
+
+frequency
+10 Hz
+electrode’s size (n 0.9, no leak)
+75.2 MΩ
+input’s size
+1.33 GΩ
+lost: n 0.9, no leak
+5.30 %
+lost: n 0.9, 100 MΩ leak
+3.05 %
+lost: n 0.8, no leak
+3.27 %
+lost: n 1.0, no leak
+8.29 %
+frequency
+100 Hz
+electrode’s size (n 0.9, no leak)
+9.47 MΩ
+input’s size
+133 MΩ
+lost: n 0.9, no leak
+6.59 %
+lost: n 0.9, 100 MΩ leak
+6.37 %
+lost: n 0.8, no leak
+5.10 %
+lost: n 1.0, no leak
+8.29 %
+frequency
+1 kHz
+electrode’s size (n 0.9, no leak)
+1.2 MΩ
+input’s size
+13.3 MΩ
+lost: n 0.9, no leak
+8.16 %
+lost: n 0.9, 100 MΩ leak
+8.14 %
+lost: n 0.8, no leak
+7.86 %
+lost: n 1.0, no leak
+8.29 %
+frequency
+5 kHz
+electrode’s size (n 0.9, no leak)
+292 kΩ
+input’s size
+2.65 MΩ
+lost: n 0.9, no leak
+9.48 %
+lost: n 0.9, 100 MΩ leak
+9.49 %
+lost: n 0.8, no leak
+10.60 %
+lost: n 1.0, no leak
+8.30 %
+frequency
+10 kHz
+electrode’s size (n 0.9, no leak)
+165 kΩ
+input’s size
+1.33 MΩ
+lost: n 0.9, no leak
+10.16 %
+lost: n 0.9, 100 MΩ leak
+10.17 %
+lost: n 0.8, no leak
+12.08 %
+lost: n 1.0, no leak
+8.35 %
 
 Two things in it are worth a pause. The loss is slightly larger at high frequency, not at low. “A capacitive electrode blocks slow signals” is wrong for this pair, because what it is divided against is a capacitor too; with n = 1 both are capacitors and the loss is the same at every frequency. And the one number at 1 kHz is enough here: the shortcut gives 8.30 %, and the four electrodes lose between 7.86 % and 8.29 % at 1 kHz.
 
@@ -443,7 +510,7 @@ Here k
 B
 	​
 
- is Boltzmann’s constant, 1.380 649 × 10⁻²³ joule per kelvin, exact by definition [source: NIST]. The product k
+ is Boltzmann’s constant, 1.380 649 × 10⁻²³ joule per kelvin, exact by definition [source: NIST CODATA]. The product k
 B
 	​
 
@@ -464,20 +531,62 @@ R[MΩ]×Δf[Hz]
 	​
 
 
-and 0.128 at 25 °C [ours]. One megohm over 10 kHz: 0.131 × √(1 × 10 000) = 13.1 µV r.m.s. Two of our sources make this estimate. One prints “≃ 12 µV” for 1 MΩ over 10 kHz and the other “≈ 9 µV” for 0.5 MΩ over 10 kHz [source; both resistances and the bandwidth are assumed there]; at 37 °C we get 13.09 and 9.25, at 25 °C 12.83 and 9.07.
+and 0.128 at 25 °C [ours]. One megohm over 10 kHz: 0.131 × √(1 × 10 000) = 13.1 µV r.m.s. Two of our sources make this estimate. One prints “≃ 12 µV” for 1 MΩ over 10 kHz and the other “≈ 9 µV” for 0.5 MΩ over 10 kHz [source: Kleinfeld, lecture notes, and Marblestone and colleagues 2013; both resistances and the bandwidth are assumed there]; at 37 °C we get 13.09 and 9.25, at 25 °C 12.83 and 9.07.
 
 A published table you can rebuild
 
 The headstage’s datasheet lists the largest resistor that may be put in series with each input if a 10 % rise in noise over its 2.4 µV r.m.s. is accepted. A 10 % rise means a total of 2.64 µV, so the added part is √(2.64² − 2.4²) = 1.100 µV. The resistors sit on both inputs, so each may add 1.100 ÷ √2 = 0.778 µV. Solving the formula for R with the datasheet’s own kT of 4.12 × 10⁻²¹ J gives the middle column.
 
-The datasheet’s series-resistor table rebuilt from the formula [ours], beside what it prints [source: datasheet, read on the page image]
-amplifier bandwidth	computed	largest standard resistor value below it	the datasheet prints
-200 Hz	183.50 kΩ	180 kΩ	180 kΩ
-500 Hz	73.40 kΩ	68 kΩ	68 kΩ
-1 kHz	36.70 kΩ	33 kΩ	33 kΩ
-2 kHz	18.35 kΩ	18 kΩ	18 kΩ
-5 kHz	7.34 kΩ	6.8 kΩ	6.8 kΩ
-10 kHz	3.67 kΩ	3.3 kΩ	3.3 kΩ
+The datasheet’s series-resistor table rebuilt from the formula [ours], beside what it prints [source: Intan RHD2000 datasheet, read on the page image]
+
+amplifier bandwidth
+200 Hz
+computed
+183.50 kΩ
+largest standard resistor value below it
+180 kΩ
+the datasheet prints
+180 kΩ
+amplifier bandwidth
+500 Hz
+computed
+73.40 kΩ
+largest standard resistor value below it
+68 kΩ
+the datasheet prints
+68 kΩ
+amplifier bandwidth
+1 kHz
+computed
+36.70 kΩ
+largest standard resistor value below it
+33 kΩ
+the datasheet prints
+33 kΩ
+amplifier bandwidth
+2 kHz
+computed
+18.35 kΩ
+largest standard resistor value below it
+18 kΩ
+the datasheet prints
+18 kΩ
+amplifier bandwidth
+5 kHz
+computed
+7.34 kΩ
+largest standard resistor value below it
+6.8 kΩ
+the datasheet prints
+6.8 kΩ
+amplifier bandwidth
+10 kHz
+computed
+3.67 kΩ
+largest standard resistor value below it
+3.3 kΩ
+the datasheet prints
+3.3 kΩ
 
 All six rows land on the printed value. That resistors come in a standard series of values, and that the table rounds down to it, is our reading of how the table was made; the datasheet does not say so.
 
@@ -488,24 +597,132 @@ Now the catch. Johnson’s own summary says the quantity that enters is the real
 The usual rule of thumb ignores this. It takes the size at 1 kHz, treats it as a resistance, and applies the formula above. We call it the 1 kHz rule. The two estimates quoted above are this rule in print, each marked as approximate by its author. For electrodes that all read 1.2 MΩ at 1 kHz with a series resistance of 50 kΩ, the rule says 9.83 µV r.m.s. in a 300–5000 Hz band for every one of them. The full sum says:
 
 The electrode’s own thermal noise in µV r.m.s., 300–5000 Hz, for electrodes reading 1.2 MΩ at 1 kHz, series resistance 50 kΩ, 37 °C [ours]. The 1 kHz rule gives 9.83 for every cell.
-exponent n	no leak	1000 MΩ	100 MΩ	12 MΩ
-0.80	4.76	4.76	4.82	5.23
-0.85	4.23	4.24	4.31	4.79
-0.88	3.88	3.89	3.97	4.51
-0.90	3.64	3.65	3.73	4.32
-0.95	2.93	2.94	3.05	3.80
-1.00	2.01	2.03	2.19	3.20
+
+exponent n
+0.80
+no leak
+4.76
+1000 MΩ
+4.76
+100 MΩ
+4.82
+12 MΩ
+5.23
+exponent n
+0.85
+no leak
+4.23
+1000 MΩ
+4.24
+100 MΩ
+4.31
+12 MΩ
+4.79
+exponent n
+0.88
+no leak
+3.88
+1000 MΩ
+3.89
+100 MΩ
+3.97
+12 MΩ
+4.51
+exponent n
+0.90
+no leak
+3.64
+1000 MΩ
+3.65
+100 MΩ
+3.73
+12 MΩ
+4.32
+exponent n
+0.95
+no leak
+2.93
+1000 MΩ
+2.94
+100 MΩ
+3.05
+12 MΩ
+3.80
+exponent n
+1.00
+no leak
+2.01
+1000 MΩ
+2.03
+100 MΩ
+2.19
+12 MΩ
+3.20
 
 In this band the rule is 1.87 to 4.90 times too large on every row (from 1.67 times if the series resistance is 150 kΩ). It is a cautious over-estimate and a wasteful one. Change the band to 1–300 Hz, sixteen times narrower, and the rule says 2.48 µV:
 
 The same electrodes, 1–300 Hz [ours]. The 1 kHz rule gives 2.48 for every cell.
-exponent n	no leak	1000 MΩ	100 MΩ	12 MΩ
-0.80	4.12	4.33	4.77	4.50
-0.85	3.93	4.32	4.94	4.64
-0.88	3.73	4.30	5.04	4.72
-0.90	3.54	4.29	5.12	4.78
-0.95	2.79	4.26	5.29	4.92
-1.00	0.51	4.26	5.47	5.07
+
+exponent n
+0.80
+no leak
+4.12
+1000 MΩ
+4.33
+100 MΩ
+4.77
+12 MΩ
+4.50
+exponent n
+0.85
+no leak
+3.93
+1000 MΩ
+4.32
+100 MΩ
+4.94
+12 MΩ
+4.64
+exponent n
+0.88
+no leak
+3.73
+1000 MΩ
+4.30
+100 MΩ
+5.04
+12 MΩ
+4.72
+exponent n
+0.90
+no leak
+3.54
+1000 MΩ
+4.29
+100 MΩ
+5.12
+12 MΩ
+4.78
+exponent n
+0.95
+no leak
+2.79
+1000 MΩ
+4.26
+100 MΩ
+5.29
+12 MΩ
+4.92
+exponent n
+1.00
+no leak
+0.51
+1000 MΩ
+4.26
+100 MΩ
+5.47
+12 MΩ
+5.07
 
 Now the rule is too small, by a factor of 1.7 to 2.3, for every electrode with a leak, and for those without one up to n = 0.95. Only one corner goes the other way: an ideal capacitor with no leak (n = 1) makes just the noise of its 50 kΩ series resistance, 0.51 µV, and there the rule is 4.9 times too large. No fit we read has that corner; every one has a leak. Notice also that the narrow band is not quieter than the wide one. The real part of the impedance climbs as the frequency falls, and takes back what the narrower band gave.
 
@@ -520,15 +737,55 @@ The drawing shows why the rule errs both ways. The rule is the flat line at the 
 Which unknown matters most? Starting from n = 0.90 with a 100 MΩ leak (3.73 µV in the 300–5000 Hz band), one change at a time:
 
 One change at a time to an electrode reading 1.2 MΩ at 1 kHz: thermal noise in 300–5000 Hz [ours]
-change	thermal noise	against the starting value
-n 0.90 → 1.00	2.19 µV r.m.s.	−41.3 %
-n 0.90 → 0.80	4.82 µV r.m.s.	+29.2 %
-series resistance 50 kΩ → 150 kΩ	4.66 µV r.m.s.	+25.0 %
-size at 1 kHz 1.2 MΩ → 0.6 MΩ	2.96 µV r.m.s.	−20.7 %
-n 0.90 → 0.95	3.05 µV r.m.s.	−18.1 %
-leak 100 MΩ → 12 MΩ	4.32 µV r.m.s.	+15.8 %
-series resistance 50 kΩ → 0	3.16 µV r.m.s.	−15.4 %
-leak 100 MΩ → none	3.64 µV r.m.s.	−2.5 %
+
+change
+n 0.90 → 1.00
+thermal noise
+2.19 µV r.m.s.
+against the starting value
+−41.3 %
+change
+n 0.90 → 0.80
+thermal noise
+4.82 µV r.m.s.
+against the starting value
++29.2 %
+change
+series resistance 50 kΩ → 150 kΩ
+thermal noise
+4.66 µV r.m.s.
+against the starting value
++25.0 %
+change
+size at 1 kHz 1.2 MΩ → 0.6 MΩ
+thermal noise
+2.96 µV r.m.s.
+against the starting value
+−20.7 %
+change
+n 0.90 → 0.95
+thermal noise
+3.05 µV r.m.s.
+against the starting value
+−18.1 %
+change
+leak 100 MΩ → 12 MΩ
+thermal noise
+4.32 µV r.m.s.
+against the starting value
++15.8 %
+change
+series resistance 50 kΩ → 0
+thermal noise
+3.16 µV r.m.s.
+against the starting value
+−15.4 %
+change
+leak 100 MΩ → none
+thermal noise
+3.64 µV r.m.s.
+against the starting value
+−2.5 %
 
 Halving the size at 1 kHz is worth less than a change of 0.1 in the exponent. The slope of the electrode’s line carries more than its height, and a one-frequency reading reports only the height.
 
@@ -603,12 +860,37 @@ f
 Against our numerical sum on 100 combinations of size, exponent and band, the largest relative difference is below one part in a hundred million. Dividing the rule by this formula, the size and the temperature cancel, so one small table covers every bare electrode:
 
 The 1 kHz rule divided by the full sum, for a bare almost-capacitor of any size [ours]
-exponent n	in 300–5000 Hz the rule is this many times the truth	in 1–300 Hz
-0.80	2.26	0.60
-0.85	2.62	0.63
-0.88	2.94	0.67
-0.90	3.23	0.70
-0.95	4.59	0.90
+
+exponent n
+0.80
+in 300–5000 Hz the rule is this many times the truth
+2.26
+in 1–300 Hz
+0.60
+exponent n
+0.85
+in 300–5000 Hz the rule is this many times the truth
+2.62
+in 1–300 Hz
+0.63
+exponent n
+0.88
+in 300–5000 Hz the rule is this many times the truth
+2.94
+in 1–300 Hz
+0.67
+exponent n
+0.90
+in 300–5000 Hz the rule is this many times the truth
+3.23
+in 1–300 Hz
+0.70
+exponent n
+0.95
+in 300–5000 Hz the rule is this many times the truth
+4.59
+in 1–300 Hz
+0.90
 
 The capacitor cap. We found this after our first calculations, not before, so treat it as an afterthought with its scores attached. Read the 1 kHz size as a capacitance, C
 e
@@ -645,7 +927,7 @@ End of the deeper part.
 
 So buy a better electrode, and watch what happens. This is the sun on Ines’s jar. An electrode in tissue hears, besides the cell it is aimed at, every other active cell around it. Their summed voltage is the hash; what makes it is the subject of Neurons, Synapses & Neural Signaling, where the hash is the floor a detection threshold sits on. On this page “the floor” is the total at the input, and the hash is its largest part in tissue.
 
-How large is the hash? We have to be careful here. The two published figures of section 3, “more than 10 to 20 µV” and “20 µV”, are whole floors: hash, electrode and amplifier together, and neither says r.m.s. or peak-to-peak. The review adds that interference from other neurons “has been reported to exceed” the electrode’s thermal noise, citing a paper we have not read. We found no document that states the hash alone, as an r.m.s. value. The simulation of Neurons, Synapses & Neural Signaling gives about 29 µV r.m.s. before its band, but that is a model of ours resting on an assumed calibration, not a measurement, so it is not used here. So on this page the hash is a [choice]: 10 and 20 µV r.m.s. after the band, taken under those two totals.
+How large is the hash? We have to be careful here. The two published figures of section 3, “more than 10 to 20 µV” and “20 µV”, are whole floors: hash, electrode and amplifier together, and neither says r.m.s. or peak-to-peak. The review adds that interference from other neurons “has been reported to exceed” the electrode’s thermal noise. The paper behind that phrase is a model, not a measurement: it computed the voltage of 325 model neurons around a model microelectrode, at a density of 9.5 × 10⁶ neurons per cm³ firing 20 times a second, and found 10.2 µV of this background (a standard deviation, that is an r.m.s. value) in a band of 450–5000 Hz, against 6.23 µV of thermal noise from the electrode; at a quarter of the density it found 3.86 µV, and in a wider band of 100–10,000 Hz 17.7 µV [source: Lempka and colleagues 2011, a simulation]. We found no document that measures the hash alone. The simulation of Neurons, Synapses & Neural Signaling gives about 29 µV r.m.s. before its band, but that is a model of ours resting on a chosen law, so it is not used here either. So on this page the hash is a [choice]: 10 and 20 µV r.m.s. after the band, taken under those two totals; the lower one is close to that modelled 10.2 µV.
 
 That the hash is the largest part of such a floor is then our own argument, and it is a subtraction. Take the slide’s 1.2 MΩ wire in 300–5000 Hz. The electrode’s thermal noise and the amplifier’s 2.4 µV together make 4.10 µV r.m.s. at the input for our central electrode, and at most 5.89 µV, the largest value over all 96 electrodes of our grid with the share applied [ours]. If a recording’s floor is 10 µV r.m.s., then at least √(10² − 5.89²) = 8.08 µV of it comes from somewhere other than this instrument; of a 20 µV floor, at least 19.11 µV. This conclusion has no measurement of its own behind it. It rests on two totals of unstated kind and on our circuit.
 
@@ -659,29 +941,134 @@ the floor, their sum as areas: 10.00
 The three squares have these as their sides, and their areas add up to the fourth: a floor of 10.00 µV r.m.s. The two small squares are almost nothing beside the large one. The spike’s 25 µV arrives as 22.8 µV, so the ratio is 2.28, not 5. (We take the slide’s 25 µV as the voltage at the tip. If it is what the recording showed, it has already paid the share, and the ratio is 2.50.) What would each purchase buy?
 
 One change at a time to the slide’s recording: 1.2 MΩ at 1 kHz, 300–5000 Hz, 25 µV peak, hash 10 µV r.m.s., n 0.9, no leak [ours, on chosen values]. Starting ratio 2.28.
-change, with the series resistance used	floor at the input	ratio	gain in ratio
-electrode 1.2 MΩ → 0.1 MΩ, series resistance 0 kΩ	10.24 µV r.m.s.	2.42	+6.2 %
-electrode 1.2 MΩ → 0.1 MΩ, series resistance 10 kΩ	10.28 µV r.m.s.	2.41	+5.8 %
-electrode 1.2 MΩ → 0.1 MΩ, series resistance 50 kΩ	10.44 µV r.m.s.	2.38	+4.3 %
-no electrode at all (share 1, no thermal noise)	10.28 µV r.m.s.	2.43	+6.6 %
-amplifier 2.4 → 0.5 µV r.m.s., series resistance 50 kΩ	9.72 µV r.m.s.	2.35	+2.9 %
-band → 500–3000 Hz, same peak assumed, series resistance 50 kΩ	9.81 µV r.m.s.	2.33	+2.3 %
-hash 10 → 5 µV r.m.s., series resistance 50 kΩ	6.13 µV r.m.s.	3.72	+63.0 %
-hash 10 → 20 µV r.m.s., series resistance 50 kΩ	18.70 µV r.m.s.	1.22	−46.5 %
-28 µm closer (peak times e), series resistance 50 kΩ	10.00 µV r.m.s.	6.20	+171.8 %
+
+change, with the series resistance used
+electrode 1.2 MΩ → 0.1 MΩ, series resistance 0 kΩ
+floor at the input
+10.24 µV r.m.s.
+ratio
+2.42
+gain in ratio
++6.2 %
+change, with the series resistance used
+electrode 1.2 MΩ → 0.1 MΩ, series resistance 10 kΩ
+floor at the input
+10.28 µV r.m.s.
+ratio
+2.41
+gain in ratio
++5.8 %
+change, with the series resistance used
+electrode 1.2 MΩ → 0.1 MΩ, series resistance 50 kΩ
+floor at the input
+10.44 µV r.m.s.
+ratio
+2.38
+gain in ratio
++4.3 %
+change, with the series resistance used
+no electrode at all (share 1, no thermal noise)
+floor at the input
+10.28 µV r.m.s.
+ratio
+2.43
+gain in ratio
++6.6 %
+change, with the series resistance used
+amplifier 2.4 → 0.5 µV r.m.s., series resistance 50 kΩ
+floor at the input
+9.72 µV r.m.s.
+ratio
+2.35
+gain in ratio
++2.9 %
+change, with the series resistance used
+band → 500–3000 Hz, same peak assumed, series resistance 50 kΩ
+floor at the input
+9.81 µV r.m.s.
+ratio
+2.33
+gain in ratio
++2.3 %
+change, with the series resistance used
+hash 10 → 5 µV r.m.s., series resistance 50 kΩ
+floor at the input
+6.13 µV r.m.s.
+ratio
+3.72
+gain in ratio
++63.0 %
+change, with the series resistance used
+hash 10 → 20 µV r.m.s., series resistance 50 kΩ
+floor at the input
+18.70 µV r.m.s.
+ratio
+1.22
+gain in ratio
+−46.5 %
+change, with the series resistance used
+28 µm closer (peak times e), series resistance 50 kΩ
+floor at the input
+10.00 µV r.m.s.
+ratio
+6.20
+gain in ratio
++171.8 %
 
 Every change to the instrument is worth less than 7 %. Even no electrode at all, an imaginary one with a share of 1 and no noise, buys 6.6 %. Halving the hash buys 63 %, and moving the tip 28 µm closer to the cell, which multiplies the peak by e, buys 172 %. The row that narrows the band assumes the narrower band passes the same peak, which a real filter does not quite do. This is the headline of the page: at a hash of 10 µV r.m.s. or more the instrument hardly matters.
 
 The condition in that sentence is not decoration. Suppose the hash were smaller; we do not say it is. The same recording, the hash lowered step by step:
 
 Suppose the hash were smaller: the slide’s recording with its electrode, and with no electrode at all [ours, on chosen values]
-hash, µV r.m.s. after the band	ratio with the 1.2 MΩ electrode	ratio with no electrode at all	what a perfect electrode would buy
-0 (salt water on the bench)	5.56	10.42	+87.4 %
-1	5.43	9.62	+77.2 %
-2	5.08	8.00	+57.5 %
-3	4.62	6.51	+40.7 %
-5	3.72	4.51	+21.3 %
-10	2.28	2.43	+6.6 %
+
+hash, µV r.m.s. after the band
+0 (salt water on the bench)
+ratio with the 1.2 MΩ electrode
+5.56
+ratio with no electrode at all
+10.42
+what a perfect electrode would buy
++87.4 %
+hash, µV r.m.s. after the band
+1
+ratio with the 1.2 MΩ electrode
+5.43
+ratio with no electrode at all
+9.62
+what a perfect electrode would buy
++77.2 %
+hash, µV r.m.s. after the band
+2
+ratio with the 1.2 MΩ electrode
+5.08
+ratio with no electrode at all
+8.00
+what a perfect electrode would buy
++57.5 %
+hash, µV r.m.s. after the band
+3
+ratio with the 1.2 MΩ electrode
+4.62
+ratio with no electrode at all
+6.51
+what a perfect electrode would buy
++40.7 %
+hash, µV r.m.s. after the band
+5
+ratio with the 1.2 MΩ electrode
+3.72
+ratio with no electrode at all
+4.51
+what a perfect electrode would buy
++21.3 %
+hash, µV r.m.s. after the band
+10
+ratio with the 1.2 MΩ electrode
+2.28
+ratio with no electrode at all
+2.43
+what a perfect electrode would buy
++6.6 %
 
 With no hash the electrode is most of the floor, and a perfect one would be worth 87 %. Circuit work pays on the bench, under a small hash, and at the extremes of section 5.
 
@@ -694,24 +1081,123 @@ For each claim we run the full sum over every electrode of the grid (96 of them 
 That is the slide. Every bar ends far to the left of the dashed mark at 5 except the datasheet figure alone, which says 10.4: it is answering a question about the amplifier, and the amplifier is not what limits this recording. The 1 kHz rule gets the verdict right for a reason that is not the real one: it blames 9.8 µV of electrode noise that is really 3.6.
 
 Three invented claims in tissue, each asking for a ratio of 5, at a hash of 10 µV r.m.s. after the band [ours, on chosen values]. A: 1.2 MΩ wire, 300–5000 Hz, 25 µV. B: 5 MΩ tip, 600–3000 Hz, 60 µV. C: 67 kΩ site, 300–10 000 Hz, 50 µV.
-claim	full sum: central (lowest–highest); electrodes at or above 5	peak ÷ √(hash² + datasheet²)	peak ÷ hash	1 kHz rule with amplifier and hash	1 kHz rule, bare	datasheet figure alone
-A	2.28 (2.09–2.42); 0 of 96	2.43	2.50	1.76	2.54	10.4
-B	5.15 (4.12–5.70); 41 of 96	5.83	6.00	3.40	4.19	25.0
-C	4.81 (4.66–4.87); 0 of 72	4.86	5.00	4.62	14.99	20.8
+
+claim
+A
+full sum: central (lowest–highest); electrodes at or above 5
+2.28 (2.09–2.42); 0 of 96
+peak ÷ √(hash² + datasheet²)
+2.43
+peak ÷ hash
+2.50
+1 kHz rule with amplifier and hash
+1.76
+1 kHz rule, bare
+2.54
+datasheet figure alone
+10.4
+claim
+B
+full sum: central (lowest–highest); electrodes at or above 5
+5.15 (4.12–5.70); 41 of 96
+peak ÷ √(hash² + datasheet²)
+5.83
+peak ÷ hash
+6.00
+1 kHz rule with amplifier and hash
+3.40
+1 kHz rule, bare
+4.19
+datasheet figure alone
+25.0
+claim
+C
+full sum: central (lowest–highest); electrodes at or above 5
+4.81 (4.66–4.87); 0 of 72
+peak ÷ √(hash² + datasheet²)
+4.86
+peak ÷ hash
+5.00
+1 kHz rule with amplifier and hash
+4.62
+1 kHz rule, bare
+14.99
+datasheet figure alone
+20.8
+
 The same three claims at a hash of 20 µV r.m.s. after the band [ours, on chosen values]
-claim	full sum: central (lowest–highest); electrodes at or above 5	peak ÷ √(hash² + datasheet²)	peak ÷ hash	1 kHz rule with amplifier and hash	1 kHz rule, bare	datasheet figure alone
-A	1.22 (1.18–1.24); 0 of 96	1.24	1.25	1.12	2.54	10.4
-B	2.87 (2.65–2.96); 0 of 96	2.98	3.00	2.43	4.19	25.0
-C	2.47 (2.45–2.49); 0 of 72	2.48	2.50	2.45	14.99	20.8
+
+claim
+A
+full sum: central (lowest–highest); electrodes at or above 5
+1.22 (1.18–1.24); 0 of 96
+peak ÷ √(hash² + datasheet²)
+1.24
+peak ÷ hash
+1.25
+1 kHz rule with amplifier and hash
+1.12
+1 kHz rule, bare
+2.54
+datasheet figure alone
+10.4
+claim
+B
+full sum: central (lowest–highest); electrodes at or above 5
+2.87 (2.65–2.96); 0 of 96
+peak ÷ √(hash² + datasheet²)
+2.98
+peak ÷ hash
+3.00
+1 kHz rule with amplifier and hash
+2.43
+1 kHz rule, bare
+4.19
+datasheet figure alone
+25.0
+claim
+C
+full sum: central (lowest–highest); electrodes at or above 5
+2.47 (2.45–2.49); 0 of 72
+peak ÷ √(hash² + datasheet²)
+2.48
+peak ÷ hash
+2.50
+1 kHz rule with amplifier and hash
+2.45
+1 kHz rule, bare
+14.99
+datasheet figure alone
+20.8
 
 Claim B, the fine tip, is possible only in a corner. At a hash of 10 it clears 5 on 41 of 96 electrodes: with a series resistance of 50 kΩ it needs n of 0.88 or more with almost no leak, and it never passes with a 12 MΩ leak. The central electrode passes up to a hash of 10.40 µV. At a hash of 20 it fails everywhere (highest 2.96). This is the one claim where the simple rival is not enough: peak ÷ √(hash² + datasheet²) says 5.83, 13 % above the central 5.15, because behind a share of 0.718 the electrode’s own 3.55 µV is no longer small. And the 1 kHz rule, given the same hash, says 3.40: it rejects a recording that can exist. The claim owes two numbers, its hash and its electrode’s exponent. It also leans on the amplifier figure we chose:
 
 Claim B at a hash of 10 µV r.m.s. if the amplifier’s noise in this band were different from the datasheet’s 2.4 µV [ours]
-amplifier noise, µV r.m.s.	full sum, central electrode	electrodes at or above 5, of 96
-1.36	5.30	56
-2.04	5.21	51
-2.40	5.15	41
-2.76	5.08	39
+
+amplifier noise, µV r.m.s.
+1.36
+full sum, central electrode
+5.30
+electrodes at or above 5, of 96
+56
+amplifier noise, µV r.m.s.
+2.04
+full sum, central electrode
+5.21
+electrodes at or above 5, of 96
+51
+amplifier noise, µV r.m.s.
+2.40
+full sum, central electrode
+5.15
+electrodes at or above 5, of 96
+41
+amplifier noise, µV r.m.s.
+2.76
+full sum, central electrode
+5.08
+electrodes at or above 5, of 96
+39
 
 The slide’s ratio moves only from 2.33 to 2.26 over the same four amplifier figures.
 
@@ -724,11 +1210,39 @@ The slide again: four readings of one number
 We chose the hash under two published totals whose kind is not stated. The verdict on the slide has to be given under every way of reading such a figure. It may be the hash or already the whole floor; it may be r.m.s. or peak-to-peak, which we take as six r.m.s.
 
 The slide’s ratio (5 claimed) under four readings of a floor figure of “10 µV” and of “20 µV” [ours]
-the figure is read as	ratio at “10 µV”	ratio at “20 µV”	verdict
-the hash, r.m.s.	2.28 (2.09–2.42)	1.22 (1.18–1.24)	not possible on any electrode
-the whole floor, r.m.s.	2.50	1.25	not possible
-the hash, peak-to-peak	5.21 (3.74–8.06); 50 of 96 electrodes at or above 5	4.47 (3.43–5.90); 16 of 96	undecided: the electrode decides
-the whole floor, peak-to-peak	15.0	7.5	a floor of 1.67 or 3.33 µV r.m.s., below the 4.10 µV this electrode and amplifier make alone: not a floor this recording could have
+
+the figure is read as
+the hash, r.m.s.
+ratio at “10 µV”
+2.28 (2.09–2.42)
+ratio at “20 µV”
+1.22 (1.18–1.24)
+verdict
+not possible on any electrode
+the figure is read as
+the whole floor, r.m.s.
+ratio at “10 µV”
+2.50
+ratio at “20 µV”
+1.25
+verdict
+not possible
+the figure is read as
+the hash, peak-to-peak
+ratio at “10 µV”
+5.21 (3.74–8.06); 50 of 96 electrodes at or above 5
+ratio at “20 µV”
+4.47 (3.43–5.90); 16 of 96
+verdict
+undecided: the electrode decides
+the figure is read as
+the whole floor, peak-to-peak
+ratio at “10 µV”
+15.0
+ratio at “20 µV”
+7.5
+verdict
+a floor of 1.67 or 3.33 µV r.m.s., below the 4.10 µV this electrode and amplifier make alone: not a floor this recording could have
 
 So: not possible if the floor figures are r.m.s.; undecided, and decided by the electrode, if they are peak-to-peak. The second reading reverses more than the verdict. With a hash of 1.67 µV r.m.s. the electrode’s own noise is the largest square, 50 of 96 electrodes pass and the rest fail, and the simple rivals collapse: peak ÷ hash says 15.0, 188 % too high, and peak ÷ √(hash² + datasheet²) says 8.56, 64 % too high. The headline of this page, that at a hash of 10 µV r.m.s. or more the instrument hardly matters, holds under the r.m.s. reading only. A published sentence shows how easily the kind goes missing: one of our sources divides spikes of 100 to 400 µV peak-to-peak by its 20 µV and prints a signal-to-noise ratio of 5 to 20.
 
@@ -755,7 +1269,11 @@ What an engineer does differently after this. Write the four numbers with their 
 
 Everything so far said the electrode’s impedance matters little in tissue. A reader could leave with “impedance never matters”, and that would be wrong. The same two rules give a different answer for electrodes on the scalp, where a second circuit comes in: two electrodes on the two inputs of one amplifier.
 
-One document we read, the manuscript of an invited review of minimum technical requirements for ambulatory EEG for the Journal of Clinical Neurophysiology [source: a requirement, not a measurement], asks for scalp electrode impedances below 10 kΩ, amplifiers with an input impedance above 10 MΩ and a common-mode rejection ratio above 90 dB, and recommends 16 bits, giving 0.3 µV at ±10 mV. What follows is our arithmetic on those numbers. It says nothing about any recording of any person, and nothing about instruments in use.
+Schematic, not to scale; the cups are drawn larger than their 6–10 mm. The two cups are metal pressed into conductive paste on the skin; the amplifier’s reference is left out here and drawn in the next drawing, the same wiring as a circuit.
+
+Start at the head. Each electrode is a small metal cup pressed into a dab of conductive paste on the skin, far larger than the wire of the slide, and its lead runs to one input of a single amplifier, which records the difference between the two. Call the first electrode’s impedance Z and the second’s Z + ΔZ. The mains in the walls of the room reaches both alike, so it arrives as a voltage common to the two inputs. Whether that common voltage stays out of the recording depends on the two impedances, as the rest of this section works out.
+
+One document we read, the manuscript of an invited review of minimum technical requirements for ambulatory EEG for the Journal of Clinical Neurophysiology [source: Tatum and colleagues, a requirement, not a measurement], asks for scalp electrode impedances below 10 kΩ, amplifiers with an input impedance above 10 MΩ and a common-mode rejection ratio above 90 dB, and recommends 16 bits, giving 0.3 µV at ±10 mV. What follows is our arithmetic on those numbers. It says nothing about any recording of any person, and nothing about instruments in use.
 
 First, noise. A 10 kΩ resistance over 1–40 Hz makes 0.082 µV r.m.s.: the thermal constant times √(0.01 × 39). That is about a quarter of one step of the converter (0.305 µV). And the share: 10 kΩ against 10 MΩ loses 0.10 %. So neither of this page’s two main effects is at work here, and the amplifier’s own figure is the instrument’s floor. Compare the tissue, where at a hash of 10 µV r.m.s. or more the instrument hardly matters because the hash is larger than anything the instrument adds; on the scalp the electrode hardly matters for noise because it adds almost nothing.
 
@@ -788,13 +1306,27 @@ Schematic. Each electrode and its input form a divider, the row of section 2. Eq
 In the drawing the mains reaches both electrodes alike. Each electrode and its input form a divider; with Z + ΔZ on one side the two inputs receive slightly different shares, and the amplifier, which subtracts them, passes the difference into the recording.
 
 An unequal pair against an input impedance of 10 MΩ, the document’s stated minimum [ours]
-difference between the two electrodes	the pair lets through what an amplifier of this rejection would	left in the recording per volt of common voltage
-1 kΩ	80.0 dB	100 µV
-5 kΩ	66.0 dB	500 µV
 
-At the stated minimum of 10 MΩ, a 1 kΩ difference between two electrodes lets through what an 80 dB amplifier would, so there the electrodes, not the amplifier, would set the limit. To let through no more than a 90 dB amplifier does, the pair would have to match within 316 Ω; against 100 MΩ, within 3.1 kΩ; against 1 GΩ, within 31.6 kΩ [ours]. How many volts of common voltage there are, and what a driven reference does about them, belongs to Neural Recording Noise, Referencing, Grounding and Interference; scalp recording itself to EEG, Event-Related Potentials and MEG Measurement. The headstage’s own 82 dB [source: datasheet, typical] describes the chip alone; its inputs share one reference pin with a much larger capacitance than each input’s 12 pF, so the two paths are unequal by design and our formula does not describe them.
+difference between the two electrodes
+1 kΩ
+the pair lets through what an amplifier of this rejection would
+80.0 dB
+left in the recording per volt of common voltage
+100 µV
+difference between the two electrodes
+5 kΩ
+the pair lets through what an amplifier of this rejection would
+66.0 dB
+left in the recording per volt of common voltage
+500 µV
 
-One more tool, from the jar. Averaging removes what differs from repeat to repeat. Suppose a response of 3 µV peak under a floor of 30 µV r.m.s. [both choices]. Averaging N repeats lowers the floor by √N, so a ratio of 2 needs (30 × 2 ÷ 3)² = 400 repeats and a ratio of 5 needs 2500. It does nothing against a voltage that is the same in every repeat, as it did nothing against the sun.
+At the stated minimum of 10 MΩ, a 1 kΩ difference between two electrodes lets through what an 80 dB amplifier would, so there the electrodes, not the amplifier, would set the limit. To let through no more than a 90 dB amplifier does, the pair would have to match within 316 Ω; against 100 MΩ, within 3.1 kΩ; against 1 GΩ, within 31.6 kΩ [ours]. How many volts of common voltage there are, and what a driven reference does about them, belongs to Neural Recording Noise, Referencing, Grounding and Interference; scalp recording itself to EEG, Event-Related Potentials and MEG Measurement. The headstage’s own 82 dB [source: Intan RHD2000 datasheet, typical] describes the chip alone; its inputs share one reference pin with a much larger capacitance than each input’s 12 pF, so the two paths are unequal by design and our formula does not describe them.
+
+One more tool, from the jar. Averaging removes what differs from repeat to repeat. In an idealised drawing of event-related potentials, the responses are drawn against a scale bar of 3 µV and the raw EEG against one of 30 µV, and the text says the background EEG is at least an order of magnitude larger than the small responses, so that hundreds or even thousands of trials are averaged [source: Woodman 2010, Figure 1]. Take those two bars as a response of 3 µV peak under a floor of 30 µV r.m.s. [choice: reading a scale bar as a peak and as an r.m.s.]. Averaging N repeats lowers the floor by √N, so a ratio of 2 needs (30 × 2 ÷ 3)² = 400 repeats and a ratio of 5 needs 2500 [ours], hundreds to thousands, as the source says. It does nothing against a voltage that is the same in every repeat, as it did nothing against the sun.
+
+A simulation of ours, with a fixed seed: white noise of 30 µV r.m.s. per trial and a response of 3 µV peak at the mark below. Each scale bar reaches one r.m.s. of what is left of the floor either side of zero, so the traces are drawn larger as the floor falls: averaging N trials lowers it by √N and leaves the response as it is.
+
+Read the drawing from the top. In one trial the response at the mark is lost: the floor is ten times its size. Each lower trace is an average, drawn larger so that its floor fills the same height; the scale bar beside it reaches one r.m.s. of what is left either side of zero, 30 µV, then 1.5 µV after 400 trials and 0.6 µV after 2500 [ours]. The response itself does not change; only the floor under it shrinks, so it rises out of it, at twice the floor and then five times.
 
 10. The answer
 
@@ -803,13 +1335,55 @@ Could the slide’s recording have seen 25 µV spikes at a ratio of 5 on a 1.2 M
 And the wider answer: at a hash of 10 µV r.m.s. or more the instrument hardly matters; circuit work pays at the bench and at the extremes. The table says where each way of answering is enough.
 
 Five ways to check a claimed recording, and where each is enough [ours; hash values are choices]
-way of answering	what it needs	where it is enough	where it misleads, with the number
-peak ÷ √(hash² + datasheet²)	the peak, a hash level, one datasheet figure	in tissue at a hash of 10 µV r.m.s. or more: +6.6 %, +13.3 % and +1.1 % against the full sum on claims A, B and C	a 5 MΩ tip (+13.3 %); a small hash (64 % too high at 1.67 µV r.m.s.); the bench, where it is the datasheet figure alone
-peak ÷ hash	the peak and a hash level	in tissue at a hash of 10 µV r.m.s. or more, away from the border: +9.6 %, +16.5 %, +4.0 %	the border (claim C: exactly 5.00 where the full sum says 4.81); a small hash (188 % too high)
-the 1 kHz rule	the electrode’s size at 1 kHz	the share (shortcut 8.3 % against 7.9 to 8.3 %); an upper bound on the electrode’s noise in 300–5000 Hz	1.8 to 4.9 times too large in 300–5000 Hz; too small by 1.7 to 2.3 times in 1–300 Hz with a leak; rejects the possible claims B (3.40) and D (10.12 µV); used bare it accepts C at 15.0
-the datasheet figure alone	one typical value	the instrument’s own floor with a small electrode: at the scalp the electrode adds 0.082 µV	in tissue it accepts every claim (the slide at 10.4); its band and conditions are not stated
-the full sum	the electrode’s size, slope, series resistance and leak; the input’s capacitance; a hash level	the bench, a small hash, an extreme electrode, and saying which part to change	in tissue at a hash of 10 µV r.m.s. or more it changes the simplest answer by 14 % at most on our three claims; it cannot supply the hash
-plug it in and look	the electrode made and in place	always right about that recording	only afterwards, and it does not say which part to change
+
+way of answering
+peak ÷ √(hash² + datasheet²)
+what it needs
+the peak, a hash level, one datasheet figure
+where it is enough
+in tissue at a hash of 10 µV r.m.s. or more: +6.6 %, +13.3 % and +1.1 % against the full sum on claims A, B and C
+where it misleads, with the number
+a 5 MΩ tip (+13.3 %); a small hash (64 % too high at 1.67 µV r.m.s.); the bench, where it is the datasheet figure alone
+way of answering
+peak ÷ hash
+what it needs
+the peak and a hash level
+where it is enough
+in tissue at a hash of 10 µV r.m.s. or more, away from the border: +9.6 %, +16.5 %, +4.0 %
+where it misleads, with the number
+the border (claim C: exactly 5.00 where the full sum says 4.81); a small hash (188 % too high)
+way of answering
+the 1 kHz rule
+what it needs
+the electrode’s size at 1 kHz
+where it is enough
+the share (shortcut 8.3 % against 7.9 to 8.3 %); an upper bound on the electrode’s noise in 300–5000 Hz
+where it misleads, with the number
+1.8 to 4.9 times too large in 300–5000 Hz; too small by 1.7 to 2.3 times in 1–300 Hz with a leak; rejects the possible claims B (3.40) and D (10.12 µV); used bare it accepts C at 15.0
+way of answering
+the datasheet figure alone
+what it needs
+one typical value
+where it is enough
+the instrument’s own floor with a small electrode: at the scalp the electrode adds 0.082 µV
+where it misleads, with the number
+in tissue it accepts every claim (the slide at 10.4); its band and conditions are not stated
+way of answering
+the full sum
+what it needs
+the electrode’s size, slope, series resistance and leak; the input’s capacitance; a hash level
+where it is enough
+the bench, a small hash, an extreme electrode, and saying which part to change
+where it misleads, with the number
+in tissue at a hash of 10 µV r.m.s. or more it changes the simplest answer by 14 % at most on our three claims; it cannot supply the hash
+way of answering
+plug it in and look
+what it needs
+the electrode made and in place
+where it is enough
+always right about that recording
+where it misleads, with the number
+only afterwards, and it does not say which part to change
 
 Not covered here, and where to find it: what makes the signal and the hash, in Neurons, Synapses & Neural Signaling; filters and transfer functions, in Signals and Systems for Neuroengineering; converters, in Sampling, Aliasing and Quantization in Neural Recordings; the chemistry of the surface, in Electrode-Tissue Interfaces, Impedance and Electrochemistry. Passing current into tissue through an electrode raises questions of charge and charge density that this page names and does not teach; they belong to Electrical Neural Stimulation: Recruitment, Charge and Model Limits.
 
@@ -979,7 +1553,7 @@ Johnson (1928), Thermal Agitation of Electricity in Conductors, and Nyquist (192
 Akwaboah and Etienne-Cummings (2024), HermEIS: A Parallel Multichannel Approach to Rapid Spectral Characterization of Neural MEAs. Why and how one measures an electrode across frequency instead of at 1 kHz.
 Technical references
 
-Read on 26 December 2026. For the five documents without a link, we read a saved copy whose address was not recorded; what each copy shows about itself is in data-provenance.md.
+Read on 26 December 2026, and the last two entries on 29 December 2026. For the five documents without a link, we read a saved copy whose address was not recorded; what each copy shows about itself is in data-provenance.md.
 
 NIST, Boltzmann constant, 2022 CODATA: 1.380 649 × 10⁻²³ J K⁻¹, exact.
 Johnson (1928), Thermal Agitation of Electricity in Conductors, Physical Review 32, 97. Abstract only: the mean-square current as an integral over frequency of the real component of the conductor’s impedance.
@@ -990,7 +1564,8 @@ Kleinfeld, lecture notes for Physics 178/278, University of California San Diego
 Greenhorn and colleagues (2024), Ultrathin, flexible and MRI-compatible microelectrode array for chronic single units recording within subcortical layers, arXiv:2402.04389, manuscript. Two pages read on the page image: sizes at 1 kHz of about 44, 67 and 46 kΩ in phosphate buffer under a 500 mV bias, spectra from 1 Hz to 500 kHz; the fitted element with exponents between 1 and 0.88 and resistances of 0.7 and 0.98 MΩ against 97 MΩ. In rats: a band of 300 Hz–10 kHz, a background noise of 20 µV of unstated kind, spikes of millisecond duration and 100 to 400 µV peak-to-peak.
 Akwaboah and Etienne-Cummings (2024), HermEIS, arXiv:2403.07758. Abstract only: a single-frequency impedance reading does not offer sufficient spectral information.
 Tatum and colleagues, Minimum Technical Requirements for Performing Ambulatory EEG, manuscript of an invited review for the Journal of Clinical Neurophysiology. Used only for five stated requirements: electrode impedance below 10 kΩ, input impedance above 10 MΩ, common-mode rejection above 90 dB, and 16 bits giving 0.3 µV at ±10 mV.
-Not used as sources: a paper on recorded noise in the brain that a site refused to serve, and a tutorial on event-related potentials whose saved copy has no record of how it was obtained. Nothing on this page is attributed to either.
+Lempka, Johnson, Moffitt, Otto, Kipke and McIntyre (2011), Theoretical analysis of intracortical microelectrode recordings, Journal of Neural Engineering. Read on 29 December 2026, abstract and results: a model of 325 neurons around a microelectrode, 9.5 × 10⁶ neurons per cm³ firing at 20 Hz, 450–5000 Hz; background from the neurons 10.2 µV and thermal noise 6.23 µV (standard deviations); 3.86 µV at 2.4 × 10⁶ neurons per cm³ and 17.7 µV in 100–10,000 Hz. A simulation, not a measurement.
+Woodman (2010), A brief introduction to the use of event-related potentials in studies of perception and attention, Attention, Perception, & Psychophysics, the author manuscript on PMC. Read on 29 December 2026: Figure 1 as an image, idealised waveforms with scale bars of 3 µV for the responses and 30 µV for the raw EEG, and the text on the background EEG being at least an order of magnitude larger, so that hundreds or even thousands of trials are averaged. The figure is an illustration, not data.
 Readiness and next study
 
 You can now multiply through the prefixes, check a formula by its units, and turn a ratio into decibels. You can use Ohm’s law, add resistances in a row and side by side, find a share, and say what a capacitor does to a step and to a wave. You can describe an electrode as a series resistance, an almost-capacitor and a leak, compute what share of a voltage it passes to an input, and compute the thermal noise of a resistance with the thermal constant. You can write the budget of a recording as squares that add, and decide a claim from it.

@@ -738,3 +738,44 @@ Borders with N2, N3 and N9 are clean. Practice 4 leaks: the scoreboard's 100 to 
 Limit **8 processor minutes** for stage 2, ask at 6. The full set of arms over 20 worlds takes well under a minute, so there is no reason to use the 18. Final seeds 7680 to 7699 stay unopened until 1 to 5 are done.
 
 **Note on a late edit.** While I was reading, the author added that the word *floor* must stay beside the 905 openings in the chart, in every sentence and at every setting of lab B. Change 6 overrides this: put the word *floor* on the **charge** (0.905 pC) everywhere, and never on the count of openings, which halves when the drive roughly doubles.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it
+needs (of the eleven: thing itself, cut-away, zoom levels, process step by step, system in context,
+flow, timeline, scale, comparison or changed case, map of relations, data plot), what shows it now and
+what was added. Maths and data plots are listed apart at the end.
+
+| object or process (section) | views it needs | drawn now by | added in this pass |
+|---|---|---|---|
+| the arm as a chain of five links: muscle, junction, forearm nerve, upper-arm nerve, root (1) | thing itself; system in context (cord, arm, muscle); zoom (link 2) | ArmFigure: true-outline arm, column cut down the middle with roots C5–C7, muscle belly, nerve, the neuromuscular junction enlarged | nothing |
+| the shock and the recording electrode (1) | setup | ArmFigure (shock at link 3, record over the muscle) | nothing |
+| real and faked reply (1) | flow (which way current goes); timeline (when each arrives); comparison | ArmFigure (blue arrow along the nerve, dashed arc through tissue); ChainFigure (time axis with both arrivals and the window) | nothing |
+| the walk on predicted times against the walk on yes/no (1) | process step by step | WalkFigure (one row per shock, windows, verdicts); ClinicLab | nothing |
+| the simulated clinic and its scores (2) | data plot | ScoreFigure, tables | nothing |
+| look-up against the fitted line (3) | map of relations | LookupFigure | nothing |
+| one cut for all links (3) | comparison on a time axis | CutFigure | nothing |
+| the right to refuse (3, deeper) | relation in feature space | RefuseFigure | nothing |
+| the share and speed sweeps (2, 5) | data plot | SweepFigure (both kinds) | nothing |
+| **the chain from one ion to one hand: ion, open channel in the membrane, the cell body of a motor neuron in the spinal cord, its axon in the nerve, the arm (4)** | **zoom levels; scale (sizes 0.8 m, 20 µm, 1 nm written on each level); system in context** | **none: the decade chart gave the sizes as bars and the sphere figure the cell body alone, but no drawing put ion, cell and arm in one nested picture** | **ZoomFigure: three nested panels (arm with cord and one motor neuron's cell body ringed; that neuron enlarged; a patch of its membrane with one open channel and an ion crossing), placed where section 4 first names the chain, before the decade chart. Built from SpinalColumn, Arm, MuscleBelly, Neuron, MembranePatch** |
+| the five quantities on one scale of decades (4) | scale | DecadeFigure, DecadeLab | nothing |
+| the cell body as a sphere, its capacitance and the charge of one spike; one open channel and one opening (4) | thing itself beside its model; process (charge = C·ΔV, one opening) | SphereFigure (sphere, channel, real cell beside it) | nothing; caption names its source at the claim |
+| measured sodium entry against the capacitive minimum (4) | comparison (ratio above 1) | text only | text from Carter and Bean 2009 (read this pass); a drawing would only repeat three numbers |
+| inside and outside electrode on one cell (4) | setup; comparison of the two traces | InsideOutsideFigure | nothing; caption names its source |
+| the four obligations (5) | map of relations | table | nothing (a table is the clearer form for four rows of four cells) |
+| cochlear implant (6) | thing itself (coiled cochlea, array); changed view (unrolled, tonotopy); flow (spread of current) | CochleaFigure | nothing |
+| surface muscle stimulation (6) | cut-away (skin, fat, muscle in section); thing itself (motor units) | SkinStimFigure | nothing |
+| deep brain stimulation (6) | cut-away (coronal section, lead in the nucleus); flow (input, output) | DbsFigure | nothing |
+| the simple reaction behind 185 ms (4, practice 5) | timeline | none | not added: one anchor of the decade chart, its conditions stated in one sentence, and restoring those conditions is practice 5 |
+
+Maths and data plots: the latency equation t_j (section 1, drawn as ChainFigure's axis and WalkFigure's
+windows); ScoreFigure and SweepFigure (data); the decade chart (scale); the openings table (arithmetic).
+
+### Source log (full pass, 29 December 2026)
+
+| source | route | date | what it gave | used |
+|---|---|---|---|---|
+| Carter & Bean 2009, Neuron (author manuscript, PMC2810867) | Claude in Chrome, PMC | 29 Dec 2026 | sodium entry ratio 1.24 ± 0.29 (cortical pyramidal, n = 8), 2.00 ± 0.61 (Purkinje, n = 7), 1.98 ± 0.55 (cortical interneurons, n = 5); mice 14–20 days, 37 °C | restores "how much more than the floor" with conditions; not multiplied into our sphere |
+| Gentet et al. 2000 | abstract only (full text only as a download) | 29 Dec 2026 | 0.9 µF/cm² | already cited; count and temperature not given, said so |
+| PMC6435372 | checked | 29 Dec 2026 | Berg 2019, JASA, not the cochlear-implant channel paper wanted | not used |
+| Friesen et al. 2001, JASA | not on PMC, subscription | — | — | unread; named in Technical references with what it would have checked |

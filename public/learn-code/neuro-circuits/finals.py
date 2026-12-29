@@ -272,7 +272,7 @@ def scalp_tables():
                       "uVperVolt": difference / z_in * 1e6})
     out["pairs"] = pairs
     out["for90dB"] = {"10M": z_in / 10 ** 4.5, "100M": 100e6 / 10 ** 4.5, "1G": 1e9 / 10 ** 4.5}
-    # "suppose": a small thing under a large floor, both [choice]
+    # "suppose": a small thing under a large floor: the scale bars of Woodman 2010, Figure 1 (3 uV, 30 uV), read as peak and r.m.s. [choice]
     out["suppose"] = {"peak": 3.0, "floor": 30.0, "repeats": {str(r): (30.0 * r / 3.0) ** 2 for r in (2, 3, 5)}}
     return out
 

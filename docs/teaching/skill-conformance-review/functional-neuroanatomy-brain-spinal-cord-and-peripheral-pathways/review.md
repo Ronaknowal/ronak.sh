@@ -266,3 +266,9 @@ Verdict: **ACCEPT**.
 
 ## Anatomy redraw (29 Dec 2026)
 Figures redrawn as true-outline anatomy using the shared components in src/learn/components/lesson-labs/anatomy/, at the user's request. Independent review: round 1 four blocking, round 2 one blocking, all fixed and verified. check_claims and check_page (390/32, 768/32, 1280/16) clean on the final build.
+
+## Full pass (29 December 2026)
+- Corrected: the provenance label of PMC7419376 is Dziadkowiak et al. 2020, a CIDP paper whose 35 controls give 19.26 ± 1.09 ms; it is not a nomogram study (ledger row and page fixed).
+- Restored from sources now read: Fischl & Dale 2000 (cortex 2.5 ± 0.7 mm; gyri 2.7, sulci 2.2; 30 subjects); Begovic et al. 2014 Table 3 (EMG→force 49.73 ± 6.99 ms, rectus femoris, 14 young men, knee 30°; component order EMG→ultrasound 19.21, →MMG 20.5, then force); Hursh's slope of 6 (8–117 m/s) from Gasser's lecture. The reader-facing "Not used as sources" note is removed.
+- Drawings: MuscleLegFigure redrawn as the thigh muscle with EMG, MMG and ultrasound and the Begovic timeline; new CordCrossFigure (cord cross-section with way in, way out and the descending command).
+- check_claims: source values pinned in ladder.js and checked against the papers; claims for every restored sentence; ban list extended.

@@ -2,7 +2,7 @@ Someone falls asleep on their own forearm during a film. They wake, reach for th
 
 Ask three people why the hand would not close. The first presses on the muscle. It twitches, so the muscle works, and there the first person stops. The second has a chart of past arms and looks up the ones that behaved like this one. The third gives a small shock at a chosen place on the arm and times how long the muscle takes to answer.
 
-All three answer the biologist’s question. The third also names things that could be built: something you set, something you measure, and a way the measurement can fool you. This lesson asks what such an answer has to get right. Nothing on this page is a claim about treatment. The clinic below is a simulation of ours, and its rules are printed in section 1. Figures from papers are given with the conditions under which they were measured. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+All three answer the biologist’s question. The third also names things that could be built: something you set, something you measure, and a way the measurement can fool you. This lesson asks what such an answer has to get right. Nothing on this page is a claim about treatment. The clinic below is a simulation of ours, and its rules are printed in section 1. Figures from papers are given with the conditions under which they were measured. The page marks where each number comes from: [source: …] for a paper, named where it is used and listed under Technical references, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
 
 In brief, and it starts against the model. On cases of the kinds already in the chart, looking the arm up is enough. In our simulated clinic, look-up on the times of the replies names the blocked place in .993 ± .002 of cases. The best rule we built, which uses a model of how long a signal takes along the arm, reaches .988 ± .002. World by world the difference is −.005 ± .002: the model is very slightly behind the chart, and the whole interval lies below zero. Tapping the muscle scores .186. That is below the .202 of always naming the commonest answer, so the answer with no model is, in the mean, worse than a guess. (The paired difference is −.015 ± .017, an interval that reaches zero, so the safe reading is: no better than a guess.) Here and below, ± is half of a 95% t interval over 20 simulated worlds.
 
@@ -88,29 +88,104 @@ no measurement beyond the muscle, and the floor
 The thin stroke across the end of a bar is the 95% t interval over the 20 worlds; the dots under a bar are those worlds, one each. A row marked * was scored after the finals had been read, on the same cases.
 
 Familiar kinds of arm: share located, 20 worlds (seeds 7680 to 7699), 400 test arms each [ours]
-way of answering	mean ± 95% t half-width	lowest to highest world
-tap the muscle, then stop (no model)	.186 ± .010	.145 to .217
-always the commonest answer (the floor)	.202 ± .012	.163 to .265
-look-up, yes/no, 400 records	.871 ± .025	.760 to .932
-look-up, yes/no, own neighbours, 400 records *	.901 ± .008	.870 to .932
-look-up, times, 100 records	.993 ± .002	.983 to .998
-look-up, times, 400 records	.993 ± .002	.985 to .998
-look-up, times, 1,600 records	.992 ± .001	.988 to .998
-look-up, times, 6,400 records	.993 ± .002	.983 to 1.000
-walk the chain, yes/no *	.857 ± .008	.815 to .897
-walk the chain, one learned cut	.854 ± .006	.823 to .875
-walk the chain, predicted times	.988 ± .002	.980 to .995
-line fitted to the records, 400 records	.777 ± .021	.645 to .823
+
+way of answering
+tap the muscle, then stop (no model)
+mean ± 95% t half-width
+.186 ± .010
+lowest to highest world
+.145 to .217
+way of answering
+always the commonest answer (the floor)
+mean ± 95% t half-width
+.202 ± .012
+lowest to highest world
+.163 to .265
+way of answering
+look-up, yes/no, 400 records
+mean ± 95% t half-width
+.871 ± .025
+lowest to highest world
+.760 to .932
+way of answering
+look-up, yes/no, own neighbours, 400 records *
+mean ± 95% t half-width
+.901 ± .008
+lowest to highest world
+.870 to .932
+way of answering
+look-up, times, 100 records
+mean ± 95% t half-width
+.993 ± .002
+lowest to highest world
+.983 to .998
+way of answering
+look-up, times, 400 records
+mean ± 95% t half-width
+.993 ± .002
+lowest to highest world
+.985 to .998
+way of answering
+look-up, times, 1,600 records
+mean ± 95% t half-width
+.992 ± .001
+lowest to highest world
+.988 to .998
+way of answering
+look-up, times, 6,400 records
+mean ± 95% t half-width
+.993 ± .002
+lowest to highest world
+.983 to 1.000
+way of answering
+walk the chain, yes/no *
+mean ± 95% t half-width
+.857 ± .008
+lowest to highest world
+.815 to .897
+way of answering
+walk the chain, one learned cut
+mean ± 95% t half-width
+.854 ± .006
+lowest to highest world
+.823 to .875
+way of answering
+walk the chain, predicted times
+mean ± 95% t half-width
+.988 ± .002
+lowest to highest world
+.980 to .995
+way of answering
+line fitted to the records, 400 records
+mean ± 95% t half-width
+.777 ± .021
+lowest to highest world
+.645 to .823
 
 The two rows marked * were not in the final run. We scored them afterwards on the same arms, for the reasons given below. Every other row was fixed before the 20 worlds were opened.
 
 Three things stand out. Look-up on times is at the top, level with the walk on predicted times and very slightly ahead of it, and 100 records serve it as well as 6,400. The two ways that know nothing, tapping and the floor, sit near .2. Everything that asks only yes or no sits between .85 and .91, whoever does the answering, and so does the walk with one learned cut. The fitted line is the lowest of the ways that look at the whole arm.
 
 The centre of the lesson: two answerers, two questions
+
 Share of familiar arms located, 400 records, 20 worlds [ours]
-who answers	asked of each shock: did the muscle answer?	asked of each shock: when did it answer?	gain from asking when, paired by world
-look-up in the chart	.871 ± .025	.993 ± .002	+.122 ± .024
-a rule that walks the chain	.857 ± .008 *	.988 ± .002	+.131 ± .007 *
+
+who answers
+look-up in the chart
+asked of each shock: did the muscle answer?
+.871 ± .025
+asked of each shock: when did it answer?
+.993 ± .002
+gain from asking when, paired by world
++.122 ± .024
+who answers
+a rule that walks the chain
+asked of each shock: did the muscle answer?
+.857 ± .008 *
+asked of each shock: when did it answer?
+.988 ± .002
+gain from asking when, paired by world
++.131 ± .007 *
 
 Read the table down its columns. The step from a poor answer to a good one does not come from changing who answers. It comes from changing what is asked of each shock. Asking when is worth about 12 points to the chart and about 13 to the rule. Knowing how a reply can be faked tells you what to measure, and after that both the chart and the rule do well. This is a statement about measurement. It holds for the model and for its plain rival alike.
 
@@ -128,13 +203,67 @@ look-up, times
 Large marks are means over five worlds, small dots the five worlds. Where two lines lie on one another near .99, both are drawn.
 
 Share of familiar arms located as more shocks also twitch the muscle directly, five worlds [ours]
-share of shocks that also twitch the muscle	look-up, yes/no	look-up, times	walk, predicted times	walk, one learned cut
-0.00	.989 ± .008	.988 ± .009	.985 ± .008	.989 ± .009
-0.20	.951 ± .009	.993 ± .003	.988 ± .005	.911 ± .014
-0.35 (picked by hand)	.893 ± .018	.988 ± .007	.987 ± .008	.852 ± .036
-0.50	.846 ± .018	.994 ± .005	.989 ± .007	.831 ± .015
-0.80	.691 ± .034	.989 ± .009	.988 ± .007	.786 ± .024
-1.00	.577 ± .048	.994 ± .005	.991 ± .007	.714 ± .055
+
+share of shocks that also twitch the muscle
+0.00
+look-up, yes/no
+.989 ± .008
+look-up, times
+.988 ± .009
+walk, predicted times
+.985 ± .008
+walk, one learned cut
+.989 ± .009
+share of shocks that also twitch the muscle
+0.20
+look-up, yes/no
+.951 ± .009
+look-up, times
+.993 ± .003
+walk, predicted times
+.988 ± .005
+walk, one learned cut
+.911 ± .014
+share of shocks that also twitch the muscle
+0.35 (picked by hand)
+look-up, yes/no
+.893 ± .018
+look-up, times
+.988 ± .007
+walk, predicted times
+.987 ± .008
+walk, one learned cut
+.852 ± .036
+share of shocks that also twitch the muscle
+0.50
+look-up, yes/no
+.846 ± .018
+look-up, times
+.994 ± .005
+walk, predicted times
+.989 ± .007
+walk, one learned cut
+.831 ± .015
+share of shocks that also twitch the muscle
+0.80
+look-up, yes/no
+.691 ± .034
+look-up, times
+.989 ± .009
+walk, predicted times
+.988 ± .007
+walk, one learned cut
+.786 ± .024
+share of shocks that also twitch the muscle
+1.00
+look-up, yes/no
+.577 ± .048
+look-up, times
+.994 ± .005
+walk, predicted times
+.991 ± .007
+walk, one learned cut
+.714 ± .055
 
 At a share of 0 no reply can be faked, look-up on yes/no scores .989, and the four ways lie within half a point of one another. At a share of 1 it scores .577. The two ways that use the clock properly stay near .99 across the whole range. So the claim of this section is not “the clock is worth 12 points”. It is: the clock is worth as much as there are replies that can be faked, and that share has to be stated beside the number.
 
@@ -149,13 +278,43 @@ a line fitted to the records
 The thin stroke across the end of a bar is the 95% t interval over the 20 worlds; the dots under a bar are those worlds, one each. A row marked * was scored after the finals had been read, on the same cases.
 
 A block in the upper arm, which no record holds: share located, 20 worlds [ours]
-way of answering	mean ± 95% t half-width	lowest to highest world
-tap the muscle, the floor, and every look-up at 100, 400, 1,600 and 6,400 records	.000	.000 in every world
-walk the chain, yes/no *	.649 ± .010	.608 to .703
-walk the chain, one learned cut	.700 ± .022	.625 to .772
-line fitted to the records, 100 records	.959 ± .033	.677 to .995
-line fitted to the records, 400 records	.927 ± .054	.655 to .995
-walk the chain, predicted times	.985 ± .002	.978 to .993
+
+way of answering
+tap the muscle, the floor, and every look-up at 100, 400, 1,600 and 6,400 records
+mean ± 95% t half-width
+.000
+lowest to highest world
+.000 in every world
+way of answering
+walk the chain, yes/no *
+mean ± 95% t half-width
+.649 ± .010
+lowest to highest world
+.608 to .703
+way of answering
+walk the chain, one learned cut
+mean ± 95% t half-width
+.700 ± .022
+lowest to highest world
+.625 to .772
+way of answering
+line fitted to the records, 100 records
+mean ± 95% t half-width
+.959 ± .033
+lowest to highest world
+.677 to .995
+way of answering
+line fitted to the records, 400 records
+mean ± 95% t half-width
+.927 ± .054
+lowest to highest world
+.655 to .995
+way of answering
+walk the chain, predicted times
+mean ± 95% t half-width
+.985 ± .002
+lowest to highest world
+.978 to .993
 
 Every look-up scores .000, with 100 records and with 6,400, on yes/no and on times. A look-up can only return an answer that is written in its records, and “upper arm” is not. More records of the old kinds do not change that.
 
@@ -189,7 +348,16 @@ With 400 records the chart then refuses .946 ± .031 of the arms with a block in
 
 4. One ion to one spike
 
-Before setting any dial, an engineer needs the sizes. From one ion crossing a membrane to a hand that moves, each quantity runs over several decades, factors of ten, and over a different number of them.
+Before setting any dial, an engineer needs the sizes, and before the sizes the things that have them. The drawing follows the chain from a hand down to one ion; each panel enlarges the ringed part of the one above it.
+
+one ion, carrying 1.602 × 10⁻¹⁹ C, in the pore
+its way: from outside to inside
+
+Schematic. Each panel enlarges the ringed part of the one above, and no two panels share a scale: the sizes are written on them, and all three are this page’s choices [choice]. The cord is drawn cut down the middle; the cell bodies of the motor neurons for the hand lie in its front horn at the lowest neck and first chest segments, drawn here at the first thoracic root.
+
+Start at the top. The arm reaches 0.8 m from shoulder to hand [choice]. The muscle in the forearm is moved by nerve cells whose cell bodies sit in the spinal cord, drawn cut down the middle at the left: the ringed dot is one of them, a motor neuron, and its axon runs out through a root and down the arm in the nerve. The middle panel enlarges that one cell: its cell body, which the arithmetic below treats as a sphere 20 µm across [choice], the dendrites that receive its inputs, and the axon leaving towards the muscle. The bottom panel enlarges a patch of the cell body’s membrane: a film two molecules thick with one channel open through it, a pore about 1 nm wide [choice], and one ion passing from outside to inside. Every spike of that cell is many such ions crossing, and every movement of the hand is many such spikes.
+
+So the arm is 40,000 cell bodies long, and a cell body is 20,000 pores across [ours]. Sizes this far apart are written in decades, factors of ten. The chart below gives five quantities a bar each, from one ion crossing a membrane to a hand that moves; each runs over a different number of decades, and the distance bar runs between the two ends of the drawing above, the pore and the arm.
 
 read from a paper, with its conditions
 arithmetic of ours on sourced and chosen numbers
@@ -197,11 +365,11 @@ a number this page chose
 
 Each tick on a bar is one decade, a factor of ten. The labels under a bar name its marks from left to right.
 
-First the numbers from papers, each with its conditions [source]. One ion with a single charge carries 1.602 × 10⁻¹⁹ C, exact by the definition of the unit. One open sodium channel conducts 20 pS and stays open about 1.0 ms; that was measured at 20 °C in a heart cell, not in a neuron, so here it stands for a size only. Membrane holds 0.9 µF of capacitance per cm², measured in three kinds of neuron. A spike measured inside a cell is 77.58 ± 2.27 mV from threshold to peak in 17 regular-spiking cells of layer 5 of the cortex of wild-type mice at 22 to 24 °C, and 88.58 ± 1.37 mV in 21 bursting cells of the same layer. A spike measured outside cells, on probes left in mouse cortex, is 116 ± 26 µV from peak to peak, over 64 units in two mice (a unit is the spikes of one cell, picked out of a recording). One laboratory counts a motor nerve of the arm as normal above 49 m/s. And from a signal to the first electrical activity of a finger muscle took 185 ± 21 ms in 18 adults. That last figure belongs to a simple reaction: one known signal, one known reply, and a warning a fixed 1,500 ms before the signal (a fixed foreperiod).
+First the numbers from papers, each with its conditions. One ion with a single charge carries 1.602 × 10⁻¹⁹ C, exact by the definition of the unit [source: NIST CODATA]. One open sodium channel conducts 20 pS and stays open about 1.0 ms; that was measured at 20 °C in a heart cell, not in a neuron, so here it stands for a size only [source: Kunze and colleagues 1985]. Membrane holds 0.9 µF of capacitance per cm², measured in three kinds of neuron [source: Gentet, Stuart and Clements 2000]. A spike measured inside a cell is 77.58 ± 2.27 mV from threshold to peak in 17 regular-spiking cells of layer 5 of the cortex of wild-type mice at 22 to 24 °C, and 88.58 ± 1.37 mV in 21 bursting cells of the same layer [source: Kuang and colleagues 2022]. A spike measured outside cells, on probes left in mouse cortex, is 116 ± 26 µV from peak to peak, over 64 units in two mice (a unit is the spikes of one cell, picked out of a recording) [source: Okun and colleagues 2016]. One laboratory counts a motor nerve of the arm as normal above 49 m/s [source: Çetiner Şeker and Bayrak 2026]. And from a signal to the first electrical activity of a finger muscle took 185 ± 21 ms in 18 adults [source: Kennefick and colleagues 2014]. That last figure belongs to a simple reaction: one known signal, one known reply, and a warning a fixed 1,500 ms before the signal (a fixed foreperiod).
 
 Then five numbers we chose [choice]: a driving force of 50 mV across one open channel; a cell body taken as a bare sphere 20 µm across; a spike that swings the membrane by 80 mV; 0.8 m from shoulder to hand; and about 1 nm for a pore. The 80 mV is the first measured spike above, to one digit.
 
-Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source] at our chosen drive [choice], so the count of openings moves with the drive.
+Schematic, not to scale; the bare sphere is an idealisation of the cell body, drawn beside a real cell, which has far more membrane in its dendrites and axon. The shell is the capacitor: the charge to swing it is a floor [ours, on the measured capacitance per area and our chosen size and swing]. The channel figures are a heart cell’s [source: Kunze and colleagues 1985] at our chosen drive [choice], so the count of openings moves with the drive.
 
 The rest is arithmetic [ours]; the drawing above holds the sphere and channel parts of it. One open channel passes 1.00 pA, so one opening moves 1.00 fC, about 6,242 ions. The sphere has 11.3 pF of capacitance, so swinging it by 80 mV takes 0.905 pC, about 5.65 million ions. From shoulder to hand at 49 m/s takes 16.3 ms.
 
@@ -214,22 +382,42 @@ Driving force you assume (mV)
 
 12.215 pC, a floor. One opening of the heart-cell channel: 2.2 fC. 5552 openings, not a floor: 30536 at 20 mV, 5552 at 110 mV.
 
-The charge is a floor. This sphere and this swing need at least 0.905 pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more is not given here: Membrane Biophysics shows the same overlap of currents at rest, and Hodgkin-Huxley & Leaky Integrate-and-Fire Models takes up the spike.
+The charge is a floor. This sphere and this swing need at least 0.905 pC. A real cell has more membrane than a bare sphere, and during a spike inward and outward currents overlap, so more charge crosses than the capacitance alone demands. How much more has been measured, in neurons taken from mice 14 to 20 days old and recorded at 37 °C: the sodium that entered during one spike was 1.24 ± 0.29 times the least that the cell’s own capacitance and swing demand in pyramidal cells of the cortex (mean ± SD, 8 cells), and about twice it in two kinds of fast-firing cell, 2.00 ± 0.61 in Purkinje cells of the cerebellum (7 cells) and 1.98 ± 0.55 in interneurons of the cortex (5 cells) [source: Carter and Bean 2009]. Every one of those ratios is above 1, which is what calling the capacitive charge a floor needs. The measured cells were not our sphere, so we do not multiply its 0.905 pC by them. Membrane Biophysics shows the same overlap of currents at rest, and Hodgkin-Huxley & Leaky Integrate-and-Fire Models takes up the spike.
 
 The count of channel openings is not a floor. It is the charge divided by what one opening carries, and that depends on the driving force we assumed:
 
 Openings that would carry 0.905 pC, at four assumed driving forces [ours]
-driving force assumed	charge of one opening	openings
-20 mV	0.40 fC	2,262
-50 mV (this page’s choice)	1.00 fC	905
-65 mV	1.30 fC	696
-110 mV	2.20 fC	411
+
+driving force assumed
+20 mV
+charge of one opening
+0.40 fC
+openings
+2,262
+driving force assumed
+50 mV (this page’s choice)
+charge of one opening
+1.00 fC
+openings
+905
+driving force assumed
+65 mV
+charge of one opening
+1.30 fC
+openings
+696
+driving force assumed
+110 mV
+charge of one opening
+2.20 fC
+openings
+411
 
 So the sentence to keep is: at least 0.905 pC, which is roughly a thousand openings at the drive chosen here. The word floor belongs to the charge and never to the count of 905.
 
 The chart supports one inference, and it is about the voltage of a spike. Inside the cell it is about 80 mV. Outside, it is about a hundred microvolts. Those are the same event, 2.84 decades apart. The same event has a different size depending on where you stand, so say where you measured. Neurons, Synapses & Neural Signaling explains why. Note also where the charge bar ends: at one spike. Nothing here adds up the charge of a movement.
 
-Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source]. The event is the same; only where the electrode stands has changed.
+Schematic, not to scale; each trace has its own scale bar. Inside, the swing chosen on this page [choice]; outside, the measured peak-to-peak size [source: Okun and colleagues 2016]. The event is the same; only where the electrode stands has changed.
 
 In the drawing one electrode, a glass pipette, has its tip inside the cell body, and one, a fine wire, stands just outside it; each trace carries its own scale bar: drawn to one scale, the outside trace would be a flat line.
 
@@ -237,18 +425,46 @@ Deeper: what the voltage bar cannot say
 
 The greyed bar at the bottom of the chart runs from 50 mV to 80 mV, 0.20 decades. Both ends are choices of this page, and both are voltages across the same membrane. An earlier draft read that bar as “voltage barely moves along the chain”. It compared one of our choices with another and found nothing.
 
-The bar above it has two measured ends. With the 80 mV of the chart it is 2.84 decades; with the table’s 77.58 mV it is 2.83. Even “inside the cell” needs its convention. Those cells rest at −60.35 mV and fire at −39.76 mV [source], so from rest to peak the same spike is 98.2 mV [ours], not 77.58.
+The bar above it has two measured ends. With the 80 mV of the chart it is 2.84 decades; with the table’s 77.58 mV it is 2.83. Even “inside the cell” needs its convention. Those cells rest at −60.35 mV and fire at −39.76 mV [source: Kuang and colleagues 2022], so from rest to peak the same spike is 98.2 mV [ours], not 77.58.
 
 5. Four things an engineered answer owes
 
 A biological explanation may end at a mechanism. An engineered answer goes on, because somebody will set its dial and act on its reading. This module asks four things of it. They are our frame for these lessons, not an established standard.
 
 The four obligations
-obligation	what it asks for	on the arm that will not lift the mug	where this page meets it
-1. What the dial really does	the thing you set, with its unit, and everything it reaches	a shock at link j, in mA, reaches the nerve and also the muscle beneath it	the cochlear implant, section 6
-2. What else could produce the reading	the thing you measure, with its unit, and every other way to get it	a twitch at 0.8 ms is a faked reply; a twitch near the predicted time is a real one	our clinic, section 2
-3. Where the description stops, with a number	the condition under which the model no longer holds, as a figure	predicted times lose 14 points when speed differs between people by 10%, and 25 at 20%	only our own speed test, below. None of the three devices
-4. How it stops, and what remains after	what ends when the dial is set to zero, and what does not	one shock at a time; nothing runs between tests	deep brain stimulation, section 6, as an open question
+
+obligation
+1. What the dial really does
+what it asks for
+the thing you set, with its unit, and everything it reaches
+on the arm that will not lift the mug
+a shock at link j, in mA, reaches the nerve and also the muscle beneath it
+where this page meets it
+the cochlear implant, section 6
+obligation
+2. What else could produce the reading
+what it asks for
+the thing you measure, with its unit, and every other way to get it
+on the arm that will not lift the mug
+a twitch at 0.8 ms is a faked reply; a twitch near the predicted time is a real one
+where this page meets it
+our clinic, section 2
+obligation
+3. Where the description stops, with a number
+what it asks for
+the condition under which the model no longer holds, as a figure
+on the arm that will not lift the mug
+predicted times lose 14 points when speed differs between people by 10%, and 25 at 20%
+where this page meets it
+only our own speed test, below. None of the three devices
+obligation
+4. How it stops, and what remains after
+what it asks for
+what ends when the dial is set to zero, and what does not
+on the arm that will not lift the mug
+one shock at a time; nothing runs between tests
+where this page meets it
+deep brain stimulation, section 6, as an open question
 
 Before all four comes the question of the rivals: could a chart of past cases, or one measurement with no model, answer as well? Sections 2 and 3 asked it.
 
@@ -266,11 +482,47 @@ look-up, times
 Large marks are means over five worlds, small dots the five worlds. Where two lines lie on one another near .99, both are drawn.
 
 Share of familiar arms located as people differ in conduction speed, five worlds [ours]
-spread of the delay per link between people	walk, predicted times	look-up, times	look-up, yes/no	walk, one learned cut
-0%	.987 ± .008	.988 ± .007	.893 ± .018	.852 ± .036
-10%	.846 ± .004	.990 ± .002	.898 ± .024	.848 ± .012
-20%	.735 ± .019	.991 ± .002	.898 ± .024	.848 ± .012
-30%	.664 ± .014	.988 ± .003	.898 ± .024	.848 ± .012
+
+spread of the delay per link between people
+0%
+walk, predicted times
+.987 ± .008
+look-up, times
+.988 ± .007
+look-up, yes/no
+.893 ± .018
+walk, one learned cut
+.852 ± .036
+spread of the delay per link between people
+10%
+walk, predicted times
+.846 ± .004
+look-up, times
+.990 ± .002
+look-up, yes/no
+.898 ± .024
+walk, one learned cut
+.848 ± .012
+spread of the delay per link between people
+20%
+walk, predicted times
+.735 ± .019
+look-up, times
+.991 ± .002
+look-up, yes/no
+.898 ± .024
+walk, one learned cut
+.848 ± .012
+spread of the delay per link between people
+30%
+walk, predicted times
+.664 ± .014
+look-up, times
+.988 ± .003
+look-up, yes/no
+.898 ± .024
+walk, one learned cut
+.848 ± .012
 
 With everybody alike the predicted times score .987. At a spread of 10% they score .846, which is already below look-up on plain yes/no. At 20% they score .735, at 30% .664. Look-up on times does not move. So the sentence our model owes is: these predicted times hold while people conduct at the population’s speed; at a spread of 10% they have lost 14 points and at 20%, 25. That is what the third obligation looks like. It also says that predicted times are not needed here: the chart on times does the work and keeps doing it.
 
@@ -315,10 +567,37 @@ Measured, and proposed. The same authors propose something else: that stimulatio
 Still open, and the reason this device stands under obligation 4. It is tempting to write that a stimulator can simply be switched off. The paper we read makes no statement about switching off. What it does report is inhibition that outlasted the pulses, “sometimes over 100 ms after the end of stimulation”, and it adds that a similar inhibition after a train was also observed in patients. Stopping is itself a claim, and it needs a measurement: the moment the pulses end is not shown to be the moment their effect ends.
 
 Three devices against the obligations, as the sources read here state them
-device	assumed	measured	still open	obligation it turns on
-cochlear implant	one electrode carries one band	5 to 10 independent channels “may be available” with 12 to 22 electrodes; the same paper reports gains up to 10 electrodes	the number of independent channels for a given listener and a present device	1. what the dial really does
-muscle stimulation through the skin	units are called up as in a voluntary effort	the order is “still uncertain”; two readings; not measured in that paper	the order	1. what the dial really does
-deep brain stimulation	it inhibits the cells near the electrode	a proposal that input and output of the nucleus are separated; inhibition lasting over 100 ms after the pulses	what remains after the pulses end, and for how long	4. how it stops, and what remains after
+
+device
+cochlear implant
+assumed
+one electrode carries one band
+measured
+5 to 10 independent channels “may be available” with 12 to 22 electrodes; the same paper reports gains up to 10 electrodes
+still open
+the number of independent channels for a given listener and a present device
+obligation it turns on
+1. what the dial really does
+device
+muscle stimulation through the skin
+assumed
+units are called up as in a voluntary effort
+measured
+the order is “still uncertain”; two readings; not measured in that paper
+still open
+the order
+obligation it turns on
+1. what the dial really does
+device
+deep brain stimulation
+assumed
+it inhibits the cells near the electrode
+measured
+a proposal that input and output of the nucleus are separated; inhibition lasting over 100 ms after the pulses
+still open
+what remains after the pulses end, and for how long
+obligation it turns on
+4. how it stops, and what remains after
 7. The answer
 
 What must a model of the nervous system get right before a device is built on it? On this page: little about mechanism, and a good deal about the instrument.
@@ -332,15 +611,55 @@ At a place the records did not hold, every look-up scored .000. A line fitted to
 And the model has its own limit, which we can state with a number: its predicted times lost 14 points at a 10% spread of speed between people and 25 at 20% (five worlds, seeds 101 to 105), while look-up on times lost none.
 
 The page in one table
-question	answer	the numbers behind it
-Is a model needed for arms of recorded kinds?	No. Look-up on times is level with the model and very slightly ahead.	look-up .993 ± .002, model .988 ± .002, paired −.0048 ± .0021
-Is one measurement at the muscle enough?	No. It is no better than always naming the commonest answer.	.186 against .202, paired −.015 ± .017
-What makes the difference?	Asking when the muscle answered, not whether. It helps chart and rule alike.	chart .871 (.901 with its own search *) to .993; rule .857 * to .988; * scored after the final run
-Does that hold at every setting?	No. It grows with the share of replies that can be faked, and we picked that share.	look-up on yes/no: .989 at share 0, .893 at 0.35, .577 at share 1 (five worlds)
-What reaches a kind of arm that no record holds?	One assumption about structure. Look-up cannot; a fitted line can.	every look-up .000; fitted line .927 ± .054; model .985 ± .002
-What does the model add?	Steadiness across both kinds of arm, in the forms we ran.	model .988 and .985; line .777 and .927
-Where does the model stop?	When people differ in conduction speed.	.987 with no spread, .846 at 10%, .735 at 20%; look-up on times .991 at 20% (five worlds)
-What does an engineered answer owe?	What the dial really does; what else could produce the reading; where the description stops, with a number; how it stops, and what remains after.	no device read here states the third; our speed test does
+
+question
+Is a model needed for arms of recorded kinds?
+answer
+No. Look-up on times is level with the model and very slightly ahead.
+the numbers behind it
+look-up .993 ± .002, model .988 ± .002, paired −.0048 ± .0021
+question
+Is one measurement at the muscle enough?
+answer
+No. It is no better than always naming the commonest answer.
+the numbers behind it
+.186 against .202, paired −.015 ± .017
+question
+What makes the difference?
+answer
+Asking when the muscle answered, not whether. It helps chart and rule alike.
+the numbers behind it
+chart .871 (.901 with its own search *) to .993; rule .857 * to .988; * scored after the final run
+question
+Does that hold at every setting?
+answer
+No. It grows with the share of replies that can be faked, and we picked that share.
+the numbers behind it
+look-up on yes/no: .989 at share 0, .893 at 0.35, .577 at share 1 (five worlds)
+question
+What reaches a kind of arm that no record holds?
+answer
+One assumption about structure. Look-up cannot; a fitted line can.
+the numbers behind it
+every look-up .000; fitted line .927 ± .054; model .985 ± .002
+question
+What does the model add?
+answer
+Steadiness across both kinds of arm, in the forms we ran.
+the numbers behind it
+model .988 and .985; line .777 and .927
+question
+Where does the model stop?
+answer
+When people differ in conduction speed.
+the numbers behind it
+.987 with no spread, .846 at 10%, .735 at 20%; look-up on times .991 at 20% (five worlds)
+question
+What does an engineered answer owe?
+answer
+What the dial really does; what else could produce the reading; where the description stops, with a number; how it stops, and what remains after.
+the numbers behind it
+no device read here states the third; our speed test does
 Run it yourself
 
 Everything runs on one processor thread with NumPy. The clinic and every way of answering are in the first program, the two fitted rivals in the second, and the final run over 20 worlds in the third. worlds.py repeats the final run and saves every world; that takes about two minutes. The README lists every file and which numbers of this page each one holds.
@@ -372,7 +691,7 @@ finals.txt
 Copy
 Download
 
-The arithmetic of the decade chart, with every value marked [source], [choice] or [ours]:
+The arithmetic of the decade chart, with every value marked [source: …], [choice] or [ours]:
 
 python
 ladder.py
@@ -463,18 +782,20 @@ Okun, Lak, Carandini and Harris (2016), Long term recordings with immobile silic
 Kennefick, Maslovat and Carlsen (2014), The time course of corticospinal excitability during a simple reaction time task. How one reaction time is set up and taken apart.
 Technical references
 
-Read on 26 December 2026. Where only the abstract could be read, the entry says so.
+Read on 26 December 2026, and Carter and Bean on 29 December 2026. Where only the abstract could be read, the entry says so.
 
 NIST, CODATA value of the elementary charge: exact.
 Kunze, Lacerda, Wilson and Brown (1985), Cardiac Na currents and the inactivating, reopening, and waiting properties of single cardiac Na channels, Journal of General Physiology 86:691. Abstract only. 20 pS at 20 °C and a mean open time of about 1.0 ms at −60 to −40 mV, in a heart cell.
-Gentet, Stuart and Clements (2000), Direct measurement of specific membrane capacitance in neurons, Biophysical Journal 79:314. Abstract only. 0.9 µF/cm² in cortical pyramidal, spinal cord and hippocampal neurons.
+Gentet, Stuart and Clements (2000), Direct measurement of specific membrane capacitance in neurons, Biophysical Journal 79:314. Abstract only: the full text is served only as a file to download, which we did not open, so the number of cells and the temperature are not given here. 0.9 µF/cm² in cortical pyramidal, spinal cord and hippocampal neurons.
 Kuang and colleagues (2022), Genetic deficiency of p53 leads to structural, functional, and synaptic deficits in primary somatosensory cortical neurons of adult mice, Frontiers in Molecular Neuroscience 15:871974. Methods for the definitions and the temperature; Table 2, read on the rendered page, columns for wild-type mice: resting potential, threshold and spike amplitude of 17 regular-spiking and 21 bursting cells.
+Carter and Bean (2009), Sodium entry during action potentials of mammalian central neurons: incomplete inactivation and reduced metabolic efficiency in fast-spiking neurons, Neuron 64:898. Results, Figures 1 to 3, and methods, read in the author manuscript on PMC: neurons dissociated from mice 14 to 20 days old, recorded at 37 °C; the sodium entry ratio, the integrated sodium current of a spike divided by capacitance times the swing from threshold to peak, 1.24 ± 0.29 in cortical pyramidal cells (n = 8), 2.00 ± 0.61 in Purkinje cells (n = 7), 1.98 ± 0.55 in cortical interneurons (n = 5), means ± SD.
 Okun, Lak, Carandini and Harris (2016), Long term recordings with immobile silicon probes in the mouse cortex, PLOS ONE 11:e0151180. Peak-to-peak spike amplitude 116 ± 26 µV (median and median absolute deviation), 64 units, two mice.
 Kennefick, Maslovat and Carlsen (2014), The time course of corticospinal excitability during a simple reaction time task, PLOS ONE 9:e113563. Premotor reaction time 185 ± 21 ms, 18 adults, fixed foreperiod of 1,500 ms.
 Çetiner Şeker and Bayrak (2026), Diagnostic accuracy of ultrasonography compared with nerve conduction studies in carpal tunnel syndrome, Frontiers in Neurology. That laboratory’s criterion for a normal median motor nerve: above 49 m/s.
 Berg and colleagues (2019), Musical sound quality as a function of the number of channels in modern cochlear implant recipients, Frontiers in Neuroscience 13:999. Introduction and results.
 Arpin and colleagues (2019), Optimizing neuromuscular electrical stimulation pulse width and amplitude to promote central activation in individuals with severe spinal cord injury, Frontiers in Physiology 10:1310. Introduction.
 Chiken and Nambu (2014), Disrupting neuronal transmission: mechanism of DBS?, Frontiers in Systems Neuroscience 8:33. Whole text.
+Unread, so nothing here rests on it: Friesen and colleagues (2001), one of the studies Berg and colleagues cite for the number of independent channels, in The Journal of the Acoustical Society of America, which we could not open (a subscription journal, not on PMC). It would have let us check the older figure of 5 to 10 channels at its source instead of as Berg and colleagues report it.
 Readiness and next study
 
 You can now state the four obligations of an engineered answer and say which of them a described device meets. You can tell a faked reply from a real one by its time, and say why that choice of measurement helps a chart as well as a rule. You can place one ion, one spike and one reaction on a chart of decades, and say which bars have measured ends and which are two choices. You can say why the charge of a spike is a floor and the count of openings is not. And you can name what the plain rivals do without any model: look-up on times scored .993 on familiar arms, level with the model and slightly ahead; tapping the muscle scored no better than the floor; and a fitted line reached .927 at a place no record holds, where every look-up scored .000.

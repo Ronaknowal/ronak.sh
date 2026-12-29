@@ -1,4 +1,9 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './SignalShared.jsx';
+import { useId } from 'react';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './SignalShared.jsx';
+import { Neuron } from '../anatomy/Neuron.jsx';
+import { Synapse, synapsePoint } from '../anatomy/Synapse.jsx';
+import { Micropipette, Microwire } from '../anatomy/Electrodes.jsx';
+import { Pyramidal } from '../anatomy/NeuronTypes.jsx';
 import results from '../../../data/signalling-results.js';
 import { lawUv, R_STOP } from '../../../data/signalling-model.js';
 
@@ -273,67 +278,67 @@ export function RefractoryFigure() {
 /** One cell, a pipette inside it, a tip 50 um outside it, and the far reference both are read against. */
 export function ElectrodesFigure() {
   return <Figure id="electrodes">
-    <Canvas label="A schematic, not to scale. One neuron: a round cell body with three dendrites and an axon. A glass pipette comes down from above and its tip sits inside the cell body; it reads the swing of about 100 millivolts. A second, thin electrode comes down from the upper right and its tip stands 50 micrometres from the cell, outside it; it reads a dip of about 60 microvolts. A reference electrode far away, at the bottom right, is what both voltages are read against." height={208}>
+    <Canvas label="A schematic, not to scale. One neuron drawn as it looks: a cell body with its nucleus, branching dendrites that taper, and an axon leaving at the lower left and ending in terminal branches. A glass micropipette, its shank tapering to a fine tip, comes down from above and its tip sits inside the cell body; it reads the swing of about 100 millivolts. A thin insulated metal microwire with a bare, etched tip comes down from the upper right and its tip stands 50 micrometres from the cell body, outside the cell; it reads a dip of about 60 microvolts. A reference electrode far away, at the bottom right, is what both voltages are read against." height={208}>
       {E => {
-        const out = [], cx = E * 0.34, cy = 110, r = 16, tip = cx + 74;
+        const out = [], cx = E * 0.34, cy = 110, tip = cx + 74, cell = { x: cx, y: cy, scale: 1.55 };
         out.push(<T key="pl" x={2} y={12} a="start" c={ink.text} b>pipette: inside</T>);
         out.push(<T key="pv" x={2} y={25} a="start" c={ink.neutral}>~100 mV swing</T>);
         out.push(<T key="tl" x={E - 2} y={12} a="end" c={ink.adapted} b>tip: outside</T>);
         out.push(<T key="tv" x={E - 2} y={25} a="end" c={ink.adapted}>~60 µV dip</T>);
-        // the cell
-        [[[cx + 10, cy - 12], [cx + 26, cy - 38]], [[cx - 12, cy - 10], [cx - 34, cy - 32]], [[cx - 15, cy + 4], [cx - 44, cy + 10]], [[cx - 6, cy + 15], [cx - 28, cy + 58]]]
-          .forEach((p, i) => out.push(<L key={`d${i}`} plain c={ink.neutral} sw={i === 3 ? 2.2 : 1.8} p={p} />));
-        out.push(<C key="soma" x={cx} y={cy} r={r} c={ink.neutral} fill={ink.fill} sw={1.8} />);
-        // the pipette: a glass taper whose tip is inside the cell body
-        out.push(<L key="pip" plain close c={ink.text} fill={ink.fill} sw={1.4} p={[[cx - 6, 34], [cx + 6, 34], [cx + 1, cy - 4], [cx - 1, cy - 4]]} />);
-        // the extracellular electrode
-        out.push(<L key="ex" plain c={ink.adapted} sw={2.4} p={[[tip + 14, 34], [tip, cy]]} />);
-        out.push(<C key="exd" x={tip} y={cy} r={2.4} c={ink.adapted} fill={ink.adapted} sw={1} />);
-        // the distance
-        const dy = cy + 34;
+        out.push(<Units key="cell">
+          <Neuron at={cell} axon={125} length={24} myelin={false} />
+          {/* the glass pipette: its tip inside the cell body */}
+          <Micropipette at={{ x: cx + 1, y: cy - 1 }} kind="sharp" length={cy - 33} width={9} glass={ink.text} />
+          {/* the microwire: insulated shank, bare tip 50 µm from the soma */}
+          <Microwire at={{ x: tip, y: cy, rotate: 10.4 }} length={78} width={4.4} bare={9} metal={ink.adapted} />
+        </Units>);
+        // the distance, from the soma's centre to the wire's tip
+        const dy = cy + 40;
         out.push(<L key="dim" plain c={ink.muted} sw={1.2} p={[[cx, dy], [tip, dy]]} />);
         [cx, tip].forEach((x, i) => out.push(<L key={`tick${i}`} plain c={ink.muted} sw={1.2} p={[[x, dy - 5], [x, dy + 5]]} />));
         out.push(<L key="g1" plain c={ink.axis} sw={0.8} dash="2 3" p={[[tip, cy + 4], [tip, dy - 6]]} />);
-        out.push(<T key="dimt" x={(cx + tip) / 2} y={dy + 16} c={ink.muted}>50 µm</T>);
+        out.push(<L key="g0" plain c={ink.axis} sw={0.8} dash="2 3" p={[[cx, cy + 12], [cx, dy - 6]]} />);
+        out.push(<T key="dimt" x={(cx + tip) / 2 + 6} y={dy + 16} c={ink.muted}>50 µm</T>);
         // the reference, far away
         const gx = E - 20;
         out.push(<L key="gs" plain c={ink.neutral} sw={1.6} p={[[gx, 166], [gx, 176]]} />);
         [[9, 176], [6, 180], [3, 184]].forEach(([w, y], i) => out.push(<L key={`gl${i}`} plain c={ink.neutral} sw={1.6} p={[[gx - w, y], [gx + w, y]]} />));
         out.push(<T key="gt" x={gx - 14} y={182} a="end" c={ink.neutral}>reference, far away</T>);
-        out.push(<T key="sch" x={2} y={202} a="start" c={ink.muted}>schematic, not to scale</T>);
+        out.push(<T key="sch" x={E - 2} y={202} a="end" c={ink.muted}>schematic, not to scale</T>);
         return out;
       }}
     </Canvas>
-    <p className="signal-caption-note">Notice that both electrodes are read against the same far reference: only the side of the membrane differs. Inside, the swing is about 100 mV [source: Gerstner and colleagues, textbook]; at 50 µm outside, the dip is about 60 µV [source, assumed there: Pedreira and colleagues].</p>
+    <p className="signal-caption-note">Notice that both electrodes are read against the same far reference: only the side of the membrane differs. Inside, the swing is about 100 mV [source: <a href="#ref-gerstner">Gerstner and colleagues, textbook</a>]; at 50 µm outside, the dip is about 60 µV, the size above which spikes came only from within about 50 µm in recordings from rat hippocampus [source: <a href="#ref-henze">Henze and colleagues 2000</a>]. Not to scale: the pipette's taper and the wire are drawn far thicker and shorter than they are, and the dendrites much less branched.</p>
   </Figure>;
 }
 
 /* ------------------------------------------------- 9. the neuron, with a spike on its way */
 
+/** The end of dendrite trunk i of the kit's Neuron (the same arithmetic as Neuron.jsx), in the cell's frame. */
+const DEND = [[-150, 26, 2.2, 2], [-110, 30, 2.4, 2], [160, 22, 2.0, 1], [115, 25, 2.1, 2], [70, 16, 1.8, 1]];
+function trunkEnd(i, axon, at) {
+  const r = d => d * Math.PI / 180, a = DEND[i][0] + axon - 10, bend = (((i + 2) * 37) % 11 - 5) * 1.6;
+  const x = 6.2 * Math.cos(r(a)) + DEND[i][1] * Math.cos(r(a + bend * 1.6)), y = 6.2 * Math.sin(r(a)) + DEND[i][1] * Math.sin(r(a + bend * 1.6));
+  return [at.x + x * at.scale, at.y + y * at.scale];
+}
+
 /** Dendrites, soma, trigger zone, axon with the spike and the dead stretch behind it, terminals. */
 export function NeuronFigure() {
   return <Figure id="neuron">
-    <Canvas label="A schematic neuron, not to scale, drawn left to right. Inputs arrive on the dendrites, which join the round cell body. Where the axon leaves the body is the trigger zone: if the voltage there reaches a threshold 20 to 30 millivolts above rest, a spike starts. Along the axon the spike is a bright band moving right, a swing of about 100 millivolts inside. The stretch just behind it is dead for about 2 milliseconds, so the spike only rebuilds itself ahead and travels one way, to the terminals at the right. Inside the cell rests near minus 65 millivolts." height={198}>
+    <Canvas label="A schematic neuron, not to scale, drawn left to right as it looks: branching, tapering dendrites joining a cell body with its nucleus, and one long axon leaving it to the right. Inputs arrive on the dendrites. Where the axon leaves the body, at the axon hillock, is the trigger zone: if the voltage there reaches a threshold 20 to 30 millivolts above rest, a spike starts. Along the axon the spike is a bright band moving right, a swing of about 100 millivolts inside. The stretch just behind it is dead for about 2 milliseconds, so the spike only rebuilds itself ahead and travels one way, to the terminal branches and their boutons at the right. Inside the cell rests near minus 65 millivolts." height={198}>
       {E => {
-        const out = [], cx = 44, cy = 100, r = 15, a0 = cx + r, a1 = 76, xe = E - 34;
+        const out = [], cell = { x: 62, y: 100, scale: 1.6 }, { x: cx, y: cy } = cell, k = cell.scale, xe = E - 34;
+        const length = (xe - cx) / k - 9, a0 = cx + 9.5 * k, a1 = cx + 21 * k;
         const sx = a1 + 0.62 * (xe - a1), dead = 26;
         out.push(<T key="in" x={2} y={12} a="start" c={ink.neutral}>inputs arrive on dendrites</T>);
-        // dendrites, each with an input arriving at its tip
-        [[[cx - 10, cy - 11], [14, 40]], [[cx - 15, cy], [10, 100]], [[cx - 10, cy + 11], [14, 152]], [[cx + 4, cy - 14], [cx + 14, 40]]].forEach(([from, to], i) => {
-          out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1.8} p={[from, to]} />);
-          const dx = to[0] - cx, dy = to[1] - cy, n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
-          out.push(<L key={`i${i}`} c={ink.neutral} sw={1.4} head={4} p={[[to[0] + 10 * ux, to[1] + 10 * uy], [to[0] + 1.5 * ux, to[1] + 1.5 * uy]]} />);
+        out.push(<Units key="cell"><Neuron at={cell} axon={0} length={length} myelin={false} dendrites={DEND} /></Units>);
+        // an input arriving at the end of three dendrites
+        [0, 1, 2].forEach(i => {
+          const to = trunkEnd(i, 0, cell), dx = to[0] - cx, dy = to[1] - cy, n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
+          out.push(<L key={`i${i}`} c={ink.neutral} sw={1.4} head={4} p={[[to[0] + 11 * ux, to[1] + 11 * uy], [to[0] + 2 * ux, to[1] + 2 * uy]]} />);
         });
-        out.push(<C key="soma" x={cx} y={cy} r={r} c={ink.neutral} fill={ink.fill} sw={1.8} />);
-        out.push(<T key="somat" x={cx} y={cy + 3.5} c={ink.text}>soma</T>);
-        // trigger zone, axon, terminals
+        // trigger zone (the hillock and initial segment), the spike, and the dead stretch behind it
         out.push(<L key="ais" plain c={ink.warn} sw={4} p={[[a0, cy], [a1, cy]]} />);
-        out.push(<L key="axon" plain c={ink.neutral} sw={2} p={[[a1, cy], [xe, cy]]} />);
-        [[E - 12, cy - 20], [E - 8, cy], [E - 12, cy + 20]].forEach(([x, y], i) => {
-          out.push(<L key={`t${i}`} plain c={ink.neutral} sw={1.6} p={[[xe, cy], [x, y]]} />);
-          out.push(<C key={`k${i}`} x={x} y={y} r={3.5} c={ink.neutral} fill={ink.fill} sw={1.6} />);
-        });
-        // the spike, and the dead stretch behind it
         out.push(<R key="dead" x={sx - 6 - dead} y={cy - 4} w={dead} h={8} c={ink.warn} fill={ink.warn} o={0.45} sw={1} r={1} />);
         out.push(<R key="spike" x={sx - 6} y={cy - 5} w={12} h={10} c={ink.shared} fill={ink.shared} sw={1} r={2} />);
         out.push(<Tc key="spt" x={sx} y={cy - 50} c={ink.shared} b lo={2} hi={E - 2}>spike, ~100 mV</Tc>);
@@ -341,59 +346,127 @@ export function NeuronFigure() {
         out.push(<L key="arrow" c={ink.shared} sw={1.8} p={[[sx - 14, cy - 26], [sx + 30, cy - 26]]} />);
         out.push(<Tc key="deadt" x={sx - 6 - dead / 2} y={cy + 20} c={ink.warn} lo={2} hi={E - 2}>dead, ~2 ms</Tc>);
         out.push(<T key="term" x={E - 2} y={cy + 36} a="end" c={ink.neutral}>terminals</T>);
+        // the soma's label, on a leader from above the cell
+        out.push(<L key="sl" plain c={ink.line} sw={1} p={[[cx + 4, cy - 9], [cx + 20, cy - 58]]} />);
+        out.push(<T key="somat" x={cx + 22} y={cy - 62} a="start" c={ink.text}>soma</T>);
         // the trigger zone's label, below, on a short leader
         out.push(<L key="lead" plain c={ink.warn} sw={1} p={[[(a0 + a1) / 2, cy + 5], [(a0 + a1) / 2, cy + 31]]} />);
-        out.push(<T key="trig" x={40} y={cy + 43} a="start" c={ink.warn} b>trigger zone</T>);
-        out.push(<T key="thr" x={40} y={cy + 56} a="start" c={ink.warn}>threshold 20–30 mV above rest</T>);
+        out.push(<T key="trig" x={78} y={cy + 43} a="start" c={ink.warn} b>trigger zone</T>);
+        out.push(<T key="thr" x={E - 2} y={cy + 56} a="end" c={ink.warn}>threshold 20–30 mV above rest</T>);
         out.push(<T key="rest" x={2} y={cy + 76} a="start" c={ink.muted}>inside rests near −65 mV</T>);
         out.push(<T key="sch" x={2} y={cy + 90} a="start" c={ink.muted}>schematic, not to scale</T>);
         return out;
       }}
     </Canvas>
-    <p className="signal-caption-note">Notice that whether a spike starts is decided at the trigger zone, and that the dead stretch behind it is why it travels one way. Rest, threshold and the size of the swing are textbook values [source: Gerstner and colleagues]; the 2 ms dead time is the one our simulation uses [choice]. The trigger zone is drawn where the axon leaves the soma, as textbook drawings usually place it; this page does not source that place.</p>
+    <p className="signal-caption-note">Notice that whether a spike starts is decided at the trigger zone, and that the dead stretch behind it is why it travels one way. Rest, threshold and the size of the swing are textbook values [source: <a href="#ref-gerstner">Gerstner and colleagues</a>]; the 2 ms dead time is the one our simulation uses [choice]. The trigger zone is drawn where the axon leaves the soma, as textbook drawings usually place it; this page does not source that place. Not to scale: the axon is drawn short, bare of myelin, and the dendrites much less branched than a real cell's.</p>
   </Figure>;
 }
 
 /* ------------------------------------------------- 10. the synapse as a relay */
 
-/** Terminal, vesicles, cleft, receptors; then the two outcomes of one arriving spike. */
+/** Bouton, vesicles, cleft, receptors on a spine; then the two outcomes of one arriving spike. */
 export function SynapseFigure() {
+  const clip = useId().replace(/:/g, '');
   return <Figure id="synapse">
-    <Canvas label="A schematic synapse, not to scale. A spike arrives down the axon into the sending terminal, which holds small vesicles of transmitter; one vesicle sits against the terminal's lower face, and there the outcome splits. Released, with a mean chance of 0.14 at one terminal: transmitter crosses the narrow cleft to the receptors on the receiving cell, their channels open and a small, slow current flows. Or nothing: the vesicle stays, the spike is lost, which is the usual case." height={182}>
+    <Canvas label="A schematic synapse in section, not to scale, as an electron micrograph shows it. A spike arrives down the axon into the sending terminal, a swollen bouton that holds a mitochondrion and many small round vesicles of transmitter; one vesicle lies docked against the terminal's lower face, at the active zone, and there the outcome splits. Released, with a mean chance of 0.14 at one terminal, straight down: transmitter crosses the narrow cleft to the receptors in the dense band on the head of a dendritic spine of the receiving cell, their channels open and a small, slow current flows. Or, to the right, nothing: the vesicle stays, the spike is lost, which is the usual case." height={240}>
       {E => {
-        const out = [], tx = 22, tw = 88, cx = tx + tw / 2, dock = [cx, 62], right = tx + tw + 8;
-        // the arriving spike
-        out.push(<L key="ax" plain c={ink.neutral} sw={2} p={[[cx, 2], [cx, 22]]} />);
-        out.push(<L key="sp" c={ink.shared} sw={1.8} p={[[cx + 10, 3], [cx + 10, 19]]} />);
-        out.push(<T key="spt" x={cx + 16} y={14} a="start" c={ink.shared}>spike arrives</T>);
-        // the terminal and its vesicles
-        out.push(<L key="term" plain close c={ink.neutral} fill={ink.fill} sw={1.8} p={[[tx + 14, 22], [tx + tw - 14, 22], [tx + tw, 36], [tx + tw, 68], [tx, 68], [tx, 36], [tx + 14, 22]]} />);
-        [[-28, 36], [-11, 33], [6, 37], [24, 34], [-20, 51], [14, 50]].forEach(([dx, y], i) => out.push(<C key={`v${i}`} x={cx + dx} y={y} r={4.5} c={ink.neutral} fill={ink.fill} sw={1.3} />));
-        out.push(<C key="dock" x={dock[0]} y={dock[1]} r={4.5} c={ink.shared} fill={ink.shared} sw={1.3} />);
-        out.push(<T key="tt" x={right} y={38} a="start" c={ink.neutral}>terminal</T>);
-        out.push(<T key="vt" x={right} y={52} a="start" c={ink.neutral}>vesicles</T>);
-        // the split, at the docked vesicle
-        out.push(<L key="br" c={ink.line} sw={1.6} p={[[dock[0] + 6, dock[1] + 2], [right + 2, 90]]} />);
-        out.push(<T key="no" x={right + 6} y={98} a="start" c={ink.text} b>nothing</T>);
-        out.push(<T key="nop" x={right + 6} y={111} a="start" c={ink.neutral}>spike lost</T>);
-        out.push(<T key="nom" x={right + 6} y={124} a="start" c={ink.muted}>the usual case</T>);
-        // released: transmitter crosses the cleft to the receptors
-        out.push(<L key="rel" c={ink.shared} sw={1.6} head={4} p={[[dock[0], dock[1] + 5], [dock[0], 77]]} />);
-        [[-10, 74], [9, 72], [-5, 79], [12, 78]].forEach(([dx, y], i) => out.push(<C key={`tr${i}`} x={cx + dx} y={y} r={1.4} c={ink.shared} fill={ink.shared} sw={0.6} />));
-        out.push(<L key="post" plain c={ink.neutral} sw={2} p={[[tx - 6, 86], [tx + tw + 2, 86]]} />);
-        [-30, -15, 15, 30].forEach((dx, i) => out.push(<L key={`r${i}`} plain c={ink.neutral} sw={1.3} p={[[cx + dx - 3, 86], [cx + dx - 3, 80], [cx + dx + 3, 80], [cx + dx + 3, 86]]} />));
-        out.push(<T key="ct" x={right} y={80} a="start" c={ink.muted}>cleft</T>);
-        out.push(<T key="pt" x={tx} y={100} a="start" c={ink.muted}>receiving cell</T>);
-        out.push(<T key="rl" x={2} y={116} a="start" c={ink.shared} b>released: mean 0.14</T>);
-        out.push(<T key="op" x={2} y={130} a="start" c={ink.neutral}>channels open</T>);
-        const pts = Array.from({ length: 41 }, (_, k) => { const t = 8 * k / 40; return [10 + 80 * k / 40, 138 + 24 * (1 - Math.exp(-t / 0.35)) * Math.exp(-t / 2.4)]; });
-        out.push(<L key="cur0" plain c={ink.axis} sw={0.8} dash="2 3" p={[[10, 138], [90, 138]]} />);
+        const out = [], at = { x: 72, y: 87, scale: 1.6 }, P = n => synapsePoint(n, at), right = at.x + 40;
+        const cut = at.x + 30 * at.scale; // the dendrite is drawn cut short at both ends
+        const dock = P('docked'), cleft = P('cleft'), head = P('spineHead');
+        out.push(<Units key="syn">
+          <defs><clipPath id={clip}><rect x={at.x - 30 * at.scale} y="0" width={60 * at.scale} height="400" /></clipPath></defs>
+          <g clipPath={`url(#${clip})`}><Synapse at={at} /></g>
+          <path d={`M${cut} ${at.y + 34 * at.scale}a2 ${6 * at.scale} 0 0 1 0 ${12 * at.scale}M${2 * at.x - cut} ${at.y + 34 * at.scale}a2 ${6 * at.scale} 0 0 0 0 ${12 * at.scale}`} fill="none" stroke={ink.axis} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+          <path d={`M${dock[0] + 3.5} ${dock[1]}a3.5 3.5 0 1 0 -7 0a3.5 3.5 0 1 0 7 0`} fill={ink.shared} stroke={ink.shared} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        </Units>);
+        // the arriving spike, beside the axon
+        out.push(<L key="sp" c={ink.shared} sw={1.8} p={[[at.x + 10, 3], [at.x + 10, 19]]} />);
+        out.push(<T key="spt" x={at.x + 16} y={14} a="start" c={ink.shared}>spike arrives</T>);
+        // the terminal and its vesicles, named on leaders from the right
+        const ves = P('vesicle');
+        out.push(<L key="tl" plain c={ink.line} sw={1} p={[[at.x + 30, 44], [right + 8, 40]]} />);
+        out.push(<T key="tt" x={right + 10} y={43} a="start" c={ink.neutral}>terminal</T>);
+        out.push(<L key="vl" plain c={ink.line} sw={1} p={[[ves[0] + 4, ves[1]], [right + 8, 58]]} />);
+        out.push(<T key="vt" x={right + 10} y={61} a="start" c={ink.neutral}>vesicles</T>);
+        // the split, at the docked vesicle: to the right, nothing
+        out.push(<L key="br" c={ink.line} sw={1.6} p={[[dock[0] + 5, dock[1] - 2], [right + 9, 74]]} />);
+        out.push(<T key="no" x={right + 14} y={84} a="start" c={ink.text} b>nothing</T>);
+        out.push(<T key="nop" x={right + 14} y={97} a="start" c={ink.neutral}>spike lost</T>);
+        out.push(<T key="nom" x={right + 14} y={110} a="start" c={ink.muted}>the usual case</T>);
+        // straight down, released: transmitter in the cleft, the arrow into the spine head
+        [-6.5, -3.5, 0.5, 3.5].forEach((dx, i) => out.push(<C key={`tr${i}`} x={cleft[0] + dx} y={cleft[1] + (i % 2 ? 0.6 : -0.6)} r={0.9} c={ink.shared} fill={ink.shared} sw={0.6} />));
+        out.push(<L key="rel" c={ink.shared} sw={1.6} head={4} p={[[dock[0], dock[1] + 6], [dock[0], head[1] + 2]]} />);
+        out.push(<L key="cl" plain c={ink.line} sw={1} p={[[cleft[0] + 21, cleft[1]], [right + 12, 126]]} />);
+        out.push(<T key="ct" x={right + 14} y={130} a="start" c={ink.muted}>cleft</T>);
+        out.push(<L key="pl" plain c={ink.line} sw={1} p={[[cut - 4, at.y + 42 * at.scale], [right + 12, 172]]} />);
+        out.push(<T key="pt" x={right + 14} y={180} a="start" c={ink.muted}>receiving cell</T>);
+        out.push(<T key="ps" x={right + 14} y={193} a="start" c={ink.muted}>(a dendrite)</T>);
+        out.push(<T key="rl" x={2} y={180} a="start" c={ink.shared} b>released: mean 0.14</T>);
+        out.push(<T key="op" x={2} y={194} a="start" c={ink.neutral}>channels open</T>);
+        const pts = Array.from({ length: 41 }, (_, k) => { const t = 8 * k / 40; return [10 + 80 * k / 40, 202 + 24 * (1 - Math.exp(-t / 0.35)) * Math.exp(-t / 2.4)]; });
+        out.push(<L key="cur0" plain c={ink.axis} sw={0.8} dash="2 3" p={[[10, 202], [90, 202]]} />);
         out.push(<L key="cur" plain c={ink.shared} sw={2} p={pts} />);
-        out.push(<T key="curt" x={2} y={176} a="start" c={ink.neutral}>small, slow current</T>);
+        out.push(<T key="curt" x={2} y={236} a="start" c={ink.neutral}>small, slow current</T>);
         return out;
       }}
     </Canvas>
-    <p className="signal-caption-note">Notice that the split happens in the sending terminal, at the docked vesicle, and that the branch to nothing is the usual outcome. Schematic, not to scale; the current is a drawing. Release chance at one terminal: mean 0.14, from 0 to 0.53 over 43 terminals in rat hippocampal slices at 24 °C [source: Holderith and colleagues 2012]. The current decays in about 2 to 5 ms at the commonest fast excitatory receptor, and rises in about 1 ms and decays in about 6 ms at the commonest fast inhibitory one [source: Gerstner and colleagues, textbook].</p>
+    <p className="signal-caption-note">Notice that the split happens in the sending terminal, at the docked vesicle, and that the branch to nothing is the usual outcome. Schematic, not to scale: a bouton is about 1 µm across and the cleft about 20 nm, so the cleft and receptors are drawn several times too wide; the current is a drawing. Release chance at one terminal: mean 0.14, from 0 to 0.53 over 43 terminals in rat hippocampal slices at 24 °C [source: <a href="#ref-holderith">Holderith and colleagues 2012</a>]. The current decays in about 2 to 5 ms at the commonest fast excitatory receptor, and rises in about 1 ms and decays in about 6 ms at the commonest fast inhibitory one [source: <a href="#ref-gerstner">Gerstner and colleagues, textbook</a>].</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------- 10b. one connection: several contacts, one delay */
+
+/** Two measured connections, drawn as one: cell A's axon makes several contacts on cell B; below, a spike
+ *  in A, the response it gives in B after the measured latency, and a trial in which it gives none. */
+export const CONNECTION = { latency: 1.47, latencySem: 0.14, amplitude: 0.43, amplitudeSem: 0.07, failures: 21.91, pairs: 59, contacts: [4, 8], contactsMean: 5.5 };
+export function ConnectionFigure() {
+  const c = CONNECTION, A0 = { x: 46, y: 96, scale: 0.8 }, B0 = { x: 160, y: 96, scale: 0.8 }, shape = { apical: 60, length: 44 };
+  const contacts = [[149.6, 107.2], [157, 108.4], [163.4, 108.8], [170.4, 107.2], [154.3, 77.2]];
+  return <Figure id="connection">
+    <Canvas max={236} height={284} label={`One connection between two pyramidal cells of the cortex, schematic. Cell A, the sending cell, on the left; cell B, the receiving cell, on the right, each with its triangular cell body, an apical dendrite rising to a tuft and basal dendrites below. Cell A's axon runs down, turns right and branches to make five contacts on cell B's dendrites, four on the basal dendrites and one on an oblique branch of the apical dendrite: one connection, several terminals. Below, on one time axis in milliseconds: a spike in cell A at 0; in cell B a small response that starts ${c.latency} milliseconds later and is about ${c.amplitude} millivolts high; and a trial in which the same spike gives no response at all.`}>
+      {E => {
+        const out = [];
+        out.push(<Units key="cells">
+          <Pyramidal at={A0} {...shape} collaterals={false} />
+          <Pyramidal at={B0} {...shape} axon={false} />
+        </Units>);
+        out.push(<T key="ta" x={46} y={12} c={ink.shared}>cell A, sending</T>);
+        out.push(<T key="tb" x={160} y={12} c={ink.neutral}>cell B, receiving</T>);
+        // A's axon to B, branching to the contacts
+        const trunk = [[46, 126], [56, 134], [90, 134], [122, 126]];
+        out.push(<L key="ax" plain c={ink.shared} sw={1.4} p={trunk} />);
+        const branch = (to, via, key) => out.push(<L key={key} plain c={ink.shared} sw={1} p={[[122, 126], ...via, to]} />);
+        branch(contacts[0], [[136, 116]], 'b0'); branch(contacts[1], [[140, 120], [150, 117]], 'b1'); branch(contacts[2], [[142, 123], [158, 120]], 'b2');
+        branch(contacts[3], [[144, 126], [166, 122]], 'b3'); branch(contacts[4], [[130, 110], [140, 92], [148, 82]], 'b4');
+        contacts.forEach(([x, y], i) => out.push(<C key={`k${i}`} x={x} y={y} r={1.9} c={ink.shared} fill={ink.shared} sw={1} />));
+        out.push(<T key="ct" x={E - 2} y={136} a="end" c={ink.shared}>contacts</T>);
+        out.push(<L key="ctl" plain c={ink.axis} sw={1} p={[[E - 54, 130], [contacts[3][0] + 2.4, contacts[3][1] + 2.2]]} />);
+        // the traces
+        const x = t => 30 + (E - 40) * t / 20, axY = 254;
+        out.push(<T key="ra" x={E - 2} y={160} a="end" c={ink.shared}>spike in A</T>);
+        out.push(<L key="sa" plain c={ink.shared} sw={1.6} p={[[x(-1.4), 172], [x(-0.2), 172], [x(0), 152], [x(0.25), 175], [x(0.6), 172], [x(20), 172]]} />);
+        out.push(<T key="rb" x={E - 2} y={186} a="end" c={ink.neutral}>response in B</T>);
+        const resp = Array.from({ length: 81 }, (_, k) => { const t = c.latency + (20 - c.latency) * k / 80, u = t - c.latency; return [x(t), 214 - 14 * (Math.exp(-u / 4.5) - Math.exp(-u / 1.2)) / 0.53]; });
+        out.push(<L key="sb0" plain c={ink.neutral} sw={1.6} p={[[x(-1.4), 214], [x(c.latency), 214]]} />);
+        out.push(<L key="sb" plain c={ink.neutral} sw={1.6} p={resp} />);
+        const peak = resp.reduce((m, q) => (q[1] < m[1] ? q : m));
+        out.push(<L key="amp" plain c={ink.text} sw={1.4} p={[[peak[0] + 10, 214], [peak[0] + 10, 200]]} />);
+        out.push(<T key="ampt" x={peak[0] + 14} y={196} a="start" c={ink.text}>{`${c.amplitude} mV`}</T>);
+        out.push(<L key="g" plain c={ink.axis} sw={1} dash="2 3" p={[[x(c.latency), 176], [x(c.latency), 212]]} />);
+        out.push(<L key="br" plain c={ink.warn} sw={1.3} p={[[x(0), 218], [x(0), 222], [x(c.latency), 222], [x(c.latency), 218]]} />);
+        out.push(<T key="brt" x={x(c.latency / 2) - 4} y={234} a="start" c={ink.warn}>{`${c.latency} ms`}</T>);
+        out.push(<T key="rf" x={E - 2} y={232} a="end" c={ink.muted}>a failure: no response</T>);
+        out.push(<L key="sf" plain c={ink.muted} sw={1.4} dash="4 3" p={[[x(-1.4), 240], [x(20), 240]]} />);
+        out.push(<L key="axl" plain c={ink.axis} sw={1.2} p={[[x(0), axY], [x(20), axY]]} />);
+        [0, 5, 10, 15, 20].forEach(v => {
+          out.push(<L key={`k${v}`} plain c={ink.axis} sw={1.2} p={[[x(v), axY], [x(v), axY + 3]]} />);
+          out.push(<Tc key={`t${v}`} x={x(v)} y={axY + 14} c={ink.axis} lo={1} hi={E - 1}>{String(v)}</Tc>);
+        });
+        out.push(<T key="at" x={E - 2} y={axY + 28} a="end" c={ink.muted}>ms after the spike in A</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="signal-caption-note">Schematic cells, contacts and traces; the rows are not drawn to one voltage scale, and the response’s shape after its start is a drawing. The number of contacts, 4 to 8 per connection with a mean of 5.5, is from connections between large pyramidal cells of layer 5 in slices of young rats’ cortex [source: <a href="#ref-markram">Markram and colleagues 1997</a>]; the latency of {c.latency} ms and the mean response of {c.amplitude} mV are from {c.pairs} connections between pyramidal cells of layer 2 in anaesthetised mice at 37 °C [source: <a href="#ref-jouhanneau">Jouhanneau and colleagues 2015</a>]. Two preparations, drawn together to show the parts of one connection.</p>
   </Figure>;
 }
 
@@ -477,7 +550,7 @@ export function BudgetFigure() {
         return out;
       }}
     </Canvas>
-    <p className="signal-caption-note">Notice the two amber bars: keeping the resting voltage costs about as much as the spikes. A calculated budget at an assumed 4 spikes a second per cell [source: Howarth, Gleeson and Attwell 2012].</p>
+    <p className="signal-caption-note">Notice the two amber bars: keeping the resting voltage costs about as much as the spikes. A calculated budget at an assumed 4 spikes a second per cell [source: <a href="#ref-howarth">Howarth, Gleeson and Attwell 2012</a>].</p>
   </Figure>;
 }
 

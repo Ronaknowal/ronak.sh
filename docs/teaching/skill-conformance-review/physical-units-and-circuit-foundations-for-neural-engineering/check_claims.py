@@ -189,6 +189,14 @@ def claims_of(r):
         f"that is {d(e['cap']['c_e_pF'], 1)} pF and {d(e['cap']['formula'])} µV; a sum from 10⁻⁴ to 10⁷ Hz gives {d(e['cap']['integral'])} µV",
         f"but {d(arm(B, '10', 'rms', 'capNoShare'))} for the 5 MΩ tip, below every one of the {B['rms']['10']['rows']} electrodes",
         f"it says {d(D['capNoShare'])} µV without the share and {d(D['capShare'])} with the shortcut share",
+        # sources read on 29 December 2026 (findings): Lempka et al. 2011, results; Woodman 2010, Figure 1
+        "found 10.2 µV of this background (a standard deviation, that is an r.m.s. value) in a band of 450–5000 Hz, against 6.23 µV of thermal noise",
+        "at a quarter of the density it found 3.86 µV, and in a wider band of 100–10,000 Hz 17.7 µV",
+        "325 model neurons around a model microelectrode, at a density of 9.5 × 10⁶ neurons per cm³ firing 20 times a second",
+        "the responses are drawn against a scale bar of 3 µV and the raw EEG against one of 30 µV",
+        f"Take those two bars as a response of {r['scalp']['suppose']['peak']:g} µV peak under a floor of {r['scalp']['suppose']['floor']:g} µV r.m.s.",
+        # the averaging drawing's walk-through: the floor after N trials, floor / sqrt(N)
+        f"{r['scalp']['suppose']['floor'] / math.sqrt(r['scalp']['suppose']['repeats']['2']):.1f} µV after {r['scalp']['suppose']['repeats']['2']:.0f} trials and {r['scalp']['suppose']['floor'] / math.sqrt(r['scalp']['suppose']['repeats']['5']):.1f} µV after {r['scalp']['suppose']['repeats']['5']:.0f} [ours]",
     ]
 
 
@@ -274,6 +282,9 @@ REGISTERED = {
     "source: review and notes": "0.1 1.0 28 2.7 9 0.5 1 10 100 12 5 20 1306.5709 178 278 2013",
     "source: measured paper": "44 67 46 0.88 0.7 0.98 97 400 2402.04389 2024 2403.07758 500",
     "source: requirement": "90 0.3 16 10",
+    "source: Lempka et al. 2011, a simulation (read 29 Dec 2026)": "325 9.5 10 6 20 10.2 450 5000 6.23 3.86 100 10000 17.7 2011 2.4",
+    "source: Woodman 2010, Figure 1 (read 29 Dec 2026)": "3 30 2010 1",
+    "averaging drawing: floor / sqrt(N) for N = 400 and 2500, checked in claims_of": "1.5 0.6",
     "source: constants and old papers": "1.380649 1.380 649 23 1928 32 97 110 2022 37 25",
     "choice: grid, claims, jar, conventions": "0.80 0.85 0.90 0.95 1.00 0.8 0.9 150 60 600 3000 5000 000 6 1.36 2.04 2.76 2 3 4 7 15 40 18 0.01 80 45 21 24 1.4 4.1 63 95 26 3.00",
     "plain counts, section numbers, powers and unit arithmetic": "0 1 2 3 4 5 6 7 8 9 10 12 15 16 21 23 100 1000 2000 70 17 39 0.01 0.3 7500 299 531 0.029 0.301 4.282 2.88 22.5 2.5",
@@ -312,8 +323,12 @@ def check_page(r, page, labels, body):
     check(parts[0].count(verdict) == 1 and verdict in next((p for t, p in named.items() if t.startswith("8. ")), "") and verdict in named.get("Readiness and next study", ""), "the verdict on the slide is missing from the opening, section 8 or Readiness")
     check("ot if the floor figures are r.m.s." in answer and "if they are peak-to-peak" in answer, "the verdict on the slide is missing from the answer")
     # words the rulings forbid
-    for word in ("mismatch", "single unit", "repaired rule", "exchange rate", "Woodman", "measured range", "every scalp guideline", "low-impedance rule"):
+    for word in ("mismatch", "single unit", "repaired rule", "exchange rate", "measured range", "every scalp guideline", "low-impedance rule", "Not used as sources", "a paper we have not read"):
         check(word not in page.replace("single units recording within subcortical layers", ""), f"the page says “{word}”")
+    # every source is named at its claim (bare "[source]" withdrawn, 29 Dec 2026), and the restored ones are listed
+    check("[source]" not in page and "[source]" not in labels, "a bare [source] tag stands on the page")
+    for name in ("Lempka", "Woodman", "Marblestone", "Greenhorn", "Intan", "Kleinfeld", "Tatum", "Akwaboah"):
+        check(page.count(name) >= 2, f"{name} is not both named at a claim and listed in the references")
     # practice answers outside the practice section
     for answer_text in LEAKS:
         check(answer_text not in body, f"practice answer “{answer_text}” stands in the body")

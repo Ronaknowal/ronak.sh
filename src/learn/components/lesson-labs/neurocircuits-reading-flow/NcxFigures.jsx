@@ -1,6 +1,11 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './NcxShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NcxShared.jsx';
+import { line, Microwire, Neuron } from '../anatomy/index.js';
+import { circuitPoint, Ground, OpAmp } from '../anatomy/CircuitSymbols.jsx';
+import { HeadLateral } from '../anatomy/Head.jsx';
+import { ScalpElectrode, scalpElectrodePoint } from '../anatomy/ScalpElectrode.jsx';
+import { Headstage, headstagePoint, Monitor, monitorPoint } from '../anatomy/Chip.jsx';
 import { amplifierInput, electrode, elementFor, magnitude, share } from '../../../data/neuro-circuits-model.js';
-import { budget as budgetResults, byhand, claims, jar } from '../../../data/neuro-circuits-results.js';
+import { budget as budgetResults, byhand, claims, jar, scalp as scalpResults } from '../../../data/neuro-circuits-results.js';
 
 /* Drawings of the lesson Physical Units and Circuit Foundations for Neural Engineering.
  * Every plotted value is read from neuro-circuits-results.js (the final run) or computed by
@@ -58,29 +63,57 @@ function Capacitor({ x, y, c = ink.shared, slanted = false }) {
 
 /* ---------------------------------------------------------------- section 1: the jar */
 
+/** A path in units (inside <Units>), with a stroke that does not scale. */
+const P = ({ d, c = 'none', fill = 'none', o, sw = 1.2, dash, so }) => <path d={d} stroke={c} strokeOpacity={so} fill={fill} fillOpacity={o} strokeDasharray={dash} {...line(sw)} />;
+const rnd = v => Math.round(v * 100) / 100;
+
+/** The jar in section: starter inside, the glass wall, the thermometer taped to the outside, the air, the room;
+ *  below it, the rise falling across the same places. */
 export function JarFigure() {
   const s = jar.share;
   return <Figure id="ncx-jar">
-    <Canvas max={320} height={134} label={`The jar in section. Heat crosses the glass, worth ${jar.glass}, and then leaves the thermometer through the air, worth ${jar.air}. A rise of ${jar.rise} degrees inside falls to ${f2(jar.arrives)} degrees at the thermometer and to nothing in the room.`}>
+    <Canvas max={320} height={196} label={`The jar in section: a glass jar with a lid, half full of sourdough starter with bubbles in it, and a small digital thermometer taped to the outside of the glass. Heat crosses the glass, worth ${jar.glass}, and then leaves the thermometer through the air, worth ${jar.air}. Below the jar, a line shows the temperature across the same places: a rise of ${jar.rise} degrees inside falls to ${f2(jar.arrives)} degrees at the thermometer and to nothing in the room.`}>
       {E => {
-        const left = 4, w = E - 8, a = left + 0.24 * w, b = a + 0.2 * w, c = b + 0.3 * w, right = left + w;
-        const top = 78, bottom = 108, at = top + (1 - s) * (bottom - top);
-        return [
+        const left = 4, w = E - 8, right = left + w, t = Math.max(8, 0.045 * w);
+        const xL = left + 2, a = left + 0.4 * w, b = a + t, tw = 9, c = b + 0.24 * w;
+        const jt = 40, jb = 124, fillTop = 76, neck = 6;
+        const top = 146, bottom = 172, at = top + (1 - s) * (bottom - top);
+        // the jar: outer outline of the glass, then the inside, so the walls show their thickness
+        const outer = `M${rnd(xL + neck)} ${jt}V${jt + 4}Q${rnd(xL)} ${jt + 8} ${rnd(xL)} ${jt + 16}V${jb - 5}Q${rnd(xL)} ${jb} ${rnd(xL + 5)} ${jb}H${rnd(b - 5)}Q${rnd(b)} ${jb} ${rnd(b)} ${jb - 5}V${jt + 16}Q${rnd(b)} ${jt + 8} ${rnd(b - neck)} ${jt + 4}V${jt}Z`;
+        const inner = `M${rnd(xL + neck + t * 0.7)} ${jt}V${jt + 6}Q${rnd(xL + t)} ${jt + 10} ${rnd(xL + t)} ${jt + 18}V${jb - t - 3}Q${rnd(xL + t)} ${rnd(jb - t)} ${rnd(xL + t + 3)} ${rnd(jb - t)}H${rnd(a - 3)}Q${rnd(a)} ${rnd(jb - t)} ${rnd(a)} ${jb - t - 3}V${jt + 18}Q${rnd(a)} ${jt + 10} ${rnd(b - neck - t * 0.7)} ${jt + 6}V${jt}Z`;
+        const dough = `M${rnd(xL + t)} ${fillTop + 2}Q${rnd((xL + a) / 2)} ${fillTop - 5} ${rnd(a)} ${fillTop + 1}V${jb - t - 3}Q${rnd(a)} ${rnd(jb - t)} ${rnd(a - 3)} ${rnd(jb - t)}H${rnd(xL + t + 3)}Q${rnd(xL + t)} ${rnd(jb - t)} ${rnd(xL + t)} ${jb - t - 3}Z`;
+        const bubbles = [[0.18, 92, 1.6], [0.32, 104, 1.2], [0.5, 86, 1.4], [0.62, 110, 1.8], [0.78, 96, 1.1], [0.42, 116, 1.0], [0.25, 112, 1.3], [0.7, 84, 1.0]]
+          .map(([u, y, r]) => { const x = xL + t + (a - xL - t) * u; return `M${rnd(x + r)} ${y}a${r} ${r} 0 1 0 ${rnd(-2 * r)} 0a${r} ${r} 0 1 0 ${rnd(2 * r)} 0`; }).join('');
+        const ty = 82, th = 24, tx = b;
+        const out = [
           <T key="t1" x={left} y={11} a="start" c={ink.shared}>inside the jar</T>,
           <T key="t2" x={right} y={11} a="end" c={ink.neutral}>the room</T>,
-          <T key="t3" x={(a + b) / 2} y={25} c={ink.neutral}>glass {jar.glass}</T>,
-          <T key="t4" x={(b + c) / 2} y={25} c={ink.adapted}>air {jar.air}</T>,
-          <R key="r1" x={left} y={31} w={a - left} h={24} c={ink.shared} fill={ink.shared} o={0.35} />,
-          <R key="r2" x={a} y={31} w={b - a} h={24} c={ink.neutral} fill={ink.neutral} o={0.3} />,
-          <R key="r3" x={b} y={31} w={c - b} h={24} c={ink.adapted} dash="4 3" />,
-          <R key="r4" x={c} y={31} w={right - c} h={24} c={ink.axis} />,
-          <C key="th" x={b} y={43} r={5} c={ink.text} fill={ink.text} />,
-          <T key="t5" x={left} y={72} a="start" c={ink.shared}>+{f2(jar.rise)} °C</T>,
-          <T key="t6" x={right} y={102} a="end" c={ink.neutral}>+0</T>,
+          <T key="t3" x={(a + b) / 2} y={27} c={ink.neutral}>glass {jar.glass}</T>,
+          <T key="t4" x={(b + tw + c) / 2 + 4} y={27} c={ink.adapted}>air {jar.air}</T>,
+          <Units key="jar">
+            {/* the air the heat leaves through, around the thermometer: a dashed outline */}
+            <P d={`M${rnd(b + tw)} ${ty - 10}H${rnd(c)}V${ty + th + 10}H${rnd(b + tw)}`} c={ink.adapted} sw={1.2} dash="4 3" />
+            <P d={dough} fill={ink.shared} o={0.32} c={ink.shared} so={0.8} sw={1} />
+            <P d={bubbles} c={ink.shared} so={0.7} sw={0.8} />
+            <P d={`${outer}${inner}`} fill={ink.neutral} o={0.22} c={ink.neutral} sw={1.1} />
+            {/* the lid, screwed on the neck */}
+            <P d={`M${rnd(xL + neck - 2)} ${jt - 7}H${rnd(b - neck + 2)}V${jt + 1}H${rnd(xL + neck - 2)}Z`} fill={ink.line} o={0.35} c={ink.line} sw={1.1} />
+            <P d={[0.2, 0.4, 0.6, 0.8].map(u => `M${rnd(xL + neck - 2 + (b - xL - 2 * neck + 4) * u)} ${jt - 6}v6`).join('')} c={ink.axis} sw={0.8} />
+            {/* the digital thermometer taped to the outside of the glass */}
+            <P d={`M${rnd(tx)} ${ty}h${tw - 2}q2 0 2 2v${th - 4}q0 2 -2 2h${-(tw - 2)}Z`} fill={ink.fill} c={ink.text} sw={1.2} />
+            <P d={`M${rnd(tx + 1.6)} ${ty + 3}h${tw - 3.6}v6h${-(tw - 3.6)}Z`} fill={ink.text} o={0.25} c={ink.text} sw={0.7} />
+            <P d={`M${rnd(tx + 4.5)} ${ty + 15}a1.5 1.5 0 1 0 0.01 0`} c={ink.text} sw={0.8} />
+            <P d={`M${rnd(tx - 5)} ${ty + 4}h${tw + 8}M${rnd(tx - 5)} ${ty + th - 4}h${tw + 8}`} c={ink.muted} so={0.7} sw={2.4} />
+            {/* where each place lies on the line below */}
+            <P d={`M${rnd(a)} ${jb + 2}V${top - 4}M${rnd(b)} ${ty + th + 2}V${top - 4}M${rnd(c)} ${ty + th + 12}V${top - 4}`} c={ink.axis} sw={0.8} dash="2 3" />
+          </Units>,
+          <T key="t5" x={left} y={top - 6} a="start" c={ink.shared}>+{f2(jar.rise)} °C</T>,
+          <T key="t6" x={right} y={bottom - 6} a="end" c={ink.neutral}>+0</T>,
           <L key="p" plain c={ink.shared} sw={2} p={[[left, top], [a, top], [b, at], [c, bottom], [right - 22, bottom]]} />,
           <C key="m" x={b} y={at} r={4} c={ink.text} fill={ink.text} />,
-          <Tc key="t7" x={b} y={128} c={ink.text} lo={2} hi={E - 2}>the thermometer reads +{f2(jar.arrives)} °C</Tc>,
+          <Tc key="t7" x={b} y={190} c={ink.text} lo={2} hi={E - 2}>the thermometer reads +{f2(jar.arrives)} °C</Tc>,
         ];
+        return out;
       }}
     </Canvas>
     <Key items={[
@@ -88,6 +121,7 @@ export function JarFigure() {
       { name: 'the thermometer', shape: 'circle', c: ink.text },
       { name: 'the path through the air, which a foam pad lengthens', shape: 'square', c: ink.adapted, hollow: true },
     ]} />
+    <p className="ncx-caption-note">Not to scale: the glass is drawn thicker than a jar’s, so that the fall across it shows.</p>
   </Figure>;
 }
 
@@ -379,7 +413,6 @@ export function ClaimFigure({ name }) {
  * Schematic, not to scale.  Colours keep the page's meanings: amber for what comes from the
  * tissue and the electrode, blue for the amplifier, warn for what does not go away. */
 
-const oval = (cx, cy, rx, ry, n = 28) => Array.from({ length: n + 1 }, (_, i) => [cx + rx * Math.cos(2 * Math.PI * i / n), cy + ry * Math.sin(2 * Math.PI * i / n)]);
 const ground = (x, y, key, c = ink.neutral) => [
   <L key={`${key}g1`} plain c={c} sw={2} p={[[x - 10, y], [x + 10, y]]} />,
   <L key={`${key}g2`} plain c={c} sw={1.6} p={[[x - 6, y + 4], [x + 6, y + 4]]} />,
@@ -388,49 +421,71 @@ const ground = (x, y, key, c = ink.neutral) => [
 /** A resistor standing upright, centred on x, from y1 to y2. */
 const UpRes = ({ x, y1, y2, c }) => <R x={x - 5} y={y1} w={10} h={y2 - y1} c={c} fill={ink.fill} sw={1.8} r={1} />;
 
+/** Faint cell bodies in a block of tissue: fixed positions, so the texture is the same every time. */
+const TEXTURE = [[0.08, 0.12], [0.22, 0.3], [0.37, 0.08], [0.55, 0.22], [0.71, 0.1], [0.9, 0.18], [0.14, 0.52], [0.44, 0.26], [0.63, 0.6], [0.84, 0.44], [0.3, 0.74], [0.52, 0.86], [0.75, 0.82], [0.93, 0.7], [0.1, 0.9], [0.4, 0.64]];
+const DENDS_SMALL = [[-140, 20, 1.8, 1], [-80, 22, 1.9, 1], [-20, 18, 1.6, 0], [150, 18, 1.6, 0], [100, 20, 1.7, 1], [40, 16, 1.5, 0]];
+
 /** The whole recording: tissue, electrode, reference, ground, headstage, cable, and where each part of the floor enters. */
 export function SetupFigure() {
   return <Figure id="ncx-setup">
-    <Canvas max={236} height={196} label="A recording set-up, schematic and not to scale. An electrode's tip sits in the tissue beside one cell, whose spike is the signal; the other cells around it make the hash. A reference electrode sits in the tissue further away. Both run to the headstage, an amplifier that records the voltage between them and adds its own noise, and a cable takes the result to a computer. The headstage is tied to ground. The electrode adds its own thermal noise.">
+    <Canvas max={236} height={200} label="A recording set-up, schematic and not to scale. A fine insulated wire electrode enters a block of tissue; its bare tip sits beside one neuron, whose spike is the signal; the other neurons around it make the hash. A reference electrode, a wire with a longer bare end, sits in the tissue further away. Both run to the electrode connector of the headstage, a small circuit board whose amplifier, drawn as its symbol, records the voltage between them and adds its own noise; the board is tied to ground, and a cable takes the result to a computer. The electrode adds its own thermal noise.">
       {E => {
+        const tx0 = 4, tx1 = 130, ty0 = 98, ty1 = 192;
+        const hs = { x: 142, y: 30 }, hw = 44, hh = 42, opts = { w: hw, h: hh, connector: 'left', contacts: 6 };
+        const inA = headstagePoint('inFirst', hs, opts), inB = headstagePoint('inLast', hs, opts), outP = headstagePoint('out', hs, opts), gnd = headstagePoint('gnd', hs, opts);
+        const ex = 46, eTip = 130, eTop = inA[1], rx = 116, rTip = 168, rTop = inB[1];
+        const mon = { x: 202, y: 92 }, mw = 30, monTop = monitorPoint('screen', mon, { w: mw });
+        const amp = { x: hs.x + 13, y: hs.y + hh / 2 };
+        const surface = `M${tx0} ${ty0 + 2}C${tx0 + 30} ${ty0 - 2} ${tx0 + 70} ${ty0 + 4} ${tx1} ${ty0}V${ty1}H${tx0}Z`;
+        const dots = TEXTURE.map(([u, v]) => { const x = tx0 + 4 + (tx1 - tx0 - 8) * u, y = ty0 + 6 + (ty1 - ty0 - 10) * v; return `M${rnd(x + 1.1)} ${rnd(y)}a1.1 1.1 0 1 0 -2.2 0a1.1 1.1 0 1 0 2.2 0`; }).join('');
         const out = [];
-        out.push(<L key="tis" plain close c={ink.axis} sw={1} fill={ink.neutral} o={0.06} p={[[4, 96], [130, 96], [130, 190], [4, 190]]} />);
-        out.push(<T key="tl" x={10} y={184} a="start" c={ink.muted}>tissue</T>);
-        // the target cell and the others
-        out.push(<L key="soma" plain close c={ink.shared} sw={1.6} fill={ink.shared} o={0.35} p={oval(32, 128, 7, 6)} />);
-        out.push(<L key="den1" plain c={ink.shared} sw={1.2} p={[[26, 124], [14, 104]]} />);
-        out.push(<L key="den2" plain c={ink.shared} sw={1.2} p={[[36, 133], [42, 152]]} />);
-        [[80, 104], [92, 120], [72, 150], [96, 172], [18, 162]].forEach(([x, y], i) => out.push(<C key={`h${i}`} x={x} y={y} r={3} c={ink.shared} fill={ink.fill} sw={1.2} />));
-        out.push(<T key="sp" x={48} y={180} a="start" c={ink.shared}>spike</T>);
-        out.push(<L key="spl" plain c={ink.axis} sw={1} p={[[46, 176], [36, 136]]} />);
-        out.push(<T key="hl" x={58} y={136} a="start" c={ink.shared}>hash</T>);
-        // electrode and reference
-        out.push(<L key="el" plain c={ink.shared} sw={2.2} p={[[50, 116], [50, 40], [150, 40]]} />);
-        out.push(<T key="ell" x={54} y={64} a="start" c={ink.shared}>electrode</T>);
-        out.push(<T key="eln" x={54} y={78} a="start" c={ink.shared}>+ noise</T>);
-        out.push(<L key="rf" plain c={ink.neutral} sw={2.2} p={[[118, 166], [118, 62], [150, 62]]} />);
-        out.push(<T key="rfl" x={134} y={172} a="start" c={ink.neutral}>reference</T>);
-        // the headstage
-        out.push(<L key="amp" plain close c={ink.adapted} sw={1.8} fill={ink.adapted} o={0.12} p={[[150, 32], [150, 70], [184, 51]]} />);
-        out.push(<T key="hs" x={167} y={12} c={ink.adapted}>headstage</T>);
-        out.push(<T key="an" x={167} y={26} c={ink.adapted}>+ amplifier noise</T>);
-        out.push(<L key="gw" plain c={ink.line} sw={1.3} p={[[164, 60], [164, 140]]} />);
-        out.push(...ground(164, 140, 'g'));
-        out.push(<T key="gl" x={178} y={150} a="start" c={ink.neutral}>ground</T>);
-        out.push(<L key="cab" c={ink.line} sw={1.6} p={[[184, 51], [212, 51]]} />);
-        out.push(<R key="pc" x={214} y={42} w={18} h={18} c={ink.neutral} fill={ink.fill} sw={1.4} r={2} />);
-        out.push(<T key="pcl" x={232} y={80} a="end" c={ink.neutral}>computer</T>);
+        out.push(<Units key="tissue">
+          <P d={surface} fill={ink.neutral} o={0.07} c={ink.axis} sw={1} />
+          <P d={dots} c={ink.axis} so={0.7} sw={0.7} />
+          {/* the cells whose summed activity is the hash */}
+          {[[90, 112, 20], [102, 152, 200], [70, 170, 120], [104, 182, 300], [20, 176, 60]].map(([x, y, axon], i) =>
+            <Neuron key={i} at={{ x, y, scale: 0.36 }} axon={axon} length={14} myelin={false} terminals={false} dendrites={DENDS_SMALL} stroke={ink.shared} fill={ink.fill} />)}
+          {/* the cell the electrode is aimed at */}
+          <Neuron at={{ x: 30, y: 140, scale: 0.55 }} axon={110} length={30} myelin={false} terminals={false} stroke={ink.shared} fill={ink.fill} somaFill={ink.shared} />
+          {/* electrode and reference: insulated wires with a bare tip */}
+          <Microwire at={{ x: ex, y: eTip }} length={eTip - eTop - 4} bare={6} width={3.4} metal={ink.shared} insulation={ink.fill} stroke={ink.shared} />
+          <Microwire at={{ x: rx, y: rTip }} length={rTip - rTop - 4} bare={26} width={3.4} metal={ink.neutral} insulation={ink.fill} stroke={ink.neutral} />
+          <P d={`M${ex} ${eTop + 4}Q${ex} ${eTop} ${ex + 4} ${eTop}H${rnd(inA[0])}`} c={ink.shared} sw={2} />
+          <P d={`M${rx} ${rTop + 4}Q${rx} ${rTop} ${rx + 4} ${rTop}H${rnd(inB[0])}`} c={ink.neutral} sw={2} />
+          {/* the headstage: a small board with the electrode connector on its left; its amplifier drawn as the symbol */}
+          <Headstage at={hs} {...opts} chip={false} stroke={ink.line} fill={ink.fill} />
+          <P d={`M${rnd(hs.x)} ${rnd(hs.y + hh * 0.3)}H${rnd(amp.x)}M${rnd(hs.x)} ${rnd(hs.y + hh * 0.7)}H${rnd(amp.x)}`} c={ink.line} sw={1} />
+          <OpAmp at={amp} w={20} h={hh * 0.8} stroke={ink.adapted} fill={ink.fill} plusTop width={1.6} />
+          <P d={`M${rnd(amp.x + 20)} ${rnd(amp.y)}H${rnd(outP[0] - 12)}V${rnd(outP[1])}H${rnd(outP[0] - 7)}`} c={ink.adapted} sw={1.2} />
+          {/* ground */}
+          <P d={`M${rnd(gnd[0])} ${rnd(gnd[1])}V140`} c={ink.line} sw={1.3} />
+          <Ground at={{ x: gnd[0], y: 140 }} w={18} stroke={ink.neutral} width={1.6} />
+          {/* the cable to the computer */}
+          <P d={`M${rnd(outP[0])} ${rnd(outP[1])}C${rnd(outP[0] + 14)} ${rnd(outP[1])} ${rnd(monTop[0])} ${rnd(outP[1] + 10)} ${rnd(monTop[0])} ${mon.y}`} c={ink.line} sw={1.6} />
+          <Monitor at={mon} w={mw} stroke={ink.neutral} traceColour={ink.shared} />
+        </Units>);
+        out.push(<T key="tl" x={6} y={92} a="start" c={ink.muted}>tissue</T>);
+        out.push(<T key="sp" x={36} y={188} a="start" c={ink.shared}>spike</T>);
+        out.push(<L key="spl" plain c={ink.axis} sw={1} p={[[42, 179], [32, 145]]} />);
+        out.push(<T key="hl" x={70} y={138} a="start" c={ink.shared}>hash</T>);
+        out.push(<T key="ell" x={52} y={64} a="start" c={ink.shared}>electrode</T>);
+        out.push(<T key="eln" x={52} y={78} a="start" c={ink.shared}>+ noise</T>);
+        out.push(<T key="rfl" x={136} y={178} a="start" c={ink.neutral}>reference</T>);
+        out.push(<T key="hs" x={164} y={12} c={ink.adapted}>headstage</T>);
+        out.push(<T key="an" x={164} y={25} c={ink.adapted}>+ amplifier noise</T>);
+        out.push(<T key="gl" x={gnd[0] + 12} y={152} a="start" c={ink.neutral}>ground</T>);
+        out.push(<T key="pcl" x={234} y={133} a="end" c={ink.neutral}>computer</T>);
         return out;
       }}
     </Canvas>
-    <p className="ncx-caption-note">Schematic, not to scale. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.</p>
+    <p className="ncx-caption-note">Schematic, not to scale: the electrode is drawn many times thicker than a 25–50 µm wire, and the headstage’s amplifier is drawn as its symbol on the board. Amber is what comes from the tissue and the electrode, blue what the amplifier adds. The recording is the voltage between the electrode and the reference: everything that reaches either one arrives with it.</p>
   </Figure>;
 }
 
 /** The tip of an electrode in salt water, each part pointed at the piece of the circuit it becomes. */
 export function TipFigure() {
   return <Figure id="ncx-tip">
-    <Canvas max={236} height={204} label="The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.">
+    <Canvas max={236} height={212} label="The tip of an electrode in salt water, schematic and not to scale. A metal wire is coated with insulation except at its very end. Around the bare metal, charge piles up on both sides of the surface in a thin double layer: this is the almost-capacitor, with exponent n. A little charge crosses the surface: this is the leak. Current from a nearby neuron, drawn with its cell body and dendrites, reaches the tip through the liquid around it: this is the series resistance. At the top the wire runs to the amplifier's input, which holds 12 picofarads to the reference.">
       {E => {
         const out = [], x = 60;
         out.push(<L key="ins" plain close c={ink.line} sw={1.2} fill={ink.neutral} o={0.2} p={[[x - 8, 6], [x + 8, 6], [x + 8, 128], [x + 4, 132], [x - 4, 132], [x - 8, 128]]} />);
@@ -438,10 +493,9 @@ export function TipFigure() {
         out.push(<L key="tip" plain close c={ink.text} sw={1.2} fill={ink.text} o={0.85} p={[[x - 4, 132], [x + 4, 132], [x, 162]]} />);
         out.push(<L key="dl1" plain c={ink.shared} sw={1.4} dash="2 2" p={[[x - 7, 132], [x - 1, 168], [x + 1, 168], [x + 7, 132]]} />);
         out.push(<L key="dl2" plain c={ink.shared} sw={1.4} dash="2 2" p={[[x - 10, 132], [x - 2, 174], [x + 2, 174], [x + 10, 132]]} />);
-        out.push(<L key="soma" plain close c={ink.shared} sw={1.4} fill={ink.shared} o={0.3} p={oval(22, 178, 9, 7)} />);
-        out.push(<L key="den" plain c={ink.shared} sw={1.2} p={[[14, 172], [6, 156]]} />);
-        out.push(<L key="cur" c={ink.shared} sw={1.8} p={[[32, 174], [50, 164]]} />);
-        out.push(<T key="nl" x={4} y={200} a="start" c={ink.shared}>a neuron</T>);
+        out.push(<Units key="cell"><Neuron at={{ x: 20, y: 178, scale: 0.6 }} axon={160} length={16} myelin={false} terminals={false} stroke={ink.shared} fill={ink.fill} somaFill={ink.shared} /></Units>);
+        out.push(<L key="cur" c={ink.shared} sw={1.8} p={[[33, 173], [51, 165]]} />);
+        out.push(<T key="nl" x={4} y={208} a="start" c={ink.shared}>a neuron</T>);
         const tag = (key, from, to, y, lines, c = ink.neutral) => {
           out.push(<L key={`${key}l`} plain c={ink.axis} sw={1} p={[from, to]} />);
           lines.forEach((s, i) => out.push(<T key={`${key}${i}`} x={to[0] + 4} y={y + 14 * i} a="start" c={c}>{s}</T>));
@@ -494,6 +548,66 @@ export function PairFigure() {
       }}
     </Canvas>
     <p className="ncx-caption-note">Schematic. Each electrode and its input form a divider, the row of section 2. Equal electrodes give equal shares and the subtraction removes the common voltage; an unequal pair gives unequal shares, and their difference is what stays in the recording.</p>
+  </Figure>;
+}
+
+/** Section 9: the scalp, as it is wired. Two cup electrodes on a head, their leads to the two inputs of one
+ *  amplifier; mains pickup reaches both alike. */
+export function ScalpFigure() {
+  const head = { x: 24, y: 42, scale: 0.6 }, place2 = ([x, y]) => [head.x + head.scale * x, head.y + head.scale * y];
+  const eA = { ...(() => { const [x, y] = place2([65, -8.6]); return { x, y }; })(), rotate: 0, scale: 0.9 };
+  const eB = { ...(() => { const [x, y] = place2([125, 22]); return { x, y }; })(), rotate: 48, scale: 0.9 };
+  const amp = { x: 170, y: 88 }, minus = circuitPoint('OpAmp', 'minus', amp), plus = circuitPoint('OpAmp', 'plus', amp), out = circuitPoint('OpAmp', 'out', amp);
+  const la = scalpElectrodePoint('lead', eA), lb = scalpElectrodePoint('lead', eB);
+  return <Figure id="ncx-scalp">
+    <Canvas max={236} height={176} label="Scalp recording as it is wired, schematic. A head seen from the side, cut open to show the brain, with two metal cup electrodes pressed onto the scalp in paste, one on the top of the head and one further back. Each electrode's lead runs to one input of a single differential amplifier, which records the difference between them. The mains reaches both electrodes alike, as pickup common to both; the amplifier's reference is drawn below it. The first electrode presents an impedance Z, the second Z plus delta Z.">
+      {E => {
+        const o = [];
+        o.push(<Units key="head"><HeadLateral at={head} /><ScalpElectrode at={eA} colour={ink.shared} /><ScalpElectrode at={eB} colour={ink.shared} /></Units>);
+        o.push(<L key="wa" plain c={ink.shared} sw={1.3} p={[la, [la[0] + 30, la[1] - 2], [140, 30], [150, minus[1]], minus]} />);
+        o.push(<L key="wb" plain c={ink.shared} sw={1.3} p={[lb, [lb[0] + 18, lb[1] + 6], [140, plus[1]], plus]} />);
+        o.push(<Units key="ampu"><OpAmp at={amp} stroke={ink.adapted} /></Units>);
+        o.push(<L key="out" c={ink.text} sw={1.6} p={[out, [out[0] + 22, out[1]]]} />);
+        o.push(<T key="rec" x={E - 2} y={out[1] + 30} a="end" c={ink.text}>recording</T>);
+        o.push(<T key="za" x={108} y={20} a="start" c={ink.shared}>Z</T>);
+        o.push(<T key="zb" x={112} y={plus[1] + 18} a="start" c={ink.shared}>Z + ΔZ</T>);
+        o.push(<T key="ms" x={E - 2} y={12} a="end" c={ink.warn}>mains, on both</T>);
+        o.push(<L key="m1" c={ink.warn} sw={1.2} dash="3 3" p={[[E - 60, 16], [eA.x + 8, eA.y - 6]]} />);
+        o.push(<L key="m2" c={ink.warn} sw={1.2} dash="3 3" p={[[E - 40, 18], [eB.x + 8, eB.y - 4]]} />);
+        return o;
+      }}
+    </Canvas>
+    <p className="ncx-caption-note">Schematic, not to scale; the cups are drawn larger than their 6–10 mm. The two cups are metal pressed into conductive paste on the skin; the amplifier’s reference is left out here and drawn in the next drawing, the same wiring as a circuit.</p>
+  </Figure>;
+}
+
+/** Section 9: averaging. One trial, then the averages of 400 and 2500, of a 3 µV response under 30 µV r.m.s.
+ *  [ours: a seeded simulation of the arithmetic in the text, not a recording]. */
+export function AveragingFigure() {
+  const { peak, floor, repeats } = scalpResults.suppose, rows = [[1, 'one trial'], [repeats['2'], `the average of ${repeats['2'].toFixed(0)}`], [repeats['5'], `the average of ${repeats['5'].toFixed(0)}`]];
+  let seed = 17;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const gauss = () => Math.max(-3, Math.min(3, Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand())));
+  const resp = t => peak * Math.exp(-(((t - 0.45) / 0.08) ** 2));
+  return <Figure id="ncx-averaging">
+    <Canvas max={236} height={206} label={`Averaging, simulated by us. A response of ${peak} microvolts peak, the same in every trial, lies under a floor of ${floor} microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of ${repeats['2'].toFixed(0)} trials the floor has fallen to ${(floor / Math.sqrt(repeats['2'])).toFixed(1)} microvolts and the response stands at twice it; in the average of ${repeats['5'].toFixed(0)}, ${(floor / Math.sqrt(repeats['5'])).toFixed(1)} microvolts and five times. Each trace has its own scale bar.`}>
+      {E => {
+        const o = [], left = 4, right = E - 58, n = 120;
+        rows.forEach(([N, name], i) => {
+          const y0 = 40 + 62 * i, sd = floor / Math.sqrt(N), scale = 16 / (peak + 3 * sd);
+          const pts = Array.from({ length: n + 1 }, (_, k) => { const t = k / n; return [left + (right - left) * t, y0 - scale * (resp(t) + sd * gauss())]; });
+          o.push(<T key={`n${i}`} x={left} y={y0 - 26} a="start" c={ink.neutral}>{name}</T>);
+          o.push(<L key={`t${i}`} plain c={i ? ink.adapted : ink.line} sw={1.2} p={pts} />);
+          const bar = sd;
+          o.push(<L key={`b${i}`} plain c={ink.text} sw={2.6} p={[[E - 50, y0 + 2 + scale * bar], [E - 50, y0 + 2 - scale * bar]]} />);
+          o.push(<T key={`bl${i}`} x={E - 46} y={y0 + 6} a="start" c={ink.text}>{`±${bar >= 10 ? bar.toFixed(0) : bar.toFixed(1)} µV`}</T>);
+        });
+        o.push(<L key="mk" plain c={ink.shared} sw={1.2} p={[[left + 0.45 * (right - left), 200], [left + 0.45 * (right - left), 186]]} />);
+        o.push(<T key="mkl" x={left + 0.45 * (right - left) + 4} y={200} a="start" c={ink.shared}>the response</T>);
+        return o;
+      }}
+    </Canvas>
+    <p className="ncx-caption-note">A simulation of ours, with a fixed seed: white noise of {floor} µV r.m.s. per trial and a response of {peak} µV peak at the mark below. Each scale bar reaches one r.m.s. of what is left of the floor either side of zero, so the traces are drawn larger as the floor falls: averaging N trials lowers it by √N and leaves the response as it is.</p>
   </Figure>;
 }
 

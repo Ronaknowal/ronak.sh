@@ -221,3 +221,10 @@ No regression.
 Verdict: **ACCEPT**.
 
 - TestsFigure, doubling row (27 December 2026): the input of 1 is offset 3 units right of the input of 2, so both strokes are visible. check_page 390/32 and 1280/16 found no faults: opening state [] and 0 new faults in lab states. check_claims FAULTS 0. integrate touch done.
+
+## Full pass (29 December 2026)
+- Removed the "Not used … refused" note; Tsodyks & Markram 1997 and Yael, Vecht & Bar-Gad 2018 now read and listed with links; Neuromatch kept as an unread note.
+- Section 8: the original model and its two fitted connections (800 ms / 0.67; 450 ms / 0.55) beside the textbook's; the fraction mapped to φ as [ours].
+- Section 6: new paragraph on LFP phase shift (Yael 2018) and PhaseFigure, with our numbers from the second-order Butterworth high-pass formula: 18.9 ms lead at 5 Hz, gain 0.987, 0.45 µs at 1 kHz.
+- Every bare [source] and its section-only forms (12) named and linked; TireFigure caption names its source.
+- check_claims: new checks for both sources, the phase numbers recomputed and compared with scipy's Butterworth, no bare tag, note removed.

@@ -38,6 +38,19 @@ out 13.01 ms
 hand muscle
 fingertip
 
+The spinal cord cut across in the neck, schematic, the back of the body up and the right side drawn with its roots. The grey matter is a butterfly round the central canal, with a dorsal horn reaching back and a ventral horn forwards, where the cell bodies of motor neurons lie; white matter surrounds it. The way in comes from the hand along the spinal nerve, passes the dorsal root ganglion, where the cell bodies of the sensory fibres sit, enters the back of the cord through the dorsal root, and turns up the cord in the white matter at the back, towards the brain. The way out comes down the cord from the motor cortex in the white matter at the side, reaches a motor neuron in the ventral horn, and leaves through the ventral root at the front. Beyond the ganglion the two roots join into the spinal nerve, which carries both ways and runs on to the brachial plexus.
+back
+front
+dorsal horn
+white matter
+ventral horn
+motor neuron
+dorsal root
+ganglion
+spinal
+nerve
+ventral root
+
 How the way in is timed, schematic. On a small body seen from the right, with the brain, the spinal cord and the right arm hanging, a small electrical stimulus is given on the median nerve of the forearm, at a place the source does not state. Recording sites over the brachial plexus at the base of the neck, over the spinal cord at the back of the neck and on the scalp over the sensory cortex each show a deflection when the signal arrives: brachial plexus after 9.77 milliseconds, neck cord after 13.14 milliseconds, sensory cortex after 19.27 milliseconds. These are averages of 50 healthy people.
 stimulus
 sensory cortex
@@ -66,13 +79,24 @@ difference 6.09 ms
 20
 ms after the pulse
 
-The muscle leg, schematic. On one time line: first the hand muscle's electrical signal, a short burst; later its pull, a force that rises slowly. The gap between the start of the electrical signal and the start of the pull is the muscle leg. No source used on this page times it for a hand muscle.
-electrical signal of the muscle
-its pull (force)
-muscle leg: untimed
-time →
+The muscle leg as one study timed it, in a thigh muscle, schematic. Top: the rectus femoris, the muscle down the front of the thigh, seen from the side with its tendon at each end; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres; at the knee end its pull is recorded as force. Below, on one time line in milliseconds from the start of the electrical signal: the fibres are first seen to move after 19.21 milliseconds on ultrasound and the vibration starts after 20.5; force starts after 49.73, that is 19.21 plus 30.52. Averages of 14 young men making a maximal contraction as fast as they could, with the knee bent 30 degrees. No source used on this page times the same leg for a hand muscle.
+EMG
+MMG
+ultrasound
+force
+thigh muscle (rectus femoris)
+electrical signal (EMG)
+fibres start to move
+force
+19.21
++ 30.52 = 49.73 ms
+0
+20
+40
+60
+ms after the electrical signal
 
-The ladder of one felt catch of 188.9 milliseconds. Way in 19.3 milliseconds, motor cortex to the roots 6.1, roots to the hand muscle 13.0; three timed legs together 38.4. The muscle leg is not timed by any source used here; a range of 10 to 60 milliseconds is chosen. What remains of the catch is unaccounted.
+The ladder of one felt catch of 188.9 milliseconds. Way in 19.3 milliseconds, motor cortex to the roots 6.1, roots to the hand muscle 13.0; three timed legs together 38.4. The hand's muscle leg is not timed by any source used here; a range of 10 to 60 milliseconds is chosen. What remains of the catch is unaccounted.
 way in: stimulus to sensory cortex
 motor cortex to the roots
 roots to the hand muscle

@@ -136,6 +136,24 @@ if len(sys.argv) > 1 and os.path.isfile(sys.argv[1]):
             "every line of E2 held", "that line failed", "It failed"]
     for s in must:
         check(s in body, f"printed: {s}")
+    # sources read on 29 December 2026 (findings): Tsodyks & Markram 1997, Figure 1; Yael, Vecht & Bar-Gad 2018
+    for s in ("a recovery time constant of 800 ms with a fraction of 0.67 per spike, and 450 ms with 0.55",
+              "Tsodyks and Markram 1997, Figure 1", "a 5 Hz wave appears “tens of milliseconds” earlier relative to spikes near 1 kHz",
+              "Yael, Vecht and Bar-Gad 2018"):
+        check(s in body, f"printed: {s}")
+    # the phase drawing's numbers, from the second-order Butterworth high-pass formula, computed again here
+    def lead(f, fc):
+        r = f / fc
+        ph = math.pi - math.atan2(math.sqrt(2) * r, 1 - r * r)
+        return 1000 * ph / (2 * math.pi * f), r * r / math.sqrt((1 - r * r) ** 2 + 2 * r * r)
+    l5, g5 = lead(5, 2)
+    l1k, _ = lead(1000, 2)
+    _, H5 = signal.freqs(*signal.butter(2, 2 * 2 * math.pi, "highpass", analog=True), worN=[2 * math.pi * 5])
+    check(abs(math.degrees(math.atan2(H5[0].imag, H5[0].real)) - math.degrees(l5 / 1000 * 2 * math.pi * 5)) < 1e-6, "phase formula equals scipy's Butterworth")
+    check(f"moved {l5:.1f} ms earlier, keeping {g5:.3f} of its size, while a 1 kHz component is moved {1000 * l1k:.2f} µs" in body, f"printed: phase lead {l5:.1f} ms, gain {g5:.3f}, {1000 * l1k:.2f} µs")
+    # the shipped program systems.py, shown on the page, keeps its own marker legend "[source] read in a text"; nothing else may be bare
+    check(page.count("[source]") == page.count("[source] read in a text") and "[source]" not in open(os.path.join(os.path.dirname(sys.argv[1]), "labels.json"), encoding="utf-8").read(), "no bare [source] tag")
+    check("Not used, because the sites refused" not in page, "the withdrawn not-used note is gone")
     pilot = open(os.path.join(HERE, "pilot_s8d.out"), encoding="utf-8").read()
     check("m1200 RMSE/SD median 0.267" in pilot and "0.267" in body, "the faulty baseline's 0.267 is the pilot's own number")
     for answer in ("6.37", "0.126", "0.564", "3, 2, 7, 4, 2", "1/(1 − 0.8)"):

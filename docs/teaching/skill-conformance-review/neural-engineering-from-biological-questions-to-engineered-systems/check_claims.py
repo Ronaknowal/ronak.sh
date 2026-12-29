@@ -242,6 +242,20 @@ check("rest to peak 98.2 mV follows from the three table values", f"{(-39.76 + 7
 OK_FLOOR = r"\bnot\b|never|no floor|as well|Turning|ceiling|at least 411|roughly a thousand"
 near = [m.group(0) for m in re.finditer(r"[^.]*\bfloor\b[^.]*", flat) if re.search(r"count|openings", m.group(0))]
 check("every sentence that joins 'floor' with the count or the openings denies or separates them", all(re.search(OK_FLOOR, s) for s in near), " | ".join(s.strip()[:70] for s in near if not re.search(OK_FLOOR, s)))
+# the zoom drawing (full pass, 29 Dec 2026): its ratios follow from the choices, and the distance bar is its two ends
+check("the arm is 40,000 cell bodies and a cell body 20,000 pores (0.8 m, 20 µm, 1 nm)", round(0.8 / 20e-6) == 40000 and round(20e-6 / 1e-9) == 20000
+      and "So the arm is 40,000 cell bodies long, and a cell body is 20,000 pores across [ours]" in flat)
+check("the distance bar's 8.90 decades are pore to arm, the two ends of the zoom", f"{math.log10(0.8 / 1e-9):.2f}" == "8.90" and "the pore and the arm" in flat)
+check("the zoom drawing is on the page with its walk-through", '<Figure id="zoom">' in read(LABS, "NeuroFigures.jsx") and "The middle panel enlarges that one cell" in flat)
+# Carter and Bean 2009 (read 29 Dec 2026): sodium entry ratios, all above 1, so the capacitive charge is a floor
+cb = {"cortical pyramidal": (1.24, 0.29, 8), "Purkinje": (2.00, 0.61, 7), "cortical interneurons": (1.98, 0.55, 5)}
+check("Carter and Bean's three ratios all exceed 1", all(m > 1 for m, _, _ in cb.values()))
+check("the ratios stand on the page with SD, n, age and temperature",
+      "1.24 ± 0.29 times the least that the cell’s own capacitance and swing demand in pyramidal cells of the cortex (mean ± SD, 8 cells)" in flat
+      and "2.00 ± 0.61 in Purkinje cells of the cerebellum (7 cells) and 1.98 ± 0.55 in interneurons of the cortex (5 cells)" in flat
+      and "mice 14 to 20 days old and recorded at 37 °C" in flat and "we do not multiply its" in flat)
+check("every source is named at its claim: no bare [source] tag", "[source]" not in flat and "[source]" not in labels)
+check("the unread Friesen paper is named as unread, and nothing rests on it", "Unread, so nothing here rests on it: Friesen" in flat)
 scales = read(DATA, "neuroeng-scales.js")
 check("the page's spans are computed from their ends, not typed", "Math.log10(high / low)" in scales and not re.search(r"6\.75|2\.84|8\.90|2\.27", page))
 

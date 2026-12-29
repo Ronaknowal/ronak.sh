@@ -1,6 +1,7 @@
 import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NanatShared.jsx';
-import { Arm, armHandPoints, brainPoint, Hand, HeadLateral, LEVELS, padGap, pinchAt, smooth, SpinalColumn, spinePoint, tone } from '../anatomy/index.js';
-import { choice, fallMm, fallMs, hand, legs, rates, wayIn } from '../../../data/neuroanat-ladder.js';
+import { Arm, armHandPoints, brainPoint, Hand, HeadLateral, LEVELS, MuscleBelly, padGap, pinchAt, smooth, SpinalColumn, spinePoint, tone } from '../anatomy/index.js';
+import { cordPoint, rootPath, SpinalCordCross } from '../anatomy/SpinalCordCross.jsx';
+import { choice, fallMm, fallMs, hand, legs, muscleDelay, rates, wayIn } from '../../../data/neuroanat-ladder.js';
 import { curve, leg, ribbon, total } from '../../../data/neuroanat-results.js';
 
 /* Drawings of the lesson Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways.
@@ -107,7 +108,7 @@ export function LadderCanvas({ person, catchMs, range, fit = false, axisMax = 20
   } else rows.push(['muscle leg and unaccounted part', person.three, rest, ink.warn, true]);
   const pitch = 25, top = 2;
   const label = `The ladder of one felt catch of ${ms1(catchMs)} milliseconds. Way in ${ms1(person.wayIn)} milliseconds, motor cortex to the roots ${ms1(person.cortexToRoots)}, roots to the hand muscle ${ms1(person.rootsToMuscle)}; three timed legs together ${ms1(person.three)}. `
-    + (range ? `The muscle leg is not timed by any source used here; a range of ${range[0]} to ${range[1]} milliseconds is chosen. What remains of the catch is unaccounted.` : `The muscle leg and the unaccounted part together are ${ms1(rest)} milliseconds.`);
+    + (range ? `The hand's muscle leg is not timed by any source used here; a range of ${range[0]} to ${range[1]} milliseconds is chosen. What remains of the catch is unaccounted.` : `The muscle leg and the unaccounted part together are ${ms1(rest)} milliseconds.`);
   return <Canvas label={label} height={top + rows.length * pitch + 40} fit={fit} max={320}>
     {E => {
       const left = 6, right = E - 8, x = t => left + (right - left) * Math.min(1, t / axisMax), out = [];
@@ -136,7 +137,7 @@ export function LadderFigure({ range }) {
     <LadderCanvas person={legs()} catchMs={t} range={range} />
     <Key items={[
       { name: 'a leg that a source timed', shape: 'square', c: ink.shared },
-      { name: 'not timed by any source used here', shape: 'square', c: ink.warn, hollow: true },
+      { name: 'not timed, for a hand, by any source used here', shape: 'square', c: ink.warn, hollow: true },
       { name: `the example catch, ${ms1(t)} ms: the mark on the axis`, line: true, c: ink.adapted },
     ]} />
   </Figure>;
@@ -392,10 +393,10 @@ export function RouteFigure() {
     </Canvas>
     <Key items={[
       { name: 'a leg a source timed; arrowheads give the direction, in up the arm and cord, out down them', line: true, c: ink.shared },
-      { name: 'not timed by any source used here', line: true, c: ink.warn, dash: '4 3' },
+      { name: 'not timed, for this route, by any source used here', line: true, c: ink.warn, dash: '4 3' },
       { name: 'brain and spinal cord: central nervous system', shape: 'square', c: ink.neutral },
     ]} />
-    <p className="nanat-caption-note">Schematic, not to scale; the body is seen from the right, the head cut open to show the brain and the column cut down the middle. The way in starts at the fingertip and ends at the sensory cortex, the strip behind the central sulcus; its times are arrivals after a stimulus on the median nerve [source]. It enters the cord at the back, through a dorsal root, and the way out leaves at the front, through a ventral root. The way out starts at the motor cortex, the strip in front of the sulcus; its two times are the legs of the person of the table below [ours, from the source’s formulas]. The source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull. The roots of the plexus, C5 to T1, are drawn in the plane of the cut; in the body they leave the cord sideways.</p>
+    <p className="nanat-caption-note">Schematic, not to scale; the body is seen from the right, the head cut open to show the brain and the column cut down the middle. The way in starts at the fingertip and ends at the sensory cortex, the strip behind the central sulcus; its times are arrivals after a stimulus on the median nerve [source: <a href="#ref-dziadkowiak21">Dziadkowiak and colleagues 2021</a>]. It enters the cord at the back, through a dorsal root, and the way out leaves at the front, through a ventral root. The way out starts at the motor cortex, the strip in front of the sulcus; its two times are the legs of the person of the table below [ours, from the formulas of <a href="#ref-cantone">Cantone and colleagues 2023</a>]. The first source does not say where on the arm the stimulus was given, so the bracket marks a stretch, not a place. Not timed: fingertip to stimulus, the step across the brain, and the muscle’s pull. The roots of the plexus, C5 to T1, are drawn in the plane of the cut; in the body they leave the cord sideways.</p>
   </Figure>;
 }
 
@@ -446,7 +447,7 @@ export function WayInTimingFigure() {
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic body and waveforms; only the three arrival times are from the source. Blue rings are recording sites; the amber arrow is the signal travelling in, up the arm, into the back of the cord and up to the sensory cortex; the white bracket is where the stimulus may have been, since the source does not state the place.</p>
+    <p className="nanat-caption-note">Schematic body and waveforms; only the three arrival times are from the source [source: <a href="#ref-dziadkowiak21">Dziadkowiak and colleagues 2021</a>]. Blue rings are recording sites; the amber arrow is the signal travelling in, up the arm, into the back of the cord and up to the sensory cortex; the white bracket is where the stimulus may have been, since the source does not state the place.</p>
   </Figure>;
 }
 
@@ -491,7 +492,7 @@ export function WayOutTimingFigure() {
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic body and waveforms. The coil over the head is a figure-of-eight coil lying on the scalp above the motor strip. Both twitches are recorded at the same muscle at the base of the thumb (blue); the amber arrow is the command travelling out, down the front of the cord and out through the roots. The two times are for the person of the table below [ours, from the source’s formulas].</p>
+    <p className="nanat-caption-note">Schematic body and waveforms. The coil over the head is a figure-of-eight coil lying on the scalp above the motor strip. Both twitches are recorded at the same muscle at the base of the thumb (blue); the amber arrow is the command travelling out, down the front of the cord and out through the roots. The two times are for the person of the table below [ours, from the formulas of <a href="#ref-cantone">Cantone and colleagues 2023</a>].</p>
   </Figure>;
 }
 
@@ -630,27 +631,118 @@ export function MapKnowledgeFigure() {
 }
 
 /** The muscle leg: the muscle's electrical signal comes first, its pull later; the gap is untimed here. */
+/** The muscle leg as one source timed it, in a thigh muscle: the muscle with the four instruments that
+ *  watched it, and on one time line the electrical signal, the first movement of the fibres and the force. */
 export function MuscleLegFigure() {
+  const m = muscleDelay, total = m.emgForce.toFixed(2), us = m.emgUs.toFixed(2), usF = m.usForce.toFixed(2), mmg = m.emgMmg.toFixed(1);
   return <Figure id="nanat-muscleleg">
-    <Canvas label="The muscle leg, schematic. On one time line: first the hand muscle's electrical signal, a short burst; later its pull, a force that rises slowly. The gap between the start of the electrical signal and the start of the pull is the muscle leg. No source used on this page times it for a hand muscle." height={132} max={236}>
+    <Canvas label={`The muscle leg as one study timed it, in a thigh muscle, schematic. Top: the rectus femoris, the muscle down the front of the thigh, seen from the side with its tendon at each end; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres; at the knee end its pull is recorded as force. Below, on one time line in milliseconds from the start of the electrical signal: the fibres are first seen to move after ${us} milliseconds on ultrasound and the vibration starts after ${mmg}; force starts after ${total}, that is ${us} plus ${usF}. Averages of ${m.people} young men making a maximal contraction as fast as they could, with the knee bent ${m.knee} degrees. No source used on this page times the same leg for a hand muscle.`} height={232} max={236}>
       {E => {
-        const out = [], left = 6, right = E - 6, x = u => left + (right - left) * u;
-        const emg = Array.from({ length: 81 }, (_, k) => { const u = 0.1 + 0.2 * k / 80; return [x(u), 34 - 14 * Math.sin(70 * u) * Math.exp(-(((u - 0.18) / 0.05) ** 2))]; });
-        out.push(<T key="e" x={left} y={12} a="start" c={ink.shared}>electrical signal of the muscle</T>);
-        out.push(<L key="eb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[left, 34], [right, 34]]} />);
+        const out = [], a = [16, 46], b = [210, 50];
+        out.push(<Units key="m"><MuscleBelly from={a} to={b} width={20} highlight={ink.shared} highlightOpacity={0.12} /></Units>);
+        // the instruments on the skin over the belly
+        [92, 104].forEach((x, i) => {
+          out.push(<C key={`e${i}`} x={x} y={36} r={2.4} c={ink.shared} fill={ink.ground} sw={1.4} />);
+          out.push(<L key={`el${i}`} plain c={ink.axis} sw={1} p={[[x, 33.6], [98, 16]]} />);
+        });
+        out.push(<T key="et" x={98} y={12} c={ink.shared}>EMG</T>);
+        out.push(<R key="mm" x={126} y={32} w={7} h={4.4} c={ink.neutral} fill={ink.ground} sw={1.2} r={1} />);
+        out.push(<L key="mml" plain c={ink.axis} sw={1} p={[[129.5, 32], [129.5, 27]]} />);
+        out.push(<T key="mt" x={129.5} y={24} c={ink.neutral}>MMG</T>);
+        out.push(<L key="usb" plain close c={ink.adapted} sw={0.8} fill={ink.adapted} o={0.12} p={[[160, 37], [150, 56], [174, 56]]} />);
+        out.push(<L key="usp" plain close c={ink.adapted} sw={1.3} fill={ink.ground} p={[[155, 26], [165, 26], [164, 37], [156, 37]]} />);
+        out.push(<T key="ut" x={186} y={12} c={ink.adapted}>ultrasound</T>);
+        out.push(<L key="utl" plain c={ink.axis} sw={1} p={[[178, 14], [164, 25]]} />);
+        out.push(<L key="pull" c={ink.text} sw={1.8} p={[[211, 50], [232, 50]]} />);
+        out.push(<T key="pt" x={232} y={66} a="end" c={ink.text}>force</T>);
+        out.push(<T key="mn" x={100} y={76} c={ink.muted}>thigh muscle (rectus femoris)</T>);
+        // the time line: 0 to 60 ms after the start of the electrical signal
+        const left = 10, right = E - 10, x = t => left + (right - left) * t / 60, ax = 198;
+        const emg = Array.from({ length: 121 }, (_, k) => { const t = 0.4 + 15 * k / 120; return [x(t), 108 - 8 * Math.sin(5.1 * t) * Math.exp(-(((t - 6) / 5) ** 2))]; });
+        out.push(<L key="eb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), 108], [x(60), 108]]} />);
         out.push(<L key="emg" plain c={ink.shared} sw={1.6} p={emg} />);
-        out.push(<T key="f" x={right} y={62} a="end" c={ink.neutral}>its pull (force)</T>);
-        out.push(<L key="fb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[left, 96], [right, 96]]} />);
-        out.push(<L key="force" plain c={ink.neutral} sw={1.8} p={Array.from({ length: 81 }, (_, k) => { const u = k / 80; const v = u < 0.45 ? 0 : 1 - Math.exp(-((u - 0.45) / 0.15)); return [x(u), 96 - 26 * v]; })} />);
-        out.push(<L key="g1" plain c={ink.warn} sw={1} dash="2 3" p={[[x(0.12), 40], [x(0.12), 112]]} />);
-        out.push(<L key="g2" plain c={ink.warn} sw={1} dash="2 3" p={[[x(0.45), 100], [x(0.45), 112]]} />);
-        out.push(<L key="gap" plain c={ink.warn} sw={1.6} p={[[x(0.12), 108], [x(0.45), 108]]} />);
-        out.push(<T key="gl" x={x(0.47)} y={112} a="start" c={ink.warn}>muscle leg: untimed</T>);
-        out.push(<T key="t" x={right} y={128} a="end" c={ink.muted}>time →</T>);
+        out.push(<T key="er" x={E - 4} y={96} a="end" c={ink.shared}>electrical signal (EMG)</T>);
+        out.push(<T key="fr" x={E - 4} y={122} a="end" c={ink.adapted}>fibres start to move</T>);
+        out.push(<L key="g1" plain c={ink.adapted} sw={1} dash="2 3" p={[[x(m.emgUs), 136], [x(m.emgUs), 178]]} />);
+        out.push(<Mark key="mu" x={x(m.emgUs)} y={132} shape="circle" size={3} c={ink.adapted} />);
+        out.push(<Mark key="mm2" x={x(m.emgMmg) + 3} y={132} shape="square" size={2.6} c={ink.neutral} />);
+        out.push(<T key="fo" x={E - 4} y={146} a="end" c={ink.text}>force</T>);
+        out.push(<L key="fb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), 168], [x(m.emgForce), 168]]} />);
+        out.push(<L key="force" plain c={ink.text} sw={1.8} p={Array.from({ length: 41 }, (_, k) => { const t = m.emgForce + (58 - m.emgForce) * k / 40; return [x(t), 168 - 14 * (1 - Math.exp(-(t - m.emgForce) / 3.5))]; })} />);
+        out.push(<L key="g2" plain c={ink.text} sw={1} dash="2 3" p={[[x(m.emgForce), 170], [x(m.emgForce), 178]]} />);
+        out.push(<L key="br" plain c={ink.warn} sw={1.4} p={[[x(0), 174], [x(0), 178], [x(m.emgForce), 178], [x(m.emgForce), 174]]} />);
+        out.push(<L key="bm" plain c={ink.warn} sw={1.4} p={[[x(m.emgUs), 175], [x(m.emgUs), 181]]} />);
+        out.push(<T key="b1" x={x(m.emgUs / 2)} y={190} c={ink.warn}>{us}</T>);
+        out.push(<T key="b2" x={x((m.emgUs + m.emgForce) / 2)} y={190} c={ink.warn}>{`+ ${usF} = ${total} ms`}</T>);
+        out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[x(0), ax], [x(60), ax]]} />);
+        [0, 20, 40, 60].forEach(v => {
+          out.push(<L key={`k${v}`} plain c={ink.axis} sw={1.2} p={[[x(v), ax], [x(v), ax + 3]]} />);
+          out.push(<Tc key={`t${v}`} x={x(v)} y={ax + 14} c={ink.axis} lo={1} hi={E - 1}>{String(v)}</Tc>);
+        });
+        out.push(<T key="at" x={E - 4} y={ax + 30} a="end" c={ink.muted}>ms after the electrical signal</T>);
         return out;
       }}
     </Canvas>
-    <p className="nanat-caption-note">Schematic, no times: the muscle shows its electrical signal first and pulls only afterwards. That gap is the fourth leg of the ladder, and no source this page may use gives it for a hand muscle.</p>
+    <Key items={[
+      { name: `ultrasound: the fibres are first seen to move, ${us} ms`, shape: 'circle', c: ink.adapted },
+      { name: `MMG: the vibration starts, ${mmg} ms`, shape: 'square', c: ink.neutral },
+      { name: `the muscle leg of this thigh muscle: ${total} ms`, line: true, c: ink.warn },
+    ]} />
+    <p className="nanat-caption-note">Schematic muscle, instruments and waveforms; only the times are measured [source: <a href="#ref-begovic">Begovic and colleagues 2014</a>, Table 3: means of {m.people} young men, maximal voluntary contraction of the rectus femoris made as fast as possible, knee bent {m.knee}°]. Where each instrument sat on the thigh is drawn for clarity, not as in the study. This is a thigh muscle; no source used on this page gives the same leg for a hand muscle, so the hand’s muscle leg stays a chosen range.</p>
+  </Figure>;
+}
+
+/** The spinal cord cut across in the neck: the way in enters at the back through a dorsal root, the way
+ *  out leaves at the front through a ventral root, and both share the spinal nerve beyond the ganglion. */
+export function CordCrossFigure() {
+  const at = { x: 120, y: 74, scale: 1 }, nerve = 18;
+  const nudge = (pts, dy, n) => pts.map((p, i) => (i < n ? [p[0], p[1] + dy] : p));
+  const inPath = [...nudge(rootPath('dorsal', at, { nerve }), -1.2, 3), cordPoint('dorsalColumn', at)];
+  const outPath = nudge(rootPath('ventral', at, { nerve }).slice().reverse(), 1.2, 3).reverse();
+  const down = cordPoint('lateralColumn', at), mn = cordPoint('motorNeuron', at), dc = cordPoint('dorsalColumn', at);
+  const tract = [down[0] - 3, down[1] - 4];
+  return <Figure id="nanat-cord">
+    <Canvas label="The spinal cord cut across in the neck, schematic, the back of the body up and the right side drawn with its roots. The grey matter is a butterfly round the central canal, with a dorsal horn reaching back and a ventral horn forwards, where the cell bodies of motor neurons lie; white matter surrounds it. The way in comes from the hand along the spinal nerve, passes the dorsal root ganglion, where the cell bodies of the sensory fibres sit, enters the back of the cord through the dorsal root, and turns up the cord in the white matter at the back, towards the brain. The way out comes down the cord from the motor cortex in the white matter at the side, reaches a motor neuron in the ventral horn, and leaves through the ventral root at the front. Beyond the ganglion the two roots join into the spinal nerve, which carries both ways and runs on to the brachial plexus." height={150} max={236}>
+      {E => {
+        const out = [<Units key="cord"><SpinalCordCross at={at} roots="right" nerve={nerve} motorNeurons={4} active={0} motorColour={ink.shared} /></Units>];
+        out.push(<L key="in" c={ink.shared} sw={1.8} p={inPath} />);
+        out.push(<L key="dn" c={ink.shared} sw={1.6} dash="3 2" p={[tract, mn]} />);
+        out.push(<L key="out" c={ink.shared} sw={1.8} p={outPath} />);
+        out.push(<C key="up" x={dc[0] - 1} y={dc[1]} r={2.4} c={ink.shared} fill={ink.ground} sw={1.3} />);
+        out.push(<C key="upd" x={dc[0] - 1} y={dc[1]} r={0.7} c={ink.shared} fill={ink.shared} sw={1} />);
+        out.push(<C key="dw" x={tract[0]} y={tract[1]} r={2.4} c={ink.shared} fill={ink.ground} sw={1.3} />);
+        out.push(<L key="dwx1" plain c={ink.shared} sw={1.1} p={[[tract[0] - 1.6, tract[1] - 1.6], [tract[0] + 1.6, tract[1] + 1.6]]} />);
+        out.push(<L key="dwx2" plain c={ink.shared} sw={1.1} p={[[tract[0] - 1.6, tract[1] + 1.6], [tract[0] + 1.6, tract[1] - 1.6]]} />);
+        const lead = (p, q, key) => out.push(<L key={key} plain c={ink.axis} sw={1} p={[p, q]} />);
+        const w = n => n * 6.2;
+        out.push(<T key="bk" x={at.x} y={12} c={ink.muted}>back</T>);
+        out.push(<T key="fr" x={at.x} y={146} c={ink.muted}>front</T>);
+        out.push(<T key="dh" x={2} y={34} a="start" c={ink.neutral}>dorsal horn</T>);
+        lead([4 + w(11), 31], cordPoint('dorsalHorn', at, { side: -1 }), 'dhl');
+        out.push(<T key="wm" x={2} y={72} a="start" c={ink.neutral}>white matter</T>);
+        lead([4 + w(12), 69], [at.x - 33, at.y - 2], 'wml');
+        out.push(<T key="vh" x={2} y={110} a="start" c={ink.neutral}>ventral horn</T>);
+        lead([4 + w(12), 106], cordPoint('ventralHorn', at, { side: -1 }), 'vhl');
+        out.push(<T key="mt" x={2} y={132} a="start" c={ink.shared}>motor neuron</T>);
+        lead([4 + w(12), 128], [mn[0] - 1.6, mn[1] + 1.4], 'mtl');
+        const dr = cordPoint('dorsalRoot', at), ga = cordPoint('ganglion', at), ne = cordPoint('nerveEnd', at), vr = cordPoint('ventralRoot', at);
+        out.push(<T key="dr" x={E - 2} y={22} a="end" c={ink.neutral}>dorsal root</T>);
+        lead([E - 4 - w(11), 22], [dr[0] + 1, dr[1] - 2.4], 'drl');
+        out.push(<T key="ga" x={E - 2} y={40} a="end" c={ink.neutral}>ganglion</T>);
+        lead([E - 4 - w(8), 38], [ga[0] + 5, ga[1] - 4], 'gal');
+        out.push(<T key="sn" x={E - 2} y={94} a="end" c={ink.neutral}>spinal</T>);
+        out.push(<T key="sn2" x={E - 2} y={106} a="end" c={ink.neutral}>nerve</T>);
+        lead([E - 2 - w(3), 82], [ne[0] + 1, ne[1] + 3.6], 'snl');
+        out.push(<T key="vr" x={E - 2} y={128} a="end" c={ink.neutral}>ventral root</T>);
+        lead([vr[0] + 1, 117], [vr[0] + 1, vr[1] + 2.6], 'vrl');
+        return out;
+      }}
+    </Canvas>
+    <Key items={[
+      { name: 'the way in, from the hand, and the way out, to it; arrowheads give the direction', line: true, c: ink.shared },
+      { name: 'the command coming down from the motor cortex to the motor neuron', line: true, c: ink.shared, dash: '3 2' },
+    ]} />
+    <p className="nanat-caption-note">Schematic: the cord cut across in the neck; the rootlets are drawn in the plane of the cut, and the left side’s roots are left out. A dot in a ring marks fibres running up the cord, towards the viewer, at the back (towards the sensory cortex); a cross in a ring marks fibres running down at the side (from the motor cortex).</p>
   </Figure>;
 }
 
