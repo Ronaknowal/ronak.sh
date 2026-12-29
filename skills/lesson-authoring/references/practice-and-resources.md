@@ -49,6 +49,21 @@ Research is not only verification of claims already written; it is also a covera
 
 Reuse an inspected source for the same claim, scope and applicable version when it remains valid. Research a new claim or changed/version-sensitive behavior explicitly. Stop searching once the actual uncertainty is resolved and the needed alternate learning resources are assessed; accumulating more links is not a quality measure. Keep source locators and unresolved questions in the existing claim ledger so another author can retrieve the relevant passage without repeating the whole search.
 
+### When a source cannot be fetched
+
+Many publisher and archive sites (PMC, journal pages, Nobel and society PDFs) refuse automated fetch tools with an error, a bot check or a cookie wall, although the same page opens normally for a person. A refused fetch is an access problem, not a reason to drop the source. The user found lessons that skipped papers this way, and asked that every reachable source be read. Work down this ladder and stop at the first step that succeeds:
+
+1. **The fetch tool** (for example WebFetch).
+2. **Claude in Chrome**: open the page in the user's own browser (the `mcp__claude-in-chrome__*` tools) and read it there, including what the user's normal access allows. Do not solve CAPTCHAs, get round bot checks, defeat paywalls or accept terms on the user's behalf. If one of these stands in the way, record it for the user, who may open it themselves.
+3. **Another legitimate copy** of the same work: the open-access version on PMC, the publisher's own open page, arXiv or bioRxiv, the author's or institution's repository, or a society or government host. Name the copy you read. Never use a pirate mirror.
+4. **If it is still unread**: do not rely on it for any number or claim. Record it in the research record's source log with the reason and every route tried. On the page, say plainly in the technical references which source was not used and what it would have checked. Revisit it when access may have changed.
+
+Read a refused source again by the same ladder before a review is closed, so that a reviewer can confirm what the author read. Quote only what was read, and never more than a short passage.
+
+### Name the source at the claim
+
+Wherever the page marks a number or claim as coming from a source, name that source right there, by author and year or a short title, linked to its entry in the technical references, for example "[source: Dziadkowiak et al. 2021]". A bare "[source]" tag that leaves the reader to guess which reference is meant is not enough. Keep marking choices and our own results ([choice], [ours]) the same way, so the reader can always tell the three apart.
+
 Investigate conflicting definitions, assumptions, conventions, and nuanced cases. State the convention used. Keep consequential qualifications beside the claim: examples include statistical assumptions, nonunique solutions, indexing behavior, and shell/platform differences. Avoid words such as “always” or “guaranteed” without their conditions.
 
 Sources should be optional for following the core walkthrough; a reference link must not replace a missing explanation. Separate evidence for technical correctness from inspiration for pedagogy.
