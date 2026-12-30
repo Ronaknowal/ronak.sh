@@ -520,12 +520,13 @@ from the saved PDF with pymupdf and read; **[unread]** refused or empty, no othe
 | ~500 neuroprotective strategies, only aspirin and early alteplase; four biases; publication bias | van der Worp et al. 2010 PLoS Med 7:e1000245 | [q] (left to N16 except internal validity and drawer) |
 | organoid questions | Smirnova et al. 2023 Front Sci 1:1017235 | [q], first 100,000 characters only |
 | ISSCR 2021 covers organoids and chimeras; 2025 update embryo models only | isscr.org | [q] |
-| Directive 2010/63/EU text | eur-lex.europa.eu | **[unread]** empty page. *Disclosure:* I then requested the National Archives' copy at legislation.gov.uk once (also empty). I judged an empty page not to be a refusal; if the coordinator rules it a refusal, that second request was a second route and nothing from it is used (nothing came back) |
-| ASPA 1986 s.2A | legislation.gov.uk | [unread] empty |
-| PHS Policy | olaw.nih.gov | [unread] 403 |
-| Common Rule 45 CFR 46 | hhs.gov | [unread] 403 |
-| HTA pages | hta.gov.uk | [unread] 403 |
-| NASEM 2021 organoids | nap.nationalacademies.org | [unread] 403 |
+| Directive 2010/63/EU text | eur-lex.europa.eu | **read 29 Dec 2026** (Claude in Chrome, EUR-Lex HTML): recitals 8, 10; Art 1(3), Art 4 [q]. Earlier: [unread] empty page. *Disclosure:* I then requested the National Archives' copy at legislation.gov.uk once (also empty). I judged an empty page not to be a refusal; if the coordinator rules it a refusal, that second request was a second route and nothing from it is used (nothing came back) |
+| ASPA 1986 s.2A | legislation.gov.uk | **read 29 Dec 2026** (Claude in Chrome): s.2A, inserted 1 Jan 2013 by S.I. 2012/3039 [q]. s.1 still unread. Earlier: [unread] empty |
+| PHS Policy | grants.nih.gov (olaw.nih.gov redirects there) | **read 29 Dec 2026** (Claude in Chrome): s.II applicability, s.III definition of animal [q]. Earlier: [unread] 403 |
+| Common Rule 45 CFR 46.102 | ecfr.gov (official host; hhs.gov 403) | **read 29 Dec 2026** (Claude in Chrome): 46.102(e)(1), (e)(6) [q]. 46.101, 46.104 unread |
+| HTA pages | hta.gov.uk | [unread] 403 (still unread; named on the page with what it would check) |
+| Human Tissue Act 2004 s.1 | legislation.gov.uk | **read 29 Dec 2026** (Claude in Chrome): s.1(1), (5)-(9) [q]; territorial extent not checked (the page keeps the HRA for it) |
+| NASEM 2021 organoids | nationalacademies.org/read/26078/chapter/2 | **read 29 Dec 2026** (Claude in Chrome; cookie notice left unanswered): Summary, Findings II.1, IV.1 [q]. WebFetch on the same reader refused (Akamai page) on 29 Dec; no size of organoids read |
 | FDA Modernization Act 2.0 | congress.gov | [unread] 403; not mentioned on the page |
 | Macleod et al. 2008 NXY-059 | pubmed | [unread] cookie gate |
 | Hyun et al. 2020 | PMC | [unread] bot check |
@@ -692,3 +693,54 @@ became "a long way towards saying no" (true go .218 to .223 is not close to 0); 
 for the precision-effect test's low true go was removed (untested); the limit row was added to both
 reader tables; "about five times Sena's estimate" now says it compares a share of animals with a
 share of experiments; the section heading lost the word "version".
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it
+needs (of the eleven: thing itself, cut-away, zoom levels, process step by step, system in context,
+flow, timeline, scale, comparison, map of relations, data plot), what shows it before this pass, and
+what is added. Kit components are imported by path from `anatomy/`; no kit file is edited.
+
+| object or process (section) | views it needs | shown before | added or changed in this pass |
+|---|---|---|---|
+| the coated electrode in a rat's brain, the claim the whole page is about (opening) | thing itself; zoom levels (animal, cortex, cells round the shank); system in context | none (words only) | **ClaimFigure**, new: a rat with a head cap (Rodent), zoom to a slab of cortex (CortexSlab) holding the shank (Microwire) with its coating, pyramidal neurons near it (Pyramidal), reactive astrocytes and microglia round it (Astrocyte, Microglia). No numbers. |
+| the club's noticeboard, cards, the drawer (§1) | thing itself; comparison (pinned against never pinned) | NoticeboardFigure (cards as rectangles on a board) | changed: the board drawn as a pinboard (frame, a pin on every card) and the drawer as a drawer pulled open (front, handle, cards inside). |
+| the coin, blind measuring, registration card, bench rig (§1) | process | in words; the same repairs are drawn for the rat study in §5 | none in §1 (the real study's drawing carries them); text points forward. |
+| the question ladder and what answers each rung (§2) | thing itself at each rung; map of relations (order of rungs) | LadderFigure: rails and text only | **LadderFigure redrawn**: each rung carries the real thing that answers it: a printed record, a computer running a simulation (Monitor), a beaker of warm saline with the electrode (ElectrochemCell), a slice of human cortex in a dish (CultureDish 'cortex'), a rat (Rodent), a person (HumanFigure). |
+| who must agree, by place, with dates (§3) | map of relations | JurisdictionFigure: a text tree from one rat | changed: branches for Directive 2010/63/EU Art 4, ASPA 1986 s.2A and the PHS Policy (all now read) added; the rat drawn larger; caption rewritten (no "not read" for PHS). |
+| which animals each text reaches (§3) | comparison (texts × species); thing itself (the animals) | in words, and one AWA branch | **CoverageFigure**, new: rat, mouse, zebrafish larva, squid, fly drawn (Rodent, ZebrafishLarva, Squid, Fly), and under each a mark per text: AWA 2132(g) (excludes purpose-bred Rattus and Mus; others not stated by the clause), PHS Policy ("any live, vertebrate animal"), Directive 2010/63/EU Art 1(3) (live non-human vertebrates including independently feeding larval forms; live cephalopods). |
+| UK licences and harm-benefit analysis (§3) | map of relations | a branch of the tree | kept as a branch (the tree is the right view; a balance icon would only decorate). |
+| ARRIVE report and its items (§4) | table | Table | none (a list is the real form of a checklist). |
+| one rat study from animals to the record: allocation, implant, outcome reading, analysis, report, publication filter (§5) | process step by step; flow; comparison (coin against choice, blinded against knowing reader) | BiasPathFigure: a column of word boxes | **BiasPathFigure redrawn** as the real study: six rats; a coin splitting them into two cages (coated, plain); a rat with its implant; two microscope slides, one with its label covered (blinded) and one labelled "coated" (the reader knows); a report; the filter sending reports to a journal or a drawer. |
+| the simulated record, pooling, go/no-go (§5–7) | data plot | RecordFigure, RecordLab, GoPlaneLab | unchanged (data views). DerSimonian-Laird pool is maths. |
+| funnel, precision-effect line, trim and fill (§8 Deeper) | data plot (schematic) | FunnelFigure | unchanged. |
+| tissue and data from a patient to research; the texts at each step (§9) | process step by step; flow; system in context | ConsentPathFigure: four word boxes | **ConsentPathFigure redrawn**: a patient (HumanFigure); the brain with a block of cortex removed at surgery (BrainLateral, a marked patch); the block as a slice in a dish (CultureDish 'cortex'); a biobank rack of tubes; research on tissue and data (a monitor). Texts placed at their step: HTA 2004 s.1 (read), Common Rule 45 CFR 46.102(e) (read), Taipei, Helsinki ¶32. |
+| brain organoid (§9) | thing itself; comparison with what it lacks | words only | drawn in ConsentPathFigure's last branch as a small sphere of tissue in a culture well, enlarged, with NASEM 2021 Finding II.1 beside it. No size printed: no read source gives one (the NASEM reader refused WebFetch on 29 Dec 2026). No new component: an outline and a well need no landmarks. |
+| approval, report, evidence on one project's time line (§10) | timeline | TimelineFigure | unchanged (a timeline drawn as a timeline). |
+
+Maths and data plots (not drawings of things): the DerSimonian-Laird equation; the fixed-effect P(go)
+formula; RecordFigure; FunnelFigure; the two labs; the reader tables.
+
+## Source log, full pass (29 December 2026)
+
+Findings file: the coordinator's `unread-sources/findings/responsible-animal-human-tissue-and-preclinical-neural-research.md`
+(all read by Claude in Chrome on 29 Dec 2026; quotes there are verbatim). Use on the page:
+
+| source | route, date | verdict | used on the page |
+|---|---|---|---|
+| PHS Policy (NIH OLAW), ss. II, III | Claude in Chrome, grants.nih.gov, 29 Dec 2026 | ADDS | §3 table row, §3 paragraph (rats and mice inside its definition; binds PHS-conducted or -supported work only), JurisdictionFigure branch, CoverageFigure row, §11 and the summary table. The hedge "may cover them" is gone. |
+| 45 CFR 46.102(e) (eCFR) | Claude in Chrome, ecfr.gov, 29 Dec 2026 | ADDS | §9 new bullet (human subject includes identifiable biospecimens), ConsentPathFigure, §11. 46.101 and 46.104 named as unread on the page. |
+| Human Tissue Act 2004 s.1 | Claude in Chrome, legislation.gov.uk, 29 Dec 2026 | CONFIRMS the HRA summary | §9 bullet now quotes s.1(1) and s.1(9) from the Act; the HRA is kept only for its summary wording and the territorial extent. |
+| ASPA 1986 s.2A | Claude in Chrome, legislation.gov.uk, 29 Dec 2026 | ADDS | §3 table row, JurisdictionFigure branch, "In brief" and §11 lists of texts that ask the 3Rs question. |
+| Directive 2010/63/EU | Claude in Chrome, EUR-Lex HTML, 29 Dec 2026 | CONFIRMS the Commission page and ADDS scope | §3 table row (Art 4, recital 10, Art 1(3)), JurisdictionFigure EU branch, CoverageFigure row (cephalopods in; larval forms once feeding independently). |
+| NASEM 2021, Summary | Claude in Chrome, National Academies reader, 29 Dec 2026 | ADDS | §9 organoid paragraph (Findings II.1 and IV.1, quoted briefly), ConsentPathFigure organoid branch. No organoid size: none read. |
+
+Still unread and named on the page in Technical references with what each would have checked: the
+Human Tissue Authority's pages; the Human Tissue (Scotland) Act 2006; 45 CFR 46.101 and 46.104; ASPA
+s.1; 21 CFR Part 58. Sources in the ledger above that the page never relied on (FDA Modernization Act
+2.0, Macleod 2008, Hyun 2020, Kataoka 2024, Hair 2019) stay off the page.
+
+Every [source] tag is now "[source: <name>]" linked to an `id="ref-..."` entry in Technical references;
+check_claims.py section 6 checks the links both ways.
+
+Unread texts linked on the page on 30 Dec 2026 (HTA site, HT(S)A 2006, 45 CFR 46.101 and 46.104, ASPA s.1, 21 CFR 58); still unread.

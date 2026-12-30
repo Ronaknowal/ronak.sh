@@ -92,7 +92,18 @@ said(f"lifts the power of six rats from {p3(f4(20, 6)['exact_between'])} to {p3(
 said(f"from {mean12:.1f} to {mean9:.1f} µV while no cell changes", "opening, counting trap")
 said("22% (95% interval 17 to 29%) replicated the right entity, 46% (38 to 53%) had pseudoreplication, and 32% (26 to 39%)", "Lazic 2018 figures")
 said("53% “included this type of data”", "Aarts 2014 figure")
-said("12% of papers had pseudoreplication and a further 36% were suspected", "Lazic 2010 figures")
+check(round(100 * 2 / 17) == 12 and round(100 * 5 / 14) == 36, "Lazic 2010: 2 of 17 is 12%, 5 of 14 is 36%")
+said("of the 17 papers that used statistical tests, 3 described their design fully enough to judge, and 2 of those had pseudoreplication (12% of the 17); of the 14 that did not, 5 (36%) were suspected of it", "Lazic 2010 counts (full text, 29 Dec)")
+said("of 49 neuroscience meta-analyses from 2011, 730 studies in all, and put the median at 21%", "Button 2013 median power, as summarised by Nord 2017")
+# the trace drawing of section 6: the same six spikes against two thresholds of six times the floor
+rig = open(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "expdesign-reading-flow", "ExpdesignRigFigures.jsx"), encoding="utf-8").read()
+spikes = [int(v) for v in re.findall(r"\{ t: [0-9.]+, a: (\d+) \}", rig.split("const SPIKES = [", 1)[1].split("];", 1)[0])]
+bare = [a for a in spikes if a > 6 * 12]
+coat = [a for a in spikes if a > 6 * 9]
+check(spikes == [124, 64, 92, 58, 148, 66], "trace drawing spikes as listed in its source")
+said("the dashed line sits at six times that, −72 µV, and only the spikes of 124, 92 and 148 µV cross it: three counted", "trace: bare threshold and counted spikes")
+check(bare == [124, 92, 148] and len(coat) == 6, "trace: 3 spikes counted at 72 µV, 6 at 54 µV")
+said(f"falls from {sum(bare) / len(bare):.0f} to {sum(coat) / len(coat):.0f} µV [ours, from the drawn sizes]", "trace: mean of counted spikes")
 said("−2293.579 against −2293.806", "F5 diagnosis likelihoods")
 said("2.6% of studies without an effect and 7.9% with one", "F5 failed decision check")
 cp = lambda n: W.power_between(15, 20, 40, 3, n)

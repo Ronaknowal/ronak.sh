@@ -20,7 +20,7 @@ file shows about itself:
 - **Tatum et al., "Minimum Technical Requirements for Performing Ambulatory EEG"** — a word-processor print of a manuscript, marked as an invited review for the Journal of Clinical Neurophysiology, running title "Guideline: Technical Requirements for Performing Ambulatory EEG". Kind: requirements, not measurements. Running text: electrode impedance below 10 kΩ; input impedance greater than 10 MΩ; common-mode rejection more than 90 dB; 16 bits giving 0.3 µV at ±10 mV.
 
 Read on 29 December 2026, on PubMed Central:
-- **Lempka et al. 2011, "Theoretical analysis of intracortical microelectrode recordings"** (PMC3196618), the paper behind the review's "has been reported to exceed". Kind: a simulation. Results: 325 model neurons at 9.5 × 10⁶ per cm³ firing at 20 Hz, 450–5000 Hz: background from the neurons 10.2 µV and thermal noise 6.23 µV (standard deviations); 3.86 µV at 2.4 × 10⁶ per cm³; 17.7 µV in 100–10,000 Hz.
+- **Lempka et al. 2011, "Theoretical analysis of intracortical microelectrode recordings"** (PMC3196618), the paper behind the review's "has been reported to exceed". Kind: a simulation. Results: 325 model neurons at 9.5 × 10⁶ per cm³ firing at 20 Hz, 450–5000 Hz: background from the neurons 10.2 µV and thermal noise 6.18 to 6.32 µV over the contact sizes, 6.23 on average (standard deviations); 3.86 µV at 2.4 × 10⁶ per cm³; 17.7 µV in 100–10,000 Hz.
 - **Woodman 2010, "A brief introduction to the use of event-related potentials…"** (PMC3816929, author manuscript). Kind: a tutorial; Figure 1 is idealised. Scale bars of 3 µV (responses) and 30 µV (raw EEG); the background EEG at least an order of magnitude larger; hundreds or thousands of trials averaged.
 
 No number of a neighbouring lesson is printed.

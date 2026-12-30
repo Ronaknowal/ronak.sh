@@ -156,6 +156,39 @@ for r, d in f4.items():
     for k in ["naive", "n_eff", "shift", "session"]:
         need(pc(d["rates"][k]), f"F4 table {r} {k}")
 
+# ---------------------------------------------------------------- numbers quoted from papers (full pass, Dec 2026)
+# Each value as read in the source (route and date in research.md, source log of the full pass), and the
+# source its [source: ...] tag must name: the first tag after the number on the page.  A value moved to
+# the wrong paper, or the preprint/published attribution swapped, fails here.
+SOURCED = [
+    ("21% ± 1% of the total variance, which is 31% ± 3% of the reliable variance", "Stringer et al. 2019"),
+    ("running, pupil and whisking together predicted 11% ± 1% SE of the total", "Stringer et al. 2019"),
+    ("predicted on average 21.9% of the total variance, 40% of the estimated maximum", "Stringer et al. 2019"),
+    ("The peak predictability of 20.2% ± 1.7% of variance explained", "Stringer et al. 2018, preprint"),
+    ("= 38.3 ± 0.9% of variance against", "Musall et al. 2019"),
+    ("= 17.6 ± 0.6% for task variables", "Musall et al. 2019"),
+    ("= 17.3 ± 0.6%, and their unique contribution was", "Musall et al. 2019"),
+    ("= 3.6 ± 0.2%, against 2.9 ± 0.2% for the task variables", "Musall et al. 2019"),
+    ("“5-fold higher unique contribution”", "Musall et al. 2018, preprint"),
+    ("= 17.8 ± 0.6%", "Musall et al. 2018, preprint"),
+    ("“73% (n = 85), 44% (n = 41), and 26% (n = 35)”", "Buffalo et al. 2009"),
+    ("“an overall increase in firing rate with attention of 23%, 19%, and 5%”", "Buffalo et al. 2009"),
+    ("“most neurons showed more than a doubling of visually-evoked firing rate”", "Niell and Stryker 2010"),
+    ("best at intermediate pupil-indexed arousal", "McGinley et al. 2015"),
+    ("“186 transistors which resulted in loss of function for a single game”", "Jonas and Kording 2017"),
+]
+for phrase, src in SOURCED:
+    i = page.find(phrase)
+    if i < 0:
+        failures.append(f"sourced number: “{phrase}” not on the page")
+        continue
+    j = page.find("[source:", i)
+    tag = page[j + 8:page.find("]", j)].strip() if j >= 0 else ""
+    if not tag.startswith(src):
+        failures.append(f"sourced number: “{phrase}” is tagged “{tag}”, expected “{src}”")
+if "[source]" in page:
+    failures.append("a bare [source] tag is on the page")
+
 # ---------------------------------------------------------------- shown program outputs
 tmp = tempfile.mkdtemp()
 try:

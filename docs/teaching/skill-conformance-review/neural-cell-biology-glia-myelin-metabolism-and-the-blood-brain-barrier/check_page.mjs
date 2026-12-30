@@ -17,10 +17,12 @@ await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
 await p.evaluate(() => document.querySelectorAll('.glia-lesson details').forEach(d => { d.open = true; })); await p.waitForTimeout(400);
 console.log('programs still loading:', await p.locator('.glia-lesson .lesson-code-source__pending').count());
 
-const check = () => p.evaluate(() => {
+// The opening state tests every drawing; after a lab control moves, only that lab's own drawings are
+// tested again (the full pass's speed-up; every test is the same).
+const check = (scope) => p.evaluate((scope) => {
   const bad = [], lesson = document.querySelector('.glia-lesson'), column = lesson.getBoundingClientRect();
   if (document.documentElement.scrollWidth > innerWidth) bad.push('page overflow ' + document.documentElement.scrollWidth);
-  lesson.querySelectorAll('svg[role=img]').forEach(s => {
+  (scope ? document.querySelector(scope) : lesson).querySelectorAll('svg[role=img]').forEach(s => {
     const box = s.getBoundingClientRect(), name = s.getAttribute('aria-label').slice(0, 28), texts = [...s.querySelectorAll('text')], r = texts.map(t => t.getBoundingClientRect());
     if (parseFloat(getComputedStyle(s).fontSize) < 12) bad.push(name + ': label smaller than 12 px');
     // every stroke, whether drawn above or below the label, sampled densely
@@ -43,18 +45,18 @@ const check = () => p.evaluate(() => {
   lesson.querySelectorAll('svg[role=img]').forEach(s => { for (const word of ['undefined', 'NaN', 'Infinity']) if ((s.getAttribute('aria-label') + s.textContent).includes(word)) bad.push('drawing holds ' + word); });
   lesson.querySelectorAll('td, dd').forEach(e => { if (!e.textContent.trim()) bad.push('empty cell'); });
   return bad;
-});
+}, scope);
 const spans = () => p.evaluate(() => [...document.querySelectorAll('.glia-lesson .flow-lab')].map(l => {
   const c = l.querySelector('.glia-canvas').getBoundingClientRect(), k = l.querySelector('.flow-controls').getBoundingClientRect(), f = l.querySelector('.flow-readout').getBoundingClientRect();
   return `${l.id}: drawing ${Math.round(c.height)} px; drawing bottom to last control ${Math.round(k.bottom - c.bottom)} px; drawing top to end of controls ${Math.round(k.bottom - c.top)} px; drawing top to end of result ${Math.round(f.bottom - c.top)} px; window ${innerHeight} px`; }));
 const before = await check(); console.log('opening state', before);
 console.log((await spans()).join('\n'));
-const fresh = async () => (await check()).filter(x => !before.includes(x));
+const fresh = async (lab) => (await check(lab ? '#' + lab : undefined)).filter(x => !before.includes(x));
 const set = async (lab, i, v) => { await p.evaluate(([l, k, x]) => { const e = document.querySelectorAll(`#${l} input[type=range]`)[k]; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new Event('input', { bubbles: true })); }, [lab, i, String(v)]); };
 const press = (lab, i) => p.locator(`#${lab} .flow-choice button`).nth(i).click();
 const shot = async (sel, name) => { if (shots) await p.locator(sel).first().screenshot({ path: `${out}/${tag}-${name}.png` }); };
 let states = 0, faults = 0;
-const report = async (lab, name, show) => { await p.waitForTimeout(60); states += 1; const f = await fresh(); faults += f.length;
+const report = async (lab, name, show) => { await p.waitForTimeout(60); states += 1; const f = await fresh(lab); faults += f.length;
   const text = (await p.locator(`#${lab} .flow-readout`).innerText()).replace(/\s+/g, ' ');
   if (f.length || show) console.log(name, '|', text, f); if (/undefined|NaN|Infinity/.test(text)) { faults += 1; console.log(name, 'BAD READOUT'); } };
 if (shots) for (const f of await p.locator('.glia-figure').all()) await f.screenshot({ path: `${out}/${tag}-fig-${await f.getAttribute('data-figure')}.png` });

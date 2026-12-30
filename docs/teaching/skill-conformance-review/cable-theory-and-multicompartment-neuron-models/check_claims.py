@@ -186,6 +186,14 @@ need(f"somatic peak is {pl:.5f} mV against our fixed-step program’s {po:.5f} m
 cpu = F['cpu_s'] + G['cpu_s'] + sum(load(f'inverse-{k}.json')['cpu_s'] for k in ('S27', 'T27', 'exam2'))
 need(f"used {cpu / 60:.1f} processor minutes", 'budget')
 
+# ---- sources read on 29 December 2026 (full pass): Stuart and Spruston 1998, read in full
+need("“relatively low (~70 to 100 Ωcm)”", 'Stuart and Spruston: the quoted resistivity')
+need("in slices of rat cortex at 35 to 37 °C", 'Stuart and Spruston: conditions')
+need("needed a resistivity of 151, 147 and 175 Ω cm in the three cells", 'Stuart and Spruston: uniform fits to steady attenuation')
+need("it gave 71 to 92 Ω cm and too little steady attenuation", 'Stuart and Spruston: uniform fits to short pulses')
+true(min(151, 147, 175) > 100 >= 92, 'the uniform fits to steady attenuation lie above the quoted range, those to pulses inside it')
+need("The tripling check of section 6 is ours, fixed before the runs", 'the unread forum answer is named and nothing rests on it')
+
 print(f'{n} checks, {len(fails)} failures')
 for x in fails:
     print(x)

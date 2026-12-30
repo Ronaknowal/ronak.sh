@@ -1,4 +1,7 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, sb, T } from './OscShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, sb, T, Units } from './OscShared.jsx';
+import { Basket, Pyramidal, pyramidalPoint } from '../anatomy/NeuronTypes.jsx';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
 import { results } from '../../../data/oscillations-results.js';
 
 /* Drawings of the lesson Neural Oscillations & Attention in the Brain, sections 0 to 3.
@@ -48,25 +51,19 @@ export function SwingsFigure() {
 const pyramid = (x, y) => [[x, y - 9], [x + 7, y + 5], [x - 7, y + 5]];
 export function FieldFigure() {
   const cyc = 4; // 100 ms at 40 Hz
-  return <Figure id="field"><Canvas label="Schematic cortical patch, not to scale: four excitatory pyramidal cells and two inhibitory basket cells whose axons wrap the pyramidal cell bodies, a field electrode among them. Below, on one time axis of 100 ms, the field trace oscillates at about 40 Hz and the spikes of the four cells fall mostly near the troughs of the field." max={W} height={262}>
-    {E => { const o = centre(E); const X = v => o + v; return <g>
-      <T x={X(120)} y={12} c={ink.muted}>schematic, not to scale</T>
-      {[40, 90, 150, 200].map((x, i) => <g key={x}>
-        <L plain close c={ink.exc} fill={ink.exc} o={0.35} p={pyramid(X(x), 62)} />
-        <L plain c={ink.exc} sw={1.4} p={[[X(x), 53], [X(x), 26]]} />
-        {[0, 1].map(k => <L key={k} c={ink.exc} sw={1.2} p={[[X(x - 14 + 28 * k), 38 + 6 * i % 12], [X(x - 3 + 6 * k), 44 + 6 * i % 12]]} />)}
-      </g>)}
-      <T x={X(46)} y={34} a="start" c={ink.exc}>E</T>
-      {[65, 175].map(x => <g key={x}>
-        <C x={X(x)} y={92} r={6} c={ink.inh} fill={ink.ground} />
-        <L plain c={ink.inh} sw={1.3} p={[[X(x - 6), 90], [X(x - 25), 72], [X(x - 25), 66]]} />
-        <L plain c={ink.inh} sw={1.3} p={[[X(x + 6), 90], [X(x + 25), 72], [X(x + 25), 66]]} />
-      </g>)}
-      <T x={X(30)} y={114} a="start" c={ink.inh}>I wraps E</T>
-      <L plain c={ink.neutral} sw={1.4} p={[[X(122), 120], [X(122), 76]]} />
-      <L plain close c={ink.neutral} fill={ink.neutral} p={[[X(119), 76], [X(125), 76], [X(122), 70]]} />
-      <T x={X(130)} y={120} a="start" c={ink.neutral}>field electrode</T>
-      <T x={X(4)} y={134} a="start" c={ink.muted}>small arrows: currents, same moment</T>
+  return <Figure id="field"><Canvas label="Schematic cortical patch, not to scale, cut across: four excitatory pyramidal cells with their apical dendrites rising to the surface, and two inhibitory basket cells whose axons wrap the pyramidal cell bodies in baskets; a field electrode, a fine wire, among them. Small arrows mark currents on the dendrites at one moment. Below, on one time axis of 100 ms, the field trace oscillates at about 40 Hz and the spikes of the four cells fall mostly near the troughs of the field." max={W} height={262}>
+    {E => { const o = centre(E); const X = v => o + v; const k = 0.45, sy = 84, py = [40, 90, 150, 200]; return <g>
+      <T x={X(236)} y={12} a="end" c={ink.muted}>not to scale</T>
+      <Units><CortexSlab at={{ x: X(4), y: 18 }} width={232} depth={90} white={0} texture={0.5} boundaries={false} vessels={false} /></Units>
+      {py.map((x, i) => <Units key={x}><Pyramidal at={{ x: X(x), y: sy + (i % 2) * 4, scale: k }} apical={118} length={30} collaterals={false} stroke={ink.exc} somaFill={ink.exc} /></Units>)}
+      {[[65, 0, 1], [175, 2, 3]].map(([x, a, b]) => { const by = sy + 13, t = [a, b].map(j => [(X(py[j]) - X(x)) / k, (sy + (j % 2) * 4 - by) / k]);
+        return <Units key={x}><Basket at={{ x: X(x), y: by, scale: k }} targets={t} targetScale={1} drawTargets={false} stroke={ink.inh} axonStroke={ink.inh} /></Units>; })}
+      {py.map((x, i) => [0, 1].map(j => { const ty = 44 + (i % 2) * 6; return <L key={`${x}${j}`} c={ink.exc} sw={1.2} p={[[X(x - 13 + 26 * j), ty - 6], [X(x - 3 + 6 * j), ty]]} />; }))}
+      <T x={X(40)} y={13} c={ink.exc}>E</T>
+      <T x={X(30)} y={122} a="start" c={ink.inh}>I wraps E</T>
+      <Units><Microwire at={{ x: X(120), y: 88 }} length={86} bare={8} width={3} /></Units>
+      <T x={X(130)} y={122} a="start" c={ink.neutral}>field electrode</T>
+      <T x={X(4)} y={136} a="start" c={ink.muted}>small arrows: currents, same moment</T>
       <L plain c={ink.axis} p={[[X(10), 196], [X(230), 196]]} />
       <L plain c={ink.neutral} sw={1.8} p={wave(X(10), X(230), 172, 14, cyc, Math.PI / 2)} />
       <T x={X(10)} y={150} a="start" c={ink.neutral}>field (summed current)</T>

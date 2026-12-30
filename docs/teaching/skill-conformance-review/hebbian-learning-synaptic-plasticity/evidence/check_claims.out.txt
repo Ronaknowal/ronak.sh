@@ -75,9 +75,12 @@ PASS the 960 s mark passed by about 5 s (5.5 s), as the page says
 PASS budget overrun stated
 PASS data-provenance.md records the 140 s outside results.json and the 14 s timing job
 PASS cut order stated as not shown by file times
-PASS planned link marked: Biologically Plausible Learning Rules (planned)
-PASS planned link marked: Computational Models of Memory (planned)
-PASS planned link marked: Neuromorphic Computing (planned)
+PASS link shown: Biologically Plausible Learning Rules
+PASS published link not marked planned: Biologically Plausible Learning Rules
+PASS link shown: Computational Models of Memory
+PASS published link not marked planned: Computational Models of Memory
+PASS link shown: Neuromorphic Computing
+PASS published link not marked planned: Neuromorphic Computing
 PASS reader route (an opening note, outside the extracted text) includes sections 9 to 11 and names section 13
 PASS leak named by the eigenvalue of Q_x
 PASS no bare λ₁ for the leak
@@ -85,6 +88,17 @@ PASS window shapes marked schematic
 PASS window shape drawn: ordered Hebbian (this page)
 PASS window shape drawn: anti-Hebbian (mormyrid lobe)
 PASS no bare η in drawing labels
+PASS source number "4 to 8 contacts per connection" printed beside [source: Markram et al. 1997]
+PASS source number "mean 5.5, 19 connections" printed beside [source: Markram et al. 1997]
+PASS source number "basal (63 %)" printed beside [source: Markram et al. 1997]
+PASS source number "apical oblique (27 %)" printed beside [source: Markram et al. 1997]
+PASS source number "at 32 to 34 °C" printed beside [source: Markram et al. 1997]
+PASS source number "80 to 150 ms before the postsynaptic spike" printed beside [source: Feldman 2012]
+PASS source number "spike timing is just one of several factors" printed beside [source: Feldman 2012]
+PASS source number "anaesthetised rabbits" printed beside [source: Bliss and Lømo 1973]
+PASS Markram contact numbers are consistent
+PASS no bare [source] tag left on the page
+PASS Oja 1982 named in the references as not read, with the reason
 PASS practice answer 0.0065 is not in the body or drawing labels
 PASS practice answer 0.0043 is not in the body or drawing labels
 PASS practice answer 0.032 is not in the body or drawing labels

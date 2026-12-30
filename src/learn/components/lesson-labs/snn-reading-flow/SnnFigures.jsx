@@ -55,7 +55,7 @@ export function VaultFigure() {
 
 export function DelayFigure() {
   return <Figure id="delay">
-    <Canvas label="A model idea, no species: two input lines enter a row of five coincidence cells from opposite ends. Each cell is reached by both lines after different path lengths, so each cell fires when the two inputs arrive with one particular lag: the lag that the extra length on one side cancels." height={170} max={300}>
+    <Canvas label="The model idea of the owl's circuit, reduced to a row: two input lines enter a row of five coincidence cells from opposite ends. Each cell is reached by both lines after different path lengths, so each cell fires when the two inputs arrive with one particular lag: the lag that the extra length on one side cancels." height={170} max={300}>
       {E => {
         const out = [], l = 20, r = E - 20, y = 82, n = 5;
         out.push(<L key="a" c={ink.A} sw={2} p={[[l - 8, 40], [r, 40], [r, 54]]} plain />);

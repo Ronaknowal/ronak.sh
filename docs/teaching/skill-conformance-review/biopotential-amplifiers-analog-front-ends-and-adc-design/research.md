@@ -531,3 +531,23 @@ Seen after the final runs (closure round 1): L10's bench shrink holds only becau
 +0, +¼ and +½ step: 0.751, 1.462, 2.096 µV (3802: 0.750, 1.462, 2.101); 20 bits 1.098–1.099 µV in every position.
 The page says so in section 9 and rewords the opening, the answer row and Readiness; L10 stays failed. The 300 Hz
 arm at its own threshold (module_own −0.073 [−0.090, −0.057]; −0.069 with no jumps) is now printed in section 9.
+
+## Drawing plan (full pass, Dec 2026)
+
+| object or process | views it needs | drawing now | added in this pass |
+|---|---|---|---|
+| the spice stall (analogy) | comparison | WorldFigure | none |
+| the device the chain lives in: implanted animal, headstage, chip, amplifiers, multiplexer, converter, cable | system in context, zoom levels, thing itself | none | **DeviceFigure**: Rodent (rat) with headcap and a plugged Headstage and cable → the headstage enlarged (electrode connector, amplifier chip, cable connector) → inside the chip: four of 32 amplifiers, a SelectorSwitch multiplexer, one ADC, numbers out |
+| the chain stage by stage | map of relations (circuit symbols), flow | ChainFigure | none (now reached from the device) |
+| the waveform ladder | timeline **[model]** | LadderFigure, LadderLab | none |
+| differential input, CMRR | thing itself (amplifier symbol) | DiffFigure | none |
+| noise by stage, densities, NEF, gain window | **[maths/data]** | StagesFigure, DensityFigure, NefFigure, WindowFigure, BudgetLab | none |
+| the coupling amplifier and its pseudo-resistor | thing itself (circuit) | CouplingFigure | none |
+| finals, recovery rule, multiplexer settling | **[data]** | FinalsFigure, RuleFigure, MuxFigure, SettleLab | none |
+
+Sources in this pass (29 Dec 2026): the AD620 datasheet (Rev. H) page 1 was read in Chrome's PDF viewer: its 100 dB
+minimum CMRR at G = 10 now stands in section 3 (10 µV per volt [ours], eight times less than the chip's 82 dB, the
+electrode column unchanged), its 9 nV/√Hz and 0.28 µV p-p in section 5; its tables are unread and the page says
+so. The anonymised 2003 journal paper of the old record cannot be named from the record and supports nothing on the
+page. Every "[source: datasheet …]" now names the datasheet (Intan RHD2000, INA128, INA333) and links to an anchored
+reference entry.

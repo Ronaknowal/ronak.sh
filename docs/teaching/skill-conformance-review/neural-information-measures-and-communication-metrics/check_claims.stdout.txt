@@ -18,7 +18,21 @@
   ok    neighbour peak at 3 or 4 repetitions, split and interval
   ok    that interval includes 0
   ok    worlds defined
-  ok    no Panzeri 2007 or Dal Seno on the page
+  ok    source text (panzeri): its plug-in averaged 0.202 bits at 20 tr
+  ok    source text (panzeri): carries 0.666 bits, and its plug-in aver
+  ok    source text (panzeri): (13 stimuli, 8 bins of 5 ms, 28 relevant
+  ok    source text (panzeri): a danger of concluding that spike timing
+  ok    source text (panzeri): four times fewer than the best correctio
+  ok    source text (strong): immobilised 13.24 cm from the screen of 
+  ok    source text (strong): with a tungsten microelectrode near the 
+  ok    Panzeri 2007 and Strong 1998 are listed in the technical references
+  ok    Dal Seno 2010 named only as not read
+  ok    every source marker names its source
+  ok    numerators 9 and 1 for Panzeri et al.'s two neurons
+  ok    numerators printed
+  ok    speller keys: 26 letters, space and backspace
+  ok    the drawn grid has 26 letters, a space and a backspace (28 keys)
+  ok    no '27 letters' left in text or labels
   ok    no negative zero printed
   ok    accuracy turned into bits
   ok    formula's best rate in the opening
@@ -81,4 +95,4 @@
   ok    answer 10.8 not in body or labels
   ok    answer 10.8 not in any lab state
 
-73 of 73 checks hold
+87 of 87 checks hold

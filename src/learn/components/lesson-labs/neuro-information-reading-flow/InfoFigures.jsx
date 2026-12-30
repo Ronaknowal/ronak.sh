@@ -1,4 +1,6 @@
-import { Box, C, Canvas, Figure, fixed, ink, Key, L, Mark, R, Ring, T, Tc } from './InfoShared.jsx';
+import { Box, Canvas, Figure, fixed, ink, Key, L, Mark, R, T, Tc, Units } from './InfoShared.jsx';
+import { Microwire } from '../anatomy/index.js';
+import { Fly, flyPoint } from '../anatomy/ModelOrganisms.jsx';
 import { MEANS, N_S, entropy, exactTable, formulaBits, miOfTable, poissonPmf, posterior, rng } from '../../../data/neuro-information-model.js';
 import { results } from '../../../data/neuro-information-results.js';
 
@@ -46,132 +48,8 @@ export function OneCountFigure() {
   </Figure>;
 }
 
-/* ------------------------------------------------------------------ D1 the experiment */
-export function ExperimentFigure() {
-  const r = rng(5), mu = MEANS[4] / 0.25; // the cell's rate under stimulus 5 (knocks per s in the stand-in)
-  const spikes = []; let s = 0;
-  for (;;) { s += -Math.log(Math.max(r.next(), 1e-12)) / (mu * 0.9); if (s > 0.4) break; spikes.push(s); }
-  const inWin = spikes.filter(t => t >= 0.05 && t < 0.3).length;
-  return <Figure id="experiment">
-    <Canvas label={`Schematic experiment: one of eight stimuli is shown, an electrode records one cell, and its spikes are counted in a window; here ${inWin} spikes fall in the window. The same is repeated for many trials of every stimulus.`} max={300} height={252}>
-      {E => {
-        const out = [];
-        out.push(<T key="st" x={2} y={10} a="start" c={ink.muted}>stimulus set (8)</T>);
-        SIGNALS.forEach((n, i) => {
-          const x = 4 + i * 15;
-          out.push(<R key={`s${i}`} x={x} y={16} w={12} h={12} r={2} c={i === 4 ? ink.line : ink.rule} fill={i === 4 ? ink.line : 'none'} o={0.35} />);
-          out.push(<T key={`sn${i}`} x={x + 6} y={40} c={ink.axis}>{`${n}`}</T>);
-        });
-        out.push(<T key="sh" x={4} y={54} a="start" c={ink.line}>shown: stimulus 5</T>);
-        // cell and electrode
-        const cx = Math.max(170, E - 52), cy = 40;
-        out.push(<L key="ar" c={ink.rule} sw={1.4} p={[[128, 22], [cx - 22, cy - 4]]} />);
-        out.push(<C key="soma" x={cx} y={cy} r={9} c={ink.neutral} fill={ink.fill} />);
-        [[-1, -1], [1, -1.2], [-1.3, 0.6]].forEach(([a, b], i) => out.push(<L key={`dn${i}`} plain c={ink.neutral} sw={1.3} p={[[cx + 7 * a, cy + 7 * b], [cx + 18 * a, cy + 16 * b]]} />));
-        out.push(<L key="axon" plain c={ink.neutral} sw={1.3} p={[[cx + 6, cy + 7], [cx + 16, cy + 26]]} />);
-        out.push(<L key="el" plain c={ink.text} sw={1.6} p={[[cx + 30, 16], [cx + 12, cy - 3]]} />);
-        out.push(<T key="ell" x={cx + 20} y={10} a="end" c={ink.neutral}>electrode</T>);
-        out.push(<T key="cel" x={cx} y={cy + 40} c={ink.muted}>one cell</T>);
-        out.push(<T key="sch" x={E - 2} y={cy + 52} a="end" c={ink.muted}>schematic</T>);
-        // one trial
-        const top = 118, left = 8, right = E - 8, px = t => left + ((right - left) * t) / 0.4;
-        out.push(<T key="tr" x={2} y={top - 12} a="start" c={ink.neutral}>one trial: the recorded spikes</T>);
-        out.push(<R key="win" x={px(0.05)} y={top} w={px(0.3) - px(0.05)} h={30} r={0} c={ink.line} fill={ink.line} o={0.1} dash="3 3" />);
-        out.push(<L key="base" plain c={ink.axis} sw={1.2} p={[[left, top + 15], [right, top + 15]]} />);
-        spikes.forEach((t, i) => out.push(<L key={`sp${i}`} plain c={ink.text} sw={1.6} p={[[px(t), top + 3], [px(t), top + 27]]} />));
-        [0, 0.1, 0.2, 0.3, 0.4].forEach(t => out.push(<Tc key={`tt${t}`} x={px(t)} y={top + 44} c={ink.axis} lo={1} hi={E - 1}>{`${t}`}</Tc>));
-        out.push(<T key="tl" x={E - 2} y={top + 58} a="end" c={ink.muted}>time after the stimulus (s)</T>);
-        out.push(<T key="wl" x={px(0.05)} y={top + 74} a="start" c={ink.line}>{`window Δt: count K = ${inWin}`}</T>);
-        // repeats
-        out.push(<T key="rp" x={2} y={top + 100} a="start" c={ink.neutral}>repeated: N_tr trials of each of</T>);
-        out.push(<T key="rp2" x={2} y={top + 112} a="start" c={ink.neutral}>the 8 stimuli, in random order</T>);
-        out.push(<T key="rp3" x={2} y={top + 128} a="start" c={ink.muted}>→ one count per trial, one table</T>);
-        return out;
-      }}
-    </Canvas>
-  </Figure>;
-}
-
-/* ------------------------------------------------------------------ D2 the partition */
-export function PartitionFigure() {
-  // one try of signal 5: knocks made, some drowned, rattle knocks added
-  const made = [0.12, 0.42, 0.70, 0.98, 1.27, 1.55, 1.83], drowned = [1, 4], rattle = [0.58, 1.66];
-  const heard = made.length - drowned.length + rattle.length;
-  return <Figure id="partition">
-    <Canvas label={`Two sleeper compartments and the partition between them. The sender knocks signal 5, ${made.length} knocks in the window; ${drowned.length} are drowned by the wheels, and the rattle adds ${rattle.length}. The listener hears ${heard}.`} max={300} height={232}>
-      {E => {
-        const out = [], mid = E / 2, top = 22, bottom = 118;
-        out.push(<Box key="lc" x={2} y={top} w={mid - 6} h={bottom - top} c={ink.rule} />);
-        out.push(<Box key="rc" x={mid + 4} y={top} w={E - mid - 6} h={bottom - top} c={ink.rule} />);
-        out.push(<R key="wall" x={mid - 4} y={top - 6} w={8} h={bottom - top + 12} r={1} c={ink.neutral} fill={ink.neutral} o={0.5} />);
-        out.push(<T key="lt" x={6} y={top - 8} a="start" c={ink.neutral}>sender</T>);
-        out.push(<T key="rt" x={E - 4} y={top - 8} a="end" c={ink.neutral}>listener</T>);
-        out.push(<T key="sg" x={8} y={top + 18} a="start" c={ink.line}>signal 5:</T>);
-        out.push(<T key="sg2" x={8} y={top + 30} a="start" c={ink.line}>a set speed</T>);
-        // knocks as arrows hitting the wall
-        made.forEach((t, i) => {
-          const y = top + 40 + (i % 4) * 14;
-          const lost = drowned.includes(i);
-          out.push(<L key={`k${i}`} c={lost ? ink.warn : ink.line} sw={1.4} p={[[mid - 34, y], [mid - 6, y]]} />);
-          if (lost) out.push(<T key={`x${i}`} x={mid - 40} y={y + 3.4} a="end" c={ink.warn}>×</T>);
-        });
-        out.push(<T key="dr" x={8} y={bottom - 6} a="start" c={ink.warn}>× drowned</T>);
-        // wheels
-        out.push(<L key="rail" plain c={ink.axis} sw={1.3} p={[[2, bottom + 16], [E - 2, bottom + 16]]} />);
-        [0.2, 0.4, 0.6, 0.8].forEach((u, i) => out.push(<C key={`w${i}`} x={u * E} y={bottom + 9} r={6} c={ink.axis} fill={ink.ground} />));
-        out.push(<T key="rat" x={E / 2} y={bottom + 32} c={ink.muted}>wheels: rattle adds knocks</T>);
-        // the listener's window
-        const wl = mid + 12, wr = E - 10, wy = top + 58, px = t => wl + ((wr - wl) * t) / 2;
-        out.push(<Box key="win" x={wl} y={wy - 14} w={wr - wl} h={28} c={ink.line} dash="3 3" fill={ink.line} o={0.07} />);
-        made.forEach((t, i) => { if (!drowned.includes(i)) out.push(<L key={`h${i}`} plain c={ink.text} sw={1.6} p={[[px(t), wy - 10], [px(t), wy + 10]]} />); });
-        rattle.forEach((t, i) => out.push(<L key={`r${i}`} plain c={ink.muted} sw={1.6} dash="2 2" p={[[px(t), wy - 10], [px(t), wy + 10]]} />));
-        out.push(<T key="w2" x={wl} y={wy - 20} a="start" c={ink.line}>2 s window</T>);
-        out.push(<T key="hd" x={E - 6} y={bottom - 6} a="end" c={ink.text}>{`heard: ${heard}`}</T>);
-        // mapping
-        const y0 = bottom + 56;
-        [['signal', 'stimulus'], ['knocks heard', 'spike count K'], ['practice tries', 'trials'], ['rattle', 'trial-to-trial noise']].forEach(([a, b], i) => {
-          out.push(<T key={`m${i}`} x={2} y={y0 + i * 14} a="start" c={ink.neutral}>{a}</T>);
-          out.push(<T key={`n${i}`} x={E - 2} y={y0 + i * 14} a="end" c={ink.muted}>{b}</T>);
-        });
-        return out;
-      }}
-    </Canvas>
-  </Figure>;
-}
-
-/* ------------------------------------------------------------------ D3 the channel and the two circles */
-export function ChannelFigure() {
-  const T21 = exactTable();
-  const P = T21.map(r => r.map(x => x / N_S));
-  const hS = 3, hK = entropy(P[0].map((_, j) => P.reduce((a, r) => a + r[j], 0))), mi = miOfTable(P);
-  return <Figure id="channel">
-    <Canvas label={`The channel from signal to count to guess. Two circles: the uncertainty of the signal, ${f(hS, 0)} bits, and of the count, ${f(hK)} bits; their overlap is the mutual information, ${f(mi)} bits; ${f(hS - mi)} bits of the signal stay unknown after a count.`} max={300} height={236}>
-      {E => {
-        const out = [], y = 26, step = (E - 8) / 4;
-        ['S', 'noise', 'K', 'reader', 'Ŝ'].forEach((name, i) => {
-          const x = 4 + i * step;
-          out.push(<T key={`n${i}`} x={x} y={y + 4} c={i === 1 ? ink.warn : i === 3 ? ink.own : ink.text} a={i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}>{name}</T>);
-          if (i < 4) out.push(<L key={`a${i}`} c={ink.rule} sw={1.3} p={[[x + (i === 0 ? 12 : 22), y], [x + step - 22, y]]} />);
-        });
-        out.push(<T key="s1" x={4} y={y + 20} a="start" c={ink.muted}>signal</T>);
-        out.push(<T key="s2" x={4 + 2 * step} y={y + 20} c={ink.muted}>count</T>);
-        out.push(<T key="s3" x={E - 4} y={y + 20} a="end" c={ink.muted}>guess</T>);
-        const cy = 128, r = 52, cx1 = E / 2 - 30, cx2 = E / 2 + 30;
-        out.push(<Ring key="c1" x={cx1} y={cy} r={r} c={ink.neutral} />);
-        out.push(<Ring key="c2" x={cx2} y={cy} r={r} c={ink.rule} />);
-        out.push(<T key="l1" x={cx1 - 26} y={cy - 4} c={ink.neutral}>H(S|K)</T>);
-        out.push(<T key="l1b" x={cx1 - 26} y={cy + 10} c={ink.neutral}>{f(hS - mi)}</T>);
-        out.push(<T key="lm" x={E / 2} y={cy - 4} c={ink.line} b>MI</T>);
-        out.push(<T key="lmb" x={E / 2} y={cy + 10} c={ink.line} b>{f(mi)}</T>);
-        out.push(<T key="l2" x={cx2 + 26} y={cy - 4} c={ink.rule}>H(K|S)</T>);
-        out.push(<T key="l2b" x={cx2 + 26} y={cy + 10} c={ink.rule}>{f(hK - mi)}</T>);
-        out.push(<T key="hs" x={cx1 - r + 4} y={cy + r + 16} a="start" c={ink.neutral}>{`H(S) = ${f(hS, 0)} bits`}</T>);
-        out.push(<T key="hk" x={cx2 + r - 4} y={cy + r + 30} a="end" c={ink.rule}>{`H(K) = ${f(hK)} bits`}</T>);
-        return out;
-      }}
-    </Canvas>
-  </Figure>;
-}
+/* D1 the recording session, D2 the sleeper carriage and D3 the channel are drawn in InfoRigs.jsx. */
+export { ExperimentFigure, PartitionFigure, ChannelFigure, SpellerRigFigure } from './InfoRigs.jsx';
 
 /* ------------------------------------------------------------------ D4 the table */
 export function TableFigure() {
@@ -295,7 +173,7 @@ export function RepairsFigure() {
         const seen = [0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
         const cw = (E - 12) / 21;
         seen.forEach((v, j) => out.push(<Box key={`o${j}`} x={6 + j * cw} y={y3} w={cw - 1} h={12} c={ink.rule} fill={v ? ink.neutral : 'none'} o={0.6} sw={1} />));
-        out.push(<T key="oc" x={2} y={y3 + 28} a="start" c={ink.neutral}>{`N_occ(s) = ${seen.filter(Boolean).length} of 21 values`}</T>);
+        out.push(<T key="oc" x={2} y={y3 + 28} a="start" c={ink.neutral}><>N<tspan baselineShift="sub" fontSize="72%">occ</tspan>{`(s) = ${seen.filter(Boolean).length} of 21 values`}</></T>);
         return out;
       }}
     </Canvas>
@@ -418,7 +296,7 @@ export function FlyFigure() {
   const r = rng(77), rows = 6, base = [0.08, 0.21, 0.27, 0.52, 0.66, 0.81, 0.9];
   const raster = Array.from({ length: rows }, () => base.filter(() => r.next() > 0.12).map(t => t + (r.next() - 0.5) * 0.02));
   return <Figure id="fly">
-    <Canvas label="Schematic after the description in Strong and colleagues' paper, not their figure: a fly held still before a screen of vertical stripes that moves on a random walk, an electrode at the motion-sensitive cell H1, and the spikes on repeats of the same movie. Words read down one moment across repeats measure the noise entropy; words read along the record measure the total entropy." max={300} height={262}>
+    <Canvas label="Schematic after the description in Strong and colleagues' paper, not their figure, and not to scale: a fly, drawn from the side with its large compound eye, immobilised by a rod (the holder) waxed to its thorax and facing the screen of a display oscilloscope, where a pattern of vertical stripes takes a random walk sideways; a tungsten microelectrode enters the back of the head, behind the eye, near the motion-sensitive cell H1; and the spikes on repeats of the same movie. Words read down one moment across repeats measure the noise entropy; words read along the record measure the total entropy." max={300} height={262}>
       {E => {
         const out = [];
         // screen
@@ -426,16 +304,21 @@ export function FlyFigure() {
         for (let i = 0; i < 8; i += 1) out.push(<R key={`st${i}`} x={6 + i * 7.2} y={16} w={3.6} h={66} r={0} c="none" fill={ink.neutral} o={0.15 + 0.1 * (i % 3)} sw={0} />);
         out.push(<L key="mv" c={ink.line} sw={1.4} p={[[14, 94], [54, 94]]} />);
         out.push(<L key="mv2" c={ink.line} sw={1.4} p={[[54, 94], [14, 94]]} />);
-        out.push(<T key="sl" x={4} y={110} a="start" c={ink.line}>random walk</T>);
-        // fly
-        const fx = 116, fy = 50;
-        out.push(<C key="head" x={fx - 14} y={fy} r={7} c={ink.neutral} fill={ink.fill} />);
-        out.push(<R key="body" x={fx - 7} y={fy - 6} w={34} h={12} r={6} c={ink.neutral} />);
-        out.push(<L key="wing" plain c={ink.rule} sw={1.2} p={[[fx, fy - 6], [fx + 16, fy - 22], [fx + 22, fy - 8]]} />);
-        out.push(<L key="el" plain c={ink.text} sw={1.5} p={[[fx - 14, fy - 30], [fx - 14, fy - 6]]} />);
-        out.push(<T key="h1" x={fx - 10} y={fy - 32} a="start" c={ink.neutral}>electrode at H1</T>);
-        out.push(<T key="hs" x={fx - 22} y={fy + 24} a="start" c={ink.muted}>fly held still</T>);
-        out.push(<T key="sch" x={E - 2} y={fy + 38} a="end" c={ink.muted}>schematic</T>);
+        out.push(<T key="sl" x={4} y={110} a="start" c={ink.line}>screen: random walk</T>);
+        // fly, facing the screen, held by a rod waxed to its thorax; the electrode enters the back of the head
+        const fat = { x: 80, y: 62, scale: 0.75 }, tip = flyPoint('lobulaPlate', fat);
+        out.push(<Units key="fly">
+          <Fly at={fat} holder />
+          <Microwire at={{ x: tip[0], y: tip[1], scale: 0.5, rotate: 14 }} length={66} bare={7} />
+        </Units>);
+        const wireTop = [tip[0] + 33 * Math.sin(14 * Math.PI / 180), tip[1] - 33 * Math.cos(14 * Math.PI / 180)];
+        out.push(<L key="h1l" plain c={ink.axis} sw={1} p={[[wireTop[0] + 0.6, wireTop[1] - 1], [wireTop[0] + 6, 16]]} />);
+        out.push(<T key="h1" x={wireTop[0] + 8} y={18} a="start" c={ink.neutral}>electrode at H1</T>);
+        const rod = flyPoint('holder', fat);
+        out.push(<L key="rdl" plain c={ink.axis} sw={1} p={[[rod[0] + 2.4, rod[1] + 8], [rod[0] + 10, rod[1] + 8]]} />);
+        out.push(<T key="rd" x={rod[0] + 12} y={rod[1] + 11.5} a="start" c={ink.muted}>holder</T>);
+        out.push(<T key="hs" x={80} y={96} a="start" c={ink.muted}>fly immobilised</T>);
+        out.push(<T key="sch" x={E - 2} y={110} a="end" c={ink.muted}>schematic</T>);
         // raster
         const top = 132, left = 54, right = E - 6, px = t => left + (right - left) * t, rh = 12;
         out.push(<T key="rt" x={2} y={top - 6} a="start" c={ink.neutral}>repeats of one movie</T>);
@@ -462,7 +345,7 @@ export function SpellerFigure() {
   const r = rng(3);
   const others = Array.from({ length: nRep }, () => Array.from({ length: 5 }, () => r.next() * 2 - 1));
   return <Figure id="speller">
-    <Canvas label={`The speller: a 4 by 7 grid of 27 letters and space and a backspace key. One selection: a pause of 2.0 s, then ${nRep} repetitions of 1.2 s; after each repetition the intended key's mean score rises above the others, and the highest key is chosen at the end. Keys in the intended key's row and column light up with it in the neighbour-error world.`} max={300} height={340}>
+    <Canvas label={`The speller: a 4 by 7 grid of 26 letters, a space and a backspace key. One selection: a pause of 2.0 s, then ${nRep} repetitions of 1.2 s; after each repetition the intended key's mean score rises above the others, and the highest key is chosen at the end. Keys in the intended key's row and column light up with it in the neighbour-error world.`} max={300} height={340}>
       {E => {
         const out = [], cw = Math.min(26, (E - 8) / 7), gx = (E - 7 * cw) / 2;
         KEYS.forEach((k, i) => {
@@ -483,7 +366,7 @@ export function SpellerFigure() {
           out.push(<Box key={`rp${i}`} x={px(2 + 1.2 * i)} y={top} w={px(1.2) - px(0) - 1} h={16} c={ink.line} fill={ink.line} o={0.15} />);
           out.push(<T key={`rl${i}`} x={px(2 + 1.2 * i + 0.6)} y={top + 12} c={ink.line}>{`${i + 1}`}</T>);
         }
-        out.push(<T key="ts" x={right} y={top + 30} a="end" c={ink.muted}>{`t_sel = 2.0 + 1.2 × ${nRep} = ${f(total, 1)} s`}</T>);
+        out.push(<T key="ts" x={right} y={top + 30} a="end" c={ink.muted}><>t<tspan baselineShift="sub" fontSize="72%">sel</tspan>{` = 2.0 + 1.2 × ${nRep} = ${f(total, 1)} s`}</></T>);
         // scores
         const sy0 = top + 62, sy1 = top + 140, py = v => sy1 - ((sy1 - sy0) * (v + 1.2)) / 3.4;
         out.push(<T key="sl" x={2} y={sy0 - 16} a="start" c={ink.neutral}>mean score (noise SDs)</T>);

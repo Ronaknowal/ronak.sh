@@ -48,6 +48,14 @@ ok    page: learning-rate lists
 ok    page: three choices at list ends
 ok    page: state drawing: one cell fires
 ok    page: practice 1 peak
+ok    page: owl sentence holds '160 µs' beside its source
+ok    page: owl sentence holds '700 µm' beside its source
+ok    page: owl sentence holds '4 to 7.5 kHz' beside its source
+ok    page: owl sentence holds '3 to 5 m/s' beside its source
+ok    page: owl sentence holds 'about double the response to one ear alone' beside its source
+ok    page: owl sentence holds 'Carr & Konishi 1990' beside its source
+ok    owl drawing labels agree with the sentence (160 µs, 700 µm)
+ok    no bare [source] tag left on the page
 ok    no practice answer in the body: 23.32
 ok    no practice answer in the body: 4.708
 ok    no practice answer in the body: seven give

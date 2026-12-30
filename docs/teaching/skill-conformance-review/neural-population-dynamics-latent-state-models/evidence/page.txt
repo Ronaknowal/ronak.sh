@@ -2,7 +2,7 @@ An old rocking chair stands on a porch of loose floorboards, and a counter under
 
 The neural form of the question is the same. A population in motor or prefrontal cortex traces a turning trajectory during a movement, trial after trial. Is that rotation made by the circuit’s own recurrent dynamics, or handed to it as input from another area? An interface that must forecast the next 100 ms and a scientist who wants to know whether the circuit makes the curve both need a model in which the next state depends on the present one, and both need to know what such a model can and cannot show.
 
-Nothing on this page is a measurement of a real chair, floorboard, neuron or device. The porch is a simulation whose rules are printed here, and its numbers are invented. Published work is quoted for definitions, methods and one benchmark table, with its conditions. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+Nothing on this page is a measurement of a real chair, floorboard, neuron or device. The porch is a simulation whose rules are printed here, and its numbers are invented. Published work is quoted for definitions, methods and one benchmark table, with its conditions. The page marks where each number comes from: [source: …] names the paper, linked to its entry in the technical references; [choice] for a number we picked, [ours] for our own arithmetic or simulation.
 
 In brief [ours]. A model with dynamics earns its keep in forecasting, much less in smoothing. At nudges of .01, filling in hidden boards from the others left U = .051 of the flat mean’s error for the state-space model and .077 for smoothing + factors, which has no dynamics; forecasting 1 s ahead, the state-space model left .066 against .147 for factors with fitted steps, and the last value left 2.024, worse than the flat mean. The trial average for the given push, a plain rival, forecast .100 (clearly behind the state-space model), and adding a state-space model of each trial’s departure from it gave .047 (at nudges .03 the combination was not ahead of the state-space model, .104 against .099: line A4 failed). A rotating average does not tell who moves the chair: a free chair and a chair walked by a hand were built to have the same average path, and a state-space model fitted to single trials without inputs reported the free chair’s turning in both (median turn .104 rad per bin for the walked chair, whose own dynamics do not turn). The wobble of single trials does tell: with 600 trials, the instrument passed its strength diagnostic in 20 and 20 of 20 runs and read a median shrink of .996 and turn .103 for the free chair against .869 and .000 for the walked one (truth .997 and .105, .85 and 0); a kick 2 s later kept a median .772 of its first size in the free chair and .113 in the walked (short of the bounds fixed before the runs, at least .8 free and at most .1 walked: line B5 failed, through noise in a difference of averages; the gap between the chairs is still large). Plain regression of the residuals was pulled towards zero (median shrink .648 for a chair whose true shrink is .997). On deep rocking, forecasting 3 s ahead, a small flow network beat one linear model (.172 against .195; the 95% interval of the difference, −.037 to −.021, excludes 0) and a switching model did worse as searched (its stickiness was at the top of its list in 17 of 20 runs) (.240); all three stayed far from what the true state allows (.022), so the estimate of the state set more of the error than the model family did. 9 of 13 success lines fixed before the final runs held; A4, A5, B1 and B5 failed.
 
@@ -16,7 +16,7 @@ A static description can still be excellent at filling in a missing neuron, beca
 
 2. The rocking chair on the creaking porch
 
-Here is the world, part by part in the drawing. The chair’s tilt is the angle of its back from upright (the dotted line), and its rocking speed runs along the curved runners. These two numbers are the hidden state; we write them χt (bold χ in the equations), with the speed divided by the chair’s angular frequency so that a coasting chair traces a circle. Under the runners lie 40 floorboards (12 drawn). Each board creaks more for its own mix of where the runners are and how fast they roll; under board 23 a counter logs its creaks as ticks, binned in 50 ms. A push (blue) arrives at 0.5 s in one of four sizes, small or large, forwards or backwards. The sitter’s small shifts of weight are nudges (salmon): random kicks to the state every bin.
+Here is the world, part by part in the drawing. The chair is an ordinary rocking chair seen from the side: two curved runners under its legs, a seat, arms, and a back of spindles under a top rail. Rocking rolls it along the runners. The chair’s tilt is the angle of its back from upright (the dotted line), and its rocking speed runs along the curved runners. These two numbers are the hidden state; we write them χt (bold χ in the equations), with the speed divided by the chair’s angular frequency so that a coasting chair traces a circle. Under the runners lie 40 floorboards (12 drawn). Each board creaks more for its own mix of where the runners are and how fast they roll; a small contact sensor stuck under board 23 logs its creaks as ticks, binned in 50 ms. A push (blue) arrives at 0.5 s in one of four sizes, small or large, forwards or backwards. The sitter’s small shifts of weight are nudges (salmon): random kicks to the state every bin.
 
 The chair rocks with a period of 3.0 s and slows over many rocks: its swing halves in about 10.4 s [choice]. In tissue: board = neuron, creaks = spikes, tilt and speed = a two-dimensional population state, the push = a brief input such as a go cue, nudges = the circuit’s own trial-to-trial variability. Real floorboards would not creak by the rule we use (below); we chose it because it is the rule the latent models assume, and the page keeps that in view.
 
@@ -100,9 +100,9 @@ The extra machinery costs something. Is it worth it over the static factors of D
 
 There are two ways to test a latent model on data it has not seen, and the drawing shows them on one test trial, time across and boards down. Co-smoothing (top) hides 10 of the 40 boards for the whole trial and asks for them from the other 30, at all times, past and future: the Neural Latents Benchmark’s name for what Dimensionality Reduction called held-out channels. Forecasting (bottom) hides every board after a cut at 2.0 s and asks for the next 1 s from the past only.
 
-Why both? Co-smoothing can be done well with no rule for the next state at all: the other boards at the same moment say where the chair is. A forecast needs the future of the state given its past, which only a model of steps provides. So a co-smoothing gain of a dynamical model is the benefit of its smoothing (bounded by what smoothing plus factors already reaches), and a forecasting gain is the benefit of its dynamics [ours, the argument]. The Neural Latents Benchmark says the same of its own forward-prediction score: it “assumes that future neural activity can be predicted based on prior neural activity” and “is best applied to scenarios where data can be well-modeled via autonomous dynamics” (Pei and colleagues 2021 [source]).
+Why both? Co-smoothing can be done well with no rule for the next state at all: the other boards at the same moment say where the chair is. A forecast needs the future of the state given its past, which only a model of steps provides. So a co-smoothing gain of a dynamical model is the benefit of its smoothing (bounded by what smoothing plus factors already reaches), and a forecasting gain is the benefit of its dynamics [ours, the argument]. The Neural Latents Benchmark says the same of its own forward-prediction score: it “assumes that future neural activity can be predicted based on prior neural activity” and “is best applied to scenarios where data can be well-modeled via autonomous dynamics” [source: Pei et al. 2021].
 
-We compared six ways of predicting, all on square-root counts, every setting chosen on training trials only (the first two thirds fit, the last third judges), never on test trials. The drawing traces the two chains.
+We compared six ways of predicting, all on square-root counts, every setting chosen on training trials only (the first two thirds fit, the last third judges), never on test trials. The drawing traces the two chains, each step as a small picture of its data. Down the main chain: the grid of counts, boards by bins; the same grid after the square root, its contrasts gentler; the latent estimate, a path in a plane; the step model, arrows saying where each state goes next; and the last picture, a trace seen up to the cut at 2.0 s (vertical line) and forecast after it (dashed). The second branch starts from the square-rooted counts: the trial average for each of the four pushes, the residuals left when a trial’s average is subtracted (a cloud round zero), a step model of those residuals (arrows pulling back towards zero), and the average plus the residual forecast past the same cut.
 
 The flat mean: each board’s average over training trials. Every score is a share of its error, so it scores 1.
 The last value: each board’s recent level (a causal exponential average, its time constant chosen), carried forward unchanged.
@@ -111,90 +111,22 @@ Smoothing + factors: smooth each board, fit factor analysis (width up to 12 bins
 The state-space model: the state-estimation lesson’s EM fit, 2 to 8 hidden dimensions chosen by co-smoothing on the training split; it forecasts by filtering the past and stepping with 𝐀.
 Trial average + residual model: the trial average plus a state-space model of each trial’s departure from it.
 
+Invented values for the pictures. Each step is fitted on the training trials only; the same fitted steps then run on each test trial. The vertical line in the last pictures is the cut at 2.0 s: the solid part is seen, the dashed part forecast.
+
 The score is the unexplained share U: the mean squared error of a prediction, against the expected square-rooted count that the simulation knows, divided by the same error of the flat training mean. The truth is read only for scoring. Beside it, the same ratio against the observed counts of the test trials, which an engineer can compute, ranks the arms the same way in every row below but is closer to 1, because counting noise adds the same amount to every arm. The limit knows the true state and rule; it marks what is possible and is never ranked.
 
 Unexplained share U (1 = the flat mean), medians over 20 final runs per column; 120 training and 60 test trials [ours]
-
-Arm and score
-co-smoothing: trial average
-U at nudges .003
-.083
-U at nudges .01
-.115
-U at nudges .03
-.314
-Arm and score
-co-smoothing: factors, no smoothing
-U at nudges .003
-.265
-U at nudges .01
-.266
-U at nudges .03
-.238
-Arm and score
-co-smoothing: smoothing + factors
-U at nudges .003
-.072
-U at nudges .01
-.077
-U at nudges .03
-.068
-Arm and score
-co-smoothing: state-space model
-U at nudges .003
-.042
-U at nudges .01
-.051
-U at nudges .03
-.039
-Arm and score
-forecast 1 s: last value
-U at nudges .003
-2.026
-U at nudges .01
-2.024
-U at nudges .03
-1.922
-Arm and score
-forecast 1 s: trial average
-U at nudges .003
-.072
-U at nudges .01
-.100
-U at nudges .03
-.278
-Arm and score
-forecast 1 s: factors with fitted steps
-U at nudges .003
-.144
-U at nudges .01
-.147
-U at nudges .03
-.180
-Arm and score
-forecast 1 s: state-space model
-U at nudges .003
-.050
-U at nudges .01
-.066
-U at nudges .03
-.099
-Arm and score
-forecast 1 s: trial average + residual model
-U at nudges .003
-.037
-U at nudges .01
-.047
-U at nudges .03
-.104
-Arm and score
-forecast 1 s: limit (true state, not ranked)
-U at nudges .003
-.001
-U at nudges .01
-.007
-U at nudges .03
-.053
+Arm and score	U at nudges .003	U at nudges .01	U at nudges .03
+co-smoothing: trial average	.083	.115	.314
+co-smoothing: factors, no smoothing	.265	.266	.238
+co-smoothing: smoothing + factors	.072	.077	.068
+co-smoothing: state-space model	.042	.051	.039
+forecast 1 s: last value	2.026	2.024	1.922
+forecast 1 s: trial average	.072	.100	.278
+forecast 1 s: factors with fitted steps	.144	.147	.180
+forecast 1 s: state-space model	.050	.066	.099
+forecast 1 s: trial average + residual model	.037	.047	.104
+forecast 1 s: limit (true state, not ranked)	.001	.007	.053
 
 The lab draws the forecasting errors against the horizon, from one bin (50 ms) to 20 bins (1 s), as medians over the 20 final runs at each nudge size. Its question: at which horizons, and with how much nudging, does a dynamical model beat the plain rivals? Move the horizon, then change the nudges.
 
@@ -217,55 +149,40 @@ Read the table by score. Co-smoothing: the state-space model left less than smoo
 
 Lines: A1 (state-space below factors with fitted steps at every nudge) held; A2 (co-smoothing gap within .03 at nudges .03, and the forecasting gain at least three times the co-smoothing gain) held; A3 (last value above the flat mean in every run) held; A4 (trial average + residual model below both the trial average and the state-space model at every nudge) failed; A5 (trial average within .01 of the state-space model at nudges .003) failed. With only 40 training trials (10 runs, fewer by a cut fixed before the runs), at nudges .01: state-space forecast .059, trial average .112, factors with fitted steps .139; co-smoothing .051 against .078. The chosen dimension of the state-space model ranged from 4 to 8 (the list went to 8; 8 runs chose 8), though the true state has two numbers: the square root of an exponential is not a linear readout, and extra dimensions absorb the bend.
 
-The published parallel. The Neural Latents Benchmark scored five methods on one monkey motor-cortex data set (MC_Maze: 180 neurons, 108 reaching conditions, more than 2,000 trials, 5 ms bins), by co-smoothing and by forward prediction, both in bits per spike against each neuron’s mean rate [source]. Its Table 1, checked on the page image, reads:
+The published parallel. The Neural Latents Benchmark scored five methods on one monkey motor-cortex data set (MC_Maze: 180 neurons, 108 reaching conditions, more than 2,000 trials, 5 ms bins), by co-smoothing and by forward prediction, both in bits per spike against each neuron’s mean rate [source: Pei et al. 2021]. Its Table 1, checked on the page image, reads:
 
-MC_Maze, Pei and colleagues 2021, Table 1 (± standard error of the mean, as printed) [source]
+MC_Maze, Pei and colleagues 2021, Table 1 (± standard error of the mean, as printed) [source: Pei et al. 2021]
+Method	Co-smoothing (bits per spike)	Forward prediction (bits per spike)
+spike smoothing	0.211	not scored
+GPFA	0.187 ± 0.001	not scored
+SLDS (switching linear)	0.219 ± 0.006	−1.020 ± 0.943
+NDT (transformer)	0.329 ± 0.005	0.209 ± 0.010
+AutoLFADS (recurrent network)	0.346 ± 0.005	0.239 ± 0.003
 
-Method
-spike smoothing
-Co-smoothing (bits per spike)
-0.211
-Forward prediction (bits per spike)
-not scored
-Method
-GPFA
-Co-smoothing (bits per spike)
-0.187 ± 0.001
-Forward prediction (bits per spike)
-not scored
-Method
-SLDS (switching linear)
-Co-smoothing (bits per spike)
-0.219 ± 0.006
-Forward prediction (bits per spike)
-−1.020 ± 0.943
-Method
-NDT (transformer)
-Co-smoothing (bits per spike)
-0.329 ± 0.005
-Forward prediction (bits per spike)
-0.209 ± 0.010
-Method
-AutoLFADS (recurrent network)
-Co-smoothing (bits per spike)
-0.346 ± 0.005
-Forward prediction (bits per spike)
-0.239 ± 0.003
-
-Two of its observations fit this section. On co-smoothing, spike smoothing alone scored about as well as the linear latent models (0.211 against 0.187 and 0.219). And forward prediction was not scored for smoothing and GPFA, which the authors say “do not have clear adaptations for forward dynamics”, while the switching linear model’s forward prediction was negative, that is, worse than each neuron’s mean rate [source]. That is their data and their models; it is not our simulation, and no number of ours is compared with theirs.
+Two of its observations fit this section. On co-smoothing, spike smoothing alone scored about as well as the linear latent models (0.211 against 0.187 and 0.219). And forward prediction was not scored for smoothing and GPFA, which the authors say “do not have clear adaptations for forward dynamics”, while the switching linear model’s forward prediction was negative, that is, worse than each neuron’s mean rate [source: Pei et al. 2021]. That is their data and their models; it is not our simulation, and no number of ours is compared with theirs.
 
 A good forecast still does not say who moves the chair.
 
 5. Internal dynamics or changing inputs?
 
-Now the catalogue’s question. Build two chairs, as in the drawing. In the panel labelled free, the free chair: one push, then it coasts by its own dynamics. In the panel labelled walked, the walked chair: a chair whose runners stick, so that on its own it settles back to upright quickly (shrink .85 per bin, no turning [choice]), walked by a carer’s hand on its back along exactly the average path of the free chair. Below, the two average paths, computed from the final runs, lie on top of each other.
+The question comes from a real experiment. In the drawing, a rhesus macaque reaches towards a lit target while an array in its motor cortex records many neurons; on the right, the averaged activity for each reach direction is projected onto two coordinates. Each curve starts at its own white dot, the population’s state while the monkey prepares the reach, and during the movement all of them turn the same way round. Churchland and colleagues reported this shape: during reaching, which is not a rhythmic movement, motor-cortex responses held a brief but strong rotational component whose amplitude and phase followed from the preparatory state, found with a method called jPCA, and they compared it with the rotations of a rhythmic system, the leech’s swimming [source: Churchland et al. 2012]. They read it as a sign that the population acts as a dynamical system, its state moving by its own rule from where preparation left it, rather than as cells each tuned to a feature of the reach [source: Churchland et al. 2012].
+
+Schematic; the trajectories are drawn to show the shape Churchland and colleagues reported, not their data. Each curve is an average over many trials of one reach direction, projected onto the two coordinates in which the turning is strongest.
+
+Now the catalogue’s question. Build two chairs, as in the drawing. In the panel labelled free, the free chair: one push, then it coasts by its own dynamics. In the panel labelled walked, the walked chair: a chair whose runners stick, so that on its own it settles back to upright quickly (shrink .85 per bin, no turning [choice]), walked by a carer’s hand resting on its top rail along exactly the average path of the free chair. Below, the two average paths, computed from the final runs, lie on top of each other.
 
 free chair (wide amber)
 walked chair (dashed blue)
 
 The same average path [ours, derived]. Averaging χt+1 = 𝐀χt + 𝐮t + 𝐰t over trials of one push condition removes the zero-mean nudges: χ̄t+1 = 𝐀χ̄t + 𝐮t. Give the walked chair the hand 𝐮t = χ̄freet+1 − 0.85 χ̄freet. Then χ̄walkt+1 − χ̄freet+1 = 0.85 (χ̄walkt − χ̄freet), and with the same start the two average paths are equal at every bin. Conditions: the same start, the same boards; averaged counts differ slightly because the spread of the state differs between the chairs and the exponential bends it. Consequence: any statistic computed from the condition averages agrees in the two worlds.
 
-So the first comparison is a check by construction, not a finding. jPCA, a published way of finding rotations, fits a skew-symmetric map from the averaged state to its change; ours is a reduced form of it in the two dimensions of the averages, and we call its fit the rotation score: the share of the change of the averaged path explained by a pure turn. It describes averages, and since the averages are the same by design, no method that reads only averages can separate the chairs. Galgali and colleagues make the same point about their models: condition-averaged trajectories “cannot disentangle the functional effects of recurrent dynamics and inputs” [source]; and Michaels and colleagues found that jPCA “revealed rotational structure in both the representational model and the dynamical model” they built [source]. What fails here is a hand rule, not jPCA: “the averages rotate, so the population is an oscillator.”
+So the first comparison is a check by construction, not a finding. jPCA, a published way of finding rotations, fits a skew-symmetric map from the averaged state to its change; ours is a reduced form of it in the two dimensions of the averages, and we call its fit the rotation score: the share of the change of the averaged path explained by a pure turn. It describes averages, and since the averages are the same by design, no method that reads only averages can separate the chairs. Galgali and colleagues make the same point about their models: condition-averaged trajectories “cannot disentangle the functional effects of recurrent dynamics and inputs” [source: Galgali et al. 2023]; and Michaels and colleagues found that jPCA “revealed rotational structure in both the representational model and the dynamical model” they built [source: Michaels et al. 2016]. What fails here is a hand rule, not jPCA: “the averages rotate, so the population is an oscillator.”
+
+A rotation in the averages has a plainer source too, shown in the next drawing. On the left, five invented neurons each rise and fall once, peaking one after another in the same order in two conditions (solid amber and dashed grey), with different heights. On the right, the same rates are projected onto two fixed combinations of the five, each neuron weighted by the cosine and the sine of its place in the order: both conditions trace a loop that turns counter-clockwise. Nothing in the five curves is a dynamical rule; the order of the peaks makes the turn. Lebedev and colleagues showed this with Churchland and colleagues’ own data and with simple simulations: rotations appear whenever single neurons peak in a temporal sequence and that sequence is the same across conditions, and they doubt that the rotations reveal a population mechanism [source: Lebedev et al. 2019].
+
+Invented rates; solid amber and dashed grey are two conditions. The two axes weight neuron k by the cosine and the sine of 72° × (k − 1). Any population whose cells peak in a consistent order draws such a loop, whatever produced the order.
+
+Both readings fit the averages, which is the point of the two chairs: whatever made the average path, the averages alone cannot say.
 
 In the final runs (600 trials per chair, nudges .03, 20 runs) the rotation score of the averages had a median of .902 for the free chair and .902 for the walked chair; it ranged from .776 to .930 and .771 to .928. Line B1, a check by construction that it is at least .85 in both chairs in 19 of 20 runs, failed: in 3 of 20 runs the averages’ change was not mostly a pure turn in the plane of their first two axes (the shrink and the bend of the exponential readout add to it), yet in every run the two chairs agreed with each other to within .009, as the statement box requires. The genuine result is the next one. A two-dimensional state-space model fitted to whole single trials without inputs, which could have used the trials’ wobble, read a median largest eigenvalue of shrink .996 and turn .104 rad per bin for the free chair, and shrink .994 and turn .104 for the walked chair, whose own step does not turn at all (line B2 held: 20 of 20). Fitted without being told about the hand, the model put the hand’s path into its own dynamics.
 
@@ -289,130 +206,26 @@ walked chair
 
 In the free chair the kick’s effect after 2 s was a median .772 of its size just after the kick (the truth for the hidden state, read from the simulation, .850); in the walked chair .113 (truth .033). Line B5 (at least .8 free and at most .1 walked) failed: both bounds were missed, and both through noise in a difference of two averages of 100 trials each; even without noise the free chair’s effect decays to about .87 after 2 s (e^(−2/15), its rate of decay; the .850 above is the hidden effect in the sampled trials), which left little room above .8, and in the walked chair the estimate stays above zero while the hidden effect has gone. The plain reading still holds: in every condition the free chair kept several times more of the kick than the walked chair. The kick separates the chairs without any statistics on residuals; it needs an intervention that a recording alone does not give.
 
-Without a kick, the nudges are natural kicks, and the residuals record them. Galgali and colleagues interpret residuals “as perturbations away from the condition-averaged trajectory” and call their evolution residual dynamics [source]. Reading the step from noisy residuals has a trap, shown in the three panels (an illustration with a known step of 0.9 in each). In the first panel (plain), the next residual against the present one: counting noise on the horizontal axis smears the points sideways and the least-squares line comes out flatter than the truth. In the second (instrument, lag 2), the same next residual against the residual two bins back, whose counting noise is independent: the slope is restored. In the third (weak instrument), the same method when the residual itself is small next to the noise: refitted on four different halves of the same points (first and second, odd and even) the slope swings widely.
+Without a kick, the nudges are natural kicks, and the residuals record them. Galgali and colleagues interpret residuals “as perturbations away from the condition-averaged trajectory” and call their evolution residual dynamics [source: Galgali et al. 2023]. Reading the step from noisy residuals has a trap, shown in the three panels (an illustration with a known step of 0.9 in each). In the first panel (plain), the next residual against the present one: counting noise on the horizontal axis smears the points sideways and the least-squares line comes out flatter than the truth. In the second (instrument, lag 2), the same next residual against the residual two bins back, whose counting noise is independent: the slope is restored. In the third (weak instrument), the same method when the residual itself is small next to the noise: refitted on four different halves of the same points (first and second, odd and even) the slope swings widely.
 
 true step 0.9
 fitted slope: instrument
 fitted slope: plain, weak
 
-Plain regression flattens; an instrument does not; a weak instrument swings [ours, derived]. We observe 𝐲̃t = χ̃t + 𝐞t in the plane of the averages, with 𝐞t counting noise independent from bin to bin. In the scalar case, with 𝐀 a 1 × 1 matrix, the least-squares slope of 𝐲̃t+1 on 𝐲̃t tends to 𝐀 · Var(χ̃)/(Var(χ̃) + Var(𝐞)): biased towards zero. The residual k ≥ 1 bins back is correlated with χ̃t but not with 𝐞t or 𝐞t+1, so Cov(𝐲̃t+1, 𝐲̃t−k) Cov(𝐲̃t, 𝐲̃t−k)−1 → 𝐀: an instrumental-variable estimate, the kind of regression Galgali and colleagues use for this reason [source; the derivation is ours]. Residuals grow from zero after the push, but every bin satisfies Cov(χ̃t+1, χ̃t−k) = 𝐀 Cov(χ̃t, χ̃t−k) because the nudge 𝐰t is independent of χ̃t−k, so pooling over bins keeps the identity. Conditions: noise independent from bin to bin (never smooth the counts before this step); 𝐀 the same at every bin; and the instrument must be strong: the method fails when the lagged covariance is small next to its sampling error, because inverting a nearly singular, noisy matrix amplifies the noise.
+Plain regression flattens; an instrument does not; a weak instrument swings [ours, derived]. We observe 𝐲̃t = χ̃t + 𝐞t in the plane of the averages, with 𝐞t counting noise independent from bin to bin. In the scalar case, with 𝐀 a 1 × 1 matrix, the least-squares slope of 𝐲̃t+1 on 𝐲̃t tends to 𝐀 · Var(χ̃)/(Var(χ̃) + Var(𝐞)): biased towards zero. The residual k ≥ 1 bins back is correlated with χ̃t but not with 𝐞t or 𝐞t+1, so Cov(𝐲̃t+1, 𝐲̃t−k) Cov(𝐲̃t, 𝐲̃t−k)−1 → 𝐀: an instrumental-variable estimate, the kind of regression Galgali and colleagues use for this reason ([source: Galgali et al. 2023]; the derivation is ours). Residuals grow from zero after the push, but every bin satisfies Cov(χ̃t+1, χ̃t−k) = 𝐀 Cov(χ̃t, χ̃t−k) because the nudge 𝐰t is independent of χ̃t−k, so pooling over bins keeps the identity. Conditions: noise independent from bin to bin (never smooth the counts before this step); 𝐀 the same at every bin; and the instrument must be strong: the method fails when the lagged covariance is small next to its sampling error, because inverting a nearly singular, noisy matrix amplifies the noise.
 
 Hence a strength diagnostic, printed for every run: the smallest singular value of the sample Cov(𝐲̃t, 𝐲̃t−k) divided by its standard deviation over 200 bootstrap resamples of the training trials (within each push condition). A run is read only if this ratio exceeds 3, a threshold fixed before the final runs; the free and walked chairs’ instruments are compared only on runs that pass, and only if at least 15 of 20 runs pass in each.
 
 Largest eigenvalue as median shrink and turn per bin; truth: free .997, .105; walked .850, 0 [ours]
-
-Chair, training trials, nudges
-free chair, 600 trials, nudges .03
-Whole-trial model
-.996, .104
-Plain regression
-.648, .089
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.996, .103
-Lag 3: passing, shrink and turn
-20 of 20: .993, .104
-Limit (true residuals)
-.997, .105
-Chair, training trials, nudges
-walked chair, 600 trials, nudges .03
-Whole-trial model
-.994, .104
-Plain regression
-.106, .000
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.869, .000
-Lag 3: passing, shrink and turn
-20 of 20: .894, .000
-Limit (true residuals)
-.851, .000
-Chair, training trials, nudges
-free chair, 200 trials, nudges .03
-Whole-trial model
-.996, .104
-Plain regression
-.641, .090
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.997, .103
-Lag 3: passing, shrink and turn
-20 of 20: .993, .105
-Limit (true residuals)
-.997, .105
-Chair, training trials, nudges
-walked chair, 200 trials, nudges .03
-Whole-trial model
-.994, .104
-Plain regression
-.112, .000
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.949, .000
-Lag 3: passing, shrink and turn
-20 of 20: .885, .000
-Limit (true residuals)
-.852, .000
-Chair, training trials, nudges
-free chair, 100 trials, nudges .03
-Whole-trial model
-.995, .105
-Plain regression
-.653, .086
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.996, .104
-Lag 3: passing, shrink and turn
-20 of 20: .996, .104
-Limit (true residuals)
-.997, .105
-Chair, training trials, nudges
-walked chair, 100 trials, nudges .03
-Whole-trial model
-.994, .104
-Plain regression
-.108, .000
-Runs passing the diagnostic (2 bins back)
-20 of 20
-Instrument, passing runs (2 bins back)
-.877, .000
-Lag 3: passing, shrink and turn
-20 of 20: .940, .000
-Limit (true residuals)
-.852, .000
-Chair, training trials, nudges
-free chair, 600 trials, nudges .01
-Whole-trial model
-.996, .105
-Plain regression
-.184, .000
-Runs passing the diagnostic (2 bins back)
-10 of 10
-Instrument, passing runs (2 bins back)
-.989, .107
-Lag 3: passing, shrink and turn
-10 of 10: 1.012, .092
-Limit (true residuals)
-.997, .104
-Chair, training trials, nudges
-walked chair, 600 trials, nudges .01
-Whole-trial model
-.996, .104
-Plain regression
-.013, .000
-Runs passing the diagnostic (2 bins back)
-0 of 10
-Instrument, passing runs (2 bins back)
-not read
-Lag 3: passing, shrink and turn
-0 of 10: not read
-Limit (true residuals)
-.851, .000
+Chair, training trials, nudges	Whole-trial model	Plain regression	Runs passing the diagnostic (2 bins back)	Instrument, passing runs (2 bins back)	Lag 3: passing, shrink and turn	Limit (true residuals)
+free chair, 600 trials, nudges .03	.996, .104	.648, .089	20 of 20	.996, .103	20 of 20: .993, .104	.997, .105
+walked chair, 600 trials, nudges .03	.994, .104	.106, .000	20 of 20	.869, .000	20 of 20: .894, .000	.851, .000
+free chair, 200 trials, nudges .03	.996, .104	.641, .090	20 of 20	.997, .103	20 of 20: .993, .105	.997, .105
+walked chair, 200 trials, nudges .03	.994, .104	.112, .000	20 of 20	.949, .000	20 of 20: .885, .000	.852, .000
+free chair, 100 trials, nudges .03	.995, .105	.653, .086	20 of 20	.996, .104	20 of 20: .996, .104	.997, .105
+walked chair, 100 trials, nudges .03	.994, .104	.108, .000	20 of 20	.877, .000	20 of 20: .940, .000	.852, .000
+free chair, 600 trials, nudges .01	.996, .105	.184, .000	10 of 10	.989, .107	10 of 10: 1.012, .092	.997, .104
+walked chair, 600 trials, nudges .01	.996, .104	.013, .000	0 of 10	not read	0 of 10: not read	.851, .000
 
 With 600 trials per chair, plain regression read a shrink of .648 for the free chair and .106 for the walked one: it calls a coasting chair a quickly damped one (line B4, below the instrument in the free chair in at least 19 of 20 runs, held). The instrument two bins back passed the diagnostic in 20 and 20 of 20 runs and, on those, read shrink .996 and turn .103 for the free chair, .869 and .000 for the walked chair; line B3 (at least .97 free and at most .95 walked in 90% of passing runs, median turns at least .08 and at most .03) held. So the instrument separates the chairs; it is not claimed to recover the walked chair’s .85 exactly, and the limit read from the true residuals (.851) and the lag-3 row are printed beside it. The residual state-space model (EM on every board’s residuals) read .993 for the free chair and .100 for the walked chair: in the walked chair the residuals are small next to the counting noise, and the fit put them into the noise. With nudges of .03 every run passed the diagnostic even at 100 trials. With nudges of .01 (600 trials, 10 runs) the walked chair’s residuals were too small: 0 of 10 runs passed, and the unread estimates had a median shrink of 1.378, above 1, which is the weak instrument of the third panel; the diagnostic kept them out. In the walked chair the instrument read high: .869 at 600 trials, .949 at 200 and .877 at 100, against .85 and a limit of .851; lag 3 read .894, .885 and .940. Why the walked chair’s estimate sits high was not studied; one candidate is that the exponential readout makes the residuals’ map into the plane change along the path, which the time-invariant estimate ignores.
 
@@ -440,46 +253,21 @@ In deep rocking the tilts are large, the runners’ curve flattens and the rock 
 
 Three families of models for the step from one latent state to the next, drawn below. One linear model: one matrix (with an offset) for every state. The switching model: two or three matrices, and a switch that tends to stay where it is; the regimes are found by hard EM with a sticky Viterbi pass over each trial (the regime sequence is the discrete hidden state of Hidden Markov Models). The flow network: the next state is the present one plus a small network of it, two inputs, a layer of tanh units, two outputs; it is a recurrent network of the latent state, fitted by gradient steps on the error of one-bin steps. Every model gets the same latent estimate: smoothing (2 bins) and two factors on training trials, causal smoothing on test trials. Each forecasts 1 s and 3 s ahead from cuts at 2, 4 and 6 s, beside the last value and the limit.
 
-Published models of this kind go further. A recurrent switching linear dynamical system lets the switch probabilities depend on “observations or continuous latent states” (Linderman and colleagues 2017 [source]), which is the shape of our sitter’s rule. LFADS reduces spiking to “low-dimensional temporal factors, per-trial initial conditions, and inferred inputs” with a recurrent network (Sussillo and colleagues 2016 [source]). Neither is run here.
+Published models of this kind go further. A recurrent switching linear dynamical system lets the switch probabilities depend on “observations or continuous latent states” [source: Linderman et al. 2017], which is the shape of our sitter’s rule. LFADS reduces spiking to “low-dimensional temporal factors, per-trial initial conditions, and inferred inputs” with a recurrent network [source: Sussillo et al. 2016]. Neither is run here.
 
 Deep rocking: unexplained share U of forecasts, medians over 20 final runs; 100 training and 50 test trials of 10 s [ours]
-
-Model
-last value
-U at 1 s ahead
-1.335
-U at 3 s ahead
-1.984
-Model
-one linear model
-U at 1 s ahead
-.127
-U at 3 s ahead
-.195
-Model
-switching model
-U at 1 s ahead
-.143
-U at 3 s ahead
-.240
-Model
-flow network
-U at 1 s ahead
-.120
-U at 3 s ahead
-.172
-Model
-limit (true state and rule, not ranked)
-U at 1 s ahead
-.007
-U at 3 s ahead
-.022
+Model	U at 1 s ahead	U at 3 s ahead
+last value	1.335	1.984
+one linear model	.127	.195
+switching model	.143	.240
+flow network	.120	.172
+limit (true state and rule, not ranked)	.007	.022
 
 Paired against one linear model, the switching model differed by +.025 (95% t interval +.007 to +.043) at 1 s and +.093 (95% t interval +.025 to +.161) at 3 s; the flow network by −.008 (95% t interval −.011 to −.005) and −.029 (95% t interval −.037 to −.021). So at 3 s the flow network was ahead of one linear model (line C1 held). Its search was smaller than planned (sizes 8 and 32 hidden units with 3 starts, not up to 128 with 10, a change fixed before the runs to stay within the time budget). The smaller search can only handicap the flow network, so its lead is if anything understated; the 95% interval excludes 0. The switching model chose 17 times two regimes and 3 times three; its stickiness was chosen at the top of its list (.995) in 17 of 20 runs, so a stickier switch might have done better and was not tried; its regimes agreed with the sitter’s feet in a median share of .537 of bins (seen after the final runs, an observation; 0.5 is what an unrelated labelling of two equal regimes would give). Every fitted model left far more than the limit, which knows the true state (.007 at 1 s; line C2, every fitted model at least five times the limit in every run, held): the latent estimate from 40 noisy boards set more of the error here than the family of the step model did.
 
 8. Fixed points of a fitted flow
 
-A fitted flow network can be read like a known one. Firing-Rate Models and Recurrent Network Dynamics finds fixed points of networks whose equations are written down; here the equations are a fit. A fixed point χ* is a state the step leaves where it is, 𝐅(χ*) = χ*. The search used for trained recurrent networks minimises the speed objective ½‖𝐅(χ) − χ‖² from many starting states, and reads the local behaviour from the eigenvalues of the step’s Jacobian there: fixed points “along with local linearizations … provide a mechanistic description of how the network implements a computation” (Golub and Sussillo 2018, describing the method of Sussillo and Barak [source]). The drawing shows one final run’s fitted step as arrows (each enlarged 6 times), four descents of the speed objective (dashed), and the fixed point found from 30 starts (ring); we keep only points where the objective is below 10−10.
+A fitted flow network can be read like a known one. Firing-Rate Models and Recurrent Network Dynamics finds fixed points of networks whose equations are written down; here the equations are a fit. A fixed point χ* is a state the step leaves where it is, 𝐅(χ*) = χ*. The search used for trained recurrent networks minimises the speed objective ½‖𝐅(χ) − χ‖² from many starting states, and reads the local behaviour from the eigenvalues of the step’s Jacobian there: fixed points “along with local linearizations … provide a mechanistic description of how the network implements a computation” (Golub and Sussillo, describing the method of Sussillo and Barak [source: Golub and Sussillo 2018]). The drawing shows one final run’s fitted step as arrows (each enlarged 6 times), four descents of the speed objective (dashed), and the fixed point found from 30 starts (ring); we keep only points where the objective is below 10−10.
 
 fixed point
 descent of the speed objective
@@ -513,71 +301,22 @@ Report coordinate-free readings: shrink and turn per bin, fixed points and their
 What the engineer does differently: forecast to test dynamics; keep the trial average as rival and partner; never read “internal oscillator” from a rotating average or from a model fitted without inputs; test internal dynamics with residuals and a strong instrument (never plain regression of noisy residuals), or with a kick; read eigenvalues and fixed points with their forecasting score.
 
 What held where (medians, unexplained share U unless stated) [ours]
-
-Question and setting
-Forecast 1 s, nudges .01
-Method of this page
-.066 (state-space model)
-Simple rivals
-trial average .100; last value 2.024; factors with fitted steps .147
-Reading
-trial average + residual model .047 (at nudges .03 the combination was not ahead of the state-space model, .104 against .099: line A4 failed)
-Question and setting
-Co-smoothing, nudges .01
-Method of this page
-.051 (state-space model)
-Simple rivals
-smoothing + factors .077
-Reading
-a small gap: smoothing does most of it
-Question and setting
-Who moves the chair: averages
-Method of this page
-equal by construction
-Simple rivals
-rotation score: the same in both chairs
-Reading
-no method that reads only averages can tell
-Question and setting
-Who moves the chair: whole-trial model
-Method of this page
-walked chair read as turning .104 rad per bin
-Simple rivals
-plain regression of residuals: biased towards 0
-Reading
-fooled without inputs
-Question and setting
-Who moves the chair: residuals, 600 trials
-Method of this page
-instrument on passing runs: free .996, walked .869
-Simple rivals
-plain regression: free .648
-Reading
-separates the chairs on runs passing the diagnostic (20 and 20 of 20)
-Question and setting
-Who moves the chair: kick
-Method of this page
-kept after 2 s: free .772, walked .113
-Simple rivals
-needs no model
-Reading
-needs an intervention (short of the bounds fixed before the runs, at least .8 free and at most .1 walked: line B5 failed, through noise in a difference of averages; the gap between the chairs is still large)
-Question and setting
-Deep rocking, 3 s
-Method of this page
-flow network .172, switching .240 as searched (its stickiness was at the top of its list in 17 of 20 runs)
-Simple rivals
-one linear model .195; last value 1.984
-Reading
-limit .022: the estimate limits every family
+Question and setting	Method of this page	Simple rivals	Reading
+Forecast 1 s, nudges .01	.066 (state-space model)	trial average .100; last value 2.024; factors with fitted steps .147	trial average + residual model .047 (at nudges .03 the combination was not ahead of the state-space model, .104 against .099: line A4 failed)
+Co-smoothing, nudges .01	.051 (state-space model)	smoothing + factors .077	a small gap: smoothing does most of it
+Who moves the chair: averages	equal by construction	rotation score: the same in both chairs	no method that reads only averages can tell
+Who moves the chair: whole-trial model	walked chair read as turning .104 rad per bin	plain regression of residuals: biased towards 0	fooled without inputs
+Who moves the chair: residuals, 600 trials	instrument on passing runs: free .996, walked .869	plain regression: free .648	separates the chairs on runs passing the diagnostic (20 and 20 of 20)
+Who moves the chair: kick	kept after 2 s: free .772, walked .113	needs no model	needs an intervention (short of the bounds fixed before the runs, at least .8 free and at most .1 walked: line B5 failed, through noise in a difference of averages; the gap between the chairs is still large)
+Deep rocking, 3 s	flow network .172, switching .240 as searched (its stickiness was at the top of its list in 17 of 20 runs)	one linear model .195; last value 1.984	limit .022: the estimate limits every family
 
 Deeper. Four branches for a second reading: Poisson state-space models, GPFA, time-varying residual dynamics, and how real pipelines differ.
 
 A Poisson state-space model. Our counts are Poisson, yet the state-space model fitted here is Gaussian, applied to √(K + 3/8). A Poisson model with an exponential link, the rule the porch obeys, would be truer to the counts, but its filter is no longer exact: each step needs an approximation of the posterior. The square root steadies the variance at about 1/4 for counts that are not too small and keeps the exact Kalman machinery; the cost is that the readout of a square root is not linear in the state when the rate is an exponential of it, which is one reason the fitted dimension often exceeded the true two.
 
-GPFA. Gaussian-process factor analysis gives each factor a smooth time course; the benchmark paper describes it as modelling the neural state “as a low-dimensional collection of Gaussian processes” [source]. It smooths with time but has no rule mapping a present state to the next, so it did not enter the benchmark’s forward prediction; in our terms it belongs with smoothing + factors.
+GPFA. Gaussian-process factor analysis gives each factor a smooth time course; the benchmark paper describes it as modelling the neural state “as a low-dimensional collection of Gaussian processes” [source: Pei et al. 2021]. It smooths with time but has no rule mapping a present state to the next, so it did not enter the benchmark’s forward prediction; in our terms it belongs with smoothing + factors.
 
-Time-varying residual dynamics. Galgali and colleagues fit one linear step per time and condition, because in a real circuit the local dynamics can change along a trajectory; they use subspace identification and instrumental variables because “the structured component of neural population residuals is typically dwarfed by unstructured noise” [source]. Our step is the same at every bin because our world is built that way; the pooled estimate above would mix different steps if it were not.
+Time-varying residual dynamics. Galgali and colleagues fit one linear step per time and condition, because in a real circuit the local dynamics can change along a trajectory; they use subspace identification and instrumental variables because “the structured component of neural population residuals is typically dwarfed by unstructured noise” [source: Galgali et al. 2023]. Our step is the same at every bin because our world is built that way; the pooled estimate above would mix different steps if it were not.
 
 How real pipelines differ. Sequential autoencoders such as LFADS infer an initial state and an input per trial, which addresses this page’s question inside one model, at the price of an inferred input that is itself a model output. Kalman decoders for interfaces use the state-space model to forecast and filter behaviour (Multi-Dimensional Output Prediction & Closed-Loop Decoding (planned)). Memory models ask which fixed points or slow manifolds hold information (Computational Models of Memory). Rhythms in field potentials are measured by spectra rather than latent models (Spectral and Time-Frequency Analysis of Neural Signals); a rotating population trajectory is not the same thing as a rhythm in a field potential.
 
@@ -724,17 +463,20 @@ Further learning
 Pei and colleagues (2021), Neural Latents Benchmark ’21. The two scores, five baselines and four data sets, with a clear account of what forward prediction assumes.
 Galgali, Sahani and Mante (2023), Residual dynamics resolves recurrent contributions to neural computation, Nature Neuroscience 26:326–338; the authors’ accepted manuscript. The idea of section 6 with real data and time-varying steps.
 Neuromatch Academy, Linear dynamical systems, tutorial 1. Phase portraits and stream plots of two-dimensional linear systems.
-Not read by us (the publisher’s site was unavailable): Churchland and colleagues (2012), Neural population dynamics during reaching, Nature 487:51; Lebedev and colleagues (2019) on pitfalls of rotational dynamics, Scientific Reports. Nothing on this page is attributed to them.
+Churchland and colleagues (2012), Neural population dynamics during reaching, and the reply of Lebedev and colleagues (2019), Analysis of neuronal ensemble activity reveals the pitfalls and shortcomings of rotation dynamics: read together with section 5.
 Technical references
 
-Read on 27 December 2026. Only quoted fragments of running text and one table are printed; the table was checked on the rendered page image.
+Read on 27 December 2026; Churchland et al. and Lebedev et al. read on 29 December 2026. Only quoted fragments of running text and one table are printed; the table was checked on the rendered page image.
 
 Pei, F. and colleagues (2021), Neural Latents Benchmark ’21: evaluating latent variable models of neural population activity, arXiv 2109.04463. Sections 3.2–3.4 and 4.1, Table 1.
 Galgali, A. R., Sahani, M. and Mante, V. (2023), Residual dynamics resolves recurrent contributions to neural computation, Nature Neuroscience 26:326–338. Read in the authors’ accepted manuscript at UCL Discovery: abstract, introduction and the text of Figures 1 and 2.
 Michaels, J. A., Dann, B. and Scherberger, H. (2016), Neural population dynamics during reaching are better explained by a dynamical system than representational tuning, PLOS Computational Biology 12:e1005175. The finding that jPCA rotations appeared in both of their models.
+Churchland, M. M. and colleagues (2012), Neural population dynamics during reaching, Nature 487:51–56 (author manuscript read at PMC). A brief, strong rotational component during non-rhythmic reaching, its amplitude and phase set by the preparatory state; jPCA; the leech-swimming and walking-monkey comparisons; the dynamical-system reading.
+Lebedev, M. A. and colleagues (2019), Analysis of neuronal ensemble activity reveals the pitfalls and shortcomings of rotation dynamics, Scientific Reports 9:18978 (read at PMC). Rotations arise when neurons peak in a sequence that is consistent across conditions, shown on Churchland and colleagues’ data and in simulations.
 Linderman, S. and colleagues (2017), Bayesian learning and inference in recurrent switching linear dynamical systems, AISTATS, PMLR 54 (abstract read).
 Sussillo, D., Jozefowicz, R., Abbott, L. F. and Pandarinath, C. (2016), LFADS: latent factor analysis via dynamical systems, arXiv 1608.06315 (abstract read).
-Golub, M. D. and Sussillo, D. (2018), FixedPointFinder: a Tensorflow toolbox for identifying and characterizing fixed points in recurrent neural networks, Journal of Open Source Software 3:1003. The summary of the fixed-point method; Sussillo and Barak (2013) is named through it and was not read.
+Golub, M. D. and Sussillo, D. (2018), FixedPointFinder: a Tensorflow toolbox for identifying and characterizing fixed points in recurrent neural networks, Journal of Open Source Software 3:1003. The summary of the fixed-point method.
+Not read: Sussillo, D. and Barak, O. (2013), on finding fixed points of trained recurrent networks; the method is described here through Golub and Sussillo, and reading it would have checked our speed objective against the original.
 Readiness and next study
 
 You can now write a state-space model with an input and read its eigenvalues as shrink and turn per bin, half-life and period; tell co-smoothing from forecasting and say which tests dynamics; use the trial average as a rival and a partner; explain why condition averages and a model fitted without inputs cannot say who moves a population; read residual dynamics with an instrument after checking its strength, and know why plain regression is flattened; describe a kick test; compare one linear model, a switching model and a flow network, and find and read a fitted flow’s fixed point; and list which readings survive a change of coordinates. In our simulation the state-space model forecast 1 s ahead with U = .066 against the trial average’s .100, the last value’s 2.024 and .047 for the two together (at nudges .03 the combination was not ahead of the state-space model, .104 against .099: line A4 failed); the model fitted without inputs gave the walked chair a turn of .104 rad per bin; and a kick kept .772 of its size after 2 s in the free chair against .113 in the walked (short of the bounds fixed before the runs, at least .8 free and at most .1 walked: line B5 failed, through noise in a difference of averages; the gap between the chairs is still large). Lines A4, A5, B1 and B5 failed.

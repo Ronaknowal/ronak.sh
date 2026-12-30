@@ -1,4 +1,19 @@
-import { Canvas, Figure, ink, Key, L, Mark, R, T, Tc } from './ResponsibleShared.jsx';
+import { useId } from 'react';
+import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './ResponsibleShared.jsx';
+import { Rodent, rodentPoint } from '../anatomy/Rodent.jsx';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
+import { Pyramidal } from '../anatomy/NeuronTypes.jsx';
+import { Astrocyte, Microglia } from '../anatomy/Glia.jsx';
+import { Monitor } from '../anatomy/Chip.jsx';
+import { ElectrochemCell } from '../anatomy/ElectrochemCell.jsx';
+import { CultureDish } from '../anatomy/CultureDish.jsx';
+import { HumanFigure } from '../anatomy/Primates.jsx';
+import { Fly, ZebrafishLarva } from '../anatomy/ModelOrganisms.jsx';
+import { Squid } from '../anatomy/Squid.jsx';
+import { BrainLateral, brainPoint } from '../anatomy/BrainLateral.jsx';
+import { smooth } from '../anatomy/geom.js';
+import { tone } from '../anatomy/palette.js';
 
 /* Drawings of the lesson Responsible Animal, Human-Tissue and Preclinical Neural Research.
  * Units: a label is 10 units tall; the narrowest drawing is 236 units wide (about 38 characters).
@@ -21,22 +36,26 @@ export function NoticeboardFigure() {
   ];
   const drawer = ['waxed 10 mo, plain 10', 'waxed 9 mo, plain 10', 'waxed 11 mo, plain 11'];
   return <Figure id="noticeboard">
-    <Canvas label="The club noticeboard. Four cards are pinned: three report that waxed chains lasted longer, and one, pinned before the test began, says the member will post whatever happens. Below the board, in a drawer, three cards were never pinned: their waxed and plain chains lasted about the same." height={64 + cards.reduce((a, c) => a + (c.more ? 40 : 28), 0) + drawer.length * 26}>
+    <Canvas label="The club noticeboard, a framed pinboard. Four cards hang on it, each held by a pin: three report that waxed chains lasted longer, and one, framed in blue and pinned before the test began, says the member will post whatever happens. Below the board an open drawer, with its front and handle, holds three cards that were never pinned: their waxed and plain chains lasted about the same." height={84 + cards.reduce((a, c) => a + (c.more ? 40 : 28), 0) + drawer.length * 26}>
       {E => {
         const out = [], left = 6, right = E - 6, w = right - left;
         const boardH = cards.reduce((a, c) => a + (c.more ? 40 : 28), 0) + 6;
         out.push(<T key="h" x={left} y={12} a="start" c={ink.text} b>the club noticeboard</T>);
-        out.push(<R key="b" x={left} y={18} w={w} h={boardH} c={ink.line} />);
+        out.push(<R key="b" x={left} y={18} w={w} h={boardH} c={ink.line} sw={2.4} />, <R key="b2" x={left + 3} y={21} w={w - 6} h={boardH - 6} c={ink.axis} sw={0.8} />);
         let y = 24;
         cards.forEach((card, i) => {
           const before = card.kind === 'before', h = card.more ? 34 : 20;
           out.push(<R key={`c${i}`} x={left + 8} y={y} w={w - 16} h={h} c={before ? ink.adapted : ink.neutral} sw={before ? 2 : 1.2} />);
           out.push(<T key={`t${i}`} x={left + 14} y={y + 13.5} a="start" c={before ? ink.adapted : ink.text}>{card.text}</T>);
           if (card.more) out.push(<T key={`m${i}`} x={left + 14} y={y + 27.5} a="start" c={ink.adapted}>{card.more}</T>);
+          out.push(<C key={`pin${i}`} x={left + w / 2} y={y + 1} r={2.2} c={ink.line} fill={ink.muted} sw={1} />);
           y += h + 8;
         });
         const dy = 18 + boardH + 6;
         out.push(<T key="dh" x={left} y={dy + 10} a="start" c={ink.muted}>the drawer: never pinned</T>);
+        const dBottom = dy + 16 + drawer.length * 26;
+        out.push(<L key="dside" plain c={ink.line} sw={1.2} p={[[left + 2, dy + 14], [left + 2, dBottom], [right - 2, dBottom], [right - 2, dy + 14]]} />);
+        out.push(<R key="dfront" x={left} y={dBottom} w={w} h={14} c={ink.line} fill={ink.fill} sw={1.4} />, <R key="dhandle" x={left + w / 2 - 14} y={dBottom + 5} w={28} h={4} c={ink.muted} fill={ink.muted} sw={1} r={2} />);
         drawer.forEach((text, i) => {
           const yy = dy + 16 + i * 26;
           out.push(<R key={`d${i}`} x={left + 8} y={yy} w={w - 16} h={20} c={ink.muted} dash="4 3" sw={1.2} />);
@@ -51,31 +70,43 @@ export function NoticeboardFigure() {
 /* ------------------------------------------------------------ the question ladder */
 
 export const RUNGS = [
-  { name: 'existing data', q: ['what was already measured', 'with this coating or its parts?'] },
-  { name: 'simulation', q: ['how far does heat or charge', 'spread from the electrode?'] },
+  { name: 'existing data', q: ['what was already measured', 'with this coating or its', 'parts?'] },
+  { name: 'simulation', q: ['how far does heat or', 'charge spread from the', 'electrode?'] },
   { name: 'bench test', q: ['does the coating crack or', 'corrode in warm saline?'] },
-  { name: 'human tissue', q: ['do donated cells grow', 'on it in a dish?'] },
-  { name: 'animal', q: ['how many cells survive near it', 'after 8 weeks in a living brain?'], animal: true },
+  { name: 'human tissue', q: ['do donated cells grow on', 'it in a dish?'] },
+  { name: 'animal', q: ['how many cells survive', 'near it after 8 weeks in', 'a living brain?'], animal: true },
   { name: 'person', q: ['does it help the person', 'it was made for?'] },
+];
+const RUNG_THINGS = [
+  ['a printed record', y => <g>
+    <path d={`M33 ${y + 6}h22v28h-22z`} fill={tone.skin} stroke={tone.faint} strokeWidth={0.8} />
+    <path d={`M30 ${y + 3}h22v28h-22z`} fill={tone.tissue} stroke={tone.outline} strokeWidth={0.9} />
+    {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M33 ${y + 8 + 3.6 * i}h${i === 5 ? 9 : 16}`} stroke={tone.faint} strokeWidth={0.7} />)}
+    <path d={`M34 ${y + 27}l4 -3 4 2 4 -5 4 1`} fill="none" stroke={tone.pale} strokeWidth={0.8} />
+  </g>],
+  ['a computer running a model', y => <Monitor at={{ x: 28, y: y + 4 }} w={30} />],
+  ['the electrode in warm saline', y => <ElectrochemCell at={{ x: 43, y: y + 34, scale: 0.26 }} />],
+  ['a slice of human cortex in a dish', y => <CultureDish at={{ x: 43, y: y + 24, scale: 0.85 }} slice="cortex" />],
+  ['a rat', y => <Rodent at={{ x: 26, y: y + 30, scale: 0.34 }} species="rat" tail="hanging" />],
+  ['a person', y => <HumanFigure at={{ x: 43, y: y + 38, scale: 0.36 }} />],
 ];
 
 export function LadderFigure() {
-  const pitch = 40;
+  const pitch = 56, top = 8;
   return <Figure id="ladder">
-    <Canvas label={`The question ladder, from the cheapest rung to the last: ${RUNGS.map(r => `${r.name}: ${r.q.join(' ')}`).join('; ')}.`} height={20 + RUNGS.length * pitch + 26}>
+    <Canvas max={236} label={`The question ladder, from the cheapest rung to the last, with the thing that answers each rung drawn on it: ${RUNGS.map((r, i) => `${r.name}, ${RUNG_THINGS[i][0]}: ${r.q.join(' ')}`).join('; ')}.`} height={top + RUNGS.length * pitch + 18}>
       {E => {
-        const out = [], x0 = 10, rail = 18;
-        out.push(<L key="r1" plain c={ink.axis} sw={2} p={[[x0, 14], [x0, 14 + RUNGS.length * pitch]]} />);
-        out.push(<L key="r2" plain c={ink.axis} sw={2} p={[[x0 + rail, 14], [x0 + rail, 14 + RUNGS.length * pitch]]} />);
+        const out = [], x0 = 4, rail = 14, bottom = top + RUNGS.length * pitch;
+        out.push(<L key="r1" plain c={ink.axis} sw={2} p={[[x0, top], [x0, bottom]]} />);
+        out.push(<L key="r2" plain c={ink.axis} sw={2} p={[[x0 + rail, top], [x0 + rail, bottom]]} />);
         RUNGS.forEach((r, i) => {
-          const y = 22 + i * pitch;
-          out.push(<L key={`g${i}`} plain c={r.animal ? ink.text : ink.line} sw={r.animal ? 3 : 1.6} p={[[x0, y], [x0 + rail, y]]} />);
-          out.push(<T key={`n${i}`} x={x0 + rail + 8} y={y + 3.5} a="start" c={ink.text} b={r.animal}>{`${i + 1} ${r.name}`}</T>);
-          out.push(<T key={`q${i}`} x={x0 + rail + 8} y={y + 16} a="start" c={ink.muted}>{r.q[0]}</T>);
-          out.push(<T key={`p${i}`} x={x0 + rail + 8} y={y + 28.5} a="start" c={ink.muted}>{r.q[1]}</T>);
+          const y = top + i * pitch;
+          out.push(<L key={`g${i}`} plain c={r.animal ? ink.text : ink.line} sw={r.animal ? 3 : 1.6} p={[[x0, y + 20], [x0 + rail, y + 20]]} />);
+          out.push(<Units key={`d${i}`}>{RUNG_THINGS[i][1](y)}</Units>);
+          out.push(<T key={`n${i}`} x={72} y={y + 10} a="start" c={ink.text} b={r.animal}>{`${i + 1} ${r.name}`}</T>);
+          r.q.forEach((line, j) => out.push(<T key={`q${i}${j}`} x={72} y={y + 23 + 12.5 * j} a="start" c={ink.muted}>{line}</T>));
         });
-        const yb = 14 + RUNGS.length * pitch + 14;
-        out.push(<T key="foot" x={x0} y={yb} a="start" c={ink.muted}>climb only as high as needed</T>);
+        out.push(<T key="foot" x={x0} y={bottom + 14} a="start" c={ink.muted}>climb only as high as needed</T>);
         return out;
       }}
     </Canvas>
@@ -170,70 +201,110 @@ export function TimelineFigure() {
  * label are paths. */
 
 const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
-const oval = (cx, cy, rx, ry = rx, n = 36) => Array.from({ length: n + 1 }, (_, i) => [cx + rx * Math.cos(2 * Math.PI * i / n), cy + ry * Math.sin(2 * Math.PI * i / n)]);
 const Shape = ({ p, c = ink.line, fill = ink.fill, o, sw = 1.3, dash }) => <L plain close p={p} c={c} fill={fill} o={o} sw={sw} dash={dash} />;
 const Caption = ({ children }) => <figcaption className="neuro-caption-note">{children}</figcaption>;
-const rat = (x, y, c, key) => [
-  <L key={`${key}t`} plain c={c} sw={1.2} p={[[x - 10, y + 1], [x - 15, y - 2], [x - 19, y]]} />,
-  <Shape key={`${key}b`} p={oval(x, y, 10, 5)} c={c} fill={c} o={0.25} sw={1.2} />,
-  <Shape key={`${key}h`} p={oval(x + 11, y - 1, 4.5, 3.5)} c={c} fill={c} o={0.25} sw={1.2} />,
-];
-
-/** Sections 4 and 5: where bias enters one study, where each repair blocks it, and the filter to the record. */
+/** A rat-brain section on a glass microscope slide, upper-left corner at (x, y), 104 × 26: the frosted
+ *  label end (holding `label`, or covered by a blank sticker when `label` is null), the section cut
+ *  across both hemispheres with the electrode's track in one of them, and stained cell bodies. */
+function Slide({ x, y, label, c }) {
+  const cx = x + 73, cy = y + 13;
+  const brain = [[-24, -2], [-20, -9], [-10, -11], [-1, -9], [0, -6], [1, -9], [10, -11], [20, -9], [24, -2], [21, 6], [10, 10], [2, 9], [0, 11], [-2, 9], [-10, 10], [-21, 6]].map(([a, b]) => [a * 0.92, b]).map(([a, b]) => [cx + a, cy + b]);
+  let seed = 7; const r = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const cells = Array.from({ length: 26 }, () => [cx - 20 + 40 * r(), cy - 7 + 14 * r()]).filter(([a, b]) => Math.abs(a - cx) > 2 && ((a - cx) / 20) ** 2 + ((b - cy) / 9.5) ** 2 < 0.8);
+  return <g>
+    <R x={x} y={y} w={104} h={26} c={ink.line} fill={ink.fill} sw={1.1} r={1} />
+    <R x={x + 2} y={y + 2} w={42} h={22} c={label ? ink.line : c} fill={label ? ink.ground : c} o={label ? 1 : 0.35} sw={1} r={1} />
+    {label && <T x={x + 23} y={y + 16.5} c={c}>{label}</T>}
+    <Units>
+      <path d={smooth(brain, true)} fill={tone.grey} stroke={tone.outline} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+      <path d={`M${cx + 10} ${cy - 10.5}L${cx + 9} ${cy + 3}`} stroke={tone.ink} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />
+      {cells.map(([a, b], i) => <circle key={i} cx={a} cy={b} r={0.7} fill={tone.pale} />)}
+    </Units>
+  </g>;
+}
+/** A cage seen from the side, upper-left corner at (x, y), w × h: a tub with a wire lid and bars. */
+function Cage({ x, y, w, h }) {
+  const out = [<L key="tub" plain c={ink.line} sw={1.2} p={[[x, y + 6], [x + 3, y + h], [x + w - 3, y + h], [x + w, y + 6]]} />, <L key="lid" plain c={ink.line} sw={1.4} p={[[x - 2, y + 6], [x + w + 2, y + 6]]} />];
+  for (let i = 1; i < 8; i += 1) out.push(<L key={`b${i}`} plain c={ink.axis} sw={0.8} p={[[x + i * w / 8, y], [x + i * w / 8, y + 6]]} />);
+  out.push(<L key="top" plain c={ink.axis} sw={0.8} p={[[x + 3, y], [x + w - 3, y]]} />);
+  return <g>{out}</g>;
+}
+/** Sections 4 and 5: one rat study drawn as it is run, and where bias enters it; then the filter to the record. */
 export function BiasPathFigure() {
-  const steps = ['animals', 'allocation', 'implant', 'outcome reading', 'analysis', 'report'];
+  const H = 420;
   return <Figure id="bias-path">
-    <Canvas max={236} height={318} label="The path of one rat study, top to bottom: animals, allocation to groups, implant, reading the outcome, analysis, report. At allocation a coin (randomisation) or the experimenter's choice; choosing adds design bias, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. At the outcome reading, a reader who does not know the groups (blinding) or one who does. After the report, a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always. The record a reader sees holds only what passed.">
+    <Canvas max={236} height={H} label="One rat study drawn as it is run, top to bottom. Animals: four rats. Allocation: a coin splits them into two cages, coated electrode and plain electrode (randomisation); if the experimenter chooses instead, design bias enters, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. Implant: a rat with its head cap, weeks pass. Outcome reading: two microscope slides of the rat's brain with the electrode's track; on the left slide the label is covered, so the person counting cells does not know the group (blinding); on the right the label reads coated, so the reader knows. Analysis and report: a written report. Then a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always; the other 9 dull results in 10 go to the drawer. The record a reader sees holds only what passed.">
       {() => {
-        const out = [], y0 = 6, gap = 32;
-        steps.forEach((name, i) => {
-          const y = y0 + gap * i;
-          out.push(<Shape key={`s${i}`} p={box(4, y, 104, 20)} c={ink.neutral} fill={ink.neutral} o={0.08} sw={1.2} />);
-          out.push(<T key={`l${i}`} x={56} y={y + 14}>{name}</T>);
-          if (i < steps.length - 1) out.push(<L key={`a${i}`} c={ink.line} sw={1.3} head={4} p={[[56, y + 20], [56, y + gap]]} />);
-        });
-        const note = (i, a, b) => {
-          const y = y0 + gap * i;
-          out.push(<L key={`n${i}`} plain c={ink.axis} sw={1} p={[[108, y + 10], [116, y + 10]]} />);
-          out.push(<T key={`na${i}`} x={120} y={y + 7} a="start" c={ink.shared}>{a[0]}</T>, <T key={`nb${i}`} x={120} y={y + 19} a="start" c={ink.warn}>{b[0]}</T>);
-        };
-        note(1, ['coin: randomised'], ['choice: +0.07 SMD']);
-        note(3, ['blinded reader'], ['reader who knows']);
+        const out = [];
+        const step = (k, y, name) => out.push(<T key={k} x={2} y={y} a="start" c={ink.text} b>{name}</T>);
+        step('h1', 10, 'animals');
+        out.push(<Units key="rats">{[4, 62, 120, 178].map(x => <Rodent key={x} at={{ x, y: 34, scale: 0.22 }} species="rat" />)}</Units>);
+        step('h2', 52, 'allocation');
+        out.push(<C key="coin" x={22} y={74} r={8} c={ink.shared} fill={ink.fill} sw={1.4} />, <C key="coin2" x={22} y={74} r={5.6} c={ink.shared} fill="none" sw={0.8} />);
+        out.push(<L key="ca" c={ink.line} sw={1.2} head={4} p={[[31, 70], [48, 70]]} />, <L key="cb" c={ink.line} sw={1.2} head={4} p={[[31, 78], [40, 78], [40, 96], [144, 96], [144, 90]]} />);
+        out.push(<Cage key="k1" x={52} y={64} w={74} h={22} />, <Cage key="k2" x={152} y={64} w={74} h={22} />);
+        out.push(<Units key="caged">{[56, 90, 156, 190].map(x => <Rodent key={x} at={{ x, y: 85, scale: 0.15 }} species="rat" />)}</Units>);
+        out.push(<T key="g1" x={89} y={60} c={ink.neutral}>coated</T>, <T key="g2" x={189} y={60} c={ink.neutral}>plain</T>);
+        out.push(<T key="na" x={52} y={110} a="start" c={ink.shared}>coin: randomised</T>, <T key="nb" x={52} y={122} a="start" c={ink.warn}>chosen: +0.07 SMD</T>);
+        step('h3', 142, 'implant');
+        out.push(<Units key="imp"><Rodent at={{ x: 4, y: 172, scale: 0.4 }} species="rat" headcap /></Units>);
+        out.push(<T key="ia" x={90} y={160} a="start" c={ink.muted}>electrode implanted;</T>, <T key="ib" x={90} y={172} a="start" c={ink.muted}>weeks pass</T>);
+        step('h4', 192, 'outcome reading');
+        out.push(<Slide key="s1" x={2} y={200} label={null} c={ink.shared} />, <Slide key="s2" x={128} y={200} label="coated" c={ink.warn} />);
+        out.push(<T key="ra" x={2} y={240} a="start" c={ink.shared}>left: label covered (blinded)</T>, <T key="rb" x={2} y={252} a="start" c={ink.warn}>right: the reader knows</T>);
+        step('h5', 272, 'analysis, report');
+        out.push(<Units key="doc"><g>
+          <path d="M4 279h24v32h-24z" fill={tone.tissue} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+          {[0, 1, 2, 3].map(i => <path key={i} d={`M7 ${283 + 3.4 * i}h${i === 3 ? 10 : 18}`} stroke={tone.faint} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />)}
+          {[[8, 7], [13, 11], [18, 5]].map(([x, h], i) => <path key={i} d={`M${x} 308v${-h}h3v${h}z`} fill={tone.faint} stroke="none" />)}
+        </g></Units>);
         // the publication filter
-        const r = y0 + gap * 5 + 20, ys = [r + 22, r + 48, r + 74];
-        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[56, r], [56, ys[2]]]} />);
+        const ys = [330, 362, 394];
+        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[16, 311], [16, ys[2]]]} />);
         [['significantly positive:', ink.neutral], ['dull: 1 in 10 published', ink.muted], ['registered: always', ink.adapted]].forEach(([t, c], i) => {
-          if (i === 0) out.push(<T key="ft0b" x={78} y={ys[0] + 16} a="start" c={c}>published</T>);
-          out.push(<L key={`f${i}`} c={c} sw={1.3} head={4} p={[[56, ys[i]], [74, ys[i]]]} />);
-          out.push(<T key={`ft${i}`} x={78} y={ys[i] + 4} a="start" c={c}>{t}</T>);
+          out.push(<L key={`f${i}`} c={c} sw={1.3} head={4} p={[[16, ys[i]], [32, ys[i]]]} />);
+          out.push(<T key={`ft${i}`} x={36} y={ys[i] + 4} a="start" c={c}>{t}</T>);
         });
-        out.push(<T key="dr" x={78} y={ys[1] + 16} a="start" c={ink.muted}>9 in 10: the drawer</T>);
-        out.push(<T key="rec" x={2} y={314} a="start" c={ink.text} b>the record = what was published</T>);
+        out.push(<T key="ft0b" x={36} y={ys[0] + 16} a="start" c={ink.neutral}>published</T>);
+        out.push(<T key="dr" x={36} y={ys[1] + 16} a="start" c={ink.muted}>9 in 10: the drawer</T>);
+        // the journal (published) and the drawer, at the right
+        out.push(<Units key="jd"><g>
+          <path d="M196 322h30v26h-30z" fill={tone.tissue} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+          <path d="M196 322h4v26h-4z" fill={tone.white} stroke={tone.outline} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />
+          {[0, 1, 2].map(i => <path key={i} d={`M204 ${329 + 4 * i}h17`} stroke={tone.faint} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />)}
+          <path d="M192 368h38v16h-38z" fill={tone.skin} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+          <path d="M206 376h10" stroke={tone.outline} strokeWidth={1.6} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d="M194 368l3 -5h32l1 5" fill="none" stroke={tone.faint} strokeWidth={0.7} strokeDasharray="1.5 1.2" vectorEffect="non-scaling-stroke" />
+        </g></Units>);
+        out.push(<T key="jl" x={211} y={318} c={ink.muted}>journal</T>, <T key="dl" x={211} y={396} c={ink.muted}>drawer</T>);
+        out.push(<T key="rec" x={2} y={416} a="start" c={ink.text} b>the record = what was published</T>);
         return out;
       }}
     </Canvas>
-    <Caption>The two repairs that act inside the study stand where the bias enters: the coin at allocation, the blinded reader at the outcome. Hirst and colleagues’ 0.07 SMD (0.16 in a secondary analysis) is the difference they found for failing to randomise [source]. Registration acts after the report: a registered study is published whatever it found. The 1 in 10 is one of the record’s settings [choice].</Caption>
+    <Caption>The two repairs that act inside the study stand where the bias enters: the coin at allocation, the covered label at the outcome reading. Hirst and colleagues’ 0.07 SMD (0.16 in a secondary analysis) is the difference they found for failing to randomise [source: <a href="#ref-hirst">Hirst and colleagues 2014</a>]. Registration acts after the report: a registered study is published whatever it found. The 1 in 10 is one of the record’s settings [choice]. Schematic: the section and its cells are drawn far larger than on a real slide.</Caption>
   </Figure>;
 }
 
 /** Section 3: one rat study, and what each text we read says about it, with dates. */
 const PLACES = [
-  ['EU', 'EC web page (no date given)', ['the “Three Rs”; a final goal of', 'full replacement']],
+  ['EU', 'Directive 2010/63/EU, 2010', ['Art 4: the 3Rs, with replacement', '“wherever possible”']],
   ['USA', 'AWA 2132(g), as read 27 Dec 2026', ['“animal” excludes rats (Rattus),', 'mice (Mus) bred for research']],
+  ['USA', 'PHS Policy (PHS-funded work)', ['“any live, vertebrate animal”:', 'rats and mice included']],
   ['USA', 'FDA BCI guidance, May 2021', ['supports the 3Rs (nonbinding);', 'GLP studies, 21 CFR Part 58']],
+  ['UK', 'ASPA 1986 s.2A, from 1 Jan 2013', ['the Secretary of State must act', 'to ensure compliance with the 3Rs']],
   ['Great Britain', 'guidance, updated 13 July 2026', ['3 Home Office licences: place,', 'project and person']],
   ['UK government technical advice', 'updated 25 March 2026', ['inspectors judge whether harms', 'can be justified by benefits']],
   ['before people', 'Helsinki (WMA), October 2024', ['¶21: animal work as appropriate;', '¶23: ethics committee first']],
 ];
 export function JurisdictionFigure() {
   return <Figure id="jurisdiction">
-    <Canvas max={236} height={58 + PLACES.length * 54} label={`One rat study meets different texts in different places. ${PLACES.map(([p, t, l]) => `${p}, ${t}: ${l.join(' ')}`).join('. ')}.`}>
+    <Canvas max={236} height={58 + PLACES.length * 54} label={`A laboratory rat, drawn from the side. One rat study meets different texts in different places. ${PLACES.map(([p, t, l]) => `${p}, ${t}: ${l.join(' ')}`).join('. ')}.`}>
       {() => {
         const out = [];
-        out.push(...rat(30, 16, ink.neutral, 'r'));
-        out.push(<T key="lr" x={56} y={20} a="start" c={ink.text} b>the same rat study</T>);
+        out.push(<Units key="r"><Rodent at={{ x: 4, y: 26, scale: 0.5 }} species="rat" /></Units>);
+        out.push(<T key="lr" x={100} y={14} a="start" c={ink.text} b>the same rat study</T>);
         const last = 50 + (PLACES.length - 1) * 54 - 4;
-        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[8, 26], [8, last]]} />);
+        out.push(<L key="trunk" plain c={ink.line} sw={1.3} p={[[8, 30], [8, last]]} />);
         PLACES.forEach(([place, text, lines], i) => {
           const y = 50 + i * 54;
           out.push(<L key={`b${i}`} c={ink.line} sw={1.2} head={4} p={[[8, y - 4], [16, y - 4]]} />);
@@ -244,34 +315,64 @@ export function JurisdictionFigure() {
         return out;
       }}
     </Canvas>
-    <Caption>Each branch holds only what that text says, with its date as the page gives it; none is a summary of the law of its place. The US branches together still say nothing about whether a rat study is overseen there: other US rules, which we did not read, may cover rats and mice. The last branch is an ethics statement, not a law, and governs the step to people; its ¶21 also asks that the welfare of research animals be respected.</Caption>
+    <Caption>Each branch holds only what that text says, with its date as the page gives it; none is a summary of the law of its place. The two US definitions point opposite ways for a purpose-bred rat: the Animal Welfare Act’s excludes it, the PHS Policy’s includes it, and the PHS Policy binds only work that the US Public Health Service conducts or funds. The last branch is an ethics statement, not a law, and governs the step to people; its ¶21 also asks that the welfare of research animals be respected.</Caption>
   </Figure>;
 }
 
-/** Section 9: the path of tissue and data from a patient to research. */
+/** Section 9: the path of tissue and data from a patient to research, each object drawn, each text at its step. */
+const CONSENT = [
+  { name: 'patient', notes: ['having brain surgery'], h: 40,
+    draw: y => <HumanFigure at={{ x: 31, y: y + 38, scale: 0.36 }} /> },
+  { name: 'surgery: tissue removed', h: 50,
+    notes: ['Human Tissue Act 2004, s.1', '(E, W and NI, says the HRA):', 'living donor: no consent', 'needed to store and use it', 'for approved research if', 'the researcher cannot', 'identify them (s.1(7)–(9));', 'deceased: “appropriate', 'consent” (s.1(1))'],
+    draw: y => { const t = brainPoint('temporal', { x: 4, y: y + 2, scale: 0.46 }); return <g>
+      <BrainLateral at={{ x: 4, y: y + 2, scale: 0.46 }} />
+      <path d={smooth([[t[0] - 5, t[1] - 2], [t[0] + 1, t[1] - 4], [t[0] + 6, t[1] - 1], [t[0] + 4, t[1] + 4], [t[0] - 3, t[1] + 4]], true)} fill={tone.fluid} stroke={tone.ink} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+    </g>; } },
+  { name: 'slice, and biobank', h: 58,
+    notes: ['Taipei (WMA, Oct 2016):', 'consent valid only if', 'informed; an independent', 'ethics committee approves,', 'with a right to monitor'],
+    draw: y => <g>
+      <CultureDish at={{ x: 31, y: y + 18, scale: 0.8 }} slice="cortex" />
+      <path d={`M14 ${y + 44}h34v8h-34z`} fill={tone.bone} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+      {[0, 1, 2, 3, 4].map(i => <g key={i}>
+        <path d={`M${17 + 6.6 * i} ${y + 46}v-9q0 -3 2 -3t2 3v9z`} fill={tone.fluid} stroke={tone.outline} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />
+        <path d={`M${16.4 + 6.6 * i} ${y + 32}h5.2v3h-5.2z`} fill={tone.white} stroke={tone.outline} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
+      </g>)}
+    </g> },
+  { name: 'research: tissue and data', h: 34,
+    notes: ['Helsinki ¶32 (WMA, 2024):', 'consent to collect,', 'process and store', 'identifiable data and', 'material.', 'US Common Rule, 46.102(e):', 'a living person is a human', 'subject when biospecimens', 'are obtained by interacting', 'with them, or are', 'identifiable'],
+    draw: y => <Monitor at={{ x: 14, y: y + 6 }} w={34} /> },
+  { name: 'brain organoid', h: 40, branch: true,
+    notes: ['grown from stem cells', '(drawn enlarged).', 'NASEM report, 2021:', 'far from a mature brain;', 'activity measures are not', 'enough to say if one is', 'conscious or feels pain'],
+    draw: y => <g>
+      <path d={`M14 ${y + 8}v20q0 10 17 10t17 -10v-20`} fill={tone.fluid} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+      <path d={`M15 ${y + 14}h32`} stroke={tone.faint} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
+      <path d={smooth([[24, y + 29], [25, y + 23], [30, y + 20], [36, y + 22], [39, y + 27], [37, y + 33], [31, y + 35], [26, y + 34]], true)} fill={tone.grey} stroke={tone.outline} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+      <path d={smooth([[28, y + 25], [31, y + 23.5], [34, y + 26]])} fill="none" stroke={tone.faint} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
+      <path d={smooth([[27, y + 30], [31, y + 31.5], [35, y + 29]])} fill="none" stroke={tone.faint} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
+    </g> },
+];
 export function ConsentPathFigure() {
-  const stages = [
-    ['patient', []],
-    ['surgery: tissue removed', ['Human Tissue Act, as the HRA', 'summarises it (1 September 2025):', 'living donors: may be used without', 'consent if ethically approved and', 'the researcher cannot identify', 'them; deceased: consent always']],
-    ['biobank', ['Taipei (WMA, revised Oct 2016):', 'consent valid only if informed;', 'an independent ethics committee', 'approves, with a right to monitor']],
-    ['research: tissue and data', ['Helsinki ¶32 (WMA, October 2024):', 'consent to collect, process, store', 'identifiable data and material']],
-  ];
-  let y = 4; const at = stages.map(([, notes]) => { const top = y; y += 22 + notes.length * 12 + (notes.length ? 14 : 10); return top; });
+  let y = 4; const at = CONSENT.map(s => { const top = y; y += Math.max(s.h, 16 + s.notes.length * 12) + 12; return top; });
   return <Figure id="consent-path">
-    <Canvas max={236} height={y} label={`The path of human tissue and data from a patient to research, with the text that speaks at each step. ${stages.map(([s, n]) => `${s}${n.length ? `: ${n.join(' ')}` : ''}`).join('. ')}.`}>
+    <Canvas max={236} height={y} label={`The path of human tissue and data from a patient to research, each step drawn, with the text that speaks at it. ${CONSENT.map(s => `${s.name}${s.branch ? ' (a side branch from the biobank)' : ''}: ${s.notes.join(' ')}`).join('. ')}.`}>
       {() => {
         const out = [];
-        stages.forEach(([name, notes], i) => {
+        CONSENT.forEach((s, i) => {
           const top = at[i];
-          out.push(<Shape key={`s${i}`} p={box(4, top, 160, 18)} c={i === 0 ? ink.shared : ink.neutral} fill={i === 0 ? ink.shared : ink.neutral} o={0.1} sw={1.2} />);
-          out.push(<T key={`l${i}`} x={10} y={top + 13} a="start" c={ink.text} b>{name}</T>);
-          notes.forEach((t, j) => out.push(<T key={`n${i}${j}`} x={16} y={top + 32 + 12 * j} a="start" c={j === 0 ? ink.muted : ink.neutral}>{t}</T>));
-          if (i < stages.length - 1) out.push(<L key={`a${i}`} c={ink.line} sw={1.3} head={4} p={[[11, top + 18], [11, at[i + 1]]]} />);
+          out.push(<Units key={`d${i}`}>{s.draw(top)}</Units>);
+          out.push(<T key={`l${i}`} x={66} y={top + 10} a="start" c={ink.text} b>{s.name}</T>);
+          s.notes.forEach((t, j) => out.push(<T key={`n${i}${j}`} x={66} y={top + 24 + 12 * j} a="start" c={ink.neutral}>{t}</T>));
+          const next = CONSENT[i + 1];
+          if (next && !next.branch) out.push(<L key={`a${i}`} c={ink.line} sw={1.3} head={4} p={[[31, top + s.h], [31, at[i + 1] - 2]]} />);
         });
+        // the organoid branches off the biobank, not off research
+        const bank = at[2] + 52, org = at[4] + 20;
+        out.push(<L key="br" c={ink.line} sw={1.3} head={4} p={[[10, bank], [4, bank + 6], [4, org], [12, org]]} />);
         return out;
       }}
     </Canvas>
-    <Caption>Each text speaks at one step, and each only in its own words: the Human Tissue Act through the HRA’s summary, and only in England, Wales and Northern Ireland; the two declarations are ethics statements of the World Medical Association, not laws.</Caption>
+    <Caption>Each text speaks at one step, and each only in its own words. The Human Tissue Act is quoted from its own section 1; that it applies in England, Wales and Northern Ireland is the Health Research Authority’s summary. The two declarations are ethics statements of the World Medical Association, not laws. The Common Rule is US federal regulation; its exemptions and the research it applies to were not read. The organoid is drawn far larger than in life, and no size is given.</Caption>
   </Figure>;
 }
 
@@ -308,5 +409,89 @@ export function FunnelFigure() {
       { name: 'the precision-effect line, read at the top; below, two lines the narrow band allows', line: true, c: ink.warn },
     ]} />
     <Caption>Drawn to show the shapes only; no point is from the record. The precision-effect test reads its line where the error is zero, which needs points spread down the funnel. Trim and fill mirrors the most extreme studies across the middle, which needs a funnel to mirror. A record whose studies all have 5 to 10 animals per group gives neither.</Caption>
+  </Figure>;
+}
+
+/* ------------------------------------------------------------ the claim: a coated electrode in a rat's cortex */
+
+/** Opening: the object the whole page is about, at two zoom levels.  No number is drawn. */
+export function ClaimFigure() {
+  const rat = { x: 10, y: 48, scale: 0.7 };
+  const cap = rodentPoint('headcap', rat, { species: 'rat' });
+  const top = 66, depth = 112, white = 12, slab = { x: 6, y: top }, wire = 150;
+  const tip = top + 92, clip = `resp-slab-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
+  return <Figure id="claim">
+    <Canvas max={236} height={top + depth + white + 8} label="The claim, at two zoom levels. Above: a laboratory rat with a cemented head cap, under which an electrode enters the brain. Below, enlarged: a slab of the rat's cortex cut at right angles to the surface, with the electrode's shank running down from the surface. The shank is wrapped in the new coating. Neurons close to the shank are the cells an electrode can record from; reactive astrocytes and microglia gather round the shank, the start of a glial scar. The claim is that the coating keeps more of the nearby neurons alive. Schematic, not to scale.">
+      {() => [
+        <Units key="rat"><Rodent at={rat} species="rat" headcap /></Units>,
+        <T key="lr" x={94} y={12} a="start" c={ink.text} b>a rat with an implant</T>,
+        <T key="lc" x={94} y={25} a="start" c={ink.muted}>head cap over the skull</T>,
+        <L key="lcl" plain c={ink.axis} sw={1} p={[[92, 22], [cap[0] + 5, cap[1] + 1]]} />,
+        <C key="zc" x={cap[0]} y={cap[1] + 4} r={4} c={ink.text} fill="none" sw={1.2} />,
+        <L key="z1" plain c={ink.axis} sw={1} dash="3 3" p={[[cap[0] - 3, cap[1] + 7], [slab.x, top]]} />,
+        <L key="z2" plain c={ink.axis} sw={1} dash="3 3" p={[[cap[0] + 3, cap[1] + 7], [slab.x + 224, top]]} />,
+        <Units key="slab"><CortexSlab at={slab} width={224} depth={depth} white={white} clear={[[0, 12, 112, 30], [0, 44, 112, 60], [0, 62, 112, 80], [0, 86, 138, 111]]} /></Units>,
+        <Units key="cells">
+          <clipPath id={clip}><path d={`M${slab.x} ${top}H${slab.x + 224}V${top + depth + white}H${slab.x}Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}>
+            <Pyramidal at={{ x: 128, y: top + 70, scale: 0.34 }} />
+            <Pyramidal at={{ x: 173, y: top + 74, scale: 0.34 }} />
+            <Pyramidal at={{ x: 206, y: top + 36, scale: 0.28 }} />
+            <Astrocyte at={{ x: 138, y: top + 46, scale: 0.55 }} reactive toward={0} seed={4} />
+            <Astrocyte at={{ x: 163, y: top + 56, scale: 0.55 }} reactive toward={180} seed={6} />
+            <Microglia at={{ x: 162, y: top + 26, scale: 0.6 }} state="activated" seed={3} />
+          </g>
+          <Microwire at={{ x: wire, y: tip }} length={104} bare={6} width={4.4} />
+          <path d={`M${wire - 3.6} ${top - 10}L${wire - 3.6} ${tip - 8}Q${wire} ${tip - 4} ${wire + 3.6} ${tip - 8}L${wire + 3.6} ${top - 10}`} fill={ink.text} fillOpacity={0.14} stroke={ink.text} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+        </Units>,
+        <T key="a" x={10} y={top + 25} a="start" c={ink.text} b>coating</T>,
+        <L key="al" plain c={ink.axis} sw={1} p={[[60, top + 22], [wire - 5, top + 22]]} />,
+        <T key="b" x={10} y={top + 54} a="start" c={ink.text}>electrode shank</T>,
+        <L key="bl" plain c={ink.axis} sw={1} p={[[106, top + 51], [wire - 5, top + 48]]} />,
+        <T key="c" x={10} y={top + 75} a="start" c={ink.text}>neurons near it</T>,
+        <L key="cl" plain c={ink.axis} sw={1} p={[[104, top + 72], [124, top + 72]]} />,
+        <T key="d" x={10} y={top + 97} a="start" c={ink.text}>glial scar:</T>,
+        <T key="d2" x={10} y={top + 108} a="start" c={ink.muted}>astrocytes, microglia</T>,
+        <L key="dl" plain c={ink.axis} sw={1} p={[[80, top + 94], [133, top + 52]]} />,
+        <T key="p" x={40} y={top - 4} a="start" c={ink.muted}>brain surface</T>,
+      ]}
+    </Canvas>
+    <Caption>Schematic, not to scale: the shank, its coating and the cells are drawn far larger than they are, and the glial cells far fewer. The claim to be tested is about the bottom half: how many of the neurons near the shank are still there weeks later, with the coating and without it.</Caption>
+  </Figure>;
+}
+
+/* ------------------------------------------------------------ which animals each text reaches */
+
+const SPECIES = [
+  { name: ['rat'], draw: x => <Rodent at={{ x: x - 20, y: 36, scale: 0.36 }} species="rat" tail="hanging" /> },
+  { name: ['mouse'], draw: x => <Rodent at={{ x: x - 17, y: 36, scale: 0.3 }} species="mouse" tail="hanging" /> },
+  { name: ['zebrafish', 'larva'], draw: x => <ZebrafishLarva at={{ x: x - 20, y: 30, scale: 0.38 }} /> },
+  { name: ['squid'], draw: x => <Squid at={{ x: x - 19, y: 30, scale: 0.39 }} /> },
+  { name: ['fly'], draw: x => <Fly at={{ x: x - 17, y: 24, scale: 0.34 }} /> },
+];
+/* in: inside the text's definition; out: excluded by it or outside it; '·': the quoted clause does not say */
+const TEXTS = [
+  { name: 'Animal Welfare Act 2132(g)', sub: 'USA; US Code, read 27 Dec 2026', marks: [['out'], ['out'], ['·'], ['·'], ['·']] },
+  { name: 'PHS Policy, section III', sub: 'USA, PHS-funded work; 29 Dec 2026', marks: [['in'], ['in'], ['in'], ['out'], ['out']] },
+  { name: 'Directive 2010/63/EU, Art 1(3)', sub: 'EU, 2010; read 29 Dec 2026', marks: [['in'], ['in'], ['once', 'feeding'], ['in'], ['out']] },
+];
+export function CoverageFigure() {
+  const col = i => 24 + i * 47, rowH = 50, top = 78;
+  return <Figure id="coverage">
+    <Canvas max={236} height={top + TEXTS.length * rowH + 4} label={`Which animals three texts reach. Five animals are drawn: a rat, a mouse, a zebrafish larva, a squid and a fly. ${TEXTS.map(t => `${t.name} (${t.sub}): ${SPECIES.map((s, i) => `${s.name.join(' ')} ${t.marks[i].join(' ')}`).join(', ')}`).join('. ')}. In means inside the text's definition, out means excluded by it or outside it, a dot means the quoted clause does not say.`}>
+      {() => {
+        const out = [<Units key="animals">{SPECIES.map((s, i) => <g key={i}>{s.draw(col(i))}</g>)}</Units>];
+        SPECIES.forEach((s, i) => s.name.forEach((n, j) => out.push(<T key={`n${i}${j}`} x={col(i)} y={64 + 11 * (j + (i % 2))} c={ink.muted}>{n}</T>)));
+        TEXTS.forEach((t, r) => {
+          const y = top + r * rowH;
+          out.push(<L key={`rule${r}`} plain c={ink.axis} sw={0.8} p={[[2, y], [234, y]]} />);
+          out.push(<T key={`t${r}`} x={2} y={y + 12} a="start" c={ink.text} b>{t.name}</T>);
+          out.push(<T key={`s${r}`} x={2} y={y + 24} a="start" c={ink.muted}>{t.sub}</T>);
+          t.marks.forEach((m, i) => m.forEach((w, j) => out.push(<T key={`m${r}${i}${j}`} x={col(i)} y={y + 38 + 10 * j} c={w === 'out' ? ink.neutral : w === '·' ? ink.muted : ink.text} b={w === 'in'}>{w}</T>)));
+        });
+        return out;
+      }}
+    </Canvas>
+    <Caption>“in”: inside the text’s definition; “out”: excluded by it (the Animal Welfare Act’s rats and mice bred for research) or outside it (a squid or a fly is not a vertebrate); “·”: the clause we quote does not say. The PHS Policy binds only work its agencies conduct or fund. The Directive takes larval forms only once they feed independently. Each animal is drawn at its own scale.</Caption>
   </Figure>;
 }

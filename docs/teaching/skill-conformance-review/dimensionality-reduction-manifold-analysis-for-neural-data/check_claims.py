@@ -128,7 +128,25 @@ check('practice 3 (row order) is not answered in the body', not any(t in body fo
 check('practice 5 (compare directions across sessions) and 7 (differencing) are not given away in the body', not any(t in body for t in ('Removing the drift', 'angle between the two', 'weights over the cells', 'np.diff', 'differenc')))
 check('drawings of smoothing alone, the clogging world and the vector sum are on the page', all(f'<{n} />' in page for n in ('SmoothingFigure', 'CloggingFigure', 'VectorSumFigure')))
 check('the closing vector-sum remark is labelled as seen after the final runs', 'the vector sum: seen after the final runs' in page)
-check('Elsayed and Cunningham are not printed', 'Elsayed' not in page)
+refs_part = page.split('<H2>{"Technical references"}</H2>')[1].split('</section>')[0]
+# The source-access rule changed on 29 Dec 2026: an unread source is now named in the technical references, with
+# what it would have checked, and nowhere else; no claim may rest on it.
+check('Elsayed and Cunningham are named only in a "Not read" note of the technical references', page.count('Elsayed') == 1 and 'Elsayed' in refs_part and 'Not read' in refs_part.split('Elsayed')[0][-200:])
+
+print('\nFull pass (Dec 2026): sources named at their claims, new drawings and the numbers they carry')
+check('no bare [source] tag is left on the page', '[source]' not in page)
+src_ids = set(re.findall(r'<Src id="([a-z0-9]+)"', page)); ref_ids = set(re.findall(r'<li id="ref-([a-z0-9]+)"', page))
+check(f'every named source links to an entry of the technical references ({len(src_ids)} sources)', src_ids and src_ids <= ref_ids, f'missing: {src_ids - ref_ids}')
+check('every reference entry with an anchor has a link to read it', all('href=' in li for li in re.findall(r'<li id="ref-[^"]+">.*?</li>', page, re.S)))
+ticks = [int(v) for v in re.search(r'const GAUGE_TICKS = \[([^\]]+)\]', figs).group(1).split(',')]
+counts = [sum(1 for t in ticks if 17.5 * k <= t < 17.5 * (k + 1)) for k in range(4)]
+check(f'gauge drawing: {len(ticks)} clicks in 4 s counted per 1 s bin as {counts}, as the page and the drawing say', counts == [2, 0, 3, 2] and len(ticks) == 7 and 'seven clicks in four seconds, counted in one-second bins as 2, 0, 3 and 2' in page and 'seven clicks in four seconds, counted in one-second bins as 2, 0, 3 and 2' in figs)
+check('head-direction drawing: the heading printed on the page is the one drawn (40°)', re.search(r'const HD_THETA = 40;', figs) is not None and '40° clockwise' in page)
+check('Facco et al.: the published estimator is the line fit with the top 10% discarded, ours the maximum-likelihood variant',
+      'after discarding the 10% of points with the largest ratio' in page and 'a variant of theirs and not their estimator [ours, derived]' in page and 'Facco' in refs_part and 'PMC5610237' in refs_part)
+check('Stringer et al.: the numbers printed (about 10,000 neurons, 2,800 images shown twice) carry their source', re.search(r'about 10,000 neurons.{0,200}2,800 natural images were shown twice.{0,300}<Src id="stringer">', page, re.S) is not None)
+check('Stringer et al. is no longer listed as unread', 'Not read by us (the publisher and the archive refused)' not in page)
+check('new drawings stand where the text walks through them', all(f'<{n} />' in page for n in ('GaugeFigure', 'LinkFigure', 'HeadDirectionFigure', 'FactorFigure', 'NeighbourFigure')))
 check('the judge prints no table at narrowness 8', 'narrowness    8' not in read(os.path.join(CODE, 'judge.stdout.txt')) and 'narrowness 8' not in read(os.path.join(CODE, 'judge.stdout.txt')))
 po = run(['practice_runs.py'], cwd=HERE)
 check('practice_runs.py runs', po.returncode == 0, po.stderr[-300:])

@@ -175,3 +175,15 @@ now says the clamped-pinned line enters the band from about 0.04 N/m (0.54 mN ÷
 The check_claims label reads "readings lines: five passed, one failed". No program was run except
 the one approved check_claims run: 62 of 62 passed, exit 0, whole output read. Page check at 390/32
 on port 7766: no faults, 302 lab states, no console error; rendered text refreshed.
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+- **Added ShuttleFigure** (section 5): a soft probe on a stiff shuttle, bonded → pushed in → shuttle out, the track left behind; the two cross-sections at one scale with the review's 70-fold area. A walk-through follows the steps and ties it to the ranger's pipe.
+- **Added InterfaceTimeFigure** (section 4): the elastic modulus of the tissue at the implant over eight weeks (Sridharan et al. 2013) against brain slices by indentation (Budday et al. 2015); a paragraph walks the boxes and states what it means for the bending length.
+- Redraw-F drawings (FailureMapFigure, ProbeFigure, CircuitFigure) and the SkullLayers component checked: layer order, pedestal, array position, circuit topology correct.
+- Sources: the "unidentifiable" 2013 tissue-modulus paper identified from the review's reference list as Sridharan et al. 2013 and used (abstract); the unnamed 2006 micromotion paper is Gilletti & Muthuswamy 2006 (abstract), now beside the review's figures; the unnamed 2015 indentation paper is Budday et al. 2015 (abstract); Muthuswamy et al. 2003 stays unread and is named with what it would have checked.
+- 1 bare [source] replaced; 11 named marks linked; all references have ids and links.
+- check_claims.py: 8 new checks (the moduli in figure and text, micromotion share, Gilletti's ranges, Budday's moduli, the 10 µm choice inside both ranges, the 70-fold scale, no bare tags). 70 of 70 pass.
+No program, result or practice changed.
+
+- check_page.mjs: lab-state re-checks now test only that lab's own drawings against that lab's own opening faults; the opening state still tests every drawing. No test removed or loosened. Final run on the final build: opening state [] at 390/32 and 1280/16, new lab faults 0, console errors 0.

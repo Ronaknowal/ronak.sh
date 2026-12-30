@@ -1,36 +1,36 @@
-== f390-16
-390-16 root 16px
-opening state []
-lab states tried 61 new faults in them 0
-controls outside the tab order: 0
-console errors 0 []
-== f390-32
-390-32 root 32px
-opening state []
-lab states tried 61 new faults in them 0
-controls outside the tab order: 0
-console errors 0 []
-== f768-16
-768-16 root 16px
-opening state []
-lab states tried 61 new faults in them 0
-controls outside the tab order: 0
-console errors 0 []
-== f768-32
-768-32 root 32px
-opening state []
-lab states tried 61 new faults in them 0
-controls outside the tab order: 0
-console errors 0 []
-== f1280-16
 1280-16 root 16px
+programs still loading: 0
 opening state []
+sfw-step-lab: drawing 253 px; drawing bottom to last control 134 px; drawing top to end of controls 388 px; drawing top to end of result 476 px; window 844 px
+sfw-halving-lab: drawing 253 px; drawing bottom to last control 82 px; drawing top to end of controls 336 px; drawing top to end of result 397 px; window 844 px
+sfw-network-lab: drawing 343 px; drawing bottom to last control 134 px; drawing top to end of controls 477 px; drawing top to end of result 538 px; window 844 px
+sfw-ensemble-lab: drawing 253 px; drawing bottom to last control 134 px; drawing top to end of controls 388 px; drawing top to end of result 449 px; window 844 px
+sfw-step-lab-open | Current 2.2604 µA/cm²; the formula gives 100.00 Hz. Exact update, spike on the tick: 90.91 Hz (−9.09 %). Euler, spike on the tick: 100.00 Hz (0.00 %). Exact update, spike inside the step: 100.00 Hz (0.00 %). []
+sfw-halving-lab-open | At 1 ms, 89 of 150 currents are more than 1 % off; the halving check (change below 0.5 %) passes 25 of them. The two steps print exactly the same rate at 76 currents. []
+sfw-network-lab-open | After 200 ms the second run repeats 0.4 % of these cells’ spikes. Mean rate of all 4,000 cells: 5.531 Hz in the first run, 5.524 Hz in the second. []
+sfw-ensemble-lab-open | RMSE of x² for this seed: 0.0608; the rate read-out reaches 0.0174; always guessing the average gives 0.313. []
 lab states tried 61 new faults in them 0
+sfw-step-lab: drawing 253 px; drawing bottom to last control 134 px; drawing top to end of controls 388 px; drawing top to end of result 476 px; window 844 px
+sfw-halving-lab: drawing 253 px; drawing bottom to last control 82 px; drawing top to end of controls 336 px; drawing top to end of result 397 px; window 844 px
+sfw-network-lab: drawing 343 px; drawing bottom to last control 134 px; drawing top to end of controls 477 px; drawing top to end of result 538 px; window 844 px
+sfw-ensemble-lab: drawing 253 px; drawing bottom to last control 134 px; drawing top to end of controls 388 px; drawing top to end of result 449 px; window 844 px
 controls outside the tab order: 0
 console errors 0 []
-== f1280-32
-1280-32 root 32px
+390-32 root 32px
+programs still loading: 0
 opening state []
+sfw-step-lab: drawing 260 px; drawing bottom to last control 270 px; drawing top to end of controls 529 px; drawing top to end of result 1078 px; window 844 px
+sfw-halving-lab: drawing 260 px; drawing bottom to last control 202 px; drawing top to end of controls 462 px; drawing top to end of result 904 px; window 844 px
+sfw-network-lab: drawing 351 px; drawing bottom to last control 223 px; drawing top to end of controls 574 px; drawing top to end of result 963 px; window 844 px
+sfw-ensemble-lab: drawing 260 px; drawing bottom to last control 301 px; drawing top to end of controls 561 px; drawing top to end of result 897 px; window 844 px
+sfw-step-lab-open | Current 2.2604 µA/cm²; the formula gives 100.00 Hz. Exact update, spike on the tick: 90.91 Hz (−9.09 %). Euler, spike on the tick: 100.00 Hz (0.00 %). Exact update, spike inside the step: 100.00 Hz (0.00 %). []
+sfw-halving-lab-open | At 1 ms, 89 of 150 currents are more than 1 % off; the halving check (change below 0.5 %) passes 25 of them. The two steps print exactly the same rate at 76 currents. []
+sfw-network-lab-open | After 200 ms the second run repeats 0.4 % of these cells’ spikes. Mean rate of all 4,000 cells: 5.531 Hz in the first run, 5.524 Hz in the second. []
+sfw-ensemble-lab-open | RMSE of x² for this seed: 0.0608; the rate read-out reaches 0.0174; always guessing the average gives 0.313. []
 lab states tried 61 new faults in them 0
+sfw-step-lab: drawing 260 px; drawing bottom to last control 270 px; drawing top to end of controls 529 px; drawing top to end of result 1132 px; window 844 px
+sfw-halving-lab: drawing 260 px; drawing bottom to last control 233 px; drawing top to end of controls 493 px; drawing top to end of result 936 px; window 844 px
+sfw-network-lab: drawing 351 px; drawing bottom to last control 223 px; drawing top to end of controls 574 px; drawing top to end of result 963 px; window 844 px
+sfw-ensemble-lab: drawing 260 px; drawing bottom to last control 301 px; drawing top to end of controls 561 px; drawing top to end of result 897 px; window 844 px
 controls outside the tab order: 0
 console errors 0 []

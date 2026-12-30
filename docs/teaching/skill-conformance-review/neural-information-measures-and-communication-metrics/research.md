@@ -500,3 +500,53 @@ minute peaks, run by run (3 repetitions in 6 runs, 4 in 4), and the paired diffe
 includes 0). Sources: Panzeri et al. 2007 (refused, bot check) and Dal Seno et al. 2010 (never fetched: not a server
 error or a 404) are removed from the page; section 8 keeps "the utility expression Thompson et al. print". The ledger
 rows of section 14 above stay as the record of what was and was not read.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it needs (of the
+eleven: thing, cut-away, zoom, process, context, flow, timeline, scale, comparison, relations, data plot), the drawing
+that shows it now, and what this pass added. Shared parts come from `anatomy/`; no kit file was changed. The new
+and redrawn set-ups are in `neuro-information-reading-flow/InfoRigs.jsx`.
+
+| named thing | views it needs | drawing before this pass | added or changed |
+|---|---|---|---|
+| the recording session (stimulus set, animal, screen, electrode, cell) | thing, context, zoom, timeline | D1: eight blank squares, a small cell and wire, the trial strip | **redrawn**: eight gratings at eight orientations; a head-fixed mouse (Rodent, head plate and clamp) facing a Monitor showing grating 5; the Microwire entering through the skull window; a zoom to a CortexSlab with the bare tip beside one Pyramidal cell (amber soma); the trial strip and window kept; "N_tr" now a real subscript |
+| one cell and the electrode tip | thing, zoom | D1 (tiny) | in the D1 zoom |
+| a spike count in a window | process, timeline | D1 trial strip | kept |
+| the stand-in: sleeper carriage, partition, sender, listener, wheels | thing, context, flow | D2: two boxes, a bar, four circles | **redrawn**: carriage cut open along its side (body, roof, windows with curtains, berths, partition panel, underframe, two bogies with wheels on the rail and sleepers); the sender's Hand knocking; the listener's head (HeadLateral) against the partition; knocks as arrows (drowned ones coral); the wheels' noise; the listener's 2 s window under the carriage; the mapping lines kept |
+| the channel S → noise → K → reader → Ŝ | flow, comparison (two readings), relations | D3: words with arrows, then two circles | **redrawn top**: the channel drawn twice, knocks (Hand, wheel on rail, tally of knocks, blue odds bars, guess) and a cell (grating, Pyramidal cell with noise, spikes in a window, decoder bars, guess); circles kept |
+| entropy before/after one count | data plot (maths) | D0 bars | kept (maths) |
+| the joint table | relations (table), data | D4 | kept (maths) |
+| why counting inflates | comparison, data | D5 | kept; text now cites Panzeri et al. 2007 for the same account |
+| the three repairs | process (procedures) | D6 | kept (procedure drawings) |
+| the excess against tries | data plot | ExcessPlot, TableLab | kept |
+| the decoder and confusion table | process, relations | D7 | kept |
+| words and the word table | process, scale (9 against 256) | D8 | kept |
+| the bin model | process (scoring one word) | D9 | kept |
+| Strong et al.'s fly experiment | thing, context, process | D10: Fly with holder, screen, electrode at H1, raster | **changed**: labels and description now follow the paper (tungsten microelectrode near H1, fly immobilised before a display oscilloscope, stripes on a random walk); the holder is said to be the drawing's choice |
+| the speller in use (person, screen, scalp electrodes, amplifier, ADC, computer, transducer, control interface) | thing, context, flow | **none** | **added** D11a SpellerRigFigure: a person (HeadLateral) facing a Monitor whose grid has one row lit; three ScalpElectrode cups on the top and back of the scalp; leads to an instrumentation amplifier (OpAmp 'inamp') and ADC; an Enclosure (computer); the transducer and control interface named as in Thompson et al. 2014; the chosen key back to the screen |
+| the speller grid and one selection | thing (grid), timeline, data | D11 | kept; "27 letters" corrected to 26 letters and a space (label and text); "t_sel" now a real subscript |
+| the backspace walk | process, timeline | D12 | kept |
+| two confusion tables at equal accuracy | comparison | D13 | kept |
+| a calibration block | process, data | D14, BlockPlot | kept |
+| rates against repetitions | data plot | RatesPlot, SpellerLab | kept |
+| Fisher information sketch (deeper) | maths | equation only | none needed (no object) |
+
+Maths and data plots (D0, D4, ExcessPlot, TimingPlot, RatesPlot, BlockPlot, the circles) are kept as they were; they
+do not stand in for any object, since each object above now has its own drawing.
+
+### Sources read in the full pass (29 December 2026)
+
+| source | route | used for |
+|---|---|---|
+| Panzeri, Senatore, Montemurro, Petersen (2007), J Neurophysiol 98:1064 | Claude in Chrome, journals.physiology.org (free to read; the fetch tool got HTTP 403) | eq. 4 = our first-order excess; the two-stimulus example (0.202 bits plug-in for a 0-bit neuron, 0.703 for a 0.666-bit one, 20 trials per stimulus, running text); ratios Ns/R̄ ≥ 32 (plug-in) and 2–4 (corrections) in their simulated words (13 stimuli, 8 bins of 5 ms, R̄ = 28); Miller–Madow underestimates; QE = least-squares fit to N/2, N/4; eq. 8 bound on decoded information; the timing-code warning; the shuffling estimator I_sh, unbiased at Ns/R̄ ≈ 1 with a correction, biased downward with strong dependence (refractory period) |
+| Strong et al., arXiv cond-mat/9603127v2 | fetch tool (PDF bytes), text extracted locally with zlib | "tungsten microelectrode near the cell H1"; fly "immobilized 13.24 cm from the screen of a display oscilloscope"; vertical stripes taking a random walk |
+| Thompson et al. 2014 (PMC4185283) | fetch tool | transducer ("acquires physiological signals and translates them into output signals") and control interface; event-related potential spellers are among the interfaces covered |
+
+Still unread: Dal Seno et al. 2010 (IEEE TNSRE, subscription; would have checked the utility expression at its
+origin); Wolpaw et al. 1998 (would have checked the formula at its origin); Panzeri & Treves 1996 (the Bayesian
+estimate of missed values; named only, as Panzeri et al. 2007 describe it). Each is named on the page in the
+technical references with what it would have checked. Paninski 2003 and Nemenman et al. 2004 are not relied on
+anywhere on the page.
+
+Unread sources given DOI links on 30 Dec 2026 (Crossref metadata checked by fetch): Wolpaw et al. 1998, Dal Seno et al. 2010, Panzeri & Treves 1996. Still unread.

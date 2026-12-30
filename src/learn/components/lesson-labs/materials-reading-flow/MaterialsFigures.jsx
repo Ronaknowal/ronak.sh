@@ -1,4 +1,10 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, sub, T, Tc } from './MaterialsShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, sub, T, Tc, Units } from './MaterialsShared.jsx';
+import { Pedestal, pedestalPoint, SkullLayers, skullLayers, skullPoint } from '../anatomy/SkullLayers.jsx';
+import { ProbeShank, probePoint, UtahArray, utahPoint, utahTip } from '../anatomy/Probes.jsx';
+import { Astrocyte, Microglia } from '../anatomy/Glia.jsx';
+import { Capacitor, CPE, Resistor } from '../anatomy/CircuitSymbols.jsx';
+import { smooth } from '../anatomy/geom.js';
+import { line, tone } from '../anatomy/palette.js';
 import { bend, lab, readings } from '../../../data/materials-results.js';
 import { barrese, stillerDevices, weltman } from '../../../data/materials-sources.js';
 
@@ -23,47 +29,60 @@ const log = Math.log10;
 /* ------------------------------------------------- 1. a probe in moving cortex */
 
 export function ProbeFigure() {
-  const label = 'Schematic cross-section, not to scale. A skull band at the top with the dura under it and cortex below. '
-    + 'On the left a shank in amber is fixed to the skull and reaches down into the cortex; on the right a shorter shank '
+  const label = 'Schematic cross-section, not to scale, through the scalp, the skull, the dura and the cortex with its folds. '
+    + 'On the left a shank in amber is fixed to the skull: its base is held in a cap of dental cement on the bone and it passes through a hole in the skull and the dura down into the cortex; on the right a shorter shank '
     + 'floats in the cortex with no link to the skull. Blue arrows show the cortex moving sideways against the skull, '
     + `${weltman.breath[0]} to ${weltman.breath[1]} micrometres with breathing and ${weltman.heart[0]} to ${weltman.heart[1]} with the heartbeat, as reported by Weltman and colleagues. `
     + 'Salmon marks beside the fixed shank just under the dura show where tissue and shank slide against each other most; '
     + 'the floating shank is drawn again, dashed, a little to the side: it moves with the cortex.';
   return <Figure id="probe">
-    <Canvas label={label} max={330} height={278}>
+    <Canvas label={label} max={330} height={286}>
       {E => {
-        const out = [], sx = Math.max(60, 0.3 * E), fx = Math.min(E - 50, Math.max(sx + 90, 0.72 * E));
-        out.push(<R key="skull" x={4} y={36} w={E - 8} h={18} c={ink.line} />);
-        out.push(<T key="skl" x={8} y={28} a="start" c={ink.text}>skull</T>);
-        out.push(<L key="dura" plain c={ink.line} sw={1.2} dash="5 3" p={[[4, 62], [E - 4, 62]]} />);
-        out.push(<Tc key="dl" x={E - 6} y={28} a="end" lo={sx + 40} hi={E - 2} c={ink.muted}>dura under it</Tc>);
-        out.push(<R key="cortex" x={4} y={66} w={E - 8} h={150} c={ink.tissue} sw={1} dash="2 4" />);
-        out.push(<T key="ctx" x={E - 8} y={210} a="end" c={ink.tissue}>cortex</T>);
-        // tethered shank: from a block on the skull down into cortex
-        out.push(<R key="tether" x={sx - 12} y={20} w={24} h={16} c={ink.probe} fill={ink.probe} o={0.25} />);
-        out.push(<L key="shank" plain c={ink.probe} sw={4} p={[[sx, 36], [sx, 190]]} />);
-        out.push(<T key="sh1" x={sx + 16} y={16} a="start" c={ink.probe}>tethered</T>);
-        // slip marks just under the dura
-        [70, 80, 90].forEach(y => {
-          out.push(<L key={`sl${y}`} plain c={ink.fail} sw={1.8} p={[[sx - 12, y], [sx - 5, y]]} />);
-          out.push(<L key={`sr${y}`} plain c={ink.fail} sw={1.8} p={[[sx + 5, y], [sx + 12, y]]} />);
+        const out = [], m = 76, Ws = E - 4 - m, x0 = 4, y0 = 38;
+        const opt = { width: Ws, scalp: 8, skull: 16, dura: 3.4, csf: 5, cortex: 156, sulci: [0.52], sulcusDepth: 0.22 };
+        const Y = skullLayers(opt), at = { x: x0, y: y0 };
+        const sx = Math.max(46, 0.3 * Ws), fx = Math.min(Ws - 22, Math.max(sx + 74, 0.76 * Ws));
+        const tip = y0 + 176, capTop = y0 - 12;
+        out.push(<Units key="sec"><SkullLayers at={at} {...opt} holes={[{ x: sx, w: 40, layers: ['scalp'] }, { x: sx, w: 5, layers: ['skull', 'dura'] }]} /></Units>);
+        // tethered shank: its base held in a cap of dental cement on the skull
+        const shank = { x: x0 + sx, y: tip, scale: 0.62 }, len = (tip - (y0 + Y.skullTop - 6)) / 0.62;
+        out.push(<Units key="sh"><ProbeShank at={shank} length={len} layout="column" sites={8} stroke={ink.probe} /></Units>);
+        out.push(<Units key="cap"><path d={smooth([[x0 + sx - 19, y0 + Y.skullTop + 0.2], [x0 + sx - 16, capTop + 6], [x0 + sx - 6, capTop], [x0 + sx + 6, capTop], [x0 + sx + 16, capTop + 6], [x0 + sx + 19, y0 + Y.skullTop + 0.2]])} fill={tone.white} fillOpacity={0.92} stroke={tone.outline} {...line(0.9)} /></Units>);
+        out.push(<T key="sh1" x={x0 + sx + 22} y={capTop - 4} a="start" c={ink.probe}>tethered</T>);
+        // slip marks just under the dura, beside the fixed shank
+        const sy = y0 + Y.piaTop;
+        [6, 15, 24].forEach(d => {
+          out.push(<L key={`sl${d}`} plain c={ink.fail} sw={1.8} p={[[x0 + sx - 11, sy + d], [x0 + sx - 5, sy + d]]} />);
+          out.push(<L key={`sr${d}`} plain c={ink.fail} sw={1.8} p={[[x0 + sx + 5, sy + d], [x0 + sx + 11, sy + d]]} />);
         });
-        out.push(<T key="slipl" x={sx + 16} y={86} a="start" c={ink.fail}>most slip</T>);
         // floating shank and its moved copy
-        out.push(<L key="float" plain c={ink.probe} sw={4} p={[[fx, 100], [fx, 170]]} />);
-        out.push(<L key="float2" plain c={ink.probe} sw={1.6} dash="3 3" p={[[fx + 12, 100], [fx + 12, 170]]} />);
-        out.push(<Tc key="fl1" x={fx + 6} y={190} lo={sx + 20} hi={E - 2} c={ink.probe}>untethered</Tc>);
-        // motion arrows
-        [130, 160].forEach(y => {
-          out.push(<L key={`ma${y}`} c={ink.tissue} sw={1.6} p={[[sx + 22, y], [sx + 50, y]]} />);
-          out.push(<L key={`mb${y}`} c={ink.tissue} sw={1.6} p={[[sx + 50, y], [sx + 22, y]]} />);
+        const ftip = y0 + 168, fl = 66 / 0.62;
+        out.push(<Units key="fl"><ProbeShank at={{ x: x0 + fx, y: ftip, scale: 0.62 }} length={fl} base={false} layout="column" sites={6} stroke={ink.probe} /></Units>);
+        out.push(<L key="float2" plain c={ink.probe} sw={1.2} dash="3 3" p={[[x0 + fx + 12, ftip - 66], [x0 + fx + 12, ftip - 9], [x0 + fx + 14.2, ftip], [x0 + fx + 16.4, ftip - 9], [x0 + fx + 16.4, ftip - 66], [x0 + fx + 12, ftip - 66]]} />);
+        // motion arrows in the cortex between the shanks
+        const mx0 = x0 + sx + 18, mx1 = Math.min(mx0 + 30, x0 + fx - 12);
+        [120, 150].forEach(y => {
+          out.push(<L key={`ma${y}`} c={ink.tissue} sw={1.6} p={[[mx0, y0 + y], [mx1, y0 + y]]} />);
+          out.push(<L key={`mb${y}`} c={ink.tissue} sw={1.6} p={[[mx1, y0 + y], [mx0, y0 + y]]} />);
         });
-        out.push(<T key="mv1" x={8} y={236} a="start" c={ink.tissue}>cortex moves sideways:</T>);
-        out.push(<T key="mv2" x={8} y={252} a="start" c={ink.tissue}>{`${weltman.breath[0]}–${weltman.breath[1]} µm (breath), ${weltman.heart[0]}–${weltman.heart[1]} µm (heart),`}</T>);
-        out.push(<T key="mv3" x={8} y={268} a="start" c={ink.tissue}>as reported by Weltman et al.</T>);
+        // labels in the margin, each with its own line
+        const lx = x0 + Ws + 6, lead = (key, text, y, to, c = ink.muted) => {
+          out.push(<L key={`${key}l`} plain c={ink.axis} sw={1} p={[[lx - 2, y - 3.5], to]} />);
+          out.push(<T key={key} x={lx} y={y} a="start" c={c}>{text}</T>);
+        };
+        lead('scl', 'scalp', y0 - 2, [x0 + Ws - 6, y0 + Y.skullTop / 2], ink.muted);
+        lead('skl', 'skull', y0 + 14, [x0 + Ws - 6, y0 + (Y.skullTop + Y.duraTop) / 2], ink.text);
+        lead('drl', 'dura', y0 + 30, [x0 + Ws - 6, y0 + (Y.duraTop + Y.arachnoid) / 2], ink.muted);
+        lead('slipl', 'most slip', y0 + 60, [x0 + sx + 12, sy + 15], ink.fail);
+        lead('fl1', 'untethered', y0 + 96, [x0 + fx + 4, ftip - 50], ink.probe);
+        lead('ctx', 'cortex', y0 + 160, [x0 + Ws - 8, y0 + 150], ink.tissue);
+        out.push(<T key="mv1" x={8} y={y0 + 206} a="start" c={ink.tissue}>cortex moves sideways:</T>);
+        out.push(<T key="mv2" x={8} y={y0 + 222} a="start" c={ink.tissue}>{`${weltman.breath[0]}–${weltman.breath[1]} µm (breath), ${weltman.heart[0]}–${weltman.heart[1]} µm (heart),`}</T>);
+        out.push(<T key="mv3" x={8} y={y0 + 238} a="start" c={ink.tissue}>as reported by Weltman et al.</T>);
         return out;
       }}
     </Canvas>
+    <p className="mat-caption-note">Not to scale: the shanks, the dura and the space under it are drawn thicker than they are, and the cortex shallower.</p>
   </Figure>;
 }
 
@@ -301,6 +320,12 @@ export function WindowFigure() {
 
 /* ------------------------------------------------- 6. the failure map */
 
+/** A numbered marker on a drawing, for a list below it. */
+function Num({ n, x, y, c }) {
+  const ring = Array.from({ length: 33 }, (_, i) => [x + 6.4 * Math.cos(i * Math.PI / 16), y + 6.4 * Math.sin(i * Math.PI / 16)]);
+  return <g><L plain close c={c} fill={ink.ground} sw={1.4} p={ring} /><T x={x} y={y + 3.6} c={c} b>{String(n)}</T></g>;
+}
+
 export function FailureMapFigure() {
   const tags = [
     [22, 'connector, above the skull', `mechanical: ${barrese.connectors}% of the acute`, 'mechanical failures', ink.fail],
@@ -309,79 +334,139 @@ export function FailureMapFigure() {
     [172, 'tissue wraps the shank', 'biological: encapsulation', '', ink.tissue],
     [206, 'site corrodes, roughens', 'material', '', ink.fail],
   ];
-  const label = 'A probe drawn from its connector above the skull down to its recording sites. Five places it can fail, from top to bottom: '
-    + tags.map(t => `${t[1]} (${[t[2], t[3]].filter(Boolean).join(' ')})`).join('; ')
+  const label = 'A Utah-type array drawn in a cut through the scalp, skull, dura, arachnoid and cortex: its connector, a pedestal screwed to the skull, comes out through the scalp; '
+    + 'a bundle of fine wires runs under the scalp and through the skull to the array of needles on the cortex; one needle is drawn again, enlarged. Five places it can fail, numbered from top to bottom: '
+    + tags.map((t, i) => `${i + 1}, ${t[1]} (${[t[2], t[3]].filter(Boolean).join(' ')})`).join('; ')
     + `. Shares are from Barrese and colleagues, ${barrese.arrays} Utah-type silicon arrays in ${barrese.monkeys} rhesus macaques.`;
+  const listTop = 186, row = 46;
   return <Figure id="failure-map">
-    <Canvas label={label} max={330} height={236}>
+    <Canvas label={label} max={330} height={listTop + tags.length * row - 8}>
       {E => {
-        const out = [], px = 24;
-        out.push(<R key="conn" x={px - 10} y={10} w={20} h={18} c={ink.neutral} />);
-        out.push(<R key="skull" x={4} y={36} w={42} h={12} c={ink.line} />);
-        out.push(<L key="shank" plain c={ink.probe} sw={4} p={[[px, 28], [px, 206]]} />);
-        out.push(<C key="site" x={px} y={206} r={4} c={ink.probe} fill={ink.probe} />);
-        const tx = 62;
-        tags.forEach(([yy, a, b, c, col], i) => {
-          out.push(<L key={`ld${i}`} plain c={col} sw={1} p={[[px + 6, yy], [tx - 4, yy]]} />);
-          out.push(<T key={`a${i}`} x={tx} y={yy + 4} a="start" c={ink.text}>{a}</T>);
-          out.push(<T key={`b${i}`} x={tx} y={yy + 19} a="start" c={col}>{b}</T>);
-          if (c) out.push(<T key={`c${i}`} x={tx} y={yy + 33} a="start" c={col}>{c}</T>);
+        const out = [], W1 = Math.round(E * 0.6) - 6, x0 = 4, y0 = 40;
+        const opt = { width: W1, scalp: 10, skull: 13, dura: 3, csf: 9, cortex: 72, sulci: [0.14, 0.95], sulcusDepth: 0.35 };
+        const Y = skullLayers(opt), at = { x: x0, y: y0 };
+        const px = 20, ax = W1 * 0.6, slot = ax - 26;
+        const surf = skullPoint('surface', at, { ...opt, x: ax })[1];
+        // the array, lifted a little at its left edge by the growth beneath it
+        const arr = { x: x0 + ax, y: surf - 2.2, scale: 0.75 };
+        const corner = name => utahPoint(name, arr);
+        const ped = { x: x0 + px, y: y0 + Y.skullTop };
+        const fl = corner('frontLeft'), br = corner('backRight');
+        out.push(<Units key="sec"><SkullLayers at={at} {...opt} clear={[[fl[0] - x0 - 16, surf - y0 + 8, fl[0] - x0, surf - y0 + 24]]} holes={[{ x: px, w: 11, layers: ['scalp'] }, { x: slot, w: 3, layers: ['skull', 'dura'] }]} /></Units>);
+        // growth of the meninges under the array (blue): a fibrous wedge between the array and the cortex
+        const wedge = [[fl[0] - 7, surf + 0.6], [fl[0] - 2, surf - 3.2], [fl[0] + 10, surf - 2.6], [fl[0] + 20, surf - 1.2], [fl[0] + 26, surf + 0.4]];
+        out.push(<Units key="wedge"><path d={smooth(wedge, true)} fill={ink.tissue} fillOpacity={0.45} stroke={ink.tissue} {...line(0.9)} /></Units>);
+        out.push(<Units key="arr"><UtahArray at={arr} bundle={false} stroke={ink.probe} /></Units>);
+        // the wire bundle: from the array up through the slot in the skull, under the scalp to the pedestal
+        const bTop = y0 + Y.skullTop - 1.6;
+        const bundle = k => smooth([[br[0] - 22 + k * 1.2, br[1] - 0.6], [x0 + slot + 1 + k * 0.5, y0 + Y.arachnoid - 1], [x0 + slot + k * 0.6 - 0.6, y0 + Y.skullTop + 2], [x0 + slot - 8, bTop + k * 0.5], [x0 + px + 14, bTop + k * 0.5], [x0 + px + 6, y0 + Y.skullTop - 2.4 - k * 0.4]]);
+        out.push(<Units key="bun"><path d={[0, 1, 2].map(bundle).join('')} fill="none" stroke={ink.probe} {...line(0.8)} /></Units>);
+        out.push(<Units key="ped"><Pedestal at={ped} height={28} /></Units>);
+        // one needle, enlarged, to the right
+        const ix0 = x0 + W1 + 10, ix1 = E - 4, nx = (ix0 + ix1) / 2, nTop = 52, nTip = 168;
+        const pick = utahTip(9, 0, arr);
+        out.push(<L key="mag" plain c={ink.axis} sw={1} dash="2 3" p={[pick, [nx - 10, nTop - 4]]} />);
+        out.push(<T key="mag1" x={nx} y={nTop - 30} c={ink.muted}>one needle,</T>);
+        out.push(<T key="mag2" x={nx} y={nTop - 18} c={ink.muted}>enlarged</T>);
+        const half = y => 1.2 + 4.6 * Math.max(0, Math.min(1, (nTip - y) / (nTip - nTop))) ** 0.8;
+        const ys = Array.from({ length: 25 }, (_, i) => nTop + (nTip - nTop) * i / 24);
+        const outline = (d, yEnd) => [...ys.filter(y => y <= yEnd).map(y => [nx - half(y) - d, y]), ...ys.filter(y => y <= yEnd).reverse().map(y => [nx + half(y) + d, y])];
+        const insEnd = nTip - 22, crackY = nTop + 50;
+        out.push(<Units key="ndl"><g>
+          {/* the sheath of reactive cells (blue) round the insulated shaft */}
+          <path d={smooth(outline(7, nTip - 4), true)} fill={ink.tissue} fillOpacity={0.14} stroke={ink.tissue} strokeDasharray="2 2" {...line(0.8)} />
+          <Astrocyte at={{ x: nx - 20, y: nTop + 26, scale: 0.42 }} reactive toward={0} seed={4} stroke={ink.tissue} />
+          <Astrocyte at={{ x: nx + 20, y: nTop + 78, scale: 0.42 }} reactive toward={180} seed={9} stroke={ink.tissue} />
+          <Microglia at={{ x: nx - 15, y: nTip - 20, scale: 0.42 }} state="activated" seed={3} stroke={ink.tissue} />
+          {/* the insulation (parylene) with a crack, the silicon core, the bare metal tip */}
+          <path d={smooth(outline(1.7, insEnd), false)} fill={tone.white} stroke={ink.probe} {...line(0.9)} />
+          <path d={`M${nx - half(insEnd) - 1.7} ${insEnd}L${nx + half(insEnd) + 1.7} ${insEnd}`} fill="none" stroke={ink.probe} {...line(0.9)} />
+          <path d={`${outline(0, nTip).map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('')}Z`} fill={tone.bone} stroke={ink.probe} {...line(0.8)} />
+          <path d={`M${nx + half(crackY) - 0.4} ${crackY - 4}l2.6 1.6 -1.8 1.4 2.4 1.8 -1.6 1.6`} fill="none" stroke={ink.fail} {...line(1.4)} />
+          <path d={smooth([[nx - half(insEnd + 2), insEnd + 2], [nx - half(insEnd + 8) - 0.8, insEnd + 8], [nx - half(insEnd + 13), insEnd + 13], [nx - half(insEnd + 18) - 0.7, insEnd + 18], [nx, nTip + 0.6], [nx + half(insEnd + 18) + 0.6, insEnd + 18], [nx + half(insEnd + 12), insEnd + 12], [nx + half(insEnd + 7) + 0.8, insEnd + 7], [nx + half(insEnd + 2), insEnd + 2]])} fill={tone.pale} stroke={ink.fail} {...line(1)} />
+        </g></Units>);
+        // numbered places
+        const pTop = pedestalPoint('top', ped, { height: 28 });
+        const marks = [
+          [pTop[0] + 16, pTop[1] - 2, [pTop[0] + 6.4, pTop[1]]],
+          [fl[0] - 8, surf + 16, [fl[0] + 4, surf - 1.6]],
+          [nx + 16, crackY - 14, [nx + half(crackY) + 1.6, crackY - 2]],
+          [nx - 17, nTop + 54, [nx - half(nTop + 60) - 6, nTop + 60]],
+          [nx + 15, nTip - 6, [nx + 3.4, nTip - 10]],
+        ];
+        marks.forEach(([mx, my, to], i) => {
+          out.push(<L key={`ml${i}`} plain c={tags[i][4]} sw={1} p={[[mx + (to[0] - mx) * 6.4 / Math.hypot(to[0] - mx, to[1] - my), my + (to[1] - my) * 6.4 / Math.hypot(to[0] - mx, to[1] - my)], to]} />);
+          out.push(<Num key={`mk${i}`} n={i + 1} x={mx} y={my} c={tags[i][4]} />);
+        });
+        // the list
+        tags.forEach(([, a, b, c, col], i) => {
+          const yy = listTop + i * row;
+          out.push(<Num key={`ln${i}`} n={i + 1} x={10} y={yy} c={col} />);
+          out.push(<T key={`a${i}`} x={24} y={yy + 4} a="start" c={ink.text}>{a}</T>);
+          out.push(<T key={`b${i}`} x={24} y={yy + 19} a="start" c={col}>{b}</T>);
+          if (c) out.push(<T key={`c${i}`} x={24} y={yy + 33} a="start" c={col}>{c}</T>);
         });
         return out;
       }}
     </Canvas>
-    <p className="mat-caption-note">Salmon tags are failures of the device, blue tags responses of the tissue. Shares: {barrese.arrays} Utah-type silicon arrays in {barrese.monkeys} rhesus macaques [source: Barrese et al. 2013]; the other places carry no share in what we read.</p>
+    <p className="mat-caption-note">Salmon tags are failures of the device, blue tags responses of the tissue. Shares: {barrese.arrays} Utah-type silicon arrays in {barrese.monkeys} rhesus macaques [source: <a href="#ref-barrese">Barrese et al. 2013</a>]; the other places carry no share in what we read. Not to scale: the array (4 mm square, needles about 1.5 mm long) and the pedestal are drawn larger than the layers around them, the dura and the space under it thicker, and in the enlarged needle the insulation and the sheath of cells are much thicker than they are.</p>
   </Figure>;
 }
 
 /* ------------------------------------------------- 7. the circuit with its failures */
 
 export function CircuitFigure() {
-  const label = 'The electrode as a circuit, read from the wire at the top to the tissue at the bottom. In series: the spreading resistance R s, then encapsulation in blue, '
-    + 'a resistance R en followed by R cell in parallel with C cell. Then three paths side by side to the tissue: the recording site in amber (a constant-phase element side by side with R ct, that is in parallel, both scaled by the roughening r g), '
-    + 'a crack in salmon (R sp in series with a constant-phase element scaled by the crack area S cr), and the intact insulation, a capacitance C ins.';
+  const label = 'The electrode as a circuit, drawn with circuit symbols and read from the wire at the top to the tissue at the bottom. In series: the spreading resistance R s, then encapsulation in blue, '
+    + 'a resistance R en followed by R cell in parallel with the capacitor C cell. Then three paths side by side to the tissue: the recording site in amber (a constant-phase element side by side with R ct, that is in parallel, both scaled by the roughening r g), '
+    + 'a crack in salmon (R sp in series with a constant-phase element scaled by the crack area S cr), and the intact insulation, a capacitor C ins.';
   return <Figure id="circuit">
     <Canvas label={label} max={300} height={318}>
       {E => {
-        const out = [], cx = E / 2, box = (key, x, y, text, col, w = 64) => {
-          out.push(<R key={key} x={x - w / 2} y={y} w={w} h={20} c={col} />);
-          out.push(<T key={`${key}t`} x={x} y={y + 14} c={col}>{text}</T>);
-        };
+        const out = [], cx = E / 2;
+        const sym = (key, el) => out.push(<Units key={key}>{el}</Units>);
+        const down = (x, y) => ({ x, y, rotate: 90 });
+        const name = (key, x, y, text, col, a = 'start') => out.push(<T key={key} x={x} y={y + 4} a={a} c={col}>{text}</T>);
         out.push(<T key="wire" x={cx} y={12} c={ink.text}>wire</T>);
-        out.push(<L key="w1" plain c={ink.line} p={[[cx, 16], [cx, 26]]} />);
-        box('rs', cx, 26, sub('R', 's'), ink.neutral);
-        out.push(<L key="w2" plain c={ink.line} p={[[cx, 46], [cx, 56]]} />);
-        box('ren', cx, 56, sub('R', 'en'), ink.tissue);
+        out.push(<L key="w1" plain c={ink.line} p={[[cx, 16], [cx, 22]]} />);
+        sym('rs', <Resistor at={down(cx, 22)} len={24} stroke={ink.neutral} />);
+        name('rst', cx + 9, 34, sub('R', 's'), ink.neutral);
+        out.push(<L key="w2" plain c={ink.line} p={[[cx, 46], [cx, 52]]} />);
+        sym('ren', <Resistor at={down(cx, 52)} len={24} stroke={ink.tissue} />);
+        name('rent', cx - 9 - 16, 64, sub('R', 'en'), ink.tissue);
         out.push(<L key="w3" plain c={ink.line} p={[[cx, 76], [cx, 86]]} />);
         const px = Math.min(44, E / 6);
         out.push(<L key="pa" plain c={ink.line} p={[[cx - px, 86], [cx + px, 86]]} />);
-        box('rcell', cx - px, 92, sub('R', 'cell'), ink.tissue, 56);
-        box('ccell', cx + px, 92, sub('C', 'cell'), ink.tissue, 56);
+        sym('rcell', <Resistor at={down(cx - px, 86)} len={32} stroke={ink.tissue} />);
+        name('rcellt', cx - px - 9 - 25, 102, sub('R', 'cell'), ink.tissue);
+        sym('ccell', <Capacitor at={down(cx + px, 86)} len={32} plate={14} stroke={ink.tissue} />);
+        name('ccellt', cx + px + 11, 102, sub('C', 'cell'), ink.tissue);
         out.push(<L key="pb" plain c={ink.line} p={[[cx - px, 118], [cx + px, 118]]} />);
         out.push(<L key="w4" plain c={ink.line} p={[[cx, 118], [cx, 136]]} />);
         out.push(<T key="encl" x={E - 4} y={70} a="end" c={ink.tissue}>encapsulation</T>);
         // three paths side by side: the site (a CPE in parallel with its leak), the crack (in series), the insulation
-        const sc = 58, cc = Math.max(0.6 * E, 140), ic = E - 32, xm = (sc + cc) / 2;
+        const s1 = 50, s2 = 94, sc = (s1 + s2) / 2, cc = Math.max(0.6 * E, 140), ic = E - 32, xm = (sc + cc) / 2;
         out.push(<L key="split" plain c={ink.line} p={[[sc, 136], [ic, 136]]} />);
-        // site: two boxes side by side between two short bars
         out.push(<L key="s1" plain c={ink.line} p={[[sc, 136], [sc, 146]]} />);
-        out.push(<L key="s2" plain c={ink.line} p={[[sc - 25, 146], [sc + 25, 146]]} />);
-        [sc - 25, sc + 25].forEach((x, i) => { out.push(<L key={`s3${i}`} plain c={ink.line} p={[[x, 146], [x, 156]]} />); out.push(<L key={`s4${i}`} plain c={ink.line} p={[[x, 176], [x, 186]]} />); });
-        box('cpe', sc - 25, 156, <>CPE·{sub('r', 'g')}</>, ink.probe, 44);
-        box('rct', sc + 25, 156, <>{sub('R', 'ct', '/')}{sub('r', 'g')}</>, ink.probe, 44);
-        out.push(<L key="s5" plain c={ink.line} p={[[sc - 25, 186], [sc + 25, 186]]} />);
+        out.push(<L key="s2" plain c={ink.line} p={[[s1, 146], [s2, 146]]} />);
+        sym('cpe', <CPE at={down(s1, 146)} len={40} plate={14} stroke={ink.probe} />);
+        name('cpet', s1 - 15 - 30, 166, <>CPE·{sub('r', 'g')}</>, ink.probe);
+        sym('rct', <Resistor at={down(s2, 146)} len={40} stroke={ink.probe} />);
+        name('rctt', s2 + 9, 166, <>{sub('R', 'ct', '/')}{sub('r', 'g')}</>, ink.probe);
+        out.push(<L key="s5" plain c={ink.line} p={[[s1, 186], [s2, 186]]} />);
         out.push(<L key="s6" plain c={ink.line} p={[[sc, 186], [sc, 202]]} />);
         out.push(<T key="sitel" x={sc} y={216} c={ink.probe}>site</T>);
         // crack: a spreading resistance in series with the exposed metal
-        out.push(<L key="c1" plain c={ink.line} p={[[cc, 136], [cc, 146]]} />);
-        box('rsp', cc, 146, sub('R', 'sp'), ink.fail, 52);
-        out.push(<L key="c2" plain c={ink.line} p={[[cc, 166], [cc, 176]]} />);
-        box('cpe2', cc, 176, <>CPE·{sub('S', 'cr')}</>, ink.fail, 52);
+        out.push(<L key="c1" plain c={ink.line} p={[[cc, 136], [cc, 140]]} />);
+        sym('rsp', <Resistor at={down(cc, 140)} len={28} stroke={ink.fail} />);
+        name('rspt', cc + 9, 154, sub('R', 'sp'), ink.fail);
+        sym('cpe2', <CPE at={down(cc, 168)} len={28} plate={14} stroke={ink.fail} />);
+        name('cpe2t', cc + 11, 182, <>CPE·{sub('S', 'cr')}</>, ink.fail);
         out.push(<L key="c3" plain c={ink.line} p={[[cc, 196], [cc, 202]]} />);
         out.push(<T key="crl" x={cc} y={216} c={ink.fail}>crack</T>);
         // insulation
-        out.push(<L key="i1" plain c={ink.line} p={[[ic, 136], [ic, 160]]} />);
-        box('cins', ic, 160, sub('C', 'ins'), ink.neutral, 52);
+        out.push(<L key="i1" plain c={ink.line} p={[[ic, 136], [ic, 150]]} />);
+        sym('cins', <Capacitor at={down(ic, 150)} len={30} plate={14} stroke={ink.neutral} />);
+        name('cinst', ic + 11, 165, sub('C', 'ins'), ink.neutral);
         out.push(<L key="i2" plain c={ink.line} p={[[ic, 180], [ic, 202]]} />);
         out.push(<T key="insl" x={ic} y={216} c={ink.neutral}>insulation</T>);
         out.push(<L key="bot" plain c={ink.line} p={[[sc, 202], [ic, 202]]} />);

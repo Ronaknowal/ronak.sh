@@ -789,3 +789,25 @@ P's sector, P's vector sum still loses: 25.1° vs 10.6°); the solution says so.
 `src/learn/data/population-coding-model.js`; results `src/learn/data/population-coding-results.js`;
 programs `public/learn-code/population-coding/`; checks `check_claims.py` (47 checks; `--break` fails),
 `check_practice.py` (+ stdout), `check_page.mjs`; manifest line added for the topic.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| The reaching experiment: monkey's arm, handle, eight targets, brain, motor cortex, central sulcus, electrode | thing itself; system in context | ExperimentFigure (redraw F; kit Arm, BrainLateral, Microwire) | checked: brain faces left, motor strip in front of the central sulcus, wire enters it; the caption says the brain follows a human's outline. Kept |
+| The recorded cell under the wire (cortical layers, layer-V pyramidal cell, the wire's tip, a farther cell) and the voltage at the tip | zoom (brain → cortex → cell); process (spikes → count in a window); timeline | none: "single cells" only in words | **CellZoomFigure** (section 1): cortex slab with layers I–VI (CortexSlab), a layer-V Pyramidal cell beside the Microwire tip, a farther cell, and the tip voltage with the 0.25 s window and the counted spikes |
+| Spike raster per direction, window | timeline | ExperimentFigure lower half | kept |
+| Tuning curve from trials | data | TuningFromTrialsFigure | kept |
+| Ring of light meters on a pole, lantern (stand-in) | thing itself (top view); comparison | RingFigure, HillFigure | kept (the stand-in's top view is what the readouts use) |
+| Readouts: brightest, vector sum, likelihood, fitted line | process (one trial through each) | ReadoutsFigure, ReadoutLab | kept |
+| Coverage, bias, Fisher information, gaps, width, noise causes, limit, shuffle | data plots and mechanism sketches | Coverage/Bias/Flank/InfoCurve/Gaps/Width/NoiseCauses/Limit/Shuffle figures, two labs | kept |
+| Mouse V1 imaging study (Kafashan) | — | words | quoted study; no apparatus drawn (no claim depends on the rig) |
+
+## Sources re-read by the ladder (full pass, 29–30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| Georgopoulos et al. 1982, J Neurosci 2:1527 | Claude in Chrome, PMC6564361 (abstract as text; body scanned, not read) | 29 Dec 2026 | ADDS: 606 examined, 323 active, 241 (74.6%) tuned, ~75% of these cosine. Printed in section 1 with its consequence (a quarter untuned, a quarter non-cosine); "prints none of its counts" note removed. |
+| Kafashan et al. 2021, Nat Commun 12:473 | nature.com 503; PMC7817840 in Chrome; Fig. 4 looked at | 29 Dec 2026 | CONFIRMS the qualitative claims; 273–386 neurons per session, 16 sessions, 4 mice. 4651 rad⁻² and ~48,000 are not in its text; Fig. 4c reads ~60 rad⁻² by eye, all pairs ~10–1,000 rad⁻². The page now cites the published paper for the conclusion and attributes 4651 and 48,000 to the 2020 preprint only, beside the published reading. Supplement not opened (download only). |
+| Moreno-Bote et al. 2014, Nat Neurosci 17:1410 | Claude in Chrome, PMC4486057 (text; equations are images) | 29 Dec 2026 | CONFIRMS: differential correlations, the only ones that saturate information, at 1/ε. Cited directly now instead of "as quoted by Kafashan". |
+| Salinas & Abbott 1994 | not attempted | — | named only; nothing rests on it. |

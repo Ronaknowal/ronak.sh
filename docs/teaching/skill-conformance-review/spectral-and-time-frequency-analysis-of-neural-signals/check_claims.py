@@ -140,5 +140,26 @@ if len(sys.argv) > 1:
     for bad in ("undefined", "NaN", "Infinity", "[object"):
         ok(bad not in text, "no “%s” in the page text" % bad)
 
+# ---------------------------------------------------------------- 6. full pass (Dec 2026): sources at their claims, new drawings
+PAGE = os.path.join(ROOT, "src", "learn", "data", "topics", "spectral.jsx")
+FIGB = os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "spectral-reading-flow", "SpxFiguresB.jsx")
+src = open(PAGE, encoding="utf-8").read()
+figb = open(FIGB, encoding="utf-8").read()
+refs = src.split('<H2>{"Technical references"}</H2>')[1].split("</section>")[0]
+ok("[source]" not in src, "no bare [source] tag is left on the page")
+sids = set(re.findall(r'<Src id="([a-z0-9]+)"', src)); rids = set(re.findall(r'<li id="ref-([a-z0-9]+)"', src))
+ok(bool(sids) and sids <= rids, "every named source links to an entry of the technical references (%d sources; missing %s)" % (len(sids), sorted(sids - rids)))
+ok("PMC8106550" in refs and "Abstract only" not in refs, "Donoghue et al. read in full and no longer listed as abstract only")
+ok(all("href=" in li for li in re.findall(r'<li id="ref-[^"]+">.*?</li>', src, re.S)), "every anchored reference entry has a link to read it")
+ok(all(n in refs for n in ("Not read (not in PMC; subscription only): Cohen", "Not read (Europe PMC served an error): Prerau", "Not read (the page only redirected): the FieldTrip tutorial")), "still-unread sources keep a short note in the technical references")
+# the four ambiguous changes: recompute the 8-12 Hz change of each drawn spectrum (same formula as the drawing)
+def amb(f, chi=2.0, off=0.0, h=0.5, fc=10.0, sd=1.2):
+    return (f / 20.0) ** (-chi) * 10 ** (off / 10) * 10 ** (h * np.exp(-((f - fc) ** 2) / (2 * sd * sd)))
+fs = 8 + 4 * np.arange(401) / 400
+cases = {"peak lower": dict(h=0.3), "peak moved": dict(fc=11.8), "all lower": dict(off=-1.5), "line flatter": dict(chi=1.5)}
+chg = {k: 10 * np.log10(amb(fs, **v).mean() / amb(fs).mean()) for k, v in cases.items()}
+ok(all(v < -0.5 for v in chg.values()), "every drawn change lowers 8-12 Hz power by more than 0.5 dB: %s" % ", ".join("%s %.2f" % kv for kv in chg.items()))
+ok(all(t in figb for t in ("['peak lower', { h: 0.3 }]", "['peak moved', { fc: 11.8 }]", "['all lower', { off: -1.5 }]", "['line flatter', { chi: 1.5 }]")), "the drawing uses the four settings recomputed here")
+ok("<AmbiguityFigure />" in src and "<FieldSpreadFigure />" in src, "new drawings stand where the text walks through them")
 print("%d failures" % len(FAIL))
 sys.exit(1 if FAIL else 0)

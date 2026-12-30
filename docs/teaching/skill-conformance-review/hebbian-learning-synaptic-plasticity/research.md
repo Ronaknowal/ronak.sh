@@ -496,3 +496,52 @@ rerun reproduces results.json exactly.]
 - Practice numbers were changed from section 10 of this design before writing, so that no lab state or body
   number gives an answer away (window with τ₊ 16 / τ₋ 32 ms and lags +7 / −11 ms; three equal sections; echo at
   30 ms with τ₋ 35 ms and 25 ms bins; a nod at 4 s; a chip with τ₋ = 10 ms and A₋ = 1.5 A₊).
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, structure, process, setup and relationship the page names, the kinds of view each
+needs (thing itself, cut-away, zoom levels, process, system in context, flow, timeline, scale,
+comparison, map of relations, data plot), the drawing that shows it now, and what was added.
+**[maths]** / **[data]** mark rows that are mathematics or plots; they do not replace a thing.
+
+| Named thing | Views it needs | Drawing now | Added in this pass |
+|---|---|---|---|
+| the choir (analogy world) | analogy scene | ChoirFigure | kept |
+| the receiving cell, its inputs and synapses (the rate-model unit; "what a synapse can see") | the model (kept: locality is the point); thing itself; zoom (cell → one synapse); comparison model vs real | SynapseFigure (circle unit) only | **SpineFigure** (section 2, right after the model): a Pyramidal cell with spines, five input axons ending in boutons on its dendrite, synapse 3 circled and zoomed to a Synapse (bouton, cleft, spine head, receptors); labels x₃ arrives, w₃: receptors, y: dendrite's V, on a spine, y: its spikes, receiving cell. Kit: Pyramidal, Synapse |
+| one Hebbian update traced | process [maths] | UpdateFigure | kept |
+| the runaway loop | process; map of relations | LoopFigure | kept |
+| the input cloud, loud vs together | [data] | CloudFigure | kept |
+| growth of the weights | [data] | NormFigure | kept |
+| four brakes in the weight plane | comparison [maths] | BrakesFigure, BrakesLab | kept |
+| Oja's update on the circle | [maths] | OjaFigure | kept |
+| graded vs sharpened weights | comparison [data] | GradedFigure | kept |
+| the counted rule vs the local rule | comparison; flow | CountedFigure | kept |
+| angle to PC1 by bars | [data] | AngleFigure | kept |
+| songs, BCM curve, selectivity | [maths]/[data] | SongsFigure, BcmFigure, SelectivityFigure | kept |
+| a spike pair and the window | timeline [maths] | WindowLab | kept |
+| pre and post traces | timeline | TracesFigure | kept |
+| the spiking singer's wiring (leaders, echoes, alone) | map of relations; flow | WiringFigure | kept |
+| section/rate/echo results, correlograms | [data] | SectionHistFigure, RateFigure, CorrelogramFigure, EchoHistFigure, EchoLab | kept |
+| leaders and echoes on a time line | timeline | TimelineFigure | kept |
+| the late nod and the eligibility trace | timeline | NodLab, NodPlotFigure | kept |
+| a pairing experiment (slice, two cells, pipettes, stimulating electrode; rate, timing, depolarisation, inputs together) | system in context; thing itself (set-up) | ProtocolFigure only (boxes of words) | **PairingFigure** (section 12, before ProtocolFigure): a CortexSlab with two layer-5 Pyramidal cells, a patch Micropipette sealed on each (pipette 1 makes the sending cell spike: rate, timing; pipette 2 records and holds voltage: depolarisation), and a Microwire stimulating electrode in layer 2/3 (inputs together). Kit: CortexSlab, Pyramidal, Micropipette, Microwire |
+| what the experiment sets vs what the rule reads | map of relations | ProtocolFigure | kept, now after the set-up it maps |
+| two window shapes (Hebbian, anti-Hebbian) | comparison (schematic) | WindowShapesFigure | kept; text adds Feldman's cerebellar case in words |
+| a mormyrid electric fish; cortical cultures; a learning chip (practice 7) | — | not drawn | named in passing in one sentence each, no mechanism of theirs is explained; not drawn |
+
+Text revised: section 2 now locates the model's dashed box on the real cell (one contact where x₃,
+w₃ and the dendrite's voltage meet) and adds that one input is several contacts (Markram et al.
+1997); section 12 walks through the set-up by its labels before the relation map, and the
+paragraph after the map now cites Feldman 2012's full text instead of its abstract.
+
+### Source log, full pass (30 Dec 2026)
+| source | route | what was read | used for |
+|---|---|---|---|
+| Feldman 2012, *Neuron* 75:556 (PMC3431193) | Claude in Chrome, PMC full text, 29 Dec 2026 (unread-sources pass) | the multi-factor section: rate, cooperativity, postsynaptic voltage; timing dependence restricted to some dendritic locations; anti-Hebbian LTD in distal L2/3 and L5 dendrites with low cooperativity becomes Hebbian STDP when depolarised; cerebellar parallel-fibre LTD peaking at 80–150 ms pre-before-post | CONFIRMS the quote (now cited without "abstract"); ADDS two sentences in section 12 and the opening's timing claim |
+| Bliss & Lømo 1973, *J Physiol* 232:331 (PMC1350458) | Claude in Chrome, PMC abstract and methods page, 29 Dec 2026 | potentiation in anaesthetised rabbits after brief trains | opening: names the first report (no numbers repeated: the Plasticity lesson owns them) |
+| Markram, Lübke, Frotscher, Roth & Sakmann 1997, *J Physiol* 500:409 (PMC1159394) | Claude in Chrome, PMC abstract and scanned methods page, 29 Dec 2026 | paired recordings of L5 thick-tufted pyramidal cells, rats P14–16, 32–34 °C; 4–8 contacts per connection (mean 5.5, n = 19), basal 63 %, apical oblique 27 % | ADDS in section 2 (one input = several contacts) and section 12 (the paired recording drawn) |
+| Oja 1982, *J Math Biol* 15:267 | Springer, HTTP 503 on every retry (last 29 Dec 2026); no open copy found | — | still UNAVAILABLE: named in Technical references with the reason and what it would have checked; the rule stays sourced to Neuronal Dynamics eq. 19.7 |
+
+The old "Not read (subscription)" wording for Oja is replaced by the actual reason (server
+unavailable). Every source mark now names its source and links to its reference (21 marks; one bare
+"[source]" in the marking legend replaced by the convention "[source: …]").

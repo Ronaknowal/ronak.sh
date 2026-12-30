@@ -1,0 +1,61 @@
+Full pass (30 Dec 2026), final build dist-fp5 on port 7828.
+=== 390-32
+390-32 root 32px
+programs still loading: 0
+opening state []
+ninfo-table-lab: drawing 505 px; drawing bottom to last control 204 px; drawing top to end of controls 709 px; drawing top to end of result 1151 px; window 844 px
+ninfo-speller-lab: drawing 576 px; drawing bottom to last control 233 px; drawing top to end of controls 809 px; drawing top to end of result 1145 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+tries button by keyboard pressed: true
+table-open | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 1.881; the relabelled subtraction averaged 0.262. []
+table-w9-v7-t0 | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 1.881; the relabelled subtraction averaged 0.262. []
+table-w9-v7-t6 | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 0.877 and the extrapolation 0.863 (SD 0.014); the relabelled subtraction averaged 0.857. []
+table-w9-v8-t0 | Exact value 0.762 bits. Over the 500 repeats the plug-in averaged 1.284; the relabelled subtraction averaged 0.425. []
+table-w9-v8-t6 | Exact value 0.762 bits. Over the 500 repeats the plug-in averaged 0.769 and the extrapolation 0.762 (SD 0.012); the relabelled subtraction averaged 0.762. []
+table-w10-v7-t0 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 1.180; the relabelled subtraction averaged 0.005. []
+table-w10-v7-t6 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.016 and the extrapolation 0.001 (SD 0.005); the relabelled subtraction averaged 0.000. []
+table-w10-v8-t0 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.719; the relabelled subtraction averaged 0.001. []
+table-w10-v8-t6 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.007 and the extrapolation 0.000 (SD 0.003); the relabelled subtraction averaged 0.000. []
+speller-open | At 4 repetitions the accuracy is 0.815; the formula gives 28.5 bits per minute and a person could type 26.4 (simulated: 26.3). []
+speller-e9-k11-r0 | At 1 repetition the accuracy is 0.329; the formula gives 13.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e9-k11-r8 | At 15 repetitions the accuracy is 0.999; the formula gives 14.4 bits per minute and a person could type 14.2 (simulated: 14.2). []
+speller-e9-k12-r0 | At 1 repetition the accuracy is 0.329; the formula gives 13.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e9-k12-r8 | At 15 repetitions the accuracy is 0.999; the formula gives 14.4 bits per minute and a person could type 14.2 (simulated: 14.2). []
+speller-e10-k11-r0 | At 1 repetition the accuracy is 0.217; the formula gives 6.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e10-k11-r8 | At 15 repetitions the accuracy is 0.888; the formula gives 11.3 bits per minute and a person could type 11.1 (simulated: 11.1). []
+speller-e10-k12-r0 | At 1 repetition the accuracy is 0.217; the formula gives 6.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e10-k12-r8 | At 15 repetitions the accuracy is 0.888; the formula gives 11.3 bits per minute and a person could type 9.5 (not simulated for this setting). []
+lab states tried 66 new faults in them 0
+ninfo-table-lab: drawing 505 px; drawing bottom to last control 204 px; drawing top to end of controls 709 px; drawing top to end of result 1151 px; window 844 px
+ninfo-speller-lab: drawing 576 px; drawing bottom to last control 233 px; drawing top to end of controls 809 px; drawing top to end of result 1198 px; window 844 px
+errors []
+=== 1280-16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+ninfo-table-lab: drawing 492 px; drawing bottom to last control 154 px; drawing top to end of controls 646 px; drawing top to end of result 708 px; window 844 px
+ninfo-speller-lab: drawing 562 px; drawing bottom to last control 154 px; drawing top to end of controls 716 px; drawing top to end of result 777 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+tries button by keyboard pressed: true
+table-open | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 1.881; the relabelled subtraction averaged 0.262. []
+table-w9-v7-t0 | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 1.881; the relabelled subtraction averaged 0.262. []
+table-w9-v7-t6 | Exact value 0.863 bits. Over the 500 repeats the plug-in averaged 0.877 and the extrapolation 0.863 (SD 0.014); the relabelled subtraction averaged 0.857. []
+table-w9-v8-t0 | Exact value 0.762 bits. Over the 500 repeats the plug-in averaged 1.284; the relabelled subtraction averaged 0.425. []
+table-w9-v8-t6 | Exact value 0.762 bits. Over the 500 repeats the plug-in averaged 0.769 and the extrapolation 0.762 (SD 0.012); the relabelled subtraction averaged 0.762. []
+table-w10-v7-t0 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 1.180; the relabelled subtraction averaged 0.005. []
+table-w10-v7-t6 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.016 and the extrapolation 0.001 (SD 0.005); the relabelled subtraction averaged 0.000. []
+table-w10-v8-t0 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.719; the relabelled subtraction averaged 0.001. []
+table-w10-v8-t6 | Exact value 0.000 bits. Over the 500 repeats the plug-in averaged 0.007 and the extrapolation 0.000 (SD 0.003); the relabelled subtraction averaged 0.000. []
+speller-open | At 4 repetitions the accuracy is 0.815; the formula gives 28.5 bits per minute and a person could type 26.4 (simulated: 26.3). []
+speller-e9-k11-r0 | At 1 repetition the accuracy is 0.329; the formula gives 13.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e9-k11-r8 | At 15 repetitions the accuracy is 0.999; the formula gives 14.4 bits per minute and a person could type 14.2 (simulated: 14.2). []
+speller-e9-k12-r0 | At 1 repetition the accuracy is 0.329; the formula gives 13.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e9-k12-r8 | At 15 repetitions the accuracy is 0.999; the formula gives 14.4 bits per minute and a person could type 14.2 (simulated: 14.2). []
+speller-e10-k11-r0 | At 1 repetition the accuracy is 0.217; the formula gives 6.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e10-k11-r8 | At 15 repetitions the accuracy is 0.888; the formula gives 11.3 bits per minute and a person could type 11.1 (simulated: 11.1). []
+speller-e10-k12-r0 | At 1 repetition the accuracy is 0.217; the formula gives 6.2 bits per minute and a person could type 0.0 (not simulated for this setting). []
+speller-e10-k12-r8 | At 15 repetitions the accuracy is 0.888; the formula gives 11.3 bits per minute and a person could type 9.5 (not simulated for this setting). []
+lab states tried 66 new faults in them 0
+ninfo-table-lab: drawing 492 px; drawing bottom to last control 154 px; drawing top to end of controls 646 px; drawing top to end of result 708 px; window 844 px
+ninfo-speller-lab: drawing 562 px; drawing bottom to last control 154 px; drawing top to end of controls 716 px; drawing top to end of result 777 px; window 844 px
+errors []

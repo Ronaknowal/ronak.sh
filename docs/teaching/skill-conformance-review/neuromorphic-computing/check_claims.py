@@ -122,5 +122,12 @@ on_page("largest weight qualified", "largest weight as searched")
 on_page("3-bit rate qualified", "fine-tuning's 3-bit rate as searched")
 check("the shipped practice program's output equals the page's source",
       open(os.path.join(PUB, "neuromorph", "practice_spread.stdout.txt"), encoding="utf-8").read().strip().endswith("50 of 50"))
+# 6. full pass (Dec 2026): numbers added with the new drawings
+check("synapse memory: 65,536 synapses x 4 bits = 262,144 bits = 32 KiB", 65536 * 4 == 262144 and 262144 // 8 == 32 * 1024)
+on_page("synapse memory size printed", "65,536 synapses of 4 bits are 262,144 bits, 32 KiB")
+nmfig = open(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "neuromorph-reading-flow", "NmFigures.jsx"), encoding="utf-8").read()
+page_src = open(os.path.join(ROOT, "src", "learn", "data", "topics", "neuromorph.jsx"), encoding="utf-8").read()
+check("ODIN's 0.086 mm² in the caption matches the paper's title in the references", "0.086 mm²" in nmfig and "A 0.086-mm² 12.7-pJ/SOP 64k-synapse 256-neuron" in page_src)
+check("no Loihi core count is stated (Davies 2018 unread)", "Loihi" in page_src and not __import__("re").search(r"Loihi[^.]{0,60}\b\d+\s*cores", page_src))
 print("failures:", fails)
 sys.exit(1 if fails else 0)

@@ -1,4 +1,8 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, fixed } from './PdShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, fixed, Units } from './PdShared.jsx';
+import { Hand, Pyramidal, smooth, tube, UtahArray, utahPoint } from '../anatomy/index.js';
+import { Macaque, macaquePoint } from '../anatomy/Primates.jsx';
+import { useId } from 'react';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
 import { FREE_SHRINK, FREE_TURN, WALK_SHRINK, flowStep, stream, turnStep } from '../../../data/neuro-popdyn-model.js';
 
 /* Drawings for Neural Population Dynamics & Latent-State Models.
@@ -7,20 +11,32 @@ import { FREE_SHRINK, FREE_TURN, WALK_SHRINK, flowStep, stream, turnStep } from 
  * that misleads. Truth is a ring, estimates filled marks. Every label has room of its own; no line
  * is drawn through a label. Illustrative drawings (D8, D9) use a fixed seeded stream and say so. */
 
+const TAU = 2 * Math.PI;
+
 /* --------------------------------------------- D1. from tissue to a moving point */
 
 export function TissueFigure() {
+  const clip = useId().replace(/:/g, '');
   return <Figure id="pd-tissue">
-    <Canvas label="Schematic, not to scale. An array among neurons in motor cortex; each site's events counted in 50 ms bins give one row per bin; the same rows drawn as points in a plane of two latent coordinates, joined in time order, with one arrow per bin." height={258} max={330}>
+    <Canvas label="Schematic, not to scale. A Utah array, a square bed of silicon needles, pressed into a slab of motor cortex with its needle tips among pyramidal neurons; each site's events counted in 50 ms bins give one row per bin; the same rows drawn as points in a plane of two latent coordinates, joined in time order, with one arrow per bin." height={258} max={330}>
       {E => {
-        const out = [], w1 = Math.min(104, E * 0.36);
+        const out = [], w1 = Math.min(110, E * 0.4);
         out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>1. array in cortex</T>);
-        out.push(<R key="arr" x={10} y={22} w={w1 - 20} h={8} c={ink.rule} fill={ink.fill} r={1} />);
-        [0, 1, 2, 3, 4].forEach(i => out.push(<L key={`p${i}`} plain c={ink.rule} sw={1.3} p={[[18 + i * (w1 - 36) / 4, 30], [18 + i * (w1 - 36) / 4, 52]]} />));
-        [[16, 66], [44, 60], [w1 - 24, 70], [30, 86], [w1 - 14, 92]].forEach(([x, y], i) => {
-          out.push(<L key={`n${i}`} plain close c={ink.neutral} fill={ink.fill} sw={1.3} p={[[x - 6, y + 5], [x + 6, y + 5], [x, y - 7]]} />);
-        });
-        out.push(<T key="nl" x={w1 / 2} y={114} c={ink.muted}>neurons</T>);
+        // needles 15 units long at scale us: the front row's tips reach about half the slab's depth (layers III–IV)
+        const pia = 44, us = 1.4, depth = 44, sc = 0.32, ua = { x: w1 / 2 - 6, y: pia - 20 * 0.34 * us, scale: us };
+        const cells = [[19, 18], [w1 * 0.36, 23], [w1 * 0.58, 17], [w1 - 19, 22]].map(([x, d]) => [x, pia + d]);
+        // the needles show only inside the tissue or behind the base, never above the brain's surface:
+        // the array is clipped to the slab and to the outline of its own base
+        const corner = n => utahPoint(n, ua), lift = ([x, y]) => [x, y - 2 * us];
+        const base = [corner('frontLeft'), corner('frontRight'), corner('backRight'), lift(corner('backRight')), lift(corner('backLeft')), lift(corner('frontLeft'))];
+        const f2 = v => v.toFixed(2), keep = `M2 ${f2(pia)}H${f2(w1 - 2)}V${f2(pia + depth)}H2Z M${base.map(p => p.map(f2).join(' ')).join('L')}Z`;
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 2, y: pia }} width={w1 - 4} depth={depth} white={0} boundaries={false} texture={0.5} vessels={false} />
+          <clipPath id={clip}><path d={keep} /></clipPath>
+          <g clipPath={`url(#${clip})`}><UtahArray at={ua} bundle={false} /></g>
+          {cells.map(([x, y], i) => <Pyramidal key={i} at={{ x, y, scale: sc }} apical={(y - pia - 2) / sc - 26} length={10} collaterals={false} />)}
+        </Units>);
+        out.push(<T key="nl" x={w1 / 2} y={pia + depth + 14} c={ink.muted}>neurons</T>);
         // counts matrix
         const x0 = w1 + 16, x1 = E - 6, cols = 5, rows = 6, cw = (x1 - x0) / cols, top = 32, ch = 12;
         out.push(<T key="mh" x={x1} y={25} a="end" c={ink.muted}>2. counts: bin × neuron</T>);
@@ -88,42 +104,76 @@ export function ThreeAnswersFigure() {
   </Figure>;
 }
 
+/* A rocking chair from the side, facing right: two curved runners (rockers) under four turned legs, a seat,
+ * arms on posts, and a back of two stiles, a curved top rail and four spindles.  Frame (in drawing units):
+ * where the runner touches the floor is (0, 0) when the chair sits level; the runner is an arc of radius
+ * RUNNER_R, so rocking by `roll` radians (positive: the top swings back, to the left) rolls the chair along
+ * the floor without slipping.  Drawn in `c`, the colour of the chair's identity on this page. */
+const RUNNER_R = 120;
+const CHAIR_PARTS = (() => {
+  const runner = Array.from({ length: 21 }, (_, k) => { const a = -0.36 + 0.68 * k / 20; return [RUNNER_R * Math.sin(a), -RUNNER_R * (1 - Math.cos(a))]; });
+  const ry = x => -RUNNER_R * (1 - Math.cos(Math.asin(x / RUNNER_R)));
+  return {
+    runner, legs: [[[-26, ry(-26) - 1], [-24, -38]], [[24, ry(24) - 1], [21, -40]]],
+    seat: [[-30, -38], [24, -42], [25, -46.5], [-30, -42.5]],
+    stiles: [[[-28, -42], [-36, -78], [-44, -112]], [[-23, -42.5], [-31, -78], [-39, -111]]],
+    topRail: [[-47, -110], [-41, -114.5], [-34, -112.5]],
+    spindles: [0.25, 0.45, 0.65].map(t => [[-27 + 4 * t, -43], [-43 + 7 * t, -109]]),
+    arm: [[-35, -70], [-10, -68], [17, -66], [26, -63]], post: [[21, -45], [22, -64]],
+  };
+})();
+export function chairPoint(name, { x, y, roll = 0, scale = 1 }) {
+  const local = { backTop: [-41, -113], seatBack: [-28, -42], seat: [0, -44], armFront: [24, -64], runnerFront: [CHAIR_PARTS.runner[20][0], CHAIR_PARTS.runner[20][1]] }[name];
+  const ca = Math.cos(-roll), sa = Math.sin(-roll), cx = 0, cy = -RUNNER_R;
+  const dx = local[0] - cx, dy = local[1] - cy;
+  return [x + scale * (cx + dx * ca - dy * sa - RUNNER_R * roll), y + scale * (cy + dx * sa + dy * ca)];
+}
+function RockingChair({ x, y, roll = 0, scale = 1, c }) {
+  const P = CHAIR_PARTS, w = { strokeWidth: 1.2, vectorEffect: 'non-scaling-stroke', strokeLinejoin: 'round' };
+  // roll about the centre of the runner's arc, then move along the floor by the arc length rolled
+  const tf = `translate(${(x - scale * RUNNER_R * roll).toFixed(2)} ${y.toFixed(2)}) scale(${scale}) rotate(${(-roll * 180 / Math.PI).toFixed(2)} 0 ${-RUNNER_R})`;
+  return <g transform={tf}>
+    <path d={tube(P.runner, [1.6, 2.4, 2.4, 1.6], [1.6, 2.4, 2.4, 1.6], { capStart: true })} fill={ink.fill} stroke={c} {...w} />
+    {P.legs.map((l, i) => <path key={i} d={tube(l, [1.7, 1.4], [1.7, 1.4], { capStart: true })} fill={ink.fill} stroke={c} {...w} />)}
+    {P.spindles.map((l, i) => <path key={`s${i}`} d={tube(l, [0.8, 0.7], [0.8, 0.7], { capStart: true })} fill={ink.fill} stroke={c} {...w} />)}
+    {P.stiles.map((l, i) => <path key={`st${i}`} d={tube(l, [1.7, 1.5, 1.3], [1.7, 1.5, 1.3], { capStart: true })} fill={ink.fill} stroke={c} {...w} />)}
+    <path d={tube(P.topRail, [2.6, 3, 2.4], [2.6, 3, 2.4], { capStart: true })} fill={ink.fill} stroke={c} {...w} />
+    <path d={smooth(P.seat, true)} fill={ink.fill} stroke={c} {...w} />
+    <path d={tube(P.post, [1.2, 1.1], [1.2, 1.1], { capStart: true })} fill={ink.fill} stroke={c} {...w} />
+    <path d={tube(P.arm, [1.6, 1.5, 1.5, 1.8], [1.6, 1.5, 1.5, 1.8], { capStart: true })} fill={ink.fill} stroke={c} {...w} />
+  </g>;
+}
+
 /* --------------------------------------------- D3. the rocking chair on the creaking porch */
 
 export function ChairFigure() {
   return <Figure id="pd-chair">
-    <Canvas label="Side view, schematic. A rocking chair stands on a row of numbered floorboards; its tilt is the angle of the back from upright and its rocking speed an arrow along the runners. Under board 23 a counter logs creaks as ticks in 50 ms bins. A push arrives at 0.5 s; small salmon arrows are the sitter's nudges." height={228} max={330}>
+    <Canvas label="Side view, schematic. A rocking chair, with curved runners, a seat, arms and a spindled back, stands on a row of floorboards; its tilt is the angle of the back from upright and its rocking speed an arrow along the runners. Under board 23 a small contact sensor logs creaks as ticks in 50 ms bins. A push arrives at 0.5 s; small salmon arrows are the sitter's nudges." height={228} max={330}>
       {E => {
         const out = [], cx = E * 0.42, floor = 136;
         // floorboards
         const nb = 12, bw = (E - 12) / nb;
         for (let i = 0; i < nb; i += 1) out.push(<R key={`b${i}`} x={6 + i * bw} y={floor} w={bw - 1.5} h={9} c={ink.rule} fill={ink.fill} r={0.5} sw={1} />);
         out.push(<T key="bl" x={6} y={floor + 22} a="start" c={ink.muted}>40 boards (12 drawn)</T>);
-        // runner arc
-        // the rocker: a short arc under the two legs, touching the floor at its middle
-        const rk = 120, rockY = x => floor - 2 - rk * (1 - Math.cos(Math.asin((x - cx) / rk)));
-        const arc = []; for (let k = -10; k <= 10; k += 1) { const a = k * 0.045; arc.push([cx + rk * Math.sin(a), floor - 2 - rk * (1 - Math.cos(a))]); }
-        out.push(<L key="run" plain c={ink.free} sw={2.4} p={arc} />);
-        // chair: seat, back tilted, legs
-        const tilt = 0.28, seatY = floor - 46;
-        out.push(<L key="leg1" plain c={ink.free} sw={2} p={[[cx - 34, rockY(cx - 34)], [cx - 26, seatY]]} />);
-        out.push(<L key="leg2" plain c={ink.free} sw={2} p={[[cx + 30, rockY(cx + 30)], [cx + 24, seatY]]} />);
-        out.push(<L key="seat" plain c={ink.free} sw={2.4} p={[[cx - 30, seatY], [cx + 28, seatY - 4]]} />);
-        const bx = cx - 30, by = seatY, bl = 62;
-        out.push(<L key="back" plain c={ink.free} sw={2.4} p={[[bx, by], [bx - bl * Math.sin(tilt), by - bl * Math.cos(tilt)]]} />);
-        out.push(<L key="up" plain c={ink.axis} sw={1} dash="3 3" p={[[bx, by], [bx, by - bl - 4]]} />);
-        out.push(<T key="tl" x={bx + 6} y={by - 38} a="start" c={ink.free}>tilt</T>);
-        out.push(<L key="spd" c={ink.free} sw={1.6} p={[[cx + 18, floor - 18], [cx + 52, floor - 22]]} />);
-        out.push(<T key="sl" x={cx + 56} y={floor - 8} a="start" c={ink.free}>rocking speed</T>);
+        // the chair, rocked back a little; its back leans from upright by the tilt (the hidden angle)
+        const roll = 0.1, cs = 0.72, at = { x: cx, y: floor - 1, roll, scale: cs };
+        out.push(<Units key="chair"><RockingChair x={cx} y={floor - 1} roll={roll} scale={cs} c={ink.free} /></Units>);
+        const [bx, by] = chairPoint('seatBack', at), [tbx, tby] = chairPoint('backTop', at), seatY = chairPoint('seat', at)[1];
+        out.push(<L key="up" plain c={ink.axis} sw={1} dash="3 3" p={[[bx, by], [bx, tby - 4]]} />);
+        out.push(<T key="tl" x={bx + 7} y={by - 46} a="start" c={ink.free}>tilt</T>);
+        const rf = chairPoint('runnerFront', at);
+        out.push(<L key="spd" c={ink.free} sw={1.6} p={[[rf[0] - 4, floor - 10], [rf[0] + 26, floor - 16]]} />);
+        out.push(<T key="sl" x={rf[0] + 28} y={floor - 4} a="start" c={ink.free}>rocking speed</T>);
         // push and nudges
-        out.push(<L key="push" c={ink.input} sw={2} p={[[bx - 50, by - 40], [bx - 13, by - 33]]} />);
-        out.push(<T key="pl" x={4} y={by - 46} a="start" c={ink.input}>push</T>);
+        out.push(<L key="push" c={ink.input} sw={2} p={[[tbx - 44, tby + 14], [tbx - 6, tby + 18]]} />);
+        out.push(<T key="pl" x={4} y={tby + 8} a="start" c={ink.input}>push</T>);
         [[cx - 6, seatY - 16], [cx + 10, seatY - 20]].forEach(([x, y], i) => out.push(<L key={`nu${i}`} c={ink.warn} sw={1.2} head={3} p={[[x, y], [x + (i ? 6 : -6), y - 7]]} />));
         out.push(<T key="nl" x={cx + 20} y={seatY - 26} a="start" c={ink.warn}>nudges</T>);
         out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>hidden: tilt and speed</T>);
-        // counter under one board
+        // counter under one board: a contact sensor stuck under the plank, its cable to the logger
         const ci = 7, cxb = 6 + ci * bw + bw / 2;
-        out.push(<L key="cline" plain c={ink.neutral} sw={1} p={[[cxb, floor + 9], [cxb, floor + 30]]} />);
+        out.push(<R key="puck" x={cxb - 5} y={floor + 9} w={10} h={4} c={ink.neutral} fill={ink.fill} r={1.5} sw={1} />);
+        out.push(<L key="cline" plain c={ink.neutral} sw={1} p={[[cxb, floor + 13], [cxb, floor + 30]]} />);
         out.push(<T key="cn" x={cxb} y={floor + 42} c={ink.neutral}>board 23: creaks</T>);
         const t0 = 8, t1 = E - 8, ty = floor + 70, ticks = [0.05, 0.11, 0.14, 0.31, 0.36, 0.52, 0.58, 0.6, 0.79, 0.92];
         out.push(<L key="tax" plain c={ink.axis} sw={1} p={[[t0, ty], [t1, ty]]} />);
@@ -244,29 +294,26 @@ export function ScoresFigure() {
 
 /* --------------------------------------------- D7. free vs walked */
 
-function ChairSketch({ x, y, hand, c }) {
-  const out = [];
-  out.push(<L key="r" plain c={c} sw={2} p={[[x - 30, y + 2], [x - 10, y + 6], [x + 10, y + 6], [x + 30, y + 2]]} />);
-  out.push(<L key="s" plain c={c} sw={2} p={[[x - 22, y - 26], [x + 20, y - 28]]} />);
-  out.push(<L key="l1" plain c={c} sw={1.8} p={[[x - 22, y - 26], [x - 20, y + 5]]} />);
-  out.push(<L key="l2" plain c={c} sw={1.8} p={[[x + 20, y - 28], [x + 18, y + 5]]} />);
-  out.push(<L key="b" plain c={c} sw={2} p={[[x - 22, y - 26], [x - 34, y - 70]]} />);
-  if (hand) {
-    out.push(<C key="h" x={x - 44} y={y - 64} r={5} c={ink.input} fill={ink.fill} />);
-    out.push(<L key="arm" plain c={ink.input} sw={2.2} p={[[x - 48, y - 62], [x - 74, y - 50]]} />);
-  }
-  return out;
-}
-
 export function FreeWalkedFigure({ path }) {
   return <Figure id="pd-free-walked">
-    <Canvas label="Left: the free chair after one push, coasting with no hand. Right: a chair whose runners stick, walked by a carer's hand on its back. Below: their average paths in the plane of the averages, drawn on top of each other: identical by construction." height={250} max={330}>
+    <Canvas label="Left: the free chair, a rocking chair drawn in amber, after one push, coasting with no hand. Right: a chair whose runners stick, drawn in blue, walked by a carer's hand resting on its top rail. Below: their average paths in the plane of the averages, drawn on top of each other: identical by construction." height={250} max={330}>
       {E => {
         const out = [], half = E / 2;
         out.push(<T key="fh" x={half / 2} y={12} c={ink.free}>free: pushed once</T>);
         out.push(<T key="wh" x={half + half / 2} y={12} c={ink.input}>walked by a hand</T>);
-        out.push(<ChairSketch key="f" x={half / 2 + 10} y={104} c={ink.free} />);
-        out.push(<ChairSketch key="w" x={half + half / 2 + 14} y={104} hand c={ink.input} />);
+        const cs = 0.62, fx = half / 2 + 8, wx = half + half / 2 + 16, fl = 112;
+        out.push(<L key="fl1" plain c={ink.axis} sw={1} p={[[6, fl], [half - 6, fl]]} />);
+        out.push(<L key="fl2" plain c={ink.axis} sw={1} p={[[half + 6, fl], [E - 6, fl]]} />);
+        out.push(<Units key="chairs">
+          <RockingChair x={fx} y={fl} roll={0.12} scale={cs} c={ink.free} />
+          <RockingChair x={wx} y={fl} roll={0.05} scale={cs} c={ink.input} />
+        </Units>);
+        // the carer's hand on the walked chair's top rail, the forearm coming from behind
+        const top = chairPoint('backTop', { x: wx, y: fl, roll: 0.05, scale: cs }), hs = 0.8, wrist = [top[0] - 26, top[1] + 15];
+        out.push(<Units key="hand">
+          <path d={tube([[wrist[0] - 22, wrist[1] + 9], [wrist[0] - 10, wrist[1] + 4], wrist], [4.4, 4, 3.6], [4.4, 4, 3.6], { capEnd: false })} fill="#1a1916" stroke={ink.input} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />
+          <Hand at={{ x: wrist[0], y: wrist[1], scale: hs, rotate: 64 }} pose="relaxed" stroke={ink.input} />
+        </Units>);
         const cx = E / 2, cy = 182, rr = 48;
         const mx = Math.max(...path.flat().map(Math.abs), 1e-9);
         out.push(<T key="ph" x={4} y={134} a="start" c={ink.muted}>average paths, plane of the averages</T>);
@@ -519,52 +566,144 @@ export function CoordinatesFigure() {
 
 /* --------------------------------------------- D15. the pipeline */
 
+/* Small pictures of the data at each stage of the two chains (invented values, for the drawing only). */
+function Thumb({ kind, x, y, w, h }) {
+  const out = [], r = stream(kind.length * 7 + 3), cols = 8, rows = 5;
+  const frame = () => out.push(<R key="f" x={x} y={y} w={w} h={h} c={ink.axis} fill={ink.fill} r={1} sw={0.8} />);
+  if (kind === 'counts' || kind === 'sqrt') {
+    for (let i = 0; i < rows; i += 1) for (let j = 0; j < cols; j += 1) {
+      const lam = 1.4 + 1.2 * Math.sin(0.8 * j + 1.3 * i), k = Math.max(0, Math.round(lam + 1.3 * (r.u() - 0.5) * 2));
+      const v = kind === 'counts' ? k / 4 : Math.sqrt(k + 3 / 8) / 2.2;
+      out.push(<R key={`c${i}${j}`} x={x + w * j / cols} y={y + h * i / rows} w={w / cols} h={h / rows} c={ink.axis} fill={ink.neutral} o={Math.min(0.9, 0.08 + 0.75 * v)} r={0} sw={0.4} />);
+    }
+    return out;
+  }
+  frame();
+  const cx = x + w / 2, cy = y + h / 2, sx = w * 0.38, sy = h * 0.38;
+  if (kind === 'latent') {
+    let z = [0, 0.95]; const pts = [];
+    for (let t = 0; t < 30; t += 1) { pts.push([cx + sx * z[0], cy - sy * z[1]]); z = turnStep(z, 0.975, 0.3); }
+    out.push(<L key="l" plain c={ink.free} sw={1.4} p={pts} />);
+  } else if (kind === 'step' || kind === 'resstep') {
+    for (let i = -1; i <= 1; i += 1) for (let j = -1; j <= 1; j += 1) {
+      if (!i && !j) continue;
+      const px = cx + sx * 0.8 * i, py = cy - sy * 0.8 * j, d = kind === 'step' ? [-j, i] : [-0.6 * i - 0.3 * j, -0.6 * j + 0.3 * i];
+      out.push(<L key={`a${i}${j}`} c={ink.free} sw={1} head={2.6} p={[[px, py], [px + 5 * d[0], py - 5 * d[1]]]} />);
+    }
+  } else if (kind === 'forecast' || kind === 'resforecast') {
+    const cut = x + w * 0.6, f = u => cy - sy * 0.9 * Math.sin(6 * u + 0.5) * Math.exp(-0.6 * u);
+    out.push(<L key="p" plain c={ink.neutral} sw={1.3} p={Array.from({ length: 13 }, (_, k) => [x + 3 + (cut - x - 3) * k / 12, f(0.6 * k / 12)])} />);
+    out.push(<L key="q" plain c={kind === 'forecast' ? ink.free : ink.text} sw={1.4} dash="3 2" p={Array.from({ length: 9 }, (_, k) => [cut + (x + w - 3 - cut) * k / 8, f(0.6 + 0.4 * k / 8)])} />);
+    out.push(<L key="cut" plain c={ink.axis} sw={0.8} p={[[cut, y + 2], [cut, y + h - 2]]} />);
+  } else if (kind === 'average') {
+    [-1, -0.4, 0.4, 1].forEach((g, k) => out.push(<L key={`m${k}`} plain c={ink.input} sw={1.2} p={Array.from({ length: 17 }, (_, i) => { const u = i / 16; return [x + 3 + (w - 6) * u, cy - sy * 0.9 * g * Math.sin(5 * u) * Math.exp(-u)]; })} />));
+  } else if (kind === 'residuals') {
+    for (let k = 0; k < 26; k += 1) out.push(<Mark key={`d${k}`} x={cx + sx * 0.9 * (r.u() - 0.5) * 2} y={cy + sy * 0.9 * (r.u() - 0.5) * 2} size={1} c={ink.warn} />);
+  }
+  return out;
+}
+
 export function PipelineFigure() {
-  const steps = [['counts K', ink.neutral], ['√(K + 3/8)', ink.neutral], ['latent estimate', ink.free], ['step model', ink.free], ['forecast or co-smoothing', ink.text]];
-  const side = [['trial average per push', ink.input], ['residuals', ink.warn], ['residual state-space model', ink.free], ['average + residual forecast', ink.text]];
+  const steps = [['counts', 'counts K', ink.neutral], ['sqrt', '√(K + 3/8)', ink.neutral], ['latent', 'latent estimate', ink.free], ['step', 'step model', ink.free], ['forecast', 'forecast or\nco-smoothing', ink.text]];
+  const side = [['average', 'trial average\nper push', ink.input], ['residuals', 'residuals', ink.warn], ['resstep', 'residual model', ink.free], ['resforecast', 'average +\nresidual', ink.text]];
   return <Figure id="pd-pipeline">
-    <Canvas label="Two chains of boxes. Main: counts, square root, latent estimate (factors or Kalman filter), step model, forecast or co-smoothing score. Second branch from the square-rooted counts: the trial average per push condition, the residuals, a state-space model of the residuals, and the forecast as average plus residual forecast. Everything is fitted on training trials and run on test trials." height={E => (E >= 320 ? 250 : 400)} max={360}>
+    <Canvas label="Two chains, each step drawn as a small picture of its data. Main chain: a grid of counts (boards by bins), the same grid after the square root, a latent trajectory in a plane, a field of step arrows, and a trace with its forecast continuing past a cut. Second branch from the square-rooted counts: four average traces, one per push; a cloud of residuals; a field of residual step arrows pulling back to zero; and the average plus the residual forecast past the cut. Everything is fitted on training trials and run on test trials." height={E => (E >= 320 ? 262 : 420)} max={360}>
       {E => {
-        const out = [], bh = 22;
+        const out = [], tw = 44, th = 28;
+        const item = (key, [kind, lab, c], x, y, labW) => {
+          out.push(<Thumb key={`${key}t`} kind={kind} x={x} y={y} w={tw} h={th} />);
+          const lines = lab.split('\n');
+          lines.forEach((t, i) => out.push(<Tc key={`${key}l${i}`} x={x + tw + 6} y={y + th / 2 + 4 + 13 * (i - (lines.length - 1) / 2)} a="start" c={c} lo={x + tw + 4} hi={x + tw + 6 + labW}>{t}</Tc>));
+        };
         if (E >= 320) {
-          const bw = (E - 24) / 2;
+          const colW = (E - 16) / 2, xl = 4, xr = E / 2 + 4;
           out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>fitted on training trials, run on test trials</T>);
-          steps.forEach(([lab, c], i) => {
-            const y = 22 + i * 44;
-            out.push(<R key={`m${i}`} x={4} y={y} w={bw} h={bh} c={c} fill={ink.fill} />);
-            out.push(<Tc key={`mt${i}`} x={4 + bw / 2} y={y + 15} c={c} lo={6} hi={bw + 2}>{lab}</Tc>);
-            if (i) out.push(<L key={`ma${i}`} c={ink.text} sw={1.3} p={[[4 + bw / 2, y - 21], [4 + bw / 2, y]]} />);
-          });
-          side.forEach(([lab, c], i) => {
-            const y = 66 + i * 44, x = E - bw - 4;
-            out.push(<R key={`s${i}`} x={x} y={y} w={bw} h={bh} c={c} fill={ink.fill} />);
-            out.push(<Tc key={`st${i}`} x={x + bw / 2} y={y + 15} c={c} lo={x + 2} hi={E - 2}>{lab}</Tc>);
-            if (i) out.push(<L key={`sa${i}`} c={ink.text} sw={1.3} p={[[x + bw / 2, y - 21], [x + bw / 2, y]]} />);
-          });
-          out.push(<L key="br" c={ink.text} sw={1.3} p={[[4 + bw, 77], [E - bw - 4, 77]]} />);
+          steps.forEach((st, i) => { const y = 22 + i * 47; item(`m${i}`, st, xl, y, colW - tw - 10); if (i) out.push(<L key={`ma${i}`} c={ink.text} sw={1.2} p={[[xl + tw / 2, y - 18], [xl + tw / 2, y - 1]]} />); });
+          side.forEach((st, i) => { const y = 69 + i * 47; item(`s${i}`, st, xr, y, colW - tw - 10); if (i) out.push(<L key={`sa${i}`} c={ink.text} sw={1.2} p={[[xr + tw / 2, y - 18], [xr + tw / 2, y - 1]]} />); });
+          out.push(<L key="br" c={ink.text} sw={1.2} p={[[xl + tw + 4, 69 + th + 3], [xr - 8, 69 + th + 3], [xr - 8, 69 + th / 2], [xr - 1, 69 + th / 2]]} />);
           return out;
         }
-        // narrow: one column, the second branch below the main chain
-        const bw = E - 30, x = 26;
+        const x = 26;
         out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>fitted on training trials,</T>);
         out.push(<T key="h2" x={4} y={25} a="start" c={ink.muted}>run on test trials</T>);
-        steps.forEach(([lab, c], i) => {
-          const y = 36 + i * 38;
-          out.push(<R key={`m${i}`} x={x} y={y} w={bw} h={bh} c={c} fill={ink.fill} />);
-          out.push(<Tc key={`mt${i}`} x={x + bw / 2} y={y + 15} c={c} lo={x + 2} hi={x + bw - 2}>{lab}</Tc>);
-          if (i) out.push(<L key={`ma${i}`} c={ink.text} sw={1.3} p={[[x + bw / 2, y - 16], [x + bw / 2, y]]} />);
-        });
-        out.push(<T key="bh" x={x} y={244} a="start" c={ink.muted}>second branch:</T>);
-        side.forEach(([lab, c], i) => {
-          const y = 254 + i * 38;
-          out.push(<R key={`s${i}`} x={x} y={y} w={bw} h={bh} c={c} fill={ink.fill} />);
-          out.push(<Tc key={`st${i}`} x={x + bw / 2} y={y + 15} c={c} lo={x + 2} hi={x + bw - 2}>{lab}</Tc>);
-          if (i) out.push(<L key={`sa${i}`} c={ink.text} sw={1.3} p={[[x + bw / 2, y - 16], [x + bw / 2, y]]} />);
-        });
+        steps.forEach((st, i) => { const y = 36 + i * 41; item(`m${i}`, st, x, y, E - x - tw - 10); if (i) out.push(<L key={`ma${i}`} c={ink.text} sw={1.2} p={[[x + tw / 2, y - 12], [x + tw / 2, y - 1]]} />); });
+        out.push(<T key="bh" x={x} y={252} a="start" c={ink.muted}>second branch:</T>);
+        side.forEach((st, i) => { const y = 262 + i * 41; item(`s${i}`, st, x, y, E - x - tw - 10); if (i) out.push(<L key={`sa${i}`} c={ink.text} sw={1.2} p={[[x + tw / 2, y - 12], [x + tw / 2, y - 1]]} />); });
         // from the square-rooted counts down the left margin into the branch
-        out.push(<L key="br" c={ink.text} sw={1.3} p={[[x, 85], [10, 85], [10, 265], [x, 265]]} />);
+        out.push(<L key="br" c={ink.text} sw={1.2} p={[[x - 1, 36 + 41 + th / 2], [10, 36 + 41 + th / 2], [10, 262 + th / 2], [x - 1, 262 + th / 2]]} />);
         return out;
       }}
     </Canvas>
+    <p className="pd-caption-note">Invented values for the pictures. Each step is fitted on the training trials only; the same fitted steps then run on each test trial. The vertical line in the last pictures is the cut at 2.0 s: the solid part is seen, the dashed part forecast.</p>
+  </Figure>;
+}
+
+/* --------------------------------------------- full pass, Dec 2026: where the rotation question comes from */
+
+/* A monkey reaching with an array in motor cortex, and the published picture: averaged trajectories that turn. */
+export function ReachFigure() {
+  return <Figure id="pd-reach">
+    <Canvas label="Schematic. Left: a rhesus macaque sitting, reaching with its near arm towards a lit target in front of it; an electrode array sits in its motor cortex, with a cable leaving the head. Right: a plane of two projected coordinates with six condition-averaged trajectories, one per reach direction, each starting at its own preparatory state (white dot) and turning the same way round, by more than half a turn, during the movement." height={226} max={330}>
+      {E => {
+        const out = [], ms = 1.5, mon = { x: 30, y: 196, scale: ms };
+        out.push(<T key="h1" x={4} y={11} a="start" c={ink.muted}>a reach, an array</T>);
+        out.push(<Units key="mac"><Macaque at={mon} reach /></Units>);
+        const hand = macaquePoint('hand', mon), head = macaquePoint('head', mon), brain = macaquePoint('brain', mon);
+        out.push(<L key="tg" plain close c={ink.free} fill={ink.free} o={0.7} sw={1.2} p={Array.from({ length: 16 }, (_, k) => [hand[0] - 14 + 4 * Math.cos(TAU * k / 16), hand[1] - 4 + 4 * Math.sin(TAU * k / 16)])} />);
+        out.push(<T key="tl" x={2} y={hand[1] + 16} a="start" c={ink.free}>target</T>);
+        out.push(<L key="ar" plain close c={ink.text} fill={ink.neutral} sw={1} p={[[brain[0] - 3, brain[1] - 9], [brain[0] + 3, brain[1] - 9], [brain[0] + 3, brain[1] - 5], [brain[0] - 3, brain[1] - 5]]} />);
+        out.push(<L key="cb" plain c={ink.neutral} sw={1.1} p={[[brain[0], brain[1] - 9], [brain[0] + 6, head[1] - 26], [brain[0] + 22, 22]]} />);
+        out.push(<T key="al" x={brain[0] + 26} y={26} a="start" c={ink.neutral}>array, motor cortex</T>);
+        // the projected plane: condition averages that all turn the same way
+        const cx = E - 6 - 58, cy = 124, rr = 50;
+        out.push(<T key="h2" x={E - 4} y={56} a="end" c={ink.muted}>averages, one per reach</T>);
+        out.push(<L key="x" plain c={ink.axis} sw={1} p={[[cx - rr - 4, cy], [cx + rr + 4, cy]]} />);
+        out.push(<L key="y" plain c={ink.axis} sw={1} p={[[cx, cy - rr - 4], [cx, cy + rr + 4]]} />);
+        for (let k = 0; k < 6; k += 1) {
+          const a0 = 0.3 + 0.56 * k, r0 = 0.42 + 0.1 * k, pts = [];
+          for (let j = 0; j <= 24; j += 1) { const a = a0 + 3.6 * j / 24, r = rr * r0 * (1 - 0.3 * j / 24); pts.push([cx + r * Math.cos(a), cy - r * Math.sin(a)]); }
+          out.push(<L key={`c${k}`} c={ink.free} sw={1.3} head={3.4} p={pts} />);
+          out.push(<Mark key={`s${k}`} x={pts[0][0]} y={pts[0][1]} size={2.2} c={ink.text} />);
+        }
+        out.push(<T key="p1" x={E - 4} y={cy + rr + 18} a="end" c={ink.text}>white: preparatory state</T>);
+        out.push(<T key="p2" x={E - 4} y={cy + rr + 31} a="end" c={ink.free}>all turn the same way</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="pd-caption-note">Schematic; the trajectories are drawn to show the shape Churchland and colleagues reported, not their data. Each curve is an average over many trials of one reach direction, projected onto the two coordinates in which the turning is strongest.</p>
+  </Figure>;
+}
+
+/* Neurons that peak one after another, in the same order in every condition, trace a turn when projected. */
+const SEQ_T = Array.from({ length: 61 }, (_, i) => i / 60);
+const SEQ = [0, 1, 2, 3, 4].map(k => ({ tau: 0.18 + 0.16 * k, ampB: [0.7, 1.15, 0.85, 1.05, 0.65][k] }));
+const seqRate = (k, t, cond) => (cond ? SEQ[k].ampB : 1) * Math.exp(-0.5 * ((t - SEQ[k].tau) / 0.085) ** 2);
+export function SequenceFigure() {
+  return <Figure id="pd-sequence">
+    <Canvas label="Left: the rates of five neurons over one trial, stacked; each rises and falls once, and they peak one after another, neuron 1 first and neuron 5 last, in two conditions (solid amber and dashed grey) with different heights but the same order. Right: the same rates projected onto two fixed combinations of the five neurons: both conditions trace a loop that turns counter-clockwise." height={222} max={330}>
+      {E => {
+        const out = [], x0 = 22, x1 = Math.min(E * 0.5, 150), top = 26, row = 30;
+        out.push(<T key="h1" x={4} y={11} a="start" c={ink.muted}>five neurons, peaks in order</T>);
+        for (let k = 0; k < 5; k += 1) {
+          const base = top + row * (k + 1);
+          out.push(<L key={`b${k}`} plain c={ink.axis} sw={0.8} p={[[x0, base], [x1, base]]} />);
+          out.push(<T key={`n${k}`} x={x0 - 6} y={base - 2} a="end" c={ink.muted}>{String(k + 1)}</T>);
+          [0, 1].forEach(cond => out.push(<L key={`r${k}${cond}`} plain c={cond ? ink.neutral : ink.free} sw={cond ? 1.3 : 1.8} dash={cond ? '4 3' : undefined} p={SEQ_T.map(t => [x0 + (x1 - x0) * t, base - 22 * seqRate(k, t, cond)])} />));
+        }
+        out.push(<T key="tl" x={x1} y={top + row * 5 + 16} a="end" c={ink.muted}>time in the trial</T>);
+        // projection on two fixed combinations: each neuron weighted by the cosine and sine of its place in the order
+        const cx = E - 6 - 50, cy = 118, rr = 46;
+        out.push(<T key="h2" x={E - 4} y={36} a="end" c={ink.muted}>projected on two axes</T>);
+        out.push(<L key="x" plain c={ink.axis} sw={1} p={[[cx - rr - 4, cy], [cx + rr + 4, cy]]} />);
+        out.push(<L key="y" plain c={ink.axis} sw={1} p={[[cx, cy - rr - 4], [cx, cy + rr + 4]]} />);
+        [0, 1].forEach(cond => {
+          const pts = SEQ_T.map(t => { let u = 0, v = 0; for (let k = 0; k < 5; k += 1) { const r = seqRate(k, t, cond), a = TAU * k / 5; u += r * Math.cos(a); v += r * Math.sin(a); } return [cx + rr * 0.78 * u, cy - rr * 0.78 * v]; });
+          out.push(<L key={`p${cond}`} c={cond ? ink.neutral : ink.free} sw={cond ? 1.3 : 1.8} dash={cond ? '4 3' : undefined} head={3.6} p={pts.filter((_, i) => i % 2 === 0)} />);
+        });
+        out.push(<T key="r1" x={E - 4} y={cy + rr + 42} a="end" c={ink.text}>a turn, from order alone</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="pd-caption-note">Invented rates; solid amber and dashed grey are two conditions. The two axes weight neuron k by the cosine and the sine of 72° × (k − 1). Any population whose cells peak in a consistent order draws such a loop, whatever produced the order.</p>
   </Figure>;
 }

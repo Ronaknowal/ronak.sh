@@ -65,6 +65,12 @@ export function Canvas({ label, max = 300, height, fit = false, children }) {
   </div>;
 }
 
+/** Draws its children in units: for drawings made of paths in unit coordinates (the anatomy kit). */
+export function Units({ children }) {
+  const s = useContext(Scale);
+  return <g transform={`scale(${Math.round(s * 10000) / 10000})`}>{children}</g>;
+}
+
 const useScale = () => {
   const s = useContext(Scale);
   return value => Math.round(value * s * 100) / 100;

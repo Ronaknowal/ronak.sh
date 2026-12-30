@@ -654,3 +654,30 @@ writes each effective length K_e ℓ_s. Minors: 0.477 written as a size; non-bre
 lab's percentages; Y J_s kept on one line; hidden marks named in two keys; the circuit's bottom
 connection moved clear of the "crack" label; the unused F_PEN removed from bend.py; "one rat"
 repeated at both method mentions; check_page.mjs uses a 1024 px window at 768 px.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| Cane in a mudflat (opening analogy) | — | words only | not drawn: the mudflat is a short verbal analogy; every part of it maps to a drawn probe (tether, bend, pipe = shuttle) |
+| Utah-type array in the head: connector (pedestal), skull, dura, meninges, cortex; failure places 1–5; one needle enlarged with insulation, encapsulation, glia, site | thing itself; cut-away; zoom | FailureMapFigure (redraw F; kit SkullLayers, Pedestal, UtahArray, Glia) | checked: layers in the true order (scalp, skull with diploë, dura, arachnoid/CSF, cortex), pedestal screwed to the skull, array under the dura with meningeal growth beneath (2); leaders end on their parts. Kept |
+| Shank bending, modulus vs stiffness | process; comparison | BeamFigure, LadderFigure | kept |
+| Tethered vs untethered shank in moving cortex | system in context; comparison | ProbeFigure (redraw F; kit SkullLayers, ProbeShank) | checked: tether through scalp and skull, slip near the top, untethered shank rides with the cortex. Kept; its label "as reported by Weltman" kept, the text now adds Gilletti 2006 |
+| Winkler bed, slip | map of relations; data | BedFigure, BendLab | kept |
+| Buckling under four end conditions; insertion window | process; data | BucklingFigure, WindowFigure | kept |
+| Insertion with a shuttle (stiff needle carrying a soft probe), the 70-fold cross-section | process step by step; scale (two cross-sections at one scale) | only in words | **ShuttleFigure** (section 5): bonded → pushed in → shuttle out, the track left; cross-sections at one scale with the review's 70-fold area |
+| Tissue response over weeks at the interface | timeline (true time axis); data | only the glia lesson's words | **InterfaceTimeFigure** (section 4): interface elastic modulus at day 1, 4 weeks, 6–8 weeks (Sridharan 2013) against slices by indentation (Budday 2015) |
+| Thelin and Sohal designs | map of relations | DesignTreeFigure | kept |
+| Electrode circuit, spectra, readings, spectrum lab | circuit; data | CircuitFigure (redraw F; kit CircuitSymbols), SpectraFigure, ReadingsFigure, SpectrumLab | checked: series R_s, R_en, R_cell ∥ C_cell, then site (CPE ∥ R_ct), crack (R_sp + CPE), insulation C_ins in parallel to tissue; labels on their symbols. Kept |
+| Accelerated ageing (Guljakow) | process | words, one caution paragraph | not drawn: a caution pointing to the packaging lesson, not a mechanism taught here |
+
+## Sources re-read by the ladder (full pass, 30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| The "2013 paper on interface tissue modulus (unnamed)" = **Sridharan, Rajan & Muthuswamy 2013**, J Neural Eng 10:066001 | identified from Weltman et al. 2016's reference list (ref. 114, read by WebFetch on mdpi.com); abstract through Europe PMC REST (fetch tool); PMC3888957 exists | 30 Dec 2026 | ADDS: interface elastic modulus 4.1–7.8 kPa (day 1), 24–44.9 kPa (4 weeks), 6.8–33.3 kPa (6–8 weeks, 6 of 7); micromotion 12–55% → 4–10% of steady stress. Used in InterfaceTimeFigure and section 4. The review's force figures that cite it remain unused. Full text not opened (abstract is enough for what is printed). |
+| The "2006 micromotion paper (unnamed)" = **Gilletti & Muthuswamy 2006**, J Neural Eng 3:189 | abstract through Europe PMC REST (fetch tool) | 30 Dec 2026 | ADDS a direct measurement: six anaesthetised rats, 10–30 µm (respiration), 2–4 µm (pulse), less with dura. Section 4 beside the review's 2–25/1–3 µm. |
+| The "2015 brain-indentation paper (unnamed)" = **Budday et al. 2015**, J Mech Behav Biomed Mater 46:318 | abstract through Europe PMC REST (fetch tool); PMC4395547 | 30 Dec 2026 | ADDS: flat-punch indentation of thick slices, 192 tests, grey 1.389 ± 0.289 kPa, white 1.895 ± 0.592 kPa; species not in the abstract, so not printed. Section 4 and the timeline's dashed line. |
+| Muthuswamy, Gilletti, Jain & Okandan 2003 (IEEE EMBS, doi 10.1109/IEMBS.2003.1279819) | identified (Weltman ref. 115); university copy 404 earlier; no open copy | 30 Dec 2026 | UNAVAILABLE: kept named in Technical references as not read, with what it would have checked (the 2–25 and 1–3 µm). |
+| Primary penetration-force papers cited by Weltman | not attempted | — | unchanged: printed only as Weltman reports them. |
+All source marks now name and link their source (one bare [source] replaced, at Sankar's circuit; eleven named marks linked); every reference has an id and a link.

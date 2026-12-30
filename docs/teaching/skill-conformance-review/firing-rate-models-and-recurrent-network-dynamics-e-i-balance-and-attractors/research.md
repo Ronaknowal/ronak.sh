@@ -630,3 +630,56 @@ two cuts made beforehand (above). Stage-1 pilots about 8 minutes; tests about 0.
   practice checks and about 10 s of model tests: about 17.4 minutes in all, past the ask mark of 17. The coordinator's repair message asked
   for the delay check and the practice rerun.
 - Tsodyks et al. 1997 removed from the page (cookie wall counted as a refusal); kept only in the source log.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it
+needs (of the 11: thing itself, cut-away, zoom levels, process, system in context, flow, timeline, scale,
+comparison, map of relations, data plot), what showed it before this pass and what was added.
+Drawings in `ratenet-reading-flow/RntRealDrawings.jsx` are new; `RntDrawings.jsx` holds the earlier ones.
+
+| object / process | views it needs | before this pass | added or changed |
+|---|---|---|---|
+| a patch of cortex with excitatory (pyramidal) and inhibitory (basket) cells, opening | thing itself, cut-away (slab), map of relations (four connection kinds), system in context | **none** (only the dining hall metaphor and the two discs) | **TissueFigure** (opening): CortexSlab with three Pyramidal (amber) and two Basket (blue) cells; E→E collateral, E→I branches, basket axons round pyramidal somata (I→E), blunt I→I line |
+| Ozeki et al.'s intracellular recording | thing itself (pipette in a cell), setup | none | in TissueFigure: sharp Micropipette entering the middle pyramidal soma |
+| the light on the inhibitory cells (the question) | thing itself (fibre), flow (light to I only) | CircuitFigure light (model arrow only) | in TissueFigure: new kit component **OpticFibre** with its light cone over the basket cells; CircuitFigure light kept as the model's view in §6 |
+| the dining hall (metaphor) | relations | dots and box-and-circle "figures" | **HallFigure redrawn**: children and supervisors as HumanFigure (amber / blue outlines), coffee as mugs |
+| one leaky integrate-and-fire cell with noisy input, §1 | thing itself as a circuit, process (charge, cross θ, reset), data trace | **none** (design D3 was never built; only the rate-curve plot) | **NoisyCellFigure**: noisy current source, C_m, leak (kit Capacitor, Resistor, Switch), comparator θ and reset switch; one trace simulated in the page (μ 18 mV, σ 4 mV, dt 0.1 ms) [ours] |
+| twelve unconnected cells → population rate | process, data | PopRateFigure (raster → counts → rate) | unchanged |
+| rate curve R∞(μ, σ) | data plot (maths) | CurveFigure | unchanged |
+| rate equation as a chain | process (block diagram of an equation) | RateLoopFigure | unchanged; a block diagram is the right form for an equation |
+| asynchronous vs synchronous | comparison, data | SyncFigure | unchanged |
+| step response and lags | data, comparison | StepResultFigure, StepLab | unchanged |
+| the two-pool circuit (model) | map of relations | CircuitFigure | text now ties it to TissueFigure ("the slab with every cell of a kind gathered into one pool") |
+| one pyramidal cell's 80 E and 20 I inputs | thing itself, zoom (from slab to cell), flow (summed input) | CellInputsFigure (Pyramidal) | unchanged; text links its blue somatic boutons to the basket axons of TissueFigure |
+| the two programs' state (arrays, delay ring) | data structure | StateFigure | unchanged |
+| phase plane, nullclines, fixed points | maths plot | PlaneFigure, SelfConsFigure | unchanged |
+| Jacobian, trace–determinant map | maths (tables, map) | JacobianFigure | unchanged |
+| the oscillation loop | process (cycle), timeline | OscLoopFigure | unchanged |
+| onset of oscillation | data | OscResultFigure | unchanged |
+| the paradox geometry | maths plot, comparison | ParadoxFigure | unchanged |
+| the stimulation experiment | timeline, setup | ExperimentFigure | unchanged |
+| the 16-setting result | data | ParResultFigure | unchanged |
+| balance | scale (20 mV ruler), comparison | BalanceFigure | unchanged |
+| the oculomotor integrator (Seung 1996) | thing itself (eye, muscle), system in context (brainstem rate → muscle → eye), timeline | **none** (words only) | **EyeHoldFigure**: Eye (side view, gaze 20°), superior rectus labelled, "rate held by the brainstem integrator", and the held angle over 2 s for Γ_E 1, 0.99, 0.9 from τ_eff = τ/(1 − Γ_E) [ours] |
+| line attractor | maths (flow on a line), comparison | LineAttractorFigure | unchanged |
+| the fly preparation (Seelig and Jayaraman 2015; Kim et al. 2017) | setup, thing itself | **none** | **FlyRigFigure**: Fly with holder, air-floated ball in its cup, two-photon objective, far half of the cylinder of lights with one lit stripe |
+| the fly's ellipsoid body and the model ring | thing itself, zoom (brain → ring), comparison (model / real) | RingFigure (FlyBrain + EllipsoidBody) | unchanged; the fly paragraph moved to sit before it with the rig |
+| drift landscape, ring results | schematic, data | LandscapeFigure, RingResultFigure, RingLab | unchanged |
+| the engineer's decision chain | decision chain | DecisionFigure | unchanged |
+
+Rows that are mathematics or data plots: CurveFigure, StepResultFigure, PlaneFigure, SelfConsFigure,
+JacobianFigure, OscResultFigure, ParadoxFigure, ParResultFigure, BalanceFigure, LineAttractorFigure,
+LandscapeFigure, RingResultFigure and the three labs. Simplifications are named in each new caption
+(cell counts, dendrites reduced, the fibre's geometric cone, the eye seen from the side although Seung's
+integrator is for horizontal position, the rig not to one scale).
+
+### Source log, full pass (29 Dec 2026)
+| source | route | date | use |
+|---|---|---|---|
+| Tsodyks, Skaggs, Sejnowski & McNaughton 1997, J Neurosci 17:4382 | Claude in Chrome, PMC full text (PMC6573545), read by the unread-sources pass | 29 Dec 2026 | restored: the paradox (inhibitory input raises interneuron firing) in the opening; the condition βJ_ee > 1 and its dependence on activity beside our derivation in §6; the old "refused, named nowhere" note withdrawn |
+| Gerstner et al., *Neuronal Dynamics* §15.3 | fetch (WebFetch), full section | 29 Dec 2026 | the slow step response (eq. 15.13), "we advise against" eqs 15.15–15.16, and the stability warning (eq. 15.20), now quoted in §10; "read in fragments" removed |
+| Seelig & Jayaraman 2015; Kim et al. 2017; Seung 1996; Ozeki et al. 2009; van Vreeswijk & Sompolinsky 1996 | fetch, Europe PMC REST abstracts | 29 Dec 2026 | abstracts re-read in full: Seelig's preparation (head-fixed fly walking on a ball in a virtual-reality arena, two-photon imaging) is the basis of FlyRigFigure; Kim's "local excitation and global inhibition" and flying flies; Seung's "brainstem and cerebellum", horizontal eye position |
+| van Vreeswijk & Sompolinsky 1998, Neural Computation 10:1321 | fetch of the MIT Press page: HTTP 403; web search found no open copy; Claude in Chrome tried 29 Dec by the batch parent: the DOI resolved to direct.mit.edu, which showed a bot-check (security verification) page, so it was left for the user to open | 29 Dec 2026 | still unread; named on the page as not read, with what it would have checked (the positivity condition of §7, which stays [ours]) |
+| the unnamed ISN paper of the earlier log | not identified in the records | — | nothing on the page relied on it; Ozeki 2009 carries the ISN biology |
+| Wang & Buzsáki 1996 | not used by this lesson (its finding belongs to the Hodgkin-Huxley lesson) | — | — |

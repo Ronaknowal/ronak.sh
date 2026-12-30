@@ -177,5 +177,25 @@ check("no bare 'unit' (always motor unit)", re.search(r"(?<!motor )\bunits?\b", 
 check("no patient-outcome source (de Ruiter)", "de Ruiter" not in page and "disappointing" not in page)
 check("the repaired share has no symbol H on the page", re.search(r"<em>H</em>", page) is None)
 
+print("\nSources read on 29 December 2026 (full pass)")
+for name, frag in (
+    ("Petanjek 2011: childhood density two to three times the adult's", "were two to three times as dense in childhood as in adults"),
+    ("Petanjek 2011: pruning through the third decade", "went on through the third decade of life before it settled"),
+    ("Petanjek 2011: ages", "from newborns to a person of 91"),
+    ("Fu and Gordon 1995: motor units after more than six months", "more than six months of waiting left 15 ± 4 motor units against 137 ± 21 after an immediate repair"),
+    ("Fu and Gordon 1995: species from the index terms", "rats according to the index terms; mean ± standard error"),
+    ("Fu and Gordon 1995: three to five times the fibres, under half reinnervated", "each regenerated axon took on three to five times as many fibres as normal, yet fewer than half the fibres were reinnervated"),
+    ("Fu and Gordon 1995: fibre areas", "(1,171 ± 84 µm² against 2,700 ± 47 µm²)"),
+    ("Fu and Gordon 1995: the index terms name Sprague-Dawley rats", "Sprague-Dawley rats"),
+    ("Ikeda and Oka 2012: regenerated internodes", "had internodes mostly of 100 to 400 µm"),
+    ("Ikeda and Oka 2012: below control at every time", "stayed below the controls’ 74.2 m/s at 50, 100, 150 and 200 days"),
+    ("Ikeda and Oka 2012: what it does not separate", "it does not separate the two"),
+    ("Devor and Govrin-Lippmann named as unread, with what it would check", "Devor and Govrin-Lippmann (1979)"),
+):
+    check(name, frag in page, frag)
+check("Fu and Gordon: 137 / 15 is about nine-fold, so “few motor units” and not “none”", 8 < 137 / 15 < 10)
+check("the take-over limit's source is named at its claim", "in the number of motor units <Src id=\"gordon2020\">Gordon 2020</Src>" in page)
+check("no bare [source] tag left", "[source]" not in page and "[source," not in page)
+
 print(f"\n{checks} checks, {len(failures)} failed")
 sys.exit(1 if failures else 0)

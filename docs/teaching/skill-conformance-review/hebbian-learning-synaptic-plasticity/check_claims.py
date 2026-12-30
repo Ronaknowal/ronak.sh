@@ -168,6 +168,20 @@ for t in ('ordered Hebbian (this page)', 'anti-Hebbian (mormyrid lobe)'):
     has(t, f'window shape drawn: {t}', where=labels)
 ok('η = ' not in labels and 'Δw = η' not in labels, 'no bare η in drawing labels')
 
+# ------------------------------------------------------------------ sources read in the full pass (Dec 2026)
+# Each value is as the source's text reads (abstract or the page read), recorded in research.md's source log;
+# the page must print it, in the paragraph that names that source, and the drawing labels must not contradict it.
+para = lambda phrase: next((q for q in page.split('\n') if phrase in q), '')
+for phrase, src in [('4 to 8 contacts per connection', 'Markram et al. 1997'), ('mean 5.5, 19 connections', 'Markram et al. 1997'),
+                    ('basal (63 %)', 'Markram et al. 1997'), ('apical oblique (27 %)', 'Markram et al. 1997'),
+                    ('at 32 to 34 °C', 'Markram et al. 1997'), ('80 to 150 ms before the postsynaptic spike', 'Feldman 2012'),
+                    ('spike timing is just one of several factors', 'Feldman 2012'), ('anaesthetised rabbits', 'Bliss and Lømo 1973')]:
+    ok(phrase in page and src in para(phrase), f'source number "{phrase}" printed beside [source: {src}]')
+mk = dict(lo=4, hi=8, mean=5.5, n=19, basal=63, oblique=27)   # Markram et al. 1997, abstract
+ok(mk['basal'] + mk['oblique'] <= 100 and mk['lo'] <= mk['mean'] <= mk['hi'], 'Markram contact numbers are consistent')
+ok('[source]' not in page, 'no bare [source] tag left on the page')
+ok('Not read' in para('Oja (1982), A simplified') or 'Not read' in page.split('Oja (1982)')[-1][:400], 'Oja 1982 named in the references as not read, with the reason')
+
 # ------------------------------------------------------------------ practice leaks
 answers = ['0.0065', '0.0043', '0.032', '1.105', '0.905', '86 runs', '0.424', '0.45', '+5 A₊', '1.031', '1.212', '1.453', '0.873', '0.920', '0.948', '0.646', '0.709', '0.6875', '0.5375']
 import re

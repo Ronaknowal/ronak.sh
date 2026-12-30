@@ -17,10 +17,11 @@ await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
 await p.evaluate(() => document.querySelectorAll('.pc-lesson details').forEach(d => { d.open = true; })); await p.waitForTimeout(400);
 console.log('programs still loading:', await p.locator('.pc-lesson .lesson-code-source__pending').count());
 
-const check = () => p.evaluate(() => {
+// `only` = a lab id: the lab-state re-check tests only that lab's own drawings (the opening state tests all).
+const check = only => p.evaluate(only => {
   const bad = [], lesson = document.querySelector('.pc-lesson'), column = lesson.getBoundingClientRect();
   if (document.documentElement.scrollWidth > innerWidth) bad.push('page overflow ' + document.documentElement.scrollWidth);
-  lesson.querySelectorAll('svg[role=img]').forEach(s => {
+  (only ? lesson.querySelectorAll(`#${only} svg[role=img]`) : lesson.querySelectorAll('svg[role=img]')).forEach(s => {
     const box = s.getBoundingClientRect(), name = s.getAttribute('aria-label').slice(0, 28), texts = [...s.querySelectorAll('text')], r = texts.map(t => t.getBoundingClientRect());
     if (parseFloat(getComputedStyle(s).fontSize) < 12) bad.push(name + ': label smaller than 12 px');
     const strokes = [...s.querySelectorAll('line, path, polyline')].filter(e => e.getTotalLength).map(e => { const n = e.getTotalLength(), m = e.getScreenCTM(), k = Math.max(40, Math.ceil(n / 2)); return Array.from({ length: k + 1 }, (_, i) => e.getPointAtLength(n * i / k).matrixTransform(m)); });
@@ -42,7 +43,7 @@ const check = () => p.evaluate(() => {
   lesson.querySelectorAll('svg[role=img]').forEach(s => { for (const word of ['undefined', 'NaN', 'Infinity']) if ((s.getAttribute('aria-label') + s.textContent).includes(word)) bad.push('drawing holds ' + word); if (s.textContent.includes('_')) bad.push('raw underscore in drawing ' + s.getAttribute('aria-label').slice(0, 20)); });
   lesson.querySelectorAll('td, dd').forEach(e => { if (!e.textContent.trim()) bad.push('empty cell'); });
   return bad;
-});
+}, only ?? null);
 const spans = () => p.evaluate(() => [...document.querySelectorAll('.pc-lesson .flow-lab')].map(l => {
   // distance from every control to every drawing and to the readout (0 when they overlap vertically)
   const gap = (a, b) => Math.round(Math.max(0, a.top - b.bottom, b.top - a.bottom));
@@ -52,12 +53,14 @@ const spans = () => p.evaluate(() => [...document.querySelectorAll('.pc-lesson .
   return `${l.id}: largest control-to-drawing-or-readout distance ${worst} px; window ${innerHeight} px`; }));
 const before = await check(); console.log('opening state', before);
 console.log((await spans()).join('\n'));
-const fresh = async () => (await check()).filter(x => !before.includes(x));
+const labIds = await p.evaluate(() => [...document.querySelectorAll('.flow-lab')].map(l => l.id).filter(Boolean)), opening = {};
+for (const id of labIds) opening[id] = await check(id);
+const fresh = async lab => (await check(lab)).filter(x => !(opening[lab] ?? before).includes(x));
 const set = async (lab, i, v) => { await p.evaluate(([l, k, x]) => { const e = document.querySelectorAll(`#${l} input[type=range]`)[k]; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new Event('input', { bubbles: true })); }, [lab, i, String(v)]); };
 const press = (lab, i) => p.evaluate(([l, k]) => document.querySelectorAll(`#${l} .flow-choice button`)[k].click(), [lab, i]);
 const shot = async (sel, name) => { if (shots === 'shots') await p.locator(sel).first().screenshot({ path: `${out}/${tag}-${name}.png` }); };
 let states = 0, faults = 0;
-const report = async (lab, name, show) => { await p.waitForTimeout(40); states += 1; const f = await fresh(); faults += f.length;
+const report = async (lab, name, show) => { await p.waitForTimeout(40); states += 1; const f = await fresh(lab); faults += f.length;
   const text = (await p.locator(`#${lab} .flow-readout`).innerText()).replace(/\s+/g, ' ');
   if (f.length || show) console.log(name, '|', text, f); if (/undefined|NaN|Infinity/.test(text)) { faults += 1; console.log(name, 'BAD READOUT'); } };
 if (shots === 'shots') for (const f of await p.locator('.pc-figure').all()) await f.screenshot({ path: `${out}/${tag}-fig-${await f.getAttribute('data-figure')}.png` });

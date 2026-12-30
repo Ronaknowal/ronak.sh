@@ -254,3 +254,64 @@ Independent reviewer; rechecked only the fixes listed above and looked for regre
 - No regressions.
 
 **Verdict: ACCEPT**
+
+## Full pass (29 December 2026, author of batch p5)
+
+Under the updated skill (every concept drawn as the real thing, text revised round the drawings, the
+sources read on 29 December used, every source named at its claim). The drawing plan is in research.md,
+"Drawing plan (full pass, Dec 2026)"; the source log in "Source log, full pass".
+
+**Drawings added.** ClaimFigure (opening: a rat with a head cap, zoomed to a slab of its cortex with the
+coated shank, neurons near it and the glial scar); CoverageFigure (§3: rat, mouse, zebrafish larva, squid
+and fly drawn, with the Animal Welfare Act, the PHS Policy and Directive 2010/63/EU marked in/out/not
+stated under each).
+**Drawings redrawn.** LadderFigure (each rung carries the thing that answers it: printed record, a
+computer, the electrode in warm saline, a slice of human cortex in a dish, a rat, a person);
+BiasPathFigure (the study as run: rats, a coin, two cages, the implanted rat, two microscope slides, one
+with its label covered, the report, a journal and a drawer); ConsentPathFigure (patient, brain with the
+removed block, slice in a dish and a biobank rack, research on tissue and data, and an organoid in a
+culture well as a side branch); JurisdictionFigure (branches for the Directive, the PHS Policy and ASPA
+s.2A; larger rat; new caption); NoticeboardFigure (a framed pinboard with pins; the drawer drawn as a
+drawer).
+**Text.** A walk-through added or rewritten beside every new or redrawn drawing; "In brief", §3, §9 and
+§11 changed for the new sources; the intro explains the [source: …] marks.
+
+**Source changes (what changed and why).**
+- PHS Policy read: the page said other US rules "which we have not read (for example the PHS Policy) may
+  cover them". It now says the PHS Policy's definition is "any live, vertebrate animal ...", so purpose-bred
+  rats and mice are inside it, for work the Public Health Service conducts or funds. The summary table
+  row and §11 changed with it. This is a correction of an open hedge, not of a printed claim.
+- 45 CFR 46.102 read: the page said it had not read the US federal rule on human subjects; it now states
+  the definition of a human subject (identifiable biospecimens included) and names 46.101 and 46.104 as
+  unread.
+- Human Tissue Act 2004 s.1 read: §9 now quotes the Act (s.1(1), s.1(9)) instead of only the HRA
+  summary; the two agree. The territorial extent still comes from the HRA.
+- ASPA 1986 s.2A and Directive 2010/63/EU read: added as table rows and branches; the Commission page
+  row is kept and agrees with the Directive's recital 10.
+- NASEM 2021 read: the organoid paragraph cites its Findings II.1 and IV.1.
+- Reader-facing "not read" notes removed for those six texts; a single "Not read" entry in Technical
+  references now names the five texts still unread and what each would have checked.
+- 9 bare "[source]" tags in the page and 1 in a figure caption replaced by named, linked sources; one
+  "[source: as quoted by the HRA]" replaced by the Act itself plus the HRA; the Sena and Hirst brackets
+  in the simulation's settings now name and link their papers; each table row names its source.
+
+**check_claims.py.** Section 6 added: eleven literal checks for the new sourced statements (PHS
+definition and scope, 46.102(e) wording, HTA s.1(1) and s.1(9), NASEM II.1 and IV.1, Directive Art 1(3)
+and recital 10, ASPA s.2A date), no bare [source], every cited reference id exists and every listed id is
+cited, five stale not-read phrases absent, the coverage drawing's rows rendered. No earlier check
+changed. Run against the old rendered-page.txt it fails only on these new lines (18), as expected until
+the page text is refreshed from the new build; all earlier checks pass.
+
+Not done in this pass by the author: the build, check_page at 390/32 and 1280/16, and the page-text
+refresh (run once at the end by the batch coordinator). Drawings were checked in a dev-server page at
+390 px wide with 200% text and at 1024 px with the record's own label, line and outside-the-box tests:
+clean, and each was looked at in screenshots.
+
+## Full pass completed (30 December 2026, second author of batch p5)
+
+The first author stopped before the checks. Done now:
+
+- ClaimFigure: the neurons and glia are clipped to the slab outline with a `<path>` clipPath (id from useId), so no branch crosses the slab's edge; the shank and coating stay unclipped.
+- Technical references: the "Not read" entry now links each unread text (HTA site, Human Tissue (Scotland) Act 2006, 45 CFR 46.101 and 46.104, ASPA 1986 s.1, 21 CFR Part 58); every reference entry has a working link.
+- check_page.mjs: the per-state lab re-check now tests only that lab's own drawings for label faults (the opening state still checks every drawing on the page); with the new anatomy drawings, re-testing every drawing at each of hundreds of lab states took over 15 minutes per width. No test was removed or loosened.
+- Build dist-fp5 (port 7828). check_page 390/32 and 1280/16: opening state [] at both, 306 lab states with 0 new faults, keyboard ok, 0 console errors (browser-checks-fullpass.txt). rendered-page.txt, rendered-labels.txt and rendered-links.txt refreshed from the 1280/16 run. check_claims.py: 0 failures.

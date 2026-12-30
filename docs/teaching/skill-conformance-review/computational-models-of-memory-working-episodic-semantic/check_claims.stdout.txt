@@ -17,4 +17,11 @@ PASS practice 4 answer lies between the page’s two values
 PASS T3 correction is small (share added below 10 %)
 PASS results file carries the judge lines
 PASS results file equals finals.json to twelve significant digits
+PASS separation drawing: inputs share 4 of 5, codes 2 of 4 (fewer, as the text says)
+PASS the drawn example equals the median over 40 weight draws (2.0)
+PASS separation walk-through on the page
+PASS Barak & Tsodyks 2007 condition quoted on the page (read in full, PMC1808024)
+PASS every one of the 21 reference entries links to its source
+PASS every source tag names an anchored entry; no bare [source]
+PASS Mongillo et al. 2008 named as unread (registration wall), its time constants kept as [choice]
 all PASS

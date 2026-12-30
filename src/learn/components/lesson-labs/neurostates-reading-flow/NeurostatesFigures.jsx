@@ -1,4 +1,8 @@
-import { Canvas, C, Figure, ink, Key, L, R, T } from './NeurostatesShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Units } from './NeurostatesShared.jsx';
+import { Rodent, rodentPoint } from '../anatomy/Rodent.jsx';
+import { HumanFigure } from '../anatomy/Primates.jsx';
+import { line, tone } from '../anatomy/palette.js';
+import { Camera, Monitor, Objective, Wheel } from './RigParts.jsx';
 import { results } from '../../../data/neurostates-results.js';
 
 /* Drawings of the lesson Internally Generated States & Neural Correlates of Behavior.
@@ -48,54 +52,54 @@ export function RigFigure() {
     ['face', lab.face.slice(0, n), hue.reading, null, ''],
     ['cell', lab.counts.slice(0, n), hue.cell, null, ''],
   ];
+  const mouse = { x: 42, y: 74, scale: 0.66 };
+  const eye = rodentPoint('eye', mouse), win = rodentPoint('window', mouse), nose = rodentPoint('whiskerPad', mouse);
+  const plateEnd = rodentPoint('headplateEnd', mouse), clamp = [plateEnd[0] + 6.5, plateEnd[1] - 3.6];
+  const clampLocal = [(clamp[0] - mouse.x) / mouse.scale, (clamp[1] - mouse.y) / mouse.scale];
+  const tip = win[1] - 10, focus = [win[0], win[1] + 4.2];
+  const pupilCam = [50, 47], faceCam = [38, 88];
+  const pupilAngle = Math.atan2(eye[1] - pupilCam[1], eye[0] - pupilCam[0]), pupilBack = [pupilCam[0] - 13 * Math.cos(pupilAngle), pupilCam[1] - 13 * Math.sin(pupilAngle)];
   return <Figure id="rig">
-    <Canvas label="Schematic side view of the experiment: a head-fixed mouse on a running wheel faces a screen that shows a grating; a pupil camera and a face camera film it; a microscope above images cells in visual cortex. Below, five streams on one clock over 30 trials: hidden arousal (dashed), running, pupil, face motion and one cell's spike count." max={320} height={258}>
+    <Canvas label="Schematic side view of the experiment. A mouse, its head held still by a metal head plate cemented to its skull and clamped to a fixed holder, stands with its paws on a running wheel that it can turn. In front of it a monitor, turned towards it, shows a grating of oblique bars, and its light reaches the eye (dashed arrow). One camera, above and in front of the head, films the eye (the pupil camera); another, below the snout, films the snout and whiskers (the face camera). Above the head a two-photon microscope objective looks through a glass window in the skull and images cells in visual cortex (blue dots). Below, five streams on one clock over 30 trials: hidden arousal (dashed), running, pupil, face motion and one cell's spike count." max={320} height={272}>
       {E => {
         const lx = 126;
         return <g>
-          {/* screen with a grating */}
-          <R x={2} y={44} w={12} h={46} c={hue.reading} sw={1.5} />
-          {[0, 1, 2, 3, 4].map(i => <L key={i} plain c={ink.muted} sw={1.2} p={[[3, 50 + 9 * i], [13, 46 + 9 * i]]} />)}
-          <T x={2} y={23} a="start" c={hue.reading}>screen</T>
-          <T x={2} y={37.5} a="start" c={hue.reading}>grating</T>
-          <L c={ink.muted} sw={1.2} dash="3 3" p={[[15, 62], [33, 61]]} />
-          {/* mouse */}
-          <C x={40} y={62} r={8} c={hue.reading} fill={ink.fill} sw={1.6} />
-          <C x={37} y={60} r={1.6} c={hue.reading} fill={hue.reading} sw={1} />
-          <R x={46} y={54} w={44} h={20} r={9} c={hue.reading} sw={1.6} fill={ink.fill} />
-          <L plain c={hue.reading} sw={1.4} p={[[90, 66], [104, 74], [110, 86]]} />
-          {/* microscope over visual cortex */}
-          <R x={44} y={8} w={12} h={20} c={hue.cell} sw={1.6} />
-          <L plain c={hue.cell} sw={1.2} dash="2 3" p={[[50, 28], [47, 54]]} />
-          {[[44, 56], [48, 57], [52, 56]].map(([x, y], i) => <C key={i} x={x} y={y} r={1.6} c={hue.cell} fill={hue.cell} sw={1} />)}
-          <L plain c={ink.axis} sw={1} p={[[56, 16], [lx - 4, 16]]} />
+          <T x={2} y={14} a="start" c={hue.reading}>pupil</T>
+          <T x={2} y={27} a="start" c={hue.reading}>camera</T>
+          <L plain c={ink.axis} sw={1} p={[[41.5, 22.5], [pupilBack[0], pupilBack[1]]]} />
+          <T x={2} y={45} a="start" c={hue.reading}>screen</T>
+          <T x={2} y={57.5} a="start" c={hue.reading}>grating</T>
+          <Units>
+            <Wheel x={79} y={96} r={28} floor={132} />
+            <Monitor x={3} top={64} w={14} h={50} skew={5} foot={128} />
+            <Rodent at={mouse} tail="hanging" headplate clampTo={clampLocal} />
+            <Objective x={win[0]} tip={tip} />
+            <path d={`M${win[0] - 2.2} ${tip}L${focus[0]} ${focus[1]}L${win[0] + 2.2} ${tip}`} fill="none" stroke={hue.cell} strokeWidth={1} strokeDasharray="2 1.6" vectorEffect="non-scaling-stroke" />
+            <Camera x={pupilCam[0]} y={pupilCam[1]} angle={Math.atan2(eye[1] - pupilCam[1], eye[0] - pupilCam[0]) * 180 / Math.PI} />
+            <Camera x={faceCam[0]} y={faceCam[1]} angle={Math.atan2(nose[1] - faceCam[1], nose[0] - faceCam[0]) * 180 / Math.PI} />
+          </Units>
+          <L c={ink.muted} sw={1.2} dash="3 3" p={[[18, 88], [eye[0] - 2.4, eye[1] + 1]]} />
+          {[[-2.6, 0.6], [0, 1.4], [2.6, 0.6]].map(([dx, dy], i) => <C key={i} x={focus[0] + dx} y={focus[1] + dy} r={1.3} c={hue.cell} fill={hue.cell} sw={1} />)}
+          <L plain c={ink.axis} sw={1} p={[[win[0] + 8, 16], [lx - 4, 16]]} />
           <T x={lx} y={19.5} a="start" c={hue.cell}>microscope: cells</T>
-          {/* pupil camera */}
-          <R x={70} y={30} w={14} h={9} c={hue.reading} sw={1.5} />
-          <L c={ink.muted} sw={1.1} dash="2 2" p={[[70, 37], [40, 58]]} />
-          <L plain c={ink.axis} sw={1} p={[[84, 34.5], [lx - 4, 34.5]]} />
-          <T x={lx} y={38} a="start" c={hue.reading}>pupil camera</T>
-          {/* body label */}
-          <L plain c={ink.axis} sw={1} p={[[90, 58], [lx - 4, 58]]} />
+          <L c={ink.muted} sw={1.1} dash="2 2" p={[[pupilCam[0] + 0.6, pupilCam[1] + 1.4], [eye[0] - 0.4, eye[1] - 2.2]]} />
+          <L plain c={ink.axis} sw={1} p={[[109, 58], [lx - 4, 58]]} />
           <T x={lx} y={61.5} a="start" c={hue.reading}>mouse, head fixed</T>
-          {/* wheel */}
-          <C x={84} y={100} r={20} c={hue.reading} fill="none" sw={1.6} />
-          <L plain c={ink.axis} sw={1} p={[[104, 100], [lx - 4, 100]]} />
-          <T x={lx} y={103.5} a="start" c={hue.reading}>wheel: running</T>
-          {/* face camera */}
-          <R x={6} y={112} w={14} h={9} c={hue.reading} sw={1.5} />
-          <L c={ink.muted} sw={1.1} dash="2 2" p={[[18, 112], [33, 68]]} />
-          <T x={2} y={134} a="start" c={hue.reading}>face camera</T>
-          <T x={E - 4} y={134} a="end" c={ink.muted}>schematic, not to scale</T>
+          <L plain c={ink.axis} sw={1} p={[[108, 96], [lx - 4, 96]]} />
+          <T x={lx} y={99.5} a="start" c={hue.reading}>wheel: running</T>
+          <L c={ink.muted} sw={1.1} dash="2 2" p={[[faceCam[0] + 0.6, faceCam[1] - 1.6], [nose[0] - 0.6, nose[1] + 2.4]]} />
+          <L plain c={ink.axis} sw={1} p={[[28, 136], [faceCam[0] - 6.5, faceCam[1] + 15]]} />
+          <T x={2} y={146} a="start" c={hue.reading}>face camera</T>
+          <T x={E - 4} y={146} a="end" c={ink.muted}>schematic, not to scale</T>
           {/* streams on one clock */}
-          <T x={2} y={146} a="start" c={ink.muted}>one clock, 30 trials (4 s each)</T>
+          <T x={2} y={160} a="start" c={ink.muted}>one clock, 30 trials (4 s each)</T>
           {rows.map(([name, v, c, dash], k) => <g key={name}>
-            <T x={2} y={168 + 16 * k} a="start" c={c}>{name}</T>
-            <Trace values={v} x0={58} x1={E - 4} y0={157 + 16 * k} h={12} c={c} dash={dash} />
+            <T x={2} y={182 + 16 * k} a="start" c={c}>{name}</T>
+            <Trace values={v} x0={58} x1={E - 4} y0={171 + 16 * k} h={12} c={c} dash={dash} />
           </g>)}
-          <L plain c={ink.axis} sw={1} p={[[58, 240], [E - 4, 240]]} />
-          <T x={58} y={250} a="start" c={ink.muted}>0 s</T>
-          <T x={E - 4} y={250} a="end" c={ink.muted}>120 s</T>
+          <L plain c={ink.axis} sw={1} p={[[58, 254], [E - 4, 254]]} />
+          <T x={58} y={264} a="start" c={ink.muted}>0 s</T>
+          <T x={E - 4} y={264} a="end" c={ink.muted}>120 s</T>
         </g>;
       }}
     </Canvas>
@@ -391,14 +395,17 @@ export function DriftFigure() {
 
 export function ClubFigure() {
   return <Figure id="club">
-    <Canvas label="Schematic of the club: a stage with the comedian, six tables of audience, and the bar with its till. A dashed cloud over the tables is the room's mood, which nobody measures. An arrow from the mood goes down to the tables and one across to the till. An arrow marks the joke going from the stage to the tables." max={320} height={144}>
+    <Canvas label="Schematic of the club: a stage with the comedian standing at a microphone, six round tables seen from above of audience, and the bar with its till. A dashed cloud over the tables is the room's mood, which nobody measures. An arrow from the mood goes down to the tables and one across to the till. An arrow marks the joke going from the stage to the tables." max={320} height={144}>
       {E => {
         const tables = [0, 1, 2, 3, 4, 5].map(i => [60 + (E - 120) * (i % 3) / 2, i < 3 ? 70 : 100]);
         return <g>
           <R x={4} y={56} w={34} h={56} c={hue.reading} sw={1.5} />
           <T x={21} y={50} c={hue.reading}>stage</T>
-          <C x={21} y={78} r={5} c={hue.reading} fill={ink.fill} sw={1.5} />
-          <L plain c={hue.reading} sw={1.5} p={[[21, 83], [21, 100]]} />
+          <Units>
+            <path d="M28 110V84.6M25 110h6" fill="none" stroke={tone.outline} {...line(1)} />
+            <path d="M29.4 83.8a1.4 1.4 0 1 0-2.8 0a1.4 1.4 0 1 0 2.8 0" fill={tone.pale} stroke="none" />
+            <HumanFigure at={{ x: 18, y: 110, scale: 0.42 }} />
+          </Units>
           <L c={hue.reading} sw={1.3} p={[[40, 78], [50, 78]]} />
           <T x={21} y={124} c={ink.muted}>joke</T>
           {tables.map(([x, y], i) => <g key={i}>

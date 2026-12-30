@@ -300,3 +300,16 @@ Independent reviewer; rechecked only the fixes listed above and looked for regre
 - No regressions.
 
 **Verdict: ACCEPT**
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+- **TankFigure redrawn** as a real towing tank (carriage, wheels, rails, post with force gauge, hull with sheer, bow, keel and transom, bow wave, paint labelled); walk-through sentences added that name the carriage, gauge, paint and crest.
+- **Added FractionatorFigure** (section 3): how a brain is turned into a suspension of nuclei and counted (DAPI for cells, NeuN for neurons), with the rat totals [source: Herculano-Houzel and Lent 2005]; a walk-through paragraph follows the four steps, and the old one-line description of the method is folded into it.
+- **Added ChoiceFigure** (section 7): the answer as an order of questions; a paragraph walks it and places the stumble device in it.
+- **DishBodyFigure** overlap at 768/32 fixed (the second caption line moved down, canvas taller).
+- Redraw-F drawings (ModelsFigure, ReflexLoopFigure, DishBodyFigure, ChainFigure) checked for orientation and landmarks; no fault besides the overlap.
+- Sources: FlyWire 2024 read: 139,255 neurons now printed in the text, OrganismFigure and ModelsFigure; the "tried and not opened" note removed. Herculano-Houzel and Lent 2005 read: rat 200.13 million neurons added; the SD typo in its running text noted in research.md and no SD printed.
+- 5 bare [source] tags replaced (3 in section 3, ModelsFigure and ReflexLoopFigure captions); all other source marks now link to an id in Technical references, and every entry has a link.
+- New **check_page.mjs** (none existed), with the same tests as the other neuroscience checkers and the REFLEX/BENCH lab-state output that check_claims.py reads.
+- check_claims.py: new claims for 139,255, 54.5 million, 200.13 million, 331.65 million and 60.31%, a check that the drawings carry the same values, and that no drawing still prints 100,000 for the fly.
+No program, result or practice changed.

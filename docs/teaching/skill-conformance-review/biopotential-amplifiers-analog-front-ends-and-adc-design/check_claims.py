@@ -101,7 +101,7 @@ claim("On the wire the INA128 puts at least", f"{o['lo_typ'] * 1e3:.3g} mV")
 claim("the thermal voltage", f"{BU['nef']['v_t'] * 1000:.1f} mV")
 claim("each mark is a current our program computed:", f"{BU['nef']['rows'][0]['current_ua']:.2f} µA")
 claim("for 2.4 µV at 2.02 over 7.5 kHz,", f"{BU['nef']['rows'][1]['current_ua']:.2f} µA")
-claim("of its upper corner [source: datasheet, page 22, page image],", f"{BU['nef']['intan_ua_at_7k5']:.1f} µA")
+claim("of its upper corner [source: Intan RHD2000 datasheet, page 22, page image],", f"{BU['nef']['intan_ua_at_7k5']:.1f} µA")
 # section 7
 table("Bits needed by the bits rule", [f"{BU['bits']['rows'][f'{f}|{mv}']:.2f}" for mv in [5, 100, 175, 400] for f in ["12.9", "10", "2.4"]], reach=1500)
 # section 8
@@ -160,6 +160,24 @@ for answer in ["74.6", "14.07", "7.32 µV", "9.52 µV", "1.01 s", "28.3 dB", "15
     count += 1
     if answer in body:
         fails.append(f"practice answer {answer!r} appears in the body")
+
+# full pass (Dec 2026): the AD620's page-1 figures and the arithmetic on them
+ad_left = 10 ** (-100 / 20) * 1e6          # µV per volt left at 100 dB
+chip_left = 10 ** (-82 / 20) * 1e6         # at the chip's 82 dB
+for ctx, ok in [("100 dB leaves 10 µV per volt", abs(ad_left - 10) < 1e-9 and "10 µV left per volt [ours]" in page),
+                ("eight times less than 82 dB", round(chip_left / ad_left) == 8 and "eight times less than the chip’s 82 dB" in page),
+                ("AD620 page-1 values quoted", "at least 100 dB at a gain of 10" in page and "9 nV/√Hz at 1 kHz and 0.28 µV peak to peak over 0.1–10 Hz" in page)]:
+    count += 1
+    if not ok:
+        fails.append(f"AD620: {ctx}")
+
+# every reference entry links to its source (checked on the page source, not the rendered text)
+import re
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "src", "learn", "data", "topics", "neuro-frontend.jsx"), encoding="utf-8").read()
+_refs = re.findall(r'<li id="ref-([a-z0-9]+)">(.*?)</li>', _src, re.S)
+count += 1
+if not (_refs and all('href="https://' in b for _, b in _refs) and set(re.findall(r'<Src id="([a-z0-9]+)"', _src)) <= {r for r, _ in _refs}):
+    fails.append("reference entries: a source tag without an anchored entry, or an entry without a link")
 
 print(f"{count} claims checked, {len(fails)} failed")
 for f in fails:

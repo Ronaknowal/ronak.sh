@@ -79,15 +79,17 @@ difference 6.09 ms
 20
 ms after the pulse
 
-The muscle leg as one study timed it, in a thigh muscle, schematic. Top: the rectus femoris, the muscle down the front of the thigh, seen from the side with its tendon at each end; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres; at the knee end its pull is recorded as force. Below, on one time line in milliseconds from the start of the electrical signal: the fibres are first seen to move after 19.21 milliseconds on ultrasound and the vibration starts after 20.5; force starts after 49.73, that is 19.21 plus 30.52. Averages of 14 young men making a maximal contraction as fast as they could, with the knee bent 30 degrees. No source used on this page times the same leg for a hand muscle.
+The muscle leg as one study timed it, in a thigh muscle, schematic. Top: a leg seen from the side, the thigh level and the knee bent 30 degrees, the shin strapped to a force gauge. Along the front of the thigh lies the rectus femoris; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres. Below, on one time line in milliseconds from the start of the electrical signal, which goes on and grows through the contraction: the fibres are first seen to move after 19.21 milliseconds on ultrasound and the vibration starts after 20.5; force at the gauge starts after 49.73, that is 19.21 plus 30.52. Averages of 14 young men making a maximal contraction as fast as they could. No source used on this page times the same leg for a hand muscle.
 EMG
 MMG
 ultrasound
-force
-thigh muscle (rectus femoris)
+30°
+force gauge
+thigh muscle
+(rectus femoris)
 electrical signal (EMG)
 fibres start to move
-force
+force at the gauge
 19.21
 + 30.52 = 49.73 ms
 0

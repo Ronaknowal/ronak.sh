@@ -1,0 +1,79 @@
+Full pass (29-30 Dec 2026), final build dist-fp5 on port 7828.
+=== 390-32
+390-32 root 32px
+programs still loading: 0
+opening state []
+cx-hub-lab: drawing 369 px; gap drawing bottom to last control 200 px; drawing top to end of result 1118 px; window 844 px
+cx-response-lab: drawing 289 px; gap drawing bottom to last control 291 px; drawing top to end of result 1076 px; window 844 px
+cx-error-lab: drawing 295 px; gap drawing bottom to last control 147 px; drawing top to end of result 885 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+hub-open | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .975 is at the fast pair’s frequency (0.79 s period) and .001 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-0-0 | The wiring is the same in every setting. The hub is steady, with no rhythm; nothing inhibits it. []
+hub-0-0-12 | The wiring is the same in every setting. The hub follows the slow pair. Of its power, .003 is at the fast pair’s frequency (0.79 s period) and .887 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-12-0 | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .970 is at the fast pair’s frequency (0.79 s period) and .001 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-12-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .323 is at the fast pair’s frequency (0.79 s period) and .380 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-1-0-0 | The wiring is the same in every setting. The hub is steady, with no rhythm; nothing inhibits it. []
+hub-1-0-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .034 is at the fast pair’s frequency (0.79 s period) and .644 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+hub-1-12-0 | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .970 is at the fast pair’s frequency (0.79 s period) and .000 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+hub-1-12-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .564 is at the fast pair’s frequency (0.79 s period) and .234 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+response-open | For this stimulation, map + rates reaches a correlation of .766 with the true changes and a rise area of .598 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-0-1 | For this stimulation, one hop reaches a correlation of .473 with the true changes and a rise area of .558 (.5 is chance). Over the 12 test stimulations of this world: correlation .319, rise area .598. []
+response-0-12 | For this stimulation, one hop reaches a correlation of .424 with the true changes and a rise area of .574 (.5 is chance). Over the 12 test stimulations of this world: correlation .319, rise area .598. []
+response-1-1 | For this stimulation, walks reaches a correlation of .522 with the true changes and a rise area of .583 (.5 is chance). Over the 12 test stimulations of this world: correlation .349, rise area .642. []
+response-1-12 | For this stimulation, walks reaches a correlation of .446 with the true changes and a rise area of .634 (.5 is chance). Over the 12 test stimulations of this world: correlation .349, rise area .642. []
+response-2-1 | For this stimulation, bare map reaches a correlation of .441 with the true changes and a rise area of .593 (.5 is chance). Over the 12 test stimulations of this world: correlation .331, rise area .699. []
+response-2-12 | For this stimulation, bare map reaches a correlation of .102 with the true changes and a rise area of .661 (.5 is chance). Over the 12 test stimulations of this world: correlation .331, rise area .699. []
+response-3-1 | For this stimulation, map + rates reaches a correlation of .766 with the true changes and a rise area of .598 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-3-12 | For this stimulation, map + rates reaches a correlation of .824 with the true changes and a rise area of .834 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-4-1 | For this stimulation, look-up reaches a correlation of .543 with the true changes and a rise area of .599 (.5 is chance). Over the 12 test stimulations of this world: correlation .514, rise area .754. []
+response-4-12 | For this stimulation, look-up reaches a correlation of −.079 with the true changes and a rise area of .473 (.5 is chance). Over the 12 test stimulations of this world: correlation .514, rise area .754. []
+response-5-1 | For this stimulation, blend reaches a correlation of .785 with the true changes and a rise area of .631 (.5 is chance). Over the 12 test stimulations of this world: correlation .707, rise area .826. []
+response-5-12 | For this stimulation, blend reaches a correlation of .741 with the true changes and a rise area of .873 (.5 is chance). Over the 12 test stimulations of this world: correlation .707, rise area .826. []
+error-open | With the map all three, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .406; the bare map .367. []
+error-0 | With the map 12 % missed, map + resting rates reaches a median correlation of .602 (exact map, same worlds: .616); with half the cells’ rates .443; the bare map .439. []
+error-1 | With the map 25 % missed, map + resting rates reaches a median correlation of .610 (exact map, same worlds: .616); with half the cells’ rates .446; the bare map .410. []
+error-2 | With the map 1 % false, map + resting rates reaches a median correlation of .615 (exact map, same worlds: .616); with half the cells’ rates .444; the bare map .502. []
+error-3 | With the map 6 % wrong sign, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .431; the bare map .381. []
+error-4 | With the map all three, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .406; the bare map .367. []
+error-5 | With the map heavy, map + resting rates reaches a median correlation of .489 (exact map, same worlds: .616); with half the cells’ rates .385; the bare map .345. []
+lab states tried 203, new faults in them 0
+errors []
+=== 1280-16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+cx-hub-lab: drawing 360 px; gap drawing bottom to last control 115 px; drawing top to end of result 563 px; window 844 px
+cx-response-lab: drawing 282 px; gap drawing bottom to last control 147 px; drawing top to end of result 490 px; window 844 px
+cx-error-lab: drawing 288 px; gap drawing bottom to last control 50 px; drawing top to end of result 399 px; window 844 px
+lab controls that cannot take keyboard focus: 0
+hub-open | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .975 is at the fast pair’s frequency (0.79 s period) and .001 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-0-0 | The wiring is the same in every setting. The hub is steady, with no rhythm; nothing inhibits it. []
+hub-0-0-12 | The wiring is the same in every setting. The hub follows the slow pair. Of its power, .003 is at the fast pair’s frequency (0.79 s period) and .887 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-12-0 | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .970 is at the fast pair’s frequency (0.79 s period) and .001 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-0-12-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .323 is at the fast pair’s frequency (0.79 s period) and .380 at the slow pair’s (3.33 s), each with its second and third harmonics. []
+hub-1-0-0 | The wiring is the same in every setting. The hub is steady, with no rhythm; nothing inhibits it. []
+hub-1-0-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .034 is at the fast pair’s frequency (0.79 s period) and .644 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+hub-1-12-0 | The wiring is the same in every setting. The hub follows the fast pair. Of its power, .970 is at the fast pair’s frequency (0.79 s period) and .000 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+hub-1-12-12 | The wiring is the same in every setting. The hub follows no single rhythm: neither carries .8 of its power. Of its power, .564 is at the fast pair’s frequency (0.79 s period) and .234 at the slow pair’s (6.00 s), each with its second and third harmonics. []
+response-open | For this stimulation, map + rates reaches a correlation of .766 with the true changes and a rise area of .598 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-0-1 | For this stimulation, one hop reaches a correlation of .473 with the true changes and a rise area of .558 (.5 is chance). Over the 12 test stimulations of this world: correlation .319, rise area .598. []
+response-0-12 | For this stimulation, one hop reaches a correlation of .424 with the true changes and a rise area of .574 (.5 is chance). Over the 12 test stimulations of this world: correlation .319, rise area .598. []
+response-1-1 | For this stimulation, walks reaches a correlation of .522 with the true changes and a rise area of .583 (.5 is chance). Over the 12 test stimulations of this world: correlation .349, rise area .642. []
+response-1-12 | For this stimulation, walks reaches a correlation of .446 with the true changes and a rise area of .634 (.5 is chance). Over the 12 test stimulations of this world: correlation .349, rise area .642. []
+response-2-1 | For this stimulation, bare map reaches a correlation of .441 with the true changes and a rise area of .593 (.5 is chance). Over the 12 test stimulations of this world: correlation .331, rise area .699. []
+response-2-12 | For this stimulation, bare map reaches a correlation of .102 with the true changes and a rise area of .661 (.5 is chance). Over the 12 test stimulations of this world: correlation .331, rise area .699. []
+response-3-1 | For this stimulation, map + rates reaches a correlation of .766 with the true changes and a rise area of .598 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-3-12 | For this stimulation, map + rates reaches a correlation of .824 with the true changes and a rise area of .834 (.5 is chance). Over the 12 test stimulations of this world: correlation .618, rise area .739. []
+response-4-1 | For this stimulation, look-up reaches a correlation of .543 with the true changes and a rise area of .599 (.5 is chance). Over the 12 test stimulations of this world: correlation .514, rise area .754. []
+response-4-12 | For this stimulation, look-up reaches a correlation of −.079 with the true changes and a rise area of .473 (.5 is chance). Over the 12 test stimulations of this world: correlation .514, rise area .754. []
+response-5-1 | For this stimulation, blend reaches a correlation of .785 with the true changes and a rise area of .631 (.5 is chance). Over the 12 test stimulations of this world: correlation .707, rise area .826. []
+response-5-12 | For this stimulation, blend reaches a correlation of .741 with the true changes and a rise area of .873 (.5 is chance). Over the 12 test stimulations of this world: correlation .707, rise area .826. []
+error-open | With the map all three, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .406; the bare map .367. []
+error-0 | With the map 12 % missed, map + resting rates reaches a median correlation of .602 (exact map, same worlds: .616); with half the cells’ rates .443; the bare map .439. []
+error-1 | With the map 25 % missed, map + resting rates reaches a median correlation of .610 (exact map, same worlds: .616); with half the cells’ rates .446; the bare map .410. []
+error-2 | With the map 1 % false, map + resting rates reaches a median correlation of .615 (exact map, same worlds: .616); with half the cells’ rates .444; the bare map .502. []
+error-3 | With the map 6 % wrong sign, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .431; the bare map .381. []
+error-4 | With the map all three, map + resting rates reaches a median correlation of .582 (exact map, same worlds: .616); with half the cells’ rates .406; the bare map .367. []
+error-5 | With the map heavy, map + resting rates reaches a median correlation of .489 (exact map, same worlds: .616); with half the cells’ rates .385; the bare map .345. []
+lab states tried 203, new faults in them 0
+errors []

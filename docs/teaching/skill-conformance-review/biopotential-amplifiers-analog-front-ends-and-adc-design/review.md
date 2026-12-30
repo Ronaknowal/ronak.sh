@@ -168,3 +168,24 @@ Same reviewer, under the recheck scope (my round-1 items plus regressions). Serv
 
 ## Coordinator note (27 Dec 2026)
 After round-2 ACCEPT, the minor sign slip in section 9 was fixed: "0.069 with no jumps" now prints the signed value (−0.069), in the page and in check_claims. Fresh 390/32 page text taken from the rebuilt copy; check_claims 149 checked, 0 failed.
+
+## Full pass under the updated skill (29 Dec 2026, author record; not an independent review)
+
+- **Drawings added:** DeviceFigure (a rat with a chronic implant, headstage and cable → the headstage board with
+  electrode connector, amplifier chip and cable connector → inside the chip: amplifiers, multiplexer, converter).
+- **Text:** section 2 introduces the device before the chain and says why the microvolts are amplified a few
+  millimetres from the electrode; the CMRR section adds the AD620 to show that a better amplifier moves only the
+  amplifier's term; the noise section adds the AD620's page-1 noise figures.
+- **Sources:** AD620 datasheet page 1 (read 29 Dec in Chrome's PDF viewer) used in sections 3 and 5, with "tables not
+  read". Every "[source: datasheet …]" now names the Intan RHD2000, INA128 or INA333 datasheet and links to an
+  anchored entry; Hall, Chen and Zhou tags linked too (24 tags named, AD620 adds two).
+- **Nothing corrected:** no number, program or result changed.
+- **Finishing edit (29 Dec):** the Hall, Makinwa & Jang 2023 entry, the one reference without a link, now links to
+  its DOI (10.1109/MSSC.2023.3256353, title matched on Crossref); check_claims.py checks that every entry is linked.
+  DeviceFigure: "electrodes under the cap" now sits above the rat's back with a leader to the cap (it floated under
+  the body, crossing a zoom line and the tail at 390/32); "32 amplifiers" moved clear of the lowest amplifier, the
+  chip panel 6 units taller. check_page's opening state flagged the chip panel (a filled rect, so a mark on the four
+  labels inside it); its outline is now a filled path. At 390/32 it also flagged a zoom line through "electrode
+  connector"; the label now sits just under the connector, between the two zoom lines, without a leader.
+  check_claims.py: the literal "[source: datasheet, page 22, page image]" became "[source: Intan RHD2000 datasheet,
+  page 22, page image]" (wording changed by the source naming of this pass; the number checked is unchanged).

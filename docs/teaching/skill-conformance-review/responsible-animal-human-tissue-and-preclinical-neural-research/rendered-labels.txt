@@ -1,4 +1,14 @@
-The club noticeboard. Four cards are pinned: three report that waxed chains lasted longer, and one, pinned before the test began, says the member will post whatever happens. Below the board, in a drawer, three cards were never pinned: their waxed and plain chains lasted about the same.
+The claim, at two zoom levels. Above: a laboratory rat with a cemented head cap, under which an electrode enters the brain. Below, enlarged: a slab of the rat's cortex cut at right angles to the surface, with the electrode's shank running down from the surface. The shank is wrapped in the new coating. Neurons close to the shank are the cells an electrode can record from; reactive astrocytes and microglia gather round the shank, the start of a glial scar. The claim is that the coating keeps more of the nearby neurons alive. Schematic, not to scale.
+a rat with an implant
+head cap over the skull
+coating
+electrode shank
+neurons near it
+glial scar:
+astrocytes, microglia
+brain surface
+
+The club noticeboard, a framed pinboard. Four cards hang on it, each held by a pin: three report that waxed chains lasted longer, and one, framed in blue and pinned before the test began, says the member will post whatever happens. Below the board an open drawer, with its front and handle, holds three cards that were never pinned: their waxed and plain chains lasted about the same.
 the club noticeboard
 waxed 14 mo, plain 9
 waxed 12 mo, plain 8
@@ -10,41 +20,52 @@ waxed 10 mo, plain 10
 waxed 9 mo, plain 10
 waxed 11 mo, plain 11
 
-The question ladder, from the cheapest rung to the last: existing data: what was already measured with this coating or its parts?; simulation: how far does heat or charge spread from the electrode?; bench test: does the coating crack or corrode in warm saline?; human tissue: do donated cells grow on it in a dish?; animal: how many cells survive near it after 8 weeks in a living brain?; person: does it help the person it was made for?.
+The question ladder, from the cheapest rung to the last, with the thing that answers each rung drawn on it: existing data, a printed record: what was already measured with this coating or its parts?; simulation, a computer running a model: how far does heat or charge spread from the electrode?; bench test, the electrode in warm saline: does the coating crack or corrode in warm saline?; human tissue, a slice of human cortex in a dish: do donated cells grow on it in a dish?; animal, a rat: how many cells survive near it after 8 weeks in a living brain?; person, a person: does it help the person it was made for?.
 1 existing data
 what was already measured
-with this coating or its parts?
+with this coating or its
+parts?
 2 simulation
-how far does heat or charge
-spread from the electrode?
+how far does heat or
+charge spread from the
+electrode?
 3 bench test
 does the coating crack or
 corrode in warm saline?
 4 human tissue
-do donated cells grow
-on it in a dish?
+do donated cells grow on
+it in a dish?
 5 animal
-how many cells survive near it
-after 8 weeks in a living brain?
+how many cells survive
+near it after 8 weeks in
+a living brain?
 6 person
 does it help the person
 it was made for?
 climb only as high as needed
 
-One rat study meets different texts in different places. EU, EC web page (no date given): the “Three Rs”; a final goal of full replacement. USA, AWA 2132(g), as read 27 Dec 2026: “animal” excludes rats (Rattus), mice (Mus) bred for research. USA, FDA BCI guidance, May 2021: supports the 3Rs (nonbinding); GLP studies, 21 CFR Part 58. Great Britain, guidance, updated 13 July 2026: 3 Home Office licences: place, project and person. UK government technical advice, updated 25 March 2026: inspectors judge whether harms can be justified by benefits. before people, Helsinki (WMA), October 2024: ¶21: animal work as appropriate; ¶23: ethics committee first.
+A laboratory rat, drawn from the side. One rat study meets different texts in different places. EU, Directive 2010/63/EU, 2010: Art 4: the 3Rs, with replacement “wherever possible”. USA, AWA 2132(g), as read 27 Dec 2026: “animal” excludes rats (Rattus), mice (Mus) bred for research. USA, PHS Policy (PHS-funded work): “any live, vertebrate animal”: rats and mice included. USA, FDA BCI guidance, May 2021: supports the 3Rs (nonbinding); GLP studies, 21 CFR Part 58. UK, ASPA 1986 s.2A, from 1 Jan 2013: the Secretary of State must act to ensure compliance with the 3Rs. Great Britain, guidance, updated 13 July 2026: 3 Home Office licences: place, project and person. UK government technical advice, updated 25 March 2026: inspectors judge whether harms can be justified by benefits. before people, Helsinki (WMA), October 2024: ¶21: animal work as appropriate; ¶23: ethics committee first.
 the same rat study
 EU
-EC web page (no date given)
-the “Three Rs”; a final goal of
-full replacement
+Directive 2010/63/EU, 2010
+Art 4: the 3Rs, with replacement
+“wherever possible”
 USA
 AWA 2132(g), as read 27 Dec 2026
 “animal” excludes rats (Rattus),
 mice (Mus) bred for research
 USA
+PHS Policy (PHS-funded work)
+“any live, vertebrate animal”:
+rats and mice included
+USA
 FDA BCI guidance, May 2021
 supports the 3Rs (nonbinding);
 GLP studies, 21 CFR Part 58
+UK
+ASPA 1986 s.2A, from 1 Jan 2013
+the Secretary of State must act
+to ensure compliance with the 3Rs
 Great Britain
 guidance, updated 13 July 2026
 3 Home Office licences: place,
@@ -58,22 +79,58 @@ Helsinki (WMA), October 2024
 ¶21: animal work as appropriate;
 ¶23: ethics committee first
 
-The path of one rat study, top to bottom: animals, allocation to groups, implant, reading the outcome, analysis, report. At allocation a coin (randomisation) or the experimenter's choice; choosing adds design bias, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. At the outcome reading, a reader who does not know the groups (blinding) or one who does. After the report, a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always. The record a reader sees holds only what passed.
+Which animals three texts reach. Five animals are drawn: a rat, a mouse, a zebrafish larva, a squid and a fly. Animal Welfare Act 2132(g) (USA; US Code, read 27 Dec 2026): rat out, mouse out, zebrafish larva ·, squid ·, fly ·. PHS Policy, section III (USA, PHS-funded work; 29 Dec 2026): rat in, mouse in, zebrafish larva in, squid out, fly out. Directive 2010/63/EU, Art 1(3) (EU, 2010; read 29 Dec 2026): rat in, mouse in, zebrafish larva once feeding, squid in, fly out. In means inside the text's definition, out means excluded by it or outside it, a dot means the quoted clause does not say.
+rat
+mouse
+zebrafish
+larva
+squid
+fly
+Animal Welfare Act 2132(g)
+USA; US Code, read 27 Dec 2026
+out
+out
+·
+·
+·
+PHS Policy, section III
+USA, PHS-funded work; 29 Dec 2026
+in
+in
+in
+out
+out
+Directive 2010/63/EU, Art 1(3)
+EU, 2010; read 29 Dec 2026
+in
+in
+once
+feeding
+in
+out
+
+One rat study drawn as it is run, top to bottom. Animals: four rats. Allocation: a coin splits them into two cages, coated electrode and plain electrode (randomisation); if the experimenter chooses instead, design bias enters, which Hirst and colleagues put at 0.07 SMD in their primary analysis and 0.16 in a secondary one. Implant: a rat with its head cap, weeks pass. Outcome reading: two microscope slides of the rat's brain with the electrode's track; on the left slide the label is covered, so the person counting cells does not know the group (blinding); on the right the label reads coated, so the reader knows. Analysis and report: a written report. Then a filter decides what is published: a significantly positive result always, a dull one with a chance of 1 in 10 in the simulated record, a registered study always; the other 9 dull results in 10 go to the drawer. The record a reader sees holds only what passed.
 animals
 allocation
-implant
-outcome reading
-analysis
-report
+coated
+plain
 coin: randomised
-choice: +0.07 SMD
-blinded reader
-reader who knows
-published
+chosen: +0.07 SMD
+implant
+electrode implanted;
+weeks pass
+outcome reading
+coated
+left: label covered (blinded)
+right: the reader knows
+analysis, report
 significantly positive:
 dull: 1 in 10 published
 registered: always
+published
 9 in 10: the drawer
+journal
+drawer
 the record = what was published
 
 One simulated record: 60 studies attempted, 19 published. Each study is a mark at its estimate; the true effect is 0; the pool of the published studies lies at 0.26 SMD.
@@ -115,24 +172,45 @@ studies of many sizes
 this record: 5 to 10 per group
 estimate across; error down
 
-The path of human tissue and data from a patient to research, with the text that speaks at each step. patient. surgery: tissue removed: Human Tissue Act, as the HRA summarises it (1 September 2025): living donors: may be used without consent if ethically approved and the researcher cannot identify them; deceased: consent always. biobank: Taipei (WMA, revised Oct 2016): consent valid only if informed; an independent ethics committee approves, with a right to monitor. research: tissue and data: Helsinki ¶32 (WMA, October 2024): consent to collect, process, store identifiable data and material.
+The path of human tissue and data from a patient to research, each step drawn, with the text that speaks at it. patient: having brain surgery. surgery: tissue removed: Human Tissue Act 2004, s.1 (E, W and NI, says the HRA): living donor: no consent needed to store and use it for approved research if the researcher cannot identify them (s.1(7)–(9)); deceased: “appropriate consent” (s.1(1)). slice, and biobank: Taipei (WMA, Oct 2016): consent valid only if informed; an independent ethics committee approves, with a right to monitor. research: tissue and data: Helsinki ¶32 (WMA, 2024): consent to collect, process and store identifiable data and material. US Common Rule, 46.102(e): a living person is a human subject when biospecimens are obtained by interacting with them, or are identifiable. brain organoid (a side branch from the biobank): grown from stem cells (drawn enlarged). NASEM report, 2021: far from a mature brain; activity measures are not enough to say if one is conscious or feels pain.
 patient
+having brain surgery
 surgery: tissue removed
-Human Tissue Act, as the HRA
-summarises it (1 September 2025):
-living donors: may be used without
-consent if ethically approved and
-the researcher cannot identify
-them; deceased: consent always
-biobank
-Taipei (WMA, revised Oct 2016):
-consent valid only if informed;
-an independent ethics committee
-approves, with a right to monitor
+Human Tissue Act 2004, s.1
+(E, W and NI, says the HRA):
+living donor: no consent
+needed to store and use it
+for approved research if
+the researcher cannot
+identify them (s.1(7)–(9));
+deceased: “appropriate
+consent” (s.1(1))
+slice, and biobank
+Taipei (WMA, Oct 2016):
+consent valid only if
+informed; an independent
+ethics committee approves,
+with a right to monitor
 research: tissue and data
-Helsinki ¶32 (WMA, October 2024):
-consent to collect, process, store
-identifiable data and material
+Helsinki ¶32 (WMA, 2024):
+consent to collect,
+process and store
+identifiable data and
+material.
+US Common Rule, 46.102(e):
+a living person is a human
+subject when biospecimens
+are obtained by interacting
+with them, or are
+identifiable
+brain organoid
+grown from stem cells
+(drawn enlarged).
+NASEM report, 2021:
+far from a mature brain;
+activity measures are not
+enough to say if one is
+conscious or feels pain
 
 One project on a timeline: idea, which rung of the ladder?; approval, may it be done, and how? (committee, licence, consent); the work, randomise, blind, count; report, can a reader tell what was done? (ARRIVE 2.0 (2020)); the record, does it hold? what is missing? (only a reading of the record); first human study, Helsinki ¶21, ¶23 (2024). ARRIVE item 14 makes the report name the approval; nothing makes the report or the approval into evidence.
 idea

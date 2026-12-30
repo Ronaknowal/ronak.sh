@@ -390,3 +390,10 @@ Rebuilt alone (port 7762). Looked at SortingFigure, SynapseFigure, ReadingsFigur
 - New drawing: ConnectionFigure (two pyramidal cells, axon of A branching to five contacts on B; spike, response at 1.47 ms, 0.43 mV bar, a failure row), with a two-paragraph walk-through replacing "two numbers missing on purpose".
 - Sources: Henze 2000 now carries the 60 µV and the density; Jouhanneau 2015, Markram 1997, Allen & Stevens 1994 and Hill 2011 added with conditions; every bare [source] and its variants named and linked (about 12).
 - check_claims: 7 new checks (Hill example solved, both connection studies, Henze count, Hill ratio).
+
+## Review fixes (30 Dec)
+- Table row: "60 µV at 50 µm" is marked [choice] (the edge of where Henze saw spikes above 60 µV), tags linked. "fail just as often" → "also fail more often than not". The connection-versus-terminal sentence is marked [ours: a reading, not tested here].
+- ConnectionFigure's response is drawn with Jouhanneau's time to peak (6.66 ms) and decay (16.22 ms); both added to the reference entry and checked. Cells enlarged (scale 0.9).
+
+## Review fixes, recheck (30 Dec)
+- ConnectionFigure: Jouhanneau's 16.22 ms is their decay time from 80 % to 20 % of peak, not a time constant. The caption and reference entry say so; the drawn response's decay is now solved so that its 80→20 % fall takes 16.22 ms with the peak kept 6.66 ms after the start, and the amplitude bar stands exactly at the peak (8.13 ms after the spike). check_claims solves the shape independently, samples the curve and checks both the peak time and the 80→20 % fall.

@@ -1,8 +1,8 @@
-A synapse gets stronger or weaker with use, and in a dish the direction can depend on which of its two cells fired first, within tens of milliseconds. Plasticity, Sensory Systems & Motor Systems tells how such changes were measured, in what preparation and with what errors; this page does not repeat its numbers. It asks what a rule of that kind does when it runs. Hebb put the idea in 1949, in words that Gerstner and colleagues’ textbook Neuronal Dynamics prints as: “When an axon of cell A is near enough to excite cell B and repeatedly or persistently takes part in firing it”, “some growth process or metabolic change takes place in one or both cells such that A's efficiency … is increased” [source: as quoted by Gerstner and colleagues, §19.1].
+A synapse gets stronger or weaker with use: a lasting strengthening after brief bursts of input was first reported in the hippocampus of anaesthetised rabbits [source: Bliss and Lømo 1973], and in slices the direction can depend on which of its two cells fired first, within tens of milliseconds [source: Feldman 2012, a review]. Plasticity, Sensory Systems & Motor Systems tells how such changes were measured, in what preparation and with what errors; this page does not repeat its numbers. It asks what a rule of that kind does when it runs. Hebb put the idea in 1949, in words that Gerstner and colleagues’ textbook Neuronal Dynamics prints as: “When an axon of cell A is near enough to excite cell B and repeatedly or persistently takes part in firing it”, “some growth process or metabolic change takes place in one or both cells such that A's efficiency … is increased” [source: as quoted by Gerstner et al., Neuronal Dynamics, §19.1].
 
 The question. A synapse sees only three things: how active the sending cell is, how active the receiving cell is, and its own strength. If it grows stronger whenever both cells are active, what does the receiving cell end up listening to? Why does the rule destroy itself unless something holds it back? And does it matter what holds it back?
 
-Nothing on this page is a claim about any patient, therapy or device. The page marks where each number comes from: [source] for a paper or book we read, with what part of it we read; [choice] for a number we picked; [ours] for our own arithmetic or simulation. We measured nothing. All simulations are small NumPy programs, linked where they are used.
+Nothing on this page is a claim about any patient, therapy or device. The page marks where each number comes from: [source: …] for a paper or book we read, named where it is used and listed under Technical references with what part of it we read; [choice] for a number we picked; [ours] for our own arithmetic or simulation. We measured nothing. All simulations are small NumPy programs, linked where they are used.
 
 A plain rival wins one comparison outright, and the page says so first. If the inputs can be stored, the counted rule (store the inputs, compute their covariance, take its top eigenvector) is better than the Hebbian rule that finds the same direction from 200 bars on: not settled at 50 bars; better at 200, 1,000 and 5,000 (section 7). What a Hebbian rule buys is not accuracy. It is a rule that runs at each synapse, one input at a time, with nothing stored.
 
@@ -54,7 +54,15 @@ i
 3
 	​
 
-, and nothing else. It cannot see the other weights or the other inputs. A rule that uses only what is inside the box is called local, and every rule on this page is local in that sense.
+, and nothing else. It cannot see the other weights or the other inputs. A rule that uses only what is inside the box is called local, and every rule on this page is local in that sense. Where is that box in a real cell?
+
+Schematic, not to scale: a bouton is about 1 µm across and the cleft about 20 nm, so the zoom is thousands of times the cell’s scale; the dendrite carries far more spines than drawn. In the rate model of this page, one weight wᵢ stands for all the synapses one input makes on the cell.
+
+The same cell drawn as a neuron. On the right, the receiving cell, a pyramidal cell, with its dendrite rising from the cell body. The five input axons end on the dendrite, each in a small swelling, a bouton; follow axon 3, highlighted and marked x₃ → synapse 3, to the dashed circle and down into the zoom. Its spikes arrive at the bouton: x₃ arrives there. Across the cleft, on the head of a spine of the receiving cell, the receptors set how much current one spike produces: that is w₃. The receiving cell's own activity, y, is made at its cell body, where its spikes start, and the spine sees it as the voltage of the dendrite it sits on (y: dendrite’s V). So the dashed box of the model is a place: one contact, where x₃, w₃ and the cell's voltage meet, and from which the other inputs' contacts are out of reach. One more thing the real form shows: an input does not make one synapse. Between two layer 5 pyramidal cells of rat cortex, Markram and colleagues found 4 to 8 contacts per connection (mean 5.5, 19 connections), mostly on basal (63 %) and apical oblique (27 %) dendrites [source: Markram et al. 1997, abstract; slices from rats aged 14 to 16 days]. In the rate model one weight w
+i
+	​
+
+ stands for all of them together.
 
 3. Hebb's rule as an update
 
@@ -96,7 +104,7 @@ j
 syn
 	​
 
- is the plasticity rate, a small number per update. Neuronal Dynamics writes the same rule as the product term of a general local rule and calls it “the prototype of Hebbian learning” [source: Gerstner and colleagues, eq. 19.3]. The program below does this bar, then repeats it.
+ is the plasticity rate, a small number per update. Neuronal Dynamics writes the same rule as the product term of a general local rule and calls it “the prototype of Hebbian learning” [source: Gerstner et al., Neuronal Dynamics, eq. 19.3]. The program below does this bar, then repeats it.
 
 python
 hebb_by_hand.py
@@ -303,7 +311,7 @@ y
 ˉ
 	​
 
- are running means that forget with a time constant of 1,000 bars [choice]. Neuronal Dynamics gives the covariance rule as its eq. 19.6 [source].
+ are running means that forget with a time constant of 1,000 bars [choice]. Neuronal Dynamics gives the covariance rule as its eq. 19.6 [source: Gerstner et al., Neuronal Dynamics].
 
 In twenty choirs (seeds 2901 to 2920, 20,000 bars each) plain Hebb pointed to the mean-rate direction after 1,000 bars: cosine at least 0.9994 in every choir. The covariance rule ended along PC1 with cosine 0.991 (median; at least .98 in 19 of 20, lowest 0.976). Both grew past a million times their starting length in all 20 [ours]. The plot shows the growth; the other curves belong to the next section.
 
@@ -369,7 +377,7 @@ x
 
 =1 until one weight reaches its bound.
 
-The neatest multiplicative brake is Oja’s rule, named after Oja (1982) as Gerstner and colleagues cite it; the rule is their eq. 19.7, and the analysis below is ours. The drawing shows one update at a weight on the circle.
+The neatest multiplicative brake is Oja’s rule, named after Oja (1982) as Gerstner and colleagues cite it (we could not read the paper itself); the rule is their eq. 19.7, and the analysis below is ours. The drawing shows one update at a weight on the circle.
 
 Δw=η
 syn
@@ -501,7 +509,7 @@ x
 
 Graded or sharpened. Do the two normalisations learn the same thing? Not when the two sections sing a little together. In a second choir the tenors share correlation .25 with each alto [choice]; PC1 is then 0.420 on each alto and 0.271 on each tenor. The bars show PC1, then Oja’s rule and subtractive normalisation (sum of weights 3, each between 0 and 0.75 [choice]) after 20,000 bars in choir 2902, one in which the altos won.
 
-Oja’s weights are graded, close to PC1: the tenor-to-alto ratio was 0.629 (median of 20; PC1’s is 0.645; within .05 of it in 13 of 20). Subtraction gives a sharpened answer: a few weights at the top and the rest near zero, as many at the top as the fixed sum allows. These are the two outcomes Miller and MacKay (1994) state, multiplicative “converge to the principal eigenvector” and “graded”, subtractive “almost all synaptic strengths reach either the maximum or minimum allowed value” and “sharpened” [source: their abstract]. Our planned line asked for each alto within 1 % of the bound and each tenor below 5 % of it, in at least 18 of 20 choirs. It failed: 9 of 20. A looser count, chosen after the runs, shows why: in 20 of 20 choirs exactly four weights ended within 10 % of the top, but which four varied: the four altos in 14 of 20, the four tenors in 1, and a mix that included the soloist in 4. The four altos alone at the top, with every other weight below 5 % of the bound, came out in 14 of 20 by that looser count, still short of 18. Sharpening chooses the most correlated section often, not always. With two equally correlated sections, by the same looser count, the altos took all four places in 8, the tenors in 12 and a mix in 0 [ours].
+Oja’s weights are graded, close to PC1: the tenor-to-alto ratio was 0.629 (median of 20; PC1’s is 0.645; within .05 of it in 13 of 20). Subtraction gives a sharpened answer: a few weights at the top and the rest near zero, as many at the top as the fixed sum allows. These are the two outcomes Miller and MacKay (1994) state, multiplicative “converge to the principal eigenvector” and “graded”, subtractive “almost all synaptic strengths reach either the maximum or minimum allowed value” and “sharpened” [source: Miller and MacKay 1994, abstract]. Our planned line asked for each alto within 1 % of the bound and each tenor below 5 % of it, in at least 18 of 20 choirs. It failed: 9 of 20. A looser count, chosen after the runs, shows why: in 20 of 20 choirs exactly four weights ended within 10 % of the top, but which four varied: the four altos in 14 of 20, the four tenors in 1, and a mix that included the soloist in 4. The four altos alone at the top, with every other weight below 5 % of the bound, came out in 14 of 20 by that looser count, still short of 18. Sharpening chooses the most correlated section often, not always. With two equally correlated sections, by the same looser count, the altos took all four places in 8, the tenors in 12 and a mix in 0 [ours].
 
 Every rule of this section, and the sliding threshold of section 8, is in one short program that runs many choirs at once; the choir itself is in choir.py, and the runs behind the numbers above are e1_brakes.py, whose printed lines are in runs.stdout.txt.
 
@@ -530,49 +538,14 @@ Length after 20,000 bars: 3.09 × 10¹²⁴ (it started at 0.175). Direction: co
 Plain Hebb and the fixed leak at 0.98 λ₁(Qₓ) end pointing at the drone; the covariance rule at the altos, at an enormous length; hard bounds at everyone; Oja’s rule at the drone or the altos depending on whether it centres.
 
 Four brakes in the choir with sections apart, 20 choirs, 20,000 bars [ours]
-
-rule
-plain Hebb
-length after 20,000 bars
-beyond 10⁶ × start in 20 of 20
-direction
-mean-rate (drone) direction, cosine ≥ 0.9994 after 1,000 bars
-rule
-covariance rule
-length after 20,000 bars
-beyond 10⁶ × start in 20 of 20
-direction
-PC1, cosine median 0.991
-rule
-fixed leak, 0.98 λ₁(Qₓ)
-length after 20,000 bars
-grew in 20 of 20
-direction
-drone
-rule
-fixed leak, 1.02 λ₁(Qₓ)
-length after 20,000 bars
-below 1/100 of start in 20 of 20
-direction
-(shrinks to nothing)
-rule
-hard bounds (0 to 1)
-length after 20,000 bars
-every weight at the top
-direction
-all 12 at the bound in 20 of 20
-rule
-Oja's rule, raw
-length after 20,000 bars
-1.0002 to 1.0003
-direction
-drone, cosine ≥ 0.9993
-rule
-Oja's rule, centred
-length after 20,000 bars
-1.0016 to 1.0020
-direction
-PC1, cosine median 0.9960
+rule	length after 20,000 bars	direction
+plain Hebb	beyond 10⁶ × start in 20 of 20	mean-rate (drone) direction, cosine ≥ 0.9994 after 1,000 bars
+covariance rule	beyond 10⁶ × start in 20 of 20	PC1, cosine median 0.991
+fixed leak, 0.98 λ₁(Qₓ)	grew in 20 of 20	drone
+fixed leak, 1.02 λ₁(Qₓ)	below 1/100 of start in 20 of 20	(shrinks to nothing)
+hard bounds (0 to 1)	every weight at the top	all 12 at the bound in 20 of 20
+Oja's rule, raw	1.0002 to 1.0003	drone, cosine ≥ 0.9993
+Oja's rule, centred	1.0016 to 1.0020	PC1, cosine median 0.9960
 
 Deeper: why subtraction ends at the bounds. Taking the mean change from every free synapse keeps ∑
 i
@@ -604,49 +577,12 @@ The counted rule keeps every bar, n rows of 12 numbers, builds the covariance ma
 
 the counted rule (store, covariance, eigenvector)
 Oja's rule, one pass, its better tuned step
-
 Angle to PC1 in degrees, 20 choirs (seeds 2901 to 2920), median [ours]
-
-bars (n)
-50
-Oja's rule, its better step
-17.39 (constant step)
-the counted rule
-14.99
-counted minus Oja: mean and 95 % t interval
-−1.74 [−5.71, +2.24]
-verdict
-not settled
-bars (n)
-200
-Oja's rule, its better step
-15.20 (falling step)
-the counted rule
-7.80
-counted minus Oja: mean and 95 % t interval
-−7.25 [−13.16, −1.33]
-verdict
-counted rule better
-bars (n)
-1,000
-Oja's rule, its better step
-11.07 (falling step)
-the counted rule
-3.69
-counted minus Oja: mean and 95 % t interval
-−5.88 [−7.98, −3.78]
-verdict
-counted rule better
-bars (n)
-5,000
-Oja's rule, its better step
-2.70 (falling step)
-the counted rule
-1.69
-counted minus Oja: mean and 95 % t interval
-−1.17 [−1.78, −0.57]
-verdict
-counted rule better
+bars (n)	Oja's rule, its better step	the counted rule	counted minus Oja: mean and 95 % t interval	verdict
+50	17.39 (constant step)	14.99	−1.74 [−5.71, +2.24]	not settled
+200	15.20 (falling step)	7.80	−7.25 [−13.16, −1.33]	counted rule better
+1,000	11.07 (falling step)	3.69	−5.88 [−7.98, −3.78]	counted rule better
+5,000	2.70 (falling step)	1.69	−1.17 [−1.78, −0.57]	counted rule better
 
 At 50 bars the difference is not settled; from 200 bars on the counted rule is better at every count, and Oja’s rule was worse in 18, 19 and 17 of the 20 choirs. Giving Oja the true means instead of running ones, once, as a side row: 7.36° at 1,000 bars against 11.07° with running means and 3.69° for the counted rule. The library route is the counted rule with a familiar call: scikit-learn’s PCA gives the same axis as NumPy’s eigenvector, to the printed digits.
 
@@ -670,7 +606,7 @@ tenors
 soloist
 drone
 
-A cell that answers one song and not the others is selective. Bienenstock, Cooper and Munro (1982) proposed a rule in which a synapse’s change depends on its input, on the cell’s output, and “on a slowly varying time-averaged value of the postsynaptic activity” [source: their abstract]. The drawing is the shape of such a rule.
+A cell that answers one song and not the others is selective. Bienenstock, Cooper and Munro (1982) proposed a rule in which a synapse’s change depends on its input, on the cell’s output, and “on a slowly varying time-averaged value of the postsynaptic activity” [source: Bienenstock et al. 1982, abstract]. The drawing is the shape of such a rule.
 
 Δw
 i
@@ -732,7 +668,7 @@ M
 0
 	​
 
- a scale), so if responses grow, the threshold grows faster and turns strengthening into weakening (the dashed curve). Responses to all songs cannot all stay above it; the one that is largest keeps growing while the others are pushed below. This is Neuronal Dynamics’ eq. 19.8 to 19.9 with a sliding threshold [source]. In our runs η
+ a scale), so if responses grow, the threshold grows faster and turns strengthening into weakening (the dashed curve). Responses to all songs cannot all stay above it; the one that is largest keeps growing while the others are pushed below. This is Neuronal Dynamics’ eq. 19.8 to 19.9 with a sliding threshold [source: Gerstner et al., Neuronal Dynamics]. In our runs η
 syn
 	​
 
@@ -818,7 +754,7 @@ A positive lag (the voice sang just before the singer) strengthens; a negative l
 −
 	​
 
- as a positive number with the minus sign shown [source, and our convention]. The equation leaves out a lag of exactly 0. Our program, and the lab with it, counts a pre and a post spike in the same time step as pre before post: the pre trace is raised before the singer’s spike reads it, so the pair strengthens by the full A
+ as a positive number with the minus sign shown [source: Gerstner et al., Neuronal Dynamics, and our convention]. The equation leaves out a lag of exactly 0. Our program, and the lab with it, counts a pre and a post spike in the same time step as pre before post: the pre trace is raised before the singer’s spike reads it, so the pair strengthens by the full A
 +
 	​
 
@@ -877,7 +813,7 @@ Each voice keeps a pre trace: it jumps by 1 at every spike of that voice and dec
 −
 	​
 
- times the post trace. This applies the window to every pair of spikes without storing any spike times (“all-to-all” pairing; LTP at the post spike and LTD at the pre spike, as Neuronal Dynamics puts it [source]).
+ times the post trace. This applies the window to every pair of spikes without storing any spike times (“all-to-all” pairing; LTP at the post spike and LTD at the pre spike, as Neuronal Dynamics puts it [source: Gerstner et al., Neuronal Dynamics, §19.2]).
 
 What it does on average. If a voice and the singer fired independently at rates x
 i
@@ -939,7 +875,7 @@ max
 +
 	​
 
-; time step 0.5 ms; weights start at 0.05. Song, Miller and Abbott (2000) reported that in their models STDP can “automatically balance synaptic strengths” and that “Inputs that fire the postsynaptic neuron with short latency or that act in correlated groups” win [source: their abstract, which is all we read]. We credit none of our settings to them, and the rates our singer reaches with this window (57.6 to 81.6 Hz over the final runs, at a time step of 0.5 ms) are our own simulation’s, compared with no published regime. Section 10 shows that the time step alone moves them.
+; time step 0.5 ms; weights start at 0.05. Song, Miller and Abbott (2000) reported that in their models STDP can “automatically balance synaptic strengths” and that “Inputs that fire the postsynaptic neuron with short latency or that act in correlated groups” win [source: Song et al. 2000, abstract, which is all we read]. We credit none of our settings to them, and the rates our singer reaches with this window (57.6 to 81.6 Hz over the final runs, at a time step of 0.5 ms) are our own simulation’s, compared with no published regime. Section 10 shows that the time step alone moves them.
 
 The traces and the singer in code, with every run sharing one time loop:
 
@@ -953,7 +889,7 @@ A section among voices singing alone. Fifty voices copy a shared source with pro
 the section (50 voices sharing entries)
 voices alone (150)
 
-The section’s mean weight was between 0.989 and 0.995 of the bound in all ten choirs; the voices alone averaged 0.496 to 0.553, split between the bottom and the top; 85 to 92 % of all weights ended within 10 % of a bound. All three planned lines passed in 10 of 10 [ours]. The split of the lone voices is the bimodal outcome Gilson and Fukai (2011) describe for additive STDP, which they say needs “hard boundaries to secure the stability of weight dynamics”, while weight-dependent STDP “ensures stability, but it lacks sufficiently strong competition” [source; not tested here].
+The section’s mean weight was between 0.989 and 0.995 of the bound in all ten choirs; the voices alone averaged 0.496 to 0.553, split between the bottom and the top; 85 to 92 % of all weights ended within 10 % of a bound. All three planned lines passed in 10 of 10 [ours]. The split of the lone voices is the bimodal outcome Gilson and Fukai (2011) describe for additive STDP, which they say needs “hard boundaries to secure the stability of weight dynamics”, while weight-dependent STDP “ensures stability, but it lacks sufficiently strong competition” [source: Gilson and Fukai 2011; not tested here].
 
 The rate brake. Without a section, voices at 10 Hz and at 20 Hz, five choirs each, 900 s:
 
@@ -983,39 +919,11 @@ The balance of the window. The same section choir for 300 s, two choirs per sett
 :
 
 Final mean weight as a share of the bound, 300 s, two choirs each [ours]
-
-A₋τ₋ ÷ A₊τ₊
-0.95
-the section
-0.995, 0.996
-voices alone
-0.995, 0.996
-singer (Hz)
-113.4, 113.6
-A₋τ₋ ÷ A₊τ₊
-1.00
-the section
-0.994, 0.995
-voices alone
-0.990, 0.991
-singer (Hz)
-102.5, 102.6
-A₋τ₋ ÷ A₊τ₊
-1.05
-the section
-0.991, 0.992
-voices alone
-0.476, 0.502
-singer (Hz)
-57.6, 60.4
-A₋τ₋ ÷ A₊τ₊
-1.10
-the section
-0.995, 0.994
-voices alone
-0.173, 0.184
-singer (Hz)
-27.6, 29.7
+A₋τ₋ ÷ A₊τ₊	the section	voices alone	singer (Hz)
+0.95	0.995, 0.996	0.995, 0.996	113.4, 113.6
+1.00	0.994, 0.995	0.990, 0.991	102.5, 102.6
+1.05	0.991, 0.992	0.476, 0.502	57.6, 60.4
+1.10	0.995, 0.994	0.173, 0.184	27.6, 29.7
 
 The lone voices end lower at every step up of the weakening side, and at 0.95 and 1.00, where the window adds up to a strengthening or to nothing, they go to the top with the section, as the average-change formula predicts; the section stays near the top in every row. Only two choirs per setting and 300 s: read the direction, not the digits.
 
@@ -1039,43 +947,10 @@ The leaders’ pairs pile up just right of zero, under the strengthening side; t
 Over ten choirs, 40 s each with the weights held, and the rate rule beside it at bins from 5 to 100 ms:
 
 Drift with weights held, echo delay 10 ms, median of ten choirs [ours]
-
-group
-leaders
-STDP drift (A₊ per voice per s)
-+0.903
-STDP drift above 0
-10 of 10
-rate rule, 50 ms bins
-+0.0514
-rate rule above 0 (50 ms)
-10 of 10
-rate rule above 0 (5 ms)
-10 of 10
-group
-echoes
-STDP drift (A₊ per voice per s)
-−0.196
-STDP drift above 0
-0 of 10
-rate rule, 50 ms bins
-+0.0321
-rate rule above 0 (50 ms)
-10 of 10
-rate rule above 0 (5 ms)
-10 of 10
-group
-alone
-STDP drift (A₊ per voice per s)
-+0.165
-STDP drift above 0
-10 of 10
-rate rule, 50 ms bins
-+0.0115
-rate rule above 0 (50 ms)
-10 of 10
-rate rule above 0 (5 ms)
-10 of 10
+group	STDP drift (A₊ per voice per s)	STDP drift above 0	rate rule, 50 ms bins	rate rule above 0 (50 ms)	rate rule above 0 (5 ms)
+leaders	+0.903	10 of 10	+0.0514	10 of 10	10 of 10
+echoes	−0.196	0 of 10	+0.0321	10 of 10	10 of 10
+alone	+0.165	10 of 10	+0.0115	10 of 10	10 of 10
 
 STDP pushed the echoes down in 10 of 10 choirs and the leaders up in 10 of 10. The rate rule with 50 ms bins pushed the echoes up in 10 of 10: echoes are also positively correlated with the singer in 50 ms counts (+0.0321 against +0.0514 for the leaders). With 5 ms bins, narrower than the echo’s delay, the rate rule no longer pairs an echo with the spike it copies; it then treats the echoes like the lone voices (+0.0003 against +0.0003), but it does not push them down. Choose the delay and the bin below.
 
@@ -1116,7 +991,7 @@ One numerical cause is the lag-0 convention of section 9: a pre and a post spike
 
 11. A third factor: the late nod
 
-So far the singer learns whatever happens together. It does not learn whether it sang well. Suppose the director nods when the singer and voice 3 sang together in a bar, but the nod comes a second later, after other bars. A rule with a third factor multiplies the Hebbian coincidence by a signal from outside, such as a neuromodulator: Frémaux and Gerstner call a rule “influenced in addition by a neuromodulator” a “three-factor rule” [source]. If the nod is late, the coincidence must leave a memory. They define the eligibility trace as “a transient memory of past Hebbian coincidence events stored at the location of the synapse” [source]. Choose its time constant and the nod’s delay.
+So far the singer learns whatever happens together. It does not learn whether it sang well. Suppose the director nods when the singer and voice 3 sang together in a bar, but the nod comes a second later, after other bars. A rule with a third factor multiplies the Hebbian coincidence by a signal from outside, such as a neuromodulator: Frémaux and Gerstner call a rule “influenced in addition by a neuromodulator” a “three-factor rule” [source: Frémaux and Gerstner 2016]. If the nod is late, the coincidence must leave a memory. They define the eligibility trace as “a transient memory of past Hebbian coincidence events stored at the location of the synapse” [source: Frémaux and Gerstner 2016]. Choose its time constant and the nod’s delay.
 
 Trace time constant
 0.1 s
@@ -1175,20 +1050,24 @@ nod after 0.5 s
 nod after 1 s
 nod after 2 s
 
-With the nod 1 s late, voice 3 ended with the largest weight in 20 of 20 choirs at a 1 s trace, 20 at 3 s and 20 at 10 s, but in 1 at 0.1 s; plain Hebb managed 1 and the nod times the coincidence of the same step 1, about what chance gives (1 in 20). Over the three delays, a trace at least as long as the delay found voice 3 in at least 20 of 20 every time; both rivals stayed at or below 4 of 20 [ours]. The stand-out score fell from 13.0 standard deviations at 3 s to 8.4 at 10 s: the dilution. Eligibility traces in reinforcement learning are taught in Monte Carlo & Temporal Difference (TD) Methods; Frémaux and Gerstner note that model traces “in the range of a few hundred milliseconds” are used there, and that synaptic tagging decays “on the time scale of ~1 hr” [source].
+With the nod 1 s late, voice 3 ended with the largest weight in 20 of 20 choirs at a 1 s trace, 20 at 3 s and 20 at 10 s, but in 1 at 0.1 s; plain Hebb managed 1 and the nod times the coincidence of the same step 1, about what chance gives (1 in 20). Over the three delays, a trace at least as long as the delay found voice 3 in at least 20 of 20 every time; both rivals stayed at or below 4 of 20 [ours]. The stand-out score fell from 13.0 standard deviations at 3 s to 8.4 at 10 s: the dilution. Eligibility traces in reinforcement learning are taught in Monte Carlo & Temporal Difference (TD) Methods; Frémaux and Gerstner note that model traces “in the range of a few hundred milliseconds” are used there, and that synaptic tagging decays “on the time scale of ~1 hr” [source: Frémaux and Gerstner 2016].
 
 12. The model rule and the measured plasticity
 
-Which of these rules did anyone measure? None of them exactly. The drawing compares what a pairing experiment fixes with what the pair rule reads.
+Which of these rules did anyone measure? None of them exactly. First, what a pairing experiment looks like.
 
-A pairing experiment sets a rate of pairing, a timing, how depolarised the receiving cell is held, and how many inputs are active together. The pair rule keeps one of these, the lag. Feldman (2012) puts it as “spike timing is just one of several factors (including firing rate, synaptic cooperativity, and depolarization)” [source: abstract]; Sjöström, Turrigiano and Nelson (2001) reported “a complex dependence of LTP and LTD on rate and timing” in cortical slices [source: abstract]. The window is not one shape either; the drawing sets two side by side.
+Schematic, not to scale. Two ways to drive the input are drawn together: a pipette on one sending cell (a paired recording, as Markram and colleagues made between layer 5 pyramidal cells) or a stimulating electrode that excites many input axons at once. Pipettes are drawn far shorter and steeper than real ones.
+
+The drawing is a slice of cortex, the surface at the top, with two pyramidal cells in layer 5. Pipette 1, a glass patch pipette sealed on the sending cell, makes it spike when told to: it sets the rate of the pairings and the timing of each spike. Pipette 2, on the receiving cell, records its response, makes it spike at the chosen lag, and holds its voltage when asked: it sets how depolarised the cell is. The stimulator, a fine metal electrode with its bare tip in layer 2/3, is the other way to drive the input: it excites many inputs at once, and its strength sets how many inputs are active together. Recording from two connected cells at once is the paired recording of Markram and colleagues, made in slices at 32 to 34 °C [source: Markram et al. 1997]. Every one of the four settings has a place in the set-up; the next drawing asks which of them the rule reads.
+
+A pairing experiment sets a rate of pairing, a timing, how depolarised the receiving cell is held, and how many inputs are active together. The pair rule keeps one of these, the lag. Feldman (2012) puts it as “spike timing is just one of several factors (including firing rate, synaptic cooperativity, and depolarization)” [source: Feldman 2012]; in his review, cooperativity is the need for several inputs active together to depolarise the cell enough for strengthening, and strong timing dependence holds only at some places on the dendrite: in distal dendrites of cortical layer 2/3 and 5 cells, pairing with few inputs active gives anti-Hebbian weakening, which becomes ordinary Hebbian timing dependence when the dendrite is depolarised [source: Feldman 2012, section on spike timing as part of a multi-factor rule]. Sjöström, Turrigiano and Nelson (2001) reported “a complex dependence of LTP and LTD on rate and timing” in cortical slices [source: Sjöström et al. 2001, abstract]. The window is not one shape either; the drawing sets two side by side.
 
 strengthen
 weaken
 
-The top shape is the one this page uses: an input whose spike comes just before the receiving cell’s spike is strengthened (amber, positive lags), and one whose spike comes just after is weakened (blue, negative lags). The bottom shape reverses the sign for the first order. In the electrosensory lobe of mormyrid electric fish, Bell and colleagues (1997) found depression “occurring only if the postsynaptic spike follows EPSP onset within 60 ms”, an anti-Hebbian order [source: abstract]. So the blue block sits on the positive side, from 0 to +60 ms; the quoted sentence says nothing about other lags, so nothing is drawn there. Both shapes are schematic, not data: they show the signs and the order, not measured sizes. A rule built on the bottom shape weakens an input that predicts the cell’s spike, the opposite of what sections 9 and 10 found with the top one. Neuronal Dynamics notes “characteristic differences” between systems [source]. The measured windows and their preparations are in Plasticity, Sensory Systems & Motor Systems.
+The top shape is the one this page uses: an input whose spike comes just before the receiving cell’s spike is strengthened (amber, positive lags), and one whose spike comes just after is weakened (blue, negative lags). The bottom shape reverses the sign for the first order. In the electrosensory lobe of mormyrid electric fish, Bell and colleagues (1997) found depression “occurring only if the postsynaptic spike follows EPSP onset within 60 ms”, an anti-Hebbian order [source: Bell et al. 1997, abstract]. So the blue block sits on the positive side, from 0 to +60 ms; the quoted sentence says nothing about other lags, so nothing is drawn there. Feldman’s review gives a second anti-Hebbian case, at cerebellar parallel-fibre synapses, where weakening peaks when the parallel-fibre input comes 80 to 150 ms before the postsynaptic spike [source: Feldman 2012, reviewing cerebellar work]. Both shapes are schematic, not data: they show the signs and the order, not measured sizes. A rule built on the bottom shape weakens an input that predicts the cell’s spike, the opposite of what sections 9 and 10 found with the top one. Neuronal Dynamics notes “characteristic differences” between systems [source: Gerstner et al., Neuronal Dynamics]. The measured windows and their preparations are in Plasticity, Sensory Systems & Motor Systems.
 
-The brakes of section 6 are also not the measured ones. Synaptic scaling, the best-studied homeostatic change, was found in cortical cultures, where blocking inhibition “initially raised firing rates, but over a 48-hour period” they came back (Turrigiano and colleagues 1998) [source: abstract]. Zenke and Gerstner (2017) write that “Hebbian plasticity alone leads to a positive feedback loop”, that normalisation in models “typically takes place on a timescale of seconds or less” while “in biology the effects of synaptic scaling manifest themselves only after hours”, and conclude that “most experimental forms of homeostatic plasticity are too slow to stabilize Hebbian plasticity”; they cite a study in which cultured neurons “return to their target rate of 5 Hz during the following 24 h” (their reference 1) [source: their text, which we read; the cited study we did not]. They propose faster compensating processes, which this page does not model.
+The brakes of section 6 are also not the measured ones. Synaptic scaling, the best-studied homeostatic change, was found in cortical cultures, where blocking inhibition “initially raised firing rates, but over a 48-hour period” they came back [source: Turrigiano et al. 1998, abstract]. Zenke and Gerstner (2017) write that “Hebbian plasticity alone leads to a positive feedback loop”, that normalisation in models “typically takes place on a timescale of seconds or less” while “in biology the effects of synaptic scaling manifest themselves only after hours”, and conclude that “most experimental forms of homeostatic plasticity are too slow to stabilize Hebbian plasticity”; they cite a study in which cultured neurons “return to their target rate of 5 Hz during the following 24 h” (their reference 1) [source: Zenke and Gerstner 2017, text; the cited study we did not read]. They propose faster compensating processes, which this page does not model.
 
 13. The answer, and what an engineer does with it
 
@@ -1213,103 +1092,19 @@ The plain rival. When the inputs can be stored, the counted rule beat Oja’s ru
 What the engineer does differently. Someone building a model network, a chip that learns on the device, or an adaptive decoder: (1) never runs a bare Hebbian rule, and chooses the brake knowing it chooses the answer; (2) centres the inputs unless “the loudest wins” is wanted; (3) checks the sign convention of the timing window and its integral, since that sign decides whether unrelated inputs fade; (4) stores and computes wherever memory allows, and uses a local rule where it does not; (5) does not take one window measured in a dish as the brain’s rule. Whether a local rule is right for a given device was not tested here.
 
 The page in one table [ours unless marked]
-
-question
-where do bare Hebbian weights point?
-what holds in our runs
-to the loud (mean-rate) direction; runaway in 20 of 20
-the plain rival and how it did
-the loudest voice: that is the answer it reaches
-planned line
-passed
-question
-does centring fix it?
-what holds in our runs
-covariance rule points at PC1 but runs away
-the plain rival and how it did
-—
-planned line
-cosine ≥ .98 in 19 of 20 (planned 20): failed narrowly
-question
-a fixed leak?
-what holds in our runs
-grows at 0.98 λ₁(Qₓ) in 20 of 20; below 1/100 of start at 1.02 λ₁(Qₓ) in 20 and at 1.1 in 20
-the plain rival and how it did
-—
-planned line
-passed
-question
-hard bounds?
-what holds in our runs
-all 12 weights at the top
-the plain rival and how it did
-clip: stops growth, loses the sections
-planned line
-passed
-question
-Oja's rule (centred)?
-what holds in our runs
-PC1, length 1
-the plain rival and how it did
-—
-planned line
-cosine ≥ .99 in 18 of 20 (planned 20): failed narrowly
-question
-graded or sharpened?
-what holds in our runs
-graded (Oja); sharpened, four at the top (within 10 %), in 20 of 20
-the plain rival and how it did
-—
-planned line
-altos within 1 % of the bound, tenors below 5 %: 9 of 20 (planned 18): failed; 14 by a looser count chosen after the runs
-question
-is learning needed to find PC1?
-what holds in our runs
-no: the counted rule is better at 200 bars and more
-the plain rival and how it did
-the counted rule wins
-planned line
-passed (level at 50 not reached: not settled)
-question
-selectivity among songs?
-what holds in our runs
-sliding threshold 0.85
-the plain rival and how it did
-the imprint 0.52; Oja 0.10
-planned line
-passed; fixed-threshold line failed at 1 (17 of 20)
-question
-STDP and a correlated section?
-what holds in our runs
-the section wins, weights split to the bounds
-the plain rival and how it did
-—
-planned line
-passed, 10 of 10
-question
-STDP and the output rate?
-what holds in our runs
-20 Hz ÷ 10 Hz input: 0.99 settled
-the plain rival and how it did
-weights held: 7.77
-planned line
-passed
-question
-STDP and echoes?
-what holds in our runs
-drift pushes echoes down (weights held); after 900 s at a 0.5 ms step they stayed near mid-range, and the step itself moves the outcome
-the plain rival and how it did
-the rate rule (50 ms) pushes them up
-planned line
-drift: passed; echoes below 0.1: 0 of 10, failed
-question
-a late reward?
-what holds in our runs
-found when the trace is at least as long as the delay
-the plain rival and how it did
-plain Hebb and nod × now: chance
-planned line
-passed
+question	what holds in our runs	the plain rival and how it did	planned line
+where do bare Hebbian weights point?	to the loud (mean-rate) direction; runaway in 20 of 20	the loudest voice: that is the answer it reaches	passed
+does centring fix it?	covariance rule points at PC1 but runs away	—	cosine ≥ .98 in 19 of 20 (planned 20): failed narrowly
+a fixed leak?	grows at 0.98 λ₁(Qₓ) in 20 of 20; below 1/100 of start at 1.02 λ₁(Qₓ) in 20 and at 1.1 in 20	—	passed
+hard bounds?	all 12 weights at the top	clip: stops growth, loses the sections	passed
+Oja's rule (centred)?	PC1, length 1	—	cosine ≥ .99 in 18 of 20 (planned 20): failed narrowly
+graded or sharpened?	graded (Oja); sharpened, four at the top (within 10 %), in 20 of 20	—	altos within 1 % of the bound, tenors below 5 %: 9 of 20 (planned 18): failed; 14 by a looser count chosen after the runs
+is learning needed to find PC1?	no: the counted rule is better at 200 bars and more	the counted rule wins	passed (level at 50 not reached: not settled)
+selectivity among songs?	sliding threshold 0.85	the imprint 0.52; Oja 0.10	passed; fixed-threshold line failed at 1 (17 of 20)
+STDP and a correlated section?	the section wins, weights split to the bounds	—	passed, 10 of 10
+STDP and the output rate?	20 Hz ÷ 10 Hz input: 0.99 settled	weights held: 7.77	passed
+STDP and echoes?	drift pushes echoes down (weights held); after 900 s at a 0.5 ms step they stayed near mid-range, and the step itself moves the outcome	the rate rule (50 ms) pushes them up	drift: passed; echoes below 0.1: 0 of 10, failed
+a late reward?	found when the trace is at least as long as the delay	plain Hebb and nod × now: chance	passed
 What the plan said and what was run
 
 The plan allowed 20 processor minutes for the final runs, with a stop to ask at 16. Before any final run the spiking time step was raised from 0.25 to 0.5 ms because a timed job projected the spiking parts alone past the mark; section 10 shows what that changed. After the first parts the drift runs were cut from 60 to 40 s per delay and the balance runs from three choirs for 600 s to two for 300 s, and the optional weight-dependent STDP run was dropped. Our notes say these cuts were written down before those parts ran; the files’ times cannot show that order. The song program was run twice because its last lines first printed “nan” for runs with no finite weights; only the printing changed. The final runs came to about 16 processor minutes: 826 s of spiking runs, recorded in results.json, and about 140 s of the other runs and timing jobs, recorded in data-provenance.md. They passed the mark of 16 minutes by about 5 seconds, and we did not stop to ask. One more check, the echoes’ end point at a step of 0.25 ms, was timed (about 14 s) and not run, because it would have passed the limit of 20 minutes. Every final run used seeds chosen before it ran: 2901 to 2920 (2901 to 2910 for spikes); tuning used 101 to 110.
@@ -1450,17 +1245,23 @@ Frémaux and Gerstner (2016), Neuromodulated spike-timing-dependent plasticity, 
 Gilson and Fukai (2011), Stability versus neuronal specialization for STDP, PLoS ONE 6:e25339: additive against weight-dependent STDP.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026 unless another date is given.
 
-Gerstner and colleagues, Neuronal Dynamics (2014), sections 19.1 to 19.3 online: Hebb’s postulate as printed, equations 19.1 to 19.3 (local rule, prototype), 19.6 (covariance), 19.7 (Oja’s rule), 19.8 to 19.9 (BCM), 19.10 (pair STDP, A₋ negative), the exponential growth along eigenvectors. Read as web text.
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics (2014), sections 19.1 to 19.3 online: Hebb’s postulate as printed, equations 19.1 to 19.3 (local rule, prototype), 19.6 (covariance), 19.7 (Oja’s rule), 19.8 to 19.9 (BCM), 19.10 (pair STDP, A₋ negative), the exponential growth along eigenvectors. Read as web text.
+Bliss and Lømo (1973), Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path, Journal of Physiology 232:331–356. Abstract and the methods page read 29 December 2026 on PubMed Central.
+Markram, Lübke, Frotscher, Roth and Sakmann (1997), Physiology and anatomy of synaptic connections between thick tufted pyramidal neurones in the developing rat neocortex, Journal of Physiology 500:409–440. Abstract and the methods page (recording at 32 to 34 °C) read 29 December 2026 on PubMed Central: paired recordings, 4 to 8 contacts per connection, their places on the dendrites.
+Feldman (2012), The spike-timing dependence of plasticity, Neuron 75:556–571. Full text read 29 December 2026 on PubMed Central: the multi-factor rule (rate, cooperativity, voltage), where on the dendrite timing matters, anti-Hebbian cases.
 Miller and MacKay (1994), The role of constraints in Hebbian learning, Neural Computation 6:100–126. Abstract only (Caltech repository page).
-Bienenstock, Cooper and Munro (1982), Journal of Neuroscience 2:32–48. Abstract only.
-Oja (1982), Journal of Mathematical Biology 15:267–273. Not read (subscription); named as Gerstner and colleagues cite it.
+Bienenstock, Cooper and Munro (1982), Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex, Journal of Neuroscience 2:32–48. Abstract only.
+Oja (1982), A simplified neuron model as a principal component analyzer, Journal of Mathematical Biology 15:267–273. Not read: the publisher’s server was unavailable (HTTP 503) on every try, last on 29 December 2026, and no open copy was found. It would have checked the rule’s original form and its proof of convergence to the first principal axis; this page takes the rule from Gerstner and colleagues’ eq. 19.7 and does the analysis itself.
 Song, Miller and Abbott (2000), Competitive Hebbian learning through spike-timing-dependent synaptic plasticity, Nature Neuroscience 3:919–926. Abstract only.
-Zenke and Gerstner (2017), full text through Europe PMC (the first part of it), for the sentences quoted in section 12.
-Turrigiano, Leslie, Desai, Rutherford and Nelson (1998), Nature 391:892–896; Feldman (2012), Neuron 75:556–571; Sjöström, Turrigiano and Nelson (2001), Neuron 32:1149–1164; Bell, Han, Sugawara and Grant (1997), Nature 387:278–281. Abstracts only.
-Frémaux and Gerstner (2016) and Gilson and Fukai (2011), full text at the publishers (the first part of each), for the sentences quoted.
-The program hhlib.py of the Hodgkin-Huxley lesson, copied unchanged, for the integrate-and-fire singer.
+Gilson and Fukai (2011), Stability versus neuronal specialization for STDP, PLoS ONE 6:e25339. Full text at the publisher (the first part), for the sentences quoted.
+Frémaux and Gerstner (2016), Neuromodulated spike-timing-dependent plasticity, and theory of three-factor learning rules, Frontiers in Neural Circuits 9:85. Full text at the publisher (the first part), for the sentences quoted.
+Zenke and Gerstner (2017), Hebbian plasticity requires compensatory processes on multiple timescales, Phil. Trans. R. Soc. B 372:20160259. Full text through Europe PMC (the first part of it), for the sentences quoted in section 12.
+Turrigiano, Leslie, Desai, Rutherford and Nelson (1998), Activity-dependent scaling of quantal amplitude in neocortical neurons, Nature 391:892–896. Abstract only.
+Sjöström, Turrigiano and Nelson (2001), Rate, timing, and cooperativity jointly determine cortical synaptic plasticity, Neuron 32:1149–1164. Abstract only.
+Bell, Han, Sugawara and Grant (1997), Synaptic plasticity in a cerebellum-like structure depends on temporal order, Nature 387:278–281. Abstract only.
+The program hhlib.py of Hodgkin-Huxley & Leaky Integrate-and-Fire Models, copied unchanged, for the integrate-and-fire singer.
 Readiness and next study
 
 You can now write a Hebbian update and compute it by hand, say why it runs away and how fast, tell the loud direction from PC1, name four brakes and what each learns (knife edge, all at the top, graded, sharpened), explain why a sliding threshold makes a cell selective, read a timing window with its sign convention and its integral, and say why a late reward needs a trace. You can also say plainly that the counted rule beats a Hebbian rule at equal stored data from 200 bars on, and what a local rule buys instead.

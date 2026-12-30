@@ -85,7 +85,8 @@ Speed of a spike on a bare squid-membrane axon 500 micrometres thick against tem
 temperature (°C)
 speed (m/s)
 
-A wrapped axon drawn as a schematic, not to scale along its length. The axon runs through; each wrapping cell coils many turns of membrane around one stretch, the internode, and leaves a short bare gap, the node, between itself and the next. Next to the node the turns of the sheath end in loops against the axon: the paranode. Labels: spacing L from node to node; the axon's diameter D_a, 2.6 micrometres; the outer diameter D; sheath ratio D_a over D, 0.62; about 102 membranes in series across the sheath.
+A wrapped axon cut lengthwise through its middle, a schematic not to scale along its length. The axon runs through as a band; on the right-hand internode the wrapping cell's nucleus sits in a thin layer of its cytoplasm outside the turns; above and below it lie the turns of membrane of the sheath, each wrapping cell coiling many turns around one stretch, the internode, and leaving a short bare gap, the node, between itself and the next. Next to the node the turns of the sheath end one by one in loops against the axon: the paranode. Labels: spacing L from node to node; the axon's diameter D_a, 2.6 micrometres; the outer diameter D; sheath ratio D_a over D, 0.62; about 102 membranes in series across the sheath.
+nucleus
 axon
 node
 paranode loops
@@ -179,7 +180,7 @@ Speed against node spacing at 12 °C, node channels 15 times the squid density, 
 node spacing (µm)
 speed (m/s)
 
-The speed at 329 micrometres divided by the speed at a longer normal spacing, against that normal spacing, which the paper shows only in a figure we could not open. Model curves at 20 °C for four node loads all stay above the square-root ceiling, which reaches one half only at 1,316 micrometres. The paper reports less than half: below the dashed line at 0.5.
+The speed at 329 micrometres divided by the speed at a longer normal spacing, against that normal spacing, which the paper shows only in a figure; read by eye it is about 455 micrometres at 3 weeks, marked by a dash-dot line. Model curves at 20 °C for four node loads all stay above the square-root ceiling, which reaches one half only at 1,316 micrometres. The paper reports less than half: below the dashed line at 0.5.
 329
 658
 1316
@@ -191,6 +192,15 @@ The speed at 329 micrometres divided by the speed at a longer normal spacing, ag
 1.3
 the normal spacing (µm)
 speed ratio
+
+Three single fibres teased out of a nerve, drawn to one scale over 1.5 millimetres, nodes marked. Top: the mutant mouse at 3 weeks, nodes 329 micrometres apart, about three internodes per millimetre. Middle: a normal mouse at 3 weeks, about 455 micrometres, read by eye from the paper's figure, about two per millimetre. Bottom: the spacing that spacing alone would need to halve the speed, 1,316 micrometres, under one per millimetre.
+mutant, 3 weeks: 329 µm
+measured
+normal, 3 weeks: about 455 µm
+read by eye from a chart
+spacing alone would need: 1,316 µm
+the ceiling, 4 × 329
+1 mm
 
 Two definitions drawn. Left, the channel margin: one dial divides the channels of every node by the same number; at small numbers the spike reaches the far end, past some number it stops. The margin is the largest number at which it still arrives. Right, the charge ratio: the next node with its channels shut; the charge that flows into it during the passing spike is collected; it is divided by the smallest charge of a brief pulse that makes that node fire by itself.
 channel margin
@@ -222,7 +232,7 @@ Channel margin against spacing for the mouse-sized fibre at 20 °C, three node l
 node spacing (µm)
 channel margin
 
-A wrapped fibre with one internode whose sheath has been thinned to a share of its normal thickness. The membranes in series across it are fewer, so per micrometre it has more capacitance to charge and more leak. The spike arrives at the node before it on time; the hop across the thinned stretch takes longer; below some share the node after it is never reached: block.
+A wrapped fibre drawn from the side, three internodes of myelin between bare nodes, the middle internode with its sheath thinned to a share of its normal thickness. The membranes in series across it are fewer, so per micrometre it has more capacitance to charge and more leak. The spike arrives at the node before it on time; the hop across the thinned stretch takes longer; below some share the node after it is never reached: block.
 thinned sheath
 share of normal kept
 on time

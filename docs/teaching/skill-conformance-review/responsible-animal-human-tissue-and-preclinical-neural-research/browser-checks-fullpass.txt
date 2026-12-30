@@ -1,0 +1,33 @@
+Full pass (29-30 Dec 2026), final build dist-fp5 on port 7828.
+=== 390-32
+390-32 root 32px
+programs still loading: 0
+opening state []
+responsible-record-lab: drawing 371 px; gaps control to drawing 13, 112, 164, 216 px; largest 216 ok; window 844 px
+responsible-go-plane-lab: drawing 371 px; gaps control to drawing 13, 112, 211, 263 px; largest 263 ok; window 844 px
+record-open | 19 of 60 studies published. Pooling them gives 0.26 SMD (interval −0.11 to 0.62): no go; the bar tuned where the truth was known says no go. Checklist only: no go. []
+plane-open | Pool with its lower end above 0.00: false go .385, true go .994. Checklist only: .059 and .406. Adjust by published bias: .138 and .969. []
+lab states tried 306 new faults in them 0
+keyboard [
+  'responsible-record-lab slider 1 -> 2 -> 1 ok',
+  'responsible-record-lab choice by Enter: ok',
+  'responsible-go-plane-lab slider 0 -> 0.05 -> 0 ok',
+  'responsible-go-plane-lab choice by Enter: ok'
+]
+console errors 0 []
+=== 1280-16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+responsible-record-lab: drawing 371 px; gaps control to drawing 10, 62, 114, 166 px; largest 166 ok; window 844 px
+responsible-go-plane-lab: drawing 366 px; gaps control to drawing 10, 62, 114, 166 px; largest 166 ok; window 844 px
+record-open | 19 of 60 studies published. Pooling them gives 0.26 SMD (interval −0.11 to 0.62): no go; the bar tuned where the truth was known says no go. Checklist only: no go. []
+plane-open | Pool with its lower end above 0.00: false go .385, true go .994. Checklist only: .059 and .406. Adjust by published bias: .138 and .969. []
+lab states tried 306 new faults in them 0
+keyboard [
+  'responsible-record-lab slider 1 -> 2 -> 1 ok',
+  'responsible-record-lab choice by Enter: ok',
+  'responsible-go-plane-lab slider 0 -> 0.05 -> 0 ok',
+  'responsible-go-plane-lab choice by Enter: ok'
+]
+console errors 0 []

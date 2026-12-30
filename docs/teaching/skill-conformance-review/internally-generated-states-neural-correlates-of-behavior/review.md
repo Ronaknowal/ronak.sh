@@ -248,3 +248,42 @@ I looked at every new or changed drawing at each size.
 
 **Evidence.** Under the session scratchpad, closure/nst-closure/: look.cjs, and shots/{390-32,768-32,1280-32,1280-16}-NN.png. My browser profiles have been deleted.
 - **After recheck round 2:** the "(.25 | 0)" headers sit in a white-space: nowrap span (the table copy now keys headings by position); the correlogram label reads "observed lag, bins of 100 ms" on two lines; the random strip uses a seeded irregular layout (Park–Miller generator, seed 20111, 16 of 60 cells), and its sentence and accessible name now say "nearly every" or "nearly all", since one test cell at the end has no training neighbour. check_claims passes; check_page at 1280/16 and 390/32 finds no fault in 72 lab states; check_practice finds no leaks; evidence and the ledger proposal are regenerated.
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+**Drawings added** (all in `NeurostatesDrawings.jsx`, placed where the text first explains the thing): ImagingFigure
+(§1, the window, cortex in layers, pyramidal cells, focal plane, the imaged plane from above, cell i's counts);
+ReadingsFigure (§2, infrared pupil frames with fitted ellipse, wheel encoder, whisker-pad video → change →
+components); AttentionFigure (§2, Buffalo et al.'s screen, macaque and electrode); InterveneFigure (§4, air puff
+and optical fibre on the head-fixed mouse, puff time line); TaskFigure (§5, screen, pupil camera, lick spout
+and sensor). **Changed:** ClubFigure's comedian is a person at a microphone (HumanFigure). Drawing plan in
+research.md.
+
+**Text.** Each new drawing has a walk-through by its labels; the §4 sentence that described the puff in a
+parenthesis now points to the drawing; §5's task description moved below the task drawing; the club
+walk-through names the stage and tables; the legend of marks now reads [source: Author Year].
+
+**Sources (correction).** Stringer et al.: 11 %, 21 % and 31 % now cite the published *Science* article (read
+at PMC); the published brain-wide 21.9 % was added. The 20.2 % peer-prediction figure is in the bioRxiv v2
+preprint's Figure S8 caption only (re-read 29 Dec); it is now attributed to "Stringer et al. 2018, preprint"
+with a sentence saying it was not found in the published text. Musall et al.: 38.3 %, 17.6 %, 17.3 % now cite
+the published article; the published unique shares 3.6 % and 2.9 % were added; 17.8 % and "5-fold" stay
+attributed to the preprint. McGinley et al. 2015 restored (pupil-indexed inverted U, with conditions). The
+old "journal refused us" notes were removed; every source has its own linked entry. Two bare [source] tags
+replaced (the legend and the Jonas & Kording quote); all ten earlier named tags (including "same, Figure S8 caption") now name the paper and link to its entry.
+
+**Checks.** check_claims.py gained a "numbers quoted from papers" block: 15 quoted values, each required on the
+page and required to be followed by a tag naming the right paper (preprint versus published), plus a bare-tag
+check. Shown to fail when the 20.2 % tag was swapped to the published paper and one value altered (2 failures,
+exit 1). Run on live page text (dev server, 29 Dec): passes; check_practice on the body: no leaks. A local
+layout check of every drawing (labels overlapping, outside the drawing, crossed by a line) at 390 px with a
+32 px root and at desktop width found no faults after fixes; the four labs' opening states at 390/32 showed no
+overflow, no NaN/undefined and no console error. check_page and the saved page text are to be refreshed from
+the final build by the coordinator.
+
+## Full pass completed (30 December 2026, second author of batch p5)
+
+- Stringer et al.: the 20.2 % figure was checked again against the bioRxiv v2 full text on 30 Dec 2026: it is in the Figure S8 caption ("The peak predictability of 20.2% ± 1.7% ..."), and not in the published *Science* text, whose nearest figure is 21.9 % (brain-wide, behaviour). The page's attribution to the preprint stands.
+- ImagingFigure: the three pyramidal cells are clipped to the slab outline with a `<path>` clipPath (id from useId); the "focal plane, from above" frame is drawn as a path, not a rect, so it is not counted as a mark on "cell i".
+- check_page.mjs: the per-state lab re-check now tests only that lab's own drawings for label faults (the opening state still checks every drawing on the page); with the new anatomy drawings, re-testing every drawing at each of hundreds of lab states took over 15 minutes per width. No test was removed or loosened.
+- Build dist-fp5 (port 7828). check_page at 390/32 (not run in the redraw review) and 1280/16: opening state [] at both, 72 lab states with 0 new faults, smallest drawing label 14.77 px (390/32) and 14.4 px, no console errors (evidence/browser-checks-fullpass.txt). rendered-page.txt, evidence/page-labels.txt and evidence/lab-states.txt refreshed from the 1280/16 run. check_claims.py: all claims found, every shown output reproduced. check_practice.py on the page, labels and both widths' lab states: 0 leaks.

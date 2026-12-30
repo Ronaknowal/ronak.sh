@@ -716,3 +716,58 @@ The owner's "draw everything" rule: a labelled drawing of the club was added to 
 object the page explains (the rig, the trial clock, the state picture, the gain, the wirings, the noisy
 reading, the collider, the residual, the drift tests) has its drawing before the plots, walked through by
 its labels.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it
+needs (of the eleven: thing itself, cut-away, zoom levels, process, system in context, flow, timeline,
+scale, comparison, map of relations, data plot), what showed it before this pass and what was added.
+Mathematics and data plots are listed separately at the end; they do not stand in for the things.
+
+| object or process (first named) | views it needs | drawn before this pass | added or changed in this pass |
+|---|---|---|---|
+| the club: stage, comedian, tables, bar and till, the room's mood (opening) | system in context; map of relations (mood → laughs, till) | ClubFigure: comedian as a circle and a line | comedian redrawn as a standing person (HumanFigure) at a microphone; tables named as round tables seen from above in the accessible name |
+| the head-fixed rig: mouse, head plate and clamp, wheel, screen with grating, pupil camera, face camera, microscope objective (§1) | thing itself; system in context; flow (light to the eye) | RigFigure (Rodent, RigParts), redrawn in the realism pass | unchanged; at rig scale the cells are dots, so the zoom below was added |
+| the cranial window, visual cortex in layers, pyramidal cells in layer II/III, the focal plane, the imaged field of cell bodies, one cell's counts (§1, "the microscope images cells") | cut-away; zoom levels (head → cortex → plane → one cell); thing itself | none (blue dots in the rig) | **ImagingFigure**: section under the objective (CortexSlab, Pyramidal, Objective, skull and glass), zoom to the focal plane from above (somata as rings round nuclei, recorded cells outlined, cell i filled), cell i's counts on trials 1–8 from the saved lab run |
+| one trial on the clock: before-window, grating, spike window, lick (§1) | timeline | ClockFigure | unchanged |
+| the spike count and its variance split (§1) | maths | equation | — |
+| readings: pupil diameter, running speed, face motion (§2) | thing itself (eye as the IR camera sees it; wheel encoder; whisker pad); process (frame → ellipse → diameter; slots → speed; frames → change → components); comparison (calm/aroused pupil) | none (the rig shows the cameras only as instruments) | **ReadingsFigure**: two infrared eye frames with fitted ellipse and diameter bar; wheel with slotted rotary encoder; mouse head (Rodent, clipped) with whisker-pad box and whiskers in two frames → motion image → 8 components |
+| hidden states (arousal, movement, inner) feeding readings and cells (§2) | map of relations | SharedFigure | unchanged |
+| running raises visual responses (Niell & Stryker) (§2) | — (a reported result on the rig already drawn) | RigFigure | none needed |
+| arousal's inverted U (McGinley et al. 2015, restored) (§2) | data plot would need the paper's figure; not drawn | — | text only, with conditions; no invented curve |
+| the attention experiment: monkey, fixation, two gratings, cue, colour change, electrodes in V1/V2/V4 (§2) | setup (thing itself); comparison (attended vs ignored on a physically identical screen) | none | **AttentionFigure**: the screen as the monkey sees it (fixation point, two grating patches, attended one ringed), seated rhesus macaque (Macaque) gazing at it, microwire into the back of the head labelled V1, V2, V4 |
+| gain: a state multiplies the response (§2) | comparison (calm vs aroused bars) | GainFigure | unchanged |
+| trial stack sorted by readings (§3) | data object | StackLab | unchanged |
+| contiguous blocks vs random held-out trials (§3) | comparison; timeline | SplitFigure | unchanged |
+| three wirings A, B, C (§4) | map of relations; comparison | WiringsFigure | unchanged |
+| setting the face (air puff) and silencing the cell (§4) | setup (thing itself); timeline (puffs at coin-chosen times) | none (named in words; lab does it in the rules) | **InterveneFigure**: head-fixed mouse (Rodent with head plate) with an air-puff nozzle at the whisker pad and puff arcs, an optical fibre down to the window with a light cone, and a time line of irregular puffs |
+| noisy reading of the common cause (§4) | map of relations | NoisyFigure | unchanged |
+| the microprocessor of Jonas & Kording (§4) | named in passing as a cited analogy; not explained | — | no drawing (the page explains nothing about the chip itself) |
+| the lick task: screen grating/blank by coin, pupil camera, lick spout and sensor (§5) | setup (thing itself); timeline (back-reference to the clock) | none (task only in words) | **TaskFigure**: head-fixed mouse on the wheel's top (custom WheelTop, so no hidden outline sits under labels), screen, pupil camera aimed at the eye, lick spout with sensor at the mouth |
+| regress out: fit line and residuals (§5) | maths/data (illustrative scatter) | ResidualFigure | unchanged |
+| the lick as a collider, 2 × 2 grid (§5) | map of relations; data | ColliderFigure | unchanged |
+| total, unique and shared shares (§5) | data | UniqueFigure | unchanged |
+| slow drifts, shift test, session permutation (§6) | process; data | DriftFigure, DriftLab | unchanged |
+
+Data plots and maths (separate rows): SharesFigure (P1), the F1/F3/F4 tables, the four labs' plots, the
+equations for Var(K | ξ), the gain model, the residual-confound formula and n_eff.
+
+Kit use: Rodent, CortexSlab, Pyramidal, Macaque, Microwire, HumanFigure from the shared anatomy kit
+(imported by path, no kit file edited); Objective, Monitor, Camera, Wheel from this lesson's RigParts.jsx.
+New drawings live in `src/learn/components/lesson-labs/neurostates-reading-flow/NeurostatesDrawings.jsx`;
+no new shared component (none of the new objects is a reusable anatomical object beyond what the kit has).
+
+## Source log (full pass, 29 December 2026)
+
+| source | route | date | result |
+|---|---|---|---|
+| Stringer et al. 2019, *Science* 364:eaav7893 (PMC6525101, author manuscript) | Claude in Chrome, PubMed Central (read by the unread-sources pass; findings file) | 29 Dec 2026 | CONFIRMS 11 % ± 1 % (total, first 128 SVCs), 21 % ± 1 % total and 31 % ± 3 % reliable for 16 face-video dimensions; ADDS brain-wide 21.9 % (40 % of the estimated maximum). Now cited to the published paper. |
+| Stringer et al., bioRxiv 306019 **v2** (December 2018) | fetch tool, 29 Dec 2026 (re-read for this pass) | 29 Dec 2026 | The **20.2 % ± 1.7 %** is in the Figure S8 caption, panel (C) of the preprint ("The peak predictability of 20.2% ± 1.7% of variance explained is obtained when predicting from 256 peer PCs"; two-photon, V1). Not found in the published main text (findings file); the published supplement could not be opened (PMC bot check for the fetch tool, Europe PMC full-text service returned HTTP 500). Resolution: kept, attributed on the page to "Stringer et al. 2018, preprint, Figure S8 caption", with the sentence "we did not find this figure in the published article's text"; listed as its own reference entry. |
+| Musall et al. 2019, *Nat Neurosci* 22:1677 (PMC6768091) | Claude in Chrome, PubMed Central (findings file) | 29 Dec 2026 | CONFIRMS 41.2 %, task 17.6 %, instructed 17.3 %, uninstructed 38.3 %; ADDS unique contributions task 2.9 ± 0.2 %, instructed 3.6 ± 0.2 %. Now cited to the published paper; 17.8 % (uninstructed unique) and "5-fold" stay attributed to the preprint (not confirmed in the published text read). |
+| McGinley, David & McCormick 2015, *Neuron* 87:179 (PMC4631312) | Claude in Chrome, PubMed Central (findings file) | 29 Dec 2026 | ADDS: pupil-indexed inverted U in mouse auditory cortex (whole-cell, tone-in-noise detection). Restored to §2 with its conditions. The companion review (PMC4718218) is still unread; nothing rests on it, so no page note. |
+| Niell & Stryker 2010; Buffalo et al. 2009; Harris 2020; Jonas & Kording 2017 | fetch tool (27 Dec) | 27 Dec 2026 | unchanged; now named at every claim with linked reference entries |
+
+The old rule "a refused source is named nowhere" no longer applies; every source is named at its claim
+with `[source: Author Year]` linked to `#ref-…` in Technical references.
+
+Stringer et al. 2018 preprint (bioRxiv 306019v2), re-checked by fetch on 30 Dec 2026: the 20.2 % figure is in the Figure S8 caption only.

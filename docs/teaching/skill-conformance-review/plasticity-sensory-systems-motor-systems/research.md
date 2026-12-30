@@ -1824,3 +1824,36 @@ E7 and the second toy ran in full.
 - Krasoulis: the paper names "r, correlation coefficient" and a linear fit in a figure
   caption, not which coefficient, and prints no r in its text (re-opened 26 Dec). The page
   says so and gives the interval for an ordinary correlation as our arithmetic.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named on the page | Views it needs | Drawn now | Added in this pass |
+| --- | --- | --- | --- |
+| A plastic change as a measurement: two cultured neurons, pipettes, pairing, response before and after | thing; process; timeline | MeasurementFigure | none |
+| The kinds of time | timeline (data) | ClockLab | none |
+| Sensing end and acting end: receptors, sensory fibres, cord, motor axon, junction, muscle | context; flow | PathwayFigure | none |
+| Touch receptors in the hand, fingertip against palm | thing; scale | DensityFigure (hand with two leaders) | none; text now says the densities are estimates (×22 from one nerve) and that RA and SA I carry the gradient |
+| The seen route | timeline (data) | SeenFigure | none |
+| Motor unit: motor neuron, its axon branches, its fibres; force in steps | thing; process | MotorUnitFigure (caption corrected: small first is the measured order) | none |
+| Orderly recruitment (size principle) and the onion-skin firing pattern | process; timeline; comparison | none (the page had no recruitment order and no firing rate) | **RecruitmentFigure**: a force ramp with three units joining at rising thresholds, their spike trains below, earlier units firing faster; placed after the Milner-Brown / De Luca paragraph and walked through in the next |
+| Electrical stimulation recruiting without order (Gregory & Bickel; Bickel et al.) | comparison | none | none: read as abstracts only, printed as their argument; a drawing would give it the weight of a finding |
+| The muscle smoothing a random pulse train | process | SmoothingFigure (caption now gives the chart's 2–8 Hz) | none |
+| Off-line score against score in the loop | map of relations | TwoScoresFigure | none |
+| What stays in the user (monkey decoder swap; reach after-effect) | timeline; data | KeptFigure | none |
+| Two processes in one learner (Smith et al. 2006) and spontaneous recovery | process; timeline | none (the model was absent) | **TwoProcessFigure**: fast, slow and net correction over learn, unlearn and error-clamp blocks, computed in the component from the paper's illustrative values (Af 0.92, Bf 0.03, As 0.996, Bs 0.004); placed after the Smith paragraph |
+| Keyboard toy: keys, offset p, user's u, device's w, mismatch m, tolerance | thing (as lengths) | KeyGeometryFigure | none |
+| One trial of the loop | process; flow | LoopFigure | none |
+| Rates region, loop record, offsets, cliff, frozen days, bill, schedule | data plots and labs | RatesFigure, LoopLab, OneDayFigure, CliffFigure, PolicyLab, BillFigure, ScheduleFigure | none |
+
+## Source re-reading used in this pass (29 Dec 2026)
+
+- Smith, Ghazizadeh & Shadmehr 2006, PLoS Biol 4:e179, PMC1463025: read in full in Chrome, 29 Dec 2026. ADDS the two-process model: fitted values (fig 3D, 95 % intervals) slow A 0.992, B 0.02; fast A 0.59, B 0.21; illustrative values Af 0.92, As 0.996, Bf 0.03, Bs 0.004 (called arbitrary); the error-clamp rebound shown in 14 volunteers. Section 5, new paragraph and TwoProcessFigure; our user's ρ = 0.67^(1/200) = 0.998 [ours].
+- Kim et al. 2018, Commun Biol 1:19, PMC6123629: read in full in Chrome, 29 Dec 2026. ADDS the measured ceiling of the implicit part: asymptote about 25° at clamps of 1.75°, 3.5°, 15° (30 people, 160 cycles); early rate saturating above 4.4° (95 % CI 3.9–4.9°). Choice 2 now anchored to it; the allowance stays [choice]. "What this page did not show" updated.
+- Mannard & Stein 1973, J Physiol 229:275, PMC1350307: scanned pages 284–286, 292 read in Chrome, 29 Dec 2026. ADDS natural frequency roughly 7–8 Hz at 5/s falling to 2–3 Hz at 20–40/s, read by eye from Fig 4 (two muscles), the fall seen in all five muscles. "No frequency in hertz" removed from section 4, the acting-end table and the closing table; printed as approximate chart readings.
+- Milner-Brown, Stein & Yemm 1973, J Physiol 230:359, PMC1350367: abstract and scanned p. 362 (Table 1) read in Chrome, 29 Dec 2026. ADDS orderly recruitment in people: 145 units, 3 men, first dorsal interosseous; twitch 0.1–10 g rising almost linearly with recruitment force up to 2 kg; later units faster; small units commoner. Restores the order that the page had said it could not give.
+- De Luca & Hostage 2010, J Neurophysiol 104:1034, PMC2934917: read in full in Chrome, 29 Dec 2026. ADDS the onion-skin pattern (6 subjects, VL, FDI, TA, 20–100 % MVC, 1,273 trains) and the extrapolated maximal rates of the first units, 26.0, 27.4 and 32.7 pps (printed as "about 26 to 33 spikes per second").
+- Gregory & Bickel 2005 (abstract only; full text behind sign-in) and Bickel, Gregory & Dean 2011 (abstract via Europe PMC; Springer 503): printed as "their argument, not a finding", with notes in Technical references naming what is unread.
+- Bliss & Lømo 1973, PMC1350458: abstract and methods p. 332, 29 Dec 2026. CONFIRMS; ADDS "15 of 18 rabbits" (table row) and the urethane-with-chloralose induction.
+- Johansson & Vallbo 1979, PMC1281571: abstract and scanned pp. 295, 297, 29 Dec 2026. CONFIRMS 241 and 58 per cm²; ADDS that they are model estimates (×22 from one nerve's fibre count, "absolute accuracy is not claimed") and that RA and SA I carry the gradient.
+- Still unread: Shadmehr & Mussa-Ivaldi 1994 (jneurosci.org 403), named in Technical references.
+- Bare source tags: 21 replaced (2 in the legend, 3 table captions, 10 "[source; person/animal]" or "[source, abstract …]" marks in the text, 3 in the closing table, 3 in figure captions); every reference now has an id and a link.

@@ -1,35 +1,15 @@
 The leaky integrate-and-fire cell of Hodgkin-Huxley & Leaky Integrate-and-Fire Models, held at a steady current, has an exact firing rate: a formula, no simulation needed. Take the benchmark cell of a review of neural simulators (Brette and colleagues 2007, arXiv version), the cell from which Brian2’s benchmark network example is built, at the current where the formula gives 99.99 Hz. Four short programs of the same equation print this [ours: every program on this page is ours and ran here]:
 
 One cell, one current, four programs. The formula gives 99.99 Hz.
-
-Program (what it computes)
-exact update, spike given the time of the tick at which it is found
-Rate at dt 0.1 ms
-99.01 Hz
-Rate at dt 1 ms
-90.91 Hz
-Program (what it computes)
-forward Euler, spike given the tick’s time (this current only; up to 7.6 % off at others)
-Rate at dt 0.1 ms
-100.00 Hz
-Rate at dt 1 ms
-100.00 Hz
-Program (what it computes)
-exact update, spike time solved inside the step
-Rate at dt 0.1 ms
-99.99 Hz
-Rate at dt 1 ms
-99.99 Hz
-Program (what it computes)
-exact update, spike time inside the step, time constant typed 0.02 (meant as seconds) in a program that counts milliseconds
-Rate at dt 0.1 ms
-199.80 Hz
-Rate at dt 1 ms
-—
+Program (what it computes)	Rate at dt 0.1 ms	Rate at dt 1 ms
+exact update, spike given the time of the tick at which it is found	99.01 Hz	90.91 Hz
+forward Euler, spike given the tick’s time (this current only; up to 7.6 % off at others)	100.00 Hz	100.00 Hz
+exact update, spike time solved inside the step	99.99 Hz	99.99 Hz
+exact update, spike time inside the step, time constant typed 0.02 (meant as seconds) in a program that counts milliseconds	199.80 Hz	—
 
 The most careful update is 9 % low at a 1 ms step. Forward Euler prints the right number, but only at this current and only because two errors of opposite sign cancel there. The unit slip runs without a complaint and doubles the answer. And a network of 4,000 cells has no formula at all. So the question of this lesson is: before a number from a neural simulation can be called the model’s answer, what has to be checked, and which checks can be trusted?
 
-Brian2 and Nengo are not run here. Their code on this page is quoted from their documentation or source, marked so, with the page and the date it was read; no output is shown under it. What runs is our own NumPy code that does what their documentation says. Every number carries a mark: [source] read in a document, with its conditions; [choice] picked by us; [ours] our arithmetic or simulation. Nothing here is a claim about a brain, a device or a patient.
+Brian2 and Nengo are not run here. Their code on this page is quoted from their documentation or source, marked so, with the page and the date it was read; no output is shown under it. What runs is our own NumPy code that does what their documentation says. Every number carries a mark: [source: …] read in a document, named where it is used and listed under Technical references, with its conditions; [choice] picked by us; [ours] our arithmetic or simulation. Nothing here is a claim about a brain, a device or a patient.
 
 In brief. A printed number is the product of three things, and each needs its own check: the model (equations, parameters, wiring), the solver (the step, the update rule and, for a spiking cell, where a spike between two ticks is placed) and the implementation (units, seeds, the order of operations in a step, versions). For this linear cell with an exact or fourth-order update, the step’s error comes from giving a spike the time of the tick at which it is found, not from the integrator; cells with voltage-gated channels also need a small step for the spike itself. That error lies between 0 and dt·R/(1 + dt·R) of the rate R: the tick rule, a hand rule. The simple rival that wins wherever it exists is the formula: run the exact case through the same program and compare. The usual halving check (“halve the step; if the number barely moves, it has converged”) passed 25 of the 89 currents whose error at 1 ms exceeded 1 %, because the error is a staircase in the step [ours]. Over many currents it estimated the mean error well. In a network the reported number decides the step: in a 4,000-cell benchmark the mean rate moved by +0.011 Hz between 1 ms and 0.025 ms (not settled), less than its spread over seeds (0.192 Hz), while the list of spike times shared almost nothing after 200 ms between steps of 0.1 and 0.05 ms. Brian2 asks for equations with units and steps them on a grid of 0.1 ms by default; Nengo asks what cells should compute, solves read-out weights on a rate formula and steps at 1 ms by default. In our stand-in of Nengo’s cell step (its lines quoted from Nengo’s source), that 1 ms default works because the spike time is solved inside the step; with spikes on the tick the same ensemble was 2.8 to 7.3 times worse at 100 to 1,000 cells (1.4 to 2.6 times at 30).
 
@@ -37,9 +17,13 @@ The page uses one picture, the beacon keepers on the hills [every number in it i
 
 1. Three layers: the model, the solver, the implementation
 
-Before any code, write down the model and what it predicts. The model here is one cell, drawn below as the circuit that Hodgkin-Huxley & Leaky Integrate-and-Fire Models built.
+Before any code, write down the model and what it predicts. The model here is one cell. First, the real thing it stands for.
 
-Follow the drawing from the left. The input current I flows into the cell (Hodgkin-Huxley & Leaky Integrate-and-Fire Models writes it I
+Schematic, not to scale: a membrane is about 4 nm thick, so the zoom is tens of thousands of times the cell’s scale. The circuit below keeps one patch for the whole cell: the model has a single voltage, the same in the cell body, the dendrites and the axon.
+
+On the left, a neuron: its cell body, the dendrites, and the axon leaving at the lower right. A glass pipette is sealed on the cell body from above; through it an experimenter injects a steady current I, the input of our model. The zoom on the right is a patch of membrane from that cell: the outside fluid above (0 mV, the reference), the cytoplasm below (V), and between them the lipid bilayer, a film a few nanometres thick that keeps the two apart and stores charge, as a capacitor does. Through it pass leak channels, pores that are always open and let a small current through, as a resistor does. So the circuit below draws the bilayer as a capacitor and the leak channels as a conductance. One simplification matters for a simulation: the model has one voltage for the whole cell, as if the cell were a single patch. Cells whose dendrites matter need many patches; that is the subject of Cable Theory and Multicompartment Neuron Models. Here is the circuit that Hodgkin-Huxley & Leaky Integrate-and-Fire Models built from it.
+
+Follow the circuit from the left. The input current I flows into the cell (Hodgkin-Huxley & Leaky Integrate-and-Fire Models writes it I
 inj
 	​
 
@@ -55,7 +39,7 @@ L
 L
 	​
 
-. On the right, a comparator watches the voltage V. When V passes the mark, the threshold, it records a spike, and the arrow back to the inside rail sets V to the reset value and holds it there for 5 ms. The numbers are those of the integrate-and-fire cell in the appendix of Brette and colleagues 2007 [source, assumed there: a benchmark’s choice, not a measurement]: C
+. On the right, a comparator watches the voltage V. When V passes the mark, the threshold, it records a spike, and the arrow back to the inside rail sets V to the reset value and holds it there for 5 ms. The numbers are those of the integrate-and-fire cell in the appendix of Brette and colleagues 2007 [source: Brette et al. 2007, appendix, assumed there: a benchmark’s choice, not a measurement]: C
 m
 	​
 
@@ -264,7 +248,7 @@ CUBA.py
 Copy
 Download
 
-Every quantity carries its unit (20*ms, -50*mV), and every equation line ends with the unit of its variable. One difference from the cell of section 1: here the leak’s resting level El is −49 mV, above the −50 mV mark, so the leak alone carries every cell to the mark with no input from other cells. That is the −60 mV cell of section 1 with a steady drive of 11 mV × 0.05 mS/cm² = 0.55 µA/cm² [ours, arithmetic]. Brian2 checks the units when it builds the group, not when it reads the string. Its tutorial shows the message for an equation with no time constant: “Expression 1-v does not have the expected unit hertz” [source: Brian2 tutorial 1]. The drawing shows what such a check compares.
+Every quantity carries its unit (20*ms, -50*mV), and every equation line ends with the unit of its variable. One difference from the cell of section 1: here the leak’s resting level El is −49 mV, above the −50 mV mark, so the leak alone carries every cell to the mark with no input from other cells. That is the −60 mV cell of section 1 with a steady drive of 11 mV × 0.05 mS/cm² = 0.55 µA/cm² [ours, arithmetic]. Brian2 checks the units when it builds the group, not when it reads the string. Its tutorial shows the message for an equation with no time constant: “Expression 1-v does not have the expected unit hertz” [source: Brian2 documentation, tutorial 1]. The drawing shows what such a check compares.
 
 Top row: the left side, a change of voltage per time, has units of volt per second. The right side, a voltage difference divided by a time constant, has volt per second too. The check accepts it. Bottom row: with the time constant left out, the right side is a plain voltage. The units differ, and the check stops the run before a single step is taken.
 
@@ -325,7 +309,7 @@ Brian2 picks the update for you: its groups “will use the first suitable metho
 
 The threshold test in job 3 runs only at the ticks. The drawing zooms in on one interval at a 1 ms step, at a current where the cell needs 4.400 ms from reset to the mark [the current is our choice, so that the crossing falls inside a step].
 
-The amber line is the voltage, computed exactly. It reaches the mark at the true crossing, between the ticks at 4 and 5 ms. The grey dots are the only voltages a stepping program has: the two tick voltages. A program that tests only at the ticks sees nothing until the tick at 5 ms and gives the spike that time. Its 5 ms hold starts there, so the shaded part of the step is lost on every interval. The two repairs are drawn too. The lavender dashed straight line between ticks joins the two tick voltages, and the small square marks where it meets the mark; here it falls almost on the true crossing. The exact repair works back from the voltage at the tick: the brackets below the axis split the step at the true crossing into t_spike, counted from the start of the step, and s, the time from the crossing to the tick. Brette and colleagues name the effect: in a clock-driven program “spike timings are aligned to a grid (ticks of the clock), thus the simulation is approximate even when the differential equations are computed exactly” [source: Brette and colleagues 2007, arXiv version, section 1.3].
+The amber line is the voltage, computed exactly. It reaches the mark at the true crossing, between the ticks at 4 and 5 ms. The grey dots are the only voltages a stepping program has: the two tick voltages. A program that tests only at the ticks sees nothing until the tick at 5 ms and gives the spike that time. Its 5 ms hold starts there, so the shaded part of the step is lost on every interval. The two repairs are drawn too. The lavender dashed straight line between ticks joins the two tick voltages, and the small square marks where it meets the mark; here it falls almost on the true crossing. The exact repair works back from the voltage at the tick: the brackets below the axis split the step at the true crossing into t_spike, counted from the start of the step, and s, the time from the crossing to the tick. Brette and colleagues name the effect: in a clock-driven program “spike timings are aligned to a grid (ticks of the clock), thus the simulation is approximate even when the differential equations are computed exactly” [source: Brette et al. 2007, arXiv version, section 1.3].
 
 How large is the loss? With the exact update and a hold of a whole number of steps, each interval is the true one rounded up to the next tick: at least the true interval T, and less than T+dt. Turning intervals into rates gives the tick rule:
 
@@ -347,7 +331,7 @@ dtR
 
 At 100 Hz that is up to 1 % at 0.1 ms and up to 9 % at 1 ms, with no simulation at all. It needs the exact update. With Euler, the update’s own error is added on top, with the other sign at these settings, which is why Euler hit the opening’s number by luck.
 
-Both repairs keep a fixed step. One draws the straight line between the voltages at the two ticks and takes the crossing there: Euler with interpolation, one of the variants in Brette and colleagues’ comparison (they cite Hansel and colleagues 1998, which we have not read). The other solves the crossing exactly inside the step and starts the hold from it. With the exact update the crossing lay
+Both repairs keep a fixed step. One draws the straight line between the voltages at the two ticks and takes the crossing there: Euler with interpolation, one of the variants in Brette and colleagues’ comparison, where they credit it to Hansel and colleagues. Hansel and colleagues report that with standard Euler or second-order Runge–Kutta “very small time steps are required to reproduce correctly the synchronization properties” of large integrate-and-fire networks, and propose a simple improvement [source: Hansel et al. 1998, abstract]; Shelley and Tao describe the scheme proposed by Hansel and colleagues and by Shelley as second-order Runge–Kutta stepping, “a linear interpolant to find spike times” and a correction of the voltage after the spike; they show that it is second order and build a fourth-order version: in their network of all-to-all coupled, conductance-based integrate-and-fire cells it reached six-digit accuracy at a step of 0.5 ms, where the second-order scheme needed about 0.01 ms and a first-order one about 10⁻⁶ ms [source: Shelley & Tao 2001, abstract; their network, not ours]. The same lesson as this page: once the spike is placed inside the step, a large step can be accurate. The other solves the crossing exactly inside the step and starts the hold from it. With the exact update the crossing lay
 
 s=τ
 m
@@ -437,9 +421,13 @@ Over many currents the staircase averages out: across the 150, the halving estim
 
 6. Networks: wiring, seeds and what can be reproduced
 
-A network adds wiring and chance, and with them a new question: what can a second run confirm? The benchmark network, quoted from Brian2’s documentation, has 4,000 cells. The first 3,200 are excitatory and the rest inhibitory. Every ordered pair is joined with probability 0.02, and a spike adds 1.62 mV to an excitatory input or −9 mV to an inhibitory one, which decay with time constants of 5 and 10 ms [source, assumed there]. The drawing shows how a simulator holds such a network.
+A network adds wiring and chance, and with them a new question: what can a second run confirm? The benchmark network, quoted from Brian2’s documentation, has 4,000 cells. The first 3,200 are excitatory and the rest inhibitory. Every ordered pair is joined with probability 0.02, and a spike adds 1.62 mV to an excitatory input or −9 mV to an inhibitory one, which decay with time constants of 5 and 10 ms [source: Brian2 documentation, examples/CUBA, assumed there]. The drawing shows how a simulator holds such a network.
 
-Left: one array per state variable — V, the two inputs ge and gi, and r, the refractory clock that counts down the hold — with one entry per cell; the shaded end is the 800 inhibitory cells. Middle: the synapses as one list of targets per source cell, about 80 each, since 2 % of 4,000 is 80. Right: one step. Cell 2 spikes, its list is looked up, and 1.62 mV is added to ge of each target. The work per step is the update of 4,000 cells plus one addition per spike and target. Here is the rest of the example as Brian2 writes it.
+Left: one array per state variable — V, the two inputs ge and gi, and r, the refractory clock that counts down the hold — with one entry per cell; the shaded end is the 800 inhibitory cells. Middle: the synapses as one list of targets per source cell, about 80 each, since 2 % of 4,000 is 80. Right: one step. Cell 2 spikes, its list is looked up, and 1.62 mV is added to ge of each target. The work per step is the update of 4,000 cells plus one addition per spike and target. Those arrays live in a real machine, drawn next.
+
+Schematic; the chips are drawn as packages, not to scale. What the drawing shows: the same equations become different code depending on the target, the arrays of section 6 sit in memory, and only the seed’s draws are fixed by the seed.
+
+Start top left: your script, the equations as text and a call to run. Brian2 does not run that text directly: it writes generated code for a code target. Its documentation names a Python fallback, 'numpy'; a compiled target, 'cython', which needs a C++ compiler; and a standalone device that writes a whole C++ program; by default it “will choose the compiled language target if possible and fall back to Python otherwise” [source: Brian2 documentation, Computational methods and efficiency]. Below, the processor runs the step loop of section 3, and the memory holds the arrays of the drawing above: V, ge, gi and r for 4,000 cells each, and the target lists. The seed feeds the random draws that fill some of them. The spike monitor writes each spike as a cell and a time, the list the raster on the screen is drawn from. The drawing makes one point of this section concrete: the same equations can become different code on different targets, and nothing in the seed reaches the choice of target or the order of the arithmetic. Here is the rest of the example as Brian2 writes it.
 
 Excerpt quoted from the Brian2 documentation, examples/CUBA (brian2.readthedocs.io, stable), read 27 December 2026; not run here
 CUBA.py
@@ -458,7 +446,7 @@ mean ± 1 SD over seeds at 0.025 ms
 
 Each dot is one seed. The shaded band is one standard deviation either side of the mean at 0.025 ms: 5.588 ± 0.192 Hz. Paired by seed against 0.025 ms, the exact update at 1 ms differed by +0.011 Hz, 95 % t interval −0.031 to +0.053 Hz: not settled, and smaller than the spread between seeds. At this rate the tick rule allows at most 0.56 % for a steadily firing cell at 1 ms. Changing the method mattered more than changing the step. Euler at 1 ms was +0.155 Hz, 95 % t interval +0.099 to +0.211 Hz: settled. So for this network’s mean rate, a 1 ms step with the exact update is enough, and Euler at 1 ms is not. A difference smaller than the spread between seeds can still be systematic; it takes paired seeds to see it.
 
-The spike list is another matter. Rerun a seed with the identical program and the list is identical. Change something small and see what is left. In our stand-in, with spikes on the tick, a nudge of 10⁻⁶ mV to one cell’s starting voltage left the spike list identical in 20 of 20 seeds: the leak erased the nudge before it moved any spike to another tick. A nudge of 1 mV moved a spike in 13 of 20 seeds, and in each of those, at most 0.2 % of the spikes in the last 100 ms were still at the same cell and tick. Brette and colleagues report that deviations between runs at different resolutions, and between clock- and event-driven runs, “occurred already after short periods of simulated neural activity” [source, arXiv version, section 2.1]. Their event-driven runs have no grid to absorb a small change. Between steps of 0.1 and 0.05 ms our stand-in shared at most 0.4 % of its spikes in any 100 ms after the first 200 ms, over all 20 seeds [ours]. The lab overlays two runs. Its question: which spikes does the second run repeat?
+The spike list is another matter. Rerun a seed with the identical program and the list is identical. Change something small and see what is left. In our stand-in, with spikes on the tick, a nudge of 10⁻⁶ mV to one cell’s starting voltage left the spike list identical in 20 of 20 seeds: the leak erased the nudge before it moved any spike to another tick. A nudge of 1 mV moved a spike in 13 of 20 seeds, and in each of those, at most 0.2 % of the spikes in the last 100 ms were still at the same cell and tick. Brette and colleagues report that deviations between runs at different resolutions, and between clock- and event-driven runs, “occurred already after short periods of simulated neural activity” [source: Brette et al. 2007, arXiv version, section 2.1]. Their event-driven runs have no grid to absorb a small change. Between steps of 0.1 and 0.05 ms our stand-in shared at most 0.4 % of its spikes in any 100 ms after the first 200 ms, over all 20 seeds [ours]. The lab overlays two runs. Its question: which spikes does the second run repeat?
 
 in both runs
 first run only
@@ -480,7 +468,7 @@ Twenty reruns of seed 1101, each with one cell’s start moved by 1 mV, changed 
 
 Everything so far was Brian2’s way: you write the mechanism, the tool steps it. Nengo starts at the other end. The drawing puts the two side by side.
 
-In each column the light boxes at the top and bottom are yours, and the grey boxes between are the tool’s. Brian2 (left): you write equations with units; the tool runs the unit check, chooses a method, generates code and runs the fixed-step loop (0.1 ms by default: Clock(dt=0.1 * ms, name="defaultclock") in its source, devices/device.py); you read the spike monitor. Nengo (right): you say what a group of cells should represent and what function it should compute. The tool draws each cell’s tuning at random, evaluates a rate formula at sample values, solves least-squares weights and runs a spiking loop at 1 ms by default (dt=0.001 in its simulator’s source); you read the decoded output. In the words of Nengo’s authors, “A population of neurons collectively represents a time-varying vector of real numbers”, and “Linear and non-linear functions on those vectors are computed by linear decodings” [source: Bekolay and colleagues 2014].
+In each column the light boxes at the top and bottom are yours, and the grey boxes between are the tool’s. Brian2 (left): you write equations with units; the tool runs the unit check, chooses a method, generates code and runs the fixed-step loop (0.1 ms by default: Clock(dt=0.1 * ms, name="defaultclock") in its source, devices/device.py); you read the spike monitor. Nengo (right): you say what a group of cells should represent and what function it should compute. The tool draws each cell’s tuning at random, evaluates a rate formula at sample values, solves least-squares weights and runs a spiking loop at 1 ms by default (dt=0.001 in its simulator’s source); you read the decoded output. In the words of Nengo’s authors, “A population of neurons collectively represents a time-varying vector of real numbers”, and “Linear and non-linear functions on those vectors are computed by linear decodings” [source: Bekolay et al. 2014].
 
 cells preferring +x
 cells preferring −x
@@ -540,46 +528,16 @@ Put together, the checks on this page form a loop.
 1: write the model and its prediction before the code. 2: write the code with units checked, by the tool or by a test (section 2). 3: run the exact case through the same program — constant current against the formula, measured tuning against the rate formula (sections 5 and 7). 4: choose the step from the number you report. Use the tick rule as a first guess and check it over many inputs, not one (sections 4 and 5). 5: run several seeds and report the spread beside any effect (section 6). 6: report with versions, for example a line brian2==2.x.y or nengo==4.x.y pinned in a requirements file (not run here). A failed check sends you back to the layer it points at: amber model, grey solver, light code.
 
 What goes wrong, which check catches it, and which simple rival misses it, on this page’s runs.
-
-Fault
-time constant typed in seconds in a millisecond program
-Check that catches it
-unit check; the exact case (199.80 against 99.99 Hz)
-Rival that misses it
-halving the step (no step reveals it)
-Fault
-spikes on the tick at 1 ms, high rates (up to 9.1 % off)
-Check that catches it
-the formula; the tick rule
-Rival that misses it
-the halving check (passed 25 of 89 such currents)
-Fault
-Euler looks right at one current
-Check that catches it
-the formula over many currents
-Rival that misses it
-one exact case at one current
-Fault
-Euler at 1 ms in the network (+0.155 Hz)
-Check that catches it
-paired seeds against a small step
-Rival that misses it
-one seed (the spread between seeds is larger)
-Fault
-expecting the same spike list from another step or code
-Check that catches it
-compare statistics with their spread
-Rival that misses it
-comparing spike lists
-Fault
-Nengo-style weights with spikes on the tick
-Check that catches it
-measured tuning against the rate formula
-Rival that misses it
-the default rule (1 ms is fine only for the step inside)
+Fault	Check that catches it	Rival that misses it
+time constant typed in seconds in a millisecond program	unit check; the exact case (199.80 against 99.99 Hz)	halving the step (no step reveals it)
+spikes on the tick at 1 ms, high rates (up to 9.1 % off)	the formula; the tick rule	the halving check (passed 25 of 89 such currents)
+Euler looks right at one current	the formula over many currents	one exact case at one current
+Euler at 1 ms in the network (+0.155 Hz)	paired seeds against a small step	one seed (the spread between seeds is larger)
+expecting the same spike list from another step or code	compare statistics with their spread	comparing spike lists
+Nengo-style weights with spikes on the tick	measured tuning against the rate formula	the default rule (1 ms is fine only for the step inside)
 9. Where the description stops
 
-Every result here is for one linear cell and a network of such cells, with steady or synaptic input. Cells with voltage-gated channels (Hodgkin–Huxley) need a small step for the spike itself, which this page did not measure. Plasticity that depends on spike timing changes the network as it runs: Brette and colleagues expect “more severe effects” there [source, arXiv version, section 2.2]; we did not test it. Their small network also showed synchronous events that “could be delayed, canceled or generated” by the resolution; we did not reproduce synchrony. Neither Brian2 nor Nengo was run. Our stand-ins follow their documented choices, and their real code paths (generated code, standalone mode) are untested here. The nudge result is a property of our tick-stamped stand-in, not of networks in general.
+Every result here is for one linear cell and a network of such cells, with steady or synaptic input. Cells with voltage-gated channels (Hodgkin–Huxley) need a small step for the spike itself, which this page did not measure. Plasticity that depends on spike timing changes the network as it runs: Brette and colleagues expect “more severe effects” there [source: Brette et al. 2007, arXiv version, section 2.2]; we did not test it. Their small network also showed synchronous events that “could be delayed, canceled or generated” by the resolution; we did not reproduce synchrony. Neither Brian2 nor Nengo was run. Our stand-ins follow their documented choices, and their real code paths (generated code, standalone mode) are untested here. The nudge result is a property of our tick-stamped stand-in, not of networks in general.
 
 10. The answer
 
@@ -702,13 +660,15 @@ Nengo documentation, Nengo 4.0, and Bekolay and colleagues (2014), Nengo: a Pyth
 Brette and colleagues (2007), Simulation of networks of spiking neurons: a review of tools and strategies, arXiv version of the article in the Journal of Computational Neuroscience 23:349. Clock- and event-driven simulation, their precision, and the benchmarks.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026 unless another date is given.
 
-Brian2 documentation (stable): Numerical integration (the method choice), Equations (base units), Running a simulation (the schedule), Random numbers (reproducibility across code targets), tutorial 1 (the unit message), examples/CUBA (the network, quoted).
+Brian2 documentation (stable): Computational methods and efficiency (the code targets and the default, read 30 December 2026), Numerical integration (the method choice), Equations (base units), Running a simulation (the schedule), Random numbers (reproducibility across code targets), tutorial 1 (the unit message), examples/CUBA (the network, quoted).
 Brian2 source, brian2/devices/device.py: the default clock’s 0.1 ms. The documentation pages we read did not state it.
 Nengo source (main branch): neurons.py (LIF defaults, LIF.step, the rate formula, gain and bias), ensemble.py (default tuning), simulator.py (dt 0.001, the seed), connection.py and solvers.py (LstsqL2, reg 0.1, a 5 ms low-pass synapse).
 Bekolay and colleagues (2014), Frontiers in Neuroinformatics 7:48: the three principles, decoders by least squares, benchmarks at “a 1 ms timestep”.
-Brette and colleagues (2007), arXiv q-bio/0611089 (published in Journal of Computational Neuroscience 23:349–398; our quotations are from the arXiv text): spikes aligned to the grid, interpolation (citing Hansel and colleagues 1998 and Shelley and Tao 2001, which we did not read), deviations between resolutions, plasticity, and benchmark 2 with its cell.
+Brette and colleagues (2007), arXiv q-bio/0611089 (published in Journal of Computational Neuroscience 23:349–398; our quotations are from the arXiv text): spikes aligned to the grid, interpolation, deviations between resolutions, plasticity, and benchmark 2 with its cell.
+Hansel, Mato, Meunier and Neltner (1998), On numerical simulations of integrate-and-fire neural networks, Neural Computation 10:467–483. Abstract read 30 December 2026 through Europe PMC (the publisher’s page refused the fetch): small steps needed with standard Euler and second-order Runge–Kutta, and a simple improvement proposed. The full text was not read.
+Shelley and Tao (2001), Efficient and accurate time-stepping schemes for integrate-and-fire neuronal networks, Journal of Computational Neuroscience 11:111–119. Abstract read 30 December 2026 through Europe PMC: linear interpolation of spike times with a corrected reset, second and fourth order, the steps needed in their network. The full text was not read.
 Readiness and next study
 
 You can now write a model and its prediction before the code; carry its parts into Brian2-style equations with units, a Nengo-style object or plain NumPy; say what a clock-driven step does, in which order, and why the step is also a delay; write the exact update and Euler’s; bound the error of spikes on the tick with the tick rule, and remove it by solving the crossing inside the step. You can say why the halving check at one input can pass a wrong number (it passed 25 of 89 badly wrong currents here at 1 ms), and what to do instead: the exact case, halving over many inputs, or spikes placed inside the step. You can say what a seed fixes, compare a step’s effect with the spread between seeds (here +0.011 Hz against 0.192 Hz; Euler at 1 ms +0.155 Hz, settled), and say why a network’s spike list cannot be reproduced across steps while its statistics can. You can say what Nengo asks of you, why its read-out depends on the cells producing the rates it assumed, and how to check that.

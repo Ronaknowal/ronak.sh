@@ -364,3 +364,34 @@ Independent reviewer; rechecked only the fixes listed above and looked for regre
 - No regressions.
 
 **Verdict: ACCEPT**
+
+## Full pass (30 December 2026, author of batch p6)
+
+Under the updated skill. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)" and "Source re-reading used in this pass".
+
+**Drawings added.**
+- RecruitmentFigure (section 4): a force ramp, three motor units joining at rising forces (smallest first), and their spike trains, earlier units firing faster (the onion-skin pattern). Schematic, no values; the numbers are in the text.
+- TwoProcessFigure (section 5): a fast and a slow process and their sum over learning, brief unlearning and an error clamp, computed in the component from Smith et al.'s illustrative values; the sum rebounds by itself.
+
+**Drawings changed (captions).** MotorUnitFigure: "this page has no figure for a person's muscle" and "the order … only as an example" replaced (the small-first order is now measured). SmoothingFigure: "the abstract gives no frequency" replaced by the chart's roughly 2–8 Hz. Captions of the first-row, two-scores and kept figures: their sources named and linked.
+
+**Text changed.**
+- Opening: the acting end now "motor units join smallest first, and it smooths what it is given" instead of "our sources for it are thin".
+- Section 1 table: Bliss & Lømo row adds "potentiated in 15 of 18 rabbits" and the urethane-with-chloralose induction; every source in the last column is linked.
+- Section 3: Johansson & Vallbo's densities said to be estimates (×22 from one nerve's fibre count, absolute accuracy not claimed), the four-fold rise carried by RA and SA I fibres.
+- Section 4: the opener "the biology of the muscle on this page is one abstract …" replaced by the three papers it now rests on; new paragraph on Milner-Brown et al. (145 units, three men, twitch 0.1–10 g rising almost linearly with recruitment force up to 2 kg) and De Luca & Hostage (six young adults, 1,273 trains, earlier units faster, about 26 to 33 spikes per second at maximal effort); walk-through of RecruitmentFigure; Gregory & Bickel and Bickel et al. reported as an argument read from abstracts only; Mannard & Stein's natural frequency in hertz, read from their Figure 4.
+- Acting-end table and closing table: the hertz readings and the order of recruitment; "No figure in hertz" removed.
+- Section 5: Smith et al.'s two-process model with its fitted values and the rebound; walk-through of TwoProcessFigure; our user compared (ρ = 0.998, η_u = 0.05); Kim et al.'s measured ceiling of the implicit part (about 25°, break near 4.4°) anchoring choice 2, whose size stays our choice.
+- "What this page did not show": the ceiling bullet, the muscle bullet and the partly-read sources bullet updated.
+- Practice 6's solution: "the page read the abstract and the methods page".
+- Technical references: ids and links for all entries; Milner-Brown, De Luca & Hostage, Gregory & Bickel, Bickel et al., Smith et al. and Kim et al. added; the "not read" note now names only Shadmehr & Mussa-Ivaldi (1994).
+
+**Source corrections.** None contradicted the page. The page's own statements that it had no recruitment order, no firing rate and no hertz figure were true of what had been read and are now replaced.
+
+**Bare source tags.** 21 replaced (legend, three table captions, ten in the text, three in the closing table, three in figure captions).
+
+**Checks.**
+- check_claims.py: 178 of 178 passed. The check that required "one abstract, from anaesthetised cats" in section 4 and the limits now requires the new wording ("rests on three papers", "three papers") and that the old phrase is gone; 25 new checks for the added numbers, including a recomputation of the drawing's rebound from the paper's values and of ρ.
+- check_page.mjs at 1280/16 (text): opening state [] (a first run found the label "1" of RecruitmentFigure crossed by the axis; the labels were moved above the trace), 200 lab states, 0 new faults, keyboard ok, errors []. Lab-state re-checks now test only the moved lab's drawings; the opening state tests all. rendered-page.txt and rendered-labels.txt refreshed from this run.
+- check_page.mjs at 390/32 (shots): opening state [], 200 lab states, 0 new faults, keyboard ok, errors [].
+- Screenshots of every drawing at 390/32 and 1280/16 looked at (scratchpad fullpass/p6/checks/<id>-390 and -1280); the redraw review's figures (measurement, pathway, motor unit) unchanged and without regression.

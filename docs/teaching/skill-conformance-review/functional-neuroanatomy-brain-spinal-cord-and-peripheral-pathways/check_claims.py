@@ -354,7 +354,7 @@ claim("a range that holds the thigh’s", f"thigh’s {B['emgForce']:.2f} ms", b
 claim("the muscle leg of this thigh muscle:", f"{B['emgForce']:.2f} ms")
 claim("ultrasound: the fibres are first seen to move", f"{B['emgUs']:.2f} ms")
 claim("MMG: the vibration starts", f"{B['emgMmg']:.1f} ms")
-claim("Schematic muscle, instruments and waveforms", f"means of {B['people']} young men", f"knee bent {B['knee']}°")
+claim("Schematic leg, instruments and waveforms", f"means of {B['people']} young men", f"knee bent {B['knee']}°")
 claim("the example catch, 188.9 ms: the mark", f"{ex:.1f} ms")
 claim("The drawing shows the example catch with a muscle leg chosen between", literal=["between 10 and 60 ms"])
 check("the drawing of section 3 is drawn with that range", "<LadderFigure range={[10, 60]} />" in src)

@@ -123,6 +123,15 @@ for s in ("P likelihood 6.2  vector sum 93.2", "Q likelihood 10.7  vector sum 10
 for s in ("P 6.2° and Q 10.7°", "P 93.2° and Q 10.8°", "P 4.8° and Q 10.6°", "25.1° against Q’s 10.6°", "38.8°", "20.3°", "25.4°", "= 0.0178", "64.5 rad⁻²", "7.1°"):
     check(f"practice solution prints '{s}'", s in page)
 
+print("\nSources read in the full pass (29 Dec 2026)")
+check("Georgopoulos 1982: 241 of 323 is 74.6%", f"{100 * 241 / 323:.1f}" == "74.6")
+check("Georgopoulos 1982 counts printed as the abstract gives them", "of 606 cells related to movements of the upper arm, 323 were active in the task and studied in detail, and 241 of those (74.6%)" in page)
+sent = next(x for x in page.split("<Src id=\"kafashan2020\">") if "4651 rad⁻²" in x)
+check("4651 rad⁻² and 48,000 stand only in a sentence closed by the 2020 preprint", "about 48,000 neurons" in sent and page.count("4651") == 2 and "Kafashan et al. 2020, preprint</Src>, while the published figure" in page)
+check("the published figure read by eye: about 60 rad⁻², pairs between about 10 and 1,000", "reads, by eye, about 60 rad⁻², with all pairs between about 10 and 1,000 rad⁻²" in page)
+check("Kafashan 2021 sessions: 273 to 386 neurons, 16 sessions in 4 mice", "273 to 386 neurons per session, 16 sessions in 4 mice" in page)
+check("no bare [source] tag left", "[source]" not in page and "[source," not in page)
+
 print("\nPractice answers do not appear outside their solutions")
 body = page[: page.index('data-lesson-ending="practice"')]
 for s in ("64.5", "38.8", "93.2", "25.4°", "20.3°", "0.0178"):

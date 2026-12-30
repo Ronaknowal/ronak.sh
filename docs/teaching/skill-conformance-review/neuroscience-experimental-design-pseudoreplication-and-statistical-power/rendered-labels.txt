@@ -1,4 +1,22 @@
-A study drawn as a tree: two arms, coated and bare; three rats under each arm; a few cells under each rat. The coating is assigned at the rat; amplitudes are measured on cells.
+Two steel-tip darts seen from the side, each with its point, its barrel with grip rings, its shaft and its flights; the upper dart has the new flights (blue), the lower the old ones (amber). Below, the face of a dartboard with its bull, treble ring and double ring, and the darts of four players: players 1 and 2 throw with the new flights, players 3 and 4 with the old. Each player's darts land in a cloud around that player's own aim, marked with a cross, and one dart's distance from the bull is drawn as the measured outcome.
+point
+barrel
+shaft
+flights
+new
+old
+1
+2
+3
+4
+players 1, 2
+new flights
+players 3, 4
+old flights
+- - distance from the bull, mm
+× a player’s own aim
+
+A study drawn as a tree, read from left to right: two arms, coated and bare; three rats under each arm, each drawn from the side; three neurons under each rat. The coating is assigned at the rat; amplitudes are measured on the cells.
 arm
 rat:
 assigned here
@@ -7,7 +25,7 @@ measured here
 coated
 bare
 
-Four small designs, each with where the treatment was assigned and where the readings come from. A water bottle on a cage of four rats: the diet is assigned to the cage, readings come from the rats and their cells. A rat with one probe: assigned to the rat, readings from cells. A rat with two shanks, one coated and one bare: assigned to the shank, readings from cells, and the rat is a block. A row of trials, each with or without a stimulus by a coin: assigned to the trial, readings from spikes in the trial.
+Six small designs, each with where the treatment was assigned and where the readings come from. A water bottle on a cage of four rats, drawn from the side: the diet is assigned to the cage, readings come from the rats and their cells. A rat with one probe, its connector on the head: assigned to the rat, readings from cells. A rat with two shanks, its brain drawn from above with the probe of two shanks beside it, one coated and one bare: assigned to the shank, readings from cells, and the rat is a block. Two dishes, each holding a living slice of one rat's brain, one washed with the drug and one with the control: assigned to the slice, readings from cells, and the rat is a block. A mother rat with her pups: the treatment is given to the mother, so the litter is the unit, and readings come from the pups. A row of trials, each with or without a stimulus by a coin: assigned to the trial, readings from spikes in the trial.
 diet in the bottle
 assigned: cage
 measured: rats, cells
@@ -19,6 +37,15 @@ two shanks per rat
 assigned: shank
 measured: cells
 block: the rat
+drug
+control
+a drug per slice
+assigned: slice
+measured: cells
+block: the rat
+a treated mother
+assigned: litter
+measured: pups
 a coin per trial
 assigned: trial
 measured: spikes
@@ -118,10 +145,11 @@ Power of the animal-means test against cells per animal, for 3, 6, 10 and 20 ani
 10 per arm
 20 per arm
 
-One rat with a probe of two shanks: one coated, one bare. Cells sit near each shank. The rat's own level is shared by both, so it cancels in the difference coated minus bare.
-probe
+One rat with a probe of two shanks: one coated, one bare. Left, the rat's brain seen from above, with the probe's place in the cortex marked; right, that cortex cut across and enlarged, with the probe's two shanks in it, one coated and one bare, and cells near each shank. The rat's own level is shared by both, so it cancels in the difference coated minus bare.
+one rat
 coated
 bare
+probe
 tested: coated minus bare
 
 Power against the number of animals in all, for the chosen design and cells per animal; dashed: the same design with unlimited cells; the dotted line marks 80%.
@@ -132,7 +160,26 @@ Power against the number of animals in all, for the chosen design and cells per 
 20
 40
 
-A schematic electrode tip with cells around it; nearer cells give larger spikes. With the noise floor at 12 microvolts only cells inside the inner ring clear the threshold. Lowering the floor to 9 microvolts moves the threshold out to the outer ring, so farther, smaller cells are counted too, and the mean amplitude of counted cells falls from 116.3 to 98.5 microvolts, though no cell changed.
+Two recorded traces of the same 41 milliseconds, after filtering, from the same six cells firing at the same moments. Upper, the bare probe: noise floor 12 microvolts, so the threshold, six times the floor, is at minus 72 microvolts; the spikes of 124, 92 and 148 microvolts cross it and are counted. Lower, the coated probe: the same spikes over a quieter noise floor of 9 microvolts, threshold minus 54 microvolts; now the spikes of 64, 58 and 66 microvolts cross too, and six are counted. No spike changed size.
+bare probe, noise floor 12 µV
+threshold −72 µV (6 × floor)
+124
+64
+92
+58
+148
+66
+coated probe, noise floor 9 µV
+threshold −54 µV (6 × floor)
+124
+64
+92
+58
+148
+66
+▲ counted; numbers: spike size, µV
+
+A schematic electrode tip, a fine insulated wire with a bare point, with neurons around it; nearer cells give larger spikes. With the noise floor at 12 microvolts only cells inside the inner ring clear the threshold. Lowering the floor to 9 microvolts moves the threshold out to the outer ring, so farther, smaller cells are counted too, and the mean amplitude of counted cells falls from 116.3 to 98.5 microvolts, though no cell changed.
 floor 12 µV: inner ring, mean 116.3 µV
 floor 9 µV: outer ring, mean 98.5 µV
 schematic, not to scale

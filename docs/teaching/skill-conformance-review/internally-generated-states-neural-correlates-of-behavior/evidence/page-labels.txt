@@ -1,4 +1,4 @@
-Schematic of the club: a stage with the comedian, six tables of audience, and the bar with its till. A dashed cloud over the tables is the room's mood, which nobody measures. An arrow from the mood goes down to the tables and one across to the till. An arrow marks the joke going from the stage to the tables.
+Schematic of the club: a stage with the comedian standing at a microphone, six round tables seen from above of audience, and the bar with its till. A dashed cloud over the tables is the room's mood, which nobody measures. An arrow from the mood goes down to the tables and one across to the till. An arrow marks the joke going from the stage to the tables.
 stage
 joke
 1
@@ -12,11 +12,12 @@ the room’s mood
 bar
 till
 
-Schematic side view of the experiment: a head-fixed mouse on a running wheel faces a screen that shows a grating; a pupil camera and a face camera film it; a microscope above images cells in visual cortex. Below, five streams on one clock over 30 trials: hidden arousal (dashed), running, pupil, face motion and one cell's spike count.
+Schematic side view of the experiment. A mouse, its head held still by a metal head plate cemented to its skull and clamped to a fixed holder, stands with its paws on a running wheel that it can turn. In front of it a monitor, turned towards it, shows a grating of oblique bars, and its light reaches the eye (dashed arrow). One camera, above and in front of the head, films the eye (the pupil camera); another, below the snout, films the snout and whiskers (the face camera). Above the head a two-photon microscope objective looks through a glass window in the skull and images cells in visual cortex (blue dots). Below, five streams on one clock over 30 trials: hidden arousal (dashed), running, pupil, face motion and one cell's spike count.
+pupil
+camera
 screen
 grating
 microscope: cells
-pupil camera
 mouse, head fixed
 wheel: running
 face camera
@@ -29,6 +30,26 @@ face
 cell
 0 s
 120 s
+
+Two zoom levels of what the microscope records. Left, a cut through the head under the objective: the objective above a glass window set into a hole in the skull, and below it visual cortex in its layers, with pyramidal cells whose cell bodies lie in layer II/III; the laser light converges to a focal plane in that layer, and the cell in focus is drawn blue. Right, the focal plane seen from above, as the microscope images it: about a dozen cell bodies, each a bright ring round a dark nucleus; the recorded cells are outlined blue and one, cell i, is filled. Below it, cell i's spike count in the 1 s after the grating on the first 8 trials: 1, 2, 3, 0, 0, 1, 1, 2.
+objective
+glass
+window
+skull
+visual cortex
+focal plane,
+from above
+cell i
+counts of cell i
+1
+2
+3
+0
+0
+1
+1
+2
+trials 1 to 8
 
 One trial on a time axis from minus 2 to plus 3 seconds. Pupil and face are read in the second before the grating. The grating is on from 0 to 1 s, and spikes are counted in the same second. In the task, the lick comes from 1 to 2 s, after the grating.
 before
@@ -43,6 +64,20 @@ lick
 3
 time, s
 
+How each reading of a state is made, in three rows. Pupil camera: two infrared frames of a mouse's eye, calm with a small pupil and aroused with a large one; a dashed ellipse is fitted to the pupil in each frame and its width is the pupil diameter. Wheel: the running wheel with a rotary encoder on its axle, which counts how far the wheel turns; turns per second times the circumference give running speed in cm/s. Face camera: the side of the head with the whisker pad boxed; the whiskers drawn in two positions, one frame after the other; the change between frames, pixel by pixel, makes a motion image, and principal components reduce it to 8 numbers per frame.
+pupil camera
+calm
+aroused
+diameter of the
+fitted ellipse
+wheel
+rotary encoder
+speed, cm/s
+face camera
+two frames
+change
+8 numbers
+
 Three hidden states drawn as dashed circles: arousal, movement and an inner state. Arousal feeds the pupil, running, the face and the cells; movement feeds the face and the cells; the inner state feeds only the cells. The grating enters the cells from below. A dotted line between face and cells, with no arrowhead, marks the correlation that a recording sees.
 arousal
 movement
@@ -53,6 +88,15 @@ face
 cells
 correlation seen
 grating
+
+The attention experiment of Buffalo and colleagues, 2009. Left: the screen as the monkey sees it, a fixation point in the middle and a drifting grating on each side; the attended grating is ringed with a dashed line; the monkey reports a colour change in that grating. Right: a rhesus monkey seated, facing the screen, gazing at the fixation point, with a recording electrode entering the back of its head over visual cortex (areas V1, V2 and V4 were recorded). Which grating to attend was set by two instruction trials at the start of each block, so the screen is the same in both conditions.
+the screen
+fixation
+attended
+ignored
+electrode:
+V1, V2, V4
+rhesus monkey
 
 Two trials of one cell. Calm: 4 Hz to grating A and 2 Hz to grating B. Aroused: both multiplied by 1.8, 7.2 and 3.6 Hz. The ratio A to B stays 2.
 4
@@ -113,6 +157,16 @@ C: cell drives face
 set the face:
 no change
 
+Two interventions on a head-fixed mouse, drawn larger than in the rig. An air-puff nozzle points up at the whisker pad: a puff, at times chosen at random by the experimenter, moves the whiskers and face, so the face is set rather than watched. An optical fibre comes down to the window in the skull, between the head plate's two arms; light from it can silence the cells below. Underneath, a time line with puffs marked at irregular times.
+optical fibre:
+light silences
+the cells (C)
+air puff:
+sets the face
+puffs
+times chosen by a coin
+time
+
 Wiring C: left, the cell against the face for 200 bins (face set at random by the experimenter); right, the correlation of face and cell at lags from minus 30 to plus 30 bins, with the peak marked.
 face, set
 cell
@@ -132,6 +186,12 @@ cell
 A scatter of a cell's count against a reading, with the fitted straight line. A short vertical line joins each point to the line: that gap, the residual, is what regressing out keeps.
 reading
 count
+
+The task of section 5 drawn as a rig. A head-fixed mouse on a wheel faces a screen that shows, on each trial, either a grating or a blank grey screen, chosen by a coin. A pupil camera films the eye before the stimulus. A metal lick spout sits in front of the mouth; a sensor on the spout counts licks, and the task asks the mouse to lick after a grating. An aroused mouse licks more, also after a blank.
+grating or blank:
+a coin decides
+pupil camera
+lick spout and sensor
 
 Top: the grating and arousal both cause the lick; arousal also drives the cell, and for the lick-only cell the lick drives the cell. Bottom: a two by two grid of trials, grating or blank by lick or none, each shaded by mean arousal. Blank trials with a lick are the most aroused. The lick column is outlined: it is what regressing out the lick compares.
 grating

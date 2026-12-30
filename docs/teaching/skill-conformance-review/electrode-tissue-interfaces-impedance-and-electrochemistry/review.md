@@ -215,3 +215,26 @@ Evidence: scratchpad/closure/nti-review/ (cc2.log, r2-390-32.log and shots, r2s/
 
 ## Coordinator note (27 Dec 2026)
 After round-2 ACCEPT, the new minor was fixed: the water-layer circles in the double-layer drawing are now centred on the inner Helmholtz plane (0.25 nm), as the key says. Page check at 390/32 on the rebuilt copy: opening state clean, 205 lab states with 0 new faults, 0 console errors.
+
+## Full pass under the updated skill (29 Dec 2026, author record; not an independent review)
+
+- **Drawings added:** ZoomFigure (a microwire in cortex beside a cell → its bare tip in the salt water, the
+  surface the next drawing enlarges); ShannonSetupFigure (a platinum disc 1.6–8 mm across on the pia, the data
+  behind Shannon's line, against a microelectrode inside the cortex).
+- **Text:** section 1 starts from the electrode in tissue; section 13 walks the new drawing and lists the
+  conditions from Cogan et al. 2016 read in full.
+- **Sources:** Cogan et al. 2016 read in full (PMC5386002, Chrome, 29 Dec): confirms the abstract-based claims;
+  added McCreery's conditions, k "typically chosen between 1.5 and 2.0", Fig. 1 at 1.85, and the authors' caution
+  about 4 nC per phase; its reference entry no longer says "abstract only". Boehler et al. 2020 stays unread
+  (HTTP 503): moved from Further learning into Technical references with what it would have checked. Every tag
+  ("[source]", "[source: measured]", "a thesis citing a textbook") now names Niederhoffer 2024 (thesis),
+  Niederhoffer et al. 2024 or Cogan et al. 2016 with a link; 17 tags named, three added.
+- **Nothing corrected:** no number, program or result changed.
+- **Finishing edits (29 Dec):** ZoomFigure's pyramidal cell is clipped to the slab (`<path>` clipPath, id from useId)
+  and its apical dendrite shortened, because at 390/32 the tuft crossed the pia; two ion labels moved (one
+  overlapped "insulation", one touched "this surface:"). check_page's opening state flagged the new drawing at both
+  sizes (layer boundaries and texture through "cortex", "a cell" and "insulated wire"; the inset's dashed frame, a
+  rect, counted as a mark on every label inside it): the three slab labels now sit between layer boundaries on
+  cleared tissue, and the frame is drawn as a path.
+- **Per-material charge-injection limits:** the old record never named the tables it meant, so they could not be
+  looked up; the page prints no per-material limit, so no claim rests on them.

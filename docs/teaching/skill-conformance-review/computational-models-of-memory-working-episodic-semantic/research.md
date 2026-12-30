@@ -642,3 +642,47 @@ tomato soup's in 4; printed on the page as an observation.
 Practice 6 (fish soup, seed 3391): no damage under focused learning; the solution says so.
 Ledger addition (stage 2): Barak & Tsodyks 2007, PLoS Comput Biol 3:e35, online text read 27 Dec (journals.plos.org):
 the two synaptic variables described in words (quoted on the page); its equations are images and were not read.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names; for each, the kinds of
+view it needs (of the 11: thing itself, cut-away, zoom levels, process step by step, system in context,
+flow, timeline, scale, comparison, map of relations, data plot), what shows it now and what was added.
+Rows marked **[maths/data]** are equations or measured plots and do not stand in for a drawing of a thing.
+
+| object or process | views it needs | drawing now | added in this pass |
+|---|---|---|---|
+| the waiter's three memories (analogy) | comparison | WaiterFigure (three panels) | none (an analogy; kept) |
+| three tasks and the regions taking part | system in context, map of relations | TaskMapFigure: task columns over BrainLateral with tinted regions | none |
+| the delayed-response experiment: monkey, screen, fixation, 8 places, electrode in prefrontal cortex | thing itself / setup, process step by step | none (only the timeline) | **DelaySetupFigure**: Macaque facing a screen (side view), Microwire in the frontal head, the screen face (Monitor) with fixation cross, 8 places, the cue and the saccade arrow |
+| one trial and a delay cell's spikes | timeline | DelayTrialFigure | none |
+| the persistent circuit as cells in cortex | thing itself, zoom levels (cells → populations) | none (discs only) | **CortexCircuitFigure**: CortexSlab, four Pyramidal cells in II/III (two amber, item 2) with mutual collaterals, one Basket cell whose blue axon wraps all somata |
+| the four-population model with one pool | map of relations | CircuitFigure (discs, rates from the page's model) | none |
+| the facilitating synapse: bouton, vesicles, residual Ca²⁺, cleft, spine; p_rel and x_av over time | thing itself, timeline | SynapseFigure (Synapse kit + two traces) | none |
+| one silent trial | timeline **[data: page's model]** | SilentTrialFigure | none |
+| the recording readout: 20 Poisson cells per population, window, counts, nearest mean | process step by step (a traced trial) | ReadoutFigure was sentences in boxes | **ReadoutFigure redrawn**: rasters of 3 cells per population, the two windows shaded, the ping window's counts as bars, the four item means with distances, nearest named (an invented trial computed by the page) |
+| delay and ping readers against delay | **[data]** | DelayResultFigure | none |
+| the three probes (ping, wipe, distractor) | timeline | ProbesFigure | none |
+| the probes used in people: EEG cups, flash (Wolff), TMS coil (Rose) | thing itself / setup | none | **HumanProbeFigure**: HeadLateral with ScalpElectrode cups, a side-view screen with the flash, and a figure-of-eight coil (new kit part TmsCoil) with its two winding currents |
+| distractor sweep | **[data]** | DistractorFigure | none |
+| covariance weights and one k-winners step | process step by step, data structure | StoreFigure | none |
+| the hippocampal circuit (DG, CA3, CA1, EC, perforant, direct, mossy, recurrent, Schaffer, output) | thing itself (section), flow | HippocampusFigure (kit Hippocampus, real routes) | leader of "perforant path" moved to the start of the solid line, clear of the dashed direct path |
+| storage and recall paths | comparison, flow | two text boxes under the section | **redrawn** as two small copies of the section, the paths in use bright and the rest faint |
+| events in a context | data structure | EventsFigure | none |
+| the blend | relation (two overlaps) | BlendFigure | none |
+| the separation stage: random projection, mean subtracted, k most driven kept | process step by step (traced example) | none (only the curve) | **ExpansionFigure**: 16 → 40 units, one unit's random weights drawn, inputs sharing 4 of 5 become codes sharing 2 of 4 (computed by the page; median over 40 weight draws printed) |
+| separation curve, recall per arm, recall lab | **[data]** | SeparationFigure, EpisodicResultFigure, RecallLab | none |
+| the semantic network, the menu tree, the learned distances | map of relations, **[data]** | SemanticNetFigure, MenuTreeFigure, RepresentationFigure | none |
+| five schedules | comparison | SchedulesFigure | none |
+| complementary learning systems: hippocampus as fast store, neocortex as slow learner, replay | system in context, flow | ClsFigure was two boxes | **ClsFigure redrawn** on BrainLateral: hippocampus dashed on the inner temporal lobe, replay arrows to three cortical sites, new event in, answers out, the hybrid named |
+| interference result, focused damage over epochs | **[data]** | InterferenceFigure, ForgetFigure etc. | none |
+| capacity, bounded weight, forgetting | **[maths/data]** | CapacityFigure, BoundedFigure, ForgetFigure | none |
+| the engineer's decision chain | map of relations (decision chain) | DecisionFigure | none |
+| replay in rats (Wilson & McNaughton) | one quoted sentence | none | none needed (named once, not explained as a mechanism) |
+
+Source access in this pass (29 Dec 2026): Barak & Tsodyks 2007 read in full on PMC (PMC1808024) through Claude in
+Chrome; its J-versus-1/U result is now on the page (section 4). Mongillo, Barak & Tsodyks 2008 stays unread beyond
+its abstract (science.org registration wall; the supplement is a file download): named in Technical references with
+what it would have checked; τ_F, τ_D and p_0 stay [choice]. Every source tag now names its source and links to its
+entry; Technical references became one entry per source. Links (29 Dec): the 19 entries that had none now link to
+their DOIs, each resolved on doi.org and its title matched on Crossref (fetch); no source was newly read for this.

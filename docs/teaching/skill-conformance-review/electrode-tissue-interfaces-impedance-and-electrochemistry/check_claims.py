@@ -247,6 +247,12 @@ if __name__ == '__main__':
     rerun()
     r = subprocess.run(['node', os.path.join(HERE, 'check_labs.mjs')], cwd=ROOT, capture_output=True, text=True)
     check(r.returncode == 0, 'check_labs.mjs failed: ' + r.stdout[-300:])
+    # full pass (Dec 2026): disc sizes of the data behind Shannon's line, converted from the areas Cogan et al. give
+    d_small, d_big = 2 * math.sqrt(0.02 / math.pi) * 10, 2 * math.sqrt(0.5 / math.pi) * 10   # mm
+    check(round(d_small, 1) == 1.6 and round(d_big, 1) == 8.0, f'disc diameters {d_small:.2f} and {d_big:.2f} mm')
+    check('0.02 to 0.5 cm², 1.6 to 8 mm across [ours, from the areas]' in text, 'disc sizes sentence on the page')
+    check('“typically chosen between 1.5 and 2.0”' in text and 'at 1.85' in text, 'Cogan 2016 constant range on the page')
+    check(any('1.6 to 8 mm across' in l for l in labels.splitlines()) or '1.6 to 8 mm across' in labels, 'disc label in the drawing')
     practice_checks(text)
     page_checks(res, text, labels, readouts)
     print(f'{passed} checks passed, {len(failures)} failed')

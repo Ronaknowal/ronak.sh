@@ -163,3 +163,14 @@ Regressions, none found:
 
 Not blocking: a large empty band under the D9 three-cloud panels at 390/32. Cosmetic only.
 - (Closure round 2 leftover) D9's height now follows its column width (140 + (E − 20)/3 + 48 units), which removes the empty band under the cloud panels at narrow widths. Rechecked at 390/32 and 1280/16 (opening state empty, 493 lab states each with 0 faults, no console errors); `check_claims.py` 47 of 47; ledger proposal regenerated.
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+- **Added CellZoomFigure** (section 1): the cortex under the electrode (layers I–VI, a layer-V pyramidal cell, a farther cell, the wire tip) and the voltage at the tip with the counted spikes in the 0.25 s window. A paragraph walks it by its labels; the sentence that ended the raster walk-through now leads into it.
+- ExperimentFigure (redraw F) checked: orientation and landmarks correct.
+- Sources: Georgopoulos 1982 counts added (323 active, 241 tuned, 74.6%, ~¾ cosine) and the "prints none of its counts" note removed; Kafashan 2021 (published) now cited for the conclusion, with sessions and mice; 4651 rad⁻² and ~48,000 printed only as the 2020 preprint's, beside the published Fig. 4 reading by eye (~60 rad⁻², all pairs ~10–1,000); Moreno-Bote 2014 cited directly with the 1/ε saturation (ε defined as σ²sway here).
+- 4 bare [source] tags replaced (Mahan ×2, Silveira, Moreno-Bote "as quoted"); the preprint mark named; all references carry ids and links.
+- check_claims.py: new checks for 74.6%, the abstract counts, the preprint-only attribution of 4651 and 48,000, the published reading and no bare tags. 53 of 53 hold.
+No program, result or practice changed.
+
+- check_page.mjs: lab-state re-checks now test only that lab's own drawings against that lab's own opening faults; the opening state still tests every drawing. No test removed or loosened. Final run on the final build: opening state [] at 390/32 and 1280/16, new lab faults 0, console errors 0.

@@ -1,4 +1,17 @@
-import { Canvas, C, Figure, ink, L, R, T } from './MemShared.jsx';
+import { useId } from 'react';
+import { Canvas, C, Figure, ink, L, R, T, Units } from './MemShared.jsx';
+import { place, smooth, transform } from '../anatomy/geom.js';
+import { Synapse } from '../anatomy/Synapse.jsx';
+import { Hippocampus, hippocampusPath, hippocampusPoint } from '../anatomy/Hippocampus.jsx';
+import { BrainLateral } from '../anatomy/BrainLateral.jsx';
+import { Macaque, macaquePoint } from '../anatomy/Primates.jsx';
+import { Monitor, monitorPoint } from '../anatomy/Chip.jsx';
+import { Microwire, microwirePoint } from '../anatomy/Electrodes.jsx';
+import { CortexSlab, cortexLayers } from '../anatomy/CortexSlab.jsx';
+import { Pyramidal, pyramidalPoint, Basket } from '../anatomy/NeuronTypes.jsx';
+import { HeadLateral, scalpPoints } from '../anatomy/Head.jsx';
+import { ScalpElectrode } from '../anatomy/ScalpElectrode.jsx';
+import { TmsCoil, tmsCoilPoint } from '../anatomy/TmsCoil.jsx';
 import { WM, trial } from '../../../data/memory-models-model.js';
 
 /* Drawings of the things themselves for the lesson Computational Models of Memory.
@@ -50,7 +63,7 @@ export function TaskMapFigure() {
     ['know a fact', 'years', 'many exposures', 'cue: a question', 'damaged by fast learning'],
   ];
   return <Figure id="task-map">
-    <Canvas label="Three memory tasks with their timescale, exposures, cue and typical failure. Below them, schematic patches of brain regions that take part: prefrontal and parietal cortex for holding, the hippocampus for recalling an event, wider cortex for knowing a fact; the patches overlap, because a region takes part in several tasks." height={E => (E < 420 ? 336 + 186 : 296)}>
+    <Canvas label="Three memory tasks with their timescale, exposures, cue and typical failure. Below them, the brain seen from the left side, frontal pole at the left, with the regions that take part tinted: prefrontal and parietal cortex for holding, the hippocampus for recalling an event, drawn dashed because it lies on the inner face of the temporal lobe, and wider cortex for knowing a fact, a large faint patch; the patches overlap, because a region takes part in several tasks." height={E => (E < 420 ? 336 : 106) + 100 + 104 * Math.min(1.6, (E - 16) / 122)}>
       {E => {
         const out = [], narrow = E < 420;
         if (narrow) {
@@ -72,19 +85,85 @@ export function TaskMapFigure() {
         const y0 = narrow ? 336 : 106;
         out.push(<L key="sep" plain c={ink.axis} sw={1} p={[[4, y0], [E - 4, y0]]} />);
         out.push(<T key="mh" x={E / 2} y={y0 + 18} c={ink.muted}>regions that take part (schematic)</T>);
-        const y = y0 + 30, w = (E - 8) / 3, h = 82;
-        out.push(<R key="pfc" x={4} y={y} w={w * 1.3} h={h} c={ink.E} r={18} />);
-        out.push(<R key="hip" x={4 + w * 0.85} y={y + 14} w={w * 1.3} h={h + 30} c={ink.model} r={18} />);
-        out.push(<R key="ctx" x={4 + w * 1.7} y={y} w={w * 1.3 - 4} h={h} c={ink.neutral} r={18} />);
-        out.push(<T key="pfct" x={4 + w * 0.42} y={y + 24} c={ink.E}>frontal,</T>);
-        out.push(<T key="pfct2" x={4 + w * 0.42} y={y + 38} c={ink.E}>parietal</T>);
-        out.push(<T key="hipt" x={4 + w * 1.5} y={y + h + 24} c={ink.model}>hippocampus</T>);
-        out.push(<T key="ctxt" x={4 + w * 2.58} y={y + 24} c={ink.neutral}>wider</T>);
-        out.push(<T key="ctxt2" x={4 + w * 2.58} y={y + 38} c={ink.neutral}>cortex</T>);
-        out.push(<T key="note" x={E / 2} y={y + h + 64} c={ink.muted}>tasks, not boxes</T>);
+        // the brain from the left side, frontal pole at the left; regions tinted, the hippocampus dashed
+        // because it lies on the inner face of the temporal lobe, out of sight in this view
+        const s = Math.min(1.6, (E - 16) / 122), bt = { x: E / 2 - 60 * s, y: y0 + 48, scale: s }, B = q => place(q, bt);
+        const patch = pts => smooth(pts, true);
+        out.push(<Units key="brain">
+          <BrainLateral at={bt} />
+          <g transform={transform(bt)}>
+            <path d={patch([[22, 12], [42, 6], [62, 8], [84, 6], [104, 18], [112, 36], [104, 52], [84, 60], [60, 63], [42, 60], [26, 48], [14, 32]])} fill={ink.neutral} fillOpacity={0.12} stroke={ink.neutral} strokeOpacity={0.5} strokeDasharray="2 2" strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+            <path d={patch([[6, 32], [9, 20], [18, 11], [30, 8], [38, 16], [36, 30], [28, 40], [14, 44]])} fill={ink.E} fillOpacity={0.35} stroke={ink.E} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            <path d={patch([[74, 8], [88, 10], [102, 20], [104, 30], [94, 32], [80, 28], [72, 20]])} fill={ink.E} fillOpacity={0.35} stroke={ink.E} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+            <path d={patch([[50, 61], [60, 58.5], [71, 55.5], [80, 51], [85, 47], [84, 52], [75, 57.5], [62, 61.5], [52, 63.5]])} fill={ink.model} fillOpacity={0.3} stroke={ink.model} strokeDasharray="2 1.6" strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+          </g>
+        </Units>);
+        const top = y0 + 38, bot = bt.y + 104 * s;
+        const fr = B([20, 26]), pa = B([90, 20]), hp = B([66, 59]), wc = B([62, 40]);
+        out.push(<L key="frl" plain c={ink.E} sw={1} p={[fr, [fr[0], top + 4]]} />);
+        out.push(<T key="pfct" x={Math.max(2, fr[0] - 6)} y={top} a="start" c={ink.E}>frontal</T>);
+        out.push(<L key="pal" plain c={ink.E} sw={1} p={[pa, [pa[0], top + 4]]} />);
+        out.push(<T key="pfct2" x={Math.min(E - 2, pa[0] + 6)} y={top} a="end" c={ink.E}>parietal</T>);
+        const wx = Math.max(78, E / 2 - 44);
+        out.push(<L key="wcl" plain c={ink.neutral} sw={1} p={[wc, [wx + 4, bot + 4]]} />);
+        out.push(<T key="ctxt" x={wx} y={bot + 14} a="end" c={ink.neutral}>wider cortex</T>);
+        out.push(<L key="hpl" plain c={ink.model} sw={1} p={[hp, [hp[0] + 10, bot + 4]]} />);
+        out.push(<T key="hipt" x={hp[0] + 4} y={bot + 14} a="start" c={ink.model}>hippocampus</T>);
+        out.push(<T key="hipt2" x={hp[0] + 4} y={bot + 28} a="start" c={ink.model}>(inner face)</T>);
+        const y = bot - 10, h = 0;
+        out.push(<T key="note" x={E / 2} y={y + h + 56} c={ink.muted}>tasks, not boxes</T>);
         return out;
       }}
     </Canvas>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- D3a the delayed-response set-up */
+
+/** The eight places of the screen, clockwise from the right; the cued one is index `cue`. */
+const ring8 = (cx, cy, r) => Array.from({ length: 8 }, (_, i) => [cx + r * Math.cos(i * Math.PI / 4), cy + r * Math.sin(i * Math.PI / 4)]);
+
+export function DelaySetupFigure() {
+  return <Figure id="delay-setup">
+    <Canvas label="The delayed-response experiment, schematic. Top, seen from the side: a monkey sits facing a screen, its gaze on the screen's centre; a fine electrode enters the front of its head and records one cell in the prefrontal cortex. Bottom, the screen as the monkey sees it: a fixation spot in the middle and eight places around it. One place flashes briefly (the cue); the screen then stays empty through the delay, and at the end the monkey moves its eyes to the remembered place, drawn as an arrow from the centre to the cued place." height={310}>
+      {E => {
+        const out = [], floor = 138, s = 1.62, mac = { x: E - 78, y: floor, scale: s }, M = n => macaquePoint(n, mac);
+        const eye = M('eye'), scrX = Math.max(30, E * 0.16), scrTop = eye[1] - 30, scrBot = eye[1] + 26;
+        // the screen in side view: a thin panel on a stand, facing the monkey
+        out.push(<R key="scr" x={scrX - 3} y={scrTop} w={5} h={scrBot - scrTop} c={ink.line} fill={ink.fill} r={1} />);
+        out.push(<L key="stand" plain c={ink.line} sw={1.4} p={[[scrX - 0.5, scrBot], [scrX - 0.5, floor], [scrX - 12, floor], [scrX + 11, floor]]} />);
+        out.push(<L key="gaze" plain c={ink.muted} sw={1} dash="3 3" p={[[eye[0] - 3, eye[1]], [scrX + 3, eye[1] - 2]]} />);
+        out.push(<T key="scrt" x={scrX - 6} y={scrTop - 8} a="start" c={ink.neutral}>screen</T>);
+        // the monkey, and the electrode in its frontal cortex (tip inside the head, behind the brow)
+        const tip = place([9.5, -57.2], mac), wire = { x: tip[0], y: tip[1], scale: 0.55 };
+        out.push(<Units key="mac"><Macaque at={mac} reach={false} /><Microwire at={wire} length={40} bare={6} /></Units>);
+        const top = microwirePoint('top', wire, { length: 40 });
+        out.push(<C key="tipc" x={tip[0]} y={tip[1]} r={2.2} c={ink.E} fill={ink.E} sw={1} />);
+        out.push(<T key="ele" x={top[0] - 6} y={top[1] - 1} a="end" c={ink.E}>electrode in</T>);
+        out.push(<T key="ele2" x={top[0] - 6} y={top[1] + 12} a="end" c={ink.E}>prefrontal cortex</T>);
+        out.push(<L key="fl" plain c={ink.axis} sw={1} p={[[4, floor], [E - 4, floor]]} />);
+        // the screen face, as the monkey sees it
+        const w = Math.min(120, E - 116), mon = { x: (E - w) / 2, y: floor + 22, scale: 1 }, h = w * 0.625;
+        out.push(<Units key="mon"><Monitor at={mon} w={w} trace={false} /></Units>);
+        const [cx, cy] = monitorPoint('screen', mon, { w }), pl = ring8(cx, cy, h * 0.34), cue = 7;
+        pl.forEach(([x, y], i) => out.push(<C key={`pl${i}`} x={x} y={y} r={i === cue ? 3.6 : 2.4} c={i === cue ? ink.E : ink.muted} fill={i === cue ? ink.E : 'none'} sw={1.2} />));
+        out.push(<L key="fx1" plain c={ink.text} sw={1.4} p={[[cx - 3.5, cy], [cx + 3.5, cy]]} />, <L key="fx2" plain c={ink.text} sw={1.4} p={[[cx, cy - 3.5], [cx, cy + 3.5]]} />);
+        out.push(<L key="sac" c={ink.E} sw={1.4} dash="3 2" head={4} p={[[cx + 3, cy - 2], [pl[cue][0] - 3.4, pl[cue][1] + 2.4]]} />);
+        const lx = mon.x - 6, rx = mon.x + w + 6;
+        out.push(<T key="fxt" x={lx} y={cy + 4} a="end" c={ink.text}>fixation</T>);
+        out.push(<L key="fxl" plain c={ink.text} sw={0.9} p={[[lx + 2, cy], [cx - 6, cy]]} />);
+        out.push(<T key="cut" x={rx} y={pl[cue][1] - 6} a="start" c={ink.E}>cue</T>);
+        out.push(<T key="cut2" x={rx} y={pl[cue][1] + 7} a="start" c={ink.E}>flash</T>);
+        out.push(<L key="cul" plain c={ink.E} sw={0.9} p={[[rx - 2, pl[cue][1] - 1], [pl[cue][0] + 5, pl[cue][1]]]} />);
+        out.push(<T key="plt" x={rx} y={pl[1][1] + 4} a="start" c={ink.muted}>8 places</T>);
+        out.push(<L key="pll" plain c={ink.muted} sw={0.9} p={[[rx - 2, pl[1][1]], [pl[0][0] + 4, pl[0][1] + 2]]} />);
+        const by = monitorPoint('base', mon, { w })[1] + 16;
+        out.push(<T key="sacT" x={E / 2} y={by} c={ink.E}>after the delay the eyes</T>);
+        out.push(<T key="sacT2" x={E / 2} y={by + 13} c={ink.E}>move to the cued place</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mem-caption-note">Schematic, not to scale: the electrode is drawn far thicker than its tens of micrometres, the monkey's chair and head holder are left out, and the screen is drawn small.</p>
   </Figure>;
 }
 
@@ -122,6 +201,46 @@ export function DelayTrialFigure() {
         return out;
       }}
     </Canvas>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- D4a the circuit in cortex */
+
+export function CortexCircuitFigure() {
+  const clip = useId().replace(/:/g, '');
+  return <Figure id="cortex-circuit">
+    <Canvas label="The circuit as cells in a slab of cortex, schematic: the pia on top, layer II/III below it. Four pyramidal cells stand in layer II/III, their apical dendrites rising to the surface. Two of them, drawn amber, prefer item 2: each sends an axon collateral to the other, so that they excite each other. All four also excite a basket cell deeper in the slab, and the basket cell's axon, drawn blue, wraps the cell bodies of all four pyramidal cells and inhibits them. The two amber cells stand for population 2 of the model, the other two for other items, and the basket cell for the shared inhibitory pool." height={174}>
+      {E => {
+        const out = [], pia = 26, depth = 140, sc = 0.42, sy = pia + 0.29 * depth, sb = 0.62, by = pia + 0.66 * depth, bx = E / 2;
+        const xs = [0.15, 0.37, 0.59, 0.8].map(f => f * E), item = [true, false, true, false];
+        const cells = xs.map(x => ({ x, y: sy, scale: sc })), ap = (sy - pia - 18) / sc;
+        const layers = cortexLayers({ depth, white: 0 }), l23 = layers.find(l => l.name === 'II/III');
+        const labels = [[E - 4, pia + l23.mid + 4, 'end', 'II/III'], [E - 4, pia + layers.find(l => l.name === 'V').mid + 4, 'end', 'V']];
+        const clear = [...labels, [4, by + 30, 'start', 'amber: cells of item 2'], [4, by + 44, 'start', 'blue: the inhibitory basket cell']].map(([x, y, a, t]) => { const w = t.length * 6.2, x0 = a === 'end' ? x - w : x; return [x0 - 3, y - 11 - pia, x0 + w + 2, y + 4 - pia]; });
+        const targets = xs.map(x => [(x - bx) / sb, (sy - by) / sb]);
+        out.push(<Units key="slab">
+          <CortexSlab at={{ x: 0, y: pia }} width={E} depth={depth} white={0} texture={0.5} vessels={false} clear={clear} />
+          <Basket at={{ x: bx, y: by, scale: sb }} targets={targets} targetScale={sc / sb} drawTargets={false} axonStroke={ink.I} />
+          {/* the cells are clipped to the slab, so that no dendrite crosses the pia or a cut side */}
+          <clipPath id={clip}><path d={`M0.6 ${pia + 1.6}H${(E - 0.6).toFixed(2)}V${pia + depth - 0.6}H0.6Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}>{cells.map((c, i) => <Pyramidal key={i} at={c} apical={ap} length={30} collaterals={false} somaFill={item[i] ? ink.E : undefined} stroke={item[i] ? ink.E : undefined} />)}</g>
+        </Units>);
+        // each pyramidal cell's axon gives a branch to the basket cell
+        cells.forEach((c, i) => { const ax = pyramidalPoint('axonEnd', c, { length: 30 }); out.push(<L key={`pb${i}`} c={item[i] ? ink.E : ink.line} sw={1} head={3.5} p={[[ax[0], ax[1] - 2], [bx + (ax[0] - bx) * 0.16, by + 2]]} />); });
+        // the two item-2 cells excite each other through axon collaterals
+        const a0 = pyramidalPoint('hillock', cells[0]), a2 = pyramidalPoint('hillock', cells[2]);
+        const d2 = pyramidalPoint('basalLeft', cells[2]), d0 = pyramidalPoint('basalRight', cells[0]);
+        const yr = sy + 15;
+        out.push(<L key="r02" c={ink.E} sw={1.6} head={4} p={[[a0[0] + 1, a0[1] + 3], [a0[0] + 8, yr], [d2[0] - 10, yr], [d2[0] - 1.5, d2[1] + 1]]} />);
+        out.push(<L key="r20" c={ink.E} sw={1.6} head={4} p={[[a2[0] - 1, a2[1] + 3], [a2[0] - 8, yr + 9], [d0[0] + 10, yr + 9], [d0[0] + 1.5, d0[1] + 1]]} />);
+        out.push(<T key="pia" x={4} y={pia - 8} a="start" c={ink.muted}>pia (the surface)</T>);
+        labels.forEach(([x, y, a, t]) => out.push(<T key={`ly${t}`} x={x} y={y} a={a} c={ink.muted}>{t}</T>));
+        out.push(<T key="it" x={4} y={by + 30} a="start" c={ink.E}>amber: cells of item 2</T>);
+        out.push(<T key="bk" x={4} y={by + 44} a="start" c={ink.I}>blue: the inhibitory basket cell</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mem-caption-note">Schematic, not to scale and not of any recorded circuit: a real population holds many cells, each pyramidal cell has thousands of synapses, and the dendrites are much reduced. Amber: cells that prefer item 2; blue: the inhibitory cell and its axon.</p>
   </Figure>;
 }
 
@@ -176,17 +295,19 @@ export function CircuitFigure() {
 
 export function SynapseFigure() {
   return <Figure id="synapse">
-    <Canvas label="A facilitating synapse. Left: the presynaptic terminal with vesicles and leftover calcium, and a gauge of release probability p_rel. Right, on one time axis of 3 seconds: a burst of spikes at the start; p_rel (lavender) steps up with each spike and then decays back to its resting value p_0 over about tau_F, 1.5 seconds; the available resources x_av (grey) step down with each spike and recover within about tau_D, 0.2 seconds." height={236}>
+    <Canvas label="A facilitating synapse. Left, in section: the axon swells into the presynaptic terminal, a bouton holding a mitochondrion and round vesicles, three of them docked at the active zone, with leftover calcium just inside it; across the narrow cleft lies a dendritic spine of the next cell. Right, on one time axis of 3 seconds: a burst of spikes at the start; p_rel (lavender) steps up with each spike and then decays back to its resting value p_0 over about tau_F, 1.5 seconds; the available resources x_av (grey) step down with each spike and recover within about tau_D, 0.2 seconds." height={236}>
       {E => {
-        const out = [], tx = 50;
-        out.push(<R key="term" x={8} y={40} w={84} h={96} c={ink.neutral} r={30} />);
-        [[30, 70], [50, 62], [70, 72], [38, 92], [60, 96]].forEach(([x, y], i) => out.push(<C key={`v${i}`} x={x} y={y} r={7} c={ink.neutral} fill={ink.fill} sw={1.3} />));
-        [[24, 116], [44, 120], [64, 114], [78, 104]].forEach(([x, y], i) => out.push(<C key={`ca${i}`} x={x} y={y} r={2.6} c={ink.model} fill={ink.model} sw={1} />));
-        out.push(<T key="tt" x={50} y={30} c={ink.text}>terminal</T>);
-        out.push(<T key="ca" x={50} y={152} c={ink.model}>leftover Ca²⁺</T>);
-        out.push(<T key="ves" x={50} y={166} c={ink.neutral}>vesicles = x_av</T>);
-        out.push(<L key="gap" plain c={ink.line} sw={1} dash="3 3" p={[[8, 184], [92, 184]]} />);
-        out.push(<T key="post" x={50} y={200} c={ink.muted}>next cell</T>);
+        const out = [], syn = { x: 52, y: 96, scale: 0.9 }, P = q => place(q, syn), ves = P([-15.5, -12.5]);
+        out.push(<Units key="syn"><Synapse at={syn} receptors={false} /></Units>);
+        // leftover calcium near the active zone, drawn larger than the kit's own marks
+        const ca = [[-12, -5.6], [-7.6, -3.4], [-3.6, -6.2], [1.8, -3.5], [6.2, -5.8], [10.6, -3.4]].map(P);
+        ca.forEach(([x, y], i) => out.push(<C key={`ca${i}`} x={x} y={y} r={1.3} c={ink.model} fill={ink.model} sw={0.6} />));
+        out.push(<T key="tt" x={52} y={30} c={ink.text}>terminal</T>);
+        out.push(<T key="post" x={52} y={156} c={ink.muted}>next cell</T>);
+        out.push(<L key="cal" plain c={ink.model} sw={1} p={[[10, 172], [10, 93], [ca[0][0] - 1.4, ca[0][1]]]} />);
+        out.push(<T key="ca" x={20} y={176} a="start" c={ink.model}>leftover Ca²⁺</T>);
+        out.push(<L key="vl" plain c={ink.neutral} sw={1} p={[[5, 186], [5, ves[1]], [ves[0] - 2.2, ves[1]]]} />);
+        out.push(<T key="ves" x={20} y={190} a="start" c={ink.neutral}>vesicles = x_av</T>);
         const x0 = 112, x1 = E - 8, X = t => x0 + (x1 - x0) * t / 3, yS = 30, yP = 110, yX = 190;
         if (E - x0 < 110) return out;
         const spikes = [0.1, 0.13, 0.16, 0.19, 0.22, 0.25, 0.28, 0.31];
@@ -256,24 +377,70 @@ export function SilentTrialFigure() {
 
 /* ---------------------------------------------------------------- D6b the recording readout */
 
+/** An invented test trial for the readout drawing: 3 of the 20 cells of each population, spikes drawn
+ *  at random (Poisson) at about half a hertz in the delay and, from the ping, at 60 Hz for item 2's
+ *  population and 12 Hz for the others; templates are the expected counts of each item's trials. */
+function readoutExample() {
+  let z = 20261229;
+  const rnd = () => { z = (z * 1103515245 + 12345) % 2147483648; return z / 2147483648; };
+  const T0 = 1.6, T1 = 2.12, ping = 2.0, win = 0.1, held = 1;
+  const rows = [];
+  for (let g = 0; g < 4; g += 1) for (let c = 0; c < 3; c += 1) {
+    const sp = [];
+    // each stretch at its own rate: the delay, the ping window, and the rest
+    [[T0, ping, 0.5], [ping, ping + win, g === held ? 60 : 12], [ping + win, T1, 3]].forEach(([a, b, r]) => {
+      for (let t = a + -Math.log(1 - rnd()) / r; t < b; t += -Math.log(1 - rnd()) / r) sp.push(t);
+    });
+    rows.push({ g, sp, n: sp.filter(x => x >= ping && x < ping + win).length });
+  }
+  const expect = (g, j) => (g === j ? 6 : 1.2);
+  const dist = [0, 1, 2, 3].map(j => Math.sqrt(rows.reduce((a, r) => a + (r.n - expect(r.g, j)) ** 2, 0)));
+  const best = dist.indexOf(Math.min(...dist));
+  return { T0, T1, ping, win, rows, expect, dist, best };
+}
+
 export function ReadoutFigure() {
+  const ex = readoutExample();
   return <Figure id="readout">
-    <Canvas label="The recording readout drawn as a pipeline. Four populations, each recorded as 20 cells firing Poisson spikes at the population's rate. A window collects spike counts: 300 milliseconds before the probe time for the delay decoder, 100 milliseconds from the ping's onset for the ping decoder. That gives 80 counts per trial. Training trials give the mean count vector of each item; a test trial is given the item whose mean is nearest." height={250}>
+    <Canvas label={`How the readers read a trial, drawn with an invented trial of the silent network holding item 2. Top: spike rasters of three of the twenty recorded cells of each of the four populations, from 1.6 to 2.12 seconds; almost no spikes in the delay, then, from the ping at 2.0 seconds, many spikes in population 2 and a few in the others. Two windows are shaded: the 300 milliseconds before the probe time, which the delay reader counts, and the 100 milliseconds from the ping's onset, which the ping reader counts. Middle: the ping reader's spike counts, one bar per cell. Bottom: the four items' mean count patterns, learned from training trials, with the distance of this trial's counts from each: ${ex.dist.map((d, j) => `item ${j + 1} ${d.toFixed(1)}`).join(', ')}; the nearest, item ${ex.best + 1}, is the reader's answer.`} height={348}>
       {E => {
-        const out = [], cx = E / 2, w = Math.min(E - 8, 300);
-        const box = (y, h, lines, c = ink.line) => { out.push(<R key={`b${y}`} x={cx - w / 2} y={y} w={w} h={h} c={c} r={4} />); lines.forEach((s, j) => out.push(<T key={`t${y}${j}`} x={cx} y={y + 15 + 13 * j} c={j ? ink.neutral : ink.text}>{s}</T>)); };
-        box(4, 32, ['4 populations: rates R_i (Hz)']);
-        out.push(<L key="a1" c={ink.neutral} p={[[cx, 36], [cx, 48]]} />);
-        box(50, 46, ['20 cells each, Poisson spikes', '→ 80 spike trains']);
-        out.push(<L key="a2" c={ink.neutral} p={[[cx, 96], [cx, 108]]} />);
-        box(110, 46, ['count in a window:', '300 ms before | 100 ms of ping']);
-        out.push(<L key="a3" c={ink.neutral} p={[[cx, 156], [cx, 168]]} />);
-        box(170, 32, ['80 counts per trial']);
-        out.push(<L key="a4" c={ink.neutral} p={[[cx, 202], [cx, 214]]} />);
-        box(216, 32, ['nearest training mean → item'], ink.E);
+        const out = [], x0 = 46, x1 = E - 6, X = t => x0 + (x1 - x0) * (t - ex.T0) / (ex.T1 - ex.T0);
+        const yRow = i => 40 + Math.floor(i / 3) * 27 + (i % 3) * 7, yEnd = yRow(11) + 8;
+        out.push(<R key="dw" x={X(ex.ping - 0.3)} y={34} w={X(ex.ping) - X(ex.ping - 0.3)} h={yEnd - 34} c="none" fill={ink.neutral} o={0.08} r={0} />);
+        out.push(<R key="pw" x={X(ex.ping)} y={34} w={X(ex.ping + ex.win) - X(ex.ping)} h={yEnd - 34} c="none" fill={ink.E} o={0.16} r={0} />);
+        out.push(<T key="dwt" x={(X(ex.ping - 0.3) + X(ex.ping)) / 2} y={28} c={ink.muted}>300 ms before</T>);
+        out.push(<T key="pwt" x={(X(ex.ping) + X(ex.ping + ex.win)) / 2 + 4} y={28} c={ink.E}>100 ms</T>);
+        out.push(<T key="hd" x={4} y={12} a="start" c={ink.text}>one test trial, item 2 held (invented)</T>);
+        ex.rows.forEach((r, i) => {
+          const y = yRow(i), on = r.g === 1;
+          if (i % 3 === 1) out.push(<T key={`pg${i}`} x={4} y={y + 4} a="start" c={on ? ink.E : ink.muted}>{`pop ${r.g + 1}`}</T>);
+          out.push(<L key={`rl${i}`} plain c={ink.axis} sw={0.5} p={[[x0, y], [x1, y]]} />);
+          r.sp.forEach((t, k) => out.push(<L key={`s${i}-${k}`} plain c={on ? ink.E : ink.neutral} sw={1.2} p={[[X(t), y - 3], [X(t), y + 3]]} />));
+        });
+        out.push(<L key="ping" plain c={ink.text} sw={1} dash="2 2" p={[[X(ex.ping), 34], [X(ex.ping), yEnd + 4]]} />);
+        out.push(<L key="ax" plain c={ink.axis} sw={1} p={[[x0, yEnd + 4], [x1, yEnd + 4]]} />);
+        [1.6, 1.8, 2.0].forEach(t => out.push(<T key={`x${t}`} x={X(t)} y={yEnd + 17} c={ink.muted}>{t.toFixed(1)}</T>));
+        out.push(<T key="xn" x={x1} y={yEnd + 17} a="end" c={ink.muted}>s</T>);
+        // the ping reader's counts, one bar per drawn cell
+        const yb = yEnd + 66, bw = (x1 - x0) / 12, cmax = Math.max(6, ...ex.rows.map(r => r.n));
+        out.push(<T key="ct" x={4} y={yEnd + 38} a="start" c={ink.text}>ping window: spikes per cell</T>);
+        ex.rows.forEach((r, i) => { const h = 26 * r.n / cmax; out.push(<R key={`b${i}`} x={x0 + i * bw + 1} y={yb - h} w={bw - 3} h={h} c="none" fill={r.g === 1 ? ink.E : ink.neutral} o={0.85} r={0.5} />); out.push(<T key={`bn${i}`} x={x0 + i * bw + bw / 2 - 0.5} y={yb + 12} c={ink.muted}>{String(r.n)}</T>); });
+        out.push(<L key="bax" plain c={ink.axis} sw={1} p={[[x0, yb], [x1, yb]]} />);
+        // the four templates and the distance of this trial from each
+        const yt = yb + 74, tw = (E - 8) / 4, mw = Math.min(3.6, (tw - 10) / 12);
+        out.push(<T key="tt" x={4} y={yb + 32} a="start" c={ink.text}>each item's mean, and the distance</T>);
+        [0, 1, 2, 3].forEach(j => {
+          const cx = 4 + j * tw + tw / 2, best = j === ex.best;
+          if (best) out.push(<R key="bb" x={cx - tw / 2 + 2} y={yt - 32} w={tw - 4} h={58} c={ink.E} r={3} />);
+          out.push(<T key={`tn${j}`} x={cx} y={yt - 20} c={best ? ink.E : ink.neutral}>{`item ${j + 1}`}</T>);
+          ex.rows.forEach((r, i) => { const h = 12 * ex.expect(r.g, j) / 6; out.push(<R key={`t${j}-${i}`} x={cx - 6 * mw + i * mw} y={yt - h} w={mw - 0.8} h={h} c="none" fill={r.g === j ? (best ? ink.E : ink.neutral) : ink.muted} o={0.8} r={0} />); });
+          out.push(<T key={`td${j}`} x={cx} y={yt + 16} c={best ? ink.E : ink.muted}>{`d ${ex.dist[j].toFixed(1)}`}</T>);
+        });
+        out.push(<T key="ans" x={E / 2} y={yt + 44} c={ink.E}>{`nearest: item ${ex.best + 1}, the reader's answer`}</T>);
         return out;
       }}
     </Canvas>
+    <p className="mem-caption-note">An invented trial, drawn by the page with random spikes: the readers see 20 cells per population, 80 counts per trial; three cells per population are drawn. The delay reader does the same with the counts of the grey window.</p>
   </Figure>;
 }
 
@@ -302,40 +469,114 @@ export function ProbesFigure() {
   </Figure>;
 }
 
+/* ---------------------------------------------------------------- D7b the two probes in people */
+
+/** Point `i` of the head's outline (the list of Head.jsx), with the angle of its outward normal (degrees, y down). */
+function scalpAt(i) {
+  const P = scalpPoints, a = P[i - 1], b = P[i + 1], q = P[i];
+  const tx = b[0] - a[0], ty = b[1] - a[1], n = Math.hypot(tx, ty);
+  return { q, normal: Math.atan2(tx / n, -ty / n) * 180 / Math.PI };
+}
+
+export function HumanProbeFigure() {
+  return <Figure id="human-probes">
+    <Canvas label="The two probes used in people, schematic. A person's head seen from the left side, the brain drawn inside, looking at a screen. Cup electrodes on the scalp record the EEG, from which a decoder reads the held item. Left: the screen gives a brief bright flash that carries no item, the visual ping of Wolff and colleagues. Above the back of the head: a figure-of-eight coil gives one magnetic pulse, the transcranial magnetic stimulation of Rose and colleagues. Both are probes during the delay; the decoder then reads the activity they evoke." height={E => 62 + 215 * Math.min(0.92, (E - 70) / 175)}>
+      {E => {
+        const out = [], sh = Math.min(0.92, (E - 70) / 175), head = { x: E - 138 * sh - 14, y: 54, scale: sh }, H = q => place(q, head);
+        const eye = H([5, 62]), scrX = Math.max(14, head.x - 52 * sh), scrTop = eye[1] - 26, scrBot = eye[1] + 22;
+        // the EEG cups, standing normal to the scalp; the coil over the back of the head
+        const cups = [15, 14, 13, 9].map(scalpAt);
+        const coilSite = scalpAt(11), coilAt = H(coilSite.q), nr = coilSite.normal * Math.PI / 180;
+        const cr = 19 * sh, coil = { x: coilAt[0] + 3 * Math.cos(nr), y: coilAt[1] + 3 * Math.sin(nr), rotate: coilSite.normal + 90, scale: 1 };
+        out.push(<Units key="head">
+          <HeadLateral at={head} showJaw={false} />
+          {cups.map(({ q, normal }, i) => { const [x, y] = H(q); return <ScalpElectrode key={i} at={{ x, y, rotate: normal + 90, scale: 0.85 * sh }} colour={ink.model} lead={[[2, -5], [5, -9], [9, -11]]} />; })}
+          <TmsCoil at={coil} r={cr} thick={3} handle={24 * sh} handleAngle={-65} current />
+        </Units>);
+        // the screen in side view, and the flash
+        out.push(<R key="scr" x={scrX - 3} y={scrTop} w={5} h={scrBot - scrTop} c={ink.line} fill={ink.fill} r={1} />);
+        out.push(<L key="st" plain c={ink.line} sw={1.2} p={[[scrX - 0.5, scrBot], [scrX - 0.5, scrBot + 30]]} />);
+        [-10, 0, 10].forEach((d, i) => out.push(<L key={`ray${i}`} plain c={ink.text} sw={1.3} p={[[scrX + 5, eye[1] + d * 0.6], [scrX + 15, eye[1] + d * 1.1]]} />));
+        out.push(<T key="fl1" x={4} y={scrBot + 46} a="start" c={ink.text}>flash:</T>);
+        out.push(<T key="fl2" x={4} y={scrBot + 59} a="start" c={ink.text}>visual ping</T>);
+        out.push(<T key="fl3" x={4} y={scrBot + 72} a="start" c={ink.text}>(Wolff)</T>);
+        const ct = tmsCoilPoint('handle', coil, { r: cr, thick: 3, handle: 24 * sh, handleAngle: -65 });
+        out.push(<T key="tm1" x={Math.min(E - 2, ct[0] + 8)} y={14} a="end" c={ink.neutral}>magnetic pulse,</T>);
+        out.push(<T key="tm2" x={Math.min(E - 2, ct[0] + 8)} y={27} a="end" c={ink.neutral}>TMS (Rose)</T>);
+        const c0 = H(cups[0].q);
+        out.push(<T key="eeg" x={4} y={14} a="start" c={ink.model}>EEG cups:</T>);
+        out.push(<T key="eeg2" x={4} y={27} a="start" c={ink.model}>the decoder</T>);
+        out.push(<T key="eeg3" x={4} y={40} a="start" c={ink.model}>reads these</T>);
+        out.push(<L key="eegl" plain c={ink.model} sw={0.9} p={[[64, 10], [c0[0] - 6, c0[1] - 6]]} />);
+        return out;
+      }}
+    </Canvas>
+    <p className="mem-caption-note">Schematic: the number and places of the electrodes and the coil's position are not those of either study, and the region each stimulated is not shown. Lavender: the EEG cups.</p>
+  </Figure>;
+}
+
 /* ---------------------------------------------------------------- D8 the hippocampal circuit, storage and recall */
+
+/** Scale and placement of the hippocampal section, and the top of the panels under it. */
+const hipLayout = E => {
+  const k = Math.min(1.5, (E - 76) / 136), at = { x: 74 + 47 * k, y: 26 + 30 * k, scale: k };
+  return { k, at, y0: at.y + 84 * k + 40 };
+};
+
+/** Scale of the two small sections under the big one. */
+const panelScale = E => Math.min(0.92, ((E - 12) / 2 - 6) / 136);
 
 export function HippocampusFigure() {
   return <Figure id="hippocampus">
-    <Canvas label="The hippocampal circuit as a loop, schematic and not to scale. Entorhinal cortex sends input to the dentate gyrus, many small cells of which few are active; mossy fibres carry the dentate code on to CA3, a recurrent network whose cells connect to each other; CA3 sends on to CA1, which returns to entorhinal cortex. A second, direct path runs from entorhinal cortex straight to CA3. Below, two panels: at storage the dentate path sets the CA3 code; at recall a cue reaches CA3 by the direct path and CA3 completes it." height={366}>
+    <Canvas label="The hippocampal circuit drawn on a transverse section of the hippocampus, schematic and not to scale. Ammon's horn is a C-shaped band of pyramidal cells: CA1 across the top, CA3 down the left side, its end tucked inside the dentate gyrus, a tighter C of densely packed granule cells opening towards it. Entorhinal cortex, a layered strip at the lower right beyond the subiculum, sends the perforant path across the fissure to the dentate gyrus, many small cells of which few are active; mossy fibres carry the dentate code through the hilus on to CA3, a recurrent network whose cells connect to each other through recurrent collaterals; CA3 sends the Schaffer collaterals inside the C to CA1, which returns through the subiculum to entorhinal cortex. A second, direct path, drawn dashed, leaves entorhinal cortex beside the perforant path, passes the dentate gyrus and ends on the outer dendrites of CA3. Only the paths the model uses are drawn, and the cells are drawn far larger and fewer than they are. Below, two smaller copies of the section. Storage: the perforant path and the mossy fibres are bright and every other path faint; the dentate path sets the code that CA3 stores. Recall: the dashed direct path, the recurrent collaterals, the Schaffer collaterals and the return to entorhinal cortex are bright, the perforant path and mossy fibres faint; a cue reaches CA3 by the direct path and CA3 completes it." height={E => hipLayout(E).y0 + 34 + 114 * panelScale(E) + 36}>
       {E => {
-        const out = [], cx = E / 2;
-        const node = (key, x, y, name, c) => { out.push(<R key={key} x={x - 40} y={y - 16} w={80} h={32} c={c} r={14} />); out.push(<T key={key + 't'} x={x} y={y + 4} c={c}>{name}</T>); };
-        const ec = [cx, 26], dg = [44, 100], ca3 = [cx, 176], ca1 = [E - 44, 100];
-        node('ec', ...ec, 'entorhinal', ink.neutral);
-        node('dg', ...dg, 'dentate', ink.model);
-        node('ca3', ...ca3, 'CA3', ink.E);
-        node('ca1', ...ca1, 'CA1', ink.neutral);
-        out.push(<T key="dgs" x={dg[0]} y={dg[1] - 22} c={ink.model}>sparse</T>);
-        out.push(<L key="e-d" c={ink.neutral} sw={1.4} p={[[cx - 40, 36], [dg[0] + 20, dg[1] - 30]]} />);
-        out.push(<L key="d-3" c={ink.model} sw={1.8} p={[[dg[0], dg[1] + 16], [dg[0], ca3[1]], [cx - 42, ca3[1]]]} />);
-        out.push(<T key="mf" x={dg[0] - 5} y={146} a="end" c={ink.model}>mossy</T>);
-        out.push(<T key="mf2" x={dg[0] - 5} y={160} a="end" c={ink.model}>fibres</T>);
-        out.push(<L key="e-3" c={ink.neutral} sw={1.4} dash="5 3" p={[[cx, 42], [cx, ca3[1] - 18]]} />);
-        out.push(<T key="pp" x={cx - 6} y={140} a="end" c={ink.muted}>direct</T>);
-        out.push(<T key="pp2" x={cx + 6} y={140} a="start" c={ink.muted}>path</T>);
-        out.push(<L key="3-1" c={ink.neutral} sw={1.4} p={[[cx + 42, ca3[1]], [ca1[0], ca3[1]], [ca1[0], ca1[1] + 18]]} />);
-        out.push(<L key="1-e" c={ink.neutral} sw={1.4} p={[[ca1[0] - 20, ca1[1] - 18], [cx + 40, 36]]} />);
-        out.push(<L key="rec" c={ink.E} sw={1.4} head={4} p={[[cx - 18, ca3[1] + 16], [cx - 22, ca3[1] + 34], [cx + 22, ca3[1] + 34], [cx + 18, ca3[1] + 17]]} />);
-        out.push(<T key="rect" x={cx} y={ca3[1] + 50} c={ink.E}>recurrent collaterals</T>);
-        const y0 = 244, w = (E - 12) / 2;
+        const out = [], { k, at, y0 } = hipLayout(E);
+        const pt = n => hippocampusPoint(n, at), path = n => hippocampusPath(n, at), P = q => place(q, at);
+        out.push(<Units key="hip"><Hippocampus at={at} highlight={{ dg: ink.model, ca3: ink.E }} /></Units>);
+        // the fibres, on their real routes
+        out.push(<L key="e-d" c={ink.neutral} sw={1.4} head={4} p={path('perforant')} />);
+        out.push(<L key="e-3" c={ink.neutral} sw={1.4} dash="4 3" head={4} p={path('direct')} />);
+        out.push(<L key="d-3" c={ink.model} sw={1.8} head={4} p={path('mossy')} />);
+        out.push(<L key="rec" c={ink.E} sw={1.4} head={3.5} p={path('recurrent')} />);
+        out.push(<L key="3-1" c={ink.neutral} sw={1.4} head={4} p={path('schaffer')} />);
+        out.push(<L key="1-e" c={ink.neutral} sw={1.4} head={4} p={path('output')} />);
+        // names of the fields
+        const ca1 = pt('ca1'), ca3 = pt('ca3'), dg = pt('dgLower'), ec = pt('ec');
+        out.push(<T key="ca1t" x={ca1[0]} y={at.y - 34 * k} c={ink.neutral} b>CA1</T>);
+        out.push(<T key="ca3t" x={at.x - 49 * k} y={ca3[1] + 4} a="end" c={ink.E} b>CA3</T>);
+        out.push(<T key="dgt" x={dg[0]} y={at.y + 64 * k + 10} c={ink.model} b>dentate</T>);
+        out.push(<T key="dgs" x={dg[0]} y={at.y + 64 * k + 23} c={ink.model}>sparse</T>);
+        out.push(<T key="ect" x={Math.min(E - 2, ec[0] + 40)} y={at.y + 84 * k + 12} a="end" c={ink.neutral} b>entorhinal</T>);
+        // names of the paths, each on a leader
+        const lx = at.x - 49 * k, rc = path('recurrent')[2], mf = path('mossy')[2], dp = P([-4, 0.9]), pf = P([54, 70]), sc = P([12, -10]);
+        out.push(<L key="rcl" plain c={ink.E} sw={1} p={[[lx + 2, at.y - 20 * k], rc]} />);
+        out.push(<T key="rect" x={lx} y={at.y - 20 * k - 2} a="end" c={ink.E}>recurrent</T>);
+        out.push(<T key="rect2" x={lx} y={at.y - 20 * k + 11} a="end" c={ink.E}>collaterals</T>);
+        out.push(<L key="mfl" plain c={ink.model} sw={1} p={[[lx + 2, at.y + 44 * k], mf]} />);
+        out.push(<T key="mf" x={lx} y={at.y + 44 * k + 2} a="end" c={ink.model}>mossy</T>);
+        out.push(<T key="mf2" x={lx} y={at.y + 44 * k + 15} a="end" c={ink.model}>fibres</T>);
+        // the direct path is named on the stretch only the dashed line covers; the perforant path near its start
+        out.push(<L key="ppl" plain c={ink.muted} sw={1} p={[dp, [74, at.y - 36 * k]]} />);
+        out.push(<T key="pp" x={2} y={at.y - 34 * k} a="start" c={ink.muted}>direct path</T>);
+        const pby = at.y + 84 * k + 26;
+        out.push(<L key="pfl" plain c={ink.neutral} sw={1} p={[pf, [E - 92, pby - 8]]} />);
+        out.push(<T key="pft" x={E - 2} y={pby} a="end" c={ink.neutral}>perforant path</T>);
+        out.push(<L key="scl" plain c={ink.muted} sw={1} p={[sc, [E - 54, at.y - 26 * k]]} />);
+        out.push(<T key="sct" x={E - 2} y={at.y - 26 * k - 2} a="end" c={ink.muted}>Schaffer</T>);
+        // below, the two uses of the circuit, each on its own small section: the paths it uses bright, the others faint
+        const w = (E - 12) / 2, k2 = panelScale(E);
         [['storage', 0], ['recall', 1]].forEach(([n, i]) => {
-          const x = 4 + i * (w + 4), m = x + w / 2;
-          out.push(<R key={`p${n}`} x={x} y={y0} w={w} h={118} c={ink.line} r={4} />);
-          out.push(<T key={`h${n}`} x={m} y={y0 + 18} c={ink.text} b>{n}</T>);
-          out.push(<T key={`a${n}`} x={m} y={y0 + 40} c={ink.neutral}>{i ? 'damaged cue' : 'new event'}</T>);
-          out.push(<T key={`b${n}`} x={m} y={y0 + 58} c={i ? ink.muted : ink.model}>{i ? 'direct path' : 'dentate sets'}</T>);
-          out.push(<T key={`c${n}`} x={m} y={y0 + 76} c={i ? ink.muted : ink.model}>{i ? 'CA3 completes' : 'the CA3 code'}</T>);
-          out.push(<T key={`d${n}`} x={m} y={y0 + 100} c={ink.E}>{i ? 'event read back' : 'CA3 stores it'}</T>);
+          const x = 4 + i * (w + 4), m = x + w / 2, a2 = { x: x + w / 2 - 21 * k2, y: y0 + 34 + 30 * k2, scale: k2 }, pp = q => hippocampusPath(q, a2);
+          const used = i ? { direct: 1, recurrent: 1, schaffer: 1, output: 1 } : { perforant: 1, mossy: 1 };
+          const colour = { perforant: ink.neutral, direct: ink.neutral, mossy: ink.model, recurrent: ink.E, schaffer: ink.neutral, output: ink.neutral };
+          out.push(<T key={`h${n}`} x={m} y={y0 + 14} c={ink.text} b>{n}</T>);
+          out.push(<Units key={`hp${n}`}><Hippocampus at={a2} highlight={i ? { ca3: ink.E } : { dg: ink.model, ca3: ink.E }} /></Units>);
+          ['perforant', 'direct', 'mossy', 'recurrent', 'schaffer', 'output'].forEach(q => out.push(used[q]
+            ? <L key={`${n}${q}`} c={colour[q]} sw={1.6} head={3.5} dash={q === 'direct' ? '4 3' : undefined} p={pp(q)} />
+            : <L key={`${n}${q}`} plain c={ink.axis} sw={0.8} dash="2 2" p={pp(q)} />));
+          const yb = a2.y + 84 * k2 + 6;
+          out.push(<T key={`a${n}`} x={m} y={yb + 8} c={i ? ink.neutral : ink.model}>{i ? 'cue by direct path' : 'dentate sets the'}</T>);
+          out.push(<T key={`b${n}`} x={m} y={yb + 21} c={ink.E}>{i ? 'CA3 completes it' : 'code CA3 stores'}</T>);
         });
         return out;
       }}
@@ -393,6 +634,68 @@ export function EventsFigure() {
         return out;
       }}
     </Canvas>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- D12b the separation stage */
+
+/** A small expansion: 16 input units (5 active) projected by random weights onto 40 code units,
+ *  the input's mean subtracted first, the 4 most driven kept.  `seed` picks the random weights. */
+function expansion(seed) {
+  let z = seed;
+  const rnd = () => { z = (z * 1103515245 + 12345) % 2147483648; return z / 2147483648; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  const nIn = 16, nCode = 40, k = 4, A = [1, 3, 6, 9, 12], B = [1, 3, 6, 9, 14];
+  const W = Array.from({ length: nCode }, () => Array.from({ length: nIn }, gauss));
+  const code = act => {
+    const x = Array.from({ length: nIn }, (_, i) => (act.includes(i) ? 1 : 0) - act.length / nIn);
+    const h = W.map(r => r.reduce((sum, w, i) => sum + w * x[i], 0));
+    return h.map((v, i) => i).sort((p, q) => h[q] - h[p]).slice(0, k);
+  };
+  const cA = code(A), cB = code(B);
+  return { nIn, nCode, k, A, B, W, cA, cB, shared: cA.filter(i => cB.includes(i)).length };
+}
+const EXPANSION = (() => {
+  const runs = Array.from({ length: 40 }, (_, s) => expansion((s + 1) * 7919).shared).sort((p, q) => p - q);
+  return { ex: expansion(4 * 7919), median: (runs[19] + runs[20]) / 2, runs: runs.length };
+})();
+
+export function ExpansionFigure() {
+  const { ex, median, runs } = EXPANSION;
+  const inShared = ex.A.filter(i => ex.B.includes(i)).length;
+  return <Figure id="expansion">
+    <Canvas label={`The separation stage on a small example. Two inputs of 16 units, 5 active each, sharing ${inShared} of their active units. Every input unit connects to every one of 40 code units with a random weight; the connections of one input unit are drawn. Each code unit adds up its weighted inputs (after the input's mean is subtracted), and only the 4 most driven code units are kept active. Input A's code and input B's code share ${ex.shared} of their 4 active units: ${inShared} of 5 shared became ${ex.shared} of 4. Over ${runs} random choices of weights for this small network the median was ${median} of 4.`} height={196}>
+      {E => {
+        const out = [], x0 = 62, cellIn = Math.min(12, (E - x0 - 50) / ex.nIn), cellC = (E - x0 - 6) / ex.nCode;
+        const yA = 24, yB = yA + cellIn + 6, yCA = 132, yCB = yCA + 16, wIn = cellIn * ex.nIn;
+        const strip = (n, on, other, y, cell, name, w, h) => {
+          out.push(<T key={name} x={x0 - 6} y={y + h * 0.85} a="end" c={ink.neutral}>{name}</T>);
+          for (let i = 0; i < n; i += 1) {
+            const a = on.includes(i), s = a && other.includes(i);
+            out.push(<R key={`${name}${i}`} x={x0 + i * cell} y={y} w={cell - w} h={h} c={a ? (s ? ink.model : ink.E) : ink.axis} fill={a ? (s ? ink.model : ink.E) : 'none'} o={s ? 0.55 : 0.9} r={0.6} sw={a ? 1.2 : 0.8} />);
+          }
+        };
+        strip(ex.nIn, ex.A, ex.B, yA, cellIn, 'input A', 1.5, cellIn - 1.5);
+        strip(ex.nIn, ex.B, ex.A, yB, cellIn, 'input B', 1.5, cellIn - 1.5);
+        out.push(<T key="ish" x={x0 + wIn + 6} y={yB - 1} a="start" c={ink.model}>{`${inShared} of 5`}</T>);
+        out.push(<T key="ish2" x={x0 + wIn + 6} y={yB + 12} a="start" c={ink.model}>shared</T>);
+        // one input unit's random connections to every code unit: line width by |weight|, dashed if negative
+        const src = ex.A[0], sx = x0 + src * cellIn + (cellIn - 1.5) / 2, sy = yB + cellIn;
+        for (let j = 0; j < ex.nCode; j += 1) {
+          const w = ex.W[j][src];
+          out.push(<L key={`w${j}`} plain c={w > 0 ? ink.line : ink.I} sw={0.35 + 0.5 * Math.min(2, Math.abs(w))} dash={w > 0 ? undefined : '1.5 1.5'} p={[[sx, sy + 1], [x0 + j * cellC + cellC / 2, yCA - 2]]} />);
+        }
+        out.push(<T key="wt" x={4} y={yCA - 44} a="start" c={ink.muted}>random</T>);
+        out.push(<T key="wt2" x={4} y={yCA - 31} a="start" c={ink.muted}>weights,</T>);
+        out.push(<T key="wt3" x={4} y={yCA - 18} a="start" c={ink.muted}>one unit</T>);
+        strip(ex.nCode, ex.cA, ex.cB, yCA, cellC, 'code A', 0.8, 11);
+        strip(ex.nCode, ex.cB, ex.cA, yCB, cellC, 'code B', 0.8, 11);
+        out.push(<T key="kt" x={4} y={yCB + 32} a="start" c={ink.E}>{`keep the ${ex.k} most driven of ${ex.nCode}:`}</T>);
+        out.push(<T key="kt2" x={4} y={yCB + 45} a="start" c={ink.model}>{`the codes share ${ex.shared} of ${ex.k}`}</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="mem-caption-note">{`A small example computed by the page, not the lesson's 400-to-1,000 stage: lavender marks units active in both patterns, amber units active in one only; solid weight lines are positive and dashed blue ones negative. This one choice of random weights gives ${ex.shared} of ${ex.k}; over ${runs} choices the median was ${median}.`}</p>
   </Figure>;
 }
 
@@ -527,31 +830,44 @@ export function SchedulesFigure() {
 
 /* ---------------------------------------------------------------- D18 complementary learning systems */
 
+/** The hippocampus as it projects onto the side of the brain (BrainLateral's frame), on the inner face of the temporal lobe. */
+const HIPPO_PATCH = [[50, 61], [60, 58.5], [71, 55.5], [80, 51], [85, 47], [84, 52], [75, 57.5], [62, 61.5], [52, 63.5]];
+
 export function ClsFigure() {
   return <Figure id="cls">
-    <Canvas label="Complementary learning systems. A new event enters a fast store (one exposure, sparse codes) at once. At night the fast store replays its contents, mixed with old knowledge, to a slow learner below it that changes a little each time. Questions are answered by the slow learner, or by the fast store while the new item is not yet absorbed. The hybrid rival on this page is the fast store alone, with the slow learner frozen." height={272}>
+    <Canvas label="Complementary learning systems drawn on the brain, seen from the left side, frontal pole at the left. The hippocampus, drawn dashed in lavender because it lies on the inner face of the temporal lobe, is the fast store: a new event is written into it at once, with one exposure and sparse codes. From it, lavender arrows run out to three places on the neocortex: replay, mostly during sleep, of stored events mixed with old knowledge. The neocortex, the slow learner, changes a little at each replay and comes to hold the shared structure; questions are answered from it, or from the fast store while a new item is not yet absorbed. The hybrid rival on this page is the fast store alone, with the slow learner frozen." height={E => 70 + 104 * Math.min(1.7, (E - 20) / 122) + 72}>
       {E => {
-        const out = [], w = Math.min(150, E - 100), x = 4, m = x + w / 2;
-        out.push(<T key="ev" x={m} y={14} c={ink.warn}>new event</T>);
-        out.push(<L key="e" c={ink.warn} p={[[m, 20], [m, 36]]} />);
-        out.push(<R key="f" x={x} y={38} w={w} h={58} c={ink.model} r={6} />);
-        out.push(<T key="ft" x={m} y={58} c={ink.model} b>fast store</T>);
-        out.push(<T key="f1" x={m} y={74} c={ink.neutral}>one exposure</T>);
-        out.push(<T key="f2" x={m} y={88} c={ink.neutral}>sparse codes</T>);
-        out.push(<L key="r" c={ink.model} sw={1.8} p={[[m, 96], [m, 140]]} />);
-        out.push(<T key="rt" x={m + 10} y={112} a="start" c={ink.model}>replay at night,</T>);
-        out.push(<T key="rt2" x={m + 10} y={128} a="start" c={ink.model}>with old knowledge</T>);
-        out.push(<R key="s" x={x} y={142} w={w} h={58} c={ink.E} r={6} />);
-        out.push(<T key="st" x={m} y={162} c={ink.E} b>slow learner</T>);
-        out.push(<T key="s1" x={m} y={178} c={ink.neutral}>small changes,</T>);
-        out.push(<T key="s2" x={m} y={192} c={ink.neutral}>shared structure</T>);
-        out.push(<L key="q1" c={ink.neutral} p={[[x + w, 171], [x + w + 24, 171]]} />);
-        out.push(<T key="ans" x={x + w + 28} y={175} a="start" c={ink.text}>answers</T>);
-        out.push(<T key="h1" x={4} y={234} a="start" c={ink.muted}>hybrid rival = fast store</T>);
-        out.push(<T key="h2" x={4} y={250} a="start" c={ink.muted}>alone, slow learner frozen</T>);
+        const out = [], s = Math.min(1.7, (E - 20) / 122), bt = { x: E / 2 - 60 * s, y: 70, scale: s }, B = q => place(q, bt);
+        out.push(<Units key="brain"><BrainLateral at={bt} />
+          <g transform={transform(bt)}><path d={smooth(HIPPO_PATCH, true)} fill={ink.model} fillOpacity={0.35} stroke={ink.model} strokeDasharray="2 1.6" strokeWidth={1.3} vectorEffect="non-scaling-stroke" /></g>
+        </Units>);
+        // replay: from the hippocampus out to the cortex
+        const h0 = B([68, 57]);
+        [[24, 26], [62, 20], [100, 34]].forEach(([x, y], i) => {
+          const t = B([x, y]), mid = [(h0[0] + t[0]) / 2 + (i - 1) * 6, Math.min(h0[1], t[1]) - 10 * s];
+          out.push(<L key={`rp${i}`} c={ink.model} sw={1.6} head={4.5} p={[h0, mid, t]} />);
+        });
+        // a new event comes in; answers go out
+        const hin = B([62, 62]);
+        out.push(<L key="ev" c={ink.warn} sw={1.4} head={4.5} p={[[hin[0] - 46 * s, bt.y + 104 * s + 8], [hin[0] - 3, hin[1] + 3]]} />);
+        out.push(<T key="evt" x={hin[0] - 46 * s} y={bt.y + 104 * s + 22} c={ink.warn}>new event</T>);
+        const fr = B([10, 36]);
+        out.push(<L key="ans" c={ink.text} sw={1.2} head={4} p={[[fr[0] + 2, fr[1]], [4, fr[1] + 22]]} />);
+        out.push(<T key="anst" x={4} y={fr[1] + 36} a="start" c={ink.text}>answers</T>);
+        // names
+        out.push(<T key="sl" x={E / 2} y={14} c={ink.E} b>slow learner: neocortex</T>);
+        out.push(<T key="sl2" x={E / 2} y={28} c={ink.E}>small changes, shared structure</T>);
+        out.push(<T key="rp" x={E - 4} y={46} a="end" c={ink.model}>replay, mostly in sleep</T>);
+        const hp = B([82, 53]);
+        out.push(<L key="hpl" plain c={ink.model} sw={1} p={[hp, [E - 24, bt.y + 104 * s + 4]]} />);
+        out.push(<T key="fs" x={E - 4} y={bt.y + 104 * s + 16} a="end" c={ink.model} b>fast store:</T>);
+        out.push(<T key="fs2" x={E - 4} y={bt.y + 104 * s + 30} a="end" c={ink.model}>hippocampus</T>);
+        out.push(<T key="hy" x={4} y={bt.y + 104 * s + 52} a="start" c={ink.muted}>hybrid rival: the fast store</T>);
+        out.push(<T key="hy2" x={4} y={bt.y + 104 * s + 65} a="start" c={ink.muted}>alone, slow learner frozen</T>);
         return out;
       }}
     </Canvas>
+    <p className="mem-caption-note">Schematic: the brain's outline after an atlas view; the hippocampus is drawn where it lies under the surface of the temporal lobe, and the replay arrows stand for many pathways, not three.</p>
   </Figure>;
 }
 

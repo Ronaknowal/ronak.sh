@@ -635,3 +635,45 @@ DESIGN READY (stage 1), 27 Dec 2026.
 Optional suggestions: the smoother-weight line in Lab 1 is not taken (the lab's bag turns, where the equivalence
 is not exact; D10 and a worked number show it for the local-level case instead); taken: 6.7 prints the period-40 rank (2) and says its larger error is noise and
 turning speed, not rank.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names; the views each needs (thing
+itself, cut-away, zoom, process, system in context, flow, timeline, scale, comparison, map of relations, data
+plot); what draws it now; what this pass added. Maths and data plots listed separately at the end.
+
+| object / process | views it needs | drawing before this pass | added or changed in this pass |
+|---|---|---|---|
+| hidden state, neurons in cortex, the recording probe, readings per bin | thing itself, flow, relation (every neuron reads both hidden numbers) | TissueFigure (probe drawn as a shank lying horizontally under the cells) | probe redrawn as a three-shank silicon probe inserted from the surface, one shank between each pair of cells, sites level with the somata; the shank no longer lies in an impossible position |
+| the device and the analyst: array in motor cortex → decoder → cursor; which bins filter, fixed lag and smoother may use | system in context, timeline | none (the two people were in words; SmootherFigure shows a lag of 3 abstractly) | **DeviceFigure**: brain from the side with the array on the arm area of motor cortex, cable to a screen with cursor and target; a row of bins around t with brackets for the filter (≤ t), a fixed lag of 3 (≤ t + 3) and the smoother (all) |
+| the punchbag world (bag, window, stripes, pillar, readers) | thing itself, system in context | PunchbagFigure | — |
+| the state-space chain (A, C, w, v) | map of relations | ChainFigure | — |
+| the step matrix as a turn and shrink; the slow world | process (geometry) | StepFigure | — |
+| the readout C, offsets, noise | relation | ReadoutFigure | — |
+| precision weighting of prediction and reading | maths | PrecisionFigure, ConditionFigure | — |
+| one predict–correct step in the state plane | process | PredictCorrectFigure | — |
+| the filter as a loop | process (algorithm) | LoopFigure | — (an algorithm's control flow is its own form) |
+| gain behind the pillar | timeline, data plot | GapFigure, TrustLab | — |
+| local-level model as exponential smoother | maths | SmootherCaseFigure | — |
+| the rivals as the part of the past each reads | comparison on the data structure | RivalsFigure | — |
+| training and scored stretches | timeline | LayoutFigure | — |
+| filter forward, smoother backward, fixed lag | process, timeline | SmootherFigure | — |
+| system identification: measured state, two-step fit, EM | process, comparison | FitFigure (three rows of text boxes joined by arrows) | redrawn as the data themselves: a measured state trace with readings and the two regression scatters with fitted lines; a principal-axis stand-in with its flatter scatter; the smoother's path with its band and the E/M loop |
+| fitted coordinates and what survives a change of coordinates | process, comparison | TransformLab | — (Roweis and Ghahramani now cited for the degeneracy) |
+| observability (a component no reading reaches) | relation | ObserveFigure, ObserveBars | — |
+| a drifting electrode changing C | thing itself, comparison (before / after) | none (one clause in words) | **DriftFigure**: three cells each with a shank whose site faces the soma; after the drift the third shank has slid up, its site faces the apical dendrite, its weight halves (bars) |
+| the surprise check over held-out bins | data plot | SurpriseFigure | — |
+
+Maths and data plots: PrecisionFigure, ConditionFigure, SmootherCaseFigure, GapFigure, PresentFigure,
+LagCurveFigure, DimsFigure, ObserveBars, SurpriseFigure, the labs and tables.
+
+## Source log (full pass, Dec 2026)
+
+| source | route and date | what it changed on the page |
+|---|---|---|
+| Roweis & Ghahramani 1999, Neural Comput 11:305 | Claude in Chrome, the authors' preprint at mlg.eng.cam.ac.uk/zoubin/papers/lds.pdf (pp. 2–8 as page images; Roweis's cs.nyu.edu copy 403), 29 Dec 2026 | ADDS: section 8 now attributes the degeneracy to them: structure in 𝐐 can be moved into 𝐀 and 𝐂 so 𝐐 = 𝐈 without loss of generality, 𝐑 cannot be restricted the same way (footnote 4 gives the transform). Our derivation of the general 𝐓 transform stays [ours, derived]; the 127/123 count is unchanged. Previously named nowhere. |
+| Kalman 1960, J Basic Eng 82:35 | UNAVAILABLE (ASME subscription; no author or institutional copy found) | Still unread; the "not read by us" line moved from Further learning to a "Not read" note in the Technical references, saying every equation is taken from Särkkä. |
+| Smith & Brown 2003 | not attempted (LOW) | Still unread; note moved to the Technical references, saying it would have given the point-process filter section 10 describes. |
+
+Every source tag now names its source and links to its entry: 3 bare "[source]" tags replaced, and the four tags
+that already named a source (Wu, Pei, Macke) now link to their entries.

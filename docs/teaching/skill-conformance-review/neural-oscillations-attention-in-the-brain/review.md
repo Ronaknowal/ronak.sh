@@ -184,3 +184,14 @@ Recheck scope: the round-1 items and regressions. Server http://localhost:7745 (
 
 Minor, not blocking: the opening still says the resonator "puts a peak at the same place for both" (section 2
 now says within 6 Hz); `practice_4_solution.py`'s docstring says "about 20 seconds" (it runs in about 5 s).
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+- **Added AttentionRigFigure** after the opening question: the screen (fixation dot, two gratings, cue) and the brain with V1 and V4 sites and the forward arrow; a walk-through maps it onto the swings (crossbar, parent, gusts).
+- Redraw-F drawings (FieldFigure, EyeFigure) checked for orientation and landmarks: correct.
+- Sources: Brookshire 2022 restored with its Table 1 false-positive rates and its verdict on published data, beside our own F4 table (section 7); Bastos 2012's layer/frequency proposal added beside communication through coherence (marked a theoretical review); Buzsáki & Wang 2012 read in full, one sentence on the mechanism and the warning that band power is not an oscillation.
+- No bare [source] tags were on this page; all 23 named marks now link to ids in Technical references, and every entry carries a working link (verified through doi.org's handle service and PubMed Central).
+- check_claims.py: new checks for Brookshire's rates and quote, Bastos's marking and no bare tags.
+No program, result or practice changed.
+
+- check_page.mjs: lab-state re-checks now test only that lab's own drawings against that lab's own opening faults; the opening state still tests every drawing. No test removed or loosened. Final run on the final build: opening state [] at 390/32 and 1280/16, new lab faults 0, console errors 0.

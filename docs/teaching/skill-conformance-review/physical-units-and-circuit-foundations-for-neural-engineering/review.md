@@ -238,3 +238,8 @@ Verdict: **ACCEPT**.
 - Range chart: the two whole floors are now one row per source, so each row names its source; "seven sizes" → "eight sizes".
 - Every bare [source] (4) and every unnamed "[source: datasheet …]" form (about 14) named and linked.
 - check_claims: claims for Lempka and Woodman sentences and the averaging walk-through (floor/√N), registered source numbers, "Woodman" removed from the ban list and replaced by bans on the withdrawn notes, a bare-tag check and a named-twice check per source.
+
+## Review fixes (30 Dec)
+- AveragingFigure: each row is now scaled so its floor's ±3 r.m.s. fills the same height, matching the walk-through; caption and aria reworded.
+- ScalpFigure caption: the unsourced "6–10 mm" removed.
+- Lempka: "about 6.2 µV (6.18 to 6.32 µV over the contact sizes modelled)"; range-chart labels name sources in full ("Intan datasheet", "Marblestone 2013"), with the row descriptions kept in the aria text; the series-resistor table caption links the datasheet. research.md: object-by-object drawing plan.

@@ -118,9 +118,9 @@ export default {
 <Prose>Both twitches in the drawing are read at the same hand muscle. A pulse at the neck starts the command nearer the muscle, so its twitch comes sooner; the gap between the two twitches is the leg from motor cortex to roots.</Prose>
 
 <Table caption={`The three timed legs of the catch, for a person of ${choice.height} cm and ${choice.age} years`} headings={['leg', 'time', 'SD between people', 'where the number comes from']} rows={[
-  ['stimulus on the median nerve → sensory cortex', `${wayIn.cortex} ms`, `${wayIn.cortexSd} ms`, `[source: Dziadkowiak et al. 2021] ${wayIn.controls} healthy controls`],
-  ['motor cortex → roots in the neck', `${P.cortexToRoots.toFixed(2)} ms`, `${hand.cortexToRoots[4]} ms`, `[source: Cantone et al. 2023] formula fitted to ${people} people`],
-  ['roots → hand muscle', `${P.rootsToMuscle.toFixed(2)} ms`, `${hand.rootsToMuscle[4]} ms`, `[source: Cantone et al. 2023] formula fitted to ${people} people`],
+  ['stimulus on the median nerve → sensory cortex', `${wayIn.cortex} ms`, `${wayIn.cortexSd} ms`, <><Src id="dziadkowiak21">Dziadkowiak et al. 2021</Src> {wayIn.controls} healthy controls</>],
+  ['motor cortex → roots in the neck', `${P.cortexToRoots.toFixed(2)} ms`, `${hand.cortexToRoots[4]} ms`, <><Src id="cantone">Cantone et al. 2023</Src> formula fitted to {people} people</>],
+  ['roots → hand muscle', `${P.rootsToMuscle.toFixed(2)} ms`, `${hand.rootsToMuscle[4]} ms`, <><Src id="cantone">Cantone et al. 2023</Src> formula fitted to {people} people</>],
   ['the three together', `${P.three.toFixed(1)} ms`, 'not stated: two studies, two groups', '[ours] a sum'],
 ]} />
 
@@ -268,7 +268,7 @@ export default {
 
 <H3>{"A question that forgives less than half a millimetre"}</H3>
 
-<Prose>The outer sheet of the brain, the cortex, is a folded <strong>ribbon</strong> a few millimetres thick. Measured on MRI scans of {cortex.subjects} adults, its thickness averaged {cortex.mean} ± {cortex.sd} mm over the left hemisphere; in one subject shown as an example, over 99% of the measurements lay between {cortex.within[0]} and {cortex.within[1]} mm <Src id="fischl">Fischl and Dale 2000</Src>. The paper does not say over what the {cortex.sd} mm is taken: sites, people or both. Suppose a point should lie in the middle third of that ribbon, counted from the surface. <strong>From here on this is geometry on those values, and nothing is said about any device, procedure or person.</strong> We take a ribbon {choice.ribbon} mm thick on average with a spread of {cortex.sd} mm from site to site, never under 1 mm or over 4.5 mm; treating the whole spread as one between sites is our choice [choice].</Prose>
+<Prose>The outer sheet of the brain, the cortex, is a folded <strong>ribbon</strong> a few millimetres thick. Measured on MRI scans of {cortex.subjects} adults, its thickness averaged {cortex.mean} ± {cortex.sd} mm over the left hemisphere, measured at the crowns of the gyri, as the footnote of the paper’s table says; in one subject shown as an example, over 99% of the measurements lay between {cortex.within[0]} and {cortex.within[1]} mm <Src id="fischl">Fischl and Dale 2000</Src>. The paper does not say over what the {cortex.sd} mm is taken: sites, people or both. Suppose a point should lie in the middle third of that ribbon, counted from the surface. <strong>From here on this is geometry on those values, and nothing is said about any device, procedure or person.</strong> We take a ribbon {choice.ribbon} mm thick on average with a spread of {cortex.sd} mm from site to site, never under 1 mm or over 4.5 mm; treating the whole spread as one between sites is our choice [choice].</Prose>
 
 <FoldFigure />
 

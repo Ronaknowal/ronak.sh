@@ -21,10 +21,11 @@ await load();
 console.log(tag, 'root', await p.evaluate(() => getComputedStyle(document.documentElement).fontSize));
 console.log('programs still loading:', await p.locator(ROOT + ' .lesson-code-source__pending').count());
 
-const check = () => p.evaluate(R => {
+// scope: when given (a lab's id), only that lab's drawings get the costly label tests; the opening state checks every drawing.
+const check = scope => p.evaluate(([R, scope]) => {
   const bad = [], lesson = document.querySelector(R), column = lesson.getBoundingClientRect();
   if (document.documentElement.scrollWidth > innerWidth) bad.push('page overflow ' + document.documentElement.scrollWidth);
-  lesson.querySelectorAll('svg[role=img]').forEach(s => {
+  (scope ? document.querySelectorAll(`#${scope} svg[role=img]`) : lesson.querySelectorAll('svg[role=img]')).forEach(s => {
     const box = s.getBoundingClientRect(), name = s.getAttribute('aria-label').slice(0, 28), texts = [...s.querySelectorAll('text')], r = texts.map(t => t.getBoundingClientRect());
     if (parseFloat(getComputedStyle(s).fontSize) < 12) bad.push(name + ': label smaller than 12 px');
     s.querySelectorAll('path').forEach(e => { const d = e.getAttribute('d') || ''; if (!d || /NaN|undefined/.test(d)) bad.push(name + ': empty or broken path ' + d.slice(0, 40)); });
@@ -47,7 +48,7 @@ const check = () => p.evaluate(R => {
   lesson.querySelectorAll('svg[role=img]').forEach(s => { for (const word of ['undefined', 'NaN', 'Infinity']) if ((s.getAttribute('aria-label') + s.textContent).includes(word)) bad.push('drawing holds ' + word); });
   lesson.querySelectorAll('td, dd').forEach(e => { if (!e.textContent.trim()) bad.push('empty cell'); });
   return bad;
-}, ROOT);
+}, [ROOT, scope]);
 // Control distance: the gap from each control to the nearest edge of the drawing it changes, under one window height.
 const spans = () => p.evaluate(R => [...document.querySelectorAll(R + ' .flow-lab')].map(l => {
   const c = l.querySelector('.neuro-canvas').getBoundingClientRect();
@@ -55,13 +56,13 @@ const spans = () => p.evaluate(R => [...document.querySelectorAll(R + ' .flow-la
   return `${l.id}: drawing ${Math.round(c.height)} px; gaps control to drawing ${gaps.join(', ')} px; largest ${Math.max(...gaps)} ${Math.max(...gaps) < innerHeight ? 'ok' : 'TOO FAR'}; window ${innerHeight} px`; }), ROOT);
 const before = await check(); console.log('opening state', before);
 console.log((await spans()).join('\n'));
-const fresh = async () => (await check()).filter(x => !before.includes(x));
+const fresh = async lab => (await check(lab)).filter(x => !before.includes(x));
 const set = async (lab, i, v) => { await p.evaluate(([l, k, x]) => { const e = document.querySelectorAll(`#${l} input[type=range]`)[k]; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new Event('input', { bubbles: true })); }, [lab, i, String(v)]); };
 const press = async (lab, group, i) => p.locator(`#${lab} .flow-choice`).nth(group).locator('button').nth(i).click();
 const shot = async (sel, name) => { if (shots) await p.locator(sel).first().screenshot({ path: `${out}/${tag}-${name}.png` }); };
 let states = 0, faults = 0;
 const readouts = new Set();
-const report = async (lab, name, show) => { await p.waitForTimeout(40); states += 1; const f = await fresh(); faults += f.length;
+const report = async (lab, name, show) => { await p.waitForTimeout(40); states += 1; const f = await fresh(lab); faults += f.length;
   const text = (await p.locator(`#${lab} .flow-readout`).innerText()).replace(/\s+/g, ' ');
   readouts.add(text + ' || ' + (await p.locator(`#${lab} svg[role=img]`).first().getAttribute('aria-label')));
   if (f.length || show) console.log(name, '|', text, f); if (/undefined|NaN|Infinity/.test(text)) { faults += 1; console.log(name, 'BAD READOUT'); } };

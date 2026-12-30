@@ -173,7 +173,7 @@ export function ZoomFigure() {
   const pore = membranePoint('protein', patch, { proteins });
   const B = [4, 100, 232, 184], Cb = [4, 194, 232, 264];
   return <Figure id="zoom">
-    <Canvas max={236} height={270} label={`One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about ${arm} metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere ${um} micrometres across, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about ${nm} nanometre wide, and one ion passing through it from outside to inside.`}>
+    <Canvas max={236} height={270} label={`One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about ${arm} metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere ${um} micrometres across, a round choice smaller than a real motor neuron's, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about ${nm} nanometre wide, and one ion passing through it from outside to inside.`}>
       {E => {
         const out = [];
         // the arm, with the cord and one motor neuron in it
@@ -183,8 +183,8 @@ export function ZoomFigure() {
           <MuscleBelly from={[106, 34]} to={[170, 36.4]} width={10} highlight={ink.neutral} highlightOpacity={0.22} />
           <path d={smooth([soma, root, [30, 40], [50, 33.6], [90, 33.4], [120, 34.6], [140, 35.6]])} fill="none" stroke={ink.neutral} strokeWidth={1.8} vectorEffect="non-scaling-stroke" />
         </Units>);
-        out.push(<C key="soma" x={soma[0]} y={soma[1]} r={1.7} c={ink.text} fill={ink.text} sw={1} />);
-        out.push(<C key="ring1" x={soma[0]} y={soma[1]} r={4.6} c={ink.text} fill="none" sw={1.2} />);
+        out.push(<C key="soma" x={soma[0]} y={soma[1]} r={2.4} c={ink.text} fill={ink.text} sw={1} />);
+        out.push(<C key="ring1" x={soma[0]} y={soma[1]} r={6} c={ink.text} fill="none" sw={1.6} />);
         out.push(<L key="dim" plain c={ink.axis} sw={1.1} p={[[36, 16], [210, 16]]} />);
         out.push(<L key="dimA" plain c={ink.axis} sw={1.1} p={[[36, 12], [36, 20]]} />);
         out.push(<L key="dimB" plain c={ink.axis} sw={1.1} p={[[210, 12], [210, 20]]} />);
@@ -194,13 +194,13 @@ export function ZoomFigure() {
         out.push(<T key="cord" x={14} y={92} a="start" c={ink.muted}>spinal cord</T>);
         out.push(<L key="cordl" plain c={ink.axis} sw={1} p={[[16, 82], [14, 75]]} />);
         // zoom guides to the neuron
-        out.push(<L key="zA1" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] - 3.4, soma[1] + 3.2], [B[0], B[1]]]} />);
-        out.push(<L key="zA2" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] + 3.4, soma[1] + 3.2], [B[2], B[1]]]} />);
+        out.push(<L key="zA1" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] - 4.4, soma[1] + 4.2], [B[0], B[1]]]} />);
+        out.push(<L key="zA2" plain c={ink.axis} sw={1} dash="2 3" p={[[soma[0] + 4.4, soma[1] + 4.2], [B[2], B[1]]]} />);
         out.push(<L key="pB" plain close c={ink.axis} sw={1} p={[[B[0], B[1]], [B[2], B[1]], [B[2], B[3]], [B[0], B[3]]]} />);
         out.push(<Units key="cell"><Neuron at={cell} {...shape} /></Units>);
         out.push(<T key="mn" x={140} y={116} a="start" c={ink.text}>motor neuron</T>);
         out.push(<T key="cb" x={140} y={132} a="start" c={ink.neutral}>cell body:</T>);
-        out.push(<T key="cb2" x={140} y={146} a="start" c={ink.neutral}>{`a ${um} µm sphere`}</T>);
+        out.push(<T key="cb2" x={140} y={146} a="start" c={ink.neutral}>{`${um} µm [choice]`}</T>);
         out.push(<T key="ax" x={92} y={134} c={ink.muted}>axon</T>);
         out.push(<C key="ring2" x={edge[0]} y={edge[1]} r={3.4} c={ink.text} fill="none" sw={1.2} />);
         // zoom guides to the membrane
@@ -221,7 +221,7 @@ export function ZoomFigure() {
       { name: `one ion, carrying ${constants.charge.value.toExponential(3).replace('e-19', ' × 10⁻¹⁹')} C, in the pore`, shape: 'circle', c: ink.adapted },
       { name: 'its way: from outside to inside', line: true, c: ink.adapted },
     ]} />
-    <p className="neuro-caption-note">Schematic. Each panel enlarges the ringed part of the one above, and no two panels share a scale: the sizes are written on them, and all three are this page’s choices [choice]. The cord is drawn cut down the middle; the cell bodies of the motor neurons for the hand lie in its front horn at the lowest neck and first chest segments, drawn here at the first thoracic root.</p>
+    <p className="neuro-caption-note">Schematic. Each panel enlarges the ringed part of the one above, and no two panels share a scale: the sizes are written on them, and all three are this page’s choices [choice]. The cord is drawn cut down the middle; the cell bodies of the motor neurons for the hand lie in its front horn at the lowest neck and first chest segments, drawn here at the first thoracic root. The route is schematic as well: the arm leaves the column near its top while the axon is drawn climbing from the first thoracic root. The 20 µm cell body is a round choice for the arithmetic; real motor neurons are larger, as the text says.</p>
   </Figure>;
 }
 

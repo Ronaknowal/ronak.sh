@@ -18,10 +18,11 @@ await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
 await p.evaluate(() => document.querySelectorAll('.osc-lesson details').forEach(d => { d.open = true; })); await p.waitForTimeout(400);
 console.log('programs still loading:', await p.locator('.osc-lesson .lesson-code-source__pending').count());
 
-const check = () => p.evaluate(() => {
+// `only` = a lab id: the lab-state re-check tests only that lab's own drawings (the opening state tests all).
+const check = only => p.evaluate(only => {
   const bad = [], lesson = document.querySelector('.osc-lesson'), column = lesson.getBoundingClientRect();
   if (document.documentElement.scrollWidth > innerWidth) bad.push('page overflow ' + document.documentElement.scrollWidth);
-  lesson.querySelectorAll('svg[role=img]').forEach(s => {
+  (only ? lesson.querySelectorAll(`#${only} svg[role=img]`) : lesson.querySelectorAll('svg[role=img]')).forEach(s => {
     const box = s.getBoundingClientRect(), name = s.getAttribute('aria-label').slice(0, 28), texts = [...s.querySelectorAll('text')].filter(t => t.textContent.trim()), r = texts.map(t => t.getBoundingClientRect());
     if (parseFloat(getComputedStyle(s).fontSize) < 12) bad.push(name + ': label smaller than 12 px');
     const strokes = [...s.querySelectorAll('line, path, polyline')].filter(e => e.getTotalLength).map(e => { const n = e.getTotalLength(), m = e.getScreenCTM(), k = Math.max(40, Math.ceil(n / 2)); return Array.from({ length: k + 1 }, (_, i) => e.getPointAtLength(n * i / k).matrixTransform(m)); });
@@ -42,20 +43,22 @@ const check = () => p.evaluate(() => {
   for (const word of ['undefined', 'NaN', 'Infinity', '[object']) if (text.includes(word)) bad.push('rendered text holds ' + word);
   lesson.querySelectorAll('td, dd').forEach(e => { if (!e.textContent.trim()) bad.push('empty cell'); });
   return bad;
-});
+}, only ?? null);
 const spans = () => p.evaluate(() => [...document.querySelectorAll('.osc-lesson .flow-lab')].map(l => {
   const c = l.querySelector('.osc-canvas').getBoundingClientRect(), k = l.querySelector('.flow-controls').getBoundingClientRect(), f = l.querySelector('.flow-readout').getBoundingClientRect();
   return `${l.id}: drawing ${Math.round(c.height)} px; drawing bottom to last control ${Math.round(k.bottom - c.bottom)} px; drawing top to end of result ${Math.round(f.bottom - c.top)} px; window ${innerHeight} px`; }));
 const before = await check(); console.log('opening state', before);
 console.log((await spans()).join('\n'));
-const fresh = async () => (await check()).filter(x => !before.includes(x));
+const labIds = await p.evaluate(() => [...document.querySelectorAll('.flow-lab')].map(l => l.id).filter(Boolean)), opening = {};
+for (const id of labIds) opening[id] = await check(id);
+const fresh = async lab => (await check(lab)).filter(x => !(opening[lab] ?? before).includes(x));
 let states = 0, faults = 0;
 const lab = [];
 const minFont = () => p.evaluate(() => Math.min(...[...document.querySelectorAll('.osc-lesson svg[role=img] text')].map(t => t.getBoundingClientRect().height ? parseFloat(getComputedStyle(t).fontSize) : 99)));
 let smallest = await minFont();
 const clickBy = async (l, group, text) => { await p.locator(`#${l} .flow-choice[aria-label="${group}"] button`, { hasText: text }).first().click(); };
 const report = async (l, name, show) => {
-  await p.waitForTimeout(60); states += 1; const f = await fresh(); faults += f.length;
+  await p.waitForTimeout(60); states += 1; const f = await fresh(l); faults += f.length;
   const t = (await p.locator(`#${l}`).innerText()).replace(/\s+/g, ' ');
   const svg = await p.evaluate(x => [...document.querySelectorAll(`#${x} svg text`)].map(e => e.textContent).join(' | ') + ' || ' + [...document.querySelectorAll(`#${x} svg`)].map(s => s.getAttribute('aria-label')).join(' '), l);
   lab.push(`${name}\t${t}\t${svg}`);

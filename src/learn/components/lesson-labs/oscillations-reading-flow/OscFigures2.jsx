@@ -1,4 +1,8 @@
-import { Canvas, C, Figure, ink, L, R, sb, T } from './OscShared.jsx';
+import { Canvas, C, Figure, ink, L, R, sb, T, Units } from './OscShared.jsx';
+import { HeadLateral, headPoint } from '../anatomy/Head.jsx';
+import { Eye, eyePoint } from '../anatomy/Eye.jsx';
+import { ScalpElectrode, scalpElectrodePoint } from '../anatomy/ScalpElectrode.jsx';
+import { place } from '../anatomy/geom.js';
 import { results } from '../../../data/oscillations-results.js';
 import { f2 } from './OscFigures.jsx';
 
@@ -172,14 +176,30 @@ export function LinkFigure() {
 /* --------------------------------------------------------------- D11: the eye's contribution */
 
 export function EyeFigure() {
-  return <Figure id="eye"><Canvas label="Schematic head seen from the side: an eye with a small saccade arrow, the eye muscles, an electrode near the eye and one at the back of the head. Below, a trial timeline: the stimulus at 0, a dip in the rate of small saccades, then a rebound after the stimulus, with a broadband 'gamma' burst at the scalp aligned to the rebound." max={W} height={230}>
-    {E => { const o = centre(E); return <g>
+  return <Figure id="eye"><Canvas label="Schematic head seen from the side, facing right, with the brain inside; the eye in its orbit is drawn again, enlarged, with the muscles that turn it running back from the eyeball, and a small saccade arrow. An electrode sits on the brow near the eye and one at the back of the head. Below, a trial timeline: the stimulus at 0, a dip in the rate of small saccades, then a rebound after the stimulus, with a broadband 'gamma' burst at the scalp aligned to the rebound." max={W} height={236}>
+    {E => { const o = centre(E), k = 0.6, head = { x: o + 112, y: 18, scale: k, flip: true }, eyeAt = { x: o + 206, y: 58, scale: 1.3, flip: true };
+      const hEye = place([5, 62], head), back = place([134.6, 58], head), brow = place([-5.6, 49], head);
+      const eFront = eyePoint('cornea', eyeAt), eTop = place([-2, -21], eyeAt), eBot = place([-2, 20], eyeAt), mus = eyePoint('superiorRectus', eyeAt);
+      return <g>
       <T x={o + 4} y={12} a="start" c={ink.muted}>schematic</T>
-      <L plain close c={ink.line} sw={1.6} p={Array.from({ length: 60 }, (_, i) => { const a = 2 * Math.PI * i / 60; return [o + 120 + 70 * Math.cos(a), 64 + 44 * Math.sin(a)]; })} />
-      <C x={o + 182} y={56} r={8} c={ink.neutral} fill={ink.ground} /><C x={o + 186} y={56} r={3} c={ink.neutral} fill={ink.neutral} />
-      <L c={ink.exc} sw={1.4} p={[[o + 180, 42], [o + 194, 38]]} /><T x={o + 236} y={12} a="end" c={ink.exc}>small saccade</T>
-      <R x={o + 168} y={74} w={8} h={8} c={ink.rival} fill={ink.rival} o={0.7} r={4} /><L plain c={ink.rival} sw={1} p={[[o + 172, 84], [o + 172, 112]]} /><T x={o + 236} y={124} a="end" c={ink.rival}>electrode near eye</T>
-      <R x={o + 46} y={56} w={8} h={8} c={ink.rival} fill={ink.rival} o={0.7} r={4} /><T x={o + 40} y={52} a="end" c={ink.rival}>back</T>
+      <Units><clipPath id="osc-eye-head"><path d={`M0 0H${E}V129H0Z`} /></clipPath>
+        <g clipPath="url(#osc-eye-head)"><HeadLateral at={head} /></g></Units>
+      {/* the eye, enlarged, and where it sits in the head */}
+      <L plain c={ink.axis} sw={1} dash="2 3" p={[[hEye[0] + 2, hEye[1] - 3], eTop]} />
+      <L plain c={ink.axis} sw={1} dash="2 3" p={[[hEye[0] + 2, hEye[1] + 3], eBot]} />
+      <C x={hEye[0]} y={hEye[1]} r={4} c={ink.axis} fill="none" sw={1} />
+      <Units><Eye at={eyeAt} muscleColour={ink.rival} /></Units>
+      <L c={ink.exc} sw={1.4} p={[[eFront[0] + 3, eFront[1] - 6], [eFront[0] + 6, eFront[1] - 16]]} />
+      <T x={o + 236} y={12} a="end" c={ink.exc}>small saccade</T>
+      <L plain c={ink.rival} sw={1} p={[[mus[0] - 2, mus[1] - 3], [o + 166, 92]]} />
+      <T x={o + 236} y={104} a="end" c={ink.rival}>eye muscles</T>
+      {/* electrodes on the skin: on the brow near the eye, and at the back of the head */}
+      <Units><ScalpElectrode at={{ x: brow[0], y: brow[1], rotate: 96, scale: 0.85 }} colour={ink.rival} lead={[[2, -5], [5, -9], [9, -11]]} /></Units>
+      <Units><ScalpElectrode at={{ x: back[0], y: back[1], rotate: -88, scale: 0.85 }} colour={ink.rival} lead={[[2, -5], [5, -9], [9, -11]]} /></Units>
+      <L plain c={ink.rival} sw={1} p={[[brow[0] + 4, brow[1] + 4], [o + 128, 109]]} />
+      <T x={o + 124} y={121} a="start" c={ink.rival}>electrode near eye</T>
+      <L plain c={ink.rival} sw={1} p={[[o + 14, back[1] + 12], [back[0] - 1, back[1] + 4]]} />
+      <T x={o + 2} y={back[1] + 22} a="start" c={ink.rival}>back</T>
       <L plain c={ink.axis} p={[[o + 10, 196], [o + 230, 196]]} />
       <L plain c={ink.neutral} dash="2 3" p={[[o + 50, 130], [o + 50, 200]]} /><T x={o + 50} y={212} c={ink.neutral}>stimulus</T>
       <L plain c={ink.exc} sw={1.6} p={[[o + 10, 150], [o + 50, 150], [o + 70, 176], [o + 100, 178], [o + 130, 140], [o + 160, 146], [o + 230, 150]]} />

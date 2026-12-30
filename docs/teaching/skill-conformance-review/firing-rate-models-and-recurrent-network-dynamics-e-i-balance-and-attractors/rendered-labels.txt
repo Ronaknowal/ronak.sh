@@ -1,14 +1,36 @@
-The school dining hall at lunch. Amber dots are talking children; arrows between them mean that loud talk makes neighbours talk louder. Blue figures are supervisors; an arrow from the children to a supervisor means that noise brings a hush, and a blunt-ended line from a supervisor to the children is the hush itself. Two supervisors bump into each other. A coffee cup beside each supervisor is the extra drive. Two counters at the bottom: loud words per minute and hushes per minute.
+A patch of cortex cut at right angles to its surface, schematic: the pia on top, layer II/III below it. Three pyramidal cells, the excitatory cells, drawn amber, stand in layer II/III with their apical dendrites rising to the surface. An amber arrow from the axon of the left cell to a dendrite of the middle one is excitation of excitatory cells by each other. Amber arrows from the pyramidal axons run down to two basket cells, the inhibitory cells, drawn blue: excitation drives inhibition. The basket cells' axons wrap the pyramidal cell bodies, inhibition of excitatory cells, and a blunt blue line from one basket cell to the other is inhibition of inhibitory cells. A glass pipette from the upper left enters the middle pyramidal cell: recording inside a cell. An optical fibre above the basket cells sends a cone of light down: a light that drives the inhibitory cells only.
+optical fibre
+recording
+pipette
+pia
+II/III
+V
+amber: pyramidal cells (E)
+blue: basket cells (I)
+light: drives I only
+
+The school dining hall at lunch, drawn as people seen from the front. Nine children, outlined amber, stand in three rows; arrows between their heads mean that loud talk makes neighbours talk louder. Two supervisors, outlined blue, stand on the right, each with a cup of coffee. An amber arrow from the children to the upper supervisor is the noise that brings a hush; a blunt-ended blue line from the lower supervisor back to the children is the hush itself; a short blunt line between the two supervisors is their getting in each other's way. Two counters at the bottom: loud words per minute and hushes per minute. The coffee is the extra drive.
 the hall = a small network
-children:
-talk spreads
 supervisors
 noise
 hush
-coffee
+children: talk spreads
 loud words/min = RE
 hushes/min = RI
 coffee = drive to I
+
+One leaky integrate-and-fire cell as a circuit, above, and one simulated trace of its voltage, below. In the circuit an input current, its mean mu plus noise, charges the membrane capacitor C m; a leak resistor in parallel lets the charge run out with the time constant tau m of 20 milliseconds. A comparator watches the voltage V: when it reaches theta, 20 millivolts above rest, it counts a spike and closes a switch that resets the voltage to 10 millivolts and holds it there for 2 milliseconds. The trace shows the voltage over 200 milliseconds at a mean input of 18 millivolts, below theta, with noise of 4 millivolts: the voltage wanders and crosses theta 2 times, each crossing a spike and a reset.
+inside: V
+outside (rest)
+source: μ + noise
+Cm
+leak
+θ
+reset
+θ
+10
+spikes
+200 ms; mean 18 mV, below θ
 
 From spikes to a population rate. Twelve unconnected cells, each row one cell's spikes between 450 and 650 milliseconds; the mean input steps up at 500 ms. The time axis is cut into 10 ms bins. Under the raster each bin's count of spikes over all twelve cells, and the rate per bin, count divided by 12 cells times 0.01 second. The highlighted bin holds 3 spikes, a rate of 25 hertz.
 12 cells
@@ -101,7 +123,7 @@ wII
 μext,I + noise
 each arrow: k inputs × ΔV, 1.5 ms late
 
-One excitatory cell. 80 amber ticks around its body are its excitatory inputs, 20 blue ticks its inhibitory inputs. Each spike arriving at an amber input adds a jump that decays in 3 milliseconds; at a blue input it subtracts a jump that decays in 6 milliseconds. On the right the summed input splits into an excitatory part above zero, an inhibitory part below, and their sum; the cell's voltage integrates the sum.
+One excitatory cell, a pyramidal neuron drawn with its apical dendrite rising to a tuft, basal dendrites and a short axon. 80 amber synapses on spines along its dendrites are its excitatory inputs; 20 blue synapses on its cell body, the start of its axon and the base of its dendrites are its inhibitory inputs. Each spike arriving at an amber input adds a jump that decays in 3 milliseconds; at a blue input it subtracts a jump that decays in 6 milliseconds. On the right the summed input splits into an excitatory part above zero, an inhibitory part below, and their sum; the cell's voltage V integrates the sum. Schematic: a real cell has thousands of inputs.
 V
 kE = 80
 kI = 20
@@ -369,6 +391,20 @@ grey: outside drive
 amber: recurrent excitation
 blue (down): inhibition
 
+The eye in its orbit seen from the side, turned 20 degrees up after a quick movement and held there by the pull of its muscles; the superior rectus above the eyeball pulls it up. The pull is set by motor neurons whose rate a network in the brainstem holds after the movement is over: the neural integrator. Below, the eye's angle against time for 2 seconds: a quick turn to 20 degrees at 0.2 seconds, then, with a loop gain of exactly 1, the angle stays; with a loop gain of 0.99 it drifts back with an effective time constant of 2 seconds; with 0.9 it falls back within a fraction of a second. Curves from the formula tau eff equals tau over 1 minus Gamma E with tau 20 milliseconds.
+superior rectus
+pulls the eye up
+optic nerve
+gaze 20° up
+rate held by the
+brainstem integrator
+20°
+0
+ΓE = 1: stays
+0.99: drifts back
+0.9: falls back
+time, 2 s
+
 One population feeding back on itself with loop gain Gamma E, in its linear range. Three lines show what a held rate does once the input pulse is over: with Gamma E below 1 the arrows point back to zero and the rate fades with tau eff equal to tau over 1 minus Gamma E; at exactly 1 there are no arrows and any rate stays; above 1 the arrows point away and the rate grows.
 E
 loop gain ΓE
@@ -381,13 +417,23 @@ a pulse sets R, then goes
 ΓE > 1: grows
 τeff = τ / (1 − ΓE)
 
-Left: the model ring of 32 rate units. Each unit excites near neighbours and inhibits far ones: the coupling w 0 plus w 1 times the cosine of the angle between them is drawn from one unit, amber near, blue far. A bump of activity, the tallest bars, sits where the cue pointed; after the cue goes, in darkness, the recurrent coupling keeps it there. Right: a schematic of the fly's ellipsoid body, a ring of neurons in which one bump of activity marks the heading; schematic, not to scale.
+The preparation of Seelig and Jayaraman's experiment, schematic: a fruit fly seen from the side, its head and thorax fixed to a holder, walks on a light ball floated on a stream of air, so that the ball turns under its feet as it walks. A microscope objective above the head images the brain's ellipsoid body through a window in the head with two-photon calcium imaging. Round the fly a cylinder of lights, drawn by its far half with one lit stripe, shows a scene that turns as the ball turns: virtual reality. With the lights off, the fly can only use its own turning.
+objective
+holder
+cylinder
+of lights
+ball
+on air
+
+Left: the model ring of 32 rate units. Each unit excites near neighbours and inhibits far ones: the coupling w 0 plus w 1 times the cosine of the angle between them is drawn from one unit, amber near, blue far. A bump of activity, the tallest bars, sits where the cue pointed; after the cue goes, in darkness, the recurrent coupling keeps it there. Right: the brain of the fruit fly seen from the front, with optic lobes either side, and its ellipsoid body (in amber, on the midline) enlarged below it: a ring of 16 wedges of neurons in which one bump of activity, the lit wedges at the top, marks the heading; schematic, not to scale.
 bump
 arrows from one unit:
 near +
 far −
 model ring, 32 units
+fly brain
 fly ring
+ellipsoid body
 schematic
 
 A schematic of why a ring drifts. Draw the bump's position along the ring as a ball on a track. With even units the track is flat: the ball stays wherever it is put, and only noise kicks it, a slow random walk. With uneven units the track has dips: the ball rolls into the nearest dip and stays there, so the held angle slides to a preferred place. Schematic: the dips' shapes are not measured.

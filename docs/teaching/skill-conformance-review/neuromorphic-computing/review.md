@@ -219,3 +219,22 @@ I checked the round-1 items and looked for regressions only.
 with no off-frame mark. Write "<1 (0.73)", or add a mark.
 
 Evidence: `scratchpad/closure/nm-review/r2/` (b390/, b1280/, b1280s/, tab/; rerun outputs in neuromorph/).
+
+## Full pass under the updated skill (29 Dec 2026, author record; not an independent review)
+
+- **Drawings added:** OdinChipFigure (ODIN at three zoom levels: package with die, a single core, its synapse
+  memory with one row lit, cell state, control; floorplan schematic).
+- **Drawings redrawn:** MachinesFigure (boxes and circles → a PCB with processor, memory chips, bus and clock; a chip
+  with a 4 × 4 die of cores and one core enlarged); NeuronKindsFigure analog half (generic capacitor/leak/comparator
+  → Mead's Axon-Hillock circuit as Indiveri et al. 2011 describe it: C_mem, inverter pair, C_fb, reset transistor;
+  the leak marked as an addition); LoopFigure (six sentence boxes → the network, its counts, the readout, teacher,
+  error at one synapse, rounding unit, synapse memory, dashed download).
+- **Text:** section 1 walks the hardware; section 2 introduces the core as an object before its flow (with the
+  32 KiB synapse memory, our arithmetic); the analog paragraph traces one Axon-Hillock spike; section 8 walks the
+  learning loop by its labels.
+- **Sources:** Indiveri et al. 2011 read in full (PMC3130465, Chrome, 29 Dec) and cited at the analog circuit. Davies
+  et al. 2018 (Loihi) not read: named in Technical references as unread; no Loihi core count on the page. All 26
+  source tags now name their source and link to an anchored entry.
+- **Nothing corrected:** no claim, number, program or result changed.
+- **Finishing edit (29 Dec):** OdinChipFigure's "synapse memory" label now starts inside the core's outline; at
+  390/32 it was centred over its block and ran across the outline's left edge.

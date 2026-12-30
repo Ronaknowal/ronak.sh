@@ -9,13 +9,19 @@ equilibrium propagation:
 talk both ways, settle, lean
 ed
 
-Schematic of two cortical areas, not to scale. A pyramidal cell in the lower area sends a forward axon up to a cell in the higher area, where the forward synapse and its strength sit. A different axon from the higher area comes back down and ends on the apical dendrite of the lower cell, at the feedback synapse.
-higher area
-lower area
+Schematic of two cortical areas side by side in one slab of cortex, not to scale: the pia on top, the layers I, II/III, IV, V and VI named at the right edge, white matter (WM) below, the border between the areas marked by dashes at the top and bottom. A pyramidal cell in layer II/III of the lower area (left) sends a forward axon down into the white matter and across to the higher area (right), where it rises to layer IV and ends on a basal dendrite of a pyramidal cell: the forward synapse, where its strength sits. A different pyramidal cell, in layer V of the higher area, sends an axon back down through the white matter to the lower area, up through its layers to layer I, where it ends on the apical tuft of the lower cell: the feedback synapse.
 forward
 synapse
 feedback synapse
 apical dendrite
+I
+II/III
+IV
+V
+VI
+WM
+lower area
+higher area
 
 The network: twenty inputs, thirty-two hidden tanh units, two linear outputs compared with a one-hot target. One input synapse onto hidden unit i, drawn bold, is circled; the box below lists what it can see: its input x j, its own cell's activity y hid,i, and whatever signal reaches its cell.
 Win,ij
@@ -68,6 +74,49 @@ World 3101, readout learning, after epoch 200: the angle between feedback alignm
 1
 epoch 1
 200
+
+Four small grids, each four rows by two columns: a corner of the feedback matrix that carries the output error back to the hidden cells, under each rule. Backprop: the transpose of the forward weights, copied exactly. Feedback alignment: random numbers, fixed for the whole run. Sign symmetry: plus or minus one half, with the signs of the forward weights. Kolen–Pollack: started random and, after training, close to the forward weights' transpose. Cells are shaded by sign, with their values printed.
+backprop
+transpose, copied
++.8
+−.4
+−.3
++.7
++.5
++.2
+−.9
++.6
+feedback alignment
+random, fixed
++.3
+−.6
+−.8
++.1
++.5
++.9
+−.2
+−.4
+sign symmetry
+its signs only
++.5
+−.5
+−.5
++.5
++.5
++.5
+−.5
++.5
+Kolen–Pollack
+learned, near it
++.8
+−.4
+−.4
++.6
++.5
++.3
+−.8
++.5
+amber: positive; grey: negative
 
 The settling network: inputs clamped (squares), hidden and output units each between 0 and 1. Every connection between hidden and output units is two-way with one weight, the same number in both directions. An inset shows the unit's curve: zero below 0, rising, flat at 1.
 x clamped
@@ -188,3 +237,17 @@ Kolen–Pollack
 as FA; Bfb learns too
 equilibrium prop.
 xj, own cell, at two times
+
+Schematic, not to scale. Left: a pyramidal neuron in a slab of cortex with its layers named. Forward axons (amber) from a lower area rise from the white matter and end on its basal dendrites near the cell body, in layer V. Feedback axons (blue) from a higher area run along layer I and end on its apical tuft, far up the apical dendrite. A long plateau of voltage, carried by calcium, starts in the apical dendrite. Right: the same cell as a unit of a network, with two compartments: a basal one summing the forward input and an apical one receiving the feedback, which sets how the forward synapses change.
+I
+II/III
+IV
+V
+VI
+Ca²⁺
+plateau
+forward in: basal
+feedback in: apical tuft
+the model’s unit
+Bfb δ
+Win x

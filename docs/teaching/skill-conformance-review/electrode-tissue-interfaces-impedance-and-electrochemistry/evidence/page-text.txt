@@ -1,12 +1,16 @@
 In the wire, current is electrons. In tissue, current is ions: sodium, chloride, potassium in water. No electron swims through salt water, and no sodium ion enters platinum. Yet every recording electrode passes current from tissue into an amplifier, and every stimulating electrode passes current the other way. So how does a current cross the surface where the two meet? What does that crossing cost? And what does the way it crosses do, first to a recording you make through it, and then to a pulse you send through it?
 
-Engineers describe an electrode with a few numbers: its impedance at 1 kHz, its storage capacity, a “safe” charge density. This page asks of each number which of those questions it answers. Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries a mark: [source] is read in a document, and we say which kind; [choice] is a number we picked; [ours] is our own arithmetic or simulation. We measured nothing on a real electrode.
+Engineers describe an electrode with a few numbers: its impedance at 1 kHz, its storage capacity, a “safe” charge density. This page asks of each number which of those questions it answers. Nothing on this page is a claim about a patient, a treatment or the safety of any device. Every number carries a mark: [source: …] is read in a document, named at the claim and linked to its entry in the technical references; [choice] is a number we picked; [ours] is our own arithmetic or simulation. We measured nothing on a real electrode.
 
 In brief, and the simplest rivals first. The impedance at 1 kHz says almost nothing about the slow end of an electrode: read as its DC resistance it was 0.0011 to 0.100 of the true value in our simulated electrodes. When the electrode had a slow diffusion part that the usual four-part model leaves out, the four-part fit returned a DC resistance of 0.50 to 0.82 of the truth (medians over 20 spectra each) with intervals that covered the truth in 1 of 840 spectra. The plainest reading, the size of the impedance at the lowest frequency measured, can never exceed the DC resistance (a theorem, section 10); it never stood above it by more than the 3 % we allowed for scatter, in all 3400 spectra, and where the spectrum reached 0.01 Hz it was 0.97 to 1.01 of the truth, closer than the fit. For stimulation, the storage capacity counted on a slow sweep overstated what a short pulse into a porous coating can deliver by up to 80 times in our pore model; reading the capacitance off the spectrum at the pulse’s own time scale was within 16 %. Three of the five lines we fixed before the runs failed, and section 10 says how: the right model’s intervals fell just short of the coverage asked for in one cell of 35; far below its band, the fit stayed honest but narrower than we predicted; and the larger six-part model, where the band stopped short of the diffusion part, covered the truth in 783 of 1080 spectra but almost never warned when it missed: 296 of its 297 misses there had narrow intervals.
 
 1. Two kinds of current meet
 
-Start with the object. The drawing shows a metal wire on the left and the salt water of the tissue on the right. In the metal, free electrons drift; in the water, ions drift, positive one way and negative the other. Between them is a surface, and nothing crosses it: an electron cannot leave the metal into water and stay an electron, and an ion cannot enter the metal.
+Start with the object, at two zoom levels. In the upper part of the first drawing an insulated wire comes down through the pia into the cortex, and a cell stands beside its tip; the wire’s upper end goes to the amplifier. The box marks the tip, enlarged below: the insulation stops a short way above the bare metal point, and the metal stands in the salt water between cells, where sodium and chloride ions drift. Everything this page is about happens at one spot of that bare surface, the small box.
+
+Schematic, not to scale: a recording microwire is tens of micrometres thick and its tip a few micrometres to tens of micrometres long; cells, ions and the wire are drawn at no common scale.
+
+The next drawing enlarges that spot until only the surface is left: metal on the left, the salt water of the tissue on the right. In the metal, free electrons drift; in the water, ions drift, positive one way and negative the other. Between them is a surface, and nothing crosses it: an electron cannot leave the metal into water and stay an electron, and an ion cannot enter the metal.
 
 Two things can still happen there, labelled 1 and 2 at the bottom of the drawing. Charge can pile up on both sides of the surface without crossing it, electrons on the metal side and ions of the opposite sign on the water side, a fraction of a nanometre apart. That is a capacitor, and the current that fills it is called capacitive transfer: it can be emptied again and leaves nothing behind. Or a chemical reaction at the surface can take electrons from the metal and give them to a molecule in the water (or the reverse), turning one substance into another. That is faradaic transfer, after Faraday’s law of electrolysis: the charge passed counts the molecules changed. Some of those reactions can be run backwards; some leave products that stay.
 
@@ -131,7 +135,7 @@ e
 
  the elementary charge) this is 0.778 nm [ours], which gives the diffuse layer about 84 µF/cm² at small potentials. Two capacitors in a row add as reciprocals, so the smaller one rules: together 9.4 to 21.9 µF/cm² [ours]. Combining the two layers this way is Stern’s model; the diffuse layer alone (the Gouy–Chapman model) predicts a capacitance that grows without bound as the voltage rises, which is why the compact layer is needed.
 
-Compare a cell membrane: its insulator is about 4 nm of lipid, ten times the gap, and its capacitance is about 1 µF/cm² (Membrane Biophysics). The double layer is ten to twenty times larger per area because its insulator is ten times thinner. Real electrodes give more again. One study fitted 25 µF (exponent 0.89, see below) to a 5 mm platinum disc in phosphate-buffered saline [source: measured]; over the disc’s 0.196 cm² that is 127 µF/cm² [ours], 4.3 to 12.0 times our smooth-surface range. Two reasons: a real surface is rough, so its true area is larger than its outline; and on platinum, hydrogen atoms that attach to and leave the surface in fast, reversible reactions add charge storage that looks like extra capacitance (“pseudo-capacitance”).
+Compare a cell membrane: its insulator is about 4 nm of lipid, ten times the gap, and its capacitance is about 1 µF/cm² (Membrane Biophysics). The double layer is ten to twenty times larger per area because its insulator is ten times thinner. Real electrodes give more again. One study fitted 25 µF (exponent 0.89, see below) to a 5 mm platinum disc in phosphate-buffered saline [source: Niederhoffer 2024, thesis, measured]; over the disc’s 0.196 cm² that is 127 µF/cm² [ours], 4.3 to 12.0 times our smooth-surface range. Two reasons: a real surface is rough, so its true area is larger than its outline; and on platinum, hydrogen atoms that attach to and leave the surface in fast, reversible reactions add charge storage that looks like extra capacitance (“pseudo-capacitance”).
 
 This is the almost-capacitor of Physical Units and Circuit Foundations. That lesson modelled it as a constant-phase element: an impedance Z
 c
@@ -147,7 +151,9 @@ n
 
 4. How an electrode is measured
 
-Every number about an electrode’s surface comes from a measurement made like the one drawn here. A beaker of saline holds three electrodes. The working electrode is the one under test. A large counter electrode closes the current loop. A reference electrode, through which no current flows, gives a fixed potential to measure against; the usual one in this field is silver–silver chloride (Ag|AgCl), 197 mV above the hydrogen reference [source: a thesis citing a textbook].
+Every number about an electrode’s surface comes from a measurement made like the one drawn here. A beaker of saline holds three electrodes. The working electrode is the one under test. A large counter electrode closes the current loop. A reference electrode, through which no current flows, gives a fixed potential to measure against; the usual one in this field is silver–silver chloride (Ag|AgCl), 197 mV above the hydrogen reference [source: Niederhoffer 2024, thesis, citing a textbook].
+
+Schematic, not to scale: the working electrode’s tip, tens of micrometres in a real cell, is drawn many times too large.
 
 The instrument applies a voltage between working and reference, drives the current through working and counter, and measures that current. For an impedance spectrum the voltage is a small sine, one frequency at a time; the ratio of voltage to current, with its phase lag, is the impedance at that frequency. For a voltammogram (section 11) the voltage sweeps slowly up and down. Every potential on this page, written “vs Ag|AgCl”, is the working electrode against this reference.
 
@@ -352,9 +358,9 @@ amplitude across the interface	peak current above the straight line
 50 mV	15.2 %
 100 mV	69.4 %
 
-An impedance, a single ratio of voltage to current at each frequency, only describes a system that is linear in this sense (what linearity buys, and how it fails, is in Signals and Systems for Neuroengineering). This is why impedance spectra are measured with small amplitudes (one thesis quotes “5 mV to 100 mV” from a tutorial it cites [source]) and why, as section 9 shows, recording stays in the straight part while stimulation does not. The voltage that counts is the overpotential across the interface itself, not the voltage of the whole cell.
+An impedance, a single ratio of voltage to current at each frequency, only describes a system that is linear in this sense (what linearity buys, and how it fails, is in Signals and Systems for Neuroengineering). This is why impedance spectra are measured with small amplitudes (one thesis quotes “5 mV to 100 mV” from Boehler and colleagues’ tutorial, which we could not read [source: Niederhoffer 2024, thesis]) and why, as section 9 shows, recording stays in the straight part while stimulation does not. The voltage that counts is the overpotential across the interface itself, not the voltage of the whole cell.
 
-Which reactions? On platinum in saline, one thesis lists hydrogen atoms attaching to and leaving the surface, and the forming and removal of a thin oxide, as fast and largely reversible; outside a certain range of potentials water itself is split, into hydrogen gas at the negative end and oxygen at the positive end [source]. That range is the water window, the subject of section 11.
+Which reactions? On platinum in saline, one thesis lists hydrogen atoms attaching to and leaving the surface, and the forming and removal of a thin oxide, as fast and largely reversible; outside a certain range of potentials water itself is split, into hydrogen gas at the negative end and oxygen at the positive end [source: Niederhoffer 2024, thesis]. That range is the water window, the subject of section 11.
 
 6. The salt water and the supply
 
@@ -424,11 +430,11 @@ el
 
 (flat disc)
 
-The flat-disc result is Newman’s (1966), as a thesis states it [source]; we did not derive it. Its shells are not spheres, but the answer is of the same form. Turned round, it measures the liquid: the 5 mm disc read about 60 Ω at high frequency in phosphate-buffered saline [source: measured], so ρ
+The flat-disc result is Newman’s (1966), as a thesis states it [source: Niederhoffer 2024, thesis]; we did not derive it. Its shells are not spheres, but the answer is of the same form. Turned round, it measures the liquid: the 5 mm disc read about 60 Ω at high frequency in phosphate-buffered saline [source: Niederhoffer 2024, thesis, measured], so ρ
 el
 	​
 
- = 60 Ω × 4 × 2.5 mm = 0.60 Ω·m [ours]. A disc of 25 µm radius in that liquid then has 6 kΩ [ours]. The same thesis reports a departure: its 1 mm disc read ten times its 5 mm disc at high frequency, “whereas a 5-fold difference was expected”, and it traces the extra factor to the smaller disc sitting in a recess [source].
+ = 60 Ω × 4 × 2.5 mm = 0.60 Ω·m [ours]. A disc of 25 µm radius in that liquid then has 6 kΩ [ours]. The same thesis reports a departure: its 1 mm disc read ten times its 5 mm disc at high frequency, “whereas a 5-fold difference was expected”, and it traces the extra factor to the smaller disc sitting in a recess [source: Niederhoffer 2024, thesis].
 
 The formula sets how electrodes scale. Halve the radius: R
 s
@@ -650,7 +656,7 @@ disc
 s
 	​
 
-, set by the outline, stays. So a coating lowers the slow end of a spectrum but not its plateau. One thesis found exactly that in a review of conductive-polymer coatings: the 1 kHz impedance, normalised, “converged” to the saline’s resistivity, so depositing more coating could not push it below the liquid’s resistance [source]. What tissue does to the surface over weeks, and how the spectrum changes with it, belongs to Neural Interface Materials, Mechanics and Foreign-Body Response.
+, set by the outline, stays. So a coating lowers the slow end of a spectrum but not its plateau. One thesis found exactly that in a review of conductive-polymer coatings: the 1 kHz impedance, normalised, “converged” to the saline’s resistivity, so depositing more coating could not push it below the liquid’s resistance [source: Niederhoffer 2024, thesis]. What tissue does to the surface over weeks, and how the spectrum changes with it, belongs to Neural Interface Materials, Mechanics and Foreign-Body Response.
 
 9. Recording through the interface
 
@@ -767,167 +773,17 @@ dc
  was within a factor 1.25 in every spectrum (1400 of 1400), and its interval covered the truth in at least 87.5 % of the spectra of each cell (line 1, failed, because one cell fell to 35 of 40; see section 14). Pooled over those cells, the interval covered in 1324 of 1400 (95 % interval 93.3 to 95.6 %). Far above the corner, at least 100 times, we had predicted that the fit would say it did not know (an interval wider than a decade, or no preference for the leak) in at least 90 % of spectra; in the worst of the 3 such cells only 35 % did (line 2, failed), although the intervals still covered the truth in 37, 38, 36 of 40 spectra: with the right model the fit extrapolated further than we expected, and honestly. The 1 kHz rule, read as a DC resistance, was 0.0011 to 0.100 of the truth. The table shows the electrodes with n = 0.90 and the 67 kΩ site; all 55 cells are in results.json.
 
 E1: the four-part fit on spectra made by the four-part model, 40 spectra per row [ours, simulation]
-
-electrode
-67 kΩ site, leak 980 kΩ
-lowest frequency
-100 Hz
-lowest ÷ corner
-2.042
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-39 of 40
-interval width (decades, median)
-0.02
-lowest-frequency reading ÷ true
-0.438
-electrode
-67 kΩ site, leak 980 kΩ
-lowest frequency
-10 Hz
-lowest ÷ corner
-0.204
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-39 of 40
-interval width (decades, median)
-0.01
-lowest-frequency reading ÷ true
-0.939
-electrode
-67 kΩ site, leak 980 kΩ
-lowest frequency
-1 Hz
-lowest ÷ corner
-0.020
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-37 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-0.997
-electrode
-67 kΩ site, leak 980 kΩ
-lowest frequency
-0.1 Hz
-lowest ÷ corner
-0.002
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-36 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-1.000
-electrode
-67 kΩ site, leak 980 kΩ
-lowest frequency
-0.01 Hz
-lowest ÷ corner
-0.000
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-38 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-0.998
-electrode
-1.2 MΩ, n 0.90, leak 12 MΩ
-lowest frequency
-100 Hz
-lowest ÷ corner
-1.279
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-36 of 40
-interval width (decades, median)
-0.01
-lowest-frequency reading ÷ true
-0.583
-electrode
-1.2 MΩ, n 0.90, leak 12 MΩ
-lowest frequency
-10 Hz
-lowest ÷ corner
-0.128
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-38 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-0.966
-electrode
-1.2 MΩ, n 0.90, leak 12 MΩ
-lowest frequency
-1 Hz
-lowest ÷ corner
-0.013
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-37 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-0.997
-electrode
-1.2 MΩ, n 0.90, leak 12 MΩ
-lowest frequency
-0.1 Hz
-lowest ÷ corner
-0.001
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-39 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-1.002
-electrode
-1.2 MΩ, n 0.90, leak 12 MΩ
-lowest frequency
-0.01 Hz
-lowest ÷ corner
-0.000
-fitted ÷ true DC resistance (median)
-1.00
-within × 1.25
-40 of 40
-interval covers
-35 of 40
-interval width (decades, median)
-0.00
-lowest-frequency reading ÷ true
-0.999
+electrode	lowest frequency	lowest ÷ corner	fitted ÷ true DC resistance (median)	within × 1.25	interval covers	interval width (decades, median)	lowest-frequency reading ÷ true
+67 kΩ site, leak 980 kΩ	100 Hz	2.042	1.00	40 of 40	39 of 40	0.02	0.438
+67 kΩ site, leak 980 kΩ	10 Hz	0.204	1.00	40 of 40	39 of 40	0.01	0.939
+67 kΩ site, leak 980 kΩ	1 Hz	0.020	1.00	40 of 40	37 of 40	0.00	0.997
+67 kΩ site, leak 980 kΩ	0.1 Hz	0.002	1.00	40 of 40	36 of 40	0.00	1.000
+67 kΩ site, leak 980 kΩ	0.01 Hz	0.000	1.00	40 of 40	38 of 40	0.00	0.998
+1.2 MΩ, n 0.90, leak 12 MΩ	100 Hz	1.279	1.00	40 of 40	36 of 40	0.01	0.583
+1.2 MΩ, n 0.90, leak 12 MΩ	10 Hz	0.128	1.00	40 of 40	38 of 40	0.00	0.966
+1.2 MΩ, n 0.90, leak 12 MΩ	1 Hz	0.013	1.00	40 of 40	37 of 40	0.00	0.997
+1.2 MΩ, n 0.90, leak 12 MΩ	0.1 Hz	0.001	1.00	40 of 40	39 of 40	0.00	1.002
+1.2 MΩ, n 0.90, leak 12 MΩ	0.01 Hz	0.000	1.00	40 of 40	35 of 40	0.00	0.999
 
 10 of 25 rows shown. Show all
 
@@ -940,169 +796,18 @@ dc
 four-part fit: range of 20 draws, dot = median; an arrowhead: the range leaves the frame
 six-part fit: the same
 lowest-frequency reading (median)
-
 E2 for the 1.2 MΩ electrode with n 0.90 and a 100 MΩ leak, 20 spectra per row [ours, simulation]
-
-diffusion part
-0.3 × leak, 1 s
-lowest frequency
-100 Hz
-four-part ÷ true DC resistance (median)
-0.78
-four-part interval covers
-1 of 20
-four-part interval (decades)
-0.087
-six-part ÷ true (median)
-0.81
-six-part interval covers
-8 of 20
-lowest-frequency reading ÷ true
-0.072
-diffusion part
-0.3 × leak, 1 s
-lowest frequency
-10 Hz
-four-part ÷ true DC resistance (median)
-0.79
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.013
-six-part ÷ true (median)
-0.87
-six-part interval covers
-17 of 20
-lowest-frequency reading ÷ true
-0.432
-diffusion part
-0.3 × leak, 1 s
-lowest frequency
-1 Hz
-four-part ÷ true DC resistance (median)
-0.82
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.010
-six-part ÷ true (median)
-1.02
-six-part interval covers
-19 of 20
-lowest-frequency reading ÷ true
-0.793
-diffusion part
-0.3 × leak, 1 s
-lowest frequency
-0.1 Hz
-four-part ÷ true DC resistance (median)
-0.88
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.017
-six-part ÷ true (median)
-1.00
-six-part interval covers
-17 of 20
-lowest-frequency reading ÷ true
-0.984
-diffusion part
-0.3 × leak, 1 s
-lowest frequency
-0.01 Hz
-four-part ÷ true DC resistance (median)
-0.93
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.015
-six-part ÷ true (median)
-1.00
-six-part interval covers
-20 of 20
-lowest-frequency reading ÷ true
-0.999
-diffusion part
-0.3 × leak, 10 s
-lowest frequency
-100 Hz
-four-part ÷ true DC resistance (median)
-0.77
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.088
-six-part ÷ true (median)
-0.77
-six-part interval covers
-8 of 20
-lowest-frequency reading ÷ true
-0.071
-diffusion part
-0.3 × leak, 10 s
-lowest frequency
-10 Hz
-four-part ÷ true DC resistance (median)
-0.78
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.012
-six-part ÷ true (median)
-0.81
-six-part interval covers
-12 of 20
-lowest-frequency reading ÷ true
-0.430
-diffusion part
-0.3 × leak, 10 s
-lowest frequency
-1 Hz
-four-part ÷ true DC resistance (median)
-0.79
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.005
-six-part ÷ true (median)
-0.85
-six-part interval covers
-11 of 20
-lowest-frequency reading ÷ true
-0.757
-diffusion part
-0.3 × leak, 10 s
-lowest frequency
-0.1 Hz
-four-part ÷ true DC resistance (median)
-0.80
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.008
-six-part ÷ true (median)
-1.01
-six-part interval covers
-18 of 20
-lowest-frequency reading ÷ true
-0.835
-diffusion part
-0.3 × leak, 10 s
-lowest frequency
-0.01 Hz
-four-part ÷ true DC resistance (median)
-0.85
-four-part interval covers
-0 of 20
-four-part interval (decades)
-0.015
-six-part ÷ true (median)
-1.00
-six-part interval covers
-18 of 20
-lowest-frequency reading ÷ true
-0.986
+diffusion part	lowest frequency	four-part ÷ true DC resistance (median)	four-part interval covers	four-part interval (decades)	six-part ÷ true (median)	six-part interval covers	lowest-frequency reading ÷ true
+0.3 × leak, 1 s	100 Hz	0.78	1 of 20	0.087	0.81	8 of 20	0.072
+0.3 × leak, 1 s	10 Hz	0.79	0 of 20	0.013	0.87	17 of 20	0.432
+0.3 × leak, 1 s	1 Hz	0.82	0 of 20	0.010	1.02	19 of 20	0.793
+0.3 × leak, 1 s	0.1 Hz	0.88	0 of 20	0.017	1.00	17 of 20	0.984
+0.3 × leak, 1 s	0.01 Hz	0.93	0 of 20	0.015	1.00	20 of 20	0.999
+0.3 × leak, 10 s	100 Hz	0.77	0 of 20	0.088	0.77	8 of 20	0.071
+0.3 × leak, 10 s	10 Hz	0.78	0 of 20	0.012	0.81	12 of 20	0.430
+0.3 × leak, 10 s	1 Hz	0.79	0 of 20	0.005	0.85	11 of 20	0.757
+0.3 × leak, 10 s	0.1 Hz	0.80	0 of 20	0.008	1.01	18 of 20	0.835
+0.3 × leak, 10 s	0.01 Hz	0.85	0 of 20	0.015	1.00	18 of 20	0.986
 
 10 of 20 rows shown. Show all
 
@@ -1118,7 +823,7 @@ s
 mc
 	​
 
-, and our programs take it 10 µs after) [source]. The push on the surface is now hundreds of millivolts, far outside the straight part of section 5: the reactions are no longer a small leak, and a spectrum measured with 10 mV cannot predict them.
+, and our programs take it 10 µs after) [source: Niederhoffer 2024, thesis]. The push on the surface is now hundreds of millivolts, far outside the straight part of section 5: the reactions are no longer a small leak, and a spectrum measured with 10 mV cannot predict them.
 
 How far may the push go? A slow sweep shows it. The drawing is a schematic voltammogram of platinum in saline: the current as the potential is swept slowly from one end to the other and back.
 
@@ -1128,50 +833,20 @@ one source’s window edges
 
 The upper branch is the sweep towards positive potentials, the lower the sweep back. Between them the double layer charges and discharges. Near the negative end, hydrogen attaches and leaves (the peaks); near the positive end an oxide forms, and on the way back it is removed. Beyond each end, water itself reacts and the current climbs steeply. Those ends are the water window. The charge under the cathodic branch between them is the storage capacity (often written CSC). The ends depend on the surface and the liquid, and the sources we read say so by disagreeing:
 
-The water window for platinum, as printed, versus Ag|AgCl [source]
+The water window for platinum, as printed, versus Ag|AgCl [sources: Niederhoffer and colleagues 2024; Niederhoffer 2024, thesis]
+window	liquid and conditions	where it is printed
+−0.6 V to +0.8 V	“typically”, no liquid named	a 2024 paper on Shannon’s limit
+−0.6 V to +0.8 V	platinum at neutral pH, “the usual”	a 2024 thesis
+−0.6 V to +0.9 V	phosphate-buffered saline, “usually reported”	the same thesis
+−0.9 V to +1.2 V	phosphate-buffered saline, pH 7.2	the thesis, citing a 2020 tutorial
+−0.9 V to +1.2 V	isotonic saline, seen on its own voltammogram	the same thesis
+−0.8 V to +1 V	its platinum-plated cuff, seen on its voltammogram	the same thesis
 
-window
-−0.6 V to +0.8 V
-liquid and conditions
-“typically”, no liquid named
-where it is printed
-a 2024 paper on Shannon’s limit
-window
-−0.6 V to +0.8 V
-liquid and conditions
-platinum at neutral pH, “the usual”
-where it is printed
-a 2024 thesis
-window
-−0.6 V to +0.9 V
-liquid and conditions
-phosphate-buffered saline, “usually reported”
-where it is printed
-the same thesis
-window
-−0.9 V to +1.2 V
-liquid and conditions
-phosphate-buffered saline, pH 7.2
-where it is printed
-the thesis, citing a 2020 tutorial
-window
-−0.9 V to +1.2 V
-liquid and conditions
-isotonic saline, seen on its own voltammogram
-where it is printed
-the same thesis
-window
-−0.8 V to +1 V
-liquid and conditions
-its platinum-plated cuff, seen on its voltammogram
-where it is printed
-the same thesis
-
-The choice is not a detail. For 1 ms pulses on platinum, the same thesis found the charge limit “4.5 times larger” with the edges seen on its own voltammogram than with the textbook ones [source]. The largest charge per phase that keeps the most-polarised point inside the window is the charge injection limit. Is it the storage capacity?
+The choice is not a detail. For 1 ms pulses on platinum, the same thesis found the charge limit “4.5 times larger” with the edges seen on its own voltammogram than with the textbook ones [source: Niederhoffer 2024, thesis]. The largest charge per phase that keeps the most-polarised point inside the window is the charge injection limit. Is it the storage capacity?
 
 12. Porous coatings: stored against deliverable charge
 
-For a flat surface, nearly: the double layer charges evenly, and the charge that brings it to the window edge is its capacitance times the distance to the edge. A porous coating is different. Its pores are the side windows of section 2: a great deal of wall, all of it charged by a slow sweep, but reached through narrow channels of liquid. The drawing models one pore as a ladder: the liquid along the pore is a row of resistances, the double layer on the wall a row of capacitors, from the mouth to the sealed bottom.
+For a flat surface, nearly: the double layer charges evenly, and the charge that brings it to the window edge is its capacitance times the distance to the edge. A porous coating is different. Its pores are the side windows of section 2: a great deal of wall, all of it charged by a slow sweep, but reached through narrow channels of liquid. The drawing shows one pore in section, a channel of liquid between the grains of the coating, and under it models that pore as a ladder: the liquid along the pore is a row of resistances, the double layer on the wall a row of capacitors, from the mouth to the sealed bottom.
 
 after 0.01 pore time
 after 0.1 pore time
@@ -1388,7 +1063,7 @@ t
 w
 	​
 
-) at most 1.163, at a pore time 1.58 times the pulse. The 1 kHz readings depend on the pulse: the capacitance from the imaginary part at 1 kHz ran from 0.45 to 4.86 times, and the circuits lesson’s reading of the 1 kHz magnitude as a capacitance from 0.13 to 3.12 times, because for a large coated surface the magnitude at 1 kHz is mostly the liquid (on a flat electrode it gave 0.13 to 0.80, depending on the capacitance per area). The direction agrees with what one thesis reports from the literature, that the charge limit of coatings “increased with pulse width” [source]; that is agreement in direction only.
+) at most 1.163, at a pore time 1.58 times the pulse. The 1 kHz readings depend on the pulse: the capacitance from the imaginary part at 1 kHz ran from 0.45 to 4.86 times, and the circuits lesson’s reading of the 1 kHz magnitude as a capacitance from 0.13 to 3.12 times, because for a large coated surface the magnitude at 1 kHz is mostly the liquid (on a flat electrode it gave 0.13 to 0.80, depending on the capacitance per area). The direction agrees with what one thesis reports from the literature, that the charge limit of coatings “increased with pulse width” [source: Niederhoffer 2024, thesis]; that is agreement in direction only.
 
 The measured rule has a catch of its own in this model. Reading the polarisation 10 µs after the current stops gives the charge time to flow from the mouth deeper into the pores, so the mouth has already relaxed when it is read. The drawing gives that rule’s charge over the truth against the delay over the pore time, for three pulse widths.
 
@@ -1411,7 +1086,7 @@ Each reading ÷ the true limit: storage rule 2.53; capacitance from the spectrum
 
 13. Published limits, and their conditions
 
-Staying inside the water window was the first criterion for stimulation. A series of studies in cats then reported tissue damage with charge-balanced pulses that respected it, and Shannon (1992) drew a line between damaging and non-damaging settings, as a 2024 paper describes it [source]:
+Staying inside the water window was the first criterion for stimulation. A series of studies in cats then reported tissue damage with charge-balanced pulses that respected it, and Shannon (1992) drew a line between damaging and non-damaging settings, as a 2024 paper describes it [source: Niederhoffer et al. 2024]:
 
 log
 10
@@ -1443,7 +1118,7 @@ geo
 Sh
 	​
 
- = 1.75 “for platinum” this line divides the plot; a 2024 thesis calls 1.75 “commonly considered” and says Shannon suggested a band from 1.5 to 1.8 [source]. The drawing puts the lines on log–log axes with the seven settings of the paper’s Table 1: a 5 mm platinum disc, 100 µs pulses. As a check of our reading of the table, its 33.2 mA row gives Q = 33.2 mA × 100 µs = 3.32 µC and D
+ = 1.75 “for platinum” this line divides the plot; a 2024 thesis calls 1.75 “commonly considered” and says Shannon suggested a band from 1.5 to 1.8 [source: Niederhoffer et al. 2024; Niederhoffer 2024, thesis]. A 2016 review gives the constant as “typically chosen between 1.5 and 2.0”, a lower value being the more cautious, and draws its own figure for flat macroelectrodes at 1.85 [source: Cogan et al. 2016]. The drawing puts the lines on log–log axes with the seven settings of the paper’s Table 1: a 5 mm platinum disc, 100 µs pulses. As a check of our reading of the table, its 33.2 mA row gives Q = 33.2 mA × 100 µs = 3.32 µC and D
 ph
 	​
 
@@ -1464,7 +1139,11 @@ Q = 1.750, the table’s 1.75, and the area comes out at 0.196 cm², the disc’
 Shannon lines: 1.5 and 1.8 dashed, 1.75 solid
 one 2024 study’s seven settings
 
-The conditions travel with the line, and the sources list them. It was drawn from histology (shrunken neurons beside the electrode) in cat cortex, with platinum macroelectrodes of about 1 mm and larger, using the geometric area; it does not include frequency or duty cycle; microelectrodes “do not follow” its co-dependence of charge and density, in the words of a 2016 review’s abstract, and a separate limit of 4 nC per phase was proposed for them [source]. Charge limits measured in vitro were 1.1 to 24 times higher than in vivo in the studies one thesis lists [source]. We give no limit of our own and draw no conclusion about any electrode’s safety; whether a pulse excites anything at all belongs to Electrical Neural Stimulation: Recruitment, Charge and Model Limits (planned).
+The conditions travel with the line, and the drawing shows the first of them: the kind of electrode the data came from. The review of Cogan and colleagues traces the line to the cat studies of McCreery and colleagues (1990): platinum discs of 0.02 to 0.5 cm², 1.6 to 8 mm across [ours, from the areas], lying on the pia, the surface of the cortex, driven at 50 pulses per second with charge-balanced pulses of 0.4 ms per phase, anodic phase first [source: Cogan et al. 2016]. The microelectrode on the right is a different object: its tip is tens of micrometres across and sits inside the grey matter, among the cells.
+
+Schematic: the disc is drawn to scale against the slab only roughly (cortex is about 2 mm thick); the microelectrode is drawn far thicker than it is. The disc sizes are 0.02 to 0.5 cm², converted to diameters.
+
+The other conditions, as the sources list them. The line was drawn from histology (shrunken neurons beside the electrode), using the geometric area; it does not include frequency or duty cycle; and “microelectrodes in particular do not follow” its co-dependence of charge and density [source: Cogan et al. 2016]. A separate limit of about 4 nC per phase was proposed for microelectrodes, and the same review warns that this line should not be given “too much significance”: it depends on frequency and duty cycle [source: Cogan et al. 2016]. Charge limits measured in vitro were 1.1 to 24 times higher than in vivo in the studies one thesis lists [source: Niederhoffer 2024, thesis]. We give no limit of our own and draw no conclusion about any electrode’s safety; whether a pulse excites anything at all belongs to Electrical Neural Stimulation: Recruitment, Charge and Model Limits (planned).
 
 Run it yourself
 
@@ -1549,71 +1228,15 @@ dc
  as at least the magnitude at the lowest frequency unless the low end is visibly flat; fits with an interval and then with the larger model, and believes neither interval about a part the model lacks; keeps recording in the straight part; for stimulation, reads polarisation with the access voltage removed, reads capacitance at the pulse’s own time scale, and quotes any charge limit with its window, pulse width, area and preparation.
 
 Ways of answering, where each is enough, and where it misleads [ours, simulation; sources as marked in the text]
-
-way of answering
-the 1 kHz rule
-what it needs
-one magnitude at 1 kHz
-where it is enough
-comparing like electrodes at the same size and coating
-where it misleads, with the number
-read as the DC resistance: 0.0011 to 0.100 of it; read as a capacitance for a pulse: 0.13 to 3.12 of the deliverable charge in the pore model
-way of answering
-the lowest-frequency reading
-what it needs
-a spectrum to its lowest frequency
-where it is enough
-always a lower bound on the DC resistance (a theorem; 3400 of 3400 spectra within the scatter allowance); at 0.01 Hz in E2, 0.97 to 1.01 of it
-where it misleads, with the number
-only a bound when the low end is not flat
-way of answering
-the four-part fit
-what it needs
-the spectrum and a model
-where it is enough
-when the model is right and the band reaches the corner (E1); intervals covered in 1324 of 1400, but only 35 of 40 in the worst cell (line 1 failed)
-where it misleads, with the number
-with a diffusion part missing: 0.50 to 0.82 of the truth, intervals covering in 1 of 840 spectra
-way of answering
-the six-part fit
-what it needs
-the spectrum and a larger model
-where it is enough
-when the band reaches below the diffusion corner
-where it misleads, with the number
-band stopping short: medians 0.51 to 1.03, and 296 of 297 misses with narrow intervals (line 5 failed)
-way of answering
-the storage rule
-what it needs
-a slow sweep
-where it is enough
-a flat electrode, or pores faster than the pulse
-where it misleads, with the number
-porous coating, slow pores: up to 79.8 times the deliverable charge (model); twice it from a pore time 3.08 times the pulse
-way of answering
-capacitance at 4/(π² × pulse width)
-what it needs
-a spectrum near that frequency
-where it is enough
-the pore model at every pulse (at most 1.163 times)
-where it misleads, with the number
-untested on real coatings; partly true by construction
-way of answering
-the measured rule (10 µs after)
-what it needs
-a pulse test
-where it is enough
-flat electrodes; pores much faster than the delay, or pulses much longer than it
-where it misleads, with the number
-up to 1.93 times the limit in the pore model, at a 20 µs pulse
-way of answering
-put it in and look
-what it needs
-the electrode made and in place
-where it is enough
-always right about that electrode, afterwards
-where it misleads, with the number
-does not say which part to change
+way of answering	what it needs	where it is enough	where it misleads, with the number
+the 1 kHz rule	one magnitude at 1 kHz	comparing like electrodes at the same size and coating	read as the DC resistance: 0.0011 to 0.100 of it; read as a capacitance for a pulse: 0.13 to 3.12 of the deliverable charge in the pore model
+the lowest-frequency reading	a spectrum to its lowest frequency	always a lower bound on the DC resistance (a theorem; 3400 of 3400 spectra within the scatter allowance); at 0.01 Hz in E2, 0.97 to 1.01 of it	only a bound when the low end is not flat
+the four-part fit	the spectrum and a model	when the model is right and the band reaches the corner (E1); intervals covered in 1324 of 1400, but only 35 of 40 in the worst cell (line 1 failed)	with a diffusion part missing: 0.50 to 0.82 of the truth, intervals covering in 1 of 840 spectra
+the six-part fit	the spectrum and a larger model	when the band reaches below the diffusion corner	band stopping short: medians 0.51 to 1.03, and 296 of 297 misses with narrow intervals (line 5 failed)
+the storage rule	a slow sweep	a flat electrode, or pores faster than the pulse	porous coating, slow pores: up to 79.8 times the deliverable charge (model); twice it from a pore time 3.08 times the pulse
+capacitance at 4/(π² × pulse width)	a spectrum near that frequency	the pore model at every pulse (at most 1.163 times)	untested on real coatings; partly true by construction
+the measured rule (10 µs after)	a pulse test	flat electrodes; pores much faster than the delay, or pulses much longer than it	up to 1.93 times the limit in the pore model, at a 20 µs pulse
+put it in and look	the electrode made and in place	always right about that electrode, afterwards	does not say which part to change
 Practice
 
 The first two need a calculator; three and six need the programs. None of the answers is on the page.
@@ -1942,17 +1565,17 @@ Pulse width: longer pulses reach deeper into a porous coating, so a long-pulse n
 
 Further learning
 T. Niederhoffer (2024), Electrochemical safety of neural implants, PhD thesis, University College London. Chapter 1 is a readable, referenced tour of the double layer, the Randles circuit, impedance spectra, voltammograms, pulse testing and Shannon’s criterion.
-C. Boehler and colleagues (2020), Tutorial: guidelines for standardized performance tests for electrodes intended for neural interfaces and bioelectronics, Nature Protocols 15, 3557. Not read by us (the publisher’s server did not answer); cited by the thesis above for test settings.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except where a later date is given.
 
 T. Niederhoffer and colleagues (2024), Extending the understanding of Shannon’s safe stimulation limit for platinum electrodes, Journal of Neural Engineering, accepted paper as posted by the university (CC BY 4.0). Read: the water window “typically [−0.6 V to +0.8 V vs Ag|AgCl]”; Shannon’s equation, its square-pulse form, geometric area; 1.75 for platinum; frequency and duty cycle not included; 4 nC per phase for microelectrodes (as cited); Table 1, read on the page image.
 T. Niederhoffer (2024), Electrochemical safety of neural implants: in vitro study of platinum electrodes behaviour near Shannon’s safe stimulation limit, PhD thesis, UCL. Read: the double layer, Butler–Volmer, the Randles model, the disc and hemisphere formulas (as cited from Newman 1966 and Hall 1975), the constant-phase and Warburg elements, impedance amplitudes and range (as cited), polarisation read after the access voltage (as cited), platinum’s reactions, the Ag|AgCl reference, Shannon’s band, the in-vitro and in-vivo gap, the 5 mm disc’s fitted values (25 µF, exponent 0.89, about 60 Ω in phosphate-buffered saline; 18 µF, 0.94, 55 Ω in 0.9 % saline), the 1 mm disc’s plateau, the coating review, the 4.5-fold window effect and the water windows of the table in section 11.
-S. F. Cogan and colleagues (2016), Tissue damage thresholds during therapeutic electrical stimulation, Journal of Neural Engineering 13, 021001. Abstract only.
+S. F. Cogan, K. A. Ludwig, C. G. Welle and P. Takmakov (2016), Tissue damage thresholds during therapeutic electrical stimulation, Journal of Neural Engineering 13, 021001, read in full on PMC on 29 December 2026: Shannon’s equation and its constant “typically chosen between 1.5 and 2.0”, its origin in McCreery and colleagues’ data (platinum discs of 0.02 to 0.5 cm² on the pial surface, 50 pulses per second, 0.4 ms per phase), its Fig. 1 at 1.85, the factors the equation leaves out, microelectrodes not following it, and its caution about the 4 nC per phase line.
 S. F. Cogan (2008), Neural stimulation and recording electrodes, Annual Review of Biomedical Engineering 10, 275; D. R. Merrill, M. Bikson and J. G. R. Jefferys (2005), Electrical stimulation of excitable tissue: design of efficacious and safe protocols, Journal of Neuroscience Methods 141, 171; A. Franks and colleagues (2005), Impedance characterization and modeling of electrodes for biomedical applications, IEEE Transactions on Biomedical Engineering 52, 1295. Abstracts only: the standard treatments of this topic, which we could not read in full.
 Wikipedia, Butler–Volmer equation, Randles circuit and Double layer (surface science): the equation and its limits, the circuit’s parts and the Warburg line, Gouy–Chapman’s failure and Stern’s combination.
 The electrodes of section 10 and their sources: Physical Units and Circuit Foundations for Neural Engineering.
+Not read: C. Boehler and colleagues (2020), Tutorial: guidelines for standardized performance tests for electrodes intended for neural interfaces and bioelectronics, Nature Protocols 15, 3557; the publisher’s server did not answer (29 December 2026). It would have checked the impedance amplitudes and test settings that this page quotes only as the thesis above cites them.
 Readiness and next study
 
 You can now describe the double layer and work out its capacitance per area by hand; write Butler–Volmer and turn it into the leak; compute the spreading resistance of a disc; read a Randles spectrum region by region in Bode and Nyquist form; say what a fit can and cannot tell you about the DC resistance; and say why a stimulation pulse leaves the straight part, what the water window is, and why a porous coating delivers less in a short pulse than it stores.

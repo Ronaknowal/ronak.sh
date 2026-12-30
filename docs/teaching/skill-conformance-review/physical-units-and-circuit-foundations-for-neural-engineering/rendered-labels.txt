@@ -57,15 +57,15 @@ on the capacitor (µV)
 72.0
 time after the step (µs)
 
-The range chart: sizes on one logarithmic axis from a tenth of a microvolt to one volt. one converter count [ours]: 0.305 microvolts; the headstage’s noise [datasheet]: 2.4 microvolts r.m.s.; 1 MΩ over 10 kHz, thermal [ours]: 13.1 microvolts r.m.s.; floor [source: Marblestone 2013]: more than 10 to 20 microvolts, kind not stated; floor [source: Greenhorn 2024]: 20 microvolts, kind not stated; spike close by [source: Marblestone]: 100 to 1000 microvolts peak; the input’s window [datasheet]: plus or minus 5 millivolts; allowed offset [datasheet]: plus or minus 0.4 volts.
+The range chart: sizes on one logarithmic axis from a tenth of a microvolt to one volt. one converter count [ours]: 0.305 microvolts; noise [source: Intan datasheet]: the headstage’s own noise, 2.4 microvolts r.m.s.; 1 MΩ over 10 kHz, thermal [ours]: 13.1 microvolts r.m.s.; floor [source: Marblestone 2013]: more than 10 to 20 microvolts, kind not stated; floor [source: Greenhorn 2024]: 20 microvolts, kind not stated; spike [source: Marblestone 2013]: a spike beside the electrode, 100 to 1000 microvolts peak; window [source: Intan datasheet]: the input’s working window, plus or minus 5 millivolts; offset [source: Intan datasheet]: the standing offset the input allows, plus or minus 0.4 volts.
 one converter count [ours]
-the headstage’s noise [datasheet]
+noise [source: Intan datasheet]
 1 MΩ over 10 kHz, thermal [ours]
 floor [source: Marblestone 2013]
 floor [source: Greenhorn 2024]
-spike close by [source: Marblestone]
-the input’s window [datasheet]
-allowed offset [datasheet]
+spike [source: Marblestone 2013]
+window [source: Intan datasheet]
+offset [source: Intan datasheet]
 0.1 µV
 10 µV
 1 mV
@@ -201,7 +201,7 @@ reference
 recording
 ≈ ΔZ ÷ Z in of it gets through
 
-Averaging, simulated by us. A response of 3 microvolts peak, the same in every trial, lies under a floor of 30 microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of 400 trials the floor has fallen to 1.5 microvolts and the response stands at twice it; in the average of 2500, 0.6 microvolts and five times. Each trace has its own scale bar.
+Averaging, simulated by us. A response of 3 microvolts peak, the same in every trial, lies under a floor of 30 microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of 400 trials the floor has fallen to 1.5 microvolts and the response stands at twice it; in the average of 2500, 0.6 microvolts and five times. Each trace is drawn larger so that its floor fills the same height, and has its own scale bar.
 one trial
 ±30 µV
 the average of 400

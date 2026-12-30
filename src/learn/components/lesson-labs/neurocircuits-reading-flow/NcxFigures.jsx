@@ -577,7 +577,7 @@ export function ScalpFigure() {
         return o;
       }}
     </Canvas>
-    <p className="ncx-caption-note">Schematic, not to scale; the cups are drawn larger than their 6–10 mm. The two cups are metal pressed into conductive paste on the skin; the amplifier’s reference is left out here and drawn in the next drawing, the same wiring as a circuit.</p>
+    <p className="ncx-caption-note">Schematic, not to scale. The two cups are metal pressed into conductive paste on the skin; the amplifier’s reference is left out here and drawn in the next drawing, the same wiring as a circuit.</p>
   </Figure>;
 }
 
@@ -590,24 +590,24 @@ export function AveragingFigure() {
   const gauss = () => Math.max(-3, Math.min(3, Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand())));
   const resp = t => peak * Math.exp(-(((t - 0.45) / 0.08) ** 2));
   return <Figure id="ncx-averaging">
-    <Canvas max={236} height={206} label={`Averaging, simulated by us. A response of ${peak} microvolts peak, the same in every trial, lies under a floor of ${floor} microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of ${repeats['2'].toFixed(0)} trials the floor has fallen to ${(floor / Math.sqrt(repeats['2'])).toFixed(1)} microvolts and the response stands at twice it; in the average of ${repeats['5'].toFixed(0)}, ${(floor / Math.sqrt(repeats['5'])).toFixed(1)} microvolts and five times. Each trace has its own scale bar.`}>
+    <Canvas max={236} height={232} label={`Averaging, simulated by us. A response of ${peak} microvolts peak, the same in every trial, lies under a floor of ${floor} microvolts r.m.s. that differs from trial to trial. In one trial the response cannot be seen. In the average of ${repeats['2'].toFixed(0)} trials the floor has fallen to ${(floor / Math.sqrt(repeats['2'])).toFixed(1)} microvolts and the response stands at twice it; in the average of ${repeats['5'].toFixed(0)}, ${(floor / Math.sqrt(repeats['5'])).toFixed(1)} microvolts and five times. Each trace is drawn larger so that its floor fills the same height, and has its own scale bar.`}>
       {E => {
         const o = [], left = 4, right = E - 58, n = 120;
         rows.forEach(([N, name], i) => {
-          const y0 = 40 + 62 * i, sd = floor / Math.sqrt(N), scale = 16 / (peak + 3 * sd);
+          const y0 = 46 + 70 * i, sd = floor / Math.sqrt(N), scale = 10 / (3 * sd);   // the floor's ±3 r.m.s. fills the same height in every row
           const pts = Array.from({ length: n + 1 }, (_, k) => { const t = k / n; return [left + (right - left) * t, y0 - scale * (resp(t) + sd * gauss())]; });
-          o.push(<T key={`n${i}`} x={left} y={y0 - 26} a="start" c={ink.neutral}>{name}</T>);
+          o.push(<T key={`n${i}`} x={left} y={y0 - 32} a="start" c={ink.neutral}>{name}</T>);
           o.push(<L key={`t${i}`} plain c={i ? ink.adapted : ink.line} sw={1.2} p={pts} />);
           const bar = sd;
           o.push(<L key={`b${i}`} plain c={ink.text} sw={2.6} p={[[E - 50, y0 + 2 + scale * bar], [E - 50, y0 + 2 - scale * bar]]} />);
           o.push(<T key={`bl${i}`} x={E - 46} y={y0 + 6} a="start" c={ink.text}>{`±${bar >= 10 ? bar.toFixed(0) : bar.toFixed(1)} µV`}</T>);
         });
-        o.push(<L key="mk" plain c={ink.shared} sw={1.2} p={[[left + 0.45 * (right - left), 200], [left + 0.45 * (right - left), 186]]} />);
-        o.push(<T key="mkl" x={left + 0.45 * (right - left) + 4} y={200} a="start" c={ink.shared}>the response</T>);
+        o.push(<L key="mk" plain c={ink.shared} sw={1.2} p={[[left + 0.45 * (right - left), 226], [left + 0.45 * (right - left), 212]]} />);
+        o.push(<T key="mkl" x={left + 0.45 * (right - left) + 4} y={226} a="start" c={ink.shared}>the response</T>);
         return o;
       }}
     </Canvas>
-    <p className="ncx-caption-note">A simulation of ours, with a fixed seed: white noise of {floor} µV r.m.s. per trial and a response of {peak} µV peak at the mark below. Each scale bar reaches one r.m.s. of what is left of the floor either side of zero, so the traces are drawn larger as the floor falls: averaging N trials lowers it by √N and leaves the response as it is.</p>
+    <p className="ncx-caption-note">A simulation of ours, with a fixed seed: white noise of {floor} µV r.m.s. per trial and a response of {peak} µV peak at the mark below. Each row is drawn larger so that what is left of the floor fills the same height, and its scale bar reaches one r.m.s. of that floor either side of zero: averaging N trials lowers the floor by √N and leaves the response as it is, so the response grows in the drawing.</p>
   </Figure>;
 }
 

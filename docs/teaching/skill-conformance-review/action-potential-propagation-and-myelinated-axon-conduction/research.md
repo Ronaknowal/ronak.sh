@@ -430,3 +430,34 @@ The nine blocking defects and nine minors of review.md "## Closure (round 1)" ar
 13 steps of √2), with the steepest slope at the first interval in all 25 conducting fibres. hhlib.py is now the
 published firing/hhlib.py; reruns gave identical results. The fibre values (15.6 nm, 0.9 µF/cm², 1.0 mS/cm², 70 Ω·cm,
 ×25) are said on the page to match Arancibia-Cárcamo et al.'s Table 1 as extracted text, not checked on a page image.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named on the page | Views it needs | Drawn now | Added in this pass |
+| --- | --- | --- | --- |
+| The opening analogy (a stadium wave) | analogy | StadiumFigure | none |
+| A passive pulse on an axon | data | PassiveFigure | — |
+| One slice of axon as a circuit (Ra, Cm, channels) | circuit | CompartmentFigure | none |
+| A spike travelling on a bare axon; the local current loop | process; flow | TravelFigure | none |
+| How a speed is measured in the program | setup | MeasureFigure | none |
+| Thin against thick bare axon | comparison | ThicknessFigure | none |
+| Temperature and the gates | process; data | HeatFigure, TemperatureFigure | none |
+| Wrapped axon: node, internode, paranode loops, sheath, spacing, Dₐ and D, and the wrapping cell itself | thing; cut-away (longitudinal section) | AnatomyFigure (the section had the turns and loops but no cell body) | **AnatomyFigure changed**: the wrapping cell's outer cytoplasm and nucleus drawn outside the turns of one internode, labelled; caption and aria-label updated (the review's optional item, done because the text says "a wrapping cell coils … its own membrane") |
+| The fibre as the program builds it | circuit | ModelFigure | none |
+| Many nodes firing at once; space-time maps | process; data | StretchFigure, MapsFigure | none |
+| Speed against diameter | data plot | DiameterFigure | — |
+| Node load per millimetre | comparison; scale | LoadsPerMmFigure | none |
+| The mouse: mutant, normal and "spacing alone" spacings | scale; comparison | none: the normal spacing was unknown to the page | **TeasedFigure**: three teased fibres to one scale over 1.5 mm, nodes at 329 µm (mutant, measured), about 455 µm (normal, read by eye from Wu et al. Fig 3) and 1,316 µm (what the ceiling needs); placed after the paragraph that settles the conditional and walked through after it |
+| Speed ratio against the normal spacing | data plot | WuFigure (now with a dash-dot line at the read-by-eye 455 µm, in the key and aria-label) | changed |
+| Safety: channel margin and charge ratio; one thinned internode | definitions; process | SafetyFigure, MarginPlot, ThinFigure, ThinLab | none |
+| **Data plots and mathematics** | | PassiveFigure, TemperatureFigure, DiameterFigure, SpacingFigure, WuFigure, MarginPlot, FibreLab | — |
+
+## Source re-reading used in this pass (29 Dec 2026)
+
+- Wu et al. 2012, Fig 3A/B, PMC3482659: figure looked at and zoomed in Claude in Chrome, 29 Dec 2026. ADDS, read by eye: control internodes about 455 µm at 3 weeks (mutant 328.7 in the text), control speed about 21 m/s (mutant 8.5). This RESOLVES the page's open conditional: 455 µm is far below the 1,316 µm the ceiling needs, so spacing alone cannot explain the halving; by the ceiling the normal nerve could be at most √(455 ÷ 329) = 1.18 times as fast [ours], against about 2.5 measured (21 ÷ 8.5) [ours, from bar readings]. Opening, section 5 subsection (renamed "The mouse: spacing alone is not enough"), WuFigure, Readiness and Further learning changed; no program or result changed.
+- Arancibia-Cárcamo et al. 2017, eLife 6:e23329, Table 1 (PMC5313058): read as an HTML table in Chrome, 29 Dec 2026 (eLife had bot-checked). CONFIRMS 3,000 mS/cm², 0.9 µF/cm² per membrane, myelin conductance 1.0 mS/cm², 70 Ω cm, 37 °C; 15.6 nm is in Methods. The fibre settings are now "[source: Arancibia-Cárcamo and colleagues 2017, Table 1 and Methods; model settings, not measurements]"; the node's 1.0 µF/cm², squid channels and load stay [choice].
+- NEURON 9.0.1 documentation (geometry.rst source): read with WebFetch, 29 Dec 2026. CONFIRMS Ra default 35.4 Ω cm; printed as NEURON's default, our choice to use it. The squid link the search summary mentioned was not read and is not printed.
+- Scurfield & Latimer 2018 (PMC5766232): read in Chrome, 29 Dec 2026. ADDS the halving test of a published model, 40.44 → 31.91 m/s (factor 1.27, inside the ceiling's 1.41), and the "≈6 m/s per µm", "does vary".
+- Brill et al. 1977 (PMC492833): abstract and scanned pp. 771–772, 29 Dec 2026. ADDS for a 10 µm fibre a broad maximum at 1,000–2,000 µm (L/d 100–200) and failure before 10,000 µm.
+- Hodgkin & Huxley 1952 (PMC1392413): scanned pp. 519, 540–544, 29 Dec 2026. CONFIRMS the rates at 6.3 °C and the Q10 of 3 from the primary source; ADDS the sign convention and the authors' caveat that the equations are empirical. "Not read and not used" removed; applying Q10 3 at every temperature stays [choice].
+- Bare source tags: the two bare items of the legend rewritten; the six marks that named a source but did not link it (Wu ×2, Schmidt and Knösche, Koles and Rasminsky, Waxman and Brill, Schauf and Davis) turned into linked marks, and four new marks added (NEURON, Hodgkin and Huxley, Arancibia-Cárcamo, Scurfield and Latimer, Brill); every reference has an id and a link.

@@ -320,3 +320,27 @@ The prose in sections 5 and 6 walks through the new labels correctly.
 - Code blocks scroll sideways at 390 (the known shared follow-up).
 
 My browser profiles are deleted, and no jobs of mine are left waiting.
+
+## Full pass (30 December 2026, author of batch p6)
+
+Under the updated skill. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)" and "Source re-reading used in this pass".
+
+**Drawing added.** LeakFigure (section 7): the same layer 5 pyramidal cell twice, resting-leak arrows along the apical trunk uniform on the left and growing towards the tips on the right, with which model fitted both readings. The nonuniform membrane had been words only. The next paragraph walks through it and says what it shows about a fitted resistivity.
+
+**Drawings changed.** TriplingFigure and ExamFigure: their boxes are now drawn as paths, not rects (no visible change; the page checker counts a rect as a mark on the labels inside it).
+
+**Text changed.**
+- Legend: "[source: …]" names the document at the mark and links to it.
+- Section 7: Stuart & Spruston rewritten from the full text: simultaneous somatic and dendritic recordings in rat layer 5 neurons at 35–37 °C; uniform models fitted to steady attenuation needed 151, 147 and 175 Ω cm, fits to short pulses 71–92 Ω cm with too little steady attenuation; only a membrane leaking more towards the tips fitted both. "The full text could not be served to us" removed.
+- Technical references: ids and links for every entry (Neuronal Dynamics 3.2, Ermentrout's notes, NEURON documentation, Gentet et al.); Stuart & Spruston "read in full"; the Rall note says what Rall's papers would have checked; the unread NEURON forum answer on tripling is named, with the statement that the page's tripling check is ours and rests on no such advice.
+
+**Source corrections.** None; Stuart & Spruston confirm the quoted range with its conditions.
+
+**Bare source tags.** 1 bare tag (the legend) rewritten; the ten named marks are now linked marks.
+
+**Checks.**
+- check_claims.py: 114 checks, 0 failures (check_claims.stdout.txt refreshed); 6 new checks for Stuart & Spruston and the forum note.
+- check_labs.mjs: 129 comparisons, 0 mismatches.
+- check_page.mjs: this folder had no page checker (the first build's checker lived in a scratch folder that no longer exists). A new check_page.mjs was written for this pass with the same tests as the other neuroscience lessons (overflow, labels under 12 px, lines and marks through labels, labels outside a drawing, equations scrolling, wide text, undefined/NaN, both labs swept at their control ends, keyboard). Its first run found 18 opening-state faults: 16 "mark on" labels inside the rect boxes of TriplingFigure and ExamFigure (pre-existing; the old checker did not test rects) and 2 lines through LeakFigure's labels (the basal dendrites). Boxes redrawn as paths, LeakFigure's labels moved down and its axon left out. At 1280/16 after the fix: opening state [], 54 lab states, 0 new faults, keyboard ok, 0 console errors. rendered-page.txt and rendered-labels.txt refreshed from this run.
+- check_page.mjs at 390/32 (shots): opening state [], 54 lab states, 0 new faults, keyboard ok, 0 console errors.
+- Screenshots of every drawing at 390/32 and 1280/16 looked at (scratchpad fullpass/p6/checks/<id>-390 and -1280).

@@ -212,3 +212,29 @@ Evidence: `scratchpad/closure/popdyn/r390`, `r768`, `r1280`.
 
 After the round-2 recheck: the forecast lab's axis top is now at least 15% above the largest compared median
 (rounded up to 0.1; .4 at nudges .03), and answer item 4's inserted sentence starts with a capital.
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+Author's record, not an independent review. Drawing plan in research.md ("Drawing plan (full pass, Dec 2026)").
+
+**Drawings added.** ReachFigure (a macaque reaching to a lit target with an array in motor cortex; six
+condition-averaged trajectories turning the same way from their preparatory states, drawn as a shape, not data);
+SequenceFigure (five invented rate curves peaking in a fixed order in two conditions, and their projection on two
+cosine/sine combinations, which turns).
+**Drawings changed.** TissueFigure: the dark mask over the rear needles (which left a faint rectangle) replaced by
+a clipPath to the slab and the array's base; cells drawn after the array, inset. ChairFigure and FreeWalkedFigure:
+the stick chairs are now real rocking chairs (runners, legs, seat, arms, spindled back) that roll on their runners,
+the carer's hand is the kit's Hand with a forearm on the top rail, and the creak counter is a contact sensor under
+board 23. PipelineFigure: text boxes replaced by a small picture of the data at each step.
+**Text.** Section 2 names the chair's parts and the sensor; section 4 walks through the pipeline pictures; section 5
+now opens with the reaching experiment and Churchland et al.'s finding, and adds Lebedev et al.'s caveat with the
+sequence drawing, closing on "the averages alone cannot say"; the walked chair's hand rests on the top rail.
+**Sources.** ADDS: Churchland et al. 2012 and Lebedev et al. 2019 read (PMC) and cited at their claims; the
+"not read by us" line removed. Sussillo & Barak 2013 stays a "Not read" note. The coordinator's note about
+Kafashan et al. does not apply here: this page does not cite it (the 4651 rad⁻² and 48,000 figures belong to
+Neural Population Coding & Tuning Curves). 13 bare "[source]" tags replaced by named, linked sources.
+**Claim checker.** New checks: no bare tag, every source links to a reference, Churchland and Lebedev carry their
+claims, the Sussillo & Barak note, the new drawings, the sequence weights at 72° steps, the clipPath instead of
+the mask. The rendered page text (evidence/page.txt) refreshed from the final build.
+
+**Completion check (29 December 2026, later the same day).** TissueFigure's clipPath confirmed in zoomed shots at both sizes: no rectangle above the pia, apical shafts drawn over the array. SequenceFigure: the second condition was dashed blue, the colour this page keeps for outside input; it is now dashed grey, and the caption names both conditions. Kafashan et al. is not cited on this page; the coordinator's note about its 2020 preprint and 2021 published version belongs to Neural Population Coding & Tuning Curves. The page text was saved at 1280/16 for check_claims.

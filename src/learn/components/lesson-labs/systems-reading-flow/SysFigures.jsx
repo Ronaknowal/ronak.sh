@@ -4,6 +4,7 @@ import { Synapse, synapsePoint } from '../anatomy/Synapse.jsx';
 import { MembranePatch } from '../anatomy/MembranePatch.jsx';
 import { Microwire } from '../anatomy/Electrodes.jsx';
 import { Neuron } from '../anatomy/Neuron.jsx';
+import { Headstage } from '../anatomy/Chip.jsx';
 import results from '../../../data/systems-results.js';
 
 /* Drawings for Signals and Systems for Neuroengineering.  Every trace is a drawing or a
@@ -65,7 +66,7 @@ const CHAIN = [
 
 /** Small drawings of the four objects of the chain, about 26 by 20 units, top-left at (x, y):
  *  a bouton on a dendrite, a patch of bilayer with an open channel, a microwire's tip beside a
- *  cell body, and the amplifier's symbol. */
+ *  cell body, and the headstage that carries the amplifier. */
 function chainIcon(i, x, y) {
   const k = `ic${i}`;
   if (i === 0) return [<Units key={k}><Synapse at={{ x: x + 13, y: y + 14.5, scale: 0.27 }} post="shaft" vesicles={12} receptors={false} /></Units>];
@@ -77,15 +78,12 @@ function chainIcon(i, x, y) {
     <Neuron at={{ x: x + 8, y: y + 12, scale: 0.3 }} axon={150} length={6} myelin={false} terminals={false} />
     <Microwire at={{ x: x + 19, y: y + 14, rotate: 14 }} length={15} width={2.4} bare={4} />
   </Units>];
-  return [
-    <L key={`${k}a`} plain close c={ink.adapted} sw={1.3} p={[[x + 3, y + 3], [x + 3, y + 17], [x + 17, y + 10]]} />,
-    <L key={`${k}b`} plain c={ink.adapted} sw={1.2} p={[[x + 17, y + 10], [x + 25, y + 10]]} />,
-  ];
+  return [<Units key={k}><Headstage at={{ x: x + 2, y: y + 1, scale: 0.5 }} contacts={6} /></Units>];
 }
 
 export function ChainFigure() {
   return <Figure id="chain">
-    <Canvas label="Four systems in a row, from top to bottom: the synapse, the membrane, the electrode in the tissue and the amplifier with its band, each with a small drawing of the object: a bouton on a dendrite, a patch of lipid bilayer with an open ion channel, a microwire's bare tip beside a cell body, and the amplifier's symbol. Beside each, a sketch of its answer to one brief event, all on the same span of time. A recording is the input passed through all four in turn; in frequency their responses multiply, H = H1 H2 H3 H4." height={4 * 50 + 50}>
+    <Canvas label="Four systems in a row, from top to bottom: the synapse, the membrane, the electrode in the tissue and the amplifier with its band, each with a small drawing of the object: a bouton on a dendrite, a patch of lipid bilayer with an open ion channel, a microwire's bare tip beside a cell body, and the headstage, a small board carrying the amplifier chip, with the electrode's connector on its underside. Beside each, a sketch of its answer to one brief event, all on the same span of time. A recording is the input passed through all four in turn; in frequency their responses multiply, H = H1 H2 H3 H4." height={4 * 50 + 50}>
       {E => {
         const out = [], sx = Math.max(E * 0.58, E - 110), right = E - 6;
         CHAIN.forEach(([name, what, f], i) => {
@@ -343,7 +341,7 @@ export function TireFigure() {
         return out;
       }}
     </Canvas>
-    <p className="sys-caption-note">{`Schematic, drawn with φ = ${phi} [choice] and τP = ${tau} ms [source: Neuronal Dynamics, figure 3.3] for spikes ${gap} ms apart [choice]. The dashed tops are what the synapse has not recovered by the next spike. The terminal is drawn in section, not to scale, with the cleft several times too wide.`}</p>
+    <p className="sys-caption-note">Schematic, drawn with φ = {phi} [choice] and τP = {tau} ms [source: <a href="#ref-gerstner">Neuronal Dynamics, figure 3.3</a>] for spikes {gap} ms apart [choice]. The dashed tops are what the synapse has not recovered by the next spike. The terminal is drawn in section, not to scale, with the cleft several times too wide.</p>
   </Figure>;
 }
 
@@ -419,7 +417,7 @@ export function phaseLead(f, fc) {
 export function PhaseFigure() {
   const { rad, gain, ms } = phaseLead(5, 2);
   return <Figure id="phase">
-    <Canvas max={236} height={178} label={`A slow wave and spikes, simulated by us. The true 5 hertz wave, with a spike at each of its troughs. Below it the same wave after a second-order Butterworth high-pass filter at 2 hertz, run forward once: its troughs come ${ms.toFixed(1)} milliseconds before the spikes, which the filter leaves almost where they were.`}>
+    <Canvas max={236} height={178} label={`A slow wave and spikes, computed by us from the filter's formula. The true 5 hertz wave, with a spike at each of its troughs. Below it the same wave after a second-order Butterworth high-pass filter at 2 hertz, run forward once: its troughs come ${ms.toFixed(1)} milliseconds before the spikes, which the filter leaves almost where they were.`}>
       {E => {
         const o = [], left = 6, right = E - 6, T0 = 400, x = t => left + (right - left) * t / T0, n = 200;
         const wave = (base, amp, shift, c, key) => o.push(<L key={key} plain c={c} sw={1.6} p={Array.from({ length: n + 1 }, (_, i) => { const t = T0 * i / n; return [x(t), base - amp * Math.cos(2 * Math.PI * 5 * t / 1000 + shift)]; })} />);

@@ -30,8 +30,7 @@ interaction "change prior precision and observation noise and inspect latent and
 small predictive-inference example and critique a broad brain-theory claim"; success: "separates the mathematical
 result, model assumption and empirical evidence". Misconceptions: variational free energy is not thermodynamic energy
 consumed by the brain; a general theoretical framework is not a settled complete account of brain function. Sources
-listed: Rao & Ballard 1999 (PubMed 10195184) and PMC2660582 (Friston 2008, Hierarchical models in the brain;
-unavailable, see source log). Review focus: "research primary formulations and serious empirical tests; distinguish
+listed: Rao & Ballard 1999 (PubMed 10195184) and PMC2660582 (given in the catalogue for Friston 2008, Hierarchical models in the brain; corrected in the full pass, 30 Dec 2026: PMC2660582 is Friston & Stephan, Free-energy and the brain, and Hierarchical models in the brain is PMC2570625; see the full-pass source log). Review focus: "research primary formulations and serious empirical tests; distinguish
 framework, implementation and explanatory claims." **Ownership (brief, wave five):** prediction-error networks and the
 free-energy claim with its conditions; separate derivation, model and contested theory. All covered below.
 
@@ -602,7 +601,7 @@ Oliviers et al. 2024 is PLoS Comput Biol 20:e1012532; Friston 2022 is Phys Life 
 comes from pilots/ and is replaced by finals.
 
 **Source log** (not for the page): Europe PMC REST served full text for Bogacz 2017, Walsh 2020, Parras 2017,
-Baltieri & Buckley 2019, Aguilera 2022, Oliviers 2024; it answered 500 for Friston 2005, Friston 2008 (PMC2660582),
+Baltieri & Buckley 2019, Aguilera 2022, Oliviers 2024; it answered 500 for Friston 2005, Friston 2008 (requested as PMC2660582, which is in fact Friston & Stephan's Free-energy and the brain; Hierarchical models in the brain is PMC2570625),
 Bastos 2012, Solomon 2021, Todorovic 2012 (unavailable, not refused: abstracts used, full texts may be retried in
 stage 2). **Sequence for the Bogacz 2017 article, for a ruling:** (1) Europe PMC REST full text requested twice
 through the fetch tool: no answer within 30 s (unavailable, not refused); (2) the publisher's page at
@@ -717,3 +716,25 @@ through small.sh, processor time added after each.
 
 Stage 2 built (PAGE READY handed back). Earlier: DESIGN READY (stage 1); design review round 40 applied. Built on port 7756 with `node
 scripts/build-one-lesson.mjs`.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| The ferry crossing: pier and its horn, breakwater horn, fog, the ferry, lookout, voice pipe, mate, skipper, helmsman, cross-current, the distance χ | thing itself; system in context; map of relations (who holds what) | FerryFigure: rectangles for pier, horns and cabin, a trapezoid hull, the crew as a text list (stand-in shapes) | **FerryFigure redrawn** (PcRigFigures.jsx): pier on piles with a foghorn on a post, a breakwater of rocks with its horn, a ferry with hull, rail, wheelhouse with windows and funnel, the lookout standing at the bow, mate and skipper in the wheelhouse windows, the helmsman at the wheel, the voice pipe along the deck, the cross-current under the hull; every crew member has a label with a leader. The walk-through now places each person on the drawing |
+| Retina: pigment layer, rods and cones, horizontal cell, bipolar cell, ganglion cell and its axon, light from below; centre minus surround | cut-away (section); flow; comparison (bright vs dim surround) | RetinaFigure (redraw F; kit Retina) | checked: the inverted retina is right (light enters through the ganglion layer, outer segments face the pigment layer); horizontal cell spans the receptor terminals; leaders end on the horizontal cell, bipolar and axon. Kept |
+| Coding chain (sender, predictor, pipe, receiver) | flow | ChainCodeFigure | kept |
+| Generative model, settle landscape, circuit of value/error nodes, hierarchy, Kalman step, free energy bars, learning synapses, shrink, net, action loop, sequence designs, mechanisms, claim ladder | maps of relations, processes, data | the corresponding figures and labs | kept; text beside the circuit and the hierarchy now cites Bogacz 2017, Bastos 2012 (full text) and Friston 2008 |
+| Cortical column layers (Bastos's proposal) | map of relations | HierarchyFigure's column | kept |
+
+## Sources re-read by the ladder (full pass, 29–30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| Friston 2008, PLoS Comput Biol 4:e1000211 | PMC2570625 in Claude in Chrome | 29 Dec 2026 | IDENTITY CORRECTED: the records' PMC2660582 is Friston & Stephan, "Free-energy and the brain"; Hierarchical models is PMC2570625. Read: state units and error units in each level, precision weighting; Fig. 8's laminar assignment called speculative. Now cited in section 6; Further learning links PMC2570625 and no longer says "not read". "Free-energy and the brain" is not cited on the page. |
+| Bogacz 2017, J Math Psychol 76:198 | PMC5341759 in Claude in Chrome (running text; equations are images, not checked) | 29 Dec 2026 | Re-read by the ladder after the round-40 drop: CONFIRMS the dropped constant ("we denote it by a constant"), "oscillatory tendencies" of E/I networks, Friston's (2005) variance minimum of 1. Restored at section 4 (circuit), section 7 (constant) and section 8 (the floor arm). The exact form of its Eq. 20 is not asserted. |
+| Bastos et al. 2012, Neuron 76:695 | PMC3777738 in Claude in Chrome | 29 Dec 2026 | CONFIRMS; ADDS gamma (superficial, forward) vs alpha/beta (deep, feedback); one sentence in section 6 with a link to the oscillations lesson; "abstract only" removed. |
+| Todorovic & de Lange 2012 | PMC6621367 in Claude in Chrome | 29 Dec 2026 | CONFIRMS 40–60 and 100–200 ms; ADDS 20 of 24 analysed, 20 ms pure tones (table row). |
+| Solomon et al. 2021 | PMC8599921 in Claude in Chrome | 29 Dec 2026 | ADDS the condition: violation responses in people only when instructed to find violations (section 11). |
+| Friston 2005 | PMC1569488 in Claude in Chrome | 29 Dec 2026 | CONFIRMS the abstract claim; entry updated. |
+All 21 tags of the form "[source: abstract]" (the source not named at the mark) now name and link their source; the table caption's "[source: abstracts]" was reworded (its rows name their studies); every reference has an id and a link (doi.org handles and crossref titles checked on 30 Dec).

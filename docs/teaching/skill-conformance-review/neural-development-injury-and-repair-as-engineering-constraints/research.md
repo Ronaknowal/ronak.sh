@@ -572,3 +572,27 @@ error of 0.10 lifts the count to .789–.825.
 **The score split** (default, cut share under 0.8 / 0.8 or more): day 30 .663 / .758, day 60
 .583 / .918, day 120 .509 / .943, day 240 .500 / .948. Below 0.8 the score says nothing by day
 120: take-over refills the muscle.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named on the page | Views it needs | Drawn now | Added in this pass |
+| --- | --- | --- | --- |
+| Three routes back: cord with motor neurons, nerve, cut, muscle; regrowth, take-over, compensation | thing; context; comparison | RoutesFigure, RoutesLab | none |
+| Pruning at the neuromuscular junction: several axons on one fibre, then one | process; timeline | PruneFigure | none |
+| Pruning in the human cortex: dendritic spines in childhood against adulthood (Petanjek et al.) | comparison | none (the claim was dropped while the source was unread) | **SpinesFigure**: the same stretch of a pyramidal neuron's dendrite in childhood and in an adult, spines at about 2.5 times the density; placed after the new Petanjek paragraph and walked through after it |
+| The injury calendar | timeline (data) | CalendarFigure | none |
+| The race: growth cone, far stump, muscle clock | process; context | RaceFigure, RaceLab | none |
+| Prolonged denervation (Fu & Gordon) | comparison | CountFigure shows take-over by survivors; no new drawing | none: the text gives the numbers; the closing window is already drawn in RaceFigure |
+| Regrown fibre: short internodes (Wu; Ikeda & Oka) | thing; comparison | NervesFigure (top) shows the regrowing axon; the short-internode comparison is drawn in Action Potential Propagation's TeasedFigure, the lesson linked here | none |
+| PNS against CNS repair: cleared tube against retraction bulb, debris and scar | comparison | NervesFigure | none |
+| Latency reading with hook electrodes | setup | LatencyFigure | none |
+| One muscle before and after take-over | thing (cross-section); comparison | CountFigure | **changed** (the review's optional item): the fibres were a row of separate discs inside an oval; they are now packed, rounded polygons in a strip of fascicle with its perimysium drawn as a double line, branches reaching into the fibres; caption and aria-label updated |
+| Readings over time; accuracies | data plots and labs | ReadingsLab and the plots | — |
+
+## Source re-reading used in this pass (29 Dec 2026)
+
+- Petanjek et al. 2011, PNAS 108:13281, PMC3156171: read in full in Claude in Chrome on PMC, 29 Dec 2026 (pnas.org 403). ADDS childhood spine density 2–3× adult in human dorsolateral prefrontal cortex (layers IIIc and V pyramidal neurons, rapid Golgi, newborn to 91 years), falling from puberty with elimination through the third decade. Restored in section 2 with SpinesFigure.
+- Fu & Gordon 1995, J Neurosci 15:3886, PMC6578254: abstract read in Chrome (29 Dec 2026); species checked on 30 Dec 2026 in the Europe PMC record's index terms ("Rats, Sprague-Dawley"; the abstract itself does not name it). ADDS: beyond 6 months of denervation 15 ± 4 motor units against 137 ± 21 after immediate suture (mean ± SE); each regenerated axon 3–5× more fibres; < 50 % of fibres reinnervated; fibre area 1,171 ± 84 against 2,700 ± 47 µm²; cause attributed to decay of intramuscular nerve sheaths. Printed in section 4 with "rats according to the index terms".
+- Ikeda & Oka 2012, Brain Behav 2:382, PMC3432961: read in Chrome, 29 Dec 2026 (Table 1 image not read). ADDS regenerated internodes mostly 100–400 µm, hardly growing with diameter; motor conduction speed below control's 74.2 m/s at 50–200 days, rising with fibre diameter. Replaces "not settled by what we could read", with the caveat that the paper does not separate diameter from internode length.
+- Devor & Govrin-Lippmann 1979: still BLOCKED (ScienceDirect "Are you a robot?" check, 29 Dec 2026). Named in Technical references with what it would have checked (arrival speed and maturation of new fibres, the toy's ψ0 and τ_mat, which stay [choice]). Kocsis & Waxman 1983 (nature.com 503) kept as named and unread.
+- Bare source tags: 4 replaced (legend, the take-over limit's "[source]", "[source, as quoted by Wu …]", the closing table's "[source]"); the 13 named marks turned into linked marks; every reference has an id and a link (Gordon et al. 2011's PMC number corrected while checking: PMC6622714).

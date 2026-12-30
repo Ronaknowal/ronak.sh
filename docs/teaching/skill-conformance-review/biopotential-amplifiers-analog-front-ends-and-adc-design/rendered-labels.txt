@@ -9,7 +9,19 @@ subtracts the bowl first
 auto-zero creeps back
 a breeze: the last digit dances
 
-The recording chain from top to bottom: electrode in tissue, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter. Each stage is labelled with what it does and the sizes it handles.
+Where the recording chain sits, at three zoom levels, schematic. Top: a rat seen from the side with a chronic implant: electrodes in its brain under a cement cap, a connector on the cap, a small headstage board plugged into it, and a thin cable rising from the headstage to the computer. Middle: the headstage enlarged: a small circuit board with the electrode connector on its lower edge, the amplifier chip in the middle and the cable connector on its right edge. Bottom: inside the chip: a column of amplifiers, one per electrode, of which four are drawn; a multiplexer, a switch that connects them one after another to a single converter; and the converter, which sends out one number per sample down the cable.
+cable to the computer
+headstage
+electrodes under the cap
+amplifier chip
+to the cable
+electrode connector
+32 amplifiers
+multiplexer
+converter
+numbers out
+
+The recording chain from top to bottom, each stage drawn as its symbol: electrode in tissue, drawn as an insulated wire whose bare tip sits beside a neuron, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter, drawn as the converter symbol, a box split by a diagonal. Each stage is labelled with what it does and the sizes it handles.
 electrode in tissue
 spikes in µV, offset ≤ 100 mV
 +
@@ -26,7 +38,6 @@ multiplexer: 32 in turn
 one slot 0.952 µs
 hold capacitor
 settles to the new channel
-B
 converter: B bits, a span
 16 bits: 0.195 µV at input
 
@@ -124,7 +135,7 @@ The gain window on a log gain axis from 1 to 10,000, at a floor of 10 µV r.m.s.
 10k
 gain (V/V)
 
-Top: the coupling amplifier, an input capacitor into an amplifier with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of 6.4 mV at its blind time.
+Top: the coupling amplifier, an input capacitor into the inverting input of an amplifier whose other input goes to the reference, with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. The feedback element is drawn as a pseudo-resistor, two diode-connected transistors back to back. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of 6.4 mV at its blind time.
 in
 Cin
 out

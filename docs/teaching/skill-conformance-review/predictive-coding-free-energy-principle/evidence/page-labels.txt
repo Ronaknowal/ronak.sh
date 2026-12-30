@@ -1,25 +1,27 @@
-The ferry crossing in fog, schematic. On the left the pier with its foghorn; sound arcs spread to the right through bands of fog. A second horn stands on the breakwater above it. The ferry is on the right; an arrow from the pier to the ferry's bow is the distance chi, 400 metres in this picture. At the bow the lookout hears the horn's loudness y. On board, the mate keeps the belief chi hat, the skipper holds the plan chi p with its spread, and the helmsman steers with a helm action against a cross-current drawn as arrows under the ferry. A dashed voice pipe runs from the lookout to the mate.
+The ferry crossing in fog, schematic. On the left a pier standing on piles in the water, with a foghorn on a post whose sound spreads to the right through bands of fog; above it, a breakwater of rocks with a second horn. On the right a small ferry, its bow towards the pier: a hull, a wheelhouse with windows and a funnel. At the bow stands the lookout, who hears the horn's loudness y. In the wheelhouse the mate keeps the belief chi hat and the skipper holds the plan chi p with its spread; at the wheel behind them the helmsman steers with a helm action against a cross-current. A dashed voice pipe runs from the lookout to the wheelhouse. An arrow from the pier to the bow is the distance chi, 400 metres in this picture.
 breakwater horn
 pier
 pier horn
 fog
-lookout hears y
+lookout
+mate
+skipper
+helmsman
 voice pipe
-χ = distance
-(here 400 m)
+χ = distance, pier to bow (here 400 m)
 cross-current
-mate: belief χ^​
-skipper: plan χₚ ± σχ
-helmsman: ahelm
+lookout: hears the reading y
+mate: the belief χ^​
+skipper: the plan χp ± σχ
+helmsman: the helm action ahelm
 
-Schematic of a centre-surround interneuron. A row of seven light receptors at the top; the middle one is the centre. The six neighbours feed a node that takes their weighted mean: the prediction of the centre, in amber. A subtraction node takes centre minus prediction and sends only that difference on, in blue. Below, two weight profiles drawn as bars: in bright light the surround is strong and narrow; in dim light it is weak and wide, as Srinivasan, Laughlin and Dubs predicted. Schematic, not to scale.
+Schematic of a retina cut across, with a centre and a surround. Seven cone receptors stand in a row at the top, among rods, under the dark pigment layer; light comes from below, through the other cells, to reach them. The middle cone, in white, is the centre. A horizontal cell, in amber, spreads under all seven cones and touches each one: it takes their weighted mean, the prediction of the centre. A bipolar cell under the centre cone, in blue, carries centre minus prediction to a ganglion cell, also blue, whose axon sends only that difference on. Below, two weight profiles drawn as bars: in bright light the surround is strong and narrow; in dim light it is weak and wide, as Srinivasan, Laughlin and Dubs predicted. Schematic, not to scale.
 light on seven receptors
+light
 weighted mean
 = prediction
-−
-centre −
-prediction
 sent on
+centre − prediction
 bright: strong, narrow surround
 dim: weak, wide surround
 
@@ -47,6 +49,8 @@ ypred = khorn / χ²
 + gusts
 noise variance σ²y
 reading y
+generates ↓
+inference ↑
 
 One crossing on a grid. The plan, a bell centred at 400 m; the reading 16/9 horn units, whose likelihood as a function of distance is lopsided because loudness falls with the square of distance; their product, the posterior, peaks at 3.15 hundred metres (the mode) and has its mean at 3.41.
 1

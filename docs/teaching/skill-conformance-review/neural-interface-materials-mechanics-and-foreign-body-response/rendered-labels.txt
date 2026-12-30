@@ -1,15 +1,27 @@
-A probe drawn from its connector above the skull down to its recording sites. Five places it can fail, from top to bottom: connector, above the skull (mechanical: 83% of the acute mechanical failures); tissue grows under the array (biological: 14.5% of arrays (meninges)); insulation cracks or peels (material: read from slowly falling impedance); tissue wraps the shank (biological: encapsulation); site corrodes, roughens (material). Shares are from Barrese and colleagues, 78 Utah-type silicon arrays in 27 rhesus macaques.
+A Utah-type array drawn in a cut through the scalp, skull, dura, arachnoid and cortex: its connector, a pedestal screwed to the skull, comes out through the scalp; a bundle of fine wires runs under the scalp and through the skull to the array of needles on the cortex; one needle is drawn again, enlarged. Five places it can fail, numbered from top to bottom: 1, connector, above the skull (mechanical: 83% of the acute mechanical failures); 2, tissue grows under the array (biological: 14.5% of arrays (meninges)); 3, insulation cracks or peels (material: read from slowly falling impedance); 4, tissue wraps the shank (biological: encapsulation); 5, site corrodes, roughens (material). Shares are from Barrese and colleagues, 78 Utah-type silicon arrays in 27 rhesus macaques.
+one needle,
+enlarged
+1
+2
+3
+4
+5
+1
 connector, above the skull
 mechanical: 83% of the acute
 mechanical failures
+2
 tissue grows under the array
 biological: 14.5% of arrays
 (meninges)
+3
 insulation cracks or peels
 material: read from slowly
 falling impedance
+4
 tissue wraps the shank
 biological: encapsulation
+5
 site corrodes, roughens
 material
 
@@ -49,13 +61,14 @@ thiol-ene
 thiol-ene
 stiffest at the top of each column
 
-Schematic cross-section, not to scale. A skull band at the top with the dura under it and cortex below. On the left a shank in amber is fixed to the skull and reaches down into the cortex; on the right a shorter shank floats in the cortex with no link to the skull. Blue arrows show the cortex moving sideways against the skull, 2 to 25 micrometres with breathing and 1 to 3 with the heartbeat, as reported by Weltman and colleagues. Salmon marks beside the fixed shank just under the dura show where tissue and shank slide against each other most; the floating shank is drawn again, dashed, a little to the side: it moves with the cortex.
-skull
-dura under it
-cortex
+Schematic cross-section, not to scale, through the scalp, the skull, the dura and the cortex with its folds. On the left a shank in amber is fixed to the skull: its base is held in a cap of dental cement on the bone and it passes through a hole in the skull and the dura down into the cortex; on the right a shorter shank floats in the cortex with no link to the skull. Blue arrows show the cortex moving sideways against the skull, 2 to 25 micrometres with breathing and 1 to 3 with the heartbeat, as reported by Weltman and colleagues. Salmon marks beside the fixed shank just under the dura show where tissue and shank slide against each other most; the floating shank is drawn again, dashed, a little to the side: it moves with the cortex.
 tethered
+scalp
+skull
+dura
 most slip
 untethered
+cortex
 cortex moves sideways:
 2–25 µm (breath), 1–3 µm (heart),
 as reported by Weltman et al.
@@ -73,6 +86,22 @@ half way
 tip
 slip ÷ δb
 position along the shank
+
+The stiffness of the tissue against an implanted microelectrode over eight weeks, as one study in rodent cortex estimated it: elastic modulus 4.1 to 7.8 kilopascals at day 1, 24 to 44.9 kilopascals at 4 weeks, 6.8 to 33.3 kilopascals at 6–8 weeks. For comparison, slices of brain tissue measured by indentation: about 1.389 kilopascals in grey matter and 1.895 in white matter.
+1
+10
+100
+0
+14
+28
+42
+56
+days after implanting
+up: elastic modulus, kPa (log scale)
+brain slices, grey matter
+4.1–7.8
+24–44.9
+6.8–33.3
 
 Slip along a polyimide shank, 15 × 100 µm, 2 mm long, tethered to the skull, as a share of the brain's movement, for the two reported brain moduli. about 1 kPa: bending length 0.728 mm, mean slip .354; 0.1 MPa: bending length 0.23 mm, mean slip .115.
 −0.25
@@ -113,6 +142,17 @@ Buckling load against tip stiffness, both on logarithmic scales, for shanks 2 mm
 tip stiffness (N/m) →
 ↑ buckling load (mN), shank 2 mm
 
+Inserting a soft probe on a stiff shuttle, in three steps. One: a thin flexible polymer probe is bonded along a stiff needle, the shuttle, above the cortex. Two: shuttle and probe are pushed in together; the shuttle carries the load the soft probe could not. Three: the bond is released and the shuttle is pulled back out, leaving the probe in the tissue, in the track the shuttle made. Below, the two cross-sections drawn at one scale: the probe alone, and the probe on its shuttle, seventy times the area in the review's example.
+cortex
+1. bond
+2. push in
+3. pull out
+shuttle
+probe
+probe
+on its shuttle:
+70 × the area
+
 Two study designs drawn as trees. Thelin and colleagues: 24 rats; each rat carries one tethered and one untethered implant; each implant gives many sections and two distance bands, and the analysis has 256 degrees of freedom. Sohal and colleagues: 4 rabbits; 4 or 5 flexible probes and 4 microwires in all; each gives radial intensity profiles. In both, the independent unit is the animal.
 Thelin 2011
 24 rats
@@ -133,7 +173,7 @@ radial
 intensity
 profiles
 
-The electrode as a circuit, read from the wire at the top to the tissue at the bottom. In series: the spreading resistance R s, then encapsulation in blue, a resistance R en followed by R cell in parallel with C cell. Then three paths side by side to the tissue: the recording site in amber (a constant-phase element side by side with R ct, that is in parallel, both scaled by the roughening r g), a crack in salmon (R sp in series with a constant-phase element scaled by the crack area S cr), and the intact insulation, a capacitance C ins.
+The electrode as a circuit, drawn with circuit symbols and read from the wire at the top to the tissue at the bottom. In series: the spreading resistance R s, then encapsulation in blue, a resistance R en followed by R cell in parallel with the capacitor C cell. Then three paths side by side to the tissue: the recording site in amber (a constant-phase element side by side with R ct, that is in parallel, both scaled by the roughening r g), a crack in salmon (R sp in series with a constant-phase element scaled by the crack area S cr), and the intact insulation, a capacitor C ins.
 wire
 Rs
 Ren

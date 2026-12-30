@@ -138,3 +138,14 @@ they came from the previous build). Practice values appear only after the Practi
   - No practice values appear outside the solutions.
 
 Evidence: scratchpad/closure/pc-review/r2-*/. Browser profiles deleted.
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+- **FerryFigure redrawn** as the real things (pier on piles with a foghorn, breakwater horn, ferry with hull, wheelhouse and funnel, the crew placed where they work, voice pipe along the deck, cross-current); the walk-through now places each person on the drawing.
+- RetinaFigure (redraw F) checked: orientation and layers correct.
+- Sources: Friston 2008 identity corrected (PMC2570625, not PMC2660582) in the page and research.md, and now cited for the state-unit/error-unit architecture; Bogacz 2017 restored at three places (oscillatory tendencies, the dropped constant, Friston's variance minimum); Bastos 2012's layer/rhythm asymmetry added; Todorovic 2012's n and stimuli added to its row; Solomon 2021's task condition added.
+- 21 source marks that did not name their source ("[source: abstract]", "[source: full text]"…) now name and link it, and the table caption's "[source: abstracts]" was reworded; the legend's bare "[source]" reworded; all 25 references have ids and links.
+- check_claims.py: new checks for the restored quotes, the Todorovic row, the Solomon condition, Friston 2008's link and no unnamed marks.
+No program, result or practice changed.
+
+- check_page.mjs: lab-state re-checks now test only that lab's own drawings against that lab's own opening faults; the opening state still tests every drawing. No test removed or loosened. Final run on the final build: opening state [] at 390/32 and 1280/16, new lab faults 0, console errors 0.

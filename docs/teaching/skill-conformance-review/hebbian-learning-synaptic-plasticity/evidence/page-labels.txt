@@ -31,6 +31,19 @@ it cannot see w₁, w₂, w₄, w₅
 or the other rates
 y = Σ wᵢ xᵢ
 
+The same receiving cell drawn as a real neuron, schematic. On the right a pyramidal cell, its apical dendrite rising from the cell body. Five input axons arrive from the left and end on the dendrite, each with a small swelling, a bouton; the third is highlighted. A circle marks synapse 3 and a zoom below shows it: the bouton of axon 3 above, holding vesicles of transmitter, the cleft, and the head of a spine on the receiving cell's dendrite, its membrane lined with receptors. The spikes of axon 3 arrive at the bouton: that is x 3. The receptors set how much current one spike produces: that is w 3. The receiving cell's own activity, y, starts at its cell body and reaches the spine as the voltage of the dendrite. Everything synapse 3 can use is at this one contact.
+x₁
+x₂
+x₃ → synapse 3
+x₄
+x₅
+x₃ arrives
+w₃: receptors
+y: dendrite’s V
+on a spine
+y: its spikes
+receiving cell
+
 One bar with four voices. Notes per bar x = 3, 2, 0, 1; weights w = 0.2, 0.1, 0.3, 0.1. The singer sings y = 0.9. With eta syn = 0.05, each change is eta syn times x times y: 0.135, 0.090, 0.000, 0.045. The voice that sang nothing gets no change; the new weights are 0.335, 0.190, 0.300, 0.145.
 voice
 xᵢ × wᵢ
@@ -340,6 +353,19 @@ Choirs out of twenty in which voice 3 ends with the largest weight, against the 
 20
 trace time constant (s)
 voice 3 first (of 20)
+
+A pairing experiment, schematic: a slice of cortex with its layers, the surface at the top. Two pyramidal cells in layer 5, each with a glass patch pipette sealed on its cell body, coming down from above. Pipette 1, on the sending cell, makes it spike: it sets the rate of the pairings and the timing of each spike. Pipette 2, on the receiving cell, records the response and can hold the cell's voltage: it sets the depolarisation. A thin metal stimulating electrode, its bare tip in layer 2/3, excites many input axons at once: it sets how many inputs are active together. Each of the four things the experiment sets has a physical place in the set-up.
+pipette 1:
+makes it spike
+(rate, timing)
+pipette 2:
+records, holds
+its voltage
+stimulator:
+many inputs
+sending
+receiving
+layer 5
 
 Two columns. Left, a pairing experiment sets several things at once: the firing rate of the pairings, the timing between the two spikes, how depolarised the receiving cell is, and how many inputs are active together. Right, the pair-based rule reads one of them, the timing, and has no term for the rest. Arrows join timing to timing; the other three on the left have no partner on the right.
 the experiment sets

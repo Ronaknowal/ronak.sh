@@ -274,8 +274,47 @@ check("Woods: 131.2 and 120, both from the paper", "detection: 131.2, detectionC
 check("Avraham's ratios carry their intervals", "ratio1Lo: 0.88, ratio1Hi: 1.00" in sources and "ratio2Lo: 0.74, ratio2Hi: 0.96" in sources
       and "S.avraham.ratio1Lo" in page)
 check("the rabbit's figure is not carried into a person", "The rabbit’s 60 ms is a rabbit’s" in page)
-check("the thin biology of the acting end is said in section 4 and in the limits",
-      "one abstract, from anaesthetised cats" in page and "one abstract from anaesthetised cats: no figure from a person" in page)
+check("the acting end's sources are said in section 4 and in the limits (three papers since the full pass)",
+      "The muscle’s side of this section rests on three papers" in page and "The muscle’s biology here is three papers" in page
+      and "one abstract, from anaesthetised cats" not in page)
+
+# ------------------------------------------------------------ sources read on 29 December 2026 (full pass)
+print("\nSources read on 29 December 2026")
+def has(name, text, where=None):
+    check(f"{name}: “{text}”", text in (page if where is None else where))
+has("Kim 2018: the implicit asymptote", "levelled off at about 25° in all three groups (30 people, 160 cycles of reaches)")
+has("Kim 2018: the break point with its interval", "above about 4.4° (95% interval 3.9° to 4.9°)")
+has("Kim 2018: the clamp sizes", "clamped at 1.75°, 3.5° or 15°")
+has("Smith 2006: fitted slow process", "the slow process kept 0.992 of its state from trial to trial and learned 0.02 of each error")
+has("Smith 2006: fitted fast process", "the fast one kept 0.59 and learned 0.21")
+has("Smith 2006: illustrative values in the drawing", "const Af = 0.92, Bf = 0.03, As = 0.996, Bs = 0.004", figs)
+has("Smith 2006: illustrative values in the caption", "fast: keeps 0.92 of its state per trial and learns 0.03 of each error; slow: keeps 0.996 and learns 0.004", figs)
+rho = R["world"]["keep_session"] ** (1 / R["world"]["trials"])
+check(f"the toy's ρ per trial, 0.67^(1/200) = {rho:.5f}, prints as 0.998", f"{rho:.3f}" == "0.998" and "(world.keep_session ** (1 / world.trials)).toFixed(3)" in page)
+# the rebound of the drawing, recomputed with the paper's illustrative values
+xf = xs = 0.0
+for _ in range(200):
+    e = 1 - xf - xs; xf = 0.92 * xf + 0.03 * e; xs = 0.996 * xs + 0.004 * e
+n_un = 0
+while xf + xs > 0:
+    e = -1 - xf - xs; xf = 0.92 * xf + 0.03 * e; xs = 0.996 * xs + 0.004 * e; n_un += 1
+peak = 0.0
+for _ in range(150):
+    xf *= 0.92; xs *= 0.996; peak = max(peak, xf + xs)
+check(f"the drawing's rebound is real: after {n_un} unlearning trials the net correction rises again to {peak:.2f}", 0.1 < peak < 0.3 and xf < 0.01)
+has("Milner-Brown 1973: units and men", "followed 145 motor units in three men")
+has("Milner-Brown 1973: twitch against recruitment force", "which ranged from about 0.1 to 10 g, rose almost in a straight line with the force at which the unit joined, up to 2 kg")
+has("De Luca & Hostage 2010: people, muscles, trains", "In six young adults, De Luca and Hostage split the electrical signal recorded on the skin over three muscles, at 20 to 100% of maximal effort, into 1,273 trains")
+rates = (26.0, 27.4, 32.7)   # VL, TA, FDI, extrapolated at 100 % MVC, from the paper
+has("De Luca & Hostage 2010: first units at maximal effort", f"the first units fired at about {round(min(rates))} to {round(max(rates))} spikes per second")
+has("Mannard & Stein 1973: natural frequency read from figure 4", "roughly 7 to 8 Hz at 5 pulses per second to roughly 2 to 3 Hz at 20 to 40 pulses per second")
+has("Mannard & Stein 1973: in the acting-end table", "roughly 7 to 8 Hz at 5 pulses per second against 2 to 3 Hz at 20 to 40")
+has("Mannard & Stein 1973: the smoothing caption", "roughly 2 to 8 Hz, according to the drive", figs)
+has("Bliss & Lømo 1973: 15 of 18", "potentiated in 15 of 18 rabbits")
+has("Johansson & Vallbo 1979: the densities are estimates", "scaled up by a factor of 22 from a count of fibres in a single median nerve")
+check("Johansson & Vallbo: “about four-fold” is 241 / 58", 3.8 < 241 / 58 < 4.4)
+has("Gregory & Bickel and Bickel et al. are reported as an argument", "so the page reports it as their argument, not as a finding")
+has("Shadmehr & Mussa-Ivaldi named as unread", "Not read, because it could not be opened: Shadmehr and Mussa-Ivaldi (1994)")
 check("the five choices are listed and choice 4 is named as a choice", "<strong>five choices</strong>" in page
       and "the user does not learn during it" in page and "Now remove choice 4" in page)
 check("the cliff is told as following from a choice", "it follows from choice 2 and is not a discovery" in page

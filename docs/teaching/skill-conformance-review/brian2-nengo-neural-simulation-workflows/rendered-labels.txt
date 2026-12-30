@@ -11,6 +11,16 @@ flare
 written down
 the log-keeper looks only at ticks
 
+The real cell the circuit stands for, schematic. Left: a neuron, its cell body with dendrites and an axon, and a glass patch pipette sealed on the cell body from above; the pipette injects the input current I. Right: a zoom on a patch of the cell's membrane: the outside fluid above, the cytoplasm below, between them the lipid bilayer, a thin insulating film that stores charge, which the circuit draws as the capacitor C m; through it pass leak channels, open pores that let a small steady current through, which the circuit draws as the conductance g L. The voltage V is the inside minus the outside. The model treats the whole membrane as one patch at one voltage.
+pipette: injects I
+into the cell body
+the real cell
+outside: 0 mV
+inside: V
+bilayer: Cm
+leak channel: gL
+a patch of membrane
+
 The cell being simulated, as a circuit between inside and outside. An input current I flows in. Across the membrane sit a capacitor C m of 1 microfarad per square centimetre and a leak conductance g L of 0.05 millisiemens per square centimetre in series with a battery E L of minus 60 millivolts. A comparator watches the voltage V; when V passes the mark of minus 50 millivolts it records a spike, and an arrow back to the inside rail sets V to the reset value of minus 60 millivolts and holds it there for 5 milliseconds.
 inside: V
 outside: 0 mV
@@ -168,6 +178,22 @@ inhibitory:
 gi += −9
 4,000 cells; weights in mV
 of input (the CUBA example)
+
+Where a simulation runs, schematic. Top left: the script you write, with the equations as text. An arrow leads to the generated code for the chosen code target: NumPy, Cython or standalone C++. Below: the computer's processor, a chip with several cores, which runs the step loop, and its memory, a module of memory chips, which holds the arrays of the network: V, ge, gi and r for 4,000 cells and the target lists of the synapses. A seed feeds the random draws of the run. The spike monitor writes the spikes as a list of cell and time, shown on a screen as a raster.
+your script
+dv/dt = …
+run(1*second)
+generated code
+numpy, cython
+or C++
+processor:
+runs the loop
+memory: arrays
+V, ge, gi, r ×4,000
+target lists
+seed → wiring, start V
+spike monitor
+(cell, time) list
 
 What a seed fixes. One seed feeds the random draws of a run: which pairs are wired, the starting voltages, and any noise. Not fixed by the seed: the step size, the library version, the code target, and the order in which numbers are added; change any of these and the spike list changes even with the same seed.
 seed

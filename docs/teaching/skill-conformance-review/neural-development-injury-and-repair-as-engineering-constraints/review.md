@@ -185,3 +185,28 @@ Scope: the changes in "After the diagram review" and the coherence sentence. Reb
 - Coherence sentence: Action Potential Propagation does state the square-root ceiling (halving the spacing costs at most a factor √2 in speed), and the link target exists. The sentence fits the paragraph about the mutant's speed loss.
 
 No regressions found. **Verdict: ACCEPT.**
+
+## Full pass (30 December 2026, author of batch p6)
+
+Under the updated skill. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)" and "Source re-reading used in this pass".
+
+**Drawing added.** SpinesFigure (section 2): the same stretch of a pyramidal neuron's dendrite in childhood and in an adult, spines at about two and a half times the density, after Petanjek et al. The walk-through follows it.
+
+**Drawing changed.** CountFigure: the fibres were separate discs in an oval; they are now packed, rounded polygons in a strip of fascicle with its perimysium drawn as a double line, axon branches reaching into the fibres. Caption and aria-label updated (the strip is one row of a fascicle). This was the redraw review's optional item ("the oval muscle"); done because the drawing now reads as muscle cut across.
+
+**Text changed.**
+- Section 2: Petanjek et al. (2011): spine density two to three times the adult's in childhood, falling from puberty, pruning through the third decade; human prefrontal cortex, post mortem, layers 3 and 5.
+- Section 4: Fu & Gordon (1995): after more than six months of denervation 15 ± 4 against 137 ± 21 motor units; each regenerated axon three to five times the fibres; under half the fibres reinnervated; fibre areas; the cause put on the intramuscular sheaths. Species checked: the abstract does not name it; the Europe PMC record's index terms give Sprague-Dawley rats, and the page says "rats according to the index terms".
+- Section 4, the regrown fibre: Ikeda & Oka (2012): regenerated internodes mostly 100–400 µm; motor conduction below the control's 74.2 m/s at 50–200 days, rising with diameter; the study does not separate diameter from internode length. Replaces "not settled by what we could read".
+- Legend and every source mark: named and linked; the take-over limit's bare "[source]" now names Gordon 2020.
+- Technical references: ids and links; Petanjek, Fu & Gordon and Ikeda & Oka added; Gordon et al. 2011's PMC number found while checking links (PMC6622714); Devor & Govrin-Lippmann named as not used with what it would have checked (the arrival speed and maturation that stay [choice]); Kocsis & Waxman kept as unread.
+
+**Source corrections.** None contradicted the page.
+
+**Bare source tags.** 4 replaced (legend, take-over limit, "[source, as quoted by Wu …]", closing table); 13 named marks linked.
+
+**Checks.**
+- check_claims.py: 85 checks, 0 failed (15 new: the added numbers, the species note, the named unread source, and that no bare [source] remains). The word checks (no bare "unit", no process words) pass on the new text.
+- check_page.mjs at 1280/16 (text): opening state [], 232 lab states, 0 new faults, keyboard ok, errors []. Lab-state re-checks now test only the moved lab's drawings. rendered-page.txt refreshed from this run.
+- check_page.mjs at 390/32 (shots): opening state [], 232 lab states, 0 new faults, keyboard ok, errors [].
+- Screenshots of every drawing at 390/32 and 1280/16 looked at (scratchpad fullpass/p6/checks/<id>-390 and -1280). The redraw review's fixes (routes, nerves, latency, race, prune) hold in this build; the optional CountFigure item is done (above).

@@ -337,3 +337,9 @@ Figures redrawn as true-outline anatomy using the shared components in src/learn
 - New drawing: ZoomFigure (section 4), three nested panels: arm with the cord cut down the middle and a motor neuron ringed at the first thoracic root; that neuron (20 µm cell body, dendrites, axon); a membrane patch with one open channel and one ion. Walk-through and a ratio paragraph (40,000 cell bodies per arm, 20,000 pores per cell body [ours]) placed before the decade chart, whose distance bar now runs between the drawing's two ends.
 - Sources: every bare [source] replaced by a named, linked one (4); Carter & Bean 2009 added (sodium entry ratios, conditions); Friesen 2001 kept as an unread note.
 - check_claims: 5 new checks (zoom ratios, distance bar, Carter & Bean values and conditions, no bare tag, unread note). Final runs recorded in the batch report.
+
+## Review fixes (30 Dec)
+- ZoomFigure: the cell-body label now reads "20 µm [choice]"; the walk-through says a real motor neuron is larger, with Caillet et al. 2022 (Appendix 1, table 3: cat spinal motor neuron somata 25–90 µm) added to Technical references. The caption says the arm/axon route is schematic. Ringed soma enlarged for 390.
+
+## Review fixes, recheck (30 Dec)
+- check_claims: an entry for Caillet et al. 2022 (cat spinal motor neuron somata 25–90 µm, larger than the 20 µm choice, stated with species and table). research.md's source log lists Caillet with route and date.

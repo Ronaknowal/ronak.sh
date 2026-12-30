@@ -282,3 +282,31 @@ Build started 2026-12-27 10:59:38; every topic source is older (latest PropSchem
 - Regressions: check_page.mjs at 768/32 and 390/16 on this build found no faults (146 lab states each, keyboard ok, no
   console errors). I looked at the anatomy and lumping drawings. Evidence: scratchpad/closure/propagation/r3mine/. I
   deleted my browser profiles there.
+
+## Full pass (30 December 2026, author of batch p6)
+
+Under the updated skill. Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)" and "Source re-reading used in this pass".
+
+**Drawing added.** TeasedFigure (section 5, "The mouse"): three teased fibres to one scale over 1.5 mm, nodes ticked, at 329 µm (mutant, measured), about 455 µm (normal, read by eye) and 1,316 µm (what spacing alone would need). Placed after the paragraph that settles the question; the next paragraph has the reader count internodes per millimetre.
+
+**Drawings changed.**
+- AnatomyFigure: the wrapping cell's outer cytoplasm and nucleus drawn outside the turns on the right-hand internode, labelled "nucleus"; caption and aria-label say it is a Schwann cell in a limb nerve, drawn on one internode. This was the redraw review's optional item; done because the text says a wrapping cell coils "its own membrane", and the section showed no cell.
+- WuFigure: a dash-dot line at the read-by-eye 455 µm, in the key and the aria-label ("a figure we could not open" removed).
+
+**Text changed.**
+- Opening ("In brief"), section 5 subsection (renamed "The mouse: spacing alone is not enough"), "Where our description stops", the answer, Readiness and Further learning: the open conditional is settled. The normal spacing at 3 weeks, read by eye from Wu et al.'s Figure 3, is about 455 µm, far below the 1,316 µm the square-root ceiling needs; at 455 µm the ceiling allows the normal nerve to be at most 1.18 times as fast [ours], against about 2.5 times from the bars [ours]; so something besides spacing differed. No program or result changed.
+- Section 3: cytoplasm 35.4 Ω·cm is NEURON's default [source: NEURON 9.0.1 documentation]; the gate-rate factor quoted from Hodgkin & Huxley (1952, p. 519), with its use at every temperature kept as our choice.
+- Section 4: the wrapping cell's nucleus named in the walk-through; the fibre settings now "[source: Arancibia-Cárcamo et al. 2017, Table 1 and Methods; model settings, not measurements]" instead of "[choice] … not checked on the page image"; the measured-nerve proportion "roughly 6 m/s per µm, a scale factor that does vary" added beside the diameter laws.
+- Section 5: Scurfield & Latimer's halving (40.44 → 31.91 m/s, a factor 1.27 against the ceiling's 1.41) beside the test result; Brill et al.'s broad maximum at 1,000–2,000 µm (100–200 diameters) and failure before 10,000 µm beside the best spacing.
+- Legend: "[source: …, measured]" and "[source: …, model]" name the paper at the mark.
+- Technical references: ids and links for every entry; NEURON documentation, Hodgkin & Huxley (pages read), Scurfield & Latimer and Brill (pages read) added or updated; Arancibia-Cárcamo "Table 1 read"; Wu "Figure 3 looked at, read by eye"; "Hodgkin and Huxley (1952) is not read and not used" removed.
+
+**Source corrections.** None contradicted the page; the conditional on the normal spacing is now resolved by the reading.
+
+**Bare source tags.** The two bare items of the legend rewritten; six named but unlinked marks linked; five new marks.
+
+**Checks.**
+- check_claims.py (with evidence/page-text.txt from the 1280/16 run): 0 failures, 77 PASS lines. One literal updated for wording: "are not quoted as its results" (the old Arancibia reference) is now "no result of that paper is quoted from them"; 13 new sentence checks and 2 arithmetic checks for the added numbers; "could not open" and "is not read and not used" added to the words that must not be on the page.
+- check_page.mjs at 1280/16 (text): opening state [], 146 lab states, 0 new faults, keyboard ok, 0 console errors. Lab-state re-checks now test only the moved lab's drawings. Page text, labels and links in evidence/ refreshed from this run.
+- check_page.mjs at 390/32 (shots): a first run found TeasedFigure's third heading running outside the drawing (“what spacing alone would need: 1,316 µm”); shortened to “spacing alone would need: 1,316 µm”. Final runs on the rebuilt page: 390/32 and 1280/16 both opening state [], 146 lab states, 0 new faults, keyboard ok, 0 console errors; check_claims.py rerun on the final text, 0 failures.
+- Screenshots of every drawing at 390/32 and 1280/16 looked at (scratchpad fullpass/p6/checks/<id>-390 and -1280). The redraw review's fixes (anatomy section, thin-internode figure and lab) hold; the optional Schwann-nucleus item is done (above).

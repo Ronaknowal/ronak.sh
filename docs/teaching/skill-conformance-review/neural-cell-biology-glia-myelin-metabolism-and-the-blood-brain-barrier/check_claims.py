@@ -305,13 +305,43 @@ if node:
     check("every heat lab bar at the slider ends lies inside its axis, 10⁻⁷ to 10⁶ K", 1e-7 <= min(v) and max(v) <= 1e6, f"{min(v)} {max(v)}")
     both_max = max(v[0::3])
     check("the largest computed rise with conduction and blood is under 3 K (“a few kelvin at most”)", both_max < 3, str(both_max))
-for word in ("5.7", "4.6 ×", "20 to 25", "0.76 µm", "8-fold", "flat top", "the chain", "size ladder", "the bill", "14 mm gap conducts"):
+for word in ("4.6 ×", "20 to 25", "0.76 µm", "8-fold", "flat top", "the chain", "size ladder", "the bill", "14 mm gap conducts", "no measured slope"):
     check(f"“{word}” is not on the page", word not in page)
+
+# ------------------------------------------------------------ sources read on 29 December 2026 (full pass)
+print("\nSources read on 29 December 2026")
+# Boyd & Kalu 1979 as used by Arbuthnott et al. 1980 (abstract, point 7): 5.7 and 4.6 m/s per um of outer diameter
+on_page("the measured slope, groups I and alpha", "about 5.7 m/s for every micrometre of outer fibre diameter")
+on_page("the measured slope, groups II, III and gamma", "about 4.6 m/s per µm in groups II, III and gamma")
+on_page("the slope is attributed to Boyd and Kalu", "Boyd and Kalu 1979, measured, as used by Arbuthnott and colleagues 1980")
+on_page("time per hop at 115 diameters, steeper slope", f"115 ÷ 5.7 = {fx(115 / 5.7, 1)} µs")
+on_page("time per hop at 115 diameters, shallower slope", f"115 ÷ 4.6 = {fx(115 / 4.6, 1)} µs")
+check("115 fibre diameters is Scurfield and Latimer's 1,150 µm at 10 µm", 1150 / 10 == 115)
+on_page("Scurfield and Latimer's fibre, time per hop", f"1,150 ÷ 40.44 = {fx(1150 / 40.44, 1)} µs per hop")
+on_page("Scurfield and Latimer's halved internodes", "from 1,150 to 575 µm lowered its speed from 40.44 to 31.91 m/s")
+check("“a fall of a fifth, not a half”: 31.91 / 40.44 lies between 0.75 and 0.85", 0.75 < 31.91 / 40.44 < 0.85)
+hops3 = [328.7 / 8.5, 302.7 / 12.6, 479 / 41.6]
+check("the three hop times (20.2, 25.0, 28.4 µs) lie inside the mouse table's range", all(min(hops3) <= t <= max(hops3) for t in (115 / 5.7, 115 / 4.6, 1150 / 40.44)))
+on_page("Waxman and Bennett's slope, as quoted", "a slope of 5.5 m/s per µm")
+# Wu et al. 2012 Fig 3, read by eye
+on_page("normal mice at 3 weeks, spacing by eye", "about 455 µm, read by eye from a chart")
+on_page("normal mice at 3 weeks, speed by eye", "about 21 m/s, read by eye from a chart")
+check("normal mice's time per hop, 455 / 21, rounds to 22 µs", round(455 / 21) == 22)
+on_page("normal mice's time per hop printed", "about 22 µs")
+check("“about a quarter shorter and its speed well under half”: 329/455 and 8.5/21", 0.68 < 328.7 / 455 < 0.78 and 8.5 / 21 < 0.45)
+# Chestek et al. 2011
+on_page("Chestek: amplitude per month", "fell by 2.4% a month on average")
+on_page("Chestek: first two months", "by 37% on average in the first two months")
+on_page("Chestek: recording days and implants", "recorded on 382 days over 3.6 to 31.7 months (4 arrays in 3 animals)")
+# Wolf 2008 and 47 CFR 1.1310
+on_page("Wolf 2008, the trio in its own words", "the limits of a 2 °C temperature increase, of 40 mW/cm2 heat flux, and of 1.6 mW/g of SAR are valid for most tissues in the body")
+on_page("47 CFR 1.1310(c)", "sets 1.6 W/kg (which is 1.6 mW/g) averaged over any 1 g of tissue for the general public, between 100 kHz and 6 GHz")
+on_page("Hartline and Colman named as unread", "Hartline and Colman (2007)")
 banned = [m.start() for m in re.finditer(r"\bsafe\b|safely|the limit\b|allows\b|exceeds\b|without damage", page)]
 check("no “safe”, “the limit”, “allows”, “exceeds”, “without damage” in our own words", not banned,
       "; ".join(page[max(0, i - 30):i + 30] for i in banned))
 limits = [page[max(0, m.start() - 40):m.end() + 10] for m in re.finditer(r"limits?\b", page)]
-allowed = ("upper limits of 2°C", "is called a limit", "limited neuronal loss")
+allowed = ("the limits of a 2 °C", "is called a limit", "limited neuronal loss", "exposure limits")
 check("“limit” appears only inside a paper's quoted words and in the Readiness line",
       all(any(a in s for a in allowed) for s in limits), " | ".join(limits))
 check("“measured” is never said of a temperature of ours: the sentence that says so is on the page",

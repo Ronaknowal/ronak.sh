@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './SpxShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './SpxShared.jsx';
+import { Microwire, ProbeShank, Pyramidal } from '../anatomy/index.js';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
 import { results } from '../../../data/spectral-results.js';
 import { A_FREQS, burstReadings, burstTrace, morletMap, rng, target } from '../../../data/spectral-model.js';
 import { trace } from './SpxFiguresA.jsx';
@@ -306,12 +308,13 @@ export function ChangesFigure() {
 export function SpikeLeakFigure() {
   const sp = D.spike, wd = X4.spikes.world;
   return <Figure id="spikeleak">
-    <Canvas label="A cell beside an electrode fires spikes of the module's shape (trough-to-peak 0.565 ms). Its spectrum is broad, reaching kilohertz. A low-pass filter at 300 Hz keeps a tail of it in 80–200 Hz. Below, the field band's density with no firing, with five cells firing at 40 Hz (a broad rise, no peak), and with a 50 Hz rhythm added (a narrow peak)." height={320} max={320}>
+    <Canvas label="A pyramidal cell beside the bare tip of a wire electrode fires spikes of the module's shape (trough-to-peak 0.565 ms). Its spectrum is broad, reaching kilohertz. A low-pass filter at 300 Hz keeps a tail of it in 80–200 Hz. Below, the field band's density with no firing, with five cells firing at 40 Hz (a broad rise, no peak), and with a 50 Hz rhythm added (a narrow peak)." height={320} max={320}>
       {E => {
         const out = [], w = E - 8;
-        out.push(<C key="cell" x={22} y={34} r={12} c={ink.walk} fill={ink.fill} />);
-        out.push(<L key="den" plain c={ink.walk} sw={1.2} p={[[22, 22], [22, 4]]} />);
-        out.push(<L key="el" plain c={ink.adapted} sw={3} p={[[46, 0], [46, 40]]} />);
+        out.push(<Units key="cell">
+          <Pyramidal at={{ x: 19, y: 34, scale: 0.44 }} apical={36} length={16} collaterals={false} stroke={ink.walk} />
+          <Microwire at={{ x: 40, y: 38 }} length={38} bare={8} width={4} stroke={ink.adapted} metal={ink.adapted} />
+        </Units>);
         out.push(<T key="cl" x={4} y={64} a="start" c={ink.muted}>cell and</T>);
         out.push(<T key="ell" x={4} y={77} a="start" c={ink.adapted}>electrode</T>);
         const sx = 92, sw2 = 70;
@@ -462,5 +465,78 @@ export function DecisionFigure() {
         return out;
       }}
     </Canvas>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- full pass, Dec 2026 */
+
+/* Four different changes that all lower the power in the alpha band (after Donoghue and colleagues' Fig. 1c). */
+const AMB = [
+  ['peak lower', { h: 0.3 }], ['peak moved', { fc: 11.8 }],
+  ['all lower', { off: -1.5 }], ['line flatter', { chi: 1.5 }],
+];
+const ambS = (f, { chi = 2.0, off = 0, h = 0.5, fc = 10, sd = 1.2 } = {}) => (f / 20) ** (-chi) * 10 ** (off / 10) * 10 ** (h * Math.exp(-((f - fc) ** 2) / (2 * sd * sd)));
+export const ambBandChange = p => { const fs = Array.from({ length: 401 }, (_, i) => 8 + 4 * i / 400), m = q => fs.reduce((a, v) => a + ambS(v, q), 0) / fs.length; return 10 * Math.log10(m(p) / m({})); };
+export function AmbiguityFigure() {
+  const f = useMemo(() => Array.from({ length: 120 }, (_, i) => 10 ** (0.6 + 0.88 * i / 119)), []);
+  return <Figure id="ambiguity">
+    <Canvas label={`Four small spectra on log-log axes, each the same baseline (a straight aperiodic line with an alpha peak at 10 Hz, grey) and a changed spectrum (salmon, dashed). First: the peak is lower. Second: the peak has moved up to 11.8 Hz. Third: the whole spectrum is lower by 1.5 dB. Fourth: the aperiodic line is flatter, exponent 1.5 instead of 2.0, turned about 20 Hz, with the peak unchanged. In every panel the mean power in the 8 to 12 Hz band falls, by ${AMB.map(([, p]) => Math.abs(ambBandChange(p)).toFixed(1)).join(', ')} dB.`} height={E => (E >= 300 ? 164 : 364)} max={320}>
+      {E => {
+        const out = [], two = E >= 300, pw = two ? (E - 14) / 4 : (E - 10) / 2, ph = 96;
+        AMB.forEach(([name, p], k) => {
+          const col = two ? k : k % 2, row = two ? 0 : Math.floor(k / 2), x0 = 4 + col * (pw + 2), y0 = 10 + row * 172;
+          const lx = v => x0 + 4 + (pw - 8) * (Math.log10(v) - 0.6) / 0.88, Y = d => y0 + ph - ph * (d + 6) / 21;
+          out.push(<R key={`band${k}`} x={lx(8)} y={y0} w={lx(12) - lx(8)} h={ph} r={0} c="none" fill={ink.axis} o={0.22} />);
+          out.push(<L key={`ax${k}`} plain c={ink.axis} sw={0.8} p={[[x0 + 2, y0], [x0 + 2, y0 + ph], [x0 + pw - 2, y0 + ph]]} />);
+          out.push(<L key={`b${k}`} plain c={ink.walk} sw={1.4} p={f.map(v => [lx(v), Y(10 * Math.log10(ambS(v)))])} />);
+          out.push(<L key={`c${k}`} plain c={ink.warn} sw={1.4} dash="4 2" p={f.map(v => [lx(v), Y(10 * Math.log10(ambS(v, p)))])} />);
+          out.push(<T key={`n${k}`} x={x0 + pw / 2} y={y0 + ph + 16} c={ink.text}>{name}</T>);
+          out.push(<T key={`d${k}`} x={x0 + pw / 2} y={y0 + ph + 30} c={ink.warn}>{`α ${ambBandChange(p).toFixed(1).replace('-', '−')} dB`}</T>);
+        });
+        out.push(<T key="xl" x={E - 4} y={two ? 156 : 356} a="end" c={ink.muted}>4 to 30 Hz, log; grey box: 8–12 Hz</T>);
+        return out;
+      }}
+    </Canvas>
+    <Key items={[{ name: 'baseline: line + alpha peak', c: ink.walk, line: true }, { name: 'after the change', c: ink.warn, line: true, dash: '4 2' }]} />
+  </Figure>;
+}
+
+/* One source, two electrodes: the field spreads through tissue, so both electrodes see the same signal at once. */
+export function FieldSpreadFigure() {
+  return <Figure id="field-spread">
+    <Canvas label="Schematic, not to scale. A slab of cortex in which a patch of pyramidal cells is active together: their synaptic currents make one source of field potential, whose field spreads through the tissue as nested contours. Two probe shanks stand at different distances, A near the patch and B farther away; a reference electrode lies on the surface far off. Below, the traces at A and B: the same wave, smaller at B, peaking at the same moments, with no delay." height={262} max={320}>
+      {E => {
+        const out = [], pia = 26, depth = 104, sx = E * 0.3, sy = pia + 66;
+        out.push(<T key="h" x={4} y={12} a="start" c={ink.muted}>one source</T>);
+        out.push(<Units key="slab">
+          <CortexSlab at={{ x: 4, y: pia }} width={E - 8} depth={depth} white={0} boundaries={false} texture={0.4} vessels={false} />
+          {[-11, 0, 11].map((dx, i) => <Pyramidal key={i} at={{ x: sx + dx, y: sy + (i % 2) * 4, scale: 0.34 }} apical={(sy + (i % 2) * 4 - pia - 3) / 0.34 - 26} length={10} collaterals={false} stroke={ink.shared} />)}
+        </Units>);
+        // nested contours of equal potential round the active patch
+        // a contour that would leave the slab's side stops at it
+        [16, 30, 46, 64].forEach((r, i) => out.push(<L key={`iso${i}`} plain c={ink.shared} sw={0.9} dash="2 3" p={Array.from({ length: 161 }, (_, k) => { const a = Math.PI * k / 160; return [sx + r * 1.25 * Math.cos(a), Math.max(pia + 1, sy - 8 - 0.8 * r * Math.sin(a))]; }).filter(([x]) => x > 6 && x < E - 6)} />));
+        const A = sx + 30, B = E - 40;
+        out.push(<Units key="probes">
+          <ProbeShank at={{ x: A, y: sy + 4, scale: 0.8 }} length={(sy + 4 - pia + 10) / 0.8} layout="column" sites={4} width={6} base={false} stroke={ink.adapted} siteFill={ink.adapted} />
+          <ProbeShank at={{ x: B, y: sy + 4, scale: 0.8 }} length={(sy + 4 - pia + 10) / 0.8} layout="column" sites={4} width={6} base={false} stroke={ink.adapted} siteFill={ink.adapted} />
+        </Units>);
+        out.push(<T key="A" x={A + 6} y={pia - 4} a="start" c={ink.adapted}>A</T>);
+        out.push(<T key="B" x={B + 6} y={pia - 4} a="start" c={ink.adapted}>B</T>);
+        out.push(<L key="ref" plain close c={ink.neutral} fill={ink.neutral} sw={1} p={[[E - 16, pia - 3], [E - 8, pia - 3], [E - 8, pia], [E - 16, pia]]} />);
+        out.push(<T key="refl" x={E - 4} y={pia - 8} a="end" c={ink.muted}>ref</T>);
+        out.push(<T key="src" x={4} y={pia + depth + 14} a="start" c={ink.shared}>active patch: the source</T>);
+        // the two recorded traces: one wave, scaled, no delay
+        const t0 = 30, t1 = E - 8, wave = (u, a) => a * (Math.sin(2 * Math.PI * 4.2 * u) * Math.exp(-((u - 0.5) ** 2) / 0.08));
+        [['A', 1, 176], ['B', 0.45, 210]].forEach(([n, a, y]) => {
+          out.push(<T key={`tl${n}`} x={4} y={y + 4} a="start" c={ink.adapted}>{n}</T>);
+          out.push(<L key={`tr${n}`} plain c={ink.adapted} sw={1.4} p={Array.from({ length: 121 }, (_, i) => { const u = i / 120; return [t0 + (t1 - t0) * u, y - 14 * wave(u, a)]; })} />);
+        });
+        const peak = 0.5 + 1 / (4 * 4.2);
+        out.push(<L key="zl" plain c={ink.muted} sw={1} dash="3 3" p={[[t0 + (t1 - t0) * peak, 158], [t0 + (t1 - t0) * peak, 226]]} />);
+        out.push(<T key="zlt" x={E - 4} y={250} a="end" c={ink.muted}>same moments: zero lag</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="spx-caption-note">Schematic, not to scale; the contours are drawn as half-ellipses. Tissue conducts, so a strong source is picked up at every electrode near enough, at the same instant and with a size that falls with distance. Two such recordings agree in phase although neither site drives the other.</p>
   </Figure>;
 }

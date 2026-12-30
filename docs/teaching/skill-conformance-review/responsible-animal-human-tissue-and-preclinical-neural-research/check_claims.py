@@ -8,6 +8,8 @@
 4. Every comparison word on the page ("about as often", "hardly moves", "a long way towards", ...) holds
    on the unrounded values, with the bound written here.
 5. Sourced arithmetic (Sena's share, the fixed-effect formula) and practice-answer leaks.
+6. Sources read on 29 December 2026: their claims on the page, every [source: ...] tied to a listed
+   reference, and no stale "not read" note.
 Nothing in the repository is rewritten."""
 import json, math, os, re, subprocess, sys, tempfile
 from statistics import NormalDist
@@ -162,6 +164,34 @@ for f in os.listdir(HERE):
     if f.startswith("lab-states-"):
         labstates += open(os.path.join(HERE, f), encoding="utf-8").read()
 ok("smallest" not in labstates.lower() and "lowest bar" not in labstates.lower(), "no lab state names a smallest bar")
+
+# 6. Sources read on 29 December 2026 (full pass): each claim stands on the page in the wording read,
+#    each [source: ...] names a reference that exists, and no reader-facing "not read" note is left
+#    for a text that has now been read.
+read_now = [
+    "“any live, vertebrate animal used or intended for use in research, research training, experimentation, or biological testing”",  # PHS Policy III
+    "binds only work that the Public Health Service, which includes the National Institutes of Health, conducts or funds",
+    "“through intervention or interaction with the individual”",  # 45 CFR 46.102(e)(1)(i)
+    "“identifiable private information or identifiable biospecimens”",  # 46.102(e)(1)(ii)
+    "“lawful if done with appropriate consent”",  # HTA 2004 s.1(1)
+    "“is not in possession, and not likely to come into possession, of information from which the person … can be identified”",  # s.1(9)
+    "“is remote for the foreseeable future”",  # NASEM 2021 Finding II.1
+    "“are not considered sufficient to determine whether organoids may be conscious or feel pain”",  # Finding IV.1
+    "live non-human vertebrates, including independently feeding larval forms and mammalian foetuses in the last third of development, and live cephalopods",  # Directive Art 1(3)
+    "“the final goal of full replacement”",  # Directive recital 10
+    "inserted from 1 January 2013",  # ASPA s.2A, S.I. 2012/3039
+]
+for f in read_now:
+    ok(f in TEXT1, "read 29 Dec, on the page: " + f[:90])
+ok("[source]" not in TEXT1, "no bare [source] on the page")
+refs = set(re.findall(r'<li id="ref-([a-z0-9]+)"', PAGE))
+FIGS = open(os.path.join(ROOT, "src/learn/components/lesson-labs/responsible-reading-flow/ResponsibleFigures.jsx"), encoding="utf-8").read()
+cited = set(re.findall(r'href="#ref-([a-z0-9]+)"', PAGE + FIGS)) | set(re.findall(r'<Src id="([a-z0-9]+)"', PAGE))
+ok(cited <= refs, f"every [source: ...] names a listed reference (missing: {sorted(cited - refs)})")
+ok(refs <= cited, f"every listed reference with an id is cited at a claim (uncited: {sorted(refs - cited)})")
+for stale in ["which may cover these animals", "other US rules, which we have not read", "we have not read the US federal rule", "Not read (refused", "as quoted by the HRA"]:
+    ok(stale not in TEXT1, "stale not-read note gone: " + stale)
+ok("Directive 2010/63/EU, Art 1(3)" in labels and "PHS Policy, section III" in labels, "the coverage drawing's rows are rendered")
 
 print(f"\n{len(fails)} failures")
 sys.exit(1 if fails else 0)

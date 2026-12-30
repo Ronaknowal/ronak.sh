@@ -115,6 +115,16 @@ need("−49 mV, above the −50 mV mark", "CUBA resting level")
 need("0.55 µA/cm²", "CUBA drive")
 need(f"come within {f2(med(1000,'tick 0.1 ms')/med(1000,'rate read-out'),1)} times of the limit", "tick 0.1 ms")
 
+# 5b. sources read in the full pass (Dec 2026): Shelley & Tao 2001 abstract gives the steps in seconds; the page prints ms
+st = {"fourth": 0.5e-3, "second": 1e-5, "first": 1e-9}   # seconds, as the abstract reads
+need(f"six-digit accuracy at a step of {st['fourth'] * 1e3:g} ms", "Shelley & Tao: fourth order")
+need(f"second-order scheme needed about {st['second'] * 1e3:g} ms", "Shelley & Tao: second order")
+need("first-order one about 10⁻⁶ ms", "Shelley & Tao: first order")
+if abs(st["first"] * 1e3 - 1e-6) > 1e-18: fails.append("first-order step conversion")
+need("“very small time steps are required to reproduce correctly the synchronization properties”", "Hansel abstract quote")
+need("will choose the compiled language target if possible and fall back to Python otherwise", "Brian2 code target default")
+if "[source]" in flat: fails.append("a bare [source] tag is left on the page")
+
 # 6. the judge and the processor time
 j = open(os.path.join(D, "judge.stdout.txt"), encoding="utf-8").read()
 npass = len(re.findall(r": PASSED", j)); nfail = len(re.findall(r": FAILED", j))

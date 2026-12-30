@@ -152,13 +152,13 @@ records
 familiar: a record within r → answer
 new kind: none within r → refuse
 
-One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about 0.8 metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere 20 micrometres across, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about 1 nanometre wide, and one ion passing through it from outside to inside.
+One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about 0.8 metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere 20 micrometres across, a round choice smaller than a real motor neuron's, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about 1 nanometre wide, and one ion passing through it from outside to inside.
 shoulder to hand: 0.8 m
 muscle
 spinal cord
 motor neuron
 cell body:
-a 20 µm sphere
+20 µm [choice]
 axon
 outside
 open channel,

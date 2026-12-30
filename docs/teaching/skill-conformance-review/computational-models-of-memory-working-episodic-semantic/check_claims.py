@@ -69,4 +69,33 @@ def close(a, b):
     return a == b
 check(close(obj['wm'], J['wm']) and close(obj['ep'], J['ep']) and close(obj['sem'], J['sem']) and close(obj['sep'], raw['finals-sep']) and close(obj['eplab'], raw['finals-eplab']),
       'results file equals finals.json to twelve significant digits')
+
+# 4. full pass (Dec 2026): the separation drawing's small example, recomputed as the page computes it
+def expansion(seed):
+    z = [seed]
+    def rnd():
+        z[0] = (z[0] * 1103515245 + 12345) % 2147483648
+        return z[0] / 2147483648
+    def gauss():
+        a = rnd(); b = rnd()
+        return math.sqrt(-2 * math.log(1 - a)) * math.cos(2 * math.pi * b)
+    nIn, nCode, k, A, B = 16, 40, 4, [1, 3, 6, 9, 12], [1, 3, 6, 9, 14]
+    W = [[gauss() for _ in range(nIn)] for _ in range(nCode)]
+    def code(act):
+        x = [(1 if i in act else 0) - len(act) / nIn for i in range(nIn)]
+        h = [sum(w * xi for w, xi in zip(r, x)) for r in W]
+        return sorted(range(nCode), key=lambda i: -h[i])[:k]
+    a, b = code(A), code(B)
+    return len(set(a) & set(b))
+runs = sorted(expansion((s + 1) * 7919) for s in range(40))
+ex = expansion(4 * 7919)
+figs = open(os.path.join(repo, 'src', 'learn', 'components', 'lesson-labs', 'memory-models-reading-flow', 'MemDrawings.jsx'), encoding='utf-8').read()
+check('expansion(4 * 7919)' in figs and ex / 4 < 4 / 5, f'separation drawing: inputs share 4 of 5, codes {ex} of 4 (fewer, as the text says)')
+check((runs[19] + runs[20]) / 2 == ex, f'the drawn example equals the median over 40 weight draws ({(runs[19] + runs[20]) / 2})')
+check('share 4 of their 5 active ones' in page and 'share fewer of their active units than the inputs did' in page, 'separation walk-through on the page')
+check('below J = 1/U only a facilitating population sustains persistent activity' in page, 'Barak & Tsodyks 2007 condition quoted on the page (read in full, PMC1808024)')
+refs = re.findall(r'<li id="ref-([a-z0-9]+)">(.*?)</li>', page, re.S)
+check(refs and all('href="https://' in b for _, b in refs), f'every one of the {len(refs)} reference entries links to its source')
+check(set(re.findall(r'<Src id="([a-z0-9]+)"', page)) <= {r for r, _ in refs} and '[source]' not in page, 'every source tag names an anchored entry; no bare [source]')
+check('Mongillo' in page and 'registration wall' in page and '[choice] values of 1.5 s and 0.2 s' in page, 'Mongillo et al. 2008 named as unread (registration wall), its time constants kept as [choice]')
 print('all PASS' if not fails else f'{fails} FAILED')

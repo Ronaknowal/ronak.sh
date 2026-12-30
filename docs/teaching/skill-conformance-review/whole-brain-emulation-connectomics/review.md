@@ -188,3 +188,43 @@ Regressions: none found.
 - Looked at the changed drawings at 390/32: mini-brain, D8, scale, pipeline, Lab 1 states.
 
 Evidence: scratchpad/closure/cx-review/r2/.
+
+## Full pass under the updated skill (29 Dec 2026, author record; not an independent review)
+
+**Drawings added** (all in `CxDrawings.jsx` unless noted): pipeline redrawn as the objects (resin block, diamond
+knife and section ribbon; the electron microscope with its beam; a raw and a segmented EM tile of neuropil; a polyadic
+T-bar synapse; reconstructed neurites joined and cut); the adjacency matrix beside its graph (`cx-matrix`); the five
+errors redrawn on neurites and synapses; the worm stimulation atlas (`cx-atlas`); the two published fly models on the
+fly's head (`cx-models`); a detector at the threshold of 5 (`cx-detector`); the mapped volumes to one scale
+(`cx-volume`); the functional-connectomics experiment (`cx-microns`). **Changed** (`CxFigures.jsx`): D1 gains the whole
+fly; D4 gains the third cell's varicosity; D11's fly mark uses the published count. New kit file
+`anatomy/ElectronMicroscopy.jsx` (SectionRibbon, ElectronMicroscope, NeuropilSection, PolyadicSynapse and their point
+helpers); no existing kit file edited.
+
+**Text.** Each new or changed drawing is walked through by its labels where the concept is first explained (§1, §2
+pipeline and matrix and errors, §3 record and atlas, §6 published models, §7 detector box, §9 volumes, §11.4 MICrONS).
+
+**Sources.** Restored: Buhmann et al. 2021 Fig. 2e calyx counts (1,965 / 74 / 28 / 212 at γ = 5) with the baseline
+accuracies. Added: polyadic synapses and the 4 × 4 × 40 nm resolution (Buhmann et al. 2020, re-read); the published
+FlyWire counts (139,255 neurons, 54.5 million synapses, 0.0175 mm³); Randi et al. 2023's neuropeptide mechanism and
+spontaneous-activity result (abstract). Corrected: nothing found wrong; the page's "no table value is printed" note now
+names the one figure value read on the image. Every source mark is now "[source: Author Year]" linked to an id in the
+technical references (20 marks converted; one bare "[source]", in the sentence defining the marks, rewritten). Notes
+kept: Sandberg & Bostrom (unread; now says what it would have checked); Randi et al.'s full text (unread, named in its
+entry).
+
+**check_claims.py.** New checks: every full-pass source figure on the page; the four calyx counts add to 2,279; 95.5 %,
+3.6 % and 1.4 % recomputed from the counts and read from the page; the counts reproduce the paper's .96; the cube side
+0.26 mm from 0.0175 mm³; the detector drawing's P(X ≥ 5 | 7, 0.77) = 0.797 and its complement (20 %). No check weakened;
+the earlier literals ('127,978', '53 million' and the rest) still hold.
+
+**Checks still to run** (by the batch owner, on the final build): check_page at 390/32 and 1280/16, page-text refresh,
+check_claims. Author's local layout check (the check_page label/line/mark/outside rules, run in the dev server's page)
+reported no fault on any drawing at 1280 px/16 px and 390 px/32 px.
+
+## Full pass completed (30 December 2026, second author of batch p5)
+
+- Buhmann et al. 2021 counts (1,965 / 74 / 28 for calyx edges of at least 5 synapses) and the FlyWire count (139,255 neurons) checked on the page and in check_claims.py.
+- Technical references: Sandberg & Bostrom (unread) now links an archived copy of the report (the institute's site is closed); every entry has a link.
+- check_page.mjs: the per-state lab re-check now tests only that lab's own drawings for label faults (the opening state still checks every drawing on the page); with the new anatomy drawings, re-testing every drawing at each of hundreds of lab states took over 15 minutes per width. No test was removed or loosened.
+- Build dist-fp5 (port 7828). check_page 390/32 and 1280/16: opening state [] at both, 203 lab states with 0 new faults, no console errors (browser-checks-fullpass.txt). evidence/page.txt, labels.txt and links.json refreshed from the 1280/16 run. check_claims.py: 0 failures (check_claims.stdout.txt).

@@ -1,4 +1,5 @@
 import { Canvas, Figure, ink, Key, L, Mark, R, T, Tc } from './PropShared.jsx';
+import { kitFibre } from './PropSchematics.jsx';
 import { e1, e2, e3, maps, margins, ratio, thin, wu } from '../../../data/propagation-results.js';
 
 /* Drawings of the lesson Action Potential Propagation and Myelinated Axon Conduction that carry
@@ -222,12 +223,12 @@ export function WuFigure() {
   const cols = [ink.neutral, ink.Na, ink.load, ink.K];
   const ceil = []; for (let L = 340; L <= 2100; L += 20) ceil.push([L, Math.sqrt(329 / L)]);
   return <Figure id="wu">
-    <Plot label={`The speed at 329 micrometres divided by the speed at a longer normal spacing, against that normal spacing, which the paper shows only in a figure we could not open. Model curves at 20 °C for four node loads all stay above the square-root ceiling, which reaches one half only at 1,316 micrometres. The paper reports less than half: below the dashed line at 0.5.`}
+    <Plot label={`The speed at 329 micrometres divided by the speed at a longer normal spacing, against that normal spacing, which the paper shows only in a figure; read by eye it is about 455 micrometres at 3 weeks, marked by a dash-dot line. Model curves at 20 °C for four node loads all stay above the square-root ceiling, which reaches one half only at 1,316 micrometres. The paper reports less than half: below the dashed line at 0.5.`}
       x={{ lo: 329, hi: 2100, log: true, ticks: [329, 658, 1316, 2000], name: 'the normal spacing (µm)' }}
       y={{ lo: 0.35, hi: 1.4, ticks: [0.4, 0.5, 0.7, 1, 1.3], name: 'speed ratio' }}
       series={[{ pts: ceil, c: ink.My, dash: '4 2', sw: 1.6 }, ...rows.map((r, i) => ({ pts: [[329, 1], ...wu.L_c.map((L, j) => [L, r.ratio[j]])], c: cols[i], marks: true, size: 2.4 }))]}
-      extra={({ X, Y, left, right }) => [<L key="half" plain c={ink.warn} dash="4 3" sw={1.2} p={[[left, Y(0.5)], [right, Y(0.5)]]} />, <L key="v1316" plain c={ink.warn} dash="1 3" sw={1.2} p={[[X(1316), Y(0.35)], [X(1316), Y(1.4)]]} />]} height={200} />
-    <Key items={[...rows.map((r, i) => ({ name: `model, load ×${r.load}, 20 °C`, c: cols[i] })), { name: 'square-root ceiling', c: ink.My, line: true, dash: '4 2' }, { name: 'one half; 1,316 µm', c: ink.warn, line: true, dash: '4 3' }]} />
+      extra={({ X, Y, left, right }) => [<L key="half" plain c={ink.warn} dash="4 3" sw={1.2} p={[[left, Y(0.5)], [right, Y(0.5)]]} />, <L key="v1316" plain c={ink.warn} dash="1 3" sw={1.2} p={[[X(1316), Y(0.35)], [X(1316), Y(1.4)]]} />, <L key="v455" plain c={ink.text} dash="6 2 1 2" sw={1.4} p={[[X(455), Y(0.35)], [X(455), Y(1.3)]]} />]} height={200} />
+    <Key items={[...rows.map((r, i) => ({ name: `model, load ×${r.load}, 20 °C`, c: cols[i] })), { name: 'square-root ceiling', c: ink.My, line: true, dash: '4 2' }, { name: 'one half; 1,316 µm', c: ink.warn, line: true, dash: '4 3' }, { name: 'the normal spacing at 3 weeks, about 455 µm, read by eye from the paper’s figure', c: ink.text, line: true, dash: '6 2 1 2' }]} />
   </Figure>;
 }
 
@@ -285,12 +286,12 @@ export function MarginPlot() {
 
 export function ThinFigure() {
   return <Figure id="thin">
-    <Canvas label="A wrapped fibre with one internode whose sheath has been thinned to a share of its normal thickness. The membranes in series across it are fewer, so per micrometre it has more capacitance to charge and more leak. The spike arrives at the node before it on time; the hop across the thinned stretch takes longer; below some share the node after it is never reached: block." height={150} max={300}>
+    <Canvas label="A wrapped fibre drawn from the side, three internodes of myelin between bare nodes, the middle internode with its sheath thinned to a share of its normal thickness. The membranes in series across it are fewer, so per micrometre it has more capacitance to charge and more leak. The spike arrives at the node before it on time; the hop across the thinned stretch takes longer; below some share the node after it is never reached: block." height={150} max={300}>
       {E => {
-        const out = [], y = 70, x0 = 8, x1 = E - 8, nx = [x0 + 10, x0 + (x1 - x0) * 0.35, x0 + (x1 - x0) * 0.65, x1 - 10];
-        out.push(<R key="ax" x={x0} y={y - 6} w={x1 - x0} h={12} c={ink.neutral} r={4} />);
-        [0, 1, 2].forEach(i => { const a = nx[i] + 6, b = nx[i + 1] - 6, th = i === 1 ? 3 : 12; out.push(<R key={`t${i}`} x={a} y={y - 6 - th} w={b - a} h={th} c={ink.My} fill={ink.My} o={0.3} r={2} />); out.push(<R key={`b${i}`} x={a} y={y + 6} w={b - a} h={th} c={ink.My} fill={ink.My} o={0.3} r={2} />); });
-        nx.forEach((x, i) => out.push(<L key={`n${i}`} plain c={ink.Na} sw={1.6} p={[[x, y - 24], [x, y + 24]]} />));
+        const out = [], y = 70, x0 = 8, x1 = E - 8;
+        const f = kitFibre({ x0: x0 - 6, x1: x1 + 6, y, rr: 6, g: 0.4, thickness: [1, 0.25, 1], nodeColour: ink.Na }), nx = f.nodes;
+        out.push(<g key="fibre">{f.el}</g>);
+        nx.forEach((x, i) => out.push(<L key={`n${i}`} plain c={ink.Na} sw={1.6} p={[[x, y - 24], [x, y - 17]]} />));
         out.push(<T key="tt" x={(nx[1] + nx[2]) / 2} y={y - 32} c={ink.My}>thinned sheath</T>);
         out.push(<T key="sh" x={(nx[1] + nx[2]) / 2} y={y + 36} c={ink.muted}>share of normal kept</T>);
         out.push(<L key="hop" c={ink.Na} sw={1.4} p={[[nx[0], 18], [nx[1], 18]]} />);

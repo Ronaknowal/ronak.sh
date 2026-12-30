@@ -448,3 +448,33 @@ scratchpad (`comparative/`), not in the repository.
 
 Optional points taken: one sentence on the masses being choices, with the mouse + dog lever arm at
 a 10 kg and a 40 kg dog (computed in make_results.py); D3 draws the pairs without a brain-mass axis.
+
+## Drawing plan (full pass, Dec 2026)
+
+Kinds of view: thing itself, cut-away, zoom, process, system in context, flow, timeline, scale, comparison, map of relations, data plot.
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| Towing tank, carriage, model hull, full-size boat, bow wave, paint (opening analogy) | thing itself; comparison (model vs full boat); flow (what the gauge measures) | TankFigure: polygons for hulls, a line for the carriage (stand-in shapes) | **TankFigure redrawn**: carriage on rails with wheels and truss, tow post with a force gauge, hull with sheer, raked bow, keel and transom, the bow wave as a crest, the paint labelled on the wet hull; full boat with the same lines above. Kept, because the opening and the three kinds of number lean on it |
+| Six nervous systems (worm, fly, zebrafish, mouse, macaque, human tissue) | thing itself; scale (counts on one axis) | ModelsFigure (redraw F; kit ModelOrganisms, Rodent, Primates, CultureDish); OrganismFigure (scale plot) | checked: each organism recognisable, side views, the macaque sitting; fly count updated to 139,255 (FlyWire) in both |
+| Rat brain neuron count | scale | text only | added in text (200.13 million, H-H & Lent 2005); in FractionatorFigure |
+| Counting neurons: the isotropic fractionator (brain → homogenizer with detergent → suspension of nuclei → counting chamber, DAPI and NeuN) | process step by step; thing itself (homogenizer, chamber) | only in words ("dissolving brains into a suspension") | **FractionatorFigure** (section 3), from Herculano-Houzel & Lent 2005 |
+| Stretch reflex: spindle, sensory fibre, dorsal root, synapse, motor neuron, ventral root, motor axon, junction, calf muscle; the device (cuff and stimulator) | system in context; flow (numbered path); comparison (25 g vs 70 kg table) | ReflexLoopFigure (redraw F; kit LowerLeg, MuscleSpindle, SpinalCordCross, NerveCuff) | checked: shin and toes forward, calf behind with gastrocnemius and soleus; sensory fibre enters the dorsal root, motor axon leaves the ventral root; spindle and junction enlarged as the caption says; leaders end on their parts. Caption's bare [source] named and linked |
+| Six delays at two masses | data (bars) | reflex bar figure; ReflexLab | kept |
+| Rodent vs primate neuron rules | data plot | NeuronRulesFigure | kept |
+| Bench of species (made-up) | data; comparison | BenchLab, tables | kept |
+| Lever arm | data plot; comparison (mouse+rat vs mouse+dog) | FanFigure ×2 | kept |
+| Preparation shift: mouse body → slice in a dish; person → surgical tissue in a dish | process; comparison | DishBodyFigure, ChainFigure (redraw F) | checked; the 768/32 overlap of "shift: assumed" and "the mouse's" fixed (second line moved 3 units down, reads "= the mouse’s"; canvas 4 units taller) |
+| The answer as an order of questions (people → dish → kind of quantity → design) | map of relations; decision chain | only in words and the chain table | **ChoiceFigure** (section 7), with the kit's person, dish, mouse and macaque |
+| 3Rs | rule | words (three quoted principles) | covered by ChoiceFigure's order (people and dish before animals); no separate drawing |
+| Grid cells in bats, theta | passing example (one paragraph, practice 4) | none | not drawn: a passing example, not a mechanism the lesson explains |
+| Stroke-model differences (van der Worp) | quoted list | none | list only; no object |
+
+Optional analogy figure judged: TankFigure stays (the opening's three kinds of number are introduced on it) and is redrawn as a real tank, carriage, gauge and hull.
+
+## Sources re-read by the ladder (full pass, 29–30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| Dorkenwald et al. 2024, Nature 634:124 (FlyWire) | nature.com 503; read on PMC11446842 (Claude in Chrome) | 29 Dec 2026 | ADDS: one adult female brain, 139,255 neurons, 54.5 million chemical synapses. The page and both drawings now print 139,255; the "could not open" notes are removed. |
+| Herculano-Houzel & Lent 2005, J Neurosci 25:2518 | jneurosci.org refused; PMC6725175 read in Chrome (finding, 29 Dec) and again by WebFetch (30 Dec) for the method | 29–30 Dec 2026 | ADDS: adult rats n = 4, 331.65 M cells, 60.31% NeuN+, 200.13 M neurons (Table 1); method steps. The running text prints ±21.17 M for neurons, Table 1 ±12.17 M (CV 0.06 agrees with the table): no spread is printed. Used in section 1 (rat count) and the new FractionatorFigure. |

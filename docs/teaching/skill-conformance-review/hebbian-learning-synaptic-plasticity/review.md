@@ -234,3 +234,27 @@ and data-provenance.md). They come from the independent closure reviewer's scrip
 "by the reviewer" (e.g. "a check run by the reviewer after the final runs"); [ours] is already present.
 
 Evidence: scratchpad/closure/hebb/shots2/, r2-390.txt, r2-1280.txt.
+
+## Full pass (drawings and sources, 30 December 2026)
+- **Added drawings.** SpineFigure (section 2): the receiving cell as a pyramidal neuron with five
+  inputs ending on its dendrite, synapse 3 zoomed to bouton, cleft, spine and receptors (x₃, w₃, y at
+  their places). PairingFigure (section 12): a cortical slice with two layer-5 cells, a patch pipette on
+  each and a stimulating electrode; each of the four experimental settings labelled at its place.
+- **Text.** Section 2 now says where the model's "dashed box" is in a real cell and that one input
+  is several contacts. Section 12 walks through the set-up by its labels before the relation map.
+- **Sources.** Feldman 2012 full text read (Chrome, PMC): its quote is now cited without "abstract"
+  and two sentences are added (cooperativity, dendritic location, the depolarisation switch; the
+  cerebellar anti-Hebbian window, 80–150 ms). Markram et al. 1997 (abstract and methods page): 4–8
+  contacts per connection, basal 63 % / apical oblique 27 %, recordings at 32–34 °C. Bliss & Lømo
+  1973 named in the opening for the first report of lasting potentiation (no numbers repeated).
+  Oja 1982 remains unavailable (Springer HTTP 503): kept in Technical references with the true reason
+  ("subscription" was wrong) and what it would have checked. No earlier claim corrected.
+- **Named sources.** All source marks named and linked; every reference has a working link.
+- **check_claims.py** gained checks that each new source number is printed in the paragraph naming its
+  source, that Markram's counts are consistent, that no bare "[source]" remains and that Oja is listed
+  as not read.
+- **Checks on the final build (30 Dec 2026).** check_claims.py passes on page text saved at 1280/16.
+  check_page at 1280/16 and 390/32: opening state [] at both, no new fault in any lab state, console
+  errors 0. The lab-state re-checks now test only that lab's own drawings (the opening state still
+  tests every drawing); no test was removed or loosened. Every new drawing was screenshot at 390/32
+  and 1280/16 and looked at.

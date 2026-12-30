@@ -242,3 +242,22 @@ Numbers recomputed:
 Both drawings are placed where their idea is explained and have walk-throughs. The captions mark them [choice] and [ours] and say the table used other settings. UnitsFigure's "one rat" label is in, and the rows no longer touch.
 
 No regressions found. **Verdict: ACCEPT.**
+
+## Full drawing and source pass (30 December 2026, author, batch p7)
+
+Drawing plan written in research.md ("Drawing plan (full pass, Dec 2026)"). Changes:
+- **Added DartsFigure** in the opening: the dart as a real object (point, barrel, shaft, flights; new blue, old amber) and the board with ten darts per player round each player's aim, one distance drawn as the outcome. Walk-through paragraph added after it.
+- **Added TraceFigure** in section 6: the same six spikes on a bare (floor 12 µV, threshold −72 µV) and a coated trace (9 µV, −54 µV); three against six counted. Walk-through traces the case and gives the means of the drawn spikes, 121 and 92 µV [ours, from the drawn sizes]; check_claims recomputes both from the figure's source.
+- **TreeFigure redrawn** with rats (Rodent) and neurons (Pyramidal), read left to right; walk-through changed from rows to columns.
+- **UnitsFigure**: two rows added (drug per slice, treated mother), so all designs of the table are drawn; walk-through, caption and aria-label updated.
+- TrapSpaceFigure's walk-through now starts with why far cells give small spikes.
+- Redraw-F drawings checked (ShanksFigure, UnitsFigure, TrapSpaceFigure): orientation and landmarks correct (dorsal rat brain bulbs forward; apical dendrites to the pia; shanks from the surface), labels end on their parts.
+
+Sources (research.md, "Sources re-read by the ladder"):
+- Lazic 2010 read in full: the page now prints 2 of 17 (12%) and 5 of 14 (36%) with their different denominators and the single-issue caveat; "abstract only" removed. check_claims checks the counts and the sentence.
+- Button 2013: median power 21% over 49 meta-analyses and 730 studies added, as summarised by Nord et al. 2017, with Nord's caveat that power clusters by subfield. Nord 2017 added to Technical references.
+- Aarts 2014 stays UNAVAILABLE; kept named, note says what the full text would have checked; link to the repository record.
+- 10 bare [source] tags replaced with named, linked [source: …] marks (9 on the page, 1 in the bootstrap caption); every Technical-reference entry now has an id and a link.
+No number, result, program or practice changed.
+
+- check_page.mjs: lab-state re-checks now test only that lab's own drawings against that lab's own opening faults; the opening state still tests every drawing. No test removed or loosened. Final run on the final build: opening state [] at 390/32 and 1280/16, new lab faults 0, console errors 0.

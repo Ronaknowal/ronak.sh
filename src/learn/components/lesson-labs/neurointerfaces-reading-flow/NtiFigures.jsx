@@ -1,4 +1,10 @@
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc } from './NtiShared.jsx';
+import { useId } from 'react';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Units } from './NtiShared.jsx';
+import { line } from '../anatomy/palette.js';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
+import { Pyramidal } from '../anatomy/NeuronTypes.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
+import { ElectrochemCell, electrochemPoint, Potentiostat, potentiostatPoint, TestLead } from '../anatomy/ElectrochemCell.jsx';
 import { abs, cornerOf, mouth, phaseDeg, profile, randles } from '../../../data/neuro-interfaces-model.js';
 import { byhand, e3, fits } from '../../../data/neuro-interfaces-results.js';
 
@@ -30,6 +36,78 @@ function Capacitor({ x, y, c = ink.shared, slanted = false }) {
     <L plain c={c} sw={2.2} p={[[x - 2.5, y - 8], [x - 2.5, y + 8]]} />
     <L plain c={c} sw={2.2} p={slanted ? [[x + 4.5, y - 8], [x + 0.5, y + 8]] : [[x + 2.5, y - 8], [x + 2.5, y + 8]]} />
   </g>;
+}
+
+/* ---------------------------------------------------------------- D0: the electrode in tissue, three zoom levels */
+
+export function ZoomFigure() {
+  const clip = useId().replace(/:/g, '');
+  return <Figure id="nti-zoom">
+    <Canvas max={320} height={330} label="An electrode in tissue at two zoom levels, schematic. Top: a slab of cortex cut at right angles to its surface, the pia at the top; an insulated metal microwire comes down from above into the grey matter, and a pyramidal cell stands beside its tip; the wire's upper end leads to the amplifier. A box marks the tip. Bottom: the tip enlarged: the insulation stops a short way above the etched metal point, and the bare metal stands in the salt water between cells, in which sodium and chloride ions drift; the membrane of the nearby cell runs down one side. A box marks one spot of the metal's surface, the place the next drawing enlarges again.">
+      {E => {
+        const out = [], pia = 34, depth = 104, wx = E * 0.52, tipY = pia + 64;
+        const wire = { x: wx, y: tipY, scale: 0.85 };
+        out.push(<Units key="slab">
+          {/* labels sit on plain tissue (boxes in the slab's frame) and between the layer boundaries */}
+          <CortexSlab at={{ x: 0, y: pia }} width={E} depth={depth} white={0} texture={0.6} vessels={false} clear={[[E - 46, 56, E, 74], [wx + 9, 16, wx + 104, 34], [wx - 87, 36, wx - 43, 54]]} />
+          {/* the cell is clipped to the slab, so that no dendrite crosses the pia */}
+          <clipPath id={clip}><path d={`M0.6 ${pia + 1.6}H${(E - 0.6).toFixed(2)}V${pia + depth - 0.6}H0.6Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}><Pyramidal at={{ x: wx - 30, y: tipY + 4, scale: 0.42 }} apical={(tipY + 4 - pia - 16) / 0.42} length={22} collaterals={false} /></g>
+          <Microwire at={wire} length={(tipY - 6) / 0.85} bare={7} />
+        </Units>);
+        out.push(<R key="zb" x={wx - 8} y={tipY - 12} w={16} h={16} c={ink.text} sw={1} r={0} />);
+        out.push(<L key="zl1" plain c={ink.muted} sw={0.8} dash="3 2" p={[[wx - 8, tipY + 4], [8, 160]]} />);
+        out.push(<L key="zl2" plain c={ink.muted} sw={0.8} dash="3 2" p={[[wx + 8, tipY + 4], [E - 8, 160]]} />);
+        out.push(<T key="amp" x={wx + 8} y={14} a="start" c={ink.shared}>to the amplifier</T>);
+        out.push(<T key="pia" x={4} y={pia - 6} a="start" c={ink.muted}>pia (surface)</T>);
+        out.push(<T key="ctx" x={E - 4} y={pia + 70} a="end" c={ink.muted}>cortex</T>);
+        out.push(<T key="cell" x={wx - 45} y={pia + 50} a="end" c={ink.neutral}>a cell</T>);
+        out.push(<T key="wt" x={wx + 12} y={pia + 30} a="start" c={ink.shared}>insulated wire</T>);
+        // the tip enlarged: the bare metal point in the salt water, ions round it, a cell membrane at the left
+        const y0 = 162, h = 140, tx = E * 0.56, tip = { x: tx, y: y0 + h - 18, scale: 6.2 };
+        out.push(<L key="zf" plain c={ink.muted} sw={1} dash="3 2" p={[[8, y0], [E - 8, y0], [E - 8, y0 + h], [8, y0 + h], [8, y0]]} />);
+        out.push(<L key="mem" plain c={ink.neutral} sw={1.6} p={[[30, y0 + 2], [34, y0 + 50], [28, y0 + 100], [32, y0 + h - 2]]} />);
+        out.push(<L key="mem2" plain c={ink.neutral} sw={1.6} p={[[24, y0 + 2], [28, y0 + 50], [22, y0 + 100], [26, y0 + h - 2]]} />);
+        out.push(<Units key="tip"><Microwire at={tip} length={(h - 22) / 6.2} bare={7} /></Units>);
+        const ions = [[0.17, 0.09, 'Na⁺'], [0.78, 0.18, 'Cl⁻'], [0.88, 0.38, 'Na⁺'], [0.26, 0.62, 'Cl⁻'], [0.72, 0.82, 'Cl⁻'], [0.2, 0.9, 'Na⁺'], [0.9, 0.86, 'Na⁺']];
+        ions.forEach(([fx, fy, n], i) => out.push(<T key={`ion${i}`} x={8 + (E - 16) * fx} y={y0 + h * fy} c={ink.adapted}>{n}</T>));
+        const sx = tx + 3.4, sy = y0 + h - 40;
+        out.push(<R key="sb" x={sx - 5} y={sy - 6} w={12} h={12} c={ink.text} sw={1} r={0} />);
+        out.push(<T key="sbt" x={sx + 12} y={sy - 18} a="start" c={ink.text}>this surface:</T>);
+        out.push(<T key="sbt2" x={sx + 12} y={sy - 5} a="start" c={ink.text}>next drawing</T>);
+        out.push(<T key="bare" x={tx - 16} y={y0 + h - 24} a="end" c={ink.shared}>bare metal</T>);
+        out.push(<T key="ins" x={tx - 16} y={y0 + 34} a="end" c={ink.shared}>insulation</T>);
+        out.push(<T key="mt" x={40} y={y0 + h + 16} a="start" c={ink.neutral}>left: a cell’s membrane</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="nti-caption-note">Schematic, not to scale: a recording microwire is tens of micrometres thick and its tip a few micrometres to tens of micrometres long; cells, ions and the wire are drawn at no common scale.</p>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- D13a: the data behind Shannon's line */
+
+export function ShannonSetupFigure() {
+  return <Figure id="nti-shannon-setup">
+    <Canvas max={320} height={196} label="Where the data behind Shannon's line came from, schematic. A slab of cortex cut at right angles to its surface. On the surface, the pia, lies a flat platinum disc electrode a few millimetres across: the kind of electrode, placed on the surface of cat cortex, from which the line was drawn. Beside it, for comparison, a microelectrode's tip, tens of micrometres across, pushed into the grey matter; the review of Cogan and colleagues says microelectrodes do not follow the line's trade between charge and charge density.">
+      {E => {
+        const out = [], pia = 52, depth = 110, dx0 = 10, dw = E * 0.5, wx = E * 0.8;
+        out.push(<Units key="slab">
+          <CortexSlab at={{ x: 0, y: pia }} width={E} depth={depth} white={0} texture={0.6} vessels={false} clear={[[E - 160, 58, E, 86], [0, depth - 22, 190, depth - 6]]} />
+          <Microwire at={{ x: wx, y: pia + 46, scale: 1 }} length={pia + 26} bare={7} activeColour={ink.adapted} />
+        </Units>);
+        out.push(<R key="disc" x={dx0} y={pia - 5} w={dw} h={5} c={ink.shared} fill={ink.shared} o={0.6} r={1.5} sw={1.2} />);
+        out.push(<L key="lead" plain c={ink.shared} sw={1.4} p={[[dx0 + dw - 4, pia - 5], [dx0 + dw - 4, 38], [dx0 + dw + 14, 38]]} />);
+        out.push(<T key="d1" x={dx0} y={14} a="start" c={ink.shared}>platinum disc on the pia,</T>);
+        out.push(<T key="d2" x={dx0} y={27} a="start" c={ink.shared}>1.6 to 8 mm across</T>);
+        out.push(<T key="m1" x={E - 4} y={pia + 70} a="end" c={ink.adapted}>microelectrode:</T>);
+        out.push(<T key="m2" x={E - 4} y={pia + 83} a="end" c={ink.adapted}>does not follow the line</T>);
+        out.push(<T key="ctx" x={dx0} y={pia + depth - 10} a="start" c={ink.muted}>cortex (cat, in the studies)</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="nti-caption-note">Schematic: the disc is drawn to scale against the slab only roughly (cortex is about 2 mm thick); the microelectrode is drawn far thicker than it is. The disc sizes are 0.02 to 0.5 cm², converted to diameters.</p>
+  </Figure>;
 }
 
 /* ---------------------------------------------------------------- D1: two kinds of current meet */
@@ -148,29 +226,35 @@ export function DoubleLayerFigure() {
 /* ---------------------------------------------------------------- D11: the three-electrode set-up */
 export function SetupFigure() {
   return <Figure id="nti-setup">
-    <Canvas max={320} height={206} label="The measurement set-up, schematic. A beaker of saline holds three electrodes: the working electrode under test, a large counter electrode that closes the current loop, and a reference electrode through which no current flows. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.">
+    <Canvas max={320} height={228} label="The measurement set-up, schematic. A glass beaker of saline, closed by a cap, holds three electrodes: the working electrode under test, an insulated wire whose bare tip is the only metal in the liquid; a platinum counter electrode wound into a large coil, which closes the current loop; and a silver–silver chloride reference electrode, a glass barrel of salt solution with a chlorided silver wire and a porous plug at its foot, through which no current flows. Three leads clip them to the instrument, which shows the applied sine on its display. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.">
       {E => {
-        const left = 20, right = E - 20, top = 70, bottom = 170, wx = left + (right - left) * 0.25, rx = left + (right - left) * 0.5, cx = left + (right - left) * 0.78;
+        const left = 20, right = E - 20, cell = { x: E / 2, y: 196 }, copts = { w: right - left, h: 100, level: 0.7 };
+        const inst = { x: left + 6, y: 18 }, iopts = { w: right - left - 12, h: 30 };
+        const tops = ['workingTop', 'referenceTop', 'counterTop'].map(n => electrochemPoint(n, cell, copts));
+        const jacks = [0, 1, 2].map(i => potentiostatPoint(`jack${i}`, inst, iopts));
+        const cols = [ink.shared, ink.neutral, ink.muted];
+        const [wx, rx, cx] = tops.map(p => p[0]), vy = tops[0][1] + 11;
         const out = [
-          <Box key="inst" x={left + 10} y={6} w={right - left - 20} h={26} c={ink.text} />,
-          <T key="il" x={(left + right) / 2} y={23} c={ink.text}>instrument: sine or sweep</T>,
-          <L key="beak" plain c={ink.neutral} sw={1.6} p={[[left, top - 10], [left, bottom], [right, bottom], [right, top - 10]]} />,
-          <L key="sal" plain c={ink.adapted} sw={1.2} dash="4 3" p={[[left + 1, top + 8], [right - 1, top + 8]]} />,
-          <T key="sl" x={right} y={top + 2} a="end" c={ink.adapted}>saline</T>,
+          <T key="il" x={(left + right) / 2} y={12} c={ink.text}>instrument: sine or sweep</T>,
+          <Units key="rig">
+            <ElectrochemCell at={cell} {...copts} saline={ink.adapted} salineOpacity={0.12} colours={{ working: ink.shared, reference: ink.neutral, counter: ink.muted }} glass={ink.neutral} />
+            <Potentiostat at={inst} {...iopts} jackColours={cols} stroke={ink.text} traceColour={ink.adapted} />
+            {tops.map((t, i) => <TestLead key={i} from={jacks[i]} to={t} sag={6} colour={cols[i]} />)}
+          </Units>,
+          <T key="sl" x={left + 6} y={184} a="start" c={ink.adapted}>saline</T>,
         ];
-        [[wx, 'working', ink.shared, 4], [rx, 'reference', ink.neutral, 3], [cx, 'counter', ink.muted, 12]].forEach(([x, name, c, w], i) => {
-          out.push(<L key={`w${i}`} plain c={c} sw={1.6} p={[[x, 32], [x, top + 50]]} />);
-          out.push(<R key={`r${i}`} x={x - w / 2} y={top + 50} w={w} h={i === 2 ? 40 : 18} c={c} fill={c} o={0.7} />);
-          out.push(<T key={`n${i}`} x={x} y={bottom + (i === 1 ? 30 : 15)} c={c}>{name}</T>);
+        [[wx, 'working', ink.shared], [rx, 'reference', ink.neutral], [cx, 'counter', ink.muted]].forEach(([x, name, c], i) => {
+          out.push(<T key={`n${i}`} x={x} y={208 + (i === 1 ? 16 : 0)} c={c}>{name}</T>);
         });
         // V is measured between working and reference; I flows in at the working electrode and out at the counter
-        out.push(<L key="vb" plain c={ink.neutral} sw={1.2} p={[[wx, 44], [wx, 50], [wx, 47], [rx, 47], [rx, 44], [rx, 50]]} />);
-        out.push(<T key="v" x={(wx + rx) / 2} y={43} c={ink.neutral}>V</T>);
-        out.push(<L key="ia" c={ink.neutral} sw={1.4} p={[[cx + 8, 64], [cx + 8, 40]]} />);
-        out.push(<T key="i" x={cx + 13} y={56} a="start" c={ink.neutral}>I</T>);
+        out.push(<L key="vb" plain c={ink.neutral} sw={1.2} p={[[wx + 3, vy - 3], [wx + 3, vy + 3], [wx + 3, vy], [rx - 3, vy], [rx - 3, vy - 3], [rx - 3, vy + 3]]} />);
+        out.push(<T key="v" x={(wx + rx) / 2} y={vy - 4} c={ink.neutral}>V</T>);
+        out.push(<L key="ia" c={ink.neutral} sw={1.4} p={[[cx + 9, vy + 8], [cx + 9, vy - 10]]} />);
+        out.push(<T key="i" x={cx + 14} y={vy + 2} a="start" c={ink.neutral}>I</T>);
         return out;
       }}
     </Canvas>
+    <p className="nti-caption-note">Schematic, not to scale: the working electrode’s tip, tens of micrometres in a real cell, is drawn many times too large.</p>
   </Figure>;
 }
 
@@ -479,10 +563,25 @@ export function PoreLadderFigure() {
   const times = [0.01, 0.1, 1];
   const prof = times.map(t => Array.from({ length: 41 }, (_, i) => profile(i / 40, t, tau)));
   return <Figure id="nti-pores">
-    <Canvas max={320} height={232} label={`A pore as a ladder, schematic: liquid resistance along the pore (rungs in a row) and double-layer capacitance to the wall (rungs to ground), from the mouth to the sealed bottom. Below, the double-layer voltage along the pore after a constant current for one hundredth, one tenth and one pore time constant. Early on only the part near the mouth is charged; the mouth is always the most polarised point.`}>
+    <Canvas max={320} height={290} label={`One pore of a porous coating, drawn in section: a narrow channel of liquid between the grains of the coating, open to the saline at its mouth and closed by the metal at its sealed bottom, its walls lined by the double layer. Under it, the same pore as a ladder, schematic: liquid resistance along the pore (rungs in a row) and double-layer capacitance to the wall (rungs to ground), from the mouth to the sealed bottom. Below, the double-layer voltage along the pore after a constant current for one hundredth, one tenth and one pore time constant. Early on only the part near the mouth is charged; the mouth is always the most polarised point.`}>
       {E => {
-        const left = 20, right = E - 10, y = 40, n = 6, step = (right - left) / n;
+        const left = 20, right = E - 10, y = 98, n = 6, step = (right - left) / n;
         const out = [<T key="m" x={left} y={14} a="start" c={ink.adapted}>mouth</T>, <T key="b" x={right} y={14} a="end" c={ink.neutral}>sealed bottom</T>];
+        // the real pore: grains of the coating above and below a channel of liquid, the metal at its far end
+        const py0 = 44, half = 4.5, metal = right - 8, grains = [];
+        for (let x = left + 4, i = 0; x < metal - 4; x += 7.5, i += 1) {
+          const r1 = 4.6 + (i * 37 % 5) * 0.45, r2 = 4.4 + (i * 53 % 5) * 0.5;
+          grains.push([x, py0 - half - r1 + 0.8 + (i % 2) * 0.8, r1], [x + 3.7, py0 - half - r1 * 2.1, r1 * 0.85], [x + 2, py0 + half + r2 - 0.8 - (i % 3) * 0.5, r2], [x + 5.5, py0 + half + r2 * 2.1, r2 * 0.85]);
+        }
+        const circle = ([cx, cy, r]) => `M${(cx + r).toFixed(2)} ${cy.toFixed(2)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0`;
+        out.push(<Units key="pore">
+          <path d={`M${left - 8} ${py0 - half}H${metal}V${py0 + half}H${left - 8}Z`} fill={ink.adapted} fillOpacity={0.2} stroke="none" />
+          {grains.map((g, i) => <path key={i} d={circle(g)} fill={ink.fill} stroke={ink.line} {...line(0.8)} />)}
+          <path d={`M${left} ${py0 - half}H${metal}M${left} ${py0 + half}H${metal}`} fill="none" stroke={ink.shared} strokeDasharray="2 2" {...line(1.4)} />
+          <path d={`M${metal} ${py0 - 24}H${right}V${py0 + 24}H${metal}Z`} fill={ink.neutral} fillOpacity={0.35} stroke={ink.neutral} {...line(1.1)} />
+        </Units>);
+        out.push(<T key="pl" x={left} y={py0 + 36} a="start" c={ink.muted}>one pore, in section</T>);
+        out.push(<T key="ml" x={right} y={py0 + 36} a="end" c={ink.neutral}>metal</T>);
         for (let k = 0; k < n; k += 1) {
           out.push(<Resistor key={`r${k}`} x1={left + k * step + 4} x2={left + (k + 1) * step - 4} y={y} c={ink.adapted} />);
           out.push(<L key={`w${k}`} plain c={ink.neutral} sw={1.4} p={[[left + (k + 1) * step - 4, y], [left + (k + 1) * step, y], [left + (k + 1) * step, y + 12]]} />);
@@ -492,7 +591,7 @@ export function PoreLadderFigure() {
         }
         out.push(<L key="wall" plain c={ink.shared} sw={1.4} p={[[left, y + 21], [right, y + 21]]} />);
         out.push(<T key="wl" x={left} y={y + 36} a="start" c={ink.shared}>wall (double layer)</T>);
-        const top = 104, bottom = 196, vmax = Math.max(...prof[2]);
+        const top = 162, bottom = 254, vmax = Math.max(...prof[2]);
         const px = i => left + (right - left) * i / 40, py = v => bottom - (bottom - top) * v / vmax;
         out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[left, top - 4], [left, bottom], [right, bottom]]} />);
         prof.forEach((p, k) => out.push(<L key={`p${k}`} plain c={[ink.muted, ink.neutral, ink.text][k]} sw={2} dash={k === 0 ? '3 3' : k === 1 ? '6 3' : undefined} p={p.map((v, i) => [px(i), py(Math.max(0, v))])} />));

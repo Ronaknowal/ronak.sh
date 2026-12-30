@@ -136,5 +136,21 @@ if len(sys.argv) > 1:
     for leak in ("(−0.5, 0.5)", "(−0.5, −0.25)", "71.6°", "0.316", "(1 − c²)/(1 + β − c²)", "1 + β²/", "slope(h₁)"):
         check(leak not in body, f"practice answer not in the body: {leak}")
 
+# full pass (Dec 2026): sources named at their claims, the journal version, new drawings
+_root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+src = open(os.path.join(_root, "src", "learn", "data", "topics", "credit.jsx"), encoding="utf-8").read()
+figc = open(os.path.join(_root, "src", "learn", "components", "lesson-labs", "credit-reading-flow", "CreditFigures.jsx"), encoding="utf-8").read()
+refs = src.split('<H2>{"Technical references"}</H2>')[1].split("</section>")[0]
+check("[source]" not in src and "[source," not in src, "no bare or unnamed [source] tag is left on the page")
+sids = set(re.findall(r'<Src id="([a-z0-9]+)"', src)); rids = set(re.findall(r'<li id="ref-([a-z0-9]+)"', src))
+check(bool(sids) and sids <= rids, f"every named source links to an entry of the technical references ({len(sids)} sources; missing {sorted(sids - rids)})")
+check(all('href=' in li for li in re.findall(r'<li id="ref-[^"]+">.*?</li>', src, re.S)), "every anchored reference entry has a link")
+check("PMC5105169" in refs and "7:13276" in refs and "was not read by us" not in src, "Lillicrap et al. 2016 read (journal version) and no longer listed as unread")
+check(re.search(r"2\.4 % for backprop and 2\.1 % for feedback alignment, against 7\.2 % when only the last layer learns <Src id=\"lillicrap\">", src) is not None, "digits results 2.4 / 2.1 / 7.2 % carry the journal version")
+check(re.search(r"25 % chance of being connected both ways,\s*feedback alignment still reached 2\.4 % test error.{0,80}<Src id=\"lillicrap\">", src, re.S) is not None, "sparse-wiring result (2.4 % with half the connections removed) carries the journal version")
+check("PMC5716677" in refs and "e22901" in refs and "abstract only" not in refs.split('id="ref-guerguiev"')[1].split("</li>")[0], "Guerguiev et al. read in the published eLife version")
+check("<DendriteFigure />" in src and "<FeedbackFigure />" in src, "new drawings stand where the text walks through them")
+check("FB_SIGN = FB_WOUT.map(r => r.map(v => (v > 0 ? 0.5 : -0.5)))" in figc and "here ±0.5" in src, "feedback drawing: the sign grid is ±0.5 with the forward weights' signs, as the text says")
+
 print(f"{len(fails)} failures")
 sys.exit(1 if fails else 0)

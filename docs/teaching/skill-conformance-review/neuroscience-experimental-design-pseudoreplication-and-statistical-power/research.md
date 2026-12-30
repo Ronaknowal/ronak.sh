@@ -574,3 +574,39 @@ original 20** (the two killed calls are counted at their slot time, an upper bou
 - F5: lmm_t (between-animal df) leads means_t settled in 2 of 9 settings, both at ICC .05: 4 rats
   (+.028 ± .023) and 12 rats (+.039 ± .023); not settled at 6 rats, ICC .05, nor at ICC .2 or .5.
   (Corrected after closure round 1; the first version of this line said "only at 12 rats".)
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names, the kinds of view it needs (of the 11: thing itself, cut-away, zoom, process, system in context, flow, timeline, scale, comparison, map of relations, data plot), what draws it now, and what this pass adds. Maths and data plots are listed apart at the end.
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| A dart and its flights (opening story) | thing itself; comparison (new vs old flights) | none before | **DartsFigure** (opening): two steel-tip darts from the side, point, barrel with grip rings, shaft, flights; new flights blue, old amber |
+| The dartboard, four players and their throws | thing itself; map of relations (throws nested in players); the measured outcome | none before | **DartsFigure**: board face (bull, outer bull, treble and double rings, 20 segments, in greys), ten darts per player round each player's aim (cross), one dart's distance from the bull as the outcome |
+| Arm → rat → cell nesting | map of relations (hierarchy); the real animals and cells | TreeFigure: circles and dots (stand-in shapes) | **TreeFigure redrawn**: read left to right; each rat drawn from the side (Rodent), three pyramidal neurons per rat (Pyramidal), lines no coin crossed |
+| Experimental unit vs observational unit across designs (cage, probe per rat, two shanks, slice, litter, trial) | thing itself per design; comparison | UnitsFigure: four designs (cage, probe per rat, shanks, trial); slice and litter only in the table | **UnitsFigure**: two rows added, a drug per slice (two dishes with a living brain slice each, CultureDish) and a treated mother (mother rat in blue, pups in grey), so every design of the table is drawn |
+| A rat with one chronic probe (headcap, connector, cable) | thing itself | UnitsFigure row 2 (Rodent with headcap) | kept |
+| Rat brain from above, craniotomy, two-shank probe in cortex | thing itself; zoom (brain → cortex slab); system in context | ShanksFigure (redraw F) | checked: dorsal brain with olfactory bulbs forward and cerebellum behind; pyramidal cells' apical dendrites rise to the pia; shanks enter from the surface; caption names the enlargements. Kept |
+| Cells of one rat sharing the rat's level | comparison (by rat vs pooled) | RatsFigure | kept |
+| Hierarchical bootstrap draw | process step by step | BootstrapFigure | kept; its caption's bare [source] now names Saravanan et al. 2020 |
+| Mixed-model weighting of unequal rats | comparison; data | WeightsFigure | kept |
+| Threshold detection on a recorded trace (noise floor, six times the floor, counted spikes) | process (trace → threshold → counted); timeline (true time axis); comparison (bare vs coated) | only in words before | **TraceFigure** (section 6): two filtered traces of the same six spikes, noise floor 12 vs 9 µV, threshold −72 vs −54 µV, counted spikes marked |
+| Electrode tip among cells at distances (why small spikes are far cells) | thing itself (microwire, neurons); scale (rings) | TrapSpaceFigure (redraw F) | checked and kept; its walk-through now opens with why far cells give small spikes, linking it to TraceFigure |
+| Pre-registered plan: dated plan → coin → implant → blind recording → count → test; confirmatory vs exploratory | timeline; map of relations (fork) | PlanFigure | kept |
+| Brain slices in a recording chamber, litters (table rows) | thing itself | none before | drawn in UnitsFigure (above) |
+| Culture plates and wells | — | none | practice 1 only; not drawn, so the practice is not answered on the page |
+
+Maths and data plots (not drawings of the thing): NestedLab (one simulated study, two intervals), PowerFigure (null and shifted t, the 5% line), CeilingFigure (power against cells), PlannerLab (power against animals), the trap lab's lognormal, the five tables.
+
+Optional analogy figure judged: the TreeFigure is not an analogy but the page's map of relations; it stays, redrawn with real rats and neurons. The darts story had no drawing at all; DartsFigure adds it, because the opening, section 5 (both flights per player) and section 6 (missed darts) lean on it.
+
+## Sources re-read by the ladder (full pass, 29–30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| Lazic 2010, BMC Neurosci 11:5 | Claude in Chrome, PMC2817684, full text | 29 Dec 2026 | CONFIRMS and ADDS: one issue of Nature Neuroscience (Aug 2008), 19 papers, 17 with inferential statistics; 3 described enough, 2 of them pseudoreplicated (12% of 17); 5 of the 14 others suspected (36%); "not necessarily representative". The page now prints the counts and the two denominators; "abstract only" removed. |
+| Button et al. 2013, Nat Rev Neurosci 14:365 | original: nature.com 503 in Chrome, no repository file, Europe PMC not open; read via Nord et al. 2017 (PMC5566862, Chrome) | 29 Dec 2026 | CONFIRMS 21% median power over 49 meta-analyses (730 studies), secondhand; printed "as summarised by Nord et al. 2017". |
+| Nord, Valton, Wood & Roiser 2017, J Neurosci 37:8051 | Claude in Chrome, PMC5566862, full text | 29 Dec 2026 | ADDS: power across the 730 studies is multimodal; lowest clusters mostly candidate-gene and null meta-analyses. Added as the caveat beside the 21%. New entry in Technical references. |
+| Aarts et al. 2014, Nat Neurosci 17:491 | nature.com 503 in Chrome; not in PMC (Europe PMC REST); UvA-DARE record has the abstract, no file | 29 Dec 2026 | UNAVAILABLE (full text). Kept named; the 53% stays from the abstract; the "up to 80%" stays unused; the Technical-references entry says what the full text would have checked and links the repository record. |
+
+Every bare [source] on the page (and in the bootstrap caption) now names its source, linked to an id in Technical references; every entry there carries a link.

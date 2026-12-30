@@ -601,3 +601,33 @@ final runs: at β 0.001 the symmetric estimate matched the exact gradient within
 its relative error exceeded 1 in most worlds. Processor time used in stage 2: about 52 minutes (cap 60, ask at
 48 — the coordinator approved L11 at the projected 55); one run of world 3101 was killed by a limit that counted
 queue waiting and was rerun unchanged.
+
+## Drawing plan (full pass, Dec 2026)
+
+| object / process | views it needs | drawing before this pass | added or changed in this pass |
+|---|---|---|---|
+| the newsroom picture (feeds, reporters, editor, slips) | map of relations | NewsroomFigure | — |
+| forward and feedback axons between two cortical areas; the synapses | thing itself, system in context | CortexFigure | — |
+| the 20–32–2 network and the local box at one synapse | map of relations | NetworkFigure | — |
+| what backprop sends back | process | BackwardFigure, SynapseLab | — |
+| the task | data plot | TaskFigure | — |
+| what sits in the feedback weights under each rule (transpose, random, signs, learned) | comparison on the data structure | none (in words) | **FeedbackFigure**: four 4 × 2 corners of the feedback matrix, shaded by sign with values: copied transpose, fixed random, ±0.5 signs, learned close to the transpose |
+| feedback alignment's flow field, the locked-readout control, the alignment angle | process, comparison | FlowFigure, ControlFigure, AlignmentLab | — (the journal version now cited for the angle's course) |
+| settling network, energy, free and nudged phases | process | SettlingFigure, PhasesFigure, SettleLab, NudgeLab | — |
+| the experiment and its loops | process | ExperimentFigure, LoopFigure, WorldsFigure | — |
+| hidden-unit planes; costs | data plot, comparison | PlaneFigure, StoreFigure | — |
+| a pyramidal cell with segregated basal and apical compartments (Guerguiev et al.) | thing itself, relation (forward vs feedback input sites), the model beside the real cell | none (one sentence from an abstract) | **DendriteFigure**: a pyramidal neuron in a layered slab, forward axons on basal dendrites, feedback axons on the apical tuft in layer I, a calcium plateau on the apical trunk; beside it the two-compartment unit (W_in x below, B_fb δ_out above) |
+
+Maths and data plots: TaskFigure, FlowFigure, ControlFigure, WorldsFigure, PlaneFigure, the labs and tables.
+
+## Source log (full pass, Dec 2026)
+
+| source | route and date | what it changed on the page |
+|---|---|---|
+| Lillicrap, Cownden, Tweed & Akerman 2016, Nat Commun 7:13276 | Claude in Chrome, PMC5105169 (nature.com 503; Fig. 3 read as an image), 29 Dec 2026 | CONFIRMS 2.4 % (backprop) and 2.1 % (feedback alignment), 20 runs, 784–1000–10 on 10,000 test images; ADDS 7.2 % for the last layer alone (checked on Fig. 3a), the course of the alignment angle (near 90°, shrinking, never zero, Fig. 2b) and the sparse test (2.4 % with half of W and B removed). The costs paragraph now cites the journal version; claims read only in the 2014 preprint (the quotations, reciprocal connections, eq. 1–2, the conserved matrix form, the region of bad starts) keep citing the preprint, listed as its own entry. "Not read by us" removed. |
+| Guerguiev, Lillicrap & Richards 2017, eLife 6:e22901 | Claude in Chrome, PMC5716677 (published version), 29 Dec 2026 | CONFIRMS and replaces the arXiv-abstract citation: segregated basal/apical compartments as in neocortical pyramidal cells, local error from apical feedback even with random feedback weights, apical calcium plateaus as the motivation, better than a single-layer network on digits; drawn in DendriteFigure. |
+| Grossberg 1987; Crick 1989; Kolen & Pollack 1994; Xie & Seung 2003 | not attempted (books or subscription) | Still cited only as the papers read cite them; listed as "Named only, not read" in the Technical references. |
+| an unnamed review (HTTP 403) | not identifiable from the records | Not named. |
+
+Every source tag now names its source and links to its entry: 19 bare "[source]" or "[source, …]" tags replaced
+(and the tags that named a source without a link now link).

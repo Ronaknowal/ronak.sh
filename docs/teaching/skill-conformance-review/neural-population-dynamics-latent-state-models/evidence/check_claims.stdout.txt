@@ -57,7 +57,7 @@ Sentences of the rendered page
   ok    A4 carried into the forecast claims (opening, closing table, readiness, answer)
   ok    “Multi-Dimensional Output Prediction & Closed-Loop Decoding” is marked (planned) wherever it is named (2 times)
   ok    “Movement, Speech & Sensory-State Decoding” is marked (planned) wherever it is named (1 times)
-  ok    “Computational Models of Memory” is marked (planned) wherever it is named (2 times)
+  ok    “Computational Models of Memory” is named and never marked (planned) (2 times)
   ok    page text holds no undefined
   ok    page text holds no NaN
   ok    page text holds no Infinity
@@ -82,4 +82,13 @@ Numbers typed by hand
   ok    practice 4 solution matches its run
   ok    budget: 62.6 saved + 37.4 twice + 3.4 checks + about 10 start-up = 113 (page: about 113)
 
-79 of 79 checks hold
+Full pass (Dec 2026): sources named at their claims, new drawings
+  ok    no bare [source] tag is left on the page
+  ok    every named source links to an entry of the technical references (8 sources)
+  ok    every anchored reference entry has a link
+  ok    Churchland et al. and Lebedev et al., now read, carry their claims and are no longer "not read by us"
+  ok    Sussillo and Barak stays an unread note in the technical references
+  ok    new drawings stand where the text walks through them
+  ok    sequence drawing: five neurons in a fixed order and projection weights at 72° steps, as the caption says
+  ok    tissue drawing: the rear needles are clipped, not painted over with a dark mask
+87 of 87 checks hold

@@ -1,5 +1,7 @@
-import { useMemo } from 'react';
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './SpxShared.jsx';
+import { useId, useMemo } from 'react';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './SpxShared.jsx';
+import { ProbeShank, Pyramidal } from '../anatomy/index.js';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
 import { results } from '../../../data/spectral-results.js';
 import { burstTrace, rng } from '../../../data/spectral-model.js';
 
@@ -36,14 +38,19 @@ function makeTrials() {
 
 export function TrialsFigure() {
   const trials = useMemo(makeTrials, []);
+  const clip = useId().replace(/:/g, '');
   return <Figure id="trials">
-    <Canvas label="An electrode in cortex records the field. Five single one-second trials each show one or two brief 20 Hz events at different times; the average of their power over trials is a smooth band that seems to last the whole second. The cortex is drawn as a schematic, not to scale." height={E => 292} max={320}>
+    <Canvas label="A recording probe pushed into a slab of cortex, among pyramidal cells whose apical dendrites run up to the surface, records the field at its lowest site, in the layer of the cell bodies. Five single one-second trials each show one or two brief 20 Hz events at different times; the average of their power over trials is a smooth band that seems to last the whole second. The cortex is drawn as a schematic, not to scale." height={E => 292} max={320}>
       {E => {
         const out = [], left = 70, right = E - 6, w = right - left;
-        out.push(<R key="tis" x={4} y={6} w={54} h={150} c={ink.axis} fill={ink.fill} />);
-        for (let i = 0; i < 3; i += 1) out.push(<L key={`cell${i}`} plain c={ink.walk} sw={1.2} p={[[14 + 11 * i, 140], [14 + 11 * i, 60], [10 + 11 * i, 40]]} />);
-        out.push(<L key="el" plain c={ink.adapted} sw={3} p={[[48, 2], [48, 100]]} />);
-        out.push(<C key="tip" x={48} y={102} r={3} c={ink.adapted} fill={ink.adapted} />);
+        const pia = 8, probe = { x: 51, y: 108, scale: 0.85 };
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 4, y: pia }} width={54} depth={142} white={0} texture={0.7} vessels={false} />
+          {/* the slab is a cut block: a dendrite that reaches its side is cut there */}
+          <clipPath id={clip}><path d={`M4.6 0H57.4V${pia + 141.4}H4.6Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}>{[[19, 112], [30, 104], [40, 114]].map(([x, y], i) => <Pyramidal key={i} at={{ x, y, scale: 0.42 }} apical={(y - pia - 18) / 0.42} length={40} collaterals={false} stroke={ink.walk} />)}</g>
+          <ProbeShank at={probe} length={(probe.y - 1) / 0.85} layout="column" sites={16} base={false} active={[0]} activeColour={ink.adapted} stroke={ink.adapted} />
+        </Units>);
         out.push(<T key="tl" x={4} y={172} a="start" c={ink.muted}>cortex</T>);
         out.push(<T key="elt" x={4} y={186} a="start" c={ink.adapted}>electrode</T>);
         trials.forEach((tr, k) => {
@@ -68,6 +75,26 @@ export function TrialsFigure() {
 
 /* ---------------------------------------------------------------- D2: the shoe pod */
 
+/* A running shoe seen from the side, toe to the right, drawn in its own frame 100 long and 40 tall:
+ * the outsole with its tread, the foam midsole (thicker under the heel), the upper with its heel counter,
+ * collar, tongue and toe box, and the laces crossing over the instep. */
+const SHOE = [[3, 37], [1, 30], [1, 22], [3, 13], [8, 8], [15, 10], [22, 9.5], [27, 5], [32, 5.5], [36, 9], [48, 12.5], [60, 16], [72, 20], [84, 23.5], [93, 26], [98, 29], [99, 33], [96, 36], [88, 38], [70, 39], [45, 39.2], [20, 38.8]];
+function RunningShoe({ x, y, scale }) {
+  const w = { strokeWidth: 1.2, vectorEffect: 'non-scaling-stroke', strokeLinejoin: 'round', strokeLinecap: 'round' };
+  const pt = pts => pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a} ${b}`).join('');
+  const laces = [0, 1, 2, 3, 4].map(k => { const a = 38 + 7 * k, b = 9.8 + 2.4 * k; return `M${a - 2.5} ${b - 2.6}L${a + 3} ${b + 1.4}M${a + 3} ${b - 1.6}L${a - 2.5} ${b + 2.4}`; }).join('');
+  const tread = Array.from({ length: 13 }, (_, k) => { const a = 8 + 7 * k; return `M${a} ${36.6}L${a - 1.5} ${38.8}`; }).join('');
+  return <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    <path d={`${pt(SHOE)}Z`} fill={ink.fill} stroke={ink.walk} {...w} />
+    <path d={pt([[1.4, 30], [20, 31], [45, 32.6], [70, 32], [88, 30.2], [98.4, 29.4]])} fill="none" stroke={ink.walk} {...w} />
+    <path d={pt([[2.4, 35.6], [30, 36.4], [70, 36.4], [94, 34.6]])} fill="none" stroke={ink.line} {...w} />
+    <path d={tread} fill="none" stroke={ink.line} {...w} />
+    <path d={pt([[2, 27], [9, 23], [16, 26.5], [20, 30.6]])} fill="none" stroke={ink.line} {...w} />
+    <path d={pt([[84, 23.5], [80, 28.6], [88, 30.2]])} fill="none" stroke={ink.line} {...w} />
+    <path d={laces} fill="none" stroke={ink.walk} {...w} />
+  </g>;
+}
+
 export function ShoeFigure() {
   const sessions = useMemo(() => {
     const r = rng(11), n = 300, f = 1.42, mk = kind => Array.from({ length: n }, (_, i) => {
@@ -80,15 +107,16 @@ export function ShoeFigure() {
     return [['steady run', mk('steady')], ['strides wax and wane', mk('wax')], ['interval sprints', mk('int')]];
   }, []);
   return <Figure id="shoe">
-    <Canvas label="A motion sensor clipped to a running shoe records up-and-down acceleration. Three sessions — a steady run, strides that wax and wane, and interval sprints with walking between — all have their stride band at the same place, and can have the same spectrum." height={234} max={320}>
+    <Canvas label="A running shoe from the side, with its sole, foam midsole, upper and laces; a small motion sensor clipped to the laces records up-and-down acceleration. Three sessions — a steady run, strides that wax and wane, and interval sprints with walking between — all have their stride band at the same place, and can have the same spectrum." height={234} max={320}>
       {E => {
         const out = [], left = 66, w = E - left - 4;
-        // shoe
-        out.push(<L key="shoe" plain close c={ink.walk} fill={ink.fill} sw={1.6} p={[[4, 40], [8, 22], [24, 20], [34, 28], [56, 32], [58, 42], [4, 42]]} />);
-        out.push(<R key="pod" x={22} y={12} w={14} h={9} c={ink.adapted} fill={ink.adapted} o={0.5} />);
+        // a running shoe from the side, toe to the right, with the pod clipped to its laces
+        out.push(<Units key="shoe"><RunningShoe x={3} y={16} scale={0.56} /></Units>);
+        const pod = [3 + 0.56 * 50, 16 + 0.56 * 10.5];
+        out.push(<L key="podbody" plain close c={ink.adapted} fill={ink.adapted} o={0.55} sw={1.2} p={[[-6, -3.4], [6, -3.4], [6.6, 2.6], [-6.6, 2.6]].map(([u, v]) => [pod[0] + u * 0.96 - v * 0.28, pod[1] + u * 0.28 + v * 0.96])} />);
         out.push(<T key="podl" x={30} y={60} c={ink.adapted}>shoe pod</T>);
         out.push(<T key="podu" x={30} y={73} c={ink.muted}>m/s², up</T>);
-        out.push(<L key="up" c={ink.adapted} sw={1.4} p={[[46, 26], [46, 4]]} />);
+        out.push(<L key="up" c={ink.adapted} sw={1.4} p={[[pod[0] + 1, pod[1] - 5], [pod[0] + 1, 2]]} />);
         sessions.forEach(([name, y], k) => {
           const y0 = 6 + k * 46;
           out.push(<T key={`n${k}`} x={left} y={y0 + 8} a="start" c={ink.text}>{name}</T>);

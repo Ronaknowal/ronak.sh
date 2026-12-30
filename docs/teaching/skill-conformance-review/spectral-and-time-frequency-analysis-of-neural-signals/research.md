@@ -585,3 +585,39 @@ raw-runs.json (record folder) and judge.py re-run: results.json identical apart 
 SHA-256 is in ledger-row-proposal.json. Raw per-run outputs of every printed number: raw-runs.json (record folder; the
 lab traces of E1, which results.json holds, are left out of it). Running total of processor time: about 12 minutes
 (stage 1 and smoke runs about 2, finals 9.8, practice and library checks under 1).
+
+## Drawing plan (full pass, Dec 2026)
+
+| object / process | views it needs | drawing before this pass | added or changed in this pass |
+|---|---|---|---|
+| electrode in cortex, single trials, averaged power | thing itself, comparison | TrialsFigure | cells clipped to the slab's outline (clipPath) so no dendrite crosses its edge |
+| the runner's shoe pod and three sessions | thing itself, comparison | ShoeFigure (the shoe a seven-point polygon, the pod a box) | a real running shoe from the side (outsole with tread, foam midsole thicker at the heel, upper with heel counter, collar, tongue, toe box, laces) with the pod clipped to its laces along the lace line |
+| samples → window → DFT → density | process, flow | PipelineFigure (thumbnails of the data at each step) | — |
+| window shapes and leakage; padding vs recording longer | comparison | WindowFigure, SpreadFigure | — |
+| Welch segments, Slepian tapers, side lobes | process, comparison | WelchFigure, TaperFigure, LobesFigure | — |
+| time-frequency tiles, Morlet wavelet, cone of influence | process | TilesFigure, MorletFigure, EdgeFigure | — |
+| two generators with the same spectrum; power, events, surrogates | process, comparison | GeneratorFigure, PowerFigure, EventFigure, SurrogateFigure, BurstPowerFigure | — |
+| aperiodic line and peak; band boxes | data plot | LogLogFigure | — |
+| four changes that all lower alpha power (Donoghue et al. Fig. 1c) | comparison (changed case) | none (the conflation was one abstract sentence) | **AmbiguityFigure**: four small log-log spectra, each baseline vs one change (peak lower, peak moved, whole spectrum lower, line flatter), with the computed 8–12 Hz change printed under each |
+| flank rule and fitted line | process | FlankFigure, ChangesFigure | — |
+| spikes leaking into the field band | thing itself, data plot | SpikeLeakFigure | — |
+| filtered noise making a phase | process | PhaseFigure | — |
+| coherence as averaged arrows | maths | CoherenceFigure | — |
+| field spread: one source, two electrodes, reference | thing itself, flow (field through tissue), comparison (two traces at zero lag) | none (only the abstract fourth arrow panel) | **FieldSpreadFigure**: an active patch of pyramidal cells, nested equipotential contours, shanks A (near) and B (far), a surface reference, and the two recorded traces in phase |
+| decision summary; many-pixel tests | relation, data plot | DecisionFigure, PixelsFigure | — |
+
+Maths and data plots: WindowFigure, SpreadFigure, LobesFigure, MatchedFigure, PowerFigure, BurstPowerFigure,
+LogLogFigure, ChangesFigure, CoherenceFigure, PixelsFigure, the labs and tables.
+
+## Source log (full pass, Dec 2026)
+
+| source | route and date | what it changed on the page |
+|---|---|---|
+| Donoghue et al. 2020, Nat Neurosci 23:1655 | Claude in Chrome, PMC8106550 (author manuscript), 29 Dec 2026 | CONFIRMS the abstract sentence already quoted and ADDS Fig. 1c's four-way ambiguity (lower peak, shifted centre frequency, broadband shift, changed exponent behind one apparent alpha drop) and the point that band power is non-zero with no rhythm; drawn in AmbiguityFigure with our own spectra and our own arithmetic. "Abstract only" removed. |
+| Cohen 2019 (Morlet FWHM) | access failure, not in PMC (subscription) | Still unread; a "Not read" note in the Technical references (the FWHM convention comes from the MNE documentation). |
+| Prerau et al. 2017 | Europe PMC full text HTTP 500 | Still unread; a "Not read" note; nothing rests on it. |
+| FieldTrip cluster tutorial | redirect only | Still unread; a "Not read" note; section 12 rests on the MNE tutorial. |
+
+Every source tag now names its source and links to its entry: 3 bare "[source]" tags replaced, and the tags that
+already named a source (Shin, Miller, Torrence & Compo, Ray & Maunsell, Bastos & Schoffelen, the documentation) now
+link to their entries.

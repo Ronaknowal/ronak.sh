@@ -272,3 +272,7 @@ Figures redrawn as true-outline anatomy using the shared components in src/learn
 - Restored from sources now read: Fischl & Dale 2000 (cortex 2.5 ± 0.7 mm; gyri 2.7, sulci 2.2; 30 subjects); Begovic et al. 2014 Table 3 (EMG→force 49.73 ± 6.99 ms, rectus femoris, 14 young men, knee 30°; component order EMG→ultrasound 19.21, →MMG 20.5, then force); Hursh's slope of 6 (8–117 m/s) from Gasser's lecture. The reader-facing "Not used as sources" note is removed.
 - Drawings: MuscleLegFigure redrawn as the thigh muscle with EMG, MMG and ultrasound and the Begovic timeline; new CordCrossFigure (cord cross-section with way in, way out and the descending command).
 - check_claims: source values pinned in ladder.js and checked against the papers; claims for every restored sentence; ban list extended.
+
+## Review fixes (30 Dec)
+- MuscleLegFigure redrawn with its set-up: a level thigh with the femur, the rectus femoris along its front, the knee bent 30° (arc and dashed extension), the lower leg (kit LowerLeg, clipped at the knee) strapped at the shin to a force gauge on a fixed mount. The EMG now runs and grows to the end of the axis; the caption says its shape is drawn.
+- Fischl & Dale's condition ("measured at the crowns of the gyri", Table 1 footnote) is in the body next to 2.5 ± 0.7 mm. The table's Dziadkowiak and Cantone tags are linked. CordCrossFigure's ascending dot moved laterally (cuneate part of the dorsal column). Instruments enlarged.

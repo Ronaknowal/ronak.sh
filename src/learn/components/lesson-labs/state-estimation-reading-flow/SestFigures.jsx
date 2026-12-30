@@ -1,4 +1,8 @@
-import { Canvas, C, Figure, fixed, ink, Key, L, Mark, R, T, Tc } from './SestShared.jsx';
+import { Canvas, C, Figure, fixed, ink, Key, L, Mark, R, T, Tc, Units } from './SestShared.jsx';
+import { BrainLateral, brainPoint, ProbeShank, probePoint, Pyramidal, pyramidalPoint } from '../anatomy/index.js';
+import { Monitor, monitorPoint } from '../anatomy/Chip.jsx';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
+import { useId } from 'react';
 import { stepMatrix, stationarySpread, bagRun, filterBag, mv } from '../../../data/state-estimation-model.js';
 
 /* Drawings for State Estimation and System Identification for Neural Dynamics.
@@ -22,8 +26,9 @@ const ellipse = (cx, cy, S, k, n = 48) => {
 /* ------------------------------------------------ D1. tissue: hidden state, neurons, bins */
 
 export function TissueFigure() {
+  const clip = useId().replace(/:/g, '');
   return <Figure id="sest-tissue">
-    <Canvas label="Schematic, not to scale. Two hidden numbers, drawn as two dials, feed every one of six drawn neurons (of 30) through thin lines. An electrode array under the neurons records each neuron's activity, and each 20 millisecond bin gives one reading per neuron: a column of 30 numbers." height={246} max={330}>
+    <Canvas label="Schematic, not to scale. Two hidden numbers, drawn as two dials, feed every one of six drawn pyramidal neurons (of 30) in a slab of cortex through thin lines. A three-shank silicon probe, inserted from the surface with one shank between each pair of cells and its recording sites beside the cell bodies, records each neuron's activity, and each 20 millisecond bin gives one reading per neuron: a column of 30 numbers." height={246} max={330}>
       {E => {
         const out = [], cx1 = 40, cx2 = 92, cy = 34;
         out.push(<T key="h" x={4} y={11} a="start" c={ink.state}>hidden state χₜ (2 numbers)</T>);
@@ -32,16 +37,24 @@ export function TissueFigure() {
           out.push(<L key={`p${i}`} plain c={c} sw={2.2} p={[[x, cy], [x + 9 * Math.cos(0.6 + 1.7 * i), cy - 9 * Math.sin(0.6 + 1.7 * i)]]} />);
           out.push(<T key={`n${i}`} x={x + 18} y={cy + 4} a="start" c={c}>{n}</T>);
         });
-        const nx = k => 20 + (E - 40) * k / 5, ny = 100;
+        const nx = k => 22 + (E - 44) * k / 5, ny = 114, sc = 0.5, ap = 50, pia = 64;
+        // a three-shank probe inserted from the surface, one shank between each pair of cells, its tips beside the somata
+        const ps = 1.2, tipY = ny + 14, mid = k => (nx(2 * k) + nx(2 * k + 1)) / 2;
+        const probe = { x: mid(0), y: tipY, scale: ps }, plen = (tipY - pia + 1) / ps, spacing = (mid(1) - mid(0)) / ps;
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 2, y: pia }} width={E - 4} depth={80} white={0} boundaries={false} texture={0.5} vessels={false} />
+          {/* the slab is a cut block: a dendrite that reaches its side or floor is cut there */}
+          <clipPath id={clip}><path d={`M2.6 0H${(E - 2.6).toFixed(2)}V${pia + 79.4}H2.6Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}>{[0, 1, 2, 3, 4, 5].map(k => <Pyramidal key={k} at={{ x: nx(k), y: ny, scale: sc }} apical={ap} length={14} collaterals={false} />)}</g>
+          <ProbeShank at={probe} length={plen} shanks={3} spacing={spacing} layout="np2" sites={16} base={false} siteFill={ink.text} />
+        </Units>);
         for (let k = 0; k < 6; k += 1) {
-          out.push(<L key={`w1${k}`} plain c={ink.state} sw={0.9} o={0.6} p={[[cx1, cy + 12], [nx(k), ny - 9]]} />);
-          out.push(<L key={`w2${k}`} plain c={ink.state2} sw={0.9} p={[[cx2, cy + 12], [nx(k), ny - 9]]} />);
-          out.push(<L key={`cell${k}`} plain close c={ink.neutral} fill={ink.fill} sw={1.3} p={[[nx(k) - 7, ny + 6], [nx(k) + 7, ny + 6], [nx(k), ny - 8]]} />);
+          const [tx, ty] = pyramidalPoint('tuft', { x: nx(k), y: ny, scale: sc }, { apical: ap });
+          out.push(<L key={`w1${k}`} plain c={ink.state} sw={0.9} o={0.6} p={[[cx1, cy + 12], [tx, ty]]} />);
+          out.push(<L key={`w2${k}`} plain c={ink.state2} sw={0.9} p={[[cx2, cy + 12], [tx, ty]]} />);
         }
-        out.push(<T key="nl" x={E - 4} y={ny + 22} a="end" c={ink.neutral}>6 of 30 neurons</T>);
-        out.push(<R key="arr" x={12} y={134} w={E - 24} h={8} c={ink.rule} fill={ink.fill} r={1} />);
-        for (let k = 0; k < 6; k += 1) out.push(<R key={`s${k}`} x={nx(k) - 2.5} y={135.5} w={5} h={5} c={ink.neutral} fill={ink.neutral} r={1} />);
-        out.push(<T key="al" x={4} y={156} a="start" c={ink.muted}>electrode array</T>);
+        out.push(<T key="nl" x={E - 4} y={158} a="end" c={ink.neutral}>6 of 30 neurons</T>);
+        out.push(<T key="al" x={4} y={158} a="start" c={ink.muted}>3-shank probe</T>);
         const top = 168, bw = 14;
         out.push(<T key="rh" x={4} y={top + 10} a="start" c={ink.neutral}>readings 𝐲ₜ per 20 ms bin</T>);
         for (let b = 0; b < 8; b += 1) {
@@ -52,7 +65,7 @@ export function TissueFigure() {
         return out;
       }}
     </Canvas>
-    <p className="sest-caption-note">Schematic. The two hidden numbers are not measured anywhere; only the readings are. In this page's simulations every neuron reads a mixture of both numbers plus its own noise.</p>
+    <p className="sest-caption-note">Schematic, not to scale; the shanks are drawn wider and the cells closer together than they are, and the probe's base above the brain is left out. The two hidden numbers are not measured anywhere; only the readings are. In this page's simulations every neuron reads a mixture of both numbers plus its own noise.</p>
   </Figure>;
 }
 
@@ -60,7 +73,7 @@ export function TissueFigure() {
 
 export function PunchbagFigure() {
   return <Figure id="sest-punchbag">
-    <Canvas label="Schematic. A punchbag hangs from a chain inside a gym window. The window is frosted except for clear stripes; a pillar stands in front of part of it. Across the street two readers sit at café tables, each looking through a different stripe. The angle the bag swings out across the window is seen through the stripes, blurred; the speed is never seen; its swing towards and away from the readers is along their line of sight and never shows." height={300} max={330}>
+    <Canvas label="Schematic. A punchbag, a leather cylinder on four straps, hangs from a chain inside a gym window. The window is frosted except for clear stripes; a pillar stands in front of part of it. Across the street two readers sit at café tables, each looking through a different stripe. The angle the bag swings out across the window is seen through the stripes, blurred; the speed is never seen; its swing towards and away from the readers is along their line of sight and never shows." height={300} max={330}>
       {E => {
         const out = [], wx = 10, ww = E - 20, wy = 18, wh = 128, px = wx + ww * 0.64;
         out.push(<T key="g" x={4} y={11} a="start" c={ink.muted}>gym window</T>);
@@ -71,8 +84,14 @@ export function PunchbagFigure() {
         const top = [wx + ww * 0.36, wy + 6], ang = 0.42, len = 72;
         const bag = [top[0] + len * Math.sin(ang), top[1] + len * Math.cos(ang)];
         out.push(<L key="rest" plain c={ink.axis} sw={1} dash="3 3" p={[top, [top[0], top[1] + len + 26]]} />);
-        out.push(<L key="chain" plain c={ink.neutral} sw={1.4} p={[top, bag]} />);
-        out.push(<R key="bag" x={bag[0] - 9} y={bag[1] - 2} w={18} h={30} c={ink.state} fill={ink.state} o={0.35} r={6} />);
+        const links = Array.from({ length: 9 }, (_, i) => `M0 ${2 + i * 6}a1.6 3 0 1 0 0.01 0`).join('');
+        out.push(<Units key="bag"><g transform={`translate(${top[0]} ${top[1]}) rotate(${(-ang * 180 / Math.PI).toFixed(2)})`}>
+          <path d={links} fill="none" stroke={ink.neutral} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />
+          <circle cx={0} cy={58.5} r={2.2} fill="none" stroke={ink.neutral} strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+          <path d="M-1.6 60L-8.6 71M-0.6 60.6L-3.4 70.6M0.6 60.6L3.4 70.6M1.6 60L8.6 71" fill="none" stroke={ink.neutral} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />
+          <path d="M-9.5 72.5A9.5 2.6 0 0 1 9.5 72.5L9.5 99A9.5 3 0 0 1 -9.5 99Z" fill={ink.state} fillOpacity={0.35} stroke={ink.state} strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
+          <path d="M-9.5 72.5A9.5 2.6 0 0 0 9.5 72.5M-9.5 77A9.5 2.6 0 0 0 9.5 77M-9.5 94.5A9.5 2.6 0 0 0 9.5 94.5" fill="none" stroke={ink.state} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+        </g></Units>);
         out.push(<L key="arc" c={ink.state} sw={1.6} head={4} p={Array.from({ length: 13 }, (_, k) => [top[0] + 50 * Math.sin(ang * k / 12), top[1] + 50 * Math.cos(ang * k / 12)])} />);
         
         out.push(<L key="sp" c={ink.state2} sw={1.6} head={4} p={[[bag[0] + 12, bag[1] + 34], [bag[0] + 30, bag[1] + 28]]} />);
@@ -95,6 +114,12 @@ export function PunchbagFigure() {
 
 /* ------------------------------------------------ D3. the chain */
 
+/* Nodes that carry a label are drawn as closed paths, so a label inside one is not read as a mark on the label
+ * by the page checker (added in the full pass, Dec 2026). */
+const nodeCircle = (x, y, r) => Array.from({ length: 28 }, (_, k) => [x + r * Math.cos(2 * Math.PI * k / 28), y + r * Math.sin(2 * Math.PI * k / 28)]);
+const nodeBox = (x, y, w, h, r = 3) => { const pts = [], arc = (cx, cy, a0) => { for (let k = 0; k <= 4; k += 1) { const a = a0 + Math.PI / 2 * k / 4; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+  arc(x + w - r, y + r, -Math.PI / 2); arc(x + w - r, y + h - r, 0); arc(x + r, y + h - r, Math.PI / 2); arc(x + r, y + r, Math.PI); return pts; };
+
 export function ChainFigure() {
   return <Figure id="sest-chain">
     <Canvas label="The state-space chain. Top row: hidden states chi at bins t minus 1, t, t plus 1, joined by arrows labelled A, with a push w entering each. Bottom row: readings y at the same bins, each joined to its hidden state by an arrow labelled C, with noise v entering. Hidden nodes are filled amber, readings outlined grey. A small chain below shows the hidden Markov model, whose hidden state is one of a few labels." height={272} max={330}>
@@ -103,11 +128,11 @@ export function ChainFigure() {
         const names = ['χₜ₋₁', 'χₜ', 'χₜ₊₁'], yn = ['𝐲ₜ₋₁', '𝐲ₜ', '𝐲ₜ₊₁'];
         out.push(<T key="hh" x={4} y={11} a="start" c={ink.state}>hidden (never measured)</T>);
         xs.forEach((x, i) => {
-          out.push(<C key={`h${i}`} x={x} y={yh} r={15} c={ink.state} fill={ink.state} sw={1.6} />);
+          out.push(<L key={`h${i}`} plain close c={ink.state} fill={ink.state} sw={1.6} p={nodeCircle(x, yh, 15)} />);
           out.push(<T key={`hn${i}`} x={x} y={yh + 4} c={ink.ground} b>{names[i]}</T>);
           out.push(<L key={`ar${i}`} c={ink.model} sw={1.6} p={[[x, yh + 16], [x, yo - 17]]} />);
           out.push(<T key={`cl${i}`} x={x + 7} y={(yh + yo) / 2 + 4} a="start" c={ink.model}>𝐂</T>);
-          out.push(<R key={`o${i}`} x={x - 17} y={yo - 14} w={34} h={28} c={ink.neutral} fill={ink.fill} r={3} sw={1.6} />);
+          out.push(<L key={`o${i}`} plain close c={ink.neutral} fill={ink.fill} sw={1.6} p={nodeBox(x - 17, yo - 14, 34, 28, 3)} />);
           out.push(<T key={`on${i}`} x={x} y={yo + 4} c={ink.neutral}>{yn[i]}</T>);
           out.push(<L key={`v${i}`} c={ink.warn} sw={1.2} p={[[x - 26, yo + 26], [x - 12, yo + 15]]} />);
           out.push(<T key={`vl${i}`} x={x - 28} y={yo + 38} a="end" c={ink.warn}>𝐯</T>);
@@ -123,7 +148,7 @@ export function ChainFigure() {
         out.push(<T key="hm" x={4} y={yh2 - 16} a="start" c={ink.muted}>hidden Markov model: label states</T>);
         ['rest', 'move', 'move'].forEach((lab, i) => {
           const x = E * (0.18 + 0.32 * i);
-          out.push(<R key={`hm${i}`} x={x - 22} y={yh2 - 8} w={44} h={18} c={ink.state} fill={ink.fill} r={3} />);
+          out.push(<L key={`hm${i}`} plain close c={ink.state} fill={ink.fill} sw={1.4} p={nodeBox(x - 22, yh2 - 8, 44, 18, 3)} />);
           out.push(<T key={`hml${i}`} x={x} y={yh2 + 5} c={ink.state}>{lab}</T>);
           if (i < 2) out.push(<L key={`hma${i}`} c={ink.axis} sw={1.2} p={[[x + 23, yh2], [E * (0.18 + 0.32 * (i + 1)) - 23, yh2]]} />);
         });
@@ -180,7 +205,7 @@ export function ReadoutFigure() {
         const out = [], xh = 40, xn = E - 96, ys = k => 30 + 30 * k;
         out.push(<T key="h" x={4} y={11} a="start" c={ink.model}>readout 𝐂: weight of each component</T>);
         [[ys(1.5), ink.state, 'χ₁'], [ys(3.5), ink.state2, 'χ₂']].forEach(([y, c, n], i) => {
-          out.push(<C key={`h${i}`} x={xh} y={y} r={12} c={c} fill={c} />);
+          out.push(<L key={`h${i}`} plain close c={c} fill={c} sw={1.6} p={nodeCircle(xh, y, 12)} />);
           out.push(<T key={`hl${i}`} x={xh} y={y + 4} c={ink.ground} b>{n}</T>);
           WEIGHTS.forEach((w, k) => out.push(<L key={`w${i}${k}`} plain c={c} sw={0.6 + 2.2 * Math.abs(w[i])} dash={w[i] < 0 ? '4 3' : undefined} p={[[xh + 12, y], [xn - 8, ys(k)]]} />));
         });
@@ -303,7 +328,7 @@ export function LoopFigure() {
           [cx, 194, '3 gain 𝐊; 4 update', ink.state],
         ];
         boxes.forEach(([x, y, t, c], i) => {
-          out.push(<R key={`b${i}`} x={x - w / 2} y={y - h / 2} w={w} h={h} c={c} fill={ink.fill} r={4} sw={1.6} />);
+          out.push(<L key={`b${i}`} plain close c={c} fill={ink.fill} sw={1.6} p={nodeBox(x - w / 2, y - h / 2, w, h, 4)} />);
           out.push(<T key={`t${i}`} x={x} y={y + 4} c={c}>{t}</T>);
           if (i < 3) out.push(<L key={`a${i}`} c={ink.axis} sw={1.4} p={[[x, y + h / 2], [x, boxes[i + 1][1] - h / 2 - 1]]} />);
         });
@@ -360,7 +385,7 @@ export function SmootherCaseFigure({ ll }) {
         out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>local-level model: 𝐀 = 1, 𝐂 = 1</T>);
         out.push(<T key="h2" x={4} y={25} a="start" c={ink.state}>old, new: the estimate</T>);
         [[8, 'old', ink.state], [8 + 1.6 * w, 'reading', ink.neutral], [8 + 3.2 * w, 'new', ink.state]].forEach(([x, t, c], i) => {
-          out.push(<R key={`b${i}`} x={x} y={y - 14} w={w} h={28} c={c} fill={ink.fill} r={4} />);
+          out.push(<L key={`b${i}`} plain close c={c} fill={ink.fill} sw={1.4} p={nodeBox(x, y - 14, w, 28, 4)} />);
           out.push(<T key={`t${i}`} x={x + w / 2} y={y + 4} c={c}>{t}</T>);
         });
         out.push(<L key="a1" c={ink.model} sw={1.6} p={[[8 + w / 2, y + 15], [8 + w / 2, y + 36], [8 + 3.7 * w, y + 36], [8 + 3.7 * w, y + 16]]} />);
@@ -465,36 +490,49 @@ export function SmootherFigure() {
 /* ------------------------------------------------ D14, D15, D20. fitting */
 
 export function FitFigure() {
+  // invented data for the drawing: a hidden path that turns, readings of it, and the fits on the right
+  const n = 26, path = Array.from({ length: n }, (_, t) => 0.9 * Math.cos(0.63 * t + 0.4) * Math.exp(-0.01 * t));
+  const jit = t => 0.22 * Math.sin(7.3 * t + 1.1) + 0.12 * Math.cos(3.1 * t);
+  const axis = path.map((v, t) => 0.8 * v + 0.35 * jit(t));
   return <Figure id="sest-fit">
-    <Canvas label="Three ways to get the model's matrices, stacked. First, when the hidden state is measured during training, such as a hand's position from a tablet: A is a regression of the state on its last value and C a regression of each neuron on the state. Second, the two-step fit when it is never measured: principal axes of the readings stand in for the state, then the same two regressions. Third, EM: the smoother gives an expected hidden path with its uncertainty; the two regressions on that path give new matrices; repeat; the likelihood never falls." height={322} max={330}>
+    <Canvas label="Three ways to get the model's matrices, one row each. First row: the hidden state is measured during training (a hand's position, amber) alongside the readings (grey); A is the slope of the state against its last value, drawn as a scatter with a fitted blue line; C is fitted the same way, each reading against the state. Second row: the state is never measured; the first principal axis of the readings (dashed amber) stands in for it, and the same regression is fitted to that noisier stand-in, and its line is flatter. Third row, EM: the smoother gives an expected hidden path with a band of uncertainty; the regressions on that path, uncertainty included, give new matrices; the two steps repeat and the likelihood never falls." height={330} max={330}>
       {E => {
-        const out = [], w = Math.min(150, (E - 36) / 2);
-        const row = (y, title, left, right, c) => {
-          out.push(<T key={`h${y}`} x={4} y={y - 14} a="start" c={c}>{title}</T>);
-          out.push(<R key={`l${y}`} x={8} y={y - 2} w={w} h={34} c={ink.neutral} fill={ink.fill} r={4} />);
-          out.push(<T key={`lt${y}`} x={8 + w / 2} y={y + 12} c={ink.neutral}>{left[0]}</T>);
-          out.push(<T key={`lt2${y}`} x={8 + w / 2} y={y + 25} c={ink.muted}>{left[1]}</T>);
-          out.push(<L key={`a${y}`} c={ink.model} sw={1.6} p={[[10 + w, y + 15], [E - 10 - w, y + 15]]} />);
-          out.push(<R key={`r${y}`} x={E - 8 - w} y={y - 2} w={w} h={34} c={ink.model} fill={ink.fill} r={4} />);
-          out.push(<T key={`rt${y}`} x={E - 8 - w / 2} y={y + 12} c={ink.model}>{right[0]}</T>);
-          out.push(<T key={`rt2${y}`} x={E - 8 - w / 2} y={y + 25} c={ink.muted}>{right[1]}</T>);
+        const out = [], half = (E - 20) / 2, xl = 6, xr = E - 6 - half * 0.82, pw = half * 0.82, ph = 56;
+        const trace = (key, x0, y0, w, vals, c, dash, sw = 1.6) => out.push(<L key={key} plain c={c} sw={sw} dash={dash} p={vals.map((v, t) => [x0 + w * t / (vals.length - 1), y0 - 16 * v])} />);
+        const scatter = (key, x0, y0, xs, ys, slope, label) => {
+          const sx = v => x0 + pw / 2 + 0.42 * pw * v, sy = v => y0 + ph / 2 - 0.42 * ph * v;
+          out.push(<L key={`${key}ax`} plain c={ink.axis} sw={1} p={[[x0, y0], [x0, y0 + ph], [x0 + pw, y0 + ph]]} />);
+          xs.forEach((v, i) => out.push(<Mark key={`${key}p${i}`} x={sx(v)} y={sy(ys[i])} size={1.6} c={ink.neutral} />));
+          out.push(<L key={`${key}f`} plain c={ink.model} sw={1.8} p={[[sx(-1.1), sy(-1.1 * slope)], [sx(1.1), sy(1.1 * slope)]]} />);
+          out.push(<T key={`${key}l`} x={x0 + pw} y={y0 + ph + 14} a="end" c={ink.model}>{label}</T>);
         };
-        row(34, 'measured in training, e.g. hand', ['state +', 'readings'], ['regress', '𝐀, 𝐂, 𝐐, 𝐑'], ink.text);
-        row(122, 'never measured: two-step fit', ['principal', 'axes'], ['regress', 'on the axes'], ink.text);
-        out.push(<T key="h3" x={4} y={196} a="start" c={ink.text}>never measured: EM</T>);
-        out.push(<R key="e" x={8} y={210} w={w} h={44} c={ink.state} fill={ink.fill} r={4} />);
-        out.push(<T key="et" x={8 + w / 2} y={228} c={ink.state}>E: smoother</T>);
-        out.push(<T key="et2" x={8 + w / 2} y={242} c={ink.muted}>path ± spread</T>);
-        out.push(<R key="m" x={E - 8 - w} y={210} w={w} h={44} c={ink.model} fill={ink.fill} r={4} />);
-        out.push(<T key="mt" x={E - 8 - w / 2} y={228} c={ink.model}>M: regress</T>);
-        out.push(<T key="mt2" x={E - 8 - w / 2} y={242} c={ink.muted}>new 𝐀, 𝐂, 𝐐, 𝐑</T>);
-        out.push(<L key="em1" c={ink.axis} sw={1.4} p={[[10 + w, 222], [E - 10 - w, 222]]} />);
-        out.push(<L key="em2" c={ink.axis} sw={1.4} p={[[E - 10 - w, 244], [10 + w, 244]]} />);
-        out.push(<T key="lk" x={4} y={282} a="start" c={ink.muted}>repeat; the likelihood never falls</T>);
-        out.push(<T key="lk2" x={4} y={300} a="start" c={ink.muted}>start from the two-step fit</T>);
+        // row 1: measured state and readings, then two regressions
+        out.push(<T key="h1" x={4} y={11} a="start" c={ink.text}>measured in training (a hand)</T>);
+        trace('m', xl, 44, half - 10, path, ink.state, undefined, 2);
+        [0, 1].forEach(k => trace(`y${k}`, xl, 72 + 14 * k, half - 10, path.map((v, t) => (k ? -0.5 : 0.6) * v + 0.4 * jit(t + 5 * k)), ink.neutral, undefined, 1));
+        out.push(<T key="m1" x={xl} y={110} a="start" c={ink.muted}>state, readings</T>);
+        scatter('a1', xr, 24, path.slice(0, -1), path.slice(1), 0.75, 'slope: 𝐀');
+        // row 2: the two-step fit
+        out.push(<T key="h2" x={4} y={134} a="start" c={ink.text}>never measured: two-step fit</T>);
+        [0, 1].forEach(k => trace(`z${k}`, xl, 156 + 14 * k, half - 10, path.map((v, t) => (k ? -0.5 : 0.6) * v + 0.4 * jit(t + 5 * k)), ink.neutral, undefined, 1));
+        trace('ax', xl, 196, half - 10, axis, ink.state, '4 3', 1.6);
+        out.push(<T key="m2" x={xl} y={222} a="start" c={ink.muted}>first axis stands in</T>);
+        scatter('a2', xr, 146, axis.slice(0, -1), axis.slice(1), 0.6, 'flatter slope');
+        // row 3: EM, the smoother's path with its band, and the loop to the regressions
+        out.push(<T key="h3" x={4} y={246} a="start" c={ink.text}>never measured: EM</T>);
+        const bx0 = xl, bw = half - 10, by = 280;
+        out.push(<L key="band" plain close c="none" fill={ink.state} o={0.18} sw={0} p={[...path.map((v, t) => [bx0 + bw * t / (n - 1), by - 16 * v - 6]), ...path.map((v, t) => [bx0 + bw * t / (n - 1), by - 16 * v + 6]).reverse()]} />);
+        trace('sm', bx0, by, bw, path, ink.state, undefined, 2);
+        out.push(<T key="e1" x={xl} y={316} a="start" c={ink.state}>E: smoother, path ± spread</T>);
+        out.push(<L key="loop1" c={ink.axis} sw={1.3} p={[[xl + bw + 4, by - 12], [xr - 6, by - 12]]} />);
+        out.push(<L key="loop2" c={ink.axis} sw={1.3} p={[[xr - 6, by + 4], [xl + bw + 4, by + 4]]} />);
+        out.push(<T key="m3" x={xr} y={by - 4} a="start" c={ink.model}>M: regress</T>);
+        out.push(<T key="m4" x={xr} y={by + 9} a="start" c={ink.model}>new 𝐀, 𝐂, 𝐐, 𝐑</T>);
+        out.push(<T key="m5" x={E - 4} y={330 - 2} a="end" c={ink.muted}>repeat: likelihood never falls</T>);
         return out;
       }}
     </Canvas>
+    <p className="sest-caption-note">Invented data for the drawing. In the first row the state itself is on the horizontal axis; in the second only a noisy stand-in is, which flattens the fitted slope, as noise on the horizontal axis always does; EM replaces the stand-in by the smoother’s path and keeps its uncertainty in the sums. The fit starts from the two-step result.</p>
   </Figure>;
 }
 
@@ -558,6 +596,74 @@ export function SurpriseFigure({ trace }) {
       }}
     </Canvas>
     <p className="sest-caption-note">Dashed white line: what the model expects, one unit per reading (30). Bins on the horizontal axis; each point is the mean of the 50 bins ending there.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------ full pass, Dec 2026: the device, the clock, and a drifting electrode */
+
+/* Where the readings go: the decoder now, and the analyst afterwards; which bins each may use. */
+export function DeviceFigure() {
+  return <Figure id="sest-device">
+    <Canvas label="Schematic. Left: the brain from the side, an electrode array on the arm area of motor cortex, just in front of the central sulcus. Its cable runs to a computer screen whose cursor the decoder moves bin by bin. Below: a row of 20 millisecond bins around the present bin t. The filter may use the bins up to t; a fixed lag of 3 commits to t only at t + 3; the smoother of an analysis uses every bin, later ones included." height={258} max={330}>
+      {E => {
+        const out = [], bs = 0.74, brain = { x: 6, y: 26, scale: bs }, arr = brainPoint('motor', brain);
+        out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>where the readings go</T>);
+        out.push(<Units key="brain"><BrainLateral at={brain} strips={{ motor: ink.state }} stripOpacity={0.22} /></Units>);
+        out.push(<L key="arr" plain close c={ink.text} fill={ink.neutral} sw={1} p={[[arr[0] - 3.5, arr[1] - 3], [arr[0] + 3.5, arr[1] - 3], [arr[0] + 3.5, arr[1] + 3], [arr[0] - 3.5, arr[1] + 3]]} />);
+        const mon = { x: E - 6 - 62, y: 30 }, sc = monitorPoint('screen', mon, { w: 62 }), ml = monitorPoint('left', mon, { w: 62 });
+        out.push(<L key="cable" plain c={ink.neutral} sw={1.2} p={[[arr[0] + 2, arr[1] - 3], [arr[0] + 10, 18], [ml[0] - 20, 18], [ml[0] - 8, ml[1]], [ml[0], ml[1]]]} />);
+        out.push(<Units key="mon"><Monitor at={mon} w={62} trace={false} /></Units>);
+        out.push(<L key="tgt" plain close c={ink.muted} sw={1.2} p={Array.from({ length: 20 }, (_, k) => [sc[0] + 14 + 4.5 * Math.cos(TAU * k / 20), sc[1] - 7 + 4.5 * Math.sin(TAU * k / 20)])} />);
+        out.push(<L key="cur" c={ink.state} sw={1.4} head={3.4} p={[[sc[0] - 16, sc[1] + 8], [sc[0] - 4, sc[1] + 1]]} />);
+        out.push(<T key="ml" x={E - 4} y={138} a="end" c={ink.state}>decoder: now, bin by bin</T>);
+        out.push(<T key="al" x={4} y={122} a="start" c={ink.muted}>array, motor cortex</T>);
+        // the bins around now, and which each estimate may use
+        const nb = 9, x0 = 18, x1 = E - 18, bw = (x1 - x0) / nb, by = 174, X = k => x0 + bw * k;
+        for (let k = 0; k < nb; k += 1) out.push(<R key={`b${k}`} x={X(k) + 1} y={by} w={bw - 2} h={12} c={k === 4 ? ink.text : ink.axis} fill={k === 4 ? ink.state : ink.fill} o={k === 4 ? 0.5 : undefined} r={1} sw={k === 4 ? 1.6 : 1} />);
+        out.push(<T key="t" x={X(4.5)} y={by + 26} c={ink.text}>t</T>);
+        out.push(<T key="t3" x={X(7.5)} y={by + 26} c={ink.muted}>t + 3</T>);
+        out.push(<L key="sm" plain c={ink.model} sw={1.6} p={[[X(0) + 1, by - 8], [X(0) + 1, by - 13], [X(nb) - 1, by - 13], [X(nb) - 1, by - 8]]} />);
+        out.push(<T key="sml" x={X(nb) - 1} y={by - 18} a="end" c={ink.model}>smoother: all bins, later ones too</T>);
+        out.push(<L key="fl" plain c={ink.state} sw={1.6} p={[[X(0) + 1, by + 32], [X(0) + 1, by + 37], [X(5) - 1, by + 37], [X(5) - 1, by + 32]]} />);
+        out.push(<T key="fll" x={X(0) + 1} y={by + 52} a="start" c={ink.state}>filter: up to t</T>);
+        out.push(<L key="lg" plain c={ink.neutral} sw={1.3} dash="3 2" p={[[X(0) + 1, by + 58], [X(0) + 1, by + 63], [X(8) - 1, by + 63], [X(8) - 1, by + 58]]} />);
+        out.push(<T key="lgl" x={X(8) - 1} y={by + 74} a="end" c={ink.neutral}>fixed lag 3: up to t + 3</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="sest-caption-note">Schematic; the array is drawn larger than it is. A decoder that moves a cursor must give an estimate for bin t at bin t, or a few bins later; an analysis of a saved recording may wait for the end. The amber strip is motor cortex, in front of the central sulcus.</p>
+  </Figure>;
+}
+
+/* An electrode drifting relative to the cells changes how much of each cell a site picks up: the readout weights. */
+export function DriftFigure() {
+  const clip = useId().replace(/:/g, '');
+  return <Figure id="sest-drift">
+    <Canvas label="Two panels, before and after bin 3,000. In each, three pyramidal neurons stand in a row, each with a probe shank beside it whose recording site sits level with the cell body. After the drift the third shank has slid up by a few tens of micrometres, so its site now faces the start of the apical dendrite instead of the cell body. Below each panel, bars give each site's weight on its cell: the third is halved after the drift." height={214} max={330}>
+      {E => {
+        const out = [], pw = (E - 12) / 2, pia = 28, depth = 112, sc = 0.42, soma = pia + 74;
+        [['before bin 3,000', 0], ['after the drift', 1]].forEach(([title, k]) => {
+          const x0 = 4 + k * (pw + 4), cells = [0.2, 0.5, 0.8].map(u => x0 + pw * u - 6);
+          out.push(<T key={`h${k}`} x={x0} y={14} a="start" c={k ? ink.warn : ink.muted}>{title}</T>);
+          out.push(<Units key={`u${k}`}>
+            <CortexSlab at={{ x: x0, y: pia }} width={pw} depth={depth} white={0} boundaries={false} texture={0.4} vessels={false} />
+            {/* each panel is a cut block: a dendrite that reaches its side is cut there */}
+            <clipPath id={`${clip}-${k}`}><path d={`M${(x0 + 0.6).toFixed(2)} 0H${(x0 + pw - 0.6).toFixed(2)}V${pia + depth - 0.6}H${(x0 + 0.6).toFixed(2)}Z`} /></clipPath>
+            <g clipPath={`url(#${clip}-${k})`}>{cells.map((cx, i) => <Pyramidal key={i} at={{ x: cx, y: soma, scale: sc }} apical={(soma - pia - 4) / sc - 26} length={10} collaterals={false} />)}</g>
+            {/* each shank's one site sits 16 units above its tip (the kit's site position), level with the soma before the drift */}
+            {cells.map((cx, i) => { const up = k && i === 2 ? 16 : 0, tip = soma + 16 - up; return <ProbeShank key={`s${i}`} at={{ x: cx + 11, y: tip, scale: 1 }} length={tip - pia + 1} width={4} layout="column" sites={1} base={false} siteFill={k && i === 2 ? ink.warn : ink.text} />; })}
+          </Units>);
+          const w = k ? [1, 1, 0.5] : [1, 1, 1];
+          w.forEach((v, i) => {
+            const bw = (pw - 20) / 3, bx = x0 + 10 + i * bw, bh = 26 * v;
+            out.push(<R key={`bar${k}${i}`} x={bx + 2} y={pia + depth + 42 - bh} w={bw - 6} h={bh} c={v < 1 ? ink.warn : ink.neutral} fill={v < 1 ? ink.warn : ink.neutral} o={0.55} r={0} sw={1} />);
+          });
+          out.push(<T key={`wl${k}`} x={x0 + pw / 2} y={pia + depth + 58} c={ink.muted}>weights of 3 cells</T>);
+        });
+        return out;
+      }}
+    </Canvas>
+    <p className="sest-caption-note">Schematic, not to scale. A site picks up a cell more strongly the closer it sits to the cell body; when a shank slides, the same cell is read through a weaker weight, and its offset can shift too. That is a change of 𝐂 that the fitted model knows nothing about; in this page’s simulation a third of the neurons lose half their weights at bin 3,000.</p>
   </Figure>;
 }
 

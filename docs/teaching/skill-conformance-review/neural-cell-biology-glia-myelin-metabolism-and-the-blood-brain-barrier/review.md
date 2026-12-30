@@ -493,3 +493,30 @@ Independent reviewer; rechecked only the fixes listed above and looked for regre
 
 **Verdict: ACCEPT**
 - Coherence fix (27 December 2026): Readiness now also sends the reader to Action Potential Propagation and Myelinated Axon Conduction for why short internodes conduct slowly (existing propagation link); the hop description in section 2 is unchanged. Evidence text re-saved at 1280/16; check_claims.py 103 checks, 0 failed; check_page at 1280/16 and 390/32: opening state clean, 84 lab states with no new fault, no console errors.
+
+## Full pass (30 December 2026, author of batch p6)
+
+Under the updated skill (draw every concept as the real thing, revise the text around each drawing, read the sources that were unread, name every source at its claim). Drawing plan and source log: research.md, "Drawing plan (full pass, Dec 2026)" and "Source re-reading used in this pass".
+
+**Drawing added.** ScalingFigure (section 2): an unwrapped axon whose event creeps, a wrapped fibre whose event hops (time t per spacing L), and the same fibre twice as large in every length (the same t per 2L). The scaling argument and the fixed multiplier had been words only. The paragraph after it walks through the three fibres by their labels; the multiplier bullet refers back to it.
+
+**Text changed.**
+- Opening: the sentence "we could not read a measured rule … the page gives none" replaced by the measured cat rule and its condition (fixed time per hop only at fixed proportions).
+- Section 2: "What we could not read" replaced by "The measured rule": Boyd & Kalu's 5.7 and 4.6 m/s per µm (as used by Arbuthnott et al.), Scurfield & Latimer's ~6 m/s per µm and Waxman & Bennett's 5.5 (as quoted by Koestinger et al.), and the times per hop at 115 diameters (20.2, 25.0 µs; 28.4 µs for the 40.44 m/s model fibre) [ours].
+- Section 2 table and the paragraph after it: the normal mice at 3 weeks, about 455 µm and about 21 m/s read by eye from Wu et al.'s Figure 3 (time per hop about 22 µs [ours]), with "approximate, nothing rests on the last digit".
+- "Spacing hardly matters": the model fibre's 40.44 → 31.91 m/s at halved internodes.
+- Fixed multiplier: points to the new drawing; says a constant was read for the wrapped law only; names Hartline & Colman as unread.
+- Section 3: Wolf (2008) quoted directly (2 °C, 40 mW/cm², 1.6 mW/g of SAR "valid for most tissues in the body"), its origins (AAMI, muscle studies, the SAR rule) and its caveat (no similar work on nervous tissue); 47 CFR 1.1310(c) for the 1.6 W/kg; the sentence on what was read now names the chapter and the rule. The "as quoted by Marblestone and Miziev" bullet is gone.
+- Section 5: Chestek et al. (2011) added after Freire et al.: spike size −2.4 % a month, −37 % in two months in one animal, decoding from threshold crossings mostly unaffected; the study does not say why.
+- Closing table and Readiness: the measured slope added; "no measured slope could be read" removed; Readiness asks why a speed in proportion to diameter is a fixed hop time only when spacing grows with the fibre.
+- Technical references: ids and links for every entry; Arbuthnott, Koestinger, Wolf, 47 CFR 1.1310 and Chestek added; Hartline & Colman named as not used, with what it would have checked; ISO 14708-1 and Kim et al. 2007 kept as named only.
+
+**Source corrections.** One attribution: the 5.7 and 4.6 factors are Boyd & Kalu (1979)'s measurements, cited by Arbuthnott et al. (1980); printed so. Nothing on the page contradicted a source.
+
+**Bare source tags.** 11 replaced by named, linked marks; the legend now describes "[source: …, measured]" etc.
+
+**Checks.**
+- check_claims.py: 125 checks, 0 failed. Changed: "5.7" removed from the list of words that must not be on the page (it is now restored from the source, with its attribution) and "no measured slope" added to that list; the allowed phrases for "limit" are now Wolf's quoted words and the rule's title instead of the removed Marblestone quote; 22 new checks for the restored and added numbers. `--break` still fails (9 failures).
+- check_page.mjs at 1280/16 (text): opening state [], 84 lab states, 0 new faults, keyboard ok, 0 console errors. check_page now re-tests only the moved lab's own drawings after each lab state (the opening state still tests every drawing; no test removed or loosened). Page text, labels and links refreshed in evidence/ from this run.
+- check_page.mjs at 390/32 (shots): opening state [], 84 lab states, 0 new faults, keyboard ok, 0 console errors.
+- Screenshots of every drawing at 390/32 and 1280/16 looked at (scratchpad fullpass/p6/checks/<id>-390 and -1280; before-shots in fullpass/p6/before). The redraw review's fixes in this lesson (TissueFigure's pericyte and labels, the capillary cross-section) hold in this build; no regression seen.

@@ -1,4 +1,15 @@
-import { Canvas, C, Figure, ink, L, R, T } from './PropShared.jsx';
+import { Canvas, C, Figure, ink, L, R, T, Units } from './PropShared.jsx';
+import { axonLayout, MyelinatedAxon } from '../anatomy/index.js';
+
+/** A myelinated fibre drawn with the anatomy kit between x0 and x1 (units) on the line y: axon
+ *  radius rr units, sheath ratio g, three internodes (or `internodes`), `thickness` per internode as
+ *  a share of the full sheath.  Returns the drawing and the node positions. */
+export function kitFibre({ x0, x1, y, rr, g = 0.62, internodes = 3, node = 1.2, thickness = 1, section = false, nodeColour, cell = 'none' }) {
+  const s = rr / 2, internode = ((x1 - x0) / s - 10 - (internodes + 1) * node) / internodes;
+  const nodes = Array.from({ length: internodes + 1 }, (_, i) => x0 + s * (5 + node / 2 + i * (node + internode)));
+  const el = <Units><MyelinatedAxon at={{ x: x0, y, scale: s }} internodes={internodes} internode={internode} node={node} g={g} thickness={thickness} section={section} nodeColour={nodeColour} cell={cell} /></Units>;
+  return { el, nodes, R: rr / g };
+}
 
 /* Schematic drawings of the lesson Action Potential Propagation and Myelinated Axon Conduction:
  * the things themselves (stadium, axon, circuit, nodes, sheath, measuring layout, definitions),
@@ -198,32 +209,34 @@ export function HeatFigure() {
 
 export function AnatomyFigure({ axon = 2.6, ratio = 0.62, membranes = 102 }) {
   return <Figure id="anatomy">
-    <Canvas label={`A wrapped axon drawn as a schematic, not to scale along its length. The axon runs through; each wrapping cell coils many turns of membrane around one stretch, the internode, and leaves a short bare gap, the node, between itself and the next. Next to the node the turns of the sheath end in loops against the axon: the paranode. Labels: spacing L from node to node; the axon's diameter D_a, ${fmt(axon, 1)} micrometres; the outer diameter D; sheath ratio D_a over D, ${fmt(ratio, 2)}; about ${fmt(membranes, 0)} membranes in series across the sheath.`} height={202} max={300}>
+    <Canvas label={`A wrapped axon cut lengthwise through its middle, a schematic not to scale along its length. The axon runs through as a band; on the right-hand internode the wrapping cell's nucleus sits in a thin layer of its cytoplasm outside the turns; above and below it lie the turns of membrane of the sheath, each wrapping cell coiling many turns around one stretch, the internode, and leaving a short bare gap, the node, between itself and the next. Next to the node the turns of the sheath end one by one in loops against the axon: the paranode. Labels: spacing L from node to node; the axon's diameter D_a, ${fmt(axon, 1)} micrometres; the outer diameter D; sheath ratio D_a over D, ${fmt(ratio, 2)}; about ${fmt(membranes, 0)} membranes in series across the sheath.`} height={202} max={300}>
       {E => {
-        const out = [], y = 92, x0 = 6, x1 = E - 6, nx = [x0 + 18, (x0 + x1) / 2, x1 - 18];
-        out.push(<R key="ax" x={x0} y={y - 10} w={x1 - x0} h={20} c={ink.neutral} r={4} />);
+        const out = [], y = 92, x0 = 6, x1 = E - 6, rr = 16;
+        const f = kitFibre({ x0: x0 - 4, x1: x1 + 26, y, rr, g: ratio, internodes: 2, node: 1.4, section: true, nodeColour: ink.Na });
+        const nx = f.nodes, Rs = f.R;
+        out.push(<g key="fibre">{f.el}</g>);
+        // the wrapping cell's outer cytoplasm and nucleus, outside the turns of the right-hand internode
+        const xm = (nx[1] + nx[2]) / 2, top = y - Rs, lens = (cx, cy, rx, ry, k = 30) => Array.from({ length: k + 1 }, (_, i) => { const t = Math.PI * i / k; return [cx + rx * Math.cos(t), cy - ry * Math.sin(t)]; });
+        const cyto = [...lens(xm, top + 0.3, 30, 5.2), [xm - 30, top + 0.3]], nuc = Array.from({ length: 33 }, (_, i) => { const t = 2 * Math.PI * i / 32; return [xm + 15 * Math.cos(t), top - 2.4 + 1.8 * Math.sin(t)]; });
+        out.push(<Units key="schwann"><path d={`M${cyto.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(2)}`).join('L')}Z`} fill={ink.fill} stroke={ink.neutral} strokeWidth={1} vectorEffect="non-scaling-stroke" /><path d={`M${nuc.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(2)}`).join('L')}Z`} fill={ink.line} stroke={ink.neutral} strokeWidth={0.9} vectorEffect="non-scaling-stroke" /></Units>);
+        out.push(<T key="nuc" x={xm} y={top - 9} c={ink.neutral}>nucleus</T>);
         out.push(<T key="axt" x={x0} y={y + 44} a="start" c={ink.neutral}>axon</T>);
-        [0, 1].forEach(i => {
-          const a = nx[i] + 6, b = nx[i + 1] - 6;
-          out.push(<R key={`m${i}t`} x={a} y={y - 26} w={b - a} h={14} c={ink.My} fill={ink.My} o={0.25} r={6} />);
-          out.push(<R key={`m${i}b`} x={a} y={y + 12} w={b - a} h={14} c={ink.My} fill={ink.My} o={0.25} r={6} />);
-          for (let k = 1; k < 4; k++) out.push(<L key={`l${i}${k}`} plain c={ink.My} sw={0.8} p={[[a + 6, y - 26 + 3.5 * k], [b - 6, y - 26 + 3.5 * k]]} />);
-        });
-        nx.forEach((x, i) => { out.push(<L key={`n${i}`} c={ink.Na} sw={1.4} p={[[x, y - 48], [x, y - 14]]} />); });
+        nx.forEach((x, i) => { out.push(<L key={`n${i}`} c={ink.Na} sw={1.4} p={[[x, y - 48], [x, y - Rs - 3]]} />); });
         out.push(<T key="nt" x={nx[1]} y={y - 52} c={ink.Na}>node</T>);
         out.push(<T key="pn" x={nx[1] + 30} y={y + 52} c={ink.My}>paranode loops</T>);
-        out.push(<L key="pna" c={ink.My} sw={1.2} p={[[nx[1] + 20, y + 40], [nx[1] + 9, y + 28]]} />);
-        out.push(<T key="sh" x={(nx[0] + nx[1]) / 2} y={y - 34} c={ink.My}>sheath (myelin)</T>);
+        out.push(<L key="pna" c={ink.My} sw={1.2} p={[[nx[1] + 22, y + 40], [nx[1] + 6, y + rr + 3]]} />);
+        out.push(<T key="sh" x={x0} y={y - 62} a="start" c={ink.My}>sheath (myelin)</T>);
+        out.push(<L key="sha" plain c={ink.My} sw={1} p={[[x0 + 40, y - 57], [(nx[0] + nx[1]) / 2, y - Rs + 1]]} />);
         out.push(<L key="sp" plain c={ink.text} sw={1} p={[[nx[1], y + 66], [nx[2], y + 66]]} />);
         out.push(<L key="spa" plain c={ink.text} sw={1} p={[[nx[1], y + 61], [nx[1], y + 70]]} />);
         out.push(<L key="spb" plain c={ink.text} sw={1} p={[[nx[2], y + 61], [nx[2], y + 70]]} />);
         // dimension lines: the axon's diameter in the bare stretch at the right, the outer diameter across a sheath
         const xa = x1 - 9, xo = nx[1] - 20;
-        out.push(<L key="da1" c={ink.neutral} sw={1.1} head={3.5} p={[[xa, y], [xa, y - 10]]} />);
-        out.push(<L key="da2" c={ink.neutral} sw={1.1} head={3.5} p={[[xa, y], [xa, y + 10]]} />);
-        out.push(<T key="dal" x={xa} y={y + 24} c={ink.neutral}>Dₐ</T>);
-        out.push(<L key="do1" c={ink.My} sw={1.1} head={3.5} p={[[xo, y], [xo, y - 26]]} />);
-        out.push(<L key="do2" c={ink.My} sw={1.1} head={3.5} p={[[xo, y], [xo, y + 26]]} />);
+        out.push(<L key="da1" c={ink.neutral} sw={1.1} head={3.5} p={[[xa, y], [xa, y - rr]]} />);
+        out.push(<L key="da2" c={ink.neutral} sw={1.1} head={3.5} p={[[xa, y], [xa, y + rr]]} />);
+        out.push(<T key="dal" x={xa} y={y + 26} c={ink.neutral}>Dₐ</T>);
+        out.push(<L key="do1" c={ink.My} sw={1.1} head={3.5} p={[[xo, y], [xo, y - Rs]]} />);
+        out.push(<L key="do2" c={ink.My} sw={1.1} head={3.5} p={[[xo, y], [xo, y + Rs]]} />);
         out.push(<T key="dol" x={xo + 6} y={y + 38} a="start" c={ink.My}>D</T>);
         out.push(<T key="spt" x={(nx[1] + nx[2]) / 2} y={y + 85} c={ink.text}>spacing L (internode)</T>);
         out.push(<T key="da" x={x0} y={y + 100} a="start" c={ink.neutral}>{`Dₐ = ${fmt(axon, 1)} µm (axon); D = outer diameter`}</T>);
@@ -231,6 +244,36 @@ export function AnatomyFigure({ axon = 2.6, ratio = 0.62, membranes = 102 }) {
         return out;
       }}
     </Canvas>
+    <figcaption className="prop-caption-note">Cut lengthwise, not to scale: a real internode is about a hundred times longer than the fibre is wide, the node about 1 µm, and the sheath has far more turns than the five drawn. In a nerve of the limbs the wrapping cell is a Schwann cell, one per internode, and its nucleus lies in the thin layer of cytoplasm outside the turns; it is drawn on one internode only.</figcaption>
+  </Figure>;
+}
+
+/* ---------------------------------------------------------------- the mouse: three spacings to one scale */
+
+export function TeasedFigure() {
+  const rows = [
+    { name: 'mutant, 3 weeks: 329 µm', L: 328.7, c: ink.Na, note: 'measured' },
+    { name: 'normal, 3 weeks: about 455 µm', L: 455, c: ink.neutral, note: 'read by eye from a chart' },
+    { name: 'spacing alone would need: 1,316 µm', L: 1316, c: ink.warn, note: 'the ceiling, 4 × 329' },
+  ];
+  return <Figure id="teased">
+    <Canvas label="Three single fibres teased out of a nerve, drawn to one scale over 1.5 millimetres, nodes marked. Top: the mutant mouse at 3 weeks, nodes 329 micrometres apart, about three internodes per millimetre. Middle: a normal mouse at 3 weeks, about 455 micrometres, read by eye from the paper's figure, about two per millimetre. Bottom: the spacing that spacing alone would need to halve the speed, 1,316 micrometres, under one per millimetre." height={178} max={300}>
+      {E => {
+        const out = [], x0 = 8, mm = (E - 22) / 1.5, ys = [30, 82, 134];
+        rows.forEach((r, i) => {
+          const y = ys[i], node = 1.2, s = 1.6, internode = r.L / 1000 * mm / s - node, n = Math.max(1, Math.floor((1.5 * mm / s - 10) / (internode + node)));
+          out.push(<T key={`h${i}`} x={x0} y={y - 13} a="start" c={i === 1 ? ink.text : r.c}>{r.name}</T>);
+          out.push(<Units key={`f${i}`}><MyelinatedAxon at={{ x: x0 - 5 * s, y, scale: s }} internodes={n} internode={internode} node={node} r={1.1} g={0.62} cell="none" nodeColour={r.c} /></Units>);
+          axonLayout({ internodes: n, internode, node }).nodes.forEach((nx, j) => out.push(<L key={`t${i}-${j}`} plain c={r.c} sw={1.6} p={[[x0 - 5 * s + s * nx, y - 6], [x0 - 5 * s + s * nx, y - 3]]} />));
+          out.push(<T key={`s${i}`} x={E - 8} y={y + 17} a="end" c={ink.muted}>{r.note}</T>);
+        });
+        out.push(<L key="bar" plain c={ink.text} sw={1.4} p={[[x0, 164], [x0 + mm, 164]]} />);
+        out.push(<L key="bar1" plain c={ink.text} sw={1.4} p={[[x0, 160], [x0, 168]]} />, <L key="bar2" plain c={ink.text} sw={1.4} p={[[x0 + mm, 160], [x0 + mm, 168]]} />);
+        out.push(<T key="bart" x={x0 + mm / 2} y={176} c={ink.text}>1 mm</T>);
+        return out;
+      }}
+    </Canvas>
+    <figcaption className="prop-caption-note">To one scale along the fibre; the thickness is not to scale. Internode lengths are those of section 5: the mutant’s from the paper’s text, the normal mice’s read by eye from its figure of teased quadriceps fibres [source: <a href="#ref-wu">Wu and colleagues 2012</a>], and the third the least spacing at which the square-root ceiling would allow a halving [ours]. Real fibres differ from internode to internode; each row is drawn at its mean.</figcaption>
   </Figure>;
 }
 

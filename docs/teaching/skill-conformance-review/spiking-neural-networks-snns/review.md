@@ -203,3 +203,29 @@ The review copy is dist-review-snn, build start 17:01:25. Every topic source is 
 - **Remaining note (not blocking):** at 768/32 the "largest V_out; loss" box label still sits close to the line below it. My script flags a few pixels of line-box overlap, but the text reads cleanly.
 
 Evidence is in scratchpad/closure/snn/: r2-*.txt and out2/.
+
+## Full pass (drawings and sources, 30 December 2026)
+- **Added drawings.** RealSynapseFigure (section 1): cell 1 (neuron) whose axon ends on the dendrite
+  of cell 2 (pyramidal), the contact zoomed to bouton, cleft, receptors (w_j), spine and the current
+  (I_syn). OwlFigure (section 2): a barn owl's head with sound from its right and nucleus laminaris in
+  section, axons from the left ear entering dorsally and from the right ear ventrally, the firing
+  dorsal cell, 700 µm and 160 µs. ChipFigure (section 11): a chip with its lid off, a 4 × 4 core die,
+  one core enlarged with its own memory of weights and states and an event arriving.
+  New component: anatomy/Laminaris.jsx (BarnOwlHead, owlPoint, NucleusLaminaris, laminarisPoint).
+- **Changed drawing.** DelayFigure's description now calls it the owl's circuit reduced to a row
+  (it was "a model idea, no species").
+- **Text.** Section 1 walks through the real cells before the model ("the model keeps a delay, a weight,
+  a current"); section 2 restores the owl with its numbers and walks through it; section 11 walks
+  through the chip and ties it to the event rule and Lava's "own private memory".
+- **Sources.** RESTORED the barn-owl paper, earlier left unnamed: Carr & Konishi 1990 (abstract read
+  in Chrome on PMC): 160 µs over 700 µm at 4–7.5 kHz, 3–5 m/s, about double the monaural response,
+  marked [source: Carr & Konishi 1990]. The old rule "a refused source is named nowhere" no longer
+  applies. "The 403 paper" has no title or claim in the records and stays unnamed; nothing rests on it.
+- **Named sources.** All 15 source marks named and linked; the two bare "[source]" tags replaced;
+  Neuronal Dynamics and Neftci references gained working links.
+- **check_claims.py** gained checks that the owl sentence carries all five numbers beside its source,
+  that the drawing's labels agree (160 µs, 700), and no bare "[source]".
+- **Checks on the final build (30 Dec 2026).** check_claims.py passes on page text saved at 1280/16.
+  check_page at 1280/16 and 390/32: opening state [] at both, no new fault in any lab state, console
+  errors 0 (161 lab states). check_page.mjs is unchanged. Every new drawing was screenshot at 390/32
+  and 1280/16 and looked at.

@@ -1599,3 +1599,21 @@ The reader-facing "Not used as sources" note is removed; both sources are now re
 | the noise budget | relationship | SquaresFigure, ClaimFigure, BudgetLab | — |
 | scalp electrodes on a head wired to one amplifier | setup, in situ | none (only the circuit, PairFigure) | ScalpFigure: head with two cup electrodes in paste, leads to one differential amplifier, mains on both |
 | averaging trials | process / data | none | AveragingFigure: one trial, average of 400, average of 2500 (seeded simulation of ours) |
+
+### Drawing plan, object by object (review fixes, 30 December 2026)
+
+Every object the page names, its real form, and where it is drawn as that form.
+
+| object | real form | drawn as | where |
+|---|---|---|---|
+| sourdough jar and thermometer | glass jar with lid, starter inside, a small digital thermometer taped to the glass | jar in section with wall thickness, thermometer on the outside | JarFigure |
+| microwire electrode | an insulated metal wire, tens of µm across, bare only at its tip, in tissue beside cell bodies | Microwire with bare tip beside neurons | SetupFigure, TipFigure |
+| headstage | a small circuit board carrying the amplifier chip (Intan RHD2000 class), connector for the electrode underneath, cable out | Headstage (kit Chip.jsx) with chip and connector | SetupFigure |
+| acquisition computer / monitor | a screen showing traces | Monitor (kit Chip.jsx) | SetupFigure |
+| electrode–tissue interface | liquid around the tip, double layer on the metal | tip in section with the liquid and the layer | TipFigure |
+| electrode as a circuit | series resistance, constant-phase element, leak, input capacitance to the reference | circuit symbols | ElectrodeFigure, RowSideFigure, StepFigure |
+| scalp cup electrodes | metal cups pressed into conductive paste on the scalp, each with an insulated lead | ScalpElectrode (kit) on HeadLateral, leads to one amplifier | ScalpFigure |
+| differential amplifier with reference | two inputs, subtraction, a reference pin | OpAmp symbol, ground | ScalpFigure, PairFigure |
+| mains pickup | a voltage common to both electrodes from the room's wiring | dashed arrows to both electrodes | ScalpFigure, PairFigure |
+| trial averaging | many repeats of a noisy recording averaged | three rows (one trial, 400, 2500), each scaled so its floor fills the same height | AveragingFigure |
+| sizes from converter step to offset | one log axis | RangeChart, one row per source | RangeChart |

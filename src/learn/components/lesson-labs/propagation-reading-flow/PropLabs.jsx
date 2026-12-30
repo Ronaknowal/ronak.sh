@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider } from '../LessonFlow.jsx';
 import { Canvas, ink, Key, L, R, T } from './PropShared.jsx';
 import { Plot, spacingSeries } from './PropPlots.jsx';
+import { kitFibre } from './PropSchematics.jsx';
 import { e3, thin } from '../../../data/propagation-results.js';
 
 /* Labs of the lesson Action Potential Propagation and Myelinated Axon Conduction.  Both are built
@@ -54,11 +55,11 @@ export function ThinLab() {
   return <FlowLab id="prop-thin-lab" label="One internode with a thinner sheath: the hop across it, or block">
     <Canvas fit label={`Three internodes of a wrapped fibre, the middle one with its sheath at ${shareText} of normal. ${hop === null ? 'The spike does not cross it: block.' : `The hop across it takes ${fx(hop, 1)} microseconds against ${fx(normal, 1)} for a normal internode.`}`} height={120} max={300}>
       {E => {
-        const out = [], y = 56, x0 = 8, x1 = E - 8, nx = [x0 + 8, x0 + (x1 - x0) / 3, x0 + 2 * (x1 - x0) / 3, x1 - 8];
+        const out = [], y = 56, x0 = 8, x1 = E - 8;
         const th = s => 2 + 12 * Math.max(0, (Math.log10(s) + 3) / 3);
-        out.push(<R key="ax" x={x0} y={y - 5} w={x1 - x0} h={10} c={ink.neutral} r={4} />);
-        [0, 1, 2].forEach(j => { const t = th(j === 1 ? share : 1), a = nx[j] + 5, b = nx[j + 1] - 5; out.push(<R key={`u${j}`} x={a} y={y - 5 - t} w={b - a} h={t} c={ink.My} fill={ink.My} o={0.3} r={2} />); out.push(<R key={`d${j}`} x={a} y={y + 5} w={b - a} h={t} c={ink.My} fill={ink.My} o={0.3} r={2} />); });
-        nx.forEach((x, j) => out.push(<L key={`n${j}`} plain c={ink.Na} sw={1.6} p={[[x, y - 22], [x, y + 22]]} />));
+        const f = kitFibre({ x0: x0 - 6, x1: x1 + 6, y, rr: 5, g: 5 / 19, thickness: [1, th(share) / 14, 1], nodeColour: ink.Na }), nx = f.nodes;
+        out.push(<g key="fibre">{f.el}</g>);
+        nx.forEach((x, j) => out.push(<L key={`n${j}`} plain c={ink.Na} sw={1.6} p={[[x, y - 26], [x, y - 20]]} />));
         out.push(<T key="s" x={(nx[1] + nx[2]) / 2} y={y + 40} c={ink.My}>{`sheath ${shareText} of normal`}</T>);
         out.push(<T key="h" x={(nx[1] + nx[2]) / 2} y={14} c={hop === null ? ink.warn : ink.load}>{hop === null ? 'block' : `hop ${fx(hop, 1)} µs`}</T>);
         out.push(<T key="n" x={(nx[0] + nx[1]) / 2} y={14} c={ink.Na}>{`${fx(normal, 1)} µs`}</T>);

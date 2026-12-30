@@ -190,7 +190,7 @@ def claims_of(r):
         f"but {d(arm(B, '10', 'rms', 'capNoShare'))} for the 5 MΩ tip, below every one of the {B['rms']['10']['rows']} electrodes",
         f"it says {d(D['capNoShare'])} µV without the share and {d(D['capShare'])} with the shortcut share",
         # sources read on 29 December 2026 (findings): Lempka et al. 2011, results; Woodman 2010, Figure 1
-        "found 10.2 µV of this background (a standard deviation, that is an r.m.s. value) in a band of 450–5000 Hz, against 6.23 µV of thermal noise",
+        "found 10.2 µV of this background (a standard deviation, that is an r.m.s. value) in a band of 450–5000 Hz, against about 6.2 µV of thermal noise from the electrode (6.18 to 6.32 µV over the contact sizes modelled)",
         "at a quarter of the density it found 3.86 µV, and in a wider band of 100–10,000 Hz 17.7 µV",
         "325 model neurons around a model microelectrode, at a density of 9.5 × 10⁶ neurons per cm³ firing 20 times a second",
         "the responses are drawn against a scale bar of 3 µV and the raw EEG against one of 30 µV",
@@ -282,7 +282,7 @@ REGISTERED = {
     "source: review and notes": "0.1 1.0 28 2.7 9 0.5 1 10 100 12 5 20 1306.5709 178 278 2013",
     "source: measured paper": "44 67 46 0.88 0.7 0.98 97 400 2402.04389 2024 2403.07758 500",
     "source: requirement": "90 0.3 16 10",
-    "source: Lempka et al. 2011, a simulation (read 29 Dec 2026)": "325 9.5 10 6 20 10.2 450 5000 6.23 3.86 100 10000 17.7 2011 2.4",
+    "source: Lempka et al. 2011, a simulation (read 29 Dec 2026)": "325 9.5 10 6 20 10.2 450 5000 6.2 6.18 6.32 3.86 100 10000 17.7 2011 2.4",
     "source: Woodman 2010, Figure 1 (read 29 Dec 2026)": "3 30 2010 1",
     "averaging drawing: floor / sqrt(N) for N = 400 and 2500, checked in claims_of": "1.5 0.6",
     "source: constants and old papers": "1.380649 1.380 649 23 1928 32 97 110 2022 37 25",

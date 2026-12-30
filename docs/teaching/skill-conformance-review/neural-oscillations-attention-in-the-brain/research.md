@@ -857,3 +857,28 @@ page, in captions, Further learning or the ledger's claims, and its preprint was
 fullTextXML returned HTTP 500 once for PMC4049541 (Buzsáki and Wang 2012), not retried; its abstract,
 served by the search service, is the only part quoted. Fries et al. 2001 is named in Further learning as
 an early report, its content not stated.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named thing | Views it needs | Drawing now | Added or changed in this pass |
+|---|---|---|---|
+| Two swings on a crossbar, parent, gusts (opening analogy) | thing itself; map of relations | SwingsFigure | kept (not one of the stand-in analogy figures; its parts map onto the three questions) |
+| The attention experiment: fixation dot, two drifting gratings, cue, V1 and V4 sites, forward signal | system in context; thing itself (screen, brain); flow | none: only in words | **AttentionRigFigure** (opening, after the question): the screen with fixation dot, gratings and cue; the brain from the side with V1 and V4 sites and the forward arrow (kit BrainLateral) |
+| Cortical patch: pyramidal cells, basket interneurons, synaptic currents, field electrode, field and spikes at troughs | thing itself; zoom; flow (currents); timeline | FieldFigure (redraw F; kit CortexSlab, NeuronTypes, Electrodes) | checked: apical dendrites to the pia, basket cells wrap somata, electrode tip in the cell layer; leaders end on parts. Kept |
+| Phase wheel | relation (cycle ↔ circle) | PhaseWheelFigure | kept |
+| E/I loop, regimes, dials | map of relations; data | Loop/Regimes/Dials figures, RegimeLab | kept |
+| Communication windows (CTC, alpha gating, Bastos's layer proposal) | process | WindowFigure | kept; Bastos's proposal added in the text beside it |
+| Wirings (link, hidden source, common source), pulse test | map of relations; process | Wirings/Pulse figures, WiringLab | kept |
+| Spike-field measures, matched comparison, link | process; data | Counting/Measures/Matched/Link figures, AttentionLab | kept |
+| Head, eye in orbit with extraocular muscles, scalp electrodes, microsaccade, saccade rate, scalp "gamma" burst | thing itself; zoom; timeline | EyeFigure (redraw F; kit Head, Eye, ScalpElectrode) | checked: head faces right, cerebellum behind, the enlarged eye's cornea forward and muscles converging to the orbital apex behind; electrode near the eye and at the back. Kept |
+| Reset-and-probe trial | timeline; data | ResetFigure, BehaviourLab | kept |
+| Claim decision chain | map of relations | ClosingMap | kept |
+
+## Sources re-read by the ladder (full pass, 29–30 Dec 2026)
+
+| Source | Route | Date | Verdict and use |
+|---|---|---|---|
+| Brookshire 2022, Nat Hum Behav 6:1266 | Europe PMC page 403; PMC9489532 in Claude in Chrome, full text, Table 1 as HTML | 29 Dec 2026 | CONFIRMS our F4 direction and ADDS numbers: Landau & Fries shuffle 21.9% (white noise held over trials), 22.6% (AR(1)), 46.0% (random walk), 8.3% (fully random); AR surrogate 2.7–4.4%; 1,000 simulated experiments per noise type, α .05; abstract's verdict on published data. Restored in section 7 (it had been withdrawn under the round-28 rule and named nowhere). |
+| Bastos et al. 2012, Neuron 76:695 | PMC3777738 in Claude in Chrome (lesson 32's finding) | 29 Dec 2026 | ADDS: superficial (forward) layers synchronise mainly at gamma, deep (feedback) at alpha/beta; a theoretical review. One sentence in section 4 beside communication through coherence, marked as a proposal. |
+| Buzsáki & Wang 2012, Annu Rev Neurosci 35:203 | PMC4049541 in Claude in Chrome, full text | 29 Dec 2026 | CONFIRMS and ADDS: perisomatic inhibition synchronises better than dendritic excitation; gamma waves are largely synchronous IPSPs from fast-spiking interneurons; band power alone is not an oscillation. One sentence added in section 2; "abstract only" removed from its entry. |
+All 23 named source marks now link to an id in Technical references; every entry has a link (doi or PubMed Central; Neuromatch's tutorial page).

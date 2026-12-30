@@ -159,11 +159,25 @@ check('no internal row names', not re.search(r'\bN\d{1,2}[’\']s\b', page))
 check('no 𝐏 with a raised −2 (reads as an inverse square)', '𝐏<sup>−2</sup>' not in page)
 check('no interval end printed as zero', '−0.000' not in page and 'to +0.000' not in page)
 check('“settled” is never used for an interval', "'settled' : 'not settled'" not in page and 'settled amount' not in page)
-check('Kalman 1960 only in Further learning, as not read by us',
-      all(page.rfind('data-lesson-ending="further-learning"', 0, m.start()) > page.rfind('data-lesson-ending="practice"', 0, m.start()) and page.rfind('data-lesson-ending="references"', 0, m.start()) < page.rfind('data-lesson-ending="further-learning"', 0, m.start()) for m in re.finditer('1960', page))
-      and 'Not read by us: Kalman (1960)' in page)
+# Source-access rule of 29 Dec 2026: an unread source is named in the technical references with what it would have
+# checked; no claim rests on it. Kalman (1960) is still unread (no open copy).
+refs_part = page.split('<H2>{"Technical references"}</H2>')[1].split('</section>')[0]
+check('Kalman 1960 only in a "Not read" note of the technical references, and as Särkkä gives it',
+      all(page.find('<H2>{"Technical references"}</H2>') < m.start() for m in re.finditer('1960', page))
+      and 'Not read (no open copy found; the journal is a subscription): Kalman, R. E. (1960)' in refs_part)
 shown = page + figs + read(os.path.join(LABS, 'SestLabs.jsx')) + read(os.path.join(LABS, 'SestPlots.jsx'))
-check('Roweis and Ghahramani are named nowhere', 'Roweis' not in shown and 'Roweis' not in read(os.path.join(CODE, 'README.md')) + read(os.path.join(CODE, 'data-provenance.md')))
+# Roweis and Ghahramani was read on 29 Dec 2026 (the authors' preprint); the degeneracy is now attributed to it.
+check('Roweis and Ghahramani: cited at the degeneracy, with an entry in the technical references',
+      re.search(r'any structure in 𝐐 can be moved into 𝐀 and 𝐂, so 𝐐 = 𝐈 may be assumed without loss of generality.{0,200}<Src id="roweis">', page, re.S) is not None and 'id="ref-roweis"' in refs_part and 'lds.pdf' in refs_part)
+
+print('\nFull pass (Dec 2026): sources named at their claims, new drawings')
+check('no bare [source] tag is left on the page', '[source]' not in page)
+src_ids = set(re.findall(r'<Src id="([a-z0-9]+)"', page)); ref_ids = set(re.findall(r'<li id="ref-([a-z0-9]+)"', page))
+check(f'every named source links to an entry of the technical references ({len(src_ids)} sources)', src_ids and src_ids <= ref_ids, f'missing: {src_ids - ref_ids}')
+check('every anchored reference entry has a link', all('href=' in li for li in re.findall(r'<li id="ref-[^"]+">.*?</li>', page, re.S)))
+check('new drawings stand where the text walks through them', all(f'<{n} />' in page for n in ('DeviceFigure', 'DriftFigure', 'FitFigure')))
+check('device drawing: the fixed lag drawn (3 bins) is 60 ms at 20 ms bins, as the text says', 'fixed lag 3: up to t + 3' in figs and 'three bins (60 ms) late' in page and 3 * 20 == 60)
+check('drift drawing: the third weight is halved, as the simulation does to a third of the neurons', 'const w = k ? [1, 1, 0.5] : [1, 1, 1];' in figs and 'a third of the neurons lose half their weights' in page)
 check('Kalman 1960 only as Särkkä gives it', all('Särkkä' in page[max(0, m.start() - 200):m.end() + 200] for m in re.finditer('1960', page)))
 check('no NLB table values', not any(v in shown for v in ('0.211', '0.187', '0.219')))
 check('no library API names on the page', not re.search(r'KalmanFilter|UnobservedComponents|statsmodels\.tsa|pykalman\.', shown))

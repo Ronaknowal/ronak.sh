@@ -128,6 +128,18 @@ claim("From the mouse-sized", f2(nh["mouse"]), f2(nh["hand_rule_70"]), f2(nh["fi
 claim("is a figure for a 70 kg mammal by their rules", f"{big['total']:.1f}")
 claim("Their single line for the whole reflex", f2(shrew["fit"]), f2(ele["fit"]), f2(shrew["total"]), f2(ele["total"]))
 
+print("Section 1 and 3: counts read in the full pass (FlyWire 2024; Herculano-Houzel and Lent 2005, Table 1)")
+claim("The whole brain of one adult female fly", "139,255 neurons", "54.5 million")
+claim("A rat brain, the mouse’s usual partner", "200.13 million", "four adult rats", "about three mice")
+check("200 million rat neurons are about three mouse brains of 70 million", round(200.13 / 70) == 3)
+claim("In four adult rats this gave", "331.65 million cells", "60.31%", "200.13 million")
+check("60.31 % of 331.65 million is 200.13 million to within the rounding of a mean of shares", abs(331.65 * 0.6031 - 200.13) < 0.5)
+rig = open(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "comparative-reading-flow", "CompRigFigures.jsx"), encoding="utf-8").read()
+check("the fractionator drawing carries the table's values", "FRACTIONATOR = { cells: 331.65, neuronShare: 60.31, neurons: 200.13 }" in rig)
+figs = open(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "comparative-reading-flow", "CompFigures.jsx"), encoding="utf-8").read()
+check("the scale and the models drawing print the FlyWire count", "n: 139255, text: '139,255'" in figs and "'139,255 · wiring of a reflex'" in figs)
+check("no 'about 100,000' left as the fly's count in a drawing", "about 100,000" not in figs)
+
 print("Section 3")
 N = D["neurons"]
 check("exponents from the fold changes", abs(N["rodent_exponent"] - math.log10(35)) < 1e-12 and abs(N["primate_exponent"] - math.log10(11)) < 1e-12)

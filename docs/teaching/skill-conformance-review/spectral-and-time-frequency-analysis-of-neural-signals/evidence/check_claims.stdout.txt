@@ -42,4 +42,12 @@ ok    no “undefined” in the page text
 ok    no “NaN” in the page text
 ok    no “Infinity” in the page text
 ok    no “[object” in the page text
+ok    no bare [source] tag is left on the page
+ok    every named source links to an entry of the technical references (7 sources; missing [])
+ok    Donoghue et al. read in full and no longer listed as abstract only
+ok    every anchored reference entry has a link to read it
+ok    still-unread sources keep a short note in the technical references
+ok    every drawn change lowers 8-12 Hz power by more than 0.5 dB: peak lower -1.45, peak moved -1.42, all lower -1.50, line flatter -1.56
+ok    the drawing uses the four settings recomputed here
+ok    new drawings stand where the text walks through them
 0 failures

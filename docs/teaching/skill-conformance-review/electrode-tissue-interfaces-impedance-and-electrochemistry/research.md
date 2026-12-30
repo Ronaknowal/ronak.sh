@@ -745,3 +745,32 @@ E3 (model calculation): storage rule 1.977 at τ_p = 3 t_w, crosses 2 at 3.076; 
 grid storage 1.000–79.79, C_e(1 kHz) 0.126–3.117, C(1 kHz) 0.450–4.859, naive 1.000–1.742,
 matched 1.000–1.163 (worst at τ_p/t_w = 1.58), measured rule 1.000–1.932 (t_w = 20 µs, τ_p = 10 ms).
 Flat control: all arms 1 except C_e (0.134–0.804).
+
+## Drawing plan (full pass, Dec 2026)
+
+| object or process | views it needs | drawing now | added in this pass |
+|---|---|---|---|
+| the electrode in tissue: wire, insulation, bare tip, cells, salt water, the amplifier it feeds | thing itself, zoom levels, system in context | none (the page began at the nanometre surface) | **ZoomFigure**: CortexSlab with a Microwire and a Pyramidal cell beside its tip, "to the amplifier"; the tip enlarged with insulation, bare metal, a cell membrane and Na⁺/Cl⁻ in the salt water; a box marks the surface the next drawing enlarges |
+| two kinds of current at the surface | process (schematic) | CrossingFigure | none (now reached from the zoom) |
+| ticket office (analogy) | comparison | TicketOfficeFigure | none |
+| the double layer to scale | thing itself at nm scale, scale | DoubleLayerFigure | none |
+| the three-electrode set-up and potentiostat | setup | SetupFigure (ElectrochemCell, Potentiostat, TestLead) | none |
+| Butler–Volmer; diffusion layer | **[maths]** | ButlerVolmerFigure, DiffusionLayerFigure | none |
+| spreading resistance | thing itself + maths | SpreadingFigure | none |
+| Randles circuit on its electrode; spectra | map of relations; **[data]** | RandlesFigure, SpectrumFigure, SpectrumLab | none |
+| fitting loop, intervals, recording lab | process; **[data]** | FitLoopFigure, IntervalFigure, RecordingLab | none |
+| a biphasic pulse; voltammogram | timeline; **[data, schematic]** | PulseFigure, VoltammogramFigure | none |
+| a pore of a porous coating and its ladder | cut-away, map of relations | PoreLadderFigure (pore in section + ladder) | none |
+| pore and measured-rule curves; pulse lab | **[data]** | PoreCurvesFigure, MeasuredCurveFigure, PulseLab | none |
+| the data behind Shannon's line: Pt discs on the pia (McCreery 1990, via Cogan 2016) against a microelectrode in the grey matter | setup, comparison, scale | none | **ShannonSetupFigure**: CortexSlab, a disc 1.6–8 mm across on the pia (from 0.02–0.5 cm²), a Microwire inside the cortex marked "does not follow the line" |
+| Shannon's line with the seven settings | **[data]** | ShannonFigure | none |
+
+Sources in this pass (29 Dec 2026): Cogan, Ludwig, Welle & Takmakov 2016 read in full on PMC (PMC5386002) through
+Claude in Chrome: confirms the abstract claims and adds McCreery's conditions (Pt discs 0.02–0.5 cm² on the pial
+surface, 50 pulses/s, 0.4 ms per phase, anodic first), k "typically chosen between 1.5 and 2.0", Fig. 1 at 1.85, and
+the authors' caution about the 4 nC/phase line; all now on the page in section 13 and its reference entry. Boehler et
+al. 2020 stays unread (nature.com HTTP 503, 29 Dec): moved from Further learning to Technical references as a named
+unread source with what it would have checked. The "per-material charge-injection tables" of the old record were
+never named and the page prints no per-material value, so nothing rests on them; they stay unnamed here. Every tag
+that said "[source]", "[source: measured]" or "a thesis citing a textbook" now names Niederhoffer 2024 (thesis),
+Niederhoffer et al. 2024 or Cogan et al. 2016, linked to an anchored entry.

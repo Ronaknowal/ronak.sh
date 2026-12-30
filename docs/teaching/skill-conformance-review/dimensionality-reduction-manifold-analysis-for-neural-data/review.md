@@ -154,3 +154,35 @@ Browser checks after the corrections, run with check_page.mjs at 390, 768 and 12
 - n1. Vector-sum drawing: the last three grey arrows of the chain (75°, then 195° and 345°, which nearly cancel each other) bunch into a small knot under the amber arrowhead, at 390 and at 1280. So the head-to-tail chain can be traced for the first two arrows only. Fix: pick counts with no opposed pair, or put the opposed arrows first, or scale the chain up.
 
 Evidence: scratchpad/closure/manifolds/r2/ (sweep-390.log, shots/, text-1280-16.txt, prose.txt).
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+Author's record, not an independent review. Drawing plan in research.md ("Drawing plan (full pass, Dec 2026)").
+
+**Drawings added.** HeadDirectionFigure (a mouse from above in an arena with cap and tether, heading 40°, and
+eight head-direction cells at their preferred directions, two firing; new kit component RodentDorsal);
+GaugeFigure (a tipping-bucket gauge cut open: funnel, buckets on a pivot, magnet and switch, drain, cable; then
+the logger's 7 clicks in 4 s counted as 2, 0, 3, 2); LinkFigure (array in cortex → headstage chip → radio →
+receiver, with what each link carries: 60 counts, q scores, the rebuilt rates); FactorFigure (two factors, loading
+arrows to six gauges, one noise width for probabilistic PCA against one per gauge for factor analysis);
+NeighbourFigure (a C-shaped cloud with neighbour edges, the chord against the path round the graph, and the C
+laid flat as Isomap places it).
+**Drawings changed.** FieldFigure: gauges as round funnels seen from above, the gun as a turntable with a
+barrel and nozzle, caption says what is enlarged. TissueFigure: cells inset so no basal dendrite crosses the
+slab's edge.
+**Text.** Each new drawing is walked through by its labels where the concept first appears; the field paragraph
+now names the funnels and the gun's barrel; the Poisson sentence follows the gauge drawing ("a tip comes whenever
+a bucket is full"); the radio paragraph says what the receiver never gets back; the factor-analysis rule is split
+into the model (drawn) and its size choice.
+**Sources.** CORRECTS: Facco et al. 2017 read in full (PMC); the published estimator is a line fit to the
+empirical distribution with the top 10 % discarded, so the page's maximum-likelihood form is now marked as our
+variant; numbers unchanged. ADDS: Stringer et al. 2019 read (PMC); cited in the deeper branch as the published
+cross-validated PCA; "not read by us" removed from Further learning. Elsayed & Cunningham 2017 still unread, now
+named in a "Not read" note with what it would have checked. 11 bare "[source]" tags replaced by named, linked
+sources; every reference entry has an anchor and a link.
+**Claim checker.** The rule "Elsayed is not printed" replaced by "Elsayed is named only in a Not-read note"
+(the source rule changed on 29 Dec); new checks for the gauge counts (computed from GAUGE_TICKS), the drawn
+heading, the Facco attribution, the Stringer numbers and their source, no bare tag, and every source linking to
+a reference.
+
+**Completion check (29 December 2026, later the same day).** Zoomed shots at 390/32 showed basal dendrites still crossing the tissue drawing's side and floor after the inset. The cells are now clipped to the slab's outline with a clipPath (a `<path>`, id from useId), as a cut block of tissue would show them. Every new and changed drawing was looked at again at 390/32 and 1280/16, and check_claims and check_page were rerun on the final build.

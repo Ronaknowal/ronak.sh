@@ -1,4 +1,4 @@
-Schematic of the first row of the table. An electrode stimulates a sending cell; its axon ends on a receiving cell, where a second electrode records. During pairing the receiving cell fires just after the sending one, within 20 milliseconds. The response recorded in the receiving cell is compared before the pairing and 20 to 30 minutes after it: it is larger by 48.4 plus or minus 9.9 per cent. The setting is cells in a dish.
+Schematic of the first row of the table. Two neurons in a dish, each with a glass pipette sealed on its cell body: one pipette stimulates the sending cell; its axon ends in a swelling on the receiving cell's body, where the second pipette records. During pairing the receiving cell fires just after the sending one, within 20 milliseconds. The response recorded in the receiving cell is compared before the pairing and 20 to 30 minutes after it: it is larger by 48.4 plus or minus 9.9 per cent. The setting is cells in a dish.
 stimulate
 record
 sending cell
@@ -35,13 +35,15 @@ stable after · animal
 1mo
 time, each step ten times longer
 
-Schematic, not to scale. A pathway: receptors in the skin or eye send many sensory fibres to the brain and spinal cord; a motor neuron there sends its motor axon to a junction on the muscle fibres. A device can stand at the sensing end, beside the sensory fibres, or at the acting end, beside the motor axon. The sensing end asks for many channels, a delay partly spent, and a signal that changes. The acting end asks for a slow, graded command.
-skin, eye
-many sensory fibres
+Schematic, not to scale. A pathway: touch receptors in the skin (or the eye) send many sensory fibres along a nerve into the dorsal root of the spinal cord, cut across, and on up to the brain; a motor neuron in the cord's ventral horn sends its motor axon out through the ventral root and down the nerve to a junction on a muscle. A device can stand at the sensing end, a cuff electrode round the sensory branch, or at the acting end, a cuff round the motor branch. The sensing end asks for many channels, a delay partly spent, and a signal that changes. The acting end asks for a slow, graded command.
+skin (or eye)
+many sensory
+fibres
 brain
+spinal cord
 motor neuron
 motor axon
-muscle fibres
+muscle
 junction
 device
 device
@@ -52,7 +54,7 @@ a signal that changes
 the acting end asks:
 a slow, graded command
 
-Two squares of one square centimetre each. The fingertip's square holds 241 dots and the palm's 58: the estimated number of touch-sensitive nerve fibres ending in each.
+A right hand seen from the side, fingers to the left and palm down, with two leaders: from the pad of the index fingertip to a square of one square centimetre holding 241 dots, and from the palm to a square holding 58: the estimated number of touch-sensitive nerve fibres ending in each.
 fingertip
 241 per cm²
 palm
@@ -80,7 +82,7 @@ a figure caption · animal (rabbit)
 250
 milliseconds after the event
 
-Schematic, no values. Two motor units: a small motor neuron whose axon branches to three muscle fibres scattered through the muscle, and a larger one whose axon branches to five others. Below, force against time: nothing, then a step when the small unit joins, then a larger step when the large unit joins, then a further rise when the same units are driven faster.
+Schematic, no values. Two motor units: a small motor neuron whose axon branches to three muscle fibres scattered through the muscle, each branch ending in a junction on its fibre, and a larger motor neuron whose axon branches to five others. Below, force against time: nothing, then a step when the small unit joins, then a larger step when the large unit joins, then a further rise when the same units are driven faster.
 unit 1
 small cell
 unit 2
@@ -91,6 +93,16 @@ unit 1
 + unit 2
 time →
 none
+
+Schematic, no values. Above: force against time, rising steadily and then held. Three triangles on the force trace mark where three motor units join: unit 1, a small one, at the lowest force; unit 2 later; unit 3, the largest, near the top. Below, each unit's spikes as ticks: unit 1 starts first and fires fastest, unit 3 starts last and fires slowest; at every moment the units that joined earlier fire faster.
+force, rising and then held
+1
+unit 1: small, joins first
+2
+unit 2: larger, joins later
+3
+unit 3: largest, joins last
+time →
 
 Schematic, no values. Pulses at random times are given to the nerve of a cat's calf muscle; the force the muscle makes is a smooth curve that rises and falls slowly, without the sharp edges of the pulses.
 pulses at random times, to the nerve
@@ -147,6 +159,13 @@ the device
 w ← w + ηw·e
 what is left over is the mismatch
 m = p − u − w
+
+One learner made of two processes, computed from the illustrative values of Smith, Ghazizadeh and Shadmehr 2006. 200 trials of learning, then 14 trials of unlearning until the net correction is back at zero, then 150 trials with the error held at zero. The fast process learns and forgets quickly, the slow one learns and forgets slowly. At the end of unlearning the fast process is negative and the slow one positive; with the error held at zero the fast one fades first, so the net correction comes back by itself, to about 0.19 of the disturbance.
+learn
+error held at 0
+unlearn ↘
+it comes back
+trials →
 
 A square with the user's rate across and the device's rate up, each from 0 to 2.2. Two slanted lines mark where the two rates sum to 1 and to 2. Points mark the pairs that were run: 7 pairs with a shared error and nothing forgotten, all below the sum of 2; 3 pairs with independent readings; the pair 1.5 and 0.45, which sums to less than 2 and still passes one million when the user forgets a tenth each trial; and the pair 0.9 and 1.3, which sums to more than 2 and swings at a size the allowance sets.
 0

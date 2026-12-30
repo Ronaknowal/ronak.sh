@@ -1,4 +1,4 @@
-Schematic, not to scale. An array among neurons in motor cortex; each site's events counted in 50 ms bins give one row per bin; the same rows drawn as points in a plane of two latent coordinates, joined in time order, with one arrow per bin.
+Schematic, not to scale. A Utah array, a square bed of silicon needles, pressed into a slab of motor cortex with its needle tips among pyramidal neurons; each site's events counted in 50 ms bins give one row per bin; the same rows drawn as points in a plane of two latent coordinates, joined in time order, with one arrow per bin.
 1. array in cortex
 neurons
 2. counts: bin × neuron
@@ -8,11 +8,11 @@ coordinate 1
 coordinate 2
 
 Three small planes. Internal dynamics: a flow field carries the point, each arrow from the present position. Input: an outside push, drawn in blue, moves the point at every bin. Static description: the same positions stored with no rule linking one to the next.
-internal: the present carries it
-input: pushed from outside
-no rule: places only
+internal
+input
+no rule
 
-Side view, schematic. A rocking chair stands on a row of numbered floorboards; its tilt is the angle of the back from upright and its rocking speed an arrow along the runners. Under board 23 a counter logs creaks as ticks in 50 ms bins. A push arrives at 0.5 s; small salmon arrows are the sitter's nudges.
+Side view, schematic. A rocking chair, with curved runners, a seat, arms and a spindled back, stands on a row of floorboards; its tilt is the angle of the back from upright and its rocking speed an arrow along the runners. Under board 23 a small contact sensor logs creaks as ticks in 50 ms bins. A push arrives at 0.5 s; small salmon arrows are the sitter's nudges.
 40 boards (12 drawn)
 tilt
 rocking speed
@@ -61,19 +61,20 @@ time →
 cut 2.0 s
 next 1 s
 
-Two chains of boxes. Main: counts, square root, latent estimate (factors or Kalman filter), step model, forecast or co-smoothing score. Second branch from the square-rooted counts: the trial average per push condition, the residuals, a state-space model of the residuals, and the forecast as average plus residual forecast. Everything is fitted on training trials and run on test trials.
-fitted on training trials,
-run on test trials
+Two chains, each step drawn as a small picture of its data. Main chain: a grid of counts (boards by bins), the same grid after the square root, a latent trajectory in a plane, a field of step arrows, and a trace with its forecast continuing past a cut. Second branch from the square-rooted counts: four average traces, one per push; a cloud of residuals; a field of residual step arrows pulling back to zero; and the average plus the residual forecast past the cut. Everything is fitted on training trials and run on test trials.
+fitted on training trials, run on test trials
 counts K
 √(K + 3/8)
 latent estimate
 step model
-forecast or co-smoothing
-second branch:
-trial average per push
+forecast or
+co-smoothing
+trial average
+per push
 residuals
-residual state-space model
-average + residual forecast
+residual model
+average +
+residual
 
 Median unexplained share U of each forecast against the horizon, 1 to 20 bins, nudges 0.01. At 10 bins (0.50 s): flat mean 1.000, last value 2.005, trial average .099, factors with fitted steps .140, state-space model .071, trial average + residual model .046. The axis runs to 0.3; the flat mean (1) and the last value are above it and drawn along the top edge.
 .000
@@ -83,11 +84,30 @@ Median unexplained share U of each forecast against the horizon, 1 to 20 bins, n
 20 bins = 1 s
 U (flat mean, last value above)
 
-Left: the free chair after one push, coasting with no hand. Right: a chair whose runners stick, walked by a carer's hand on its back. Below: their average paths in the plane of the averages, drawn on top of each other: identical by construction.
+Schematic. Left: a rhesus macaque sitting, reaching with its near arm towards a lit target in front of it; an electrode array sits in its motor cortex, with a cable leaving the head. Right: a plane of two projected coordinates with six condition-averaged trajectories, one per reach direction, each starting at its own preparatory state (white dot) and turning the same way round, by more than half a turn, during the movement.
+a reach, an array
+target
+array, motor cortex
+averages, one per reach
+white: preparatory state
+all turn the same way
+
+Left: the free chair, a rocking chair drawn in amber, after one push, coasting with no hand. Right: a chair whose runners stick, drawn in blue, walked by a carer's hand resting on its top rail. Below: their average paths in the plane of the averages, drawn on top of each other: identical by construction.
 free: pushed once
 walked by a hand
 average paths, plane of the averages
 identical by construction
+
+Left: the rates of five neurons over one trial, stacked; each rises and falls once, and they peak one after another, neuron 1 first and neuron 5 last, in two conditions (solid amber and dashed grey) with different heights but the same order. Right: the same rates projected onto two fixed combinations of the five neurons: both conditions trace a loop that turns counter-clockwise.
+five neurons, peaks in order
+1
+2
+3
+4
+5
+time in the trial
+projected on two axes
+a turn, from order alone
 
 Illustration with a fixed seeded stream. Two panels, each with the average path and three single trials around it. At one bin the residual, from the average to a single trial, is drawn as an arrow; one bin later it is drawn again. In the free chair the residual keeps its size and turns with the chair. In the walked chair it shrinks back towards the average.
 free

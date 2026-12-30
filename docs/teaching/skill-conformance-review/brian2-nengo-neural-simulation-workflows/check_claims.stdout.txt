@@ -47,6 +47,11 @@ ok: 'also need a small step for the spike itself, which this page did not measur
 ok: '−49 mV, above the −50 mV mark'
 ok: '0.55 µA/cm²'
 ok: 'come within 1.5 times of the limit'
+ok: 'six-digit accuracy at a step of 0.5 ms'
+ok: 'second-order scheme needed about 0.01 ms'
+ok: 'first-order one about 10⁻⁶ ms'
+ok: '“very small time steps are required to reproduce correctly the synchronization properties”'
+ok: 'will choose the compiled language target if possible and fall back to Python otherwise'
 ok: 'Eleven of the twelve lines passed'
 ok: 'They used 18.6'
 Lab A in JavaScript against simlib.py: largest relative difference 0.00e+00

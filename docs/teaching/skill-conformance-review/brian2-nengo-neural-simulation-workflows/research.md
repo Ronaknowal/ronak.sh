@@ -551,3 +551,53 @@ minute timing one 1,000-cell run before the finals. Stage-1 pilots: about 5 minu
 Drawings added while building (owner's "draw everything" rule): the cell as a circuit, one trace
 with its parts named, a unit check, one update step (exact against Euler); the network drawing's
 state arrays are labelled V, ge, gi and r (refractory clock).
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names; the kinds of view
+each needs (of the 11: thing itself, cut-away, zoom levels, process, system in context, flow,
+timeline, scale, comparison, map of relations, data plot); the drawing that shows it now; what was
+added. Maths and data plots are marked **[maths]** / **[data]**; they do not stand in for a thing.
+
+| Named thing | Views it needs | Drawing now | Added in this pass |
+|---|---|---|---|
+| the real cell being modelled (neuron, its membrane, the injected current) | thing itself; zoom (cell → membrane patch); comparison real vs model | none before: only the circuit | **RealCellFigure** (section 1, before the circuit): a Neuron with a patch Micropipette sealed on the soma (the current I), zoom to a MembranePatch with two open leak channels; labels bilayer: C_m, leak channel: g_L, outside 0 mV, inside V. Kit: Neuron, Micropipette, MembranePatch |
+| the LIF cell as a circuit (C_m, g_L, E_L, comparator, reset) | the model itself (idealisation kept: it is the point) | CellFigure | text now walks from the real membrane into the circuit; kept |
+| one voltage trace with rise, mark, hold, ticks | timeline [data] | TraceFigure | kept |
+| a unit check | map of relations | UnitsFigure | kept |
+| the clock-driven step loop (Brian2's schedule) and the one-step delay | process; timeline | LoopFigure | kept |
+| one update step, exact vs Euler | comparison [maths] | UpdateFigure | kept |
+| the spike between two ticks, the two repairs, t_spike and s | timeline [maths] | TicksFigure | kept |
+| error of the five programs against the formula | [data] | ErrorFigure | kept |
+| the staircase of logged intervals | [maths] | StairFigure | kept |
+| the halving check over 150 currents | [data] lab | HalvingLab | kept |
+| the 4,000-cell network as a simulator holds it (state arrays, target lists, one delivery) | map of relations; process | NetworkFigure | kept |
+| the machine the simulation runs on: script, generated code for a code target, processor, memory holding the arrays, spike monitor | system in context; zoom (machine → arrays of NetworkFigure); flow (script → code → processor → output) | none before (PipelinesFigure is boxes of words) | **MachineFigure** (section 6, after NetworkFigure): script and generated-code panels (NumPy, Cython or C++ targets, from Brian2's "Computational methods" page), a ChipPackage processor with cores, a PCB memory module with chips holding V, ge, gi, r and the target lists, the seed, and a Monitor showing a raster from the spike monitor. Kit: ChipPackage, PCB, Monitor |
+| what a seed fixes | map of relations | SeedFigure | kept |
+| mean rate over seeds and steps | [data] | NetRateFigure | kept |
+| two runs' rasters | [data] lab | NetworkLab | kept |
+| Brian2's and Nengo's pipelines | comparison; flow | PipelinesFigure (boxes) | kept as the comparison; the machine drawing now shows the real objects behind the Brian2 column |
+| a Nengo ensemble: tuning curves, decoded x² | [data]/[maths] | EnsembleFigure | kept |
+| the tuning check | [data] | TuningCheckFigure | kept |
+| ensemble error by size | [data] | EnsembleErrorFigure, EnsembleLab | kept |
+| the workflow loop | process | WorkflowFigure | kept |
+| the beacon keepers (analogy) | analogy scene | HillsFigure | not redrawn: the audit rated a realism upgrade optional; it is an analogy, its hills and beacons carry no claim |
+| the benchmark network as tissue | — | not drawn as tissue | deliberately not: the benchmark is an abstract random network (Brette et al. 2007), not a model of a particular tissue, and the page draws it as the simulator holds it |
+
+Text revised with each new drawing: section 1 now walks the reader from the pipette and the membrane
+patch (bilayer = capacitor, leak channels = conductance, one voltage for the whole cell) into the
+circuit, whose paragraph now opens "Follow the circuit from the left"; section 6 walks through the
+machine by its labels and ties the code target and the seed to the arrays drawn just before.
+
+### Source log, full pass (30 Dec 2026)
+| source | route | what was read | used for |
+|---|---|---|---|
+| Hansel, Mato, Meunier & Neltner 1998, *Neural Computation* 10:467 | publisher page (direct.mit.edu) refused the fetch (HTTP 403); **Europe PMC REST abstract** (PMID 9472491), fetch tool, 30 Dec 2026 | abstract: standard Euler and second-order Runge–Kutta need "very small time steps" to reproduce the synchronisation properties of large IF networks; "a simple improvement" proposed | section 4, the interpolation repair, quoted; full text unread |
+| Shelley & Tao 2001, *J Comput Neurosci* 11:111 | **Europe PMC REST abstract** (PMID 11717528), fetch tool, 30 Dec 2026 | abstract: the scheme of Hansel et al. and Shelley = RK2, "a linear interpolant to find spike times", corrected reset; second order shown; fourth-order version; six-digit accuracy at 0.5 × 10⁻³ s (RK4 scheme) vs 10⁻⁵ s (recalibrated second order) and 10⁻⁹ s (first order) in all-to-all conductance-based IF point neurons | section 4, ADDS (printed in ms, conditions named) |
+| Brian2 documentation, "Computational methods and efficiency" (stable) | fetch tool, 30 Dec 2026 | targets 'numpy' (Python fallback), 'cython' (needs a C++ compiler), standalone C++ device; default 'auto' "will choose the compiled language target if possible and fall back to Python otherwise" | MachineFigure and its paragraph |
+| Rotter & Diesmann 1999; Vogels & Abbott 2005 | not used on the page | — | still not cited on the page; no claim rests on them |
+
+Earlier entries "Hansel et al. 1998; Shelley & Tao 2001 … unread" in section 13 are superseded by
+this log for those two papers. Bare "[source]" tags: every source mark now names its source and
+links to its Technical-references entry (16 marks named; the two "[source, …]" marks without a name
+now name Brette et al. 2007 and the Brian2 documentation).

@@ -123,6 +123,13 @@ if len(sys.argv) > 1:
     ]
     for s, what in sentences:
         check(s in text, f"page: {what}")
+    # Carr & Konishi 1990 (abstract read 29 Dec 2026 on PMC6570189): the owl's numbers, restored in the full pass
+    owl = next((q for q in text.split("\n") if "160 µs" in q and "conduction time" in q), "")
+    for phrase in ["160 µs", "700 µm", "4 to 7.5 kHz", "3 to 5 m/s", "about double the response to one ear alone", "Carr & Konishi 1990"]:
+        check(phrase in owl, f"page: owl sentence holds {phrase!r} beside its source")
+    labs = open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "rendered-labels.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "rendered-labels.txt")) else ""
+    check("160 µs of travel" in labs and "700" in labs, "owl drawing labels agree with the sentence (160 µs, 700 µm)")
+    check("[source]" not in text, "no bare [source] tag left on the page")
     for leak in ["23.32", "4.708", "seven give", "10a", "0.5552", "1.665", "t_A − t_B"]:
         check(leak not in text.split("Practice")[0], f"no practice answer in the body: {leak}")
     labels = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "rendered-labels.txt")

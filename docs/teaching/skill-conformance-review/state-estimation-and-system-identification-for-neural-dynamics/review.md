@@ -146,3 +146,31 @@ The comma-text scan is clean and there are no process words.
 - In GapFigure, the "1" tick sits right under "gain on the angle" at 768/1280 with a 32 px font. The boxes touch but nothing overlaps visibly; this was already there in round 1.
 
 **Evidence:** scratchpad/closure/sest-review/r2/.
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+Author's record, not an independent review. Drawing plan in research.md ("Drawing plan (full pass, Dec 2026)").
+
+**Drawings added.** DeviceFigure (the brain from the side with the array on the arm area of motor cortex, cable to
+a screen with cursor and target; a row of 20 ms bins with brackets for the filter, a fixed lag of 3 and the
+smoother); DriftFigure (three cells each with a shank whose site faces the soma; after the drift one shank has slid
+up and its weight is halved).
+**Drawings changed.** TissueFigure: the probe is now a three-shank probe inserted from the surface between the
+cells (it was a shank lying horizontally under them, which no recording does); caption updated. FitFigure: the
+three rows of text boxes are replaced by the data themselves (a measured state with readings and two regression
+scatters; a principal-axis stand-in with its flatter scatter; the smoother's path with its band and the E/M loop).
+**Text.** Section 1 walks through the new device drawing and says which bracket the engineer and the analyst may
+use; section 7 walks through the redrawn fit row by row and explains why a noisy stand-in flattens the slope;
+section 9 walks through the drift drawing before the surprise trace.
+**Sources.** ADDS: Roweis & Ghahramani 1999 read (authors' preprint); section 8 now attributes the degeneracy and
+the choice 𝐐 = 𝐈 to them. Kalman 1960 (unavailable) and Smith & Brown 2003 (not attempted) moved from Further
+learning to "Not read" notes in the Technical references. 3 bare "[source]" tags replaced; the tags that already
+named a source now link to it.
+**Claim checker.** Two wording checks rewritten for the new source rule (Kalman only in a Not-read note; Roweis
+cited at the degeneracy with a reference entry); new checks: no bare tag, every source links to a reference, the
+new drawings are on the page, the lag of 3 bins is 60 ms, the drift halves the third weight.
+**Page checker.** The record folder had no check_page.mjs; one was written for this pass from the manifolds
+lesson's checker (opening state, every label and mark, equations, wide text, plus a sweep of every lab slider over
+its range, every button, and the slider corners).
+
+**Completion check (29 December 2026, later the same day).** TissueFigure and DriftFigure: a few pixels of basal dendrite crossed the slab's (and each drift panel's) edge; the cells are now clipped to the slab outline with a clipPath (a `<path>`, id from useId). FitFigure: the page and the aria-label said the first row shows two scatters (𝐀 and 𝐂), but only the 𝐀 scatter is drawn; the text now says the drawn scatter is 𝐀 and that 𝐂 is fitted the same way, and the second row's label is “flatter slope” (it had crowded “first axis stands in” at 390/32), with the text pointing the reader to compare the two blue lines. Rechecked from screenshots at both sizes, then check_claims and check_page on the final build.

@@ -1,8 +1,8 @@
-A synapse in an early sensory area sits several connections away from the cells whose output is judged. Axons carry signals one way, and the feedback that runs between cortical areas travels on other axons ending on other synapses. Backpropagation, the rule that trains almost every artificial network, tells that early synapse to change by its input times an error sent back through the transpose of the forward weights: the feedback path would have to hold exact copies of the forward synapses' strengths. Lillicrap and colleagues describe the demand as “a precisely choreographed transport of synaptic weight information” [source]. Can a network's hidden synapses learn without it?
+A synapse in an early sensory area sits several connections away from the cells whose output is judged. Axons carry signals one way, and the feedback that runs between cortical areas travels on other axons ending on other synapses. Backpropagation, the rule that trains almost every artificial network, tells that early synapse to change by its input times an error sent back through the transpose of the forward weights: the feedback path would have to hold exact copies of the forward synapses' strengths. Lillicrap and colleagues describe the demand as “a precisely choreographed transport of synaptic weight information” [source: Lillicrap et al. 2014]. Can a network's hidden synapses learn without it?
 
-Nothing on this page is a claim about a brain, a patient or a device. Every number carries one of three marks: [source] read in a document, with its conditions; [choice] picked by us; [ours] our own arithmetic or simulation. The task is made up and its quantities have no unit: inputs are standard-normal numbers, accuracies are shares of 2000 test examples, angles are in degrees.
+Nothing on this page is a claim about a brain, a patient or a device. Every number carries one of three marks: [source: …] read in a document, with its conditions, named there and linked to the technical references; [choice] picked by us; [ours] our own arithmetic or simulation. The task is made up and its quantities have no unit: inputs are standard-normal numbers, accuracies are shares of 2000 test examples, angles are in degrees.
 
-In brief [ours, ten fresh worlds, on this task and at this size: 20 inputs, 32 hidden units]. Training only the readout on 32 fixed random hidden units scores 0.524, near chance; 1024 of them reach 0.727. Feedback alignment, which sends the error back through fixed random weights, reaches 0.889 against backprop's 0.898. Kolen–Pollack, whose feedback synapses learn, reached 0.908. Feedback alignment works because the readout weights come to agree with the random feedback: lock the readout and it falls to 0.554 on average while backprop with the same lock keeps 0.886 (but in 3 of ten worlds the locked version kept more than the .56 we had allowed, up to 0.713). Equilibrium propagation trains a different, settling network from two local products per synapse and reached 0.879; its estimate matched the true gradient at a tiny nudge (0.001) and was far off at the nudges that trained best, and it trained better than the exact gradient on the same network (0.831), for a reason we did not find. The simple rival wins: logistic regression on all products of input pairs, told only that pairs matter, reached 0.927. At larger scale, Bartunov and colleagues found feedback alignment and related rules “significantly worse than BP” on CIFAR and ImageNet [source]. None of the papers read here measures either rule in a brain. Three of the lines we fixed in advance failed (L4, L9, L11); section 4 explains L4, section 7 explains L9, and section 9 explains L11.
+In brief [ours, ten fresh worlds, on this task and at this size: 20 inputs, 32 hidden units]. Training only the readout on 32 fixed random hidden units scores 0.524, near chance; 1024 of them reach 0.727. Feedback alignment, which sends the error back through fixed random weights, reaches 0.889 against backprop's 0.898. Kolen–Pollack, whose feedback synapses learn, reached 0.908. Feedback alignment works because the readout weights come to agree with the random feedback: lock the readout and it falls to 0.554 on average while backprop with the same lock keeps 0.886 (but in 3 of ten worlds the locked version kept more than the .56 we had allowed, up to 0.713). Equilibrium propagation trains a different, settling network from two local products per synapse and reached 0.879; its estimate matched the true gradient at a tiny nudge (0.001) and was far off at the nudges that trained best, and it trained better than the exact gradient on the same network (0.831), for a reason we did not find. The simple rival wins: logistic regression on all products of input pairs, told only that pairs matter, reached 0.927. At larger scale, Bartunov and colleagues found feedback alignment and related rules “significantly worse than BP” on CIFAR and ImageNet [source: Bartunov et al. 2018]. None of the papers read here measures either rule in a brain. Three of the lines we fixed in advance failed (L4, L9, L11); section 4 explains L4, section 7 explains L9, and section 9 explains L11.
 
 pieces going up (forward)
 complaints by the copied sheet
@@ -17,9 +17,9 @@ The page uses one picture, the newsroom with no way back up the stairs [every nu
 forward axon
 separate feedback axon
 
-Schematic, not to scale; no species, distances or counts are implied. The strength of each synapse sits at that synapse.
+Schematic, not to scale; no species, distances or counts are implied. The two areas are drawn side by side and the cells' dendrites are much reduced. The strength of each synapse sits at that synapse.
 
-Read the schematic from the bottom. A pyramidal cell in a lower area sends its axon up (amber) to a cell in a higher area; the strength of that forward synapse lives at its end in the higher area. A different cell sends an axon back down (blue), ending on the lower cell's apical dendrite. Lillicrap and colleagues point to such reciprocal connections within and between neocortical areas [source]; the point here is only that the down-going synapse is a separate object with its own strength. Functional Neuroanatomy and Neurons, Synapses & Neural Signaling give the anatomy and the synapse.
+Read the schematic from the left. A pyramidal cell in a lower area sends its axon down into the white matter and across (amber) to a cell in a higher area, where it rises to layer IV and ends on a basal dendrite; the strength of that forward synapse lives at its end in the higher area. A different cell, deep in the higher area, sends an axon back (blue), up through the lower area to layer I, ending on the lower cell's apical dendrite. Lillicrap and colleagues point to such reciprocal connections within and between neocortical areas [source: Lillicrap et al. 2014]; the point here is only that the feedback synapse is a separate object with its own strength. Functional Neuroanatomy and Neurons, Synapses & Neural Signaling give the anatomy and the synapse.
 
 forward weights
 output error
@@ -154,7 +154,7 @@ i
 out
 	​
 
-'s column i, the strengths of the synapses leaving cell i. Delivered by a separate feedback pathway, those strengths would have to be copied onto the feedback synapses. That is the weight transport problem, named after Grossberg (1987) as cited by Liao, Leibo and Poggio [source]; Akrout and colleagues write that there is “no known pathway” by which synapses could transmit their weights [source]. Two further objections are often listed, separate phases for inference and learning and an error carried as a second signal [source: Nøkland 2016]; this page keeps to weight transport.
+'s column i, the strengths of the synapses leaving cell i. Delivered by a separate feedback pathway, those strengths would have to be copied onto the feedback synapses. That is the weight transport problem, named after Grossberg (1987) as cited by Liao, Leibo and Poggio [source: Liao et al. 2016]; Akrout and colleagues write that there is “no known pathway” by which synapses could transmit their weights [source: Akrout et al. 2019]. Two further objections are often listed, separate phases for inference and learning and an error carried as a second signal [source: Nøkland 2016]; this page keeps to weight transport.
 
 forward weights
 error back through the transpose
@@ -236,7 +236,7 @@ A hidden layer can do much better if it finds u
 
 4. Feedback alignment: send the error back through random synapses
 
-Lillicrap and colleagues replaced the transpose by “a matrix of fixed random weights, B” [source]. For this network:
+Lillicrap and colleagues replaced the transpose by “a matrix of fixed random weights, B” [source: Lillicrap et al. 2014]. For this network:
 
 δ
 hid
@@ -326,7 +326,7 @@ T
 out
 	​
 
- [source, their eq. 1]. At the start it need not. It becomes true because W
+ ([source: Lillicrap et al. 2014], their eq. 1; the journal version states the same condition, [source: Lillicrap et al. 2016]). At the start it need not. It becomes true because W
 out
 	​
 
@@ -456,7 +456,7 @@ in
 2
 	​
 
- never changes [ours, derivation; Lillicrap and colleagues state the matrix form, BW + WᵀBᵀ equal to W₀W₀ᵀ plus a constant matrix, source]. Started at zero, B
+ never changes [ours, derivation]; Lillicrap and colleagues state the matrix form, BW + WᵀBᵀ equal to W₀W₀ᵀ plus a constant matrix [source: Lillicrap et al. 2014]. Started at zero, B
 fb
 	​
 
@@ -477,7 +477,7 @@ out
 fb
 	​
 
-, and then the condition above holds. Conditions: average (not single-example) updates, continuous time, linear units, a start near zero; Lillicrap and colleagues note a small region of starts that goes to bad solutions [source].
+, and then the condition above holds. Conditions: average (not single-example) updates, continuous time, linear units, a start near zero; Lillicrap and colleagues note a small region of starts that goes to bad solutions [source: Lillicrap et al. 2014].
 
 zero error: WinWout = 1
 kept quantity 2Wout − Win² = 0
@@ -538,14 +538,14 @@ frozen
 
 After epoch 200: the hidden signal is 42.7° from backprop’s, Wout is 57.2° from Bfbᵀ, test accuracy 0.905 (saved from the final run, world 3101).
 
-The lab replays world 3101 [ours, saved runs]. With the readout learning, the angle between feedback alignment's hidden signal and backprop's starts near 90° (over the first ten minibatches, 78° to 95° across the ten worlds) and falls to 24° to 50° by the last epoch [ours]. Switch to “frozen”: the readout stays at its random start, the angle falls much less (ending at 74° against 43°), and test accuracy ends at 0.633 instead of 0.905. Over the ten worlds, feedback alignment with the readout locked scored 0.554, backprop with the same lock 0.886: difference +0.332 (95 % t interval +0.277 to +0.388) [ours]. The locked readout removes exactly the cause the chain predicts, and almost all of the gain goes with it. Not all: our line asked the locked version to stay at or below .56 in every world, and it scored above that in 3 worlds (up to 0.713), so the line failed; a little hidden learning survives without alignment in some worlds, which the chain does not explain (not studied further).
+The lab replays world 3101 [ours, saved runs]. Lillicrap and colleagues describe the same course on their own networks: the angle between the two signals starts near 90°, shrinks, and never reaches zero [source: Lillicrap et al. 2016]. In ours, with the readout learning, the angle between feedback alignment's hidden signal and backprop's starts near 90° (over the first ten minibatches, 78° to 95° across the ten worlds) and falls to 24° to 50° by the last epoch [ours]. Switch to “frozen”: the readout stays at its random start, the angle falls much less (ending at 74° against 43°), and test accuracy ends at 0.633 instead of 0.905. Over the ten worlds, feedback alignment with the readout locked scored 0.554, backprop with the same lock 0.886: difference +0.332 (95 % t interval +0.277 to +0.388) [ours]. The locked readout removes exactly the cause the chain predicts, and almost all of the gain goes with it. Not all: our line asked the locked version to stay at or below .56 in every world, and it scored above that in 3 worlds (up to 0.713), so the line failed; a little hidden learning survives without alignment in some worlds, which the chain does not explain (not studied further).
 
 Two relatives, scored in section 8. Sign symmetry feeds back only the signs of W
 out
 T
 	​
 
-, with fixed magnitudes; Liao and colleagues found that “the signs of feedback weights do matter” and their magnitudes do not, with normalisation tricks [source]. It still transports one bit per weight. Kolen–Pollack lets each feedback synapse learn by the same local rule as its forward partner plus the same decay: ΔB
+, with fixed magnitudes; Liao and colleagues found that “the signs of feedback weights do matter” and their magnitudes do not, with normalisation tricks [source: Liao et al. 2016]. It still transports one bit per weight. Kolen–Pollack lets each feedback synapse learn by the same local rule as its forward partner plus the same decay: ΔB
 fb
 	​
 
@@ -612,7 +612,11 @@ syn
 KP
 	​
 
- each step, so the feedback becomes the transpose without being copied [source: Akrout and colleagues, section 5, after Kolen and Pollack 1994 as cited there]. The price is a feedback synapse that learns at the same rate and decay as its forward partner. Direct feedback alignment sends the output error through its own random matrix straight to every hidden layer [source: Nøkland 2016]; this page's network has one hidden layer, and practice 2 asks what that implies.
+ each step, so the feedback becomes the transpose without being copied ([source: Akrout et al. 2019], section 5, after Kolen and Pollack 1994 as cited there). The price is a feedback synapse that learns at the same rate and decay as its forward partner. Direct feedback alignment sends the output error through its own random matrix straight to every hidden layer [source: Nøkland 2016]; this page's network has one hidden layer, and practice 2 asks what that implies.
+
+The drawing puts the four feedback paths side by side, as a corner of the matrix that carries the output error back to the hidden cells: four hidden cells (rows) by the two outputs (columns), shaded by sign, the forward weights the same in every grid. Backprop’s grid is the transpose of the forward weights, copied exactly (salmon, because that copy is the problem). Feedback alignment’s numbers are random and never change. Sign symmetry keeps only the signs of the forward weights, here ±0.5, so each feedback synapse must still agree with its partner on one bit. Kolen–Pollack’s grid started random and, after learning with the shared update and decay, sits close to backprop’s without any copying.
+
+Invented numbers; the forward weights are the same in every grid. Only backprop needs the exact copy. Sign symmetry still needs one bit per weight to agree; Kolen–Pollack gets close to the copy by letting each feedback synapse learn with the same update and decay as its forward partner.
 
 Feedback alignment still needs something at each hidden cell: an error signal, separate from its activity, arriving from somewhere. Could the activities themselves carry the error?
 
@@ -634,7 +638,7 @@ out
 out
 	​
 
- entry carries the hidden unit's influence up and the output's influence down. Scellier and Bengio's energy, in our symbols [source, their eq. 1]:
+ entry carries the hidden unit's influence up and the output's influence down. Scellier and Bengio's energy, in our symbols ([source: Scellier and Bengio 2017], their eq. 1):
 
 E
 net
@@ -764,7 +768,7 @@ out
 hid
 	​
 
-): a leaky unit pulled towards its total input, from below and from above. The clip after each step is Scellier and Bengio's eq. 43 [source]; the settling step ε
+): a leaky unit pulled towards its total input, from below and from above. The clip after each step is Scellier and Bengio's eq. 43 [source: Scellier and Bengio 2017]; the settling step ε
 settle
 	​
 
@@ -817,7 +821,7 @@ Nudge size β
 
 Hidden unit h1: 0.933 free, 1.000 nudged; its input x₁ = 1.0. Equilibrium propagation’s update for that synapse, (nudged product − free product) ÷ β: 0.1331. Unit h2 sits on the clip at 0 and gets no update.
 
-Slide the nudge in the lab [ours, live]: the outputs move towards their targets and hidden unit h1 shifts with them; h2 sits on the clip at 0 and does not move. Each synapse then changes by the difference of two products of its own two activities, one stored at the free state and one at the nudged state [source: Scellier and Bengio, eq. 10]:
+Slide the nudge in the lab [ours, live]: the outputs move towards their targets and hidden unit h1 shifts with them; h2 sits on the clip at 0 and does not move. Each synapse then changes by the difference of two products of its own two activities, one stored at the free state and one at the nudged state ([source: Scellier and Bengio 2017], eq. 10):
 
 ΔW
 in,ij
@@ -993,7 +997,7 @@ x
 j
 	​
 
- the update above is minus this gradient [source: Scellier and Bengio, Theorem 1; the short argument is ours]. The conditions belong to the statement: the settled state must be an exact strict minimum that moves smoothly with the weights and β
+ the update above is minus this gradient ([source: Scellier and Bengio 2017], Theorem 1; the short argument is ours). The conditions belong to the statement: the settled state must be an exact strict minimum that moves smoothly with the weights and β
 nudge
 	​
 
@@ -1001,7 +1005,7 @@ nudge
 nudge
 	​
 
-→0. Scellier and Bengio call the symmetric weights “a troubling issue” from a biological perspective [source]. Fully clamping the outputs instead of nudging them gives the older contrastive Hebbian learning, which they show optimises a different and less sound objective [source].
+→0. Scellier and Bengio call the symmetric weights “a troubling issue” from a biological perspective [source: Scellier and Bengio 2017]. Fully clamping the outputs instead of nudging them gives the older contrastive Hebbian learning, which they show optimises a different and less sound objective [source: Scellier and Bengio 2017].
 
 7. Limit and finite step
 
@@ -1018,7 +1022,7 @@ nudge
 2
 	​
 
- [source: Laborieux and colleagues, appendix]. To test this we need the exact gradient of L at the free state. For units off the clip the free state solves a linear system whose matrix is the identity minus the coupling between hidden and output units; differentiating it gives a second system with the same matrix and ∂L/∂y on the right, whose solution (the adjoint) yields every weight's gradient (a linear solve; see Matrix Decompositions). It agrees with finite differences of L to a relative gap of 2 × 10⁻⁹ or less on world 3101 [ours, checks.py].
+ ([source: Laborieux et al. 2021], appendix). To test this we need the exact gradient of L at the free state. For units off the clip the free state solves a linear system whose matrix is the identity minus the coupling between hidden and output units; differentiating it gives a second system with the same matrix and ∂L/∂y on the right, whose solution (the adjoint) yields every weight's gradient (a linear solve; see Matrix Decompositions). It agrees with finite differences of L to a relative gap of 2 × 10⁻⁹ or less on world 3101 [ours, checks.py].
 
 one-sided
 symmetric ±β
@@ -1074,119 +1078,21 @@ mean of ten
 On the feed-forward network, backprop minus feedback alignment was +0.009 (95 % t interval −0.003 to +0.020), not settled [ours]; Kolen–Pollack minus feedback alignment +0.019 (95 % t interval +0.010 to +0.028); backprop minus sign symmetry +0.005 (95 % t interval −0.003 to +0.014). On the settling network, one-sided equilibrium propagation (the variant chosen on the settings worlds) minus the guarded exact-gradient arm was +0.048 (95 % t interval +0.027 to +0.069), settled; one-sided minus symmetric +0.008 (95 % t interval −0.017 to +0.034) (symmetric searched with β up to 1 only). The guard skipped at most 1.5 % of the examples in any epoch of any world, so no world has a weak reference [ours]. A side run on one world, not a test of the cause, never skipped and clipped the gradient's length to 1 instead [choice]; it gave 0.798 (world 3101) against the guarded arm's 0.823. Why equilibrium propagation trained better than the guarded exact gradient was not tested: units pulled off the clip by a finite nudge, the guard's skips and step instability are all candidates.
 
 All arms, ten final worlds: mean test accuracy with 95 % t interval, and mean training accuracy where it applies. Different networks; not a ranking across them.
-
-arm (network)
-linear readout: logistic regression on x
-test accuracy
-0.500
-95 % interval
-0.486 to 0.514
-train accuracy
-—
-arm (network)
-random features, 32 (fixed tanh units, ridge readout; ridge as searched)
-test accuracy
-0.524
-95 % interval
-0.510 to 0.537
-train accuracy
-—
-arm (network)
-random features, 1024 (fixed tanh units, ridge readout)
-test accuracy
-0.727
-95 % interval
-0.718 to 0.737
-train accuracy
-—
-arm (network)
-pairwise rule: logistic regression on x and all products
-test accuracy
-0.927
-95 % interval
-0.919 to 0.935
-train accuracy
-—
-arm (network)
-backprop (feed-forward)
-test accuracy
-0.898
-95 % interval
-0.887 to 0.909
-train accuracy
-0.961
-arm (network)
-feedback alignment (feed-forward)
-test accuracy
-0.889
-95 % interval
-0.878 to 0.901
-train accuracy
-0.963
-arm (network)
-sign symmetry (feed-forward)
-test accuracy
-0.893
-95 % interval
-0.881 to 0.904
-train accuracy
-0.995
-arm (network)
-Kolen–Pollack (feed-forward)
-test accuracy
-0.908
-95 % interval
-0.902 to 0.915
-train accuracy
-0.961
-arm (network)
-feedback alignment, readout locked (feed-forward)
-test accuracy
-0.554
-95 % interval
-0.489 to 0.618
-train accuracy
-0.555
-arm (network)
-backprop, readout locked (feed-forward)
-test accuracy
-0.886
-95 % interval
-0.873 to 0.900
-train accuracy
-0.938
-arm (network)
-equilibrium propagation, one-sided (settling)
-test accuracy
-0.879
-95 % interval
-0.857 to 0.901
-train accuracy
-0.977
-arm (network)
-equilibrium propagation, symmetric, β up to 1 as searched (settling)
-test accuracy
-0.871
-95 % interval
-0.863 to 0.879
-train accuracy
-0.972
-arm (network)
-guarded exact gradient, backprop on the settling network
-test accuracy
-0.831
-95 % interval
-0.823 to 0.839
-train accuracy
-0.944
-arm (network)
-limit: told the two directions (never ranked)
-test accuracy
-0.989
-95 % interval
-0.986 to 0.992
-train accuracy
-—
+arm (network)	test accuracy	95 % interval	train accuracy
+linear readout: logistic regression on x	0.500	0.486 to 0.514	—
+random features, 32 (fixed tanh units, ridge readout; ridge as searched)	0.524	0.510 to 0.537	—
+random features, 1024 (fixed tanh units, ridge readout)	0.727	0.718 to 0.737	—
+pairwise rule: logistic regression on x and all products	0.927	0.919 to 0.935	—
+backprop (feed-forward)	0.898	0.887 to 0.909	0.961
+feedback alignment (feed-forward)	0.889	0.878 to 0.901	0.963
+sign symmetry (feed-forward)	0.893	0.881 to 0.904	0.995
+Kolen–Pollack (feed-forward)	0.908	0.902 to 0.915	0.961
+feedback alignment, readout locked (feed-forward)	0.554	0.489 to 0.618	0.555
+backprop, readout locked (feed-forward)	0.886	0.873 to 0.900	0.938
+equilibrium propagation, one-sided (settling)	0.879	0.857 to 0.901	0.977
+equilibrium propagation, symmetric, β up to 1 as searched (settling)	0.871	0.863 to 0.879	0.972
+guarded exact gradient, backprop on the settling network	0.831	0.823 to 0.839	0.944
+limit: told the two directions (never ranked)	0.989	0.986 to 0.992	—
 
 The pairwise rule minus backprop was +0.029 (95 % t interval +0.019 to +0.039), settled: the hand-made rival is ahead [ours]. Feedback alignment minus 1024 random features was +0.162 (95 % t interval +0.153 to +0.171); equilibrium propagation minus 1024 random features +0.152 (95 % t interval +0.126 to +0.178). The networks fit their training sets more closely than the test sets: train 0.961 against test 0.898 for backprop, 0.977 against 0.879 for equilibrium propagation.
 
@@ -1195,73 +1101,18 @@ The pairwise rule minus backprop was +0.029 (95 % t interval +0.019 to +0.039), 
 The exact gradient agreed with finite differences (section 7). On every final world, the symmetric estimate at β = 0.01 with full settling had cosine 0.86351 or more with the exact gradient, and the one-sided error at β = 0.5 was 0.8 to 278.2 times its error at β = 0.01 [ours]. Halving the settling step to 0.25 with twice the steps gave 0.867 against 0.875 (world 3101), 0.909 against 0.915 (world 3102) for one-sided equilibrium propagation [ours]. Three times the training gave, for backprop, feedback alignment, equilibrium propagation and the guarded exact gradient: world 3101: 0.847, 0.906, 0.885, 0.840; world 3102: 0.899, 0.881, 0.900, 0.841 [ours]. In world 3101 backprop and feedback alignment had tied exactly in the final run (0.905); with three times the training backprop fell to 0.847 while feedback alignment kept 0.906, so the sign of their difference changed and line L11 failed; backprop's training accuracy was already 0.961 on average, and the fall looks like overfitting (seen after the final runs, not tested). The other signs held. The estimator line L9 failed for the reason in section 7. Every line was fixed before the finals:
 
 Lines fixed before the final runs, and their results
-
-line
-L1
-what it asked
-linear readout within .5 ± .02
-result
-passed
-line
-L2
-what it asked
-feedback alignment beats 1024 random features by at least .10, settled
-result
-passed
-line
-L3
-what it asked
-feedback alignment within .03 of backprop (upper end of the interval)
-result
-passed
-line
-L4
-what it asked
-locked readout: FA at most .56 in every world; BP − FA at least .25, settled
-result
-failed
-line
-L5
-what it asked
-alignment angle above 70° at first, below 60° at the end, every world
-result
-passed
-line
-L6
-what it asked
-pairwise rule ahead of backprop, settled
-result
-passed
-line
-L7
-what it asked
-equilibrium propagation at least .80, and ahead of 1024 random features by .08, settled
-result
-passed
-line
-L8
-what it asked
-equilibrium propagation against the guarded exact-gradient arm
-result
-+0.048, settled; cause not tested (no direction was predicted)
-line
-L9
-what it asked
-estimator: symmetric cosine at least .999 at β .01; one-sided error 5× smaller at β .01 than at .5
-result
-failed
-line
-L10
-what it asked
-half the settling step changes EP accuracy by less than .02 (worlds 3101 and 3102; planned 3101–3103)
-result
-passed
-line
-L11
-what it asked
-three times the training keeps the signs of BP − FA, pairwise − BP, EP − exact (worlds 3101 and 3102; planned 3101–3103)
-result
-failed
+line	what it asked	result
+L1	linear readout within .5 ± .02	passed
+L2	feedback alignment beats 1024 random features by at least .10, settled	passed
+L3	feedback alignment within .03 of backprop (upper end of the interval)	passed
+L4	locked readout: FA at most .56 in every world; BP − FA at least .25, settled	failed
+L5	alignment angle above 70° at first, below 60° at the end, every world	passed
+L6	pairwise rule ahead of backprop, settled	passed
+L7	equilibrium propagation at least .80, and ahead of 1024 random features by .08, settled	passed
+L8	equilibrium propagation against the guarded exact-gradient arm	+0.048, settled; cause not tested (no direction was predicted)
+L9	estimator: symmetric cosine at least .999 at β .01; one-sided error 5× smaller at β .01 than at .5	failed
+L10	half the settling step changes EP accuracy by less than .02 (worlds 3101 and 3102; planned 3101–3103)	passed
+L11	three times the training keeps the signs of BP − FA, pairwise − BP, EP − exact (worlds 3101 and 3102; planned 3101–3103)	failed
 10. What the hidden units learned
 
 A random weight vector puts about 2 of its 20 dimensions, a share of 0.1, in the plane of u
@@ -1280,107 +1131,46 @@ Counted as multiply-adds per training example for this 20–32–2 size [ours, j
 out
 	​
 
-), the exact gradient 6528 plus a linear solve. On a computer equilibrium propagation costs the most operations of the local rules; Scellier and Bengio expect its advantage, if any, on analog hardware that settles physically [source]. Published results at larger scale, each in its authors' setting: on handwritten digits (a 784–1000–10 network), Lillicrap and colleagues report mean test errors over 20 runs of 2.4 % for backprop and 2.1 % for feedback alignment [source, 2014 preprint]; on ImageNet with ResNet-18, Akrout and colleagues report top-1 errors of 97.4 % for feedback alignment, 39.2 % for sign symmetry, 29.2 % for Kolen–Pollack and 30.1 % for backprop [source]; Laborieux and colleagues report 11.7 % on CIFAR-10 for equilibrium propagation with symmetric nudging against 86 % with a nudge of one sign [source]. Hardware with on-chip learning is the subject of Neuromorphic Computing.
+), the exact gradient 6528 plus a linear solve. On a computer equilibrium propagation costs the most operations of the local rules; Scellier and Bengio expect its advantage, if any, on analog hardware that settles physically [source: Scellier and Bengio 2017]. Published results at larger scale, each in its authors' setting: on handwritten digits (a 784–1000–10 network, 10,000 test images), Lillicrap and colleagues report mean test errors over 20 runs of 2.4 % for backprop and 2.1 % for feedback alignment, against 7.2 % when only the last layer learns [source: Lillicrap et al. 2016]; on ImageNet with ResNet-18, Akrout and colleagues report top-1 errors of 97.4 % for feedback alignment, 39.2 % for sign symmetry, 29.2 % for Kolen–Pollack and 30.1 % for backprop [source: Akrout et al. 2019]; Laborieux and colleagues report 11.7 % on CIFAR-10 for equilibrium propagation with symmetric nudging against 86 % with a nudge of one sign [source: Laborieux et al. 2021]. Hardware with on-chip learning is the subject of Neuromorphic Computing.
 
 12. Feasible is not shown: what each rule assumes about a brain
-
 What each rule needs, and what the sources read say about it
+rule	needs at the synapse	needs in the circuit	evidence in the sources read
+backprop	the transpose of the forward weights	a feedback path holding copies	implausible by the weight transport argument
+feedback alignment	an error signal at each hidden cell	random feedback; a readout free to align	a model; no measurement reported
+sign symmetry	an error signal; feedback signs matching	sign agreement set up somehow	a model; no measurement reported
+Kolen–Pollack	an error signal; feedback synapses that learn	equal rates and decay in both paths	a model; no measurement reported
+equilibrium propagation	its own two activities at two times	symmetric couplings; a settling time; a phase switch	a model; no measurement reported
 
-rule
-backprop
-needs at the synapse
-the transpose of the forward weights
-needs in the circuit
-a feedback path holding copies
-evidence in the sources read
-implausible by the weight transport argument
-rule
-feedback alignment
-needs at the synapse
-an error signal at each hidden cell
-needs in the circuit
-random feedback; a readout free to align
-evidence in the sources read
-a model; no measurement reported
-rule
-sign symmetry
-needs at the synapse
-an error signal; feedback signs matching
-needs in the circuit
-sign agreement set up somehow
-evidence in the sources read
-a model; no measurement reported
-rule
-Kolen–Pollack
-needs at the synapse
-an error signal; feedback synapses that learn
-needs in the circuit
-equal rates and decay in both paths
-evidence in the sources read
-a model; no measurement reported
-rule
-equilibrium propagation
-needs at the synapse
-its own two activities at two times
-needs in the circuit
-symmetric couplings; a settling time; a phase switch
-evidence in the sources read
-a model; no measurement reported
+Each proposal moves the biological burden rather than removing it [ours, from the sources read]. One proposal places the error signal in the cell’s own anatomy. In neocortical pyramidal cells, input from lower areas arrives largely on the basal dendrites near the cell body, while feedback from higher areas reaches the distal apical tuft in layer I, far away.
 
-Each proposal moves the biological burden rather than removing it [ours, from the sources read]. A model that apical dendrites could carry feedback separately from the cell's forward input is one proposal (Guerguiev, Lillicrap and Richards [source, abstract]); it is a model too. Less symmetric feedback does not prove that a rule runs in a brain; and the proposals do not share convergence conditions: feedback alignment's argument needs a readout that can move and a start near zero, equilibrium propagation's needs exact minima, symmetric weights and a vanishing nudge. A test would look different for each: does silencing feedback onto apical dendrites stop learning in the lower area; do feedback synapses come to match forward ones over learning; does a synapse's change depend on its activity before and after a teaching signal arrives?
+Schematic; the dendrites are much reduced, and the unit on the right is a model, not a measurement. Feedback that ends far from the cell body, on the apical tuft, can be kept apart from the forward input summed near it, which is why this anatomy has been proposed as a place where an error signal could arrive without disturbing the cell’s forward computation.
+
+Read the drawing from the bottom: the amber forward axons end on basal dendrites in layer V, next to the cell body, and their sum drives the cell’s output down its axon; the blue feedback axons run in along layer I and end on the tuft, the far end of the apical dendrite, where long calcium plateaus start. On the right is the same cell as the two-compartment unit of a model: forward input W
+in
+	​
+
+x below, feedback B
+fb
+	​
+
+δ
+out
+	​
+
+ above. Guerguiev, Lillicrap and Richards built networks of such units: the basal compartment sums the forward input, the apical one receives the feedback, and the separation lets each hidden layer form a local error signal from its feedback, even when the feedback weights into the apical compartment are random, as in feedback alignment; the apical plateau potentials are their biological motivation [source: Guerguiev et al. 2017]. On handwritten digits their network beat a single-layer network and used its layers to build hierarchical representations [source: Guerguiev et al. 2017]. The drawing shows where a separate error signal could arrive; it does not show that one does.
+
+It is a model too. Lillicrap and colleagues add one fact that bears on sparse wiring: with half of the forward and half of the feedback connections removed at random, so that a given pair of cells had only a 25 % chance of being connected both ways, feedback alignment still reached 2.4 % test error on their digits task over 20 runs [source: Lillicrap et al. 2016]. Less symmetric feedback does not prove that a rule runs in a brain; and the proposals do not share convergence conditions: feedback alignment's argument needs a readout that can move and a start near zero, equilibrium propagation's needs exact minima, symmetric weights and a vanishing nudge. A test would look different for each: does silencing feedback onto apical dendrites stop learning in the lower area; do feedback synapses come to match forward ones over learning; does a synapse's change depend on its activity before and after a teaching signal arrives?
 
 13. What the engineer does differently
-
 Ways to train the hidden layer on this task, what each needs, and where it is enough
-
-way
-readout alone, random features
-needs
-nothing beyond the readout
-enough when
-the features happen to fit
-misleads when
-the rule hides in a few directions
-way
-pairwise rule
-needs
-knowing that pairs matter
-enough when
-the rule is second order
-misleads when
-higher-order rules
-way
-backprop
-needs
-the transpose on the way back
-enough when
-the hardware can read weights backwards
-misleads when
-claimed as a brain mechanism
-way
-feedback alignment
-needs
-a fixed random matrix, a plastic readout
-enough when
-shallow networks like this one
-misleads when
-deep or convolutional networks at scale (published)
-way
-Kolen–Pollack
-needs
-feedback that learns with matched rate and decay
-enough when
-feedback alignment falls short
-misleads when
-rates cannot be matched
-way
-equilibrium propagation
-needs
-symmetric couplings, settling, a small nudge
-enough when
-a substrate that settles physically
-misleads when
-settling is cut short or the nudge is large
+way	needs	enough when	misleads when
+readout alone, random features	nothing beyond the readout	the features happen to fit	the rule hides in a few directions
+pairwise rule	knowing that pairs matter	the rule is second order	higher-order rules
+backprop	the transpose on the way back	the hardware can read weights backwards	claimed as a brain mechanism
+feedback alignment	a fixed random matrix, a plastic readout	shallow networks like this one	deep or convolutional networks at scale (published)
+Kolen–Pollack	feedback that learns with matched rate and decay	feedback alignment falls short	rates cannot be matched
+equilibrium propagation	symmetric couplings, settling, a small nudge	a substrate that settles physically	settling is cut short or the nudge is large
 
 First check the plain answers: the readout alone and the pairwise rule. If hidden learning is needed and the hardware cannot read a weight matrix backwards, a fixed random feedback matrix trained this shallow network almost as well as backprop, at the cost of keeping the readout plastic. If the substrate settles on its own, equilibrium propagation needs symmetric couplings, a settled free phase, and either a small nudge or the symmetric estimate.
 
@@ -1390,7 +1180,7 @@ One task, one hidden layer, 20 inputs and 32 hidden units; rates, not spikes (Sp
 
 15. The answer
 
-Can hidden synapses learn without the transpose? On this task, at this size, yes. Feedback alignment reached 0.889 against backprop's 0.898 [ours], because the readout came to agree with the random feedback (locked readout: 0.554). Kolen–Pollack, with learning feedback, reached 0.908. Equilibrium propagation reached 0.879 on its settling network, ahead of the guarded exact-gradient arm (0.831, difference +0.048 (95 % t interval +0.027 to +0.069)); its update matched the gradient only at a nudge of 0.001, not at the nudge it trained with, and why the finite nudge trained better was not found. Three lines fixed in advance failed: the locked readout kept more than .56 in 3 worlds (L4), the estimator check (L9), and one sign under longer training (L11). Both beat 32 or 1024 random features (0.524, 0.727). The pairwise rule, told only that pairs of inputs matter, scored 0.927. At scale, published comparisons put feedback alignment “significantly worse than BP” [source: Bartunov and colleagues]. Each rule shifts what a brain would need; none of the sources read measures one in a brain.
+Can hidden synapses learn without the transpose? On this task, at this size, yes. Feedback alignment reached 0.889 against backprop's 0.898 [ours], because the readout came to agree with the random feedback (locked readout: 0.554). Kolen–Pollack, with learning feedback, reached 0.908. Equilibrium propagation reached 0.879 on its settling network, ahead of the guarded exact-gradient arm (0.831, difference +0.048 (95 % t interval +0.027 to +0.069)); its update matched the gradient only at a nudge of 0.001, not at the nudge it trained with, and why the finite nudge trained better was not found. Three lines fixed in advance failed: the locked readout kept more than .56 in 3 worlds (L4), the estimator check (L9), and one sign under longer training (L11). Both beat 32 or 1024 random features (0.524, 0.727). The pairwise rule, told only that pairs of inputs matter, scored 0.927. At scale, published comparisons put feedback alignment “significantly worse than BP” [source: Bartunov et al. 2018]. Each rule shifts what a brain would need; none of the sources read measures one in a brain.
 
 Run it yourself
 
@@ -1549,21 +1339,23 @@ Solution
 A good report names: the task and why a hidden layer is needed (the readout alone near chance); the variant's signals (for feedback alignment, an error at each hidden cell through a fixed matrix); its assumptions (a plastic readout, a start near zero); a tested failure (the locked readout); and the hand-made rival's score, said plainly if it wins. For a parity of three signs, products of pairs no longer suffice, so the pairwise rule should drop to chance while a hidden layer can still learn: worth checking. This solution is a plan; it was not run.
 
 Further learning
-Lillicrap, Cownden, Tweed and Akerman, Random feedback weights support learning in deep neural networks (2014 preprint): the weight transport problem drawn, feedback alignment, and the one-cell flow field. The 2016 journal version in Nature Communications was not read by us.
+Lillicrap, Cownden, Tweed and Akerman, Random synaptic feedback weights support error backpropagation for deep learning (2016): the weight transport problem drawn, feedback alignment, the one-cell flow field and the sparse-wiring test.
 Scellier and Bengio, Equilibrium propagation (2017): the energy, the two phases and the theorem, clearly set out.
 Akrout and colleagues, Deep learning without weight transport (2019): Kolen–Pollack and weight mirrors, with the scale comparison.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026; the journal version of Lillicrap et al. and the published version of Guerguiev et al. read on 29 December 2026.
 
-Lillicrap, Cownden, Tweed and Akerman (2014), arXiv 1411.0247 v1: eq. 1 and 2, Fig. 1–3, methods (the 2.4 % and 2.1 % test errors are in the text of p. 4).
-Scellier and Bengio (2017), arXiv 1602.05179 v5: eq. 1, 3, 10, 43, Theorem 1, section 4.1, section 6.
+Lillicrap, Cownden, Tweed and Akerman (2016), Random synaptic feedback weights support error backpropagation for deep learning, Nature Communications 7:13276 (read at PMC; Fig. 3 read as an image). The weight transport argument, the 90° condition, the course of the alignment angle (Fig. 2b), the digits results over 20 runs (backprop 2.4 %, feedback alignment 2.1 %, last layer only 7.2 %, checked on Fig. 3a), and 2.4 % with half the forward and feedback connections removed.
+Lillicrap, Cownden, Tweed and Akerman (2014), Random feedback weights support learning in deep neural networks, arXiv 1411.0247 v1, the preprint read first: the quotations, the reciprocal connections, eq. 1 and 2, the conserved matrix form and the small region of starts that go to bad solutions; its 2.4 % and 2.1 % (p. 4) agree with the journal version.
+Scellier and Bengio (2017), Equilibrium propagation, arXiv 1602.05179 v5: eq. 1, 3, 10, 43, Theorem 1, section 4.1, section 6.
 Nøkland (2016), Direct feedback alignment provides learning in deep neural networks, arXiv 1609.01596 (NIPS 2016): introduction and method.
 Liao, Leibo and Poggio (2016), How important is weight symmetry in backpropagation?, arXiv 1510.05067 (AAAI 2016): abstract and introduction.
-Akrout, Wilson, Humphreys, Lillicrap and Tweed (2019), arXiv 1904.05391 v5 (NeurIPS 2019): sections 2–6.
+Akrout, Wilson, Humphreys, Lillicrap and Tweed (2019), Deep learning without weight transport, arXiv 1904.05391 v5 (NeurIPS 2019): sections 2–6.
 Bartunov, Santoro, Richards, Marris, Hinton and Lillicrap (2018), Assessing the scalability of biologically-motivated deep learning algorithms and architectures, arXiv 1807.04587: abstract.
 Laborieux, Ernoult, Scellier, Bengio, Grollier and Querlioz (2021), Scaling equilibrium propagation to deep ConvNets by drastically reducing its gradient estimator bias, arXiv 2006.03824: abstract and appendix.
-Guerguiev, Lillicrap and Richards (2017), Towards deep learning with segregated dendrites, arXiv 1610.00161: abstract only.
+Guerguiev, Lillicrap and Richards (2017), Towards deep learning with segregated dendrites, eLife 6:e22901 (published version read at PMC). Basal and apical compartments as in neocortical pyramidal cells, local error signals from feedback to the apical compartment, random feedback weights, apical plateau potentials as the motivation, the comparison with a single-layer network on digits.
+Named only, not read: Grossberg (1987), Crick (1989), Kolen and Pollack (1994) and Xie and Seung (2003), cited here as the papers read cite them for the history of the weight transport problem.
 Readiness and next study
 
 You can now say which factor of backprop's update needs the transpose of the forward weights; write feedback alignment's update and the condition under which it helps; derive the kept quantity of the one-cell chain and test the alignment explanation with a locked readout; write a settling network's energy, run its free and nudged phases and form equilibrium propagation's local update; state the theorem with its conditions and say what a finite nudge and an unsettled free phase do to it; and judge a plausibility claim by what it still needs. On this page's task the pairwise rule (0.927) was ahead of backprop (0.898), feedback alignment reached 0.889 and equilibrium propagation 0.879; lines L4, L9, L11 failed (section 9).

@@ -176,6 +176,30 @@ if len(sys.argv) > 1:
     hill_k = 2 * hill_gap * hill_n ** 2 / hill_t           # r = k (1 - f) f
     hill_f = (1 - math.sqrt(1 - 4 * 20 / hill_k)) / 2
     check(abs(hill_f - 0.05) < 0.005, f"Hill's worked example gives f of about 0.05 (solved: {hill_f:.4f})")
+    # the connection drawing's response (SignalFigures.jsx connectionShape): peak 6.66 ms after its start, and a fall from
+    # 80 % to 20 % of the peak in 16.22 ms, the decay time as Jouhanneau et al. define it. Solved here independently, then
+    # the drawn curve exp(-u/td) - exp(-u/tr) is sampled finely and its peak time and fall time are measured.
+    def cshape(u, tr, td): return math.exp(-u / td) - math.exp(-u / tr)
+    def rise_for(tp, td):
+        lo, hi = 0.01, td - 0.01
+        for _ in range(80):
+            r = (lo + hi) / 2
+            lo, hi = (r, hi) if r * td / (td - r) * math.log(td / r) < tp else (lo, r)
+        return (lo + hi) / 2
+    def fall(tp, tr, td):
+        top = cshape(tp, tr, td)
+        u = [tp + i * 0.001 for i in range(200000)]
+        v = [cshape(t, tr, td) / top for t in u]
+        return next(t for t, y in zip(u, v) if y <= 0.2) - next(t for t, y in zip(u, v) if y <= 0.8)
+    lo, hi = 4.0, 32.0
+    for _ in range(40):
+        td = (lo + hi) / 2
+        lo, hi = (td, hi) if fall(6.66, rise_for(6.66, td), td) < 16.22 else (lo, td)
+    td = (lo + hi) / 2; tr = rise_for(6.66, td)
+    grid = [i * 0.001 for i in range(60000)]
+    tpeak = max(grid, key=lambda t: cshape(t, tr, td))
+    check(abs(tpeak - 6.66) < 0.01, f"connection drawing: peak {tpeak:.3f} ms after the start (6.66 wanted)")
+    check(abs(fall(6.66, tr, td) - 16.22) < 0.01, f"connection drawing: 80 % to 20 % fall {fall(6.66, tr, td):.3f} ms (16.22 wanted; td {td:.2f}, tr {tr:.2f})")
     wanted = {
         # sources read on 29 December 2026: Markram 1997, Jouhanneau 2015, Henze 2000, Hill 2011
         "Markram contacts": "a connection had 4 to 8 such contacts, 5.5 on average",
@@ -183,6 +207,9 @@ if len(sys.argv) > 1:
         "Markram latency": "a latency of 1.7 ± 0.9 ms, a response of 1.3 ± 1.1 mV and failures in 14% of trials on average (means ± SD)",
         "Henze count": "a cylinder of 140 µm radius round the electrode holds about 1,100 neurons, and one of 50 µm, where spikes exceeded 60 µV, about 120 to 140",
         "Hill example": "that shows 20 short intervals has f of about 0.05",
+        "connection drawing's shape": "the response is drawn with the measured time to peak, 6.66 ms after its start, and decay time from 80 % to 20 % of the peak, 16.22 ms, of the same study",
+        "Jouhanneau decay, as defined there": "decay time, from 80 % to 20 % of the peak, 16.22 ± 1.24 ms",
+        "connection failures, reasoning marked": "which several terminals per connection would explain [ours: a reading, not tested here]",
         "Hill ratio": "for a unit of purity .9 that is %s, beside the" % two(2 * 0.1 * 0.9),
         # the opening
         "opening, one electrode": "wins clearly on one electrode (%s against %s for a bare level)" % (m(s1, "units"), m(s1, "level")),

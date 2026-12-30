@@ -1,4 +1,8 @@
-import { C, Canvas, Figure, fixed, ink, Key, L, Mark, P8, R, T, Tc } from './PopShared.jsx';
+import { C, Canvas, Figure, fixed, ink, Key, L, Mark, P8, R, T, Tc, Units } from './PopShared.jsx';
+import { BrainLateral, brainPoint } from '../anatomy/BrainLateral.jsx';
+import { Arm } from '../anatomy/Arm.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
+import { place } from '../anatomy/geom.js';
 import { DEG, R0, RMAX, boundDeg, density, faces, meterJ, posterior, rate, rng, vectorSum, wrap } from '../../../data/population-coding-model.js';
 import { results } from '../../../data/population-coding-results.js';
 
@@ -54,26 +58,33 @@ export function ExperimentFigure() {
   // spike times of one invented cell (preferred direction 90 degrees) on one trial per direction, 0 to 0.5 s
   const rows = dirs.map(d => { const lam = rate(d * DEG, pref * DEG); const t = []; let s = 0; for (;;) { s += -Math.log(Math.max(r.next(), 1e-12)) / lam; if (s > 0.5) break; t.push(s); } return t; });
   return <Figure id="experiment">
-    <Canvas label="Our schematic of a reaching experiment, not the 1982 apparatus: eight directions 45 degrees apart, an electrode in motor cortex, and one invented cell's spikes on one trial per direction, with the counting window marked" max={300} height={334}>
+    <Canvas label="Our schematic of a reaching experiment, not the 1982 apparatus. Left, seen from above: an arm holds a handle at the centre and reaches out to one of eight targets 45 degrees apart. Right, the brain seen from the side, front to the left, with a fine wire electrode entering the arm area of the motor cortex, just in front of the central sulcus. Below, one invented cell's spikes on one trial per direction, with the counting window marked" max={300} height={370}>
       {E => {
-        const out = [], cx = 56, cy = 66, rr = 38;
+        const out = [], cx = 56, cy = 62, rr = 38;
         out.push(<T key="ta" x={2} y={10} a="start" c={ink.muted}>8 directions</T>);
+        // the arm, seen from above: shoulder below, the hand on the handle at the centre
+        out.push(<Units key="arm"><Arm shoulder={[cx - 34, cy + 64]} elbow={[cx - 44, cy + 30]} wrist={[cx - 6, cy + 9]} front={-1} handScale={0.5} hand={{ pose: 'relaxed' }} /></Units>);
+        out.push(<C key="hand" x={cx} y={cy} r={3.4} c={ink.line} fill={ink.line} />);
+        out.push(<T key="hl" x={cx - 6} y={cy - 8} a="end" c={ink.muted}>handle</T>);
         dirs.forEach(d => { const [x, y] = polar(cx, cy, rr, d * DEG); out.push(<C key={`tg${d}`} x={x} y={y} r={4} c={ink.neutral} fill={d === pref ? ink.neutral : ink.ground} />); });
-        out.push(<C key="hand" x={cx} y={cy} r={3.6} c={ink.line} fill={ink.line} />);
-        out.push(<L key="reach" c={ink.line} sw={1.6} p={[[cx, cy], polar(cx, cy, rr - 7, pref * DEG)]} />);
-        out.push(<T key="hl" x={2} y={cy + rr + 18} a="start" c={ink.muted}>our sketch, not the</T>);
-        out.push(<T key="hl2" x={2} y={cy + rr + 30} a="start" c={ink.muted}>1982 apparatus</T>);
-        // schematic cortex and electrode
-        const bx = Math.max(126, E - 112), bw = E - bx - 2;
-        out.push(<T key="cl" x={bx} y={10} a="start" c={ink.muted}>motor cortex</T>);
-        out.push(<R key="cx" x={bx} y={34} w={bw} h={56} r={12} c={ink.rule} />);
-        out.push(<L key="el" plain c={ink.text} sw={1.6} p={[[bx + bw / 2, 18], [bx + bw / 2, 66]]} />);
-        out.push(<C key="tip" x={bx + bw / 2} y={66} r={2} c={ink.text} fill={ink.text} />);
-        out.push(<T key="el2" x={bx + bw / 2 - 5} y={28} a="end" c={ink.neutral}>electrode</T>);
-        out.push(<T key="sch" x={bx} y={104} a="start" c={ink.muted}>schematic,</T>);
-        out.push(<T key="sch2" x={bx} y={116} a="start" c={ink.muted}>not to scale</T>);
+        out.push(<L key="reach" c={ink.line} sw={1.6} p={[[cx, cy - 4], polar(cx, cy, rr - 7, pref * DEG)]} />);
+        // the brain from the side, front to the left, with the electrode in the arm area of motor cortex
+        const bx = Math.max(128, E - 112), bs = (E - 4 - bx) / 120, brain = { x: bx, y: 30, scale: bs };
+        out.push(<Units key="brain"><BrainLateral at={brain} strips={{ motor: ink.rule }} stripOpacity={0.35} /></Units>);
+        const tip = place([52.6, 8.6], brain), wTop = [tip[0] - 10, 12];
+        const ang = Math.atan2(tip[0] - wTop[0], wTop[1] - tip[1]) * 180 / Math.PI;
+        out.push(<Units key="wire"><Microwire at={{ x: tip[0], y: tip[1], rotate: ang }} length={Math.hypot(tip[0] - wTop[0], tip[1] - wTop[1])} bare={5} width={2.6} /></Units>);
+        out.push(<T key="el2" x={wTop[0] - 3} y={wTop[1] - 2} a="end" c={ink.neutral}>electrode</T>);
+        const mc = place([45.6, 28], brain), cs = place([54.6, 22.5], brain);
+        out.push(<L key="mcl" plain c={ink.axis} sw={1} p={[[bx + 6, 135], mc]} />);
+        out.push(<T key="cl" x={bx} y={147} a="start" c={ink.rule}>motor cortex</T>);
+        out.push(<L key="csl" plain c={ink.axis} sw={1} p={[[E - 24, 26], cs]} />);
+        out.push(<T key="csl2" x={E - 2} y={22} a="end" c={ink.muted}>sulcus</T>);
+        out.push(<T key="csl1" x={E - 2} y={10} a="end" c={ink.muted}>central</T>);
+        out.push(<T key="hl1" x={2} y={162} a="start" c={ink.muted}>our sketch, not the 1982 apparatus;</T>);
+        out.push(<T key="hl2" x={2} y={174} a="start" c={ink.muted}>brain after a human's, not to scale</T>);
         // raster
-        const top = 160, left = 40, right = E - 34, rowH = 15, px = t => left + ((right - left) * t) / 0.5;
+        const top = 198, left = 40, right = E - 34, rowH = 15, px = t => left + ((right - left) * t) / 0.5;
         out.push(<T key="rl" x={2} y={top - 6} a="start" c={ink.muted}>one trial per direction: spikes</T>);
         out.push(<R key="win" x={left} y={top} w={px(0.25) - left} h={rowH * 8} r={0} c={ink.line} fill={ink.line} o={0.08} dash="3 3" />);
         rows.forEach((ts, i) => {

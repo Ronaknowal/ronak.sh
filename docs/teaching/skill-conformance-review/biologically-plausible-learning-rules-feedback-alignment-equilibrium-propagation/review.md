@@ -148,3 +148,25 @@ hidden signal → update weights; and minibatch of 32 → free, 40 steps → nud
 exact-gradient arm differs. Checks on the rebuilt page (port 7768): `check_claims.py` 0 failures (67 ok, read in full);
 `check_page.mjs` at 390/32, 768/32, 1280/32 and 1280/16 found no faults in the opening state or in 86 lab states each, and the D15 label list
 passes (`logs/page-check-r2-*.log`). I looked at D15 at 390/32 myself. Ledger proposal regenerated.
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+Author's record, not an independent review. Drawing plan in research.md ("Drawing plan (full pass, Dec 2026)").
+
+**Drawings added.** FeedbackFigure (four 4 × 2 corners of the feedback matrix, shaded by sign with values: the
+copied transpose, fixed random numbers, ±0.5 signs, and Kolen–Pollack's learned weights close to the transpose);
+DendriteFigure (a pyramidal neuron in a layered slab: forward axons on the basal dendrites in layer V, feedback
+axons on the apical tuft in layer I, a calcium plateau on the apical trunk; beside it the two-compartment unit).
+**Text.** Section 4 walks through the four feedback grids after "two relatives" and adds the journal version's
+account of the alignment angle (starts near 90°, shrinks, never zero) beside our own; section 12 now describes the
+segregated-dendrite proposal from the published eLife paper, walks through the dendrite drawing, and adds the
+journal version's sparse-wiring result (2.4 % with half the forward and feedback connections removed).
+**Sources.** CONFIRMS: Lillicrap et al. 2016 read (PMC; Fig. 3a checked): 2.4 %, 2.1 % and 7.2 % now cite the journal
+version; claims read only in the 2014 preprint keep citing it as its own entry; "not read by us" removed.
+CONFIRMS: Guerguiev et al. 2017 read in the published eLife version, replacing the arXiv abstract. Grossberg,
+Crick, Kolen & Pollack and Xie & Seung remain "named only, not read". 19 bare or unnamed source tags replaced.
+**Claim checker.** New checks: no bare or unnamed tag, every source links to a reference, the journal version and
+its numbers, the sparse result and its source, Guerguiev's published version, the new drawings, the ±0.5 sign grid.
+The rendered page text refreshed from the final build.
+
+**Completion check (29 December 2026, later the same day).** New drawings looked at again at 390/32 and 1280/16; page text saved at 1280/16 (logs/rendered-page.txt) and check_claims and check_page rerun on the final build.

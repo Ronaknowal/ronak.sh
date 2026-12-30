@@ -286,3 +286,12 @@ See review.md, "Corrections". In short:
 | over-prediction vs depolarization | plot | OverFigure, CarryLab | — |
 | the tiring synapse | process, plot | TireFigure, TiringFigure | — |
 | feedback loop | process | LoopFigure | — |
+
+### Recording hardware in the drawings (review fixes, 30 December 2026)
+
+| object | real form | drawn as | where |
+|---|---|---|---|
+| synapse | a bouton on a dendritic shaft, vesicles inside | Synapse (kit) | ChainFigure row 1, TireFigure |
+| membrane | lipid bilayer with an open channel | MembranePatch (kit) | ChainFigure row 2, PatchFigure |
+| electrode | an insulated microwire with a bare tip beside a cell body | Microwire + Neuron (kit) | ChainFigure row 3 |
+| amplifier and its band | a headstage board carrying the amplifier chip, electrode connector underneath | Headstage (kit Chip.jsx), replacing the bare amplifier symbol | ChainFigure row 4 |

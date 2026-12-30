@@ -205,6 +205,14 @@ obs = [med([q["spike_field"][nz]["small"]["base|30"]["plv"] for q in f3r["runs"]
 truth(all(abs(o - float(m)) <= 0.0015 for o, (m, _) in zip(obs, pm)), "12b observed PLV within .001 of the expected mean")
 need("plv_mean_check.py", "12b program named on the page")
 
+# Brookshire 2022, Table 1 (read 29 Dec 2026 on PMC9489532): false positives over 1,000 simulated experiments per noise type
+BK = {"fully random": (0.083, 0.028), "white noise": (0.219, 0.038), "random walk": (0.460, 0.044), "AR(1)": (0.226, 0.027)}
+need("called 21.9% rhythmic when each person’s course was white noise held over trials, 22.6% when it was AR(1) noise and 46.0% when it was a random walk (8.3% on fully random data), while an AR surrogate called 2.7% to 4.4%", "Brookshire 2022 Table 1 rates")
+truth(min(v[1] for v in BK.values()) == 0.027 and max(v[1] for v in BK.values()) == 0.044, "Brookshire AR surrogate range 2.7 to 4.4 %")
+need("no evidence for behavioural rhythms in attentional switching after accounting for aperiodic temporal structure", "Brookshire 2022 abstract quotation")
+need("Bastos et al. 2012, a theoretical review", "Bastos 2012 named as a review")
+truth("[source]" not in page, "no bare [source] tag on the page")
+
 print(f"{passed} checks passed, {len(fails)} failed")
 for f in fails:
     print("FAIL", f)

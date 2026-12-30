@@ -602,3 +602,33 @@ the coordinator allowed about 39 with fine-tuning at 2 bits dropped. Practice 4'
 24 s: at most 2244 s (37.4 min). Closure repairs: choose.py and judge.py reruns (a few seconds) and the shipped practice_spread.py (24 s): at most about 2271 s (37.9 min). Cuts: twin on 5 worlds, 3 stochastic seeds, fine-tuning at 2 bits
 not run; widened before the finals: clip fractions (+0.25, 0.18), tune steps (2400, worse), on-chip
 η (+0.0003). All disclosed in data-provenance.md and the page's methods note.
+
+## Drawing plan (full pass, Dec 2026)
+
+Views per object, of the 11 kinds (thing itself, cut-away, zoom levels, process step by step, system in context,
+flow, timeline, scale, comparison, map of relations, data plot). **[maths/data]** rows are plots or arithmetic.
+
+| object or process | views it needs | drawing now | added in this pass |
+|---|---|---|---|
+| the milk van (analogy) | comparison | VanFigure | none |
+| conventional computer vs neuromorphic layout | thing itself, comparison | MachinesFigure was labelled boxes and circles | **MachinesFigure redrawn as hardware**: a PCB with a processor (ChipPackage), two memory chips (SOIC), bus traces and a clock crystal; below, a chip with its lid cut away, a 4 × 4 die of cores, one core enlarged (memory-cell array beside the cells' logic), amber event arrows between cores |
+| ODIN as an object: package, die, core, synapse memory, state memory, control | zoom levels, thing itself | none (only the flow diagram) | **OdinChipFigure**: package with die → the die, a single core → its blocks; one row of the synapse memory highlighted; events in and out. Floorplan schematic (caption says so); size 0.086 mm² from the paper's title |
+| the core as a flow (event → scheduler → synapse row → update → event) | process step by step, flow | CoreFigure, TraceFigure | none (now preceded by the object) |
+| time steps, leak per step, barrier | timeline | StepFigure | none |
+| the analog cell | thing itself (circuit) | NeuronKindsFigure analog half: capacitor, leak MOS, comparator | **redrawn as Mead's Axon-Hillock circuit** after Indiveri et al. 2011 (read in full this pass): C_mem, two inverters, C_fb feedback, reset transistor driven by V_out, a leak transistor marked as an addition; device spread kept |
+| the digital cell | map of relations (logic) | NeuronKindsFigure digital half, DatapathFigure | none |
+| ODIN's three bills | **[data]** | OdinFigure, OdinLab | none |
+| one layer, dense / zero-skipping / event | comparison, process | LayerFigure, LayerLab | none |
+| boundaries of an energy figure | system in context, zoom levels | BoundaryFigure (Enclosure, PCB, ChipPackage) | none |
+| Blouw's three boundaries | **[data]** | RatiosFigure | none |
+| weight grid, integer leak, the experiment, accuracy vs bits | **[maths/data]** | GridFigure, LeakFigure, ExperimentFigure, BitsFigure, PrecisionLab | none |
+| on-chip learning loop | thing itself (network + memory), flow | LoopFigure was six sentence boxes | **LoopFigure redrawn**: input spikes, five hidden cells with their counts, readout with one synapse per cell, teacher, error returning to the highlighted synapse, rounding unit, synapse memory w1–w5, dashed download from a computer |
+| rounding one update | process | UpdateFigure, LearningLab | none |
+| the keyword-spotting devices (CPU, GPU, Jetson, Movidius, Loihi board) | thing itself | none | none: the page uses only their published table; drawing five boards from memory would invent their form |
+
+Sources in this pass (29 Dec 2026): Indiveri et al. 2011 read in full on PMC (PMC3130465) via Claude in Chrome;
+used for the analog circuit. Davies et al. 2018 (Loihi, IEEE Micro) not read (no open copy found); named in
+Technical references as unread with what it would have checked; no Loihi core count is stated. The unnamed
+hardware-aware SNN/ANN comparison of the earlier record (bot check on an open archive, 27 Dec) cannot be named from
+the record and supports no claim on the page. All 26 source tags now name their source and link to an anchored
+reference entry.

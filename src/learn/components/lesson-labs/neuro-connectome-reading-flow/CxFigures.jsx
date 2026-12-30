@@ -1,4 +1,7 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './CxShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './CxShared.jsx';
+import { FlyBrain } from '../anatomy/FlyBrain.jsx';
+import { Fly, flyPoint } from '../anatomy/ModelOrganisms.jsx';
+import { GapJunction, Synapse, synapsePoint, gapJunctionPoint } from '../anatomy/index.js';
 
 /* Drawings for Whole-Brain Emulation & Connectomics.
  * Amber: what the wiring map records, and the arms that use it. Blue: stimulation and drive. Salmon: inhibition,
@@ -7,7 +10,7 @@ import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './CxShared.jsx';
  * of its own; no line is drawn through a label. */
 
 /** An inhibitory connection: a line ending in a short bar across it. */
-function Bar({ p, c = ink.warn, sw = 1.6 }) {
+export function Bar({ p, c = ink.warn, sw = 1.6 }) {
   const [x1, y1] = p[p.length - 2], [x2, y2] = p[p.length - 1];
   const t = Math.atan2(y2 - y1, x2 - x1), n = 5;
   return <g><L plain c={c} sw={sw} p={p} />
@@ -15,7 +18,7 @@ function Bar({ p, c = ink.warn, sw = 1.6 }) {
 }
 
 /** Lays out panels of fixed size in as many columns as fit. Each panel: (x, y, w) => elements; its height is `h`. */
-function panels(E, list, w0, h, gap = 12, top = 0) {
+export function panels(E, list, w0, h, gap = 12, top = 0) {
   const cols = Math.max(1, Math.min(list.length, Math.floor((E + gap) / (w0 + gap))));
   const w = (E - gap * (cols - 1)) / cols, out = [];
   list.forEach((draw, i) => {
@@ -24,7 +27,7 @@ function panels(E, list, w0, h, gap = 12, top = 0) {
   });
   return { out, height: top + Math.ceil(list.length / cols) * (h + gap) - gap, cols };
 }
-const panelHeight = (E, n, w0, h, gap = 12, top = 0) => {
+export const panelHeight = (E, n, w0, h, gap = 12, top = 0) => {
   const cols = Math.max(1, Math.min(n, Math.floor((E + gap) / (w0 + gap))));
   return top + Math.ceil(n / cols) * (h + gap) - gap + 4;
 };
@@ -33,161 +36,69 @@ const panelHeight = (E, n, w0, h, gap = 12, top = 0) => {
 
 export function FlyMapFigure() {
   return <Figure id="cx-flymap">
-    <Canvas label="Schematic, not to scale. A fly brain seen from the front: two optic lobes on the sides and the central brain between them. One neuron is traced from the right optic lobe into the central brain. A small square marks one image tile; the whole brain was cut into thousands of thin sections and every section imaged in an electron microscope." height={170} max={330}>
+    <Canvas label="Schematic, not to scale. Top: the whole fly seen from the side, its head marked; the brain fills most of the head. Below: that brain seen from the front. In the middle, the central brain, with the hole for the gut low on the midline, the antennal lobes either side of it, the mushroom bodies and the ring-shaped ellipsoid body; on each side an optic lobe, made of the lamina outermost, the large medulla and the lobula inside it. One neuron is traced from its cell body in the right optic lobe, through the lobula, into the central brain. A small square on the left half of the central brain marks one image tile; the whole brain was cut into thousands of thin sections and every section imaged in an electron microscope." height={220} max={330}>
       {E => {
-        const out = [], cx = E / 2, cy = 88, wC = Math.min(70, E * 0.22), wO = Math.min(46, E * 0.14);
-        out.push(<T key="s" x={4} y={11} a="start" c={ink.muted}>schematic, not to scale</T>);
-        const ell = (x, y, rx, ry, n = 40) => Array.from({ length: n + 1 }, (_, i) => [x + rx * Math.cos(2 * Math.PI * i / n), y + ry * Math.sin(2 * Math.PI * i / n)]);
-        out.push(<L key="cb" plain close c={ink.neutral} fill={ink.fill} sw={1.5} p={ell(cx, cy, wC, 44)} />);
-        out.push(<L key="ol" plain close c={ink.neutral} fill={ink.fill} sw={1.5} p={ell(cx - wC - wO - 6, cy, wO, 36)} />);
-        out.push(<L key="or" plain close c={ink.neutral} fill={ink.fill} sw={1.5} p={ell(cx + wC + wO + 6, cy, wO, 36)} />);
-        out.push(<T key="lcb" x={cx} y={cy + 62} c={ink.neutral}>central brain</T>);
-        out.push(<Tc key="lol" x={cx - wC - wO - 6} y={cy + 52} hi={E - 2} c={ink.neutral}>optic lobe</Tc>);
-        out.push(<Tc key="lor" x={cx + wC + wO + 6} y={cy + 52} hi={E - 2} c={ink.neutral}>optic lobe</Tc>);
-        const nx = cx + wC + wO + 6;
-        out.push(<L key="n" plain c={ink.map} sw={2} p={[[nx + 10, cy - 14], [nx - 6, cy - 6], [nx - wO - 4, cy - 2], [cx + wC * 0.4, cy + 4], [cx + wC * 0.1, cy - 12]]} />);
-        out.push(<C key="soma" x={nx + 10} y={cy - 14} r={3.4} c={ink.map} fill={ink.map} />);
-        out.push(<Tc key="ln" x={nx} y={cy - 46} hi={E - 2} c={ink.map}>one neuron, traced</Tc>);
-        out.push(<R key="tile" x={cx - wC * 0.5} y={cy - 4} w={10} h={10} c={ink.input} sw={1.4} r={0} />);
-        out.push(<L key="tl" plain c={ink.input} sw={1} p={[[cx - wC * 0.5 + 5, cy - 4], [cx - wC * 0.5 + 5, 30]]} />);
-        out.push(<T key="tt" x={cx - wC * 0.5 + 5} y={26} c={ink.input}>one image tile</T>);
+        const out = [], cx = E / 2, cy = 136, s = Math.min(2, (E - 8) / 126), at = { x: cx, y: cy, scale: s };
+        const P = (x, y) => [cx + x * s, cy + y * s];
+        const fs = 0.8, fat = { x: 8 + 6 * fs, y: 22 + 14 * fs, scale: fs }, head = flyPoint('head', fat);
+        out.push(<Units key="fly"><Fly at={fat} highlight={ink.map} highlightPart="head" /></Units>);
+        out.push(<L key="hl" plain c={ink.map} sw={1} p={[[head[0] + 2, head[1] - 9 * fs], [head[0] + 2, 10], [8 + 108 * fs, 10]]} />);
+        out.push(<Tc key="ht" x={12 + 108 * fs} y={14} a="start" hi={E - 2} c={ink.map}>head holds the brain</Tc>);
+        out.push(<T key="s" x={E - 4} y={62} a="end" c={ink.muted}>schematic, not to scale</T>);
+        const neuron = [[40.5, 18.6], [37.4, 13], [35.2, 5], [30, 0.4], [23, -5.6], [16.4, -10], [12.6, -12.4]].map(([x, y]) => P(x, y));
+        const twigs = [[[35.2, 5], [37.6, 0.6]], [[35.2, 5], [33.2, -0.6]], [[36.4, 9], [38.4, 6.4]], [[12.6, -12.4], [11, -15]], [[12.6, -12.4], [10.4, -11.2]]].map(p => p.map(([x, y]) => P(x, y)));
+        out.push(<Units key="brain"><FlyBrain at={at} /></Units>);
+        out.push(<L key="n" plain c={ink.map} sw={2} p={neuron} />);
+        twigs.forEach((t, i) => out.push(<L key={`tw${i}`} plain c={ink.map} sw={1.3} p={t} />));
+        out.push(<C key="soma" x={neuron[0][0]} y={neuron[0][1]} r={3.2} c={ink.map} fill={ink.map} />);
+        const lobeY = cy + 21 * s + 12, lobeX = 47 * s;
+        out.push(<T key="lcb" x={cx} y={cy + 26.6 * s + 13} c={ink.neutral}>central brain</T>);
+        out.push(<Tc key="lol" x={cx - lobeX} y={lobeY} lo={2} hi={E - 2} c={ink.neutral}>optic lobe</Tc>);
+        out.push(<Tc key="lor" x={cx + lobeX} y={lobeY} lo={2} hi={E - 2} c={ink.neutral}>optic lobe</Tc>);
+        const [nx, ny] = P(35.2, 3);
+        out.push(<L key="nl" plain c={ink.map} sw={1} p={[[nx, ny], [nx, 80]]} />);
+        out.push(<Tc key="ln" x={nx} y={76} hi={E - 2} c={ink.map}>one neuron, traced</Tc>);
+        const [tx, ty] = P(-21, -13);
+        out.push(<R key="tile" x={tx - 4} y={ty - 4} w={8} h={8} c={ink.input} sw={1.4} r={0} />);
+        out.push(<L key="tl" plain c={ink.input} sw={1} p={[[tx, ty - 4], [tx, 80]]} />);
+        out.push(<T key="tt" x={Math.max(4, tx - 60)} y={76} a="start" c={ink.input}>one image tile</T>);
         return out;
       }}
     </Canvas>
   </Figure>;
 }
 
-/* ------------------------------------------------------------ D2. from tissue to graph */
-
-const STAGES = [
-  ['1. cut', (x, y, w) => {
-    const o = [];
-    for (let i = 0; i < 5; i += 1) o.push(<R key={`s${i}`} x={x + w / 2 - 32 + i * 4} y={y + 24 + i * 4} w={48} h={26} c={ink.neutral} fill={ink.fill} sw={1.1} r={1} />);
-    o.push(<T key="l" x={x + w / 2} y={y + 84} c={ink.muted}>thin sections</T>);
-    return o;
-  }],
-  ['2. image', (x, y, w) => {
-    const o = [], x0 = x + w / 2 - 34, y0 = y + 22;
-    o.push(<R key="f" x={x0} y={y0} w={68} h={50} c={ink.rule} fill={ink.fill} sw={1.1} r={0} />);
-    [[[0, 18], [22, 12], [40, 26], [68, 20]], [[16, 0], [22, 12], [26, 50]], [[40, 26], [46, 50]], [[40, 26], [56, 0]]]
-      .forEach((pp, i) => o.push(<L key={`m${i}`} plain c={ink.neutral} sw={1.6} p={pp.map(([a, b]) => [x0 + a, y0 + b])} />));
-    o.push(<T key="l" x={x + w / 2} y={y + 84} c={ink.muted}>boundaries</T>);
-    return o;
-  }],
-  ['3. segment', (x, y, w) => {
-    const o = [], x0 = x + w / 2 - 34, y0 = y + 22, P = pts => pts.map(([a, b]) => [x0 + a, y0 + b]);
-    o.push(<L key="a" plain close c={ink.map} fill={ink.map} o={0.35} sw={1} p={P([[0, 0], [16, 0], [22, 12], [0, 18]])} />);
-    o.push(<L key="b" plain close c={ink.input} fill={ink.input} o={0.35} sw={1} p={P([[16, 0], [56, 0], [40, 26], [22, 12]])} />);
-    o.push(<L key="c" plain close c={ink.neutral} fill={ink.neutral} o={0.3} sw={1} p={P([[0, 18], [22, 12], [26, 50], [0, 50]])} />);
-    o.push(<L key="d" plain close c={ink.warn} fill={ink.warn} o={0.3} sw={1} p={P([[22, 12], [40, 26], [46, 50], [26, 50]])} />);
-    o.push(<L key="e" plain close c={ink.muted} fill={ink.muted} o={0.3} sw={1} p={P([[56, 0], [68, 0], [68, 20], [40, 26]])} />);
-    o.push(<T key="l" x={x + w / 2} y={y + 84} c={ink.muted}>a colour each</T>);
-    return o;
-  }],
-  ['4. synapses', (x, y, w) => {
-    const o = [], cx = x + w / 2;
-    o.push(<R key="pre" x={cx - 36} y={y + 24} w={30} h={44} c={ink.map} fill={ink.fill} sw={1.4} r={10} />);
-    o.push(<R key="post" x={cx + 6} y={y + 24} w={30} h={44} c={ink.input} fill={ink.fill} sw={1.4} r={10} />);
-    [[cx - 18, y + 36], [cx - 14, y + 46], [cx - 20, y + 54], [cx - 12, y + 58]].forEach(([a, b], i) => o.push(<C key={`v${i}`} x={a} y={b} r={2.6} c={ink.map} fill="none" sw={1.1} />));
-    o.push(<L key="cl" plain c={ink.neutral} sw={3} p={[[cx, y + 34], [cx, y + 58]]} />);
-    o.push(<T key="l" x={cx} y={y + 84} c={ink.muted}>pre → post</T>);
-    return o;
-  }],
-  ['5. proofread', (x, y, w) => {
-    const o = [], cx = x + w / 2;
-    o.push(<L key="a" plain c={ink.map} sw={3} p={[[cx - 34, y + 40], [cx - 6, y + 40]]} />);
-    o.push(<L key="b" plain c={ink.map} sw={3} p={[[cx + 6, y + 40], [cx + 34, y + 40]]} />);
-    o.push(<L key="j" plain c={ink.text} sw={1.4} dash="3 2" p={[[cx - 6, y + 40], [cx + 6, y + 40]]} />);
-    o.push(<T key="jt" x={cx} y={y + 30} c={ink.text}>join</T>);
-    o.push(<L key="c" plain c={ink.input} sw={3} p={[[cx - 34, y + 62], [cx + 34, y + 62]]} />);
-    o.push(<L key="x" plain c={ink.warn} sw={1.6} p={[[cx - 4, y + 54], [cx + 4, y + 70]]} />);
-    o.push(<T key="l" x={cx} y={y + 84} c={ink.muted}>join, cut</T>);
-    return o;
-  }],
-  ['6. graph', (x, y, w) => {
-    const o = [], cx = x + w / 2;
-    const A = [cx - 28, y + 32], B = [cx + 28, y + 32], Cc = [cx, y + 66];
-    o.push(<L key="ab" c={ink.map} sw={1.6} p={[[A[0] + 8, A[1]], [B[0] - 8, B[1]]]} />);
-    o.push(<T key="abl" x={cx} y={A[1] - 6} c={ink.map}>7</T>);
-    o.push(<Bar key="bc" p={[[B[0] - 4, B[1] + 7], [Cc[0] + 6, Cc[1] - 6]]} />);
-    o.push(<T key="bcl" x={cx + 24} y={y + 56} a="start" c={ink.warn}>3</T>);
-    o.push(<L key="ac" c={ink.map} sw={1.6} p={[[A[0] + 4, A[1] + 7], [Cc[0] - 6, Cc[1] - 6]]} />);
-    o.push(<T key="acl" x={cx - 24} y={y + 56} a="end" c={ink.map}>2</T>);
-    [A, B, Cc].forEach(([a, b], i) => o.push(<C key={`n${i}`} x={a} y={b} r={7} c={ink.neutral} fill={ink.fill} />));
-    o.push(<T key="l" x={cx} y={y + 84} c={ink.muted}>counts, signs</T>);
-    return o;
-  }],
-];
-
-export function PipelineFigure() {
-  const W0 = 92, H = 92;
-  return <Figure id="cx-pipeline">
-    <Canvas label="From tissue to graph in six steps. 1: the block of tissue is cut into thin sections. 2: each section is imaged; membranes mark the boundaries between cells. 3: segmentation gives every cell its own colour. 4: synapses are detected: vesicles on the presynaptic side, a dense cleft, and the partner after it. 5: proofreading joins a cell that was split and cuts two cells that were merged. 6: the graph: cells as nodes, edges carrying synapse counts, an arrowhead for an excitatory cell and a bar for an inhibitory one." height={E => panelHeight(E, 6, W0, H)} max={330}>
-      {E => panels(E, STAGES.map(([title, draw]) => (x, y, w) => [<T key="t" x={x + w / 2} y={y + 11} c={ink.text}>{title}</T>, ...draw(x, y, w)]), W0, H).out}
-    </Canvas>
-  </Figure>;
-}
-
-/* ------------------------------------------------------------ D3. what can go wrong */
-
-const ERRORS = [
-  ['1. split', (x, y, w) => {
-    const cx = x + w / 2;
-    return [<L key="a" plain c={ink.map} sw={3} p={[[cx - 34, y + 42], [cx - 5, y + 42]]} />, <L key="b" plain c={ink.input} sw={3} p={[[cx + 5, y + 42], [cx + 34, y + 42]]} />,
-      <T key="l" x={cx} y={y + 66} c={ink.muted}>one cell, two IDs</T>];
-  }],
-  ['2. merge', (x, y, w) => {
-    const cx = x + w / 2;
-    return [<L key="a" plain c={ink.map} sw={3} p={[[cx - 34, y + 30], [cx, y + 42], [cx + 34, y + 30]]} />, <L key="b" plain c={ink.map} sw={3} p={[[cx - 34, y + 54], [cx, y + 42], [cx + 34, y + 54]]} />,
-      <T key="l" x={cx} y={y + 72} c={ink.muted}>two cells, one ID</T>];
-  }],
-  ['3. missed synapse', (x, y, w) => {
-    const cx = x + w / 2;
-    return [<C key="a" x={cx - 24} y={y + 42} r={8} c={ink.neutral} />, <C key="b" x={cx + 24} y={y + 42} r={8} c={ink.neutral} />,
-      <L key="e" plain c={ink.muted} sw={1.4} dash="3 3" p={[[cx - 14, y + 42], [cx + 14, y + 42]]} />, <T key="l" x={cx} y={y + 66} c={ink.muted}>real, not found</T>];
-  }],
-  ['4. false synapse', (x, y, w) => {
-    const cx = x + w / 2;
-    return [<C key="a" x={cx - 24} y={y + 42} r={8} c={ink.neutral} />, <C key="b" x={cx + 24} y={y + 42} r={8} c={ink.neutral} />,
-      <L key="e" c={ink.warn} sw={1.6} p={[[cx - 14, y + 42], [cx + 14, y + 42]]} />, <T key="l" x={cx} y={y + 66} c={ink.muted}>found, not real</T>];
-  }],
-  ['5. wrong sign', (x, y, w) => {
-    const cx = x + w / 2;
-    return [<C key="a" x={cx - 24} y={y + 42} r={8} c={ink.neutral} />, <C key="b" x={cx + 24} y={y + 42} r={8} c={ink.neutral} />,
-      <L key="e" c={ink.map} sw={1.6} p={[[cx - 14, y + 36], [cx + 14, y + 36]]} />, <Bar key="f" p={[[cx - 14, y + 50], [cx + 14, y + 50]]} />,
-      <T key="l" x={cx} y={y + 72} c={ink.muted}>which sign?</T>];
-  }],
-];
-
-export function ErrorsFigure() {
-  const W0 = 112, H = 80;
-  return <Figure id="cx-errors">
-    <Canvas label="Five ways a map can be wrong. 1: a split, one cell given two identities. 2: a merge, two cells given one identity. 3: a missed synapse, real but not found. 4: a false synapse, found but not real. 5: a wrong sign: the map guesses from images whether a cell excites or inhibits." height={E => panelHeight(E, 5, W0, H)} max={330}>
-      {E => panels(E, ERRORS.map(([title, draw]) => (x, y, w) => [<T key="t" x={x + w / 2} y={y + 11} c={ink.text}>{title}</T>, ...draw(x, y, w)]), W0, H).out}
-    </Canvas>
-  </Figure>;
-}
+/* D2 (the pipeline) and D3 (the errors) are drawn in CxDrawings.jsx, with the real objects. */
 
 /* ------------------------------------------------------------ D4. what a connection record holds */
 
 export function RecordFigure() {
   return <Figure id="cx-record">
-    <Canvas label="One connection at the scale of a synapse, schematic. The presynaptic ending holds vesicles; across the cleft the postsynaptic side carries receptors. Beside them a gap junction joins the two cells directly. A cloud of neuromodulator from a third cell bathes the whole contact. The map records the two partners and counts the synapses; it predicts the sign from the images; it does not record the strength of each synapse, the receptors' kinetics, the gap junction, the modulator or the cells' own currents." height={150} max={330}>
+    <Canvas label="One connection at the scale of a synapse, schematic, drawn in section as an electron micrograph shows it. On the left, the presynaptic ending, a swelling of the axon, holds a cluster of vesicles, some docked at the membrane facing the cleft; across the narrow cleft, the head of a dendritic spine on the right, the postsynaptic side, carries receptors (blue) in its membrane. Below them, enlarged and drawn from another place where the same two cells touch, a gap junction joins them directly: the two membranes run close together, bridged by channel proteins. An axon of a third cell passes by on the right and swells into a varicosity full of dense-core vesicles; the neuromodulator it releases (dots) bathes the whole contact. The map records the two partners and counts the synapses; it predicts the sign from the images; it does not record the strength of each synapse, the receptors' kinetics, the gap junction, the modulator or the cells' own currents. The cleft and the receptors are drawn several times too large." height={176} max={330}>
       {E => {
-        const out = [], cx = E / 2;
-        out.push(<R key="pre" x={cx - 92} y={34} w={80} h={70} c={ink.map} fill={ink.fill} sw={1.6} r={22} />);
-        out.push(<R key="post" x={cx + 12} y={34} w={80} h={70} c={ink.input} fill={ink.fill} sw={1.6} r={22} />);
-        out.push(<T key="lpre" x={cx - 52} y={24} c={ink.map}>presynaptic</T>);
-        out.push(<T key="lpost" x={cx + 52} y={24} c={ink.input}>postsynaptic</T>);
-        [[-40, 64], [-30, 72], [-46, 80], [-26, 86], [-38, 94]].forEach(([a, b], i) => out.push(<C key={`v${i}`} x={cx + a} y={b} r={3.4} c={ink.map} fill="none" sw={1.2} />));
-        out.push(<T key="lv" x={cx - 84} y={52} a="start" c={ink.map}>vesicles</T>);
-        out.push(<L key="cl" plain c={ink.neutral} sw={3} p={[[cx - 12, 50], [cx - 12, 82]]} />);
-        [54, 62, 70, 78].forEach((b, i) => out.push(<R key={`r${i}`} x={cx + 12} y={b - 2} w={6} h={4} c={ink.input} fill={ink.input} sw={0.8} r={0} />));
-        out.push(<T key="lr" x={cx + 24} y={70} a="start" c={ink.input}>receptors</T>);
-        out.push(<L key="gj" plain c={ink.muted} sw={1.4} p={[[cx - 12, 92], [cx - 6, 88], [cx, 96], [cx + 6, 88], [cx + 12, 92]]} />);
-        out.push(<T key="lg" x={cx} y={120} c={ink.muted}>gap junction</T>);
-        for (let i = 0; i < 9; i += 1) out.push(<C key={`m${i}`} x={cx - 40 + 10 * i} y={136 + 3 * Math.sin(i)} r={1.6} c={ink.muted} fill={ink.muted} sw={0.6} />);
-        out.push(<T key="lm" x={cx + 56} y={140} a="start" c={ink.muted}>modulator</T>);
+        const out = [], cx = E / 2, sat = { x: cx, y: 72, scale: 0.85, rotate: -90 }, gat = { x: cx, y: 132, scale: 1.15, rotate: -90 };
+        const ves = synapsePoint('vesicle', sat), rec = synapsePoint('receptor', sat), gap = gapJunctionPoint('gap', gat);
+        out.push(<Units key="syn">
+          <Synapse at={sat} receptorColour={ink.input} />
+          <GapJunction at={gat} width={30} connexons={3} spacing={8.5} />
+        </Units>);
+        out.push(<T key="lpre" x={cx - 44} y={22} c={ink.map}>presynaptic</T>);
+        out.push(<T key="lpost" x={cx + 48} y={22} c={ink.input}>postsynaptic</T>);
+        out.push(<L key="lvl" plain c={ink.map} sw={1} p={[[ves[0], ves[1]], [cx - 58, 102], [cx - 66, 102]]} />);
+        out.push(<T key="lv" x={cx - 68} y={105.5} a="end" c={ink.map}>vesicles</T>);
+        out.push(<L key="lrl" plain c={ink.input} sw={1} p={[[rec[0] + 0.6, rec[1] - 6], [rec[0] + 0.6, 44]]} />);
+        out.push(<T key="lr" x={rec[0] - 3} y={42} a="end" c={ink.input}>receptors</T>);
+        out.push(<L key="lgl" plain c={ink.muted} sw={1} p={[[gap[0] - 19.5, gap[1]], [cx - 26, gap[1]]]} />);
+        out.push(<T key="lg" x={cx - 29} y={gap[1] + 3.5} a="end" c={ink.muted}>gap junction</T>);
+        out.push(<T key="lg2" x={cx - 29} y={gap[1] + 16} a="end" c={ink.muted}>elsewhere</T>);
+        // a third cell: an axon passing by, swollen into a varicosity full of dense-core vesicles, releasing modulator
+        const ax = [[cx + 86, 104], [cx + 72, 118], [cx + 62, 134], [cx + 60, 158]];
+        out.push(<L key="ax3" plain c={ink.muted} sw={2.2} p={ax} />);
+        out.push(<C key="var" x={cx + 66} y={126} r={7} c={ink.muted} fill={ink.fill} sw={1.2} />);
+        [[cx + 63.6, 124], [cx + 68.4, 125], [cx + 66, 129.4]].forEach(([x, y], i) => out.push(<C key={`dcv${i}`} x={x} y={y} r={1.5} c={ink.muted} fill={ink.muted} sw={0.5} />));
+        [[cx + 52, 132], [cx + 46, 142], [cx + 50, 118], [cx + 40, 126], [cx + 36, 150], [cx + 28, 140], [cx - 20, 160], [cx + 8, 158], [cx - 62, 66], [cx - 46, 164]].forEach(([x, y], i) => out.push(<C key={`mm${i}`} x={x} y={y} r={1.5} c={ink.muted} fill={ink.muted} sw={0.6} />));
+        out.push(<Tc key="lm" x={cx + 88} y={90} lo={cx + 44} hi={E - 2} c={ink.muted}>third cell</Tc>);
+        out.push(<T key="lm2" x={cx + 20} y={173} a="start" c={ink.muted}>modulator</T>);
         return out;
       }}
     </Canvas>
@@ -377,7 +288,7 @@ export const SCALE = [
   ['worm (hermaphrodite)', 302, 'quoted'],
   ['first-instar larva', 3000, 'quoted'],
   ['human cortex, 1 mm³ †', 16087, 'mapped'],
-  ['adult fly brain', 127978, 'mapped'],
+  ['adult fly brain', 139255, 'mapped'],
   ['mouse brain', 7e7, 'quoted'],
   ['human brain', 8.6e10, 'counted'],
 ];

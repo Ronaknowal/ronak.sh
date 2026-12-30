@@ -139,5 +139,18 @@ check('practice 4 solution matches its run', all(x in page for x in ['shrink 0.9
 total = 62.57 + 37.43 + 3.4 + 10
 check(f'budget: 62.6 saved + 37.4 twice + 3.4 checks + about 10 start-up = {total:.0f} (page: about 113)', abs(total - 113) < 1.5 and abs(R['cpu_minutes'] - 62.57) < 0.01)
 print()
+print('Full pass (Dec 2026): sources named at their claims, new drawings')
+figs_pd = read(os.path.join(ROOT, 'src', 'learn', 'components', 'lesson-labs', 'neuro-popdyn-reading-flow', 'PdFigures.jsx'))
+refs_part = page.split('<H2>{"Technical references"}</H2>')[1].split('</section>')[0]
+check('no bare [source] tag is left on the page', '[source]' not in page)
+src_ids = set(re.findall(r'<Src id="([a-z0-9]+)"', page)); ref_ids = set(re.findall(r'<li id="ref-([a-z0-9]+)"', page))
+check(f'every named source links to an entry of the technical references ({len(src_ids)} sources)', bool(src_ids) and src_ids <= ref_ids, f'missing: {src_ids - ref_ids}')
+check('every anchored reference entry has a link', all('href=' in li for li in re.findall(r'<li id="ref-[^"]+">.*?</li>', page, re.S)))
+check('Churchland et al. and Lebedev et al., now read, carry their claims and are no longer "not read by us"',
+      page.count('<Src id="churchland">') >= 2 and '<Src id="lebedev">' in page and 'Not read by us (the publisher’s site was unavailable)' not in page and 'PMC3393826' in refs_part and 'PMC6908571' in refs_part)
+check('Sussillo and Barak stays an unread note in the technical references', 'Not read: Sussillo, D. and Barak, O. (2013)' in refs_part)
+check('new drawings stand where the text walks through them', all(f'<{n} />' in page for n in ('ReachFigure', 'SequenceFigure')))
+check('sequence drawing: five neurons in a fixed order and projection weights at 72° steps, as the caption says', 'TAU * k / 5' in figs_pd and '72° × (k − 1)' in figs_pd and [0, 1, 2, 3, 4] == list(range(5)))
+check('tissue drawing: the rear needles are clipped, not painted over with a dark mask', 'clipPath id={clip}' in figs_pd and 'paint them out' not in figs_pd)
 print(f'{checks - len(failures)} of {checks} checks hold')
 sys.exit(1 if failures else 0)

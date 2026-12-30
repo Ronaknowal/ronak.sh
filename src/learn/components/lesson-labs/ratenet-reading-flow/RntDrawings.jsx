@@ -1,4 +1,6 @@
-import { Canvas, C, Figure, ink, L, R, T } from './RntShared.jsx';
+import { Canvas, C, Figure, ink, L, R, T, Units } from './RntShared.jsx';
+import { Pyramidal, sample } from '../anatomy/index.js';
+import { HumanFigure } from '../anatomy/Primates.jsx';
 
 /* Drawings of the things themselves (no measured data) for the lesson Firing-Rate Models and
  * Recurrent Network Dynamics.  Colours: amber E, blue I, neutral drive and axes, warn threshold. */
@@ -7,38 +9,42 @@ import { Canvas, C, Figure, ink, L, R, T } from './RntShared.jsx';
 
 export function HallFigure() {
   return <Figure id="hall">
-    <Canvas label="The school dining hall at lunch. Amber dots are talking children; arrows between them mean that loud talk makes neighbours talk louder. Blue figures are supervisors; an arrow from the children to a supervisor means that noise brings a hush, and a blunt-ended line from a supervisor to the children is the hush itself. Two supervisors bump into each other. A coffee cup beside each supervisor is the extra drive. Two counters at the bottom: loud words per minute and hushes per minute." height={214} max={300}>
+    <Canvas label="The school dining hall at lunch, drawn as people seen from the front. Nine children, outlined amber, stand in three rows; arrows between their heads mean that loud talk makes neighbours talk louder. Two supervisors, outlined blue, stand on the right, each with a cup of coffee. An amber arrow from the children to the upper supervisor is the noise that brings a hush; a blunt-ended blue line from the lower supervisor back to the children is the hush itself; a short blunt line between the two supervisors is their getting in each other's way. Two counters at the bottom: loud words per minute and hushes per minute. The coffee is the extra drive." height={236} max={300}>
       {E => {
-        const out = [], cx = E * 0.36, cy = 92;
+        const out = [], cx = E * 0.34, ks = 0.27, ka = 0.46;
         out.push(<T key="t" x={E / 2} y={12} c={ink.text} b>the hall = a small network</T>);
-        out.push(<R key="hall" x={4} y={22} w={E - 8} h={144} c={ink.line} r={6} />);
-        const kids = [[-46, -30], [-16, -40], [16, -28], [-50, 8], [-18, -4], [14, 8], [-34, 38], [0, 34], [30, 40]];
-        kids.forEach(([dx, dy], i) => out.push(<C key={`k${i}`} x={cx + dx} y={cy + dy} r={6} c={ink.E} fill={ink.E} />));
+        out.push(<R key="hall" x={4} y={22} w={E - 8} h={156} c={ink.line} r={6} />);
+        const kids = [[-44, 66], [-4, 62], [36, 66], [-50, 112], [-10, 108], [30, 112], [-40, 160], [0, 156], [40, 160]].map(([dx, y]) => [cx + dx, y]);
+        const head = ([x, y], k = ks) => [x, y - 91 * k];
+        out.push(<Units key="people">
+          {kids.map(([x, y], i) => <HumanFigure key={`k${i}`} at={{ x, y, scale: ks }} stroke={ink.E} />)}
+          {[[E - 58, 96], [E - 58, 170]].map(([x, y], i) => <HumanFigure key={`s${i}`} at={{ x, y, scale: ka }} stroke={ink.I} />)}
+        </Units>);
         [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [1, 4], [4, 7]].forEach(([a, b], i) => {
-          const [x1, y1] = kids[a], [x2, y2] = kids[b], d = Math.hypot(x2 - x1, y2 - y1), u = [(x2 - x1) / d, (y2 - y1) / d];
-          out.push(<L key={`e${i}`} c={ink.E} sw={1.3} head={4} p={[[cx + x1 + 8 * u[0], cy + y1 + 8 * u[1]], [cx + x2 - 8 * u[0], cy + y2 - 8 * u[1]]]} />);
+          const [x1, y1] = head(kids[a]), [x2, y2] = head(kids[b]), d = Math.hypot(x2 - x1, y2 - y1), u = [(x2 - x1) / d, (y2 - y1) / d];
+          out.push(<L key={`e${i}`} c={ink.E} sw={1.2} head={4} p={[[x1 + 6 * u[0], y1 + 6 * u[1]], [x2 - 6 * u[0], y2 - 6 * u[1]]]} />);
         });
-        out.push(<T key="ek" x={cx} y={cy + 58} c={ink.E}>children:</T>);
-        out.push(<T key="ek2" x={cx} y={cy + 70} c={ink.E}>talk spreads</T>);
-        const sx = E - 56, sup = [[sx, 54], [sx, 118]];
-        sup.forEach(([x, y], i) => {
-          out.push(<C key={`sh${i}`} x={x} y={y - 9} r={5.5} c={ink.I} fill={ink.I} />);
-          out.push(<R key={`sb${i}`} x={x - 6} y={y - 3} w={12} h={18} c={ink.I} fill={ink.I} r={3} />);
-          out.push(<R key={`cup${i}`} x={x + 14} y={y + 1} w={9} h={11} c={ink.neutral} r={1.5} />);
-          out.push(<L key={`cuph${i}`} plain c={ink.neutral} sw={1.3} p={[[x + 23, y + 4], [x + 27, y + 4], [x + 27, y + 9], [x + 23, y + 9]]} />);
+        const sx = E - 58, s1 = head([sx, 96], ka), s2 = head([sx, 170], ka);
+        // a cup of coffee by each supervisor: a mug with its handle and steam
+        [[sx + 16, 70], [sx + 16, 144]].forEach(([x, y], i) => {
+          out.push(<L key={`cup${i}`} plain close c={ink.neutral} sw={1.2} p={[[x, y], [x + 9, y], [x + 8, y + 11], [x + 1, y + 11]]} />);
+          out.push(<L key={`cuph${i}`} plain c={ink.neutral} sw={1.1} p={[[x + 8.6, y + 3], [x + 12, y + 3.5], [x + 12, y + 7], [x + 8.2, y + 7.5]]} />);
+          out.push(<L key={`st${i}`} plain c={ink.muted} sw={0.9} p={[[x + 3, y - 2], [x + 2, y - 5], [x + 3.5, y - 8]]} />);
         });
-        out.push(<L key="noise" c={ink.E} sw={1.6} p={[[cx + 44, cy - 22], [sx - 14, 58]]} />);
-        out.push(<L key="hush" plain c={ink.I} sw={1.8} p={[[sx - 14, 116], [cx + 46, cy + 22]]} />);
-        out.push(<L key="hushbar" plain c={ink.I} sw={2.4} p={[[cx + 43, cy + 16], [cx + 49, cy + 28]]} />);
-        out.push(<L key="ii" plain c={ink.I} sw={1.6} p={[[sx, 72], [sx, 98]]} />);
-        out.push(<L key="iib" plain c={ink.I} sw={2.4} p={[[sx - 5, 98], [sx + 5, 98]]} />);
-        out.push(<T key="ik" x={sx} y={152} c={ink.I}>supervisors</T>);
-        out.push(<T key="noiset" x={(cx + sx) / 2 + 8} y={58} c={ink.E}>noise</T>);
-        out.push(<T key="husht" x={(cx + sx) / 2 + 18} y={136} c={ink.I}>hush</T>);
-        out.push(<T key="cup" x={sx + 20} y={36} c={ink.neutral}>coffee</T>);
-        out.push(<T key="c1" x={6} y={182} a="start" c={ink.E}>loud words/min = R_E</T>);
-        out.push(<T key="c2" x={6} y={200} a="start" c={ink.I}>hushes/min = R_I</T>);
-        out.push(<T key="c3" x={E - 6} y={200} a="end" c={ink.neutral}>coffee = drive to I</T>);
+        const nz = head(kids[2]), hs = head(kids[5]);
+        out.push(<L key="noise" c={ink.E} sw={1.6} p={[[nz[0] + 8, nz[1] - 2], [s1[0] - 12, s1[1] + 2]]} />);
+        out.push(<L key="hush" plain c={ink.I} sw={1.8} p={[[s2[0] - 12, s2[1] + 2], [hs[0] + 10, hs[1] + 2]]} />);
+        const hu = [hs[0] + 10 - s2[0] + 12, hs[1] - s2[1]], hm = Math.hypot(...hu), hn = [-hu[1] / hm * 5, hu[0] / hm * 5];
+        out.push(<L key="hushbar" plain c={ink.I} sw={2.4} p={[[hs[0] + 10 + hn[0], hs[1] + 2 + hn[1]], [hs[0] + 10 - hn[0], hs[1] + 2 - hn[1]]]} />);
+        out.push(<L key="ii" plain c={ink.I} sw={1.6} p={[[sx - 14, 104], [sx - 14, 124]]} />);
+        out.push(<L key="iib" plain c={ink.I} sw={2.4} p={[[sx - 19, 124], [sx - 9, 124]]} />);
+        out.push(<T key="ik" x={sx + 2} y={34} c={ink.I}>supervisors</T>);
+        out.push(<T key="noiset" x={(nz[0] + s1[0]) / 2 - 8} y={(nz[1] + s1[1]) / 2 + 15} c={ink.E}>noise</T>);
+        out.push(<T key="husht" x={(hs[0] + s2[0]) / 2 + 2} y={Math.max(hs[1], s2[1]) + 14} c={ink.I}>hush</T>);
+        out.push(<T key="ek" x={6} y={194} a="start" c={ink.E}>children: talk spreads</T>);
+        out.push(<T key="c1" x={6} y={210} a="start" c={ink.E}>loud words/min = R_E</T>);
+        out.push(<T key="c2" x={6} y={226} a="start" c={ink.I}>hushes/min = R_I</T>);
+        out.push(<T key="c3" x={E - 6} y={226} a="end" c={ink.neutral}>coffee = drive to I</T>);
         return out;
       }}
     </Canvas>
@@ -115,18 +121,64 @@ export function CircuitFigure({ light = false }) {
 
 /* ---------------------------------------------------------------- D7 one excitatory cell's inputs */
 
+/* Where the synapses sit on one pyramidal cell, in the frame of the shared Pyramidal drawing
+ * (soma at 0, 0; apical dendrite `APICAL` long).  The branch geometry repeats the first segment of
+ * each dendrite of NeuronTypes.jsx (same angles, lengths and bends), so every site lies on a
+ * drawn dendrite: 80 excitatory sites on spines (trunk 14, oblique branches 4 × 6, tuft 6 × 3,
+ * basal dendrites 6 × 4) and 20 inhibitory boutons on the soma (12), the axon's initial segment
+ * (4) and the first stretch of four basal dendrites (4), where basket and chandelier cells end. */
+const APICAL = 60, AXON = 34;
+const rad = d => d * Math.PI / 180, dir = (a, r) => [r * Math.cos(rad(a)), r * Math.sin(rad(a))], add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+function firstSegment(p, a, len, seed) {
+  const bend = ((seed * 37) % 11 - 5) * 1.3;
+  return [p, add(p, dir(a + bend * 0.5, len * 0.5)), add(p, dir(a + bend, len))];
+}
+function sitesOn(curve, n, from, to, width, flip = 0) {
+  const s = sample(curve, 16), out = [];
+  for (let k = 0; k < n; k += 1) {
+    const i = Math.min(s.length - 2, Math.round((from + (to - from) * (n === 1 ? 0.5 : k / (n - 1))) * (s.length - 1)));
+    const dx = s[i + 1][0] - s[i][0], dy = s[i + 1][1] - s[i][1], m = Math.hypot(dx, dy) || 1, side = (k + flip) % 2 ? 1 : -1;
+    const nx = -dy / m * side, ny = dx / m * side;
+    out.push({ base: [s[i][0] + nx * width, s[i][1] + ny * width], head: [s[i][0] + nx * (width + 1.6), s[i][1] + ny * (width + 1.6)] });
+  }
+  return out;
+}
+function inputSites() {
+  const exc = [], inh = [];
+  exc.push(...sitesOn([[0, -12], [0.8, -APICAL * 0.35], [-0.6, -APICAL * 0.7], [0, -APICAL]], 14, 0.04, 0.97, 1.3));
+  [[0.3, -1, 38, 18], [0.45, 1, 34, 16], [0.62, -1, 30, 14], [0.78, 1, 26, 12]].forEach(([t, s, ang, len], i) => exc.push(...sitesOn(firstSegment([0, -APICAL * t], -90 + s * (90 - ang), len, 7 + i), 6, 0.2, 0.96, 0.6, i)));
+  [-152, -125, -100, -78, -52, -28].forEach((a, i) => exc.push(...sitesOn(firstSegment([0, -APICAL], a, 14 + (i % 3) * 4, 11 + i), 3, 0.3, 0.95, 0.6, i)));
+  const basal = [[-6.2, 3.8, 168, 20], [-5, 5.6, 134, 22], [-1.5, 6.2, 104, 17], [1.8, 6.2, 76, 19], [5, 5.6, 46, 22], [6.2, 3.8, 12, 20]].map(([x, y, a, len], i) => firstSegment([x * 1.1, y * 1.1], a, len, 3 + i));
+  basal.forEach((c, i) => exc.push(...sitesOn(c, 4, 0.35, 0.97, 0.9, i)));
+  // inhibitory: round the soma (not over the apex or the hillock), on the initial segment, on four basal stems
+  // on the soma's outline (NeuronTypes' pyrSoma), outside it by a bouton's radius, skipping the apex and the hillock
+  const soma = sample([[0, -11.5], [2.4, -6.6], [5.6, -1], [8, 4], [6.2, 6.6], [0, 7.2], [-6.2, 6.6], [-8, 4], [-5.6, -1], [-2.4, -6.6]], 12, true);
+  const rim = soma.map(([x, y], i) => { const a = soma[(i + soma.length - 1) % soma.length], b = soma[(i + 1) % soma.length], dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1; return [x + dy / m * 1.9, y - dx / m * 1.9]; })
+    .filter(([x, y]) => y > -8.6 && !(y > 5.5 && Math.abs(x) < 3.2));
+  for (let k = 0; k < 12; k += 1) inh.push(rim[Math.floor((k + 0.5) * rim.length / 12)]);
+  [11.5, 14.5, 17.5, 20.5].forEach((y, k) => inh.push([k % 2 ? 1.9 : -1.9, y]));
+  [0, 2, 3, 5].forEach(i => { const [p, m] = basal[i]; inh.push([(p[0] + m[0]) / 2 + (i < 3 ? -0.6 : 0.6), (p[1] + m[1]) / 2 + 2]); });
+  return { exc, inh };
+}
+
 export function CellInputsFigure({ kE = 80, kI = 20 }) {
+  const { exc, inh } = inputSites();
   return <Figure id="cell-inputs">
-    <Canvas label={`One excitatory cell. ${kE} amber ticks around its body are its excitatory inputs, ${kI} blue ticks its inhibitory inputs. Each spike arriving at an amber input adds a jump that decays in 3 milliseconds; at a blue input it subtracts a jump that decays in 6 milliseconds. On the right the summed input splits into an excitatory part above zero, an inhibitory part below, and their sum; the cell's voltage integrates the sum.`} height={170} max={300}>
+    <Canvas label={`One excitatory cell, a pyramidal neuron drawn with its apical dendrite rising to a tuft, basal dendrites and a short axon. ${kE} amber synapses on spines along its dendrites are its excitatory inputs; ${kI} blue synapses on its cell body, the start of its axon and the base of its dendrites are its inhibitory inputs. Each spike arriving at an amber input adds a jump that decays in 3 milliseconds; at a blue input it subtracts a jump that decays in 6 milliseconds. On the right the summed input splits into an excitatory part above zero, an inhibitory part below, and their sum; the cell's voltage V integrates the sum. Schematic: a real cell has thousands of inputs.`} height={194} max={300}>
       {E => {
-        const out = [], cx = 62, cy = 84, r = 20;
-        for (let i = 0; i < kE; i += 1) { const a = 2 * Math.PI * i / kE; out.push(<L key={`e${i}`} plain c={ink.E} sw={1.1} p={[[cx + (r + 4) * Math.cos(a), cy + (r + 4) * Math.sin(a)], [cx + (r + 13) * Math.cos(a), cy + (r + 13) * Math.sin(a)]]} />); }
-        for (let i = 0; i < kI; i += 1) { const a = 2 * Math.PI * (i + 0.5) / kI; out.push(<L key={`i${i}`} plain c={ink.I} sw={2.2} p={[[cx + (r + 15) * Math.cos(a), cy + (r + 15) * Math.sin(a)], [cx + (r + 24) * Math.cos(a), cy + (r + 24) * Math.sin(a)]]} />); }
-        out.push(<C key="soma" x={cx} y={cy} r={r} c={ink.neutral} fill={ink.fill} />);
-        out.push(<T key="st" x={cx} y={cy + 4} c={ink.text}>V</T>);
+        const out = [], cx = 62, cy = 122;
+        out.push(<Units key="cell"><g transform={`translate(${cx} ${cy})`}>
+          <Pyramidal at={{}} apical={APICAL} length={AXON} />
+          <path d={`M0 7.5L0.3 ${6 + AXON * 0.55}`} fill="none" stroke={ink.neutral} strokeWidth={1.8} vectorEffect="non-scaling-stroke" />
+          <path d={exc.map(({ base, head }) => `M${base[0].toFixed(2)} ${base[1].toFixed(2)}L${head[0].toFixed(2)} ${head[1].toFixed(2)}`).join('')} fill="none" stroke={ink.E} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+          {exc.map(({ head }, i) => <circle key={`e${i}`} cx={head[0]} cy={head[1]} r={1.05} fill={ink.E} />)}
+          {inh.map(([x, y], i) => <ellipse key={`i${i}`} cx={x} cy={y} rx={1.7} ry={1.7} fill={ink.I} stroke={ink.ground} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />)}
+        </g></Units>);
+        out.push(<L key="vl" plain c={ink.axis} sw={1} p={[[cx + 3.6, cy - 4], [cx + 20, cy - 8]]} />);
+        out.push(<T key="st" x={cx + 22} y={cy - 4.5} a="start" c={ink.text}>V</T>);
         out.push(<T key="ke" x={cx} y={14} c={ink.E}>{`k_E = ${kE}`}</T>);
-        out.push(<T key="ki" x={cx} y={162} c={ink.I}>{`k_I = ${kI}`}</T>);
-        const x0 = 128, x1 = E - 6, y0 = cy;
+        out.push(<T key="ki" x={cx} y={186} c={ink.I}>{`k_I = ${kI}`}</T>);
+        const x0 = 128, x1 = E - 6, y0 = 84;
         out.push(<L key="z" plain c={ink.axis} sw={1} dash="3 3" p={[[x0, y0], [x1, y0]]} />);
         const ex = [], ih = [], sm = [];
         for (let i = 0; i <= 60; i += 1) {

@@ -219,3 +219,26 @@ The 21 ledger hashes match the raw bytes. Scope: the round-1 items and regressio
   page overflow and nothing scrolls sideways on direct loads at 390 and 768. Process-word and JSX-comma scans clean.
   Lab controls were not re-swept: lab code changed only in Lab B's readout text, and the author's 768/32 full sweep
   is recorded.
+
+## Full pass (29 December 2026): drawings, text and sources under the updated skill
+
+Author's record, not an independent review. Drawing plan in research.md ("Drawing plan (full pass, Dec 2026)").
+
+**Drawings added.** AmbiguityFigure (four small log-log spectra after Donoghue et al.'s Fig. 1c: peak lower, peak
+moved to 11.8 Hz, the whole spectrum 1.5 dB lower, the aperiodic line flatter; each lowers 8–12 Hz power, by the
+amount computed and printed under it); FieldSpreadFigure (an active patch of pyramidal cells, nested equipotential
+contours, shanks A and B at two distances, a surface reference, and the two recorded traces in phase).
+**Drawings changed.** ShoeFigure: the shoe is now a running shoe from the side (outsole and tread, midsole, upper,
+heel counter, laces) with the pod clipped along its laces. TrialsFigure: cells inset so no dendrite crosses the
+slab's edge.
+**Text.** Section 2 names the shoe's parts and the pod's axis; section 8 now reports Donoghue et al.'s four-way
+ambiguity from the full text, walks through the four panels and adds that band power is never zero; section 10
+walks through the field-spread drawing and ties it to the fourth arrow panel and the shoe pods.
+**Sources.** CONFIRMS and ADDS: Donoghue et al. 2020 read in full (PMC); "abstract only" removed. Cohen 2019,
+Prerau et al. 2017 and the FieldTrip tutorial stay unread, each with a "Not read" note saying what it would have
+checked. 3 bare "[source]" tags replaced; the tags that already named a source now link to it.
+**Claim checker.** New section 6: no bare tag, every source links to a reference, Donoghue read in full, the
+unread notes, the four drawn changes recomputed (each lowers the band by more than 0.5 dB) and tied to the drawing's
+settings. The rendered page text refreshed from the final build.
+
+**Completion check (29 December 2026, later the same day).** Zoomed shots at 390/32 showed TrialsFigure's basal dendrites still crossing the slab's side after the inset, and FieldSpreadFigure's outer contour running out past the slab's side. The cells are now clipped to the slab with a clipPath (a `<path>`, id from useId) and each contour stops inside the slab. The page text was saved at 1280/16 (evidence/page-text.txt had not been refreshed since 28 December) and check_claims rerun on it.

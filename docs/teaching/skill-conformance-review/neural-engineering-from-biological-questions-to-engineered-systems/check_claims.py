@@ -249,6 +249,11 @@ check("the distance bar's 8.90 decades are pore to arm, the two ends of the zoom
 check("the zoom drawing is on the page with its walk-through", '<Figure id="zoom">' in read(LABS, "NeuroFigures.jsx") and "The middle panel enlarges that one cell" in flat)
 # Carter and Bean 2009 (read 29 Dec 2026): sodium entry ratios, all above 1, so the capacitive charge is a floor
 cb = {"cortical pyramidal": (1.24, 0.29, 8), "Purkinje": (2.00, 0.61, 7), "cortical interneurons": (1.98, 0.55, 5)}
+# Caillet et al. 2022 (read 30 Dec 2026), Appendix 1 table 3: cat spinal motor neuron somata 25-90 um; the page's 20 um sphere is smaller
+caillet = (25.0, 90.0)
+check("Caillet's cat motor neuron somata (25 to 90 µm) are larger than the 20 µm choice, and the page says so with species and table",
+      caillet[0] > 20 and "in cats, the studies gathered in one survey measured the cell bodies of spinal motor neurons at 25 to 90 µm across" in flat
+      and "Caillet and colleagues 2022, Appendix 1, table 3" in flat and "25 to 90 µm over the reference studies" in flat)
 check("Carter and Bean's three ratios all exceed 1", all(m > 1 for m, _, _ in cb.values()))
 check("the ratios stand on the page with SD, n, age and temperature",
       "1.24 ± 0.29 times the least that the cell’s own capacitance and swing demand in pyramidal cells of the cortex (mean ± SD, 8 cells)" in flat

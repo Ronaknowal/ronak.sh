@@ -557,3 +557,64 @@ left/right. H01's tissue condition stands at its first mention (section 2) and i
 definition, ladder wording, pipeline panel 2 label, mini-brain gap junction, dial label and thresholds inside the cells,
 Lab 2's 1 Hz line in the key, the five-per-sense look-up result in the opening, Neuromorphic Computing no longer
 "planned"). No new simulation runs.
+
+---
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names; for each, the kinds of view it
+needs (of the 11: thing itself, cut-away, zoom levels, process, system in context, flow, timeline, scale, comparison,
+map of relations, data plot), what showed it before this pass, and what was added. Kit components named; the new
+kit file is `src/learn/components/lesson-labs/anatomy/ElectronMicroscopy.jsx`; the new drawings are in
+`neuro-connectome-reading-flow/CxDrawings.jsx`.
+
+| # | named in the page | views it needs | before this pass | added or changed |
+|---|---|---|---|---|
+| 1 | the fly (one female *Drosophila*) | thing itself; zoom (fly → head → brain) | none | fly (kit `Fly`, side view) with its head marked, above the brain, in D1 (`cx-flymap`) |
+| 2 | the fly brain: optic lobes, central brain, foramen | thing itself, in context | D1, kit `FlyBrain` | kept; text now walks the zoom fly → brain |
+| 3 | one traced neuron, one image tile | thing itself, zoom | D1 | kept |
+| 4 | resin block, diamond knife, ribbon of serial sections | thing itself; process | stand-in rectangles | `SectionRibbon` in pipeline panel 1 |
+| 5 | the electron microscope (gun, lenses, specimen holder, camera, beam) | thing itself; flow (the beam) | none | `ElectronMicroscope` in pipeline panel 2 and in the MICrONS drawing |
+| 6 | an EM image tile of neuropil (profiles, membranes, mitochondria, vesicles) | thing itself; cut-away | five crossing lines | `NeuropilSection` (raw) in panel 2 |
+| 7 | segmentation | process (same tile, coloured) | five coloured polygons | `NeuropilSection` with `colours` in panel 3 |
+| 8 | a fly synapse: T-bar, vesicles, several partners (polyadic) | thing itself; flow (one to many) | kit mammalian spine synapse | `PolyadicSynapse` with arrows to three partners in panel 4 |
+| 9 | proofreading (join a split, cut a merge) | process, on neurites | two straight lines | reconstructed neurites (tubes) joined and cut, panel 5 |
+| 10 | the graph: nodes, edges with counts, signs | map of relations | panel 6 | kept |
+| 11 | the adjacency matrix, target first | map of relations; comparison (graph beside matrix) | words only | `cx-matrix`: the three-cell graph beside its 3 × 3 matrix and sign row |
+| 12 | the five errors (split, merge, missed, false, wrong sign) | thing itself, comparison | circles and lines | `cx-errors` redrawn on neurites and polyadic synapses |
+| 13 | one connection's record: vesicles, cleft, receptors, gap junction, modulator from a third cell | thing itself; cut-away | D4 (kit `Synapse`, `GapJunction`), modulator as loose dots | third cell drawn: an axon varicosity with dense-core vesicles releasing the modulator |
+| 14 | the worm stimulation atlas: light on one neuron, whole-head imaging, wired and unwired responders, neuropeptides | setup; system in context (zoom worm → head); flow | none | `cx-atlas`: kit `Worm`, head enlarged with pharynx, nerve ring, somata, light cone, wired and peptide paths |
+| 15 | the five-cell circuit (fast pair, slow pair, hub) | map of relations | D5 | kept (a model's wiring; drawn as a circuit) |
+| 16 | the hub's rhythm | data plot / timeline | Lab 1 traces | kept |
+| 17 | the firm's email log (the world) | map of relations | D6 | kept |
+| 18 | the mini-brain: map and hidden parts | map of relations; comparison | D7 | kept |
+| 19 | what each arm is told | map of relations | D8 | kept |
+| 20 | the published fly whole-brain model (sugar neurons → SEZ → MN9 → proboscis) | setup; system in context | none | `cx-models` panel 1: head from the front (capsule, eyes, proboscis, labellum) round kit `FlyBrain`, sugar neurons and MN9 |
+| 21 | the published fly visual-system models (optic lobes) | system in context | none | `cx-models` panel 2: `FlyBrain` with the optic-lobe neuropils highlighted |
+| 22 | a threshold of 5 synapses as a detector | process (each synapse found or missed, tally against 5) | box of words and a formula | `cx-detector`: axon and dendrite with 7 T-bars, 4 found, the tally and the threshold |
+| 23 | the state dial and its effect | data plot | `cx-state` | kept |
+| 24 | the evidence ladder | map of relations | D10 | kept |
+| 25 | numbers of neurons (worm to human) | scale (log axis) | D11 | adult fly mark updated to the published 139,255 |
+| 26 | the mapped volumes (fly neuropil, human mm³, mouse mm³) | scale, to one linear scale | none | `cx-volume`: three boxes to one scale with a 1 mm bar |
+| 27 | functional connectomics (calcium imaging through a window, then EM of the same tissue) | setup; timeline (first, then) | none | `cx-microns`: kit `Rodent` with head plate and window, objective, the tissue cube, `ElectronMicroscope` |
+| maths/data | rate equations, binomial tail, results table, run dots, factorial table, error lab, state drawing, closing table | data plots and equations | present | unchanged |
+
+Simplifications stated in captions: pipeline not to scale; neurites drawn as smooth tubes; worm head schematic with a
+handful of neurons; fly head from the front schematic, axons as single lines; volumes as boxes (the fly's neuropil as a
+cube of equal volume).
+
+## Source log, full pass (29 Dec 2026)
+
+| source | route | date | used for | verdict |
+|---|---|---|---|---|
+| Buhmann et al. 2021, *Nature Methods* 18:771–774 (author manuscript, PMC7611460) | Claude in Chrome, PMC (findings file) | 29 Dec 2026 | Fig. 2e calyx counts at γ = 5: TP 1,965, TN 212, FP 28, FN 74 (138 PNs × 528 KCs); edge accuracy .96 / .92 against the neuron-proximity baseline .39 / .69 | CONFIRMS the counts dropped at stage 2; restored with their condition; arithmetic (95.5 %, 3.6 %, 1.4 %) marked [ours] |
+| Buhmann et al. 2020, bioRxiv 10.1101/2019.12.12.874172 v2 | fetch tool (this pass) | 29 Dec 2026 | “many synapses are polyadic (i.e., one pre-synaptic site connects to several post-synaptic sites)”; FAFB “recorded at a resolution of (4, 4, 40) nm”; γ = 5 edge accuracy 0.96 and baseline 0.39 confirmed | ADDS (polyadic synapse drawn and quoted; resolution printed) |
+| Dorkenwald et al. 2024, *Nature* 634:124–138 (PMC11446842) | Claude in Chrome, PMC (findings file of Comparative Neural Systems) | 29 Dec 2026 | 139,255 neurons, 54.5 million synapses between them, 0.0175 mm³ of neuropil | ADDS (printed beside the preprint's 127,978 / 53 million; the scale drawing's fly mark and the volume drawing use it) |
+| Randi, Sharma, Dvali & Leifer 2023, *Nature* 623:406–414 (arXiv 2208.04790 v3 abstract) | fetch tool (findings file) | 29 Dec 2026 | 23,427 pairs; extrasynaptic, dense-core-vesicle (neuropeptide) signalling, often between unwired neurons; the atlas predicts spontaneous activity better than anatomy | CONFIRMS and ADDS (abstract only; the full text, PDF over the fetch size, still unread: named in the reference entry) |
+| Sandberg & Bostrom 2008 | not retried this pass (earlier: server did not resolve, PDF not convertible) | — | Further learning only | still unread; the note now says what it would have checked |
+
+The stage-1 rule "a refused source is named nowhere" is withdrawn (brief, 29 Dec 2026). The refusals logged in §12
+(a 2011 PNAS review, a 2004 network-model paper, the 1986 worm reconstruction, a guessed worm-atlas bioRxiv address,
+two PMC pages, one eLife page) were not used for any claim and are not needed by the page; they stay recorded here.
+
+Sandberg & Bostrom 2008: an archived copy (Wayback Machine, 8 Aug 2025) is linked on the page since 30 Dec 2026; still unread.

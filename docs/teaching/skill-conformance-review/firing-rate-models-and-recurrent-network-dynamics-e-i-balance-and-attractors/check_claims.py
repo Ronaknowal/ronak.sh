@@ -141,7 +141,17 @@ true('0.86 fell' not in page and '≥ 0.86' not in page, 'no rounded 0.86 claim 
 net = bal[2]['ext_E'] + bal[2]['exc_onto_E'] - bal[2]['inh_onto_E']
 need(f'leave a net {f(net, 1)} mV', 'balance net')
 true(net < 0 and 18 < abs(net) < 26, '"about as far below rest as threshold is above it"')
-true('Tsodyks' not in page, 'refused source named nowhere')
+# full pass (29 Dec 2026): Tsodyks et al. 1997 now read (PMC full text) and cited where its condition is used
+need('[source: Tsodyks et al. 1997]', 'Tsodyks 1997 cited at the claim')
+need('written βJee > 1 with β the slope of the excitatory response function', 'section 6: Tsodyks condition, in the source\'s symbols')
+need('inhibiting the inhibitory cells from outside can make them fire more', 'opening: the paradox as Tsodyks state it (inhibitory input raises interneuron firing)')
+true('[source]' not in page and 'same abstract' not in page and 'read in fragments' not in page, 'no bare [source] tag, no unnamed or fragmentary source left')
+import math
+true(round(math.degrees(math.asin(0.39 / 1.36))) == 17, 'fibre cone half-angle: asin(NA 0.39 / n 1.36) rounds to 17 degrees')
+need('(half-angle 17°)', 'tissue drawing: the cone half-angle')
+true(abs(0.020 / (1 - 0.99) - 2.0) < 1e-9 and 0.020 / (1 - 0.9) < 0.25, 'eye drawing: tau 20 ms gives tau_eff 2 s at 0.99 and 0.2 s at 0.9')
+for frag in ['the mean input, 18 mV, is below θ', 'holding it there for 2 ms', 'with τm = 20 ms', 'the eye points 20° up and stays']:
+    need(frag, 'new drawings: their prose numbers')
 
 for x in fails: print(x)
 print(f'{len(fails)} failures')

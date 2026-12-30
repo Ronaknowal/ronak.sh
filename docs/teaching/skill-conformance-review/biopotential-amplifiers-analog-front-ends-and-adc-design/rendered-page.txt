@@ -1,6 +1,6 @@
-An electrode in tissue delivers spikes of 60 to 200 µV (microvolts) that ride on a standing offset of up to a tenth of a volt, and in our simulated world that offset jumps by 5 to 50 mV when the electrode moves. Those jump sizes are an invented [choice]: no source we read gives sizes or rates of such jumps. A widely used headstage chip promises 2.4 µV r.m.s. of noise, a gain of 192, 16 bits and an input range of ±5 mV [source: datasheet, page 7]. Where must the gain go, what must happen to the offset before it, and which number on which datasheet is the one that actually limits this recording?
+An electrode in tissue delivers spikes of 60 to 200 µV (microvolts) that ride on a standing offset of up to a tenth of a volt, and in our simulated world that offset jumps by 5 to 50 mV when the electrode moves. Those jump sizes are an invented [choice]: no source we read gives sizes or rates of such jumps. A widely used headstage chip promises 2.4 µV r.m.s. of noise, a gain of 192, 16 bits and an input range of ±5 mV [source: Intan RHD2000 datasheet, page 7]. Where must the gain go, what must happen to the offset before it, and which number on which datasheet is the one that actually limits this recording?
 
-Every number on this page carries a mark. [source] is a number read in a document, with its kind: a datasheet (with “typical” or a bound and its conditions), a paper, a review. [choice] is a number we picked. [ours] is our own arithmetic or simulation. We recorded nothing ourselves, and nothing here is a claim about a patient or about the safety of any device.
+Every number on this page carries a mark. [source: …] is a number read in a document, named at the claim and linked to its entry in the technical references, with its kind: a datasheet (with “typical” or a bound and its conditions), a paper, a review. [choice] is a number we picked. [ours] is our own arithmetic or simulation. We recorded nothing ourselves, and nothing here is a claim about a patient or about the safety of any device.
 
 The short answer, which the page earns. Gain does not make a recording quieter; it decides which noise counts. Each stage’s noise is divided by all the gain in front of it, so once the first stage’s gain is large the first stage alone sets the floor, and more gain only spends room. The offset decides the architecture. Between a gain so large that the offset clips and a gain so small that the converter’s step rises above the floor lies a window, and its width is set by one line, the bits rule: a converter needs at least log₂(2 × largest excursion ÷ floor) bits. Removing the offset before the gain needs few bits, and has a price paid in time: a coupled amplifier that meets a jump larger than its span is blind for a time the recovery rule gives, τ·ln(jump ÷ limit). In our ten simulated worlds, four jumps per 10 seconds cost a chain coupled at 0.1 Hz 0.423 of the spikes it would otherwise find. A reset on the first clipped sample, the best case of a reset, brought that back to −0.001. Two plain rivals did as well: turn the gain down (a span of ±50 mV, −0.002) and convert the offset with 16 bits over ±200 mV (0.000); with 12 bits the detector fired 41.0 times a second on noise. And which datasheet number limits you depends on the electrode: an amplifier quoted at 8 nV/√Hz makes 18.8 µV r.m.s. through its current noise on a 1.2 MΩ wire, 34 times its voltage figure, and its bias current puts millivolts of offset on the same wire before that.
 
@@ -16,7 +16,11 @@ The bowl is the electrode’s offset, the pinch is the spike, the fine and marke
 
 2. The chain, stage by stage
 
-The thing itself first. Physical Units and Circuit Foundations for Neural Engineering showed what one input must cope with (its range chart) and the electrode as a circuit; Sampling, Aliasing and Quantization in Neural Recordings showed the converter at the end. In between sits the chain this page is about.
+The thing itself first. Physical Units and Circuit Foundations for Neural Engineering showed what one input must cope with (its range chart) and the electrode as a circuit; Sampling, Aliasing and Quantization in Neural Recordings showed the converter at the end. In between sits the chain this page is about, and first the object it is built into. In the top of the drawing a rat carries a chronic implant: electrodes in its brain under a cement cap, a connector on the cap, and a small headstage board plugged into it, with a thin cable to the computer. The middle enlarges the headstage: the electrode connector on its lower edge, the amplifier chip in the middle, and the connector to the cable on the right. The bottom opens the chip: one amplifier per electrode (four of 32 amplifiers drawn), a multiplexer that connects them one after another to a single converter, and numbers out. So the microvolts travel only a few millimetres from the electrode before they are amplified; the cable carries numbers, not microvolts.
+
+Schematic, not to scale: four of the amplifiers are drawn, and the chip's filters, which the next drawing shows, are left out here.
+
+The next drawing is that chip’s chain, stage by stage, as circuit symbols.
 
 Read it from the top. The electrode delivers the spike on top of its offset. The differential input takes the difference between the electrode and a reference electrode; it has an input capacitance and lets a tiny bias current flow. The first stage amplifies by a gain G
 1
@@ -36,7 +40,7 @@ H
 
  brings the signal up to volts. Then one converter serves many channels: a multiplexer switches them to a hold capacitor in turn, and the converter turns the held voltage into one of 2
 B
- codes over its span. The chip we quote has a total gain of 192 V/V “in midband region between fL and fH”, which “yields an ADC step size (VLSB) of 0.195 μV, referred to the electrode”, and no gain at all at zero frequency, “Complete DC rejection” [source: datasheet, page 6, read on the page image].
+ codes over its span. The chip we quote has a total gain of 192 V/V “in midband region between fL and fH”, which “yields an ADC step size (VLSB) of 0.195 μV, referred to the electrode”, and no gain at all at zero frequency, “Complete DC rejection” [source: Intan RHD2000 datasheet, page 6, read on the page image].
 
 Now follow one stretch of voltage down the chain. The drawing below is the same 3 seconds at three points, each on its own scale: a 30 mV jump arrives at 0.5 s on a 100 mV offset.
 
@@ -72,7 +76,7 @@ D
 CM
 	​
 
-, usually in decibels. The chip we quote gives 82 dB typical at 50 or 60 Hz and at 1 kHz [source: datasheet, page 7, page image]: 12589 to 1.
+, usually in decibels. The chip we quote gives 82 dB typical at 50 or 60 Hz and at 1 kHz [source: Intan RHD2000 datasheet, page 7, page image]: 12589 to 1.
 
 In the drawing the common voltage reaches both inputs; the amplifier’s output holds the amplified difference and a small remainder of the common voltage. Physical Units and Circuit Foundations showed a second way for common voltage to leak in: two electrodes that differ by ΔZ divide it unequally against the input impedance, leaving about ∣ΔZ∣/∣Z
 in
@@ -98,27 +102,12 @@ in
 For the quoted chip’s 82 dB and its input of 12 pF, which is 265 MΩ at 50 Hz [ours from the datasheet’s 12 pF]:
 
 What is left of one volt of common voltage at 50 Hz, for an amplifier of 82 dB and electrodes that differ by ΔZ at 50 Hz [ours]
+difference between the two electrodes at 50 Hz	left in the recording per volt	as a rejection
+1 kΩ	83.2 µV	81.6 dB
+100 kΩ	456.4 µV	66.8 dB
+1 MΩ	3849.3 µV	48.3 dB
 
-difference between the two electrodes at 50 Hz
-1 kΩ
-left in the recording per volt
-83.2 µV
-as a rejection
-81.6 dB
-difference between the two electrodes at 50 Hz
-100 kΩ
-left in the recording per volt
-456.4 µV
-as a rejection
-66.8 dB
-difference between the two electrodes at 50 Hz
-1 MΩ
-left in the recording per volt
-3849.3 µV
-as a rejection
-48.3 dB
-
-The amplifier’s own rejection matters only while the electrodes are well matched: at a difference of 100 kΩ at 50 Hz [choice] the pair, not the amplifier, already sets the limit. How many volts of common voltage a recording meets, and what a shared or driven reference does about them, belongs to Neural Recording Noise, Referencing, Grounding and Interference (planned). One more thing reaches every channel that shares a reference electrode: that electrode’s own noise and pickup. They cancel between two channels and never within one.
+A better amplifier moves only the first term. A discrete instrumentation amplifier, the AD620, guarantees at least 100 dB at a gain of 10 [source: AD620 datasheet, page 1], 10 µV left per volt [ours], eight times less than the chip’s 82 dB; the second column of the table, set by the electrodes, does not change. The amplifier’s own rejection matters only while the electrodes are well matched: at a difference of 100 kΩ at 50 Hz [choice] the pair, not the amplifier, already sets the limit. How many volts of common voltage a recording meets, and what a shared or driven reference does about them, belongs to Neural Recording Noise, Referencing, Grounding and Interference (planned). One more thing reaches every channel that shares a reference electrode: that electrode’s own noise and pickup. They cancel between two channels and never within one.
 
 4. Where the noise is decided
 
@@ -215,55 +204,15 @@ Each stage’s noise is divided by all the gain in front of it. The conditions: 
 In each row, from the left: the first stage (2.4 µV), the second stage divided by G₁ (20 µV ÷ G₁), the converter divided by the whole gain, and the total as an outline. Sides in µV r.m.s.; squares of side larger than 12.5 µV are drawn at 12.5.
 
 Noise referred to the electrode for a total gain of 192, split between the first stage and the second [ours]
-
-first-stage gain G₁
-1
-input-referred noise (µV r.m.s.)
-20.14
-above the first stage alone
-+739.3 %
-first-stage gain G₁
-2
-input-referred noise (µV r.m.s.)
-10.28
-above the first stage alone
-+328.5 %
-first-stage gain G₁
-5
-input-referred noise (µV r.m.s.)
-4.67
-above the first stage alone
-+94.4 %
-first-stage gain G₁
-10
-input-referred noise (µV r.m.s.)
-3.12
-above the first stage alone
-+30.2 %
-first-stage gain G₁
-20
-input-referred noise (µV r.m.s.)
-2.60
-above the first stage alone
-+8.4 %
-first-stage gain G₁
-50
-input-referred noise (µV r.m.s.)
-2.43
-above the first stage alone
-+1.4 %
-first-stage gain G₁
-100
-input-referred noise (µV r.m.s.)
-2.41
-above the first stage alone
-+0.4 %
-first-stage gain G₁
-192
-input-referred noise (µV r.m.s.)
-2.40
-above the first stage alone
-+0.1 %
+first-stage gain G₁	input-referred noise (µV r.m.s.)	above the first stage alone
+1	20.14	+739.3 %
+2	10.28	+328.5 %
+5	4.67	+94.4 %
+10	3.12	+30.2 %
+20	2.60	+8.4 %
+50	2.43	+1.4 %
+100	2.41	+0.4 %
+192	2.40	+0.1 %
 
 With the gain split evenly the second stage dominates; with a first-stage gain of 20 the total is within 8.4 % of the first stage alone; at 50 within 1.4 %. That is the simple rival of this section, the first stage alone: once G
 1
@@ -275,7 +224,7 @@ And the hand rule more gain, “turn it up until the trace looks big”, buys no
 
 5. What one noise number hides
 
-So the first stage decides. Its datasheet usually gives one number, and the chip we quote gives 2.4 µV r.m.s., “Typical. Varies slightly (< 15%) with amplifier bandwidth”, with the conditions cell blank [source: datasheet, page 7, page image]. A general-purpose instrumentation amplifier gives more: its noise per root hertz, the noise density e
+So the first stage decides. Its datasheet usually gives one number, and the chip we quote gives 2.4 µV r.m.s., “Typical. Varies slightly (< 15%) with amplifier bandwidth”, with the conditions cell blank [source: Intan RHD2000 datasheet, page 7, page image]. A general-purpose instrumentation amplifier gives more: its noise per root hertz, the noise density e
 n
 	​
 
@@ -283,7 +232,7 @@ n
 n
 	​
 
-(f) as well. One bipolar part, the INA128, prints 10, 8 and 8 nV/√Hz at 10 Hz, 100 Hz and 1 kHz, at a gain of 1000 with a source resistance of zero, and a current noise of 0.9 pA/√Hz at 10 Hz and 0.3 pA/√Hz at 1 kHz; these are the values of its chip-site origin “SHE”, which the sheet prints beside another origin’s lower ones [source: datasheet, page 6, page image]. A CMOS “zero-drift” part, the INA333, prints 50 nV/√Hz at 10 Hz, 100 Hz and 1 kHz at a gain of 100, and 100 fA/√Hz at 10 Hz [source: datasheet, page 5, page image].
+(f) as well. One bipolar part, the INA128, prints 10, 8 and 8 nV/√Hz at 10 Hz, 100 Hz and 1 kHz, at a gain of 1000 with a source resistance of zero, and a current noise of 0.9 pA/√Hz at 10 Hz and 0.3 pA/√Hz at 1 kHz; these are the values of its chip-site origin “SHE”, which the sheet prints beside another origin’s lower ones [source: INA128 datasheet, page 6, page image]. Another bipolar part, the AD620, prints 9 nV/√Hz at 1 kHz and 0.28 µV peak to peak over 0.1–10 Hz on its first page [source: AD620 datasheet, page 1; its tables were not read]. A CMOS “zero-drift” part, the INA333, prints 50 nV/√Hz at 10 Hz, 100 Hz and 1 kHz at a gain of 100, and 100 fA/√Hz at 10 Hz [source: INA333 datasheet, page 5, page image].
 
 A density turns into an r.m.s. figure over a band (the band of Physical Units and Circuit Foundations) by integrating its square. Many amplifiers rise at low frequency, as e
 n
@@ -411,7 +360,7 @@ in
 2
 df.
 
-We use the electrode of Physical Units and Circuit Foundations (series resistance, almost-capacitor of exponent 0.9, no leak unless said), and each amplifier’s own input capacitance: 9 pF for the INA128 (common-mode, page 4), 3 pF for the INA333 (page 5), 12 pF for the chip [source: datasheets]. Datasheets do not say whether voltage and current noise are correlated; we add them as independent. The quoted chip prints no current noise at all. For it we use only a bound we derive and label as an assumption: if its input leakage, below 20 pA, were shot-like, its current noise would be at most 
+We use the electrode of Physical Units and Circuit Foundations (series resistance, almost-capacitor of exponent 0.9, no leak unless said), and each amplifier’s own input capacitance: 9 pF for the INA128 (common-mode, page 4), 3 pF for the INA333 (page 5), 12 pF for the chip [source: INA128, INA333 and Intan RHD2000 datasheets]. Datasheets do not say whether voltage and current noise are correlated; we add them as independent. The quoted chip prints no current noise at all. For it we use only a bound we derive and label as an assumption: if its input leakage, below 20 pA, were shot-like, its current noise would be at most 
 2q
 e
 	​
@@ -438,62 +387,19 @@ Up: noise density in nV/√Hz on a log axis; curves above 100,000 are drawn at t
 In the drawing the solid lines are the two voltage densities and the dashed lines their current noise multiplied by the 1.2 MΩ wire in parallel with each input. Between the dashed amber lines of the spike band the INA128’s dashed line lies about two decades above its solid one. Summed over 300–5000 Hz [ours]:
 
 Amplifier noise over 300–5000 Hz on four electrodes, µV r.m.s.: voltage term / current term. Each amplifier with its own input capacitance; the chip’s voltage term is its printed 2.4 µV and its current term an assumed shot bound [ours]
-
-electrode
-10 kΩ scalp contact
-INA128 (bipolar)
-0.55 / 0.20
-INA333 (CMOS, zero-drift)
-3.43 / 0.07
-the chip
-2.40 / 0.002
-electrode
-67 kΩ array site
-INA128 (bipolar)
-0.55 / 1.12
-INA333 (CMOS, zero-drift)
-3.43 / 0.36
-the chip
-2.40 / 0.009
-electrode
-1.2 MΩ wire
-INA128 (bipolar)
-0.55 / 18.78
-INA333 (CMOS, zero-drift)
-3.43 / 6.36
-the chip
-2.40 / 0.15
-electrode
-5 MΩ tip
-INA128 (bipolar)
-0.55 / 65.53
-INA333 (CMOS, zero-drift)
-3.43 / 24.82
-the chip
-2.40 / 0.50
+electrode	INA128 (bipolar)	INA333 (CMOS, zero-drift)	the chip
+10 kΩ scalp contact	0.55 / 0.20	3.43 / 0.07	2.40 / 0.002
+67 kΩ array site	0.55 / 1.12	3.43 / 0.36	2.40 / 0.009
+1.2 MΩ wire	0.55 / 18.78	3.43 / 6.36	2.40 / 0.15
+5 MΩ tip	0.55 / 65.53	3.43 / 24.82	2.40 / 0.50
 
 On the scalp contact the bipolar part is the quietest of the three. On the 1.2 MΩ wire its current term is 18.8 µV, 34 times its voltage term: the datasheet voltage figure alone, the simple rival here, is right on the scalp and wrong by that factor on the wire. In the field band, where the almost-capacitor’s impedance keeps rising, the current terms grow further; with no leak they have no ceiling at all, and with a leak of 100 MΩ they are smaller but still large:
 
 Current term over 1–300 Hz, µV r.m.s.: no leak / a 100 MΩ leak [ours]
-
-electrode
-67 kΩ array site
-INA128
-65.9 / 62.4
-INA333
-3.6 / 3.5
-electrode
-1.2 MΩ wire
-INA128
-1173.6 / 370.6
-INA333
-65.6 / 31.9
-electrode
-5 MΩ tip
-INA128
-4434.4 / 515.6
-INA333
-264.3 / 68.1
+electrode	INA128	INA333
+67 kΩ array site	65.9 / 62.4	3.6 / 3.5
+1.2 MΩ wire	1173.6 / 370.6	65.6 / 31.9
+5 MΩ tip	4434.4 / 515.6	264.3 / 68.1
 
 Before any of this, the bias current decides. A steady current I
 b
@@ -519,42 +425,14 @@ dc
 dc
 	​
 
- is, and why the lowest-frequency reading of a spectrum is only a lower bound on it, belongs to Electrode-Tissue Interfaces, Impedance and Electrochemistry; we use a range from that reading up to 1 GΩ. The bias currents: the INA128 ±2 nA typical (SHE origin) and ±5 nA at most [source: datasheet, page 6]; the INA333 ±70 pA typical and ±200 pA at most [page 5]; the chip below 20 pA only “for inputs within ±0.2 V”, below 500 pA to ±0.3 V and below 20 nA to ±0.4 V, with neither “typical” nor a bound stated [page 7, page image].
+ is, and why the lowest-frequency reading of a spectrum is only a lower bound on it, belongs to Electrode-Tissue Interfaces, Impedance and Electrochemistry; we use a range from that reading up to 1 GΩ. The bias currents: the INA128 ±2 nA typical (SHE origin) and ±5 nA at most [source: INA128 datasheet, page 6]; the INA333 ±70 pA typical and ±200 pA at most [source: INA333 datasheet, page 5]; the chip below 20 pA only “for inputs within ±0.2 V”, below 500 pA to ±0.3 V and below 20 nA to ±0.4 V, with neither “typical” nor a bound stated [source: Intan RHD2000 datasheet, page 7, page image].
 
 Offset from the bias current, Ib × Rdc, with Rdc from the electrode’s lowest reading to 1 GΩ; the scalp contact is taken at 10 kΩ only, one value [ours]
-
-electrode
-10 kΩ scalp contact
-INA128
-20 µV (at the maximum 50 µV)
-INA333
-0.7 µV (at the maximum 2 µV)
-the chip (inputs within ±0.2 V)
-whether typical or guaranteed not stated; 0.2 µV
-electrode
-67 kΩ array site
-INA128
-134 µV to 2 V (at the maximum 335 µV to 5 V)
-INA333
-4.69 µV to 70 mV (at the maximum 13.4 µV to 200 mV)
-the chip (inputs within ±0.2 V)
-whether typical or guaranteed not stated; 1.34 µV to 20 mV
-electrode
-1.2 MΩ wire
-INA128
-2.4 mV to 2 V (at the maximum 6 mV to 5 V)
-INA333
-84 µV to 70 mV (at the maximum 240 µV to 200 mV)
-the chip (inputs within ±0.2 V)
-whether typical or guaranteed not stated; 24 µV to 20 mV
-electrode
-5 MΩ tip
-INA128
-10 mV to 2 V (at the maximum 25 mV to 5 V)
-INA333
-350 µV to 70 mV (at the maximum 1 mV to 200 mV)
-the chip (inputs within ±0.2 V)
-whether typical or guaranteed not stated; 100 µV to 20 mV
+electrode	INA128	INA333	the chip (inputs within ±0.2 V)
+10 kΩ scalp contact	20 µV (at the maximum 50 µV)	0.7 µV (at the maximum 2 µV)	whether typical or guaranteed not stated; 0.2 µV
+67 kΩ array site	134 µV to 2 V (at the maximum 335 µV to 5 V)	4.69 µV to 70 mV (at the maximum 13.4 µV to 200 mV)	whether typical or guaranteed not stated; 1.34 µV to 20 mV
+1.2 MΩ wire	2.4 mV to 2 V (at the maximum 6 mV to 5 V)	84 µV to 70 mV (at the maximum 240 µV to 200 mV)	whether typical or guaranteed not stated; 24 µV to 20 mV
+5 MΩ tip	10 mV to 2 V (at the maximum 25 mV to 5 V)	350 µV to 70 mV (at the maximum 1 mV to 200 mV)	whether typical or guaranteed not stated; 100 µV to 20 mV
 
 On the wire the INA128 puts at least 2.4 mV on the input, and volts if the DC path is a gigaohm: beyond the ±5 mV a coupled chain accepts after its coupling, and possibly beyond what any amplifier allows. So on a microwire the bias current rules the bipolar part out before its current noise does. The chip’s bound holds only within ±0.2 V; our simulated offset reaches 175 mV, close to that edge.
 
@@ -644,7 +522,7 @@ K
 e
 	​
 
-, 26.7 mV at 37 °C [source: Hall, Makinwa and Jang 2023, equation 1; ours for the number]. The factor π/2 is the noise bandwidth of a one-pole filter; the authors note that leaving it out reduces a reported NEF “by 20%”. Solved for the current, I
+, 26.7 mV at 37 °C [source: Hall, Makinwa & Jang 2023, equation 1; ours for the number]. The factor π/2 is the noise bandwidth of a one-pole filter; the authors note that leaving it out reduces a reported NEF “by 20%”. Solved for the current, I
 tot
 	​
 
@@ -653,17 +531,17 @@ n,rms
 2
 	​
 
-: halving the noise takes four times the current. Their derivation puts a MOS differential pair at 2.02, for long a working lower limit [source: same, page 30].
+: halving the noise takes four times the current. Their derivation puts a MOS differential pair at 2.02, for long a working lower limit [source: Hall, Makinwa & Jang 2023, page 30].
 
 NEF 2.02
 NEF 4
 the quoted chip’s current at fH = 7.5 kHz (no noise band stated)
 
-In the drawing the two lines are a NEF of 2.02 and of 4; each mark is a current our program computed: 3.82 µA for 2.4 µV at 2.02 over 7.5 kHz, 15.28 µA for half the noise [ours]. The chip we quote draws “approximately 7.6 µA/kHz per amplifier” of its upper corner [source: datasheet, page 22, page image], 57.0 µA at 7.5 kHz. Its NEF cannot be read from the sheet, because the band of its 2.4 µV is not stated; we mark its current and nothing more.
+In the drawing the two lines are a NEF of 2.02 and of 4; each mark is a current our program computed: 3.82 µA for 2.4 µV at 2.02 over 7.5 kHz, 15.28 µA for half the noise [ours]. The chip we quote draws “approximately 7.6 µA/kHz per amplifier” of its upper corner [source: Intan RHD2000 datasheet, page 22, page image], 57.0 µA at 7.5 kHz. Its NEF cannot be read from the sheet, because the band of its 2.4 µV is not stated; we mark its current and nothing more.
 
 7. The offset and the gain window
 
-Noise is decided at the input. The other enemy at the input is the offset. Where metal meets tissue a standing voltage appears; a review gives it as able to “reach the levels of up to 100 mV” [source: Zhou et al. 2023, section 2], the chip allows ±0.4 V [source: datasheet, page 7], and a tutorial asks a neural front end to tolerate more than ±50 mV [source: Chen et al. 2022, Table II]. Where the offset comes from is the electrochemistry of the interface lesson; here it is simply a size.
+Noise is decided at the input. The other enemy at the input is the offset. Where metal meets tissue a standing voltage appears; a review gives it as able to “reach the levels of up to 100 mV” [source: Zhou et al. 2023, section 2], the chip allows ±0.4 V [source: Intan RHD2000 datasheet, page 7], and a tutorial asks a neural front end to tolerate more than ±50 mV [source: Chen et al. 2022, Table II]. Where the offset comes from is the electrochemistry of the interface lesson; here it is simply a size.
 
 Put a converter of full scale V
 conv
@@ -769,84 +647,20 @@ That is the bits rule. It inherits the conditions of the step-below-floor rule, 
 A bar runs from the smallest gain whose step at the electrode is below a 10 µV floor to the largest gain whose span still holds the excursion; a dashed line in the warning colour marks the gap where no gain works.
 
 Bits needed by the bits rule for three floors [ours]
-
-largest excursion
-±5 mV (offset removed first)
-floor 12.9 µV
-9.60
-floor 10 µV
-9.97
-floor 2.4 µV (bench)
-12.02
-largest excursion
-±100 mV
-floor 12.9 µV
-13.92
-floor 10 µV
-14.29
-floor 2.4 µV (bench)
-16.35
-largest excursion
-±175 mV (our world’s largest)
-floor 12.9 µV
-14.73
-floor 10 µV
-15.10
-floor 2.4 µV (bench)
-17.15
-largest excursion
-±0.4 V (the allowed offset)
-floor 12.9 µV
-15.92
-floor 10 µV
-16.29
-floor 2.4 µV (bench)
-18.35
+largest excursion	floor 12.9 µV	floor 10 µV	floor 2.4 µV (bench)
+±5 mV (offset removed first)	9.60	9.97	12.02
+±100 mV	13.92	14.29	16.35
+±175 mV (our world’s largest)	14.73	15.10	17.15
+±0.4 V (the allowed offset)	15.92	16.29	18.35
 
 The 12.9 µV floor is that of the sampling lesson’s simulated tissue in its detector band; 10 µV is the hash level of Physical Units and Circuit Foundations; 2.4 µV is the chip’s own figure, what is left on the bench. Removing the offset first leaves about ±5 mV to hold and needs about 10 bits; holding the offset itself needs 14 to 16 bits in tissue and 16 to 18 on the bench. So there are two ways out. Remove the offset first, before the gain (a coupling capacitor, the chip’s “Complete DC rejection”), or convert the offset, with little gain and many bits, which a review describes as “a limited gain of frontend amplifier and very high resolution of ADC” [source: Zhou et al. 2023, section 2]. For our converter of 2.4 V:
 
 Gain and step at the electrode for a 2.4 V converter, by the span the chain must hold [ours]
-
-span at the electrode
-±6.4 mV
-gain (V/V)
-187.5
-step at 12 bits (µV)
-3.1
-at 14 bits (µV)
-0.781
-at 16 bits (µV)
-0.195
-span at the electrode
-±50 mV
-gain (V/V)
-24.0
-step at 12 bits (µV)
-24.4
-at 14 bits (µV)
-6.1
-at 16 bits (µV)
-1.5
-span at the electrode
-±200 mV
-gain (V/V)
-6.0
-step at 12 bits (µV)
-97.7
-at 14 bits (µV)
-24.4
-at 16 bits (µV)
-6.1
-span at the electrode
-±400 mV
-gain (V/V)
-3.0
-step at 12 bits (µV)
-195.3
-at 14 bits (µV)
-48.8
-at 16 bits (µV)
-12.2
+span at the electrode	gain (V/V)	step at 12 bits (µV)	at 14 bits (µV)	at 16 bits (µV)
+±6.4 mV	187.5	3.1	0.781	0.195
+±50 mV	24.0	24.4	6.1	1.5
+±200 mV	6.0	97.7	24.4	6.1
+±400 mV	3.0	195.3	48.8	12.2
 8. The price of removing the offset first
 
 Removing the offset looks free. It is not. Here is the commonest coupling circuit.
@@ -855,6 +669,8 @@ clip level 6.4 mV
 fL 0.1 Hz: blind 2.46 s
 fL 1 Hz: 246 ms
 fL 10 Hz: 24.6 ms
+
+Schematic. The feedback element is drawn as a pseudo-resistor, the usual choice on a chip: two diode-connected PMOS transistors back to back, their gates tied to the node between them.
 
 In the upper drawing the input capacitor C
 in
@@ -880,7 +696,7 @@ f
 L
 	​
 
- [source: Chen et al. 2022, page 2]. The same tutorial notes that “input capacitors in the range of tens pF are required to obtain a high-pass pole around 1 Hz with a gain of 40 dB”, and a review that such pseudo-resistors vary by a factor of ten either way with process, voltage and temperature [source: Zhou et al. 2023, section 2]. The chip we quote sets its corner from 0.1 Hz to 500 Hz on chip (0.02 Hz to 1 kHz with an outside resistor), with a “1-pole roll-off below fL” [source: datasheet, page 6].
+ [source: Chen et al. 2022, page 2]. The same tutorial notes that “input capacitors in the range of tens pF are required to obtain a high-pass pole around 1 Hz with a gain of 40 dB”, and a review that such pseudo-resistors vary by a factor of ten either way with process, voltage and temperature [source: Zhou et al. 2023, section 2]. The chip we quote sets its corner from 0.1 Hz to 500 Hz on chip (0.02 Hz to 1 kHz with an outside resistor), with a “1-pole roll-off below fL” [source: Intan RHD2000 datasheet, page 6].
 
 A first-order high-pass (the causal filter of Signals and Systems for Neuroengineering) costs two things. First, slow signals: its gain at frequency f is f/
 f
@@ -955,69 +771,17 @@ lim
 and zero otherwise. That is the recovery rule. Its conditions: a linear first-order filter before the clip, our model of the chain. A real coupled amplifier recovers by its own circuit (its feedback saturates, its pseudo-resistors are not fixed), so the rule describes our model, not any datasheet. For a span of ±6.4 mV [ours]:
 
 What a first-order high-pass keeps of a slow signal, and how long it is blind after a jump, for a span of ±6.4 mV at the electrode [ours]
-
-corner fL
-0.1 Hz
-gain at 1 Hz
-0.995
-gain at 10 Hz
-1.000
-blind after 10 mV
-710.3 ms
-after 30 mV
-2.46 s
-after 50 mV
-3.27 s
-after 100 mV
-4.37 s
-corner fL
-1 Hz
-gain at 1 Hz
-0.707
-gain at 10 Hz
-0.995
-blind after 10 mV
-71.0 ms
-after 30 mV
-245.9 ms
-after 50 mV
-327.2 ms
-after 100 mV
-437.5 ms
-corner fL
-10 Hz
-gain at 1 Hz
-0.100
-gain at 10 Hz
-0.707
-blind after 10 mV
-7.1 ms
-after 30 mV
-24.6 ms
-after 50 mV
-32.7 ms
-after 100 mV
-43.7 ms
-corner fL
-300 Hz
-gain at 1 Hz
-0.003
-gain at 10 Hz
-0.033
-blind after 10 mV
-0.2 ms
-after 30 mV
-0.8 ms
-after 50 mV
-1.1 ms
-after 100 mV
-1.5 ms
+corner fL	gain at 1 Hz	gain at 10 Hz	blind after 10 mV	after 30 mV	after 50 mV	after 100 mV
+0.1 Hz	0.995	1.000	710.3 ms	2.46 s	3.27 s	4.37 s
+1 Hz	0.707	0.995	71.0 ms	245.9 ms	327.2 ms	437.5 ms
+10 Hz	0.100	0.707	7.1 ms	24.6 ms	32.7 ms	43.7 ms
+300 Hz	0.003	0.033	0.2 ms	0.8 ms	1.1 ms	1.5 ms
 
 The chip’s answer is a reset: “it may be useful to reset the amplifiers if a large input signal causes the output signals to saturate”, with a “recommended duration of a fast settle pulse” of 2.5/f
 H
 	​
 
-, 250 µs at 10 kHz [source: datasheet, page 24, page image]. The datasheet leaves the trigger to the user. In our programs the reset fires on the first clipped sample, holds the output at zero for 2.5/f
+, 250 µs at 10 kHz [source: Intan RHD2000 datasheet, page 24, page image]. The datasheet leaves the trigger to the user. In our programs the reset fires on the first clipped sample, holds the output at zero for 2.5/f
 H
 	​
 
@@ -1054,199 +818,27 @@ One jump is arithmetic. A recording has many, and a detector reads the result. O
 
 one world
 mean and 95 % t interval over ten worlds
-
 Ten worlds, four jumps per 10 s: spikes found among shared-range cells at the reference’s threshold, minus the reference, mean [95 % t interval]; share of samples clipped; other detections per second at each chain’s own threshold; its own threshold against the reference’s [ours]
-
-front end
-offset removed first, corner 0.1 Hz
-change in spikes found
-−0.423 [−0.496, −0.350]
-clipped
-55.79 %
-other detections per s
-149.93
-own threshold
-−90.5 %
-front end
-removed first, corner 1 Hz
-change in spikes found
-−0.070 [−0.085, −0.056]
-clipped
-9.20 %
-other detections per s
-0.67
-own threshold
-−12.6 %
-front end
-removed first, corner 10 Hz
-change in spikes found
-−0.009 [−0.011, −0.007]
-clipped
-0.98 %
-other detections per s
-0.65
-own threshold
-−0.7 %
-front end
-removed first, corner 300 Hz
-change in spikes found
-−0.154 [−0.189, −0.120]
-clipped
-0.04 %
-other detections per s
-1.38
-own threshold
-−11.5 %
-front end
-corner 0.1 Hz, reset on the first clipped sample (best case)
-change in spikes found
-−0.001 [−0.001, 0.000]
-clipped
-0.00 %
-other detections per s
-0.59
-own threshold
-+0.3 %
-front end
-corner 1 Hz, reset (best case)
-change in spikes found
-−0.001 [−0.001, 0.000]
-clipped
-0.00 %
-other detections per s
-0.55
-own threshold
-+0.3 %
-front end
-corner 10 Hz, reset (best case)
-change in spikes found
-−0.003 [−0.004, −0.003]
-clipped
-0.00 %
-other detections per s
-0.55
-own threshold
-+0.1 %
-front end
-corner 300 Hz, reset (best case)
-change in spikes found
-−0.154 [−0.189, −0.119]
-clipped
-0.00 %
-other detections per s
-1.19
-own threshold
-−11.6 %
-front end
-corner 0.1 Hz, reset 10 ms after clipping
-change in spikes found
-−0.002 [−0.004, −0.001]
-clipped
-0.39 %
-other detections per s
-1.28
-own threshold
-+0.6 %
-front end
-corner 0.1 Hz, gain turned down to ±20 mV
-change in spikes found
-−0.158 [−0.188, −0.128]
-clipped
-20.90 %
-other detections per s
-2.69
-own threshold
-−31.5 %
-front end
-corner 0.1 Hz, gain turned down to ±50 mV
-change in spikes found
-−0.002 [−0.006, +0.002]
-clipped
-0.24 %
-other detections per s
-0.78
-own threshold
-+0.3 %
-front end
-corner 0.1 Hz, gain turned down to ±100 mV
-change in spikes found
-−0.001 [−0.003, +0.001]
-clipped
-0.00 %
-other detections per s
-0.78
-own threshold
-+0.8 %
-front end
-offset converted, ±200 mV, 20 bits
-change in spikes found
-−0.001 [−0.002, 0.000]
-clipped
-0.00 %
-other detections per s
-0.78
-own threshold
-+0.7 %
-front end
-converted, ±200 mV, 16 bits
-change in spikes found
-0.000 [−0.003, +0.003]
-clipped
-0.00 %
-other detections per s
-0.78
-own threshold
-+1.3 %
-front end
-converted, ±200 mV, 14 bits
-change in spikes found
-+0.006 [+0.002, +0.011]
-clipped
-0.00 %
-other detections per s
-0.73
-own threshold
-+10.9 %
-front end
-converted, ±200 mV, 12 bits
-change in spikes found
-+0.054 [+0.028, +0.080]
-clipped
-0.00 %
-other detections per s
-40.95
-own threshold
-−0.2 %
-front end
-converted, ±0.4 V, 16 bits
-change in spikes found
-+0.002 [−0.001, +0.005]
-clipped
-0.00 %
-other detections per s
-0.75
-own threshold
-+3.9 %
-front end
-converted, ±100 mV, 16 bits
-change in spikes found
-−0.454 [−0.577, −0.331]
-clipped
-69.45 %
-other detections per s
-122.16
-own threshold
-−86.4 %
-front end
-converted at the gain of the first chain (±6.4 mV)
-change in spikes found
-−0.754 [−0.789, −0.719]
-clipped
-100.00 %
-other detections per s
-73.49
-own threshold
-−100.0 %
+front end	change in spikes found	clipped	other detections per s	own threshold
+offset removed first, corner 0.1 Hz	−0.423 [−0.496, −0.350]	55.79 %	149.93	−90.5 %
+removed first, corner 1 Hz	−0.070 [−0.085, −0.056]	9.20 %	0.67	−12.6 %
+removed first, corner 10 Hz	−0.009 [−0.011, −0.007]	0.98 %	0.65	−0.7 %
+removed first, corner 300 Hz	−0.154 [−0.189, −0.120]	0.04 %	1.38	−11.5 %
+corner 0.1 Hz, reset on the first clipped sample (best case)	−0.001 [−0.001, 0.000]	0.00 %	0.59	+0.3 %
+corner 1 Hz, reset (best case)	−0.001 [−0.001, 0.000]	0.00 %	0.55	+0.3 %
+corner 10 Hz, reset (best case)	−0.003 [−0.004, −0.003]	0.00 %	0.55	+0.1 %
+corner 300 Hz, reset (best case)	−0.154 [−0.189, −0.119]	0.00 %	1.19	−11.6 %
+corner 0.1 Hz, reset 10 ms after clipping	−0.002 [−0.004, −0.001]	0.39 %	1.28	+0.6 %
+corner 0.1 Hz, gain turned down to ±20 mV	−0.158 [−0.188, −0.128]	20.90 %	2.69	−31.5 %
+corner 0.1 Hz, gain turned down to ±50 mV	−0.002 [−0.006, +0.002]	0.24 %	0.78	+0.3 %
+corner 0.1 Hz, gain turned down to ±100 mV	−0.001 [−0.003, +0.001]	0.00 %	0.78	+0.8 %
+offset converted, ±200 mV, 20 bits	−0.001 [−0.002, 0.000]	0.00 %	0.78	+0.7 %
+converted, ±200 mV, 16 bits	0.000 [−0.003, +0.003]	0.00 %	0.78	+1.3 %
+converted, ±200 mV, 14 bits	+0.006 [+0.002, +0.011]	0.00 %	0.73	+10.9 %
+converted, ±200 mV, 12 bits	+0.054 [+0.028, +0.080]	0.00 %	40.95	−0.2 %
+converted, ±0.4 V, 16 bits	+0.002 [−0.001, +0.005]	0.00 %	0.75	+3.9 %
+converted, ±100 mV, 16 bits	−0.454 [−0.577, −0.331]	69.45 %	122.16	−86.4 %
+converted at the gain of the first chain (±6.4 mV)	−0.754 [−0.789, −0.719]	100.00 %	73.49	−100.0 %
 
 Removing the offset at 0.1 Hz with nothing else lost 0.423 of the spikes: that chain was clipped 55.8 % of the time. And a clipped stretch does a second harm: after the detector’s band it is flat, so the median absolute deviation shrinks and the chain’s own threshold fell to 7.3 µV on average, against 77.1 µV, with 149.9 other detections per second. At 1 Hz the loss was 0.070, at 10 Hz 0.009. The reset on the first clipped sample, the best case of a reset, brought 0.1, 1 and 10 Hz to −0.001, −0.001 and −0.003; triggered 10 ms late it still came to −0.002.
 
@@ -1255,99 +847,27 @@ Two plain rivals did as well as the reset. Turn the gain down until the jumps fi
 The 300 Hz corner is a separate story. It lost 0.154 with almost no clipping, and 0.153 on the same worlds with no jumps at all: the loss is the filter, not the jumps, so a reset cannot help it (line L2 failed on that arm alone). Those losses are at the reference chain’s threshold; at the 300 Hz chain’s own threshold, which its smaller noise lowers, the loss is about half: −0.073 [−0.090, −0.057], and −0.069 with no jumps. Why? A first-order high-pass at 300 Hz in front of the detector’s own 300 Hz band takes depth from a spike’s trough, more from broad spikes, whose energy lies lower. Our template check, part of the same run and judged by line L13, written before it, says so for the spike shapes used here:
 
 Depth of one spike’s trough after the detector’s band, through the reference chain and through a 300 Hz high-pass, spike 100 µV deep [ours]
-
-trough-to-peak (ms)
-0.329
-depth, reference (µV)
-93.9
-depth, 300 Hz (µV)
-79.7
-kept
-0.849
-trough-to-peak (ms)
-0.567
-depth, reference (µV)
-86.8
-depth, 300 Hz (µV)
-69.1
-kept
-0.797
-trough-to-peak (ms)
-0.846
-depth, reference (µV)
-74.0
-depth, 300 Hz (µV)
-56.1
-kept
-0.759
-
+trough-to-peak (ms)	depth, reference (µV)	depth, 300 Hz (µV)	kept
+0.329	93.9	79.7	0.849
+0.567	86.8	69.1	0.797
+0.846	74.0	56.1	0.759
 The 300 Hz chain without jumps: change in each cell’s share of spikes found against the reference, by trough-to-peak, all cells of the ten worlds [ours]
-
-trough-to-peak
-narrower than 0.33 ms
-cells
-161
-mean change
-−0.065
-trough-to-peak
-0.33 to 0.6 ms
-cells
-72
-mean change
-−0.140
-trough-to-peak
-0.6 ms or more
-cells
-87
-mean change
-−0.165
+trough-to-peak	cells	mean change
+narrower than 0.33 ms	161	−0.065
+0.33 to 0.6 ms	72	−0.140
+0.6 ms or more	87	−0.165
 
 Broader spikes lost more depth and, in the worlds, more spikes: the two come in the same order, which is what line L13 checks (not their sizes). It passed, so we name the cause, for this spike shape and this detector.
 
 How much of all this is our choice of jumps? The rate and the size were varied, as planned, on the same worlds:
 
 The jump world varied: change in spikes found, mean [95 % t interval], at corners of 0.1 Hz and 1 Hz without a reset, and the mean with a reset at 0.1 Hz / 1 Hz [ours]
-
-jumps
-1 jump in 10 s
-fL 0.1 Hz
-−0.124 [−0.170, −0.077]
-fL 1 Hz
-−0.013 [−0.018, −0.007]
-with the reset (0.1 / 1 Hz)
-0.000 / 0.000
-jumps
-4 jumps (the main world)
-fL 0.1 Hz
-−0.423 [−0.496, −0.350]
-fL 1 Hz
-−0.070 [−0.085, −0.056]
-with the reset (0.1 / 1 Hz)
-−0.001 / −0.001
-jumps
-10 jumps
-fL 0.1 Hz
-−0.488 [−0.524, −0.451]
-fL 1 Hz
-−0.127 [−0.152, −0.102]
-with the reset (0.1 / 1 Hz)
-0.000 / 0.000
-jumps
-four jumps of 10 mV
-fL 0.1 Hz
-−0.162 [−0.205, −0.119]
-fL 1 Hz
-−0.020 [−0.025, −0.015]
-with the reset (0.1 / 1 Hz)
-0.000 / 0.000
-jumps
-four jumps of 50 mV
-fL 0.1 Hz
-−0.395 [−0.513, −0.277]
-fL 1 Hz
-−0.087 [−0.101, −0.073]
-with the reset (0.1 / 1 Hz)
-0.000 / 0.000
+jumps	fL 0.1 Hz	fL 1 Hz	with the reset (0.1 / 1 Hz)
+1 jump in 10 s	−0.124 [−0.170, −0.077]	−0.013 [−0.018, −0.007]	0.000 / 0.000
+4 jumps (the main world)	−0.423 [−0.496, −0.350]	−0.070 [−0.085, −0.056]	−0.001 / −0.001
+10 jumps	−0.488 [−0.524, −0.451]	−0.127 [−0.152, −0.102]	0.000 / 0.000
+four jumps of 10 mV	−0.162 [−0.205, −0.119]	−0.020 [−0.025, −0.015]	0.000 / 0.000
+four jumps of 50 mV	−0.395 [−0.513, −0.277]	−0.087 [−0.101, −0.073]	0.000 / 0.000
 
 The loss grows with the number and the size of jumps, and the reset holds at every one. So the number of spikes lost belongs to one invented world; what carries over is the blind time per jump, which needs no world. Here is the recovery rule against the simulation for every jump of the ten worlds:
 
@@ -1362,111 +882,20 @@ At 1 and 10 Hz the median jump that recovered before the next one was within 0.1
 The thirteen lines, as the program judged them:
 
 Success lines written before the run, and the run’s verdict [ours]
-
-line
-L1
-what it asked
-coupled at 0.1 Hz with 4 jumps: change in spikes found ≤ −0.10, interval below 0
-verdict
-passed
-value
-−0.423 [−0.496, −0.350]
-line
-L2
-what it asked
-a reset at every corner brings the change within 0.01 of the reference
-verdict
-failed
-value
-AC 0.1 Hz reset: −0.0006, reset at 1 Hz: −0.0005, reset at 10 Hz: −0.0035, reset at 300 Hz: −0.1539
-line
-L3
-what it asked
-the recovery rule within 3 % on every jump not cut short by the next, corners 1 and 10 Hz
-verdict
-failed
-value
-largest gap 0.1822 over 73 jumps
-line
-L4
-what it asked
-coupled at 1 Hz: the rule’s blind share per world within 10 % of the simulation
-verdict
-passed
-value
-largest gap 0.0274
-line
-L5
-what it asked
-converted over ±200 mV with 16 bits: change within 0.02
-verdict
-passed
-value
-+0.0002
-line
-L6
-what it asked
-the bits rule at its boundary: own threshold more than 10 % off at 14 bits, within 6 % at 16 bits
-verdict
-passed
-value
-14 bits +0.1091, 16 bits +0.0126
-line
-L7
-what it asked
-12 bits: other detections at least 10 times the reference’s
-verdict
-passed
-value
-40.95 against 0.04 per s
-line
-L8
-what it asked
-gain turned down to ±50 mV: clipped ≤ 1 % and change within 0.02
-verdict
-passed
-value
-clipped 0.238 %, difference −0.0024
-line
-L9
-what it asked
-the 300 Hz corner without jumps loses ≥ 0.03
-verdict
-passed
-value
-−0.1535
-line
-L10
-what it asked
-bench floor at 16 bits over 20 bits, ±200 mV: salt water rises ≥ 5 %, tissue < 1 %
-verdict
-failed
-value
-saline −31.85 %, tissue +0.511 %
-line
-L11
-what it asked
-jump rate: the 0.1 Hz loss grows from 1 to 4 to 10 jumps; the reset within 0.01 at every rate
-verdict
-passed
-value
-1: −0.124, 4: −0.423, 10: −0.488
-line
-L12
-what it asked
-jump size: the 0.1 Hz loss larger at 50 mV than at 10 mV; the reset within 0.01 at both
-verdict
-passed
-value
-10 mV: −0.162, 50 mV: −0.395
-line
-L13
-what it asked
-the 300 Hz cause: broader spikes lose more trough depth, and in the chain without jumps broad cells lose more spikes than narrow ones
-verdict
-passed
-value
-trough kept 0.849 / 0.797 / 0.759; hit loss narrow −0.0645, broad −0.1654
+line	what it asked	verdict	value
+L1	coupled at 0.1 Hz with 4 jumps: change in spikes found ≤ −0.10, interval below 0	passed	−0.423 [−0.496, −0.350]
+L2	a reset at every corner brings the change within 0.01 of the reference	failed	AC 0.1 Hz reset: −0.0006, reset at 1 Hz: −0.0005, reset at 10 Hz: −0.0035, reset at 300 Hz: −0.1539
+L3	the recovery rule within 3 % on every jump not cut short by the next, corners 1 and 10 Hz	failed	largest gap 0.1822 over 73 jumps
+L4	coupled at 1 Hz: the rule’s blind share per world within 10 % of the simulation	passed	largest gap 0.0274
+L5	converted over ±200 mV with 16 bits: change within 0.02	passed	+0.0002
+L6	the bits rule at its boundary: own threshold more than 10 % off at 14 bits, within 6 % at 16 bits	passed	14 bits +0.1091, 16 bits +0.0126
+L7	12 bits: other detections at least 10 times the reference’s	passed	40.95 against 0.04 per s
+L8	gain turned down to ±50 mV: clipped ≤ 1 % and change within 0.02	passed	clipped 0.238 %, difference −0.0024
+L9	the 300 Hz corner without jumps loses ≥ 0.03	passed	−0.1535
+L10	bench floor at 16 bits over 20 bits, ±200 mV: salt water rises ≥ 5 %, tissue < 1 %	failed	saline −31.85 %, tissue +0.511 %
+L11	jump rate: the 0.1 Hz loss grows from 1 to 4 to 10 jumps; the reset within 0.01 at every rate	passed	1: −0.124, 4: −0.423, 10: −0.488
+L12	jump size: the 0.1 Hz loss larger at 50 mV than at 10 mV; the reset within 0.01 at both	passed	10 mV: −0.162, 50 mV: −0.395
+L13	the 300 Hz cause: broader spikes lose more trough depth, and in the chain without jumps broad cells lose more spikes than narrow ones	passed	trough kept 0.849 / 0.797 / 0.759; hit loss narrow −0.0645, broad −0.1654
 
 Line L10 was our prediction that on the bench a 16-bit step over ±200 mV (6.1 µV, against a floor there of 1.10 µV in the detector band) would raise the floor. In the final run it fell instead, by 31.8 %, and at 14 bits to 0.0 µV. Seen after the final runs: 100 mV is exactly 16,384 steps at 16 bits, so on the noiseless bench our standing offset sat on the centre of a code and almost every sample rounded to that one code. A check program, bench_check.py, moved the offset by a quarter and by half a step on worlds 3801 and 3802: at 16 bits the floor was 0.751, 1.462 and 2.096 µV in world 3801 (0.750, 1.462 and 2.101 in 3802), against 1.099 µV at 20 bits in every position. So the shrink holds only because 100 mV lands on a code; at almost any other offset the coarse step raises the bench floor, by 33 % a quarter step off and 91 % half a step off. A coarse step does not lower a floor; it can hide noise below a step only when the signal stays on one code. L10 stays failed: the line was judged on the run as written. In tissue the same step changed the floor by +0.51 %. The bits rule flags the bench case either way.
 
@@ -1494,7 +923,7 @@ lim
 
 11. Sharing one converter
 
-The chip has one converter for its channels: its multiplexer switches up to 1.05 million times a second, and “32 amplifiers can be sampled up to 30 kSamples/s each” [source: datasheet, page 7, page image], so one channel has 0.952 µs [ours]. Within that slot the hold capacitor must move from the last channel’s voltage to this one’s.
+The chip has one converter for its channels: its multiplexer switches up to 1.05 million times a second, and “32 amplifiers can be sampled up to 30 kSamples/s each” [source: Intan RHD2000 datasheet, page 7, page image], so one channel has 0.952 µs [ours]. Within that slot the hold capacitor must move from the last channel’s voltage to this one’s.
 
 In the drawing the switch turns at the dashed line, and the hold node’s voltage moves towards the new channel as e
 −t/τ
@@ -1522,7 +951,7 @@ s
 mux
 	​
 
-ln10) dB. So −68 dB needs 7.83 time constants and 96.3 dB, half a step of 16 bits, 11.09 [ours]. The chip gives −68 dB typical, “measured between adjacent amplifiers on chip”, over 0.1 Hz–10 kHz [source: datasheet, page 7]; it does not say what causes it, so we do not say the multiplexer does. What it means: a neighbour at full scale, 6.39 mV, leaves 2.54 µV, below a floor; keeping a full-scale neighbour below a 12.9 µV floor needs 53.9 dB, 6.21 time constants [ours]. Spikes of neighbours leave far less; large artifacts are what crosstalk carries.
+ln10) dB. So −68 dB needs 7.83 time constants and 96.3 dB, half a step of 16 bits, 11.09 [ours]. The chip gives −68 dB typical, “measured between adjacent amplifiers on chip”, over 0.1 Hz–10 kHz [source: Intan RHD2000 datasheet, page 7]; it does not say what causes it, so we do not say the multiplexer does. What it means: a neighbour at full scale, 6.39 mV, leaves 2.54 µV, below a floor; keeping a full-scale neighbour below a 12.9 µV floor needs 53.9 dB, 6.21 time constants [ours]. Spikes of neighbours leave far less; large artifacts are what crosstalk carries.
 
 Settle time (time constants)
 6.0
@@ -1538,71 +967,15 @@ Crosstalk 52.1 dB: the neighbour leaves 15.8 µV, above the floor.
 Could the chain hear the spike, and which number limits it? Write the budget before buying: the floor at the input in its band, with the amplifier’s current noise through the electrode and not only its voltage noise; the bias current times the electrode’s DC resistance against the input range; the largest excursion, and from it and the floor the bits; the gain, enough in the first stage that the first stage alone sets the floor and no more; the high-pass corner with the blind time of every jump you expect, and the reset; and the converter’s settling against the largest neighbour. In our worlds removing the offset first at 0.1 Hz with nothing else lost 0.423 of the spikes; the best-case reset, turning the gain down to ±50 mV and converting the offset with 16 bits each came within 0.002 of the reference.
 
 Ways of answering, and where each is enough [ours; the jump world and hash are choices]
-
-way of answering
-the first stage alone
-what it needs
-the first stage’s noise
-where it is enough
-a first-stage gain large against the later stages: within 1 % at G₁ ≥ 58.8 for a 20 µV second stage
-where it misleads, with the number
-a small first-stage gain: 20.1 µV against 2.4 at G₁ = 1
-way of answering
-the datasheet voltage figure alone
-what it needs
-one density or r.m.s. number
-where it is enough
-low-impedance electrodes: the scalp contact, where the INA128 is the quietest of the three
-where it misleads, with the number
-a 1.2 MΩ wire: 34 times too small for the INA128; the field band; the bias offset is not in it
-way of answering
-more gain
-what it needs
-nothing
-where it is enough
-never past the first stage’s share
-where it misleads, with the number
-it multiplies spike and floor alike and spends the room the offset needs
-way of answering
-turn the gain down
-what it needs
-the largest jump
-where it is enough
-±50 mV: −0.002
-where it misleads, with the number
-±20 mV, too little room: −0.158
-way of answering
-the bits rule
-what it needs
-largest excursion and floor
-where it is enough
-predicted the 16-bit plan over ±200 mV (0.000) and the 12- and 14-bit failures
-where it misleads, with the number
-on the bench it predicted a floor that grows; in the run the floor shrank, because the offset sat on a code centre, and a quarter step off it grew (L10 failed)
-way of answering
-the recovery rule
-what it needs
-the jump, the corner and the limit
-where it is enough
-blind time per jump at 1 and 10 Hz: median within 0.12 %
-where it misleads, with the number
-5 of 73 jumps more than 3 % off (largest 18.2 %); a real amplifier recovers by its own circuit
-way of answering
-reset on the first clipped sample
-what it needs
-a trigger
-where it is enough
-every corner but 300 Hz: within 0.003
-where it misleads, with the number
-it is the best case; at 300 Hz the filter itself loses spikes
-way of answering
-plug it in and look
-what it needs
-the chain built and in place
-where it is enough
-always right about that recording
-where it misleads, with the number
-only afterwards, and it does not say which part to change
+way of answering	what it needs	where it is enough	where it misleads, with the number
+the first stage alone	the first stage’s noise	a first-stage gain large against the later stages: within 1 % at G₁ ≥ 58.8 for a 20 µV second stage	a small first-stage gain: 20.1 µV against 2.4 at G₁ = 1
+the datasheet voltage figure alone	one density or r.m.s. number	low-impedance electrodes: the scalp contact, where the INA128 is the quietest of the three	a 1.2 MΩ wire: 34 times too small for the INA128; the field band; the bias offset is not in it
+more gain	nothing	never past the first stage’s share	it multiplies spike and floor alike and spends the room the offset needs
+turn the gain down	the largest jump	±50 mV: −0.002	±20 mV, too little room: −0.158
+the bits rule	largest excursion and floor	predicted the 16-bit plan over ±200 mV (0.000) and the 12- and 14-bit failures	on the bench it predicted a floor that grows; in the run the floor shrank, because the offset sat on a code centre, and a quarter step off it grew (L10 failed)
+the recovery rule	the jump, the corner and the limit	blind time per jump at 1 and 10 Hz: median within 0.12 %	5 of 73 jumps more than 3 % off (largest 18.2 %); a real amplifier recovers by its own circuit
+reset on the first clipped sample	a trigger	every corner but 300 Hz: within 0.003	it is the best case; at 300 Hz the filter itself loses spikes
+plug it in and look	the chain built and in place	always right about that recording	only afterwards, and it does not say which part to change
 
 What nothing later returns: a clipped stretch, detail below the floor, and a spike the threshold missed because clipped stretches pulled it down.
 
@@ -1640,7 +1013,7 @@ T
 2
 	​
 
- for one transistor; a MOS transistor in weak inversion gives a little less transconductance per current, and a differential pair has two noisy transistors sharing the current, which brings it to 2.02 [source: Hall, Makinwa and Jang 2023, pages 29–30]. Designs that reuse one current in several stacked transistors go below it.
+ for one transistor; a MOS transistor in weak inversion gives a little less transconductance per current, and a differential pair has two noisy transistors sharing the current, which brings it to 2.02 [source: Hall, Makinwa & Jang 2023, pages 29–30]. Designs that reuse one current in several stacked transistors go below it.
 
 Run it yourself
 
@@ -1801,7 +1174,7 @@ Hall, Makinwa and Jang (2023), Quantifying Biomedical Amplifier Efficiency: The 
 Chen and colleagues (2022), Recent Trends and Future Prospects of Neural Recording Circuits and Systems: A Tutorial Brief. A short map of the whole chain: specifications, coupled and direct-coupled amplifiers, multiplexing, chopping.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except where a later date is given.
 
 Intan Technologies, RHD2000 Series Digital Electrophysiology Interface Chips, datasheet updated 8 December 2023. Read on the page images: differential gain 192 V/V in midband, step 0.195 µV referred to the electrode, DC gain 0, low corner 0.02 Hz–1 kHz with a one-pole roll-off (0.1–500 Hz on chip), high corner third-order Butterworth (page 6); input range ±5.0 mV, allowed offset ±0.4 V, CMRR 82 dB typical, crosstalk −68 dB typical between adjacent amplifiers, bias current below 20 pA within ±0.2 V, 500 pA to ±0.3 V, 20 nA to ±0.4 V, input capacitance 12 pF, noise 2.4 µV r.m.s. typical with a blank conditions cell, multiplexer 1.05 MHz with 32 amplifiers at 30,000 samples per second each (page 7); 7.6 µA per kHz of upper corner per amplifier (page 22); the fast settle function, 2.5/fH (page 24). Read as text: offset rejected by internal capacitors (page 1), the digital offset-removal filter (pages 32–33).
 Texas Instruments, INA128, INA129 datasheet SBOS051G. Read on the page image (page 6): voltage noise 10, 8, 8 nV/√Hz at 10 Hz, 100 Hz, 1 kHz and current noise 0.9 and 0.3 pA/√Hz at 10 Hz and 1 kHz for chip-site origin SHE (origin FRE: 7, 6.9, 6.9 nV/√Hz and 0.17 pA/√Hz at 1 kHz); bias ±2 nA typical, ±5 nA at most. Page 4: input impedance 100 GΩ ∥ 9 pF common-mode.
@@ -1809,6 +1182,7 @@ Texas Instruments, INA333 datasheet SBOS445C. Read on the page image (page 5): 5
 Hall, Makinwa and Jang (2023), IEEE Solid-State Circuits Magazine 15(2), 28–33, read as text from the authors’ laboratory copy: the NEF formula with the π/2 noise bandwidth, the 20 % mistake, 2.02 for a MOS differential pair (pages 29–30), no account of flicker noise (page 32).
 Chen, Tarkhan, Wu, Noshahr, Yang and Sawan (2022), arXiv:2205.13812, read as text: target specifications (Table II), the coupled amplifier with gain Cin/Cf and pseudo-resistors, tens of picofarads for 1 Hz at 40 dB (page 2), chopping (section IV).
 Zhou, Song, Wang, Wan, Yang, Yu and Zhao (2023), A Review on Direct Digital Conversion Techniques for Biomedical Signal Acquisition, Electronics 12, 2676, read as text: offsets up to 100 mV, pseudo-resistor variation, limited gain and high converter resolution for direct coupling (sections 1–2).
+Analog Devices, AD620 datasheet, Rev. H. Page 1 only (its features list), read on 29 December 2026: CMRR at least 100 dB at a gain of 10, 9 nV/√Hz at 1 kHz, 0.28 µV peak to peak over 0.1–10 Hz (B-grade figures where graded). Its specification tables were not read.
 Readiness and next study
 
 You can now draw the chain from electrode to code and say what each stage does; combine an amplifier’s CMRR with an unequal pair; refer every stage’s noise to the input and say when the first stage alone is enough; turn a noise density into an r.m.s. figure over a band, with its 1/f part; compute what an amplifier’s current noise and bias current do through an electrode; say what NEF measures and why halving the noise costs four times the current; find the gain window and the bits a converter needs; and compute how long a coupled amplifier is blind after a jump, and how long a shared converter must settle.

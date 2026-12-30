@@ -4,7 +4,11 @@ In the drawing, the crossbar is the only path by which swing A could pull swing 
 
 A recording asks the same three questions. A monkey keeps its eyes on a dot and attends to one of two drifting gratings while electrodes in two visual areas, V1 and V4, record the local field and spikes. When the grating that drives a V1 site is attended, the gamma rhythm of that site and of the V4 site move more in step [source: Bosman et al. 2012, abstract]. Does the shared rhythm carry the attended signal from V1 to V4, or does it only come with it? And what would an engineer have to measure before building on the rhythm, for example a stimulator timed to its phase?
 
-Nothing on this page is about a real patient or a real device. The networks, recordings and experiments here are simulations whose rules are printed on the page. Each number says where it comes from: [source] for a paper, [choice] for a setting we picked, [ours] for our own arithmetic or simulation. A simulated number is never called measured, and a number from a paper never stands in a sentence with one of ours.
+Notice that the attended grating and the two sites are drawn in one colour: attention to that grating made the gamma of the V1 site it drives and of the V4 site move more in step. Schematic: the sites are drawn on a human-shaped outline; in the macaque, V4 lies just in front of V1, [source: Bosman et al. 2012].
+
+On the left is what the monkey sees: a fixation dot, where its eyes must stay, and two drifting gratings; the cue says which grating to attend, here the left one, ringed. On the right, the same experiment inside the head: a site in V1, at the back of the brain, sees the attended grating, and a site in V4, in front of it, receives from V1, along the arrow. The parts of the swings map onto this: the arrow from V1 to V4 is the crossbar, a common input from elsewhere would be the parent, and the noise of each site the gusts.
+
+Nothing on this page is about a real patient or a real device. The networks, recordings and experiments here are simulations whose rules are printed on the page. Each number says where it comes from: [source: …] for a paper, named at the mark and linked to its entry under Technical references, [choice] for a setting we picked, [ours] for our own arithmetic or simulation. A simulated number is never called measured, and a number from a paper never stands in a sentence with one of ours.
 
 In brief, with our simulated numbers [ours]. A loop of excitatory and inhibitory cells makes a rhythm either as a sustained rhythm that runs by itself or as a damped ring that noise keeps kicking. Both give a clear spectral peak, and the simplest rival, filtered noise (a two-number linear resonator fitted to the trace), puts its peak within 6 Hz of the network's for both (in median). At low noise (SD 0.1) the steadiness of the amplitude told them apart: envelope CV .205 to .401 for the sustained runs against .470 to .622 for the damped ones; from noise SD 0.3 on the ranges overlap. The rhythm's frequency followed the drive and the speed of inhibition, as an E/I loop predicts. Two sites locked by a hidden source with unequal delays showed a lag within 0.3 ms of a real link's, so the lag rule (“the leader drives”) names the wrong wiring, and with equal delays the source still made a “leader” because the two sites differ; the no-model check, a brief pulse into one site, found the link in 20 of 20 runs and no link in 20 of 20 for the hidden source, though beside a common source it found a weaker link in only 6 of 20. With every spike's timing fixed, raising the rate by 20 % raised spike-field coherence (1.137 to 1.252 times base) while pairwise phase consistency stayed level; a stronger rhythm raised the phase consistency too (1.220 to 1.265 times). The plain rivals are the rate difference itself and a comparison matched for power and spike count; in our design the matching kept a real change of timing but was too noisy to show the power effect gone (interval .982 to 1.367). A common test for rhythms in detection called 41.3% to 80.8% of simulated experiments rhythmic when there was no rhythm and each person had a course over delays; a test against an aperiodic surrogate called 3.8% to 6.3%.
 
@@ -12,7 +16,7 @@ In brief, with our simulated numbers [ours]. A loop of excitatory and inhibitory
 
 Start with the thing itself. An electrode in the brain sits among many cells. The local field it records is mostly the sum of synaptic currents flowing near its tip; Spike Trains, Local Field Potentials & Neural Population Activity builds that field from currents. A rhythm appears in the field when many cells receive their inputs at the same moment of every cycle, so that their currents add up instead of cancelling.
 
-Walk through it by its labels. The E cells (amber triangles) are excitatory pyramidal cells; the grey circles are inhibitory basket cells whose axons wrap the bodies of the pyramidal cells. The small arrows are synaptic currents, all drawn at the same moment of one cycle. The field electrode sums them. Below, on one time axis of 100 ms, the field rises and falls about four times (a rhythm near 40 Hz), and the spikes of the four cells fall mostly near its troughs: the cells fire when inhibition has worn off. The drawing is schematic; its trace is drawn, not recorded.
+Walk through it by its labels. The E cells (amber, each with a long dendrite rising to the surface) are excitatory pyramidal cells; the small grey cells among their bodies are inhibitory basket cells whose axons wrap the bodies of the pyramidal cells. The small arrows are synaptic currents, all drawn at the same moment of one cycle. The field electrode sums them. Below, on one time axis of 100 ms, the field rises and falls about four times (a rhythm near 40 Hz), and the spikes of the four cells fall mostly near its troughs: the cells fire when inhibition has worn off. The drawing is schematic; its trace is drawn, not recorded.
 
 Because spikes gather at one part of the cycle, it helps to name where in a cycle a moment lies. That is the phase φ, in radians.
 
@@ -24,7 +28,7 @@ Rhythms are named by frequency band, and the names are ranges that authors choos
 
 2. How a loop makes a rhythm
 
-What makes many cells receive their inputs at the same moment of every cycle? The commonest answer for fast rhythms is a loop between excitation and inhibition: in a review of gamma rhythms, “gamma-band rhythmogenesis is inextricably tied to perisomatic inhibition”, and gamma oscillations “are short-lived and typically emerge from the coordinated interaction of excitation and inhibition” [source: Buzsáki and Wang 2012, abstract].
+What makes many cells receive their inputs at the same moment of every cycle? The commonest answer for fast rhythms is a loop between excitation and inhibition: in a review of gamma rhythms, “gamma-band rhythmogenesis is inextricably tied to perisomatic inhibition”, and gamma oscillations “are short-lived and typically emerge from the coordinated interaction of excitation and inhibition” [source: Buzsáki and Wang 2012, abstract]. The same review’s body adds the mechanism: inhibitory currents onto the cell bodies synchronise cells more effectively than excitatory currents onto the dendrites, and gamma waves are largely synchronous inhibitory currents from fast-spiking interneurons; it also warns that more power in the gamma band, or more spiking, is not by itself an oscillation [source: Buzsáki and Wang 2012].
 
 The drawing shows the loop as two populations. E excites itself (coupling wEE) and excites I (wIE); I inhibits E (wEI, flat arrowhead) and itself (wII). Couplings are written target first: wEI is from I onto E. The external drive μext,E and noise enter E; noise enters I. The four small panels trace one cycle: (1) E rises; (2) E drives I up, which takes I's time constant τI; (3) I silences E; (4) I decays, E is free again, and the cycle repeats. The time one turn of the loop takes sets the rhythm's period.
 
@@ -234,7 +238,7 @@ If a cell is more excitable in one half of every cycle, the moment at which an i
 
 Hypotheses, drawn: communication through coherence (rows 1 and 2) and alpha as pulsed inhibition (row 3). Section 6 gives a rival reading of the evidence for row 2.
 
-In the first row, the receiver's excitability rises and falls each cycle. A volley that arrives in the window gets a large response; one that arrives out of the window gets a small one. The second row is the proposal called communication through coherence: when two senders converge on one receiver, the one whose rhythm is in step with the receiver's excitable half gets through, the one out of step does not. In its author's words, “I propose that synchronization affects communication between neuronal groups”, and attention makes the attended stimulus's representation show “stronger and higher-frequency gamma-band synchronization”, so that it “selectively entrains postsynaptic neurons” [source: Fries 2015, abstract]. The third row is a second hypothesis: a slow alpha rhythm as “pulsed inhibition reducing the processing capabilities of a given area”, so that “information is gated by inhibiting task-irrelevant regions” [source: Jensen and Mazaheri 2010, abstract]. Both are hypotheses. Cardin's sentence shows that the timing of an input within a cycle can matter; it does not show that the brain routes signals this way.
+In the first row, the receiver's excitability rises and falls each cycle. A volley that arrives in the window gets a large response; one that arrives out of the window gets a small one. The second row is the proposal called communication through coherence: when two senders converge on one receiver, the one whose rhythm is in step with the receiver's excitable half gets through, the one out of step does not. In its author's words, “I propose that synchronization affects communication between neuronal groups”, and attention makes the attended stimulus's representation show “stronger and higher-frequency gamma-band synchronization”, so that it “selectively entrains postsynaptic neurons” [source: Fries 2015, abstract]. The third row is a second hypothesis: a slow alpha rhythm as “pulsed inhibition reducing the processing capabilities of a given area”, so that “information is gated by inhibiting task-irrelevant regions” [source: Jensen and Mazaheri 2010, abstract]. Both are hypotheses. A third proposal ties rhythms to the direction of a signal in the cortex: the superficial layers, which send signals forward to the next area, synchronise mainly at gamma, and the deep layers, which send feedback, mainly at alpha and beta, so that forward messages would ride on gamma and feedback on slower rhythms [source: Bastos et al. 2012, a theoretical review]. Cardin's sentence shows that the timing of an input within a cycle can matter; none of the three shows that the brain routes signals this way.
 
 Rhythms of different frequencies are also said to be coupled, for example the amplitude of gamma rising and falling with the phase of a slower rhythm. Such coupling is easy to find by accident: “apparent CFC can appear because of spectral correlations due to common non-stationarities” [source: Aru et al. 2015, abstract; CFC is cross-frequency coupling]. This page does not take it further. Every hypothesis in the drawing needs two rhythms in step, so the next question is what being in step shows.
 
@@ -426,6 +430,8 @@ no course, no rhythm	4.0% (2.5% to 6.4%)	4.0% (2.5% to 6.4%)	6.3% (4.3% to 9.1%)
 
 With no course at all the shuffle held its rate (4.0%). As soon as each person had a course over delays, it called 41.3% to 80.8% of rhythm-free experiments rhythmic, including at ρAR = 0, where the course has no slowness at all and is simply different at each delay: the shuffle tests for any structure over delays, not for a rhythm. The stronger detrend did not repair it (41.0% to 80.8%). The aperiodic surrogate called 3.8% to 6.3% of the rhythm-free experiments rhythmic and still found the real rhythm: in 25.0%, 77.0% and 100.0% of experiments at the three rhythm sizes.
 
+A published reanalysis reached the same verdict with other simulations: on 1,000 simulated experiments of each kind of rhythm-free noise, tested at p < .05, the shuffle analysis of Landau and Fries called 21.9% rhythmic when each person’s course was white noise held over trials, 22.6% when it was AR(1) noise and 46.0% when it was a random walk (8.3% on fully random data), while an AR surrogate called 2.7% to 4.4% [source: Brookshire 2022, Table 1]. Applied to published data sets, the same paper found “no evidence for behavioural rhythms in attentional switching after accounting for aperiodic temporal structure” [source: Brookshire 2022, abstract]. Its simulations and ours differ in their noise and their analyses; they agree on the direction: a shuffle across delays tests for any structure over delays.
+
 Each person's own course
 ρAR 0
 ρAR .5
@@ -445,57 +451,12 @@ There is no rhythm in these experiments. (The rhythm rows were run with ρAR .8 
 Each section ended with a plain reading that competes with the rhythm story and a measurement that separates them. The map gathers them.
 
 What each claim needs, the rival that competes, our simulated result and what it cannot settle
-
-Claim
-a spectral peak is an oscillator
-Plain reading (rival)
-filtered noise (the linear resonator)
-What separates them
-envelope CV, share above 6 × median
-Our result [ours]
-envelope CV at noise 0.1: .205 to .401 sustained, .470 to .622 damped
-What it cannot settle
-with strong noise the regimes overlap; cycles kept did not separate them; a recording is not our model
-Claim
-the rhythm is a local E/I loop
-Plain reading (rival)
-a clock of fixed frequency
-What separates them
-frequency against drive and against τI
-Our result [ours]
-20 Hz to 53 Hz across drive
-What it cannot settle
-a common input with a moving frequency
-Claim
-A drives B
-Plain reading (rival)
-a hidden source (lag rule fooled)
-What separates them
-pulse one site, read the other’s phase
-Our result [ours]
-link alone found in 20 of 20; hidden source flagged in 0 of 20; link beside a source found in 6 of 20
-What it cannot settle
-a weak link beside a common source; needs a way to set one site
-Claim
-attention changes timing
-Plain reading (rival)
-rate or power rose
-What separates them
-PPC, matched for power and spike count
-Our result [ours]
-rate +20 %: spike-field coherence 1.137 to 1.252 times, PPC level; power +69 %: PPC 1.220 to 1.265 times
-What it cannot settle
-matching costs trials: here too noisy to show the power effect gone
-Claim
-attention samples rhythmically
-Plain reading (rival)
-slow (aperiodic) course over delays
-What separates them
-aperiodic surrogate
-Our result [ours]
-shuffle 41.3% to 80.8%; surrogate 3.8% to 6.3%
-What it cannot settle
-a rhythm much weaker than the course
+Claim	Plain reading (rival)	What separates them	Our result [ours]	What it cannot settle
+a spectral peak is an oscillator	filtered noise (the linear resonator)	envelope CV, share above 6 × median	envelope CV at noise 0.1: .205 to .401 sustained, .470 to .622 damped	with strong noise the regimes overlap; cycles kept did not separate them; a recording is not our model
+the rhythm is a local E/I loop	a clock of fixed frequency	frequency against drive and against τI	20 Hz to 53 Hz across drive	a common input with a moving frequency
+A drives B	a hidden source (lag rule fooled)	pulse one site, read the other’s phase	link alone found in 20 of 20; hidden source flagged in 0 of 20; link beside a source found in 6 of 20	a weak link beside a common source; needs a way to set one site
+attention changes timing	rate or power rose	PPC, matched for power and spike count	rate +20 %: spike-field coherence 1.137 to 1.252 times, PPC level; power +69 %: PPC 1.220 to 1.265 times	matching costs trials: here too noisy to show the power effect gone
+attention samples rhythmically	slow (aperiodic) course over delays	aperiodic surrogate	shuffle 41.3% to 80.8%; surrogate 3.8% to 6.3%	a rhythm much weaker than the course
 
 For an engineer the plan follows. Record two sites with spikes and fields, and the eyes. Report rate and band power for each condition beside every synchrony number, and compare synchrony with PPC after matching. Never read a wiring from a lag. Test behavioural rhythms against an aperiodic surrogate. Before building a stimulator that fires at a rhythm's phase, measure how many cycles its phase is kept: a damped ring's phase can be forecast only about fd/γd cycles ahead, and in our model even the sustained rhythm kept only about two cycles at moderate noise. Ask also whether its frequency moves with drive, as section 3 found. And the no-model check stands last: perturb one rhythm and look at the other, as the pulse test did here and as light-driven interneurons did in Cardin's study. How such designs are built and controlled belongs to Causal Neural Inference, Confounding and Perturbation Evidence.
 
@@ -619,25 +580,27 @@ Burns, Xing and Shapley (2011), Is gamma-band activity in the local field potent
 Fries, Reynolds, Rorie and Desimone (2001), Modulation of oscillatory neuronal synchronization by selective visual attention, Science 291:1560, an early report on attention and gamma synchronization in V4 (not read by us beyond its record).
 Technical references
 
-Read on 27 December 2026 as abstracts served by the Europe PMC search service, unless stated. Every quotation comes from an abstract or running text; no number on this page was taken from a table or a figure of a paper.
+Read on 27 December 2026 as abstracts served by the Europe PMC search service, unless stated; Bastos and colleagues (2012), Brookshire (2022) and Buzsáki and Wang (2012) in full on 29 December. Every quotation comes from an abstract or running text; the only numbers taken from a table are Brookshire’s, marked where they stand.
 
-Aru et al. (2015), Untangling cross-frequency coupling in neuroscience, Current Opinion in Neurobiology 31:51.
-Bosman et al. (2012), Attentional stimulus selection through selective synchronization between monkey visual areas, Neuron 75:875 (PMC3457649).
-Brunel and Wang (2003), What determines the frequency of fast network oscillations with irregular neural discharges? I, Journal of Neurophysiology 90:415.
-Burns, Xing and Shapley (2011), Journal of Neuroscience 31:9658 (PMC3518456).
-Busch, Dubois and VanRullen (2009), The phase of ongoing EEG oscillations predicts visual perception, Journal of Neuroscience 29:7869.
-Buzsáki and Wang (2012), Mechanisms of gamma oscillations, Annual Review of Neuroscience 35:203 (abstract only).
-Cardin et al. (2009), Driving fast-spiking cells induces gamma rhythm and controls sensory responses, Nature 459:663.
-Fries (2015), Rhythms for cognition: communication through coherence, Neuron 88:220 (PMC4605134).
-Jensen and Mazaheri (2010), Shaping functional architecture by oscillatory alpha activity: gating by inhibition, Frontiers in Human Neuroscience 4:186.
-Landau and Fries (2012), Attention samples stimuli rhythmically, Current Biology 22:1000.
-Lepage, Kramer and Eden (2011), The dependence of spike field coherence on expected intensity, Neural Computation 23:2209.
-Ray and Maunsell (2010), Differences in gamma frequencies across visual cortex restrict their possible use in computation, Neuron 67:885 (PMC3001273).
-Schneider et al. (2021), Neuron 109:4050 (PMC8691951).
-Vinck, van Wingerden, Womelsdorf, Fries and Pennartz (2010), The pairwise phase consistency: a bias-free measure of rhythmic neuronal synchronization, NeuroImage 51:112.
-Xing et al. (2012), Stochastic generation of gamma-band activity in primary visual cortex of awake and anesthetized monkeys, Journal of Neuroscience 32:13873.
-Yuval-Greenberg, Tomer, Keren, Nelken and Deouell (2008), Transient induced gamma-band response in EEG as a manifestation of miniature saccades, Neuron 58:429.
-Neuromatch Academy, Computational Neuroscience, W2D5 Tutorial 3 (Wilson–Cowan model): equations and the oscillatory parameter set.
+Aru et al. (2015), Untangling cross-frequency coupling in neuroscience, Current Opinion in Neurobiology 31:51. doi.
+Bastos, Usrey, Adams, Mangun, Fries and Friston (2012), Canonical microcircuits for predictive coding, Neuron 76:695. Full text read on PubMed Central on 29 December 2026: the layers that send forward and feedback, and their gamma and alpha/beta synchrony; a theoretical review. PubMed Central.
+Bosman et al. (2012), Attentional stimulus selection through selective synchronization between monkey visual areas, Neuron 75:875. PubMed Central.
+Brookshire (2022), Putative rhythms in attentional switching can be explained by aperiodic temporal structure, Nature Human Behaviour 6:1266. Full text read on PubMed Central on 29 December 2026; the false-positive rates from its Table 1, read as the HTML table there. PubMed Central.
+Brunel and Wang (2003), What determines the frequency of fast network oscillations with irregular neural discharges? I, Journal of Neurophysiology 90:415. doi.
+Burns, Xing and Shapley (2011), Journal of Neuroscience 31:9658. PubMed Central.
+Busch, Dubois and VanRullen (2009), The phase of ongoing EEG oscillations predicts visual perception, Journal of Neuroscience 29:7869. doi.
+Buzsáki and Wang (2012), Mechanisms of gamma oscillations, Annual Review of Neuroscience 35:203. Abstract read on 27 December, the full text on PubMed Central on 29 December 2026. PubMed Central.
+Cardin et al. (2009), Driving fast-spiking cells induces gamma rhythm and controls sensory responses, Nature 459:663. doi.
+Fries (2015), Rhythms for cognition: communication through coherence, Neuron 88:220. PubMed Central.
+Jensen and Mazaheri (2010), Shaping functional architecture by oscillatory alpha activity: gating by inhibition, Frontiers in Human Neuroscience 4:186. doi.
+Landau and Fries (2012), Attention samples stimuli rhythmically, Current Biology 22:1000. doi.
+Lepage, Kramer and Eden (2011), The dependence of spike field coherence on expected intensity, Neural Computation 23:2209. doi.
+Ray and Maunsell (2010), Differences in gamma frequencies across visual cortex restrict their possible use in computation, Neuron 67:885. PubMed Central.
+Schneider et al. (2021), Neuron 109:4050. PubMed Central.
+Vinck, van Wingerden, Womelsdorf, Fries and Pennartz (2010), The pairwise phase consistency: a bias-free measure of rhythmic neuronal synchronization, NeuroImage 51:112. doi.
+Xing et al. (2012), Stochastic generation of gamma-band activity in primary visual cortex of awake and anesthetized monkeys, Journal of Neuroscience 32:13873. doi.
+Yuval-Greenberg, Tomer, Keren, Nelken and Deouell (2008), Transient induced gamma-band response in EEG as a manifestation of miniature saccades, Neuron 58:429. doi.
+Neuromatch Academy, Computational Neuroscience, W2D5 Tutorial 3 (Wilson–Cowan model): equations and the oscillatory parameter set. the tutorial.
 Readiness and next study
 
 You can now draw what makes a field rhythm (cells, synaptic currents, an electrode) and say what phase is. You can draw the E/I loop, say why it makes a rhythm in two ways, sustained and damped, and tell them apart by the envelope while noise is weak (not by how many cycles the phase is kept, which was about two in both at moderate noise); you know that a spectral peak alone does not, because filtered noise, the simplest rival, makes the same peak. You expect a loop's frequency to follow drive and inhibition. You know that a lag between two locked rhythms does not name a wiring, that a hidden source fakes a leader even with equal delays, and that pulsing one site and reading the other's phase found a link acting alone every time, but missed a weaker link beside a common source in most runs. You report rate and power beside any synchrony number, prefer PPC to PLV and spike-field coherence, match on power and spike count when the data allow it (matching costs trials: in our runs it was too noisy to show the power effect removed), and treat the rate difference as the plain rival for an attention effect. You test a rhythm in behaviour against an aperiodic surrogate, not a shuffle, and you record the eyes.

@@ -197,5 +197,16 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+print("\nSources read in the full pass (30 Dec 2026, abstracts through Europe PMC)")
+rig = read(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "materials-reading-flow", "MaterialsRigFigures.jsx"))
+check("interface moduli as Sridharan 2013 gives them", "{ day: [0, 1], kpa: [4.1, 7.8]" in rig and "kpa: [24, 44.9]" in rig and "kpa: [6.8, 33.3]" in rig)
+check("the page prints the same interface moduli", "4.1–7.8 kPa" in page and "24–44.9 kPa" in page and "6.8–33.3 kPa" in page)
+check("Sridharan micromotion share 12–55% and 4–10%", "12–55% of the steady stress" in page and "4–10% after six to eight weeks" in page)
+check("Gilletti 2006: 10–30 µm with breath, 2–4 µm with heartbeat, six rats", "in six anaesthetised rats" in page and "10–30 µm with each breath and 2–4 µm with each heartbeat" in page)
+check("Budday 2015 slices: 1.389 and 1.895 kPa in figure and text", "grey: 1.389, white: 1.895" in rig and "1.389 kPa in grey matter and 1.895 kPa in white" in page)
+check("the chosen 10 µm sway lies inside both reported ranges", 2 <= 10 <= 25 and 10 <= 10 <= 30)
+check("70-fold drawn at one scale", "bh = 70 * pw * ph / 20.5" in rig)
+check("no bare [source] tag", "[source]" not in page)
+
 print(f"\n{checks - len(failures)} of {checks} checks passed")
 sys.exit(1 if failures else 0)

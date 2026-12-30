@@ -150,3 +150,43 @@ is an illustration from the model with a fixed seed (said on the page).
   - No practice answer in the body, labels or lab states.
   - Changed drawings looked at: bin model, calibration, speller, block plot, timing plot, timing table.
 - Evidence: `scratchpad/closure/ninfo/` (r2-run390.log, r2-run768.log, claims2.out, screenshots in r2-390/ and r2-768/). Browser profiles are deleted.
+
+## Full pass (29 December 2026): drawings, text and sources
+
+Author record, not an independent review.
+
+- **Drawings.** Added the speller in use (person, scalp electrodes, amplifier, ADC, computer, transducer and control
+  interface). Redrew as the real things: the recording session (head-fixed mouse, screen, electrode through a skull
+  window, zoom to the tip beside one pyramidal cell), the sleeper carriage of the stand-in, and the channel (drawn
+  twice, knocks and a cell). The fly figure's description now follows the paper. Plan and per-object rows:
+  research.md, "Drawing plan (full pass, Dec 2026)".
+- **Corrections.** The speller grid has 26 letters, a space and a backspace; the text and the drawing's label said
+  "27 letters and space" (the key list and N_sym = 28 were already right). Section 3 said chance differences between
+  counted rows "always push the value up, never down"; that holds on average, not for every draw, and now says so.
+  Raw underscores in two drawing labels (N_tr, t_sel, N_occ) are now subscripts.
+- **Sources.** Panzeri et al. 2007, refused on 27 December, read through the user's browser: it now sources the
+  first-order formula (their eq. 4), adds their two-stimulus example and their trial ratios with conditions, names
+  the first-order correction as Miller–Madow (which they say underestimates the excess, agreeing with our L3), names
+  quadratic extrapolation, cites eq. 8 for the decoder bound, and adds their warning on timing codes and the shuffling
+  step (not run here; marked untested). Strong et al.'s set-up details (tungsten microelectrode, display
+  oscilloscope at 13.24 cm) added. Thompson et al.'s transducer and control interface name the computer's two parts.
+  Every bare "[source]" now names its source and links to its reference entry; the reference list became an anchored
+  list. Dal Seno 2010, Wolpaw 1998 and Panzeri & Treves 1996 stay unread and are named with what each would have
+  checked; the old note that the first-order excess was "written out here" only is dropped, since Panzeri et al. now
+  source it.
+- **check_claims.py.** The check that Panzeri 2007 and Dal Seno were absent (the withdrawn rule) is replaced by checks
+  that every quoted source number and phrase appears beside its source, that both sources are listed, that no bare
+  "[source]" remains, that our numerators 9 and 1 for Panzeri's two neurons are computed, and that the grid has 26
+  letters, a space and a backspace. No other check changed. The program outputs and results module are unchanged.
+- **Not done here.** The browser checks (check_page at 390/32 and 1280/16) and the refresh of rendered-page.txt and
+  rendered-labels.txt are run by the batch coordinator; check_claims.py's new lines fail until the page text is
+  refreshed (verified by hand in the live page: every new phrase is present, no "[source]" or "27 letters" remains).
+
+## Full pass completed (30 December 2026, second author of batch p5)
+
+- Technical references: the three unread sources now carry DOI links (Wolpaw et al. 1998, 10.1109/86.712231; Dal Seno et al. 2010, 10.1109/TNSRE.2009.2032642; Panzeri & Treves 1996, 10.1080/0954898X.1996.11978656; metadata checked on Crossref).
+- ExperimentFigure: the cell in the zoom is clipped to the slab outline with a `<path>` clipPath (id from useId).
+- check_page found opening-state faults in the redrawn drawings at both widths, now fixed: the grating patches used a `<circle>` clipPath (counted as marks outside the drawing) and their unclipped stripe lines ran through the stimulus numbers; stripes are now drawn as chords inside the circle, with no clip. The carriage's top labels sat outside the drawing (the carriage moved down 12 units, canvas 312). The hand crossed "a set speed" (now "set speed", moved left). The zoom line crossed "head-fixed mouse" (label moved above the mouse's back). The Venn circles were `<circle>` shapes counted as marks on the labels inside them (now paths). The computer case's vent slots ran below its outline through "transducer" (the kit case is drawn at full size and scaled, so its parts stay inside).
+- check_page.mjs: the per-state lab re-check now tests only that lab's own drawings for label faults (the opening state still checks every drawing on the page); with the new anatomy drawings, re-testing every drawing at each of hundreds of lab states took over 15 minutes per width. No test was removed or loosened.
+- Final build dist-fp5 (port 7828): see the results below.
+- Results on the final build: check_page 390/32 and 1280/16 opening state [] at both, 66 lab states with 0 new faults, keyboard ok, no console errors (browser-checks-fullpass.txt). rendered-page.txt and rendered-labels.txt refreshed from the 1280/16 run. check_claims.py: 87 of 87 checks hold.

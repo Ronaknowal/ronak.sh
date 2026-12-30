@@ -1,6 +1,6 @@
-Sixteen sensor channels send spikes. In every trial every channel fires exactly twice, in both of two classes, so the number of spikes on every channel is the same. The classes differ only in which spikes arrive together: in class A, three of channels 0 to 3 fire within about a millisecond of each other once in the trial; in class B, three of channels 4 to 7 do. A textbook on neuronal dynamics lists such synchrony among the candidate codes beyond a rate: synchrony of a pair or of many neurons “could signify special events and convey information” [source: Gerstner and colleagues, Neuronal Dynamics, section 7.6]. So the question of this page is: can a network of leaky integrate-and-fire cells be trained by gradient descent to tell the two classes apart, although a spike has no useful derivative? And what does spiking itself buy over a network that reads the same events as numbers?
+Sixteen sensor channels send spikes. In every trial every channel fires exactly twice, in both of two classes, so the number of spikes on every channel is the same. The classes differ only in which spikes arrive together: in class A, three of channels 0 to 3 fire within about a millisecond of each other once in the trial; in class B, three of channels 4 to 7 do. A textbook on neuronal dynamics lists such synchrony among the candidate codes beyond a rate: synchrony of a pair or of many neurons “could signify special events and convey information” [source: Gerstner et al., Neuronal Dynamics, section 7.6]. So the question of this page is: can a network of leaky integrate-and-fire cells be trained by gradient descent to tell the two classes apart, although a spike has no useful derivative? And what does spiking itself buy over a network that reads the same events as numbers?
 
-Nothing on this page is a claim about a brain, a patient or a device. Every number carries one of three marks: [source] read in a document, with its conditions; [choice] picked by us; [ours] our own arithmetic or simulation. The task is made up; we measured nothing.
+Nothing on this page is a claim about a brain, a patient or a device. Every number carries one of three marks: [source: …] read in a document, named where it is used and listed under Technical references, with its conditions; [choice] picked by us; [ours] our own arithmetic or simulation. The task is made up; we measured nothing.
 
 In brief [ours, ten fresh worlds of 2000 test trials each]. Anything that reads spike counts is at chance by construction (0.499), and so is a linear read-out of the trial cut into time bins (0.504), because every bin fires equally often in both classes. A spiking network trained with a surrogate gradient reached 0.912, against 0.705 for the same network whose hidden layer never learns, which is what the true, zero gradient of a spike trains. Spikes were not what made it work: its non-spiking twin, the same filters with a smooth output and no reset, reached 0.915, level with it (difference +0.003 (95 % t interval −0.001 to +0.007), not settled). The simple rival won: logistic regression on a hand-made table of how often each pair of channels fired within 3 ms of each other reached 0.936, ahead of the spiking network by +0.024 (95 % t interval +0.020 to +0.028), settled, and close to a detector that is told which channels belong to each class (0.939, a limit). A multilayer perceptron on time bins reached 0.710. And the trained spiking network did not survive a change of step: run at half the step, it fell to 0.758 on average.
 
@@ -8,9 +8,13 @@ The page uses one picture, the vault with keys that must turn together [every nu
 
 1. Two cells and a synapse
 
-Hodgkin-Huxley & Leaky Integrate-and-Fire Models built one cell driven by an injected current: a leak, a capacitor, a threshold θ and a reset. A network needs a cell driven by other cells' spikes.
+Hodgkin-Huxley & Leaky Integrate-and-Fire Models built one cell driven by an injected current: a leak, a capacitor, a threshold θ and a reset. A network needs a cell driven by other cells' spikes. In tissue, one cell reaches another like this.
 
-Follow the drawing from the left. Cell 1 fires; its spike travels along the axon and, after a delay, reaches a synapse on cell 2. The synapse adds its weight w
+Schematic, not to scale: a real bouton is about 1 µm across and the cleft about 20 nm, so the zoom is several thousand times the cells’ scale, and the axon is drawn far shorter than most are. The model of the next drawing keeps three things from this: a delay on the axon, a weight at the synapse and a current into cell 2.
+
+Start at cell 1, upper left. Its spike starts at the axon hillock, where the axon leaves the cell body: that is where the voltage passing θ means something. The spike runs along the axon to the right, which takes time, and reaches the axon's end on a dendrite of cell 2, a pyramidal cell. The dashed circle is that contact, and the zoom below it shows what an electron micrograph would: cell 1's bouton above, full of vesicles of transmitter, one of them releasing; the narrow cleft; and below it the head of a spine on cell 2's dendrite, its membrane lined with receptors. Transmitter opens the receptors, and a current flows into cell 2. How much current one spike produces depends on the synapse (how much transmitter, how many receptors): that is what the model's weight stands for. Neurons, Synapses & Neural Signaling covers the synapse itself. The model keeps three things from the drawing: a delay on the axon, a weight at the synapse, and a current into cell 2.
+
+The model's drawing reads the same way from the left. Cell 1 fires; its spike travels along the axon and, after a delay, reaches a synapse on cell 2. The synapse adds its weight w
 j
 	​
 
@@ -189,7 +193,13 @@ syn
 
  = 20 ms the window is so wide that it still fires at a spread of 20 ms, and fires twice at spreads up to 6 ms [ours, demos.py]. The time constants set the coincidence window. A cell like this is a coincidence detector.
 
-A delay turns a coincidence detector into a detector of one particular lag. In the drawing, which is a model idea of ours with no species or numbers attached, two input lines enter a row of cells from opposite ends. Cell 1 sits near the entry of input 1 and far along input 2, so input 1 reaches it early and input 2 late; it fires when input 2 arrives first by just that difference. Each cell along the row prefers another lag, and which cell fires reads out the lag. Neurons, Synapses & Neural Signaling covers the synapse itself, and Spike Trains, Local Field Potentials & Neural Population Activity what spike timing looks like as data.
+A delay turns a coincidence detector into a detector of one particular lag. The barn owl uses this to hear where a sound comes from, in a circuit that Carr and Konishi traced in its brainstem [source: Carr & Konishi 1990].
+
+Schematic, not to scale, after the circuit Carr and Konishi (1990) described in the barn owl: the real nucleus holds many more cells and axons than the five cells and two axons a side drawn here, and the axons are drawn straight. The numbers are theirs [source: Carr & Konishi 1990]. The owl’s face is drawn from the front, so its right ear is on your left.
+
+Start at the owl's head. A sound from the owl's right (your left, since the face looks at you) reaches the right ear first; the difference in arrival time between the two ears is the cue. Follow the zoom to nucleus laminaris of the left side, cut across. Axons carrying spikes from the left ear enter at its dorsal face and run down through it; axons from the right ear enter at the ventral face and run up. Each axon gives a branch to every cell it passes, so the time at which a cell hears each ear depends on its depth. A cell near the dorsal face hears the left ear early and the right ear late; for a sound from the right, the right ear's head start is used up on the long way up, and both ears' spikes reach that cell together: it fires. In the owl, Carr and Konishi measured the same range of conduction time, 160 µs, over the 700 µm depth of the nucleus at every frequency they tested (4 to 7.5 kHz), matching the range of time differences the owl meets; they estimated the axons' conduction velocity at 3 to 5 m/s; laminaris cells responded most when the interaural delay cancelled the difference in arrival times, with about double the response to one ear alone, and well below it at unfavourable differences [source: Carr & Konishi 1990, abstract]. They concluded that the axons act as delay lines and the cells as coincidence detectors.
+
+The drawing above keeps only the idea [ours]: two input lines enter a row of cells from opposite ends. Cell 1 sits near the entry of input 1 and far along input 2, so input 1 reaches it early and input 2 late; it fires when input 2 arrives first by just that difference. Each cell along the row prefers another lag, and which cell fires reads out the lag, as depth does in the owl. Spike Trains, Local Field Potentials & Neural Population Activity what spike timing looks like as data.
 
 3. Inputs as events
 
@@ -330,7 +340,7 @@ c
 out
 	​
 
-, a time constant of 20 ms [choice] and no threshold. These lines are the discrete form that the overview by Neftci, Mostafa and Zenke writes as its equations 4 and 5, there with the reset subtracting the threshold [source: Neftci and colleagues 2019, arXiv preprint]; we reset to rest, as Zenke's tutorial does.
+, a time constant of 20 ms [choice] and no threshold. These lines are the discrete form that the overview by Neftci, Mostafa and Zenke writes as its equations 4 and 5, there with the reset subtracting the threshold [source: Neftci et al. 2019, arXiv preprint]; we reset to rest, as Zenke's tutorial does.
 
 Unrolled over steps, the network is a recurrent network. In each column, I
 syn
@@ -348,7 +358,7 @@ out
 
 5. Two ways to learn, and why the gradient dies
 
-There are two families of answers to "how should the weights change". Neftci and colleagues group the approaches into four: biologically inspired local learning rules, translating conventionally trained rate networks, smoothing the network, and a surrogate gradient [source: Neftci and colleagues 2019, section on the challenges].
+There are two families of answers to "how should the weights change". Neftci and colleagues group the approaches into four: biologically inspired local learning rules, translating conventionally trained rate networks, smoothing the network, and a surrogate gradient [source: Neftci et al. 2019, section on the challenges].
 
 On the left, a local rule such as spike-timing-dependent plasticity: the synapse changes from what reaches it, the time of the presynaptic spike and the time of the postsynaptic spike. Hebbian Learning & Synaptic Plasticity teaches those rules. Nothing about the label reaches the synapse, so a local rule alone is not told which class a trial was. On the right, a supervised objective: an error is computed at the readout from the label and carried back through W
 out
@@ -360,7 +370,7 @@ in
 
 . That is backpropagation, and it needs the derivative of every operation on the way, including the spike.
 
-The spike is a step function of V − θ. Its derivative is zero everywhere except at θ, where it does not exist [source: Neftci and colleagues 2019]. V lands exactly on θ with probability zero, so every path from the loss to W
+The spike is a step function of V − θ. Its derivative is zero everywhere except at θ, where it does not exist [source: Neftci et al. 2019]. V lands exactly on θ with probability zero, so every path from the loss to W
 in
 	​
 
@@ -400,7 +410,7 @@ with the steepness k
 ψ
 	​
 
- in mV⁻¹. Other shapes have been used (piecewise linear, exponential), and Neftci and colleagues note that the method's success seems not to depend on the details of the shape [source: Neftci and colleagues 2019, Fig. 3 and text]. A later study found training robust to the shape and sensitive to the scale of the surrogate [source: Zenke and Vogels 2021, abstract].
+ in mV⁻¹. Other shapes have been used (piecewise linear, exponential), and Neftci and colleagues note that the method's success seems not to depend on the details of the shape [source: Neftci et al. 2019, Fig. 3 and text]. A later study found training robust to the shape and sensitive to the scale of the surrogate [source: Zenke and Vogels 2021, abstract].
 
 The backward pass, drawn on the same graph. Errors flow from the loss to V
 out
@@ -422,7 +432,7 @@ in
 i
 	​
 
-[t]) is treated as a number, not as a function of V. This is a choice called a detached reset; Zenke's tutorial code marks it with the comment “We do not want to backprop through the reset” [source: SpyTorch tutorial 1], and Zenke and Vogels report that with some surrogates, letting gradients through the reset hurt learning, more so in deeper networks [source: their Fig. 5]. Written out for this network, step by step backwards in time [ours, derivation; checked against PyTorch below]:
+[t]) is treated as a number, not as a function of V. This is a choice called a detached reset; Zenke's tutorial code marks it with the comment “We do not want to backprop through the reset” [source: SpyTorch tutorial 1], and Zenke and Vogels report that with some surrogates, letting gradients through the reset hurt learning, more so in deeper networks [source: Zenke and Vogels 2021, Fig. 5]. Written out for this network, step by step backwards in time [ours, derivation; checked against PyTorch below]:
 
 ∂V
 i
@@ -595,7 +605,7 @@ There is a way to get a trained spiking network without training one.
 reset by subtraction
 reset to rest
 
-Train an ordinary network of ReLU units (left), then replace each unit by a non-leaky integrate-and-fire unit (right) that adds its input a in every step and spikes when its voltage reaches 1. If the reset subtracts the threshold, the overshoot is kept and the unit's rate approaches a; if it resets to rest, the overshoot is lost and the rate falls short. Rueckauer and colleagues, who used non-leaky units, write that with reset by subtraction “the excess charge” is not discarded, and that reset to zero results in “a reduced firing rate” [source: Rueckauer and colleagues 2017, section 2.1.1].
+Train an ordinary network of ReLU units (left), then replace each unit by a non-leaky integrate-and-fire unit (right) that adds its input a in every step and spikes when its voltage reaches 1. If the reset subtracts the threshold, the overshoot is kept and the unit's rate approaches a; if it resets to rest, the overshoot is lost and the rate falls short. Rueckauer and colleagues, who used non-leaky units, write that with reset by subtraction “the excess charge” is not discarded, and that reset to zero results in “a reduced firing rate” [source: Rueckauer et al. 2017, section 2.1.1].
 
 reset by subtraction
 reset to rest
@@ -608,7 +618,7 @@ Steps N
 
 ReLU gives 0.40. Reset by subtraction: 40 spikes in 100 steps, rate 0.400. Reset to rest: 33 spikes, rate 0.330. (Exact: the voltage is kept in whole hundredths.)
 
-In exact arithmetic, an input of 0.73 per step gives 0.730 after 1000 steps with subtraction and 0.500 with reset to rest [ours, demos.py with fractions; in ordinary floating point the subtracting unit gives 0.729, because adding 0.73 a thousand times does not land exactly on 730]. The lab keeps the voltage in whole hundredths, so its numbers are exact. Two costs follow. A rate needs many steps to read: the same paper ran a converted VGG-16 for 400 steps per image [source]. And on this page's task conversion cannot help at all: a converted network passes rates, and the rates are equal by construction.
+In exact arithmetic, an input of 0.73 per step gives 0.730 after 1000 steps with subtraction and 0.500 with reset to rest [ours, demos.py with fractions; in ordinary floating point the subtracting unit gives 0.729, because adding 0.73 a thousand times does not land exactly on 730]. The lab keeps the voltage in whole hundredths, so its numbers are exact. Two costs follow. A rate needs many steps to read: the same paper ran a converted VGG-16 for 400 steps per image [source: Rueckauer et al. 2017]. And on this page's task conversion cannot help at all: a converted network passes rates, and the rates are equal by construction.
 
 8. The experiment
 
@@ -701,7 +711,11 @@ In a right trial the readout of the true class jumps a few milliseconds after th
 
 11. Costs: operations, latency, hardware
 
-Two ways to update a layer. Clocked: every step, every cell and every weight. Event-driven: only when a spike arrives, one addition per target. Counted with the event rule (README), the trained spiking network does 1024 additions per trial for the 32 input spikes into 32 cells and about 40 for hidden spikes into the readout; the twin does the same 1024 for its inputs, which are spikes too, but 6400 multiply-adds for its readout, because its hidden outputs are numbers in every step [ours, counts]. The coincidence table does 480 comparisons and 120 multiply-adds. These are counts, not energy. Rueckauer and colleagues write that in a 28 nm process an addition costs about 14 times less than a multiply-accumulate, in simulation, and, citing Horowitz, that moving data costs about two orders of magnitude more than computing [source: Rueckauer and colleagues 2017, section 2.3]. An analytical study comparing rate-coded spiking networks with quantised networks found that with 5 to 10 time steps the spiking network needs “an average spike rate … below 6.4%” to be more efficient [source: Yan, Bai and Wong 2024, abstract; their model, not a measurement]. Whether a spiking network saves energy is a question about memory, time steps and hardware, which Neuromorphic Computing takes up; Lava, a framework for event-based processes on Intel's Loihi chips and on ordinary processors, describes every process as having “its own private memory” [source: Lava documentation, architecture overview]. On latency: the readout separates soon after the volley (lab above), and the decision could be read then; we did not measure decision times.
+Two ways to update a layer. Clocked: every step, every cell and every weight. Event-driven: only when a spike arrives, one addition per target. Counted with the event rule (README), the trained spiking network does 1024 additions per trial for the 32 input spikes into 32 cells and about 40 for hidden spikes into the readout; the twin does the same 1024 for its inputs, which are spikes too, but 6400 multiply-adds for its readout, because its hidden outputs are numbers in every step [ours, counts]. The coincidence table does 480 comparisons and 120 multiply-adds. These are counts, not energy. Rueckauer and colleagues write that in a 28 nm process an addition costs about 14 times less than a multiply-accumulate, in simulation, and, citing Horowitz, that moving data costs about two orders of magnitude more than computing [source: Rueckauer et al. 2017, section 2.3]. An analytical study comparing rate-coded spiking networks with quantised networks found that with 5 to 10 time steps the spiking network needs “an average spike rate … below 6.4%” to be more efficient [source: Yan, Bai and Wong 2024, abstract; their model, not a measurement]. Whether a spiking network saves energy is a question about memory, time steps and hardware, which Neuromorphic Computing takes up. The drawing shows the kind of chip that question is about.
+
+Schematic, not the layout of any particular chip; the number of cores and the sizes are ours. The point it shows: each core keeps its weights and states beside its own arithmetic, so a spike travels as one small message, and the core then reads one row of weights.
+
+On the left a chip with its lid cut away: the silicon die is a grid of cores. On the right one core enlarged. Its own memory holds a row of weights for each cell that sends it spikes, and beside it the states of its cells. An event arrives (“cell 3 fired”); the core reads that one row, the highlighted one, and adds each weight to its cells' currents: the event rule of the counts above, one addition per target. Between cores only such small events travel, and the weights stay where they are used, which is the point of the design given what moving data costs. Lava, a framework for event-based processes on Intel's Loihi chips and on ordinary processors, describes every process as having “its own private memory” [source: Lava documentation, architecture overview]. The drawing is a schematic of that idea, not of any particular chip. On latency: the readout separates soon after the volley (lab above), and the decision could be read then; we did not measure decision times.
 
 12. What the engineer does differently
 
@@ -871,15 +885,16 @@ Zenke's SpyTorch tutorials: a small spiking network trained with a surrogate gra
 Gerstner and colleagues, Neuronal Dynamics, section 7.6: the problem of neural coding, rates against timing.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026 unless another date is given.
 
+Carr and Konishi (1990), A circuit for detection of interaural time differences in the brain stem of the barn owl, Journal of Neuroscience 10:3227–3246. Abstract read 29 December 2026 on PubMed Central (PMC6570189): the two sides' axons entering nucleus laminaris dorsally and ventrally, 160 µs over 700 µm at 4 to 7.5 kHz, 3 to 5 m/s, the response at a favourable time difference about double that to one ear. The scanned body was not read.
 Neftci, Mostafa and Zenke (2019), arXiv 1901.09948: equations 1 to 5 (the integrate-and-fire cell with exponential synapses, its discrete form), the step's derivative, the four families of approaches, Fig. 3 (surrogate shapes).
 Zenke and Ganguli (2018), SuperSpike: supervised learning in multilayer spiking neural networks, arXiv preprint of the article in Neural Computation 30: the fast-sigmoid surrogate, methods.
 Zenke and Vogels (2021), The remarkable robustness of surrogate gradient learning for instilling complex function in spiking neural networks, bioRxiv preprint of the article in Neural Computation 33: shape against scale, detached resets (read in part).
 Zenke, SpyTorch tutorial 1: the detached reset and its comment.
 Rueckauer and colleagues (2017), Conversion of continuous-valued deep networks to efficient event-driven networks for image classification, Frontiers in Neuroscience 11:682: the two resets, time steps, operation counts (prose read; equations were images).
 Yan, Bai and Wong (2024), Reconsidering the energy efficiency of spiking neural networks, arXiv: abstract only.
-Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, online section 7.6.
+Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, online section 7.6: the candidate codes beyond a rate.
 snnTorch documentation, Leaky: defaults (not run here).
 Lava documentation, architecture overview.
 Readiness and next study

@@ -1,9 +1,11 @@
-Schematic of nervous tissue, not to scale. A neuron sends its axon to the right beside two other axons; an oligodendrocyte below them wraps a stretch of each in myelin, leaving bare nodes between stretches; it sets the speed, in metres per second. An astrocyte below them sends its end-foot down to a capillary, where it sits on the vessel wall; a pericyte lies on the wall. Blood flowing in the capillary carries heat away, which sets the power in watts per kilogram; the wall with the end-feet sets the share of a substance that gets through. Microglia gather beside an electrode shank pushed into the tissue, which sets the count of cells still heard. An inset shows a nerve of the arm or leg, where one Schwann cell wraps each stretch of axon.
+Schematic of nervous tissue, not to scale. A neuron, its soma with branching dendrites at the left, sends its axon to the right between two other axons; each axon is wrapped in stretches of myelin with bare nodes between them. An oligodendrocyte below the axons sends a thin process to a stretch of each of the three; it sets the speed, in metres per second. A star-shaped astrocyte below them sends one process down to a capillary, where it ends in a flat end-foot on the vessel wall; a pericyte lies on the wall's far side. Blood flowing in the capillary carries heat away, which sets the power in watts per kilogram; the wall with the end-feet sets the share of a substance that gets through. A microglial cell reaches out towards a silicon electrode shank pushed into the tissue, beside a resting one; they set the count of cells still heard. An inset shows a nerve of the arm or leg, where one Schwann cell, its nucleus bulging the sheath, wraps each stretch of axon.
 neuron
 myelin
 node
-oligodendrocyte
-→ speed (m/s)
+oligo-
+dendrocyte
+→ speed
+(m/s)
 astrocyte
 end-foot
 → share (%)
@@ -18,8 +20,9 @@ a nerve of the arm or leg
 node
 one Schwann cell per stretch
 
-Schematic of a myelinated axon. Schwann cells each wrap one internode; the middle one is cut away to show the turns of membrane. The signal is rebuilt at node n, spreads passively under the sheath to node n plus 1, and is rebuilt there. The distance between the nodes is the spacing L, 302.7 to 479 micrometres in the table, and the time per hop is L divided by v. Below, the fibre in cross-section: axon diameter D a inside the sheath, fibre diameter D outside it, sheath ratio D a divided by D drawn at the fibre model's 0.62. Internode length is not to scale against diameter.
+Schematic of a myelinated axon from the side. Schwann cells each wrap one internode, the middle one with its nucleus bulging the sheath; at its left end the sheath is cut away to show the turns of membrane, which end in loops on the axon beside the node. The signal is rebuilt at node n, spreads passively under the sheath to node n plus 1, and is rebuilt there. The distance between the nodes is the spacing L, 302.7 to 479 micrometres in the table, and the time per hop is L divided by v. Below, the fibre cut across: the axon, diameter D a, inside the myelin, which is wound round it as a spiral, and the Schwann cell's thin outer layer with its nucleus; D is the fibre's outer diameter, and the sheath ratio D a divided by D is drawn at the fibre model's 0.62. Internode length is not to scale against diameter.
 passive spread
+cut away
 rebuilt
 node n
 rebuilt
@@ -32,6 +35,7 @@ sheath ratio
 Dₐ ÷ D = 0.62
 fibre model
 review: 0.6 to 0.7
+Schwann nucleus
 cut across
 
 Time per hop, spacing divided by speed, for three kinds of mouse nerve. mutant (ΔPDZ-Prx), 3 weeks: 328.7 µm, 8.5 m/s: 38.7 µs; periaxin-null, 3 weeks: 302.7 µm, 12.6 m/s: 24.0 µs; mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s: 11.5 µs.
@@ -47,6 +51,24 @@ mutant (ΔPDZ-Prx), 16 weeks: 479 µm, 41.6 m/s
 30
 40
 time per hop (µs)
+
+Schematic, not to scale. Top: an axon with no sheath; the event is rebuilt at every point of its membrane and creeps along it, and its speed grows only as the square root of the axon's diameter. Middle: a wrapped fibre with axon diameter D a and spacing L between nodes; the event hops from node to node, each hop taking the same time t, four hops along the drawing. Bottom: the same fibre made twice as large in every length, axon 2 D a and spacing 2 L; each hop still takes t, so two hops cover the same distance in half the time: twice the speed.
+no sheath: the event creeps
+speed grows as √Dₐ
+wrapped: each hop takes t
+t
+t
+t
+t
+L
+Dₐ
+the same fibre, × 2 in every length
+t
+t
+2L
+2Dₐ
+each hop still takes t:
+twice the distance, twice the speed
 
 Schematic of our fibre model. A row of nodes along an axon, each node a switch that opens when the voltage reaches it, joined by wrapped stretches each cut into four compartments, eight in a check. A capacitor at a node stands for its load: the bare node, or its capacitance multiplied by 10 or by 40. The event travels from node to node. The spacing L between nodes is 329 micrometres against 479 to 1,000 micrometres; the axon is 2.6 micrometres thick with a sheath ratio of 0.62.
 switch
@@ -120,7 +142,7 @@ blood only
 10⁵
 computed rise (K), logarithmic
 
-Schematic, not to scale. Top: a brain capillary cut across. Blood in the middle; a ring of endothelial cells joined by tight junctions; the basement membrane around them, with a pericyte inside it; astrocyte end-feet outside it, covering almost all of it. Middle: the wall of a brain capillary from the side, blood on the left and brain on the right. A small fat-soluble molecule passes through the cells; a molecule going between the cells is blocked at the tight junction; glucose crosses through a carrier protein. Bottom: a capillary elsewhere in the body, where a molecule passes through a gap between the cells.
+Schematic, not to scale. Top: a brain capillary cut across. Blood in the middle, with a red blood cell; a wall of two endothelial cells, each bulging inwards over its nucleus, overlapping at two tight junctions; the basement membrane around them, split to enclose a pericyte; astrocyte end-feet outside it, tiling almost all of it, each with the stump of its process. Middle: the wall of a brain capillary from the side, blood on the left and brain on the right. A small fat-soluble molecule passes through the cells; a molecule going between the cells is blocked at the tight junction; glucose crosses through a carrier protein. Bottom: a capillary elsewhere in the body, where a molecule passes through a gap between the cells.
 blood
 end-foot
 basement membrane
@@ -174,7 +196,7 @@ small fat-soluble (high end), 10⁻⁴ cm/s
 100
 share taken up in one pass (%), logarithmic
 
-Schematic, not to scale: the broad face of a shank 100 micrometres wide and 8 millimetres long, 0.8 square millimetres, with short vessels lying in every direction around it. Vessels that cross the face are marked. 500 millimetres of vessel in each cubic millimetre cross a flat surface 250 times per square millimetre, so about 200 cross the broad face; counting the whole surface of 2.41 square millimetres the other way gives about 301.
+Schematic, not to scale: the broad face of a silicon shank 100 micrometres wide and 8 millimetres long, 0.8 square millimetres, its recording sites near the tip, lying among winding capillaries that run in every direction. Vessels that cross the face are marked. 500 millimetres of vessel in each cubic millimetre cross a flat surface 250 times per square millimetre, so about 200 cross the broad face; counting the whole surface of 2.41 square millimetres the other way gives about 301.
 broad face: 100 µm × 8 mm = 0.8 mm²
 500 mm of vessel per mm³:
 250 crossings per mm² of plane
@@ -191,7 +213,7 @@ taken up in one pass
 100
 share taken up in one pass (%), logarithmic
 
-Schematic, not to scale, from the review's order of events around an implanted electrode, seen from above. At once, microglia near the probe become activated. After about 12 hours they begin to migrate towards it. At two weeks a shell of astrocytes occupies the space 50 to 150 micrometres from the electrode, and fewer neuron cell bodies lie within 50 micrometres. At six and twelve weeks the layers are more compact. Beside it, one study's units per session: 72 at 1 month, 39 at 3 months, 11 at 6 months.
+Schematic, not to scale, from the review's order of events around an implanted wire electrode, seen from above with the wire cut across. At once, microglia near the electrode become activated: their branches thicken and shorten. After about 12 hours they begin to migrate towards it and round up. At two weeks a shell of reactive astrocytes occupies the space 50 to 150 micrometres from the electrode, with microglia against the wire, and fewer neuron cell bodies lie within 50 micrometres. At six and twelve weeks the layers are more compact. Beside it, one study's units per session: 72 at 1 month, 39 at 3 months, 11 at 6 months.
 at once
 microglia active
 about 12 hours

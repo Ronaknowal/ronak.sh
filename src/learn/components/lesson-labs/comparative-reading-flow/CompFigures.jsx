@@ -1,4 +1,15 @@
-import { Canvas, Figure, Key, L, Mark, R, T, Tc, ink } from './CompShared.jsx';
+import { Canvas, Figure, Key, L, Mark, R, T, Tc, ink, Units } from './CompShared.jsx';
+import { Fly, Worm, ZebrafishLarva } from '../anatomy/ModelOrganisms.jsx';
+import { Rodent } from '../anatomy/Rodent.jsx';
+import { HumanFigure, Macaque } from '../anatomy/Primates.jsx';
+import { CultureDish } from '../anatomy/CultureDish.jsx';
+import { SpinalCordCross, cordPoint, rootPath } from '../anatomy/SpinalCordCross.jsx';
+import { NerveCuff, PeripheralNerve } from '../anatomy/NerveCuff.jsx';
+import { LowerLeg, legPoint } from '../anatomy/Leg.jsx';
+import { MuscleSpindle, spindlePoint } from '../anatomy/MuscleSpindle.jsx';
+import { NerveTerminal } from '../anatomy/Muscle.jsx';
+import { place, smooth } from '../anatomy/geom.js';
+import { line, tone } from '../anatomy/palette.js';
 import { delays, fan, fanX, settings } from '../../../data/comparative-results.js';
 
 /* Drawings of the lesson Comparative Neural Systems, Model Organisms and Translation.
@@ -8,41 +19,10 @@ import { delays, fan, fanX, settings } from '../../../data/comparative-results.j
 export const f2 = v => v.toFixed(2);
 const log = Math.log10;
 
-/* ------------------------------------------------------------ D1 the towing tank */
-export function TankFigure() {
-  return <Figure id="ncomp-tank">
-    <Canvas label="A long towing tank. A model hull at one twentieth of full size is pulled along the water by a carriage. Above it, drawn faintly at a smaller scale, the full-size boat. Three parts of the drag are labelled: the paint's grip on the water, the same per square metre at any size; the bow wave, which carries to the full boat by a scaling rule; and a model from another yard, which follows that yard's own rule." height={210} max={320}>
-      {E => {
-        const out = [], w = E - 8, x0 = 4, water = 124;
-        out.push(<T key="t1" x={x0} y={12} a="start" c={ink.muted}>the full boat (20 times longer)</T>);
-        const boat = [[x0 + 10, 32], [x0 + w * 0.78, 32], [x0 + w * 0.9, 20], [x0 + w * 0.92, 20], [x0 + w * 0.84, 46], [x0 + 18, 46]];
-        out.push(<L key="boat" plain close c={ink.person} fill={ink.person} o={0.12} sw={1.4} p={boat} />);
-        out.push(<L key="car" plain c={ink.line} sw={1.4} p={[[x0, 70], [x0 + w, 70]]} />);
-        out.push(<T key="t2" x={x0} y={64} a="start" c={ink.muted}>carriage rail</T>);
-        out.push(<L key="tow" plain c={ink.line} sw={1.2} p={[[x0 + w * 0.62, 70], [x0 + w * 0.62, 112]]} />);
-        const hx = x0 + w * 0.36, hw = w * 0.3;
-        out.push(<L key="hull" plain close c={ink.animal} fill={ink.animal} o={0.25} sw={1.6} p={[[hx, 112], [hx + hw * 0.82, 112], [hx + hw, 104], [hx + hw * 0.88, 128], [hx + 8, 128]]} />);
-        out.push(<T key="t3" x={x0 + w * 0.62 - 6} y={100} a="end" c={ink.animal}>model hull, 1:20</T>);
-        out.push(<L key="water" plain c={ink.axis} sw={1.4} p={[[x0, water], [hx + hw * 0.86, water], [hx + hw * 0.93, water - 6], [hx + hw, water], [x0 + w, water]]} />);
-        out.push(<L key="tank" plain c={ink.axis} sw={1.4} p={[[x0, water - 10], [x0, 140], [x0 + w, 140], [x0 + w, water - 10]]} />);
-        const rows = [
-          ['paint: the same per m² at any size', 0],
-          ['bow wave: carries by a scaling rule', 0],
-          ['another yard’s model: its own rule', 0],
-        ];
-        rows.forEach(([a], i) => {
-          out.push(<T key={`r${i}`} x={x0 + 2} y={156 + i * 19} a="start" c={ink.text}>{`· ${a}`}</T>);
-        });
-        return out;
-      }}
-    </Canvas>
-  </Figure>;
-}
-
 /* ------------------------------------------------------------ D2 seven nervous systems */
 export const ORGANISMS = [
   { name: 'worm, hermaphrodite', n: 302, text: '302' },
-  { name: 'fly, brain (2022 quote)', n: 1e5, text: 'about 100,000' },
+  { name: 'fly, adult brain', n: 139255, text: '139,255' },
   { name: 'zebrafish, adult', n: 1e7, text: 'about 10 million' },
   { name: 'mouse', n: 7e7, text: 'about 70 million' },
   { name: 'macaque', n: 6.4e9, text: '6.4 billion' },
@@ -148,8 +128,8 @@ export function ChainFigure() {
         out.push(<Mark key="pt" x={xp} y={y(p)} shape="circle" size={4} c={ink.person} />);
         out.push(<T key="ptl" x={xp} y={y(p) + 20} a="middle" c={ink.person}>true value</T>);
         // where each value is measured: a body or a dish
-        out.push(...icon('mouse', xm + 48, y(m), ink.animal, 'im'), ...icon('dish', xm + 46, y(md) + 1, ink.animal, 'id'));
-        out.push(...icon('dish', xp + 46, y(pd) + 1, ink.person, 'ipd'), ...icon('person', xp - 18, y(p) + 3, ink.person, 'ip'));
+        out.push(...icon('mouse', xm + 63, y(m) - 2, ink.animal, 'im', 2.2), ...icon('dish', xm + 50, y(md), ink.animal, 'id', 1.4));
+        out.push(...icon('dish', xp + 50, y(pd), ink.person, 'ipd', 1.4, { slice: 'cortex' }), ...icon('person', xp - 27, y(p) - 3, ink.person, 'ip', 1.5));
         return out;
       }}
     </Canvas>
@@ -205,25 +185,30 @@ const Shape = ({ p, c = ink.line, fill = ink.fill, o, sw = 1.3, dash }) => <L pl
 const Caption = ({ children }) => <figcaption className="ncomp-caption-note">{children}</figcaption>;
 const DEVICE = ink.violet;
 
-/** A small schematic icon centred on (x, y), about 18 units wide; `s` scales it. */
-export function icon(kind, x, y, c, key, s = 1) {
-  const P = (dx, dy) => [x + s * dx, y + s * dy], O = (dx, dy, rx, ry) => oval(x + s * dx, y + s * dy, s * rx, s * ry);
-  const shape = (p, k, o = 0.25) => <Shape key={`${key}${k}`} p={p} c={c} fill={c} o={o} sw={1.2} />;
-  const line = (p, k) => <L key={`${key}${k}`} plain c={c} sw={1.2} p={p} />;
-  if (kind === 'mouse') return [line([P(-7, 0), P(-10, -2), P(-13, -1)], 't'), shape(O(0, 0, 7, 4), 'b'), shape(O(7.5, -1, 3.5, 2.8), 'h'), shape(O(6, -4, 1.6, 1.6), 'e', 0.5)];
-  if (kind === 'person') return [shape(O(0, -7, 3, 3), 'h'), shape([P(-4, -3), P(4, -3), P(5, 8), P(-5, 8)], 'b')];
-  if (kind === 'dish') return [shape(O(0, 1.5, 9, 3.2), 'r', 0.12), line(O(0, 0, 9, 3.2), 'l'), shape(O(0, 0.5, 3.4, 1.3), 't', 0.7)];
-  if (kind === 'worm') return [<L key={`${key}w`} plain c={c} sw={2.2} p={Array.from({ length: 21 }, (_, i) => P(-9 + 0.9 * i, 2.5 * Math.sin(i / 3)))} />];
-  if (kind === 'fly') return [shape(O(-4, -3, 4, 2.2), 'w1', 0.15), shape(O(4, -3, 4, 2.2), 'w2', 0.15), shape(O(0, 1, 2.2, 5), 'b'), shape(O(0, -5, 1.8, 1.6), 'h', 0.5)];
-  if (kind === 'fish') return [shape([...O(0, 0, 8, 3)], 'b'), shape([P(7, 0), P(12, -3.5), P(12, 3.5)], 't'), shape(O(-5, -0.5, 0.9, 0.9), 'e', 0.9)];
-  if (kind === 'macaque') return [line([P(4, 4), P(10, 2), P(11, -3)], 't'), shape(O(0, 2, 5, 5), 'b'), shape(O(-3, -5, 3.2, 3), 'h'), line([P(-3, 6), P(-6, 9)], 'a'), line([P(2, 7), P(3, 10)], 'l')];
-  return [];
+/* Each organism's extent in its own frame (see the anatomy kit): [x0, y0, x1, y1]. */
+const EXTENT = {
+  worm: [-3, -8, 103, 8], fly: [-2, -18, 106, 31], fish: [-2, -12, 108, 12], mouse: [-1, -36, 180, 1],
+  macaque: [-5, -63, 45, 17], person: [-22, -100, 22, 0], dish: [-20, -12.4, 20, 7.2],
+};
+/** An organism (or a dish of tissue) drawn with the anatomy kit, fitted into a box about 18 s wide
+ *  and 14 s tall centred on (x, y), its outline in colour `c`.  Returns an array of elements. */
+export function icon(kind, x, y, c, key, s = 1, { slice } = {}) {
+  const e = EXTENT[kind];
+  if (!e) return [];
+  const k = Math.min(18 * s / (e[2] - e[0]), 14 * s / (e[3] - e[1]));
+  const at = { x: x - k * (e[0] + e[2]) / 2, y: y - k * (e[1] + e[3]) / 2, scale: k };
+  const el = {
+    worm: <Worm at={at} stroke={c} />, fly: <Fly at={at} stroke={c} />, fish: <ZebrafishLarva at={at} stroke={c} />,
+    mouse: <Rodent at={at} species="mouse" stroke={c} />, macaque: <Macaque at={at} stroke={c} />, person: <HumanFigure at={at} stroke={c} />,
+    dish: <CultureDish at={at} glass={c} slice={slice ?? 'mouse'} />,
+  }[kind];
+  return [<Units key={key}>{el}</Units>];
 }
 
 /** Section 1: what each model is for, with its count. */
 const MODELS = [
   ['worm', 'worm (C. elegans)', '302 or 385 · all wiring traced'],
-  ['fly', 'fly', '~100,000 · wiring of a reflex'],
+  ['fly', 'fly', '139,255 · wiring of a reflex'],
   ['fish', 'zebrafish, larva', '10 million · see-through larva'],
   ['mouse', 'mouse', '70 million · cell-type tools'],
   ['macaque', 'macaque', '6.4 billion · skilled arm use'],
@@ -231,19 +216,19 @@ const MODELS = [
 ];
 export function ModelsFigure() {
   return <Figure id="ncomp-models">
-    <Canvas max={236} height={MODELS.length * 36 + 4} label={`Six models, each drawn as a small icon with its count of neurons and what it is best for: ${MODELS.map(m => `${m[1]}, ${m[2].replace('·', ':')}`).join('; ')}.`}>
+    <Canvas max={236} height={MODELS.length * 40 + 4} label={`Six models, each drawn small, from the side, with its count of neurons and what it is best for: ${MODELS.map(m => `${m[1]}, ${m[2].replace('·', ':')}`).join('; ')}. The worm, the fly, the zebrafish larva, the mouse and a sitting macaque are drawn whole; human tissue is a slice of cortex in a dish.`}>
       {() => {
         const out = [];
         MODELS.forEach(([kind, name, text], i) => {
-          const y = 18 + 36 * i, c = kind === 'dish' ? ink.person : ink.animal;
-          out.push(...icon(kind, 20, y, c, `i${i}`, 1.2));
-          out.push(<T key={`n${i}`} x={46} y={y - 3} a="start" c={ink.text} b>{name}</T>);
-          out.push(<T key={`t${i}`} x={46} y={y + 10} a="start" c={ink.neutral}>{text}</T>);
+          const y = 20 + 40 * i, c = kind === 'dish' ? ink.person : ink.animal;
+          out.push(...icon(kind, 23, y, c, `i${i}`, 2.35, { slice: 'cortex' }));
+          out.push(<T key={`n${i}`} x={50} y={y - 3} a="start" c={ink.text} b>{name}</T>);
+          out.push(<T key={`t${i}`} x={50} y={y + 10} a="start" c={ink.neutral}>{text}</T>);
         });
         return out;
       }}
     </Canvas>
-    <Caption>Not to scale. Counts are of neurons in the adult [source, as above; for the zebrafish the adult count, though the larva is the one that is transparent; for human tissue the count of the whole brain the tissue comes from]. The second phrase is what the paragraph below asks of each.</Caption>
+    <Caption>Not to scale: a worm is about 1 mm long, a fly 2.5 mm, a larva 4 mm. Counts are of neurons in the adult [source: as in the paragraph above; for the zebrafish the adult count, though the larva is the one that is transparent; for human tissue the count of the whole brain the tissue comes from]. The second phrase is what the paragraph below asks of each.</Caption>
   </Figure>;
 }
 
@@ -252,62 +237,92 @@ export function ReflexLoopFigure() {
   const m = delays.parts['mouse-sized, 25 g'], b = delays.parts['70 kg'];
   const rows = [['1', 'sensing', 'sensing', '0'], ['2', 'conduction', 'nerve conduction', '0.30'], ['3', 'synapse', 'synaptic', '0'], ['4', 'junction', 'neuromuscular junction', '0'], ['5', 'muscle delay', 'electromechanical', '0.21'], ['6', 'force', 'force generation', '0.20']];
   return <Figure id="ncomp-reflex">
-    <Canvas max={236} height={300} label={`Schematic, not to scale. The stretch reflex of a calf muscle in six parts, in the paper's order: 1 sensing in the muscle spindle, 2 nerve conduction up the sensory fibre to the spinal cord and back down the motor axon, 3 the synapse in the spinal cord, 4 the junction between nerve and muscle, 5 the muscle's electromechanical delay, 6 force generation. Parts 1 to 3 the device replaces: ${f2(m.replaced)} milliseconds at 25 grams, ${f2(b.replaced)} at 70 kilograms. Parts 4 to 6 it still waits for: ${f2(m.inherited)} and ${f2(b.inherited)} milliseconds. ${rows.map(r => `${r[1]}: ${f2(m.parts[r[2]])} and ${f2(b.parts[r[2]])} milliseconds, ${r[3] === '0' ? 'the same at every size' : `growing as M to the power ${r[3]}`}`).join('; ')}.`}>
+    <Canvas max={236} height={350} label={`Schematic, not to scale. A lower leg seen from the side with its calf muscle, a muscle spindle in it, the nerve to the spinal cord, drawn cut across, and a device on the nerve near the muscle. The stretch reflex of the calf muscle in six parts, in the paper's order: 1 sensing in the muscle spindle, 2 nerve conduction up the sensory fibre to the spinal cord and back down the motor axon, 3 the synapse in the spinal cord, 4 the junction between nerve and muscle, 5 the muscle's electromechanical delay, 6 force generation. Parts 1 to 3 the device replaces: ${f2(m.replaced)} milliseconds at 25 grams, ${f2(b.replaced)} at 70 kilograms. Parts 4 to 6 it still waits for: ${f2(m.inherited)} and ${f2(b.inherited)} milliseconds. ${rows.map(r => `${r[1]}: ${f2(m.parts[r[2]])} and ${f2(b.parts[r[2]])} milliseconds, ${r[3] === '0' ? 'the same at every size' : `growing as M to the power ${r[3]}`}`).join('; ')}.`}>
       {() => {
         const out = [];
-        out.push(<Shape key="cord" p={box(6, 10, 24, 70)} c={ink.neutral} fill={ink.neutral} o={0.1} sw={1.3} />);
-        out.push(<T key="lcord" x={4} y={92} a="start" c={ink.muted}>spinal</T>, <T key="lcord2" x={4} y={104} a="start" c={ink.muted}>cord</T>);
-        out.push(<Shape key="mus" p={oval(170, 62, 46, 15)} c={ink.animal} fill={ink.animal} o={0.15} sw={1.4} />);
-        out.push(<T key="lmus" x={148} y={38} a="start">calf muscle</T>);
-        out.push(<Shape key="sp" p={[[135, 62], [140, 58], [145, 62], [140, 66]]} c={ink.text} fill={ink.text} o={0.6} sw={1} />);
-        out.push(<L key="aff" c={ink.neutral} sw={1.5} p={[[140, 57], [140, 18], [26, 18], [18, 40]]} />);
-        out.push(<L key="mot" c={ink.neutral} sw={1.5} p={[[22, 48], [44, 48], [50, 102], [148, 102], [156, 79]]} />);
-        out.push(<Shape key="syn" p={oval(19, 44, 2.6)} c={ink.text} fill={ink.text} o={0.8} sw={1} />);
-        out.push(<L key="jn" plain c={ink.text} sw={2.6} p={[[152, 78], [161, 78]]} />);
-        out.push(<L key="force" c={ink.text} sw={1.8} p={[[217, 62], [234, 62]]} />);
-        [['1 spindle', 119, 70, 'end'], ['2 sensory fibre', 90, 13], ['2 motor axon', 100, 97], ['3 synapse', 34, 40, 'start'], ['4 junction', 167, 94, 'start'], ['5', 192, 66], ['6', 226, 55]].forEach(([d, x, y, a = 'middle'], i) => out.push(<T key={`d${i}`} x={x} y={y} a={a} c={ink.text} b>{d}</T>));
-        out.push(<Shape key="dev" p={box(78, 108, 40, 12)} c={DEVICE} fill={DEVICE} o={0.25} sw={1.3} />);
-        out.push(<L key="dw" c={DEVICE} sw={1.4} p={[[118, 114], [128, 114], [128, 105]]} />);
-        out.push(<T key="ldev" x={74} y={118} a="end" c={DEVICE} b>device</T>);
+        // the spinal cord cut across, its right roots joining into the spinal nerve
+        const cord = { x: 34, y: 72, scale: 0.6 }, leg = { x: 178, y: 36, scale: 2.6 };
+        out.push(<Units key="cord"><SpinalCordCross at={cord} roots="right" nerve={18} motorNeurons={4} active={0} motorColour={ink.text} /></Units>);
+        out.push(<T key="lcord" x={4} y={106} a="start" c={ink.muted}>spinal cord</T>);
+        // the nerve from the cord to the back of the knee, then into the calf
+        const N = [cordPoint('nerveEnd', cord, { nerve: 18 }), [108, 52], [136, 30], [162, 14], [184, 7], [190, 14], [191, 24], legPoint('popliteal', leg)];
+        out.push(<Units key="leg"><LowerLeg at={leg} muscleColour={ink.neutral} /></Units>);
+        out.push(<Units key="nerve"><PeripheralNerve points={N} r={2.6} fascicles={2} vessel={false} /></Units>);
+        const offs = (pts, o) => pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(pts.length - 1, i + 1)], dx = c[0] - a[0], dy = c[1] - a[1], n = Math.hypot(dx, dy) || 1; return [q[0] + o * dy / n, q[1] - o * dx / n]; });
+        const sens = offs(N, 0.9), mot = offs(N, -0.9);
+        // the spindle in the calf muscle, and the junction on it
+        const sp = { x: 192.6, y: 76, scale: 0.42, rotate: -96 }, ia = spindlePoint('ia', sp), jn = [191.4, 48];
+        out.push(<Units key="sp"><MuscleSpindle at={sp} iaColour={ink.text} /></Units>);
+        const cordIn = rootPath('dorsal', cord, { nerve: 18 }), cordOut = rootPath('ventral', cord, { index: 0, nerve: 18 }), mn = cordPoint('motorNeuron', cord, { index: 0 });
+        const sensPath = [ia, [186.6, 58], [188, 42], ...sens.slice().reverse(), ...cordIn.slice(1), [mn[0] - 1.2, mn[1] - 2.2]];
+        const motPath = [...cordOut, ...mot.slice(1), [192.4, 40], [jn[0] + 0.6, jn[1] - 6]];
+        out.push(<Units key="fibres"><g>
+          <path d={smooth(sensPath)} fill="none" stroke={ink.text} {...line(1.1)} />
+          <path d={smooth(motPath)} fill="none" stroke={ink.neutral} strokeDasharray="3 1.6" {...line(1.1)} />
+          <g transform={`translate(${jn[0]} ${jn[1]}) scale(0.6)`}><NerveTerminal from={[1, -11]} bare={[1, -7]} surface={0} x0={-4} x1={5} boutons={4} stroke={ink.text} /></g>
+        </g></Units>);
+        // the device: a cuff on the motor nerve near the muscle, wired to a small implanted stimulator
+        out.push(<Units key="dev"><g>
+          <NerveCuff at={{ x: 160, y: 15.2, rotate: -28 }} r={2.6} length={11} contacts={2} lead={0.01} contactColour={DEVICE} silicone={DEVICE} />
+          <path d={smooth([[157.6, 11], [150, 6], [136, 8], [126, 12]])} fill="none" stroke={DEVICE} {...line(1)} />
+          <path d="M100 6h22a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-22a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4Z" fill={DEVICE} fillOpacity={0.22} stroke={DEVICE} {...line(1.1)} />
+          <path d="M113 20v2.4h8v-2.4" fill="none" stroke={DEVICE} {...line(0.9)} />
+        </g></Units>);
+        out.push(<T key="ldev" x={92} y={17} a="end" c={DEVICE} b>device</T>);
+        // force: the muscle pulls the heel up
+        out.push(<L key="force" c={ink.text} sw={1.8} p={[[212, 158], [212, 126]]} />);
+        // labels and their leaders
+        const lab = (key, text, x, y, to, a = 'start', bold = true) => {
+          if (to) out.push(<L key={`${key}l`} plain c={ink.axis} sw={1} p={[to[1], to[0]]} />);
+          out.push(<T key={key} x={x} y={y} a={a} c={bold ? ink.text : ink.muted} b={bold}>{text}</T>);
+        };
+        lab('d2a', '2 sensory fibre', 4, 40, [[108, 50.4], [98, 38]]);
+        lab('d2b', '2 motor axon', 86, 82, [[114, 49.4], [110, 72]]);
+        lab('d3', '3 synapse', 80, 100, [[mn[0] + 1.4, mn[1] + 1.6], [84, 91]]);
+        lab('d4', '4 junction', 92, 116, [[jn[0] - 2, jn[1] + 0.8], [156, 111]]);
+        lab('d1', '1 spindle', 92, 130, [[189.6, 80], [150, 126]]);
+        lab('lmus', 'calf muscle', 92, 144, [[194, 92], [162, 140]], 'start', false);
+        lab('d5', '5', 214, 70, null);
+        lab('d6', '6', 219, 146, null);
         // the six parts
-        const head = 142, col = [140, 186], rule = 192;
+        const head = 190, col = [140, 186], rule = 192;
         out.push(<T key="h0" x={2} y={head} a="start" c={ink.muted}>part</T>, <T key="h1" x={col[0]} y={head} a="end" c={ink.muted}>25 g</T>, <T key="h2" x={col[1]} y={head} a="end" c={ink.muted}>70 kg</T>, <T key="h3" x={rule} y={head} a="start" c={ink.muted}>power</T>);
         const row = (y, name, v1, v2, g, c, bold, k) => {
           out.push(<T key={`a${k}`} x={2} y={y} a="start" c={c} b={bold}>{name}</T>, <T key={`b${k}`} x={col[0]} y={y} a="end" c={c} b={bold}>{v1}</T>, <T key={`c${k}`} x={col[1]} y={y} a="end" c={c} b={bold}>{v2}</T>);
           if (g) out.push(<T key={`g${k}`} x={rule} y={y} a="start" c={ink.muted}>{g}</T>);
         };
-        row(158, 'device replaces', f2(m.replaced), f2(b.replaced), '', DEVICE, true, 'r');
-        rows.slice(0, 3).forEach((r, i) => row(172 + 14 * i, `${r[0]} ${r[1]}`, f2(m.parts[r[2]]), f2(b.parts[r[2]]), r[3], ink.neutral, false, `p${i}`));
-        row(222, 'still waits for', f2(m.inherited), f2(b.inherited), '', ink.text, true, 's');
-        rows.slice(3).forEach((r, i) => row(236 + 14 * i, `${r[0]} ${r[1]}`, f2(m.parts[r[2]]), f2(b.parts[r[2]]), r[3], ink.neutral, false, `q${i}`));
-        out.push(<L key="sum" plain c={ink.axis} sw={1} p={[[2, 284], [234, 284]]} />);
-        row(297, 'whole reflex (ms)', f2(m.total), f2(b.total), '', ink.text, true, 't');
+        row(206, 'device replaces', f2(m.replaced), f2(b.replaced), '', DEVICE, true, 'r');
+        rows.slice(0, 3).forEach((r, i) => row(220 + 14 * i, `${r[0]} ${r[1]}`, f2(m.parts[r[2]]), f2(b.parts[r[2]]), r[3], ink.neutral, false, `p${i}`));
+        row(270, 'still waits for', f2(m.inherited), f2(b.inherited), '', ink.text, true, 's');
+        rows.slice(3).forEach((r, i) => row(284 + 14 * i, `${r[0]} ${r[1]}`, f2(m.parts[r[2]]), f2(b.parts[r[2]]), r[3], ink.neutral, false, `q${i}`));
+        out.push(<L key="sum" plain c={ink.axis} sw={1} p={[[2, 332], [234, 332]]} />);
+        row(345, 'whole reflex (ms)', f2(m.total), f2(b.total), '', ink.text, true, 't');
         return out;
       }}
     </Canvas>
-    <Caption>{`Schematic, not to scale. The numbers 1 to 6 follow the signal in the paper’s order: from the spindle in the muscle up the sensory fibre (2), across the synapse in the spinal cord (3), down the motor axon (2 again) to the junction (4), and into the muscle (5) until it pulls (6). Times in ms by More and Donelan’s rules [source; ours: the arithmetic]; the last column is the exponent b of body mass M in each part’s rule, and 0 means the same at every size. The device (violet) senses the stumble and stimulates the motor nerve near the muscle, so it takes the place of parts 1 to 3 and still waits for 4 to 6.`}</Caption>
+    <Caption>Schematic, not to scale. The numbers 1 to 6 follow the signal in the paper’s order: from the spindle in the muscle up the sensory fibre (2), across the synapse in the spinal cord (3), down the motor axon (2 again) to the junction (4), and into the muscle (5) until it pulls (6). Times in ms by More and Donelan’s rules [source: <a href="#ref-more">More and Donelan 2018</a>; ours: the arithmetic]; the last column is the exponent b of body mass M in each part’s rule, and 0 means the same at every size. The device (violet) senses the stumble and stimulates the motor nerve near the muscle, through a cuff round the nerve wired to a small implanted stimulator, so it takes the place of parts 1 to 3 and still waits for 4 to 6. The sensory fibre is drawn solid and the motor axon dashed; both run in the same nerve. The spindle and the junction are drawn far larger than they are, and the cord's roots in the plane of the cut.</Caption>
   </Figure>;
 }
 
 /** Section 6: the four measurements, as bodies and dishes. */
 export function DishBodyFigure() {
   return <Figure id="ncomp-dish">
-    <Canvas max={236} height={180} label="Schematic. Left, the mouse: measured in its body, and in a slice of its brain in a dish; the difference is the preparation shift. Right, the person: tissue removed in surgery is measured in a dish; the person's own body is the value wanted. A dashed arrow between the two bodies is the person's own departure from the mouse.">
+    <Canvas max={236} height={184} label="Schematic. Left, the mouse, drawn from the side: measured in its body, and in a slice of its brain in a dish; the difference is the preparation shift. Right, the person, drawn standing: tissue removed in surgery, a block of cortex, is measured in a dish; the person's own body is the value wanted. A dashed arrow between the two bodies is the person's own departure from the mouse.">
       {() => {
         const out = [], xm = 56, xp = 178;
         out.push(<T key="hm" x={xm} y={12} c={ink.animal} b>mouse</T>, <T key="hp" x={xp} y={12} c={ink.person} b>person</T>);
-        out.push(...icon('mouse', xm, 36, ink.animal, 'mb', 1.6));
-        out.push(...icon('person', xp, 36, ink.person, 'pb', 1.6));
+        out.push(...icon('mouse', xm, 38, ink.animal, 'mb', 2.6));
+        out.push(...icon('person', xp, 34, ink.person, 'pb', 2.6));
         out.push(<T key="lmb" x={xm} y={64}>in the body</T>, <T key="lpb" x={xp} y={64}>in the body</T>);
         out.push(<L key="dep" c={ink.rule} sw={1.4} dash="4 3" p={[[xm + 26, 34], [xp - 16, 34]]} />);
         out.push(<T key="ldep" x={118} y={26} c={ink.rule}>own departure</T>);
         out.push(<L key="am" c={ink.animal} sw={1.5} p={[[xm, 70], [xm, 112]]} />, <L key="ap" c={ink.person} sw={1.5} p={[[xp, 70], [xp, 112]]} />);
         out.push(<T key="lam" x={xm + 6} y={88} a="start" c={ink.muted}>slice</T>, <T key="lap" x={xp + 6} y={88} a="start" c={ink.muted}>surgery</T>);
-        out.push(...icon('dish', xm, 124, ink.animal, 'md', 1.6));
-        out.push(...icon('dish', xp, 124, ink.person, 'pd', 1.6));
+        out.push(...icon('dish', xm, 124, ink.animal, 'md', 2.2));
+        out.push(...icon('dish', xp, 124, ink.person, 'pd', 2.2, { slice: 'cortex' }));
         out.push(<T key="lmd" x={xm} y={146}>in a dish</T>, <T key="lpd" x={xp} y={146}>in a dish</T>);
         out.push(<T key="ls1" x={xm} y={162} c={ink.rule}>shift: measured</T>, <T key="ls2" x={xp} y={162} c={ink.rule}>shift: assumed</T>);
-        out.push(<T key="ls3" x={xp} y={174} c={ink.muted}>the mouse’s</T>);
+        out.push(<T key="ls3" x={xp} y={177} c={ink.muted}>= the mouse’s</T>);
         return out;
       }}
     </Canvas>

@@ -105,14 +105,28 @@ if len(sys.argv) > 1:
         f"at least {math.floor(min(ht) * 100 + 1e-9) / 100:.2f}-fold between 50 and 1,131 µm",
         "Two of the lines written down beforehand did not pass as written",
         "Two planned outputs were not made",
-        "are not quoted as its results",
+        "no result of that paper is quoted from them",  # wording of the full pass (was "are not quoted as its results")
         "could account for a halving",
         "between {:.2f} and {:.2f}, highest at middle spacings".format(min(x["ratio"] for r in J("e4_margins_2.json")["rows"] for x in r["ratio"]), max(x["ratio"] for r in J("e4_margins_2.json")["rows"] for x in r["ratio"])),
         f"the steepest slope was the first interval, 25 to 50 µm",
+        # sources read on 29 December 2026 (full pass); each number recomputed or matched to the reading
+        "read by eye, it is about 455 µm at 3 weeks, and the normal speed about 21 m/s",
+        f"at most √(455 ÷ 329) = {math.sqrt(455 / 329):.2f} times as fast as the mutant",
+        f"about 21 against 8.5 m/s, about {21 / 8.5:.1f} times",
+        "from 1,150 to 575 µm lowered the speed from 40.44 to 31.91 m/s",
+        f"a factor of {40.44 / 31.91:.2f} against the ceiling’s {math.sqrt(2):.2f}",
+        "a broad maximum at internodes of 1,000 to 2,000 µm, 100 to 200 fibre diameters",
+        "failed before the internodes reached 10,000 µm",
+        "35.4 Ω·cm, NEURON's default",
+        "they must be scaled with a Q10 of 3",
+        "roughly 6 m/s per µm of fibre diameter",
+        "Arancibia-Cárcamo and colleagues 2017, Table 1 and Methods; model settings, not measurements",
     ]
     for w in want:
         check(w in text, f"page text holds “{w}”")
-    for bad in ("undefined", "NaN", "Infinity", "explains Wu", "explains the", "could explain", "3^((", "4.9-fold", "Four of the lines", "Three of the lines", "no number from it is printed", "a factor √2 apart"):
+    check(1316 / 455 > 2.5 and 455 < 4 * 329, "455 µm (read by eye) is far below the 4 × 329 = 1,316 µm that spacing alone would need")
+    check(1000 / 10 == 100 and 2000 / 10 == 200, "Brill: 1,000 to 2,000 µm at 10 µm is 100 to 200 fibre diameters")
+    for bad in ("undefined", "NaN", "Infinity", "explains Wu", "explains the", "could explain", "3^((", "4.9-fold", "Four of the lines", "Three of the lines", "no number from it is printed", "a factor √2 apart", "could not open", "is not read and not used"):
         check(bad not in text, f"page text free of “{bad}”")
 
 # 5 ------------------------------------------------------------------ repeats with the final program

@@ -1,6 +1,6 @@
 The page Spiking Neural Networks (SNNs) trained a network of 16 inputs, 32 leaky integrate-and-fire cells and two readout cells, in 32-bit floating point on a laptop, to tell apart two classes of spike patterns that differ only in which spikes arrive together. It left two promises: that the network's work is a sparse handful of additions, and that whether this saves energy “depends on hardware”. This page puts that network on a chip in a battery-powered sensor and asks three questions. Does it use less energy than an ordinary processor? Does it still answer correctly when its weights become 8-, 4- or 3-bit integers and its voltages become integers? Can it keep learning on the chip, where weights are few-bit and a learning rule sees only what reaches the synapse?
 
-No chip was run, and nothing on this page is a claim about a patient or a device's safety. Every number carries one of three marks: [source] read in a document, with its conditions; [choice] picked by us; [ours] our own simulation of a fixed-point network, or our arithmetic on published constants, said each time. The task is made up.
+No chip was run, and nothing on this page is a claim about a patient or a device's safety. Every number carries one of three marks: [source: …] read in a document, named at the claim and linked to its entry in the technical references, with its conditions; [choice] picked by us; [ours] our own simulation of a fixed-point network, or our arithmetic on published constants, said each time. The task is made up.
 
 In brief. A chip's energy is three bills, and spikes pay only one of them. On an ODIN-like core alone (ODIN's measured constants at 0.55 V and 24 °C), with the network priced at ODIN's 3-bit synapse width and 8.43 pJ per operation, run in real time on one 100 ms trial with its clock at 1.3 MHz, no input, output or host counted and the cells' per-step leak events not costed, the network's 1074 synaptic operations would cost 9.06 nJ against 2.73 µJ of leakage: the operations are 0.3 % of the bill [ours, arithmetic on ODIN's measured constants]. Sparsity saves the synaptic bill, but under our cost model, by its assumption that both make the same memory accesses, a conventional processor that skips zero inputs saves exactly as much. Rounding the trained weights to 8 bits cost nothing (chip 0.913 against 0.912 in floating point, ten worlds); below 5 bits how one rounds mattered more than the number of bits. The simple rival won at every width: the coincidence table of the spiking-network page, its weights rounded the same way, averaged 0.936 even at 2 bits, settled ahead of the best chip arm at every width from 8 bits down to 2. On the chip, rounding each learning update to the nearest weight step stalled at small step sizes while stochastic rounding learned; given each its own step size (and largest weight, as searched), the two were level. Learning off the chip and downloading the weights beat both, by about 1 point at 8 bits, settled.
 
@@ -8,25 +8,31 @@ The page uses one picture, the milkman's electric van [every number in it is a c
 
 1. What the brain does that a laptop does not
 
-“Neuromorphic” claims to borrow from the brain, so the borrowings come first. A brain runs on about 15 to 20 W (the figure and its sources are in Neural Cell Biology). Three things in how it computes differ from a laptop. Memory sits where it is used: a synapse stores its weight beside the cell that uses it. Cells talk in sparse, all-or-none events, the spikes of Neurons, Synapses & Neural Signaling. Learning uses what reaches each synapse: the rules of Hebbian Learning & Synaptic Plasticity. A review of the field names the first two as its “paradigm shifts”: processing and memory “tightly co-located”, and sparse event-driven processing in which “time represents itself” [source: Frenkel, Bol and Indiveri 2023]. The word itself was coined by Carver Mead for transistors run below threshold, whose currents mimic the dynamics of ion channels [source: the same review's account].
+“Neuromorphic” claims to borrow from the brain, so the borrowings come first. A brain runs on about 15 to 20 W (the figure and its sources are in Neural Cell Biology). Three things in how it computes differ from a laptop. Memory sits where it is used: a synapse stores its weight beside the cell that uses it. Cells talk in sparse, all-or-none events, the spikes of Neurons, Synapses & Neural Signaling. Learning uses what reaches each synapse: the rules of Hebbian Learning & Synaptic Plasticity. A review of the field names the first two as its “paradigm shifts”: processing and memory “tightly co-located”, and sparse event-driven processing in which “time represents itself” [source: Frenkel, Bol & Indiveri 2023]. The word itself was coined by Carver Mead for transistors run below threshold, whose currents mimic the dynamics of ion channels [source: Frenkel, Bol & Indiveri 2023, its account].
 
-The drawing sets the two machines side by side. In the conventional one, at the top, the processor and the memory are separate and joined by a bus; a clock drives every step; every weight has to cross the bus to be used. In the neuromorphic layout, below, each cell has its synapse memory under it, and spikes move between cells as events. One caution, said once: a neuromorphic chip copies these organising principles, not the biology. It is not a detailed simulation of a brain, and the cells on it are the simple integrate-and-fire cells of the spiking-network page.
+Schematic, not to scale: no real chip's layout is copied; the die is drawn large in its package, with sixteen cores.
+
+The drawing sets the two machines side by side as hardware. At the top, a conventional board: the processor chip on the left, two memory chips on the right that hold all the weights, and between them the copper traces of the bus; the small crystal beside the processor is its clock. To use one weight, the processor sends an address across the bus and the weight comes back across it, every weight, every step. Below, a neuromorphic chip with its lid cut away: the silicon die is tiled with sixteen cores, and the one enlarged beside it shows what each holds, its synapse memory, an array of memory cells, right beside the logic of its cells. Spikes cross the die from core to core as events (the amber arrows); no weight ever leaves the core that uses it. One caution, said once: a neuromorphic chip copies these organising principles, not the biology. It is not a detailed simulation of a brain, and the cells on it are the simple integrate-and-fire cells of the spiking-network page.
 
 2. Inside a neuromorphic core
 
-Every energy and precision question below is about one part of a real machine, so here is the machine. The drawing follows ODIN, a small digital chip whose designers published its circuit and its measurements: 256 cells, 64k synapses of 4 bits each (a 3-bit weight and one bit that switches learning on or off), in a 28 nm process [source: Frenkel and colleagues 2019].
+Every energy and precision question below is about one part of a real machine, so here is the machine. The drawing follows ODIN, a small digital chip whose designers published its circuit and its measurements: 256 cells, 64k synapses of 4 bits each (a 3-bit weight and one bit that switches learning on or off), in a 28 nm process [source: Frenkel et al. 2019]. First the chip itself, at three zoom levels: the package with its lid cut away, the die inside, which on ODIN is a single core, and the core’s parts. The largest block is the synapse memory, an array with one row per source cell: 65,536 synapses of 4 bits are 262,144 bits, 32 KiB [ours, arithmetic]. Beside it the cell state memory holds the 256 cells’ voltages, and the control block takes events in and sends events out. Memory, not arithmetic, fills the core.
+
+Schematic: the blocks' sizes and places are not ODIN's layout. ODIN takes 0.086 mm² of silicon in a 28 nm process, as its paper's title gives; the package is drawn many times larger than that.
+
+Now the same core as a flow, with the steps an event goes through.
 
 Read it from the top. An input event is just the address of the cell that spiked; nothing else travels (this is called address-event representation). The scheduler queues events. The synapse memory holds one row of weights for each source cell, and the arriving address selects a row. The update logic then works through the targets in that row: for each, it reads the target's state from the state memory beside it, adds the weight, compares the result with the threshold and writes the state back. A cell that crosses its threshold sends its own address out as an output event, to a router and other cores. The same circuit serves all 256 cells one after another, which is called time multiplexing.
 
-The stages of one event, traced: address 3 arrives; row 3 of the weights is read; each of the three targets has its state read, the weight added, the threshold checked and the state written; target 1 crossed and leaves as an event. Count the memory accesses at the bottom: one row read, three state reads, three state writes. A source that stays silent costs nothing here. The review states the trade of this design: time multiplexing shrinks the area by one to three orders of magnitude, and its penalty is in memory accesses to the shared state, while circuits built fully in parallel pay instead in leakage [source: Frenkel, Bol and Indiveri 2023].
+The stages of one event, traced: address 3 arrives; row 3 of the weights is read; each of the three targets has its state read, the weight added, the threshold checked and the state written; target 1 crossed and leaves as an event. Count the memory accesses at the bottom: one row read, three state reads, three state writes. A source that stays silent costs nothing here. The review states the trade of this design: time multiplexing shrinks the area by one to three orders of magnitude, and its penalty is in memory accesses to the shared state, while circuits built fully in parallel pay instead in leakage [source: Frenkel, Bol & Indiveri 2023].
 
-Events are not the whole story. The cells leak, and a digital chip applies the leak once per time step to every cell, whether or not anything arrived: in the drawing, the grey blocks at the end of each step. Between steps, the cores wait for each other at a barrier. Measurements of Intel's Loihi chip list “core barrier sync” among the sources of its power [source: Blouw and colleagues 2019]. So synaptic work follows the events, but cell updates follow the clock.
+Events are not the whole story. The cells leak, and a digital chip applies the leak once per time step to every cell, whether or not anything arrived: in the drawing, the grey blocks at the end of each step. Between steps, the cores wait for each other at a barrier. Measurements of Intel's Loihi chip list “core barrier sync” among the sources of its power [source: Blouw et al. 2019]. So synaptic work follows the events, but cell updates follow the clock.
 
-The other way to build a cell is analog, at the top of the drawing: a capacitor holds the voltage, a transistor lets the leak current out, a comparator fires at the threshold. Physics does the sum, in parallel and at very low energy per event. The price is that copies made on one chip differ slightly: in the drawing, eight copies with eight thresholds. We call this device spread; the review lists noise, “mismatch” and sensitivity to supply voltage and temperature as what analog designs must live with [source]. The digital cell below computes with integers, and every copy computes the same numbers. The rest of this page is about digital chips, because their numbers can be simulated exactly on a laptop.
+The other way to build a cell is analog, at the top of the drawing, which follows Carver Mead’s Axon-Hillock circuit as Indiveri and colleagues describe it [source: Indiveri et al. 2011]. Trace one spike through its labels. The input current flows onto the membrane node and charges Cmem, so the node’s voltage V rises steadily: physics does the sum. When V reaches the switching point of the two inverters in series, their output Vout jumps high; part of that jump is fed back to the node through the small capacitor Cfb, which pushes V up further and makes the switch clean (positive feedback). Vout also turns on the reset transistor, which empties Cmem; V falls, the inverters switch back, and the cycle starts again. The stronger the input current, the sooner V reaches the switching point: the time between spikes is inversely proportional to the input current, as Indiveri and colleagues state. The original circuit integrates without a leak; the leak transistor in the drawing stands for the leak added in other designs, for which they describe the follower-integrator of Mahowald and Douglas’s neuron, an amplifier wired to drive the capacitor so that the voltage decays like a first-order low-pass filter. All of this runs in parallel and at very low energy per event. The price is that copies made on one chip differ slightly: in the drawing, eight copies with eight switching points. We call this device spread; the review lists noise, “mismatch” and sensitivity to supply voltage and temperature as what analog designs must live with [source: Frenkel, Bol & Indiveri 2023]. The digital cell below computes with integers, and every copy computes the same numbers. The rest of this page is about digital chips, because their numbers can be simulated exactly on a laptop.
 
 3. Three bills: the energy of a chip
 
-Energy is power multiplied by time, and power is what a chip draws per second (Physical Units and Circuit Foundations). ODIN's designers measured how their chip's power splits into three parts, at 0.55 V and 24 °C [source: Frenkel and colleagues 2019, eq. 2]:
+Energy is power multiplied by time, and power is what a chip draws per second (Physical Units and Circuit Foundations). ODIN's designers measured how their chip's power splits into three parts, at 0.55 V and 24 °C [source: Frenkel et al. 2019, eq. 2]:
 
 P=P
 leak
@@ -49,7 +55,7 @@ SOP
 	​
 
 
-Here Pleak = 27.3 µW is leakage, drawn whenever the chip is powered; Pidle = 1.78 µW per MHz is the cost of running the clock with nothing to do, multiplied by the clock frequency fclk; and ESOP = 8.43 pJ is the energy of one synaptic operation (SOP: one weight added into one target, reading and writing the target's state included), multiplied by the rate rSOP of operations per second [source, Fig. 8b, checked on the page image]. One operation takes two clock cycles, so rSOP can be at most fclk/2.
+Here Pleak = 27.3 µW is leakage, drawn whenever the chip is powered; Pidle = 1.78 µW per MHz is the cost of running the clock with nothing to do, multiplied by the clock frequency fclk; and ESOP = 8.43 pJ is the energy of one synaptic operation (SOP: one weight added into one target, reading and writing the target's state included), multiplied by the rate rSOP of operations per second [source: Frenkel et al. 2019, Fig. 8b, checked on the page image]. One operation takes two clock cycles, so rSOP can be at most fclk/2.
 
 Dividing by the rate gives the energy per operation that the whole chip spends, its global energy per operation, against the incremental 8.43 pJ that each extra operation adds [the two definitions are the paper's]:
 
@@ -89,7 +95,7 @@ clk
 	​
 
 
-The second term is the static power shared out over the operations of one second: it is small only when the chip is busy. Check it on the paper's two measured points. At 75 MHz and 37.5 million operations per second the formula gives 476.9 µW and 12.72 pJ per operation; the paper measured 477 µW and 12.7 pJ. At 1.3 MHz and 650 thousand operations per second, the pace of all 256 cells firing ten times a second, it gives 35.09 µW and 53.99 pJ, of which leakage is 78 %; the paper measured 35 µW and 54 pJ [ours, arithmetic; source for the measured values].
+The second term is the static power shared out over the operations of one second: it is small only when the chip is busy. Check it on the paper's two measured points. At 75 MHz and 37.5 million operations per second the formula gives 476.9 µW and 12.72 pJ per operation; the paper measured 477 µW and 12.7 pJ. At 1.3 MHz and 650 thousand operations per second, the pace of all 256 cells firing ten times a second, it gives 35.09 µW and 53.99 pJ, of which leakage is 78 %; the paper measured 35 µW and 54 pJ [ours, arithmetic; measured values: Frenkel et al. 2019].
 
 the operation itself
 clock
@@ -120,7 +126,7 @@ The lesson of the three bills: a chip that is switched on and waiting pays more 
 
 The drawing shows one layer for one time step, three ways. Eight inputs, two of which spiked, each connected to six targets. A dense clocked pass reads and multiplies all 48 weights, because a zero input is multiplied like any other. A zero-skipping processor, still clocked, checks each input and reads only the 12 weights of the two that spiked. An event-driven core never sees the silent inputs: two events arrive and their 12 weights are read; for each target it also reads and writes the state, as in section 2. In all three, every target is updated once for the step.
 
-To price these we need a cost for each operation. We use one stated table, a model, not a measurement of any chip [source: figures for a 45 nm process from Horowitz, as quoted by Lemaire and colleagues 2022, who also used them for an analytical estimate of spiking networks]: a 32-bit integer addition 0.1 pJ, a multiplication 3.1 pJ, one access to an 8 kB on-chip memory 10 pJ (a 1 MB memory, 100 pJ). The ratios that matter are in the same source chain: an 8-bit fixed-point addition costs 3.3 times less than a 32-bit one, an 8-bit multiplication 15.5 times less [source: Sze and colleagues 2017, quoting Horowitz]. The memory access is a hundred times the addition. With eadd, emul, emac = eadd + emul and erd for the table's entries, kfan targets per input and a share rin of inputs spiking, the synaptic work of one step for 16 inputs is
+To price these we need a cost for each operation. We use one stated table, a model, not a measurement of any chip [source: figures for a 45 nm process from Horowitz, as quoted by Lemaire et al. 2022, who also used them for an analytical estimate of spiking networks]: a 32-bit integer addition 0.1 pJ, a multiplication 3.1 pJ, one access to an 8 kB on-chip memory 10 pJ (a 1 MB memory, 100 pJ). The ratios that matter are in the same source chain: an 8-bit fixed-point addition costs 3.3 times less than a 32-bit one, an 8-bit multiplication 15.5 times less [source: Sze et al. 2017, quoting Horowitz]. The memory access is a hundred times the addition. With eadd, emul, emac = eadd + emul and erd for the table's entries, kfan targets per input and a share rin of inputs spiking, the synaptic work of one step for 16 inputs is
 
 E
 dense
@@ -181,9 +187,9 @@ The spiking-network page's network, one whole trial under the same table: a dens
 
 5. Fixed-point weights
 
-The memory reads dominate, and memory scales with the number of bits stored [source: Sze and colleagues 2017], so chips store weights in few bits: ODIN in 3, Loihi in up to 8 with a shared exponent; Intel's Lava framework, which models Loihi, uses “full 8 bit precision” for weights by default [source: Lava documentation, Dense]. What does that do to a network trained in floating point?
+The memory reads dominate, and memory scales with the number of bits stored [source: Sze et al. 2017], so chips store weights in few bits: ODIN in 3, Loihi in up to 8 with a shared exponent; Intel's Lava framework, which models Loihi, uses “full 8 bit precision” for weights by default [source: Lava documentation, Dense]. What does that do to a network trained in floating point?
 
-With Bw bits a weight becomes an integer between −(2Bw−1 − 1) and 2Bw−1 − 1 times one weight step WLSB per layer, here the largest weight divided by 2Bw−1 − 1: 3 bits give the seven levels of the drawing. A weight of 1.7 steps rounded to the nearest level becomes 2; rounded toward zero it becomes 1. Rounded to the nearest, one weight's error is spread evenly over half a step on either side, with root-mean-square WLSB/√12: the same σq as a converter's step in Sampling, Aliasing and Quantization in Neural Recordings. Toward zero every weight shrinks, by up to a whole step. Loihi rounds a weight it cannot hold toward zero when it is first written, by bit shifts [source: Michaelis and colleagues 2022, describing the chip for their emulator].
+With Bw bits a weight becomes an integer between −(2Bw−1 − 1) and 2Bw−1 − 1 times one weight step WLSB per layer, here the largest weight divided by 2Bw−1 − 1: 3 bits give the seven levels of the drawing. A weight of 1.7 steps rounded to the nearest level becomes 2; rounded toward zero it becomes 1. Rounded to the nearest, one weight's error is spread evenly over half a step on either side, with root-mean-square WLSB/√12: the same σq as a converter's step in Sampling, Aliasing and Quantization in Neural Recordings. Toward zero every weight shrinks, by up to a whole step. Loihi rounds a weight it cannot hold toward zero when it is first written, by bit shifts [source: Michaelis et al. 2022, describing the chip for their emulator].
 
 The experiment. The ten networks are the spiking-network page's own final networks, one per world 3001 to 3010, retrained with the same program and settings: they reproduce its accuracies to four decimals in every world (line L0, passed), and so do its twin and its coincidence table. Every choice of this page (clip fractions, fine-tuning steps and rates, on-chip step sizes) was made on two other worlds, 3491 and 3492, and frozen before the final runs. Each network is rounded at 8, 6, 5, 4, 3 and 2 bits and tested on its world's 2000 test trials, in several ways: with the weights rounded but the voltages still in floating point (weights only), and on the chip model, where everything is an integer (section 6).
 
@@ -203,7 +209,7 @@ The runs show it. At 3 bits, the chip with its voltages at the weight's own step
 
 7. Training for the chip
 
-Below 4 bits even rounding to the nearest with fine state lost points, and the losses varied from network to network: at 3 bits the six-bit chip ranged from 0.615 to 0.914 across the ten worlds. Two repairs were tried, each with its settings chosen on the settings worlds. The first clips the scale: the weight step is set from a fraction of the largest weight, so that the many small weights get more levels and the few largest are cut off. The second is rounding-aware fine-tuning: starting from the trained network, train on, with the forward and backward passes using the rounded weights and the update applied to a full-precision copy. That is the straight-through estimator of Backpropagation & Automatic Differentiation, applied to rounding. The review points out what it needs: “a full-resolution copy of the weights”, which a chip that learns on its own does not have [source: Frenkel, Bol and Indiveri 2023].
+Below 4 bits even rounding to the nearest with fine state lost points, and the losses varied from network to network: at 3 bits the six-bit chip ranged from 0.615 to 0.914 across the ten worlds. Two repairs were tried, each with its settings chosen on the settings worlds. The first clips the scale: the weight step is set from a fraction of the largest weight, so that the many small weights get more levels and the few largest are cut off. The second is rounding-aware fine-tuning: starting from the trained network, train on, with the forward and backward passes using the rounded weights and the update applied to a full-precision copy. That is the straight-through estimator of Backpropagation & Automatic Differentiation, applied to rounding. The review points out what it needs: “a full-resolution copy of the weights”, which a chip that learns on its own does not have [source: Frenkel, Bol & Indiveri 2023].
 
 The clipped scale chose fractions of 0.45 at 4 bits and 0.35 at 3 and 2 bits (the end of the first list, so it was widened for every width before the final runs) and none above 4 bits. It averaged 0.884 at 4 bits, 0.864 at 3 and 0.793 at 2 bits, where every arm without clipping was at chance. Fine-tuning (1200 steps at rate 0.003 for 4 bits; 1200 at 0.001 for 3 bits, a rate at the end of its list, so possibly undersold) averaged 0.898 at 4 bits and 0.842 at 3, a settled gain over the untuned chip at 3 bits of +0.019 (95 % t interval +0.005 to +0.033) (L6, passed). At the settings stage the 1,200-step checkpoint won, so the chosen rate was run on to 2,400 steps; it did worse there, and 1,200 stayed. Fine-tuning at 2 bits was not run in the final runs, to stay within the processor budget: every settings-world score at 2 bits was at chance (0.4955).
 
@@ -233,11 +239,11 @@ The simple rival. The coincidence table is logistic regression (see Linear & Log
 
 8. Learning on the chip
 
-Fine-tuning lives on a laptop. A sensor that must re-learn after it is deployed, because a person or a sensor drifts, has to learn on the chip, with few-bit weights and a rule that uses only what reaches each synapse. Silicon practice is modest: the review notes that on-chip spike-timing rules have so far been applied only “to single-layer networks or to the output layer of a network with frozen hidden layers” [source]. On Loihi, few-shot learning was shown by pre-training the hidden layers off the chip and learning the output layer on it, with plastic weights of 8 bits “stochastically rounded according to the programmed weight precision” [source: Stewart and colleagues 2020]. ODIN learned a 10-output classifier of downsampled handwritten digits on the chip to 85 % against 91.9 % with weights trained off the chip by gradient descent, at 105 nJ per training sample [source: Frenkel and colleagues 2019, its task and its 3-bit weights].
+Fine-tuning lives on a laptop. A sensor that must re-learn after it is deployed, because a person or a sensor drifts, has to learn on the chip, with few-bit weights and a rule that uses only what reaches each synapse. Silicon practice is modest: the review notes that on-chip spike-timing rules have so far been applied only “to single-layer networks or to the output layer of a network with frozen hidden layers” [source: Frenkel, Bol & Indiveri 2023]. On Loihi, few-shot learning was shown by pre-training the hidden layers off the chip and learning the output layer on it, with plastic weights of 8 bits “stochastically rounded according to the programmed weight precision” [source: Stewart et al. 2020]. ODIN learned a 10-output classifier of downsampled handwritten digits on the chip to 85 % against 91.9 % with weights trained off the chip by gradient descent, at 105 nJ per training sample [source: Frenkel et al. 2019, its task and its 3-bit weights].
 
-The loop of the drawing, which this page simulates: the hidden layer is the trained network on the 8-bit chip model, frozen. For each trial it counts each hidden cell's spikes Nspk,i. The readout scores z = Σi wi Nspk,i + w0. After the trial a teacher gives the right class y, and each weight wi changes by ηchip × Nspk,i × (y − logistic(z)), with logistic(z) = 1/(1 + e−z): the cell's own count times the error at the readout, signals that reach that synapse. This is the update of online logistic regression, one trial at a time. Credit assignment deeper than one layer, without such a teacher at every cell, is the subject of Biologically Plausible Learning Rules. A rounding unit puts each new weight back on the grid.
+The loop of the drawing, which this page simulates. Read it from the left: one trial’s input spikes reach the hidden layer, the trained network on the 8-bit chip model, frozen; each hidden cell ends the trial with a spike count, the number in its circle. Each count reaches the readout through one synapse, whose weight sits in the synapse memory below (w1 to w5). Follow the highlighted synapse, from the cell with 5 spikes: after the trial the teacher gives the readout the right class, the readout’s error comes back along the dashed arrow, and the change of w3 is the step size times 5 times that error, computed from two signals that both arrive at that synapse. The round unit then writes the new w3 back into the memory. In symbols: for each trial the hidden layer counts each cell's spikes Nspk,i. The readout scores z = Σi wi Nspk,i + w0. After the trial a teacher gives the right class y, and each weight wi changes by ηchip × Nspk,i × (y − logistic(z)), with logistic(z) = 1/(1 + e−z): the cell's own count times the error at the readout, signals that reach that synapse. This is the update of online logistic regression, one trial at a time. Credit assignment deeper than one layer, without such a teacher at every cell, is the subject of Biologically Plausible Learning Rules. A rounding unit puts each new weight back on the grid.
 
-Rounding the update is where the bits bite. A weight on level 2 receiving an update of 0.2 steps returns to 2 if rounded to the nearest: whenever |ηchip × Nspk,i × (y − logistic(z))| < WLSB/2, the update is lost. Stochastic rounding moves it to 3 with probability 0.2 and leaves it at 2 with probability 0.8: on average it moves by exactly the update, and the variance it adds is p(1 − p)WLSB² ≤ WLSB²/4, with p the fractional part. (The general idea is in Conditioning, Stability & Numerical Analysis; Müller and Indiveri compared both roundings for low-resolution weights in several networks [source].) The van's milkman: rounding every nudge to the nearest pint never changes a booking; rolling a die keeps the booking right on average.
+Rounding the update is where the bits bite. A weight on level 2 receiving an update of 0.2 steps returns to 2 if rounded to the nearest: whenever |ηchip × Nspk,i × (y − logistic(z))| < WLSB/2, the update is lost. Stochastic rounding moves it to 3 with probability 0.2 and leaves it at 2 with probability 0.8: on average it moves by exactly the update, and the variance it adds is p(1 − p)WLSB² ≤ WLSB²/4, with p the fractional part. (The general idea is in Conditioning, Stability & Numerical Analysis; Müller and Indiveri compared both roundings for low-resolution weights in several networks [source: Müller & Indiveri 2015].) The van's milkman: rounding every nudge to the nearest pint never changes a booking; rolling a die keeps the booking right on average.
 
 Every arm learned from zero over one pass of the 6000 training trials, with its own step size and largest weight chosen on the settings worlds (stochastic arms averaged over three seeds per world). At the step size chosen for stochastic rounding at 8 bits (0.001), rounding to the nearest barely moved: 0.526 against 0.907, −0.381 (95 % t interval −0.412 to −0.349) (L8, passed). Given each its own step size, rounding to the nearest caught up: at 8 bits 0.907 against 0.907, −0.000 (95 % t interval −0.006 to +0.006) (L9, passed); at 4 bits 0.857 against 0.863, stochastic minus nearest +0.006 (95 % t interval −0.028 to +0.039), not settled (L10, passed). The largest weight was chosen at an end of its list (0.5 or 2) for five of the eight rounded arms, so these comparisons hold for the largest weight as searched. What stochastic rounding buys here is that a small step works; what it does not buy is accuracy.
 
@@ -258,167 +264,40 @@ The rival that needs no on-chip learning. Logistic regression trained off the ch
 
 9. Reading an efficiency claim
 
-Every energy figure belongs to a boundary, drawn as nested boxes: one synaptic operation (the incremental energy), the chip (the global energy: chip power divided by the rate), the board with its embedded host processors and input and output links, and the whole system with its idle power. A figure measured on one box says nothing about another.
+Schematic, not to scale: the die is drawn large in its package.
 
-One published measurement shows how much the boundary matters. Blouw and colleagues ran the same keyword spotter, a network of two 256-unit hidden layers listening for one word, on a CPU, a GPU, a Jetson board, a Movidius stick and a Loihi board, batch size 1, and logged power for 15 minutes on each [source: Blouw and colleagues 2019]. They define energy per inference as the running power minus the idle power, divided by inferences per second (their Table 1, checked on the page image).
+Every energy figure belongs to a boundary, drawn here as the things themselves, each inside the next: one synaptic operation (the incremental energy), the chip (the global energy: chip power divided by the rate), the board with its embedded host processors and input and output links, and the whole system with its idle power. A figure measured inside one boundary says nothing about another.
+
+One published measurement shows how much the boundary matters. Blouw and colleagues ran the same keyword spotter, a network of two 256-unit hidden layers listening for one word, on a CPU, a GPU, a Jetson board, a Movidius stick and a Loihi board, batch size 1, and logged power for 15 minutes on each [source: Blouw et al. 2019]. They define energy per inference as the running power minus the idle power, divided by inferences per second (their Table 1, checked on the page image).
 
 Blouw and colleagues 2019, Table 1, and our arithmetic on it: energy per inference of the keyword spotter (mJ) under three boundaries. Batch size 1; 100 inferences per second is real time for 10 ms frames.
+device	idle power (W)	running power (W)	inferences per second	dynamic energy (mJ), Table 1	total while running (mJ), ours	total at 100 per second (mJ), ours
+GPU	14.97	37.83	770.39	29.8	49.1	179.4
+CPU	17.01	28.48	1813.63	6.3	15.7	176.4
+Jetson	2.64	4.98	419	5.6	11.9	32.0
+Movidius	0.210	0.647	300	1.5	2.16	3.56
+Loihi	0.029	0.110	296	0.27	0.372	0.564
 
-device
-GPU
-idle power (W)
-14.97
-running power (W)
-37.83
-inferences per second
-770.39
-dynamic energy (mJ), Table 1
-29.8
-total while running (mJ), ours
-49.1
-total at 100 per second (mJ), ours
-179.4
-device
-CPU
-idle power (W)
-17.01
-running power (W)
-28.48
-inferences per second
-1813.63
-dynamic energy (mJ), Table 1
-6.3
-total while running (mJ), ours
-15.7
-total at 100 per second (mJ), ours
-176.4
-device
-Jetson
-idle power (W)
-2.64
-running power (W)
-4.98
-inferences per second
-419
-dynamic energy (mJ), Table 1
-5.6
-total while running (mJ), ours
-11.9
-total at 100 per second (mJ), ours
-32.0
-device
-Movidius
-idle power (W)
-0.210
-running power (W)
-0.647
-inferences per second
-300
-dynamic energy (mJ), Table 1
-1.5
-total while running (mJ), ours
-2.16
-total at 100 per second (mJ), ours
-3.56
-device
-Loihi
-idle power (W)
-0.029
-running power (W)
-0.110
-inferences per second
-296
-dynamic energy (mJ), Table 1
-0.27
-total while running (mJ), ours
-0.372
-total at 100 per second (mJ), ours
-0.564
+The spiking version on Loihi scored 93.8 % against 92.7 % for the conventional network on the others, on 192 test utterances; the authors note that the gap is a single test item [source: Blouw et al. 2019]. Three boundaries, one measurement: the dynamic energy per inference (their figure); the total while running, Prun divided by the rate; and the total at the real-time rate of 100 inferences per second, Pidle/100 plus the dynamic energy, which charges each device its whole idle power for the 10 ms between frames, with no sleep or power gating.
 
-The spiking version on Loihi scored 93.8 % against 92.7 % for the conventional network on the others, on 192 test utterances; the authors note that the gap is a single test item [source]. Three boundaries, one measurement: the dynamic energy per inference (their figure); the total while running, Prun divided by the rate; and the total at the real-time rate of 100 inferences per second, Pidle/100 plus the dynamic energy, which charges each device its whole idle power for the 10 ms between frames, with no sleep or power gating.
+Under these three boundaries the CPU uses 23.1, 42.3 and 313 times Loihi's energy per inference, and the Movidius stick 5.3, 5.8 and 6.3 times [ours, arithmetic on Table 1]. None of them is “the” efficiency. The CPU's idle power is a workstation's, 17.01 W; the authors measured Loihi's idle power from boot and say this overestimates its dynamic power by up to about 70 mW; the software stacks differ; input and output energy could not be separated on most devices; two devices were read off a meter by eye [source: Blouw et al. 2019, their stated caveats].
 
-Under these three boundaries the CPU uses 23.1, 42.3 and 313 times Loihi's energy per inference, and the Movidius stick 5.3, 5.8 and 6.3 times [ours, arithmetic on Table 1]. None of them is “the” efficiency. The CPU's idle power is a workstation's, 17.01 W; the authors measured Loihi's idle power from boot and say this overestimates its dynamic power by up to about 70 mW; the software stacks differ; input and output energy could not be separated on most devices; two devices were read off a meter by eye [source: their stated caveats].
+Energy per synaptic operation is quoted for many chips, and the ODIN paper's own survey table warns that these values “do not follow a standardized measurement process”. Each comes with its own definition, so they are listed here, not ranked: an analog chip's 77 fJ is incremental and excludes broadcasting; SpiNNaker's 26.6 nJ is global, at its maximum rate, and excludes cell updates; TrueNorth's 26 pJ was measured with all cells firing at 20 Hz and 128 active synapses; Loihi's 23.6 pJ is a lower bound from simulations before the chip was made [source: Frenkel et al. 2019, Table I and its notes, checked on the page image].
 
-Energy per synaptic operation is quoted for many chips, and the ODIN paper's own survey table warns that these values “do not follow a standardized measurement process”. Each comes with its own definition, so they are listed here, not ranked: an analog chip's 77 fJ is incremental and excludes broadcasting; SpiNNaker's 26.6 nJ is global, at its maximum rate, and excludes cell updates; TrueNorth's 26 pJ was measured with all cells firing at 20 Hz and 128 active synapses; Loihi's 23.6 pJ is a lower bound from simulations before the chip was made [source: Frenkel and colleagues 2019, Table I and its notes, checked on the page image].
-
-Two analyses can sound opposed and both be true. Lemaire and colleagues estimate, with an analytical 45 nm model that counts memory accesses, that their spiking networks would use 6.25 to 8.02 times less energy than equivalent 32-bit networks [source]. The review concludes that brain-like chip designs “can struggle to achieve the efficiency of dedicated machine-learning accelerators at iso-accuracy” [source]. The first compares with an unoptimised 32-bit network in a model; the second with optimised accelerators on silicon at the same accuracy. Read every claim for: the boundary; whether energy was measured or modelled; the baseline and its precision; the accuracy of both sides; the rate, and whether idle time is charged; and what the input encoding and the host cost.
+Two analyses can sound opposed and both be true. Lemaire and colleagues estimate, with an analytical 45 nm model that counts memory accesses, that their spiking networks would use 6.25 to 8.02 times less energy than equivalent 32-bit networks [source: Lemaire et al. 2022]. The review concludes that brain-like chip designs “can struggle to achieve the efficiency of dedicated machine-learning accelerators at iso-accuracy” [source: Frenkel, Bol & Indiveri 2023]. The first compares with an unoptimised 32-bit network in a model; the second with optimised accelerators on silicon at the same accuracy. Read every claim for: the boundary; whether energy was measured or modelled; the baseline and its precision; the accuracy of both sides; the rate, and whether idle time is charged; and what the input encoding and the host cost.
 
 10. What the engineer does differently
-
 Ways to answer “should this run on a neuromorphic chip, and how?”, with what each needs and where it misleads.
-
-way
-measure the deployed system
-needs
-the device, the real input, a power meter, the deployment rate
-enough when
-always the final word
-misleads when
-the boundary is not stated or idle time is left out
-way
-the three bills by hand
-needs
-static power, cells and steps, events per second, energy per operation
-enough when
-choosing a chip and a clock before building
-misleads when
-the per-operation figures come from another process or boundary
-way
-operation counts only
-needs
-the network and its spike rates
-enough when
-comparing two networks on one machine
-misleads when
-read as energy: memory and static power are missing
-way
-a conventional processor that skips zeros
-needs
-sparse inputs, a processor with that support
-enough when
-inputs as sparse as this page's 2 %
-misleads when
-per-event routing on a chip is cheap and the processor must stay on
-way
-the coincidence table on a microcontroller
-needs
-knowing that coincidences matter
-enough when
-here: 0.936 at 2 bits, ahead of every chip arm at every width
-misleads when
-the structure of the task is unknown
-way
-the spiking network on a chip at 8 bits
-needs
-the trained network, rounding to the nearest
-enough when
-here: 0.913, level with floating point
-misleads when
-the clock and leakage outweigh the spikes
-way
-the chip at 3 to 4 bits
-needs
-extra state bits, rounding to the nearest, a clipped scale or fine-tuning
-enough when
-here: best arm 0.900 at 4 bits, 0.882 at 3 (fine-tuning's 3-bit rate as searched)
-misleads when
-voltages are held at the weight step, or weights are rounded toward zero
-way
-off-chip training, then download
-needs
-a link to a computer
-enough when
-here: 0.917 at 8 bits
-misleads when
-the device must adapt where no computer can be reached
-way
-learning the readout on the chip
-needs
-a teacher signal, a rounding unit
-enough when
-here: 0.907 to 0.907 at 8 bits, largest weight as searched
-misleads when
-the step size is below half a weight step and rounding is to the nearest
+way	needs	enough when	misleads when
+measure the deployed system	the device, the real input, a power meter, the deployment rate	always the final word	the boundary is not stated or idle time is left out
+the three bills by hand	static power, cells and steps, events per second, energy per operation	choosing a chip and a clock before building	the per-operation figures come from another process or boundary
+operation counts only	the network and its spike rates	comparing two networks on one machine	read as energy: memory and static power are missing
+a conventional processor that skips zeros	sparse inputs, a processor with that support	inputs as sparse as this page's 2 %	per-event routing on a chip is cheap and the processor must stay on
+the coincidence table on a microcontroller	knowing that coincidences matter	here: 0.936 at 2 bits, ahead of every chip arm at every width	the structure of the task is unknown
+the spiking network on a chip at 8 bits	the trained network, rounding to the nearest	here: 0.913, level with floating point	the clock and leakage outweigh the spikes
+the chip at 3 to 4 bits	extra state bits, rounding to the nearest, a clipped scale or fine-tuning	here: best arm 0.900 at 4 bits, 0.882 at 3 (fine-tuning's 3-bit rate as searched)	voltages are held at the weight step, or weights are rounded toward zero
+off-chip training, then download	a link to a computer	here: 0.917 at 8 bits	the device must adapt where no computer can be reached
+learning the readout on the chip	a teacher signal, a rounding unit	here: 0.907 to 0.907 at 8 bits, largest weight as searched	the step size is below half a weight step and rounding is to the nearest
 
 In short: before choosing a chip, write the three bills for the deployment rate; compare with a processor that skips zeros and with the hand-made rival at the same accuracy; quote any energy figure with its boundary. Ship 8-bit weights; below that, give the state more bits than the weights, round to the nearest, and clip or fine-tune at 3 bits. Learn only the readout on the chip, and check it against training off the chip.
 
@@ -564,7 +443,7 @@ Frenkel, Lefebvre, Legat and Bol (2019), A 0.086-mm² 12.7-pJ/SOP 64k-synapse 25
 Lava documentation, architecture overview: how a framework for event-based chips describes processes that talk only through messages; compare with Brian2, Nengo & Neural Simulation Workflows.
 Technical references
 
-Read on 27 December 2026.
+Read on 27 December 2026, except Indiveri and colleagues (2011), read on 29 December 2026.
 
 Frenkel, Lefebvre, Legat and Bol (2019), arXiv 1804.07858 (arXiv version of the article in IEEE Transactions on Biomedical Circuits and Systems): eq. 2 and 3, Fig. 8b (checked on the page image), the measured operating points, on-chip and off-chip learning results, Table I and its notes (checked on the page image).
 Frenkel, Bol and Indiveri (2023), arXiv 2106.01288 v2: sections I to V; the paradigm shifts, time multiplexing, analog non-idealities, on-chip learning in silicon, the comparison with accelerators.
@@ -575,6 +454,8 @@ Müller and Indiveri (2015), Rounding methods for neural networks with low resol
 Michaelis and colleagues (2022), Brian2Loihi: an emulator for the neuromorphic chip Loihi using the spiking neural network simulator Brian, arXiv version of the article in Frontiers in Neuroinformatics: Loihi's weight format and rounding.
 Stewart, Orchard, Shrestha and Neftci (2020), On-chip few-shot learning with surrogate gradient descent on a neuromorphic processor, arXiv: on-chip learning of the output layer on Loihi.
 Lava documentation, LIF and Dense processes: the bit-accurate models (not installed, not run here).
+Indiveri and colleagues (2011), Neuromorphic silicon neuron circuits, Frontiers in Neuroscience 5:73, read in full on PMC: the Axon-Hillock circuit after Mead (1989), its membrane capacitance, inverter pair, feedback capacitor and reset, an interval between spikes inversely proportional to the input current; the follower-integrator leak of the Mahowald and Douglas neuron.
+Not read: Davies and colleagues (2018), Loihi: a neuromorphic manycore processor with on-chip learning, IEEE Micro 38(1), the chip’s own description, for which we found no open copy. It would have checked the weight format and rounding that this page takes from Michaelis and colleagues and the Lava documentation; nothing on this page is taken from it, and the page states no number of cores for Loihi.
 Readiness and next study
 
 You can now draw a digital neuromorphic core and trace an event through it, counting its memory accesses; split a chip's power into leakage, clock and operations and say why the same chip's energy per operation can vary twentyfold; say when sparse activity saves work and why, under an equal-traffic model, a processor that skips zeros saves as much; round a trained network's weights, say why rounding toward zero and voltages held at the weight's step fail, and repair them; say what stochastic rounding buys an on-chip learner and what it does not; and read an efficiency claim by its boundary. You can also say what the measurements here showed: 8-bit weights cost nothing; the hand-made coincidence table, rounded the same way, beat the best chip arm at every width from 8 bits to 2 (0.936 at 2 bits); and training off the chip beat learning on it, by about 1 point at 8 bits, settled.

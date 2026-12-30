@@ -6,6 +6,18 @@ mark
 one day: holes 1–4 amber, 5–8 blue
 three within a second: A throws
 
+Two real neurons, schematic. Upper left, cell 1: its cell body with dendrites, and the axon leaving from the axon hillock, where its spikes start, running to the right. Right, cell 2, a pyramidal cell with its apical dendrite rising from the cell body. Cell 1's axon ends on cell 2's dendrite. A circle marks the contact, and a zoom below shows it as an electron micrograph would: cell 1's bouton above, filled with vesicles of transmitter, the narrow cleft, and below it the head of a spine on cell 2's dendrite, its membrane lined with receptors. A spike arriving at the bouton releases transmitter; the receptors open and a current flows into cell 2. In the model that current is I syn, and the synapse's strength is the weight w j.
+cell 1
+axon hillock: V > θ
+axon: spike, delayed
+cell 2
+its dendrite
+bouton
+cleft
+receptors: wj
+spine
+current: Isyn
+
 Two cells. Cell 1's spike travels along its axon, after a delay, to a synapse on cell 2. The synapse adds its weight w j to cell 2's synaptic current I syn, which decays with time constant tau syn and flows into cell 2's membrane: a capacitor and a leak, as in the integrate-and-fire circuit. Cell 2 compares its voltage V with the threshold theta and resets after a spike.
 cell 1
 spike, delayed
@@ -35,7 +47,24 @@ Three input spikes at 10.0, 11.0, 12.0 milliseconds, each of weight 3.60 millivo
 inputs, one spike each
 0–60 ms
 
-A model idea, no species: two input lines enter a row of five coincidence cells from opposite ends. Each cell is reached by both lines after different path lengths, so each cell fires when the two inputs arrive with one particular lag: the lag that the extra length on one side cancels.
+Left: a barn owl's head from the front, with its heart-shaped facial disc. Sound arrives from the owl's right, which is on the viewer's left, and reaches the right ear first. A dashed line leads from the owl's brainstem to the right: nucleus laminaris of the left side, cut across, about 700 micrometres from its dorsal face at the top to its ventral face at the bottom. Axons from the left ear's side enter from the dorsal face and run down; axons from the right ear's side enter from the ventral face and run up. Each axon gives a branch to every cell it passes, so a cell near the dorsal face hears the left ear early and the right ear late. Sound from the right reaches the right ear first, and the late right-ear spikes then meet the left-ear spikes at a dorsal cell, which fires most: the highlighted cell. The depth of the cell that fires reads out the time difference.
+right ear first
+left ear
+barn owl
+sound from
+its right
+nucleus laminaris
+from left ear
+from right ear
+dorsal
+ventral
+700
+µm
+fires
+160 µs of travel across the nucleus;
+which depth fires: the time difference
+
+The model idea of the owl's circuit, reduced to a row: two input lines enter a row of five coincidence cells from opposite ends. Each cell is reached by both lines after different path lengths, so each cell fires when the two inputs arrive with one particular lag: the lag that the extra length on one side cancels.
 input 1 enters here
 input 2 enters here
 1
@@ -262,3 +291,13 @@ event-driven
 one spike:
 4 additions
 counts of operations, not energy
+
+Left: a chip in its package, its lid cut away to show the silicon die, which is divided into a grid of sixteen cores; one core is highlighted. Right, an enlargement of that core: its own memory holds the weights of its synapses and the state of its cells (voltage and synaptic current). An event from a cell on another core arrives through the router; the core looks up that source's row of weights in its own memory and adds each weight to its cells' currents. When one of its cells spikes, it sends one small event out to the cores that need it. Schematic, not the layout of any particular chip.
+a chip, lid off
+die: 16 cores
+one core
+own memory: weights
+cell states: V, Isyn
+event in:
+“cell 3 fired”
+spikes out: events

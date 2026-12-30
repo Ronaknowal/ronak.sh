@@ -134,6 +134,19 @@ leaks = R['sequences']['leaks']
 s2t = sum(tci(v)[0] > 0 for v in M['transition_counter']['contrasts']['rep_change'])
 on_page('S2 transition', f'{s2t} of {len(leaks)} leaks positive')
 
+# sources read in the full pass (29 Dec 2026)
+on_page('Todorovic 2012 conditions', 'MEG, 20 people analysed (24 tested), pairs of 20 ms pure tones', 'repetition attenuates at 40–60 ms, expectation at 100–200 ms')
+on_page('Bogacz 2017 quotes', '“have oscillatory tendencies”', '“we denote it by a constant”', 'Friston (2005) imposed a minimum of 1 on estimated variances')
+on_page('Solomon 2021 condition', 'a response to violations appeared only when they were told to look for them')
+on_page('Friston 2008 speculative', 'calls its assignment of them to superficial and deep pyramidal cells speculative')
+n += 1
+if '[source]' in TEXT or '[source: abstract]' in TEXT:
+    fails.append('a source mark on the page does not name its source')
+PAGE = open(os.path.join(HERE, '..', '..', '..', '..', 'src', 'learn', 'data', 'topics', 'predcode.jsx'), encoding='utf-8').read()
+n += 1
+if 'PMC2660582' in PAGE or 'PMC2570625' not in PAGE:
+    fails.append('Friston 2008 must link PMC2570625 (PMC2660582 is Free-energy and the brain)')
+
 print(f'{n} checks, {len(fails)} failed')
 for x in fails:
     print('FAIL', x)

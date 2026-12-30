@@ -1,6 +1,8 @@
 import { C, Canvas, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NanatShared.jsx';
 import { Arm, armHandPoints, brainPoint, Hand, HeadLateral, LEVELS, MuscleBelly, padGap, pinchAt, smooth, SpinalColumn, spinePoint, tone } from '../anatomy/index.js';
 import { cordPoint, rootPath, SpinalCordCross } from '../anatomy/SpinalCordCross.jsx';
+import { LowerLeg } from '../anatomy/Leg.jsx';
+import { transform } from '../anatomy/geom.js';
 import { choice, fallMm, fallMs, hand, legs, muscleDelay, rates, wayIn } from '../../../data/neuroanat-ladder.js';
 import { curve, leg, ribbon, total } from '../../../data/neuroanat-results.js';
 
@@ -635,52 +637,76 @@ export function MapKnowledgeFigure() {
  *  watched it, and on one time line the electrical signal, the first movement of the fibres and the force. */
 export function MuscleLegFigure() {
   const m = muscleDelay, total = m.emgForce.toFixed(2), us = m.emgUs.toFixed(2), usF = m.usForce.toFixed(2), mmg = m.emgMmg.toFixed(1);
+  // the set-up: thigh level, knee bent by m.knee degrees, the shin strapped to a force gauge
+  const knee = [112, 50], shank = { x: knee[0], y: knee[1], scale: 2, flip: true, rotate: m.knee - 90 };
+  const ext = [knee[0] + 30, knee[1]];
+  const T0 = 46;   // the time line starts this much lower than before the set-up was drawn
   return <Figure id="nanat-muscleleg">
-    <Canvas label={`The muscle leg as one study timed it, in a thigh muscle, schematic. Top: the rectus femoris, the muscle down the front of the thigh, seen from the side with its tendon at each end; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres; at the knee end its pull is recorded as force. Below, on one time line in milliseconds from the start of the electrical signal: the fibres are first seen to move after ${us} milliseconds on ultrasound and the vibration starts after ${mmg}; force starts after ${total}, that is ${us} plus ${usF}. Averages of ${m.people} young men making a maximal contraction as fast as they could, with the knee bent ${m.knee} degrees. No source used on this page times the same leg for a hand muscle.`} height={232} max={236}>
+    <Canvas label={`The muscle leg as one study timed it, in a thigh muscle, schematic. Top: a leg seen from the side, the thigh level and the knee bent ${m.knee} degrees, the shin strapped to a force gauge. Along the front of the thigh lies the rectus femoris; on the skin over it two electrodes record its electrical signal (EMG), a small sensor picks up its vibration (MMG), and an ultrasound probe watches its fibres. Below, on one time line in milliseconds from the start of the electrical signal, which goes on and grows through the contraction: the fibres are first seen to move after ${us} milliseconds on ultrasound and the vibration starts after ${mmg}; force at the gauge starts after ${total}, that is ${us} plus ${usF}. Averages of ${m.people} young men making a maximal contraction as fast as they could. No source used on this page times the same leg for a hand muscle.`} height={280} max={236}>
       {E => {
-        const out = [], a = [16, 46], b = [210, 50];
-        out.push(<Units key="m"><MuscleBelly from={a} to={b} width={20} highlight={ink.shared} highlightOpacity={0.12} /></Units>);
-        // the instruments on the skin over the belly
-        [92, 104].forEach((x, i) => {
-          out.push(<C key={`e${i}`} x={x} y={36} r={2.4} c={ink.shared} fill={ink.ground} sw={1.4} />);
-          out.push(<L key={`el${i}`} plain c={ink.axis} sw={1} p={[[x, 33.6], [98, 16]]} />);
+        const o = [];
+        const thigh = [[6, 33], [40, 31], [80, 33], [106, 38], [116, 44], [118, 52], [112, 60], [80, 64], [40, 67], [6, 69]];
+        o.push(<Units key="leg">
+          <g transform={transform(shank)}>
+            <clipPath id="nanat-shank-clip"><path d="M-8 -1L11 -1L11 52L-27 52L-27 44L-8 36Z" /></clipPath>
+            <g clipPath="url(#nanat-shank-clip)"><LowerLeg at={{ x: 0, y: 0 }} muscle={false} bones /></g>
+            {/* the strap round the shin, in the leg's own frame, and the rod to the gauge */}
+            <path d="M-3.6 33L5.6 33" fill="none" stroke={ink.text} strokeWidth={2.4} vectorEffect="non-scaling-stroke" />
+            <path d="M-3.6 33L-11 33" fill="none" stroke={ink.text} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+            <path d="M-11 30.6L-16 30.6L-16 35.4L-11 35.4Z" fill={ink.ground} stroke={ink.text} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+            <path d="M-17.6 29L-17.6 37" fill="none" stroke={ink.axis} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+          </g>
+          <path d={smooth(thigh)} fill={tone.skin} stroke={tone.outline} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+          <path d={smooth([[12, 50], [60, 50], [108, 50]])} fill="none" stroke={tone.boneLine} strokeOpacity={0.6} strokeWidth={2.2} vectorEffect="non-scaling-stroke" />
+          <MuscleBelly from={[18, 40]} to={[110, 44]} width={10} highlight={ink.shared} highlightOpacity={0.14} />
+        </Units>);
+        // the instruments on the skin over the muscle
+        [54, 64].forEach((x, i) => {
+          o.push(<C key={`e${i}`} x={x} y={32} r={2.6} c={ink.shared} fill={ink.ground} sw={1.5} />);
+          o.push(<L key={`el${i}`} plain c={ink.axis} sw={1} p={[[x, 29.4], [59, 16]]} />);
         });
-        out.push(<T key="et" x={98} y={12} c={ink.shared}>EMG</T>);
-        out.push(<R key="mm" x={126} y={32} w={7} h={4.4} c={ink.neutral} fill={ink.ground} sw={1.2} r={1} />);
-        out.push(<L key="mml" plain c={ink.axis} sw={1} p={[[129.5, 32], [129.5, 27]]} />);
-        out.push(<T key="mt" x={129.5} y={24} c={ink.neutral}>MMG</T>);
-        out.push(<L key="usb" plain close c={ink.adapted} sw={0.8} fill={ink.adapted} o={0.12} p={[[160, 37], [150, 56], [174, 56]]} />);
-        out.push(<L key="usp" plain close c={ink.adapted} sw={1.3} fill={ink.ground} p={[[155, 26], [165, 26], [164, 37], [156, 37]]} />);
-        out.push(<T key="ut" x={186} y={12} c={ink.adapted}>ultrasound</T>);
-        out.push(<L key="utl" plain c={ink.axis} sw={1} p={[[178, 14], [164, 25]]} />);
-        out.push(<L key="pull" c={ink.text} sw={1.8} p={[[211, 50], [232, 50]]} />);
-        out.push(<T key="pt" x={232} y={66} a="end" c={ink.text}>force</T>);
-        out.push(<T key="mn" x={100} y={76} c={ink.muted}>thigh muscle (rectus femoris)</T>);
+        o.push(<T key="et" x={59} y={12} c={ink.shared}>EMG</T>);
+        o.push(<L key="mm" plain close c={ink.neutral} sw={1.3} fill={ink.ground} p={[[76, 27], [85, 27], [85, 32.4], [76, 32.4]]} />);
+        o.push(<L key="mml" plain c={ink.axis} sw={1} p={[[80.5, 27], [80.5, 22]]} />);
+        o.push(<T key="mt" x={80.5} y={19} c={ink.neutral}>MMG</T>);
+        o.push(<L key="usb" plain close c={ink.adapted} sw={0.8} fill={ink.adapted} o={0.12} p={[[98, 36], [88, 58], [108, 58]]} />);
+        o.push(<L key="usp" plain close c={ink.adapted} sw={1.4} fill={ink.ground} p={[[92, 23], [104, 23], [103, 35], [93, 35]]} />);
+        o.push(<T key="ut" x={128} y={12} c={ink.adapted}>ultrasound</T>);
+        o.push(<L key="utl" plain c={ink.axis} sw={1} p={[[118, 14], [103, 22]]} />);
+        // the knee angle
+        o.push(<L key="kx" plain c={ink.axis} sw={1} dash="2 3" p={[knee, ext]} />);
+        o.push(<L key="ka" plain c={ink.text} sw={1.2} p={Array.from({ length: 9 }, (_, k) => { const a = m.knee * k / 8 * Math.PI / 180; return [knee[0] + 16 * Math.cos(a), knee[1] + 16 * Math.sin(a)]; })} />);
+        o.push(<T key="kl" x={ext[0] + 2} y={knee[1] - 4} a="start" c={ink.text}>{`${m.knee}°`}</T>);
+        o.push(<T key="gl" x={E - 2} y={30} a="end" c={ink.text}>force gauge</T>);
+        o.push(<T key="mn" x={4} y={84} a="start" c={ink.muted}>thigh muscle</T>);
+        o.push(<T key="mn2" x={4} y={96} a="start" c={ink.muted}>(rectus femoris)</T>);
         // the time line: 0 to 60 ms after the start of the electrical signal
-        const left = 10, right = E - 10, x = t => left + (right - left) * t / 60, ax = 198;
-        const emg = Array.from({ length: 121 }, (_, k) => { const t = 0.4 + 15 * k / 120; return [x(t), 108 - 8 * Math.sin(5.1 * t) * Math.exp(-(((t - 6) / 5) ** 2))]; });
-        out.push(<L key="eb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), 108], [x(60), 108]]} />);
-        out.push(<L key="emg" plain c={ink.shared} sw={1.6} p={emg} />);
-        out.push(<T key="er" x={E - 4} y={96} a="end" c={ink.shared}>electrical signal (EMG)</T>);
-        out.push(<T key="fr" x={E - 4} y={122} a="end" c={ink.adapted}>fibres start to move</T>);
-        out.push(<L key="g1" plain c={ink.adapted} sw={1} dash="2 3" p={[[x(m.emgUs), 136], [x(m.emgUs), 178]]} />);
-        out.push(<Mark key="mu" x={x(m.emgUs)} y={132} shape="circle" size={3} c={ink.adapted} />);
-        out.push(<Mark key="mm2" x={x(m.emgMmg) + 3} y={132} shape="square" size={2.6} c={ink.neutral} />);
-        out.push(<T key="fo" x={E - 4} y={146} a="end" c={ink.text}>force</T>);
-        out.push(<L key="fb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), 168], [x(m.emgForce), 168]]} />);
-        out.push(<L key="force" plain c={ink.text} sw={1.8} p={Array.from({ length: 41 }, (_, k) => { const t = m.emgForce + (58 - m.emgForce) * k / 40; return [x(t), 168 - 14 * (1 - Math.exp(-(t - m.emgForce) / 3.5))]; })} />);
-        out.push(<L key="g2" plain c={ink.text} sw={1} dash="2 3" p={[[x(m.emgForce), 170], [x(m.emgForce), 178]]} />);
-        out.push(<L key="br" plain c={ink.warn} sw={1.4} p={[[x(0), 174], [x(0), 178], [x(m.emgForce), 178], [x(m.emgForce), 174]]} />);
-        out.push(<L key="bm" plain c={ink.warn} sw={1.4} p={[[x(m.emgUs), 175], [x(m.emgUs), 181]]} />);
-        out.push(<T key="b1" x={x(m.emgUs / 2)} y={190} c={ink.warn}>{us}</T>);
-        out.push(<T key="b2" x={x((m.emgUs + m.emgForce) / 2)} y={190} c={ink.warn}>{`+ ${usF} = ${total} ms`}</T>);
-        out.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[x(0), ax], [x(60), ax]]} />);
+        const left = 10, right = E - 10, x = t => left + (right - left) * t / 60, ax = 198 + T0, y0 = 106 + T0;
+        // the EMG goes on through the whole contraction and grows: drawn, not recorded
+        const emg = Array.from({ length: 241 }, (_, k) => { const t = 0.3 + 59.7 * k / 240, a = 2.5 + 4 * (1 - Math.exp(-t / 10)); return [x(t), y0 - a * (0.6 * Math.sin(5.1 * t) + 0.4 * Math.sin(8.3 * t + 1))]; });
+        o.push(<L key="eb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), y0], [x(60), y0]]} />);
+        o.push(<L key="emg" plain c={ink.shared} sw={1.3} p={emg} />);
+        o.push(<T key="er" x={E - 4} y={y0 - 12} a="end" c={ink.shared}>electrical signal (EMG)</T>);
+        o.push(<T key="fr" x={E - 4} y={y0 + 20} a="end" c={ink.adapted}>fibres start to move</T>);
+        o.push(<L key="g1" plain c={ink.adapted} sw={1} dash="2 3" p={[[x(m.emgUs), y0 + 30], [x(m.emgUs), ax - 20]]} />);
+        o.push(<Mark key="mu" x={x(m.emgUs)} y={y0 + 26} shape="circle" size={3} c={ink.adapted} />);
+        o.push(<Mark key="mm2" x={x(m.emgMmg) + 3} y={y0 + 26} shape="square" size={2.6} c={ink.neutral} />);
+        o.push(<T key="fo" x={E - 4} y={y0 + 40} a="end" c={ink.text}>force at the gauge</T>);
+        const fy = ax - 30;
+        o.push(<L key="fb" plain c={ink.axis} sw={0.8} dash="2 3" p={[[x(0), fy], [x(m.emgForce), fy]]} />);
+        o.push(<L key="force" plain c={ink.text} sw={1.8} p={Array.from({ length: 41 }, (_, k) => { const t = m.emgForce + (58 - m.emgForce) * k / 40; return [x(t), fy - 14 * (1 - Math.exp(-(t - m.emgForce) / 3.5))]; })} />);
+        o.push(<L key="g2" plain c={ink.text} sw={1} dash="2 3" p={[[x(m.emgForce), fy + 2], [x(m.emgForce), fy + 10]]} />);
+        o.push(<L key="br" plain c={ink.warn} sw={1.4} p={[[x(0), fy + 6], [x(0), fy + 10], [x(m.emgForce), fy + 10], [x(m.emgForce), fy + 6]]} />);
+        o.push(<L key="bm" plain c={ink.warn} sw={1.4} p={[[x(m.emgUs), fy + 7], [x(m.emgUs), fy + 13]]} />);
+        o.push(<T key="b1" x={x(m.emgUs / 2)} y={fy + 22} c={ink.warn}>{us}</T>);
+        o.push(<T key="b2" x={x((m.emgUs + m.emgForce) / 2)} y={fy + 22} c={ink.warn}>{`+ ${usF} = ${total} ms`}</T>);
+        o.push(<L key="ax" plain c={ink.axis} sw={1.2} p={[[x(0), ax], [x(60), ax]]} />);
         [0, 20, 40, 60].forEach(v => {
-          out.push(<L key={`k${v}`} plain c={ink.axis} sw={1.2} p={[[x(v), ax], [x(v), ax + 3]]} />);
-          out.push(<Tc key={`t${v}`} x={x(v)} y={ax + 14} c={ink.axis} lo={1} hi={E - 1}>{String(v)}</Tc>);
+          o.push(<L key={`k${v}`} plain c={ink.axis} sw={1.2} p={[[x(v), ax], [x(v), ax + 3]]} />);
+          o.push(<Tc key={`t${v}`} x={x(v)} y={ax + 14} c={ink.axis} lo={1} hi={E - 1}>{String(v)}</Tc>);
         });
-        out.push(<T key="at" x={E - 4} y={ax + 30} a="end" c={ink.muted}>ms after the electrical signal</T>);
-        return out;
+        o.push(<T key="at" x={E - 4} y={ax + 30} a="end" c={ink.muted}>ms after the electrical signal</T>);
+        return o;
       }}
     </Canvas>
     <Key items={[
@@ -688,7 +714,7 @@ export function MuscleLegFigure() {
       { name: `MMG: the vibration starts, ${mmg} ms`, shape: 'square', c: ink.neutral },
       { name: `the muscle leg of this thigh muscle: ${total} ms`, line: true, c: ink.warn },
     ]} />
-    <p className="nanat-caption-note">Schematic muscle, instruments and waveforms; only the times are measured [source: <a href="#ref-begovic">Begovic and colleagues 2014</a>, Table 3: means of {m.people} young men, maximal voluntary contraction of the rectus femoris made as fast as possible, knee bent {m.knee}°]. Where each instrument sat on the thigh is drawn for clarity, not as in the study. This is a thigh muscle; no source used on this page gives the same leg for a hand muscle, so the hand’s muscle leg stays a chosen range.</p>
+    <p className="nanat-caption-note">Schematic leg, instruments and waveforms; only the times are measured [source: <a href="#ref-begovic">Begovic and colleagues 2014</a>, Table 3: means of {m.people} young men, maximal voluntary contraction of the rectus femoris made as fast as possible, knee bent {m.knee}°]. The electrical signal is drawn going on and growing through the contraction, as it does while the muscle is held at its strongest; its shape is not the study’s. Where each instrument sat, and the gauge at the shin, are drawn for clarity, not as in the study. This is a thigh muscle; no source used on this page gives the same leg for a hand muscle, so the hand’s muscle leg stays a chosen range.</p>
   </Figure>;
 }
 
@@ -697,9 +723,10 @@ export function MuscleLegFigure() {
 export function CordCrossFigure() {
   const at = { x: 120, y: 74, scale: 1 }, nerve = 18;
   const nudge = (pts, dy, n) => pts.map((p, i) => (i < n ? [p[0], p[1] + dy] : p));
-  const inPath = [...nudge(rootPath('dorsal', at, { nerve }), -1.2, 3), cordPoint('dorsalColumn', at)];
+  const cuneate = [cordPoint('dorsalColumn', at)[0] + 6, cordPoint('dorsalColumn', at)[1]];   // the hand's fibres run up in the lateral part of the dorsal column
+  const inPath = [...nudge(rootPath('dorsal', at, { nerve }), -1.2, 3), cuneate];
   const outPath = nudge(rootPath('ventral', at, { nerve }).slice().reverse(), 1.2, 3).reverse();
-  const down = cordPoint('lateralColumn', at), mn = cordPoint('motorNeuron', at), dc = cordPoint('dorsalColumn', at);
+  const down = cordPoint('lateralColumn', at), mn = cordPoint('motorNeuron', at);
   const tract = [down[0] - 3, down[1] - 4];
   return <Figure id="nanat-cord">
     <Canvas label="The spinal cord cut across in the neck, schematic, the back of the body up and the right side drawn with its roots. The grey matter is a butterfly round the central canal, with a dorsal horn reaching back and a ventral horn forwards, where the cell bodies of motor neurons lie; white matter surrounds it. The way in comes from the hand along the spinal nerve, passes the dorsal root ganglion, where the cell bodies of the sensory fibres sit, enters the back of the cord through the dorsal root, and turns up the cord in the white matter at the back, towards the brain. The way out comes down the cord from the motor cortex in the white matter at the side, reaches a motor neuron in the ventral horn, and leaves through the ventral root at the front. Beyond the ganglion the two roots join into the spinal nerve, which carries both ways and runs on to the brachial plexus." height={150} max={236}>
@@ -708,8 +735,8 @@ export function CordCrossFigure() {
         out.push(<L key="in" c={ink.shared} sw={1.8} p={inPath} />);
         out.push(<L key="dn" c={ink.shared} sw={1.6} dash="3 2" p={[tract, mn]} />);
         out.push(<L key="out" c={ink.shared} sw={1.8} p={outPath} />);
-        out.push(<C key="up" x={dc[0] - 1} y={dc[1]} r={2.4} c={ink.shared} fill={ink.ground} sw={1.3} />);
-        out.push(<C key="upd" x={dc[0] - 1} y={dc[1]} r={0.7} c={ink.shared} fill={ink.shared} sw={1} />);
+        out.push(<C key="up" x={cuneate[0]} y={cuneate[1]} r={2.4} c={ink.shared} fill={ink.ground} sw={1.3} />);
+        out.push(<C key="upd" x={cuneate[0]} y={cuneate[1]} r={0.7} c={ink.shared} fill={ink.shared} sw={1} />);
         out.push(<C key="dw" x={tract[0]} y={tract[1]} r={2.4} c={ink.shared} fill={ink.ground} sw={1.3} />);
         out.push(<L key="dwx1" plain c={ink.shared} sw={1.1} p={[[tract[0] - 1.6, tract[1] - 1.6], [tract[0] + 1.6, tract[1] + 1.6]]} />);
         out.push(<L key="dwx2" plain c={ink.shared} sw={1.1} p={[[tract[0] - 1.6, tract[1] + 1.6], [tract[0] + 1.6, tract[1] - 1.6]]} />);

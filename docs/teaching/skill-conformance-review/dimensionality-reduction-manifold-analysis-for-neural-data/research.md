@@ -567,3 +567,49 @@ The 220 run outputs were merged without recomputation into `runs.json`, keyed by
 that file (`--collect` gathers new `runs/` files into it). judge.stdout.txt and the results module regenerated
 byte-identical. The page now names the count type beside every smoothing + PCA figure, so the A4 figure
 (3 of 8, square-root counts) and the post-hoc figure (8 of 8, raw counts) cannot be read as contradicting.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, device, structure, process, setup and relationship the page names; the kinds of view each needs
+(thing itself, cut-away, zoom, process, system in context, flow, timeline, scale, comparison, map of relations,
+data plot); what draws it now; what was added. Maths and data plots are listed separately at the end.
+
+| object / process | views it needs | drawing before this pass | added or changed in this pass |
+|---|---|---|---|
+| recording shank, its sites, neurons in cortex, threshold events, bins, population matrix | thing itself, process, flow | TissueFigure (D1) | cells clipped to the slab's outline (clipPath) so no dendrite crosses its edge |
+| head-direction population (mouse thalamus, cells tuned to heading) | thing itself (the animal and its setup), system in context, relation (one angle drives all cells) | none (words only) | **HeadDirectionFigure**: mouse from above in an arena with a recording cap and tether, heading θ; eight cells drawn at their preferred directions, the two near θ firing. New kit component RodentDorsal |
+| the rain gun, its jet, the ring of gauges, the mains pressure | thing itself (plan view), system in context | FieldFigure (gauges were boxes, the gun a circle) | gauges redrawn as round funnels seen from above (rim, slope, hole); the gun as a turntable with a barrel and nozzle |
+| one rain gauge and how it makes a click; clicks → counts per bin | cut-away, process, timeline | none | **GaugeFigure**: tipping-bucket gauge cut open (funnel, two buckets on a pivot, magnet and switch, drain, cable), then the logger's clicks over 4 s counted per 1 s bin |
+| state space, a bin as a point, the loop of one angle | thing itself (3-D), relation | ThreeAxesFigure | — |
+| projection onto axes, scores, what is lost | process | ProjectionFigure | — |
+| the device chain: array → headstage chip (projection) → radio → receiver (rebuild) | system in context, flow, scale (60 → q numbers) | none (the radio was in words) | **LinkFigure**: Utah array in cortex (clipped to tissue and base), headstage board, antenna and radio waves, receiver screen; what travels on each link |
+| three counts (intrinsic, linear, kept) | comparison | ThreeCountsFigure | — |
+| harmonics of a narrow bump | maths | HarmonicsFigure | — |
+| held-out input error never rises | data plot | TrapFigure | — |
+| shuffle line: series slid in time | process, comparison | SlideFigure | — |
+| held-out gauges: the matrix split four ways | process on the data structure | HeldoutFigure | — |
+| factor analysis vs probabilistic PCA (shared factors, loadings, private noise) | map of relations, comparison | none | **FactorFigure**: two factors → six gauges with loading-width arrows; one noise width (PPCA) against one per gauge (FA) |
+| smoothing each gauge alone (kernel, leave-one-out) | process | SmoothingFigure | — |
+| vector sum of a bin | process, relation | VectorSumFigure | — |
+| Isomap's neighbour graph, geodesic vs straight distance | process, comparison | none | **NeighbourFigure**: C-shaped cloud with neighbour edges, chord vs graph path between the ends, and the C laid flat |
+| two-nearest-neighbour ratio | thing itself (geometry) | TwoNNFigure | text now says the published estimator is a CDF line fit with the top 10 % discarded; ours is an ML variant |
+| reversal test (part-circle sweep) | process, comparison | ReversalFigure | — |
+| clogging: independent drift per gauge | process, timeline | CloggingFigure | — |
+| two repeats of one path / cvPCA | relation (algebra) | none; an identity proved in practice 8 | not drawn: it is algebra on covariances; Stringer et al. now cited in words |
+
+Maths and data plots (evidence, not the thing itself): HarmonicsFigure, TrapFigure, the exact-spectrum table,
+RingLab, KeepLab, StructureLab, the result tables.
+
+New component: `anatomy/RodentDorsal.jsx` (exports RodentDorsal, rodentDorsalPoint): a mouse from above, nose up,
+1 unit ≈ 1 % of head-and-body length; landmarks nose, eye, ear, whiskerTip, skull, headcap, connector, neck,
+shoulder, back, hip, forepaw, hindpaw, tailBase, tailTip, heading; optional headcap and tether.
+
+## Source log (full pass, Dec 2026)
+
+| source | route and date | what it changed on the page |
+|---|---|---|
+| Facco, d'Errico, Rodriguez & Laio 2017, Sci Rep 7:12140 | Claude in Chrome, PMC5610237, full text (equations read as images), 29 Dec 2026 | CORRECTS the attribution: their published estimator is a straight line through the origin fitted to (ln μ, −ln(1 − F(μ))) after discarding the top 10 % of μ; the page's maximum-likelihood form n / Σ ln μ is now marked as our variant [ours, derived], with their condition (even density up to the second neighbour). Numbers unchanged. The earlier note "abstract read" removed. |
+| Stringer, Pachitariu, Steinmetz, Carandini & Harris 2019, Nature 571:361 | Claude in Chrome, PMC6642054 (author manuscript; nature.com 503), 29 Dec 2026 | ADDS: cited in the deeper branch as the published form of the two-repeat identity (cvPCA; about 10,000 neurons, 2,800 images shown twice; power law close to 1/n, persisting after whitening). Moved from "not read by us" to Further learning and Technical references. |
+| Elsayed & Cunningham 2017, Nat Neurosci 20:1310 | not retried (LOW; PubMed cookie wall at the only attempt) | Still unread; now named in a "Not read" note in the Technical references with what it would have checked (a null matched to drift, section 9). No claim rests on it. |
+
+Every source tag on the page now names its source and links to its entry: 11 bare "[source]" tags replaced.

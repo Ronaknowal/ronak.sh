@@ -1,4 +1,6 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, sub, T, num } from './CreditShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, sub, T, num, Units } from './CreditShared.jsx';
+import { place, Pyramidal, pyramidalPoint } from '../anatomy/index.js';
+import { CortexSlab, cortexLayers } from '../anatomy/CortexSlab.jsx';
 import { credit } from '../../../data/credit-results.js';
 
 /* Drawings of the lesson Biologically Plausible Learning Rules, in reading order.
@@ -49,30 +51,43 @@ export function NewsroomFigure() {
 /* ---------------------------------------------------------------- D2 two cortical areas */
 export function CortexFigure() {
   return <Figure id="cortex">
-    <Canvas label="Schematic of two cortical areas, not to scale. A pyramidal cell in the lower area sends a forward axon up to a cell in the higher area, where the forward synapse and its strength sit. A different axon from the higher area comes back down and ends on the apical dendrite of the lower cell, at the feedback synapse." height={200} max={300}>
+    <Canvas label="Schematic of two cortical areas side by side in one slab of cortex, not to scale: the pia on top, the layers I, II/III, IV, V and VI named at the right edge, white matter (WM) below, the border between the areas marked by dashes at the top and bottom. A pyramidal cell in layer II/III of the lower area (left) sends a forward axon down into the white matter and across to the higher area (right), where it rises to layer IV and ends on a basal dendrite of a pyramidal cell: the forward synapse, where its strength sits. A different pyramidal cell, in layer V of the higher area, sends an axon back down through the white matter to the lower area, up through its layers to layer I, where it ends on the apical tuft of the lower cell: the feedback synapse." height={234} max={300}>
       {E => {
-        const out = [], lx = E * 0.42, hx = E * 0.62, fx = 24, bx = E - 20;
-        out.push(<R key="hi" x={6} y={8} w={E - 12} h={76} c={ink.axis} dash="3 3" />);
-        out.push(<R key="lo" x={6} y={116} w={E - 12} h={76} c={ink.axis} dash="3 3" />);
-        out.push(<T key="hit" x={32} y={24} a="start" c={ink.muted}>higher area</T>);
-        out.push(<T key="lot" x={32} y={132} a="start" c={ink.muted}>lower area</T>);
-        const cell = (k, x, y, top) => [<L key={`${k}a`} plain c={ink.neutral} sw={1.4} p={[[x, y - 9], [x, top]]} />,
-          <L key={`${k}s`} plain close c={ink.neutral} fill={ink.fill} sw={1.6} p={[[x - 9, y + 8], [x + 9, y + 8], [x, y - 10]]} />];
-        // forward axon: down and left from the lower cell, up the left side, across to the higher cell
-        out.push(<L key="fwd" c={ink.fwd} sw={2} p={[[lx - 6, 180], [fx, 180], [fx, 70], [hx - 14, 70]]} />);
-        out.push(<C key="syn" x={hx - 10} y={70} r={3.2} c={ink.fwd} fill={ink.fwd} />);
-        out.push(<T key="s1" x={hx + 14} y={66} a="start" c={ink.fwd}>forward</T>, <T key="s2" x={hx + 14} y={78} a="start" c={ink.fwd}>synapse</T>);
-        // feedback axon from the higher cell, down the right side, across to the lower cell's apical tuft
-        out.push(<L key="fb" c={ink.fb} sw={2} p={[[hx + 2, 44], [bx, 44], [bx, 140], [lx + 6, 140]]} />);
-        out.push(<C key="fbs" x={lx + 3} y={140} r={3.2} c={ink.fb} fill={ink.fb} />);
-        out.push(<T key="f1" x={lx + 14} y={156} a="start" c={ink.fb}>feedback synapse</T>);
-        out.push(<T key="ap" x={lx + 14} y={170} a="start" c={ink.muted}>apical dendrite</T>);
-        out.push(...cell('low', lx, 176, 140), ...cell('high', hx, 66, 40));
+        const out = [], pia = 46, depth = 136, wm = 26, sc = 0.5;
+        const low = { x: E * 0.25, y: pia + 0.25 * depth, scale: sc }, high = { x: E * 0.6, y: pia + 0.42 * depth, scale: sc }, deep = { x: E * 0.77, y: pia + 0.63 * depth, scale: sc };
+        const ap = c => (c.y - pia - 14) / sc;
+        const syn = pyramidalPoint('basalLeft', high), fbs = place([-5.6, -ap(low) - 8], low);
+        const lowAx = pyramidalPoint('axonEnd', low, { length: 8 }), deepAx = pyramidalPoint('axonEnd', deep, { length: 8 });
+        const layers = cortexLayers({ depth, white: wm });
+        const fy = pia + 0.52 * depth + 14;   // the labels sit in layer V, clear of the layer boundaries
+        const labels = [[syn[0] - 10, fy, 'end', 'forward'], [syn[0] - 10, fy + 12, 'end', 'synapse'], ...layers.map(l => [E - 5, pia + l.mid + 4, 'end', l.name])];
+        const clear = labels.map(([x, y, a, t]) => { const w = t.length * 6.2, x0 = a === 'end' ? x - w : x; return [x0 - 4, y - 11 - pia, x0 + w + 2, y + 4 - pia]; });
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 0, y: pia }} width={E} depth={depth} white={wm} texture={0.6} vessels={false} clear={clear} />
+          <path d={`M${E / 2} ${pia + 2}L${E / 2} ${pia + 0.3 * depth}M${E / 2} ${pia + 0.8 * depth}L${E / 2} ${pia + depth + wm}`} fill="none" stroke={ink.axis} strokeDasharray="3 3" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+          <Pyramidal at={deep} apical={ap(deep)} length={8} collaterals={false} />
+          <Pyramidal at={high} apical={ap(high)} length={14} collaterals={false} />
+          <Pyramidal at={low} apical={ap(low)} length={8} collaterals={false} />
+        </Units>);
+        const yF = pia + depth + 9, yB = pia + depth + 18;
+        out.push(<L key="fwd" c={ink.fwd} sw={2} p={[lowAx, [lowAx[0], yF - 3], [lowAx[0] + 5, yF], [syn[0] - 10, yF], [syn[0] - 6, yF - 4], [syn[0] - 6, syn[1] + 8], [syn[0] - 2.8, syn[1] + 2.6]]} />);
+        out.push(<C key="syn" x={syn[0]} y={syn[1]} r={3.2} c={ink.fwd} fill={ink.fwd} />);
+        out.push(<T key="s1" x={syn[0] - 10} y={fy} a="end" c={ink.fwd}>forward</T>, <T key="s2" x={syn[0] - 10} y={fy + 12} a="end" c={ink.fwd}>synapse</T>);
+        const bx = Math.max(10, E * 0.06);
+        out.push(<L key="fb" c={ink.fb} sw={2} p={[deepAx, [deepAx[0], yB - 4], [deepAx[0] - 4, yB], [bx + 4, yB], [bx, yB - 4], [bx, fbs[1] + 4], [bx + 4, fbs[1]], [fbs[0] - 3.2, fbs[1]]]} />);
+        out.push(<C key="fbs" x={fbs[0]} y={fbs[1]} r={3.2} c={ink.fb} fill={ink.fb} />);
+        out.push(<T key="f1" x={fbs[0] + 8} y={24} a="start" c={ink.fb}>feedback synapse</T>);
+        out.push(<T key="ap" x={fbs[0] + 8} y={37} a="start" c={ink.muted}>apical dendrite</T>);
+        out.push(<L key="fbl" plain c={ink.fb} sw={1.1} p={[[fbs[0] + 5, 21], [fbs[0] + 1, fbs[1] - 3.8]]} />);
+        out.push(<L key="apl" plain c={ink.muted} sw={1} p={[[fbs[0] + 24, 41], [low.x + 1, pia + 20]]} />);
+        layers.forEach(l => out.push(<T key={`ly${l.name}`} x={E - 5} y={pia + l.mid + 4} a="end" c={ink.muted}>{l.name}</T>));
+        out.push(<T key="lot" x={6} y={pia + depth + wm + 14} a="start" c={ink.muted}>lower area</T>);
+        out.push(<T key="hit" x={E - 6} y={pia + depth + wm + 14} a="end" c={ink.muted}>higher area</T>);
         return out;
       }}
     </Canvas>
     <Key items={[{ name: 'forward axon', c: ink.fwd, line: true }, { name: 'separate feedback axon', c: ink.fb, line: true }]} />
-    <p className="credit-caption-note">Schematic, not to scale; no species, distances or counts are implied. The strength of each synapse sits at that synapse.</p>
+    <p className="credit-caption-note">Schematic, not to scale; no species, distances or counts are implied. The two areas are drawn side by side and the cells' dendrites are much reduced. The strength of each synapse sits at that synapse.</p>
   </Figure>;
 }
 
@@ -382,5 +397,90 @@ export function LoopFigure() {
       }}
     </Canvas>
     <p className="credit-caption-note">Shapes: inputs 32 × 20, hidden 32 × 32, outputs 32 × 2 per minibatch. Feed-forward networks train 200 epochs, settling networks 100.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------ full pass, Dec 2026 */
+
+/* What sits in the feedback weights under each rule: a 4 × 2 corner of the 32 × 2 feedback matrix. */
+const FB_WOUT = [[0.8, -0.4], [-0.3, 0.7], [0.5, 0.2], [-0.9, 0.6]];
+const FB_RAND = [[0.3, -0.6], [-0.8, 0.1], [0.5, 0.9], [-0.2, -0.4]];
+const FB_SIGN = FB_WOUT.map(r => r.map(v => (v > 0 ? 0.5 : -0.5)));
+const FB_KP = FB_RAND.map((r, i) => r.map((v, j) => 0.1 * v + 0.9 * FB_WOUT[i][j]));
+export function FeedbackFigure() {
+  const sets = [['backprop', 'transpose, copied', FB_WOUT, ink.warn], ['feedback alignment', 'random, fixed', FB_RAND, ink.fb], ['sign symmetry', 'its signs only', FB_SIGN, ink.fb], ['Kolen–Pollack', 'learned, near it', FB_KP, ink.fb]];
+  return <Figure id="feedback-weights">
+    <Canvas label="Four small grids, each four rows by two columns: a corner of the feedback matrix that carries the output error back to the hidden cells, under each rule. Backprop: the transpose of the forward weights, copied exactly. Feedback alignment: random numbers, fixed for the whole run. Sign symmetry: plus or minus one half, with the signs of the forward weights. Kolen–Pollack: started random and, after training, close to the forward weights' transpose. Cells are shaded by sign, with their values printed." height={244} max={320}>
+      {E => {
+        const out = [], cw = 22, ch = 16, gw = 2 * cw;
+        sets.forEach(([name, sub, M, c], k) => {
+          const col = k % 2, row = Math.floor(k / 2), slot = (E - 8) / 2;
+          const x0 = 4 + slot * col + (slot - gw) / 2, y0 = 40 + row * 112;
+          out.push(<T key={`n${k}`} x={x0 + gw / 2} y={y0 - 24} c={c}>{name}</T>);
+          out.push(<T key={`s${k}`} x={x0 + gw / 2} y={y0 - 10} c={ink.muted}>{sub}</T>);
+          M.forEach((r, i) => r.forEach((v, j) => {
+            const x = x0 + j * cw, y = y0 + i * ch;
+            out.push(<L key={`c${k}${i}${j}`} plain close c={ink.axis} fill={v > 0 ? ink.fwd : ink.neutral} o={Math.min(0.55, 0.12 + 0.45 * Math.abs(v))} sw={0.8} p={[[x, y], [x + cw, y], [x + cw, y + ch], [x, y + ch]]} />);
+            out.push(<T key={`v${k}${i}${j}`} x={x + cw / 2} y={y + 11.5} c={ink.text}>{(v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace(/^0/, '')}</T>);
+          }));
+        });
+        out.push(<T key="k" x={E - 4} y={238} a="end" c={ink.muted}>amber: positive; grey: negative</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="credit-caption-note">Invented numbers; the forward weights are the same in every grid. Only backprop needs the exact copy. Sign symmetry still needs one bit per weight to agree; Kolen–Pollack gets close to the copy by letting each feedback synapse learn with the same update and decay as its forward partner.</p>
+  </Figure>;
+}
+
+/* A pyramidal cell with segregated compartments: forward input on the basal dendrites, feedback on the apical tuft. */
+export function DendriteFigure() {
+  return <Figure id="dendrites">
+    <Canvas label="Schematic, not to scale. Left: a pyramidal neuron in a slab of cortex with its layers named. Forward axons (amber) from a lower area rise from the white matter and end on its basal dendrites near the cell body, in layer V. Feedback axons (blue) from a higher area run along layer I and end on its apical tuft, far up the apical dendrite. A long plateau of voltage, carried by calcium, starts in the apical dendrite. Right: the same cell as a unit of a network, with two compartments: a basal one summing the forward input and an apical one receiving the feedback, which sets how the forward synapses change." height={276} max={320}>
+      {E => {
+        const out = [], pia = 34, depth = 200, sw = Math.min(150, E * 0.56), sc = 0.8;
+        const cell = { x: sw * 0.56, y: pia + 0.64 * depth, scale: sc }, ap = (cell.y - pia - 24) / sc;
+        const layers = cortexLayers({ depth, white: 0 });
+        // keep the slab's texture off the layer names
+        const plY = 0.27 * depth;   // the plateau's label, in the slab's frame
+        const clear = layers.map(l => [sw - 12 - l.name.length * 6.2, l.mid - 9, sw - 6, l.mid + 5]).concat([[2, plY + 6, 52, plY + 38]]);
+        out.push(<Units key="slab">
+          <CortexSlab at={{ x: 2, y: pia }} width={sw - 4} depth={depth} white={0} texture={0.45} vessels={false} clear={clear} />
+          <Pyramidal at={cell} apical={ap} length={24} collaterals={false} />
+        </Units>);
+        layers.forEach(l => out.push(<T key={`l${l.name}`} x={sw - 6} y={pia + l.mid + 4} a="end" c={ink.muted}>{l.name}</T>));
+        const bl = pyramidalPoint('basalLeft', cell), br = pyramidalPoint('basalRight', cell), tuft = pyramidalPoint('tuft', cell, { apical: ap }), trunk = [pyramidalPoint('trunk', cell, { apical: ap, t: 0.6 })[0], pia + plY];
+        // forward axons rise from below into the basal dendrites; feedback axons run in along layer I to the tuft
+        [[bl[0] + 4, bl[1] + 2], [br[0] - 5, br[1] + 3]].forEach(([x, y], i) => {
+          out.push(<L key={`ff${i}`} c={ink.fwd} sw={1.8} head={3.6} p={[[x + (i ? 8 : -8), pia + depth - 2], [x + (i ? 3 : -3), y + 10], [x, y + 1]]} />);
+          out.push(<C key={`fs${i}`} x={x} y={y} r={2.4} c={ink.fwd} fill={ink.fwd} />);
+        });
+        [[tuft[0] - 13, tuft[1] - 5], [tuft[0] + 10, tuft[1] - 8]].forEach(([x, y], i) => {
+          out.push(<L key={`fb${i}`} c={ink.fb} sw={1.8} head={3.6} p={[[4, pia + 7 + 3 * i], [x - 6, pia + 7 + 3 * i], [x, y - 1]]} />);
+          out.push(<C key={`bs${i}`} x={x} y={y} r={2.4} c={ink.fb} fill={ink.fb} />);
+        });
+        // the apical plateau: a long, flat voltage event, drawn beside the apical trunk on the left
+        const px = 8, py = trunk[1];
+        out.push(<L key="plk" plain c={ink.axis} sw={0.9} dash="2 2" p={[[px + 40, py - 2], [trunk[0] - 2, trunk[1]]]} />);
+        out.push(<L key="pl" plain c={ink.fb} sw={1.6} p={[[px, py + 6], [px + 5, py + 6], [px + 7, py - 5], [px + 30, py - 6], [px + 34, py + 6], [px + 40, py + 6]]} />);
+        out.push(<T key="pll" x={px} y={py + 20} a="start" c={ink.fb}>Ca²⁺</T>);
+        out.push(<T key="pll2" x={px} y={py + 33} a="start" c={ink.fb}>plateau</T>);
+        out.push(<T key="ffl" x={4} y={pia + depth + 16} a="start" c={ink.fwd}>forward in: basal</T>);
+        out.push(<T key="fbl" x={4} y={14} a="start" c={ink.fb}>feedback in: apical tuft</T>);
+        // the network unit with two compartments
+        const ux = sw + (E - sw) / 2, uy = 168;
+        if (E - sw > 70) {
+          out.push(<T key="uh" x={ux} y={54} c={ink.muted}>the model’s unit</T>);
+          out.push(<L key="apc" plain close c={ink.fb} fill={ink.fill} sw={1.6} p={Array.from({ length: 24 }, (_, k) => [ux + 12 * Math.cos(2 * Math.PI * k / 24), uy - 46 + 9 * Math.sin(2 * Math.PI * k / 24)])} />);
+          out.push(<L key="lnk" plain c={ink.neutral} sw={1.4} p={[[ux, uy - 37], [ux, uy - 12]]} />);
+          out.push(<L key="bas" plain close c={ink.fwd} fill={ink.fill} sw={1.6} p={Array.from({ length: 24 }, (_, k) => [ux + 12 * Math.cos(2 * Math.PI * k / 24), uy + 12 * Math.sin(2 * Math.PI * k / 24)])} />);
+          out.push(<L key="xin" c={ink.fwd} sw={1.4} head={3.4} p={[[ux - 26, uy + 30], [ux - 8, uy + 10]]} />);
+          out.push(<L key="fin" c={ink.fb} sw={1.4} head={3.4} p={[[ux + 24, uy - 74], [ux + 8, uy - 54]]} />);
+          out.push(<T key="ut1" x={ux - 4} y={uy - 78} a="end" c={ink.fb}>{sub('B', 'fb', ' δ')}</T>);
+          out.push(<T key="ut2" x={ux} y={uy + 46} c={ink.fwd}>{sub('W', 'in', ' x')}</T>);
+        }
+        return out;
+      }}
+    </Canvas>
+    <p className="credit-caption-note">Schematic; the dendrites are much reduced, and the unit on the right is a model, not a measurement. Feedback that ends far from the cell body, on the apical tuft, can be kept apart from the forward input summed near it, which is why this anatomy has been proposed as a place where an error signal could arrive without disturbing the cell’s forward computation.</p>
   </Figure>;
 }

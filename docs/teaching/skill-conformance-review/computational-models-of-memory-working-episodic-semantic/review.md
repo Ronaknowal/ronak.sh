@@ -203,3 +203,28 @@ are older than the build start. Evidence: scratchpad/closure/mem-review/pc2/.
 - **Practice answers.** No new number touches one.
 
 No result, program or output changed (no new runs).
+
+## Full pass under the updated skill (29 Dec 2026, author record; not an independent review)
+
+- **Drawings added:** DelaySetupFigure (the delayed-response set-up: macaque, screen, fixation, 8 places, cue,
+  saccade, electrode in prefrontal cortex); CortexCircuitFigure (four pyramidal cells in II/III, two of item 2
+  exciting each other, a basket cell inhibiting all); HumanProbeFigure (head with EEG cups, flash, TMS coil; new
+  kit part `anatomy/TmsCoil.jsx`); ExpansionFigure (the separation stage on a 16 → 40 example computed by the page).
+- **Drawings redrawn:** ReadoutFigure (sentence boxes → rasters, windows, counts, item means, nearest); ClsFigure
+  (boxes → hippocampus and neocortex on BrainLateral with replay); the storage/recall panels under the hippocampus
+  (text boxes → two small sections with active paths bright); the "perforant path" leader now ends at the start of
+  the solid line, clear of the dashed direct path (the optional nit of the realism review).
+- **Text:** each new or redrawn drawing is walked through by its labels where it is first explained; the circuit
+  of section 3 now goes cells → populations; the readers' windows are explained on the raster; the human probes
+  are explained before the quotations that use them.
+- **Sources:** Barak & Tsodyks 2007 read in full (PMC1808024, Chrome, 29 Dec): its J-versus-1/U condition added
+  to section 4. Mongillo et al. 2008 stays blocked (registration wall); named in Technical references with what it
+  would have checked; τ_F, τ_D, p_0 stay [choice]. All 21 source tags now name their source and link to an anchored
+  entry; the references became one entry per source.
+- **Nothing corrected:** no claim, number, program or result changed.
+- **Finishing edits (29 Dec):** the "perforant path" leader now ends at the first point of the solid line, before
+  the dashed direct path begins; CortexCircuitFigure's pyramidal cells are clipped to the slab with a `<path>`
+  clipPath (id from useId) and their apical dendrites shortened, because at 390/32 the tufts crossed the pia; the
+  19 reference entries without a link now link to their DOIs (each resolved on doi.org, title matched on Crossref);
+  check_claims.py gained three checks (entries linked, tags anchored, Mongillo named as unread). HumanProbeFigure:
+  the head moved 8 units left, because the rear EEG cup was cut by the drawing's right edge.

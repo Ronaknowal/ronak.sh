@@ -1,4 +1,5 @@
-Schematic, not to scale. A fly brain seen from the front: two optic lobes on the sides and the central brain between them. One neuron is traced from the right optic lobe into the central brain. A small square marks one image tile; the whole brain was cut into thousands of thin sections and every section imaged in an electron microscope.
+Schematic, not to scale. Top: the whole fly seen from the side, its head marked; the brain fills most of the head. Below: that brain seen from the front. In the middle, the central brain, with the hole for the gut low on the midline, the antennal lobes either side of it, the mushroom bodies and the ring-shaped ellipsoid body; on each side an optic lobe, made of the lamina outermost, the large medulla and the lobula inside it. One neuron is traced from its cell body in the right optic lobe, through the lobula, into the central brain. A small square on the left half of the central brain marks one image tile; the whole brain was cut into thousands of thin sections and every section imaged in an electron microscope.
+head holds the brain
 schematic, not to scale
 central brain
 optic lobe
@@ -6,17 +7,16 @@ optic lobe
 one neuron, traced
 one image tile
 
-From tissue to graph in six steps. 1: the block of tissue is cut into thin sections. 2: each section is imaged; membranes mark the boundaries between cells. 3: segmentation gives every cell its own colour. 4: synapses are detected: vesicles on the presynaptic side, a dense cleft, and the partner after it. 5: proofreading joins a cell that was split and cuts two cells that were merged. 6: the graph: cells as nodes, edges carrying synapse counts, an arrowhead for an excitatory cell and a bar for an inhibitory one.
+From tissue to graph in six steps, each drawn as the thing itself. 1, cut: a resin block holding the stained brain (its darker core) is lowered past a diamond knife, and the sections it cuts float away on the water of the knife's boat as a ribbon. 2, image: a transmission electron microscope, the electron beam (blue) running down its column through the magnetic lenses and the section on the specimen holder, records each section as image tiles; one tile shows cell profiles cut across, their membranes, mitochondria, and a synapse. 3, segment: the same tile with every profile given its own colour, so that each cell can be followed from section to section. 4, synapses: one fly synapse enlarged: a presynaptic bouton full of vesicles with a T-shaped dense body (the T-bar) at its membrane, facing three postsynaptic profiles; the detector names one sender and its several receivers. 5, proofread: two pieces of one neurite, given different identities, are joined; two neurites that touch and were merged into one are cut apart. 6, graph: cells as nodes, edges carrying synapse counts, an arrowhead for an excitatory cell and a bar for an inhibitory one. Not to scale.
 1. cut
-thin sections
+serial sections
 2. image
-boundaries
+EM image
 3. segment
-a colour each
+a colour per cell
 4. synapses
-pre → post
+1 pre → 3 post
 5. proofread
-join
 join, cut
 6. graph
 7
@@ -24,7 +24,36 @@ join, cut
 2
 counts, signs
 
-Five ways a map can be wrong. 1: a split, one cell given two identities. 2: a merge, two cells given one identity. 3: a missed synapse, real but not found. 4: a false synapse, found but not real. 5: a wrong sign: the map guesses from images whether a cell excites or inhibits.
+The same three-cell graph as a drawing and as its adjacency matrix. Left: cell 1 sends 7 synapses to cell 2 and 2 synapses to cell 3; cell 2, inhibitory, sends 3 synapses to cell 3 (a bar end). Right: the matrix N syn, with one row per receiving cell i and one column per sending cell j: row 2, column 1 holds 7; row 3, column 1 holds 2; row 3, column 2 holds 3; every other entry is 0. Under the columns, the sign of each sending cell: plus, minus, plus. Target first: a row lists what a cell receives.
+7
+2
+3
+1
+2
+3
+from j
+1
+2
+3
+1
+2
+3
+to i
+0
+0
+0
+7
+0
+0
+2
+3
+0
++
+−
++
+sign
+
+Five ways a map can be wrong, drawn on reconstructed neurites and synapses. 1, split: one neuron reconstructed as two pieces, amber and blue, two identities for one cell. 2, merge: two neurites that touch, painted in one colour, one identity for two cells. 3, missed synapse: a T-bar synapse with three receivers; two links are found (amber arrows), the third is real but not found (dashed). 4, false synapse: two profiles that touch with no vesicles and no T-bar, yet a synapse is reported between them (salmon arrow). 5, wrong sign: one bouton, and the transmitter guessed from the image decides whether its effect is drawn as an arrowhead (excites) or a bar (inhibits).
 1. split
 one cell, two IDs
 2. merge
@@ -36,13 +65,22 @@ found, not real
 5. wrong sign
 which sign?
 
-One connection at the scale of a synapse, schematic. The presynaptic ending holds vesicles; across the cleft the postsynaptic side carries receptors. Beside them a gap junction joins the two cells directly. A cloud of neuromodulator from a third cell bathes the whole contact. The map records the two partners and counts the synapses; it predicts the sign from the images; it does not record the strength of each synapse, the receptors' kinetics, the gap junction, the modulator or the cells' own currents.
+One connection at the scale of a synapse, schematic, drawn in section as an electron micrograph shows it. On the left, the presynaptic ending, a swelling of the axon, holds a cluster of vesicles, some docked at the membrane facing the cleft; across the narrow cleft, the head of a dendritic spine on the right, the postsynaptic side, carries receptors (blue) in its membrane. Below them, enlarged and drawn from another place where the same two cells touch, a gap junction joins them directly: the two membranes run close together, bridged by channel proteins. An axon of a third cell passes by on the right and swells into a varicosity full of dense-core vesicles; the neuromodulator it releases (dots) bathes the whole contact. The map records the two partners and counts the synapses; it predicts the sign from the images; it does not record the strength of each synapse, the receptors' kinetics, the gap junction, the modulator or the cells' own currents. The cleft and the receptors are drawn several times too large.
 presynaptic
 postsynaptic
 vesicles
 receptors
 gap junction
+elsewhere
+third cell
 modulator
+
+The worm experiment, schematic. Top: the whole worm, C. elegans, its head boxed. Below, the head enlarged: the pharynx (a muscular tube with two bulbs) inside the body, the nerve ring wrapped round the pharynx, where most of the head's synapses lie, and the cell bodies of head neurons on either side of it, each sending a process into the ring. Light (blue) falls on one neuron and switches it on, while every neuron's activity is imaged. A wired partner, connected to it by a synapse in the ring (amber), responds. Another neuron with no wire to the stimulated one responds too (dashed salmon line): the signal travels outside the wiring, through neuropeptides released from dense-core vesicles. Not to scale.
+light on one neuron
+nerve ring
+pharynx
+wired
+no wire
 
 The five-cell circuit. Left, the fast pair: two cells that inhibit each other and tire. Right, the slow pair: the same, but they tire more slowly. Below, the hub, inhibited by one cell of the fast pair (strength g fast) and one cell of the slow pair (strength g slow). Every connection here is inhibitory and ends in a bar. The wiring never changes; only the strengths and the slow pair's tiring time do.
 fast pair
@@ -136,6 +174,13 @@ World 3501, test stimulation 1 of 12 (sense 1, sensory cells 0 and 2). Each of t
 prediction (low → high)
 true change (Hz)
 
+The two published fly models, drawn on the fly's head seen from the front, schematic. First, the whole-brain model: sugar-sensing neurons in the labellum, the tip of the proboscis (blue), send their axons up into the suboesophageal zone at the bottom of the brain; the model predicts which neurons respond, among them MN9, a motor neuron of the proboscis whose axon runs down to the proboscis muscles (amber). Second, the visual-system models: the optic lobes on both sides (amber), where the modelled cell types of motion vision lie. Not to scale; axons drawn as single lines.
+whole-brain model
+sugar neurons
+MN9
+visual-system models
+optic lobe
+
 Median correlation over runs for each arm, with an exact map (outline) and with the map all three (filled), worlds 3501 to 3510. map + rates: .626 exact, .582 with errors; map + half rates: .472 exact, .406 with errors; bare map: .471 exact, .367 with errors; walks: .389 exact, .357 with errors; look-up: .634 exact, .624 with errors. The look-up uses no map and does not change.
 0
 .5
@@ -151,6 +196,13 @@ walks
 look-up
 .624
 
+One real connection of 7 synapses between an axon (above) and a dendrite (below), each synapse a T-bar on the axon's membrane facing the dendrite. The detector finds 4 of them (filled amber) and misses 3 (dashed outlines). Below, the tally: 4 boxes filled of 7; a line after the fifth box marks the threshold of 5. With 4 found, the map records no connection between these two cells, although 7 real synapses join them.
+axon
+dendrite
+threshold 5
+4 found
+no connection in the map
+
 World 3501, test stimulation 1, the same network and the same map in two states. Each of the 100 non-sensory cells is one mark in a grid of 10 by 10. Filled circle: rises by more than 1 Hz in both states (0 cells). Ring: rises only in the ordinary state (27). Triangle: rises only with inhibition scaled to 0.3 (3). Small dot: rises in neither.
 100 cells, one stimulation, two states
 
@@ -162,7 +214,7 @@ new stimulations predicted
 behaviour in a body
 outside what this page can test
 
-Numbers of neurons on a logarithmic axis from 100 to 100 billion. worm (hermaphrodite): 302 (quoted); first-instar larva: 3,000 (quoted); human cortex, 1 mm³ †: 16,087 (mapped); adult fly brain: 127,978 (mapped); mouse brain: 70,000,000 (quoted); human brain: 86,000,000,000 (counted). Squares are counts from an electron-microscope map, the circle a count by cell-nucleus counting, triangles numbers quoted by another source. The human cortex count (marked with a dagger) is from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy.
+Numbers of neurons on a logarithmic axis from 100 to 100 billion. worm (hermaphrodite): 302 (quoted); first-instar larva: 3,000 (quoted); human cortex, 1 mm³ †: 16,087 (mapped); adult fly brain: 139,255 (mapped); mouse brain: 70,000,000 (quoted); human brain: 86,000,000,000 (counted). Squares are counts from an electron-microscope map, the circle a count by cell-nucleus counting, triangles numbers quoted by another source. The human cortex count (marked with a dagger) is from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy.
 10²
 10⁵
 10⁸
@@ -176,3 +228,14 @@ human brain
 EM map
 counted
 quoted
+
+Three mapped volumes drawn to one scale as boxes. Fly: the whole neuropil of one fly brain, 0.0175 cubic millimetres, drawn as a cube of the same volume, 0.26 mm on a side. Human: the cortex sample, about one cubic millimetre, drawn as a 1 mm cube. Mouse: the visual-cortex volume, 1.3 by 0.87 by 0.82 mm. A scale bar marks 1 mm. The whole fly brain's neuropil is a small fraction of either cortex sample.
+fly
+human
+mouse
+1 mm
+
+Functional connectomics, schematic. Top: a mouse with a head plate and a glass window in its skull over the visual cortex; a microscope objective above the window records the activity of neurons by calcium imaging while the mouse sees visual stimuli. Below: afterwards, the same cubic millimetre of tissue is cut into sections and imaged in the electron microscope, so that activity and wiring belong to the same cells. Not to scale.
+calcium imaging
+same tissue
+electron microscope

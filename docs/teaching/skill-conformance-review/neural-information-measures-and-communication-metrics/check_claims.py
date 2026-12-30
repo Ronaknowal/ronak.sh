@@ -127,7 +127,30 @@ half = 2.2621571627409915 * dd.std(ddof=1) / math.sqrt(10)
 has("neighbour peak at 3 or 4 repetitions, split and interval", f"highest at 3 or 4 repetitions ({e3('neighbour', 3, 'confusion'):.1f} and {e3('neighbour', 4, 'confusion'):.1f} bits per minute; the runs split {peaks.count(3)} to {peaks.count(4)}, and 3 minus 4 repetitions is {sgn(dd.mean(), 3)} ± {half:.3f} bits per minute, an interval that includes 0)")
 check("that interval includes 0", abs(dd.mean()) < half)
 has("worlds defined", "every signal has a mean of 6 knocks, so the exact MI is 0; the programs call it “null”")
-check("no Panzeri 2007 or Dal Seno on the page", "Panzeri, Senatore" not in flat and "Dal Seno" not in flat)
+# Full pass (29 Dec 2026): sources once refused are now read and named. Numbers below are copied from the sources'
+# running text (Panzeri et al. 2007, J Neurophysiol 98:1064, read in a browser; Strong et al., arXiv
+# cond-mat/9603127v2) and must appear on the page exactly as the source gives them, beside the source's name.
+SRC = {
+    "panzeri": ["its plug-in averaged 0.202 bits at 20 trials per stimulus", "carries 0.666 bits, and its plug-in averaged 0.703 bits, also at 20 trials per stimulus",
+                "(13 stimuli, 8 bins of 5 ms, 28 relevant responses): the plug-in needed at least 32 trials per stimulus for each relevant response, and the corrections they compared needed 2 to 4",
+                "a danger of concluding that spike timing is important even when it is not", "four times fewer than the best correction alone needed"],
+    "strong": ["immobilised 13.24 cm from the screen of a display oscilloscope", "with a tungsten microelectrode near the cell"],
+}
+for key, phrases in SRC.items():
+    for s_ in phrases:
+        has(f"source text ({key}): {s_[:40]}", s_)
+check("Panzeri 2007 and Strong 1998 are listed in the technical references", "Panzeri, S., Senatore, R., Montemurro, M. A. and Petersen, R. S. (2007)" in flat and "Strong, S. P., Koberle, R." in flat)
+check("Dal Seno 2010 named only as not read", "Dal Seno and colleagues (2010)" in flat and "whose paper we could not read" in flat)
+check("every source marker names its source", "[source]" not in flat and "[source," not in flat)
+# Our numerators of section 3's formula for Panzeri et al.'s two neurons: sum over rows of (values used - 1) minus
+# (values in the table - 1). Uninformative: two rows of 10 values, table 10. Informative: rows 1-6 and 5-10, table 10.
+numer = lambda rows, table: sum(r - 1 for r in rows) - (table - 1)
+check("numerators 9 and 1 for Panzeri et al.'s two neurons", numer([10, 10], 10) == 9 and numer([6, 6], len(set(range(1, 7)) | set(range(5, 11)))) == 1)
+has("numerators printed", "the first table’s numerator is 9 and the second’s is 1 [ours, from their counts]")
+has("speller keys: 26 letters, space and backspace", "The grid has 26 letters and a space, plus a backspace")
+keys = re.search(r"KEYS = '([^']+)'", read(os.path.join(ROOT, "src", "learn", "components", "lesson-labs", "neuro-information-reading-flow", "InfoFigures.jsx"))).group(1)
+check("the drawn grid has 26 letters, a space and a backspace (28 keys)", len(keys) == 28 and sum(c.isalpha() for c in keys) == 26 and keys[-2:] == "_⌫")
+check("no '27 letters' left in text or labels", "27 letters" not in flat and "27 letters" not in labels)
 check("no negative zero printed", "-0.000" not in flat and "−0.000" not in flat)
 acc_bits = e1("informative", 21, 640, "accuracy bits")
 has("accuracy turned into bits", f"gave {acc_bits[0] + acc_bits[1]:.2f} bits where the counts carried {exact:.2f}")

@@ -70,6 +70,17 @@ const useScale = () => {
   return value => Math.round(value * s * 100) / 100;
 };
 
+/** Draws its children in units: for drawings made of paths in unit coordinates (the anatomy kit). */
+export function Units({ children }) {
+  const s = useContext(Scale);
+  return <g transform={`scale(${Math.round(s * 10000) / 10000})`}>{children}</g>;
+}
+/** Moves its children by (dx, dy) units: labels and kit drawings alike. */
+export function Shift({ dx = 0, dy = 0, children }) {
+  const s = useContext(Scale);
+  return <g transform={`translate(${Math.round(dx * s * 100) / 100} ${Math.round(dy * s * 100) / 100})`}>{children}</g>;
+}
+
 /** A label; `y` is its baseline. */
 export function T({ x, y, a = 'middle', c = ink.neutral, b = false, children }) {
   const k = useScale();
@@ -118,9 +129,9 @@ export function Figure({ id, children }) {
 
 /** Names the marks of a drawing, with their current values where useful. */
 export function Key({ items }) {
-  return <ul className="glia-key">{items.map(({ name, shape, c, line, dash, hollow }) => <li key={name}>
+  return <ul className="glia-key">{items.map(({ name, shape, c, line, dash, hollow, icon }) => <li key={name}>
     <svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true">
-      {line ? <line x1="1" x2="25" y1="7" y2="7" stroke={c} strokeWidth="2.6" strokeDasharray={dash} /> : <Scale.Provider value={1}><Mark x={13} y={7} size={4.4} shape={shape} c={c} hollow={hollow} /></Scale.Provider>}
+      {icon ?? (line ? <line x1="1" x2="25" y1="7" y2="7" stroke={c} strokeWidth="2.6" strokeDasharray={dash} /> : <Scale.Provider value={1}><Mark x={13} y={7} size={4.4} shape={shape} c={c} hollow={hollow} /></Scale.Provider>)}
     </svg><span>{name}</span></li>)}</ul>;
 }
 

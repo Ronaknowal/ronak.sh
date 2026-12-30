@@ -1383,3 +1383,36 @@ runs of `check_claims.py` at about 5 s each. In all about 12.1 of 18 minutes, un
    gate"), with no fit claimed and no m/s printed from the model at all.
 2. **The page has no measured speed-against-diameter slope.** Section 3 rests on Wu et al.'s
    table, the paper's words, two ranges from a review, one model sentence and derivation 4.1.
+
+## Drawing plan (full pass, Dec 2026)
+
+Every object, structure, process, setup and relationship the page names, the kinds of view it needs (thing, cut-away, zoom, process, context, flow, timeline, scale, comparison, map, data plot), what draws it now, and what was added. Maths and data plots are marked separately at the end.
+
+| Named on the page | Views it needs | Drawn now | Added in this pass |
+| --- | --- | --- | --- |
+| Neuron, axon, the four kinds of non-neuronal cell in one neighbourhood | thing; context | TissueFigure (neuron, three wrapped axons, oligodendrocyte, astrocyte with end-foot on a capillary, pericyte, resting and reacting microglia beside a silicon shank; inset peripheral fibre with Schwann cells) | none needed |
+| Wrapped fibre: Schwann cell, oligodendrocyte, myelin, node, paranode loops, internode, spacing L | thing; cut-away (longitudinal and cross-section); process (one hop) | MyelinFigure (side view with cut-away to the turns and paranodal loops; cross-section with spiral, Schwann nucleus, Dₐ and D) | none needed |
+| Why speed goes with size: a fibre scaled up in every length; unwrapped against wrapped conduction | comparison / changed case; process (hops against continuous creep) | none: the scaling argument and the fixed multiplier were in words only | **ScalingFigure**: an unwrapped axon (event creeps), a wrapped fibre (hops of time t over L), the same fibre ×2 in every length (hops of the same t over 2L); placed directly after the scaling paragraph, walked through in the next paragraph, referred back to in the fixed-multiplier bullet |
+| The fibre model (nodes as switches, compartments, node load) | thing (as a circuit) | FibreModelFigure | none |
+| Mouse nerves of Wu et al. (mutant, periaxin-null, normal) | comparison (spacing and speed) | HopFigure (time per hop, data plot) and the table; the normal mice at 3 weeks are now a table row read by eye from the paper's Figure 3 | none (the scale comparison of the three spacings is drawn in Action Potential Propagation's TeasedFigure, the lesson that owns that question) |
+| Heat source in tissue: conduction and blood carrying heat off; blood length ℓb | thing (schematic sphere); flow | SphereSketch inside SizeScaleFigure | none |
+| Capillary wall of the brain: endothelial cells, tight junctions, basement membrane, pericyte, astrocyte end-feet; three routes; a leaky wall elsewhere | cut-away (cross-section); flow (routes); comparison | BarrierFigure | none |
+| Blood giving up a molecule along one vessel | flow; process | VesselFigure | none |
+| A silicon shank among capillaries (vessels in its path) | scale; context | ShankFigure | none |
+| Tissue response around an implanted wire over weeks | timeline; process | TissueResponseFigure (four panels and the unit counts) | none |
+| The simulated audible set around an electrode and the five ways of losing it | process; comparison | LossPanelsFigure | none |
+| Monkey Utah-array recordings (Chestek et al., new text) | context | none | none: the text needs only the measured decline, not the array's form; a Utah array is drawn in the module's interface lessons |
+| **Data plots and mathematics** (not drawings of a thing) | | HopFigure, RatioFigure, SizeScaleFigure plot, OnePassFigure, MechanismFigure; HeatLab, BarrierLab, CountLab | — |
+
+## Source re-reading used in this pass (29 Dec 2026)
+
+Source log, route and date (findings: scratchpad unread-sources/findings/neural-cell-biology-…md):
+- Arbuthnott, Boyd & Kalu 1980, J Physiol 308:125, PMC1274542: abstract read in Claude in Chrome on PMC, 29 Dec 2026. CONFIRMS ledger row 1 with an attribution correction: 5.7 × outer diameter (groups I, alpha) and 4.6 × (II, III, gamma) are Boyd & Kalu 1979's speeds, used by Arbuthnott et al. Restored on the page as "[source: Boyd and Kalu 1979, measured, as used by Arbuthnott and colleagues 1980]". The "no measured slope" sentences (opening, section 2, closing table) are replaced. The 20 to 25 µs per hop is recomputed as ours at 115 fibre diameters per internode (115 ÷ 5.7 = 20.2 µs, 115 ÷ 4.6 = 25.0 µs).
+- Koestinger et al. 2017, Brain Struct Funct 222:3025, PMC5585309: read in Chrome on PMC (Springer 503), 29 Dec 2026. ADDS Waxman & Bennett's 5.5 m/s per µm, as quoted.
+- Scurfield & Latimer 2018, PLoS ONE 13:e0191106, PMC5766232: read again in Chrome with the equations, 29 Dec 2026. CONFIRMS row 2; identifies the 40.44 m/s fibre (10 µm, internodes 1,150 µm); ADDS 31.91 m/s with halved internodes and the "6 m/s per µm" scale factor ("does vary"). 1,150 ÷ 40.44 = 28.4 µs per hop [ours].
+- Chestek et al. 2011, J Neural Eng 8:045005, PMC3644617: read in Chrome on PMC, 29 Dec 2026. ADDS spike amplitude −2.4 % a month (three longest implants), −37 % in the first 2 months in two arrays of one animal; decoding from threshold crossings mostly uncorrelated with amplitude (3 of 4 arrays). Added to section 5 and the closing table.
+- Wolf 2008, NCBI Bookshelf NBK3932: whole chapter read in Chrome, 29 Dec 2026. ADDS the trio (2 °C, 40 mW/cm², 1.6 mW/g SAR) "valid for most tissues in the body", traced in the chapter to AAMI (1–2 °C), muscle heating studies around artificial hearts (2 °C, 40 mW/cm²) and the SAR rule (1.6 mW/g), with Wolf's caveat that no similar work exists for nervous tissue. The "as quoted by Marblestone and Miziev" bullet is replaced by Wolf's own words.
+- 47 CFR 1.1310 (eCFR, current): read in Chrome, 29 Dec 2026. ADDS 1.6 W/kg over any 1 g, general public, 100 kHz–6 GHz (§1.1310(c)), printed only as the origin of Wolf's 1.6 mW/g.
+- Wu et al. 2012 Figure 3 (PMC3482659): looked at in Chrome by the source re-reader, 29 Dec 2026 (findings of Action Potential Propagation). ADDS the normal mice at 3 weeks, read by eye: about 455 µm and about 21 m/s; printed as a table row "read by eye from a chart" with time per hop "about 22 µs" [ours: 455 ÷ 21 = 21.7].
+- Still unread: Hartline & Colman 2007 (BLOCKED, Cloudflare check on cell.com, no other legitimate copy): named in Technical references with what it would have checked (the diameter at which wrapping overtakes no wrapping); ISO 14708-1 (paid standard) and Kim et al. 2007 (not opened) kept as "named only as other papers name them".
+- Bare source tags: 11 replaced by named, linked marks ([source: measured] ×4, [source: model] ×2, [source, assumed there] ×1, [source] ×2 in captions, the three legend items rewritten). Every Technical-references entry now has an id and a link (DOIs resolved through doi.org and Europe PMC on 30 Dec 2026).

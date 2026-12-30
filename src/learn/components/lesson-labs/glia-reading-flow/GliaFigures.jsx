@@ -1,4 +1,8 @@
-import { C, Canvas, Figure, ink, Key, L, R, T, Tc } from './GliaShared.jsx';
+import { C, Canvas, Figure, ink, Key, L, R, T, Tc, Units } from './GliaShared.jsx';
+import { axonLayout, ellipse, MyelinatedAxon, myelinPoint, Neuron, ProbeShank, sample, smooth, tone } from '../anatomy/index.js';
+import { Astrocyte, Microglia, Oligodendrocyte } from '../anatomy/Glia.jsx';
+import { Capillary, CapillaryCross, CapillaryNet, capillaryCrossPoint, capillaryNetwork } from '../anatomy/Capillary.jsx';
+import { useId } from 'react';
 import { audible, budget, fibre } from '../../../data/glia-results.js';
 
 /* Drawings of the lesson Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain
@@ -188,128 +192,208 @@ const Caption = ({ children }) => <figcaption className="glia-caption-note">{chi
 
 /** Section 1: the four kinds of cell in one neighbourhood, each with the number it hands over. */
 export function TissueFigure() {
-  const axons = [28, 50, 72];
+  // three myelinated axons in the brain; the middle one is the neuron's own
+  const AX = [{ y: 30, x: 62 }, { y: 52, x: 40 }, { y: 74, x: 50 }], S = 1.3, AXO = { internodes: 2, internode: 60, node: 2.6 };
+  const sheathBottom = (k, i) => { const [x, y] = myelinPoint('internode', { x: AX[k].x, y: AX[k].y, scale: S }, { ...AXO, index: i }); return [x, y + 3.33 * S]; };
+  const oligo = [130, 104], oligoTargets = [sheathBottom(2, 0), sheathBottom(1, 1), sheathBottom(0, 0)].map(([x, y]) => [x - oligo[0], y - oligo[1]]);
+  const topNode = myelinPoint('node', { x: AX[0].x, y: AX[0].y, scale: S }, { ...AXO, index: 1 });
+  const capY = 211, capR = 8;
+  const pns = { x: 8, y: 376, scale: 1.55 }, PNSO = { internodes: 2, internode: 66, node: 2.6 }, pnsNode = myelinPoint('node', pns, { ...PNSO, index: 1 });
   return <Figure id="tissue">
-    <Canvas max={236} height={400} label="Schematic of nervous tissue, not to scale. A neuron sends its axon to the right beside two other axons; an oligodendrocyte below them wraps a stretch of each in myelin, leaving bare nodes between stretches; it sets the speed, in metres per second. An astrocyte below them sends its end-foot down to a capillary, where it sits on the vessel wall; a pericyte lies on the wall. Blood flowing in the capillary carries heat away, which sets the power in watts per kilogram; the wall with the end-feet sets the share of a substance that gets through. Microglia gather beside an electrode shank pushed into the tissue, which sets the count of cells still heard. An inset shows a nerve of the arm or leg, where one Schwann cell wraps each stretch of axon.">
+    <Canvas max={236} height={404} label="Schematic of nervous tissue, not to scale. A neuron, its soma with branching dendrites at the left, sends its axon to the right between two other axons; each axon is wrapped in stretches of myelin with bare nodes between them. An oligodendrocyte below the axons sends a thin process to a stretch of each of the three; it sets the speed, in metres per second. A star-shaped astrocyte below them sends one process down to a capillary, where it ends in a flat end-foot on the vessel wall; a pericyte lies on the wall's far side. Blood flowing in the capillary carries heat away, which sets the power in watts per kilogram; the wall with the end-feet sets the share of a substance that gets through. A microglial cell reaches out towards a silicon electrode shank pushed into the tissue, beside a resting one; they set the count of cells still heard. An inset shows a nerve of the arm or leg, where one Schwann cell, its nucleus bulging the sheath, wraps each stretch of axon.">
       {() => {
         const out = [];
-        // band 1: axons, myelin and the oligodendrocyte
-        out.push(<L key="d1" plain c={ink.neutral} sw={1.3} p={[[14, 45], [4, 35]]} />, <L key="d2" plain c={ink.neutral} sw={1.3} p={[[14, 56], [4, 66]]} />);
-        axons.forEach((y, i) => out.push(<L key={`ax${i}`} plain c={ink.neutral} sw={1.6} p={[[i === 1 ? 28 : 54, y], [232, y]]} />));
-        out.push(<Shape key="soma" p={oval(20, 50, 9, 8)} c={ink.neutral} fill={ink.fill} sw={1.5} />);
-        [[100, 77], [118, 55], [190, 33]].forEach((end, i) => out.push(<L key={`op${i}`} plain c={ink.muted} sw={1.3} p={[[110, 100], end]} />));
-        axons.forEach((y, i) => [[70, 78], [156, 76]].forEach(([x, w], j) => out.push(<Shape key={`my${i}${j}`} p={box(x, y - 5, w, 10)} c={ink.walk} fill={ink.walk} o={0.22} sw={1.2} />)));
-        out.push(<Shape key="oligo" p={oval(110, 100, 8, 7)} c={ink.neutral} fill="#2a2721" sw={1.5} />);
-        out.push(<T key="lneuron" x={2} y={92} a="start">neuron</T>);
-        out.push(<T key="lmyelin" x={109} y={17}>myelin</T>, <T key="lnode" x={152} y={17}>node</T>);
-        out.push(<T key="loligo" x={110} y={122}>oligodendrocyte</T>);
-        out.push(<T key="tspeed" x={110} y={134} c={ink.shared} b>→ speed (m/s)</T>);
-        // band 2: astrocyte, capillary, pericyte
-        out.push(<L key="as1" plain c={ink.muted} sw={1.3} p={[[56, 161], [40, 142]]} />, <L key="as2" plain c={ink.muted} sw={1.3} p={[[64, 160], [78, 145]]} />);
-        out.push(<L key="as3" plain c={ink.muted} sw={1.5} p={[[60, 171], [60, 194]]} />);
-        out.push(<Shape key="foot" p={box(49, 193, 22, 4)} c={ink.neutral} fill={ink.neutral} o={0.7} sw={1} />);
-        out.push(<Shape key="astro" p={oval(60, 165, 7, 6)} c={ink.neutral} fill="#2a2721" sw={1.5} />);
-        out.push(<L key="w1" plain c={ink.neutral} sw={1.6} p={[[6, 198], [150, 198]]} />, <L key="w2" plain c={ink.neutral} sw={1.6} p={[[6, 220], [150, 220]]} />);
-        out.push(<L key="bf1" c={ink.shared} sw={1.6} p={[[12, 209], [58, 209]]} />, <L key="bf2" c={ink.shared} sw={1.6} p={[[100, 209], [144, 209]]} />);
-        out.push(<Shape key="peri" p={oval(116, 223, 14, 3.5)} c={ink.neutral} fill={ink.muted} o={0.6} sw={1} />);
-        out.push(<T key="lastro" x={74} y={168} a="start">astrocyte</T>, <T key="lfoot" x={74} y={190} a="start">end-foot</T>);
-        out.push(<T key="tshare" x={132} y={190} a="start" c={ink.shared} b>→ share (%)</T>);
-        out.push(<T key="lblood" x={64} y={213} a="start">blood</T>);
-        out.push(<T key="lcap" x={6} y={237} a="start">capillary</T>, <T key="lperi" x={116} y={238}>pericyte</T>);
-        out.push(<T key="theat" x={6} y={250} a="start" c={ink.shared} b>→ heat (W/kg)</T>);
-        // band 3: electrode and microglia
-        out.push(<Shape key="shank" p={[[150, 258], [160, 258], [160, 318], [155, 328], [150, 318]]} c={ink.neutral} fill={ink.muted} o={0.35} sw={1.3} />);
-        [[[131, 298], [146, 291]], [[131, 302], [146, 309]], [[121, 297], [113, 288]], [[121, 303], [113, 312]], [[126, 296], [127, 285]]].forEach((p, i) => out.push(<L key={`mg${i}`} plain c={ink.muted} sw={1.2} p={p} />));
-        out.push(<Shape key="micro" p={oval(126, 300, 5.5, 4.5)} c={ink.neutral} fill="#2a2721" sw={1.4} />);
-        out.push(<T key="lel" x={166} y={274} a="start">electrode</T>, <T key="lmg" x={107} y={298} a="end">microglia</T>);
-        out.push(<T key="tcount" x={107} y={311} a="end" c={ink.shared} b>→ count</T>);
-        // band 4: inset, a nerve of the arm or leg
-        out.push(<L key="sep" plain c={ink.axis} sw={1} dash="3 3" p={[[2, 336], [234, 336]]} />);
-        out.push(<T key="lnerve" x={2} y={349} a="start" c={ink.muted}>a nerve of the arm or leg</T>);
-        out.push(<L key="sax" plain c={ink.neutral} sw={1.6} p={[[6, 374], [232, 374]]} />);
-        [[20, 92], [120, 92]].forEach(([x, w], i) => {
-          out.push(<Shape key={`sc${i}`} p={box(x, 368, w, 12)} c={ink.walk} fill={ink.walk} o={0.22} sw={1.2} />);
-          out.push(<Shape key={`sn${i}`} p={oval(x + w / 2, 366.5, 8, 3.2)} c={ink.neutral} fill={ink.neutral} o={0.55} sw={1} />);
-        });
-        out.push(<T key="lsnode" x={116} y={364}>node</T>);
-        out.push(<T key="lschwann" x={118} y={395}>one Schwann cell per stretch</T>);
+        out.push(<Units key="cells">
+          {/* band 1: the oligodendrocyte behind the axons, the axons, the neuron */}
+          <Oligodendrocyte at={{ x: oligo[0], y: oligo[1] }} targets={oligoTargets} />
+          {AX.map((a, k) => <MyelinatedAxon key={k} at={{ x: a.x, y: a.y, scale: S }} {...AXO} cell="none" />)}
+          <Neuron at={{ x: 20, y: 52, scale: 0.9 }} axon={0} length={14} myelin={false} terminals={false} />
+          {/* band 2: the capillary, cut lengthwise, and the astrocyte's end-foot on it */}
+          <Capillary at={{}} points={[[150, capY], [4, capY]]} r={capR} wall={1.4} pericyte pericyteAt={0.26} pericyteSize={1.8} />
+          <Astrocyte at={{ x: 60, y: 166, scale: 1.2 }} seed={6} feet={[{ to: [0, (capY - capR - 1.4 - 1.9 - 166) / 1.2], width: 20, bend: 0.2 }]} />
+          {/* band 3: a resting and a reacting microglial cell beside a silicon shank */}
+          <Microglia at={{ x: 84, y: 290, scale: 1.1 }} seed={9} />
+          <Microglia at={{ x: 128, y: 304, scale: 1.2 }} state="activated" seed={4} />
+          <ProbeShank at={{ x: 155, y: 330, scale: 1.45 }} length={50} base={false} sites={20} />
+          {/* band 4: a peripheral nerve fibre */}
+          <MyelinatedAxon at={pns} {...PNSO} cell="schwann" />
+        </Units>);
+        out.push(<T key="lneuron" x={2} y={96} a="start">neuron</T>);
+        out.push(<L key="dmy" plain c={ink.axis} sw={1} p={[[109, 20], [109, 25]]} />);
+        out.push(<T key="lmyelin" x={109} y={15}>myelin</T>, <T key="lnode" x={topNode[0] + 4} y={15} a="start">node</T>);
+        out.push(<L key="dnode" plain c={ink.axis} sw={1} p={[[topNode[0] + 2, 18], [topNode[0], 24]]} />);
+        out.push(<T key="loligo" x={170} y={110} a="start">oligo-</T>, <T key="loligo2" x={170} y={122} a="start">dendrocyte</T>);
+        out.push(<L key="doligo" plain c={ink.axis} sw={1} p={[[167, 108], [137, 104]]} />);
+        out.push(<T key="tspeed" x={170} y={135} a="start" c={ink.shared} b>→ speed</T>);
+        out.push(<T key="tspeed2" x={170} y={147} a="start" c={ink.shared} b>(m/s)</T>);
+        out.push(<T key="lastro" x={96} y={162} a="start">astrocyte</T>);
+        out.push(<L key="dastro" plain c={ink.axis} sw={1} p={[[94, 159], [67, 166]]} />);
+        out.push(<T key="lfoot" x={92} y={190} a="start">end-foot</T>);
+        out.push(<L key="dfoot" plain c={ink.axis} sw={1} p={[[90, 187], [72, 199]]} />);
+        out.push(<T key="tshare" x={150} y={190} a="start" c={ink.shared} b>→ share (%)</T>);
+        out.push(<L key="bf1" c={ink.shared} sw={1.6} p={[[12, capY], [52, capY]]} />, <L key="bf2" c={ink.shared} sw={1.6} p={[[100, capY], [142, capY]]} />);
+        out.push(<T key="lblood" x={58} y={capY + 4} a="start">blood</T>);
+        out.push(<T key="lcap" x={6} y={240} a="start">capillary</T>, <T key="lperi" x={130} y={242} a="start">pericyte</T>);
+        out.push(<L key="dperi" plain c={ink.axis} sw={1} p={[[128, 238], [116, 224]]} />);
+        out.push(<T key="theat" x={6} y={253} a="start" c={ink.shared} b>→ heat (W/kg)</T>);
+        out.push(<T key="lel" x={166} y={276} a="start">electrode</T>);
+        out.push(<T key="lmg" x={62} y={324} a="end">microglia</T>);
+        out.push(<L key="dmg1" plain c={ink.axis} sw={1} p={[[64, 320], [118, 307]]} />, <L key="dmg2" plain c={ink.axis} sw={1} p={[[56, 313], [74, 302]]} />);
+        out.push(<T key="tcount" x={62} y={337} a="end" c={ink.shared} b>→ count</T>);
+        out.push(<L key="sep" plain c={ink.axis} sw={1} dash="3 3" p={[[2, 342], [234, 342]]} />);
+        out.push(<T key="lnerve" x={2} y={355} a="start" c={ink.muted}>a nerve of the arm or leg</T>);
+        out.push(<T key="lsnode" x={pnsNode[0] + 5} y={367} a="start">node</T>);
+        out.push(<L key="dsnode" plain c={ink.axis} sw={1} p={[[pnsNode[0] + 3, 364], [pnsNode[0], 370]]} />);
+        out.push(<T key="lschwann" x={118} y={399}>one Schwann cell per stretch</T>);
         return out;
       }}
     </Canvas>
-    <Caption>Schematic, not to scale. In amber, the number each job hands an engineer. Oligodendrocytes in the brain and spinal cord, and Schwann cells in the nerves of the arm and leg (the strip below the dashed line), wrap axons in myelin and set the speed. Astrocytes and the vessels supply the tissue’s power, and the blood carries its heat away. The vessel wall, with the pericytes and the astrocytes’ end-feet, decides what share of a substance in the blood gets through. Microglia gather around an electrode, and what the tissue does there affects how many cells a recording still hears.</Caption>
+    <Caption>Schematic, not to scale: real internodes are far longer, and a real astrocyte has thousands of fine branches. In amber, the number each job hands an engineer. Oligodendrocytes in the brain and spinal cord, and Schwann cells in the nerves of the arm and leg (the strip below the dashed line), wrap axons in myelin and set the speed; one oligodendrocyte wraps stretches of several axons, one Schwann cell a single stretch. Astrocytes and the vessels supply the tissue’s power, and the blood carries its heat away. The vessel wall, with the pericytes and the astrocytes’ end-feet, decides what share of a substance in the blood gets through. Microglia reach out towards an electrode, and what the tissue does there affects how many cells a recording still hears.</Caption>
   </Figure>;
+}
+
+/** A myelinated fibre cut across, in units: the axon, the compact myelin wound round it as a
+ *  spiral, and the Schwann cell's outer cytoplasm with its nucleus. */
+function FibreCross({ cx, cy, R, r }) {
+  const turns = 7, n = 280, outerIn = R - 2.6;
+  const spiral = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = -Math.PI / 2 + t * turns * 2 * Math.PI, rad = r + 0.7 + (outerIn - r - 1.1) * t; return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; });
+  const nucleus = Array.from({ length: 16 }, (_, i) => { const t = i / 15, a = (24 + 42 * t) * Math.PI / 180, h = Math.sin(Math.PI * t); return [cx + (R - 0.6 + 3.2 * h) * Math.cos(a), cy + (R - 0.6 + 3.2 * h) * Math.sin(a)]; }).concat(Array.from({ length: 14 }, (_, i) => { const t = 1 - (i + 1) / 15, a = (24 + 42 * t) * Math.PI / 180, h = Math.sin(Math.PI * t); return [cx + (R - 0.6 - 1.2 * h) * Math.cos(a), cy + (R - 0.6 - 1.2 * h) * Math.sin(a)]; }));
+  const dots = [[-8, 12], [-3, 16], [3, 13], [-12, 6.5], [9, 9], [0, 20], [-6, 20.5]];
+  return <g>
+    <path d={smooth(ellipse(cx, cy, R, R, 0, 360, 48), true)} fill={tone.tissue} stroke={tone.outline} strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+    <path d={smooth(nucleus, true)} fill={tone.dim} stroke={tone.faint} strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+    <path d={smooth(ellipse(cx, cy, outerIn, outerIn, 0, 360, 48), true)} fill={tone.white} stroke={tone.faint} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+    <path d={smooth(spiral)} fill="none" stroke={tone.outline} strokeOpacity={0.6} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />
+    <path d={smooth(ellipse(cx, cy, r, r, 0, 360, 40), true)} fill={tone.tissue} stroke={tone.outline} strokeWidth={1.2} vectorEffect="non-scaling-stroke" />
+    <path d={smooth(ellipse(cx + 10, cy + 15.5, 4.2, 2, 0, 360, 18, -30), true)} fill="none" stroke={tone.faint} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />
+    <path d={dots.map(([u, v]) => `M${cx + u + 0.55} ${cy + v}a0.55 0.55 0 1 0 -1.1 0a0.55 0.55 0 1 0 1.1 0`).join('')} fill={tone.faint} stroke="none" />
+  </g>;
 }
 
 /** Section 2: one wrapped axon from the side, and the same fibre cut across. */
 export function MyelinFigure() {
   const spacings = budget.hop.map(h => h.spacing_um), lo = Math.min(...spacings), hi = Math.max(...spacings), ratioModel = 0.62;
+  const clip = `glia-cut-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
+  const y0 = 60, nodes = [56, 176], fibre = { at: { x: -80.8, y: y0, scale: 3 }, internodes: 3, internode: 38.8, node: 1.2, g: ratioModel };
+  const Rs = 3 * 2 / ratioModel;
   return <Figure id="myelin">
-    <Canvas max={236} height={282} label={`Schematic of a myelinated axon. Schwann cells each wrap one internode; the middle one is cut away to show the turns of membrane. The signal is rebuilt at node n, spreads passively under the sheath to node n plus 1, and is rebuilt there. The distance between the nodes is the spacing L, ${lo} to ${hi} micrometres in the table, and the time per hop is L divided by v. Below, the fibre in cross-section: axon diameter D a inside the sheath, fibre diameter D outside it, sheath ratio D a divided by D drawn at the fibre model's 0.62. Internode length is not to scale against diameter.`}>
+    <Canvas max={236} height={292} label={`Schematic of a myelinated axon from the side. Schwann cells each wrap one internode, the middle one with its nucleus bulging the sheath; at its left end the sheath is cut away to show the turns of membrane, which end in loops on the axon beside the node. The signal is rebuilt at node n, spreads passively under the sheath to node n plus 1, and is rebuilt there. The distance between the nodes is the spacing L, ${lo} to ${hi} micrometres in the table, and the time per hop is L divided by v. Below, the fibre cut across: the axon, diameter D a, inside the myelin, which is wound round it as a spiral, and the Schwann cell's thin outer layer with its nucleus; D is the fibre's outer diameter, and the sheath ratio D a divided by D is drawn at the fibre model's 0.62. Internode length is not to scale against diameter.`}>
       {() => {
-        const out = [], y0 = 60, nodes = [56, 176];
-        out.push(<Shape key="core" p={box(4, y0 - 3, 228, 6)} c={ink.neutral} fill={ink.fill} sw={1.3} />);
-        [[4, 48], [60, 112], [180, 52]].forEach(([x, w], i) => {
-          out.push(<Shape key={`seg${i}`} p={box(x, y0 - 16, w, 32)} c={ink.walk} fill={ink.walk} o={0.18} sw={1.3} />);
-        });
-        out.push(<Shape key="nuc" p={oval(120, y0 - 17, 10, 4)} c={ink.neutral} fill={ink.neutral} o={0.55} sw={1} />);
-        [y0 - 13, y0 - 10, y0 + 10, y0 + 13].forEach((y, i) => out.push(<L key={`turn${i}`} plain c={ink.walk} sw={0.9} p={[[61, y], [78, y]]} />));
+        const out = [];
+        out.push(<Units key="fibre">
+          <defs><clipPath id={clip}><path d={`M${nodes[0] + 1.9} ${y0 - Rs - 6}L94 ${y0 - Rs - 6}L94 ${y0 + Rs + 6}L${nodes[0] + 1.9} ${y0 + Rs + 6}Z`} /></clipPath></defs>
+          <MyelinatedAxon {...fibre} cell="schwann" />
+          <g clipPath={`url(#${clip})`}>
+            <path d={`M${nodes[0] + 1.9} ${y0 - Rs - 1}L94 ${y0 - Rs - 1}L94 ${y0 + Rs + 1}L${nodes[0] + 1.9} ${y0 + Rs + 1}Z`} fill={ink.ground} />
+            <MyelinatedAxon {...fibre} section />
+          </g>
+          <path d={`M94 ${y0 - Rs - 0.4}L94 ${y0 + Rs + 0.4}`} fill="none" stroke={tone.outline} strokeDasharray="2 1.5" strokeWidth={0.9} vectorEffect="non-scaling-stroke" />
+          <FibreCross cx={56} cy={222} R={40} r={ratioModel * 40} />
+        </Units>);
         out.push(<L key="spread" c={ink.shared} sw={1.8} dash="5 3" p={[[63, y0], [170, y0]]} />);
-        out.push(<T key="lspread" x={128} y={y0 + 13.5} c={ink.shared}>passive spread</T>);
+        out.push(<T key="lspread" x={128} y={y0 + 26} c={ink.shared}>passive spread</T>);
+        out.push(<T key="lcut" x={2} y={y0 + 26} a="start" c={ink.muted}>cut away</T>);
+        out.push(<L key="dcut" plain c={ink.axis} sw={1} p={[[46, y0 + 14], [64, y0 + 9]]} />);
         nodes.forEach((x, i) => {
-          out.push(<L key={`tick${i}`} plain c={ink.shared} sw={2} p={[[x, 30], [x, 44]]} />);
+          out.push(<L key={`tick${i}`} plain c={ink.shared} sw={2} p={[[x, 30], [x, 42]]} />);
           out.push(<T key={`reb${i}`} x={x} y={26} c={ink.shared} b>rebuilt</T>);
-          out.push(<T key={`node${i}`} x={x} y={90}>{i ? 'node n+1' : 'node n'}</T>);
-          out.push(<L key={`dt${i}`} plain c={ink.axis} sw={1.2} p={[[x, 104], [x, 116]]} />);
+          out.push(<T key={`node${i}`} x={x} y={102}>{i ? 'node n+1' : 'node n'}</T>);
+          out.push(<L key={`dt${i}`} plain c={ink.axis} sw={1.2} p={[[x, 108], [x, 120]]} />);
         });
-        out.push(<L key="dim1" c={ink.text} sw={1.3} head={4.5} p={[[116, 110], [nodes[0], 110]]} />, <L key="dim2" c={ink.text} sw={1.3} head={4.5} p={[[116, 110], [nodes[1], 110]]} />);
-        out.push(<T key="lL" x={116} y={130}>{`spacing L: ${lo} to ${hi} µm`}</T>);
-        out.push(<T key="lhop" x={116} y={144} c={ink.shared} b>time per hop = L ÷ v</T>);
+        out.push(<L key="dim1" c={ink.text} sw={1.3} head={4.5} p={[[116, 114], [nodes[0], 114]]} />, <L key="dim2" c={ink.text} sw={1.3} head={4.5} p={[[116, 114], [nodes[1], 114]]} />);
+        out.push(<T key="lL" x={116} y={134}>{`spacing L: ${lo} to ${hi} µm`}</T>);
+        out.push(<T key="lhop" x={116} y={148} c={ink.shared} b>time per hop = L ÷ v</T>);
         // cross-section
-        const cx = 56, cy = 214, R = 40, r = ratioModel * R;
-        out.push(<Shape key="sheath" p={oval(cx, cy, R)} c={ink.walk} fill={ink.walk} o={0.18} sw={1.4} />);
-        [0.7, 0.78, 0.86, 0.93].forEach((f, i) => out.push(<L key={`ring${i}`} plain c={ink.walk} sw={0.8} p={oval(cx, cy, f * R)} />));
-        out.push(<Shape key="axon" p={oval(cx, cy, r)} c={ink.neutral} fill={ink.fill} sw={1.4} />);
+        const cx = 56, cy = 222, R = 40, r = ratioModel * R;
         out.push(<L key="da1" c={ink.text} sw={1.2} head={4} p={[[cx, cy + 4], [cx - r + 1, cy + 4]]} />, <L key="da2" c={ink.text} sw={1.2} head={4} p={[[cx, cy + 4], [cx + r - 1, cy + 4]]} />);
         out.push(<T key="lDa" x={cx} y={cy - 2}>Dₐ</T>);
         out.push(<L key="dD1" c={ink.text} sw={1.2} head={4} p={[[104, cy], [104, cy - R]]} />, <L key="dD2" c={ink.text} sw={1.2} head={4} p={[[104, cy], [104, cy + R]]} />);
-        out.push(<L key="dDt" plain c={ink.axis} sw={1} dash="2 2" p={[[cx, cy - R], [100, cy - R]]} />, <L key="dDb" plain c={ink.axis} sw={1} dash="2 2" p={[[cx, cy + R], [100, cy + R]]} />);
+        out.push(<L key="dDt" plain c={ink.axis} sw={1} dash="2 2" p={[[cx + 6, cy - R], [100, cy - R]]} />, <L key="dDb" plain c={ink.axis} sw={1} dash="2 2" p={[[cx + 6, cy + R], [100, cy + R]]} />);
         out.push(<T key="lD" x={110} y={cy + 3.5} a="start">D</T>);
-        out.push(<T key="lsr" x={122} y={196} a="start">sheath ratio</T>);
-        out.push(<T key="lsrv" x={122} y={209} a="start" c={ink.shared} b>{`Dₐ ÷ D = ${ratioModel}`}</T>);
-        out.push(<T key="lsrm" x={122} y={222} a="start" c={ink.muted}>fibre model</T>);
-        out.push(<T key="lsrr" x={122} y={239} a="start" c={ink.muted}>review: 0.6 to 0.7</T>);
-        out.push(<T key="lcs" x={cx} y={274}>cut across</T>);
+        out.push(<T key="lsr" x={122} y={186} a="start">sheath ratio</T>);
+        out.push(<T key="lsrv" x={122} y={199} a="start" c={ink.shared} b>{`Dₐ ÷ D = ${ratioModel}`}</T>);
+        out.push(<T key="lsrm" x={122} y={211} a="start" c={ink.muted}>fibre model</T>);
+        out.push(<T key="lsrr" x={122} y={243} a="start" c={ink.muted}>review: 0.6 to 0.7</T>);
+        out.push(<T key="lnuc" x={122} y={262} a="start" c={ink.muted}>Schwann nucleus</T>);
+        out.push(<L key="dnuc" plain c={ink.axis} sw={1} p={[[120, 259], [cx + 30, cy + 31]]} />);
+        out.push(<T key="lcs" x={cx} y={284}>cut across</T>);
         return out;
       }}
     </Canvas>
-    <Caption>{`Schematic. Above, one wrapped axon from the side: each Schwann cell is one internode, and the middle one is cut away at its left end to show the turns of membrane. The event is rebuilt at each bare node and spreads passively under the sheath to the next, so one hop covers the spacing L in the time L ÷ v. The spacings ${lo} to ${hi} µm are those of the table below [source: measured]. Below, the same fibre cut across, with the sheath ratio drawn at the fibre model’s 0.62 [choice]; the review gives 0.6 to 0.7 [source]. Internode length is not drawn to scale against diameter: drawn to scale, an internode of 479 µm around an axon of 2.6 µm (the fibre model’s size) would be about 180 times as long as the axon is wide [ours].`}</Caption>
+    <Caption>Schematic. Above, one wrapped axon from the side: each Schwann cell is one internode, its nucleus a bulge on the sheath, and the middle one is cut away at its left end to show the turns of membrane, which end in a row of loops on the axon beside the node. The event is rebuilt at each bare node and spreads passively under the sheath to the next, so one hop covers the spacing L in the time L ÷ v. The spacings {lo} to {hi} µm are those of the table below [source: <a href="#ref-wu">Wu and colleagues 2012</a>, measured]. Below, the same fibre cut across: the myelin is one cell’s membrane wound round the axon as a spiral (drawn with 7 turns; a real sheath has tens), with the sheath ratio drawn at the fibre model’s 0.62 [choice]; the review gives 0.6 to 0.7 [source: <a href="#ref-ronzano">Ronzano and colleagues 2020</a>]. Internode length is not drawn to scale against diameter: drawn to scale, an internode of 479 µm around an axon of 2.6 µm (the fibre model’s size) would be about 180 times as long as the axon is wide [ours].</Caption>
+  </Figure>;
+}
+
+/** Section 2: why speed goes with size.  An unwrapped axon, a wrapped fibre, and the same fibre
+ *  twice as large in every length; amber arcs are hops, each taking the same time t. */
+export function ScalingFigure() {
+  const small = { internodes: 4, internode: 40, node: 2, r: 2.2, g: 0.62 }, big = { ...small, internodes: 2 };
+  const yA = 24, yB = 92, yC = 174, x0 = 20, xBig = 14;
+  const nodesB = axonLayout(small).nodes.map(n => x0 + n), nodesC = axonLayout(big).nodes.map(n => xBig + 2 * n);
+  const RB = small.r / small.g, RC = 2 * RB;
+  const arc = (a, b, base, rise) => Array.from({ length: 17 }, (_, i) => { const t = i / 16; return [a + (b - a) * t, base - 4 * rise * t * (1 - t)]; });
+  return <Figure id="scaling">
+    <Canvas max={236} height={240} label="Schematic, not to scale. Top: an axon with no sheath; the event is rebuilt at every point of its membrane and creeps along it, and its speed grows only as the square root of the axon's diameter. Middle: a wrapped fibre with axon diameter D a and spacing L between nodes; the event hops from node to node, each hop taking the same time t, four hops along the drawing. Bottom: the same fibre made twice as large in every length, axon 2 D a and spacing 2 L; each hop still takes t, so two hops cover the same distance in half the time: twice the speed.">
+      {() => {
+        const out = [];
+        out.push(<Units key="fibres">
+          <path d={`M${x0} ${yA - small.r}L200 ${yA - small.r}L200 ${yA + small.r}L${x0} ${yA + small.r}Z`} fill={tone.tissue} stroke={tone.outline} strokeWidth={1.1} vectorEffect="non-scaling-stroke" />
+          <MyelinatedAxon at={{ x: x0, y: yB }} {...small} cell="schwann" />
+          <MyelinatedAxon at={{ x: xBig, y: yC, scale: 2 }} {...big} cell="schwann" />
+        </Units>);
+        // the creeping event on the bare axon: a band brightening towards its front
+        out.push(<L key="ev" plain c={ink.shared} sw={3.5} p={[[66, yA], [114, yA]]} />);
+        out.push(<L key="evh" c={ink.shared} sw={1.6} head={4.5} p={[[118, yA], [140, yA]]} />);
+        out.push(<T key="h1" x={2} y={10} a="start" c={ink.muted}>no sheath: the event creeps</T>);
+        out.push(<T key="s1" x={x0} y={42} a="start" c={ink.adapted}>speed grows as √Dₐ</T>);
+        out.push(<L key="sep1" plain c={ink.axis} sw={1} dash="3 3" p={[[2, 50], [234, 50]]} />);
+        out.push(<T key="h2" x={2} y={62} a="start" c={ink.muted}>wrapped: each hop takes t</T>);
+        nodesB.slice(0, -1).forEach((a, i) => {
+          out.push(<L key={`hb${i}`} c={ink.shared} sw={1.5} head={4} p={arc(a, nodesB[i + 1], yB - RB - 1.5, 9)} />);
+          out.push(<T key={`tb${i}`} x={(a + nodesB[i + 1]) / 2} y={73} c={ink.shared} b>t</T>);
+        });
+        out.push(<L key="db1" c={ink.text} sw={1.2} head={4} p={[[(nodesB[0] + nodesB[1]) / 2, 104], [nodesB[0], 104]]} />, <L key="db2" c={ink.text} sw={1.2} head={4} p={[[(nodesB[0] + nodesB[1]) / 2, 104], [nodesB[1], 104]]} />);
+        out.push(<T key="lL" x={(nodesB[0] + nodesB[1]) / 2} y={116}>L</T>);
+        out.push(<T key="lDa" x={205} y={96} a="start">Dₐ</T>);
+        out.push(<L key="sep2" plain c={ink.axis} sw={1} dash="3 3" p={[[2, 124], [234, 124]]} />);
+        out.push(<T key="h3" x={2} y={136} a="start" c={ink.muted}>the same fibre, × 2 in every length</T>);
+        nodesC.slice(0, -1).forEach((a, i) => {
+          out.push(<L key={`hc${i}`} c={ink.shared} sw={1.5} head={4} p={arc(a, nodesC[i + 1], yC - RC - 1.5, 10)} />);
+          out.push(<T key={`tc${i}`} x={(a + nodesC[i + 1]) / 2} y={150} c={ink.shared} b>t</T>);
+        });
+        out.push(<L key="dc1" c={ink.text} sw={1.2} head={4} p={[[(nodesC[0] + nodesC[1]) / 2, 192], [nodesC[0], 192]]} />, <L key="dc2" c={ink.text} sw={1.2} head={4} p={[[(nodesC[0] + nodesC[1]) / 2, 192], [nodesC[1], 192]]} />);
+        out.push(<T key="l2L" x={(nodesC[0] + nodesC[1]) / 2} y={204}>2L</T>);
+        out.push(<T key="l2Da" x={210} y={178} a="start">2Dₐ</T>);
+        out.push(<T key="f1" x={2} y={222} a="start" c={ink.shared} b>each hop still takes t:</T>);
+        out.push(<T key="f2" x={2} y={235} a="start" c={ink.shared} b>twice the distance, twice the speed</T>);
+        return out;
+      }}
+    </Canvas>
+    <Caption>Schematic, not to scale: real internodes are about a hundred fibre diameters long, here a few. Top, an axon with no sheath, for contrast: its event is rebuilt at every point of the membrane, so it creeps, and its speed grows only as the square root of the diameter (blue, as for the simple rivals) [source: <a href="#ref-alcami">Alcami and El Hady 2019</a>]. Middle, a wrapped fibre: amber arcs are hops from node to node, each taking the time t. Below, the same fibre doubled in every length, sheath ratio unchanged. If the node’s own time does not change, each of its hops still takes t, so it travels twice as far in the same time. The drawing shows the argument of the text, not a measurement.</Caption>
   </Figure>;
 }
 
 /** Section 4: the brain's capillary wall, the three routes across it, and a leaky wall for contrast. */
 export function BarrierFigure() {
   return <Figure id="barrier">
-    <Canvas max={236} height={398} label="Schematic, not to scale. Top: a brain capillary cut across. Blood in the middle; a ring of endothelial cells joined by tight junctions; the basement membrane around them, with a pericyte inside it; astrocyte end-feet outside it, covering almost all of it. Middle: the wall of a brain capillary from the side, blood on the left and brain on the right. A small fat-soluble molecule passes through the cells; a molecule going between the cells is blocked at the tight junction; glucose crosses through a carrier protein. Bottom: a capillary elsewhere in the body, where a molecule passes through a gap between the cells.">
+    <Canvas max={236} height={398} label="Schematic, not to scale. Top: a brain capillary cut across. Blood in the middle, with a red blood cell; a wall of two endothelial cells, each bulging inwards over its nucleus, overlapping at two tight junctions; the basement membrane around them, split to enclose a pericyte; astrocyte end-feet outside it, tiling almost all of it, each with the stump of its process. Middle: the wall of a brain capillary from the side, blood on the left and brain on the right. A small fat-soluble molecule passes through the cells; a molecule going between the cells is blocked at the tight junction; glucose crosses through a carrier protein. Bottom: a capillary elsewhere in the body, where a molecule passes through a gap between the cells.">
       {() => {
         const out = [], cx = 62, cy = 72;
-        // cross-section
-        [[-175, -105], [-100, -30], [-25, 40], [45, 115], [120, 180]].forEach(([a0, a1], i) => out.push(<Shape key={`foot${i}`} p={band(cx, cy, 43, 49, a0, a1)} c={ink.neutral} fill={ink.neutral} o={0.28} sw={1} />));
-        out.push(<L key="bm" plain c={ink.muted} sw={1.1} p={oval(cx, cy, 35.5)} />, <L key="bm2" plain c={ink.muted} sw={1.1} p={oval(cx, cy, 41.5)} />);
-        out.push(<Shape key="peri" p={band(cx, cy, 36.5, 40.5, 50, 100)} c={ink.neutral} fill={ink.muted} o={0.7} sw={1} />);
-        out.push(<Shape key="cellT" p={band(cx, cy, 26, 34, 181, 359)} c={ink.walk} fill={ink.walk} o={0.2} sw={1.2} />);
-        out.push(<Shape key="cellB" p={band(cx, cy, 26, 34, 1, 179)} c={ink.walk} fill={ink.walk} o={0.2} sw={1.2} />);
-        [0, 180].forEach(a => out.push(<L key={`tj${a}`} plain c={ink.text} sw={2.6} p={[[cx + 26 * Math.cos(a * Math.PI / 180), cy], [cx + 34 * Math.cos(a * Math.PI / 180), cy]]} />));
-        out.push(<T key="lblood" x={cx} y={cy + 4}>blood</T>);
+        // cross-section, drawn with the anatomy kit
+        const CX = { r: 12, junctions: [-30, 205], nuclei: [60, 255], pericyte: 105, feet: 5, feetStart: -75, stalk: 4.5 }, at = { x: cx, y: cy, scale: 2.55 };
+        const P = (name, index, angle) => capillaryCrossPoint(name, at, { ...CX, index, angle });
+        out.push(<Units key="capx"><CapillaryCross at={at} {...CX} junctionColour={ink.text} /></Units>);
+        out.push(<T key="lblood" x={cx} y={cy - 11}>blood</T>);
         const label = (key, text, from, y) => {
           out.push(<L key={`ld${key}`} plain c={ink.axis} sw={1} p={[from, [117, y - 3.5]]} />);
           out.push(<T key={`l${key}`} x={120} y={y} a="start">{text}</T>);
         };
-        label('foot', 'end-foot', [cx + 46 * Math.cos(-0.95), cy + 46 * Math.sin(-0.95)], 22);
-        label('bm', 'basement membrane', [cx + 41.5 * Math.cos(-0.42), cy + 41.5 * Math.sin(-0.42)], 44);
-        label('tj', 'tight junction', [cx + 35, cy], 75.5);
-        label('cell', 'endothelial cell', [cx + 30 * Math.cos(0.6), cy + 30 * Math.sin(0.6)], 100);
-        label('peri', 'pericyte', [cx + 38.5 * Math.cos(1.22), cy + 38.5 * Math.sin(1.22)], 124);
-        out.push(<T key="hx" x={2} y={142} a="start" c={ink.muted}>brain capillary, cut across</T>);
+        label('foot', 'end-foot', P('foot', 0), 22);
+        label('bm', 'basement membrane', P('basement', 0, -3), 44);
+        label('tj', 'tight junction', P('junction', 0), 66);
+        label('cell', 'endothelial cell', P('nucleus', 0), 100);
+        label('peri', 'pericyte', P('pericyte'), 124);
+        out.push(<T key="hx" x={2} y={147} a="start" c={ink.muted}>brain capillary, cut across</T>);
         // the wall from the side: three routes
         const wall = (cells, key) => cells.forEach(([y, h], i) => out.push(<Shape key={`${key}${i}`} p={box(70, y, 20, h)} c={ink.walk} fill={ink.walk} o={0.2} sw={1.2} />));
         out.push(<L key="sep1" plain c={ink.axis} sw={1} dash="3 3" p={[[2, 152], [234, 152]]} />);
@@ -334,7 +418,7 @@ export function BarrierFigure() {
         return out;
       }}
     </Canvas>
-    <Caption>Schematic, not to scale. Above, a capillary of the brain cut across: the endothelial cells meet at tight junctions (the white seams), the pericyte lies within the basement membrane, and the astrocytes’ end-feet sit outside it. Middle, the brain’s wall from the side, with the three routes of the text: a small fat-soluble molecule dissolves through the cells, the seam between cells blocks a water-loving one, and glucose is carried through by a transport protein. Below, a capillary elsewhere in the body, whose wall leaks between the cells.</Caption>
+    <Caption>Schematic, not to scale. Above, a capillary of the brain cut across, with a red blood cell in it: two endothelial cells, each bulging into the lumen over its nucleus, overlap at tight junctions (the white marks on the seams); the pericyte lies within the basement membrane, and the astrocytes’ end-feet tile the outside, each with the stump of its process. The wall and the layers round it are drawn several times too thick for the lumen. Middle, the brain’s wall from the side, with the three routes of the text: a small fat-soluble molecule dissolves through the cells, the seam between cells blocks a water-loving one, and glucose is carried through by a transport protein. Below, a capillary elsewhere in the body, whose wall leaks between the cells.</Caption>
   </Figure>;
 }
 
@@ -369,7 +453,7 @@ export function VesselFigure() {
         return out;
       }}
     </Canvas>
-    <Caption>{`Schematic. Blood enters at the flow F, ${fx(budget.barrier.flow_ml_g_min, 3)} mL per gram per minute [ours, from the review’s figures]. All along the vessel the molecule leaves through the wall, whose area per gram is S, 100 to 200 cm² [source]; the shading and the arrows through the wall fall with the concentration left in the blood. Drawn for the small fat-soluble molecule at the top of its range, ${power10(row.permeability_cm_s)} cm/s, at ${S} cm² per gram: one pass gives up ${sig(100 * E, 2)}% [ours on source]. For sucrose the curve would stay almost flat at 1.`}</Caption>
+    <Caption>Schematic. Blood enters at the flow F, {fx(budget.barrier.flow_ml_g_min, 3)} mL per gram per minute [ours, from the review’s figures]. All along the vessel the molecule leaves through the wall, whose area per gram is S, 100 to 200 cm² [source: <a href="#ref-wong">Wong and colleagues 2013</a>]; the shading and the arrows through the wall fall with the concentration left in the blood. Drawn for the small fat-soluble molecule at the top of its range, {power10(row.permeability_cm_s)} cm/s, at {S} cm² per gram: one pass gives up {sig(100 * E, 2)}% [ours on source]. For sucrose the curve would stay almost flat at 1.</Caption>
   </Figure>;
 }
 
@@ -483,23 +567,27 @@ export function FibreModelFigure() {
 
 /** Section 4: a shank's broad face, and the vessels that cross it. */
 export function ShankFigure() {
-  const v = budget.vessels, r = rand(217), lines = Array.from({ length: 26 }, () => {
-    const x = 14 + 208 * r(), y = 30 + 60 * r(), t = Math.PI * r(), h = 8 + 10 * r();
-    return [[x - h * Math.cos(t), y - h * Math.sin(t)], [x + h * Math.cos(t), y + h * Math.sin(t)]];
+  const v = budget.vessels, top = 52, bot = 68, left = 14, right = 222;
+  const clip = `glia-net-${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
+  const net = capillaryNetwork({ x0: 6, y0: 24, x1: 230, y1: 98, count: 12, seed: 217, step: 5 });
+  // one mark for each pass of a vessel across the broad face, in the middle of the pass
+  const marks = [];
+  net.forEach(pts => {
+    let run = [];
+    const flush = () => { if (run.length) { const m = run[Math.floor(run.length / 2)]; if (m[0] > left + 3 && m[0] < right - 8) marks.push(m); } run = []; };
+    sample(pts, 8).forEach(p => { if (p[1] > top && p[1] < bot && p[0] > left && p[0] < right) run.push(p); else flush(); });
+    flush();
   });
-  const top = 52, bot = 68;
   return <Figure id="shank">
-    <Canvas max={236} height={152} label={`Schematic, not to scale: the broad face of a shank 100 micrometres wide and 8 millimetres long, 0.8 square millimetres, with short vessels lying in every direction around it. Vessels that cross the face are marked. ${v.mm_per_mm3} millimetres of vessel in each cubic millimetre cross a flat surface ${v.per_mm2_of_plane} times per square millimetre, so about ${fx(v.broad_face, 0)} cross the broad face; counting the whole surface of ${fx(v.surface_mm2, 2)} square millimetres the other way gives about ${fx(v.whole_surface, 0)}.`}>
+    <Canvas max={236} height={152} label={`Schematic, not to scale: the broad face of a silicon shank 100 micrometres wide and 8 millimetres long, 0.8 square millimetres, its recording sites near the tip, lying among winding capillaries that run in every direction. Vessels that cross the face are marked. ${v.mm_per_mm3} millimetres of vessel in each cubic millimetre cross a flat surface ${v.per_mm2_of_plane} times per square millimetre, so about ${fx(v.broad_face, 0)} cross the broad face; counting the whole surface of ${fx(v.surface_mm2, 2)} square millimetres the other way gives about ${fx(v.whole_surface, 0)}.`}>
       {() => {
         const out = [];
-        lines.forEach((p, i) => out.push(<L key={`v${i}`} plain c={ink.muted} sw={1.1} p={p} />));
-        out.push(<Shape key="face" p={box(14, top, 208, bot - top)} c={ink.neutral} fill={ink.neutral} o={0.14} sw={1.4} />);
-        lines.forEach(([[x0, y0], [x1, y1]], i) => {
-          if ((y0 - top) * (y1 - top) < 0 || (y0 - bot) * (y1 - bot) < 0 || (y0 > top && y0 < bot) || (y1 > top && y1 < bot)) {
-            const yc = Math.min(Math.max((y0 + y1) / 2, top + 3), bot - 3), xc = x0 + (x1 - x0) * (yc - y0) / ((y1 - y0) || 1e-9);
-            if (xc > 16 && xc < 220) out.push(<C key={`x${i}`} x={xc} y={yc} r={2.2} c={ink.shared} fill={ink.shared} sw={1} />);
-          }
-        });
+        out.push(<Units key="tissue">
+          <defs><clipPath id={clip}><path d="M4 20L232 20L232 102L4 102Z" /></clipPath></defs>
+          <g clipPath={`url(#${clip})`}><CapillaryNet net={net} r={1.1} /></g>
+          <ProbeShank at={{ x: right, y: (top + bot) / 2, rotate: -90, scale: (bot - top) / 7 }} length={(right - left) / ((bot - top) / 7)} base={false} sites={16} />
+          {marks.map(([x, y], i) => <path key={i} d={`M${(x + 2.2).toFixed(2)} ${y.toFixed(2)}a2.2 2.2 0 1 0 -4.4 0a2.2 2.2 0 1 0 4.4 0`} fill={ink.shared} stroke={ink.shared} strokeWidth={1} vectorEffect="non-scaling-stroke" />)}
+        </Units>);
         out.push(<T key="l1" x={118} y={12}>broad face: 100 µm × 8 mm = 0.8 mm²</T>);
         out.push(<T key="l2" x={118} y={122} c={ink.muted}>{`${v.mm_per_mm3} mm of vessel per mm³:`}</T>);
         out.push(<T key="l3" x={118} y={134} c={ink.muted}>{`${v.per_mm2_of_plane} crossings per mm² of plane`}</T>);
@@ -507,8 +595,17 @@ export function ShankFigure() {
         return out;
       }}
     </Canvas>
-    <Caption>Schematic, not to scale (the real face is 80 times longer than it is wide, and the vessels far denser). Amber dots mark the vessels the face meets: each is one the shank ruptures, severs or pulls on its way in. The two counts are our arithmetic on the review’s vessel length [ours on source], an order of magnitude.</Caption>
+    <Caption>Schematic, not to scale (the real face is 80 times longer than it is wide, and the vessels far denser and finer). The shank is drawn face-on with its recording sites near the tip; amber dots mark the vessels the face meets, each one the shank ruptures, severs or pulls on its way in. The two counts are our arithmetic on the review’s vessel length [ours on source], an order of magnitude.</Caption>
   </Figure>;
+}
+
+/** Three short dendrites: a neuron small enough to stand for one cell body among many. */
+const SMALL_DENDRITES = [[-140, 9, 2.4, 0], [-30, 8, 2.2, 0], [95, 9, 2.4, 0]];
+
+/** A tungsten wire cut across, in units: the metal core inside its insulation. */
+function WireEnd({ x, y, r }) {
+  const c = (rr) => `M${x + rr} ${y}a${rr} ${rr} 0 1 0 ${-2 * rr} 0a${rr} ${rr} 0 1 0 ${2 * rr} 0`;
+  return <g><path d={c(r)} fill={tone.white} stroke={tone.pale} strokeWidth={1} vectorEffect="non-scaling-stroke" /><path d={c(r * 0.74)} fill={tone.pale} stroke="none" /></g>;
 }
 
 /** Section 5: what the tissue does around an electrode over time, beside one study's unit counts. */
@@ -519,25 +616,28 @@ export function TissueResponseFigure() {
     ['two weeks', 'astrocyte shell', 2],
     ['6 and 12 weeks', 'more compact', 3],
   ];
-  const r = rand(4242), cells = Array.from({ length: 22 }, () => { const a = 2 * Math.PI * r(), d = 20 + 130 * Math.sqrt(r()); return [a, d]; });
-  const glia = Array.from({ length: 12 }, () => [2 * Math.PI * r(), r()]);
+  const r = rand(4242), cells = Array.from({ length: 11 }, () => { const a = 2 * Math.PI * r(), d = 24 + 118 * Math.sqrt(r()); return [a, d, 360 * r()]; });
+  const glia = Array.from({ length: 7 }, (_, i) => [2 * Math.PI * (i + 0.3 * r()) / 7, r(), 1 + Math.floor(9 * r())]);
+  const astro = Array.from({ length: 5 }, (_, i) => [2 * Math.PI * (i + 0.5) / 5 + 0.3, r()]);
   const counts = [[1, 72], [3, 39], [6, 11]];
   return <Figure id="tissue-response">
-    <Canvas max={236} height={342} label="Schematic, not to scale, from the review's order of events around an implanted electrode, seen from above. At once, microglia near the probe become activated. After about 12 hours they begin to migrate towards it. At two weeks a shell of astrocytes occupies the space 50 to 150 micrometres from the electrode, and fewer neuron cell bodies lie within 50 micrometres. At six and twelve weeks the layers are more compact. Beside it, one study's units per session: 72 at 1 month, 39 at 3 months, 11 at 6 months.">
+    <Canvas max={236} height={342} label="Schematic, not to scale, from the review's order of events around an implanted wire electrode, seen from above with the wire cut across. At once, microglia near the electrode become activated: their branches thicken and shorten. After about 12 hours they begin to migrate towards it and round up. At two weeks a shell of reactive astrocytes occupies the space 50 to 150 micrometres from the electrode, with microglia against the wire, and fewer neuron cell bodies lie within 50 micrometres. At six and twelve weeks the layers are more compact. Beside it, one study's units per session: 72 at 1 month, 39 at 3 months, 11 at 6 months.">
       {() => {
         const out = [], s = 0.27;
         panels.forEach(([when, what, k], i) => {
           const cx = 59 + (i % 2) * 118, cy = 46 + Math.floor(i / 2) * 118;
           out.push(<L key={`e${i}`} plain c={ink.axis} sw={1} dash="3 3" p={oval(cx, cy, 150 * s)} />);
           if (k >= 2) out.push(<L key={`r50${i}`} plain c={ink.axis} sw={1} dash="2 2" p={oval(cx, cy, 50 * s)} />);
-          if (k >= 2) out.push(<Shape key={`sh${i}`} p={[...oval(cx, cy, (k === 3 ? 110 : 150) * s, (k === 3 ? 110 : 150) * s, 0, 360, 36), ...oval(cx, cy, 50 * s, 50 * s, 360, 0, 36)]} c="none" fill={ink.walk} o={k === 3 ? 0.3 : 0.18} sw={0} />);
-          cells.forEach(([a, d], j) => { if (k >= 2 && d < 50 && j % 2) return; out.push(<C key={`n${i}-${j}`} x={cx + s * d * Math.cos(a)} y={cy + s * d * Math.sin(a)} r={1.6} c={ink.neutral} fill={ink.fill} sw={1} />); });
-          glia.forEach(([a, u], j) => {
-            const d = k === 0 ? 30 + 60 * u : k === 1 ? 20 + 35 * u : k === 2 ? 12 + 25 * u : 10 + 14 * u;
-            const x = cx + s * d * Math.cos(a), y = cy + s * d * Math.sin(a);
-            out.push(<L key={`g${i}-${j}`} plain close c={ink.shared} fill={ink.shared} o={k === 0 ? 0.4 : 0.85} sw={1} p={[[x - 1.8, y], [x, y - 1.8], [x + 1.8, y], [x, y + 1.8]]} />);
-          });
-          out.push(<g key={`x${i}`}><L plain c={ink.text} sw={1.6} p={[[cx - 2.5, cy - 2.5], [cx + 2.5, cy + 2.5]]} /><L plain c={ink.text} sw={1.6} p={[[cx - 2.5, cy + 2.5], [cx + 2.5, cy - 2.5]]} /></g>);
+          if (k >= 2) out.push(<Shape key={`sh${i}`} p={[...oval(cx, cy, (k === 3 ? 110 : 150) * s, (k === 3 ? 110 : 150) * s, 0, 360, 36), ...oval(cx, cy, 50 * s, 50 * s, 360, 0, 36)]} c="none" fill={ink.walk} o={k === 3 ? 0.2 : 0.12} sw={0} />);
+          out.push(<Units key={`u${i}`}>
+            {cells.map(([a, d, rot], j) => (k >= 2 && d < 50 && j % 2 ? null : <Neuron key={`n${j}`} at={{ x: cx + s * d * Math.cos(a), y: cy + s * d * Math.sin(a), scale: 0.3 }} axon={rot} length={5} myelin={false} terminals={false} dendrites={SMALL_DENDRITES} />))}
+            {k >= 2 && astro.map(([a, u], j) => { const d = k === 3 ? 82 : 80 + 50 * u; return <Astrocyte key={`a${j}`} at={{ x: cx + s * d * Math.cos(a), y: cy + s * d * Math.sin(a), scale: k === 3 ? 0.3 : 0.4 }} reactive seed={j + 2} toward={(a * 180 / Math.PI) + 180} stroke={ink.neutral} />; })}
+            {glia.map(([a, u, seed], j) => {
+              const d = k === 0 ? 34 + 60 * u : k === 1 ? 24 + 34 * u : k === 2 ? 22 + 10 * u : 20 + 6 * u;
+              return <Microglia key={`g${j}`} at={{ x: cx + s * d * Math.cos(a), y: cy + s * d * Math.sin(a), scale: k >= 2 ? 0.36 : 0.42 }} state={k === 0 ? 'activated' : 'amoeboid'} seed={seed} stroke={ink.shared} />;
+            })}
+            <WireEnd x={cx} y={cy} r={17.5 * s} />
+          </Units>);
           out.push(<T key={`w${i}`} x={cx} y={cy + 55} c={ink.text} b>{when}</T>, <T key={`t${i}`} x={cx} y={cy + 67} c={ink.muted}>{what}</T>);
         });
         // the counts
@@ -554,10 +654,11 @@ export function TissueResponseFigure() {
       }}
     </Canvas>
     <Key items={[
-      { name: 'microglia (amber), gathering towards the electrode', shape: 'diamond', c: ink.shared },
-      { name: 'a neuron cell body', shape: 'circle', c: ink.neutral, hollow: true },
-      { name: 'the electrode, at the centre of each panel', shape: 'cross', c: ink.text },
+      { name: 'microglia (amber): branched when active, rounded as they gather at the electrode', icon: <Microglia at={{ x: 13, y: 7, scale: 0.36 }} state="activated" seed={3} stroke={ink.shared} /> },
+      { name: 'a reactive astrocyte of the shell', icon: <Astrocyte at={{ x: 17, y: 7, scale: 0.3 }} reactive seed={3} toward={180} stroke={ink.neutral} /> },
+      { name: 'a neuron cell body', icon: <Neuron at={{ x: 13, y: 7, scale: 0.4 }} axon={30} length={5} myelin={false} terminals={false} dendrites={SMALL_DENDRITES} /> },
+      { name: 'the electrode: a 35 µm wire cut across, at the centre of each panel', icon: <WireEnd x={13} y={7} r={4.6} /> },
     ]} />
-    <Caption>Schematic, not to scale, drawn from the review’s words [source: Campbell and Wu 2018]; the positions are ours. The pale band from 50 µm out is the astrocyte shell the review reports at two weeks, drawn narrower when the layers become “more compact and localized”. Fewer neuron cell bodies are drawn inside 50 µm from two weeks on. The bars are the study’s units per session [source: Freire and colleagues 2011, mean]; the study found the tissue largely preserved, so the drawing does not say the response caused the fall.</Caption>
+    <Caption>Schematic, not to scale, drawn from the review’s words [source: <a href="#ref-campbell">Campbell and Wu 2018</a>]; the positions are ours, and the cells are drawn larger and fewer than they are. The pale band from 50 µm out is the astrocyte shell the review reports at two weeks, drawn narrower when the layers become “more compact and localized”. Fewer neuron cell bodies are drawn inside 50 µm from two weeks on. The electrode is drawn as one of the study’s 35 µm tungsten wires. The bars are the study’s units per session [source: <a href="#ref-freire">Freire and colleagues 2011</a>, mean]; the study found the tissue largely preserved, so the drawing does not say the response caused the fall.</Caption>
   </Figure>;
 }

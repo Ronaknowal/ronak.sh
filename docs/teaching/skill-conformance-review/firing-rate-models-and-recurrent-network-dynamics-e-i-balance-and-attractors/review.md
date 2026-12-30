@@ -267,3 +267,37 @@ profiles deleted.
 Checks on port 7754: check_claims 0 failures, check_labs 8 PASS, check_leaks 0 unexplained hits; check_page at
 390/32, 768/32 and 1280/32: 0 faults in the opening state and the 79 lab states, 0 console errors (logs in
 page-checks/). rendered-page.txt and rendered-labels.txt refreshed from 1280/32. Ledger proposal regenerated.
+
+## Full pass (29 Dec 2026): drawings, text and sources
+
+- Added drawings: TissueFigure (cortex slab: pyramidal and basket cells, their four connection kinds, the
+  recording pipette, an optical fibre lighting the basket cells), NoisyCellFigure (the integrator as a
+  circuit with noisy input, and one simulated trace), EyeHoldFigure (the eye held by the brainstem
+  integrator, and held angle against time for three loop gains), FlyRigFigure (the fly on its ball under
+  the objective in a cylinder of lights). HallFigure redrawn with human figures. New kit component
+  `anatomy/OpticFibre.jsx` (OpticFibre, opticFibrePoint).
+- Text: the opening walks through the slab; §1 walks through the circuit and trace; §3 ties the discs to
+  the slab and the somatic boutons to the basket axons; §8 split: Seung's integrator with the eye before
+  the line attractor, the fly preparation and Kim et al. before the ring.
+- Sources: Tsodyks et al. 1997 restored (read in full by the unread-sources pass): the paradox in the
+  opening and its condition βJ_ee > 1 beside our derivation in §6. The earlier record called it a refusal
+  named nowhere; that rule is withdrawn and the source is now cited and listed. Gerstner et al. §15.3 read
+  in full; its stability warning added in §10. Every [source] now names its source and links to the
+  references (9 tags replaced, including the legend's bare "[source]"). van Vreeswijk & Sompolinsky 1998
+  stays unread and is named under the references with what it would have checked.
+- No number, program or result changed. check_claims.py: the line requiring "Tsodyks" to be absent now
+  requires the citation and its condition; new checks for the cone half-angle (asin(0.39/1.36) → 17°),
+  the eye curves' τ_eff, the new drawings' prose numbers, and the absence of bare or fragmentary source
+  tags. Against a page text taken from the dev server (tags stripped) it reports 0 failures; the saved
+  rendered-page.txt still has to be refreshed from the final build.
+- Author self-review only; screenshots of the new drawings at 1280/16 and at a 358 px column with 32 px
+  text are in the scratch folder fullpass/p5/rnt (headless Edge on the dev server, not check_page).
+
+## Full pass completed (30 December 2026, second author of batch p5)
+
+- Sources: the Tsodyks et al. 1997 finding (paradox; βJ_ee > 1) matches the page's §1 and §6 text and its reference entry. Wang & Buzsáki 1996 is not cited on this page (its finding belongs to the Hodgkin–Huxley lesson); nothing to change here.
+- TissueFigure: the pyramidal and basket cells are clipped to the slab outline with a `<path>` clipPath (id from useId); before, the apical tufts rose above the pia. The pipette and fibre stay unclipped.
+- check_page at 390/32 and 1280/16 found three opening-state faults in the new drawings, now fixed: the fibre label sat outside the drawing (moved to just above the pia, both widths); the noisy-cell circuit's wire ran through "μ + noise" (label now "source: μ + noise", under the circuit on the right; the §1 walk-through says where it is); a cylinder column ran through "holder" (the holder is labelled on the top row with a leader line, and "objective" moved to the left of the objective).
+- check_page.mjs: the per-state lab re-check now tests only that lab's own drawings for label faults (the opening state still checks every drawing on the page); with the new anatomy drawings, re-testing every drawing at each of hundreds of lab states took over 15 minutes per width. No test was removed or loosened.
+- Final build dist-fp5 (port 7828): see the results below.
+- Results on the final build: check_page 390/32 and 1280/16 opening state [] at both, 79 lab states with 0 new faults, keyboard ok, 0 console errors (page-checks/browser-checks-fullpass.txt). rendered-page.txt and rendered-labels.txt refreshed from the 1280/16 run. check_claims.py: 0 failures; check_leaks.py: 0 unexplained hits.

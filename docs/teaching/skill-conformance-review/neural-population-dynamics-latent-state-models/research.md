@@ -633,3 +633,37 @@ Observed after the finals and labelled so on the page: the walked chair's instru
 600/200/100 against .85); at nudges .01 the walked chair passes the diagnostic in 0 of 10 runs and the unread
 estimates have shrink above 1; the switching model's stickiness was chosen at the top of its list (.995) in 17 of
 20 runs, and its regimes agreed with the feet in only about half the bins.
+
+## Drawing plan (full pass, Dec 2026)
+
+| object / process | views it needs | drawing before this pass | added or changed in this pass |
+|---|---|---|---|
+| Utah array in motor cortex, counts per bin, rows as moving points | thing itself, flow | TissueFigure (rear needles hidden by a dark mask that left a faint rectangle) | mask replaced by a clipPath (id from useId) to the slab plus the array's base outline; cells drawn after the array so their apical shafts show; cells inset |
+| three answers: dynamics, input, static description | comparison | ThreeAnswersFigure | — |
+| the rocking chair, floorboards, the creak counter, push and nudges | thing itself, system in context | ChairFigure (the chair a stick figure; the counter a bare line) | redrawn as a real rocking chair (curved runners, turned legs, seat, arms on posts, spindled back under a top rail) that rolls on its runners; a contact sensor under board 23 |
+| hidden state vs counts | data plot | HiddenLab | — |
+| the model with an input (A, u, w, C, exp, Poisson) | map of relations (signal flow) | ModelFigure | — (a block diagram is the standard form of a state-space model) |
+| step matrix as turn and shrink | process | PhaseFigure | — |
+| co-smoothing vs forecasting | comparison on the data | ScoresFigure | — |
+| the two prediction chains | process, flow | PipelineFigure (text boxes joined by arrows) | redrawn with a small picture of the data at each step: count grid, square-rooted grid, latent path, step arrows, forecast past the cut; four push averages, residual cloud, residual step arrows, average + residual forecast |
+| the monkey reaching experiment with an array in motor cortex; rotating condition averages | thing itself (animal and setup), system in context, data shape | none (in words; Churchland et al. was unread) | **ReachFigure**: macaque reaching to a lit target, array and cable on its head; six condition-averaged trajectories turning the same way from their preparatory states |
+| free chair vs walked chair with the carer's hand | thing itself, comparison | FreeWalkedFigure (stick chairs; the hand a circle on a line) | real rocking chairs in amber and blue; the carer's hand (kit Hand) and forearm resting on the walked chair's top rail |
+| sequence of peaks that makes a rotation (Lebedev et al.) | process, relation | none | **SequenceFigure**: five invented rate curves peaking in a fixed order in two conditions; their projection on two cosine/sine combinations turns |
+| residuals, kicks, instrumental variables | process, data plot | ResidualFigure, KickFigure, InstrumentFigure | — |
+| sitter's rule, model families | relation | FeetFigure, FamiliesFigure | — |
+| fixed points of a fitted flow | process | FixedPointFigure | — |
+| identifiability under a change of coordinates | comparison | CoordinatesFigure | — |
+
+Maths and data plots: PhaseFigure, KickFigure, InstrumentFigure, FixedPointFigure, the labs and tables.
+
+## Source log (full pass, Dec 2026)
+
+| source | route and date | what it changed on the page |
+|---|---|---|
+| Churchland et al. 2012, Nature 487:51 | Claude in Chrome, PMC3393826 (author manuscript), 29 Dec 2026 | ADDS: section 5 now opens with their experiment and finding (a brief, strong rotational component in motor cortex during non-rhythmic reaching, amplitude and phase set by the preparatory state, found with jPCA; the leech-swimming comparison; the dynamical-system reading), drawn in ReachFigure as a shape, not their data. Moved from "not read by us". |
+| Lebedev et al. 2019, Sci Rep 9:18978 | Claude in Chrome, PMC6908571, 29 Dec 2026 | ADDS the caveat: rotations appear whenever neurons peak in a sequence consistent across conditions (shown on Churchland's data and in simulations); drawn in SequenceFigure with invented rates. Moved from "not read by us". |
+| Sussillo & Barak 2013 | not attempted (LOW) | Still unread; a "Not read" note in the Technical references (the method is described through Golub & Sussillo). |
+| an unnamed GPFA paper | UNAVAILABLE (not identifiable from the records) | Not named; GPFA stays described through the benchmark's sentence. |
+| Kafashan et al. 2021 (coordinator's note) | — | Not cited on this page: the 4651 rad⁻² and 48,000 figures belong to Neural Population Coding & Tuning Curves, not to this lesson. Nothing to change here. |
+
+Every source tag now names its source and links to its entry: 13 bare "[source]" tags replaced.

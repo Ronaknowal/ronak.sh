@@ -1,3 +1,22 @@
+An electrode in tissue at two zoom levels, schematic. Top: a slab of cortex cut at right angles to its surface, the pia at the top; an insulated metal microwire comes down from above into the grey matter, and a pyramidal cell stands beside its tip; the wire's upper end leads to the amplifier. A box marks the tip. Bottom: the tip enlarged: the insulation stops a short way above the etched metal point, and the bare metal stands in the salt water between cells, in which sodium and chloride ions drift; the membrane of the nearby cell runs down one side. A box marks one spot of the metal's surface, the place the next drawing enlarges again.
+to the amplifier
+pia (surface)
+cortex
+a cell
+insulated wire
+Na⁺
+Cl⁻
+Na⁺
+Cl⁻
+Cl⁻
+Na⁺
+Na⁺
+this surface:
+next drawing
+bare metal
+insulation
+left: a cell’s membrane
+
 Schematic. On the left a metal wire, in which electrons carry the current; on the right the salt water of the tissue, in which sodium and chloride ions carry it. At the surface between them electrons stop and ions stop. The two ways a current can still cross are marked: charge piling up on both sides of the surface, and a reaction at the surface.
 metal: electrons
 salt water: ions
@@ -48,7 +67,7 @@ potential
 distance from metal (nm)
 a 4 nm membrane, same scale
 
-The measurement set-up, schematic. A beaker of saline holds three electrodes: the working electrode under test, a large counter electrode that closes the current loop, and a reference electrode through which no current flows. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.
+The measurement set-up, schematic. A glass beaker of saline, closed by a cap, holds three electrodes: the working electrode under test, an insulated wire whose bare tip is the only metal in the liquid; a platinum counter electrode wound into a large coil, which closes the current loop; and a silver–silver chloride reference electrode, a glass barrel of salt solution with a chlorided silver wire and a porous plug at its foot, through which no current flows. Three leads clip them to the instrument, which shows the applied sine on its display. The instrument applies a small sine voltage (for a spectrum) or a slow sweep (for a voltammogram) between working and reference, drives the current through working and counter, and measures that current. Every potential on this page is the working electrode against the reference, here silver–silver chloride.
 instrument: sine or sweep
 saline
 working
@@ -186,9 +205,11 @@ potential vs Ag|AgCl (V)
 +0.8
 current
 
-A pore as a ladder, schematic: liquid resistance along the pore (rungs in a row) and double-layer capacitance to the wall (rungs to ground), from the mouth to the sealed bottom. Below, the double-layer voltage along the pore after a constant current for one hundredth, one tenth and one pore time constant. Early on only the part near the mouth is charged; the mouth is always the most polarised point.
+One pore of a porous coating, drawn in section: a narrow channel of liquid between the grains of the coating, open to the saline at its mouth and closed by the metal at its sealed bottom, its walls lined by the double layer. Under it, the same pore as a ladder, schematic: liquid resistance along the pore (rungs in a row) and double-layer capacitance to the wall (rungs to ground), from the mouth to the sealed bottom. Below, the double-layer voltage along the pore after a constant current for one hundredth, one tenth and one pore time constant. Early on only the part near the mouth is charged; the mouth is always the most polarised point.
 mouth
 sealed bottom
+one pore, in section
+metal
 wall (double layer)
 double-layer voltage
 mouth → bottom
@@ -233,3 +254,10 @@ Shannon's criterion drawn on logarithmic axes: charge density per phase against 
 100
 charge per phase (µC)
 µC/cm² per phase
+
+Where the data behind Shannon's line came from, schematic. A slab of cortex cut at right angles to its surface. On the surface, the pia, lies a flat platinum disc electrode a few millimetres across: the kind of electrode, placed on the surface of cat cortex, from which the line was drawn. Beside it, for comparison, a microelectrode's tip, tens of micrometres across, pushed into the grey matter; the review of Cogan and colleagues says microelectrodes do not follow the line's trade between charge and charge density.
+platinum disc on the pia,
+1.6 to 8 mm across
+microelectrode:
+does not follow the line
+cortex (cat, in the studies)

@@ -1,4 +1,5 @@
-import { Canvas, C, Figure, ink, Key, L, R, T } from './PcShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Units } from './PcShared.jsx';
+import { Retina, retinaPoint } from '../anatomy/Retina.jsx';
 
 /* Drawings of the lesson Predictive Coding & Free Energy Principle: the things themselves (the ferry crossing,
  * a retina's centre and surround, the coding chain, the model that makes a reading, the circuit of value and error
@@ -57,27 +58,26 @@ export function FerryFigure() {
 
 export function RetinaFigure() {
   return <Figure id="retina">
-    <Canvas label="Schematic of a centre-surround interneuron. A row of seven light receptors at the top; the middle one is the centre. The six neighbours feed a node that takes their weighted mean: the prediction of the centre, in amber. A subtraction node takes centre minus prediction and sends only that difference on, in blue. Below, two weight profiles drawn as bars: in bright light the surround is strong and narrow; in dim light it is weak and wide, as Srinivasan, Laughlin and Dubs predicted. Schematic, not to scale." height={330} max={300}>
+    <Canvas label="Schematic of a retina cut across, with a centre and a surround. Seven cone receptors stand in a row at the top, among rods, under the dark pigment layer; light comes from below, through the other cells, to reach them. The middle cone, in white, is the centre. A horizontal cell, in amber, spreads under all seven cones and touches each one: it takes their weighted mean, the prediction of the centre. A bipolar cell under the centre cone, in blue, carries centre minus prediction to a ganglion cell, also blue, whose axon sends only that difference on. Below, two weight profiles drawn as bars: in bright light the surround is strong and narrow; in dim light it is weak and wide, as Srinivasan, Laughlin and Dubs predicted. Schematic, not to scale." height={350} max={300}>
       {E => {
-        const out = [], n = 7, gap = (E - 40) / (n - 1), xs = Array.from({ length: n }, (_, i) => 20 + gap * i), mid = 3;
-        const lum = [0.62, 0.66, 0.7, 0.74, 0.71, 0.69, 0.66], mx = xs[1] + 6, my = 104, sx = xs[mid] + 22, sy = 150;
-        xs.forEach((x, i) => {
-          out.push(<R key={`l${i}`} x={x - 5} y={34 - 22 * lum[i]} w={10} h={22 * lum[i]} c={ink.read} fill={ink.read} o={0.35} r={1} />);
-          out.push(<C key={`r${i}`} x={x} y={46} r={7} c={i === mid ? ink.read : ink.neutral} fill={i === mid ? ink.read : ink.fill} />);
-          if (i !== mid) out.push(<L key={`w${i}`} plain c={ink.pred} sw={1.2} p={[[x, 54], [mx, my - 9]]} />);
-        });
-        out.push(<T key="lt" x={4} y={10} a="start" c={ink.muted}>light on seven receptors</T>);
-        out.push(<C key="mean" x={mx} y={my} r={9} c={ink.pred} />);
-        out.push(<T key="ml" x={4} y={136} a="start" c={ink.pred}>weighted mean</T>);
-        out.push(<T key="ml2" x={4} y={150} a="start" c={ink.pred}>= prediction</T>);
-        out.push(<L key="cdown" c={ink.read} sw={1.6} p={[[xs[mid], 54], [sx, sy - 11]]} />);
-        out.push(<L key="pin" c={ink.pred} sw={1.6} p={[[mx + 8, my + 5], [sx - 9, sy - 5]]} />);
-        out.push(<C key="sub" x={sx} y={sy} r={10} c={ink.err} fill="none" />);
-        out.push(<T key="subl" x={sx} y={sy + 4} c={ink.err}>−</T>);
-        out.push(<T key="sl" x={sx + 16} y={sy - 4} a="start" c={ink.err}>centre −</T>);
-        out.push(<T key="sl2" x={sx + 16} y={sy + 10} a="start" c={ink.err}>prediction</T>);
-        out.push(<L key="outp" c={ink.err} sw={1.6} p={[[sx, sy + 10], [sx, sy + 32]]} />);
-        out.push(<T key="ol" x={sx + 8} y={sy + 30} a="start" c={ink.err}>sent on</T>);
+        const out = [], sc = 1.25, w = (E - 8) / sc, at = { x: 4, y: 20, scale: sc }, opt = { width: w };
+        const col = { centreColour: ink.read, horizontalColour: ink.pred, bipolarColour: ink.err, ganglionColour: ink.err };
+        out.push(<T key="lt" x={4} y={12} a="start" c={ink.muted}>light on seven receptors</T>);
+        out.push(<Units key="ret"><Retina at={at} width={w} {...col} /></Units>);
+        const bottom = 20 + 85 * sc;
+        // light, entering from the front of the eye, below
+        [12, 140, E - 10].forEach((x, i) => out.push(<L key={`li${i}`} c={ink.read} sw={1.3} head={4} p={[[x, bottom + 22], [x, bottom + 4]]} />));
+        out.push(<T key="lil" x={19} y={bottom + 17} a="start" c={ink.muted}>light</T>);
+        const hp = retinaPoint('horizontal', at, opt), bp = retinaPoint('bipolar', at, opt), ax = retinaPoint('axon', at, opt);
+        const ly = bottom + 44;
+        out.push(<L key="hl" plain c={ink.pred} sw={1} p={[[34, ly - 11], hp]} />);
+        out.push(<T key="ml" x={4} y={ly} a="start" c={ink.pred}>weighted mean</T>);
+        out.push(<T key="ml2" x={4} y={ly + 14} a="start" c={ink.pred}>= prediction</T>);
+        const rx = Math.min(Math.max(116, E * 0.5), E - 138);
+        out.push(<L key="al" plain c={ink.err} sw={1} p={[[rx + 52, ly - 4], [ax[0] - 8, ax[1] + 1]]} />);
+        out.push(<T key="ol" x={rx} y={ly} a="start" c={ink.err}>sent on</T>);
+        out.push(<L key="bl" plain c={ink.err} sw={1} p={[[rx - 8, ly + 9], [bp[0] - 1, bp[1] + 3]]} />);
+        out.push(<T key="sl" x={rx} y={ly + 14} a="start" c={ink.err}>centre − prediction</T>);
         const prof = (label, ws, y0) => {
           out.push(<T key={`pt${label}`} x={4} y={y0} a="start" c={ink.muted}>{label}</T>);
           ws.forEach((v, i) => {
@@ -86,12 +86,13 @@ export function RetinaFigure() {
           });
           out.push(<L key={`pz${label}`} plain c={ink.axis} sw={1} p={[[8, y0 + 44], [12 + 14 * ws.length, y0 + 44]]} />);
         };
-        prof('bright: strong, narrow surround', [0, -0.15, -0.35, 1, -0.35, -0.15, 0], 204);
-        prof('dim: weak, wide surround', [-0.08, -0.1, -0.12, 1, -0.12, -0.1, -0.08], 270);
+        prof('bright: strong, narrow surround', [0, -0.15, -0.35, 1, -0.35, -0.15, 0], 228);
+        prof('dim: weak, wide surround', [-0.08, -0.1, -0.12, 1, -0.12, -0.1, -0.08], 292);
         return out;
       }}
     </Canvas>
     <Key items={[{ name: 'surround weight (subtracted)', c: ink.pred, shape: 'square' }, { name: 'centre weight', c: ink.read, shape: 'square' }]} />
+    <p className="pc-caption-note">Drawn as a vertebrate retina, after textbook sections; in the fly’s eye the same subtraction is made by the first-order interneurons behind the receptors. Not to scale: cells are far fewer than in life, and the horizontal cell is drawn reaching all seven cones.</p>
   </Figure>;
 }
 

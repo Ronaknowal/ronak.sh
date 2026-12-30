@@ -567,3 +567,42 @@ current (the pilots added I_syn directly); the twin's sigmoid is written with ta
 | L10 three times the training | not run (budget) |
 Seen after the final runs, not tested: the voltage area of one input under the network's update is
 16 % smaller at 0.5 ms than at 1 ms (arithmetic); whether that causes L8's drop was not tested.
+
+## Drawing plan (full pass, Dec 2026)
+
+Named things, the kinds of view each needs, the drawing that shows it now, and what was added.
+**[maths]** / **[data]** mark plots and mathematics.
+
+| Named thing | Views it needs | Drawing now | Added in this pass |
+|---|---|---|---|
+| the vault (analogy) | analogy scene | VaultFigure | kept |
+| two real neurons joined by a chemical synapse (axon hillock, axon, bouton, cleft, receptors, spine, dendrite) | thing itself; zoom (cells → synapse); comparison real vs model | none before: only the model's circles and box | **RealSynapseFigure** (section 1, before the model): cell 1 a Neuron whose axon runs to the apical dendrite of cell 2, a Pyramidal; the contact circled and zoomed to a Synapse with release; labels axon hillock: V > θ, axon: spike, delayed, its dendrite, bouton, cleft, receptors: w_j, spine, current: I_syn. Kit: Neuron, Pyramidal, Synapse |
+| the model's two cells and synapse, I_syn's jump and decay | the model (kept); timeline | SynapseFigure | kept; its paragraph now follows the real cells |
+| one input's PSP | [maths] | PspFigure | kept |
+| coincidence detection of three inputs | [data] lab | CoincidenceLab | kept |
+| the barn owl's delay lines and coincidence cells (nucleus laminaris, magnocellularis axons from both sides, depth map of time difference) | thing itself (owl, the nucleus in section); system in context (head → brainstem → nucleus); flow (two ears' spikes along the axons); scale (700 µm, 160 µs) | none: the species drawing and numbers had been removed while the paper was unread | **OwlFigure** (section 2, before the model idea): a BarnOwlHead (new) with sound from its right, a dashed pointer from its brainstem to a NucleusLaminaris section (new) with two axons a side (left ear dorsal, right ear ventral), the firing dorsal cell, a 700 µm bracket, and "160 µs of travel". New component file anatomy/Laminaris.jsx |
+| the delay-line idea as a model | the model | DelayFigure | kept; label now says it is the owl's circuit reduced to a row |
+| four codes; the task; bins; the coincidence table | timeline; [data] | CodesFigure, TaskFigure, BinsFigure, TableFigure | kept. The event camera is named in passing only (owned by Neuromorphic Neural Interfaces); not drawn |
+| the network, its state arrays, unrolled graph | map of relations; process | NetworkFigure, StateFigure, UnrolledFigure | kept |
+| local rule vs supervised signal | comparison | SignalsFigure | kept |
+| surrogate derivative; backward pass; training loop | [maths]; process | SurrogateFigure, BackwardFigure, LoopFigure, SurrogateLab | kept |
+| conversion | comparison [maths] | ConversionFigure, ConversionLab | kept |
+| twin; experiment; results; weights; inside a trial | comparison; process; [data] | TwinFigure, ExperimentFigure, ResultsFigure, WeightsFigure, InsideLab | kept |
+| clocked vs event-driven update | comparison | OpsFigure | kept |
+| an event-driven chip (cores, each with its own memory of weights and states, events between cores) | thing itself; zoom (chip → die → core); flow (an event in, one row read) | none | **ChipFigure** (section 11): a ChipPackage with its lid off and a 4 × 4 core die, one core zoomed: own memory: weights (one row lit), cell states: V, I_syn, event in "cell 3 fired", spikes out as events. Schematic, not a particular chip. Kit: ChipPackage |
+
+Text revised: section 1 opens with the real cells and walks through them by label before the model
+("The model keeps three things: a delay, a weight, a current"); section 2 restores the owl with its
+numbers and walks through the drawing (right ear first, dorsal cell fires), then reduces it to the
+model idea; section 11 walks through the chip by label and ties it to the event rule and to Lava's
+"own private memory". The cross-link to Neurons, Synapses & Neural Signaling moved to section 1.
+
+### Source log, full pass (30 Dec 2026)
+| source | route | what was read | used for |
+|---|---|---|---|
+| Carr & Konishi 1990, *J Neurosci* 10:3227 (PMC6570189) — the barn-owl paper earlier left unnamed | Claude in Chrome, PMC abstract text, 29 Dec 2026 (unread-sources pass); body scans not read | ipsilateral NM axons enter NL dorsally, contralateral ventrally; 160 µs over the 700 µm depth at all frequencies tested (4–7.5 kHz); conduction velocity 3–5 m/s; maximal response when the delay cancels the disparity, about double the monaural response; unfavourable ITDs well below | RESTORED: section 2 sentence and OwlFigure, marked [source: Carr & Konishi 1990] |
+| "the 403 paper" (unnamed in the old records) | — | the old records hold no title or claim for it | nothing rests on it; not named because no record says what it was |
+
+Every source mark now names its source and links to its Technical-references entry (15 marks;
+the two bare "[source]" tags, the legend and the VGG-16 step count, now name the convention and
+Rueckauer et al. 2017). The Neuronal Dynamics and Neftci entries gained working links.

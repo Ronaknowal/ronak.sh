@@ -228,3 +228,6 @@ Verdict: **ACCEPT**.
 - Section 6: new paragraph on LFP phase shift (Yael 2018) and PhaseFigure, with our numbers from the second-order Butterworth high-pass formula: 18.9 ms lead at 5 Hz, gain 0.987, 0.45 µs at 1 kHz.
 - Every bare [source] and its section-only forms (12) named and linked; TireFigure caption names its source.
 - check_claims: new checks for both sources, the phase numbers recomputed and compared with scipy's Butterworth, no bare tag, note removed.
+
+## Review fixes (30 Dec)
+- TireFigure caption links Neuronal Dynamics, figure 3.3. PhaseFigure's aria says "computed by us from the filter's formula". ChainFigure's amplifier row now draws a headstage (kit Chip.jsx) instead of an amplifier symbol; research.md lists the recording hardware.

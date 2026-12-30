@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc, fixed } from './RntShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Units, fixed } from './RntShared.jsx';
+import { EllipsoidBody, FlyBrain, flyBrainPoint } from '../anatomy/FlyBrain.jsx';
 import { ratenet } from '../../../data/ratenet-results.js';
 import { NET, lowFixedPoint, makeCurve, modelParams, nullclines, slopes } from '../../../data/ratenet-model.js';
 
@@ -377,7 +378,7 @@ export function BalanceFigure() {
 
 export function RingFigure() {
   return <Figure id="ring">
-    <Canvas label="Left: the model ring of 32 rate units. Each unit excites near neighbours and inhibits far ones: the coupling w_0 plus w_1 times the cosine of the angle between them is drawn from one unit, amber near, blue far. A bump of activity, the tallest bars, sits where the cue pointed; after the cue goes, in darkness, the recurrent coupling keeps it there. Right: a schematic of the fly's ellipsoid body, a ring of neurons in which one bump of activity marks the heading; schematic, not to scale." height={222} max={300}>
+    <Canvas label="Left: the model ring of 32 rate units. Each unit excites near neighbours and inhibits far ones: the coupling w_0 plus w_1 times the cosine of the angle between them is drawn from one unit, amber near, blue far. A bump of activity, the tallest bars, sits where the cue pointed; after the cue goes, in darkness, the recurrent coupling keeps it there. Right: the brain of the fruit fly seen from the front, with optic lobes either side, and its ellipsoid body (in amber, on the midline) enlarged below it: a ring of 16 wedges of neurons in which one bump of activity, the lit wedges at the top, marks the heading; schematic, not to scale." height={222} max={300}>
       {E => {
         const out = [], cx = E * 0.34, cy = 100, r = Math.min(54, E * 0.17);
         range(32, i => {
@@ -396,11 +397,17 @@ export function RingFigure() {
         out.push(<T key="w2" x={cx - 30} y={cy + r + 43} c={ink.E}>near +</T>);
         out.push(<T key="w3" x={cx + 30} y={cy + r + 43} c={ink.I}>far −</T>);
         out.push(<T key="t" x={cx} y={14} c={ink.text}>model ring, 32 units</T>);
-        const fx = E * 0.83, fr = Math.min(30, E * 0.1);
-        out.push(<C key="eb" x={fx} y={cy} r={fr} c={ink.neutral} fill={ink.fill} sw={5} />);
-        out.push(<L key="hot" plain c={ink.E} sw={6} p={range(9, i => { const a = -Math.PI / 2 + (i - 4) * 0.12; return [fx + fr * Math.cos(a), cy + fr * Math.sin(a)]; })} />);
-        out.push(<T key="ft" x={fx} y={cy + fr + 22} c={ink.text}>fly ring</T>);
-        out.push(<T key="ft2" x={fx} y={cy + fr + 35} c={ink.muted}>schematic</T>);
+        const fx = E * 0.83, bs = Math.min(0.62, (E * 0.32) / 126), by = 22 + 27 * bs, k = Math.min(1.3, (E * 0.1) / 20), ey = cy + 4;
+        const eb = flyBrainPoint('ellipsoid', { x: fx, y: by, scale: bs });
+        out.push(<T key="fb" x={fx} y={14} c={ink.muted}>fly brain</T>);
+        out.push(<Units key="fly">
+          <FlyBrain at={{ x: fx, y: by, scale: bs }} highlight={{ ellipsoid: ink.E }} highlightOpacity={0.8} />
+          <path d={`M${eb[0] - 2.6} ${eb[1] + 1.6}L${fx - 20 * k} ${ey - 2}M${eb[0] + 2.6} ${eb[1] + 1.6}L${fx + 20 * k} ${ey - 2}`} fill="none" stroke={ink.axis} strokeWidth={1} strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+          <EllipsoidBody at={{ x: fx, y: ey, scale: k }} colour={ink.E} activity={[1, 0.65, 0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.2, 0.65]} />
+        </Units>);
+        out.push(<T key="ft" x={fx} y={ey + 20 * k + 16} c={ink.text}>fly ring</T>);
+        out.push(<Tc key="ft1" x={fx} y={ey + 20 * k + 29} hi={E - 2} c={ink.neutral}>ellipsoid body</Tc>);
+        out.push(<T key="ft2" x={fx} y={ey + 20 * k + 42} c={ink.muted}>schematic</T>);
         return out;
       }}
     </Canvas>

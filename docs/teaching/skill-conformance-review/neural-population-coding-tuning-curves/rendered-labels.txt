@@ -1,11 +1,12 @@
-Our schematic of a reaching experiment, not the 1982 apparatus: eight directions 45 degrees apart, an electrode in motor cortex, and one invented cell's spikes on one trial per direction, with the counting window marked
+Our schematic of a reaching experiment, not the 1982 apparatus. Left, seen from above: an arm holds a handle at the centre and reaches out to one of eight targets 45 degrees apart. Right, the brain seen from the side, front to the left, with a fine wire electrode entering the arm area of the motor cortex, just in front of the central sulcus. Below, one invented cell's spikes on one trial per direction, with the counting window marked
 8 directions
-our sketch, not the
-1982 apparatus
-motor cortex
+handle
 electrode
-schematic,
-not to scale
+motor cortex
+sulcus
+central
+our sketch, not the 1982 apparatus;
+brain after a human's, not to scale
 one trial per direction: spikes
 0°
 6
@@ -29,6 +30,20 @@ one trial per direction: spikes
 time in trial (s)
 shaded: the window, 0.25 s
 count
+
+The cortex under the electrode, cut at right angles to the surface and enlarged: the six layers from I at the surface to VI, a large pyramidal cell in layer V whose apical dendrite rises to the surface, a smaller cell farther from the wire, and the wire's bare tip beside the large cell's body. Below, the voltage at the tip during one trial: the large cell's spikes stand well above the noise and are counted; the farther cell's are small. In the first 0.25 s, the counting window, the large cell fires 7 times.
+I
+II/III
+IV
+V
+VI
+tip
+the recorded cell
+voltage at the tip, one trial
+0 s
+0.25 s
+0.5 s
+▲ counted in the window: K = 7
 
 Counts of one meter on 40 trials at each of eight lantern directions, their means joined into the tuning curve, and a band of one standard deviation
 0

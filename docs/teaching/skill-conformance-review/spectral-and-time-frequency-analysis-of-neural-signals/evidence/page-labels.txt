@@ -1,4 +1,4 @@
-An electrode in cortex records the field. Five single one-second trials each show one or two brief 20 Hz events at different times; the average of their power over trials is a smooth band that seems to last the whole second. The cortex is drawn as a schematic, not to scale.
+A recording probe pushed into a slab of cortex, among pyramidal cells whose apical dendrites run up to the surface, records the field at its lowest site, in the layer of the cell bodies. Five single one-second trials each show one or two brief 20 Hz events at different times; the average of their power over trials is a smooth band that seems to last the whole second. The cortex is drawn as a schematic, not to scale.
 cortex
 electrode
 five trials, 1 s each
@@ -6,7 +6,7 @@ their average power, 20 Hz:
 a band that seems to last
 schematic, not to scale
 
-A motion sensor clipped to a running shoe records up-and-down acceleration. Three sessions — a steady run, strides that wax and wane, and interval sprints with walking between — all have their stride band at the same place, and can have the same spectrum.
+A running shoe from the side, with its sole, foam midsole, upper and laces; a small motion sensor clipped to the laces records up-and-down acceleration. Three sessions — a steady run, strides that wax and wane, and interval sprints with walking between — all have their stride band at the same place, and can have the same spectrum.
 shoe pod
 m/s², up
 steady run
@@ -183,6 +183,17 @@ Hz (log)
 dB
 circle: the pivot, 20 Hz
 
+Four small spectra on log-log axes, each the same baseline (a straight aperiodic line with an alpha peak at 10 Hz, grey) and a changed spectrum (salmon, dashed). First: the peak is lower. Second: the peak has moved up to 11.8 Hz. Third: the whole spectrum is lower by 1.5 dB. Fourth: the aperiodic line is flatter, exponent 1.5 instead of 2.0, turned about 20 Hz, with the peak unchanged. In every panel the mean power in the 8 to 12 Hz band falls, by 1.4, 1.4, 1.5, 1.6 dB.
+peak lower
+α −1.4 dB
+peak moved
+α −1.4 dB
+all lower
+α −1.5 dB
+line flatter
+α −1.6 dB
+4 to 30 Hz, log; grey box: 8–12 Hz
+
 Two ways to measure the alpha peak above the background, on one spectrum in log-log. The flank rule draws a straight line through the 5–7 Hz and 13–15 Hz flanks and takes the average height of 8–12 Hz above it. The fitted line uses 2–45 Hz with 6–14 Hz left out and takes the largest height in 8–12 Hz above it.
 2
 10
@@ -213,7 +224,7 @@ fitted line, α
 4
 reported change, dB
 
-A cell beside an electrode fires spikes of the module's shape (trough-to-peak 0.565 ms). Its spectrum is broad, reaching kilohertz. A low-pass filter at 300 Hz keeps a tail of it in 80–200 Hz. Below, the field band's density with no firing, with five cells firing at 40 Hz (a broad rise, no peak), and with a 50 Hz rhythm added (a narrow peak).
+A pyramidal cell beside the bare tip of a wire electrode fires spikes of the module's shape (trough-to-peak 0.565 ms). Its spectrum is broad, reaching kilohertz. A low-pass filter at 300 Hz keeps a tail of it in 80–200 Hz. Below, the field band's density with no firing, with five cells firing at 40 Hz (a broad rise, no peak), and with a 50 Hz rhythm added (a narrow peak).
 cell and
 electrode
 spike, 2.2 ms
@@ -240,6 +251,16 @@ random phases
 5 trials
 one source in both
 zero lag
+
+Schematic, not to scale. A slab of cortex in which a patch of pyramidal cells is active together: their synaptic currents make one source of field potential, whose field spreads through the tissue as nested contours. Two probe shanks stand at different distances, A near the patch and B farther away; a reference electrode lies on the surface far off. Below, the traces at A and B: the same wave, smaller at B, peaking at the same moments, with no delay.
+one source
+A
+B
+ref
+active patch: the source
+A
+B
+same moments: zero lag
 
 10 trials with a shared source of share 0.00. Coherence 0.190, imaginary part +0.120, trial-shuffled level 0.253.
 |C| = 0.190

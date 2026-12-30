@@ -1,19 +1,24 @@
 A boatbuilder does not build a boat to find out whether it is fast. They tow a model hull, a twentieth of the size, down a long tank of water and measure the drag on it. But the drag has parts, and the parts do not carry to the full-size boat in the same way.
 
 the full boat (20 times longer)
-carriage rail
-model hull, 1:20
+rail
+carriage
+force gauge
+model, 1:20
+bow wave
+paint
 · paint: the same per m² at any size
 · bow wave: carries by a scaling rule
 · another yard’s model: its own rule
+Notice that the gauge on the post measures one number, the drag, while the drawing shows two of its causes: the paint rubbing the water all along the wet hull, and the wave pushed up at the bow. A towing tank and its carriage are drawn schematically; the analogy carries no numbers.
 
-The grip of the paint on the water is the same on every square metre, whatever the size. The wave the bow pushes up grows with the hull, by a scaling rule that boatbuilders know. And a model built from another yard’s plans follows that yard’s rule, not this one. A single model in a single tank cannot tell these three apart. Two models of different size can tell “the same” from “scaled”, and a model from the other yard tells this yard’s rule from theirs. When the real boat can be tried on real water, that beats every model. (The tank is an analogy; it carries no numbers.)
+In the drawing, the carriage runs along rails above the water and drags the model by a post; the gauge on the post reads the drag, one number. Two of its causes are drawn. The grip of the paint on the water, all along the wet hull, is the same on every square metre, whatever the size. The wave the bow pushes up, the crest at the front of the model, grows with the hull, by a scaling rule that boatbuilders know. And a model built from another yard’s plans follows that yard’s rule, not this one. A single model in a single tank cannot tell these three apart. Two models of different size can tell “the same” from “scaled”, and a model from the other yard tells this yard’s rule from theirs. When the real boat can be tried on real water, that beats every model. (The tank is an analogy; it carries no numbers.)
 
 A mouse is a model hull. It is small, it is a rodent, and some of what it does is the same as in any mammal. Here is the question of this lesson, in the form an engineer meets it. A small device catches a stumble in mice: it senses the slip and stimulates the leg muscle before the mouse’s own fastest reflex would. How fast must it be in a 70 kg mammal, and which numbers from the mouse can be carried there, and how? We answer for a 70 kg mammal by published scaling rules. For a person, the step that settles it is to measure people, as Functional Neuroanatomy did when it used published timings of a route through the bodies of healthy volunteers.
 
 The answer, in short. First ask whether the quantity can be measured in people without harm, because what is peculiar to people cannot be learned from any other species. Otherwise, carry a number by its kind. Some quantities are the same in every mammal; some are set by size and carry by a rule; some are set by lineage, so that the rule of one group of species misleads another. The device replaces only part of the reflex: that part takes 3.05 ms at 25 g and 20.26 ms at 70 kg by the published rules, a factor of 6.64, where the whole reflex grows by a factor of 5.07. Simple rivals win more often than one might hope. On our simulated bench, carrying the number of the measured species nearest in size, scaled by a fixed textbook exponent, is within a few hundredths of the best fitted rule on quantities set by size. For a quantity that is the same everywhere, the plain average of the measured species is the best animal rule at every scatter we tried (×1.10 at ζ = 0.05, against ×1.13 for carrying the mouse’s number without change), and at the smallest scatter it even beats one measurement of the person. Carrying the mouse’s number is off by a factor of about 7.27 for a quantity set by size. And where species scatter widely around any rule, the fixed exponent carried from a relative shows no settled difference from the best fitted rule. The convenient pair of species, a mouse and a rat, gives a line that swings wildly at a large body.
 
-Nothing on this page is a claim about any device, treatment or person. The page marks where each number comes from: [source] for a paper, with its conditions; [choice] for a number we picked; [ours] for our own arithmetic or simulation. The simulated species and quantities are made up, and the page says what follows from how they were made.
+Nothing on this page is a claim about any device, treatment or person. The page marks where each number comes from: [source: …] for a paper, named at the mark and linked to its entry under Technical references, with its conditions; [choice] for a number we picked; [ours] for our own arithmetic or simulation. The simulated species and quantities are made up, and the page says what follows from how they were made.
 
 1. Six nervous systems and a dish of tissue at one glance
 
@@ -21,8 +26,8 @@ Before any number is carried, it helps to know what each animal is for. The coun
 
 worm, hermaphrodite
 302
-fly, brain (2022 quote)
-about 100,000
+fly, adult brain
+139,255
 zebrafish, adult
 about 10 million
 mouse
@@ -37,11 +42,11 @@ human
 10¹¹
 neurons (steps of 1,000 times)
 
-The worm C. elegans has 302 neurons in the hermaphrodite and 385 in the male [source: as quoted by Wang and colleagues, 2025, from Cook and colleagues, 2019], and every connection between them has been traced. The fly’s brain has about 100,000 neurons, as a 2022 review quotes them from a map of part of the brain published in 2020; a map of the whole adult fly brain was published in 2024, which we could not open, so no count from it is printed here. An adult zebrafish brain has about 10 million, a mouse brain about 70 million, a macaque brain 6.4 billion [source: all as quoted by Haynes and colleagues, 2022, the macaque from their Table 1, read on the page image]. The adult male human brain has 86 billion neurons and weighs about 1.5 kg [source: Herculano-Houzel, 2009].
+The worm C. elegans has 302 neurons in the hermaphrodite and 385 in the male [source: as quoted by Wang and colleagues 2025, from Cook and colleagues 2019], and every connection between them has been traced. The whole brain of one adult female fly, mapped cell by cell from electron microscope images, holds 139,255 neurons joined by about 54.5 million chemical synapses [source: Dorkenwald et al. 2024]; a 2022 review still gave about 100,000, from a map of part of the brain [source: Haynes et al. 2022], and the 2024 paper itself writes the order of magnitude, 10⁵. An adult zebrafish brain has about 10 million, a mouse brain about 70 million, a macaque brain 6.4 billion [source: all as quoted by Haynes and colleagues 2022, the macaque from their Table 1, read on the page image]. A rat brain, the mouse’s usual partner on the bench below, has about 200 million (200.13 million, the mean of four adult rats) [source: Herculano-Houzel and Lent 2005]: about three mice, not a different scale of animal. The adult male human brain has 86 billion neurons and weighs about 1.5 kg [source: Herculano-Houzel 2009].
 
 Size is only one column. What matters for a question is what can be measured in each, and on which body. The same review scores the vertebrate models for live optical imaging and for genetic tools; we copy only the four rows that matter here and the words of their scale.
 
-What can be asked of each model [source: Haynes and colleagues, 2022, Table 1, read on the page image; − none, + some, ++ good, +++ excellent]
+What can be asked of each model [source: Haynes and colleagues 2022, Table 1, read on the page image]; − none, + some, ++ good, +++ excellent
 model	neurons in the adult	live optical imaging	genetic tools	regeneration	useful features, in the review’s words
 human tissue	86 billion	−	−	−	“High relevance to disease”
 macaque	6.4 billion	+	+	−	“~92% genetic conservation to humans”
@@ -50,7 +55,7 @@ zebrafish	10 million	++	+++	++	“transparent in the embryonic and larval stages
 worm (C. elegans)
 302 or 385 · all wiring traced
 fly
-~100,000 · wiring of a reflex
+139,255 · wiring of a reflex
 zebrafish, larva
 10 million · see-through larva
 mouse
@@ -59,7 +64,7 @@ macaque
 6.4 billion · skilled arm use
 human tissue
 86 billion · human cells
-Not to scale. Counts are of neurons in the adult [source, as above; for the zebrafish the adult count, though the larva is the one that is transparent; for human tissue the count of the whole brain the tissue comes from]. The second phrase is what the paragraph below asks of each.
+Not to scale: a worm is about 1 mm long, a fly 2.5 mm, a larva 4 mm. Counts are of neurons in the adult [source: as in the paragraph above; for the zebrafish the adult count, though the larva is the one that is transparent; for human tissue the count of the whole brain the tissue comes from]. The second phrase is what the paragraph below asks of each.
 
 So the question decides the model, and the drawing pairs each one with its question. If you want the whole wiring of a reflex, the worm or the fly gives it. If you want to switch one type of cell on and off, the mouse has the tools. If you want to watch a whole brain at work, the larval zebrafish is transparent. If you want skilled arm movement close to ours, the macaque. If you want human cells, tissue removed in surgery can be kept alive in a dish for a while. And if you want a delay or a perception, people can often simply be measured. A matrix like this says what you can ask. It does not say whether the answer carries to a person. For that we need numbers measured in many species, and the plainest such number is a reflex time.
 
@@ -67,19 +72,18 @@ Choosing a model is also an ethical choice. The United Kingdom’s national orga
 
 2. One reflex, many sizes: what is set by size
 
-More and Donelan (2018) asked how the fastest reflex of a leg, the stretch reflex of a calf muscle, scales with body size across land mammals from shrews to elephants. They split it into six parts, from the stretch to the muscle’s peak force, and gave each part as a × Mb milliseconds, with M the body mass in kilograms [source: their Table 1, read on the page image]. Three parts they treated, in their word “preliminarily”, as the same at every size: sensing 0.6 ms, the synapse in the spinal cord 0.7 ms and the junction between nerve and muscle 0.9 ms. Three grow with size: nerve conduction 5.3 M0.30, the muscle’s electromechanical delay 4.3 M0.21, and force generation 17.6 M0.20.
+More and Donelan (2018) asked how the fastest reflex of a leg, the stretch reflex of a calf muscle, scales with body size across land mammals from shrews to elephants. They split it into six parts, from the stretch to the muscle’s peak force, and gave each part as a × Mb milliseconds, with M the body mass in kilograms [source: More and Donelan 2018, Table 1, read on the page image]. Three parts they treated, in their word “preliminarily”, as the same at every size: sensing 0.6 ms, the synapse in the spinal cord 0.7 ms and the junction between nerve and muscle 0.9 ms. Three grow with size: nerve conduction 5.3 M0.30, the muscle’s electromechanical delay 4.3 M0.21, and force generation 17.6 M0.20.
 
-spinal
-cord
-calf muscle
-1 spindle
+spinal cord
+device
 2 sensory fibre
 2 motor axon
 3 synapse
 4 junction
+1 spindle
+calf muscle
 5
 6
-device
 part
 25 g
 70 kg
@@ -117,18 +121,18 @@ still waits for
 whole reflex (ms)
 14.35
 72.82
-Schematic, not to scale. The numbers 1 to 6 follow the signal in the paper’s order: from the spindle in the muscle up the sensory fibre (2), across the synapse in the spinal cord (3), down the motor axon (2 again) to the junction (4), and into the muscle (5) until it pulls (6). Times in ms by More and Donelan’s rules [source; ours: the arithmetic]; the last column is the exponent b of body mass M in each part’s rule, and 0 means the same at every size. The device (violet) senses the stumble and stimulates the motor nerve near the muscle, so it takes the place of parts 1 to 3 and still waits for 4 to 6.
+Schematic, not to scale. The numbers 1 to 6 follow the signal in the paper’s order: from the spindle in the muscle up the sensory fibre (2), across the synapse in the spinal cord (3), down the motor axon (2 again) to the junction (4), and into the muscle (5) until it pulls (6). Times in ms by More and Donelan’s rules [source: More and Donelan 2018; ours: the arithmetic]; the last column is the exponent b of body mass M in each part’s rule, and 0 means the same at every size. The device (violet) senses the stumble and stimulates the motor nerve near the muscle, through a cuff round the nerve wired to a small implanted stimulator, so it takes the place of parts 1 to 3 and still waits for 4 to 6. The sensory fibre is drawn solid and the motor axon dashed; both run in the same nerve. The spindle and the junction are drawn far larger than they are, and the cord's roots in the plane of the cut.
 
 Follow the numbers in the drawing: the stretch is sensed in the spindle (1), the signal runs up the sensory fibre (2), crosses one synapse in the spinal cord (3), runs back down the motor axon (2 again), crosses the junction (4), and the muscle takes time to start (5) and to build its force (6). The table under the loop gives each part at the two sizes of this lesson; parts 2, 5 and 6 are the ones that grow.
 
-Why does nerve conduction grow? The authors had found in a previous study that the speed of the fastest nerve fibres “remains nearly constant across the full size range” of land mammals, so the time grows with the length of the fibre, and a larger animal has longer legs [source: More and Donelan, 2018, on their 2010 work]. Speed in a fibre is set by its diameter and its myelin, the subject of Neural Cell Biology. Summed, their rules give a shrew-sized mammal of 5 g a reflex of 10.8 ms and an elephant-sized one of 5000 kg 192.8 ms [ours, on their table]; their own words are “just 10 ms” and “about 180 ms”.
+Why does nerve conduction grow? The authors had found in a previous study that the speed of the fastest nerve fibres “remains nearly constant across the full size range” of land mammals, so the time grows with the length of the fibre, and a larger animal has longer legs [source: More and Donelan 2018, on their 2010 work]. Speed in a fibre is set by its diameter and its myelin, the subject of Neural Cell Biology. Summed, their rules give a shrew-sized mammal of 5 g a reflex of 10.8 ms and an elephant-sized one of 5000 kg 192.8 ms [ours, on their table]; their own words are “just 10 ms” and “about 180 ms”.
 
 The lab below sums the six parts at any body mass. The mouse-sized bar stays fixed; the slider moves the other.
 
 mouse-sized, 25 g: 14.4 ms
 replaced: 3.1 ms
-chosen, 446 kg: 110.3 ms
-replaced: 34.3 ms
+chosen, 5,000 kg: 192.8 ms
+replaced: 69.5 ms
 0
 50
 100
@@ -142,9 +146,9 @@ neuromuscular junction
 electromechanical
 force generation
 Body mass (log scale)
-446 kg
+5,000 kg
 
-At 446 kg the whole reflex takes 110.3 ms by the six rules, 7.69 times the mouse-sized 14.4 ms. The three parts a stimulator would replace take 34.3 ms, 11.25 times the mouse-sized 3.05 ms; the junction and the muscle, which it still waits for, take 76.0 ms. Nerve conduction is 30 % of the whole.
+At 5,000 kg the whole reflex takes 192.8 ms by the six rules, 13.44 times the mouse-sized 14.4 ms. The three parts a stimulator would replace take 69.5 ms, 22.78 times the mouse-sized 3.05 ms; the junction and the muscle, which it still waits for, take 123.3 ms. Nerve conduction is 35 % of the whole.
 
 Now the device. It senses the stumble itself and stimulates the motor nerve close to the muscle. That replaces sensing, the nerve conduction and the synapse, but the signal must still cross the junction, and the muscle must still turn it into force. So the device does not race the whole reflex; it races the parts it replaces. We assume here that the stimulation is close enough to the muscle for the remaining length of nerve to be negligible, and say so. Those three parts take 3.05 ms at 25 g and 20.26 ms at 70 kg [ours, on their table]: a factor of 6.64, larger than the whole reflex’s 14.35 to 72.82 ms, a factor of 5.07, because the replaced parts hold most of the nerve, which grows fastest. Carry the mouse’s number without change, and a device for a 70 kg mammal would be built about 6.6 times faster than it needs to be, which wastes effort, but would not be too slow. Carry it the other way, from a large animal to a small one, and it would be too slow.
 
@@ -154,7 +158,23 @@ One more thing the table shows. Their single line for the whole reflex, 31.0 M0.
 
 3. Same size, different rule: what is set by lineage
 
-Herculano-Houzel (2009) counted neurons by dissolving brains into a suspension of cell nuclei and counting them, across rodents and primates. Her summary: “a 10-fold increase in the number of neurons in a rodent brain results in a 35-fold larger brain”, while in primates it results “in an increase in brain size of only 11-fold”. So brain mass grows as neurons to the power log10 35 = 1.544 in rodents and log10 11 = 1.041 in primates [ours, from her fold changes]. Carried to the human count, the rodent rule gives a brain that “would be predicted to weigh overwhelming 35 kg” [source]. The human brain weighs about 1.5 kg, as the primate rule says it should.
+The counts above, and the rules below, come from one method: a brain is dissolved into a liquid of cell nuclei and drops of it are counted.
+
+1. the fixed brain
+of one adult rat
+2. ground in detergent
+membranes go, nuclei stay
+3. a suspension of nuclei
+stirred until even
+4. count a sample
+dot: nucleus; ring: neuron
+adult rat: 331.65 million cells,
+60.31 % neurons = 200.13 million
+Notice that nothing is counted in the brain itself: the brain becomes a liquid in which every cell is one nucleus, and a few drops stand for the whole. The counts are the means of four adult rats [source: Herculano-Houzel and Lent 2005, Table 1]; the vessels, grid and nuclei are schematic, not to scale, and the ringed share in the drawing is not the measured one.
+
+Follow the four steps. The brain (1) is first fixed, which hardens each cell’s nucleus. It is ground in a glass homogenizer (2) in a solution with a detergent, which dissolves the cell membranes and leaves the nuclei whole, one per cell. The nuclei float in a suspension (3) that is stirred until a drop holds the same share of them as the whole. Drops go onto a ruled counting chamber under a microscope (4): a dye that binds DNA marks every nucleus, which counts the cells, and an antibody against a protein found in neurons’ nuclei, NeuN, marks the neurons. In four adult rats this gave 331.65 million cells, of which 60.31% were neurons: 200.13 million [source: Herculano-Houzel and Lent 2005, Table 1]. The method makes no assumption about how cells are packed in the tissue, which is why it can compare a mouse with an elephant.
+
+Herculano-Houzel (2009) counted neurons this way across rodents and primates. Her summary: “a 10-fold increase in the number of neurons in a rodent brain results in a 35-fold larger brain”, while in primates it results “in an increase in brain size of only 11-fold”. So brain mass grows as neurons to the power log10 35 = 1.544 in rodents and log10 11 = 1.041 in primates [ours, from her fold changes]. Carried to the human count, the rodent rule gives a brain that “would be predicted to weigh overwhelming 35 kg” [source: Herculano-Houzel 2009]. The human brain weighs about 1.5 kg, as the primate rule says it should.
 
 0.1
 1
@@ -169,9 +189,9 @@ the human brain: 86 billion neurons, 1.5 kg
 the rodent rule at 86 billion neurons: 35 kg
 the rodent rule at 1.5 kg: 11.2 billion neurons
 
-Run the rodent rule backwards from her 35 kg point, assuming it is one straight line on log-log paper: a 1.5 kg brain would hold 11.2 billion neurons, where the human brain holds 86 billion [ours]. Two of her pairs make the same point at similar brain size: owl monkeys hold 1,468 million neurons and agoutis, a rodent, 857 million; capuchin monkeys 3.7 billion and capybaras 1.6 billion [source]. A rule fitted on mice and rats and carried to a person would be wrong by a factor of several here, and no amount of rodent data would show it.
+Run the rodent rule backwards from her 35 kg point, assuming it is one straight line on log-log paper: a 1.5 kg brain would hold 11.2 billion neurons, where the human brain holds 86 billion [ours]. Two of her pairs make the same point at similar brain size: owl monkeys hold 1,468 million neurons and agoutis, a rodent, 857 million; capuchin monkeys 3.7 billion and capybaras 1.6 billion [source: Herculano-Houzel 2009]. A rule fitted on mice and rats and carried to a person would be wrong by a factor of several here, and no amount of rodent data would show it.
 
-Lineage can also hide a difference of mechanism behind a likeness of behaviour. Grid cells, which fire at the corners of a lattice as an animal moves, were thought from work in rats to need a brain rhythm called theta. A review quotes the finding that “grid cells are formed in the entorhinal cortex of bats in the absence of theta oscillations” [source: as quoted by Keifer and Summers, 2016]. Similar cells, different mechanism: a likeness of what is seen does not prove a likeness of how it is made. The same review counts how narrow the field’s choice has been: “In 1970, 27% of published articles on the nervous system used rodent animal models and rose to 41% in the 1990s”, and in 2015 it was 32% [source].
+Lineage can also hide a difference of mechanism behind a likeness of behaviour. Grid cells, which fire at the corners of a lattice as an animal moves, were thought from work in rats to need a brain rhythm called theta. A review quotes the finding that “grid cells are formed in the entorhinal cortex of bats in the absence of theta oscillations” [source: as quoted by Keifer and Summers 2016]. Similar cells, different mechanism: a likeness of what is seen does not prove a likeness of how it is made. The same review counts how narrow the field’s choice has been: “In 1970, 27% of published articles on the nervous system used rodent animal models and rose to 41% in the 1990s”, and in 2015 it was 32% [source: Keifer and Summers 2016].
 
 So a number has a kind, and the kind decides how it carries. But nobody hands you the kind. You see a few species’ values, each with its own quirks, measured with some scatter. How badly can that go, and which species should you measure? That is a question a small simulation can answer.
 
@@ -220,10 +240,13 @@ The rules an engineer might use are these. Carry the mouse number. Carry the num
 
 Try the bench yourself before the tables. Which rule wins depends on the kind; watch how far the line through mouse and rat swings at the person, and what the primate step does to a quantity set by lineage.
 
+−0.75
+−0.50
+−0.25
 0.00
-0.50
-1.00
+0.25
 mouse
+marmoset
 macaque
 dog
 person
@@ -256,13 +279,13 @@ Example quantity
 4
 
 Off at the person for this quantity, and in brackets the median over the 20 final worlds:
-nearest in size: ×2.52 high (×2.25)
-nearest relative: ×1.51 low (×1.78)
-fixed exponent 0.25: ×3.26 high (×2.24)
-average (no slope): ×1.28 low (×2.56)
-one line: ×2.10 high (×1.45)
-line + primate step: ×1.36 high (×1.14)
-carry the mouse number: ×3.46 low (×7.26)
+nearest in size: ×1.59 high (×2.27)
+nearest relative: ×1.95 low (×1.81)
+fixed exponent 0.25: ×2.05 high (×2.23)
+average (no slope): ×1.76 low (×2.83)
+one line: ×1.05 high (×1.50)
+line + primate step: ×1.45 low (×1.40)
+carry the mouse number: ×1.91 low (×7.28)
 measure the person: (×1.06)
 
 Median factor off at the 70 kg primate, ζ = 0.05, species measured: mouse, dog and macaque unless the row says otherwise [ours; 20 final worlds]
@@ -458,7 +481,7 @@ in a dish
 in a dish
 shift: measured
 shift: assumed
-the mouse’s
+= the mouse’s
 The mouse can be measured in both places, so its preparation shift is known. The person can be measured only in the dish; the value wanted is the body’s. The correction subtracts the mouse’s shift from the person’s dish value, which is right only if the two share the shift. The four places are the four points of the next drawing.
 
 The second drawing puts the same four places on one scale: the mouse’s body and dish on the left, the person’s dish and the estimate made from it on the right, beside the person’s true value.
@@ -476,13 +499,13 @@ true value
 
 The drawing uses example values [choice]; the bench uses its own. There the dish shifts every value by 0.1 to 0.4 in log10, up or down, plus a part that differs between species with spread ζprep [choice]. The raw human dish value is then off by ×1.77, which is no finding: it is the middle of the shift we chose. Corrected by the mouse’s shift it is off by ×1.11 at ζprep = 0.02 and ×1.16 at 0.05 [ours], whatever the kind of quantity. The formula of the deeper part of section 5, with three readings and two species’ parts of the shift, gives the same (0.063 against 0.064 in log10 at 0.05). The condition is the whole argument: the corrected dish is only as good as the claim that the mouse and the person share the shift. That claim can itself be tested, in a second species whose dish and body can both be measured.
 
-Population and preparation shape animal results in ways that are not about species at all. A review of animal models of stroke lists several [source: van der Worp and colleagues, 2010]: “animals used in stroke models were almost invariably young”; “only about 10% of focal ischaemia studies have used animals with hypertension”; “the median time between the onset of ischaemia and start of treatment in the animal studies was just 10 minutes”; “female animals were highly underrepresented”; and “functional outcome is the primary measure of efficacy, whereas animal studies usually rely on infarct volume”. Each is a difference between the animals tested and the people a treatment is for, and each would need its own measurement to carry across. What goes unpublished, and how a literature is pooled, is the subject of Responsible Animal, Human-Tissue and Preclinical Neural Research; how many animals an experiment needs, and what counts as one sample, belongs to Neuroscience Experimental Design, Pseudoreplication and Statistical Power.
+Population and preparation shape animal results in ways that are not about species at all. A review of animal models of stroke lists several [source: van der Worp et al. 2010]: “animals used in stroke models were almost invariably young”; “only about 10% of focal ischaemia studies have used animals with hypertension”; “the median time between the onset of ischaemia and start of treatment in the animal studies was just 10 minutes”; “female animals were highly underrepresented”; and “functional outcome is the primary measure of efficacy, whereas animal studies usually rely on infarct volume”. Each is a difference between the animals tested and the people a treatment is for, and each would need its own measurement to carry across. What goes unpublished, and how a literature is pooled, is the subject of Responsible Animal, Human-Tissue and Preclinical Neural Research; how many animals an experiment needs, and what counts as one sample, belongs to Neuroscience Experimental Design, Pseudoreplication and Statistical Power.
 
 7. The answer: a translation argument, written as a chain
 
 The opening asked how fast a stumble-catching device must be in a 70 kg mammal, which numbers from the mouse carry and how. Written as a chain, each link with its kind, its rule and the measurement that would test it:
 
-The stumble-catching device, carried from a 25 g mammal to a 70 kg one [source: More and Donelan’s rules; ours: the arithmetic]
+The stumble-catching device, carried from a 25 g mammal to a 70 kg one [source: More and Donelan’s rules]; ours: the arithmetic
 number	kind	how it carries	at 25 g	at 70 kg	what would test it
 sensing and synapse (replaced)	the same everywhere (taken so “preliminarily”)	as it is	1.3 ms	1.3 ms	the same delays measured in a large animal
 nerve conduction (replaced)	set by size	fitted exponent 0.30; the hand rule 1/3 gives 24.7 ms	1.75 ms	18.96 ms	conduction timed in the target, as in people with surface electrodes
@@ -506,6 +529,22 @@ line + primate step, mouse + dog + macaque	a slope, and one step for primates	1.
 measure the person	that it can be done without harm	1.06	1.06	1.06
 
 No rule wins everywhere. The plain average is the best animal rule for a quantity that is the same everywhere, at every ζ (×1.05 to ×1.31), and useless otherwise; carrying the mouse number is a little worse than the average there (×1.13 against ×1.10 at ζ = 0.05) and as useless otherwise. The fixed exponent from a relative is close to the best rule for quantities set by size or lineage and wrong for one that does not scale. The line with a primate step is ahead of it at small scatter, and not settled against it at ζ = 0.10 and 0.15 on both kinds (section 4); it pays a small cost where there is no step, and needs species that spread in size and include a primate. Measuring the person needs no rule; on the bench it is off by ×1.06, which is only the reading scatter we chose. We had expected it to beat every animal rule in every world, and wrote that down as a check. It did not: at ζ = 0.02, on the same-everywhere kind, the average of four species beat it in 20 of 20 worlds (×1.046 against ×1.056), and the average of three in 19. The averages of two species beat the person in only some worlds (mouse + rat in 11 of 20, mouse + dog in 11 of 20, mouse + macaque in 7 of 20), and one line through four species beat the person in 1 world on the size kind. When species depart from a common value by less than a measurement scatters, several species measured are better than one person measured once. This reason was worked out after the finals were seen, by the same arithmetic as the deeper part of section 5 (which treats the line, not the average): the average of n species has variance ζ² + (ζ² + σ²/k)/n, smaller than σ²/k once ζ is small enough. Above that, what is peculiar to the person can only be found in the person.
+
+Can people be measured
+without harm?
+→ yes: measure people
+Does tissue in a dish
+share the quantity?
+→ yes: dish, minus a shift
+Same in every mammal?
+→ average the species
+Set by size?
+→ species that spread, a rule
+Set by lineage?
+→ add a relative, a step
+Notice that the animal rows come last, and that among them the kind of quantity, not the convenience of a species, decides the design: the person and the dish are amber because they are the target’s own body and tissue; the animals blue. The first two questions are asked in order, each only if the one above says no; the last three sort an animal number by its kind.
+
+The drawing puts the answer in the order an engineer meets it. Start at the top: the person. Only if people cannot be measured without harm does the dish come next, and only if neither works does an animal number get carried, sorted by its kind into the three rows below, each with the design the bench favoured for it. The stumble device lands in the bottom rows: its nerve delay is set by size, so it is carried by a rule from species that spread, part by part.
 
 What the engineer does differently, then: asks first whether people can be measured; lists which parts of a quantity the device replaces and carries only those, part by part; picks species that spread in size and include a relative of the target, not the two that are cheapest; and writes each carried number with its kind, its rule and the measurement that would test it.
 
@@ -1373,16 +1412,17 @@ Herculano-Houzel (2009), The human brain in numbers: a linearly scaled-up primat
 Keifer and Summers (2016), Putting the “biology” back into “neurobiology”. A short case for a wider choice of species.
 Technical references
 
-Read on 26 and 27 December 2026.
+Read on 26 and 27 December 2026; Dorkenwald and colleagues (2024) and Herculano-Houzel and Lent (2005) on 29 and 30 December.
 
 More and Donelan (2018), Scaling of sensorimotor delays in terrestrial mammals, Proceedings of the Royal Society B 285:20180613. Table 1, read on the page image: coefficients and exponents of the six component delays of the medial gastrocnemius stretch reflex in terrestrial mammals, and of their sum (31.0 M0.21); running text for the shrew and elephant totals and for nearly constant conduction speed (their previous work). Read from the authors’ laboratory copy.
 Herculano-Houzel (2009), The human brain in numbers: a linearly scaled-up primate brain, Frontiers in Human Neuroscience 3:31. Running text: 86 billion neurons and 1.5 kg (adult male), the fold changes for rodents and primates, the 35 kg rodent brain, the owl monkey, agouti, capuchin and capybara counts. The paper prints no exponents; ours come from its fold changes.
+Herculano-Houzel and Lent (2005), Isotropic fractionator: a simple, rapid method for the quantification of total cell and neuron numbers in the brain, Journal of Neuroscience 25:2518. Read on PubMed Central: the method (fixation, a glass homogenizer with detergent, DAPI counts in a counting chamber, NeuN for neurons) and Table 1 for adult rats (n = 4): 331.65 million cells, 60.31% NeuN-positive, 200.13 million neurons. The running text gives the neurons’ spread as ±21.17 million where Table 1 gives ±12.17, so no spread is printed here.
+Dorkenwald and colleagues (2024), Neuronal wiring diagram of an adult brain, Nature 634:124. Read on PubMed Central (the publisher’s page answered with a server error): one adult female fly brain, 139,255 neurons and 54.5 million chemical synapses between them.
 Haynes, Ulland and Eliceiri (2022), A model of discovery: the role of imaging established and emerging non-mammalian models in neuroscience, Frontiers in Molecular Neuroscience 15:867010. Running text for the worm, fly, zebrafish and mouse counts with the papers they cite; Table 1, read on the page image, for the macaque count and the scores of live imaging, genetics and regeneration.
 Wang, Liu, Yang and colleagues (2025), Dimorphic neural network architecture prioritizes sexual-related behaviors in male Caenorhabditis elegans, eLife 14:RP102309. Introduction: 302 neurons in the hermaphrodite and 385 in the male, from Cook and colleagues (2019).
 Keifer and Summers (2016), Putting the “biology” back into “neurobiology”: the strength of diversity in animal model systems for neuroscience research, Frontiers in Systems Neuroscience 10:69. The shares of rodent studies and the bat grid-cell finding as the review quotes it.
 van der Worp, Howells, Sena, Porritt, Rewell, O’Collins and Macleod (2010), Can animal models of disease reliably inform human studies?, PLoS Medicine 7:e1000245. The differences between animals tested and patients, quoted in section 6.
 NC3Rs, The 3Rs (United Kingdom), with basic and updated definitions; the updated ones dated November 2026.
-Tried and not opened: the 2024 whole-brain map of the adult fly (the publisher’s pages and two repository copies did not serve it). Nothing on this page is taken from it.
 Readiness and next study
 
 You can now say what a worm, a fly, a zebrafish, a mouse, a macaque and a dish of human tissue can each be asked, and why the choice is also an ethical one. You can sort a number into the three kinds and carry it by its kind: as it is, by a size rule (part by part for a sum), or with a step for a lineage. You can name the simple rivals with their scores at ζ = 0.05 on our bench: the plain average (the best animal rule for the same-everywhere kind, ×1.10, and at ζ = 0.02 better than measuring the person), carrying the mouse number (×1.13 for the same-everywhere kind, ×7.27 off for size), the nearest in size and the nearest relative (each good only for its own kind), and the fixed exponent from a relative (×1.17 on size and ×1.17 on lineage, within a few hundredths of the line with a primate step, and not settled against it at ζ = 0.10 and 0.15); and measuring the person, which wins wherever species differ by more than a measurement scatters. You can compute a lever arm, and explain why a mouse and a rat are a poor pair for a large target. And you can write a translation argument as a chain whose links each name the measurement that would test them.

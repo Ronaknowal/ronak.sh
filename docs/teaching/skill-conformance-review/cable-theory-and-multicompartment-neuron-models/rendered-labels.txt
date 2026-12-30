@@ -1,60 +1,4 @@
 A hostel corridor seen from above. The lobby with a smoke alarm is at the left end. Rooms open off the corridor; windows line both walls and let smoke out. Toast burns in a room near the lobby and in a room far down the corridor. A side corridor branches off, and the corridor's far end is a dead end. Dashed lines cut the corridor into boxes that have no walls: the inspector's plan.
-Top: a schematic soma with a dendrite drawn as a tube, capped at its far end. Current from an input enters the tube from above, runs along the core towards the soma and towards the tip, and leaks out through the membrane on the way, more near the input. Below the tube a bar marks one length constant, 1225 micrometres, the distance over which an endless tube keeps 1/e of its voltage. Above the tube, the steady voltage along it: highest at the input, lower towards the soma, and level towards the sealed tip. Bottom: the same tube as a ladder of membrane patches, each a capacitor and a leak, joined by resistors along the core; at one rung the input current enters, part goes along the core either way and part leaves through the membrane.
-Equation
-Equation
-Steady voltage against distance from a steady input, as a share of the voltage at the input. On an infinite cable it falls along an exponential and is 0.375 at 1200 micrometres. On a 1200 micrometre cable with a sealed far end it falls less and levels off, 0.658 at the end. With the soma as a load at the far end it falls further.
-Top: voltage along the 1200 micrometre dendrite (vertical, soma at the bottom) against time over 60 milliseconds, for a brief input 1000 micrometres out. A bright spot starts at the input and spreads up and down while fading. Bottom: the voltage at the soma for the same input near the soma (50 micrometres) and far out (1000 micrometres): the far one peaks at 0.31 of the near one's height and later.
-Where an input's charge goes. A charge Q enters the dendrite at its far end. Some of it charges the membrane for a while, but in the end every bit leaves through the leak somewhere along the cell, near the input or at the soma. Below: for the same input at the soma and at the far end, the soma's peak keeps 0.27 while the area under the soma's bump keeps 0.66, the steady share.
-Equation
-Equation
-Equation
-Somatic peak and area, as shares of the same input put at the soma, against distance along the 1200 micrometre dendrite. The area line sits on the steady-state rule, falling to 0.66 at the end. The peak falls much further, to 0.22 for the fastest input and 0.43 for the slowest. The input-speed rule runs far below the true peaks; the one-number rule is a single exponential.
-Move the input along the cell: what reaches the soma
-Voltage along the path from the soma (bottom) to the end of the 1200 micrometre dendrite over 60 milliseconds, for an input 1000 µm along the dendrite with time constant 0.6 milliseconds; below, the soma's voltage for this input (blue) and for the same input 50 micrometres from the soma (amber).
-Cell
-Input time constant (ms)
-Schematic of a wrapped axon: an axon core of diameter D_a inside a sheath of outer diameter D, with bare nodes at both ends of one wrapped stretch of length L. Current runs along the core from one node towards the next and charges the sheath's capacitance on the way, drawn as short arrows into the wrapping; almost nothing leaks through the sheath. An arrow at the left spans the sheath (D), one at the right spans the core (D_a), and one below spans the stretch (L).
-Equation
-Left: a schematic tree: a soma with a 2 micrometre trunk that forks into two 0.7 micrometre tips, and a 1 micrometre basal branch. At the fork the current coming up the trunk splits into the two tips. The 3/2 sums: trunk 2.83, two tips 1.17: the rule does not hold. Bottom: peak voltage per picocoulomb at the input site and at the soma for an input at the tip end: 238 and 8.8 millivolts.
-Three drawings of the same path, to scale along the length, each with its labels below it. 1: our tree, a 2 micrometre trunk 600 micrometres long that forks into two 0.7 micrometre tips 400 micrometres long. 2: the two tips merged into one branch of diameter 1.11 micrometres and length 504 micrometres; it gives 0.9994 of the tree's somatic peak, but it is thinner than the trunk: a short red mark at the join shows the step, because the 3/2 rule does not hold. 3: the uniform-cylinder rival, soma to tip as one 2 micrometre cylinder of 1276 micrometres, the same electrotonic length, with the input at its end; it gives 0.727 of the tree's somatic peak.
-The same 1200 micrometre tube cut into 1, 3 and 9 compartments. Each compartment is one well-mixed box with its node at the centre. An input asked for at 1000 micrometres is moved to the centre of the compartment that holds it: 600 micrometres with one compartment, 1000 micrometres with three and with nine. Current runs only between neighbouring centres.
-One time step of the compartment ladder. Left: the voltages of five compartments at time t and at t plus dt. Crank-Nicolson takes the currents half from the old voltages and half from the new ones, so the new voltages appear on both sides and are solved for together. Right: how they are solved: one sweep from the tips towards the soma removes each compartment's link to its child, then one sweep back from the soma outwards fills in the new voltages.
-Top, the tripling check as a chain of boxes: start with the d_lambda count n; run n and 3n; if either peak, at the soma or at the input, moved by 1 % or more, an arrow loops back: n becomes 3n and the runs are repeated, at most four runs; otherwise stop and keep the finer run. Below, the reference it is judged against: the input place made a compartment centre, compartments of about 2.5 micrometres, N of them; run at N and at 3N; Richardson's extrapolation, the finer result plus one eighth of the change. Each way is scored by its peak divided by the reference, minus 1; the tripling check stayed within 0.22 % on the somatic peak.
-Error of the local peak at the input, 1000 micrometres out, against the number of compartments, both on logarithmic axes. With the input moved to the nearest centre the error jumps about as the centres move. With the number chosen so that 1000 micrometres is a centre, the error falls smoothly, by 39, 13, 9, 10 times for the successive triplings. The d_lambda rule gives 29 compartments, marked by a dashed vertical line.
-Cut the dendrite into compartments: where the input lands and how far the peaks move
-The 1200 micrometre dendrite cut into 29 compartments; the input asked for at 1000 micrometres lands at 1013.8 micrometres, the centre of its compartment.
-Copy neuron_route.py
-Download neuron_route.py
-python; scroll horizontally when needed
-A synapse drawn as a conductance in series with a battery at 0 millivolts, 65 millivolts above rest, across one patch of membrane. The current it passes is the conductance times the driving force, the gap between the patch's voltage and 0. At a thin tip a 1 nanosiemens input raises the patch by 16.5 millivolts at its peak, so the driving force shrinks while the input is open; at the soma the same input raises it by 2.2.
-The shape lookup, step by step. 1: measure the bump at the soma: its rise time, its width at half height and its area. 2: find the past simulated inputs whose rise and width are nearest, on a scatter with rise across and width up. 3: take the median of their places. 4: divide the area by that place's transfer resistance to get the charge. The right-cell lookup uses past inputs simulated on the questioned cell; the wrong-cell lookup uses another cell's.
-The exam's design. Top: the 1200 micrometre dendrite with past inputs every 50 micrometres, of known size, as amber ticks above it, and test inputs 25 micrometres off that grid, of unknown size, as blue ticks below it; one test input in ten sits at the soma. Next: input time constants on a log axis: past at 0.3, 0.6, 1.2 and 2.4 milliseconds, test at 0.42, 0.85 and 1.7, so no test speed repeats a past one. Next, the calibration: one scale, and for area readers a window, fitted on the past and then used unchanged on the test. Next: a somatic bump with slow noise of 0, 0.02 or 0.05 millivolts. Last: the bands of clean peak over noise in which results are reported: under 4, 4 to 20, over 20.
-Top: the experiment, drawn: an electrode at the soma records a bump; the input that caused it sits somewhere on the dendrite with unknown place and size. Bottom: typical error (median natural-log error, lower is better) of five ways of reading the input's charge from the bump, without noise and in three bands of peak height over noise at 0.02 millivolts of noise, on the 1200 micrometre cell.
-Copy cablesim.py
-Download cablesim.py
-python; scroll horizontally when needed
-Copy byhand.py
-Download byhand.py
-python; scroll horizontally when needed
-Copy byhand.stdout.txt
-Download byhand.stdout.txt
-text; scroll horizontally when needed
-Copy forward.py
-Download forward.py
-python; scroll horizontally when needed
-Copy judge.py
-Download judge.py
-python; scroll horizontally when needed
-Copy judge.stdout.txt
-Download judge.stdout.txt
-text; scroll horizontally when needed
-Copy library_route.py
-Download library_route.py
-python; scroll horizontally when needed
-Copy library_route.stdout.txt
-Download library_route.stdout.txt
-text; scroll horizontally when needed
-----svg text----
 schematic: a hostel corridor from above
 alarm
 lobby
@@ -64,7 +8,10 @@ side corridor
 toast, near
 toast, far
 dashed: boxes with no walls
-schematic: a dendrite is a leaky tube
+
+Top: a real pyramidal cell lying on its side for comparison, its apical dendrite running to the right. Below it the model: a schematic soma with a dendrite drawn as a tube, capped at its far end. Current from an input enters the tube from above, runs along the core towards the soma and towards the tip, and leaks out through the membrane on the way, more near the input. Below the tube a bar marks one length constant, 1225 micrometres, the distance over which an endless tube keeps 1/e of its voltage. Above the tube, the steady voltage along it: highest at the input, lower towards the soma, and level towards the sealed tip. Bottom: the same tube as a ladder of membrane patches, each a capacitor and a leak, joined by resistors along the core; at one rung the input current enters, part goes along the core either way and part leaves through the membrane.
+real cell
+the model: a dendrite is a leaky tube
 steady voltage (stretched)
 soma
 input current in
@@ -81,6 +28,8 @@ Cm
 gL
 per µm: 0.318 MΩ along the core,
 2.09 pS leak, 56.5 fF
+
+Steady voltage against distance from a steady input, as a share of the voltage at the input. On an infinite cable it falls along an exponential and is 0.375 at 1200 micrometres. On a 1200 micrometre cable with a sealed far end it falls less and levels off, 0.658 at the end. With the soma as a load at the far end it falls further.
 0.0
 0.5
 1.0
@@ -90,6 +39,8 @@ per µm: 0.318 MΩ along the core,
 1200
 µm from the input
 share of the voltage at the input
+
+Top: voltage along the 1200 micrometre dendrite (vertical, soma at the bottom) against time over 60 milliseconds, for a brief input 1000 micrometres out. A bright spot starts at the input and spreads up and down while fading. Bottom: the voltage at the soma for the same input near the soma (50 micrometres) and far out (1000 micrometres): the far one peaks at 0.31 of the near one's height and later.
 relative voltage along the cell
 0
 1200
@@ -100,6 +51,8 @@ relative voltage along the cell
 60
 ms; voltage at the soma, mV
 26.6
+
+Where an input's charge goes. A charge Q enters the dendrite at its far end. Some of it charges the membrane for a while, but in the end every bit leaves through the leak somewhere along the cell, near the input or at the soma. Below: for the same input at the soma and at the far end, the soma's peak keeps 0.27 while the area under the soma's bump keeps 0.66, the steady share.
 Q leaves through the leak
 charge Q in
 out through the membrane, everywhere
@@ -110,6 +63,8 @@ peak at soma
 area at soma
 0.658
 0.6 ms input; full bar = 1
+
+Somatic peak and area, as shares of the same input put at the soma, against distance along the 1200 micrometre dendrite. The area line sits on the steady-state rule, falling to 0.66 at the end. The peak falls much further, to 0.22 for the fastest input and 0.43 for the slowest. The input-speed rule runs far below the true peaks; the one-number rule is a single exponential.
 0.00
 0.25
 0.50
@@ -120,17 +75,22 @@ area at soma
 800
 1200
 µm from the soma
+
+Voltage along the path from the soma (bottom) up the trunk and into one tip over 60 milliseconds, for an input 400 µm into a tip with time constant 0.6 milliseconds; below, the soma's voltage for this input (blue) and for the same input 50 micrometres from the soma (amber).
 relative voltage along the cell
 0
-1200
+1000
 µm from soma; 0–60 ms →
 0
 20
 40
 60
 ms; voltage at the soma, mV
-26.6
-schematic: one wrapped stretch
+22.6
+
+Top, for comparison, a real myelinated fibre: an axon wrapped in a sheath that thickens from each node into the internode, with a Schwann cell nucleus on it. Below, the model, a schematic of a wrapped axon: an axon core of diameter D_a inside a sheath of outer diameter D, with bare nodes at both ends of one wrapped stretch of length L. Current runs along the core from one node towards the next and charges the sheath's capacitance on the way, drawn as short arrows into the wrapping; almost nothing leaks through the sheath. An arrow at the left spans the sheath (D), one at the right spans the core (D_a), and one below spans the stretch (L).
+real fibre
+the model: one wrapped stretch
 current along the core →
 node
 node
@@ -138,7 +98,10 @@ charges the sheath, barely leaks
 L: one wrapped stretch
 D: sheath, arrow at left
 Da: core, arrow at right
-schematic: a branching tree
+
+Top, for comparison, a real pyramidal cell on its side: a thick apical trunk that forks into a tuft, and thinner basal dendrites beside the soma. Below, the model, a schematic tree: a soma with a 2 micrometre trunk that forks into two 0.7 micrometre tips, and a 1 micrometre basal branch. At the fork the current coming up the trunk splits into the two tips. The 3/2 sums: trunk 2.83, two tips 1.17: the rule does not hold. Bottom: peak voltage per picocoulomb at the input site and at the soma for an input at the tip end: 238 and 8.8 millivolts.
+real cell
+the model: a branching tree
 trunk 2 µm
 tip 0.7 µm
 tip 0.7 µm
@@ -150,6 +113,8 @@ does not hold
 input at a tip end: peak per pC
 at the tip end itself: 238 mV
 at the soma: 8.8 mV
+
+Three drawings of the same path, to scale along the length, each with its labels below it. 1: our tree, a 2 micrometre trunk 600 micrometres long that forks into two 0.7 micrometre tips 400 micrometres long. 2: the two tips merged into one branch of diameter 1.11 micrometres and length 504 micrometres; it gives 0.9994 of the tree's somatic peak, but it is thinner than the trunk: a short red mark at the join shows the step, because the 3/2 rule does not hold. 3: the uniform-cylinder rival, soma to tip as one 2 micrometre cylinder of 1276 micrometres, the same electrotonic length, with the input at its end; it gives 0.727 of the tree's somatic peak.
 schematic: one path, three ways
 1. our tree
 trunk 2 µm × 600 µm
@@ -164,6 +129,8 @@ somatic peak: 0.9994 of the tree’s
 same electrotonic length
 somatic peak: 0.727 of the tree’s
 amber arrow: the input at the tip
+
+The same 1200 micrometre tube cut into 1, 3 and 9 compartments. Each compartment is one well-mixed box with its node at the centre. An input asked for at 1000 micrometres is moved to the centre of the compartment that holds it: 600 micrometres with one compartment, 1000 micrometres with three and with nine. Current runs only between neighbouring centres.
 compartments are our slices
 1
 input lands at 600 µm
@@ -171,6 +138,8 @@ input lands at 600 µm
 input lands at 1000 µm
 9
 input lands at 1000 µm
+
+One time step of the compartment ladder. Left: the voltages of five compartments at time t and at t plus dt. Crank-Nicolson takes the currents half from the old voltages and half from the new ones, so the new voltages appear on both sides and are solved for together. Right: how they are solved: one sweep from the tips towards the soma removes each compartment's link to its child, then one sweep back from the soma outwards fills in the new voltages.
 one step: from t to t + dt
 t
 t + dt
@@ -180,6 +149,8 @@ tip
 + ½ new currents: solved together
 sweep 1: tips to soma
 sweep 2: soma outwards, new voltages
+
+Top, the tripling check as a chain of boxes: start with the d_lambda count n; run n and 3n; if either peak, at the soma or at the input, moved by 1 % or more, an arrow loops back: n becomes 3n and the runs are repeated, at most four runs; otherwise stop and keep the finer run. Below, the reference it is judged against: the input place made a compartment centre, compartments of about 2.5 micrometres, N of them; run at N and at 3N; Richardson's extrapolation, the finer result plus one eighth of the change. Each way is scored by its peak divided by the reference, minus 1; the tripling check stayed within 0.22 % on the somatic peak.
 the tripling check, judged
 the check
 start: n from d_lambda
@@ -198,6 +169,8 @@ Richardson: V(3N)
 + (V(3N) − V(N)) / 8
 score: peak ÷ reference − 1
 tripling check, worst somatic: 0.22 %
+
+Error of the local peak at the input, 1000 micrometres out, against the number of compartments, both on logarithmic axes. With the input moved to the nearest centre the error jumps about as the centres move. With the number chosen so that 1000 micrometres is a centre, the error falls smoothly, by 39, 13, 9, 10 times for the successive triplings. The d_lambda rule gives 29 compartments, marked by a dashed vertical line.
 0.0001%
 0.01%
 1%
@@ -207,8 +180,12 @@ tripling check, worst somatic: 0.22 %
 100
 compartments in the dendrite
 error of the peak at the input
-asked for: 1000 µm
-lands: 1013.8 µm
+
+The 1200 micrometre dendrite cut into 81 compartments; the input asked for at 1100 micrometres lands at 1103.7 micrometres, the centre of its compartment.
+asked for: 1100 µm
+lands: 1103.7 µm
+
+A synapse drawn as a conductance in series with a battery at 0 millivolts, 65 millivolts above rest, across one patch of membrane. The current it passes is the conductance times the driving force, the gap between the patch's voltage and 0. At a thin tip a 1 nanosiemens input raises the patch by 16.5 millivolts at its peak, so the driving force shrinks while the input is open; at the soma the same input raises it by 2.2.
 a synapse is a conductance to a battery
 conductance g,
 opens briefly
@@ -218,6 +195,14 @@ current in
 patch voltage V
 current = g × (0 mV − V):
 less as V rises
+
+Two models of the same layer 5 pyramidal cell, drawn upright with the apical dendrite rising to its tuft. Lavender arrows leave the apical trunk through the membrane; their length stands for the resting leak there. Left, a uniform membrane: every arrow the same length. Right, a membrane that leaks more towards the tips: the arrows grow longer up the trunk. Only the right-hand model fitted both the steady and the fast attenuation measured in those cells; the uniform one could fit either reading only by changing the cytoplasm's resistivity.
+uniform membrane
+fits one reading
+leakier to the tips
+fits both readings
+
+The shape lookup, step by step. 1: measure the bump at the soma: its rise time, its width at half height and its area. 2: find the past simulated inputs whose rise and width are nearest, on a scatter with rise across and width up. 3: take the median of their places. 4: divide the area by that place's transfer resistance to get the charge. The right-cell lookup uses past inputs simulated on the questioned cell; the wrong-cell lookup uses another cell's.
 the shape lookup
 1. rise
 1. width at half height
@@ -230,6 +215,8 @@ width
 that place’s transfer resistance
 right cell: past from this cell
 wrong cell: past from another
+
+The exam's design. Top: the 1200 micrometre dendrite with past inputs every 50 micrometres, of known size, as amber ticks above it, and test inputs 25 micrometres off that grid, of unknown size, as blue ticks below it; one test input in ten sits at the soma. Next: input time constants on a log axis: past at 0.3, 0.6, 1.2 and 2.4 milliseconds, test at 0.42, 0.85 and 1.7, so no test speed repeats a past one. Next, the calibration: one scale, and for area readers a window, fitted on the past and then used unchanged on the test. Next: a somatic bump with slow noise of 0, 0.02 or 0.05 millivolts. Last: the bands of clean peak over noise in which results are reported: under 4, 4 to 20, over 20.
 schematic: the exam
 where the inputs sit
 past: every 50 µm, size known
@@ -253,8 +240,10 @@ results per band of peak ÷ noise
 4–20
 > 20
 score: median |ln error|, ten worlds
+
+Top: the experiment, drawn: a patch electrode sealed on the soma of a pyramidal cell records a bump; the input that caused it sits somewhere on the dendrite with unknown place and size. Bottom: typical error (median natural-log error, lower is better) of five ways of reading the input's charge from the bump, without noise and in three bands of peak height over noise at 0.02 millivolts of noise, on the 1200 micrometre cell.
 one electrode, one unknown input
-electrode
+patch electrode
 ? place, ? size
 0.0
 0.2

@@ -1,4 +1,4 @@
-Schematic, not to scale. A shank with four recording sites stands among neurons. Each site's threshold crossings become a row of event ticks over 4 seconds. Counting the ticks in 1-second bins gives a matrix whose rows are bins and whose columns are sites.
+Schematic, not to scale. A silicon probe shank with four recording sites near its tip stands in a slab of cortex among pyramidal neurons. Each site's threshold crossings become a row of event ticks over 4 seconds. Counting the ticks in 1-second bins gives a matrix whose rows are bins and whose columns are sites.
 tissue
 shank, 4 sites
 events
@@ -28,13 +28,37 @@ bin 4
 column = site
 row = bin
 
-The rain gun in the middle of a field, its jet a narrow wedge pointing at about 40 degrees. Twelve tipping gauges stand in a ring around it; the gauges the jet reaches are filled. A mains pipe brings water at pressure G.
-white outline: gauge i
+Schematic. Left: a mouse seen from above in a round arena, a recording cap on its head with a cable, its head pointing 40 degrees clockwise from the arena's 0 degree mark. Right: eight head-direction cells, each drawn at the direction it prefers, with an arrow pointing that way; the cells that prefer directions near the mouse's heading are firing, filled amber with spikes beside them.
+a mouse, from above
+0°
+head direction θ = 40°
+8 head-direction cells
+placed by preferred
+direction, not by place
+
+Seen from above: the rain gun in the middle of a field, a turntable with a barrel, its jet a narrow wedge pointing at about 40 degrees. Twelve rain gauges, each a round funnel, stand in a ring around it; the gauges the jet reaches are filled. A mains pipe brings water at pressure G.
+white ring: gauge i
 amber wedge: the jet, direction ξ
 0°
 ξ
 ξᵢ
 mains, pressure G
+
+Schematic, not to scale. One rain gauge cut open from the side. Water from the jet falls into a funnel, which drips into one of two small buckets on a pivot. When the raised bucket is full it tips over, empties through the drain and lifts the other bucket into place; on each tip a magnet on the bucket passes a switch on the wall, which sends one click down the cable. Below, the logger's record: seven clicks in four seconds, counted in one-second bins as 2, 0, 3 and 2.
+one gauge, cut open
+funnel
+two buckets on a pivot:
+the full one tips
+magnet passes a switch:
+one click per tip
+water drains
+to the logger
+clicks over 4 s
+2
+0
+3
+2
+count K per 1 s bin
 
 Three axes, one for each of three gauges facing 0, 80 and 170 degrees. Every bin is a point whose coordinates are the three gauges' rates. As the jet turns once, the point goes once round a closed loop, coloured by the jet's direction. One point is traced back to its three rates.
 jet direction
@@ -52,6 +76,18 @@ square: the foot, two scores
 K₁
 K₂
 K₃
+
+Schematic, not to scale. Top: a square array of silicon needles in cortex, 60 channels, giving 60 counts per bin. Its wire bundle runs to a headstage board on the head, whose chip multiplies the 60 counts by the q kept axes and gives q scores per bin. Radio waves carry the q numbers to a receiver, a computer screen, which rebuilds 60 rates as the training mean plus the scores times the axes.
+where the kept axes are used
+array: 60 channels
+60 counts per bin
+headstage chip:
+counts × q axes
+= q scores per bin
+radio: q numbers
+per bin, not 60
+receiver: rebuilds
+mean + scores × axes
 
 Three rings. Left: a flat ring, which needs two straight axes and is described by one angle. Middle: a twisted ring that rises and falls twice as it goes round; it needs three straight axes and is still described by one angle. Right: the flat ring blurred by noise into a band of points; how many axes are worth keeping now depends on the noise.
 flat
@@ -111,6 +147,18 @@ held out
 rows: bins in time order
 repeat for every group of gauges
 
+Two shared factors at the top, the jet and the pressure, send arrows of different weights to six gauges. Below each gauge, a bell shows the spread of its private noise: in probabilistic PCA every bell has the same width; in factor analysis each gauge has its own width, wider for a busier gauge.
+jet
+pressure
+K₁
+K₂
+K₃
+K₄
+K₅
+K₆
+probabilistic PCA: one noise size
+factor analysis: each gauge its own
+
 One gauge's clicks in 32 one-second bins as bars. A Gaussian kernel window, shaded, is centred on one bin, which is left out (dashed). The white dot is that bin predicted from its neighbours alone. The amber line is the smoothed rate, the kernel-weighted mean at every bin. An arrow shows the window sliding along the bins.
 bars: one gauge’s clicks per bin
 shaded: kernel window at bin t
@@ -149,6 +197,18 @@ PC2
 grey: count × gauge direction
 amber: their sum, the bin’s angle
 white: the bin’s two scores
+
+Left: 24 bins on a curve shaped like a letter C, each joined to its nearest neighbours by thin grey lines. The two ends of the C, A and B, are close in a straight line (salmon dashed) but far apart along the graph (amber). Right: Isomap's picture of the same bins, laid out on a line so that distances along the graph are kept: A and B land at opposite ends.
+bins, neighbours
+A
+B
+straight line: A, B close
+along the graph: far apart
+Isomap’s picture
+A
+B
+graph distances kept:
+the C is laid flat
 
 Left: points spaced at random along a curve. For the marked point, r1 is the distance to its nearest neighbour and r2 to its second nearest, here on the other side and about twice as far. Right: a point inside a cloud with neighbours on every side, where r2 is only a little longer than r1.
 along a curve

@@ -1,4 +1,12 @@
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc } from './ExpdesignShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Units } from './ExpdesignShared.jsx';
+import { Rodent } from '../anatomy/Rodent.jsx';
+import { RatBrainDorsal, ratStereo } from '../anatomy/RatBrainDorsal.jsx';
+import { ProbeShank, probePoint } from '../anatomy/Probes.jsx';
+import { CortexSlab, cortexPoint } from '../anatomy/CortexSlab.jsx';
+import { Pyramidal } from '../anatomy/NeuronTypes.jsx';
+import { Microwire } from '../anatomy/Electrodes.jsx';
+import { CultureDish } from '../anatomy/CultureDish.jsx';
+import { line, tone } from '../anatomy/palette.js';
 import { results } from '../../../data/expdesign-results.js';
 
 /* Drawings of the lesson Neuroscience Experimental Design, Pseudoreplication and Statistical Power.
@@ -12,30 +20,30 @@ export const p3 = v => (Math.abs(v) < 0.0005 ? '0' : v.toFixed(3).replace(/^0\./
 
 export function TreeFigure() {
   return <Figure id="tree">
-    <Canvas label="A study drawn as a tree: two arms, coated and bare; three rats under each arm; a few cells under each rat. The coating is assigned at the rat; amplitudes are measured on cells." max={300} height={116}>
+    <Canvas label="A study drawn as a tree, read from left to right: two arms, coated and bare; three rats under each arm, each drawn from the side; three neurons under each rat. The coating is assigned at the rat; amplitudes are measured on the cells." max={300} height={186}>
       {E => {
-        const left = 92, right = E - 4, span = right - left, rats = 6;
-        const rx = i => left + span * (i + 0.5) / rats;
-        const groupX = g => left + span * (g === 0 ? 0.25 : 0.75);
-        return <g>
-          <T x={2} y={18} a="start" c={ink.muted}>arm</T>
-          <T x={2} y={54} a="start" c={ink.text}>rat:</T>
-          <T x={2} y={66} a="start" c={ink.text} b>assigned here</T>
-          <T x={2} y={96} a="start" c={ink.text}>cell:</T>
-          <T x={2} y={108} a="start" c={ink.text} b>measured here</T>
-          {[0, 1].map(g => <T key={g} x={groupX(g)} y={18} c={g === 0 ? arm.coated : arm.bare} b>{g === 0 ? 'coated' : 'bare'}</T>)}
-          {Array.from({ length: rats }, (_, i) => {
-            const g = i < 3 ? 0 : 1, c = g === 0 ? arm.coated : arm.bare, x = rx(i);
-            return <g key={i}>
-              <L plain c={ink.axis} sw={1.2} p={[[groupX(g), 23], [x, 44]]} />
-              <C x={x} y={52} r={7} c={c} fill={ink.fill} sw={2} />
-              {[-6, 0, 6].map((d, k) => <g key={k}>
-                <L plain c={ink.axis} sw={1} p={[[x, 59], [x + d, 82]]} />
-                <C x={x + d} y={86} r={2.6} c={c} fill={c} sw={1} />
-              </g>)}
-            </g>;
-          })}
-        </g>;
+        const out = [], ratX = 108, ratK = 0.3, cellX = 146, step = Math.min(24, (E - cellX - 8) / 2.4);
+        const rowY = i => 48 + i * 21 + (i >= 3 ? 8 : 0);
+        out.push(<T key="ha" x={2} y={10} a="start" c={ink.muted}>arm</T>);
+        out.push(<T key="hr" x={50} y={10} a="start" c={ink.text}>rat:</T>);
+        out.push(<T key="hr2" x={50} y={22} a="start" c={ink.text} b>assigned here</T>);
+        out.push(<T key="hc" x={cellX - 4} y={10} a="start" c={ink.text}>cell:</T>);
+        out.push(<T key="hc2" x={cellX - 4} y={22} a="start" c={ink.text} b>measured here</T>);
+        [0, 1].forEach(g => {
+          const c = g === 0 ? arm.coated : arm.bare, ys = [0, 1, 2].map(k => rowY(3 * g + k) - 4), mid = ys[1];
+          out.push(<T key={`g${g}`} x={2} y={mid + 3.5} a="start" c={c} b>{g === 0 ? 'coated' : 'bare'}</T>);
+          ys.forEach((y, k) => out.push(<L key={`ga${g}${k}`} plain c={ink.axis} sw={1.1} p={[[42, mid], [52, y]]} />));
+        });
+        for (let i = 0; i < 6; i += 1) {
+          const y = rowY(i), c = i < 3 ? arm.coated : arm.bare;
+          out.push(<Units key={`r${i}`}><Rodent at={{ x: ratX, y, scale: ratK, flip: true }} species="rat" stroke={c} /></Units>);
+          [-6, 0, 6].forEach((dy, k) => {
+            const x = cellX + 4 + k * step, cy = y - 4 + dy;
+            out.push(<L key={`l${i}${k}`} plain c={ink.axis} sw={0.9} p={[[ratX + 2, y - 4], [x - 2.5, cy]]} />);
+            out.push(<Units key={`c${i}${k}`}><Pyramidal at={{ x, y: cy, scale: 0.16 }} apical={26} length={6} collaterals={false} stroke={c} somaFill={c} /></Units>);
+          });
+        }
+        return out;
       }}
     </Canvas>
   </Figure>;
@@ -74,23 +82,39 @@ export function CeilingFigure() {
 
 export function ShanksFigure() {
   return <Figure id="shanks">
-    <Canvas label="One rat with a probe of two shanks: one coated, one bare. Cells sit near each shank. The rat's own level is shared by both, so it cancels in the difference coated minus bare." max={300} height={136}>
+    <Canvas label="One rat with a probe of two shanks: one coated, one bare. Left, the rat's brain seen from above, with the probe's place in the cortex marked; right, that cortex cut across and enlarged, with the probe's two shanks in it, one coated and one bare, and cells near each shank. The rat's own level is shared by both, so it cancels in the difference coated minus bare." max={300} height={176}>
       {E => {
-        const mid = E / 2, a = mid - 46, b = mid + 46;
-        return <g>
-          <R x={8} y={26} w={E - 16} h={70} c={ink.line} fill={ink.fill} r={10} />
-          <R x={a - 26} y={6} w={b - a + 52} h={10} c={ink.neutral} fill={ink.fill} />
-          <T x={a - 30} y={15} a="end" c={ink.muted}>probe</T>
-          {[[a, arm.coated, 'coated'], [b, arm.bare, 'bare']].map(([x, c, name]) => <g key={name}>
-            <R x={x - 3} y={16} w={6} h={70} c={c} fill={c} r={1} />
-            {[[-14, 52], [12, 62], [-11, 76], [15, 44]].map(([dx, y], k) => <C key={k} x={x + dx} y={y} r={3} c={c} fill={c} sw={1} />)}
-            <T x={x} y={110} c={c} b>{name}</T>
-          </g>)}
-          <T x={mid} y={128} c={ink.text}>tested: coated minus bare</T>
-        </g>;
+        const out = [], brain = { x: 30, y: 44, scale: 0.72 }, hole = ratStereo(-2.4, 2.6, brain);
+        // the brain from above, with the craniotomy and the two insertion points
+        out.push(<Units key="br"><RatBrainDorsal at={brain} /></Units>);
+        out.push(<C key="cr" x={hole[0]} y={hole[1]} r={4.6} c={ink.neutral} fill="none" sw={1.2} />);
+        out.push(<C key="ic" x={hole[0] - 1.4} y={hole[1]} r={1.2} c={arm.coated} fill={arm.coated} sw={0.8} />);
+        out.push(<C key="ib" x={hole[0] + 1.4} y={hole[1]} r={1.2} c={arm.bare} fill={arm.bare} sw={0.8} />);
+        out.push(<T key="onerat" x={30} y={124} c={ink.muted}>one rat</T>);
+        // the cortex under the hole, cut across and enlarged
+        const sx = 74, sy = 40, Ws = E - sx - 6, depth = 74;
+        out.push(<L key="z1" plain c={ink.axis} sw={1} dash="2 3" p={[[hole[0] + 3, hole[1] - 3.4], [sx, sy]]} />);
+        out.push(<L key="z2" plain c={ink.axis} sw={1} dash="2 3" p={[[hole[0] + 3, hole[1] + 3.4], [sx, sy + depth + 8]]} />);
+        out.push(<Units key="slab"><CortexSlab at={{ x: sx, y: sy }} width={Ws} depth={depth} white={8} texture={0.6} /></Units>);
+        const k = 0.5, xa = sx + Ws * 0.32, xb = sx + Ws * 0.72, tip = sy + 58, len = (tip - 22) / k, spacing = (xb - xa) / k;
+        const probe = { x: xa, y: tip, scale: k };
+        // cells near each shank, in the colour of their shank
+        [[xa, arm.coated], [xb, arm.bare]].forEach(([x, c], i) => {
+          [[-11, 18], [9, 26], [-9, 40], [12, 48]].forEach(([dx, dy], j) => out.push(<Units key={`c${i}${j}`}><Pyramidal at={{ x: x + dx, y: sy + dy, scale: 0.26 }} apical={34} length={16} collaterals={false} stroke={c} somaFill={c} /></Units>));
+          out.push(<T key={`n${i}`} x={x} y={sy + depth + 24} c={c} b>{i ? 'bare' : 'coated'}</T>);
+        });
+        out.push(<Units key="pr"><g>
+          <ProbeShank at={probe} length={len} shanks={2} spacing={spacing} layout="np1" sites={20} />
+          <ProbeShank at={probe} length={len} base={false} layout="np1" sites={20} stroke={arm.coated} />
+          <ProbeShank at={{ ...probe, x: xb }} length={len} base={false} layout="np1" sites={20} stroke={arm.bare} />
+        </g></Units>);
+        const base = probePoint('base', probe, { length: len, shanks: 2, spacing });
+        out.push(<T key="pl" x={base[0] + spacing * k / 2 + 18} y={base[1] + 4} a="start" c={ink.muted}>probe</T>);
+        out.push(<T key="tested" x={sx + Ws / 2} y={sy + depth + 42} c={ink.text}>tested: coated minus bare</T>);
+        return out;
       }}
     </Canvas>
-    <p className="xdes-caption-note">The rounded box is one rat. Its own level (implant depth, tissue, surgery) reaches both shanks alike and drops out of the difference; what is left is the coating, the cells, and any wobble between the two shanks.</p>
+    <p className="xdes-caption-note">The brain seen from above is one rat; beside it, its cortex under the probe, cut across and enlarged. The rat's own level (implant depth, tissue, surgery) reaches both shanks alike and drops out of the difference; what is left is the coating, the cells, and any wobble between the two shanks. Not to scale: the shanks are drawn farther apart and the cells larger than they are.</p>
   </Figure>;
 }
 
@@ -100,14 +124,20 @@ export { Key };
 
 const oval = (x, y, rx, ry, n = 40) => Array.from({ length: n + 1 }, (_, k) => [x + rx * Math.cos(2 * Math.PI * k / n), y + ry * Math.sin(2 * Math.PI * k / n)]);
 const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
-/** A schematic rat seen from the side, nose to the right; `probe` draws an implant into its head. */
-function Rat({ x, y, s = 1, c = ink.neutral, probe }) {
-  return <g>
-    <L plain close c={c} fill={ink.fill} sw={1.4} p={oval(x, y, 13 * s, 6.5 * s)} />
-    <L plain close c={c} fill={ink.fill} sw={1.4} p={oval(x + 14 * s, y - 2 * s, 6 * s, 4.5 * s)} />
-    <L plain c={c} sw={1.2} p={[[x - 13 * s, y + 1 * s], [x - 21 * s, y + 4 * s], [x - 27 * s, y + 1 * s]]} />
-    {probe && <L plain c={probe} sw={2.4} p={[[x + 14 * s, y - 15 * s], [x + 14 * s, y - 3 * s]]} />}
-  </g>;
+/** A rodent cage seen from the side: a clear tub with bedding, a wire lid, and a water bottle
+ *  hanging through the lid with its spout inside; x0..x1 wide, the lid at `top`, the floor at `floor`. */
+function Cage({ x0, x1, top, floor, bottle }) {
+  const bars = [];
+  for (let x = x0 + 4; x < x1 - 2; x += 4) bars.push(`M${x} ${top - 5}V${top}`);
+  const bx = x1 - 16;
+  return <Units><g>
+    <path d={`M${x0} ${top}L${x0 + 2} ${floor}L${x1 - 2} ${floor}L${x1} ${top}`} fill={tone.fluid} fillOpacity={0.5} stroke={tone.outline} {...line(1)} />
+    <path d={`M${x0 + 1.4} ${floor - 3}Q${(x0 + x1) / 2} ${floor - 4.6} ${x1 - 1.4} ${floor - 3}L${x1 - 2} ${floor}L${x0 + 2} ${floor}Z`} fill={tone.bone} stroke="none" />
+    <path d={`M${x0 - 1} ${top}H${x1 + 1}M${x0 - 1} ${top - 5}H${bx - 6}M${bx + 8} ${top - 5}H${x1 + 1}${bars.filter((_, i) => Math.abs(x0 + 4 + 4 * i - bx - 1) > 7).join('')}`} fill="none" stroke={tone.outline} {...line(0.8)} />
+    <path d={`M${bx - 5} ${top - 6}L${bx - 5} ${top - 19}Q${bx - 5} ${top - 22} ${bx - 2} ${top - 22}L${bx + 4} ${top - 22}Q${bx + 7} ${top - 22} ${bx + 7} ${top - 19}L${bx + 7} ${top - 6}Z`} fill={bottle} fillOpacity={0.25} stroke={bottle} {...line(1.1)} />
+    <path d={`M${bx - 4.2} ${top - 13}H${bx + 6.2}`} fill="none" stroke={bottle} strokeOpacity={0.6} {...line(0.7)} />
+    <path d={`M${bx - 1.2} ${top - 6}V${top - 2}L${bx - 6} ${top + 7}`} fill="none" stroke={tone.pale} {...line(1.2)} />
+  </g></Units>;
 }
 
 /* ------------------------------------------------------------ 4. the unit catalogue drawn */
@@ -116,29 +146,45 @@ const UNITS = [
   ['diet in the bottle', 'cage', 'rats, cells'],
   ['one probe per rat', 'rat', 'cells'],
   ['two shanks per rat', 'shank', 'cells', 'block: the rat'],
+  ['a drug per slice', 'slice', 'cells', 'block: the rat'],
+  ['a treated mother', 'litter', 'pups'],
   ['a coin per trial', 'trial', 'spikes'],
 ];
 
-/** Four small designs, each with where the coin fell and where the readings come from. */
+/** Six small designs, each with where the coin fell and where the readings come from. */
 export function UnitsFigure() {
   const rowH = 58;
   return <Figure id="units">
-    <Canvas label="Four small designs, each with where the treatment was assigned and where the readings come from. A water bottle on a cage of four rats: the diet is assigned to the cage, readings come from the rats and their cells. A rat with one probe: assigned to the rat, readings from cells. A rat with two shanks, one coated and one bare: assigned to the shank, readings from cells, and the rat is a block. A row of trials, each with or without a stimulus by a coin: assigned to the trial, readings from spikes in the trial." max={300} height={UNITS.length * rowH + 6}>
+    <Canvas label="Six small designs, each with where the treatment was assigned and where the readings come from. A water bottle on a cage of four rats, drawn from the side: the diet is assigned to the cage, readings come from the rats and their cells. A rat with one probe, its connector on the head: assigned to the rat, readings from cells. A rat with two shanks, its brain drawn from above with the probe of two shanks beside it, one coated and one bare: assigned to the shank, readings from cells, and the rat is a block. Two dishes, each holding a living slice of one rat's brain, one washed with the drug and one with the control: assigned to the slice, readings from cells, and the rat is a block. A mother rat with her pups: the treatment is given to the mother, so the litter is the unit, and readings come from the pups. A row of trials, each with or without a stimulus by a coin: assigned to the trial, readings from spikes in the trial." max={300} height={UNITS.length * rowH + 6}>
       {E => {
         const out = [], tx = 100;
         UNITS.forEach(([name, unit, read, block], i) => {
           const y0 = 4 + i * rowH, cy = y0 + 28;
           if (i === 0) {
-            out.push(<L key="cage" plain c={ink.neutral} sw={1.4} p={box(8, y0 + 14, 80, 30)} />);
-            out.push(<L key="bottle" plain close c={arm.coated} fill={ink.fill} sw={1.6} p={box(70, y0 + 2, 10, 14)} />);
-            [[26, cy + 6], [52, cy + 8], [36, cy - 3], [64, cy - 1]].forEach(([x, y], k) => out.push(<Rat key={`r${k}`} x={x} y={y} s={0.55} c={arm.coated} />));
+            out.push(<Cage key="cage" x0={8} x1={90} top={y0 + 18} floor={y0 + 52} bottle={arm.coated} />);
+            [[{ x: 14, y: y0 + 41, scale: 0.15 }], [{ x: 84, y: y0 + 41, scale: 0.15, flip: true }], [{ x: 30, y: y0 + 50, scale: 0.17 }], [{ x: 78, y: y0 + 50, scale: 0.17, flip: true }]].forEach(([at], k) => out.push(<Units key={`r${k}`}><Rodent at={at} species="rat" stroke={arm.coated} /></Units>));
           } else if (i === 1) {
-            out.push(<Rat key="rat1" x={44} y={cy + 6} s={1.3} probe={arm.coated} />);
+            out.push(<Units key="rat1"><Rodent at={{ x: 82, y: y0 + 50, scale: 0.4, flip: true }} species="rat" headcap cable highlight={arm.coated} highlightPart="headcap" /></Units>);
           } else if (i === 2) {
-            out.push(<L key="head" plain close c={ink.neutral} fill={ink.fill} sw={1.4} p={oval(48, cy + 6, 34, 9)} />);
-            out.push(<T key="onerat" x={48} y={y0 + 56} c={ink.muted}>one rat</T>);
-            out.push(<L key="s1" plain c={arm.coated} sw={2.6} p={[[36, y0 + 4], [36, cy + 8]]} />);
-            out.push(<L key="s2" plain c={arm.bare} sw={2.6} p={[[60, y0 + 4], [60, cy + 8]]} />);
+            const brain = { x: 22, y: y0 + 16, scale: 0.36 }, hole = ratStereo(-2.4, 2.6, brain);
+            out.push(<Units key="head"><RatBrainDorsal at={brain} /></Units>);
+            out.push(<C key="hc" x={hole[0] - 0.9} y={hole[1]} r={1.1} c={arm.coated} fill={arm.coated} sw={0.6} />);
+            out.push(<C key="hb" x={hole[0] + 0.9} y={hole[1]} r={1.1} c={arm.bare} fill={arm.bare} sw={0.6} />);
+            out.push(<T key="onerat" x={22} y={y0 + 56} c={ink.muted}>one rat</T>);
+            const pk = 0.34, p0 = { x: 54, y: y0 + 46, scale: pk }, sp = 22 / pk, ln = 30 / pk;
+            out.push(<L key="pz" plain c={ink.axis} sw={1} dash="2 3" p={[[hole[0] + 2, hole[1]], [48, y0 + 22]]} />);
+            out.push(<Units key="pr"><g>
+              <ProbeShank at={p0} length={ln} shanks={2} spacing={sp} sites={16} />
+              <ProbeShank at={p0} length={ln} base={false} sites={16} stroke={arm.coated} />
+              <ProbeShank at={{ ...p0, x: 54 + 22 }} length={ln} base={false} sites={16} stroke={arm.bare} />
+            </g></Units>);
+          } else if (i === 3) {
+            [[24, arm.coated], [70, null]].forEach(([x, c], k) => out.push(<Units key={`dish${k}`}><CultureDish at={{ x, y: y0 + 40 }} r={21} sliceColour={c ?? undefined} glass={c ?? tone.outline} /></Units>));
+            out.push(<T key="dl" x={24} y={y0 + 56} c={arm.coated}>drug</T>);
+            out.push(<T key="cl" x={70} y={y0 + 56} c={ink.muted}>control</T>);
+          } else if (i === 4) {
+            out.push(<Units key="mother"><Rodent at={{ x: 72, y: y0 + 42, scale: 0.36, flip: true }} species="rat" stroke={arm.coated} /></Units>);
+            [20, 44, 68].forEach((x, k) => out.push(<Units key={`pup${k}`}><Rodent at={{ x, y: y0 + 54, scale: 0.12 }} species="rat" /></Units>));
           } else {
             const coin = [1, 0, 0, 1, 1, 0, 1];
             coin.forEach((on, k) => out.push(<L key={`t${k}`} plain close c={on ? arm.coated : arm.bare} fill={on ? arm.coated : ink.fill} o={on ? 0.8 : 1} sw={1.4} p={box(6 + 12 * k, cy - 4, 9, 12)} />));
@@ -152,7 +198,7 @@ export function UnitsFigure() {
         return out;
       }}
     </Canvas>
-    <p className="xdes-caption-note">Notice that the drawing changes from row to row while the question stays the same: where did the coin fall? Blue marks what was given the treatment, as on every drawing of this page; in the trial row, filled boxes are trials with the stimulus. Schematic, not to scale.</p>
+    <p className="xdes-caption-note">Notice that the drawing changes from row to row while the question stays the same: where did the coin fall? Blue marks what was given the treatment, as on every drawing of this page: the bottle and the rats that drink from it, the connector of the one probe, the coated shank; in the third row the rat is its brain seen from above, with the two shanks' places marked and the probe drawn beside it; the slice washed with the drug; the treated mother, whose pups (grey) are measured. In the trial row, filled boxes are trials with the stimulus. Schematic, not to scale.</p>
   </Figure>;
 }
 
@@ -219,7 +265,7 @@ export function BootstrapFigure() {
         return out;
       }}
     </Canvas>
-    <p className="xdes-caption-note">Notice that the rats are drawn before the cells: a draw can leave out a whole rat (rat 1 here) or repeat one (rat 2), which is how the bootstrap lets the rats’ own spread into its answer. The numbers under the cells say which cell of the recorded rat was drawn; a schematic of the procedure Saravanan and colleagues describe [source].</p>
+    <p className="xdes-caption-note">Notice that the rats are drawn before the cells: a draw can leave out a whole rat (rat 1 here) or repeat one (rat 2), which is how the bootstrap lets the rats’ own spread into its answer. The numbers under the cells say which cell of the recorded rat was drawn; a schematic of the procedure Saravanan and colleagues describe [source: <a href="#ref-saravanan">Saravanan et al. 2020</a>].</p>
   </Figure>;
 }
 
@@ -230,23 +276,24 @@ export function TrapSpaceFigure({ refMean, nowMean }) {
   const cells = [[18, -10], [-22, 8], [10, 24], [-30, -26], [40, 6], [-8, -42], [34, -34], [-46, 18], [52, 30], [-56, -14], [22, 54], [-36, 46], [60, -40], [-62, 44]];
   const r12 = 36, r9 = 58;
   return <Figure id="trap-space">
-    <Canvas label={`A schematic electrode tip with cells around it; nearer cells give larger spikes. With the noise floor at 12 microvolts only cells inside the inner ring clear the threshold. Lowering the floor to 9 microvolts moves the threshold out to the outer ring, so farther, smaller cells are counted too, and the mean amplitude of counted cells falls from ${refMean} to ${nowMean} microvolts, though no cell changed.`} max={260} height={196}>
+    <Canvas label={`A schematic electrode tip, a fine insulated wire with a bare point, with neurons around it; nearer cells give larger spikes. With the noise floor at 12 microvolts only cells inside the inner ring clear the threshold. Lowering the floor to 9 microvolts moves the threshold out to the outer ring, so farther, smaller cells are counted too, and the mean amplitude of counted cells falls from ${refMean} to ${nowMean} microvolts, though no cell changed.`} max={260} height={196}>
       {E => {
         const out = [], cx = E / 2, cy = 82;
         out.push(<L key="r9" plain c={arm.coated} sw={1.4} dash="4 3" p={oval(cx, cy, r9, r9, 72)} />);
         out.push(<L key="r12" plain c={ink.neutral} sw={1.4} p={oval(cx, cy, r12, r12, 72)} />);
         cells.forEach(([dx, dy], i) => {
           const d = Math.hypot(dx, dy), s = Math.max(1.5, 5 - d / 16), inner = d <= r12, mid = d > r12 && d <= r9;
-          out.push(<C key={`c${i}`} x={cx + dx} y={cy + dy} r={s} c={inner ? ink.neutral : mid ? arm.coated : ink.axis} fill={inner ? ink.neutral : mid ? arm.coated : ink.fill} sw={1} />);
+          const c = inner ? ink.neutral : mid ? arm.coated : ink.axis;
+          out.push(<Units key={`c${i}`}><Pyramidal at={{ x: cx + dx, y: cy + dy, scale: 0.11 + s * 0.045 }} apical={36} length={18} collaterals={false} stroke={c} somaFill={inner || mid ? c : undefined} /></Units>);
         });
-        out.push(<L key="tip" plain c={ink.text} sw={2.4} p={[[cx, 2], [cx, cy]]} />);
+        out.push(<Units key="tip"><Microwire at={{ x: cx, y: cy }} length={cy - 2} bare={9} width={3.6} /></Units>);
         out.push(<T key="l1" x={2} y={160} a="start" c={ink.neutral}>{`floor 12 µV: inner ring, mean ${refMean} µV`}</T>);
         out.push(<T key="l2" x={2} y={174} a="start" c={arm.coated}>{`floor 9 µV: outer ring, mean ${nowMean} µV`}</T>);
         out.push(<T key="l3" x={2} y={188} a="start" c={ink.muted}>schematic, not to scale</T>);
         return out;
       }}
     </Canvas>
-    <p className="xdes-caption-note">Notice that every cell stays where it was: only the ring of cells that clear the threshold grows, and what it adds are far, small cells. The two means are the exact values of the lab below [ours, lognormal amplitudes with median 60 µV, our choice]; the positions are a drawing.</p>
+    <p className="xdes-caption-note">Notice that every cell stays where it was: only the ring of cells that clear the threshold grows, and what it adds are far cells with small spikes (drawn smaller). The two means are the exact values of the lab below [ours, lognormal amplitudes with median 60 µV, our choice]; the positions are a drawing.</p>
   </Figure>;
 }
 

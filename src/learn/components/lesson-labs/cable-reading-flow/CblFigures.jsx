@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Mark, fixed } from './CblShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, R, T, Tc, Mark, fixed, Shift, Units } from './CblShared.jsx';
+import { Micropipette, MyelinatedAxon, Pyramidal, pyramidalPoint, tone } from '../anatomy/index.js';
 import { build, compAt, run, steady, path, dLambdaN, sections } from '../../../data/cable-model.js';
 import { branches as BR, byhand, convergence, forward, grid, inverse } from '../../../data/cable-results.js';
 
@@ -11,6 +12,11 @@ const B = byhand;
 const um = v => `${fixed(v, 0)} µm`;
 
 /* ---------------------------------------------------------------- shared parts */
+
+/** A frame round labels, drawn as a path (a rect would count as a mark on the labels inside it). */
+function Frame({ x, y, w, h, c, fill = 'none', o, sw = 1.2 }) {
+  return <L plain close c={c} fill={fill} o={o} sw={sw} p={[[x, y], [x + w, y], [x + w, y + h], [x, y + h]]} />;
+}
 
 function Resistor({ x, y, w = 16, h = 7, c = ink.neutral, vertical = false }) {
   return vertical ? <R x={x - h / 2} y={y - w / 2} w={h} h={w} c={c} fill={ink.fill} sw={1.6} r={1} />
@@ -74,6 +80,21 @@ export function CorridorFigure() {
 
 /* ---------------------------------------------------------------- F2: the dendrite as a cable */
 
+
+/** A real pyramidal cell lying on its side, apical dendrite to the right, as the model's tube is
+ *  drawn: soma at (x, y), the whole cell fitted to `width` units. Returns the placement too. */
+const realCellAt = (x, y, width) => {
+  const scale = 0.8, apical = Math.min(120, Math.max(50, width / scale - 26));
+  return { at: { x, y, rotate: 90, scale }, apical };
+};
+function RealCell({ x, y, width, E, label = 'real cell', labelY }) {
+  const { at, apical } = realCellAt(x, y, width);
+  return <g>
+    <Units><Pyramidal at={at} apical={apical} length={12} collaterals={false} /></Units>
+    <T x={x + (apical + 26) * at.scale} y={labelY ?? y + 38} a="end" c={ink.muted}>{label}</T>
+  </g>;
+}
+
 export function CableFigure() {
   const profile = useMemo(() => {
     const cell = build('S27');
@@ -84,11 +105,11 @@ export function CableFigure() {
     return { pts, j: cell.where[j].dist };
   }, []);
   return <Figure id="cable">
-    <Canvas label="Top: a schematic soma with a dendrite drawn as a tube, capped at its far end. Current from an input enters the tube from above, runs along the core towards the soma and towards the tip, and leaks out through the membrane on the way, more near the input. Below the tube a bar marks one length constant, 1225 micrometres, the distance over which an endless tube keeps 1/e of its voltage. Above the tube, the steady voltage along it: highest at the input, lower towards the soma, and level towards the sealed tip. Bottom: the same tube as a ladder of membrane patches, each a capacitor and a leak, joined by resistors along the core; at one rung the input current enters, part goes along the core either way and part leaves through the membrane." height={410} max={320}>
+    <Canvas label="Top: a real pyramidal cell lying on its side for comparison, its apical dendrite running to the right. Below it the model: a schematic soma with a dendrite drawn as a tube, capped at its far end. Current from an input enters the tube from above, runs along the core towards the soma and towards the tip, and leaks out through the membrane on the way, more near the input. Below the tube a bar marks one length constant, 1225 micrometres, the distance over which an endless tube keeps 1/e of its voltage. Above the tube, the steady voltage along it: highest at the input, lower towards the soma, and level towards the sealed tip. Bottom: the same tube as a ladder of membrane patches, each a capacitor and a leak, joined by resistors along the core; at one rung the input current enters, part goes along the core either way and part leaves through the membrane." height={494} max={320}>
       {E => {
         const out = [], sx = 22, x0 = 38, x1 = E - 16, ty0 = 92, ty1 = 108, LEN = 1200;
         const X = d => x0 + (x1 - x0) * d / LEN;
-        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>schematic: a dendrite is a leaky tube</T>);
+        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>the model: a dendrite is a leaky tube</T>);
         // voltage profile above the tube
         const vmax = Math.max(...profile.pts.map(p => p[1])), vmin = Math.min(...profile.pts.map(p => p[1]));
         const Y = v => 70 - 40 * (v - vmin) / (vmax - vmin);
@@ -157,7 +178,7 @@ export function CableFigure() {
         out.push(<Tc key="lg" x={lx(n - 1) + 15} y={(ly0 + ly1) / 2 + 9} a="start" c={ink.leak} lo={2} hi={E - 2}>gL</Tc>);
         out.push(<T key="lnum" x={E / 2} y={ly1 + 34} c={ink.muted}>{`per µm: ${fixed(B.R_a_MOhm_per_um, 3)} MΩ along the core,`}</T>);
         out.push(<T key="lnum2" x={E / 2} y={ly1 + 48} c={ink.muted}>{`${fixed(B.leak_pS_per_um, 2)} pS leak, ${fixed(B.cap_fF_per_um, 1)} fF`}</T>);
-        return out;
+        return [<RealCell key="real" x={40} y={36} width={E - 64} E={E} />, <Shift key="model" dy={84}>{out}</Shift>];
       }}
     </Canvas>
   </Figure>;
@@ -296,10 +317,10 @@ export function ArriveFigure({ cellName = 'S27' }) {
 
 export function WrappedFigure() {
   return <Figure id="wrapped">
-    <Canvas label="Schematic of a wrapped axon: an axon core of diameter D_a inside a sheath of outer diameter D, with bare nodes at both ends of one wrapped stretch of length L. Current runs along the core from one node towards the next and charges the sheath's capacitance on the way, drawn as short arrows into the wrapping; almost nothing leaks through the sheath. An arrow at the left spans the sheath (D), one at the right spans the core (D_a), and one below spans the stretch (L)." height={200} max={300}>
+    <Canvas label="Top, for comparison, a real myelinated fibre: an axon wrapped in a sheath that thickens from each node into the internode, with a Schwann cell nucleus on it. Below, the model, a schematic of a wrapped axon: an axon core of diameter D_a inside a sheath of outer diameter D, with bare nodes at both ends of one wrapped stretch of length L. Current runs along the core from one node towards the next and charges the sheath's capacitance on the way, drawn as short arrows into the wrapping; almost nothing leaks through the sheath. An arrow at the left spans the sheath (D), one at the right spans the core (D_a), and one below spans the stretch (L)." height={252} max={300}>
       {E => {
         const out = [], x0 = 26, x1 = E - 26, yc = 70;
-        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>schematic: one wrapped stretch</T>);
+        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>the model: one wrapped stretch</T>);
         out.push(<T key="axt" x={E / 2} y={40} c={ink.axial}>current along the core →</T>);
         out.push(<R key="sheath" x={x0 + 10} y={yc - 18} w={x1 - x0 - 20} h={36} c={ink.neutral} fill={ink.neutral} o={0.14} r={8} />);
         out.push(<L key="a1" plain c={ink.neutral} sw={1.6} p={[[x0 - 14, yc - 6], [x1 + 14, yc - 6]]} />);
@@ -319,7 +340,10 @@ export function WrappedFigure() {
         out.push(<T key="lt" x={E / 2} y={yc + 80} c={ink.muted}>L: one wrapped stretch</T>);
         out.push(<T key="dDt" x={4} y={yc + 100} a="start" c={ink.muted}>D: sheath, arrow at left</T>);
         out.push(<T key="dDat" x={4} y={yc + 116} a="start" c={ink.muted}>Da: core, arrow at right</T>);
-        return out;
+        const s = 2.2, node = 2.4, internode = (x1 - x0 - 20) / s - node;
+        return [<Units key="real"><MyelinatedAxon at={{ x: x0 + 10 - (5 + node) * s, y: 30, scale: s }} internodes={1} internode={internode} node={node} cell="schwann" /></Units>,
+          <T key="rl" x={2} y={12} a="start" c={ink.muted}>real fibre</T>,
+          <Shift key="model" dy={52}>{out}</Shift>];
       }}
     </Canvas>
   </Figure>;
@@ -331,11 +355,11 @@ export function TreeFigure() {
   const LOC = forward.local;
   const tp = B.three_halves;
   return <Figure id="tree">
-    <Canvas label={`Left: a schematic tree: a soma with a 2 micrometre trunk that forks into two 0.7 micrometre tips, and a 1 micrometre basal branch. At the fork the current coming up the trunk splits into the two tips. The 3/2 sums: trunk ${fixed(tp.trunk, 2)}, two tips ${fixed(tp['two tips'], 2)}: the rule does not hold. Bottom: peak voltage per picocoulomb at the input site and at the soma for an input at the tip end: ${fixed(LOC['tip end'].local_peak_per_pC, 0)} and ${fixed(LOC['tip end'].soma_peak_per_pC, 1)} millivolts.`} height={300} max={320}>
+    <Canvas label={`Top, for comparison, a real pyramidal cell on its side: a thick apical trunk that forks into a tuft, and thinner basal dendrites beside the soma. Below, the model, a schematic tree: a soma with a 2 micrometre trunk that forks into two 0.7 micrometre tips, and a 1 micrometre basal branch. At the fork the current coming up the trunk splits into the two tips. The 3/2 sums: trunk ${fixed(tp.trunk, 2)}, two tips ${fixed(tp['two tips'], 2)}: the rule does not hold. Bottom: peak voltage per picocoulomb at the input site and at the soma for an input at the tip end: ${fixed(LOC['tip end'].local_peak_per_pC, 0)} and ${fixed(LOC['tip end'].soma_peak_per_pC, 1)} millivolts.`} height={384} max={320}>
       {E => {
         const out = [], sx = 24, sy = 104;
         const w = d => 2 + 2.2 * d;
-        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>schematic: a branching tree</T>);
+        out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>the model: a branching tree</T>);
         out.push(<C key="soma" x={sx} y={sy} r={13} c={ink.neutral} fill={ink.fill} />);
         const fx = sx + 0.36 * E, ex = E * 0.6;
         out.push(<L key="trunk" plain c={ink.neutral} sw={w(2)} p={[[sx + 13, sy], [fx, sy]]} />);
@@ -367,7 +391,7 @@ export function TreeFigure() {
           out.push(<R key={`b${i}`} x={bx0} y={y + 5} w={bw * v / vmax} h={10} c={c} fill={c} o={0.5} sw={1} r={1} />);
         });
         void bh;
-        return out;
+        return [<RealCell key="real" x={40} y={36} width={E - 64} E={E} />, <Shift key="model" dy={84}>{out}</Shift>];
       }}
     </Canvas>
     <p className="cbl-caption-note">Look at the fork: whether the current coming up the trunk meets daughters that together draw it as easily as more trunk would. That is what the 3/2 sums compare; ours are drawn unequal on purpose.</p>
@@ -460,19 +484,19 @@ export function ReadFigure() {
   const S = inverse.summary.S27;
   const panels = [['0.0', 'all', 'no noise'], ['0.02', 'below 4', 'peak under 4× noise'], ['0.02', '4 to 20', 'peak 4–20× noise'], ['0.02', 'above 20', 'peak over 20× noise']];
   return <Figure id="read">
-    <Canvas label="Top: the experiment, drawn: an electrode at the soma records a bump; the input that caused it sits somewhere on the dendrite with unknown place and size. Bottom: typical error (median natural-log error, lower is better) of five ways of reading the input's charge from the bump, without noise and in three bands of peak height over noise at 0.02 millivolts of noise, on the 1200 micrometre cell." height={340} max={320}>
+    <Canvas label="Top: the experiment, drawn: a patch electrode sealed on the soma of a pyramidal cell records a bump; the input that caused it sits somewhere on the dendrite with unknown place and size. Bottom: typical error (median natural-log error, lower is better) of five ways of reading the input's charge from the bump, without noise and in three bands of peak height over noise at 0.02 millivolts of noise, on the 1200 micrometre cell." height={356} max={320}>
       {E => {
         const out = [];
         out.push(<T key="h" x={E / 2} y={12} c={ink.text} b>one electrode, one unknown input</T>);
         const y = 60;
-        out.push(<C key="soma" x={28} y={y} r={12} c={ink.neutral} fill={ink.fill} />);
-        out.push(<L key="den" plain c={ink.neutral} sw={6} p={[[40, y], [E - 20, y]]} />);
-        out.push(<L key="el" plain c={ink.muted} sw={1.4} p={[[28, y - 30], [28, y - 12]]} />);
-        out.push(<T key="elt" x={36} y={y - 26} a="start" c={ink.muted}>electrode</T>);
-        out.push(<T key="q" x={E * 0.62} y={y - 12} c={ink.far} b>? place, ? size</T>);
-        out.push(<L key="qa" c={ink.far} sw={1.6} head={4} p={[[E * 0.62, y - 8], [E * 0.62, y - 2]]} />);
+        const cell = realCellAt(40, y + 6, E - 70), pipTop = pyramidalPoint('soma', cell.at)[1] - 6.6 * cell.at.scale;
+        out.push(<Units key="cell"><Pyramidal at={cell.at} apical={cell.apical} length={12} collaterals={false} />
+          <Micropipette at={{ x: 40, y: pipTop, rotate: -12 }} length={34} width={5} kind="patch" seal /></Units>);
+        out.push(<T key="elt" x={46} y={y - 22} a="start" c={ink.muted}>patch electrode</T>);
+        out.push(<T key="q" x={2} y={y + 50} a="start" c={ink.far} b>? place, ? size</T>);
+        out.push(<L key="qa" c={ink.far} sw={1.6} head={4} p={[[50, y + 37], [E * 0.45, y + 10]]} />);
         // dot chart
-        const top = 118, left = 112, right = E - 10, row = 50;
+        const top = 134, left = 112, right = E - 10, row = 50;
         const xmax = 0.7, x = v => left + (right - left) * Math.min(v, xmax) / xmax;
         [0, 0.2, 0.4, 0.6].forEach(v => {
           out.push(<L key={`g${v}`} plain c={ink.axis} sw={0.7} dash="2 3" p={[[x(v), top - 6], [x(v), top + row * panels.length - 14]]} />);
@@ -644,6 +668,33 @@ export function DriveFigure() {
   </Figure>;
 }
 
+/* ---------------------------------------------------------------- Stuart and Spruston: a leak that grows towards the tips */
+
+export function LeakFigure() {
+  const cells = [{ x: 60, grow: false, name: 'uniform membrane', sub: 'fits one reading' }, { x: 176, grow: true, name: 'leakier to the tips', sub: 'fits both readings' }];
+  const soma = 128, ts = [0.12, 0.26, 0.4, 0.54, 0.68, 0.82];
+  return <Figure id="leak">
+    <Canvas label="Two models of the same layer 5 pyramidal cell, drawn upright with the apical dendrite rising to its tuft. Lavender arrows leave the apical trunk through the membrane; their length stands for the resting leak there. Left, a uniform membrane: every arrow the same length. Right, a membrane that leaks more towards the tips: the arrows grow longer up the trunk. Only the right-hand model fitted both the steady and the fast attenuation measured in those cells; the uniform one could fit either reading only by changing the cytoplasm's resistivity." height={204} max={300}>
+      {E => {
+        const out = [], dx = (E - 236) / 2;
+        cells.forEach((c, k) => {
+          const at = { x: c.x + dx, y: soma };
+          out.push(<Units key={`cell${k}`}><Pyramidal at={at} apical={80} axon={false} /></Units>);
+          ts.forEach((t, i) => {
+            const [px, py] = pyramidalPoint('trunk', at, { apical: 80, t }), len = c.grow ? 2 + 12 * t : 6.5;
+            [-1, 1].forEach(side => out.push(<L key={`a${k}-${i}-${side}`} c={ink.leak} sw={1.7} head={3.6} p={[[px + side * 2.2, py], [px + side * (2.6 + len), py]]} />));
+          });
+          out.push(<T key={`n${k}`} x={c.x + dx} y={184} c={ink.text} b>{c.name}</T>);
+          out.push(<T key={`s${k}`} x={c.x + dx} y={198} c={ink.muted}>{c.sub}</T>);
+        });
+        return out;
+      }}
+    </Canvas>
+    <Key items={[{ name: 'leak out through the membrane: a longer arrow is more leak', line: true, c: ink.leak }]} />
+    <p className="cbl-caption-note">Schematic, not to scale, after the comparison of models in Stuart and Spruston (1998) [source: <a href="#ref-stuart">Stuart and Spruston 1998</a>; rat, layer 5]. The arrows show where the resting leak sits, not its size in any unit. Dendrites are drawn shorter and far less branched than a real cell’s.</p>
+  </Figure>;
+}
+
 /* ---------------------------------------------------------------- F7b: the equivalent cylinder and the uniform-cylinder rival */
 
 export function EquivFigure() {
@@ -700,7 +751,7 @@ export function TriplingFigure() {
       {E => {
         const out = [], bx = 6, bw = E - 40, cx = bx + bw / 2;
         const box = (k, y, h, lines, c) => {
-          out.push(<R key={`b${k}`} x={bx} y={y} w={bw} h={h} c={c} r={4} sw={1.2} />);
+          out.push(<Frame key={`b${k}`} x={bx} y={y} w={bw} h={h} c={c} />);
           lines.forEach((t, i) => out.push(<T key={`b${k}t${i}`} x={cx} y={y + 16 + i * 14} c={c}>{t}</T>));
         };
         const down = (k, y0, y1) => out.push(<L key={k} c={ink.axial} sw={1.4} head={4} p={[[cx, y0], [cx, y1]]} />);
@@ -762,10 +813,10 @@ export function ExamFigure() {
         });
         // calibration
         const yc = 232, half = (x1 - x0) * 0.4;
-        out.push(<R key="cb1" x={x0} y={yc - 14} w={half} h={22} c={ink.near} r={3} sw={1.2} />);
+        out.push(<Frame key="cb1" x={x0} y={yc - 14} w={half} h={22} c={ink.near} />);
         out.push(<T key="cb1t" x={x0 + half / 2} y={yc + 1} c={ink.near}>fit on past</T>);
         out.push(<L key="ca" c={ink.axial} sw={1.6} head={4} p={[[x0 + half + 4, yc - 3], [x1 - half - 4, yc - 3]]} />);
-        out.push(<R key="cb2" x={x1 - half} y={yc - 14} w={half} h={22} c={ink.far} r={3} sw={1.2} />);
+        out.push(<Frame key="cb2" x={x1 - half} y={yc - 14} w={half} h={22} c={ink.far} />);
         out.push(<T key="cb2t" x={x1 - half / 2} y={yc + 1} c={ink.far}>use on test</T>);
         out.push(<T key="cbt" x={4} y={yc + 26} a="start" c={ink.muted}>one scale (and window) per reader</T>);
         // a bump in noise
@@ -779,7 +830,7 @@ export function ExamFigure() {
         const yg = 390, bands = [['< 4', ink.warn], ['4–20', ink.neutral], ['> 20', ink.near]], gw = (x1 - x0) / 3;
         out.push(<T key="bl" x={4} y={366} a="start" c={ink.neutral}>results per band of peak ÷ noise</T>);
         bands.forEach(([name, c], i) => {
-          out.push(<R key={`band${i}`} x={x0 + i * gw} y={yg - 14} w={gw - 3} h={22} c={c} fill={c} o={0.16} sw={1} r={2} />);
+          out.push(<Frame key={`band${i}`} x={x0 + i * gw} y={yg - 14} w={gw - 3} h={22} c={c} fill={c} o={0.16} sw={1} />);
           out.push(<T key={`bandt${i}`} x={x0 + i * gw + gw / 2} y={yg + 1} c={c}>{name}</T>);
         });
         out.push(<T key="sc" x={4} y={yg + 34} a="start" c={ink.muted}>score: median |ln error|, ten worlds</T>);

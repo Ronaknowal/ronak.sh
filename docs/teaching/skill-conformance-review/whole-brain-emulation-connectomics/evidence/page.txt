@@ -2,84 +2,48 @@ One female fruit fly’s brain was cut into thousands of sections thinner than a
 
 The engineer’s form of the question: a team proposes to “emulate” a brain from its connectome, its wiring diagram. What would they have to measure besides the wiring? How would you test their model? Which of their claims are reconstruction, which are choices, and which are predictions that were checked?
 
-No number on this page is a measurement of ours on a real brain. Published maps are quoted with their conditions (animal, sex, tissue, what was counted). Our experiments run on a small simulated brain whose rules are printed here and whose numbers are invented. The page marks where each number comes from: [source] for a paper, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
+No number on this page is a measurement of ours on a real brain. Published maps are quoted with their conditions (animal, sex, tissue, what was counted). Our experiments run on a small simulated brain whose rules are printed here and whose numbers are invented. The page marks where each number comes from: [source: …] for a paper, named at the claim and linked to the technical references, [choice] for a number we picked, [ours] for our own arithmetic or simulation.
 
 In brief [ours, simulation]. A wiring map alone predicted responses to a new stimulation only moderately (median correlation .471 for a model wired as the map says with identical cells, ahead of counting paths at .389). One measurement without stimulation, the resting rate of every cell, raised it to .626; with an exact map, half the cells measured lost the gain (.472), though with realistic map errors half the rates still added +.058 (95% t interval +.019 to +.098) over the bare map; on a shuffled map it fell to .128. A plain look-up of past stimulations of the same sense, with no map, was level on the correlation (.634) and better at saying which cells rise (rise area .844 against .776); the two together were best (.736), and with five past stimulations per sense instead of two the look-up led on the correlation too (.701 against .634). Realistic map errors cost little (.029); a change of state cost much: the true network itself, simulated in the old state, scored .242. In a five-cell circuit whose wiring never changes, strengths alone switched one cell between two rhythms. 8 of 10 success lines fixed before the runs held. Two failed: line A2 expected the bare map to be level with counting paths, and it was ahead by +.088 (95% t interval +.041 to +.135); line A6 expected the hidden scatter of efficacies to put the bare map at least .2 behind map + resting rates without gap junctions, and it fell .117 behind (the direction held, the size did not).
 
 1. A complete map of a small brain
 
-Start with the object. The drawing shows a fly’s brain from the front, schematically: an optic lobe on each side, behind each compound eye, and the central brain between them (Functional Neuroanatomy for how regions are named; Comparative Neural Systems for why the fly). One neuron is traced in amber from its cell body in the right optic lobe into the central brain. The small blue square is one image tile: the whole brain was imaged as millions of such tiles, section after section.
+Start with the object. At the top of the drawing is the whole fly from the side, its head marked in amber: the brain fills most of the head, behind the two compound eyes. Below, that brain is seen from the front, schematically: an optic lobe on each side, behind each compound eye, and the central brain between them, with the hole the gut passes through low on the midline (Functional Neuroanatomy for how regions are named; Comparative Neural Systems for why the fly). Follow the amber neuron: its cell body sits at the edge of the right optic lobe, and its fibre runs through the lobula into the central brain, where it branches. The small blue square on the left half of the central brain is one image tile: the whole brain was imaged as millions of such tiles, section after section, and that neuron had to be followed through all the tiles it crosses.
 
-The map of that brain, the FlyWire connectome, reports for one adult female Drosophila “127,978 neurons … and 53 million synapses between them”, and, counting every synapse detected in the brain whether or not both partners were traced, “∼130 million synapses” [source: Dorkenwald and colleagues, bioRxiv version, Introduction and Results]. Its abstract rounds the first count to 5 × 10⁷ chemical synapses. These are different numbers because they count different things, and a map’s scale is never one number: say which neurons and which synapses.
+The map of that brain, the FlyWire connectome, reports for one adult female Drosophila “127,978 neurons … and 53 million synapses between them”, and, counting every synapse detected in the brain whether or not both partners were traced, “∼130 million synapses” [source: Dorkenwald et al. 2023; bioRxiv version 1, Introduction and Results]. Its abstract rounds the first count to 5 × 10⁷ chemical synapses. The version published in 2024 counts 139,255 neurons and 54.5 million chemical synapses between them, in 0.0175 mm³ of neuropil [source: Dorkenwald et al. 2024]; the fly models quoted later were built on the earlier counts. These are different numbers because they count different things at different stages of proofreading, and a map’s scale is never one number: say which neurons, which synapses and which release.
 
 With that map in hand, what can be predicted, and what is still missing? First, how such a map is made, and where it can be wrong.
 
 2. From tissue to graph
 
-Follow the six panels in order. 1. Cut: the fixed and stained tissue is cut into sections; a cubic millimetre of human cortex, from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy, was cut into sections averaging 33 nm thick [source: Shapson-Coe and colleagues; the tissue source is a condition of every number from this volume, not a clinical statement]. 2. Image: each section is photographed in an electron microscope; the stained membranes mark the boundaries between cells (drawn light on dark here). 3. Segment: a program, now usually a trained network, decides which pixels belong to which cell and gives each cell its own colour across sections. 4. Synapses: another program finds each chemical synapse, the cluster of vesicles on the sending (presynaptic) side and the dense cleft before the receiving (postsynaptic) side, and names its two partners. 5. Proofread: people, and in FlyWire many volunteers, join pieces of one cell that were split and cut cells that were merged. 6. Graph: each cell is a node; an edge from cell j to cell i carries the number of synapses, the synapse count Nsyn,ij; a sign, excitatory (arrowhead) or inhibitory (bar), is guessed for each cell from the images.
+The six panels below follow one brain from tissue to graph; each is drawn as the thing itself. 1. Cut: the brain is fixed, stained with heavy metals and embedded in a block of resin (the darker core in the block is the tissue). The block is lowered past the edge of a diamond knife again and again, and each pass shaves off one section, which floats away on the water of the knife’s boat; the sections stay stuck edge to edge in a ribbon. The fly brain of FlyWire was imaged at a resolution of 4 × 4 × 40 nm, the last figure the step from one section to the next [source: Buhmann et al. 2020; the data set’s resolution]; a cubic millimetre of human cortex, from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy, was cut into sections averaging 33 nm [source: Shapson-Coe et al. 2021; the tissue source is a condition of every number from this volume, not a clinical statement]. 2. Image: each section goes into an electron microscope. Follow the blue beam down the column: electrons leave the gun at the top, the magnetic lenses (the coils) spread and refocus them, they pass through the section on the specimen holder pushed in from the side, and the camera at the bottom records an image tile. In the tile, cell profiles are cut across and packed with only a thin gap between them; their membranes, stained dark in a real micrograph, are drawn light here, and a few hold mitochondria. 3. Segment: a program, now usually a trained network, decides which pixels belong to which cell and gives each cell its own colour, the same colour in the next section, so that a cell can be followed through the stack. 4. Synapses: look for the profile packed with round vesicles: at its lower membrane sits a dense T-shaped body, the T-bar of a fly synapse, and it faces not one but three receiving profiles. In the fly “many synapses are polyadic (i.e., one pre-synaptic site connects to several post-synaptic sites)” [source: Buhmann et al. 2020], so a detector must find the T-bar and then name each of its partners. 5. Proofread: people, and in FlyWire many volunteers, repair the reconstruction: the amber and blue pieces of one neurite are joined, and two neurites that touched and were painted as one are cut apart. 6. Graph: each cell is a node; an edge from cell j to cell i carries the number of synapses, the synapse count Nsyn,ij; a sign, excitatory (arrowhead) or inhibitory (bar), is guessed for each cell from the images.
 
-The result is a directed graph with weighted edges, the object of Graph Fundamentals: its adjacency matrix holds Nsyn,ij in row i, column j (target first, the convention of Firing-Rate Models). Every step can go wrong, and the five ways are drawn below.
+The result is a directed graph with weighted edges, the object of Graph Fundamentals. Below, the three cells of panel 6 are drawn again beside their adjacency matrix. Read the matrix by rows: row i lists what cell i receives, column j what cell j sends (target first, the convention of Firing-Rate Models). Trace the edge from cell 1 to cell 2: its 7 synapses sit in row 2, column 1. Cell 2 is inhibitory, so everything in its column carries a minus sign, which the map stores once per cell, under the column, not once per synapse.
 
-How often? The published rates belong to their conditions. For the fly data set, an automatic detector of synaptic partners reached precision 0.72 and recall 0.77 on its validation cubes (of the synapses it reported, 72% were real; of the real ones, it found 77%), and “between 92% and 96% of edges linking connected neurons are correctly classified” for connections of at least 5 synapses [source: Buhmann and colleagues, bioRxiv version, abstract and section 3.1]. A classifier that guesses a fly neuron’s transmitter from the images was right for about 87% of single synapses and 94% of neurons after a vote over the neuron’s synapses, on 185 neurons it had not been trained on [source: Eckstein and colleagues]; the sign then follows from an assumption that GABA and glutamate inhibit, which is itself a simplification. In that human cortex volume (the same surgically removed tissue), proofreading showed “the number of missed synapses (i.e., false negatives) was 12%” and “the final false positive rate was 1.5%” [source: Shapson-Coe and colleagues]. FlyWire calls two neurons connected when they share at least 5 synapses, a threshold its authors call “a reasonable but arbitrary one”; synapses were not proofread one by one, so, they write, “we are likely undercounting the number of true connections” [source: Dorkenwald and colleagues, Methods].
+Every step can go wrong, and the five ways are drawn below on the same kinds of object. A split (1) leaves one neuron in two colours, two identities; a merge (2) paints two touching neurites as one. A missed synapse (3) is a real T-bar partner the detector did not link (the dashed arrow); a false synapse (4) is a link reported between two profiles where there is no T-bar and no vesicles. A wrong sign (5) is a guess about the transmitter that decides whether every effect of that cell is an arrowhead or a bar.
+
+How often? The published rates belong to their conditions. For the fly data set, an automatic detector of synaptic partners reached precision 0.72 and recall 0.77 on its validation cubes (of the synapses it reported, 72% were real; of the real ones, it found 77%), and “between 92% and 96% of edges linking connected neurons are correctly classified” for connections of at least 5 synapses [source: Buhmann et al. 2020; abstract and section 3.1]. The edge counts behind the higher figure, for connections from 138 projection neurons to 528 Kenyon cells in the calyx of the mushroom body, at the threshold of 5 synapses: 1,965 real strong connections found, 74 missed, 28 reported as strong that are not, and 212 pairs correctly left out [source: Buhmann et al. 2021; Fig. 2e, read on the figure]. That is (1,965 + 212) / 2,279 = 95.5% of pairs right, 74 of 2,039 real strong connections missed (3.6%) and 28 of 1,993 reported ones false (1.4%) [ours, arithmetic on those counts]. A rule that calls two neurons connected whenever they pass close to each other scored 0.39 in the calyx and 0.69 in the lateral horn, against 0.96 and 0.92 for the detector [source: Buhmann et al. 2021]. A classifier that guesses a fly neuron’s transmitter from the images was right for about 87% of single synapses and 94% of neurons after a vote over the neuron’s synapses, on 185 neurons it had not been trained on [source: Eckstein et al. 2020]; the sign then follows from an assumption that GABA and glutamate inhibit, which is itself a simplification. In that human cortex volume (the same surgically removed tissue), proofreading showed “the number of missed synapses (i.e., false negatives) was 12%” and “the final false positive rate was 1.5%” [source: Shapson-Coe et al. 2021]. FlyWire calls two neurons connected when they share at least 5 synapses, a threshold its authors call “a reasonable but arbitrary one”; synapses were not proofread one by one, so, they write, “we are likely undercounting the number of true connections” [source: Dorkenwald et al. 2023; Methods].
 
 Even a perfect map records some things and not others. Which?
 
 3. What the map records and what it does not
 
-Look at one connection at the scale of a synapse. On the left, the presynaptic ending holds vesicles of transmitter; across the cleft, receptors on the postsynaptic side turn transmitter into current (Neurons, Synapses & Neural Signaling). Below them, a gap junction joins the two cells directly, an electrical synapse. Around the whole contact drifts a cloud of neuromodulator released by a third cell (Plasticity, Sensory Systems & Motor Systems for the biology).
+Look at one connection at the scale of a synapse. On the left, the presynaptic ending holds vesicles of transmitter; across the cleft, receptors on the postsynaptic side turn transmitter into current (Neurons, Synapses & Neural Signaling). Below them, a gap junction joins the two cells directly, an electrical synapse. On the right, an axon of a third cell passes by and swells into a varicosity full of dense-core vesicles; the neuromodulator it releases (the dots) drifts round the whole contact, and it touches neither cell at a synapse (Plasticity, Sensory Systems & Motor Systems for the biology). Of everything in this drawing, the map holds only the first part: two partners and how many synapses join them.
 
 What an electron-microscope map holds for one connection
+Property	In the map?	Why it matters
+the two partners, and how many synapses	recorded (with detection errors)	who can influence whom, and a guess at how much
+excitatory or inhibitory	predicted from images	the sign of every effect downstream
+strength of each synapse	not recorded	a count of synapses is not a size of effect
+receptor kinetics, short-term changes	not recorded	how the effect unfolds in time
+gap junctions	not recorded in FlyWire: “the identification of electrical synapses awaits a future EM dataset with higher resolution”	direct coupling the map cannot see
+each cell’s own currents and threshold	not recorded	whether an input makes the cell fire at all
+neuromodulators and their receptors	not recorded	the same wiring in a different state
+the body and the world	not in a brain map	where inputs come from and where outputs go
 
-Property
-the two partners, and how many synapses
-In the map?
-recorded (with detection errors)
-Why it matters
-who can influence whom, and a guess at how much
-Property
-excitatory or inhibitory
-In the map?
-predicted from images
-Why it matters
-the sign of every effect downstream
-Property
-strength of each synapse
-In the map?
-not recorded
-Why it matters
-a count of synapses is not a size of effect
-Property
-receptor kinetics, short-term changes
-In the map?
-not recorded
-Why it matters
-how the effect unfolds in time
-Property
-gap junctions
-In the map?
-not recorded in FlyWire: “the identification of electrical synapses awaits a future EM dataset with higher resolution”
-Why it matters
-direct coupling the map cannot see
-Property
-each cell’s own currents and threshold
-In the map?
-not recorded
-Why it matters
-whether an input makes the cell fire at all
-Property
-neuromodulators and their receptors
-In the map?
-not recorded
-Why it matters
-the same wiring in a different state
-Property
-the body and the world
-In the map?
-not in a brain map
-Why it matters
-where inputs come from and where outputs go
+Does the missing part change what the circuit does? The worm C. elegans has had its wiring mapped for decades, so it is where this was measured. The drawing shows the experiment. In the enlarged head, the nerve ring wraps round the pharynx, and the head’s neurons send their processes into it, where most of their synapses lie. Light (blue) switches on one neuron while the activity of every neuron in the head is imaged. The amber neuron is its wired partner, joined by a synapse in the ring, and it responds; the neuron marked “no wire” has no synapse from the stimulated one, and it responds too.
 
-Does the missing part change what the circuit does? In the worm, whose wiring has been mapped for decades, a team stimulated neurons one at a time while imaging the whole nervous system, and reported that “signal propagation differs from predictions based on anatomy”, in part through signalling not visible in the anatomy [source: Randi and colleagues, abstract]. Hold the wiring fixed and look for yourself.
+Done for 23,427 pairs of neurons, this showed that “signal propagation differs from predictions based on anatomy”. Mutants pointed to one reason: signalling outside the wiring, through neuropeptides released from dense-core vesicles (the dashed line), often between neurons with no wired connection; and the measured atlas predicted the worm’s spontaneous activity better than the anatomical wiring did [source: Randi et al. 2023; abstract]. Hold the wiring fixed and look for yourself.
 
 4. Same wiring, different behaviour
 
@@ -166,7 +130,7 @@ The wiring is the same in every setting. The hub follows the fast pair. Of its p
 
 At a slow tiring time of 1.2 s: with the slow pair’s strength at 0 the hub follows the fast pair at every positive fast strength; with the fast strength at 0 it follows the slow pair; with both strong it mixes them; with both at 0 it is steady, because nothing inhibits it. Over the grid of 13 × 13 strengths at a slow tiring time of 1.2 s, the hub followed the fast rhythm at 36 settings, the slow one at 33 and mixed them at 99 [ours]. The wiring diagram is the same at all 169 settings. At a tiring time of 2.4 s the slow rhythm never carried more than .8 of the hub’s power within three harmonics (calls: 36 fast, 0 slow, 132 mixed): its long, sharp phases spread their power to higher harmonics, so the readout calls them mixed. The lab offers 1.2 and 2.4 s only; at 0.6 s the slow pair’s second harmonic falls on the fast pair’s frequency and the readout cannot tell them apart. Halving the time step to 0.5 ms changed none of 48 calls checked [ours].
 
-This is a toy, but the published circuits behave the same way. In a model of a crab’s stomach circuit, a hub neuron coupled to a fast and a slow oscillator “can be switched between the fast and slow oscillators by multiple network mechanisms” [source: Gutierrez, O’Leary and Marder 2013, abstract]. The converse holds too: in a three-cell model of the crab’s pyloric rhythm with 31 parameters, “virtually indistinguishable activity can arise from vastly different membrane and synaptic conductances” [source: Gonçalves and colleagues 2019]. So the wiring does not fix the behaviour, and the behaviour does not fix the parameters. Five cells is a toy. At the scale of a brain, what does the map buy?
+This is a toy, but the published circuits behave the same way. In a model of a crab’s stomach circuit, a hub neuron coupled to a fast and a slow oscillator “can be switched between the fast and slow oscillators by multiple network mechanisms” [source: Gutierrez, O’Leary and Marder 2013; abstract]. The converse holds too: in a three-cell model of the crab’s pyloric rhythm with 31 parameters, “virtually indistinguishable activity can arise from vastly different membrane and synaptic conductances” [source: Gonçalves et al. 2019]. So the wiring does not fix the behaviour, and the behaviour does not fix the parameters. Five cells is a toy. At the scale of a brain, what does the map buy?
 
 5. The firm’s email log, and a mini-brain where we know the answer
 
@@ -200,97 +164,16 @@ Settings of every arm (the walks’ factor and length, kmap, the margin, the ble
 Medians over 20 simulated brains (worlds 3501 to 3520), each scored on 12 new stimulations [ours]:
 
 New stimulations, 20 simulated brains, medians [ours]
-
-Arm
-one hop
-Told
-map
-Correlation (0 = nothing)
-.367
-Rise area (.5 = chance)
-.605
-Fall area (.5 = chance)
-.583
-Arm
-walks
-Told
-map
-Correlation (0 = nothing)
-.389
-Rise area (.5 = chance)
-.663
-Fall area (.5 = chance)
-.684
-Arm
-bare map
-Told
-map
-Correlation (0 = nothing)
-.471
-Rise area (.5 = chance)
-.714
-Fall area (.5 = chance)
-.711
-Arm
-map + rates
-Told
-map, resting rates
-Correlation (0 = nothing)
-.626
-Rise area (.5 = chance)
-.776
-Fall area (.5 = chance)
-.746
-Arm
-map + half rates
-Told
-map, half the rates
-Correlation (0 = nothing)
-.472
-Rise area (.5 = chance)
-.711
-Fall area (.5 = chance)
-.720
-Arm
-shuffled map + rates
-Told
-shuffled map, resting rates
-Correlation (0 = nothing)
-.128
-Rise area (.5 = chance)
-.609
-Fall area (.5 = chance)
-.491
-Arm
-training average
-Told
-past stimulations
-Correlation (0 = nothing)
-.489
-Rise area (.5 = chance)
-.827
-Fall area (.5 = chance)
-.585
-Arm
-look-up
-Told
-past stimulations, their sense
-Correlation (0 = nothing)
-.634
-Rise area (.5 = chance)
-.844
-Fall area (.5 = chance)
-.723
-Arm
-blend
-Told
-map, resting rates, past stimulations
-Correlation (0 = nothing)
-.736
-Rise area (.5 = chance)
-.863
-Fall area (.5 = chance)
-.781
+Arm	Told	Correlation (0 = nothing)	Rise area (.5 = chance)	Fall area (.5 = chance)
+one hop	map	.367	.605	.583
+walks	map	.389	.663	.684
+bare map	map	.471	.714	.711
+map + rates	map, resting rates	.626	.776	.746
+map + half rates	map, half the rates	.472	.711	.720
+shuffled map + rates	shuffled map, resting rates	.128	.609	.491
+training average	past stimulations	.489	.827	.585
+look-up	past stimulations, their sense	.634	.844	.723
+blend	map, resting rates, past stimulations	.736	.863	.781
 
 One mark per run; the short blue line is the median. Marks left of the axis’s start would carry a salmon arrow.
 
@@ -327,31 +210,18 @@ What breaks the bare map
 Two hidden things could make the bare map fail: the scatter of each connection’s efficacy around what its count suggests, and the gap junctions the map does not see. Varying each while the other is held fixed (10 worlds each) [ours]:
 
 Median correlation, bare map / map + resting rates [ours]
-
-Efficacy spread
-0 (counts are strengths)
-Without gap junctions
-.690 / .629
-With gap junctions
-.699 / .722
-Efficacy spread
-0.5
-Without gap junctions
-.481 / .598
-With gap junctions
-.471 / .626 (20 worlds)
-Efficacy spread
-1.0
-Without gap junctions
-.357 / .556
-With gap junctions
-.380 / .563
+Efficacy spread	Without gap junctions	With gap junctions
+0 (counts are strengths)	.690 / .629	.699 / .722
+0.5	.481 / .598	.471 / .626 (20 worlds)
+1.0	.357 / .556	.380 / .563
 
 Gap junctions changed little: the bare map scored .690 without them and .699 with them when counts were exact, .481 and .471 at a spread of 0.5. The efficacy spread is what broke it: .699 at 0, .471 at 0.5, .380 at 1.0, with gap junctions. With exact counts the bare map was as good as map + resting rates (with gap junctions, a gap of .023) and without gap junctions even better (.690 against .629; seen after the final runs, not studied). We had also fixed that at a spread of 0.5 without gap junctions the bare map would fall at least .2 behind map + resting rates; it fell .117 behind, so line A6 failed: the direction held, the size did not.
 
 The published versions of this test
 
-The fly brain model built on FlyWire did what our bare map does: all 127,400 proofread neurons as identical spiking cells, weights from synapse counts with a sign from the predicted transmitter, and one free strength, set so that activating sugar-sensing neurons at 100 Hz gave “roughly 80% of maximal” firing of one proboscis motor neuron; it reported that “91% of predictions were consistent with our empirical results” across 164 testable predictions (84% without one screen) [source: Shiu and colleagues, bioRxiv version]. Its authors list what it leaves out: gap junctions, neuropeptides and neuromodulation, internal state; and they focus on changes in firing because absolute rates are “unlikely to be accurate”. A fly visual-system model kept the connectivity and signs fixed from the map and trained 734 unknowns (time constants, resting potentials, a scale per synapse type) on a motion task; an ensemble of 50 such models predicted the contrast preference of all 31 cell types for which it is established [source: Lappalainen and colleagues, bioRxiv version]. The conditions differ from ours: real tissue, a judgement of “consistent” per prediction, and no look-up or path-counting rival. Our simulation adds those rivals and a world in which the answer is known; it cannot say how the fly would score on them.
+Two published models were tested this way on real flies; the drawing shows what each covered. In the first, sugar-sensing neurons in the labellum, the tip of the proboscis (blue), send their axons up into the suboesophageal zone at the bottom of the brain; the question was which neurons respond, among them MN9, a motor neuron of the proboscis whose axon runs down to the proboscis muscles (amber). In the second, the model covered the optic lobes (amber), the visual system.
+
+The fly brain model built on FlyWire did what our bare map does: all 127,400 proofread neurons as identical spiking cells, weights from synapse counts with a sign from the predicted transmitter, and one free strength, set so that activating sugar-sensing neurons at 100 Hz gave “roughly 80% of maximal” firing of one proboscis motor neuron; it reported that “91% of predictions were consistent with our empirical results” across 164 testable predictions (84% without one screen) [source: Shiu et al. 2023; bioRxiv version 1]. Its authors list what it leaves out: gap junctions, neuropeptides and neuromodulation, internal state; and they focus on changes in firing because absolute rates are “unlikely to be accurate”. A fly visual-system model kept the connectivity and signs fixed from the map and trained 734 unknowns (time constants, resting potentials, a scale per synapse type) on a motion task; an ensemble of 50 such models predicted the contrast preference of all 31 cell types for which it is established [source: Lappalainen et al. 2023; bioRxiv version 1]. The conditions differ from ours: real tissue, a judgement of “consistent” per prediction, and no look-up or path-counting rival. Our simulation adds those rivals and a world in which the answer is known; it cannot say how the fly would score on them.
 
 The map was exact so far. Real maps are not.
 
@@ -372,6 +242,8 @@ With the map all three, map + resting rates reaches a median correlation of .582
 Missed synapses and false connections at our levels hardly touched map + resting rates (median drops .005 at 12% missed, .009 at 25%, .000 for 1% false), and all three errors together cost it .029 (line B1 held: under .10, and still above the bare map by +.235 (95% t interval +.177 to +.293)). The bare map lost more: .117 at 25% missed and .134 with 6% wrong signs. A likely reason is the one given in section 11.2 for the efficacy spread: the thresholds absorb errors in a cell’s input at rest [ours; not tested]. With half the cells’ resting rates the map model fared differently than with an exact map: with all three errors it stayed above the bare map by +.058 (95% t interval +.019 to +.098), positive in 9 of 10 worlds (.406 against .367): the errors cost the half-rates arm .041 and the bare map .106 (median drops). The heavy case cost map + resting rates .145 (to .489), and the look-up, which uses no map, stayed at .624. Drops are paired by world with the exact map and are medians over 10 worlds; the table in the program’s printout gives their intervals.
 
 A threshold on synapse counts is a detector [ours, derived]. If each real synapse is found with probability ρdet, independently, a connection of Nsyn real synapses shows Binomial(Nsyn, ρdet) synapses in the map, and it clears a threshold of 5 with probability P(X ≥ 5) = Σx=5Nsyn C(Nsyn, x) ρdetx (1 − ρdet)Nsyn−x. At ρdet = 0.77, a connection of exactly 5 synapses survives with probability 0.775 = 0.271, and one of 10 synapses with probability 0.987. Conditions: detections independent; false synapses ignored. Connections near the threshold are the ones a map is least sure of.
+
+The drawing shows one connection of 7 real synapses. Each is a T-bar on the axon facing the dendrite; the detector found the filled ones and missed the dashed ones. Count the tally under them: 4 found, one short of the threshold, so the map records no connection between these two cells at all. At ρdet = 0.77 a connection of 7 synapses clears the threshold with probability 0.797, so a case like the drawn one, 4 or fewer found, happens about 20% of the time [ours].
 
 An exact map in the wrong state is another matter.
 
@@ -395,19 +267,21 @@ this page
 fly brain model
 fly visual models
 
-The three markers stand at the step “new stimulations predicted”; none reaches the step above it. The fly brain model chose its parameters (one strength) and checked new predictions against experiments; the fly visual models fitted their unknowns on a task and checked predictions; our map + resting rates measured one quantity per cell and was checked against the truth of a simulation. None reaches behaviour in a body. A proposal for the worm states what the higher rungs would take: identifying a neuron’s input-output function requires perturbing “each input and combinations of inputs while observing all the outputs” [source: Haspel and colleagues, abstract].
+The three markers stand at the step “new stimulations predicted”; none reaches the step above it. The fly brain model chose its parameters (one strength) and checked new predictions against experiments; the fly visual models fitted their unknowns on a task and checked predictions; our map + resting rates measured one quantity per cell and was checked against the truth of a simulation. None reaches behaviour in a body. A proposal for the worm states what the higher rungs would take: identifying a neuron’s input-output function requires perturbing “each input and combinations of inputs while observing all the outputs” [source: Haspel et al. 2023; abstract].
 
 Scale is the other axis. The numbers of neurons below are not of one kind, and the shapes say which.
 
 † Human cortex: surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy; one cubic millimetre, 16,087 neurons among 57,216 cells.
 
-Worm (hermaphrodite C. elegans): 302 neurons, 385 in the male [source: as quoted on the page of Comparative Neural Systems]. Quoted.
-First-instar larval fly: “3,000 neurons, 5×10⁵ synapses” [source: as quoted by Dorkenwald and colleagues]. Quoted.
-Human cortex, about 1 mm³, from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy: 57,216 cells, of which 16,087 neurons, in a 1.4-petabyte image volume of 4 × 4 nm pixels; the abstract gives “133.7 million synaptic connections” and the results “149.8 M synapses in the volume …” (the sentence goes on to name the targets), and the text we read does not reconcile the two; 104 cells were proofread by hand [source: Shapson-Coe and colleagues, bioRxiv version 4]. Mapped. The tissue source is a condition of every one of these numbers, not a clinical statement.
-Adult fly brain, one female: 127,978 neurons and 53 million synapses between them [source: Dorkenwald and colleagues]. Mapped.
-Mouse visual cortex, about 1 mm³ (1.3 × 0.87 × 0.82 mm³ as imaged in the living mouse), not drawn because the count is of cells, not neurons: “more than 200,000 cells and 0.5 billion synapses” (in the results, “524 million synaptic clefts across both subvolumes”), with 75,909 neurons recorded by calcium imaging before the tissue was imaged and 601 neurons extensively proofread [source: MICrONS Consortium, bioRxiv version 3]. Mapped.
+Worm (hermaphrodite C. elegans): 302 neurons, 385 in the male [source: as quoted on the page of Comparative Neural Systems, from Cook et al. 2019]. Quoted.
+First-instar larval fly: “3,000 neurons, 5×10⁵ synapses” [source: as quoted by Dorkenwald et al. 2023]. Quoted.
+Human cortex, about 1 mm³, from surgically removed temporal cortex of one 45-year-old patient with drug-resistant epilepsy: 57,216 cells, of which 16,087 neurons, in a 1.4-petabyte image volume of 4 × 4 nm pixels; the abstract gives “133.7 million synaptic connections” and the results “149.8 M synapses in the volume …” (the sentence goes on to name the targets), and the text we read does not reconcile the two; 104 cells were proofread by hand [source: Shapson-Coe et al. 2021; bioRxiv version 4]. Mapped. The tissue source is a condition of every one of these numbers, not a clinical statement.
+Adult fly brain, one female: 139,255 neurons and 54.5 million synapses between them in the published map [source: Dorkenwald et al. 2024] (127,978 and 53 million in its preprint). Mapped.
+Mouse visual cortex, about 1 mm³ (1.3 × 0.87 × 0.82 mm³ as imaged in the living mouse), not drawn because the count is of cells, not neurons: “more than 200,000 cells and 0.5 billion synapses” (in the results, “524 million synaptic clefts across both subvolumes”), with 75,909 neurons recorded by calcium imaging before the tissue was imaged and 601 neurons extensively proofread [source: MICrONS Consortium 2021; bioRxiv version 3]. Mapped.
 Mouse brain: about 70 million neurons [source: as quoted on the page of Comparative Neural Systems]. Quoted.
-Human brain (adult males): 86 billion neurons, 16 billion of them in the cerebral cortex and 69 billion in the cerebellum, counted by dissolving tissue and counting nuclei (the isotropic fractionator) [source: Herculano-Houzel 2009, citing the measurements of Azevedo and colleagues]. Counted, not mapped.
+Human brain (adult males): 86 billion neurons, 16 billion of them in the cerebral cortex and 69 billion in the cerebellum, counted by dissolving tissue and counting nuclei (the isotropic fractionator) [source: Herculano-Houzel 2009; citing the measurements of Azevedo and colleagues]. Counted, not mapped.
+
+Volume makes the difference plain. The drawing puts three mapped volumes on one scale: the whole neuropil of the fly brain, 0.0175 mm³, drawn as a cube of the same volume, 0.26 mm on a side [ours, from Dorkenwald et al. 2024]; the human cortex sample of about 1 mm³; and the mouse visual-cortex volume of 1.3 × 0.87 × 0.82 mm. The fly’s whole brain is the smallest box; each cortex sample is a small piece of a far larger brain.
 
 Of the maps quoted here, the only complete adult brain is the fly’s; the human map is of a cubic millimetre of cortex, a tiny fraction of the whole. Simulating a mapped brain at scale is a separate computing question that this page does not take up; Neuromorphic Computing covers chips that run spiking cells, and why they are not detailed brain simulations. Recording its activity is another (Calcium and Voltage Imaging, planned). Now the answer.
 
@@ -425,136 +299,30 @@ Emulation is a ladder of evidence. A connectome is its bottom rung. Published wh
 What the engineer does differently: treat a connectome as a constraint, not a model; budget for the measurements it lacks (resting activity of every cell, the strengths it cannot record, gap junctions, the animal’s state) before promising an emulation, knowing that with an exact map half the cells’ resting rates bought nothing in our worlds, while with realistic map errors they added +.058 (95% t interval +.019 to +.098), positive in 9 of 10 worlds; score any connectome model against one hop, path counting, the look-up of past experiments and measuring the cell, on stimulations it has never seen and in more than one state; report the map’s error rates beside every prediction; and grade every emulation claim by the highest rung it has shown.
 
 What held where (median correlation unless stated) [ours, simulation]
-
-Question and setting
-New stimulation, exact map, 20 worlds
-Map-based method
-map + resting rates .626 (rise area .776)
-Simple rivals
-look-up .634 (rise area .844); training average .489 (.827); bare map .471; walks .389; one hop .367
-Reading
-blend .736; the look-up wins the rise area; half the rates .472 (exact map); line A2 failed: the bare map was ahead of the walks by +.088 (95% t interval +.041 to +.135), a tie was expected
-Question and setting
-Shuffled wiring, 20 worlds
-Map-based method
-map + resting rates .626
-Simple rivals
-shuffled map + resting rates .128
-Reading
-the wiring matters once cells sit at their operating point
-Question and setting
-Five past stimulations per sense, 10 worlds
-Map-based method
-map + resting rates .634
-Simple rivals
-look-up .701
-Reading
-the look-up leads with more past experiments
-Question and setting
-No modules, 10 worlds
-Map-based method
-map + resting rates .706
-Simple rivals
-look-up .507
-Reading
-the look-up’s strength is a property of the modular world
-Question and setting
-Counts equal strengths, 10 worlds
-Map-based method
-bare map .699
-Simple rivals
-walks .390
-Reading
-hidden strengths, not gap junctions, break the bare map; line A6 failed: at spread 0.5 without gap junctions the bare map fell .117 behind map + resting rates, at least .2 was asked
-Question and setting
-All three map errors, 10 worlds
-Map-based method
-map + resting rates .582 (drop .029)
-Simple rivals
-bare map .367; look-up .624
-Reading
-realistic errors cost little; half the rates .406, above the bare map by +.058 (95% t interval +.019 to +.098)
-Question and setting
-Inhibition at 0.3, 10 worlds
-Map-based method
-rates re-measured .785
-Simple rivals
-one hop .339; look-up .114; true network in the old state .242
-Reading
-a perfect copy in the wrong state predicts worse than counting synapses
-Question and setting
-Five cells, fixed wiring
-Map-based method
-fast at 36, slow at 33, mixed at 99 of 169 settings
-Simple rivals
-no rival: the wiring is the same
-Reading
-strengths alone choose the rhythm
+Question and setting	Map-based method	Simple rivals	Reading
+New stimulation, exact map, 20 worlds	map + resting rates .626 (rise area .776)	look-up .634 (rise area .844); training average .489 (.827); bare map .471; walks .389; one hop .367	blend .736; the look-up wins the rise area; half the rates .472 (exact map); line A2 failed: the bare map was ahead of the walks by +.088 (95% t interval +.041 to +.135), a tie was expected
+Shuffled wiring, 20 worlds	map + resting rates .626	shuffled map + resting rates .128	the wiring matters once cells sit at their operating point
+Five past stimulations per sense, 10 worlds	map + resting rates .634	look-up .701	the look-up leads with more past experiments
+No modules, 10 worlds	map + resting rates .706	look-up .507	the look-up’s strength is a property of the modular world
+Counts equal strengths, 10 worlds	bare map .699	walks .390	hidden strengths, not gap junctions, break the bare map; line A6 failed: at spread 0.5 without gap junctions the bare map fell .117 behind map + resting rates, at least .2 was asked
+All three map errors, 10 worlds	map + resting rates .582 (drop .029)	bare map .367; look-up .624	realistic errors cost little; half the rates .406, above the bare map by +.058 (95% t interval +.019 to +.098)
+Inhibition at 0.3, 10 worlds	rates re-measured .785	one hop .339; look-up .114; true network in the old state .242	a perfect copy in the wrong state predicts worse than counting synapses
+Five cells, fixed wiring	fast at 36, slow at 33, mixed at 99 of 169 settings	no rival: the wiring is the same	strengths alone choose the rhythm
 
 Every success line was fixed before the final runs; 8 of 10 held. The two that failed stand in answer points 1 and 4 and in the table above: line A2 expected the bare map and the walks to be level, and the bare map was ahead; line A6 expected the bare map to fall at least .2 behind map + resting rates at a spread of 0.5 without gap junctions, and it fell .117 behind.
 
 The success lines fixed before the final runs, as judge.py judged them [ours]
-
-Line
-A1
-Verdict
-held
-What it asked
-map + rates above the bare map in correlation at base (interval excludes 0)
-Line
-A2
-Verdict
-failed
-What it asked
-|bare map − walks| ≤ .03 (median correlation) at base
-Line
-A3
-Verdict
-held
-What it asked
-shuffled map + rates below map + rates by ≥ .30 (median correlation) at base
-Line
-A4
-Verdict
-held
-What it asked
-look-up above map + rates on the rise area at base (interval excludes 0)
-Line
-A5
-Verdict
-held
-What it asked
-blend above map + rates and above the look-up in correlation at base (both intervals exclude 0)
-Line
-A6
-Verdict
-failed
-What it asked
-spread 0 with gap junctions: bare map within .05 of map + rates; spread 0.5 without: bare map at least .2 below
-Line
-B1
-Verdict
-held
-What it asked
-realistic errors cost map + rates < .10 (median paired drop) and map + rates stays above the bare map (interval excludes 0)
-Line
-C1
-Verdict
-held
-What it asked
-state 0.3: the true network simulated in the training state below .5 correlation (median)
-Line
-C2
-Verdict
-held
-What it asked
-state 0.3: rates re-measured in the test state above training-state rates (interval excludes 0)
-Line
-D1
-Verdict
-held
-What it asked
-hub: at least one setting follows the fast rhythm (share > .8) and one the slow (share > .8), wiring unchanged
+Line	Verdict	What it asked
+A1	held	map + rates above the bare map in correlation at base (interval excludes 0)
+A2	failed	|bare map − walks| ≤ .03 (median correlation) at base
+A3	held	shuffled map + rates below map + rates by ≥ .30 (median correlation) at base
+A4	held	look-up above map + rates on the rise area at base (interval excludes 0)
+A5	held	blend above map + rates and above the look-up in correlation at base (both intervals exclude 0)
+A6	failed	spread 0 with gap junctions: bare map within .05 of map + rates; spread 0.5 without: bare map at least .2 below
+B1	held	realistic errors cost map + rates < .10 (median paired drop) and map + rates stays above the bare map (interval excludes 0)
+C1	held	state 0.3: the true network simulated in the training state below .5 correlation (median)
+C2	held	state 0.3: rates re-measured in the test state above training-state rates (interval excludes 0)
+D1	held	hub: at least one setting follows the fast rhythm (share > .8) and one the slow (share > .8), wiring unchanged
 
 Deeper. How the experiments were run, how real pipelines differ, and what functional connectomics adds. Nothing before this point needs it.
 
@@ -589,7 +357,9 @@ Our cells are rate cells; the fly brain model used leaky integrate-and-fire spik
 
 11.4 Functional connectomics
 
-The MICrONS volume of mouse visual cortex recorded the activity of 75,909 neurons by calcium imaging before the same tissue was mapped in the electron microscope [source: MICrONS Consortium]. That is the measurement our map + resting rates stands for, at a much larger scale: activity and wiring from the same cells. It moves a map one rung up the ladder of section 9 for the cells that were both recorded and traced.
+The drawing shows the order of the experiment. First, through a glass window in the skull of a living mouse, a microscope recorded the activity of 75,909 neurons in visual cortex by calcium imaging while the mouse watched visual stimuli; then the same tissue was cut and imaged in the electron microscope, as in section 2 [source: MICrONS Consortium 2021].
+
+Activity recorded first is the measurement our map + resting rates stands for, at a much larger scale: activity and wiring from the same cells. It moves a map one rung up the ladder of section 9 for the cells that were both recorded and traced.
 
 End of the deeper part.
 
@@ -649,17 +419,19 @@ Further learning
 Dorkenwald and colleagues (2023), Neuronal wiring diagram of an adult brain (the FlyWire map; the preprint version). How a whole brain was reconstructed and proofread, with its counts and its threshold.
 Shiu and colleagues (2023), A leaky integrate-and-fire computational model based on the connectome of the entire adult Drosophila brain (the preprint version). The published bare map, its predictions and its own list of omissions.
 Lappalainen and colleagues (2023), Connectome-constrained networks predict neural activity across the fly visual system (the preprint version). What a map plus fitted unknowns can predict, and the variety of models that fit one map.
-Not read by us (the document could not be opened): Sandberg and Bostrom (2008), Whole Brain Emulation: A Roadmap, Future of Humanity Institute technical report 2008-3. Nothing on this page is attributed to it.
+Not read by us (the document could not be opened): Sandberg and Bostrom (2008), Whole Brain Emulation: A Roadmap, Future of Humanity Institute technical report 2008-3 (archived copy; the institute’s site is closed). It would have checked how those who propose emulation define its levels; nothing on this page is attributed to it.
 Technical references
 
-Read on 27 December 2026, as running text through a text extraction; no table value is printed.
+Read on 27 December 2026 as running text through a text extraction, except where an entry says otherwise; the only figure value printed is Buhmann et al.’s Fig. 2e, read on the figure image.
 
 Dorkenwald, S. and colleagues (2023), Neuronal wiring diagram of an adult brain, bioRxiv 10.1101/2023.06.27.546656, version 1. Abstract, Introduction, Results (“Synapses and connections”), Methods (“Connection threshold”).
-Buhmann, J. and colleagues (2020), Automatic detection of synaptic partners in a whole-brain Drosophila EM dataset, bioRxiv 10.1101/2019.12.12.874172, version 2. Abstract; section 3.1.
+Dorkenwald, S. and colleagues (2024), Neuronal wiring diagram of an adult brain, Nature 634:124–138; open copy at PMC, read on 29 December 2026: 139,255 neurons, 54.5 million synapses between them, 0.0175 mm³ of neuropil.
+Buhmann, J. and colleagues (2020), Automatic detection of synaptic partners in a whole-brain Drosophila EM dataset, bioRxiv 10.1101/2019.12.12.874172, version 2. Abstract; section 3.1; the sentence on polyadic synapses and the data set’s resolution of 4 × 4 × 40 nm (re-read 29 December 2026).
+Buhmann, J. and colleagues (2021), Automatic detection of synaptic partners in a whole-brain Drosophila electron microscopy data set, Nature Methods 18:771–774; author manuscript at PMC, read on 29 December 2026: Fig. 2e (edge counts for the calyx at a threshold of 5 synapses, read on the figure) and the edge accuracies against the neuron-proximity baseline.
 Eckstein, N., Bates, A. S., Du, M., Hartenstein, V., Jefferis, G. S. X. E. and Funke, J. (2020), Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila, bioRxiv 10.1101/2020.06.12.148775, version 1. Section 3 (classifier accuracy, neuron split).
 Shiu, P. K. and colleagues (2023), A leaky integrate-and-fire computational model based on the connectome of the entire adult Drosophila brain, bioRxiv 10.1101/2023.05.02.539144, version 1.
 Lappalainen, J. K. and colleagues (2023), Connectome-constrained deep mechanistic networks predict neural responses across the fly visual system at single-neuron resolution, bioRxiv 10.1101/2023.03.11.532232, version 1.
-Randi, F., Sharma, A. K., Dvali, S. and Leifer, A. M. (2022), Neural signal propagation atlas of C. elegans, arXiv 2208.04790 (abstract read).
+Randi, F., Sharma, A. K., Dvali, S. and Leifer, A. M. (2023), Neural signal propagation atlas of Caenorhabditis elegans, Nature 623:406–414; arXiv 2208.04790, version 3, abstract read (re-read 29 December 2026): 23,427 pairs, signalling through neuropeptides, the atlas’s better prediction of spontaneous activity. The full text, which would give the conditions of each comparison, was not read (the PDF exceeded our fetch tool’s size).
 Gutierrez, G. J., O’Leary, T. and Marder, E. (2013), Multiple mechanisms switch an electrically coupled, synaptically inhibited neuron between competing rhythmic oscillators, Neuron 77:845–858; abstract at the Brandeis repository.
 Gonçalves, P. J. and colleagues (2019), Training deep neural density estimators to identify mechanistic models of neural dynamics, bioRxiv 10.1101/838383, version 1. The pyloric-network section.
 Shapson-Coe, A. and colleagues (2021), A connectomic study of a petascale fragment of human cerebral cortex, bioRxiv 10.1101/2021.05.29.446289, version 4. Abstract; Results (sample, imaging, cellular organisation, synaptic connectivity).

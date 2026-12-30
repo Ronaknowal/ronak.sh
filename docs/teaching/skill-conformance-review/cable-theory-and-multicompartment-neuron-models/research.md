@@ -634,3 +634,28 @@ Old values are kept in `public/learn-code/cable/inverse-first-tuning.json`. The 
 - fitted readout, 0.02 mV, over 20× noise: 0.217 → 0.158.
 
 No stated ordering changed and no line changed its verdict. L1's divided value is now computed from the current samples: 4.05e-7, previously 1.26e-7 when inferred. The false sentence "the point-neuron rule is worst" is corrected in sections 3 and 11: the input-speed rule is worst in every table column, and the point-neuron rule is worst among the rules that ignore input speed.
+
+## Drawing plan (full pass, Dec 2026)
+
+| Named on the page | Views it needs | Drawn now | Added in this pass |
+| --- | --- | --- | --- |
+| The opening picture (a corridor with an alarm) | analogy | CorridorFigure | none |
+| A pyramidal cell and the leaky-tube model of its dendrite; currents along the core and out through the membrane; the ladder of resistors and capacitors | thing beside model; flow; circuit | CableFigure | none |
+| Steady voltage against distance; λ | data plot (maths) | SteadyFigure | — |
+| Voltage spreading in time along the dendrite | process; timeline (data) | HeatFigure | none |
+| Where an input's charge goes | flow | ChargeFigure | none |
+| Peak and area arriving at the soma | data plot | ArriveFigure | — |
+| A myelinated fibre as a cable | thing beside model | WrappedFigure | none |
+| A branched tree, the 3/2 rule, the equivalent cylinder | thing beside model; comparison | TreeFigure, EquivFigure | none |
+| Compartments; one Crank–Nicolson step; the tripling check; convergence | process; data | SliceFigure, StepFigure, TriplingFigure, ConvergenceFigure, SliceLab | none |
+| A synapse as a conductance to a battery | circuit | DriveFigure | none |
+| Resting leak denser towards the dendritic tips (Stuart & Spruston; Golding et al.) | comparison / changed case | none: the nonuniform membrane was in words only | **LeakFigure**: the same layer 5 pyramidal cell twice, leak arrows along the apical trunk uniform (left) and growing towards the tips (right), with which model fitted both readings; placed right after the Stuart & Spruston paragraph and walked through in the next |
+| Reading the soma: the shape lookup, the exam, the slice experiment | process; setup | LookupFigure, ExamFigure, ReadFigure, MoveLab | none |
+| **Data plots and mathematics** | | SteadyFigure, ArriveFigure, ConvergenceFigure, HeatFigure maps, the labs | — |
+
+## Source re-reading used in this pass (29 Dec 2026)
+
+- Stuart & Spruston 1998, J Neurosci 18:3501, PMC6793161: read in full in Claude in Chrome on PMC, 29 Dec 2026 (previously abstract only, "the full text could not be served"). CONFIRMS 70–100 Ω cm with its conditions (rat layer 5, slices, simultaneous somatic and dendritic whole-cell recording at 35–37 °C, NEURON models of the same cells). ADDS that uniform-membrane models fitted to steady attenuation gave 151, 147 and 175 Ω cm, while fits to short pulses gave 71–92 Ω cm with too little steady attenuation; only nonuniform Rm fitted both. Section 7 rewritten around it, LeakFigure added, reference updated ("Read in full").
+- NEURON forum answer on tripling (neuron.yale.edu/phpBB viewtopic p=2531): UNAVAILABLE (browser error after ~20 s, 29 Dec 2026). The page never attributed the tripling check to it; Technical references now name the unread answer and say that the check of section 6 is ours, fixed before the runs.
+- Rall 1959 / 1967: UNAVAILABLE (not on PMC; publisher subscription). The note in Technical references now says what they would have checked (the equivalent cylinder's conditions at their source).
+- Bare source tags: 1 bare "[source]" (the legend) rewritten, and the 10 named "[source: …]" marks turned into linked marks; every reference has an id and a working link (Neuronal Dynamics section 3.2, Ermentrout's notes, NEURON documentation, DOIs and PMC checked 30 Dec 2026).

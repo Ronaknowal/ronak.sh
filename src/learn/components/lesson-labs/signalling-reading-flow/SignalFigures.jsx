@@ -418,9 +418,23 @@ export function SynapseFigure() {
 
 /** Two measured connections, drawn as one: cell A's axon makes several contacts on cell B; below, a spike
  *  in A, the response it gives in B after the measured latency, and a trial in which it gives none. */
-export const CONNECTION = { latency: 1.47, latencySem: 0.14, amplitude: 0.43, amplitudeSem: 0.07, failures: 21.91, pairs: 59, contacts: [4, 8], contactsMean: 5.5 };
+export const CONNECTION = { latency: 1.47, latencySem: 0.14, amplitude: 0.43, amplitudeSem: 0.07, failures: 21.91, pairs: 59, contacts: [4, 8], contactsMean: 5.5, toPeak: 6.66, decay: 16.22 };
+/* The response is drawn as exp(-u/td) - exp(-u/tr). tr puts its peak at c.toPeak after its start; td is then chosen so
+ * that the fall from 80 % to 20 % of the peak takes c.decay, the way Jouhanneau and colleagues measured their decay time. */
+const riseFor = (tp, td) => { let lo = 0.01, hi = td - 0.01; for (let k = 0; k < 60; k++) { const r = (lo + hi) / 2, t = r * td / (td - r) * Math.log(td / r); if (t < tp) lo = r; else hi = r; } return (lo + hi) / 2; };
+const epsp = (u, tr, td) => Math.exp(-u / td) - Math.exp(-u / tr);
+export function fallTime(tp, tr, td) {
+  const top = epsp(tp, tr, td), cross = level => { let lo = tp, hi = tp + 40 * td; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (epsp(m, tr, td) > level * top) lo = m; else hi = m; } return (lo + hi) / 2; };
+  return cross(0.2) - cross(0.8);
+}
+export function connectionShape(tp, fall) {
+  let lo = fall / 4, hi = fall * 2;
+  for (let k = 0; k < 60; k++) { const td = (lo + hi) / 2; if (fallTime(tp, riseFor(tp, td), td) < fall) lo = td; else hi = td; }
+  const td = (lo + hi) / 2;
+  return { td, tr: riseFor(tp, td) };
+}
 export function ConnectionFigure() {
-  const c = CONNECTION, A0 = { x: 46, y: 96, scale: 0.8 }, B0 = { x: 160, y: 96, scale: 0.8 }, shape = { apical: 60, length: 44 };
+  const c = CONNECTION, A0 = { x: 46, y: 100, scale: 0.9 }, B0 = { x: 160, y: 100, scale: 0.9 }, shape = { apical: 60, length: 44 };
   const contacts = [[149.6, 107.2], [157, 108.4], [163.4, 108.8], [170.4, 107.2], [154.3, 77.2]];
   return <Figure id="connection">
     <Canvas max={236} height={284} label={`One connection between two pyramidal cells of the cortex, schematic. Cell A, the sending cell, on the left; cell B, the receiving cell, on the right, each with its triangular cell body, an apical dendrite rising to a tuft and basal dendrites below. Cell A's axon runs down, turns right and branches to make five contacts on cell B's dendrites, four on the basal dendrites and one on an oblique branch of the apical dendrite: one connection, several terminals. Below, on one time axis in milliseconds: a spike in cell A at 0; in cell B a small response that starts ${c.latency} milliseconds later and is about ${c.amplitude} millivolts high; and a trial in which the same spike gives no response at all.`}>
@@ -446,12 +460,13 @@ export function ConnectionFigure() {
         out.push(<T key="ra" x={E - 2} y={160} a="end" c={ink.shared}>spike in A</T>);
         out.push(<L key="sa" plain c={ink.shared} sw={1.6} p={[[x(-1.4), 172], [x(-0.2), 172], [x(0), 152], [x(0.25), 175], [x(0.6), 172], [x(20), 172]]} />);
         out.push(<T key="rb" x={E - 2} y={186} a="end" c={ink.neutral}>response in B</T>);
-        const resp = Array.from({ length: 81 }, (_, k) => { const t = c.latency + (20 - c.latency) * k / 80, u = t - c.latency; return [x(t), 214 - 14 * (Math.exp(-u / 4.5) - Math.exp(-u / 1.2)) / 0.53]; });
+        const { tr, td } = connectionShape(c.toPeak, c.decay), top = epsp(c.toPeak, tr, td);
+        const resp = Array.from({ length: 81 }, (_, k) => { const t = c.latency + (20 - c.latency) * k / 80, u = t - c.latency; return [x(t), 214 - 14 * epsp(u, tr, td) / top]; });
         out.push(<L key="sb0" plain c={ink.neutral} sw={1.6} p={[[x(-1.4), 214], [x(c.latency), 214]]} />);
         out.push(<L key="sb" plain c={ink.neutral} sw={1.6} p={resp} />);
-        const peak = resp.reduce((m, q) => (q[1] < m[1] ? q : m));
-        out.push(<L key="amp" plain c={ink.text} sw={1.4} p={[[peak[0] + 10, 214], [peak[0] + 10, 200]]} />);
-        out.push(<T key="ampt" x={peak[0] + 14} y={196} a="start" c={ink.text}>{`${c.amplitude} mV`}</T>);
+        const peak = [x(c.latency + c.toPeak), 200];
+        out.push(<L key="amp" plain c={ink.text} sw={1.4} p={[[peak[0], 214], [peak[0], 200]]} />);
+        out.push(<T key="ampt" x={peak[0] + 4} y={196} a="start" c={ink.text}>{`${c.amplitude} mV`}</T>);
         out.push(<L key="g" plain c={ink.axis} sw={1} dash="2 3" p={[[x(c.latency), 176], [x(c.latency), 212]]} />);
         out.push(<L key="br" plain c={ink.warn} sw={1.3} p={[[x(0), 218], [x(0), 222], [x(c.latency), 222], [x(c.latency), 218]]} />);
         out.push(<T key="brt" x={x(c.latency / 2) - 4} y={234} a="start" c={ink.warn}>{`${c.latency} ms`}</T>);
@@ -466,7 +481,7 @@ export function ConnectionFigure() {
         return out;
       }}
     </Canvas>
-    <p className="signal-caption-note">Schematic cells, contacts and traces; the rows are not drawn to one voltage scale, and the response’s shape after its start is a drawing. The number of contacts, 4 to 8 per connection with a mean of 5.5, is from connections between large pyramidal cells of layer 5 in slices of young rats’ cortex [source: <a href="#ref-markram">Markram and colleagues 1997</a>]; the latency of {c.latency} ms and the mean response of {c.amplitude} mV are from {c.pairs} connections between pyramidal cells of layer 2 in anaesthetised mice at 37 °C [source: <a href="#ref-jouhanneau">Jouhanneau and colleagues 2015</a>]. Two preparations, drawn together to show the parts of one connection.</p>
+    <p className="signal-caption-note">Schematic cells, contacts and traces; the rows are not drawn to one voltage scale, and the response is drawn with the measured time to peak, {c.toPeak} ms after its start, and decay time from 80 % to 20 % of the peak, {c.decay} ms, of the same study; the bar stands at the peak. The number of contacts, 4 to 8 per connection with a mean of 5.5, is from connections between large pyramidal cells of layer 5 in slices of young rats’ cortex [source: <a href="#ref-markram">Markram and colleagues 1997</a>]; the latency of {c.latency} ms and the mean response of {c.amplitude} mV are from {c.pairs} connections between pyramidal cells of layer 2 in anaesthetised mice at 37 °C [source: <a href="#ref-jouhanneau">Jouhanneau and colleagues 2015</a>]. Two preparations, drawn together to show the parts of one connection.</p>
   </Figure>;
 }
 

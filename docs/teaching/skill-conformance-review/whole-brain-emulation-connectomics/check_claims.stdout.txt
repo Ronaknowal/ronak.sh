@@ -61,6 +61,27 @@ ok    source figure “84%” on the page
 ok    source figure “734” on the page
 ok    source figure “31 cell types” on the page
 ok    source figure “127,400” on the page
+ok    full-pass source figure “1,965 real strong connections found” on the page
+ok    full-pass source figure “74 missed” on the page
+ok    full-pass source figure “28 reported as strong” on the page
+ok    full-pass source figure “212 pairs” on the page
+ok    full-pass source figure “138 projection neurons” on the page
+ok    full-pass source figure “528 Kenyon cells” on the page
+ok    full-pass source figure “0.39 in the calyx and 0.69 in the lateral horn, against 0.96 and 0.92” on the page
+ok    full-pass source figure “139,255 neurons” on the page
+ok    full-pass source figure “54.5 million” on the page
+ok    full-pass source figure “0.0175 mm³” on the page
+ok    full-pass source figure “23,427 pairs” on the page
+ok    full-pass source figure “4 × 4 × 40 nm” on the page
+ok    full-pass source figure “many synapses are polyadic” on the page
+ok    the four calyx counts add to 2,279, as printed
+ok    pairs right: 0.9552 printed as 95.5%
+ok    missed share 74 / 2,039 printed as computed
+ok    false share 28 / 1,993 printed as computed
+ok    the counts reproduce the paper's edge accuracy of 0.96
+ok    cube of 0.0175 mm³: side 0.2596 mm
+ok    detector drawing: P(X ≥ 5 | 7, 0.77) = 0.7967, complement 0.203
+ok    reference dates of both reading passes on the page
 ok    the practice section was found, so the leak checks below look at the body only
 ok    practice answer “0.655” not in the body before the practice section
 ok    practice answer “.655” not in the body before the practice section

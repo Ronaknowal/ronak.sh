@@ -1,4 +1,8 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './NfeShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './NfeShared.jsx';
+import { line, Microwire, Neuron } from '../anatomy/index.js';
+import { ADC, Capacitor, Dot, Ground, OpAmp, PseudoResistor, SelectorSwitch } from '../anatomy/CircuitSymbols.jsx';
+import { Rodent, rodentPoint } from '../anatomy/Rodent.jsx';
+import { Headstage, headstagePoint } from '../anatomy/Chip.jsx';
 import { budget, finals } from '../../../data/neuro-frontend-results.js';
 import { AMP, bitsNeeded, electrode, elementFor, FLOOR, hpGain, inputReferred, ladder, LAB_T, JUMP_T, limitAt, parallelMag, recovery, sigmaQConv, SPAN_AC, stepAt, tauL, V0 } from '../../../data/neuro-frontend-model.js';
 
@@ -64,6 +68,63 @@ export function WorldFigure() {
   </Figure>;
 }
 
+/* ---------------------------------------------------------------- section 2: where the chain sits, three zoom levels */
+
+export function DeviceFigure() {
+  return <Figure id="device">
+    <Canvas label="Where the recording chain sits, at three zoom levels, schematic. Top: a rat seen from the side with a chronic implant: electrodes in its brain under a cement cap, a connector on the cap, a small headstage board plugged into it, and a thin cable rising from the headstage to the computer. Middle: the headstage enlarged: a small circuit board with the electrode connector on its lower edge, the amplifier chip in the middle and the cable connector on its right edge. Bottom: inside the chip: a column of amplifiers, one per electrode, of which four are drawn; a multiplexer, a switch that connects them one after another to a single converter; and the converter, which sends out one number per sample down the cable." height={360}>
+      {E => {
+        const out = [], ground = 104, s1 = Math.min(1.3, (E - 30) / 190), rat = { x: 18, y: ground, scale: s1 };
+        const conn = rodentPoint('connector', rat, { species: 'rat' }), hsS = 0.42, hs = { x: conn[0] - 46 * 0.42 * hsS, y: conn[1] - 30 * hsS - 5 * hsS, scale: hsS };
+        const hsOut = headstagePoint('out', hs);
+        out.push(<Units key="rat">
+          <Rodent at={rat} species="rat" headcap />
+          <Headstage at={hs} />
+        </Units>);
+        out.push(<L key="cab" plain c={ink.line} sw={1.4} p={[hsOut, [hsOut[0] + 16, hsOut[1] - 10], [hsOut[0] + 26, 10]]} />);
+        out.push(<T key="cabT" x={hsOut[0] + 32} y={16} a="start" c={ink.neutral}>cable to the computer</T>);
+        out.push(<T key="hsT" x={hsOut[0] + 2} y={hs.y - 8} a="end" c={ink.shared}>headstage</T>);
+        // the cap, named above the rat's back on a leader, clear of the cable and the zoom lines
+        const hc = rodentPoint('headcap', rat, { species: 'rat' }), cx = hsOut[0] + 30, cy = conn[1] - 8;
+        out.push(<L key="capL" plain c={ink.muted} sw={1} p={[[cx - 3, cy - 4], [hc[0] + 3 * s1, hc[1] + 1.5 * s1]]} />);
+        out.push(<T key="capT" x={cx} y={cy} a="start" c={ink.muted}>electrodes under the cap</T>);
+        // the headstage enlarged
+        const y2 = 140, s2 = Math.min(2.3, (E - 120) / 46), big = { x: 8, y: y2, scale: s2 }, bw = 46 * s2, bh = 30 * s2;
+        const chip = headstagePoint('chip', big), outP = headstagePoint('out', big);
+        out.push(<L key="z1" plain c={ink.muted} sw={0.8} dash="3 2" p={[[hs.x, hs.y + 30 * hsS], [8, y2]]} />);
+        out.push(<L key="z2" plain c={ink.muted} sw={0.8} dash="3 2" p={[[hs.x + 46 * hsS, hs.y + 30 * hsS], [8 + bw, y2]]} />);
+        out.push(<Units key="hs"><Headstage at={big} chipColour={ink.fill} /></Units>);
+        const lx = 8 + bw + 18;
+        out.push(<L key="chl" plain c={ink.shared} sw={1} p={[[chip[0] + 8, chip[1]], [lx - 4, y2 + 10]]} />);
+        out.push(<T key="chT" x={lx} y={y2 + 14} a="start" c={ink.shared}>amplifier chip</T>);
+        out.push(<T key="outT" x={lx} y={outP[1] + 4} a="start" c={ink.neutral}>to the cable</T>);
+        // inside the chip
+        const y3 = y2 + bh + 30, dh = 118, dx = 8, dw = E - 16;
+        // the electrode connector is named just under it, between the two zoom lines into the chip
+        out.push(<T key="inT" x={dx + 30} y={y3 - 9} a="start" c={ink.neutral}>electrode connector</T>);
+        out.push(<L key="z3" plain c={ink.muted} sw={0.8} dash="3 2" p={[[chip[0] - 6, chip[1] + 5], [dx, y3]]} />);
+        out.push(<L key="z4" plain c={ink.muted} sw={0.8} dash="3 2" p={[[chip[0] + 6, chip[1] + 5], [dx + dw, y3]]} />);
+        // the chip's outline as a path, so that the labels inside it do not sit on a filled mark
+        out.push(<L key="die" plain close c={ink.shared} sw={1.4} fill={ink.fill} p={[[dx, y3], [dx + dw, y3], [dx + dw, y3 + dh], [dx, y3 + dh]]} />);
+        const ax = dx + 26, mx = dx + dw * 0.56, adcX = mx + 32, ys = [0, 1, 2, 3].map(i => y3 + 22 + i * 22);
+        out.push(<Units key="in">
+          {ys.map((y, i) => <OpAmp key={i} at={{ x: ax, y }} w={18} h={16} kind="buffer" stroke={ink.shared} fill={ink.fill} />)}
+          {ys.map((y, i) => <path key={`w${i}`} d={`M${dx + 6} ${y}H${ax}M${ax + 18} ${y}H${mx}`} fill="none" stroke={ink.line} {...line(1.1)} />)}
+          <SelectorSwitch at={{ x: mx, y: ys[0] + 33 }} len={20} throws={ys.map(y => y - ys[0] - 33)} selected={1} stroke={ink.adapted} />
+          <path d={`M${mx + 20} ${ys[0] + 33}H${adcX}`} fill="none" stroke={ink.line} {...line(1.1)} />
+          <ADC at={{ x: adcX, y: ys[0] + 33 }} w={30} h={24} bus busLength={Math.max(8, dx + dw - adcX - 36)} stroke={ink.adapted} />
+        </Units>);
+        out.push(<T key="ampT" x={dx + 4} y={y3 + dh - 6} a="start" c={ink.shared}>32 amplifiers</T>);
+        out.push(<T key="muxT" x={mx + 10} y={y3 + 12} c={ink.adapted}>multiplexer</T>);
+        out.push(<T key="adcT" x={adcX + 15} y={ys[0] + 33 + 28} c={ink.adapted}>converter</T>);
+        out.push(<T key="codeT" x={dx + dw - 4} y={y3 + dh - 8} a="end" c={ink.neutral}>numbers out</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="nfe-caption-note">Schematic, not to scale: four of the amplifiers are drawn, and the chip's filters, which the next drawing shows, are left out here.</p>
+  </Figure>;
+}
+
 /* ---------------------------------------------------------------- section 2: the chain */
 
 const CHAIN = [
@@ -79,19 +140,24 @@ const CHAIN = [
 
 function ChainSymbol({ k, x, y }) {
   const c = ink.adapted;
-  if (k === 'e') return <g><L plain c={ink.shared} sw={2} p={[[x - 10, y - 9], [x, y + 9]]} /><C x={x} y={y + 9} r={2} c={ink.shared} fill={ink.shared} /><L plain c={ink.muted} sw={1} dash="2 2" p={[[x - 14, y + 4], [x + 14, y + 4]]} /></g>;
+  if (k === 'e') return <Units>
+    {/* a block of tissue, a neuron in it, and the electrode's bare tip beside the cell */}
+    <path d={`M${x - 18} ${y - 2}Q${x} ${y - 4} ${x + 16} ${y - 2}V${y + 10}H${x - 18}Z`} fill={ink.neutral} fillOpacity={0.08} stroke={ink.muted} strokeDasharray="2 2" {...line(1)} />
+    <Neuron at={{ x: x + 3, y: y + 4, scale: 0.2 }} axon={200} length={8} myelin={false} terminals={false} stroke={ink.shared} fill={ink.fill} somaFill={ink.shared} />
+    <Microwire at={{ x: x - 3, y: y + 3, rotate: -29 }} length={22} bare={6} width={3} metal={ink.shared} insulation={ink.fill} stroke={ink.shared} />
+  </Units>;
   if (k === 'in') return <g><T x={x - 9} y={y - 2} c={c}>+</T><T x={x - 9} y={y + 10} c={c}>−</T><L plain c={c} sw={1.4} close p={[[x - 3, y - 10], [x - 3, y + 10], [x + 13, y]]} /></g>;
   if (k === 'g1' || k === 'g2') return <g><L plain c={c} sw={1.4} close p={[[x - 8, y - 10], [x - 8, y + 10], [x + 10, y]]} />{k === 'g1' ? <><L plain c={c} sw={1.4} p={[[x - 20, y - 4], [x - 20, y + 4]]} /><L plain c={c} sw={1.4} p={[[x - 16, y - 4], [x - 16, y + 4]]} /></> : null}</g>;
   if (k === 'f') return <g><L plain close c={c} sw={1.4} p={[[x - 12, y - 9], [x + 12, y - 9], [x + 12, y + 9], [x - 12, y + 9]]} /><L plain c={c} sw={1.4} p={[[x - 9, y - 3], [x + 1, y - 3], [x + 8, y + 6]]} /></g>;
   if (k === 'm') return <g>{[-8, -3, 2, 7].map(d => <L key={d} plain c={ink.muted} sw={1} p={[[x - 14, y + d], [x - 4, y + d]]} />)}<L plain c={c} sw={1.8} p={[[x - 4, y - 3], [x + 10, y]]} /><C x={x - 4} y={y - 3} r={1.6} c={c} fill={c} /></g>;
   if (k === 'h') return <g><L plain c={c} sw={1.6} p={[[x - 8, y - 2], [x + 8, y - 2]]} /><L plain c={c} sw={1.6} p={[[x - 8, y + 3], [x + 8, y + 3]]} /><L plain c={c} sw={1} p={[[x, y - 10], [x, y - 2]]} /><L plain c={c} sw={1} p={[[x, y + 3], [x, y + 10]]} /></g>;
-  return <g><L plain close c={c} sw={1.4} p={[[x - 13, y - 10], [x + 13, y - 10], [x + 13, y + 10], [x - 13, y + 10]]} /><T x={x} y={y + 4} c={c}>B</T></g>;
+  return <Units><ADC at={{ x: x - 15, y }} w={30} h={22} stroke={c} fill={ink.fill} glyph={ink.neutral} /></Units>;
 }
 
 export function ChainFigure() {
   const row = 38;
   return <Figure id="chain">
-    <Canvas label="The recording chain from top to bottom: electrode in tissue, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter. Each stage is labelled with what it does and the sizes it handles." height={CHAIN.length * row + 12} max={320}>
+    <Canvas label="The recording chain from top to bottom, each stage drawn as its symbol: electrode in tissue, drawn as an insulated wire whose bare tip sits beside a neuron, differential input, first stage with its coupling, band filter, second stage, multiplexer, hold capacitor and converter, drawn as the converter symbol, a box split by a diagonal. Each stage is labelled with what it does and the sizes it handles." height={CHAIN.length * row + 12} max={320}>
       {E => CHAIN.flatMap((s, i) => {
         const y = 18 + i * row, out = [<ChainSymbol key={`s${i}`} k={s.k} x={20} y={y} />];
         if (i < CHAIN.length - 1) out.push(<L key={`a${i}`} c={ink.axis} sw={1.1} p={[[20, y + 12], [20, y + row - 12]]} />);
@@ -308,27 +374,31 @@ export function WindowFigure() {
 export function CouplingFigure() {
   const step = 30, corners = [[0.1, ink.adapted, ''], [1, ink.neutral, '6 3'], [10, ink.shared, '2 3']];
   return <Figure id="coupling">
-    <Canvas label={`Top: the coupling amplifier, an input capacitor into an amplifier with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of ${SPAN_AC} mV at its blind time.`} height={244} max={320}>
+    <Canvas label={`Top: the coupling amplifier, an input capacitor into the inverting input of an amplifier whose other input goes to the reference, with a feedback capacitor and a very large feedback element beside it; its gain is the input capacitance over the feedback capacitance, and the feedback element with the feedback capacitor sets the high-pass corner. The feedback element is drawn as a pseudo-resistor, two diode-connected transistors back to back. Bottom: what is left of a 30 mV jump at the output, referred to the input, against time on log axes, for corners of 0.1, 1 and 10 Hz; each curve crosses the clip level of ${SPAN_AC} mV at its blind time.`} height={276} max={320}>
       {E => {
-        const out = [], ax = Math.min(E / 2, 120);
+        const out = [], ax = Math.min(E / 2, 120), nx = ax - 26, ox = ax + 38, yf = 82, yp = 116;
         out.push(<T key="in" x={4} y={36} a="start" c={ink.shared}>in</T>);
-        out.push(<L key="w0" plain c={ink.neutral} sw={1.4} p={[[20, 32], [ax - 44, 32]]} />);
-        out.push(<L key="c1" plain c={ink.adapted} sw={2} p={[[ax - 44, 24], [ax - 44, 40]]} />);
-        out.push(<L key="c2" plain c={ink.adapted} sw={2} p={[[ax - 39, 24], [ax - 39, 40]]} />);
-        out.push(<T key="cin" x={ax - 41} y={13} c={ink.adapted}>C_in</T>);
-        out.push(<L key="w1" plain c={ink.neutral} sw={1.4} p={[[ax - 39, 32], [ax - 10, 32]]} />);
-        out.push(<L key="amp" plain c={ink.adapted} sw={1.6} close fill={ink.fill} p={[[ax - 10, 20], [ax - 10, 52], [ax + 20, 36]]} />);
-        out.push(<L key="w2" plain c={ink.neutral} sw={1.4} p={[[ax + 20, 36], [ax + 50, 36]]} />);
-        out.push(<T key="out" x={ax + 52} y={40} a="start" c={ink.adapted}>out</T>);
-        out.push(<L key="fb" plain c={ink.neutral} sw={1.2} p={[[ax - 24, 32], [ax - 24, 70], [ax + 34, 70], [ax + 34, 36]]} />);
-        out.push(<L key="cf1" plain c={ink.adapted} sw={2} p={[[ax + 2, 64], [ax + 2, 76]]} />);
-        out.push(<L key="cf2" plain c={ink.adapted} sw={2} p={[[ax + 7, 64], [ax + 7, 76]]} />);
-        out.push(<T key="cf" x={ax + 5} y={88} c={ink.adapted}>C_f</T>);
-        out.push(<L key="pr" plain c={ink.neutral} sw={1.2} p={[[ax - 24, 70], [ax - 24, 100], [ax + 34, 100], [ax + 34, 70]]} />);
-        out.push(<R key="prr" x={ax - 2} y={95} w={14} h={10} c={ink.adapted} fill={ink.fill} r={1} />);
-        out.push(<T key="prt" x={ax + 5} y={118} c={ink.muted}>feedback element</T>);
-        out.push(<T key="g" x={E - 4} y={70} a="end" c={ink.text}>gain C_in / C_f</T>);
-        const left = 8, right = E - 6, top = 132, h = 72, tlo = 1e-3, thi = 10, vlo = 1, vhi = 40;
+        out.push(<Units key="amp">
+          {/* the input capacitor into the inverting input; the + input to the reference */}
+          <path d={`M20 32H${ax - 48}M${ax - 34} 32H${ax - 10}M${ax - 10} 48H${ax - 18}V52M${ax + 22} 40H${ax + 50}`} fill="none" stroke={ink.neutral} {...line(1.4)} />
+          <Capacitor at={{ x: ax - 48, y: 32 }} len={14} plate={16} stroke={ink.adapted} plateWidth={2} />
+          <Ground at={{ x: ax - 18, y: 52 }} w={10} lead={1} stroke={ink.neutral} />
+          <OpAmp at={{ x: ax - 10, y: 40 }} w={32} h={32} stroke={ink.adapted} fill={ink.fill} />
+          {/* feedback: the capacitor C_f and, beside it, the pseudo-resistor, from the output back to the input */}
+          <path d={`M${nx} 32V${yp}H${ax - 13}M${ax + 23.4} ${yp}H${ox}V40M${nx} ${yf}H${ax - 4}M${ax + 14} ${yf}H${ox}`} fill="none" stroke={ink.neutral} {...line(1.2)} />
+          <Capacitor at={{ x: ax - 4, y: yf }} len={18} gap={4} plate={14} stroke={ink.adapted} plateWidth={2} />
+          <PseudoResistor at={{ x: ax - 13, y: yp, scale: 1.3 }} len={28} stroke={ink.adapted} width={1.3} />
+          <Dot at={{ x: nx, y: 32 }} colour={ink.neutral} />
+          <Dot at={{ x: ox, y: 40 }} colour={ink.neutral} />
+          <Dot at={{ x: nx, y: yf }} colour={ink.neutral} />
+          <Dot at={{ x: ox, y: yf }} colour={ink.neutral} />
+        </Units>);
+        out.push(<T key="cin" x={ax - 41} y={14} c={ink.adapted}>C_in</T>);
+        out.push(<T key="out" x={ax + 52} y={44} a="start" c={ink.adapted}>out</T>);
+        out.push(<T key="cf" x={ax + 5} y={67} c={ink.adapted}>C_f</T>);
+        out.push(<T key="prt" x={ax + 5} y={136} c={ink.muted}>feedback element</T>);
+        out.push(<T key="g" x={E - 4} y={150} a="end" c={ink.text}>gain C_in / C_f</T>);
+        const left = 8, right = E - 6, top = 164, h = 72, tlo = 1e-3, thi = 10, vlo = 1, vhi = 40;
         const X = t => left + (right - left) * (lg(t) - lg(tlo)) / (lg(thi) - lg(tlo)), Y = v => top + h * (lg(vhi) - lg(v)) / (lg(vhi) - lg(vlo));
         out.push(<L key="lim" plain c={ink.warn} sw={1.2} dash="4 3" p={[[left, Y(SPAN_AC)], [right, Y(SPAN_AC)]]} />);
         corners.forEach(([fl, c, dash]) => {
@@ -343,6 +413,7 @@ export function CouplingFigure() {
       }}
     </Canvas>
     <Key items={[{ name: `clip level ${SPAN_AC} mV`, c: ink.warn, line: true, dash: '4 3' }, { name: `f_L 0.1 Hz: blind ${f2(recovery(step, 0.1))} s`, c: ink.adapted, line: true }, { name: `f_L 1 Hz: ${Math.round(1000 * recovery(step, 1))} ms`, c: ink.neutral, line: true, dash: '6 3' }, { name: `f_L 10 Hz: ${f1(1000 * recovery(step, 10))} ms`, c: ink.shared, line: true, dash: '2 3' }]} />
+    <p className="nfe-caption-note">Schematic. The feedback element is drawn as a pseudo-resistor, the usual choice on a chip: two diode-connected PMOS transistors back to back, their gates tied to the node between them.</p>
   </Figure>;
 }
 

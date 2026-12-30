@@ -6,17 +6,28 @@ van
 order book
 battery: fridge, lights
 
-Two machines. Top: a conventional computer, one processor and one memory joined by a bus, driven by a clock; every weight crosses the bus to be used. Bottom: a neuromorphic layout, four cells each with its own synapse memory beside it; spikes travel between cells as events; there is no shared bus to the weights.
-conventional: memory across a bus
+Two machines drawn as hardware. Top: a conventional computer's board: a processor chip and, beside it, two memory chips that hold all the weights, joined by the copper traces of a bus; a crystal next to the processor gives the clock. Every weight must cross the bus to be used. Bottom: a neuromorphic chip, its lid cut away to show the silicon die tiled with cores; one core is enlarged beside it: its synapse memory, an array of memory cells, sits right beside the logic of its cells. Spikes travel from core to core across the die as events, drawn as amber arrows; there is no shared bus to the weights.
+conventional: weights across a bus
 processor
+memory: weights
+bus
 clock
+neuromorphic: memory beside each core
+synapse
 memory
-all weights
-every weight crosses the bus
-neuromorphic: memory beside each cell
-a cell
-synapse memory under each cell
-spikes move as events, no bus
+logic
+spikes cross the die as events
+
+ODIN drawn at three zoom levels, schematic. Left: the chip in its package with the lid cut away, the small silicon die in the middle wired to the leads. Middle: the die, a single core. Right: the core's parts: the synapse memory, the largest block, holding 64k synapses of 4 bits each (a 3-bit weight and one bit that switches learning on or off), one row per source cell; the neuron memory beside it, holding the state of the 256 cells; and the controller, which takes events from the scheduler, reads a row of weights and updates each target cell's state in turn. Events arrive as addresses on the input side and leave as addresses on the output side.
+the chip
+the die: one core
+synapse memory
+one row per source
+cell
+state
+control
+events in
+events out
 
 A digital neuromorphic core, drawn after ODIN. An input event arrives as the address of the cell that spiked. The scheduler queues it. The synapse memory holds one row of weights per source cell; the row is read. For each target cell, the update logic reads that cell's state from the neuron memory, adds the weight, compares with the threshold and writes the state back. A cell that crosses the threshold sends its own address out as an event, to the router and other cores.
 input event
@@ -55,15 +66,19 @@ every cell leaks, every step
 dashed: barrier between steps
 three steps of 1 ms
 
-Two ways to build the same cell. Top, analog: a capacitor holds the voltage, a transistor lets a small leak current out, a comparator fires when the voltage passes the threshold; eight copies made on one chip have slightly different thresholds, drawn as a spread of ticks. Bottom, digital: a register holds the voltage as an integer, a multiplier applies the decay, an adder adds the weight, a comparator checks the threshold; every copy computes the same numbers.
+Two ways to build the same cell. Top, analog, drawn as Mead's Axon-Hillock circuit as Indiveri and colleagues describe it: an input current flows onto the membrane node, whose voltage is held on the capacitor C_mem to ground; a leak transistor, added here as in other designs, lets a small current out; two inverters in series act as the threshold element, and their output V_out is fed back to the node through the small capacitor C_fb; V_out also turns on a reset transistor from the node to ground, which empties C_mem and ends the spike. Eight copies made on one chip switch at slightly different voltages, drawn as a spread of ticks. Bottom, digital: a register holds the voltage as an integer, a multiplier applies the decay, an adder adds the weight, a comparator checks the threshold; every copy computes the same numbers.
 analog: physics does the sum
-capacitor
+in
+Cfb
+Vout
+inverters
+Cmem
+leak
+reset
 holds V
-transistor
-leaks charge
-comparator
-fires at θ
-θ of 8 copies: device spread
+empties Cmem
+switching points of 8 copies:
+device spread
 digital: same numbers every copy
 register
 V
@@ -200,20 +215,29 @@ fine-tuned
 table
 test accuracy
 
-Learning the readout on the chip. Spikes come in; the hidden layer, trained beforehand and frozen at 8 bits, counts its spikes for the trial. The readout cell adds its weights for those counts. A teacher signal gives the right answer. Each readout weight changes by the step size times its cell's count times the error, target minus output: only signals that reach that synapse. A rounding unit puts the new weight back on the grid, by rounding to the nearest level or stochastically with a random number. The dashed path is the alternative: a computer learns the weights and downloads them.
+Learning the readout on the chip, drawn as the network and the memory it writes to. Left: one trial's input spikes. Middle: five cells of the hidden layer, trained beforehand and frozen at 8 bits, each with its spike count for the trial (3, 0, 5, 1, 2). Right: the readout cell, reached from each hidden cell by one synapse whose weight is stored in the synapse memory below. A teacher gives the readout the right class; the readout's error, target minus output, comes back to every synapse. At the highlighted synapse, from the cell with 5 spikes, the change is the step size times that count times the error: only signals that reach that synapse. A rounding unit, to the nearest level or at random, puts the new weight back on the grid in the synapse memory. Dashed, the alternative: a computer learns the weights and downloads them into the same memory.
 input spikes
-one trial
-hidden layer, frozen
-spike count per cell
-readout cell
-sum of weight × count
-teacher: target − output
-the error at the cell
-rounding unit
-nearest, or random
+3
+0
+5
+1
+2
+hidden, frozen
+z
+readout
+teacher: y
+error
+round
+w1
+w2
+w3
+w4
+w5
 synapse memory
-weight written back
-or: learned on a computer, downloaded
+change at w3:
+step × 5 × error
+or: a computer learns
+the weights, downloads them
 
 A weight on the grid at level 2 receives an update of 0.2 weight steps. Rounded to the nearest level it returns to 2: the update is lost. Rounded stochastically it moves to 3 with probability 0.2 and stays at 2 with probability 0.8, so on average it moves by 0.2 steps.
 level 1
@@ -235,7 +259,7 @@ At 8 bits, validation accuracy on the settings worlds against the step size from
 3
 step size η (log spacing)
 
-Four nested boxes, each a boundary for an energy figure. Innermost: one synaptic operation, where an incremental energy per operation is measured. Around it: the chip, where a global energy per operation includes leakage and the clock. Around that: the board, with embedded processors and the input and output links. Outermost: the whole computer or system, with its idle power.
+Four boundaries for an energy figure, each drawn as the thing itself, one inside the next. Outermost: the whole computer, its case open, with its fan and power supply: the system, with its idle power. Inside it: the circuit board, with a host processor and input and output connectors. On the board: the neuromorphic chip in its package, the lid cut away to show the silicon die and its array of cores; the chip's global energy per operation is chip power divided by the rate and includes leakage and the clock. On the die: one core lit, one synaptic operation, where an incremental energy per operation is measured.
 system: idle power
 board: host, I/O
 chip: leak, clock

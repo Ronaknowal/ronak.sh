@@ -1,4 +1,9 @@
-import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc } from './DrShared.jsx';
+import { Canvas, C, Figure, ink, Key, L, Mark, R, T, Tc, Units } from './DrShared.jsx';
+import { ProbeShank, probePoint, Pyramidal, UtahArray, utahPoint } from '../anatomy/index.js';
+import { CortexSlab } from '../anatomy/CortexSlab.jsx';
+import { Headstage, headstagePoint, Monitor, monitorPoint } from '../anatomy/Chip.jsx';
+import { RodentDorsal, rodentDorsalPoint } from '../anatomy/RodentDorsal.jsx';
+import { useId } from 'react';
 import { bump } from '../../../data/neuro-manifolds-model.js';
 
 /* Drawings for Dimensionality Reduction & Manifold Analysis for Neural Data.
@@ -34,17 +39,21 @@ export function AngleKey({ x, y, r = 13, label = 'jet direction' }) {
 
 const RASTER = [[3, 9, 14, 29, 31, 49], [12, 40, 44, 47, 61], [22, 25, 57], [6, 30, 39, 46, 63, 66]];
 export function TissueFigure() {
+  const clip = useId().replace(/:/g, '');
   return <Figure id="dr-tissue">
-    <Canvas label="Schematic, not to scale. A shank with four recording sites stands among neurons. Each site's threshold crossings become a row of event ticks over 4 seconds. Counting the ticks in 1-second bins gives a matrix whose rows are bins and whose columns are sites." height={246} max={330}>
+    <Canvas label="Schematic, not to scale. A silicon probe shank with four recording sites near its tip stands in a slab of cortex among pyramidal neurons. Each site's threshold crossings become a row of event ticks over 4 seconds. Counting the ticks in 1-second bins gives a matrix whose rows are bins and whose columns are sites." height={246} max={330}>
       {E => {
         const out = [], w1 = Math.min(118, E * 0.42), sites = [34, 56, 78, 100];
         out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>tissue</T>);
-        out.push(<R key="shank" x={w1 / 2 - 5} y={20} w={10} h={96} c={ink.rule} fill={ink.fill} r={1} />);
-        sites.forEach((y, i) => out.push(<R key={`s${i}`} x={w1 / 2 - 2.5} y={y - 2.5} w={5} h={5} c={ink.jet} fill={ink.jet} r={1} />));
-        [[16, 30], [w1 - 18, 46], [20, 70], [w1 - 14, 88], [26, 104]].forEach(([x, y], i) => {
-          out.push(<L key={`n${i}`} plain close c={ink.neutral} fill={ink.fill} sw={1.3} p={[[x - 6, y + 5], [x + 6, y + 5], [x, y - 7]]} />);
-          out.push(<L key={`d${i}`} plain c={ink.neutral} sw={1} p={[[x, y - 7], [x + (i % 2 ? -5 : 5), y - 14]]} />);
-        });
+        const tipY = 114, ps = 1.6, probe = { x: w1 / 2, y: tipY, scale: ps };
+        const siteAt = i => probePoint('site', probe, { layout: 'column', sites: 4, index: i });
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 2, y: 18 }} width={w1 - 4} depth={100} white={0} boundaries={false} texture={0.5} vessels={false} />
+          {/* the slab is a cut block: a dendrite that reaches its side or floor is cut there */}
+          <clipPath id={clip}><path d={`M2.6 0H${(w1 - 2.6).toFixed(2)}V117.4H2.6Z`} /></clipPath>
+          <g clipPath={`url(#${clip})`}>{[[25, 58], [w1 - 25, 50], [26, 100], [w1 - 25, 92]].map(([x, y], i) => <Pyramidal key={i} at={{ x, y, scale: 0.45 }} apical={(y - 18 - 7) / 0.45 - 26} length={10} collaterals={false} />)}</g>
+          <ProbeShank at={probe} length={(tipY - 18) / ps} layout="column" sites={4} base={false} siteFill={ink.jet} />
+        </Units>);
         out.push(<T key="sh" x={w1 / 2} y={132} c={ink.muted}>shank, 4 sites</T>);
         const x0 = w1 + 18, x1 = E - 6, tmax = 70;
         out.push(<T key="rh" x={x0} y={11} a="start" c={ink.muted}>events</T>);
@@ -52,7 +61,7 @@ export function TissueFigure() {
           const y = sites[i];
           out.push(<L key={`ra${i}`} plain c={ink.axis} sw={1} p={[[x0, y], [x1, y]]} />);
           row.forEach((t, j) => out.push(<L key={`t${i}-${j}`} plain c={ink.neutral} sw={1.6} p={[[x0 + (x1 - x0) * t / tmax, y - 8], [x0 + (x1 - x0) * t / tmax, y]]} />));
-          out.push(<L key={`ar${i}`} c={ink.axis} sw={1} dash="2 3" p={[[w1 / 2 + 7, y], [x0 - 3, y]]} />);
+          out.push(<L key={`ar${i}`} c={ink.axis} sw={1} dash="2 3" p={[[w1 / 2 + 9, siteAt(3 - i)[1]], [x0 - 10, y], [x0 - 3, y]]} />);
         });
         [0, 1, 2, 3, 4].forEach(k => {
           const x = x0 + (x1 - x0) * k * 17.5 / tmax;
@@ -81,34 +90,42 @@ export function TissueFigure() {
 
 export function FieldFigure() {
   return <Figure id="dr-field">
-    <Canvas label="The rain gun in the middle of a field, its jet a narrow wedge pointing at about 40 degrees. Twelve tipping gauges stand in a ring around it; the gauges the jet reaches are filled. A mains pipe brings water at pressure G." height={258} max={330}>
+    <Canvas label="Seen from above: the rain gun in the middle of a field, a turntable with a barrel, its jet a narrow wedge pointing at about 40 degrees. Twelve rain gauges, each a round funnel, stand in a ring around it; the gauges the jet reaches are filled. A mains pipe brings water at pressure G." height={258} max={330}>
       {E => {
         const out = [], r = 82, cx = Math.min(E / 2, 4 + r + 14 + 6), cy = 134, aj = 0.7;
-        out.push(<T key="gl" x={4} y={11} a="start" c={ink.text}>white outline: gauge i</T>);
+        out.push(<T key="gl" x={4} y={11} a="start" c={ink.text}>white ring: gauge i</T>);
         out.push(<T key="jl" x={4} y={25} a="start" c={ink.jet}>amber wedge: the jet, direction ξ</T>);
         out.push(<L key="field" plain close c={ink.axis} sw={1} p={Array.from({ length: 96 }, (_, k) => [cx + (r + 14) * Math.cos(TAU * k / 96), cy - (r + 14) * Math.sin(TAU * k / 96)])} />);
         const wedge = [[cx, cy], [cx + (r + 4) * Math.cos(aj - 0.16), cy - (r + 4) * Math.sin(aj - 0.16)], [cx + (r + 4) * Math.cos(aj + 0.16), cy - (r + 4) * Math.sin(aj + 0.16)]];
         out.push(<L key="jet" plain close c={ink.jet} fill={ink.jet} o={0.28} sw={1.4} p={wedge} />);
         out.push(<L key="jetdir" c={ink.jet} sw={1.8} p={[[cx, cy], [cx + 52 * Math.cos(aj), cy - 52 * Math.sin(aj)]]} />);
+        // each gauge seen from above: the round rim of its funnel, the funnel's slope and the hole in the middle
+        const ring = (x, y, rad, n = 24) => Array.from({ length: n }, (_, k) => [x + rad * Math.cos(TAU * k / n), y + rad * Math.sin(TAU * k / n)]);
         for (let i = 0; i < 12; i += 1) {
           const a = TAU * (i + 0.5) / 12, x = cx + r * Math.cos(a), y = cy - r * Math.sin(a), wet = bump(a - aj, 4);
-          out.push(<R key={`g${i}`} x={x - 5} y={y - 6} w={10} h={12} c={ink.neutral} fill={wet > 0.3 ? ink.jet : ink.fill} o={wet > 0.3 ? Math.min(1, wet) : undefined} r={1} />);
+          out.push(<L key={`g${i}`} plain close c={ink.neutral} fill={wet > 0.3 ? ink.jet : ink.fill} o={wet > 0.3 ? Math.min(1, wet) : undefined} sw={1.3} p={ring(x, y, 6)} />);
+          out.push(<L key={`gf${i}`} plain close c={ink.rule} sw={0.8} p={ring(x, y, 3.4, 18)} />);
+          out.push(<L key={`gh${i}`} plain close c={ink.rule} fill={ink.ground} sw={0.6} p={ring(x, y, 1.1, 10)} />);
         }
         const ai = TAU * 3.5 / 12, arc = (rad, a1) => Array.from({ length: 25 }, (_, k) => [cx + rad * Math.cos(a1 * k / 24), cy - rad * Math.sin(a1 * k / 24)]);
-        out.push(<R key="gi" x={cx + r * Math.cos(ai) - 7} y={cy - r * Math.sin(ai) - 8} w={14} h={16} c={ink.text} sw={2.2} r={2} />);
+        out.push(<L key="gi" plain close c={ink.text} sw={2.2} p={ring(cx + r * Math.cos(ai), cy - r * Math.sin(ai), 9, 30)} />);
         out.push(<L key="zero" plain c={ink.muted} sw={1} dash="2 3" p={[[cx + 8, cy], [cx + r + 14, cy]]} />);
         out.push(<T key="zl" x={cx + r + 18} y={cy + 3.5} a="start" c={ink.muted}>0°</T>);
         out.push(<L key="axi" c={ink.jet} sw={1.4} head={4} p={arc(30, aj)} />);
         out.push(<T key="axil" x={cx + 41 * Math.cos(0.3)} y={cy - 41 * Math.sin(0.3) + 3.5} c={ink.jet}>ξ</T>);
         out.push(<L key="aii" c={ink.text} sw={1.4} head={4} p={arc(52, ai)} />);
         out.push(<T key="aiil" x={cx + 63 * Math.cos(1.25)} y={cy - 63 * Math.sin(1.25) + 3.5} c={ink.text}>ξᵢ</T>);
-        out.push(<C key="gun" x={cx} y={cy} r={6} c={ink.text} fill={ink.fill} />);
+        // the gun seen from above: a turntable with a tapering barrel along the jet and the nozzle at its end
+        out.push(<L key="gun" plain close c={ink.text} fill={ink.fill} sw={1.4} p={ring(cx, cy, 7, 28)} />);
+        const bx = Math.cos(aj), by = -Math.sin(aj), nx = -by, ny = bx;
+        out.push(<L key="barrel" plain close c={ink.text} fill={ink.fill} sw={1.3} p={[[cx + 2 * bx + 3 * nx, cy + 2 * by + 3 * ny], [cx + 19 * bx + 1.6 * nx, cy + 19 * by + 1.6 * ny], [cx + 19 * bx - 1.6 * nx, cy + 19 * by - 1.6 * ny], [cx + 2 * bx - 3 * nx, cy + 2 * by - 3 * ny]]} />);
+        out.push(<L key="nozzle" plain c={ink.jet} sw={2.4} p={[[cx + 19 * bx, cy + 19 * by], [cx + 22 * bx, cy + 22 * by]]} />);
         out.push(<L key="pipe" plain c={ink.pressure} sw={3} p={[[cx, cy + 6], [cx, cy + r + 30]]} />);
         out.push(<T key="pl" x={cx + 8} y={cy + r + 34} a="start" c={ink.pressure}>mains, pressure G</T>);
         return out;
       }}
     </Canvas>
-    <p className="dr-caption-note">Both angles are measured from the dotted 0° line: ξ for the jet (amber arc), ξᵢ for gauge i (white arc). Gauges filled amber are the ones the jet reaches now. Narrowness ν: a large ν is a narrow jet. Two hidden things drive every gauge, the jet’s direction ξ and the pressure G.</p>
+    <p className="dr-caption-note">Seen from above; the gauges and the gun are drawn larger than they would be on a real field. Both angles are measured from the dotted 0° line: ξ for the jet (amber arc), ξᵢ for gauge i (white arc). Gauges filled amber are the ones the jet reaches now. Narrowness ν: a large ν is a narrow jet. Two hidden things drive every gauge, the jet’s direction ξ and the pressure G.</p>
   </Figure>;
 }
 
@@ -519,5 +536,207 @@ export function VectorSumFigure() {
       }}
     </Canvas>
     <p className="dr-caption-note">Invented counts for one bin. On an even ring of equal gauges with no pressure, the bin’s point in the PC1–PC2 picture lies at the angle of the summed arrows, up to a fixed rotation and reflection (that is why the picture’s angle is fitted on training bins). With gauges at random places, of unequal sizes or under pressure, the first two axes are no longer the cosine–sine pair, and the two angles part.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------ full pass, Dec 2026: the objects themselves */
+
+const circ = (x, y, r, n = 40) => Array.from({ length: n }, (_, k) => [x + r * Math.cos(TAU * k / n), y + r * Math.sin(TAU * k / n)]);
+
+/* One tipping-bucket gauge cut open: how a click is made, and how clicks become counts. */
+const GAUGE_TICKS = [4, 11, 37, 41, 49, 61, 66];
+export function GaugeFigure() {
+  return <Figure id="dr-gauge">
+    <Canvas label="Schematic, not to scale. One rain gauge cut open from the side. Water from the jet falls into a funnel, which drips into one of two small buckets on a pivot. When the raised bucket is full it tips over, empties through the drain and lifts the other bucket into place; on each tip a magnet on the bucket passes a switch on the wall, which sends one click down the cable. Below, the logger's record: seven clicks in four seconds, counted in one-second bins as 2, 0, 3 and 2." height={262} max={330}>
+      {E => {
+        const out = [], cx = 48, x0 = 22, x1 = 74, top = 34, bot = 172, py = 108, lx = 86, a = 14 * Math.PI / 180;
+        const rot = ([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), py + x * Math.sin(a) + y * Math.cos(a)];
+        out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>one gauge, cut open</T>);
+        // falling water from the jet
+        [[37, 22], [47, 27], [58, 21], [42, 31], [54, 30]].forEach(([x, y], i) => out.push(<L key={`d${i}`} plain close c={ink.jet} fill={ink.jet} o={0.75} sw={0.8} p={[[x, y - 3.2], [x + 1.4, y], [x, y + 1.3], [x - 1.4, y]]} />));
+        // the case, with a rim, and the funnel inside it
+        out.push(<L key="case" plain c={ink.rule} fill={ink.fill} sw={1.3} p={[[x0, top], [x0, bot], [x1, bot], [x1, top]]} />);
+        out.push(<L key="rim" plain c={ink.rule} sw={1.6} p={[[x0 - 2, top], [x0 + 3, top]]} />);
+        out.push(<L key="rim2" plain c={ink.rule} sw={1.6} p={[[x1 - 3, top], [x1 + 2, top]]} />);
+        out.push(<L key="funnel" plain c={ink.neutral} sw={1.3} p={[[x0 + 1, top + 1], [cx - 2.5, top + 34], [cx - 2.5, top + 44]]} />);
+        out.push(<L key="funnel2" plain c={ink.neutral} sw={1.3} p={[[x1 - 1, top + 1], [cx + 2.5, top + 34], [cx + 2.5, top + 44]]} />);
+        out.push(<L key="drip" plain c={ink.jet} sw={1.2} dash="1.5 2.5" p={[[cx, top + 46], [cx - 1, py - 9]]} />);
+        // the two buckets on their pivot: the left one raised under the spout, filling; the right one just emptied
+        out.push(<L key="post" plain c={ink.rule} sw={1.4} p={[[cx, py + 2], [cx, bot - 10], [cx - 8, bot - 10], [cx + 8, bot - 10]]} />);
+        out.push(<L key="water" plain close c="none" fill={ink.jet} o={0.55} sw={0} p={[[-13, -0.4], [0, -0.4], [0, -8.5]].map(rot)} />);
+        out.push(<L key="bucket" plain c={ink.text} sw={1.5} p={[[-22, -3.5], [-22, 0], [22, 0], [22, -3.5]].map(rot)} />);
+        out.push(<L key="wall" plain c={ink.text} sw={1.5} p={[[0, 0], [0, -15]].map(rot)} />);
+        out.push(<C key="pivot" x={cx} y={py + 1.5} r={2} c={ink.text} fill={ink.fill} sw={1.3} />);
+        const mag = [[16, 0.4], [21, 0.4], [21, 3], [16, 3]].map(rot);
+        out.push(<L key="magnet" plain close c={ink.warn} fill={ink.warn} sw={1} p={mag} />);
+        // the switch on the wall, beside the path of the magnet, and its cable out of the bottom
+        out.push(<L key="switch" plain close c={ink.neutral} fill={ink.fill} sw={1.2} p={[[x1 - 9, py + 11], [x1 - 2, py + 11], [x1 - 2, py + 14.5], [x1 - 9, py + 14.5]]} />);
+        out.push(<L key="cable" plain c={ink.neutral} sw={1.1} p={[[x1 - 4, py + 14.5], [x1 - 4, bot + 12], [x1 + 30, bot + 12]]} />);
+        out.push(<L key="drain" plain c={ink.jet} sw={1.1} dash="1.5 2.5" p={[rot([22, -1]), [cx + 17, bot - 1]]} />);
+        out.push(<L key="hole" plain c={ink.fill} sw={3} p={[[cx + 13, bot], [cx + 21, bot]]} />);
+        // labels on the right, each with a leader to its part
+        const lab = (key, y, lines, to, c = ink.neutral) => {
+          lines.forEach((t, i) => out.push(<T key={`${key}${i}`} x={lx} y={y + 13 * i} a="start" c={c}>{t}</T>));
+          out.push(<L key={`${key}l`} plain c={ink.axis} sw={0.9} p={[[lx - 3, y - 3.5], to]} />);
+        };
+        lab('fu', 52, ['funnel'], [x1 - 9, top + 9]);
+        lab('bu', 82, ['two buckets on a pivot:', 'the full one tips'], rot([-8, -10]));
+        lab('sw', 128, ['magnet passes a switch:'], [x1 - 2, py + 12.5]);
+        out.push(<T key="sw2" x={lx} y={141} a="start" c={ink.jet}>one click per tip</T>);
+        lab('dr', 166, ['water drains'], [cx + 18, bot - 6]);
+        out.push(<T key="lg" x={x1 + 33} y={bot + 16} a="start" c={ink.muted}>to the logger</T>);
+        // the logger's record: clicks in time, counted per one-second bin
+        const r0 = 4, r1 = E - 6, ty = 222, tmax = 70, X = t => r0 + (r1 - r0) * t / tmax;
+        out.push(<T key="ch" x={r0} y={203} a="start" c={ink.muted}>clicks over 4 s</T>);
+        out.push(<L key="base" plain c={ink.axis} sw={1} p={[[r0, ty], [r1, ty]]} />);
+        GAUGE_TICKS.forEach((t, i) => out.push(<L key={`t${i}`} plain c={ink.neutral} sw={1.6} p={[[X(t), ty - 9], [X(t), ty]]} />));
+        [0, 1, 2, 3, 4].forEach(k => out.push(<L key={`b${k}`} plain c={ink.jet} sw={1} dash="3 3" p={[[X(17.5 * k), ty - 14], [X(17.5 * k), ty + 4]]} />));
+        [0, 1, 2, 3].forEach(k => out.push(<T key={`k${k}`} x={X(17.5 * k + 8.75)} y={ty + 17} c={ink.text}>{String(GAUGE_TICKS.filter(t => t >= 17.5 * k && t < 17.5 * (k + 1)).length)}</T>));
+        out.push(<T key="kl" x={r1} y={ty + 33} a="end" c={ink.jet}>count K per 1 s bin</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="dr-caption-note">Schematic; the buckets are drawn larger than they are. Each tip is one click, whatever the moment, so a gauge’s record is a list of click times, and the logger keeps only how many fall in each one-second bin.</p>
+  </Figure>;
+}
+
+/* Where the axes sit in a device: the projection on the implant, the rebuilding at the receiver. */
+export function LinkFigure() {
+  const clip = useId().replace(/:/g, '');
+  return <Figure id="dr-link">
+    <Canvas label="Schematic, not to scale. Top: a square array of silicon needles in cortex, 60 channels, giving 60 counts per bin. Its wire bundle runs to a headstage board on the head, whose chip multiplies the 60 counts by the q kept axes and gives q scores per bin. Radio waves carry the q numbers to a receiver, a computer screen, which rebuilds 60 rates as the training mean plus the scores times the axes." height={262} max={330}>
+      {E => {
+        const out = [], lx = 104, pia = 46, us = 1.2, ua = { x: 46, y: pia - 2.4 * us, scale: us };
+        out.push(<T key="h" x={4} y={11} a="start" c={ink.muted}>where the kept axes are used</T>);
+        const f2 = v => v.toFixed(2), corner = n => utahPoint(n, ua), lift = ([x, y]) => [x, y - 2 * us];
+        const hull = [corner('frontLeft'), corner('frontRight'), corner('backRight'), lift(corner('backRight')), lift(corner('backLeft')), lift(corner('frontLeft'))];
+        const keep = `M2 ${pia}H${f2(lx - 12)}V${pia + 34}H2Z M${hull.map(p => p.map(f2).join(' ')).join('L')}Z`;
+        out.push(<Units key="tissue">
+          <CortexSlab at={{ x: 2, y: pia }} width={lx - 14} depth={34} white={0} boundaries={false} texture={0.5} vessels={false} />
+          <clipPath id={clip}><path d={keep} /></clipPath>
+          <g clipPath={`url(#${clip})`}><UtahArray at={ua} bundle={false} /></g>
+        </Units>);
+        const top = lift(corner('backRight')), hs = { x: 22, y: 112 }, hin = headstagePoint('in', hs), hout = headstagePoint('out', hs);
+        out.push(<L key="wire" plain c={ink.neutral} sw={1.2} p={[[top[0] - 2, top[1] + 1], [top[0] + 8, top[1] - 6], [top[0] + 12, 92], [hin[0] + 8, 98], [hin[0], hin[1] - 2]]} />);
+        out.push(<Units key="hs"><Headstage at={hs} w={46} h={28} connector="bottom" /></Units>);
+        // radio waves from the headstage's antenna to the receiver
+        const ant = [hout[0] + 2, hout[1]];
+        out.push(<L key="ant" plain c={ink.neutral} sw={1.2} p={[ant, [ant[0] + 6, ant[1]], [ant[0] + 6, ant[1] + 26]]} />);
+        [7, 12, 17].forEach((r, i) => out.push(<L key={`w${i}`} plain c={ink.jet} sw={1.3} p={Array.from({ length: 9 }, (_, k) => { const t = (40 + 100 * k / 8) * Math.PI / 180; return [ant[0] + 6 + r * Math.cos(t), ant[1] + 34 + r * Math.sin(t)]; })} />));
+        const mon = { x: 14, y: 196, scale: 1 };
+        out.push(<Units key="mon"><Monitor at={mon} w={64} /></Units>);
+        const lab = (key, y, lines, c = ink.neutral) => lines.forEach(([t, cc], i) => out.push(<T key={`${key}${i}`} x={lx} y={y + 13 * i} a="start" c={cc ?? c}>{t}</T>));
+        lab('a', 42, [['array: 60 channels'], ['60 counts per bin']]);
+        lab('b', 112, [['headstage chip:'], ['counts × q axes'], ['= q scores per bin', ink.jet]]);
+        lab('c', 168, [['radio: q numbers'], ['per bin, not 60', ink.jet]]);
+        lab('d', 214, [['receiver: rebuilds'], ['mean + scores × axes']]);
+        return out;
+      }}
+    </Canvas>
+    <p className="dr-caption-note">Schematic; the array is drawn larger than the board. The axes and the mean are fitted beforehand and stored at both ends; only the q scores travel. What the receiver gets back is the cloud flattened onto the kept axes, so the choice of q decides both the radio’s load and what is lost.</p>
+  </Figure>;
+}
+
+/* A head-direction population: the animal's heading, and cells that each fire for one heading. */
+const HD_THETA = 40;
+export function HeadDirectionFigure() {
+  return <Figure id="dr-head-direction">
+    <Canvas label={`Schematic. Left: a mouse seen from above in a round arena, a recording cap on its head with a cable, its head pointing ${HD_THETA} degrees clockwise from the arena's 0 degree mark. Right: eight head-direction cells, each drawn at the direction it prefers, with an arrow pointing that way; the cells that prefer directions near the mouse's heading are firing, filled amber with spikes beside them.`} height={240} max={330}>
+      {E => {
+        const out = [], ra = Math.min(60, E * 0.23), ca = [4 + ra + 2, 118], rr = Math.min(40, E * 0.14), cr = [E - 6 - rr - 22, 118];
+        out.push(<T key="h1" x={4} y={11} a="start" c={ink.muted}>a mouse, from above</T>);
+        out.push(<L key="arena" plain close c={ink.rule} sw={1.4} fill={ink.fill} p={circ(ca[0], ca[1], ra, 72)} />);
+        out.push(<L key="zero" plain c={ink.muted} sw={1} dash="2 3" p={[[ca[0], ca[1] - 6], [ca[0], ca[1] - ra - 6]]} />);
+        out.push(<T key="z" x={ca[0]} y={ca[1] - ra - 10} c={ink.muted}>0°</T>);
+        const th = HD_THETA * Math.PI / 180, d = [Math.sin(th), -Math.cos(th)], s = 0.45;
+        const nose = [ca[0] + d[0] * s * 72, ca[1] + d[1] * s * 72], at = { x: nose[0], y: nose[1], scale: s, rotate: HD_THETA };
+        // the tether rises out of the drawing: aim it at a point behind the head, outside the arena, in the animal's frame
+        const tether = [ca[0] - ra * 0.2, ca[1] - ra - 2], rel = [(tether[0] - nose[0]) / s, (tether[1] - nose[1]) / s];
+        const cableTo = [rel[0] * Math.cos(-th) - rel[1] * Math.sin(-th), rel[0] * Math.sin(-th) + rel[1] * Math.cos(-th)];
+        out.push(<Units key="mouse"><RodentDorsal at={at} headcap cableTo={cableTo} tailCurl={-1} /></Units>);
+        const tip = rodentDorsalPoint('heading', at);
+        out.push(<L key="hd" c={ink.jet} sw={2} p={[[nose[0] + d[0] * 3, nose[1] + d[1] * 3], [nose[0] + d[0] * 18, nose[1] + d[1] * 18]]} />);
+        out.push(<L key="arc" c={ink.jet} sw={1.2} head={3.5} p={Array.from({ length: 13 }, (_, k) => { const t = th * k / 12; return [ca[0] + 26 * Math.sin(t), ca[1] - 26 * Math.cos(t)]; })} />);
+        out.push(<T key="hdl" x={4} y={ca[1] + ra + 18} a="start" c={ink.jet}>{`head direction θ = ${HD_THETA}°`}</T>);
+        void tip;
+        // the cells, each at the direction it prefers
+        out.push(<T key="h2" x={E - 4} y={27} a="end" c={ink.muted}>8 head-direction cells</T>);
+        for (let i = 0; i < 8; i += 1) {
+          const ph = TAU * i / 8, u = [Math.sin(ph), -Math.cos(ph)], x = cr[0] + rr * u[0], y = cr[1] + rr * u[1];
+          const fire = bump(th - ph, 4);
+          out.push(<L key={`c${i}`} plain close c={fire > 0.3 ? ink.jet : ink.neutral} fill={fire > 0.3 ? ink.jet : ink.fill} o={fire > 0.3 ? Math.min(1, 0.35 + fire) : undefined} sw={1.3} p={circ(x, y, 4.6, 18)} />);
+          out.push(<L key={`p${i}`} c={fire > 0.3 ? ink.jet : ink.rule} sw={1.1} head={3.2} p={[[x + 6 * u[0], y + 6 * u[1]], [x + 15 * u[0], y + 15 * u[1]]]} />);
+          if (fire > 0.3) [0, 1, 2].forEach(k => { const o = 20 + 3.2 * k, n = [-u[1], u[0]]; out.push(<L key={`s${i}-${k}`} plain c={ink.jet} sw={1.3} p={[[x + o * u[0] - 3 * n[0], y + o * u[1] - 3 * n[1]], [x + o * u[0] + 3 * n[0], y + o * u[1] + 3 * n[1]]]} />); });
+        }
+        out.push(<T key="r1" x={E - 4} y={ca[1] + ra + 32} a="end" c={ink.muted}>placed by preferred</T>);
+        out.push(<T key="r2" x={E - 4} y={ca[1] + ra + 45} a="end" c={ink.muted}>direction, not by place</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="dr-caption-note">Schematic; the mouse is drawn larger than it is in a real arena, and the cells are arranged by the direction each prefers, not by where they lie in the thalamus. As the mouse turns, the firing passes round the ring, as the wet gauges pass round the field when the jet turns.</p>
+  </Figure>;
+}
+
+/* Factor analysis against probabilistic PCA: shared factors, loadings, and the size of each gauge's own noise. */
+const FA_LOAD = [[0.9, 0.3], [0.5, 0.6], [0.2, 0.9], [0.7, 0.2], [0.35, 0.75], [0.8, 0.5]];
+const FA_NOISE = [3.4, 2.2, 6.2, 2.8, 4.6, 7.4];
+export function FactorFigure() {
+  return <Figure id="dr-factor">
+    <Canvas label="Two shared factors at the top, the jet and the pressure, send arrows of different weights to six gauges. Below each gauge, a bell shows the spread of its private noise: in probabilistic PCA every bell has the same width; in factor analysis each gauge has its own width, wider for a busier gauge." height={236} max={330}>
+      {E => {
+        const out = [], xs = Array.from({ length: 6 }, (_, i) => 22 + (E - 44) * i / 5), gy = 104;
+        const fac = [[E * 0.3, 32, 'jet', ink.jet], [E * 0.7, 32, 'pressure', ink.pressure]];
+        fac.forEach(([fx, fy, , c], j) => xs.forEach((x, i) => out.push(<L key={`l${j}-${i}`} c={c} sw={0.6 + 2.2 * FA_LOAD[i][j]} head={3.4} p={[[fx, fy + 11], [x, gy - 12]]} />)));
+        fac.forEach(([fx, fy, name, c], j) => {
+          out.push(<L key={`f${j}`} plain close c={c} fill={ink.fill} sw={1.6} p={Array.from({ length: 40 }, (_, k) => [fx + 34 * Math.cos(TAU * k / 40), fy + 11 * Math.sin(TAU * k / 40)])} />);
+          out.push(<T key={`fl${j}`} x={fx} y={fy + 4} c={c}>{name}</T>);
+        });
+        xs.forEach((x, i) => {
+          out.push(<L key={`g${i}`} plain close c={ink.neutral} fill={ink.fill} sw={1.4} p={circ(x, gy, 11, 28)} />);
+          out.push(<T key={`gl${i}`} x={x} y={gy + 4} c={ink.text}>{`K${'₁₂₃₄₅₆'[i]}`}</T>);
+        });
+        const bell = (x, y, sd, c, key) => out.push(<L key={key} plain c={c} sw={1.4} p={Array.from({ length: 25 }, (_, k) => { const u = -12 + 24 * k / 24; return [x + u, y - 14 * Math.exp(-0.5 * (u / sd) ** 2)]; })} />);
+        out.push(<T key="p1" x={4} y={138} a="start" c={ink.muted}>probabilistic PCA: one noise size</T>);
+        xs.forEach((x, i) => bell(x, 168, 4.4, ink.warn, `pb${i}`));
+        out.push(<T key="p2" x={4} y={190} a="start" c={ink.muted}>factor analysis: each gauge its own</T>);
+        xs.forEach((x, i) => bell(x, 222, FA_NOISE[i] * 0.75, ink.warn, `fb${i}`));
+        return out;
+      }}
+    </Canvas>
+    <p className="dr-caption-note">Arrow width is the weight (loading) of a factor on a gauge; salmon bells are private noise. The shared part of a gauge is what the factors give it; the rest is its own. Poisson clicks are noisier where the rate is higher, so the bells of factor analysis can follow the gauges, where probabilistic PCA must give all of them one width.</p>
+  </Figure>;
+}
+
+/* A neighbour graph on a curved cloud: distance along the graph against straight-line distance. */
+export function NeighbourFigure() {
+  const n = 24, t0 = 0.16 * Math.PI, t1 = 1.84 * Math.PI, ts = Array.from({ length: n }, (_, k) => t0 + (t1 - t0) * k / (n - 1));
+  return <Figure id="dr-neighbours">
+    <Canvas label="Left: 24 bins on a curve shaped like a letter C, each joined to its nearest neighbours by thin grey lines. The two ends of the C, A and B, are close in a straight line (salmon dashed) but far apart along the graph (amber). Right: Isomap's picture of the same bins, laid out on a line so that distances along the graph are kept: A and B land at opposite ends." height={226} max={330}>
+      {E => {
+        const out = [], R = Math.min(56, E * 0.19), c = [8 + R + 6, 112];
+        const P = ts.map(t => [c[0] + R * Math.cos(t), c[1] - R * Math.sin(t)]);
+        out.push(<T key="h1" x={4} y={11} a="start" c={ink.muted}>bins, neighbours</T>);
+        P.slice(1).forEach((p, k) => out.push(<L key={`e${k}`} plain c={ink.rule} sw={1} p={[P[k], p]} />));
+        P.slice(2).forEach((p, k) => out.push(<L key={`e2${k}`} plain c={ink.axis} sw={0.7} p={[P[k], p]} />));
+        out.push(<L key="geo" c={ink.jet} sw={1.8} head={4} p={ts.map(t => [c[0] + (R + 7) * Math.cos(t), c[1] - (R + 7) * Math.sin(t)])} />);
+        out.push(<L key="chord" plain c={ink.warn} sw={1.6} dash="4 3" p={[P[0], P[n - 1]]} />);
+        P.forEach((p, k) => out.push(<Mark key={`m${k}`} x={p[0]} y={p[1]} size={2.2} c={ink.neutral} />));
+        out.push(<T key="A" x={P[0][0] + 7} y={P[0][1] - 2} a="start" c={ink.text}>A</T>);
+        out.push(<T key="B" x={P[n - 1][0] + 7} y={P[n - 1][1] + 10} a="start" c={ink.text}>B</T>);
+        out.push(<T key="k1" x={4} y={c[1] + R + 26} a="start" c={ink.warn}>straight line: A, B close</T>);
+        out.push(<T key="k2" x={4} y={c[1] + R + 40} a="start" c={ink.jet}>along the graph: far apart</T>);
+        // Isomap's picture: the bins on a line at their distances along the graph
+        const x0 = c[0] + R + 34, x1 = E - 10, ly = 112;
+        out.push(<T key="h2" x={x1} y={11} a="end" c={ink.muted}>Isomap’s picture</T>);
+        out.push(<L key="line" plain c={ink.jet} sw={2.2} p={[[x0, ly], [x1, ly]]} />);
+        P.forEach((_, k) => out.push(<Mark key={`n${k}`} x={x0 + (x1 - x0) * k / (n - 1)} y={ly} size={2.2} c={ink.neutral} />));
+        out.push(<T key="A2" x={x0} y={ly - 10} c={ink.text}>A</T>);
+        out.push(<T key="B2" x={x1} y={ly - 10} c={ink.text}>B</T>);
+        out.push(<T key="r1" x={x1} y={ly + 44} a="end" c={ink.muted}>graph distances kept:</T>);
+        out.push(<T key="r2" x={x1} y={ly + 57} a="end" c={ink.muted}>the C is laid flat</T>);
+        return out;
+      }}
+    </Canvas>
+    <p className="dr-caption-note">Invented points. A straight-line method such as PCA sees A and B as near neighbours; a neighbour map measures the way round. Isomap joins each bin to its nearest neighbours, measures shortest paths through that graph, and places the bins so that those path lengths are kept.</p>
   </Figure>;
 }

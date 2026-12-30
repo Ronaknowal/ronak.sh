@@ -1,0 +1,57 @@
+Full pass (29-30 Dec 2026), final build dist-fp5 on port 7828.
+=== 390-32
+390-32 root 32px
+programs still loading: 0
+opening state []
+nst-stack-lab: drawing 222 px; drawing bottom to last control 147 px; drawing top to end of result 917 px; window 844 px
+nst-wiring-lab: drawing 210 px; drawing bottom to last control 298 px; drawing top to end of result 1483 px; window 844 px
+nst-regress-lab: drawing 148 px; drawing bottom to last control 246 px; drawing top to end of result 1529 px; window 844 px
+nst-drift-lab: drawing 186 px; drawing bottom to last control 152 px; drawing top to end of result 1260 px; window 844 px
+stack-trial order []
+stack-hidden arousal []
+stack-peers-5 []
+stack-peers-320 []
+wiring-A-observe-camera 10 []
+wiring-A-observe-cell 10 []
+wiring-A-set the face-camera 10 []
+wiring-A-set the face-cell 10 []
+wiring-B-observe []
+wiring-B-set the face []
+wiring-C-observe []
+wiring-C-set the face []
+regress-lick-only-lick []
+regress-grating-lick []
+regress-decision-lick []
+regress-grating + uninstructed-lick []
+drift-0-1 []
+drift-100-1 []
+lab states tried 72 new faults in them 0 smallest drawing label px 14.77
+errors []
+=== 1280-16
+1280-16 root 16px
+programs still loading: 0
+opening state []
+nst-stack-lab: drawing 216 px; drawing bottom to last control 50 px; drawing top to end of result 327 px; window 844 px
+nst-wiring-lab: drawing 204 px; drawing bottom to last control 154 px; drawing top to end of result 473 px; window 844 px
+nst-regress-lab: drawing 144 px; drawing bottom to last control 102 px; drawing top to end of result 387 px; window 844 px
+nst-drift-lab: drawing 181 px; drawing bottom to last control 102 px; drawing top to end of result 398 px; window 844 px
+stack-trial order []
+stack-hidden arousal []
+stack-peers-5 []
+stack-peers-320 []
+wiring-A-observe-camera 10 []
+wiring-A-observe-cell 10 []
+wiring-A-set the face-camera 10 []
+wiring-A-set the face-cell 10 []
+wiring-B-observe []
+wiring-B-set the face []
+wiring-C-observe []
+wiring-C-set the face []
+regress-lick-only-lick []
+regress-grating-lick []
+regress-decision-lick []
+regress-grating + uninstructed-lick []
+drift-0-1 []
+drift-100-1 []
+lab states tried 72 new faults in them 0 smallest drawing label px 14.4
+errors []

@@ -336,3 +336,27 @@ New minor notes (do not block):
   cells break inside tokens ("refractory=5 / *ms", "reset='v = / Vr'"); a no-break between "−" and
   "(V" and break points at "=" would fix it.
 - **Recheck round 2 leftovers (r1, r2).** r1: in the tuning-check drawing each arrow now starts on its own curve (the formula at x = 0.12, the measured curve at x = 0.9), clear of the axis title; checked at 768/32. r2: in the section 1 table the equation is kept in three unbreakable pieces, so "−" stays with "(V − E_L)", and the code cells break only at spaces (`<wbr>` removed; `word-break: keep-all`, `overflow-wrap: normal`). At 1280/16 the unbreakable tokens no longer fit the five columns, so the table's own fallback shows it as cards; there no token breaks. check_page at 768/32 and 1280/16: 0 faults in 61 states, 0 console errors. check_claims: ALL CLAIMS MATCH. Ledger proposal regenerated.
+
+## Full pass (drawings and sources, 30 December 2026)
+- **Added drawings.** RealCellFigure (section 1): the neuron with a patch pipette injecting I and a
+  zoom to its membrane (bilayer = C_m, leak channels = g_L, outside 0 mV, inside V), before the
+  circuit. MachineFigure (section 6): script → generated code (NumPy, Cython or C++) → processor
+  and memory holding the network's arrays → spike monitor, with the seed. Kit components only.
+- **Text.** Section 1 walks from the pipette and membrane into the circuit and names the one-voltage
+  simplification (link to Cable Theory); the circuit paragraph now begins "Follow the circuit from the
+  left". Section 6 walks through the machine by its labels and ties code targets and the seed to it.
+- **Sources.** Hansel et al. 1998 and Shelley & Tao 2001, earlier "not read", now read as abstracts
+  through Europe PMC (the MIT Press page refused the fetch): section 4 quotes Hansel's finding and adds
+  Shelley & Tao's step sizes for six-digit accuracy (0.5 ms fourth order with interpolation, about
+  0.01 ms second order, about 10⁻⁶ ms first order; their conductance-based all-to-all network). The
+  reader-facing "which we have not read" notes are removed. Brian2's "Computational methods" page
+  read for the code targets. No correction to an earlier claim.
+- **Named sources.** Every source mark names its source and links to Technical references; entries
+  added for Hansel and Shelley & Tao; Bekolay and Brette entries gained links.
+- **check_claims.py** gained checks of the Shelley & Tao numbers (seconds → ms conversion), the Hansel
+  quote, the Brian2 default-target quote, and no bare "[source]".
+- **Checks on the final build (30 Dec 2026).** check_claims.py passes on page text saved at 1280/16.
+  check_page at 1280/16 and 390/32: opening state [] at both, no new fault in any lab state, console
+  errors 0. The lab-state re-checks now test only that lab's own drawings (the opening state still
+  tests every drawing); no test was removed or loosened. Every new drawing was screenshot at 390/32
+  and 1280/16 and looked at.

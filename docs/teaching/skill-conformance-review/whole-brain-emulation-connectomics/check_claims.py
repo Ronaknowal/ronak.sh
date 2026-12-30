@@ -75,9 +75,27 @@ for l in R['lines']:
     ok(bool(pat.search(body)) or (l['id'] == 'D1'), f"line {l['id']} printed as {'held' if l['pass_'] else 'failed'}")
 ok(f"{binom.sf(4, 5, .77):.3f}" in body and f"{binom.sf(4, 10, .77):.3f}" in body, 'section 7 box: 0.271 and 0.987 as computed')
 sources = ['127,978', '53 million', '∼130 million', '0.72', '0.77', 'between 92% and 96%', '87%', '94%', '185 neurons', '12%', '1.5%', '57,216', '16,087',
-           '133.7 million', '149.8 M', '104 cells', '75,909', '601 neurons', '86 billion', '3,000 neurons', '302', '385', '91%', '164', '84%', '734', '31 cell types', '127,400']
+           '133.7 million', '149.8 M', '104 cells', '75,909', '601 neurons', '86 billion', '3,000 neurons', '302', '385', '91%', '164', '84%', '734', '31 cell types', '127,400']  # 127,978 / 53 million: the preprint, still printed beside the published counts
 for s in sources:
     ok(s in body, f'source figure “{s}” on the page')
+# Full pass (29 Dec 2026): sources read since the first build, and the arithmetic printed on them.
+# Buhmann et al. 2021, Fig. 2e (calyx, threshold 5 synapses): TP 1965, TN 212, FP 28, FN 74; edge accuracy .96 (calyx), .92
+# (lateral horn) against a neuron-proximity baseline .39 and .69. Dorkenwald et al. 2024 (Nature): 139,255 neurons, 54.5 million
+# synapses between them, 0.0175 mm³ of neuropil. Randi et al. 2023 (abstract): 23,427 pairs. Buhmann et al. 2020: (4, 4, 40) nm.
+TP, TN, FP, FN = 1965, 212, 28, 74
+for s in ['1,965 real strong connections found', '74 missed', '28 reported as strong', '212 pairs', '138 projection neurons', '528 Kenyon cells',
+          '0.39 in the calyx and 0.69 in the lateral horn, against 0.96 and 0.92', '139,255 neurons', '54.5 million', '0.0175 mm³', '23,427 pairs', '4 × 4 × 40 nm',
+          'many synapses are polyadic']:
+    ok(s in body, f'full-pass source figure “{s}” on the page')
+ok(TP + TN + FP + FN == 2279 and '2,279' in body, 'the four calyx counts add to 2,279, as printed')
+ok(f'{100 * (TP + TN) / 2279:.1f}%' in body, f'pairs right: {(TP + TN) / 2279:.4f} printed as {100 * (TP + TN) / 2279:.1f}%')
+ok(f'74 of {TP + FN:,} real strong connections missed ({100 * FN / (TP + FN):.1f}%)' in body, 'missed share 74 / 2,039 printed as computed')
+ok(f'28 of {TP + FP:,} reported ones false ({100 * FP / (TP + FP):.1f}%)' in body, 'false share 28 / 1,993 printed as computed')
+ok(abs((TP + TN) / 2279 - 0.96) < 0.005, 'the counts reproduce the paper\'s edge accuracy of 0.96')
+ok(f'{0.0175 ** (1 / 3):.2f} mm on a side' in body, f'cube of 0.0175 mm³: side {0.0175 ** (1 / 3):.4f} mm')
+p7 = binom.sf(4, 7, .77)
+ok(f'probability {p7:.3f}' in body and f'about {round(100 * (1 - p7))}% of the time' in body, f'detector drawing: P(X ≥ 5 | 7, 0.77) = {p7:.4f}, complement {1 - p7:.3f}')
+ok('27 December 2026' in page and '29 December 2026' in page, 'reference dates of both reading passes on the page')
 ok('\nPractice\n' in page, 'the practice section was found, so the leak checks below look at the body only')
 for leak in ['0.655', '.655', '0.3932', '0.2621', 'by about 0.05', 'about 0.02 higher', '8 of the 10 worlds']:
     ok(leak not in body, f'practice answer “{leak}” not in the body before the practice section')

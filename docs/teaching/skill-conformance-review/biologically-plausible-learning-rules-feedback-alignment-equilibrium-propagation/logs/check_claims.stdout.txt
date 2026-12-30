@@ -35,7 +35,7 @@ ok    settings Kolen-Pollack: chosen {'lr': 0.02, 'lam_kp': 0.03}, edge {'lr': '
 ok    settings EP, one-sided: chosen {'beta': 0.5, 'lrs': [0.1, 0.05]}, edge {'beta': 'inside', 'lrs': 'inside'}
 ok    settings EP, symmetric: chosen {'beta': 1.0, 'lrs': [0.1, 0.05]}, edge {'beta': 'highest', 'lrs': 'inside'}
 ok    settings exact gradient: chosen {'lrs': [0.1, 0.05]}, edge {'lrs': 'inside'}
-wrote <temp>\tmp1u66rxtg\credit-results.js 66820 bytes
+wrote <temp folder>/credit-results.js 66820 bytes
 ok    credit-results.js equals a fresh build from the runs
 ok    Lab A feed-forward numbers (angle 91.44 degrees)
 ok    Lab D at beta 1: the JavaScript model equals creditlib.settle (update 0.0666)
@@ -66,4 +66,13 @@ ok    practice answer not in the body: 0.316
 ok    practice answer not in the body: (1 − c²)/(1 + β − c²)
 ok    practice answer not in the body: 1 + β²/
 ok    practice answer not in the body: slope(h₁)
+ok    no bare or unnamed [source] tag is left on the page
+ok    every named source links to an entry of the technical references (9 sources; missing [])
+ok    every anchored reference entry has a link
+ok    Lillicrap et al. 2016 read (journal version) and no longer listed as unread
+ok    digits results 2.4 / 2.1 / 7.2 % carry the journal version
+ok    sparse-wiring result (2.4 % with half the connections removed) carries the journal version
+ok    Guerguiev et al. read in the published eLife version
+ok    new drawings stand where the text walks through them
+ok    feedback drawing: the sign grid is ±0.5 with the forward weights' signs, as the text says
 0 failures
