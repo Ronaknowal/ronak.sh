@@ -125,22 +125,22 @@ os.remove(tmp)
 check("neuroeng-results.js is exactly what make_results.py builds from the raw scores", same, made.stderr[-200:])
 
 # ------------------------------------------------------------------ 2. the opening and the centre
-print("\n2. The opening, the two-by-two and the answer")
+print("\n2. Familiar arms (section 8.2), the two-by-two and the answer")
 S = lambda k: col(k)
 walk, chart = S("rule_predicted_seen"), S("chart_times_seen_400")
 dw = [a - b for a, b in zip(walk, chart)]
-check("opening: look-up on times " + pm(chart), f"look-up on the times of the replies names the blocked place in {pm(chart)}" in flat)
-check("opening: the model " + pm(walk), f"reaches {pm(walk)}" in flat)
-check("opening: paired " + diffpm(dw), f"World by world the difference is {diffpm(dw)}" in flat)
+check("8.2: look-up on times " + pm(chart), f"look-up on the times of the replies names the blocked place in {pm(chart)}" in flat)
+check("8.2: the model " + pm(walk), f"reaches {pm(walk)}" in flat)
+check("8.2: paired " + diffpm(dw), f"World by world the difference is {diffpm(dw)}" in flat)
 m, h, _, _ = stats(dw)
 check("the whole interval of that difference lies below zero (unrounded)", m + h < 0, f"{m + h:.5f}")
 check("the same interval lies inside one point (unrounded)", abs(m - h) < 0.01 and abs(m + h) < 0.01)
 tap, floor = S("no_model_seen"), S("most_common_seen")
-check("opening: tapping " + acc(stats(tap)[0]) + " below the floor " + acc(stats(floor)[0]) + " (unrounded)",
+check("8.2: tapping " + acc(stats(tap)[0]) + " below the floor " + acc(stats(floor)[0]) + " (unrounded)",
       stats(tap)[0] < stats(floor)[0] and f"Tapping the muscle scores {acc(stats(tap)[0])}" in flat and f"below the {acc(stats(floor)[0])}" in flat)
 dt = [a - b for a, b in zip(tap, floor)]
 m, h, _, _ = stats(dt)
-check("opening: that difference is " + diffpm(dt) + " and its interval reaches zero (unrounded)", f"The paired difference is {diffpm(dt)}, an interval that reaches zero" in flat and m + h >= 0)
+check("8.2: that difference is " + diffpm(dt) + " and its interval reaches zero (unrounded)", f"The paired difference is {diffpm(dt)}, an interval that reaches zero" in flat and m + h >= 0)
 whether = S("chart_answered_seen_400")
 dc = [a - b for a, b in zip(chart, whether)]
 dr = [a - b for a, b in zip(walk, S("walk_whether_seen"))]
@@ -149,7 +149,7 @@ for label, d_, where in (("chart", dc, "points to the chart"), ("rule", dr, "to 
     n = round(100 * stats(d_)[0])
     check(f"'about {n} points' {where}: within half a point of the unrounded gain", abs(100 * stats(d_)[0] - n) < 0.5 and f"about {n} {where}" in flat.replace("points to the rule", "to the rule") or f"about {n} points {where.replace('points ', '')}" in flat, f"{100 * stats(d_)[0]:.2f}")
 check("the page says 12 for the chart and 13 for the rule", round(100 * stats(dc)[0]) == 12 and round(100 * stats(dr)[0]) == 13 and round(100 * stats(do)[0]) == 9)
-check("opening: 12, or 9 with its own search, and 13, the last two marked as scored after the final run",
+check("8.2: 12, or 9 with its own search, and 13, the last two marked as scored after the final run",
       "worth about 12 points to the chart, or 9 once the yes/no chart gets its own search of neighbours, and about 13 to the rule; those last two figures were scored after the final run" in flat)
 check("answer: 9 and 13 marked as scored after the final run", "(9 once the yes/no chart had its own search) and about 13 to the rule (both scored after the final run)" in flat)
 check("closing table: both after-the-finals rows marked, with the yes/no chart's own search",
@@ -244,7 +244,7 @@ near = [m.group(0) for m in re.finditer(r"[^.]*\bfloor\b[^.]*", flat) if re.sear
 check("every sentence that joins 'floor' with the count or the openings denies or separates them", all(re.search(OK_FLOOR, s) for s in near), " | ".join(s.strip()[:70] for s in near if not re.search(OK_FLOOR, s)))
 # the zoom drawing (full pass, 29 Dec 2026): its ratios follow from the choices, and the distance bar is its two ends
 check("the arm is 40,000 cell bodies and a cell body 20,000 pores (0.8 m, 20 µm, 1 nm)", round(0.8 / 20e-6) == 40000 and round(20e-6 / 1e-9) == 20000
-      and "So the arm is 40,000 cell bodies long, and a cell body is 20,000 pores across [ours]" in flat)
+      and "The arm is 40,000 cell bodies long, and a cell body is 20,000 pores across [ours]" in flat)
 check("the distance bar's 8.90 decades are pore to arm, the two ends of the zoom", f"{math.log10(0.8 / 1e-9):.2f}" == "8.90" and "the pore and the arm" in flat)
 check("the zoom drawing is on the page with its walk-through", '<Figure id="zoom">' in read(LABS, "NeuroFigures.jsx") and "The middle panel enlarges that one cell" in flat)
 # Carter and Bean 2009 (read 29 Dec 2026): sodium entry ratios, all above 1, so the capacitive charge is a floor
@@ -305,18 +305,110 @@ check("the reviewer's figures quoted on the page are in the review kept in resea
 
 # ------------------------------------------------------------------ 7. rivals named, practice not answered
 print("\n7. The simple rivals stand wherever the page concludes; practice answers stay in their solutions")
-parts = {"opening": flat[:flat.index("1. A chain of five links")], "section 2": flat[flat.index("2. Who answers"):flat.index("3. A place the records")],
-         "section 3": flat[flat.index("3. A place the records"):flat.index("4. One ion to one spike")], "section 5": flat[flat.index("5. Four things"):flat.index("6. Three engineered")],
-         "answer and closing table": flat[flat.index("7. The answer"):flat.index("Run it yourself")], "readiness": flat[flat.index("Readiness and next study"):]}
-for name, part in parts.items():
-    check(f"{name}: look-up is named with a score", "look-up" in part.lower() and re.search(r"\.99\d|\.000", part) is not None)
-for name in ("opening", "section 3", "answer and closing table", "readiness"):
+cut = lambda a, b: flat[flat.index(a):flat.index(b)]
+parts = {"opening": cut("Start here", "1. The parts you need"), "section 8 in plain words": cut("8. Where does each way win?", "8.1 Reading the results"),
+         "section 8.2": cut("8.2 Arms of kinds the records hold", "8.3 A place the records"), "section 8.3": cut("8.3 A place the records", "9. What does an engineered"),
+         "section 9": cut("9. What does an engineered", "10. Three real devices"), "answer and closing table": cut("11. The answer", "Run it yourself"),
+         "readiness": flat[flat.index("Readiness and next study"):]}
+# The opening states the result in plain words; its numbers are printed in section 8.2 (gradual rewrite, Dec 2026).
+check("opening: look-up is named, in plain words, as level with working it out on familiar arms",
+      "looking up similar past arms in a chart works as well as working the answer out from how the arm is built" in parts["opening"])
+check("opening: tapping the muscle is named against always guessing the commonest answer", "Tapping the muscle alone is no better than always guessing the commonest answer" in parts["opening"])
+check("opening: the straight line and its one fact about order are named for the unrecorded kind",
+      "one plain fact about the arm (its parts lie in a row), given to a straight line drawn through the past cases, does most of the work" in parts["opening"])
+check("opening: no measured score is printed before its statistics are explained", re.search(r"\.\d{3}|±", parts["opening"]) is None)
+check("section 8 in plain words names look-up, tapping, the floor and the line before any number",
+      all(x in parts["section 8 in plain words"] for x in ("look-up on the times does as well as the walk on predicted times", "Tapping the muscle alone does no better than always naming the commonest answer", "a straight line fitted to the records, told only that the links lie in order, gets most of the way", "look-up can never be right")))
+for name in ("section 8.2", "section 8.3", "section 9", "answer and closing table", "readiness"):
+    check(f"{name}: look-up is named with a score", "look-up" in parts[name].lower() and re.search(r"\.99\d|\.000", parts[name]) is not None)
+for name in ("opening", "section 8 in plain words", "section 8.3", "answer and closing table", "readiness"):
     check(f"{name}: the fitted line is named", "line" in parts[name])
-for name in ("opening", "answer and closing table", "readiness"):
+for name in ("opening", "section 8 in plain words", "section 8.2", "answer and closing table", "readiness"):
     check(f"{name}: tapping the muscle is named against the floor", "apping the muscle" in parts[name] and ("floor" in parts[name] or "commonest answer" in parts[name]))
 body = flat[:flat.index("All five need paper only")]
 for answer in ("7.0 ms", "11.0", "14.0 ms", "names link 5", "one more than the number of links"):
     check(f"practice answer '{answer}' appears only inside a solution", answer not in body and answer not in labels and flat.count(answer) >= 1)
+
+# ------------------------------------------------------------------ 8. the gradual-teaching structure (Dec 2026)
+print("\n8. One idea at a time: every term defined before use, every section closed, new numbers recomputed")
+body_src = page[page.index('<H2>{"Start here"}</H2>'):page.index('<H2>{"Glossary"}</H2>')]
+gloss = re.findall(r"^  \['([^']+)', '([^']+)', '", page[page.index("const glossary = ["):page.index("export default")], re.M)
+check("the glossary lists every term with its section (at least 50 terms)", len(gloss) >= 50, str(len(gloss)))
+def first_use(term):
+    """The first use of `term` (plural allowed) in the body source, and its bold definition. Not counted as uses:
+    link texts (titles of other lessons), program identifiers (world.records), and a subsection heading whose
+    own text defines the term before the next heading ("1.1 A neuron", then "A <strong>neuron</strong> is")."""
+    pat = re.escape(term) + r"(?:s|es)?"
+    strong = re.search(r"<strong>(?:the |a |an )?" + pat + r"</strong>", body_src, re.I)
+    for use in re.finditer(r"(?<![\w.-])" + pat + r"(?![\w-]|\.\w)", body_src, re.I):
+        i = use.start()
+        if body_src.rfind("<a ", 0, i) > body_src.rfind("</a>", 0, i):
+            continue
+        h = body_src.rfind("<H3>", 0, i)
+        if h > body_src.rfind("</H3>", 0, i) and strong:
+            nxt = min([k for k in (body_src.find("<H2>", i), body_src.find("<H3>", i)) if k > 0] or [len(body_src)])
+            if i < strong.start() < nxt:
+                continue
+        return use, strong
+    return None, strong
+early, missing = [], []
+for term, where in gloss:
+    use, strong = first_use(term)
+    if not strong:
+        missing.append(term)
+    elif use is not None and use.start() < strong.start():
+        early.append(f"{term} @ …{body_src[max(0, use.start() - 40):use.start() + 20]!r}")
+check("every glossary term is defined in bold in the body", not missing, ", ".join(missing))
+check("no glossary term is used in the body before its bold definition", not early, " | ".join(early[:4]))
+heads = [(m.start(), m.group(1)) for m in re.finditer(r'<H2>\{"([^"]+)"\}</H2>', page)]
+def section_of(pos):
+    name = None
+    for at, h in heads:
+        if at <= pos:
+            name = h
+    return name
+wrong = []
+for term, where in gloss:
+    _, strong = first_use(term)
+    if strong:
+        h = section_of(page.index('<H2>{"Start here"}</H2>') + strong.start())
+        want = "Start here" if where == "Start here" else where.split(".")[0] + "."
+        if not h.startswith(want):
+            wrong.append(f"{term}: defined under {h}, glossary says {where}")
+check("the glossary names the section where each term is defined", not wrong, "; ".join(wrong[:3]))
+for n in range(1, 11):
+    a = page.index(f'<H2>{{"{n}. ')
+    b = page.index("<H2>", a + 5)
+    part = page[a:b]
+    check(f"section {n} has a check-yourself question and a key idea", "<Checkpoint " in part and "<Key>" in part)
+check("check-yourself answers use the site's Checkpoint (a native details disclosure)", "<details><summary>Show explanation</summary>" in read(ROOT, "src", "learn", "components", "lesson-labs", "LessonElements.jsx"))
+check("the page opens with Start here, a list of goals and the map", page.index('<H2>{"Start here"}</H2>') < page.index("What you will learn:") < page.index("<MapFigure />") < page.index('<H2>{"1. The parts you need"}</H2>'))
+primer = page[page.index('<H2>{"1. The parts you need"}</H2>'):page.index('<H2>{"2. ')]
+check("the primer has one block, with its drawing, for each of the six parts",
+      all(f in primer for f in ("<NeuronFigure />", "<CordFigure />", "<SpikeFigure />", "<NerveFigure />", "<JunctionFigure />", "<MuscleFigure />")) and primer.count("<H3>") == 6)
+check("statistics are explained (8.1) before the first ± of a result", flat.index("half of a 95% t interval") < flat.index(pm(S("chart_times_seen_400"))))
+check("the recap has five points and comes before the glossary", page.count("<li>", page.index('<H2>{"Recap"}</H2>'), page.index('<H2>{"Glossary"}</H2>')) == 5)
+# new numbers of the primer and the first plain sections, recomputed
+v, arm = 49.0, 0.8
+check("section 2: 0.8 m at 49 m/s is 16.3 ms, 4.9 cm in one millisecond, 8.2 ms at twice the speed",
+      f"{1e3 * arm / v:.1f}" == "16.3" and f"{v * 1e-3 * 100:.1f}" == "4.9" and f"{1e3 * arm / (2 * v):.1f}" == "8.2"
+      and "0.8 m ÷ 49 m/s = 16.3 ms" in flat and "the spike covers 4.9 cm" in flat and "0.8 m ÷ 98 m/s = 8.2 ms" in flat and "about 16 ms from shoulder to hand" in flat)
+check("the travel drawing marks 0.4 m at 8.2 ms and 0.8 m at 16.3 ms", all(x in labels for x in ("8.2 ms", "16.3 ms", "0.4 m", "0.8 m")))
+check("section 1.3: 'about 78 mV' is the measured 77.58 mV rounded", round(77.58) == 78 and "the swing from threshold to peak was about 78 mV" in flat)
+check("the spike drawing marks rest −60.35, threshold −39.76 and peak 37.82 mV (threshold + amplitude)",
+      f"{-39.76 + 77.58:.2f}" == "37.82" and all(x in labels for x in ("−60.35", "−39.76", "37.82")))
+check("section 3: 80 mV is 690 times 116 µV, 2.84 decades", f"{80e-3 / 116e-6:.0f}" == "690" and "80 mV is 690 times 116 µV" in flat and "a factor of 690 is 2.84 decades" in flat)
+check("section 3: 40,000 is a little over four decades", 4 < math.log10(40000) < 4.7 and "40,000 is a little over four decades" in flat)
+check("section 5: the forearm's predicted time is 1.0 + 1.2 × 2 = 3.4 ms", f"{1.0 + 1.2 * 2:.1f}" == "3.4" and "1.0 + 1.2 × 2 = 3.4 ms" in flat)
+m, h, _, _ = stats(whether)
+check("8.1: the worked reading of look-up on yes/no (mean, half-width, interval ends, per 100)",
+      f"Look-up on yes/no scores {pm(whether)}" in flat and f"about {round(100 * m)} of every 100" in flat and f"between {acc(m - h)} and {acc(m + h)}" in flat)
+check("the interval drawing shows the same mean, half-width and world range", f"mean {acc(m)}" in labels and f"± {acc(h)}" in labels and f"between {acc(min(whether))} and {acc(max(whether))}" in labels)
+check("8.1 check-yourself: +.005 ± .008 runs from −.003 to +.013 and reaches below zero", round(0.005 - 0.008, 3) == -0.003 and round(0.005 + 0.008, 3) == 0.013 and "runs from −.003 to +.013" in flat)
+check("section 6 check-yourself: the upper arm's predicted time is 4.6 ms", f"{1.0 + 1.2 * 3:.1f}" == "4.6" and "its predicted time is 4.6 ms" in flat)
+check("8.2: at share 1 look-up on yes/no falls to .577 (the sweep), said in the main path", acc(mean(sh[1.0]["chart_answered_seen"])) == ".577" and "at a share of 1 look-up on yes/no falls to .577" in flat)
+check("no clinical or patient claim crept into the new sections", not re.search(r"\b(treat(s|ed|ment)? (the|a) patient|cure|diagnos(e|is) (the|a) patient|safe for)\b", flat, re.I))
+
 print(f"\n{count - len(faults)} of {count} checks passed")
 if faults:
     print("FAILED:\n  " + "\n  ".join(faults))

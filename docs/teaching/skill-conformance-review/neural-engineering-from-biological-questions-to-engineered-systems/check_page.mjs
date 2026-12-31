@@ -17,10 +17,12 @@ await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
 await p.evaluate(() => document.querySelectorAll('.neuro-lesson details').forEach(d => { d.open = true; })); await p.waitForTimeout(400);
 console.log('programs still loading:', await p.locator('.neuro-lesson .lesson-code-source__pending').count());
 
-const check = () => p.evaluate(() => {
-  const bad = [], lesson = document.querySelector('.neuro-lesson'), column = lesson.getBoundingClientRect();
+// The opening state checks every drawing; a lab state re-checks only that lab's drawing (nothing else changes when a
+// lab control moves) plus every page-wide check, so that a page with many anatomy drawings stays quick to sweep.
+const check = (scope = null) => p.evaluate(sel => {
+  const bad = [], lesson = document.querySelector('.neuro-lesson'), column = lesson.getBoundingClientRect(), drawings = sel ? document.querySelector(sel) : lesson;
   if (document.documentElement.scrollWidth > innerWidth) bad.push('page overflow ' + document.documentElement.scrollWidth);
-  lesson.querySelectorAll('svg[role=img]').forEach(s => {
+  drawings.querySelectorAll('svg[role=img]').forEach(s => {
     const box = s.getBoundingClientRect(), name = s.getAttribute('aria-label').slice(0, 28), texts = [...s.querySelectorAll('text')], r = texts.map(t => t.getBoundingClientRect());
     if (parseFloat(getComputedStyle(s).fontSize) < 12) bad.push(name + ': label smaller than 12 px');
     // every stroke, whether drawn above or below the label, sampled densely
@@ -43,18 +45,18 @@ const check = () => p.evaluate(() => {
   lesson.querySelectorAll('svg[role=img]').forEach(s => { for (const word of ['undefined', 'NaN', 'Infinity']) if ((s.getAttribute('aria-label') + s.textContent).includes(word)) bad.push('drawing holds ' + word); });
   lesson.querySelectorAll('td, dd').forEach(e => { if (!e.textContent.trim()) bad.push('empty cell'); });
   return bad;
-});
+}, scope);
 const spans = () => p.evaluate(() => [...document.querySelectorAll('.neuro-lesson .flow-lab')].map(l => {
   const c = l.querySelector('.neuro-canvas').getBoundingClientRect(), k = l.querySelector('.flow-controls').getBoundingClientRect(), f = l.querySelector('.flow-readout').getBoundingClientRect();
   return `${l.id}: drawing ${Math.round(c.height)} px; drawing bottom to last control ${Math.round(k.bottom - c.bottom)} px; drawing top to end of controls ${Math.round(k.bottom - c.top)} px; drawing top to end of result ${Math.round(f.bottom - c.top)} px; window ${innerHeight} px`; }));
 const before = await check(); console.log('opening state', before);
 console.log((await spans()).join('\n'));
-const fresh = async () => (await check()).filter(x => !before.includes(x));
+const fresh = async scope => (await check(scope)).filter(x => !before.includes(x));
 const set = async (lab, i, v) => { await p.evaluate(([l, k, x]) => { const e = document.querySelectorAll(`#${l} input[type=range]`)[k]; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, x); e.dispatchEvent(new Event('input', { bubbles: true })); }, [lab, i, String(v)]); };
 const press = (lab, i) => p.locator(`#${lab} .flow-choice button`).nth(i).click();
 const shot = async (sel, name) => { if (shots) await p.locator(sel).first().screenshot({ path: `${out}/${tag}-${name}.png` }); };
 let states = 0, faults = 0;
-const report = async (lab, name, show) => { await p.waitForTimeout(60); states += 1; const f = await fresh(); faults += f.length;
+const report = async (lab, name, show) => { await p.waitForTimeout(60); states += 1; const f = await fresh('#' + lab); faults += f.length;
   const text = (await p.locator(`#${lab} .flow-readout`).innerText()).replace(/\s+/g, ' ');
   if (f.length || show) console.log(name, '|', text, f); if (/undefined|NaN|Infinity/.test(text)) { faults += 1; console.log(name, 'BAD READOUT'); } };
 

@@ -343,3 +343,12 @@ Figures redrawn as true-outline anatomy using the shared components in src/learn
 
 ## Review fixes, recheck (30 Dec)
 - check_claims: an entry for Caillet et al. 2022 (cat spinal motor neuron somata 25–90 µm, larger than the 20 µm choice, stated with species and table). research.md's source log lists Caillet with route and date.
+
+## Gradual-teaching rewrite (31 Dec 2026)
+Pilot of teaching one idea at a time; full record, section order and term list in research.md, "Gradual-teaching rewrite (Dec 2026)". Lesson id, URL, programs, labs, saved outputs and every measured result unchanged; numbers and source marks moved, not deleted.
+- Reading order: Start here (hook, plain result with all three rivals named, goals, MapFigure) → 1 the six parts, one drawing each → 2 how a spike travels → 3 sizes and where you measure (decade chart and charge arithmetic now Deeper) → 4 blocked → 5 links, clinic, predicted times, walking the chain → 6 real and faked replies, window, the two walks, ClinicLab → 7 look-up and model → 8 where each wins (plain words, rivals, 8.1 how to read a result, 8.2 familiar arms, 8.3 unrecorded place; comparisons in Deeper parts) → 9 obligations → 10 devices → 11 answer → Recap, Glossary → endings.
+- Every numbered section 1–10 ends with a check-yourself question (the site's Checkpoint, a details disclosure) and a one-line key idea.
+- Twelve new drawings in NeuroPrimer.jsx from the shared anatomy kit; no existing drawing changed, several moved.
+- Checks on the final build (dist-gr1, port 7860): check_page at 1280/16 (text) and 390/32 (shots): opening state [], 161 lab states with 0 new faults, no console errors, at each size. check_claims.py on text and labels rendered fresh at 1280/16: 168 of 168. `npm run check:content` passed; `find-jsx-comma-text.mjs` on the two changed source files: nothing found. Every new figure looked at in screenshots at 390/32 and 1280/16.
+- check_page.mjs change: a lab state re-checks only its own lab's drawing (plus all page-wide checks); the opening state still checks every drawing.
+- Author self-check only: no independent review of this rewrite yet.

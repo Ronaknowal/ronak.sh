@@ -780,3 +780,56 @@ windows); ScoreFigure and SweepFigure (data); the decade chart (scale); the open
 | PMC6435372 | checked | 29 Dec 2026 | Berg 2019, JASA, not the cochlear-implant channel paper wanted | not used |
 | Caillet, Phillips, Farina & Modenese 2022, eLife 11:e76489 | europepmc search, then the eLife PDF (cdn.elifesciences.org) read as text; PMC page served a browser check | 30 Dec 2026 | Appendix 1, table 3: cat spinal motor neuron soma diameter 25–90 µm over the reference studies (averages of minima and maxima 36.7 and 75.5 µm) | ZoomFigure walk-through: a real motor neuron is larger than the 20 µm [choice] |
 | Friesen et al. 2001, JASA | not on PMC, subscription | — | — | unread; named in Technical references with what it would have checked |
+
+## Gradual-teaching rewrite (Dec 2026)
+
+Pilot for teaching one idea at a time (31 Dec 2026). The reading order and the prose were rebuilt; the lesson id, URL, programs, labs, saved outputs and every measured result are unchanged. Every sourced number and every result was kept and moved, not deleted; the [source: …], [choice] and [ours] marks stand where they stood.
+
+**Why.** The old opening ("In brief") printed paired differences, 95% t intervals, look-up rivals and "the floor" before the reader had met a neuron, a nerve, a spike or a junction, and several new ideas arrived per paragraph.
+
+**Principles applied.** Pre-training (the parts are named and drawn before the system is used); segmenting (one idea per section, each closed by a check-yourself question and a one-line key idea); concrete before abstract (the sleeping arm, then the drawing, then the words, then the numbers); an advance organiser (goals list and one map drawing at the start); worked examples in every section from 2 to 8; a spiral (the plain result is stated at the start and again before section 8's numbers; detailed comparisons sit in parts marked Deeper); statistics explained (8.1) before the first ± of a result; recap and glossary at the end.
+
+**New section order.**
+| section | teaches |
+|---|---|
+| Start here | the hook (the arm that fell asleep), what neural engineering is, the plain result (look-up as good as a model on familiar arms; tapping no better than the commonest answer; one fact about order, given to a straight line, does most of the work on the unrecorded kind), the source marks, six goals, the map (MapFigure: the body, then the engineer's loop) |
+| 1. The parts you need | six blocks, one drawing each: 1.1 neuron, 1.2 cell body and axon of a motor neuron in the cord, 1.3 spike, 1.4 nerve, 1.5 junction (and muscle fibre), 1.6 muscle and twitch |
+| 2. How does a spike travel, and how fast? | ZoomFigure (cord → cell → membrane, ion through a channel), TravelFigure; 49 m/s → 16.3 ms from shoulder to hand |
+| 3. How big is a spike, and where do you measure it? | decades (the 40,000 and 20,000 ratios), electrodes, inside 80 mV vs outside 116 µV (InsideOutsideFigure). Deeper: the decade chart, sourced and chosen numbers, the sphere arithmetic, DecadeLab, the charge floor and the openings table; Deeper: the voltage bar |
+| 4. What does "blocked" mean? | BlockFigure: spikes stop at the pressed place; everything beyond still works |
+| 5. How does an engineer ask the nerve a question? | links and the chain (ArmFigure), the simulated clinic, the predicted times t_j, walking the chain |
+| 6. Why does the time of a reply matter? | real and faked replies (ChainFigure), the window, the two walks (WalkFigure), the share of faked replies, ClinicLab |
+| 7. Two ways to answer: look it up, or work it out | records, look-up, model (TwoWaysFigure) |
+| 8. Where does each way win? | the result in plain words; the plain rivals (tap, floor, one learned cut, fitted line); 8.1 reading the results (clinic rules, world, score, ± as half a 95% t interval, paired difference, finals; IntervalFigure); 8.2 familiar arms (scores, table, paired numbers, 12/9/13 points; Deeper: the two-by-two; Deeper: the hand-picked share sweep); 8.3 the unrecorded place (scores, LookupFigure, structure, steadiness; Deeper: the line's cut and one cut for all links; Deeper: the chart that may refuse) |
+| 9. What does an engineered answer owe? | the four obligations (OweFigure, table), the speed sweep as the instance of obligation 3 |
+| 10. Three real devices, read against the four | cochlear implant, skin stimulation, deep brain stimulation (unchanged content, terms now defined) |
+| 11. The answer | unchanged, with the closing table |
+| Recap, Glossary | five points; 52 terms with their sections |
+| Run it yourself, Practice, Further learning, Technical references, Readiness | unchanged but for section numbers in practice hints and two cross-references |
+
+**Term list (term → section where it is first defined, in bold).** check_claims.py reads the page's glossary and tests that no term is used in the body before its bold definition, and that the glossary names the right section.
+- Start here: neural engineering, shock, stimulate, record, reply
+- 1.1: neuron, dendrites, cell body, axon
+- 1.2: spinal cord, motor neuron
+- 1.3: membrane, millivolt, spike, threshold
+- 1.4: nerve
+- 1.5: junction, muscle fibre
+- 1.6: twitch
+- 2: ion, channel, conduction speed
+- 3: decade, electrode
+- 4: block
+- 5: link, chain, simulated clinic, predicted time, walk the chain
+- 6: real reply, faked reply, window, walk on yes/no, walk on predicted times, share of faked replies
+- 7: records, look-up, model
+- 8: tap the muscle, the floor, one learned cut, fitted line
+- 8.1: world, score, half of a 95% t interval, paired difference, finals
+- 9: obligation
+- 10: cochlear implant, motor unit, deep brain stimulation
+
+Not counted as early uses (stated in the checker): link texts naming other lessons, program identifiers such as world.records, and a subsection heading ("1.1 A neuron") whose own block defines the term before the next heading. Drawing labels are not in the source check; the map deliberately names the six parts before section 1 defines them (it is the advance organiser), and its caption says section 1 introduces them.
+
+**Drawings added** (src/learn/components/lesson-labs/neuroeng-reading-flow/NeuroPrimer.jsx, built from the shared anatomy kit): MapFigure (brain, spinal cord, nerve, junction, muscle; the engineer's loop with a microwire, a skin pad and a clock), NeuronFigure, CordFigure (SpinalCordCross with the motor neuron and its axon through the ventral root), SpikeFigure (Kuang 2022's rest, threshold and peak; shape schematic), NerveFigure (PeripheralNerve, cut end), JunctionFigure, MuscleFigure, TravelFigure (49 m/s, 0.8 m), BlockFigure, TwoWaysFigure (a new arm against two records, and the walk's windows), IntervalFigure (look-up on yes/no over the 20 worlds), OweFigure (the loop with the four obligations tagged). Existing drawings are reused unchanged and moved: ZoomFigure to section 2, InsideOutsideFigure to section 3 (main path), DecadeFigure and SphereFigure into section 3's Deeper part, ArmFigure to section 5, ChainFigure and WalkFigure to section 6.
+
+**Moved into Deeper.** The decade chart, the sourced and chosen constants paragraph, the sphere and channel arithmetic, DecadeLab, the floor-versus-count argument and table (section 3); the two-by-two table and its after-the-finals notes, the hand-picked share sweep (8.2); the line's split by kept cut, the one-cut caution with CutFigure (8.3); the refusing chart (8.3, already Deeper). The plain answer is never only in a Deeper part: the main path of 8.2 carries the paired numbers, the 12/9/13 points and the share dependency in one sentence (.577 at share 1).
+
+**Checker changes.** check_claims.py: the old "opening" number checks now read section 8.2 (same literals); the opening is checked for the plain statement of all three rivals and for printing no score or ±; section-index checks follow the new headings; a new part 8 checks the glossary (defined before use, right section, at least 50 terms), a check-yourself and a key idea in sections 1–10, the start order (goals, map, primer), six primer blocks with drawings, statistics explained before the first result ±, the five-point recap, and every new number (16.3 ms, 4.9 cm, 8.2 ms, 78 mV, the spike drawing's three levels, 690 and 2.84 decades, 3.4 ms, 4.6 ms, the 8.1 worked reading and its drawing, the 8.1 check's interval, .577 at share 1). check_page.mjs: a lab state now re-checks only that lab's drawing plus every page-wide check (the opening state still checks every drawing); with twelve more anatomy drawings, re-checking all of them in each of 161 lab states took over half an hour per size.

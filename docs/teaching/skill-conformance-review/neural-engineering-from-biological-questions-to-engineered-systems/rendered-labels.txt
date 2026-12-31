@@ -1,3 +1,153 @@
+A map of the lesson, schematic. The body, in the order a signal from the brain meets each part: first row, the brain drawn from the side, then the spinal cord cut across; second row, a nerve, a cable of fibres, cut at its end; the junction, where a nerve ending sits on a muscle fibre; and a muscle with a tendon at each end. Blue arrows lead from each part to the next. Below, the engineer's loop: a fine electrode gives a small shock to a nerve (stimulate); the signal travels along the nerve to the muscle; a pad on the skin over the muscle records the reply; a clock reads when the reply came (decide which link is blocked); a dashed arrow goes back to choose the next shock.
+the body: where the signal runs
+brain
+spinal cord
+nerve
+junction
+muscle
+the engineer's loop
+stimulate
+a small shock
+record
+the reply
+decide
+which link
+choose the next shock
+
+A neuron, schematic and not to scale: a cell body with branching dendrites around it on the left, and one long axon leaving to the right from a small cone at the cell body, wrapped in segments, and ending in a few short branches. A blue arrow along the axon shows the direction a signal travels: from the cell body out to the ends.
+the signal goes this way
+dendrites
+cell body
+axon
+endings
+
+The spinal cord cut across, schematic, with the back of the body at the top. Grey matter forms a butterfly shape in the middle, surrounded by white matter. The cell body of one motor neuron, highlighted, sits in the front horn of the grey matter; its axon, drawn in light, runs out of the front of the cord through the front root, joins the root from the back, and continues in the spinal nerve towards the arm.
+back
+front
+spinal cord, cut across
+cell body
+axon, out
+to the arm →
+
+One spike, recorded inside a cell: the voltage across the membrane against time. It rests at −60.35 millivolts, climbs slowly to the threshold at −39.76 millivolts, then shoots up to a peak at 37.82 millivolts and falls back below rest before recovering. The shape is schematic; the three levels are measured means in cells of mouse cortex.
+rest
+−60.35
+threshold
+−39.76
+peak
+37.82
+time →
+mV inside
+
+A nerve, schematic: a cable seen from the side and cut across at its right end. Inside its outer sheath run three bundles of fibres; on the cut face each bundle is seen end-on, packed with the cut ends of many axons. One axon is drawn in light along one bundle.
+outer sheath
+one axon
+a bundle of axons
+cut end
+
+The junction between nerve and muscle, schematic: an axon arrives from the upper right, loses its sheath, and branches over the surface of one striped muscle fibre; each branch ends in a small swelling pressed into the fibre. A blue arrow shows the signal coming down the axon to the junction.
+axon
+nerve ending
+muscle fibre
+the junction
+
+A muscle, schematic: a spindle-shaped belly with a tendon at each end, its fibres running from tendon to tendon. Below, one fibre enlarged: a long striped cell. A spike arriving at the junction makes the fibre shorten briefly, a twitch, and pulls on the tendons.
+tendon
+muscle
+tendon
+one fibre, enlarged
+
+One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about 0.8 metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere 20 micrometres across, a round choice smaller than a real motor neuron's, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about 1 nanometre wide, and one ion passing through it from outside to inside.
+shoulder to hand: 0.8 m
+muscle
+spinal cord
+motor neuron
+cell body:
+20 µm [choice]
+axon
+outside
+open channel,
+pore ≈ 1 nm
+inside
+
+A spike travelling along one axon from the spinal cord to a muscle of the hand, drawn at three moments. At 0 milliseconds it is at the start; at 8.2 milliseconds it is 0.4 metres along; at 16.3 milliseconds it has gone the whole 0.8 metres, at 49 metres per second.
+after 0.0 ms: 0.0 m along
+after 8.2 ms: 0.4 m along
+after 16.3 ms: 0.8 m along
+cell body
+at the muscle
+
+The same spike recorded in two places, schematic. A neuron is drawn with its cell body, several branching dendrites, the axon hillock and a myelinated axon. A glass micropipette, the inside electrode, has its tip in the cell body and sees a swing of about 80 millivolts; a fine metal electrode outside, with its tip just beyond the cell's membrane, sees about 116 microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.
+inside
+outside
+a cell
+about 80 mV
+about 116 µV
+
+Five bars on one scale of decades. Charge, from one ion to one spike: 6.75 decades. The voltage of one spike, from 116 microvolts outside the cell to about 80 millivolts inside it: 2.84. Time, from one channel opening to a simple reaction: 2.27. Distance, from a pore to an arm: 8.90. Voltage across the membrane, 50 to 80 millivolts: 0.20, two choices of this page and not a measurement.
+charge: 6.75 decades
+one ion: 1.6 × 10⁻¹⁹ C
+one opening, heart-cell channel: 1 fC
+one spike: a floor, at least 0.9 pC
+voltage of one spike: 2.84 decades
+outside: 116 µV (64 units, 2 mice)
+inside: about 80 mV, from threshold
+time: 2.27 decades
+one opening: 1 ms (heart cell)
+a simple reaction: 185 ms
+distance: 8.90 decades
+a pore: about 1 nm
+shoulder to hand: 0.8 m
+across the membrane: 0.20 decades
+50 mV and 80 mV:
+two choices of ours, not a measurement
+
+Left: a cell body drawn as a bare sphere 20 micrometres across. Its membrane is a thin shell that holds 11.3 picofarads; swinging it by 80 millivolts takes Q = C times delta V = 0.905 picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting 20 picosiemens for about 1.0 millisecond; at a driving force of 50 millivolts it passes 1.00 picoamperes and one opening moves 1.00 femtocoulombs, about 6,242 ions. Dividing the floor by one opening gives about 905 openings, a count that depends on the driving force and is not a floor. Below, for comparison, a real cell drawn small, with a body, branching dendrites and an axon: the sphere is the model of its body alone.
+20 µm
+C 11.3 pF
+ΔV 80 mV
+membrane
+Q = C·ΔV = 0.905 pC
+a floor
+one open channel
+outside
+inside
+20 pS for 1.0 ms
+drive 50 mV
+1.00 pA, 1.00 fC
+≈ 6,242 ions
+openings = Q ÷ 1.00 fC ≈ 905
+a count, not a floor
+real cell
+the model: the
+sphere above
+
+A sphere 60 micrometres across, swinging 120 millivolts, must be given 12.215 picocoulombs. One opening at a drive of 110 millivolts passes 2.2 femtocoulombs, so 5552 openings would carry it.
+charge needed (pC): a floor
+0.01
+0.1
+1
+10
+100
+one opening, heart-cell channel (fC)
+0.1
+1
+10
+openings to carry it: not a floor
+1
+10
+100
+1k
+10k
+100k
+
+A block, schematic. One axon runs from the spinal cord on the left to a muscle on the right. A weight presses on the nerve in the middle. Spikes, drawn as blue bumps, arrive from the left as far as the pressed place and no further; to the right of it nothing arrives, so the muscle stays still, although the axon beyond the block, the junction and the muscle all still work.
+pressure
+spikes arrive
+nothing gets past
+the block
+muscle, still
+
 A schematic arm, not to scale, held straight forwards and seen from the side, with the vertebral column and spinal cord, cut down the middle, at the left. A nerve leaves the cord at a root, link 5, runs through the upper arm, link 4, and the forearm, link 3, and ends on a muscle of the forearm at the junction, link 2; the muscle itself, a spindle-shaped belly with a tendon to the wrist, is link 1. A stimulating electrode gives one shock at link 3 and a recording electrode sits over the muscle. The real reply runs along the nerve from link 3 through link 2 to link 1. The faked reply is current that spreads through the tissue of the forearm straight to the muscle. A block at link 4, marked with a cross, lies behind the shock, so this shock cannot reveal it. An enlarged view of link 2 shows the nerve ending: the axon loses its myelin and branches, each branch ending in a swelling pressed onto a striated muscle fibre.
 shock
 record
@@ -54,6 +204,52 @@ Five shocks on one arm and the times at which the muscle answered. The block is 
 4
 6
 time at the muscle (ms)
+
+Two ways to answer, on one new arm whose block is at the root. The arm's five reply times, link 1 to link 5, are 1.0, 2.2, 3.4, 4.6, 0.8 milliseconds. Look-up: two past records are shown with their times and their known answers; the record whose times are nearest to the new arm's is the one blocked at the root, so look-up answers the root. Walk the chain: the predicted time of each link is a window; walking out from the muscle, links 1 to 4 have a reply inside their window, the root's window is empty, so the walk answers the root.
+a new arm: reply times (ms)
+link
+1
+2
+3
+4
+5
+1.0
+2.2
+3.4
+4.6
+0.8
+look-up: find the nearest past arm
+record 1
+1.0
+2.2
+3.4
+4.6
+5.8
+record 2
+1.0
+2.2
+3.4
+4.6
+0.8
+nearest: record 2, known answer root
+walk the chain: is each reply on time?
+1
+2
+3
+4
+5
+first empty window: 5 → the root
+
+How to read a score on this page, using look-up on yes or no as the example. Twenty dots, one for each simulated world, lie between .760 and .932. Their mean is .871. A stroke either side of the mean shows plus or minus .025, half of a 95% t interval: the range in which the mean over many more worlds would probably lie.
+mean .871
+± .025
+each dot: one world
+.75
+.80
+.85
+.90
+.95
+share of arms located
 
 Share of familiar cases located by each way of answering, with every one of the 20 worlds as a dot.
 tap the muscle, then stop
@@ -152,82 +348,18 @@ records
 familiar: a record within r → answer
 new kind: none within r → refuse
 
-One ion to one hand, in three nested views, schematic and not to one scale. Top: an arm held forwards, about 0.8 metres from shoulder to hand, with the spinal cord cut down the middle at the left; a motor neuron's cell body sits in the cord at the level of the first thoracic root, and its axon runs out through the root and down the arm in a nerve to a muscle of the forearm. Middle: that one motor neuron, enlarged: its cell body, taken on this page as a sphere 20 micrometres across, a round choice smaller than a real motor neuron's, its branching dendrites, and its axon leaving to the right towards the muscle. Bottom: a patch of the cell body's membrane, enlarged again: the lipid bilayer with one open ion channel, a pore about 1 nanometre wide, and one ion passing through it from outside to inside.
-shoulder to hand: 0.8 m
-muscle
-spinal cord
-motor neuron
-cell body:
-20 µm [choice]
-axon
-outside
-open channel,
-pore ≈ 1 nm
-inside
-
-Five bars on one scale of decades. Charge, from one ion to one spike: 6.75 decades. The voltage of one spike, from 116 microvolts outside the cell to about 80 millivolts inside it: 2.84. Time, from one channel opening to a simple reaction: 2.27. Distance, from a pore to an arm: 8.90. Voltage across the membrane, 50 to 80 millivolts: 0.20, two choices of this page and not a measurement.
-charge: 6.75 decades
-one ion: 1.6 × 10⁻¹⁹ C
-one opening, heart-cell channel: 1 fC
-one spike: a floor, at least 0.9 pC
-voltage of one spike: 2.84 decades
-outside: 116 µV (64 units, 2 mice)
-inside: about 80 mV, from threshold
-time: 2.27 decades
-one opening: 1 ms (heart cell)
-a simple reaction: 185 ms
-distance: 8.90 decades
-a pore: about 1 nm
-shoulder to hand: 0.8 m
-across the membrane: 0.20 decades
-50 mV and 80 mV:
-two choices of ours, not a measurement
-
-Left: a cell body drawn as a bare sphere 20 micrometres across. Its membrane is a thin shell that holds 11.3 picofarads; swinging it by 80 millivolts takes Q = C times delta V = 0.905 picocoulombs, a floor. Right: one open channel, a pore through the membrane, conducting 20 picosiemens for about 1.0 millisecond; at a driving force of 50 millivolts it passes 1.00 picoamperes and one opening moves 1.00 femtocoulombs, about 6,242 ions. Dividing the floor by one opening gives about 905 openings, a count that depends on the driving force and is not a floor. Below, for comparison, a real cell drawn small, with a body, branching dendrites and an axon: the sphere is the model of its body alone.
-20 µm
-C 11.3 pF
-ΔV 80 mV
-membrane
-Q = C·ΔV = 0.905 pC
-a floor
-one open channel
-outside
-inside
-20 pS for 1.0 ms
-drive 50 mV
-1.00 pA, 1.00 fC
-≈ 6,242 ions
-openings = Q ÷ 1.00 fC ≈ 905
-a count, not a floor
-real cell
-the model: the
-sphere above
-
-A sphere 60 micrometres across, swinging 120 millivolts, must be given 12.215 picocoulombs. One opening at a drive of 110 millivolts passes 2.2 femtocoulombs, so 5552 openings would carry it.
-charge needed (pC): a floor
-0.01
-0.1
+The engineer's loop again, schematic: a shock on the nerve, the signal travelling to the muscle, a pad recording the reply, a clock to decide, and a dashed arrow back to the next shock. Four numbered tags: 1 at the shock, what the dial really does; 2 at the recorded reply, what else could produce the reading; 3 at the decision, where the description stops, with a number; 4 on the way back, how it stops and what remains after.
+stimulate
+a small shock
+record
+the reply
+decide
+which link
+choose the next shock
 1
-10
-100
-one opening, heart-cell channel (fC)
-0.1
-1
-10
-openings to carry it: not a floor
-1
-10
-100
-1k
-10k
-100k
-
-The same spike recorded in two places, schematic. A neuron is drawn with its cell body, several branching dendrites, the axon hillock and a myelinated axon. A glass micropipette, the inside electrode, has its tip in the cell body and sees a swing of about 80 millivolts; a fine metal electrode outside, with its tip just beyond the cell's membrane, sees about 116 microvolts from peak to peak. The two traces are drawn on their own scales, marked by scale bars: drawn on one scale, the outside trace would be a flat line.
-inside
-outside
-a cell
-about 80 mV
-about 116 µV
+2
+3
+4
 
 As the spread of conduction speed between people rises from 0 to 30 per cent, the walk with predicted times falls from .987 to .664, while look-up on times stays near .99, look-up on yes or no near .90 and the walk with one learned cut near .85.
 .5
